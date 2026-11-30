@@ -102,21 +102,32 @@ export default function GuidedTour({
   }, []);
 
   // ── Avvio: da solo dopo la registrazione, oppure da «Rifai il giro» (?giro=1); riprende da dove era rimasto ──
+  // «Rifai il giro» è un collegamento dentro il sito: la pagina non si ricarica, quindi il parametro va seguito nel tempo
+  const replay = params.get("giro");
+  const started = useRef(false);
   useEffect(() => {
     const id = setTimeout(() => {
-      const replay = params.get("giro");
-      let saved: Saved | null = null;
-      try {
-        saved = JSON.parse(window.localStorage.getItem(storageKey(userId)) || "null");
-      } catch {}
       if (replay) {
+        started.current = true;
         try {
           window.localStorage.removeItem(storageKey(userId));
         } catch {}
+        setI(0);
+        setTripId(null);
+        setClientId(null);
+        setCreated({ client: false, trip: false });
+        setUserPos(null);
+        setLeaving(false);
         setActive(true);
         router.replace(pathname);
         return;
       }
+      if (started.current) return;
+      started.current = true;
+      let saved: Saved | null = null;
+      try {
+        saved = JSON.parse(window.localStorage.getItem(storageKey(userId)) || "null");
+      } catch {}
       if (preview) return setActive(true);
       if (auto && !saved?.done) {
         if (saved) {
@@ -130,7 +141,7 @@ export default function GuidedTour({
     }, 400);
     return () => clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [replay]);
 
   // ── Ricorda il punto raggiunto (si riprende dopo un ricaricamento) ──
   useEffect(() => {
