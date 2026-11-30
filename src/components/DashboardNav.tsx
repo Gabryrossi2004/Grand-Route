@@ -50,6 +50,7 @@ const navItems: NavItem[] = [
     children: [
       { href: "/dashboard/settings", label: "Impostazioni" },
       { href: "/dashboard/team", label: "Team", hint: "Colleghi, ruoli e inviti" },
+      { href: "/dashboard/interni", label: "Interni e smistamento", hint: "Reparti, ferie e chi riceve cosa" },
       { href: "/dashboard/sconto", label: "Sconto Rotta", hint: "Viaggi verificati e sconto sul piano" },
       { href: "/dashboard/invita", label: "Invita un collega", hint: "−20% per 3 mesi a entrambi" },
       { href: "/dashboard/settings/guida", label: "Guida all'uso" },
@@ -75,6 +76,7 @@ export type NavTeam = { isMember: boolean; isTitolare: boolean; accountMode: "in
 function hiddenFor(team: NavTeam): Set<string> {
   const hidden = new Set<string>();
   if (!(team.isTitolare && team.accountMode === "azienda")) hidden.add("/dashboard/team");
+  if (team.accountMode !== "azienda") hidden.add("/dashboard/interni");
   // l'invito dei colleghi con sconto (codice personale) resta di chi ha aperto l'account
   if (team.isMember) hidden.add("/dashboard/invita");
   if (!team.isTitolare) hidden.add("/dashboard/sconto");

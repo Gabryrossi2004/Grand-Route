@@ -4,7 +4,7 @@ import { Hand, Lock, Paperclip, PenSquare, Search, Star } from "lucide-react";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 import { getTeamContext, getTeamPeople } from "@/lib/team";
 import ZefiroMailPanel from "@/components/mail/ZefiroMailPanel";
-import { foldersFor, isFolder, mailDate, type ThreadRow } from "@/lib/mail/shared";
+import { departmentLabel, foldersFor, isFolder, mailDate, type ThreadRow } from "@/lib/mail/shared";
 
 // Posta: cartelle, ricerca, elenco delle conversazioni (come una casella email)
 export default async function MailHome({ base, cartella, q, pagina }: { base: string; cartella?: string; q?: string; pagina?: string }) {
@@ -64,6 +64,8 @@ export default async function MailHome({ base, cartella, q, pagina }: { base: st
             ? "Nessuna conversazione trovata."
             : folder === "inbox"
               ? "Nessun messaggio in arrivo. Le richieste di servizio e le risposte dei partner arrivano qui."
+              : folder === "dept"
+                ? "Nessuna conversazione nei reparti. Qui arrivano i messaggi che un partner indirizza a un reparto, finché qualcuno li prende in carico."
               : folder === "general"
                 ? "Nessuna conversazione da assegnare: qui arrivano i messaggi dei partner che nessuno del team segue ancora."
                 : folder === "private"
@@ -90,7 +92,8 @@ export default async function MailHome({ base, cartella, q, pagina }: { base: st
                       {r.order_id && <span className="shrink-0 rounded bg-[#faf3e6] px-1.5 text-[11px] font-semibold uppercase text-[#8a5a12]">Ordine</span>}
                       {team && r.handed_to_me && <span className="inline-flex shrink-0 items-center gap-1 rounded bg-[#fff0cf] px-1.5 text-[11px] font-semibold text-[#8a5a12]"><Hand size={11} /> Passata a te</span>}
                       {team && r.is_private && <span className="inline-flex shrink-0 items-center gap-1 rounded bg-[#233c5e] px-1.5 text-[11px] font-semibold text-white"><Lock size={10} /> Privata</span>}
-                      {team && !r.assignee_id && <span className="shrink-0 rounded border border-[#e6d7bb] px-1.5 text-[11px] font-semibold text-slate-600">Generale</span>}
+                      {team && !r.assignee_id && !r.department && <span className="shrink-0 rounded border border-[#e6d7bb] px-1.5 text-[11px] font-semibold text-slate-600">Generale</span>}
+                      {team && !r.assignee_id && r.department && <span className="shrink-0 rounded bg-[#e8eef6] px-1.5 text-[11px] font-semibold text-[#233c5e]">Reparto {departmentLabel(r.department)}</span>}
                       {team && r.assignee_id && r.assignee_id !== ctx?.userId && <span className="max-w-[9rem] shrink-0 truncate rounded bg-slate-100 px-1.5 text-[11px] font-medium text-slate-600">→ {r.assignee_name ?? "collega"}</span>}
                       <span className={`truncate text-sm ${r.unread ? "font-semibold text-[#233c5e]" : "text-[#233c5e]"}`}>{r.subject}</span>
                       {r.has_attachments && <Paperclip size={13} className="shrink-0 text-slate-400" />}

@@ -1,6 +1,6 @@
 // Posta di Grand Route: tipi e piccole regole comuni a pagine e server.
 
-export type MailFolder = "inbox" | "mine" | "general" | "private" | "orders" | "sent" | "starred" | "archived" | "all";
+export type MailFolder = "inbox" | "mine" | "dept" | "general" | "private" | "orders" | "sent" | "starred" | "archived" | "all";
 
 export const FOLDERS: { id: MailFolder; label: string }[] = [
   { id: "inbox", label: "In arrivo" },
@@ -13,6 +13,7 @@ export const FOLDERS: { id: MailFolder; label: string }[] = [
 // Cartelle in più per le agenzie con un team: «Le mie» per tutti, «Posta generale» e «Private» per i titolari
 export const TEAM_FOLDERS: { id: MailFolder; label: string; titolare: boolean }[] = [
   { id: "mine", label: "Seguite da me", titolare: false },
+  { id: "dept", label: "Reparti", titolare: false },
   { id: "general", label: "Posta generale", titolare: true },
   { id: "private", label: "Private", titolare: true },
 ];
@@ -43,6 +44,7 @@ export type ThreadRow = {
   assignee_name?: string | null;
   is_private?: boolean;
   handed_to_me?: boolean;
+  department?: string | null;
 };
 
 export type MailAttachment = { id: string; message_id: string; path: string; name: string; size_bytes: number | null; mime: string | null };
@@ -150,3 +152,12 @@ export function orderRequestBody(
   ];
   return lines.filter((l, i) => l !== "" || (i > 0 && lines[i - 1] !== "")).join("\n").trim();
 }
+
+export const DEPARTMENTS = [
+  { id: "direzione", label: "Direzione" },
+  { id: "booking", label: "Booking" },
+  { id: "operativo", label: "Operativo" },
+  { id: "contabilita", label: "Contabilità" },
+] as const;
+export type Department = (typeof DEPARTMENTS)[number]["id"];
+export const departmentLabel = (id: string | null | undefined) => DEPARTMENTS.find((d) => d.id === id)?.label ?? "";

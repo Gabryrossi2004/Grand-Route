@@ -792,6 +792,27 @@ const sections: Section[] = [
         ),
       },
       {
+        id: "team-posta",
+        title: "Team: chi segue la posta, interni e smistamento",
+        body: (
+          <>
+            Con un <strong>account aziendale</strong> ogni conversazione ha una persona che la segue («Lo segue»): chi scrive per
+            primo, chi segue il viaggio (per le richieste di servizio) oppure, se nessuno, la <strong>Posta generale</strong>, che
+            vedono i titolari. I titolari vedono tutta la posta, tranne le conversazioni che un altro titolare rende
+            <strong> private</strong>; gli altri colleghi vedono solo quelle che seguono. Da dentro la conversazione si può
+            <strong> prendere in carico</strong>, <strong>passare a un collega o a un reparto</strong> con una nota interna (il
+            partner non la vede) o rimetterla nella posta generale. Letto, preferiti e archivio sono personali.
+            In <strong>Account → Interni e smistamento</strong> ogni persona indica il suo ruolo, il <strong>reparto</strong>
+            (Direzione, Booking, Operativo, Contabilità), il numero interno e se è <strong>contattabile dai partner</strong>: chi
+            scrive all&apos;agenzia può scegliere una persona o un reparto invece di scrivere a tutti. Nelle ferie si indica un
+            <strong> sostituto</strong>: a lui vanno le conversazioni nuove e gli avvisi, e vede anche quelle già aperte di chi
+            sostituisce. I titolari decidono lo <strong>Smistamento</strong>: chi riceve le <strong>riconferme</strong> dei
+            fornitori (ognuno quelle delle proprie pratiche, oppure una persona sola; con la copia a chi segue la pratica o
+            all&apos;addetto), le nuove richieste di servizio, le fatture e i messaggi generali.
+          </>
+        ),
+      },
+      {
         id: "rete-valutazioni",
         title: "Valutazioni anonime",
         body: (

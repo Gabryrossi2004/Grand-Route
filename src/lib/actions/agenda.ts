@@ -62,11 +62,25 @@ export async function sendReminderDraft(input: { buyerId: string; subject: strin
   const supabase = await createClient();
   const user = await getNetworkUser();
   if (!user) return { ok: false, error: "Accedi di nuovo." };
+  // Nell'agenzia con un team l'email va a chi spetta secondo lo Smistamento (la stessa email a tutte le persone interessate)
+  let routedEmails: string[] = [];
+  try {
+    const { data: draftRows } = await supabase.rpc("network_reminder_drafts");
+    const ids = ((draftRows ?? []) as { buyer_id: string; services: ReminderService[] }[]).find((x) => x.buyer_id === input.buyerId)?.services.map((x) => x.id) ?? [];
+    if (ids.length) {
+      const { data: routed } = await supabase.rpc("team_reconfirm_recipients", { p_secret: null, p_buyer: input.buyerId, p_orders: ids });
+      routedEmails = [...new Set(((routed ?? []) as { email: string }[]).map((r) => r.email).filter(Boolean))];
+    }
+  } catch {
+    routedEmails = [];
+  }
   const { data, error } = await supabase.rpc("network_reminder_claim", { p_buyer: input.buyerId });
   if (error) return fail(error.message);
   const row = (data as { buyer_name: string; buyer_email: string; seller_name: string; seller_email: string | null }[] | null)?.[0];
   if (!row?.buyer_email || row.buyer_email.endsWith("@demo.grandroute.invalid")) return { ok: false, error: "Questo è un profilo di prova: non ha un indirizzo email vero." };
-  const sent = await deliverReminder({ to: row.buyer_email, subject, body, sellerId: user.id, sellerName: row.seller_name, sellerEmail: row.seller_email });
+  const recipients = routedEmails.length ? routedEmails : [row.buyer_email];
+  const results = await Promise.all(recipients.map((to) => deliverReminder({ to, subject, body, sellerId: user.id, sellerName: row.seller_name, sellerEmail: row.seller_email })));
+  const sent = results.find((r) => r.ok) ?? results[0];
   if (!sent.ok) return { ok: false, error: sent.error === "not_configured" ? "L'invio delle email non è ancora configurato sul sito." : "Non sono riuscito a inviare l'email: riprova tra poco." };
   const { error: markError } = await supabase.rpc("network_reminder_mark_sent", { p_buyer: input.buyerId });
   if (markError) console.error("[riconferma] segno invio:", markError.message);

@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState, useTransition } from "rea
 import { useRouter } from "next/navigation";
 import { Loader2, Paperclip, Send, Sparkles, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
-import { discardMessage, draftReplyWithZefiro, finishMessage, startMessage } from "@/lib/actions/mail";
+import { discardMessage, draftReplyWithZefiro, finishMessage, getTeamContacts, startMessage, type TeamContact } from "@/lib/actions/mail";
 import { MAX_FILES, MAX_FILE_BYTES, fileSize, safeFileName } from "@/lib/mail/shared";
 import type { OrderPartner } from "@/lib/orders/shared";
 import { kindLabel } from "@/lib/network/kinds";
@@ -38,6 +38,10 @@ export default function Composer({
   const [error, setError] = useState<string | null>(null);
   const [progress, setProgress] = useState<string | null>(null);
   const [pending, start] = useTransition();
+  // Agenzie con un team: si può scrivere a una persona o a un reparto invece che a tutti
+  const [contacts, setContacts] = useState<Record<string, TeamContact[]>>({});
+  const [targets, setTargets] = useState<Record<string, string>>({});
+  const asked = useRef<Set<string>>(new Set());
   const [hint, setHint] = useState("");
   const [aiOpen, setAiOpen] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -52,6 +56,14 @@ export default function Composer({
     el.style.height = "auto";
     el.style.height = `${el.scrollHeight + 2}px`;
   }, [body]);
+
+  useEffect(() => {
+    for (const id of to) {
+      if (asked.current.has(id)) continue;
+      asked.current.add(id);
+      getTeamContacts(id).then((list) => setContacts((c) => ({ ...c, [id]: list })));
+    }
+  }, [to]);
 
   // Bozza salvata sul dispositivo: se cambi pagina o si chiude la finestra, il testo non si perde
   useEffect(() => {
@@ -96,7 +108,7 @@ export default function Composer({
       setError(null);
       if (isNew && to.length === 0) return setError("Scegli almeno un destinatario.");
       if (!body.trim() && files.length === 0) return setError("Scrivi un messaggio o allega un file.");
-      const started = await startMessage(threadId, subject || "(senza oggetto)", to, body);
+      const started = await startMessage(threadId, subject || "(senza oggetto)", to, body, targets);
       if (!started.ok) return setError(started.error);
       const uploaded: { path: string; name: string; size: number; mime: string }[] = [];
       const supabase = createClient();
@@ -180,6 +192,44 @@ export default function Composer({
                 ))}
               </div>
             )}
+            {to.map((id) => {
+              const list = contacts[id] ?? [];
+              if (list.length === 0) return null;
+              const name = partners.find((x) => x.user_id === id)?.name ?? "l'agenzia";
+              const people = list.filter((c) => c.kind === "person");
+              const depts = list.filter((c) => c.kind === "dept");
+              return (
+                <div key={`t-${id}`} className="mt-2 flex flex-wrap items-center gap-2 rounded-lg bg-[#faf3e6] px-3 py-2 text-sm">
+                  <label htmlFor={`mail-target-${id}`} className="font-medium text-slate-700">Scrivi a {name}:</label>
+                  <select
+                    id={`mail-target-${id}`}
+                    value={targets[id] ?? ""}
+                    onChange={(e) => setTargets((t) => ({ ...t, [id]: e.target.value }))}
+                    className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm outline-none focus:border-[#cda876]"
+                  >
+                    <option value="">Tutta l&apos;agenzia (lo smista il loro team)</option>
+                    {people.length > 0 && (
+                      <optgroup label="Una persona">
+                        {people.map((c) => (
+                          <option key={c.ref} value={c.ref}>
+                            {c.name}
+                            {c.job_title ? ` · ${c.job_title}` : ""}
+                            {c.extension ? ` (int. ${c.extension})` : ""}
+                          </option>
+                        ))}
+                      </optgroup>
+                    )}
+                    {depts.length > 0 && (
+                      <optgroup label="Un reparto">
+                        {depts.map((c) => (
+                          <option key={c.ref} value={c.ref}>Reparto {c.name}</option>
+                        ))}
+                      </optgroup>
+                    )}
+                  </select>
+                </div>
+              );
+            })}
             {partners.length === 0 && <p className="mt-1 text-xs text-amber-700">Non hai ancora partner: la posta si usa con chi ha accettato una collaborazione nella sezione Partner.</p>}
           </div>
           <div>

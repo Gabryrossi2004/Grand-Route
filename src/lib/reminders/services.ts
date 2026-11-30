@@ -32,6 +32,20 @@ export async function deliverReminder(p: { to: string; subject: string; body: st
   });
 }
 
+type Recipient = { personId: string | null; email: string; services: ReminderService[] };
+
+// Le persone che ricevono le riconferme di un'agenzia, con i servizi di ciascuna.
+// Senza la migrazione 0078 (o se qualcosa va storto) resta il comportamento di prima: un'email all'agenzia con tutto.
+async function routeRecipients(supabase: SupabaseClient, secret: string, t: Pick<Target, "buyer_id" | "buyer_email" | "services">): Promise<Recipient[]> {
+  const fallback: Recipient[] = [{ personId: null, email: t.buyer_email, services: t.services }];
+  const { data, error } = await supabase.rpc("team_reconfirm_recipients", { p_secret: secret, p_buyer: t.buyer_id, p_orders: t.services.map((x) => x.id) });
+  if (error || !Array.isArray(data) || data.length === 0) return fallback;
+  const rows = (data as { person_id: string; email: string; order_ids: string[] }[])
+    .map((r) => ({ personId: r.person_id, email: r.email, services: t.services.filter((x) => r.order_ids.includes(x.id)) }))
+    .filter((r) => r.email && r.services.length > 0);
+  return rows.length ? rows : fallback;
+}
+
 // Promemoria della sera prima, chiamato dall'attività programmata dopo le 16:00.
 // - Modalità automatica: una email in blocco per ogni agenzia che non ha riconfermato (testo del fornitore o standard).
 // - Modalità «lo rivedo io»: nessuna email, ma un avviso al fornitore, che trova le bozze nella sua Agenda.
@@ -49,18 +63,25 @@ export async function sendServiceReminders(
   for (const t of (data ?? []) as Target[]) {
     out.agencies++;
     out.services += t.services.length;
-    const mail = buildReminder({ seller: t.seller_name, buyer: t.buyer_name, today }, t.services, { subject: t.tpl_subject, intro: t.tpl_intro, outro: t.tpl_outro });
-    const sent = await deliverReminder({ to: t.buyer_email, subject: mail.subject, body: mail.body, sellerId: t.seller_id, sellerName: t.seller_name, sellerEmail: t.seller_email });
-    if (sent.ok) out.emails++;
-    else console.error("[cron] promemoria servizi: email non inviata a", t.buyer_id, sent.error);
+    // A chi va l'email: nell'agenzia con un team, secondo lo Smistamento (chi segue la pratica, l'addetto, i titolari)
+    const recipients = await routeRecipients(supabase, secret, t);
+    for (const rcp of recipients) {
+      const mail = buildReminder({ seller: t.seller_name, buyer: t.buyer_name, today }, rcp.services, { subject: t.tpl_subject, intro: t.tpl_intro, outro: t.tpl_outro });
+      const sent = await deliverReminder({ to: rcp.email, subject: mail.subject, body: mail.body, sellerId: t.seller_id, sellerName: t.seller_name, sellerEmail: t.seller_email });
+      if (sent.ok) out.emails++;
+      else console.error("[cron] promemoria servizi: email non inviata a", t.buyer_id, sent.error);
+      const k = rcp.services.length;
+      const { data: buyerTargets } = rcp.personId
+        ? await supabase.rpc("team_person_push_targets", { p_secret: secret, p_person: rcp.personId })
+        : await supabase.rpc("network_user_push_targets", { p_secret: secret, p_user: t.buyer_id });
+      if ((buyerTargets as PushTarget[] | null)?.length)
+        await sendPushToTargets(buyerTargets as PushTarget[], {
+          title: "Riconferma dei servizi",
+          body: `${t.seller_name} chiede di riconfermare ${k} ${k === 1 ? "servizio" : "servizi"}: guarda la tua email`,
+          url: "/rete/posta",
+        });
+    }
     const n = t.services.length;
-    const { data: buyerTargets } = await supabase.rpc("network_user_push_targets", { p_secret: secret, p_user: t.buyer_id });
-    if ((buyerTargets as PushTarget[] | null)?.length)
-      await sendPushToTargets(buyerTargets as PushTarget[], {
-        title: "Riconferma dei servizi",
-        body: `${t.seller_name} chiede di riconfermare ${n} ${n === 1 ? "servizio" : "servizi"}: guarda la tua email`,
-        url: "/rete/posta",
-      });
     const { data: sellerTargets } = await supabase.rpc("network_user_push_targets", { p_secret: secret, p_user: t.seller_id });
     if ((sellerTargets as PushTarget[] | null)?.length)
       await sendPushToTargets(sellerTargets as PushTarget[], {

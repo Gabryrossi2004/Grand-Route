@@ -6,8 +6,8 @@ import { useRouter } from "next/navigation";
 import { Archive, ArrowLeft, Download, FileText, Forward, Hand, Inbox, Lock, LockOpen, Mail, MailOpen, Paperclip, Send, Sparkles, Star, UserPlus, Users, X } from "lucide-react";
 import Composer from "@/components/mail/Composer";
 import OrderCard from "@/components/orders/OrderCard";
-import { addParticipant, assignThread, attachmentUrl, forwardMessage, setThreadPrivate, setThreadState, summarizeWithZefiro } from "@/lib/actions/mail";
-import { fileSize, initials, mailDateFull, type MailAttachment, type MailMessage } from "@/lib/mail/shared";
+import { addParticipant, assignDepartment, assignThread, attachmentUrl, forwardMessage, setThreadPrivate, setThreadState, summarizeWithZefiro } from "@/lib/actions/mail";
+import { DEPARTMENTS, departmentLabel, fileSize, initials, mailDateFull, type MailAttachment, type MailMessage } from "@/lib/mail/shared";
 import type { OrderPartner, OrderRow } from "@/lib/orders/shared";
 import type { MailSummary } from "@/lib/mailAi";
 
@@ -20,6 +20,7 @@ export type ThreadTeam = {
   isPrivate: boolean;
   handoff: { by: string; note: string | null; at: string | null } | null;
   isTitolare: boolean;
+  department: string | null; // se la conversazione sta in un reparto e nessuno l'ha presa in carico
 };
 
 // Testo del messaggio con i link cliccabili (niente HTML: solo testo e a capo)
@@ -83,6 +84,7 @@ function TeamBar({
   passNote,
   setPassNote,
   onAssign,
+  onDept,
   onPrivate,
 }: {
   team: ThreadTeam;
@@ -95,6 +97,7 @@ function TeamBar({
   passNote: string;
   setPassNote: (v: string) => void;
   onAssign: (person: string | null, note: string) => void;
+  onDept: (department: string, note: string) => void;
   onPrivate: (v: boolean) => void;
 }) {
   const assignee = team.people.find((p) => p.id === team.assigneeId);
@@ -103,9 +106,9 @@ function TeamBar({
   const btn = "inline-flex items-center gap-1.5 rounded-full border border-[#e6d7bb] bg-white px-3 py-1 text-sm font-medium text-[#233c5e] hover:border-[#c58f2d] disabled:opacity-50";
   return (
     <div className="mt-3 space-y-2">
-      {team.handoff && mineNow && (
+      {team.handoff && (
         <div className="rounded-xl border border-[#cda876] bg-[#fff6e3] px-4 py-3 text-sm text-slate-800">
-          <p className="flex items-center gap-2 font-semibold text-[#8a5a12]"><Hand size={15} /> {team.handoff.by} ti ha passato questa conversazione</p>
+          <p className="flex items-center gap-2 font-semibold text-[#8a5a12]"><Hand size={15} /> {team.handoff.by} {team.department ? "ha passato questa conversazione al tuo reparto" : "ti ha passato questa conversazione"}</p>
           {team.handoff.note && <p className="mt-1 whitespace-pre-wrap">«{team.handoff.note}»</p>}
           <p className="mt-1 text-xs text-slate-500">La nota è interna: il partner non la vede.</p>
         </div>
@@ -113,7 +116,9 @@ function TeamBar({
       <div className="flex flex-wrap items-center gap-2 rounded-xl bg-[#faf3e6] px-3 py-2 text-sm">
         <span className="flex items-center gap-1.5 text-slate-600">
           <Users size={15} className="text-[#8a5a12]" /> Lo segue:
-          <strong className="text-slate-900">{mineNow ? "tu" : assignee?.name ?? "nessuno (posta generale)"}</strong>
+          <strong className="text-slate-900">
+            {mineNow ? "tu" : assignee?.name ?? (team.department ? `reparto ${departmentLabel(team.department)}` : "nessuno (posta generale)")}
+          </strong>
           {team.isPrivate && <span className="rounded bg-[#233c5e] px-1.5 text-[11px] font-semibold uppercase text-white">Privata</span>}
         </span>
         <span className="ml-auto flex flex-wrap gap-1.5">
@@ -142,7 +147,7 @@ function TeamBar({
       </div>
       {passing && (
         <div className="space-y-2 rounded-xl border border-[#e6d7bb] bg-white p-3 text-sm">
-          <p className="font-medium text-slate-700">A chi la passi?</p>
+          <p className="font-medium text-slate-700">A chi la passi? Una persona</p>
           <div className="flex flex-wrap gap-1.5">
             {colleagues.map((p) => (
               <button key={p.id} type="button" onClick={() => setPassTo(p.id)} aria-pressed={passTo === p.id} className={`rounded-full border px-3 py-1 ${passTo === p.id ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-[#e6d7bb] bg-white text-[#233c5e]"}`}>
@@ -150,9 +155,17 @@ function TeamBar({
               </button>
             ))}
           </div>
+          <p className="font-medium text-slate-700">Oppure a un reparto</p>
+          <div className="flex flex-wrap gap-1.5">
+            {DEPARTMENTS.map((d) => (
+              <button key={d.id} type="button" onClick={() => setPassTo(`dept:${d.id}`)} aria-pressed={passTo === `dept:${d.id}`} className={`rounded-full border px-3 py-1 ${passTo === `dept:${d.id}` ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-[#e6d7bb] bg-white text-[#233c5e]"}`}>
+                {d.label}
+              </button>
+            ))}
+          </div>
           <textarea value={passNote} onChange={(e) => setPassNote(e.target.value)} rows={2} maxLength={1000} placeholder="Nota per il collega (facoltativa, il partner non la vede)" className="w-full rounded-lg border border-slate-300 px-3 py-2" />
           <div className="flex flex-wrap items-center gap-2">
-            <button type="button" disabled={pending || !passTo} onClick={() => onAssign(passTo, passNote)} className="rounded-full bg-[#233c5e] px-4 py-1.5 font-semibold text-white disabled:opacity-50">
+            <button type="button" disabled={pending || !passTo} onClick={() => (passTo?.startsWith("dept:") ? onDept(passTo.slice(5), passNote) : onAssign(passTo, passNote))} className="rounded-full bg-[#233c5e] px-4 py-1.5 font-semibold text-white disabled:opacity-50">
               Passa la conversazione
             </button>
             {team.assigneeId && (
@@ -298,6 +311,13 @@ export default function ThreadView({
               setPassNote("");
               // chi non è titolare, dopo averla passata, non la vede più
               if (person !== mePerson && !team.isTitolare) router.push(base);
+            })
+          }
+          onDept={(dept, note) =>
+            act(() => assignDepartment(thread.id, dept, note), () => {
+              setPassing(false);
+              setPassNote("");
+              if (!team.isTitolare) router.push(base);
             })
           }
           onPrivate={(v) => act(() => setThreadPrivate(thread.id, v))}

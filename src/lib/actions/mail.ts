@@ -47,7 +47,14 @@ async function myName(): Promise<string> {
 
 // ---------------- Scrivere ----------------
 // 1) si apre il messaggio (eventualmente una nuova conversazione), 2) il browser carica gli allegati, 3) si invia
-export async function startMessage(threadId: string | null, subject: string, recipients: string[], body: string): Promise<MailResult<{ threadId: string; messageId: string }>> {
+// targets: per ogni agenzia destinataria con un team, la persona («person:<id>») o il reparto («dept:booking») scelti
+export async function startMessage(
+  threadId: string | null,
+  subject: string,
+  recipients: string[],
+  body: string,
+  targets: Record<string, string> = {},
+): Promise<MailResult<{ threadId: string; messageId: string }>> {
   if (threadId && !UUID.test(threadId)) return { ok: false, error: "Conversazione non trovata." };
   if (!threadId && (recipients.length === 0 || recipients.some((r) => !UUID.test(r)))) return { ok: false, error: "Scegli almeno un destinatario." };
   if (body.length > 50000) return { ok: false, error: "Il messaggio è troppo lungo." };
@@ -57,10 +64,18 @@ export async function startMessage(threadId: string | null, subject: string, rec
     p_subject: subject.trim().slice(0, 200),
     p_recipients: threadId ? null : recipients,
     p_body: body.replace(/\r/g, ""),
+    ...(!threadId && Object.keys(targets).length ? { p_targets: cleanTargets(targets, recipients) } : {}),
   });
   if (error || !data) return { ok: false, error: message(error?.message) };
   const d = data as { thread_id: string; message_id: string };
   return { ok: true, threadId: d.thread_id, messageId: d.message_id };
+}
+
+const TARGET = /^(person:[0-9a-f-]{36}|dept:(direzione|booking|operativo|contabilita))$/;
+function cleanTargets(targets: Record<string, string>, recipients: string[]): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [company, target] of Object.entries(targets)) if (UUID.test(company) && recipients.includes(company) && TARGET.test(target)) out[company] = target;
+  return out;
 }
 
 export async function finishMessage(messageId: string, files: { path: string; name: string; size: number; mime: string }[]): Promise<MailResult<{ threadId: string }>> {
@@ -144,6 +159,26 @@ export async function assignThread(threadId: string, personId: string | null, no
   return { ok: true };
 }
 
+// Passa la conversazione a un reparto (Booking, Operativo, Contabilità, Direzione): la vedono i suoi membri e i titolari
+export async function assignDepartment(threadId: string, department: string, note: string): Promise<MailResult> {
+  if (!UUID.test(threadId) || !/^(direzione|booking|operativo|contabilita)$/.test(department)) return { ok: false, error: "Dati non validi." };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("mail_assign_dept", { p_thread: threadId, p_dept: department, p_note: note.trim().slice(0, 1000) || null });
+  if (error) return { ok: false, error: teamMessage(error.message) };
+  refresh(threadId);
+  return { ok: true };
+}
+
+// Cosa può scegliere un partner scrivendo a un'agenzia con un team: persone contattabili e reparti
+export type TeamContact = { kind: "person" | "dept"; ref: string; name: string; job_title: string | null; department: string | null; extension: string | null };
+export async function getTeamContacts(companyId: string): Promise<TeamContact[]> {
+  if (!UUID.test(companyId)) return [];
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("team_contacts", { p_company: companyId });
+  if (error) return [];
+  return (data ?? []) as TeamContact[];
+}
+
 // Solo i titolari: la conversazione la segue e la vede solo chi la rende privata
 export async function setThreadPrivate(threadId: string, isPrivate: boolean): Promise<MailResult> {
   if (!UUID.test(threadId)) return { ok: false, error: "Conversazione non trovata." };
@@ -155,7 +190,7 @@ export async function setThreadPrivate(threadId: string, isPrivate: boolean): Pr
 }
 
 const teamMessage = (m?: string) =>
-  m && !/function|relation|schema cache|does not exist|permission denied/i.test(m) ? m : "Per la posta del team serve l'aggiornamento del database (migrazione 0077).";
+  m && !/function|relation|schema cache|does not exist|permission denied/i.test(m) ? m : "Per la posta del team serve l'aggiornamento del database (migrazione 0077 e 0078).";
 
 export async function addParticipant(threadId: string, userId: string): Promise<MailResult> {
   if (!UUID.test(threadId) || !UUID.test(userId)) return { ok: false, error: "Dati non validi." };

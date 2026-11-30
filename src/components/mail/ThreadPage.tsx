@@ -28,7 +28,7 @@ export default async function ThreadPage({ id, base, invoiceBase }: { id: string
     supabase.rpc("network_order_partners"),
     thread.order_id ? supabase.rpc("network_orders_list", { p_role: "all" }) : Promise.resolve({ data: null }),
     supabase.from("mail_person_state").select("starred, archived").eq("thread_id", id).eq("user_id", user.personId).maybeSingle(),
-    supabase.from("mail_assignments").select("assignee_id, private, handoff_note, handoff_by, handoff_at").eq("thread_id", id).eq("company_id", user.id).maybeSingle(),
+    supabase.from("mail_assignments").select("assignee_id, private, handoff_note, handoff_by, handoff_at, department").eq("thread_id", id).eq("company_id", user.id).maybeSingle(),
     supabase.rpc("mail_people", { p_thread: id }),
     getTeamContext(),
     getTeamPeople(),
@@ -57,13 +57,18 @@ export default async function ThreadPage({ id, base, invoiceBase }: { id: string
   // Posta del team: chi la segue, nota di passaggio, privata (solo se ci sono colleghi)
   let teamInfo: ThreadTeam | null = null;
   if (teamReady && team && teamPeople.length > 1) {
-    const a = assignment.data as { assignee_id: string | null; private: boolean; handoff_note: string | null; handoff_by: string | null; handoff_at: string | null } | null;
+    const a = assignment.data as { assignee_id: string | null; private: boolean; handoff_note: string | null; handoff_by: string | null; handoff_at: string | null; department?: string | null } | null;
+    // il mio reparto: quello scelto nel mio interno, altrimenti quello del ruolo
+    const { data: mineInterno } = await supabase.from("team_interni").select("department").eq("user_id", user.personId).maybeSingle();
+    const myDept = (mineInterno as { department?: string | null } | null)?.department ?? (team.role === "titolare" ? "direzione" : team.role);
+    const toMe = a?.assignee_id === user.personId || (!a?.assignee_id && !!a?.department && a.department === myDept);
     const nameOf = (pid: string | null) => teamPeople.find((p) => p.id === pid)?.name ?? null;
     teamInfo = {
       people: teamPeople.map((p) => ({ id: p.id, name: p.name })),
       assigneeId: a?.assignee_id ?? null,
       isPrivate: !!a?.private,
-      handoff: a?.handoff_by && a.assignee_id === user.personId && a.handoff_by !== user.personId
+      department: a?.assignee_id ? null : a?.department ?? null,
+      handoff: a?.handoff_by && toMe && a.handoff_by !== user.personId
         ? { by: nameOf(a.handoff_by) ?? "Un collega", note: a.handoff_note, at: a.handoff_at }
         : null,
       isTitolare: team.isTitolare,
