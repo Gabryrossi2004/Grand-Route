@@ -1,5 +1,6 @@
 "use server";
 
+import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { cleanReferralCode } from "@/lib/referral";
 import { isBusinessKind, isTradeKind } from "@/lib/network/kinds";
@@ -38,7 +39,7 @@ export async function signup(_prevState: State, formData: FormData): Promise<Sta
   }
 
   const supabase = await createClient();
-  const { error } = await supabase.auth.signUp({
+  const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
@@ -55,6 +56,9 @@ export async function signup(_prevState: State, formData: FormData): Promise<Sta
   if (error) {
     return { error: error.message };
   }
+
+  // Se la conferma dell'email è spenta l'account è già attivo: si entra subito (niente «controlla la tua email» a vuoto)
+  if (data.session) redirect(trade ? "/dashboard" : "/rete/home");
 
   return { success: true };
 }

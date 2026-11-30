@@ -106,13 +106,20 @@ export default async function DashboardLayout({
       </div>
       <HeaderAutoHide className="border-b border-[#e6d7bb] bg-[#faf3e6]/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-3 sm:px-6">
-          <Link href="/dashboard" className="flex shrink-0 items-center gap-2.5 text-[#233c5e]">
+          <Link href="/dashboard" className="flex min-w-0 items-center gap-2.5 text-[#233c5e]">
             {profile?.logo_url ? (
               <AgencyLogo src={profile.logo_url} shape={parseLogoShape(profile.logo_shape)} size={44} />
             ) : (
-              <span style={{ backgroundColor: brandColor }} className="h-2.5 w-2.5 rounded-full" />
+              // senza logo: le iniziali dell'agenzia nel suo colore (finché non carica il logo)
+              <span
+                style={{ backgroundColor: brandColor }}
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold uppercase tracking-wide text-white"
+                aria-hidden
+              >
+                {initialsOf(profile?.agency_name || profile?.full_name || "GR")}
+              </span>
             )}
-            <span className="hidden font-[family-name:var(--font-display)] text-xl font-semibold tracking-wide sm:inline">
+            <span className="min-w-0 truncate font-[family-name:var(--font-display)] text-lg font-semibold tracking-wide sm:text-xl">
               {profile?.agency_name || "Il mio gestionale viaggi"}
             </span>
           </Link>
@@ -138,4 +145,11 @@ export default async function DashboardLayout({
     </div>
     </ZefiroStyleProvider>
   );
+}
+
+// Iniziali per il segnaposto del logo: «Viaggi del Sole» → «VS»
+function initialsOf(name: string): string {
+  const words = name.trim().split(/\s+/).filter((w) => w.length > 2 || /^[A-Z]/.test(w));
+  const picked = (words.length ? words : name.trim().split(/\s+/)).slice(0, 2);
+  return picked.map((w) => w[0]).join("") || "GR";
 }

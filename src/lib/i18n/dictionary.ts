@@ -362,6 +362,7 @@ export const entries = {
   "auth.agencyLogin": { it: "Accedi qui", en: "Log in here" },
   "auth.agencySignup": { it: "Registrati qui", en: "Sign up here" },
   "auth.wrongCredentials": { it: "Email o password non corrette.", en: "Incorrect email or password." },
+  "auth.emailNotConfirmed": { it: "Devi ancora confermare l'email: apri il messaggio che ti abbiamo mandato (guarda anche nello spam) e premi il link.", en: "Please confirm your email first: open the message we sent you (check spam too) and tap the link." },
   "auth.signupIntro": {
     it: "Crea il tuo account con la stessa email che la tua agenzia ha usato per te: vedrai subito i tuoi viaggi.",
     en: "Create your account with the same email your agency used for you: you'll see your trips straight away.",

@@ -17,6 +17,7 @@ export async function clientsLogin(_prev: ClientLoginState, formData: FormData):
   const { t } = await getT();
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error && (error.code === "email_not_confirmed" || /not confirmed/i.test(error.message))) return { error: t("auth.emailNotConfirmed") };
   if (error || !data.user) return { error: t("auth.wrongCredentials") };
 
   // Collega in automatico questo account a ogni scheda cliente (di qualunque agenzia) con la stessa email:
