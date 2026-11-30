@@ -190,7 +190,7 @@ export default function OrderForm({
         <input id="of-title" value={f.title} onChange={(e) => set("title")(e.target.value)} maxLength={200} required placeholder="Es. Transfer aeroporto → hotel, Visita guidata del centro" className={input} />
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-[1fr_1fr_8rem]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-[1fr_1fr_8rem]">
         <div>
           <label className={label} htmlFor="of-date">{multiDay ? "Dal" : "Data"} *</label>
           <DateField id="of-date" name="service_date" value={f.service_date} onChange={set("service_date")} className={input} />
@@ -223,7 +223,7 @@ export default function OrderForm({
         <p className="-mt-2 text-xs text-slate-500">Data già passata: il servizio comparirà subito tra quelli svolti, pronto da fatturare.</p>
       )}
 
-      <div className="grid gap-3 sm:grid-cols-[1fr_8rem]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-[1fr_8rem]">
         <div>
           <label className={label} htmlFor="of-place">Luogo / punto d&apos;incontro</label>
           <input id="of-place" value={f.place} onChange={(e) => set("place")(e.target.value)} maxLength={200} className={input} />
@@ -235,7 +235,7 @@ export default function OrderForm({
       </div>
 
       <div className="rounded-xl border border-[#e6d7bb] bg-[#fffaf0] p-4">
-        <div className="grid gap-3 sm:grid-cols-[6rem_1fr_1fr_7rem]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-[6rem_1fr_1fr_7rem]">
           <div>
             <label className={label} htmlFor="of-qty">Quantità</label>
             <input id="of-qty" inputMode="decimal" value={f.quantity} onChange={(e) => set("quantity")(e.target.value)} className={input} />

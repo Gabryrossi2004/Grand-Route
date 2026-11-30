@@ -381,7 +381,7 @@ export const entries = {
     en: "We've sent you a confirmation link. Click it and then come back here to log in: you'll find your trips straight away if your agency has already used this email for you.",
   },
   "auth.goLogin": { it: "Vai al login", en: "Go to login" },
-  "auth.passwordShort": { it: "La password deve avere almeno 6 caratteri.", en: "The password must be at least 6 characters long." },
+  "auth.passwordShort": { it: "La password deve avere almeno 8 caratteri.", en: "The password must be at least 8 characters long." },
   "auth.mustAccept": {
     it: "Devi accettare i Termini di Servizio e l'Informativa sulla Privacy.",
     en: "You must accept the Terms of Service and the Privacy Policy.",
@@ -400,7 +400,7 @@ export const entries = {
   "auth.forgotTitle": { it: "Password dimenticata", en: "Forgot password" },
   "auth.enterEmail": { it: "Inserisci la tua email.", en: "Please enter your email." },
   "auth.newPasswordTitle": { it: "Scegli una nuova password", en: "Choose a new password" },
-  "auth.newPasswordHint": { it: "Deve avere almeno 6 caratteri.", en: "It must be at least 6 characters long." },
+  "auth.newPasswordHint": { it: "Deve avere almeno 8 caratteri.", en: "It must be at least 8 characters long." },
   "auth.newPassword": { it: "Nuova password", en: "New password" },
   "auth.repeatPassword": { it: "Ripeti la password", en: "Repeat the password" },
   "auth.mismatch": { it: "Le due password non coincidono.", en: "The two passwords don't match." },

@@ -11,7 +11,7 @@ export default function TeamInviteForm() {
   const [state, action, pending] = useActionState<InviteState, FormData>(inviteMember, undefined);
   return (
     <form action={action} className="flex flex-col gap-3">
-      <div className="grid gap-3 sm:grid-cols-[1fr_12rem]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-[1fr_12rem]">
         <label className="block text-sm">
           <span className="mb-1 block font-medium text-slate-700">Email del collega</span>
           <input

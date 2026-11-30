@@ -204,18 +204,18 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
         </Link>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
         {stats.map((stat) => (
-          <div key={stat.label} className="rounded-2xl border border-[#e6d7bb] bg-gradient-to-b from-white to-[#faf7ee] p-5 shadow-sm">
-            <p className="font-[family-name:var(--font-display)] text-3xl font-medium text-[#233c5e]">{stat.value}</p>
+          <div key={stat.label} className="min-w-0 rounded-2xl border border-[#e6d7bb] bg-gradient-to-b from-white to-[#faf7ee] p-4 shadow-sm sm:p-5">
+            <p className="truncate font-[family-name:var(--font-display)] text-2xl font-medium text-[#233c5e] sm:text-3xl">{stat.value}</p>
             <p className="mt-1 text-sm text-slate-500">{stat.label}</p>
           </div>
         ))}
 
         {/* L'incassato reale è il dato più importante (soldi già confermati, non
             una stima): unico riquadro pieno invece delle schede chiare uguali. */}
-        <div className="rounded-2xl bg-[#233c5e] p-5 shadow-sm shadow-[#233c5e]/30">
-          <p className="font-[family-name:var(--font-display)] text-3xl font-medium text-white">
+        <div className="col-span-2 rounded-2xl bg-[#233c5e] p-4 shadow-sm shadow-[#233c5e]/30 sm:p-5 lg:col-span-1">
+          <p className="font-[family-name:var(--font-display)] text-2xl font-medium text-white sm:text-3xl">
             {formatEuro(incassatoReale)}
           </p>
           <p className="mt-1 text-sm text-[#cbbfa6]">Incassato reale</p>

@@ -124,11 +124,14 @@ export default function ZefiroFloating() {
     let showTimer: ReturnType<typeof setTimeout> | undefined;
     try {
       if (!window.localStorage.getItem(SEEN_KEY)) {
-        showTimer = setTimeout(() => setHint(true), 1200);
-        hideTimer = setTimeout(() => {
-          setHint(false);
-          window.localStorage.setItem(SEEN_KEY, "1");
-        }, 9000);
+        // si segna subito come visto: cambiando pagina non deve ricomparire sopra i contenuti
+        showTimer = setTimeout(() => {
+          setHint(true);
+          try {
+            window.localStorage.setItem(SEEN_KEY, "1");
+          } catch {}
+        }, 1200);
+        hideTimer = setTimeout(() => setHint(false), 7000);
       }
     } catch {}
 

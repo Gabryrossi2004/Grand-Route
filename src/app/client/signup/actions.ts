@@ -12,7 +12,7 @@ export async function clientSignup(
   const fullName = String(formData.get("fullName") ?? "");
 
   const { t } = await getT();
-  if (password.length < 6) {
+  if (password.length < 8) {
     return { error: t("auth.passwordShort") };
   }
 

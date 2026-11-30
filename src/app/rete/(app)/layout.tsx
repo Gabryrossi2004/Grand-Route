@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Briefcase, CalendarDays, Home, Inbox, Mail, Search, UserRound } from "lucide-react";
+import { Briefcase, CalendarDays, Home, Inbox, LayoutGrid, Mail, Search, UserRound } from "lucide-react";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 import { signOut } from "@/lib/actions/auth";
 import HeaderAutoHide from "@/components/HeaderAutoHide";
@@ -94,6 +94,8 @@ export default async function NetworkLayout({ children }: { children: React.Reac
         items={
           trade
             ? [
+                // agenzie e tour operator: dal telefono si torna al gestionale da qui (sul computer c'è il link in alto)
+                { href: "/dashboard", label: "Gestionale", icon: <LayoutGrid size={19} />, exact: true, also: [] },
                 { href: "/rete", label: "Trova", icon: <Search size={19} />, exact: true, also: [] },
                 { href: "/rete/messaggi", label: "Richieste", icon: <Inbox size={19} />, badge: unreadCount },
                 { href: "/rete/lavori", label: "Servizi", icon: <Briefcase size={19} />, badge: jobsCount, also: ["/rete/fatture"] },

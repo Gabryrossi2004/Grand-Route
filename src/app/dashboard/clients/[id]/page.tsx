@@ -55,8 +55,8 @@ export default async function ClientDetailPage({
 
   return (
     <div className="mx-auto flex max-w-lg flex-col gap-6">
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="text-3xl font-medium tracking-tight text-[#233c5e]">{client.full_name}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="min-w-0 break-words text-3xl font-medium tracking-tight text-[#233c5e]">{client.full_name}</h1>
         <Link
           href={`/dashboard/clients/${id}/preview`}
           data-tour="client-preview"

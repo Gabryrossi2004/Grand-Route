@@ -262,3 +262,10 @@ html:has([data-ui="client"]) {
 }
 .tour-point { animation: tour-point 0.45s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .tour-point { animation: none; } }
+
+/* Rete di sicurezza: nessuna pagina deve scorrere di lato sul telefono (elementi fissi o decorativi che sporgono).
+   «clip» non crea un contenitore di scorrimento, quindi i menu e gli elementi «sticky» continuano a funzionare. */
+html,
+body {
+  overflow-x: clip;
+}

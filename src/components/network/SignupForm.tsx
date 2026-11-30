@@ -108,7 +108,7 @@ export default function SignupForm({ initialKind, referral }: { initialKind?: st
             </div>
             <div>
               <label htmlFor="password" className="mb-1 block text-sm font-medium text-slate-700">Password</label>
-              <input id="password" name="password" type="password" required minLength={6} className={input} />
+              <input id="password" name="password" type="password" required minLength={8} className={input} />
             </div>
           </div>
           {trade && (

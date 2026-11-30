@@ -252,7 +252,7 @@ export default function ShowcaseEditor({ userId, data, files }: { userId: string
           </ul>
         )}
         {files.length < MAX_FILES && (
-          <div className="mt-3 grid gap-2 sm:grid-cols-[1.4fr_1fr_auto]">
+          <div className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-[1.4fr_1fr_auto]">
             <input value={fileTitle} onChange={(e) => setFileTitle(e.target.value)} maxLength={80} placeholder="Titolo (es. Listino 2027)" className="rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]" />
             <select value={fileVis} onChange={(e) => setFileVis(e.target.value as "rete" | "partner")} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" aria-label="Chi può aprirlo">
               <option value="rete">Visibile a tutti i professionisti</option>

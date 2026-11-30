@@ -12,7 +12,7 @@ export async function travelerSignup(_prev: FormState, formData: FormData): Prom
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
   const fullName = String(formData.get("fullName") ?? "").trim();
-  if (password.length < 6) return { error: "La password deve avere almeno 6 caratteri." };
+  if (password.length < 8) return { error: "La password deve avere almeno 8 caratteri." };
   if (!formData.get("acceptTerms")) return { error: "Devi accettare i Termini di Servizio e l'Informativa sulla Privacy." };
 
   const supabase = await createClient();

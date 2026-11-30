@@ -51,7 +51,7 @@ export default function TravelerSignupPage() {
           <label htmlFor="password" className="mb-1 block text-sm font-medium text-slate-700">
             Password
           </label>
-          <input id="password" name="password" type="password" required minLength={6} className={field} />
+          <input id="password" name="password" type="password" required minLength={8} className={field} />
         </div>
         <label className="flex items-start gap-2 text-xs text-slate-500">
           <input type="checkbox" name="acceptTerms" required className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-[#233c5e] focus:ring-[#cda876]" />

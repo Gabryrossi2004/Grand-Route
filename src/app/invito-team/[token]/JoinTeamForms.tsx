@@ -35,7 +35,7 @@ export function JoinSignupForm({ token, email }: { token: string; email: string 
       </div>
       <div>
         <label htmlFor="password" className="mb-1 block text-sm font-medium text-slate-700">Scegli una password</label>
-        <input id="password" name="password" type="password" required minLength={6} autoComplete="new-password" className={input} />
+        <input id="password" name="password" type="password" required minLength={8} autoComplete="new-password" className={input} />
       </div>
       <label className="flex items-start gap-2 text-xs text-slate-600">
         <input type="checkbox" name="acceptTerms" required className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300" />

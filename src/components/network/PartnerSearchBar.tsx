@@ -52,7 +52,7 @@ export default function PartnerSearchBar({
           if (timer.current) clearTimeout(timer.current);
           go({});
         }}
-        className="mt-5 grid gap-2 rounded-2xl border border-[#e6d7bb] bg-white p-3 sm:grid-cols-[1.4fr_1fr_1fr_auto]"
+        className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-2 rounded-2xl border border-[#e6d7bb] bg-white p-3 sm:grid-cols-[1.4fr_1fr_1fr_auto] [&>*]:min-w-0"
       >
         <div className="relative">
           <input

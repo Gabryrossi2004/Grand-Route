@@ -19,7 +19,7 @@ export async function joinTeamSignup(token: string, _prev: JoinState, formData: 
   const fullName = String(formData.get("fullName") ?? "").trim();
   const password = String(formData.get("password") ?? "");
   if (fullName.length < 2) return { error: "Scrivi nome e cognome." };
-  if (password.length < 6) return { error: "La password deve avere almeno 6 caratteri." };
+  if (password.length < 8) return { error: "La password deve avere almeno 8 caratteri." };
   if (!formData.get("acceptTerms")) return { error: "Devi accettare i Termini di Servizio e l'Informativa sulla Privacy." };
 
   const info = await inviteInfo(token);

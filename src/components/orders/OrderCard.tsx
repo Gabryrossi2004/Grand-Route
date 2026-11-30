@@ -94,7 +94,7 @@ function ExtraForm({ order, extra, onDone }: { order: OrderRow; extra?: OrderExt
         ))}
       </div>
       <p className="mt-1.5 text-xs text-slate-500">{kind === "servizio" ? "Ore di attesa, km in più, una persona in più… Per uno sconto scrivi un importo negativo." : "Biglietti d'ingresso, pedaggi, parcheggi pagati per conto del cliente: in fattura vanno senza IVA."}</p>
-      <div className="mt-3 grid gap-2 sm:grid-cols-[1fr_5rem_8rem]">
+      <div className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-[1fr_5rem_8rem]">
         <input value={desc} onChange={(e) => setDesc(e.target.value)} maxLength={300} required placeholder="Descrizione" className={input} aria-label="Descrizione" />
         <input value={qty} onChange={(e) => setQty(e.target.value)} inputMode="decimal" className={input} aria-label="Quantità" />
         <input value={price} onChange={(e) => setPrice(e.target.value)} inputMode="decimal" required placeholder="Importo" className={input} aria-label="Importo per unità" />
