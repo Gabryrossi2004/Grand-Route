@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ArrowRight, Loader2, Pointer, SkipForward, Wand2, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Loader2, Pointer, SkipForward, Wand2, X } from "lucide-react";
 import Zefiro from "@/components/Zefiro";
 import HelpAsk from "@/components/help/HelpAsk";
 import { finishTour } from "@/app/dashboard/tour/actions";
@@ -93,6 +93,8 @@ export default function GuidedTour({
   const [glide, setGlide] = useState(true);
   // il riquadro «Hai un dubbio?» aperto in questa tappa: il fumetto nasconde i punti per restare compatto
   const [helpOpenFor, setHelpOpenFor] = useState<string | null>(null);
+  // sul telefono i punti di approfondimento si aprono a richiesta (il fumetto resta basso)
+  const [pointsOpenFor, setPointsOpenFor] = useState<string | null>(null);
 
   const cardRef = useRef<HTMLDivElement>(null);
   const alive = useRef(true);
@@ -314,6 +316,12 @@ export default function GuidedTour({
         // sul telefono il fumetto occupa parte dello schermo: si porta l'elemento (o il suo pulsante) nella parte libera
         if (window.innerWidth < 768) {
           const adjust = () => {
+            // nei moduli si mostra l'inizio del modulo (i campi che Zefiro compila); altrimenti l'elemento
+            if (step.kind === "submit") {
+              const top = el.getBoundingClientRect().top;
+              if (Math.abs(top - 70) > 20) window.scrollBy({ top: top - 70, behavior: "smooth" });
+              return;
+            }
             const r = (btn ?? el).getBoundingClientRect();
             const cardH = cardRef.current?.offsetHeight ?? 250;
             const limit = window.innerHeight - cardH - 90;
@@ -339,6 +347,8 @@ export default function GuidedTour({
   const S = mobile ? 112 : 196; // dimensione di base di Zefiro (grande: nel giro si deve vedere bene)
   const overlap = mobile ? 0 : 34;
   const bigK = step?.final || step?.id === "welcome" ? (mobile ? 1.15 : 1.45) : 1;
+  // Sul telefono, nelle tappe normali, Zefiro sta piccolo dentro il fumetto: fuori coprirebbe proprio ciò che indica
+  const inlineMascot = mobile && !(step?.final || step?.id === "welcome");
   const extra = (bigK - 1) * S; // quando Zefiro è ingrandito sporge a sinistra
   const spot = useMemo(() => {
     const pad = 16;
@@ -349,12 +359,13 @@ export default function GuidedTour({
     if (mobile) {
       const below = rect ? vp.h - rect.bottom : 0;
       const above = rect ? rect.top : 0;
-      const needed = gh + S * 0.55 + 24;
+      const needed = gh + (inlineMascot ? 0 : S * 0.55) + 24;
       const bottomTop = Math.max(8, vp.h - gh - 10);
       // il fumetto in basso non deve coprire il pulsante: se lo copre, va in alto
       const coversBottom = avoid ? avoid.bottom > bottomTop - S * 0.5 : false;
       const coversTop = avoid ? avoid.top < 8 + gh + S * 0.4 : false;
-      const atTop = Boolean(rect) && ((below < needed && above > needed) || (coversBottom && !coversTop));
+      // nei moduli il fumetto resta in basso: ha i suoi pulsanti «Compila per me» e «Crea…», e sopra si vedono i campi
+      const atTop = step?.kind !== "submit" && Boolean(rect) && ((below < needed && above > needed) || (coversBottom && !coversTop));
       const top = atTop ? 8 : bottomTop;
       const free = !atTop && rect ? rect.bottom + 52 < top - S * 0.5 : false;
       return { left: 8, top, cardW: FULL, dir: free ? ("up" as const) : null, atTop };
@@ -381,7 +392,7 @@ export default function GuidedTour({
     ].map((c) => ({ ...c, score: area({ ...c, w: bf, h: gh }, avoid) * 1000 + area({ ...c, w: bf, h: gh }, rect) }));
     const best = corners.reduce((a, b) => (b.score < a.score ? b : a));
     return { left: best.left, top: best.top, cardW: FULL, dir: null, atTop: false };
-  }, [mobile, rect, avoid, vp, gh, extra, S, overlap]);
+  }, [mobile, rect, avoid, vp, gh, extra, S, overlap, inlineMascot, step?.kind]);
   const cardW = spot.cardW;
 
   // Sul telefono il fumetto occupa il basso dello schermo: si lascia alla pagina lo spazio per scorrere oltre, così nulla resta nascosto sotto
@@ -639,6 +650,11 @@ export default function GuidedTour({
           title="Trascina per spostare il fumetto"
         >
           <div className="flex min-w-0 flex-1 items-center gap-2">
+            {inlineMascot && (
+              <span className="-my-2 -ml-1 shrink-0" aria-hidden>
+                <Zefiro size={40} state={filling || step.mood === "happy" ? "happy" : step.mood === "thinking" ? "thinking" : "idle"} />
+              </span>
+            )}
             <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#e6d7bb]" role="progressbar" aria-valuenow={i + 1} aria-valuemin={1} aria-valuemax={total}>
               <div className="h-full rounded-full bg-[#233c5e] transition-all duration-500" style={{ width: `${((i + 1) / total) * 100}%` }} />
             </div>
@@ -658,13 +674,22 @@ export default function GuidedTour({
           <p className="mt-1.5 text-[15px] leading-snug text-slate-700">
             <Typed key={routeOk || preview ? `t${mobile}` : "w"} text={bodyText} speed={typeSpeed} />
           </p>
-          {showPoints && (
+          {showPoints && mobile && pointsOpenFor !== step.id && (
+            <button
+              type="button"
+              onClick={() => setPointsOpenFor(step.id)}
+              className="mt-2 inline-flex items-center gap-1 rounded-full bg-[#f2e2c4]/60 px-3 py-1 text-[13px] font-semibold text-[#756548]"
+            >
+              Approfondisci ({step.points!.length}) <ChevronDown size={14} aria-hidden />
+            </button>
+          )}
+          {showPoints && (!mobile || pointsOpenFor === step.id) && (
             <ul className="mt-2.5 space-y-1.5">
               {step.points!.map((pt, n) => (
                 <li
                   key={pt}
                   className="tour-point flex gap-2 text-[14px] leading-snug text-slate-700"
-                  style={{ animationDelay: `${Math.round(bodyText.length * typeSpeed + 150 + n * 140)}ms` }}
+                  style={{ animationDelay: `${mobile ? n * 90 : Math.round(bodyText.length * typeSpeed + 150 + n * 140)}ms` }}
                 >
                   <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#cda876]" aria-hidden />
                   <span>{pt}</span>
@@ -757,7 +782,7 @@ export default function GuidedTour({
 
       {/* Zefiro grande: si sposta, indica, si trascina; a giro finito diventa piccolo dove l'hai lasciato */}
       <div
-        className="pointer-events-auto absolute left-0 top-0 z-[4] select-none"
+        className={`pointer-events-auto absolute left-0 top-0 z-[4] select-none ${inlineMascot && !leaving ? "invisible" : ""}`}
         style={{
           width: S,
           height: S,
