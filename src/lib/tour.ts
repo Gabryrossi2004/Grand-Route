@@ -25,6 +25,10 @@ export type TourStep = {
   // info: «Avanti»; submit: l'utente compila e preme il pulsante vero, la tappa finisce quando la pagina cambia
   kind?: "info" | "submit";
   fill?: { selector: string; value: string }[];
+  // Versione breve del testo per il telefono (il fumetto deve lasciare spazio al modulo)
+  shortText?: string;
+  // Testo del pulsante «invia» dentro il fumetto di Zefiro (nel caso il pulsante vero fosse coperto o fuori vista)
+  submitLabel?: string;
   // La tappa ha senso solo se nel giro è stato creato un viaggio (o un cliente)
   needs?: "trip" | "client";
   // Solo per i titolari di un account aziendale
@@ -64,7 +68,9 @@ export const agencyTourSteps = (name?: string): TourStep[] => [
     kind: "submit",
     mood: "thinking",
     title: "Creiamo un cliente",
-    text: "Ogni cliente ha la sua scheda con contatti, documenti e viaggi. Premi «Compila per me» per usare un nome di fantasia (o scrivine uno tu), poi premi «Crea cliente».",
+    text: "Ogni cliente ha la sua scheda con contatti, documenti e viaggi. Premi «Compila per me» per usare un nome di fantasia (o scrivine uno tu), poi premi «Crea cliente» (anche da qui sotto).",
+    submitLabel: "Crea cliente",
+    shortText: "Premi «Compila per me» (o scrivi tu un nome) e poi «Crea cliente».",
     fill: [
       { selector: "#full_name", value: "Anna Verdi (esempio)" },
       { selector: "#email", value: "anna.verdi@esempio.it" },
@@ -87,7 +93,9 @@ export const agencyTourSteps = (name?: string): TourStep[] => [
     kind: "submit",
     mood: "thinking",
     title: "Ora un viaggio",
-    text: "Qui si crea un viaggio. Puoi anche farmelo scrivere: incolla la richiesta del cliente e preparo l'itinerario. Per adesso premi «Compila per me» e poi «Crea viaggio».",
+    text: "Qui si crea un viaggio. Puoi anche farmelo scrivere: incolla la richiesta del cliente e preparo l'itinerario. Per adesso premi «Compila per me» e poi «Crea viaggio» (anche da qui sotto).",
+    submitLabel: "Crea viaggio",
+    shortText: "Premi «Compila per me» e poi «Crea viaggio». Posso anche scrivere l'itinerario io, da una richiesta.",
     fill: [
       { selector: "#title", value: "Esempio: Roma in 4 giorni" },
       { selector: "#destination", value: "Roma" },

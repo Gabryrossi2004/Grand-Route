@@ -76,6 +76,9 @@ export default function GuidedTour({
   const [clientId, setClientId] = useState<string | null>(null);
   const [created, setCreated] = useState({ client: false, trip: false });
   const [rect, setRect] = useState<Rect | null>(null);
+  // il pulsante «invia» della tappa: il fumetto non deve mai coprirlo
+  const [avoid, setAvoid] = useState<Rect | null>(null);
+  const [off, setOff] = useState<{ id: string; dx: number; dy: number } | null>(null);
   const [vp, setVp] = useState({ w: 1280, h: 800 });
   const [gh, setGh] = useState(250);
   const [moving, setMoving] = useState(false);
@@ -92,6 +95,7 @@ export default function GuidedTour({
   const prevPath = useRef(pathname);
   const submitValue = useRef("");
   const drag = useRef<{ sx: number; sy: number; ox: number; oy: number; moved: boolean } | null>(null);
+  const cardDrag = useRef<{ sx: number; sy: number; ox: number; oy: number } | null>(null);
   const step = steps[i];
 
   useEffect(() => {
@@ -238,8 +242,10 @@ export default function GuidedTour({
 
   // ── Trova l'elemento da mettere in evidenza e ne segue la posizione ──
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    /* eslint-disable react-hooks/set-state-in-effect */
     setRect(null);
+    setAvoid(null);
+    /* eslint-enable react-hooks/set-state-in-effect */
     if (!active || !step?.target || !routeOk) return;
     let stopped = false;
     let tries = 0;
@@ -249,26 +255,32 @@ export default function GuidedTour({
       const r = el.getBoundingClientRect();
       return r.width > 0 && r.height > 0;
     };
-    const measure = (el: Element) => {
-      const r = el.getBoundingClientRect();
-      setRect((old) => {
-        if (old && Math.abs(old.left - r.left) < 1 && Math.abs(old.top - r.top) < 1 && Math.abs(old.width - r.width) < 1 && Math.abs(old.height - r.height) < 1) return old;
-        return { left: r.left, top: r.top, width: r.width, height: r.height, right: r.right, bottom: r.bottom };
-      });
-    };
+    const same = (a: Rect | null, r: DOMRect) => a && Math.abs(a.left - r.left) < 1 && Math.abs(a.top - r.top) < 1 && Math.abs(a.width - r.width) < 1 && Math.abs(a.height - r.height) < 1;
+    const toRect = (r: DOMRect): Rect => ({ left: r.left, top: r.top, width: r.width, height: r.height, right: r.right, bottom: r.bottom });
     const find = () => {
       if (stopped) return;
       const el = [...document.querySelectorAll(step.target as string)].find(visible);
       if (el) {
-        el.scrollIntoView({ block: "center", behavior: "smooth" });
-        measure(el);
-        tracker = setInterval(() => measure(el), 90);
-        // sul telefono il fumetto occupa parte dello schermo: si porta l'elemento nella parte libera
+        // nelle tappe «submit» il pulsante vero deve restare visibile e libero
+        const btn = step.kind === "submit" ? el.querySelector<HTMLElement>('button[type="submit"]') : null;
+        const measure = () => {
+          const r = el.getBoundingClientRect();
+          setRect((old) => (same(old, r) ? old : toRect(r)));
+          if (btn) {
+            const b = btn.getBoundingClientRect();
+            setAvoid((old) => (same(old, b) ? old : toRect(b)));
+          }
+        };
+        const tall = el.getBoundingClientRect().height > window.innerHeight * 0.7;
+        (btn && tall ? btn : el).scrollIntoView({ block: btn && tall ? "center" : "center", behavior: "smooth" });
+        measure();
+        tracker = setInterval(measure, 90);
+        // sul telefono il fumetto occupa parte dello schermo: si porta l'elemento (o il suo pulsante) nella parte libera
         if (window.innerWidth < 768) {
           const adjust = () => {
-            const r = el.getBoundingClientRect();
+            const r = (btn ?? el).getBoundingClientRect();
             const cardH = cardRef.current?.offsetHeight ?? 250;
-            const limit = window.innerHeight - cardH - 80;
+            const limit = window.innerHeight - cardH - 90;
             if (r.bottom > limit) window.scrollBy({ top: Math.min(r.bottom - limit, Math.max(0, r.top - 70)), behavior: "smooth" });
           };
           setTimeout(adjust, 700);
@@ -290,38 +302,68 @@ export default function GuidedTour({
   const mobile = vp.w < 768;
   const S = mobile ? 112 : 196; // dimensione di base di Zefiro (grande: nel giro si deve vedere bene)
   const overlap = mobile ? 0 : 34;
-  const cardW = mobile ? vp.w - 16 : 390;
-  const boxW = cardW + S - overlap;
   const bigK = step?.final || step?.id === "welcome" ? (mobile ? 1.15 : 1.45) : 1;
   const extra = (bigK - 1) * S; // quando Zefiro è ingrandito sporge a sinistra
   const spot = useMemo(() => {
     const pad = 16;
+    const FULL = mobile ? vp.w - 16 : 390;
+    const boxOf = (w: number) => (mobile ? w : w + S - overlap);
+    const area = (a: { left: number; top: number; w: number; h: number }, r: Rect | null) =>
+      r ? Math.max(0, Math.min(a.left + a.w, r.right) - Math.max(a.left, r.left)) * Math.max(0, Math.min(a.top + a.h, r.bottom) - Math.max(a.top, r.top)) : 0;
     if (mobile) {
       const below = rect ? vp.h - rect.bottom : 0;
       const above = rect ? rect.top : 0;
       const needed = gh + S * 0.55 + 24;
-      const atTop = Boolean(rect) && below < needed && above > needed;
-      const top = atTop ? 8 : Math.max(8, vp.h - gh - 10);
+      const bottomTop = Math.max(8, vp.h - gh - 10);
+      // il fumetto in basso non deve coprire il pulsante: se lo copre, va in alto
+      const coversBottom = avoid ? avoid.bottom > bottomTop - S * 0.5 : false;
+      const coversTop = avoid ? avoid.top < 8 + gh + S * 0.4 : false;
+      const atTop = Boolean(rect) && ((below < needed && above > needed) || (coversBottom && !coversTop));
+      const top = atTop ? 8 : bottomTop;
       const free = !atTop && rect ? rect.bottom + 52 < top - S * 0.5 : false;
-      return { left: 8, top, dir: free ? ("up" as const) : null, atTop };
+      return { left: 8, top, cardW: FULL, dir: free ? ("up" as const) : null, atTop };
     }
-    if (!rect) return { left: (vp.w - boxW - extra) / 2 + extra, top: Math.max(pad, (vp.h - gh) / 2), dir: null, atTop: false };
+    if (!rect) return { left: (vp.w - boxOf(FULL) - extra) / 2 + extra, top: Math.max(pad, (vp.h - gh) / 2), cardW: FULL, dir: null, atTop: false };
     const gap = 30;
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
-    if (rect.bottom + gap + gh < vp.h - pad) return { left: clamp(cx - boxW / 2, pad, vp.w - boxW - pad), top: rect.bottom + gap, dir: "up" as const, atTop: false };
-    if (rect.top - gap - gh > pad) return { left: clamp(cx - boxW / 2, pad, vp.w - boxW - pad), top: rect.top - gap - gh, dir: "down" as const, atTop: false };
-    if (rect.right + gap + boxW < vp.w - pad) return { left: rect.right + gap, top: clamp(cy - gh / 2, pad, vp.h - gh - pad), dir: "left" as const, atTop: false };
-    if (rect.left - gap - boxW > pad) return { left: rect.left - gap - boxW, top: clamp(cy - gh / 2, pad, vp.h - gh - pad), dir: "right" as const, atTop: false };
-    // elemento molto grande: Zefiro sta in basso a sinistra, sopra l'elemento
-    return { left: pad, top: vp.h - gh - pad, dir: null, atTop: false };
-  }, [mobile, rect, vp, gh, boxW, extra, S]);
+    const bf = boxOf(FULL);
+    if (rect.bottom + gap + gh < vp.h - pad) return { left: clamp(cx - bf / 2, pad, vp.w - bf - pad), top: rect.bottom + gap, cardW: FULL, dir: "up" as const, atTop: false };
+    if (rect.top - gap - gh > pad) return { left: clamp(cx - bf / 2, pad, vp.w - bf - pad), top: rect.top - gap - gh, cardW: FULL, dir: "down" as const, atTop: false };
+    // di lato: il fumetto si restringe fino a stare nello spazio libero accanto all'elemento
+    const minW = 300;
+    const wRight = Math.min(FULL, vp.w - rect.right - gap - pad - (S - overlap));
+    if (wRight >= minW) return { left: rect.right + gap, top: clamp(cy - gh / 2, pad, vp.h - gh - pad), cardW: wRight, dir: "left" as const, atTop: false };
+    const wLeft = Math.min(FULL, rect.left - gap - pad - (S - overlap));
+    if (wLeft >= minW) return { left: rect.left - gap - boxOf(wLeft), top: clamp(cy - gh / 2, pad, vp.h - gh - pad), cardW: wLeft, dir: "right" as const, atTop: false };
+    // elemento grande e poco spazio: l'angolo dello schermo che copre meno l'elemento, e mai il suo pulsante
+    const corners = [
+      { left: pad, top: vp.h - gh - pad },
+      { left: vp.w - bf - pad, top: vp.h - gh - pad },
+      { left: pad, top: pad + 56 },
+      { left: vp.w - bf - pad, top: pad + 56 },
+    ].map((c) => ({ ...c, score: area({ ...c, w: bf, h: gh }, avoid) * 1000 + area({ ...c, w: bf, h: gh }, rect) }));
+    const best = corners.reduce((a, b) => (b.score < a.score ? b : a));
+    return { left: best.left, top: best.top, cardW: FULL, dir: null, atTop: false };
+  }, [mobile, rect, avoid, vp, gh, extra, S, overlap]);
+  const cardW = spot.cardW;
+
+  // Sul telefono il fumetto occupa il basso dello schermo: si lascia alla pagina lo spazio per scorrere oltre, così nulla resta nascosto sotto
+  useEffect(() => {
+    if (!active || !mobile) return;
+    const prev = document.body.style.paddingBottom;
+    document.body.style.paddingBottom = `${gh + 150}px`;
+    return () => {
+      document.body.style.paddingBottom = prev;
+    };
+  }, [active, mobile, gh]);
+  const offs = off && step && off.id === step.id ? off : { id: "", dx: 0, dy: 0 };
 
   const k = bigK;
   // Zefiro sta accanto al fumetto (sul telefono: sopra o sotto il bordo); se è ingrandito sporge a sinistra tenendo il piede allineato
   const mascotBase = mobile
-    ? { x: 4, y: spot.atTop ? spot.top + gh - 34 : spot.top - S + 34 }
-    : { x: spot.left - (k - 1) * (S / 2), y: spot.top + gh - S + 14 - (k - 1) * (S / 2) };
+    ? { x: 4 + offs.dx, y: (spot.atTop ? spot.top + gh - 34 : spot.top - S + 34) + offs.dy }
+    : { x: spot.left - (k - 1) * (S / 2) + offs.dx, y: spot.top + gh - S + 14 - (k - 1) * (S / 2) + offs.dy };
 
   // quando si sposta, Zefiro «vola» inclinandosi un po'
   const lastSpot = useRef("");
@@ -381,6 +423,33 @@ export default function GuidedTour({
     try {
       window.localStorage.setItem(POSITION_KEY, JSON.stringify({ fx: clamp((x96 - MARGIN) / spaceX, 0, 1), fy: clamp((y96 - MARGIN) / spaceY, 0, 1) }));
     } catch {}
+  };
+
+  // ── Il fumetto si può spostare trascinando la sua riga in alto ──
+  const onCardDown = (e: React.PointerEvent) => {
+    if ((e.target as HTMLElement).closest("button")) return;
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    cardDrag.current = { sx: e.clientX, sy: e.clientY, ox: offs.dx, oy: offs.dy };
+  };
+  const onCardMove = (e: React.PointerEvent) => {
+    const d = cardDrag.current;
+    if (!d || !step) return;
+    setOff({ id: step.id, dx: d.ox + e.clientX - d.sx, dy: d.oy + e.clientY - d.sy });
+  };
+  const onCardUp = () => {
+    cardDrag.current = null;
+  };
+
+  // «Crea cliente» dal fumetto: se il pulsante vero fosse coperto o fuori vista, si invia il modulo da qui
+  const submitNow = () => {
+    const found = document.querySelector<HTMLElement>(step?.target ?? "form");
+    const form = found instanceof HTMLFormElement ? found : found?.closest("form");
+    if (!form) return;
+    try {
+      form.requestSubmit();
+    } catch {
+      form.submit();
+    }
   };
 
   // ── «Compila per me»: Zefiro scrive i dati di esempio nei campi, lettera per lettera ──
@@ -508,9 +577,16 @@ export default function GuidedTour({
       <div
         ref={cardRef}
         className={`pointer-events-auto absolute z-[3] rounded-3xl bg-[#fffaf0] p-5 shadow-2xl ring-1 ring-[#cda876]/70 transition-[left,top,opacity] duration-[800ms] ease-[cubic-bezier(0.34,1.3,0.5,1)] ${fade}`}
-        style={{ left: mobile ? spot.left : spot.left + S - overlap, top: spot.top, width: cardW, paddingLeft: mobile ? 20 : 30 }}
+        style={{ left: (mobile ? spot.left : spot.left + S - overlap) + offs.dx, top: spot.top + offs.dy, width: cardW, paddingLeft: mobile ? 20 : 30 }}
       >
-        <div className="flex items-center justify-between gap-3">
+        <div
+          className="flex cursor-grab touch-none items-center justify-between gap-3 active:cursor-grabbing"
+          onPointerDown={onCardDown}
+          onPointerMove={onCardMove}
+          onPointerUp={onCardUp}
+          onPointerCancel={onCardUp}
+          title="Trascina per spostare il fumetto"
+        >
           <div className="flex min-w-0 flex-1 items-center gap-2">
             <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#e6d7bb]" role="progressbar" aria-valuenow={i + 1} aria-valuemin={1} aria-valuemax={total}>
               <div className="h-full rounded-full bg-[#233c5e] transition-all duration-500" style={{ width: `${((i + 1) / total) * 100}%` }} />
@@ -529,7 +605,7 @@ export default function GuidedTour({
         <div key={step.id} className="zf-bubble">
           <h2 className="mt-3 font-[family-name:var(--font-display)] text-xl font-semibold leading-tight text-[#233c5e]">{step.title}</h2>
           <p className="mt-1.5 text-[15px] leading-snug text-slate-700">
-            <Typed key={routeOk || preview ? "t" : "w"} text={routeOk || preview ? step.text : "Ti porto nella pagina giusta…"} />
+            <Typed key={routeOk || preview ? `t${mobile}` : "w"} text={routeOk || preview ? (mobile && step.shortText ? step.shortText : step.text) : "Ti porto nella pagina giusta…"} />
           </p>
 
           <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -543,6 +619,17 @@ export default function GuidedTour({
                     className={`inline-flex items-center gap-2 rounded-full bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#17283f] disabled:opacity-70 ${filled ? "" : "zf-ring"}`}
                   >
                     {filling ? <Loader2 size={15} className="animate-spin" aria-hidden /> : <Wand2 size={15} aria-hidden />} {filled ? "Compilato" : "Compila per me"}
+                  </button>
+                )}
+                {step.submitLabel && (
+                  <button
+                    type="button"
+                    onClick={submitNow}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition ${
+                      filled ? "bg-emerald-600 text-white hover:bg-emerald-700" : "border border-[#cda876] text-[#233c5e] hover:bg-[#faf3e6]"
+                    }`}
+                  >
+                    {step.submitLabel} <ArrowRight size={15} aria-hidden />
                   </button>
                 )}
                 <button type="button" onClick={next} className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-[#faf3e6]">
