@@ -61,7 +61,12 @@ export default async function TravelerLayout({ children }: { children: React.Rea
           { href: "/viaggiatore/nuovo", label: "Nuovo viaggio", icon: <Plus size={19} /> },
         ]}
       />
-      <main className="relative z-10 mx-auto max-w-4xl px-3 pb-28 pt-4 sm:px-4 sm:pb-16">{children}</main>
+      <main className="relative z-10 mx-auto max-w-4xl px-3 pb-28 pt-4 sm:px-4 sm:pb-16">
+        {children}
+        <p className="mt-10 text-center text-xs text-slate-400 print:hidden">
+          <Link href="/sicurezza" className="underline underline-offset-2 hover:text-[#233c5e]">Sicurezza dell&apos;account: verifica in due passaggi</Link>
+        </p>
+      </main>
     </div>
   );
 }

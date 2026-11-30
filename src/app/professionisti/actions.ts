@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { decideAccess, safeNext } from "@/lib/areas";
+import { MFA_PATH, SECURITY_PATH, hasNoSecondStep, mfaRequiredForPros, needsSecondStep } from "@/lib/mfa";
 import { TEAM_INVITE_PATH } from "@/lib/teamInvite";
 
 export type ProLoginState = { error?: string; otherDoor?: boolean } | undefined;
@@ -43,5 +44,11 @@ export async function professionalLogin(_prev: ProLoginState, formData: FormData
       redirect(`${TEAM_INVITE_PATH}/${encodeURIComponent(teamToken)}?esito=${outcome}`);
     }
   }
-  redirect(safeNext("pro", next) ?? decision.to);
+  const target = safeNext("pro", next) ?? decision.to;
+  // Ha attivato la verifica in due passaggi: prima il codice dell'app
+  const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel(data.session?.access_token);
+  if (needsSecondStep(aal)) redirect(`${MFA_PATH}?porta=pro&next=${encodeURIComponent(target)}`);
+  // Obbligatoria per i professionisti (MFA_REQUIRED_PRO=1) e non ancora attivata: prima la attiva
+  if (mfaRequiredForPros() && hasNoSecondStep(aal)) redirect(`${SECURITY_PATH}?obbligatoria=1`);
+  redirect(target);
 }

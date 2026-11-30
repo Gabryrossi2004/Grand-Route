@@ -92,6 +92,9 @@ export default async function ClientPortalLayout({ children }: { children: React
           <LanguageSwitch />
         </div>
         {children}
+        <p className="mt-10 text-center text-xs text-slate-400 print:hidden">
+          <Link href="/sicurezza" className="underline underline-offset-2 hover:text-[#233c5e]">Sicurezza dell&apos;account: verifica in due passaggi</Link>
+        </p>
       </main>
     </div>
   );

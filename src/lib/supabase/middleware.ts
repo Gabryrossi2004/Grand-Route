@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { CLIENT_LOGIN, PRO_LOGIN } from "@/lib/areas";
+import { MFA_OK_COOKIE, MFA_PATH, SECURITY_PATH, hasNoSecondStep, isMfaOkCookieValid, makeMfaOkCookie, mfaRequiredForPros, needsSecondStep } from "@/lib/mfa";
 
 // Si occupa di tenere "viva" la sessione dell'utente loggato e di
 // rimandare al login chi prova ad aprire una pagina privata senza essere loggato.
@@ -51,6 +52,45 @@ export async function updateSession(request: NextRequest, pathOverride?: string)
     url.search = "";
     url.searchParams.set("next", `${request.nextUrl.pathname}${request.nextUrl.search}`);
     return NextResponse.redirect(url);
+  }
+
+  // Verifica in due passaggi: chi l'ha attivata ma non ha ancora scritto il codice non entra in nessuna pagina privata
+  // (anche se conosce l'indirizzo). Se è resa obbligatoria ai professionisti (MFA_REQUIRED_PRO=1), chi non l'ha
+  // ancora attivata passa da «Sicurezza» prima di entrare.
+  if (user && (isProPrivateRoute || isClientPrivateRoute)) {
+    // Il livello «aal2» è scritto nel token firmato: chi l'ha raggiunto ha già scritto il codice. Per gli altri si chiede a
+    // Supabase (non ci si fida dei dati nel cookie del browser, che si potrebbero alterare) e il risultato si ricorda pochi
+    // minuti in un cookie firmato dal server.
+    const aalClaim = typeof claims?.aal === "string" ? claims.aal : null;
+    if (aalClaim !== "aal2") {
+      const requiredForPros = isProPrivateRoute && mfaRequiredForPros() && !is("/stampa");
+      const remembered = !requiredForPros && (await isMfaOkCookieValid(request.cookies.get(MFA_OK_COOKIE)?.value, user.id));
+      if (!remembered) {
+        const { data: sessionData } = await supabase.auth.getSession();
+        const token = sessionData.session?.access_token;
+        const { data: aal } = token ? await supabase.auth.mfa.getAuthenticatorAssuranceLevel(token) : { data: null };
+        if (needsSecondStep(aal)) {
+          const url = request.nextUrl.clone();
+          url.pathname = MFA_PATH;
+          url.search = "";
+          url.searchParams.set("porta", isProPrivateRoute ? "pro" : "client");
+          url.searchParams.set("next", `${request.nextUrl.pathname}${request.nextUrl.search}`);
+          return NextResponse.redirect(url);
+        }
+        if (requiredForPros && hasNoSecondStep(aal)) {
+          const url = request.nextUrl.clone();
+          url.pathname = SECURITY_PATH;
+          url.search = "";
+          url.searchParams.set("obbligatoria", "1");
+          return NextResponse.redirect(url);
+        }
+        // nessun secondo passaggio richiesto: si ricorda per qualche minuto
+        if (aal && !requiredForPros) {
+          const ok = await makeMfaOkCookie(user.id);
+          if (ok) supabaseResponse.cookies.set(MFA_OK_COOKIE, ok.value, { maxAge: ok.maxAge, httpOnly: true, sameSite: "lax", secure: request.nextUrl.protocol === "https:", path: "/" });
+        }
+      }
+    }
   }
 
   if (user && (isProAuthRoute || isClientAuthRoute)) {

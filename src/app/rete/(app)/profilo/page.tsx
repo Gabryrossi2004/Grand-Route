@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { BadgeCheck, Clock, XCircle } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
@@ -52,6 +53,9 @@ export default async function NetworkProfilePageEdit() {
     <div>
       <p className="eyebrow">Partner</p>
       <h1 className="mt-1 text-3xl text-[#233c5e]">Il mio profilo</h1>
+      <Link href="/sicurezza" className="mt-1 inline-block text-sm font-medium text-[#756548] underline decoration-[#cda876] underline-offset-4 hover:text-[#233c5e]">
+        Sicurezza e accesso: verifica in due passaggi
+      </Link>
       <p className="mt-2 max-w-xl text-base text-slate-600">
         {KIND_INFO[kind].label}. Partita IVA, indirizzo e recapiti non compaiono nell&apos;elenco: li usiamo per verificarti e per la fattura.
       </p>

@@ -828,6 +828,22 @@ const sections: Section[] = [
         ),
       },
       {
+        id: "verifica-due-passaggi",
+        title: "Sicurezza: la verifica in due passaggi",
+        body: (
+          <>
+            Da <strong>Account → Sicurezza e accesso</strong> puoi attivare la <strong>verifica in due passaggi</strong>: oltre
+            alla password, per entrare serve un codice di 6 cifre generato da un&apos;app di autenticazione sul telefono
+            (Google Authenticator, Microsoft Authenticator, 1Password, Authy). Inquadri il codice QR, scrivi il primo codice e
+            sei a posto. Dai prossimi accessi, dopo la password, Grand Route chiede il codice. Consigliamo di registrare{" "}
+            <strong>due dispositivi</strong> (per esempio telefono e tablet): se perdi il telefono, con l&apos;altro entri
+            comunque. Se non hai più nessun dispositivo, scrivi a privacy@grandroute.it: dopo aver verificato che sei tu,
+            togliamo il secondo passaggio dall&apos;account. È facoltativa, ma la consigliamo a tutte le agenzie perché
+            protegge i dati dei clienti (passaporti, contatti): prima del lancio diventerà obbligatoria per le agenzie.
+          </>
+        ),
+      },
+      {
         id: "chiedi-zefiro",
         title: "Un dubbio? Chiedi a Zefiro (o al team)",
         body: (

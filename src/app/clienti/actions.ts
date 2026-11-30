@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getT } from "@/lib/i18n/server";
 import { decideAccess, safeNext } from "@/lib/areas";
+import { MFA_PATH, needsSecondStep } from "@/lib/mfa";
 
 export type ClientLoginState = { error?: string; otherDoor?: boolean } | undefined;
 
@@ -37,5 +38,9 @@ export async function clientsLogin(_prev: ClientLoginState, formData: FormData):
     await supabase.auth.signOut();
     return { error: t("auth.wrongAreaPro"), otherDoor: true };
   }
-  redirect(safeNext("client", next) ?? decision.to);
+  const target = safeNext("client", next) ?? decision.to;
+  // Ha attivato la verifica in due passaggi: prima il codice dell'app
+  const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel(data.session?.access_token);
+  if (needsSecondStep(aal)) redirect(`${MFA_PATH}?porta=client&next=${encodeURIComponent(target)}`);
+  redirect(target);
 }
