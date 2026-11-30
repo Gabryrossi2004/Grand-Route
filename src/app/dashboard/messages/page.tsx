@@ -6,13 +6,14 @@ import type { TripMessage } from "@/lib/types";
 
 type TripRow = { id: string; title: string; clients: { full_name: string } | { full_name: string }[] | null };
 
+// Ora italiana anche se il server lavora con l'ora di Londra
 function when(iso: string) {
+  const tz = { timeZone: "Europe/Rome" } as const;
+  const day = (d: Date) => d.toLocaleDateString("en-CA", tz);
   const d = new Date(iso);
-  const today = new Date();
-  const sameDay = d.toDateString() === today.toDateString();
-  return sameDay
-    ? d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })
-    : d.toLocaleDateString("it-IT", { day: "numeric", month: "short" });
+  return day(d) === day(new Date())
+    ? d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", ...tz })
+    : d.toLocaleDateString("it-IT", { day: "numeric", month: "short", ...tz });
 }
 
 // Tutte le chat con i clienti, dalla più recente: un solo posto dove vedere

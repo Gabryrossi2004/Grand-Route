@@ -23,7 +23,7 @@ export default function CollabList({ rows }: { rows: CollabRow[] }) {
       const r = await fn();
       if (!r.ok) setError(r.error ?? "Errore");
     });
-  const fmt = (d: string) => new Date(d).toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
+  const fmt = (d: string) => new Date(d).toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Rome" });
   if (rows.length === 0) return null;
   return (
     <div className="mt-6">

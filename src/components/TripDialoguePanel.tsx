@@ -44,7 +44,7 @@ export function ApprovalChip({ status, role = "agency" }: { status: ApprovalStat
 }
 
 function formatWhen(iso: string, locale: string) {
-  return new Date(iso).toLocaleString(locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  return new Date(iso).toLocaleString(locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
 }
 
 // Conversazione e approvazione dell'itinerario, uguale per agenzia e cliente

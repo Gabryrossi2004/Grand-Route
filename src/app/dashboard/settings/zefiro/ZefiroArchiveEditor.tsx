@@ -1,11 +1,14 @@
 "use client";
 
+import { nameItOfCode } from "@/lib/geo/countryCodes";
+
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { BookmarkPlus, Pencil, Plus, Trash2 } from "lucide-react";
 import { deleteFaq, deleteMemory, saveFaq, updateMemory, type FaqRow, type MemoryRow } from "@/lib/actions/zefiroArchive";
 
-const regionName = new Intl.DisplayNames(["it"], { type: "region" });
+// nomi fissi: uguali sul server e nel browser
+const regionName = { of: (c: string) => nameItOfCode(c) };
 const input = "w-full rounded-lg border border-[#e6d7bb] bg-white px-3 py-2 text-sm text-slate-800 outline-none focus:border-[#c58f2d]";
 
 const FAQ_EXAMPLES = [

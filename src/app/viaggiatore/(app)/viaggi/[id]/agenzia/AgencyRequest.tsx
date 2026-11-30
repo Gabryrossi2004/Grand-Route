@@ -81,7 +81,7 @@ export default function AgencyRequest({
               <li key={r.id} className="flex flex-col py-1.5 sm:flex-row sm:justify-between sm:gap-2">
                 <span className="font-medium text-slate-800">{r.agency_name}</span>
                 <span className="text-xs text-slate-500 sm:text-sm">
-                  {STATUS[r.status] ?? r.status} · {new Date(r.created_at).toLocaleDateString("it-IT")}
+                  {STATUS[r.status] ?? r.status} · {new Date(r.created_at).toLocaleDateString("it-IT", { timeZone: "Europe/Rome" })}
                 </span>
               </li>
             ))}

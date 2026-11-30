@@ -31,7 +31,7 @@ function InviteRow({ groupId, invite }: { groupId: string; invite: CommunityGrou
           {invite.max_uses ? ` / ${invite.max_uses}` : ""} volte
         </p>
         <p className="text-xs text-slate-500">
-          {invite.expires_at ? `Scade il ${new Date(invite.expires_at).toLocaleDateString("it-IT")}` : "Senza scadenza"}
+          {invite.expires_at ? `Scade il ${new Date(invite.expires_at).toLocaleDateString("it-IT", { timeZone: "Europe/Rome" })}` : "Senza scadenza"}
           {invite.revoked ? " · Revocato" : ""}
         </p>
       </div>

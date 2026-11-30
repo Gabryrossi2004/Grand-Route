@@ -69,7 +69,7 @@ export default function ZefiroUsageCard({ summary }: { summary: AiUsageSummary }
           <Gift size={18} className="mt-0.5 shrink-0 text-[#c58f2d]" aria-hidden />
           <span>
             <strong>Regalo di benvenuto:</strong> hai {ASSISTANT_NAME} <strong>{AI_PLANS.find((p) => p.id === summary.bonus!.plan)?.name}</strong> gratis ancora{" "}
-            <strong>{summary.bonus.daysLeft} {summary.bonus.daysLeft === 1 ? "giorno" : "giorni"}</strong> (fino al {new Date(summary.bonus.until).toLocaleDateString("it-IT", { day: "numeric", month: "long" })}).
+            <strong>{summary.bonus.daysLeft} {summary.bonus.daysLeft === 1 ? "giorno" : "giorni"}</strong> (fino al {new Date(summary.bonus.until).toLocaleDateString("it-IT", { day: "numeric", month: "long", timeZone: "Europe/Rome" })}).
           </span>
         </p>
       )}

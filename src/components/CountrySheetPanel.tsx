@@ -318,7 +318,7 @@ export default function CountrySheetPanel({
                   : sheet.fromLibrary
                     ? "Scheda della libreria Grand Route"
                     : "Versione personalizzata dalla tua agenzia"
-              } (aggiornata il ${new Date(sheet.updatedAt).toLocaleDateString("it-IT")}). Controlla sempre documenti e requisiti di ingresso prima della partenza.`}
+              } (aggiornata il ${new Date(sheet.updatedAt).toLocaleDateString("it-IT", { timeZone: "Europe/Rome" })}). Controlla sempre documenti e requisiti di ingresso prima della partenza.`}
               extra={
                 <>
                   {error && <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-800 print:hidden">{error}</p>}

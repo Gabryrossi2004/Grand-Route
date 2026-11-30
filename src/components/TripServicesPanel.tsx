@@ -442,7 +442,7 @@ function ReplyAnalyzer({
 
   async function apply() {
     setPending(true);
-    const stamp = new Date().toLocaleDateString("it-IT");
+    const stamp = new Date().toLocaleDateString("it-IT", { timeZone: "Europe/Rome" });
     const notes = service.notes
       ? `${service.notes}\n\n— Risposta fornitore (${stamp}) —\n${rawText}`
       : `— Risposta fornitore (${stamp}) —\n${rawText}`;

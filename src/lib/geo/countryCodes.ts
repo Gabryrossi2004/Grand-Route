@@ -1,3 +1,6 @@
+import { COUNTRY_NAMES_IT } from "@/lib/geo/countryNamesIt";
+
+const NAME_BY_CODE = new Map(COUNTRY_NAMES_IT);
 // Codice ISO a due lettere dei paesi del mappamondo (le chiavi sono i nomi di countries.json).
 // Il codice è quello salvato nel database (paesi dei viaggi, schede paese).
 export const CODE_BY_NAME: Record<string, string> = {
@@ -260,8 +263,11 @@ export function flagOf(code: string): string {
 
 // Nome italiano dal codice
 export function nameItOfCode(code: string): string {
+  const c = code.toUpperCase();
+  const fixed = NAME_BY_CODE.get(c);
+  if (fixed) return fixed;
   try {
-    return new Intl.DisplayNames(["it"], { type: "region" }).of(code.toUpperCase()) ?? code;
+    return new Intl.DisplayNames(["it"], { type: "region" }).of(c) ?? code;
   } catch {
     return code;
   }
@@ -269,12 +275,5 @@ export function nameItOfCode(code: string): string {
 
 // Elenco dei paesi (codice + nome italiano) per i menu di scelta, in ordine alfabetico
 export function countryOptions(): { code: string; name: string }[] {
-  const seen = new Set<string>();
-  const list: { code: string; name: string }[] = [];
-  for (const code of Object.values(CODE_BY_NAME)) {
-    if (seen.has(code) || code === "AQ" || code === "UM" || code === "CP") continue;
-    seen.add(code);
-    list.push({ code, name: nameItOfCode(code) });
-  }
-  return list.sort((a, b) => a.name.localeCompare(b.name, "it"));
+  return COUNTRY_NAMES_IT.map(([code, name]) => ({ code, name }));
 }

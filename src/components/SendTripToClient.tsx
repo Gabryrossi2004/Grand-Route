@@ -12,7 +12,7 @@ type Props = {
 };
 
 const when = (iso: string) =>
-  new Date(iso).toLocaleString("it-IT", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+  new Date(iso).toLocaleString("it-IT", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
 
 // Pulsante "Invia al cliente" con conferma: la mail parte solo dopo aver
 // premuto "Sì, invia" (così non si invia per sbaglio un viaggio ancora in modifica).
