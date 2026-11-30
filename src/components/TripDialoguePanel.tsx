@@ -57,6 +57,8 @@ export default function TripDialoguePanel({
   days,
   approvalStatus,
   agencyLabel = "Agenzia",
+  currentUserId,
+  authorNames,
   preset,
   stage = "preliminare",
   zefiroHint = false,
@@ -69,6 +71,9 @@ export default function TripDialoguePanel({
   days: DayOption[];
   approvalStatus: ApprovalStatus;
   agencyLabel?: string;
+  // Lato agenzia con un team: «Tu» per i propri messaggi, il nome per quelli dei colleghi
+  currentUserId?: string;
+  authorNames?: Record<string, string>;
   preset?: PanelPreset;
   // Approvazione e richieste di modifica hanno senso solo finché l'itinerario è preliminare
   stage?: "preliminare" | "finale";
@@ -394,7 +399,12 @@ export default function TripDialoguePanel({
                 )}
               </div>
               <span className="px-1 text-[11px] text-slate-500">
-                {m.author_role === "agency" ? agencyLabel : t("common.client")} · {formatWhen(m.created_at, locale)}
+                {m.author_role === "agency"
+                  ? role === "agency" && currentUserId && m.author_id && m.author_id !== currentUserId
+                    ? (authorNames?.[m.author_id] ?? agencyLabel)
+                    : agencyLabel
+                  : t("common.client")}{" "}
+                · {formatWhen(m.created_at, locale)}
               </span>
             </div>
           );

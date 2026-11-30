@@ -56,7 +56,7 @@ function Column({ title, icon, items, empty }: { title: string; icon: React.Reac
 }
 
 // Il briefing di Zefiro in Home: cosa merita attenzione oggi, diviso tra Viaggi e Contabilità.
-export default function ZefiroBriefing({ items, hour }: { items: BriefingItem[]; hour: number }) {
+export default function ZefiroBriefing({ items, hour, view }: { items: BriefingItem[]; hour: number; view?: "miei" | "tutti" }) {
   const sorted = [...items].sort((a, b) => b.score - a.score);
   const trips = sorted.filter((i) => (i.area ?? "viaggi") === "viaggi");
   const money = sorted.filter((i) => i.area === "contabilita");
@@ -64,12 +64,21 @@ export default function ZefiroBriefing({ items, hour }: { items: BriefingItem[];
     <section className="rounded-2xl border border-[#e6d7bb] bg-gradient-to-b from-white to-[#faf7ee] p-5 shadow-sm">
       <div className="flex items-center gap-3 border-b border-[#e6d7bb] pb-3">
         <Zefiro size={64} className="shrink-0" />
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Briefing di {ASSISTANT_NAME}</p>
           <h2 className="text-xl font-medium text-[#233c5e]">
             {greetingFor(hour)}! {items.length > 0 ? "Ecco cosa merita attenzione oggi." : "Oggi è tutto in ordine."}
           </h2>
         </div>
+        {view && (
+          <div className="flex shrink-0 gap-1 self-start rounded-full border border-[#e6d7bb] bg-white p-0.5 text-xs font-medium" role="group" aria-label="Che viaggi guardare">
+            {([["miei", "I miei viaggi"], ["tutti", "Tutti"]] as const).map(([id, label]) => (
+              <Link key={id} href={`/dashboard?vista=${id}`} aria-current={view === id ? "true" : undefined} className={`rounded-full px-3 py-1 ${view === id ? "bg-[#233c5e] text-white" : "text-[#233c5e] hover:bg-[#faf3e6]"}`}>
+                {label}
+              </Link>
+            ))}
+          </div>
+        )}
       </div>
       <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Column title="Viaggi" icon={<Plane size={15} />} items={trips} empty="Nessuna partenza imminente o documento in sospeso." />

@@ -813,6 +813,21 @@ const sections: Section[] = [
         ),
       },
       {
+        id: "team-zefiro",
+        title: "Team: Zefiro, budget condiviso e avvisi",
+        body: (
+          <>
+            Il <strong>briefing di Zefiro</strong> in Home ha un selettore <strong>I miei viaggi / Tutti</strong>: con «I miei
+            viaggi» guarda solo i viaggi che segui tu (per i colleghi è la scelta di base, per i titolari «Tutti»). Il
+            <strong> budget giornaliero di Zefiro è dell&apos;agenzia</strong>: i consumi di tutte le persone si sommano, e nelle
+            Impostazioni, sotto «Consumi di Zefiro», i titolari vedono chi ha usato quanto; i limiti di richieste all&apos;ora e al
+            giorno restano per persona. L&apos;<strong>avviso «il viaggio parte tra 3 giorni»</strong> arriva sul telefono a chi
+            segue il viaggio (o al suo sostituto in ferie), e ai titolari se non lo segue nessuno. Nella chat con il cliente i
+            messaggi dei colleghi compaiono con il loro nome, e con «Tu» quelli che hai scritto tu.
+          </>
+        ),
+      },
+      {
         id: "team-registro",
         title: "Team: registro delle modifiche",
         body: (

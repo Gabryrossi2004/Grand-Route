@@ -8,7 +8,7 @@ import { riconfermaDays } from "@/lib/opsSheet";
 import { romeToday } from "@/lib/destinationInfo";
 import { Plane, Users } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
-import { getTeamContext } from "@/lib/team";
+import { getTeamContext, getTeamPeople } from "@/lib/team";
 import type { Trip, TripChecklistItem } from "@/lib/types";
 import { formatEuro, getDisplayPrice } from "@/lib/price";
 import WelcomeZefiro from "@/components/WelcomeZefiro";
@@ -22,14 +22,15 @@ function dateLabel(value: string) {
   return new Date(value).toLocaleDateString("it-IT", { weekday: "short", day: "numeric", month: "short" });
 }
 
-export default async function DashboardHomePage({ searchParams }: { searchParams: Promise<{ iniziare?: string }> }) {
+export default async function DashboardHomePage({ searchParams }: { searchParams: Promise<{ iniziare?: string; vista?: string }> }) {
   const supabase = await createClient();
   const team = await getTeamContext();
   // Dati dell'agenzia (per un collaboratore: quelli dell'agenzia in cui lavora)
   const companyId = team?.companyId ?? "";
   const isMember = team?.isMember ?? false;
   // «Per iniziare» dal menu Account: Zefiro riapre la lista dei primi passi
-  const reopenStart = Boolean((await searchParams).iniziare);
+  const sp = await searchParams;
+  const reopenStart = Boolean(sp.iniziare);
 
   const [{ data: trips }, { count: clientsCount }] = await Promise.all([
     supabase.from("trips").select("*").eq("owner_id", companyId),
@@ -40,6 +41,13 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
   ]);
 
   const allTrips = (trips as Trip[]) || [];
+  // Con un team il briefing di Zefiro può guardare solo i viaggi che segui tu («I miei viaggi») oppure tutti.
+  // Di base: i colleghi vedono i propri, i titolari tutti.
+  const teamPeople = await getTeamPeople();
+  const hasTeam = Boolean(team) && teamPeople.length > 1;
+  const briefingView: "miei" | "tutti" = !hasTeam ? "tutti" : sp.vista === "tutti" ? "tutti" : sp.vista === "miei" ? "miei" : team?.isTitolare ? "tutti" : "miei";
+  const focusTrips = hasTeam && briefingView === "miei" ? allTrips.filter((trip) => trip.assigned_to === team?.userId) : allTrips;
+  const focusIds = new Set(focusTrips.map((trip) => trip.id));
   const tripIds = allTrips.map((trip) => trip.id);
 
   // Riconferme ai fornitori ancora aperte (scheda operativa; niente se la tabella non c'è ancora):
@@ -125,8 +133,8 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
           : "domani",
     },
     today: romeToday(),
-    trips: allTrips,
-    payments: (dueIncome as { trip_id: string; amount: number; due_date: string | null; paid_date: string | null; direction: string }[] | null) ?? [],
+    trips: focusTrips,
+    payments: ((dueIncome as { trip_id: string; amount: number; due_date: string | null; paid_date: string | null; direction: string }[] | null) ?? []).filter((p) => focusIds.has(p.trip_id)),
     clients:
       (briefingClients as {
         id: string;
@@ -221,7 +229,7 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
 
       {bonus && <WelcomeBonusBanner bonus={bonus} />}
 
-      <ZefiroBriefing items={briefing} hour={romeHour} />
+      <ZefiroBriefing items={briefing} hour={romeHour} view={hasTeam ? briefingView : undefined} />
 
       {rottaSummary && <RottaCard s={rottaSummary} />}
 

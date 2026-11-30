@@ -105,6 +105,22 @@ export default function ZefiroUsageCard({ summary }: { summary: AiUsageSummary }
         </div>
       </dl>
 
+      {summary.byPerson.length > 0 && (
+        <div className="mt-4">
+          <p className="mb-1 text-xs font-medium text-slate-500">Il budget è dell&apos;agenzia: lo condividono tutti. Chi l&apos;ha usato:</p>
+          <ul className="divide-y divide-[#f1e6cf] text-sm">
+            {summary.byPerson.map((row) => (
+              <li key={row.userId} className="flex items-center justify-between py-1.5">
+                <span className="text-slate-700">{row.name}</span>
+                <span className="text-slate-500">
+                  oggi {formatEuro(row.todayEur)} · mese {formatEuro(row.monthEur)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       {summary.byFeature.length > 0 && (
         <ul className="mt-4 divide-y divide-[#f1e6cf] text-sm">
           {summary.byFeature.map((row) => (

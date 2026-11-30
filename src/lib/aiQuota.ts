@@ -1,5 +1,5 @@
 import { createClient, getCachedUser } from "@/lib/supabase/server";
-import { companyIdOf } from "@/lib/team";
+import { companyIdOf, getTeamPeople } from "@/lib/team";
 import { costInEuro, formatEuro, parseAiPlan, planById, type AiPlanId, type AiUsageTokens, type PricedModel } from "@/lib/aiPricing";
 import { effectivePlan, welcomeBonus, type WelcomeBonus } from "@/lib/welcomeBonus";
 
@@ -61,11 +61,14 @@ export type AiUsageSummary = {
   callsToday: number;
   callsMonth: number;
   byFeature: { kind: string; calls: number; costEur: number }[];
+  // chi nell'agenzia ha usato Zefiro (il budget è dell'agenzia: lo condividono tutti); vuoto senza colleghi
+  byPerson: { userId: string; name: string; todayEur: number; monthEur: number }[];
   available: boolean; // false se la migrazione 0035 non è stata eseguita
 };
 
 // Pacchetto scelto e bonus di benvenuto (30 giorni di Plus in regalo ai professionisti appena registrati).
-// Il pacchetto è dell'agenzia: un collaboratore usa quello del suo titolare (i consumi restano contati per persona).
+// Il pacchetto e il budget sono dell'agenzia: un collaboratore usa quello del suo titolare e i consumi di tutti si sommano
+// (migrazione 0080: prima di quella ognuno vede solo i propri).
 async function readPlan(userId: string): Promise<{ plan: AiPlanId; bonus: WelcomeBonus | null }> {
   const supabase = await createClient();
   const { data } = await supabase.from("profiles").select("ai_plan, created_at, is_professional, is_traveler").eq("id", userId).maybeSingle();
@@ -84,10 +87,13 @@ export async function getAiUsageSummary(): Promise<AiUsageSummary | null> {
   const plan = chosenPlan;
   const { day, month } = romeBoundaries();
 
+  // Il budget è dell'agenzia: si sommano i consumi di tutte le persone del team
+  const people = await getTeamPeople();
+  const ids = [...new Set([user.id, ...people.map((p) => p.id)])];
   const { data, error } = await supabase
     .from("ai_usage")
-    .select("kind, cost_eur, created_at")
-    .eq("user_id", user.id)
+    .select("user_id, kind, cost_eur, created_at")
+    .in("user_id", ids)
     .or("kind.like.cost:%,kind.eq.client:zefiro")
     .gte("created_at", month.toISOString())
     .limit(5000);
@@ -98,21 +104,26 @@ export async function getAiUsageSummary(): Promise<AiUsageSummary | null> {
     bonus: bonus ? { daysLeft: bonus.daysLeft, until: bonus.until.toISOString(), plan: bonus.plan } : null,
   };
   if (error) {
-    return { ...base, spentTodayEur: 0, spentMonthEur: 0, callsToday: 0, callsMonth: 0, byFeature: [], available: false };
+    return { ...base, spentTodayEur: 0, spentMonthEur: 0, callsToday: 0, callsMonth: 0, byFeature: [], byPerson: [], available: false };
   }
 
   let spentToday = 0;
   let spentMonth = 0;
   let callsToday = 0;
   const perFeature = new Map<string, { calls: number; costEur: number }>();
+  const perPerson = new Map<string, { todayEur: number; monthEur: number }>();
   for (const row of data ?? []) {
     const cost = Number(row.cost_eur) || 0;
     spentMonth += cost;
+    const who = perPerson.get(String(row.user_id)) ?? { todayEur: 0, monthEur: 0 };
+    who.monthEur += cost;
     const isToday = new Date(row.created_at as string) >= day;
     if (isToday) {
       spentToday += cost;
       callsToday++;
+      who.todayEur += cost;
     }
+    perPerson.set(String(row.user_id), who);
     const kind = String(row.kind).replace("cost:", "");
     const entry = perFeature.get(kind) ?? { calls: 0, costEur: 0 };
     entry.calls++;
@@ -126,6 +137,13 @@ export async function getAiUsageSummary(): Promise<AiUsageSummary | null> {
     callsToday,
     callsMonth: data?.length ?? 0,
     byFeature: [...perFeature.entries()].map(([kind, v]) => ({ kind, ...v })).sort((a, b) => b.costEur - a.costEur),
+    byPerson:
+      people.length > 1
+        ? people
+            .map((p) => ({ userId: p.id, name: p.name, ...(perPerson.get(p.id) ?? { todayEur: 0, monthEur: 0 }) }))
+            .filter((p) => p.monthEur > 0)
+            .sort((a, b) => b.monthEur - a.monthEur)
+        : [],
     available: true,
   };
 }
