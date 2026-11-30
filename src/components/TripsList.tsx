@@ -112,7 +112,7 @@ export default function TripsList({
 
       {trips.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
-          <p className="text-slate-500">Non hai ancora creato nessun viaggio.</p>
+          <p className="text-slate-500">Nessun viaggio ancora. Puoi cominciare da zero oppure incollare il testo di un itinerario che hai già.</p>
           <Link href="/dashboard/trips/new" className="mt-3 inline-block text-sm font-medium text-[#233c5e] hover:underline">
             Crea il primo viaggio
           </Link>

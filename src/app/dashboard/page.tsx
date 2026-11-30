@@ -278,7 +278,7 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
         <section className="rounded-2xl border border-[#e6d7bb] bg-gradient-to-b from-white to-[#faf7ee] p-5 shadow-sm">
           <h2 className="mb-3 border-b border-[#e6d7bb] pb-3 text-xl font-medium text-[#233c5e]">Prossime partenze</h2>
           {upcomingTrips.length === 0 ? (
-            <p className="text-sm text-slate-500">Nessuna partenza in programma.</p>
+            <p className="text-sm text-slate-500">Nessuna partenza nei prossimi giorni.</p>
           ) : (
             <ul className="flex flex-col gap-1">
               {upcomingTrips.map((trip) => (
@@ -309,7 +309,7 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
         <section className="rounded-2xl border border-[#e6d7bb] bg-gradient-to-b from-white to-[#faf7ee] p-5 shadow-sm">
           <h2 className="mb-3 border-b border-[#e6d7bb] pb-3 text-xl font-medium text-[#233c5e]">Promemoria da fare</h2>
           {!pendingItems || pendingItems.length === 0 ? (
-            <p className="text-sm text-slate-500">Nessun promemoria aperto. Tutto in ordine.</p>
+            <p className="text-sm text-slate-500">Nessun promemoria aperto.</p>
           ) : (
             <ul className="flex flex-col gap-1">
               {(pendingItems as (TripChecklistItem & { trips: { title: string } | null })[]).map((item) => (
@@ -339,7 +339,7 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
       {allTrips.length === 0 && (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
           <Plane size={24} className="mx-auto mb-2 text-slate-300" />
-          <p className="text-slate-500">Non hai ancora creato nessun viaggio.</p>
+          <p className="text-slate-500">Nessun viaggio ancora. Puoi cominciare da zero oppure incollare il testo di un itinerario che hai già.</p>
           <Link href="/dashboard/trips/new" className="mt-2 inline-block text-sm font-medium text-[#233c5e] hover:underline">
             Crea il primo viaggio
           </Link>

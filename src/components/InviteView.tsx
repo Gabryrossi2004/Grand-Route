@@ -63,7 +63,7 @@ export default function InviteView({ data, link, backHref }: { data: ReferralOve
           <section>
             <h2 className="mb-2 flex items-center gap-2 text-lg font-semibold text-[#233c5e]"><Users size={18} className="text-[#c58f2d]" aria-hidden /> Chi hai invitato</h2>
             {data.invitees.length === 0 ? (
-              <p className="rounded-xl border border-dashed border-[#e6d7bb] bg-white/70 p-4 text-sm text-slate-500">Ancora nessuno: manda il tuo link a un collega.</p>
+              <p className="rounded-xl border border-dashed border-[#e6d7bb] bg-white/70 p-4 text-sm text-slate-500">Nessun invito per ora. Il tuo link è pronto da mandare a un collega.</p>
             ) : (
               <ul className="flex flex-col gap-2">
                 {data.invitees.map((i, n) => (
@@ -82,10 +82,10 @@ export default function InviteView({ data, link, backHref }: { data: ReferralOve
           <section className="rounded-2xl border border-[#e6d7bb] bg-[#faf3e6]/60 p-5 text-sm text-slate-700">
             <h2 className="text-base font-semibold text-[#233c5e]">Come funziona</h2>
             <ul className="mt-2 list-disc space-y-1 pl-5">
-              <li>Il collega si registra dal tuo link come professionista (agenzia, tour operator, guida, autista, struttura…).</li>
+              <li>Il collega si registra da questo link come professionista.</li>
               <li>L&apos;invito diventa <strong>attivo</strong> quando il nostro team ha verificato il suo profilo e lui ha iniziato a lavorare: un viaggio creato, un ordine o una collaborazione accettata.</li>
               <li>Ogni invito attivo vale {REWARD_MONTHS} mesi di −{REWARD_PCT}% (fino a {MAX_BANKED_MONTHS} mesi accumulati). Il totale degli sconti, insieme a quello dei viaggi verificati, non supera il 40%.</li>
-              <li>Non contano inviti tra attività con la stessa partita IVA. Lo sconto può essere tolto in caso di abusi.</li>
+              <li>Gli inviti tra due attività con la stessa partita IVA non contano, e chi li usa per abuso perde lo sconto.</li>
             </ul>
           </section>
         </>

@@ -22,9 +22,9 @@ export type WelcomeLabels = {
 export const defaultWelcomeLabels = (name?: string): WelcomeLabels => ({
   hello: name ? `Ciao ${name}!` : "Ciao!",
   intro: "Sono Zefiro, il tuo assistente di viaggio.",
-  explain: "Per cominciare bene premi il pulsante qui sotto: ti mostro i primi passi, uno alla volta. Si spuntano da soli man mano che li fai.",
+  explain: "Premi il pulsante: ti faccio vedere i primi passi uno alla volta, e li spunto io appena li hai fatti.",
   cta: "Per iniziare",
-  listDone: "Perfetto! Ecco da dove iniziare. Tocca un passo per andarci.",
+  listDone: "Da qui si parte. Tocca un passo e ti porto nel posto giusto.",
   listAgain: "Ecco i tuoi primi passi. Tocca un passo per andarci.",
   skip: "Più tardi",
   close: "Chiudi",

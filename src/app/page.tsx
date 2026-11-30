@@ -23,7 +23,7 @@ export default function Home() {
           <div>
             <h2 className="text-2xl font-semibold text-[#233c5e]">Sono un professionista</h2>
             <p className="mx-auto mt-2 max-w-xs text-balance text-sm text-[#3d3424]">
-              Agenzie, tour operator, agenzie locali, guide, autisti, strutture e fornitori: itinerari, clienti, servizi, agenda e fatture.
+              Dall&apos;itinerario alla fattura del fornitore, in un posto solo. Per agenzie, tour operator, guide, autisti e strutture.
             </p>
           </div>
           <div className="flex flex-col items-center gap-2.5">
@@ -47,7 +47,7 @@ export default function Home() {
           <div>
             <h2 className="text-2xl font-semibold text-[#faf3e6]">Sono un viaggiatore</h2>
             <p className="mx-auto mt-2 max-w-xs text-balance text-sm text-[#f2e9d8]">
-              Ritrova i viaggi organizzati dalla tua agenzia, oppure prepara da solo il tuo prossimo viaggio.
+              Il viaggio che ti ha preparato l&apos;agenzia, con programma giorno per giorno e documenti. Oppure organizzane uno tu.
             </p>
           </div>
           <div className="flex flex-col items-center gap-2.5">
@@ -58,7 +58,7 @@ export default function Home() {
               Accedi
             </a>
             <a href={areaHref("client", CLIENT_LOGIN)} className="text-sm font-medium text-[#faf3e6] hover:underline">
-              Prima volta? Crea il tuo account
+              Prima volta? Crea l&apos;account
             </a>
           </div>
         </section>
@@ -66,7 +66,7 @@ export default function Home() {
 
       <footer className="flex items-center justify-center gap-2 border-t border-[#e6d7bb] bg-[#faf3e6] px-4 py-4 text-xs font-medium text-[#756548]">
         <Sparkles size={13} className="text-[#cda876]" />
-        Itinerari che fanno colpo
+        Per chi organizza viaggi e per chi li fa
       </footer>
     </div>
   );
