@@ -46,6 +46,8 @@ import ClientZefiroTripSetting from "@/components/ClientZefiroTripSetting";
 import { checkTripBeforeSend } from "@/lib/tripPreflight";
 import SendTripToClient from "@/components/SendTripToClient";
 import TripMoreMenu from "@/components/TripMoreMenu";
+import AuditList from "@/components/team/AuditList";
+import type { AuditEntry } from "@/lib/audit";
 import CoverPhotoEditor from "@/components/CoverPhotoEditor";
 import PublicLinkBar from "@/components/PublicLinkBar";
 import ItineraryEditor from "@/components/ItineraryEditor";
@@ -190,6 +192,11 @@ export default async function TripDetailPage({
 
   // Squadra: chi segue il viaggio (solo con un account aziendale o con dei colleghi)
   const people = await getTeamPeople();
+  // Cronologia delle modifiche del viaggio (solo con un team; senza la migrazione 0079 la sezione non compare)
+  const history: AuditEntry[] | null =
+    team && people.length > 1
+      ? await supabase.rpc("audit_trip_list", { p_trip: id, p_limit: 60 }).then((r) => (r.error ? null : ((r.data ?? []) as AuditEntry[])))
+      : null;
 
   // Cliente collegato al viaggio (per il pulsante "Invia al cliente")
   const { data: tripClient } = trip.client_id
@@ -320,6 +327,16 @@ export default async function TripDetailPage({
         >
           <EmergencyButtonForm trip={trip} hasEmergencyPhone={Boolean((ownerProfile as Profile | null)?.emergency_phone)} />
         </ExpandableSection>
+
+        {history && (
+          <ExpandableSection title="Cronologia modifiche" badge={history.length > 0 && <span className="text-[10px] font-semibold normal-case tracking-normal text-slate-400">{history.length} recenti</span>}>
+            {history.length === 0 ? (
+              <p className="text-sm text-slate-500">Nessuna modifica registrata per questo viaggio. Da qui si vede chi dei colleghi ha cambiato cosa.</p>
+            ) : (
+              <AuditList entries={history} showTrip={false} />
+            )}
+          </ExpandableSection>
+        )}
 
         <TripChecklist tripId={id} items={(checklistItems as TripChecklistItem[]) || []} />
       </div>

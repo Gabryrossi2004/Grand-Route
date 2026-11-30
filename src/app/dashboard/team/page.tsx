@@ -118,6 +118,14 @@ export default async function TeamPage() {
         <span aria-hidden className="text-[#233c5e]">→</span>
       </Link>
 
+      <Link href="/dashboard/registro" className="flex items-center justify-between gap-3 rounded-2xl border border-[#e6d7bb] bg-[#faf3e6]/60 px-5 py-4 text-sm transition hover:border-[#c58f2d]">
+        <span>
+          <strong className="block text-base font-medium text-[#233c5e]">Registro delle modifiche</strong>
+          <span className="text-slate-600">Chi ha cambiato cosa e quando: viaggi, servizi, pagamenti, clienti e altro.</span>
+        </span>
+        <span aria-hidden className="text-[#233c5e]">→</span>
+      </Link>
+
       <section className="rounded-2xl border border-[#e6d7bb] bg-white p-5 shadow-sm">
         <h2 className="mb-3 border-b border-[#e6d7bb] pb-3 text-xl font-medium text-[#233c5e]">Invita un collega</h2>
         <TeamInviteForm />

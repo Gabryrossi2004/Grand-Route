@@ -813,6 +813,23 @@ const sections: Section[] = [
         ),
       },
       {
+        id: "team-registro",
+        title: "Team: registro delle modifiche",
+        body: (
+          <>
+            Con un account aziendale il sito tiene un <strong>registro delle modifiche</strong>: chi ha cambiato cosa e quando su
+            viaggi, attività, servizi, pagamenti, documenti, clienti, fornitori, operativo e ruoli del team. Lo leggono i
+            titolari in <strong>Account → Registro delle modifiche</strong>, con i filtri per persona, tipo e periodo. Dentro ogni
+            viaggio la sezione <strong>Cronologia modifiche</strong> mostra la storia di quel viaggio a tutti i colleghi: serve
+            quando in un&apos;emergenza qualcuno corregge il lavoro di un altro. Le modifiche ripetute sullo stesso elemento
+            entro 10 minuti diventano una riga sola, e le attività aggiunte di seguito (per esempio da un itinerario creato con
+            Zefiro) si raggruppano. Dei <strong>dati personali dei clienti</strong> e dei contatti dei fornitori si registra solo
+            quale campo è cambiato, mai il valore (niente numeri di passaporto nel registro). Le modifiche si conservano 12 mesi;
+            il registro parte da quando l&apos;agenzia lavora con un team.
+          </>
+        ),
+      },
+      {
         id: "rete-valutazioni",
         title: "Valutazioni anonime",
         body: (
