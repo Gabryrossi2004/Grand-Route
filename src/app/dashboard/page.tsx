@@ -286,7 +286,7 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
       )}
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <section className="rounded-2xl border border-[#e6d7bb] bg-gradient-to-b from-white to-[#faf7ee] p-5 shadow-sm">
+        <section data-tour="departures" className="rounded-2xl border border-[#e6d7bb] bg-gradient-to-b from-white to-[#faf7ee] p-5 shadow-sm">
           <h2 className="mb-3 border-b border-[#e6d7bb] pb-3 text-xl font-medium text-[#233c5e]">Prossime partenze</h2>
           {upcomingTrips.length === 0 ? (
             <p className="text-sm text-slate-500">Nessuna partenza nei prossimi giorni.</p>
@@ -341,7 +341,7 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
         </section>
       </div>
 
-      <section id="calendario" className="scroll-mt-24">
+      <section id="calendario" data-tour="calendar" className="scroll-mt-24">
         <h2 className="mb-1 text-xl font-medium text-[#233c5e]">Calendario delle partenze</h2>
         <p className="mb-4 text-sm text-slate-500">Tutte le partenze (✈) e i rientri (↩) dei tuoi viaggi, mese per mese.</p>
         <DepartureCalendar trips={allTrips} />

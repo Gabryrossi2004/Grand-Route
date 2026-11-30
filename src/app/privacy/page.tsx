@@ -83,6 +83,13 @@ export default function PrivacyPage() {
                 fornitori e schede paese personalizzate; l&apos;agenzia può modificarli ed eliminarli.
               </li>
               <li>
+                <strong>Domande e idee sul funzionamento del sito:</strong> le domande che fai a Zefiro su come
+                funziona Grand Route e le idee che ci mandi, con il tuo nome, la pagina da cui scrivi e la data. Le
+                legge il team di Grand Route per risponderti e per capire cosa migliorare; la risposta ti arriva per
+                email, con una notifica e in «Le mie domande». Una risposta può diventare una di quelle che Zefiro dà a
+                tutti, scritta in modo generico e senza i tuoi dati.
+              </li>
+              <li>
                 <strong>Viaggiatori privati e richieste alle agenzie:</strong> chi usa Grand Route senza
                 agenzia salva nel proprio account i suoi viaggi, la lista della valigia, le persone e le spese
                 del viaggio, foto e diario. Questi dati sono visibili solo a lui. Se sceglie di mandare un
@@ -146,7 +153,8 @@ export default function PrivacyPage() {
               <li>
                 <strong>Anthropic</strong> — elaborazione delle richieste all&apos;assistente Zefiro (ad
                 esempio i testi degli itinerari, le richieste dei clienti e i listini che l&apos;agenzia
-                sceglie di sottoporgli e le domande che i clienti rivolgono a Zefiro sul proprio viaggio). Quando
+                sceglie di sottoporgli, le domande che i clienti rivolgono a Zefiro sul proprio viaggio e quelle sul
+                funzionamento del sito). Quando
                 si usa Zefiro, solo il testo necessario alla richiesta e i dati del viaggio che il cliente può già
                 vedere vengono inviati per l&apos;elaborazione.
               </li>

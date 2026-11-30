@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BadgeCheck, Flag, Sparkles, Users } from "lucide-react";
+import { BadgeCheck, Flag, Sparkles, Users, MessageCircleQuestion } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { ASSISTANT_NAME } from "@/lib/assistant";
 import { KIND_INFO, BUSINESS_KINDS } from "@/lib/network/kinds";
@@ -28,10 +28,11 @@ export default async function AdminHome() {
   const supabase = await createClient();
   const { data: isAdmin } = await supabase.rpc("is_platform_admin");
   if (!isAdmin) notFound();
-  const [{ data }, { data: demoData, error: demoError }, { count: pending }] = await Promise.all([
+  const [{ data }, { data: demoData, error: demoError }, { count: pending }, { count: helpWaiting }] = await Promise.all([
     supabase.rpc("admin_overview"),
     supabase.rpc("admin_demo_count"),
     supabase.from("network_profiles").select("user_id", { count: "exact", head: true }).eq("status", "in_verifica"),
+    supabase.from("help_questions").select("id", { count: "exact", head: true }).eq("status", "in_attesa"),
   ]);
   const ov = (data ?? null) as Overview | null;
   const demo = typeof demoData === "number" ? demoData : 0;
@@ -42,6 +43,7 @@ export default async function AdminHome() {
       <p className="mb-6 text-base text-slate-600">Da qui controlli chi si iscrive, verifichi i profili dei Partner e gestisci le segnalazioni.</p>
 
       <div className="grid gap-3 sm:grid-cols-2">
+        <Card href="/dashboard/admin/domande" icon={<MessageCircleQuestion size={20} />} title="Domande e idee degli utenti" text={`Dubbi che ${ASSISTANT_NAME} non ha saputo risolvere, idee e le pagine che creano più domande.`} badge={helpWaiting ?? 0} />
         <Card href="/dashboard/admin/rete" icon={<BadgeCheck size={20} />} title="Partner: verifica dei profili" text="Controlla partita IVA, licenze e assicurazioni, poi approva." badge={pending ?? 0} />
         <Card href="/dashboard/admin/utenti" icon={<Users size={20} />} title="Utenti" text="Elenco di tutti gli account, ricerca e sospensione." />
         <Card href="/dashboard/admin/segnalazioni" icon={<Flag size={20} />} title="Segnalazioni della Community" text="Post e commenti segnalati: gestisci o rimuovi." badge={ov?.segnalazioni_aperte ?? 0} />

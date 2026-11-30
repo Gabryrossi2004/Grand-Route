@@ -254,3 +254,11 @@ html:has([data-ui="client"]) {
   .tour-ring, .tour-hand { animation: none; }
   .tour-root * { transition-duration: 0.01ms !important; }
 }
+
+/* Giro guidato: i punti di approfondimento compaiono uno dopo l'altro, dopo il testo */
+@keyframes tour-point {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+.tour-point { animation: tour-point 0.45s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .tour-point { animation: none; } }

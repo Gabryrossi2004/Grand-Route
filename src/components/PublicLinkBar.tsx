@@ -19,7 +19,7 @@ export default function PublicLinkBar({ url, published }: { url: string; publish
 
   if (!published) {
     return (
-      <div className="p-4">
+      <div data-tour="public-link" className="p-4">
         <div className="flex items-center gap-3 rounded-2xl border border-dashed border-[#e6d7bb] px-4 py-3 text-sm text-slate-500">
           <Link2 size={16} className="shrink-0" aria-hidden />
           Pubblica il viaggio per ottenere il link da condividere col cliente.
@@ -34,7 +34,7 @@ export default function PublicLinkBar({ url, published }: { url: string; publish
   const slug = shown.slice(cut);
 
   return (
-    <div data-tour="public-link" className="p-4">
+    <div data-tour="public-link" data-published="1" className="p-4">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border border-[#e6d7bb] bg-[#faf3e6] px-4 py-3">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#233c5e] text-[#f2e2c4]" aria-hidden>
           <Link2 size={18} />

@@ -37,10 +37,12 @@ export default async function DashboardLayout({
   let isAdmin = false;
   let ordersTodo = 0;
   let mailUnread = 0;
+  let helpUnseen = 0;
+  let helpWaiting = 0;
   let tourAuto = false;
   let tourName: string | undefined;
   if (user) {
-    const [{ data }, { data: ownData }, { count }, { data: adminFlag }, { data: todo }, { data: mailCount }, { data: tourRow }] = await Promise.all([
+    const [{ data }, { data: ownData }, { count }, { data: adminFlag }, { data: todo }, { data: mailCount }, { data: tourRow }, { data: helpCounts }] = await Promise.all([
       supabase.from("profiles").select("*").eq("id", team?.companyId ?? user.id).single(),
       isMember
         ? supabase.from("profiles").select("ui_font_size, ui_font_family, suspended_at, is_traveler").eq("id", user.id).maybeSingle()
@@ -60,7 +62,12 @@ export default async function DashboardLayout({
       supabase.rpc("mail_unread_count"),
       // Giro guidato di Zefiro: parte da solo per chi si è registrato da poco e non l'ha ancora visto
       supabase.from("profiles").select("created_at, onboarding_seen, full_name").eq("id", user.id).maybeSingle(),
+      // Domande a Zefiro: risposte del team non lette; per il team, domande in attesa (0 senza la migrazione 0081)
+      supabase.rpc("help_counts"),
     ]);
+    const hc = helpCounts as { unseen?: number; waiting?: number } | null;
+    helpUnseen = Number(hc?.unseen ?? 0) || 0;
+    helpWaiting = Number(hc?.waiting ?? 0) || 0;
     const me = tourRow as { created_at?: string; onboarding_seen?: boolean; full_name?: string | null } | null;
     tourAuto = !isMember && tourStartsAutomatically(me?.created_at, me?.onboarding_seen);
     tourName = String(me?.full_name ?? "").trim().split(" ")[0] || undefined;
@@ -114,6 +121,8 @@ export default async function DashboardLayout({
             unreadMessages={unreadMessages}
             ordersTodo={ordersTodo}
             mailUnread={mailUnread}
+            helpUnseen={helpUnseen}
+            helpWaiting={helpWaiting}
             isAdmin={isAdmin}
             team={{ isMember, isTitolare: team?.isTitolare ?? true, accountMode: team?.accountMode ?? "individuale" }}
           />

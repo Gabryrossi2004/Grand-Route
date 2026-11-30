@@ -828,6 +828,20 @@ const sections: Section[] = [
         ),
       },
       {
+        id: "chiedi-zefiro",
+        title: "Un dubbio? Chiedi a Zefiro (o al team)",
+        body: (
+          <>
+            In ogni tappa del giro c&apos;è <strong>«Hai un dubbio? Chiedi a Zefiro»</strong>, e lo stesso trovi cliccando
+            Zefiro in qualsiasi pagina (<strong>«Come funziona…?»</strong>). Scrivi la domanda come la diresti a voce: Zefiro
+            risponde subito leggendo questa guida e le risposte già date dal team. Se non lo sa, o se la risposta non ti basta
+            («Non basta: chiedi al team»), la domanda arriva al <strong>team di Grand Route</strong>, che ti risponde: ricevi un
+            avviso e la risposta resta in <strong>Account → Le mie domande</strong>. Da Zefiro e dalla stessa pagina puoi anche
+            mandare <strong>un&apos;idea o dirci cosa manca</strong>: le leggiamo tutte e ci servono a migliorare il sito.
+          </>
+        ),
+      },
+      {
         id: "team-zefiro",
         title: "Team: Zefiro, budget condiviso e avvisi",
         body: (

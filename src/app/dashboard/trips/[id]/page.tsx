@@ -254,7 +254,7 @@ export default async function TripDetailPage({
           currentUserId={team.userId}
         />
       )}
-      <div className="flex flex-wrap items-start gap-4">
+      <div data-tour="trip-details" className="flex flex-wrap items-start gap-4">
         <TripInfoForm trip={trip} />
 
         {trip.client_id && (
@@ -345,7 +345,7 @@ export default async function TripDetailPage({
 
       <ZefiroDestination destination={trip.destination} title={trip.title} />
       <section data-tour="itinerary" className="overflow-hidden rounded-2xl border border-[#e6d7bb] bg-white shadow-md shadow-[#e6d7bb]/30">
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-[#233c5e] via-[#333d4a] to-[#17283f] px-5 py-4">
+        <div data-tour="itinerary-zefiro" className="flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-[#233c5e] via-[#333d4a] to-[#17283f] px-5 py-4">
           <div>
             <h2 className="text-lg font-semibold text-white">Itinerario</h2>
             <p className="text-xs text-[#cbd1d8]">Il cuore del viaggio: giorni, attività e dettagli per il cliente.</p>
@@ -373,7 +373,7 @@ export default async function TripDetailPage({
           <TripReview tripId={id} showButton={false} />
         </div>
         {trip.ai_notes && <AiNotes tripId={id} notes={trip.ai_notes} />}
-        <div className="flex flex-col items-stretch gap-3 bg-gradient-to-b from-white to-[#fbf7ec] p-2 sm:flex-row sm:items-start sm:p-5">
+        <div data-tour="itinerary-days" className="flex flex-col items-stretch gap-3 bg-gradient-to-b from-white to-[#fbf7ec] p-2 sm:flex-row sm:items-start sm:p-5">
           <div className="min-w-0 flex-1">
             <ItineraryEditor
               tripId={id}
@@ -387,7 +387,7 @@ export default async function TripDetailPage({
         </div>
       </section>
 
-      <section>
+      <section data-tour="trip-docs">
         <div className="mb-4 flex items-center gap-2">
           <FileText size={18} className="text-slate-500" />
           <div>
@@ -503,9 +503,9 @@ function CoverHero({
         </div>
       </CoverPhotoEditor>
 
-      <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 p-4">
+      <div data-tour="trip-actions" className="flex flex-wrap items-center gap-2 border-b border-slate-100 p-4">
         {!trip.is_published && (
-          <form action={togglePublish.bind(null, trip.id, trip.is_published)}>
+          <form data-tour="publish" action={togglePublish.bind(null, trip.id, trip.is_published)}>
             <button
               type="submit"
               className={

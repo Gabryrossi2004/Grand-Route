@@ -55,6 +55,7 @@ const navItems: NavItem[] = [
       { href: "/dashboard/sconto", label: "Sconto Rotta", hint: "Viaggi verificati e sconto sul piano" },
       { href: "/dashboard/invita", label: "Invita un collega", hint: "−20% per 3 mesi a entrambi" },
       { href: "/dashboard/settings/guida", label: "Guida all'uso" },
+      { href: "/dashboard/domande", label: "Le mie domande", hint: "Chiedi a Zefiro, o al team di Grand Route" },
       { href: "/dashboard?giro=1", label: "Rifai il giro con Zefiro", hint: "Il tutorial guidato, con dati di esempio" },
       { href: "/dashboard?iniziare=1", label: "Per iniziare", hint: "Riapri la lista di benvenuto" },
     ],
@@ -103,6 +104,8 @@ export default function DashboardNav({
   unreadMessages = 0,
   ordersTodo = 0,
   mailUnread = 0,
+  helpUnseen = 0,
+  helpWaiting = 0,
   isAdmin = false,
   team = { isMember: false, isTitolare: true, accountMode: "individuale" },
 }: {
@@ -110,11 +113,20 @@ export default function DashboardNav({
   unreadMessages?: number;
   ordersTodo?: number;
   mailUnread?: number;
+  helpUnseen?: number;
+  helpWaiting?: number;
   isAdmin?: boolean;
   team?: NavTeam;
 }) {
   // Contatore accanto a una voce (messaggi dei clienti, ordini e fatture dei fornitori da guardare)
-  const countFor = (href: string) => (href === "/dashboard/messages" ? unreadMessages : href === "/dashboard/ordini" ? ordersTodo : href === "/dashboard/posta" ? mailUnread : 0);
+  const COUNTS: Record<string, number> = {
+    "/dashboard/messages": unreadMessages,
+    "/dashboard/ordini": ordersTodo,
+    "/dashboard/posta": mailUnread,
+    "/dashboard/domande": helpUnseen,
+    "/dashboard/admin": helpWaiting,
+  };
+  const countFor = (href: string) => COUNTS[href] ?? 0;
   const pathname = usePathname();
   // Gli amministratori hanno una voce in più nel menu Account
   const hidden = hiddenFor(team);

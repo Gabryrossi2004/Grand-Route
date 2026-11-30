@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, Loader2, Pointer, SkipForward, Wand2, X } from "lucide-react";
 import Zefiro from "@/components/Zefiro";
+import HelpAsk from "@/components/help/HelpAsk";
 import { finishTour } from "@/app/dashboard/tour/actions";
 import { DEMO_CLIENT_SUFFIX, DEMO_TRIP_PREFIX, buildTourSteps, type TourStep } from "@/lib/tour";
 
@@ -17,7 +18,7 @@ const HOLE_PAD = 10;
 type Rect = { left: number; top: number; width: number; height: number; right: number; bottom: number };
 type Saved = { i: number; tripId: string | null; clientId: string | null; created: { client: boolean; trip: boolean }; done?: boolean };
 
-const storageKey = (userId: string) => `gr-tour-v1:${userId}`;
+const storageKey = (userId: string) => `gr-tour-v2:${userId}`;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const clamp = (v: number, min: number, max: number) => Math.min(Math.max(v, min), Math.max(min, max));
 
@@ -88,6 +89,10 @@ export default function GuidedTour({
   const [busy, setBusy] = useState(false);
   const [filling, setFilling] = useState(false);
   const [filled, setFilled] = useState(false);
+  // «glide»: subito dopo il cambio di tappa riquadro e manina si spostano con un'animazione; poi seguono la pagina al millimetro
+  const [glide, setGlide] = useState(true);
+  // il riquadro «Hai un dubbio?» aperto in questa tappa: il fumetto nasconde i punti per restare compatto
+  const [helpOpenFor, setHelpOpenFor] = useState<string | null>(null);
 
   const cardRef = useRef<HTMLDivElement>(null);
   const alive = useRef(true);
@@ -163,6 +168,14 @@ export default function GuidedTour({
       window.dispatchEvent(new CustomEvent(ZEFIRO_TOUR_EVENT, { detail: { active: false } }));
     };
   }, [active]);
+
+  useEffect(() => {
+    if (!active) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setGlide(true);
+    const t = setTimeout(() => setGlide(false), 1300);
+    return () => clearTimeout(t);
+  }, [active, i]);
 
   // ── Dimensioni dello schermo e del riquadro ──
   useEffect(() => {
@@ -240,6 +253,24 @@ export default function GuidedTour({
     return () => document.removeEventListener("submit", onSubmit, true);
   }, [active, step]);
 
+  // Tappe «click»: quando l'utente (o Zefiro) preme il pulsante e compare l'elemento atteso, si va avanti da soli
+  useEffect(() => {
+    if (!active || leaving || step?.kind !== "click" || !step.done || !routeOk) return;
+    let t: ReturnType<typeof setTimeout> | undefined;
+    const check = setInterval(() => {
+      if (t || !document.querySelector(step.done as string)) return;
+      t = setTimeout(next, 900);
+    }, 300);
+    return () => {
+      clearInterval(check);
+      clearTimeout(t);
+    };
+  }, [active, leaving, step, routeOk, next]);
+  const clickNow = () => {
+    if (!step?.target) return;
+    document.querySelector<HTMLElement>(`${step.target} button`)?.click();
+  };
+
   // ── Trova l'elemento da mettere in evidenza e ne segue la posizione ──
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect */
@@ -250,7 +281,7 @@ export default function GuidedTour({
     let stopped = false;
     let tries = 0;
     let timer: ReturnType<typeof setTimeout> | undefined;
-    let tracker: ReturnType<typeof setInterval> | undefined;
+    let raf = 0;
     const visible = (el: Element) => {
       const r = el.getBoundingClientRect();
       return r.width > 0 && r.height > 0;
@@ -274,7 +305,12 @@ export default function GuidedTour({
         const tall = el.getBoundingClientRect().height > window.innerHeight * 0.7;
         (btn && tall ? btn : el).scrollIntoView({ block: btn && tall ? "center" : "center", behavior: "smooth" });
         measure();
-        tracker = setInterval(measure, 90);
+        // misura a ogni fotogramma: il riquadro resta incollato all'elemento anche mentre si scorre la pagina
+        const loop = () => {
+          measure();
+          raf = requestAnimationFrame(loop);
+        };
+        raf = requestAnimationFrame(loop);
         // sul telefono il fumetto occupa parte dello schermo: si porta l'elemento (o il suo pulsante) nella parte libera
         if (window.innerWidth < 768) {
           const adjust = () => {
@@ -294,7 +330,7 @@ export default function GuidedTour({
     return () => {
       stopped = true;
       clearTimeout(timer);
-      clearInterval(tracker);
+      cancelAnimationFrame(raf);
     };
   }, [active, step, routeOk]);
 
@@ -324,7 +360,7 @@ export default function GuidedTour({
       return { left: 8, top, cardW: FULL, dir: free ? ("up" as const) : null, atTop };
     }
     if (!rect) return { left: (vp.w - boxOf(FULL) - extra) / 2 + extra, top: Math.max(pad, (vp.h - gh) / 2), cardW: FULL, dir: null, atTop: false };
-    const gap = 30;
+    const gap = 58; // abbastanza per la manina (44 px) tra l'elemento e il fumetto
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
     const bf = boxOf(FULL);
@@ -369,14 +405,14 @@ export default function GuidedTour({
   const lastSpot = useRef("");
   useEffect(() => {
     const key = `${Math.round(spot.left)}:${Math.round(spot.top)}`;
-    if (lastSpot.current && lastSpot.current !== key) {
+    if (lastSpot.current && lastSpot.current !== key && glide) {
       setMoving(true);
       const id = setTimeout(() => setMoving(false), 800);
       lastSpot.current = key;
       return () => clearTimeout(id);
     }
     lastSpot.current = key;
-  }, [spot.left, spot.top]);
+  }, [spot.left, spot.top, glide]);
   const tilt = moving ? (spot.left > vp.w / 2 ? -9 : 9) : 0;
 
   // dove va Zefiro a giro finito: dove l'hai lasciato, altrimenti in basso a destra
@@ -457,8 +493,18 @@ export default function GuidedTour({
     if (!step?.fill || filling) return;
     setFilling(true);
     for (const f of step.fill) {
-      const el = document.querySelector<HTMLInputElement | HTMLTextAreaElement>(f.selector);
+      const el = document.querySelector<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(f.selector);
       if (!el) continue;
+      // menu a tendina: si sceglie la voce che contiene il testo (per esempio il cliente di esempio)
+      if (el instanceof HTMLSelectElement) {
+        const opt = [...el.options].find((o) => o.text.includes(f.value));
+        if (opt) {
+          el.value = opt.value;
+          el.dispatchEvent(new Event("change", { bubbles: true }));
+          await sleep(250);
+        }
+        continue;
+      }
       const proto = el instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
       const setter = Object.getOwnPropertyDescriptor(proto, "value")?.set;
       let text = "";
@@ -514,6 +560,11 @@ export default function GuidedTour({
   if (!active || !step) return null;
 
   const isFinal = Boolean(step.final);
+  const ready = routeOk || preview;
+  const bodyText = ready ? (mobile && step.shortText ? step.shortText : step.text) : "Ti porto nella pagina giusta…";
+  // i testi lunghi si scrivono più in fretta: Zefiro non deve far aspettare
+  const typeSpeed = Math.max(5, Math.min(14, 1800 / Math.max(1, bodyText.length)));
+  const showPoints = ready && Boolean(step.points?.length) && !(mobile && step.shortText) && helpOpenFor !== step.id;
   const isWelcome = step.id === "welcome";
   const total = steps.length;
   const hole = rect
@@ -549,16 +600,16 @@ export default function GuidedTour({
             <div className="pointer-events-auto absolute left-0" style={{ top: hole.top, width: hole.left, height: hole.bottom - hole.top }} />
             <div className="pointer-events-auto absolute" style={{ top: hole.top, left: hole.right, width: Math.max(0, vp.w - hole.right), height: hole.bottom - hole.top }} />
             {/* Nelle tappe in cui si guarda soltanto, l'elemento non è cliccabile */}
-            {step.kind !== "submit" && <div className="pointer-events-auto absolute" style={{ left: hole.left, top: hole.top, width: hole.right - hole.left, height: hole.bottom - hole.top }} />}
+            {step.kind !== "submit" && step.kind !== "click" && <div className="pointer-events-auto absolute" style={{ left: hole.left, top: hole.top, width: hole.right - hole.left, height: hole.bottom - hole.top }} />}
             <div
-              className="pointer-events-none absolute rounded-2xl transition-all duration-[600ms] ease-[cubic-bezier(0.4,0,0.2,1)]"
-              style={{ left: hole.left, top: hole.top, width: hole.right - hole.left, height: hole.bottom - hole.top, boxShadow: "0 0 0 100vmax rgba(23, 40, 63, 0.7)" }}
+              className={`pointer-events-none absolute rounded-2xl ${glide ? "transition-all duration-[600ms] ease-[cubic-bezier(0.4,0,0.2,1)]" : ""}`}
+              style={{ left: hole.left, top: hole.top, width: hole.right - hole.left, height: hole.bottom - hole.top, boxShadow: "0 0 0 100vmax rgba(23, 40, 63, 0.48)" }}
             >
               <div className="tour-ring absolute inset-0 rounded-2xl border-[3px] border-[#cda876]" />
             </div>
           </>
         ) : (
-          <div className="pointer-events-auto absolute inset-0 bg-[#17283f]/70 backdrop-blur-[2px]" />
+          <div className="pointer-events-auto absolute inset-0 bg-[#17283f]/45" />
         )}
       </div>
 
@@ -566,7 +617,7 @@ export default function GuidedTour({
       {hand && (
         <div
           key={`${step.id}-${hand.r}`}
-          className="pointer-events-none absolute z-[2] transition-all duration-[700ms] ease-[cubic-bezier(0.34,1.45,0.5,1)]"
+          className={`pointer-events-none absolute z-[4] ${glide ? "transition-all duration-[700ms] ease-[cubic-bezier(0.34,1.45,0.5,1)]" : ""}`}
           style={{ left: hand.x, top: hand.y, width: 44, height: 44 }}
         >
           <Pointer size={44} className="tour-hand fill-white text-[#233c5e] drop-shadow-lg" style={{ ["--r" as string]: `${hand.r}deg` }} aria-hidden />
@@ -576,8 +627,8 @@ export default function GuidedTour({
       {/* Il fumetto */}
       <div
         ref={cardRef}
-        className={`pointer-events-auto absolute z-[3] rounded-3xl bg-[#fffaf0] p-5 shadow-2xl ring-1 ring-[#cda876]/70 transition-[left,top,opacity] duration-[800ms] ease-[cubic-bezier(0.34,1.3,0.5,1)] ${fade}`}
-        style={{ left: (mobile ? spot.left : spot.left + S - overlap) + offs.dx, top: spot.top + offs.dy, width: cardW, paddingLeft: mobile ? 20 : 30 }}
+        className={`pointer-events-auto absolute z-[3] rounded-3xl bg-[#fffaf0] p-5 shadow-2xl ring-1 ring-[#cda876]/70 transition-[left,top,opacity] ${glide ? "duration-[800ms] ease-[cubic-bezier(0.34,1.3,0.5,1)]" : "duration-200 ease-out"} ${fade}`}
+        style={{ left: (mobile ? spot.left : spot.left + S - overlap) + offs.dx, top: spot.top + offs.dy, width: cardW, paddingLeft: mobile ? 20 : 30, maxHeight: vp.h - 16, overflowY: "auto" }}
       >
         <div
           className="flex cursor-grab touch-none items-center justify-between gap-3 active:cursor-grabbing"
@@ -605,8 +656,33 @@ export default function GuidedTour({
         <div key={step.id} className="zf-bubble">
           <h2 className="mt-3 font-[family-name:var(--font-display)] text-xl font-semibold leading-tight text-[#233c5e]">{step.title}</h2>
           <p className="mt-1.5 text-[15px] leading-snug text-slate-700">
-            <Typed key={routeOk || preview ? `t${mobile}` : "w"} text={routeOk || preview ? (mobile && step.shortText ? step.shortText : step.text) : "Ti porto nella pagina giusta…"} />
+            <Typed key={routeOk || preview ? `t${mobile}` : "w"} text={bodyText} speed={typeSpeed} />
           </p>
+          {showPoints && (
+            <ul className="mt-2.5 space-y-1.5">
+              {step.points!.map((pt, n) => (
+                <li
+                  key={pt}
+                  className="tour-point flex gap-2 text-[14px] leading-snug text-slate-700"
+                  style={{ animationDelay: `${Math.round(bodyText.length * typeSpeed + 150 + n * 140)}ms` }}
+                >
+                  <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#cda876]" aria-hidden />
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {/* Un dubbio su questo passo: risponde Zefiro, o il team di Grand Route */}
+          {ready && !isFinal && !(mobile && step.kind && step.kind !== "info") && (
+            <div className="mt-3">
+              <HelpAsk key={step.id} context={`giro: ${step.id}`} onOpen={() => setHelpOpenFor(step.id)} />
+            </div>
+          )}
+          {ready && isFinal && (
+            <div className="mt-3">
+              <HelpAsk key="idea" mode="idea" context="giro: fine" label="C'è qualcosa che vorresti trovare e non c'è? Dimmelo" onOpen={() => setHelpOpenFor(step.id)} />
+            </div>
+          )}
 
           <div className="mt-4 flex flex-wrap items-center gap-2">
             {step.kind === "submit" ? (
@@ -630,6 +706,22 @@ export default function GuidedTour({
                     }`}
                   >
                     {step.submitLabel} <ArrowRight size={15} aria-hidden />
+                  </button>
+                )}
+                <button type="button" onClick={next} className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-[#faf3e6]">
+                  <SkipForward size={14} aria-hidden /> Salta questo passo
+                </button>
+              </>
+            ) : step.kind === "click" ? (
+              <>
+                {step.clickLabel && (
+                  <button
+                    type="button"
+                    onClick={clickNow}
+                    disabled={!routeOk && !preview}
+                    className="zf-ring inline-flex items-center gap-2 rounded-full bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#17283f] disabled:opacity-60"
+                  >
+                    <Wand2 size={15} aria-hidden /> {step.clickLabel}
                   </button>
                 )}
                 <button type="button" onClick={next} className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-[#faf3e6]">
@@ -672,7 +764,7 @@ export default function GuidedTour({
           touchAction: "none",
           cursor: dragging ? "grabbing" : "grab",
           transform: `translate3d(${mascot.x}px, ${mascot.y}px, 0) scale(${mascot.k})`,
-          transition: dragging ? "none" : "transform 0.95s cubic-bezier(0.34, 1.45, 0.5, 1)",
+          transition: dragging ? "none" : glide || leaving ? "transform 0.95s cubic-bezier(0.34, 1.45, 0.5, 1)" : "transform 0.2s ease-out",
         }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}

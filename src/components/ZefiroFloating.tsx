@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { ClipboardCheck, EyeOff, Languages, ListPlus, ListTodo, PencilLine, Route, Settings, TextCursorInput, Wand2 } from "lucide-react";
+import { ArrowLeft, ClipboardCheck, EyeOff, Languages, Lightbulb, ListPlus, ListTodo, MessageCircleQuestion, PencilLine, Route, Settings, TextCursorInput, Wand2 } from "lucide-react";
+import HelpAsk from "@/components/help/HelpAsk";
 import Zefiro from "@/components/Zefiro";
 import { ASSISTANT_NAME } from "@/lib/assistant";
 import { setAvatarVisible } from "@/app/dashboard/settings/actions";
@@ -55,6 +56,8 @@ export default function ZefiroFloating() {
   const [pos, setPos] = useState<Position | null>(null);
   const [dragging, setDragging] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  // dentro il menu: la domanda sul funzionamento o l'idea per il team
+  const [helpMode, setHelpMode] = useState<"question" | "idea" | null>(null);
   const [mood, setMood] = useState<"idle" | "happy">("idle");
   const [hint, setHint] = useState(false);
   // Durante il giro guidato Zefiro grande prende il suo posto; a giro finito ricompare dove l'hai lasciato
@@ -280,7 +283,20 @@ export default function ZefiroFloating() {
         </div>
       )}
 
-      {menuOpen && (
+      {menuOpen && helpMode && (
+        <div
+          className={`absolute w-80 max-w-[calc(100vw-24px)] rounded-2xl border border-[#e6d7bb] bg-[#fffaf0] p-3 shadow-xl ${
+            menuBelow ? "top-full mt-2" : "bottom-full mb-2"
+          } ${menuRight ? "right-0" : "left-0"}`}
+        >
+          <button type="button" onClick={() => setHelpMode(null)} className="mb-2 inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-[#233c5e]">
+            <ArrowLeft size={13} aria-hidden /> Indietro
+          </button>
+          <HelpAsk key={helpMode} mode={helpMode} collapsed={false} autoFocus context={`zefiro: ${pathname}`} />
+        </div>
+      )}
+
+      {menuOpen && !helpMode && (
         <div
           role="menu"
           className={`absolute w-64 rounded-2xl border border-[#e6d7bb] bg-white p-2 shadow-xl ${
@@ -288,6 +304,21 @@ export default function ZefiroFloating() {
           } ${menuRight ? "right-0" : "left-0"}`}
         >
           <p className="px-3 pb-1 pt-1.5 text-xs text-slate-500">Ciao! Come posso aiutarti?</p>
+          <button type="button" role="menuitem" onClick={() => setHelpMode("question")} className={itemClass}>
+            <MessageCircleQuestion size={16} className="shrink-0 text-[#c58f2d]" />
+            <span>
+              Come funziona…?
+              <span className="block text-[11px] text-slate-500">Chiedimi un dubbio sul sito</span>
+            </span>
+          </button>
+          <button type="button" role="menuitem" onClick={() => setHelpMode("idea")} className={itemClass}>
+            <Lightbulb size={16} className="shrink-0 text-[#c58f2d]" />
+            <span>
+              Un&apos;idea o manca qualcosa?
+              <span className="block text-[11px] text-slate-500">Arriva al team di Grand Route</span>
+            </span>
+          </button>
+          <div className="my-1 border-t border-[#f2e2c4]" />
           {!onTripPage && <p className="px-3 pb-0.5 pt-1 text-xs font-medium text-slate-500">Nuovo viaggio</p>}
           {!onTripPage && (
             <>

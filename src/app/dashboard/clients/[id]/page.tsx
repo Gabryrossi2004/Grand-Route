@@ -59,6 +59,7 @@ export default async function ClientDetailPage({
         <h1 className="text-3xl font-medium tracking-tight text-[#233c5e]">{client.full_name}</h1>
         <Link
           href={`/dashboard/clients/${id}/preview`}
+          data-tour="client-preview"
           className="flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
         >
           <Eye size={15} /> Vedi come questo cliente
@@ -76,7 +77,7 @@ export default async function ClientDetailPage({
         </p>
       )}
 
-      <form action={updateClient.bind(null, id)} className="flex flex-col gap-4 rounded-xl border border-[#e6d7bb] bg-white p-6">
+      <form data-tour="client-form" action={updateClient.bind(null, id)} className="flex flex-col gap-4 rounded-xl border border-[#e6d7bb] bg-white p-6">
         <div>
           <label htmlFor="full_name" className="mb-1 block text-sm font-medium text-slate-700">
             Nome e cognome
