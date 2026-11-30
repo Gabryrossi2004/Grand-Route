@@ -34,7 +34,7 @@ export default function PublicLinkBar({ url, published }: { url: string; publish
   const slug = shown.slice(cut);
 
   return (
-    <div className="p-4">
+    <div data-tour="public-link" className="p-4">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border border-[#e6d7bb] bg-[#faf3e6] px-4 py-3">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#233c5e] text-[#f2e2c4]" aria-hidden>
           <Link2 size={18} />

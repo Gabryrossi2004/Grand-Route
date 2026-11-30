@@ -344,7 +344,7 @@ export default async function TripDetailPage({
       </div>
 
       <ZefiroDestination destination={trip.destination} title={trip.title} />
-      <section className="overflow-hidden rounded-2xl border border-[#e6d7bb] bg-white shadow-md shadow-[#e6d7bb]/30">
+      <section data-tour="itinerary" className="overflow-hidden rounded-2xl border border-[#e6d7bb] bg-white shadow-md shadow-[#e6d7bb]/30">
         <div className="flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-[#233c5e] via-[#333d4a] to-[#17283f] px-5 py-4">
           <div>
             <h2 className="text-lg font-semibold text-white">Itinerario</h2>
@@ -451,7 +451,7 @@ function CoverHero({
       : null;
 
   return (
-    <section className="rounded-2xl border border-[#e6d7bb] bg-white shadow-sm">
+    <section data-tour="trip-cover" className="rounded-2xl border border-[#e6d7bb] bg-white shadow-sm">
       <CoverPhotoEditor tripId={trip.id} coverUrl={trip.cover_image_url} className="relative flex h-64 cursor-default flex-col justify-between overflow-hidden rounded-t-2xl bg-[#233c5e] p-6">
         <div className="relative flex items-start justify-between gap-2">
           <span

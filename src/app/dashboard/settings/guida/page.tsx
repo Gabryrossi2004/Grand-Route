@@ -813,6 +813,21 @@ const sections: Section[] = [
         ),
       },
       {
+        id: "giro-zefiro",
+        title: "Il giro guidato di Zefiro",
+        body: (
+          <>
+            Quando ti registri, <strong>Zefiro ti fa fare il giro del gestionale</strong>: compare grande, oscura tutto tranne
+            la parte di cui parla, ti indica i pulsanti con la manina e si sposta da una tappa all&apos;altra. Alcune tappe sono
+            interattive: con «Compila per me» scrive dei <strong>dati di esempio</strong> (un cliente e un viaggio contrassegnati
+            «esempio») e tu premi i pulsanti veri per crearli. Alla fine puoi <strong>cancellare gli esempi</strong> con un clic o
+            tenerli per fare pratica; i tuoi dati veri non vengono mai toccati. Puoi <strong>saltare il giro</strong> quando vuoi
+            con «Salta il tutorial», e puoi trascinare Zefiro dove preferisci: a giro finito resta piccolo proprio lì. Per
+            rifarlo: <strong>Account → Rifai il giro con Zefiro</strong>.
+          </>
+        ),
+      },
+      {
         id: "team-zefiro",
         title: "Team: Zefiro, budget condiviso e avvisi",
         body: (

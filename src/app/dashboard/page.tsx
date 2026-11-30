@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ZefiroBriefing from "@/components/ZefiroBriefing";
+import { tourStartsAutomatically } from "@/lib/tour";
 import ContactTodayCard from "@/components/ContactTodayCard";
 import { Suspense } from "react";
 import DepartureCalendar from "@/components/DepartureCalendar";
@@ -117,6 +118,8 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
   // Il bonus di benvenuto è dell'agenzia: un collaboratore non lo vede
   const bonus = isMember ? null : welcomeBonus((me as { created_at?: string } | null)?.created_at);
   const onboardingStatus = (onboarding as OnboardingStatus | null) ?? null;
+  // Per chi si è appena registrato il giro guidato di Zefiro sostituisce la vecchia lista di benvenuto
+  const tourAuto = !isMember && tourStartsAutomatically((me as { created_at?: string } | null)?.created_at, onboardingStatus?.seen);
 
   const reconfirmRows = (openReconfirm as { supplier: string; status: string }[] | null) ?? [];
 
@@ -223,7 +226,7 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
         </div>
       </div>
 
-      {onboardingStatus && shouldShowWelcome(onboardingStatus, agencySteps(onboardingStatus), reopenStart) && (
+      {onboardingStatus && !tourAuto && shouldShowWelcome(onboardingStatus, agencySteps(onboardingStatus), reopenStart) && (
         <WelcomeZefiro steps={agencySteps(onboardingStatus)} name={String((me as { full_name?: string | null } | null)?.full_name ?? "").split(" ")[0] || undefined} reopen={reopenStart} />
       )}
 

@@ -57,6 +57,9 @@ export default function ZefiroFloating() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [mood, setMood] = useState<"idle" | "happy">("idle");
   const [hint, setHint] = useState(false);
+  // Durante il giro guidato Zefiro grande prende il suo posto; a giro finito ricompare dove l'hai lasciato
+  const [tourActive, setTourActive] = useState(false);
+  const [landing, setLanding] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ startX: number; startY: number; originX: number; originY: number; moved: boolean } | null>(null);
   const fractions = useRef<{ fx: number; fy: number } | null>(null);
@@ -101,6 +104,18 @@ export default function ZefiroFloating() {
     };
     window.addEventListener(ZEFIRO_RESET_EVENT, reset);
 
+    const onTour = (event: Event) => {
+      const active = Boolean((event as CustomEvent<{ active: boolean }>).detail?.active);
+      setTourActive(active);
+      if (!active) {
+        fractions.current = readStored();
+        apply();
+        setLanding(true);
+        setTimeout(() => setLanding(false), 900);
+      }
+    };
+    window.addEventListener("zefiro:tour", onTour);
+
     // Primo saluto, una volta sola
     let hideTimer: ReturnType<typeof setTimeout> | undefined;
     let showTimer: ReturnType<typeof setTimeout> | undefined;
@@ -117,6 +132,7 @@ export default function ZefiroFloating() {
     return () => {
       window.removeEventListener("resize", apply);
       window.removeEventListener(ZEFIRO_RESET_EVENT, reset);
+      window.removeEventListener("zefiro:tour", onTour);
       clearTimeout(showTimer);
       clearTimeout(hideTimer);
     };
@@ -230,8 +246,8 @@ export default function ZefiroFloating() {
   return (
     <div
       ref={containerRef}
-      className="fixed z-40 print:hidden"
-      style={{ left: pos.x, top: pos.y, width: size, height: size, touchAction: "none" }}
+      className={`fixed z-40 print:hidden ${landing ? "zf-enter" : ""}`}
+      style={{ left: pos.x, top: pos.y, width: size, height: size, touchAction: "none", visibility: tourActive ? "hidden" : undefined }}
     >
       <div
         role="button"

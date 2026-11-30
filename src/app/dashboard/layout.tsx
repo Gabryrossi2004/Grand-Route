@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
@@ -14,6 +15,8 @@ import { ZefiroStyleProvider } from "@/components/ZefiroStyle";
 import { isTradeKind } from "@/lib/network/kinds";
 import { adoptSignupDraft } from "@/lib/network/server";
 import { getTeamContext } from "@/lib/team";
+import GuidedTour from "@/components/tour/GuidedTour";
+import { tourStartsAutomatically } from "@/lib/tour";
 
 export default async function DashboardLayout({
   children,
@@ -34,8 +37,10 @@ export default async function DashboardLayout({
   let isAdmin = false;
   let ordersTodo = 0;
   let mailUnread = 0;
+  let tourAuto = false;
+  let tourName: string | undefined;
   if (user) {
-    const [{ data }, { data: ownData }, { count }, { data: adminFlag }, { data: todo }, { data: mailCount }] = await Promise.all([
+    const [{ data }, { data: ownData }, { count }, { data: adminFlag }, { data: todo }, { data: mailCount }, { data: tourRow }] = await Promise.all([
       supabase.from("profiles").select("*").eq("id", team?.companyId ?? user.id).single(),
       isMember
         ? supabase.from("profiles").select("ui_font_size, ui_font_family, suspended_at, is_traveler").eq("id", user.id).maybeSingle()
@@ -53,7 +58,12 @@ export default async function DashboardLayout({
       supabase.rpc("network_todo_counts"),
       // Posta non letta (0 se la migrazione 0067 non c'è ancora)
       supabase.rpc("mail_unread_count"),
+      // Giro guidato di Zefiro: parte da solo per chi si è registrato da poco e non l'ha ancora visto
+      supabase.from("profiles").select("created_at, onboarding_seen, full_name").eq("id", user.id).maybeSingle(),
     ]);
+    const me = tourRow as { created_at?: string; onboarding_seen?: boolean; full_name?: string | null } | null;
+    tourAuto = !isMember && tourStartsAutomatically(me?.created_at, me?.onboarding_seen);
+    tourName = String(me?.full_name ?? "").trim().split(" ")[0] || undefined;
     own = (ownData as OwnPrefs | null) ?? null;
     mailUnread = typeof mailCount === "number" ? mailCount : 0;
     isAdmin = adminFlag === true;
@@ -111,6 +121,11 @@ export default async function DashboardLayout({
       </HeaderAutoHide>
       <main className="mx-auto max-w-7xl px-3 py-10 sm:px-6">{children}</main>
       {isAvatarVisible(profile?.ai_preferences) && <ZefiroFloating />}
+      {user && (
+        <Suspense fallback={null}>
+          <GuidedTour auto={tourAuto} name={tourName} userId={user.id} titolareAzienda={Boolean(team?.isTitolare && team?.accountMode === "azienda")} />
+        </Suspense>
+      )}
     </div>
     </ZefiroStyleProvider>
   );

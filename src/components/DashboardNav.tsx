@@ -55,6 +55,7 @@ const navItems: NavItem[] = [
       { href: "/dashboard/sconto", label: "Sconto Rotta", hint: "Viaggi verificati e sconto sul piano" },
       { href: "/dashboard/invita", label: "Invita un collega", hint: "−20% per 3 mesi a entrambi" },
       { href: "/dashboard/settings/guida", label: "Guida all'uso" },
+      { href: "/dashboard?giro=1", label: "Rifai il giro con Zefiro", hint: "Il tutorial guidato, con dati di esempio" },
       { href: "/dashboard?iniziare=1", label: "Per iniziare", hint: "Riapri la lista di benvenuto" },
     ],
   },
@@ -163,7 +164,7 @@ export default function DashboardNav({
   }, [groupOpen, mobileOpen]);
 
   return (
-    <div ref={wrapRef} className="relative text-sm">
+    <div ref={wrapRef} data-tour="nav" className="relative text-sm">
       {/* Computer */}
       <nav className="hidden items-center gap-1 xl:flex" aria-label="Menù principale">
         {items.map((item) => {

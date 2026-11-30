@@ -61,7 +61,7 @@ export default function ZefiroBriefing({ items, hour, view }: { items: BriefingI
   const trips = sorted.filter((i) => (i.area ?? "viaggi") === "viaggi");
   const money = sorted.filter((i) => i.area === "contabilita");
   return (
-    <section className="rounded-2xl border border-[#e6d7bb] bg-gradient-to-b from-white to-[#faf7ee] p-5 shadow-sm">
+    <section data-tour="briefing" className="rounded-2xl border border-[#e6d7bb] bg-gradient-to-b from-white to-[#faf7ee] p-5 shadow-sm">
       <div className="flex items-center gap-3 border-b border-[#e6d7bb] pb-3">
         <Zefiro size={64} className="shrink-0" />
         <div className="min-w-0 flex-1">
