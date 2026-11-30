@@ -118,7 +118,11 @@ export default async function SettingsPage() {
         <ChevronRight size={16} className="shrink-0 text-slate-500" />
       </Link>
 
-      {titolare && <LogoUploader logoUrl={(profile as Profile).logo_url} initialShape={parseLogoShape((profile as Profile).logo_shape)} />}
+      {titolare && (
+        <div id="logo" className="scroll-mt-24">
+          <LogoUploader logoUrl={(profile as Profile).logo_url} initialShape={parseLogoShape((profile as Profile).logo_shape)} />
+        </div>
+      )}
 
       <SettingsForm profile={profile as Profile} canEditAgency={titolare} />
 

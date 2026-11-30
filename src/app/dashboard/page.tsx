@@ -1,10 +1,10 @@
 import Link from "next/link";
 import ZefiroBriefing from "@/components/ZefiroBriefing";
-import { tourStartsAutomatically } from "@/lib/tour";
+import { redirect } from "next/navigation";
 import ContactTodayCard from "@/components/ContactTodayCard";
 import { Suspense } from "react";
 import DepartureCalendar from "@/components/DepartureCalendar";
-import { buildAccountingBriefing, buildBriefing, type AccountingBriefingData } from "@/lib/agencyBriefing";
+import { buildAccountingBriefing, buildBriefing, buildSetupBriefing, type AccountingBriefingData, type SetupData } from "@/lib/agencyBriefing";
 import { riconfermaDays } from "@/lib/opsSheet";
 import { romeToday } from "@/lib/destinationInfo";
 import { Plane, Users } from "lucide-react";
@@ -12,12 +12,10 @@ import { createClient } from "@/lib/supabase/server";
 import { getTeamContext, getTeamPeople } from "@/lib/team";
 import type { Trip, TripChecklistItem } from "@/lib/types";
 import { formatEuro, getDisplayPrice } from "@/lib/price";
-import WelcomeZefiro from "@/components/WelcomeZefiro";
 import RottaCard from "@/components/RottaCard";
 import WelcomeBonusBanner from "@/components/WelcomeBonusBanner";
 import { welcomeBonus } from "@/lib/welcomeBonus";
 import type { RottaSummary } from "@/lib/rotta";
-import { agencySteps, shouldShowWelcome, type OnboardingStatus } from "@/lib/onboarding";
 
 function dateLabel(value: string) {
   return new Date(value).toLocaleDateString("it-IT", { weekday: "short", day: "numeric", month: "short" });
@@ -29,9 +27,9 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
   // Dati dell'agenzia (per un collaboratore: quelli dell'agenzia in cui lavora)
   const companyId = team?.companyId ?? "";
   const isMember = team?.isMember ?? false;
-  // «Per iniziare» dal menu Account: Zefiro riapre la lista dei primi passi
   const sp = await searchParams;
-  const reopenStart = Boolean(sp.iniziare);
+  // La vecchia lista «Per iniziare» è stata sostituita dal giro guidato: i vecchi collegamenti aprono il giro
+  if (sp.iniziare) redirect("/dashboard?giro=1");
 
   const [{ data: trips }, { count: clientsCount }] = await Promise.all([
     supabase.from("trips").select("*").eq("owner_id", companyId),
@@ -54,7 +52,7 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
   // Riconferme ai fornitori ancora aperte (scheda operativa; niente se la tabella non c'è ancora):
   // parte insieme alle altre richieste, non dopo, per non allungare l'attesa.
   const reconfirmDays = riconfermaDays(romeToday());
-  const [{ data: pendingItems }, { data: paidIncome }, { data: unreadClientMessages }, { data: dueIncome }, { data: briefingClients }, { data: openReconfirm }, { data: accounting }, { data: onboarding }, { data: me }, { data: rotta }] = await Promise.all([
+  const [{ data: pendingItems }, { data: paidIncome }, { data: unreadClientMessages }, { data: dueIncome }, { data: briefingClients }, { data: openReconfirm }, { data: accounting }, { data: me }, { data: rotta }, { data: setup }] = await Promise.all([
     tripIds.length
       ? supabase
           .from("trip_checklist_items")
@@ -108,18 +106,15 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
     // Fatture e ordini tra partner per la colonna «Contabilità» (vuoto se la migrazione 0068 non c'è ancora)
     // (rete Partner: per ora solo del fondatore)
     isMember ? Promise.resolve({ data: null }) : supabase.rpc("network_accounting_briefing"),
-    // Lista «Per iniziare» (vuota se la migrazione 0072 non c'è ancora): la prepara chi ha aperto l'agenzia
-    isMember ? Promise.resolve({ data: null }) : supabase.rpc("onboarding_status"),
     supabase.from("profiles").select("full_name, created_at").eq("id", team?.userId ?? "").maybeSingle(),
     // Sconto Rotta (vuoto se la migrazione 0073 non c'è ancora): riguarda il piano, lo vedono i titolari
     team && !team.isTitolare ? Promise.resolve({ data: null }) : supabase.rpc("rotta_summary"),
+    // Impostazioni dell'agenzia ancora da completare (logo, termini, numero SOS): le ricorda il briefing al titolare
+    isMember ? Promise.resolve({ data: null }) : supabase.from("profiles").select("logo_url, terms_and_conditions, emergency_phone").eq("id", companyId).maybeSingle(),
   ]);
   const rottaSummary = (rotta as RottaSummary | null) ?? null;
   // Il bonus di benvenuto è dell'agenzia: un collaboratore non lo vede
   const bonus = isMember ? null : welcomeBonus((me as { created_at?: string } | null)?.created_at);
-  const onboardingStatus = (onboarding as OnboardingStatus | null) ?? null;
-  // Per chi si è appena registrato il giro guidato di Zefiro sostituisce la vecchia lista di benvenuto
-  const tourAuto = !isMember && tourStartsAutomatically((me as { created_at?: string } | null)?.created_at, onboardingStatus?.seen);
 
   const reconfirmRows = (openReconfirm as { supplier: string; status: string }[] | null) ?? [];
 
@@ -149,6 +144,7 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
       }[] | null) ?? [],
   });
   briefing.push(...buildAccountingBriefing(accounting as AccountingBriefingData | null, romeToday()));
+  briefing.push(...buildSetupBriefing(setup as SetupData | null));
   const romeHour = Number(new Date().toLocaleString("en-GB", { hour: "2-digit", hour12: false, timeZone: "Europe/Rome" }));
 
   const unreadByTrip = new Map<string, number>();
@@ -225,10 +221,6 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
           <p className="mt-1 text-sm text-[#cbbfa6]">Incassato reale</p>
         </div>
       </div>
-
-      {onboardingStatus && !tourAuto && shouldShowWelcome(onboardingStatus, agencySteps(onboardingStatus), reopenStart) && (
-        <WelcomeZefiro steps={agencySteps(onboardingStatus)} name={String((me as { full_name?: string | null } | null)?.full_name ?? "").split(" ")[0] || undefined} reopen={reopenStart} />
-      )}
 
       {bonus && <WelcomeBonusBanner bonus={bonus} />}
 

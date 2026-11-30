@@ -1,6 +1,6 @@
 // Giro guidato di Zefiro per le agenzie: le tappe, i dati di esempio e quando parte da solo.
 
-// Il giro parte da solo per chi si registra dopo questa data; chi c'era già conserva la vecchia lista «Per iniziare».
+// Il giro parte da solo per chi si registra dopo questa data (la vecchia lista «Per iniziare» per le agenzie non c'è più).
 // (Si può rifare in ogni momento da Account → «Rifai il giro con Zefiro».)
 export const TOUR_FROM = "2026-11-30T00:00:00Z";
 

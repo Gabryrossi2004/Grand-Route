@@ -57,7 +57,6 @@ const navItems: NavItem[] = [
       { href: "/dashboard/settings/guida", label: "Guida all'uso" },
       { href: "/dashboard/domande", label: "Le mie domande", hint: "Chiedi a Zefiro, o al team di Grand Route" },
       { href: "/dashboard?giro=1", label: "Rifai il giro con Zefiro", hint: "Il tutorial guidato, con dati di esempio" },
-      { href: "/dashboard?iniziare=1", label: "Per iniziare", hint: "Riapri la lista di benvenuto" },
     ],
   },
 ];

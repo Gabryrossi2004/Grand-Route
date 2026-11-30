@@ -422,3 +422,19 @@ export function buildAccountingBriefing(d: AccountingBriefingData | null | undef
   }
   return items;
 }
+
+// Impostazioni dell'agenzia ancora da completare: promemoria leggeri, in fondo al briefing, finché manca la cosa
+// (hanno preso il posto della vecchia lista «Per iniziare», sostituita dal giro guidato di Zefiro)
+export type SetupData = { logo_url: string | null; terms_and_conditions: string | null; emergency_phone: string | null };
+
+export function buildSetupBriefing(setup: SetupData | null): BriefingItem[] {
+  if (!setup) return [];
+  const items: BriefingItem[] = [];
+  if (!setup.logo_url)
+    items.push({ id: "setup-logo", tone: "info", text: "Manca il logo dell'agenzia: senza, i viaggi e le email ai clienti escono anonimi.", href: "/dashboard/settings#logo", score: 12 });
+  if (!setup.terms_and_conditions?.trim())
+    items.push({ id: "setup-terms", tone: "info", text: "Mancano i Termini e Condizioni: scrivili una volta e li ritrovi in ogni viaggio.", href: "/dashboard/settings#terms_and_conditions", score: 11 });
+  if (!setup.emergency_phone?.trim())
+    items.push({ id: "setup-sos", tone: "info", text: "Manca il numero di emergenza per il tasto SOS dei tuoi clienti in viaggio.", href: "/dashboard/settings#emergency_phone", score: 10 });
+  return items;
+}
