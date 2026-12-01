@@ -7,6 +7,7 @@ import { AlertTriangle, CalendarClock, Check, ChevronDown, Clock, CloudRain, Fil
 import { createClient } from "@/lib/supabase/client";
 import Modal from "@/components/Modal";
 import OrderForm from "@/components/orders/OrderForm";
+import CharterCard from "@/components/orders/CharterCard";
 import {
   addExtra,
   cancelOrder,
@@ -285,6 +286,7 @@ export default function OrderCard({ order, me, invoiceBase, defaultOpen = false,
             </p>
           )}
           {o.details && <p className="mt-3 whitespace-pre-line rounded-xl bg-[#faf3e6] p-3 text-sm text-slate-700">{o.details}</p>}
+          <CharterCard order={o} />
           {o.status === "rifiutato" && <p className="mt-3 text-sm text-slate-600">Rifiutato{o.decline_reason ? `: «${o.decline_reason}»` : "."}</p>}
           {o.phase === "penale" && (
             <div className="mt-3 rounded-xl bg-orange-50 p-3 text-sm text-orange-900">

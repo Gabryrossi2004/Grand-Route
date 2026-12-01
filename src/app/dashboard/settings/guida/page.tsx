@@ -646,7 +646,7 @@ const sections: Section[] = [
             fornitore viene avvisato. Il <strong>prezzo</strong> si sceglie <strong>a persona</strong> (il totale segue il numero di
             persone), <strong>a gruppo</strong> o altro; se il fornitore ha indicato un minimo o un massimo di persone, o i mesi in cui
             lavora, ricevi un avviso quando l&apos;ordine li supera o cade fuori stagione (si può inviare comunque).{" "}
-            <strong>In caso di maltempo</strong> l&apos;ordine riporta cosa si è concordato (fa parte dell&apos;accordo: se cambia va
+            Per le <strong>barche</strong> (noleggio, charter, gite) l&apos;ordine ha una <strong>scheda charter</strong>: porti e orari di imbarco e sbarco, imbarcazione, equipaggio, carburante (incluso, a consumo o pieno-pieno), cosa è incluso ed escluso, itinerario, <strong>caparra</strong> (percentuale e scadenza), saldo e <strong>cauzione</strong>. Le propone il profilo del fornitore (caparra, cauzione e carburante abituali) e la compilano le due parti insieme; se cambia dopo la conferma l&apos;ordine va riconfermato. Il fornitore segna quando ha ricevuto la caparra e la cauzione e quando l&apos;ha restituita: sono promemoria, i soldi non passano da Grand Route. <strong>In caso di maltempo</strong> l&apos;ordine riporta cosa si è concordato (fa parte dell&apos;accordo: se cambia va
             riconfermato) e il fornitore può mandare un avviso «maltempo» già il giorno prima. <br />
             Chi è fornitore entra direttamente nella sua <strong>Home</strong>: in alto le cose da fare (richieste da
             confermare, servizi da fatturare, fatture scadute, messaggi), poi i servizi di <strong>oggi</strong> e dei{" "}

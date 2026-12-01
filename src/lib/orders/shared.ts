@@ -60,6 +60,9 @@ export type OrderRow = {
   // allergie e diete dei partecipanti; cosa si fa in caso di maltempo (migrazione 0087)
   dietary?: string | null;
   weather_policy?: string | null;
+  // tipo del fornitore e presenza della scheda charter (migrazione 0088)
+  seller_kind?: string | null;
+  has_charter?: boolean;
 };
 
 export type InvoiceListRow = {

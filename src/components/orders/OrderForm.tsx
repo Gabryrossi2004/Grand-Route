@@ -276,6 +276,11 @@ export default function OrderForm({
         <p className="-mt-2 text-xs text-slate-500">Il fornitore indica {limits.min != null ? `da ${limits.min} ` : ""}{limits.max != null ? `fino a ${limits.max} ` : ""}persone.</p>
       ) : null}
 
+      {supplierKind === "barche" && mode === "create" && (
+        <p className="rounded-xl bg-sky-50 px-4 py-3 text-sm text-sky-950">
+          Per le barche, dopo l&apos;invio compili la <strong>scheda charter</strong> dentro l&apos;ordine: porti e orari, carburante, cosa è incluso, itinerario, caparra e cauzione.
+        </p>
+      )}
       {food && (
         <div className="rounded-xl border border-[#c58f2d] bg-[#fff8ea] p-4">
           <label className={`${label} flex items-center gap-1.5`} htmlFor="of-diet"><Utensils size={15} aria-hidden /> Allergie, intolleranze e diete dei partecipanti *</label>

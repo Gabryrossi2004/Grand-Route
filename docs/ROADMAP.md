@@ -28,6 +28,8 @@ Da riproporre al termine di ogni passo. Ultimo aggiornamento: 01/12/2026. Il det
 
 **Area fornitori — terzo passo, parte 2 (migrazione 0087, sul ramo `parte-2-famiglie`, da pubblicare dopo la prova):** allergie e intolleranze negli ordini (obbligatorie per i fornitori del cibo, in evidenza nella Home, nel foglio del giorno e nel calendario del fornitore), condizioni di maltempo nell'ordine (da riconfermare se cambiano) e avviso «maltempo» dal giorno prima, mesi di lavoro e avvisi fuori stagione, prezzo a persona / a gruppo con avvisi sul minimo e massimo di persone. Resta: modulo charter per le barche (cauzione, caparra, skipper, carburante, più giorni).
 
+**Modulo charter per le barche (migrazione 0088, sul ramo `modulo-charter`, da pubblicare dopo la parte 2):** scheda charter dentro l'ordine (porti e orari, imbarcazione, equipaggio, carburante, incluso/escluso, itinerario, caparra con scadenza e saldo, cauzione); condizioni abituali proposte dal profilo; riconferma se cambiano dopo la conferma; il fornitore segna caparra e cauzione ricevute/restituite (solo promemoria: Grand Route non incassa né custodisce denaro; chiarito nei Termini). Per l'avvocato: clausole su caparra e cauzione, cancellazione per maltempo, «noleggio senza skipper».
+
 **Appunti per i piani (da riempire mentre si costruisce):** già nel codice: 3 pacchetti di budget per Zefiro (start/plus/pro, in `src/lib/aiPricing.ts`), budget condiviso tra colleghi, sconto Rotta e invito −20%, prova gratuita di 30 giorni con budget di benvenuto. Dati reali di consumo: arrivano dalla prova con le colleghe (Amministrazione → Domande e idee mostra anche il costo AI delle risposte).
 
 ## Adesso

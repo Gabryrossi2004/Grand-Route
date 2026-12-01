@@ -215,6 +215,9 @@ export const KIND_FIELDS: Record<BusinessKind, FieldDef[]> = {
       showWhen: { key: "service_type", notIn: ["Noleggio senza skipper (bareboat)"] },
     },
     { key: "rental_unit", label: "Come si noleggia", type: "chips", required: true, options: ["A ore", "Mezza giornata", "Giornata intera", "Più giorni o settimana"] },
+    { key: "deposit_pct", label: "Caparra abituale (% del totale)", type: "number", help: "Si propone nella scheda charter degli ordini: si può cambiare caso per caso." },
+    { key: "caution_amount", label: "Cauzione abituale (importo)", type: "number", help: "Nella valuta dell'ordine. Si propone nella scheda charter." },
+    { key: "fuel_policy", label: "Carburante", type: "select", options: ["Incluso", "A consumo", "Pieno-pieno"] },
     { key: "season", label: "Periodo dell'anno in cui lavori", type: "text", placeholder: "Es. aprile – ottobre" },
     MONTHS,
     { key: "weather", label: "In caso di maltempo", type: "text", placeholder: "Es. si rimanda o si cambia percorso", help: "Una riga. Valgono comunque le condizioni del tuo contratto." },
@@ -404,6 +407,7 @@ export const PUBLIC_FIELD_LABELS: Record<string, string> = {
   portfolio: "Portfolio", photo_styles: "Cosa fotografa", deliverables: "Consegna", shoot_duration: "Durata di un servizio",
   airports: "Aeroporti", assist: "Assistenza", pax_max: "Persone assistite insieme", language_pairs: "Lingue",
   years_active: "Anni di lavoro con agenzie e tour operator", association: "Associazione", months: "Mesi in cui lavora",
+  deposit_pct: "Caparra richiesta (%)", caution_amount: "Cauzione richiesta", fuel_policy: "Carburante",
 };
 
 // I dati descrittivi da mostrare, nell'ordine del modulo di ogni famiglia: [etichetta, valori]

@@ -339,8 +339,10 @@ export default function TerminiPage() {
               alcuna assicurazione, non è assicurato né coassicurato né beneficiario delle polizze altrui, e non è parte
               di alcun rapporto assicurativo. Le informazioni su licenze, polizze e autorizzazioni inserite nei profili
               sono dichiarazioni dell&apos;utente: prima di affidare un servizio, l&apos;agenzia o il cliente deve
-              verificarle direttamente con il fornitore (ad esempio chiedendo copia della polizza). Chi usa Grand Route
-              tiene indenne Grand Route da richieste di terzi derivanti dai servizi resi o ricevuti tra professionisti.
+              verificarle direttamente con il fornitore (ad esempio chiedendo copia della polizza). Le schede charter e i promemoria
+              su caparra e cauzione sono strumenti per tenere traccia degli accordi presi tra le parti: Grand Route non
+              incassa, non custodisce e non garantisce caparre, cauzioni o altri pagamenti e non è parte del contratto di
+              noleggio. Chi usa Grand Route tiene indenne Grand Route da richieste di terzi derivanti dai servizi resi o ricevuti tra professionisti.
             </p>
           </section>
         </div>

@@ -9,6 +9,7 @@ import { checkInvoice, computeTotals, isValidIban, type InvoiceDoc, type Invoice
 import { buildDraft, DEFAULT_SETTINGS, partyFromProfile, type BillingSettings } from "@/lib/invoicing/draft";
 import { addDays, todayRome, type OrderRow } from "@/lib/orders/shared";
 import { ensureOrderThread } from "@/lib/actions/mail";
+import { charterPayload, checkCharter, type CharterInfo, type CharterInput } from "@/lib/charter";
 
 export type ActionResult<T = object> = ({ ok: true } & T) | { ok: false; error: string };
 
@@ -621,5 +622,55 @@ export async function setServiceDone(orderId: string, done: boolean): Promise<Ac
   revalidatePath("/rete/giorno");
   revalidatePath("/dashboard/trips", "layout");
   if (done) await notify({ order: orderId }, { title: "Servizio svolto", body: "Il fornitore ha segnato il servizio come svolto.", url: "/rete/lavori" });
+  return { ok: true };
+}
+
+
+// ---------------- Scheda charter delle barche (migrazione 0088) ----------------
+const NOT_READY_CHARTER = "Serve l'aggiornamento del database (migrazione 0088, in Supabase → SQL Editor).";
+const charterMessage = (m?: string) => (m && !/function|relation|schema cache|does not exist|permission denied|violates|check constraint/i.test(m) ? m : NOT_READY_CHARTER);
+
+export async function getCharter(orderId: string): Promise<ActionResult<{ info: CharterInfo }>> {
+  if (!UUID.test(orderId)) return { ok: false, error: "Ordine non trovato." };
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("network_charter_get", { p_order: orderId });
+  if (error) return { ok: false, error: charterMessage(error.message) };
+  if (!data) return { ok: false, error: "Ordine non trovato." };
+  return { ok: true, info: data as CharterInfo };
+}
+
+// Compila o cambia la scheda: se l'ordine era confermato e le condizioni cambiano, l'altra parte deve riconfermare
+export async function saveCharter(orderId: string, input: CharterInput): Promise<ActionResult<{ reconfirm: boolean }>> {
+  if (!UUID.test(orderId)) return { ok: false, error: "Ordine non trovato." };
+  const bad = checkCharter(input);
+  if (bad) return { ok: false, error: bad };
+  const supabase = await createClient();
+  await ensureOrderThread(orderId);
+  const { data, error } = await supabase.rpc("network_charter_set", { p_order: orderId, p: charterPayload(input) });
+  if (error) return { ok: false, error: charterMessage(error.message) };
+  const res = (data ?? {}) as { changed?: boolean; reconfirm?: boolean };
+  refresh();
+  revalidatePath("/rete/agenda");
+  if (res.changed) {
+    await orderEvent(orderId, res.reconfirm ? "Ha modificato la scheda charter: l'ordine va riconfermato." : "Ha compilato o aggiornato la scheda charter.");
+    await notify({ order: orderId }, { title: res.reconfirm ? "Scheda charter modificata: da riconfermare" : "Scheda charter aggiornata", body: "Controlla porti, orari, caparra e cauzione.", url: "/rete/lavori" });
+  }
+  return { ok: true, reconfirm: !!res.reconfirm };
+}
+
+// Il fornitore segna caparra e cauzione (promemoria: i soldi non passano da Grand Route)
+export async function trackCharter(orderId: string, field: "deposit_received" | "caution_received" | "caution_returned", on: boolean): Promise<ActionResult> {
+  if (!UUID.test(orderId) || !["deposit_received", "caution_received", "caution_returned"].includes(field)) return { ok: false, error: "Dati non validi." };
+  const user = await getNetworkUser();
+  if (!user) return { ok: false, error: "Accedi di nuovo." };
+  const supabase = await createClient();
+  await ensureOrderThread(orderId);
+  const { error } = await supabase.rpc("network_charter_track", { p_order: orderId, p_field: field, p_on: on });
+  if (error) return { ok: false, error: charterMessage(error.message) };
+  refresh();
+  if (on) {
+    const text = field === "deposit_received" ? "Caparra ricevuta" : field === "caution_received" ? "Cauzione ricevuta" : "Cauzione restituita";
+    await notify({ order: orderId }, { title: text, body: "Il fornitore l'ha segnato nella scheda charter.", url: "/rete/lavori" });
+  }
   return { ok: true };
 }
