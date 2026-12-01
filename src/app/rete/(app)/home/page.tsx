@@ -18,8 +18,8 @@ export default async function SupplierHome({ searchParams }: { searchParams: Pro
   const reopenStart = Boolean((await searchParams).iniziare);
 
   const [agendaRes, { data: acc }, { data: profile }, { count: filesCount }, { data: unread }, { data: collab }, { data: mail }, { data: drafts }, { data: onboarding }] = await Promise.all([
-    // 60 giorni: servizi dei prossimi giorni e richieste da confermare anche più avanti
-    supabase.rpc("network_agenda", { p_from: today, p_to: addDays(today, 60) }),
+    // dagli ultimi 3 giorni (da segnare come svolti) a 58 giorni avanti (richieste da confermare anche più avanti)
+    supabase.rpc("network_agenda", { p_from: addDays(today, -3), p_to: addDays(today, 58) }),
     supabase.rpc("network_accounting_briefing"),
     supabase.from("network_profiles").select("business_name, status, cover_path, logo_path, tagline, gallery, listed").eq("user_id", user.id).maybeSingle(),
     supabase.from("network_files").select("id", { count: "exact", head: true }).eq("user_id", user.id),

@@ -675,7 +675,14 @@ const sections: Section[] = [
             hai una <strong>collaborazione attiva</strong> vedono i tuoi giorni non disponibili nella tua scheda e,
             quando ti ordinano un servizio, ricevono un avviso se scelgono una data in cui non ci sei. Puoi mostrare
             anche i giorni già impegnati con altri servizi, senza dettagli. Non vedono mai motivi, note, clienti o
-            luoghi. Il collegamento con il calendario del telefono non c&apos;è ancora.
+            luoghi. In fondo all&apos;Agenda, <strong>«Calendario sul telefono»</strong> ti dà un indirizzo segreto da aggiungere una volta
+            sola a Google Calendar, Apple Calendario o Outlook: i servizi nuovi, spostati o annullati compaiono da soli.{" "}
+            <strong>Foglio del giorno</strong>: da Home e Agenda apri la pagina con tutto quello che serve per la giornata (orari,
+            punti d&apos;incontro, clienti, telefoni, note), con il tasto <strong>Stampa / Salva PDF</strong> per averla anche senza
+            connessione. Il giorno del servizio puoi usare <strong>«Avvisa l&apos;agenzia»</strong> («sono sul posto», «sono in
+            ritardo di… minuti», «non trovo il cliente», «problema con il mezzo»): l&apos;avviso arriva sul telefono dell&apos;agenzia
+            e resta nella conversazione del servizio. A fine servizio premi <strong>«Servizio svolto»</strong>: l&apos;agenzia lo
+            vede e il servizio è pronto da fatturare (puoi toglierlo finché non è in fattura).
           </>
         ),
       },

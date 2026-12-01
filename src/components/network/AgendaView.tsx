@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, ClipboardList } from "lucide-react";
 import ServiceCard from "@/components/network/ServiceCard";
 import ReminderSettings from "@/components/network/ReminderSettings";
 import ReminderDrafts, { type ReminderDraft } from "@/components/network/ReminderDrafts";
+import CalendarSync from "@/components/network/CalendarSync";
 import CalendarEvents, { type CalEvent } from "@/components/network/CalendarEvents";
 import type { ReminderPrefs } from "@/lib/actions/agenda";
 import { addDays, fmtMoney } from "@/lib/orders/shared";
@@ -109,6 +110,11 @@ export default function AgendaView({
                 <p className={`mb-1.5 flex items-center gap-2 text-sm font-semibold capitalize ${isToday ? "text-[#233c5e]" : "text-slate-600"}`}>
                   {dayLabel(d)}
                   {isToday && <span className="rounded-full bg-[#233c5e] px-2 py-0.5 text-[11px] font-semibold normal-case text-white">Oggi</span>}
+                  {items.length > 0 && (
+                    <Link href={`/rete/giorno?data=${d}`} className="ml-auto inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[#e6d7bb] bg-white px-2.5 text-xs font-semibold normal-case text-[#233c5e] hover:bg-[#faf3e6]">
+                      <ClipboardList size={14} aria-hidden /> Foglio del giorno
+                    </Link>
+                  )}
                 </p>
                 {dayEvents.length > 0 && (
                   <div className="mb-2 flex flex-wrap gap-1.5">
@@ -193,6 +199,7 @@ export default function AgendaView({
       )}
       {vista === "mese" && <p className="mt-2 text-xs text-slate-500">Tocca un giorno per vedere i servizi di quella settimana.</p>}
 
+      <CalendarSync />
       <CalendarEvents events={events} today={today} share={share} />
       <ReminderSettings initial={prefs} sellerName={sellerName} today={today} />
     </div>

@@ -8,6 +8,7 @@ import { confirmOrder } from "@/lib/actions/orders";
 import { markReconfirmReceived } from "@/lib/actions/agenda";
 import { PHASES, fmtDate, fmtMoney } from "@/lib/orders/shared";
 import { kindLabel } from "@/lib/network/kinds";
+import ServiceActions from "@/components/network/ServiceActions";
 import { mapsLink, needsReconfirm, telLink, waitingForMe, type AgendaRow } from "@/lib/network/agenda";
 
 // Un servizio in Home e in Agenda, pensato per il telefono: orario grande e tasti larghi
@@ -131,6 +132,7 @@ export default function ServiceCard({ row, me, today, showDate = false }: { row:
           <MessageSquare size={16} /> {row.thread_id ? "Messaggi" : "Dettagli"}
         </Link>
       </div>
+      <ServiceActions row={{ ...row, done: !!row.done }} today={today} />
     </article>
   );
 }

@@ -31,7 +31,10 @@ export default function SupplierHomeView({ me, today, hour, agendaError, agenda,
   const steps = onboarding ? supplierSteps(onboarding) : [];
   const showWelcome = !!onboarding && shouldShowWelcome(onboarding, steps, reopenStart);
   const user = { id: me };
-  const rows = agenda.filter((r) => r.phase !== "svolto" && r.phase !== "fatturato");
+  // i servizi già svolti non si mostrano, tranne quelli di oggi che il fornitore ha appena segnato come svolti
+  const rows = agenda.filter((r) => (r.phase !== "svolto" && r.phase !== "fatturato") || (r.phase === "svolto" && !!r.done && onDay(r, today)));
+  // servizi finiti da poco che il fornitore non ha ancora confermato come svolti
+  const toMarkDone = agenda.filter((r) => r.role === "seller" && r.status === "confermato" && r.phase === "svolto" && !r.done && (r.end_date ?? r.service_date) <= today);
   const toConfirm = rows.filter((r) => waitingForMe(r, user.id));
   const todayRows = rows.filter((r) => onDay(r, today) && !waitingForMe(r, user.id));
   const next7 = Array.from({ length: 7 }, (_, i) => addDays(today, i + 1));
@@ -128,12 +131,31 @@ export default function SupplierHomeView({ me, today, hour, agendaError, agenda,
         </section>
       )}
 
+      {toMarkDone.length > 0 && (
+        <section id="da-segnare" className="scroll-mt-24">
+          <h2 className="mb-1 text-lg font-semibold text-[#233c5e]">Da segnare come svolti</h2>
+          <p className="mb-2 text-sm text-slate-600">Conferma i servizi che hai fatto: l&apos;agenzia lo vede e puoi poi fatturarli.</p>
+          <div className="space-y-3">
+            {toMarkDone.map((r) => (
+              <ServiceCard key={r.id} row={r} me={user.id} today={today} showDate />
+            ))}
+          </div>
+        </section>
+      )}
+
       <section>
-        <div className="mb-2 flex items-baseline justify-between gap-3">
+        <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h2 className="text-lg font-semibold text-[#233c5e]">Oggi</h2>
-          <Link href="/rete/agenda" className="inline-flex items-center gap-1 text-sm font-medium text-[#233c5e] underline">
-            <CalendarDays size={15} /> Agenda
-          </Link>
+          <span className="flex items-center gap-4">
+            {todayRows.length > 0 && (
+              <Link href="/rete/giorno" className="inline-flex min-h-9 items-center gap-1 text-sm font-semibold text-[#233c5e] underline">
+                <ClipboardList size={15} /> Foglio del giorno
+              </Link>
+            )}
+            <Link href="/rete/agenda" className="inline-flex min-h-9 items-center gap-1 text-sm font-medium text-[#233c5e] underline">
+              <CalendarDays size={15} /> Agenda
+            </Link>
+          </span>
         </div>
         {todayRows.length === 0 ? (
           <p className="rounded-2xl border border-dashed border-[#e6d7bb] bg-white/60 px-4 py-4 text-sm text-slate-600">Oggi non hai servizi in programma.</p>

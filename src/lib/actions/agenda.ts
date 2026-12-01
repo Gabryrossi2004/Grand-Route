@@ -167,3 +167,13 @@ export async function checkAvailability(userId: string, from: string, to?: strin
   if (busy > 0) return { ok: true, state: "impegnato", days: busy };
   return { ok: true, state: "libero", days: 0 };
 }
+
+// Indirizzo segreto del calendario sul telefono (migrazione 0082). Con renew = true se ne crea uno nuovo e il vecchio smette di funzionare.
+export async function getCalendarToken(renew = false): Promise<Result<{ token: string }>> {
+  const user = await getNetworkUser();
+  if (!user) return { ok: false, error: "Accedi di nuovo." };
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("network_calendar_token", { p_rotate: renew });
+  if (error || typeof data !== "string") return { ok: false, error: "Serve l'aggiornamento del database (migrazione 0082, in Supabase → SQL Editor)." };
+  return { ok: true, token: data };
+}

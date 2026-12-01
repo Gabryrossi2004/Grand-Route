@@ -1,0 +1,107 @@
+import Link from "next/link";
+import { CalendarDays, ChevronLeft, ChevronRight, MapPin, MessageSquare, Phone, Users } from "lucide-react";
+import ServiceActions from "@/components/network/ServiceActions";
+import PrintButton from "@/components/network/PrintButton";
+import { addDays, fmtDate, PHASES } from "@/lib/orders/shared";
+import { dayLabel, mapsLink, onDay, telLink, waitingForMe, type AgendaRow } from "@/lib/network/agenda";
+import { kindLabel } from "@/lib/network/kinds";
+
+// Foglio del giorno: tutto quello che serve per una giornata di lavoro in una pagina (orari, punti d'incontro, clienti,
+// telefoni, note), comoda sul telefono e pronta da stampare o salvare in PDF.
+export default function DaySheet({ rows, error, day, today, me, name }: { rows: AgendaRow[]; error: boolean; day: string; today: string; me: string; name: string }) {
+  const user = { id: me };
+  const items = rows.filter((r) => onDay(r, day));
+  const timed = items.filter((r) => r.start_time);
+  const untimed = items.filter((r) => !r.start_time);
+  const list = [...timed, ...untimed];
+  const nav = "inline-flex h-11 min-w-11 items-center justify-center rounded-xl border border-[#e6d7bb] bg-white px-3 text-sm font-semibold text-[#233c5e] transition hover:bg-[#faf3e6] active:scale-[0.97]";
+  const href = (d: string) => (d === today ? "/rete/giorno" : `/rete/giorno?data=${d}`);
+  const act = "inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[#e6d7bb] bg-white px-3 text-sm font-semibold text-[#233c5e] transition hover:bg-[#faf3e6] active:scale-[0.97] print:hidden";
+
+  return (
+    <div>
+      <div className="print:hidden">
+        <p className="eyebrow">Foglio del giorno</p>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <Link href={href(addDays(day, -1))} className={nav} aria-label="Giorno precedente"><ChevronLeft size={18} /></Link>
+          <Link href={href(today)} className={nav}>Oggi</Link>
+          <Link href={href(addDays(day, 1))} className={nav} aria-label="Giorno successivo"><ChevronRight size={18} /></Link>
+          <Link href={`/rete/agenda?data=${day}`} className={`${nav} gap-1.5`}><CalendarDays size={16} /> Agenda</Link>
+          <span className="ml-auto"><PrintButton /></span>
+        </div>
+      </div>
+      <p className="hidden text-xs font-semibold uppercase tracking-widest text-slate-500 print:block">Grand Route · Foglio del giorno{name ? ` · ${name}` : ""}</p>
+      <h1 className="mt-3 text-3xl capitalize text-[#233c5e] print:mt-1">{dayLabel(day, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</h1>
+      <p className="mt-1 text-sm text-slate-600">{list.length === 0 ? "Nessun servizio" : list.length === 1 ? "1 servizio" : `${list.length} servizi`}</p>
+
+      {error && (
+        <p className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">Per usare il foglio serve l&apos;aggiornamento del database (migrazione 0069, in Supabase → SQL Editor).</p>
+      )}
+
+      {list.length === 0 && !error ? (
+        <p className="mt-6 rounded-2xl border border-dashed border-[#e6d7bb] bg-white/60 px-4 py-6 text-center text-slate-600 print:hidden">
+          Nessun servizio in questo giorno. Usa le frecce per cambiare giorno.
+        </p>
+      ) : (
+        <ol className="mt-5 space-y-4 print:space-y-3">
+          {list.map((r) => {
+            const waiting = waitingForMe(r, user.id);
+            const phase = PHASES[r.phase];
+            const multi = r.end_date && r.end_date !== r.service_date;
+            const thread = r.thread_id ? `/rete/posta/${r.thread_id}` : r.role === "seller" ? "/rete/lavori" : "/rete/lavori?vista=ordini";
+            return (
+              <li key={`${r.id}`} className="break-inside-avoid rounded-2xl border border-[#e6d7bb] bg-white p-4 shadow-sm print:rounded-lg print:border-slate-400 print:shadow-none">
+                <div className="flex items-start gap-3">
+                  <div className="w-[4.5rem] shrink-0 rounded-xl bg-[#faf3e6] px-1 py-2 text-center print:bg-transparent">
+                    <p className={r.start_time ? "text-2xl font-semibold leading-tight text-[#233c5e]" : "text-xs font-semibold leading-tight text-[#233c5e]"}>
+                      {r.start_time ? r.start_time.slice(0, 5) : multi ? "Più giorni" : "Orario da definire"}
+                    </p>
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${waiting ? "bg-amber-100 text-amber-900" : phase.tone}`}>{waiting ? "Da confermare" : phase.label}</span>
+                      {r.reconfirmed && <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">Riconfermato</span>}
+                    </div>
+                    <h2 className="mt-1 text-lg font-semibold leading-snug text-slate-900">{r.title}</h2>
+                    <p className="text-sm text-slate-700">
+                      {r.role === "seller" ? "Per " : "Da "}
+                      <span className="font-semibold">{r.counterpart_name}</span> · {kindLabel(r.counterpart_kind)}
+                      {r.counterpart_phone && (
+                        <>
+                          {" · "}
+                          <a href={telLink(r.counterpart_phone)} className="font-semibold text-[#233c5e] underline">{r.counterpart_phone}</a>
+                        </>
+                      )}
+                    </p>
+                    <dl className="mt-2 space-y-1 text-[15px] text-slate-800">
+                      {r.place && (
+                        <div className="flex items-start gap-1.5"><MapPin size={16} className="mt-0.5 shrink-0 text-[#c58f2d]" aria-hidden /><dt className="sr-only">Punto d&apos;incontro</dt><dd>{r.place}</dd></div>
+                      )}
+                      {(r.pax || r.lead_name) && (
+                        <div className="flex items-start gap-1.5">
+                          <Users size={16} className="mt-0.5 shrink-0 text-[#c58f2d]" aria-hidden />
+                          <dt className="sr-only">Persone</dt>
+                          <dd>{[r.pax ? `${r.pax} ${r.pax === 1 ? "persona" : "persone"}` : null, r.lead_name ? `cliente: ${r.lead_name}` : null].filter(Boolean).join(" · ")}</dd>
+                        </div>
+                      )}
+                      {multi && <div className="pl-6 text-sm text-slate-600">Dal {fmtDate(r.service_date, { day: "numeric", month: "long" })} al {fmtDate(r.end_date, { day: "numeric", month: "long" })}</div>}
+                      {r.reference && <div className="pl-6 text-sm text-slate-600">Pratica: {r.reference}</div>}
+                    </dl>
+                    {r.details && <p className="mt-2 whitespace-pre-line rounded-lg bg-[#faf7ee] px-3 py-2 text-sm text-slate-800 print:bg-transparent print:px-0">{r.details}</p>}
+                  </div>
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2 print:hidden">
+                  {r.counterpart_phone && <a href={telLink(r.counterpart_phone)} className={act}><Phone size={16} /> Chiama</a>}
+                  {r.place && <a href={mapsLink(r.place)} target="_blank" rel="noopener noreferrer" className={act}><MapPin size={16} /> Mappa</a>}
+                  <Link href={thread} className={act}><MessageSquare size={16} /> {r.thread_id ? "Messaggi" : "Dettagli"}</Link>
+                </div>
+                <ServiceActions row={{ ...r, done: !!r.done }} today={today} />
+              </li>
+            );
+          })}
+        </ol>
+      )}
+      <p className="mt-6 hidden text-center text-xs text-slate-500 print:block">Stampato da Grand Route · grandroute.it</p>
+    </div>
+  );
+}

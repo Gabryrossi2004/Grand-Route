@@ -23,6 +23,8 @@ export type AgendaRow = {
   currency: string;
   thread_id: string | null;
   reconfirmed: boolean;
+  // il fornitore ha segnato «Servizio svolto» (migrazione 0082)
+  done?: boolean;
 };
 
 // Tocca a me confermare (richiesta nuova o modifica fatta dall'altra parte)

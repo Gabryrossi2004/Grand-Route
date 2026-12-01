@@ -561,3 +561,60 @@ export async function sendReminder(invoiceId: string): Promise<ActionResult> {
   revalidatePath(`/rete/fatture/${invoiceId}`);
   return { ok: true };
 }
+
+// ---------------- Strumenti del fornitore sul campo (migrazione 0082) ----------------
+const NOT_READY_FIELD = "Serve l'aggiornamento del database (migrazione 0082, in Supabase → SQL Editor).";
+const fieldMessage = (m?: string) => (m && !/function|relation|schema cache|does not exist|permission denied/i.test(m) ? m : NOT_READY_FIELD);
+
+export type AlertKind = "arrivato" | "ritardo" | "non_si_trova" | "problema_mezzo" | "problema" | "altro";
+const ALERT_KINDS: AlertKind[] = ["arrivato", "ritardo", "non_si_trova", "problema_mezzo", "problema", "altro"];
+// Gli avvisi che richiedono di muoversi subito arrivano anche per email
+const ALERT_URGENT: AlertKind[] = ["non_si_trova", "problema_mezzo", "problema"];
+
+// Il fornitore avvisa l'agenzia dal posto («sono in ritardo di 15 minuti», «non trovo il cliente»…):
+// finisce nella conversazione del servizio e arriva una notifica sul telefono dell'agenzia
+export async function sendServiceAlert(orderId: string, kind: AlertKind, minutes?: number, note?: string): Promise<ActionResult<{ text: string }>> {
+  if (!UUID.test(orderId) || !ALERT_KINDS.includes(kind)) return { ok: false, error: "Avviso non valido." };
+  const user = await getNetworkUser();
+  if (!user) return { ok: false, error: "Accedi di nuovo." };
+  const supabase = await createClient();
+  // la conversazione del servizio deve esistere perché l'avviso ci arrivi
+  const th = await ensureOrderThread(orderId);
+  const { data, error } = await supabase.rpc("network_order_alert", {
+    p_order: orderId,
+    p_kind: kind,
+    p_minutes: kind === "ritardo" ? Math.round(Number(minutes) || 0) : null,
+    p_note: (note ?? "").trim().slice(0, 300) || null,
+  });
+  if (error) return { ok: false, error: fieldMessage(error.message) };
+  const text = typeof data === "string" ? data : "Avviso inviato.";
+  refresh();
+  revalidatePath("/rete/agenda");
+  revalidatePath("/rete/home");
+  revalidatePath("/rete/giorno");
+  const url = th.ok ? `/rete/posta/${th.threadId}` : "/rete/lavori";
+  await notify(
+    { order: orderId },
+    { title: kind === "ritardo" ? "Il fornitore è in ritardo" : kind === "arrivato" ? "Il fornitore è sul posto" : "Avviso dal fornitore", body: text.replace(/^Avviso dal fornitore:\s*/, ""), url },
+    ALERT_URGENT.includes(kind) ? { subject: "Avviso urgente dal fornitore", text } : undefined,
+  );
+  return { ok: true, text };
+}
+
+// «Servizio svolto» (o toglierlo): lo segna il fornitore, dal giorno del servizio
+export async function setServiceDone(orderId: string, done: boolean): Promise<ActionResult> {
+  if (!UUID.test(orderId)) return { ok: false, error: "Servizio non trovato." };
+  const user = await getNetworkUser();
+  if (!user) return { ok: false, error: "Accedi di nuovo." };
+  const supabase = await createClient();
+  await ensureOrderThread(orderId);
+  const { error } = await supabase.rpc("network_order_set_done", { p_id: orderId, p_done: done });
+  if (error) return { ok: false, error: fieldMessage(error.message) };
+  refresh();
+  revalidatePath("/rete/agenda");
+  revalidatePath("/rete/home");
+  revalidatePath("/rete/giorno");
+  revalidatePath("/dashboard/trips", "layout");
+  if (done) await notify({ order: orderId }, { title: "Servizio svolto", body: "Il fornitore ha segnato il servizio come svolto.", url: "/rete/lavori" });
+  return { ok: true };
+}
