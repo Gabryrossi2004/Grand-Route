@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, BarChart3, CalendarDays, CheckCircle2, Circle, ClipboardList, FileText, Inbox, Mail, Plus, Receipt, Search, Users } from "lucide-react";
+import { ArrowRight, BadgeCheck, BarChart3, CalendarDays, CheckCircle2, Circle, ClipboardList, FileText, Inbox, Mail, Plus, Receipt, Search, ShieldAlert, ShieldCheck, Users } from "lucide-react";
 import ServiceCard from "@/components/network/ServiceCard";
 import { addDays } from "@/lib/orders/shared";
 import { dayLabel, onDay, waitingForMe, type AgendaRow } from "@/lib/network/agenda";
 import { greetingFor, type AccountingBriefingData } from "@/lib/agencyBriefing";
 import WelcomeZefiro from "@/components/WelcomeZefiro";
+import InstallApp from "@/components/network/InstallApp";
 import { progressOf, shouldShowWelcome, supplierSteps, type OnboardingStatus } from "@/lib/onboarding";
 
 type Tile = { label: string; count: number; href: string; icon: React.ReactNode; urgent?: boolean };
@@ -21,13 +22,14 @@ export type SupplierHomeData = {
   unread: unknown;
   collab: unknown;
   mail: unknown;
+  docs: { expired?: number; soon?: number; total?: number } | null;
   pendingAgencies: number;
   onboarding: OnboardingStatus | null;
   reopenStart: boolean;
 };
 
 // Home del fornitore (guida, autista, struttura…): cosa c'è oggi, cosa aspetta una risposta, cosa fatturare.
-export default function SupplierHomeView({ me, today, hour, agendaError, agenda, acc, profile, filesCount, unread, collab, mail, pendingAgencies, onboarding, reopenStart }: SupplierHomeData) {
+export default function SupplierHomeView({ me, today, hour, agendaError, agenda, acc, profile, filesCount, unread, collab, mail, docs, pendingAgencies, onboarding, reopenStart }: SupplierHomeData) {
   const steps = onboarding ? supplierSteps(onboarding) : [];
   const showWelcome = !!onboarding && shouldShowWelcome(onboarding, steps, reopenStart);
   const user = { id: me };
@@ -45,6 +47,8 @@ export default function SupplierHomeView({ me, today, hour, agendaError, agenda,
 
   const tiles: Tile[] = [
     { label: toConfirm.length === 1 ? "richiesta da confermare" : "richieste da confermare", count: toConfirm.length, href: "#da-confermare", icon: <ClipboardList size={20} />, urgent: true },
+    { label: (docs?.expired ?? 0) === 1 ? "documento scaduto" : "documenti scaduti", count: docs?.expired ?? 0, href: "/rete/documenti", icon: <ShieldAlert size={20} />, urgent: true },
+    { label: (docs?.soon ?? 0) === 1 ? "documento in scadenza" : "documenti in scadenza", count: docs?.soon ?? 0, href: "/rete/documenti", icon: <ShieldAlert size={20} /> },
     { label: "variazioni contestate", count: a?.extras_contested ?? 0, href: "/rete/lavori", icon: <ClipboardList size={20} />, urgent: true },
     { label: (a?.to_collect ?? []).length === 1 ? "fattura scaduta non pagata" : "fatture scadute non pagate", count: (a?.to_collect ?? []).length, href: "/rete/fatture", icon: <Receipt size={20} />, urgent: true },
     { label: (a?.billable ?? 0) === 1 ? "servizio da fatturare" : "servizi da fatturare", count: a?.billable ?? 0, href: "/rete/lavori", icon: <FileText size={20} /> },
@@ -215,9 +219,12 @@ export default function SupplierHomeView({ me, today, hour, agendaError, agenda,
         </section>
       )}
 
+      <InstallApp />
+
       <section className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
         {[
           { href: "/rete/lavori", label: "Registra un servizio", icon: <Plus size={18} /> },
+          { href: "/rete/documenti", label: "Documenti e scadenze", icon: <ShieldCheck size={18} /> },
           { href: "/rete/fatture", label: "Le mie fatture", icon: <Receipt size={18} /> },
           { href: "/rete/statistiche", label: "Statistiche e andamento", icon: <BarChart3 size={18} /> },
           { href: "/rete/messaggi", label: "Richieste e collaborazioni", icon: <Inbox size={18} /> },

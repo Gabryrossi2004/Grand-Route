@@ -682,7 +682,12 @@ const sections: Section[] = [
             connessione. Il giorno del servizio puoi usare <strong>«Avvisa l&apos;agenzia»</strong> («sono sul posto», «sono in
             ritardo di… minuti», «non trovo il cliente», «problema con il mezzo»): l&apos;avviso arriva sul telefono dell&apos;agenzia
             e resta nella conversazione del servizio. A fine servizio premi <strong>«Servizio svolto»</strong>: l&apos;agenzia lo
-            vede e il servizio è pronto da fatturare (puoi toglierlo finché non è in fattura).
+            vede e il servizio è pronto da fatturare (puoi toglierlo finché non è in fattura).{" "}
+            <strong>Documenti e scadenze</strong> (dalla Home): tieni patente, assicurazione, licenze, revisione e certificati, con il
+            file allegato se vuoi. Sono privati. Ricevi una notifica sul telefono e una email 30 giorni prima, 7 giorni prima e il
+            giorno della scadenza; quando rinnovi basta cambiare la data. In Home, <strong>«Metti Grand Route sul telefono»</strong>{" "}
+            spiega come installare l&apos;app (icona nella schermata Home) e attivare le notifiche; su iPhone le notifiche
+            funzionano dopo l&apos;installazione.
           </>
         ),
       },

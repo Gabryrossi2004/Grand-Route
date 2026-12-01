@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { sendPushToTargets, type PushTarget } from "@/lib/webpush";
 import { decryptField } from "@/lib/encryption";
 import { sendInvoiceReminders } from "@/lib/invoicing/reminders";
+import { sendDocumentReminders } from "@/lib/reminders/documents";
 
 // Chiamata una volta al giorno da Vercel Cron (vedi vercel.json): avvisa le
 // agenzie dei viaggi che partono tra 3 giorni, se hanno attivato questa
@@ -116,5 +117,8 @@ export async function GET(request: Request) {
   // Solleciti automatici delle fatture scadute tra professionisti della Rete (senza la migrazione 0066 si salta)
   const invoiceReminders = await sendInvoiceReminders(supabase, process.env.CRON_SECRET);
 
-  return NextResponse.json({ sent: typedTargets.length, clientSent, greetings, deals, invoiceReminders });
+  // Documenti dei fornitori in scadenza (patente, assicurazione, licenza…; senza la migrazione 0083 si salta)
+  const documentReminders = await sendDocumentReminders(supabase, process.env.CRON_SECRET);
+
+  return NextResponse.json({ sent: typedTargets.length, clientSent, greetings, deals, invoiceReminders, documentReminders });
 }

@@ -17,7 +17,7 @@ export default async function SupplierHome({ searchParams }: { searchParams: Pro
   // «Per iniziare» riaperta dal link sotto il titolo
   const reopenStart = Boolean((await searchParams).iniziare);
 
-  const [agendaRes, { data: acc }, { data: profile }, { count: filesCount }, { data: unread }, { data: collab }, { data: mail }, { data: drafts }, { data: onboarding }] = await Promise.all([
+  const [agendaRes, { data: acc }, { data: profile }, { count: filesCount }, { data: unread }, { data: collab }, { data: mail }, { data: drafts }, { data: onboarding }, { data: docs }] = await Promise.all([
     // dagli ultimi 3 giorni (da segnare come svolti) a 58 giorni avanti (richieste da confermare anche più avanti)
     supabase.rpc("network_agenda", { p_from: addDays(today, -3), p_to: addDays(today, 58) }),
     supabase.rpc("network_accounting_briefing"),
@@ -28,6 +28,7 @@ export default async function SupplierHome({ searchParams }: { searchParams: Pro
     supabase.rpc("mail_unread_count"),
     supabase.rpc("network_reminder_drafts"),
     supabase.rpc("onboarding_status"),
+    supabase.rpc("network_documents_summary"),
   ]);
   const hour = Number(new Date().toLocaleString("en-GB", { hour: "2-digit", hour12: false, timeZone: "Europe/Rome" }));
 
@@ -44,6 +45,7 @@ export default async function SupplierHome({ searchParams }: { searchParams: Pro
       unread={unread}
       collab={collab}
       mail={mail}
+      docs={(docs as { expired?: number; soon?: number; total?: number } | null) ?? null}
       onboarding={(onboarding as OnboardingStatus | null) ?? null}
       reopenStart={reopenStart}
       pendingAgencies={((drafts ?? []) as { sent_at: string | null }[]).filter((d) => !d.sent_at).length}
