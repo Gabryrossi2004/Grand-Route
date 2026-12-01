@@ -50,6 +50,23 @@ export default async function AdminHome() {
         <Card href="/dashboard/admin/ai-rules" icon={<Sparkles size={20} />} title={`Regole di ${ASSISTANT_NAME}`} text="Le regole di base dell'assistente per tutte le agenzie." />
       </div>
 
+      <section className="mt-8 rounded-2xl border border-amber-300 bg-amber-50 p-5" aria-labelledby="prelancio">
+        <h2 id="prelancio" className="text-lg font-medium text-amber-950">Da fare prima del lancio</h2>
+        <p className="mt-1 text-sm text-amber-950/80">
+          <strong>Secondo passaggio obbligatorio per i professionisti.</strong> Stato oggi:{" "}
+          <strong>{process.env.MFA_REQUIRED_PRO === "1" ? "obbligatorio (variabile attiva)" : "facoltativo"}</strong>.
+        </p>
+        <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm text-amber-950">
+          <li>Avvisare le agenzie qualche giorno prima.</li>
+          <li>
+            <strong>Regola di sicurezza nel database</strong> (non ancora fatta): senza, chi conosce la password può ancora aggirare il
+            codice parlando direttamente con l&apos;archivio dei dati. Va fatta <em>insieme</em> all&apos;obbligo, non dopo.
+          </li>
+          <li>Su Vercel: variabile <code className="rounded bg-white/70 px-1">MFA_REQUIRED_PRO</code> = <code className="rounded bg-white/70 px-1">1</code>, poi Redeploy.</li>
+          <li>Prove: accesso senza codice = nessun dato; con codice = tutto come prima.</li>
+        </ol>
+      </section>
+
       <h2 className="mb-3 mt-10 text-xl font-medium text-[#233c5e]">Chi c&apos;è sul sito</h2>
       {!ov ? (
         <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">Per vedere i numeri serve l&apos;aggiornamento del database 0062 (Supabase → SQL Editor).</p>

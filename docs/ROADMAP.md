@@ -1,8 +1,10 @@
 # Grand Route — scaletta dei progetti
 
-Da riproporre al termine di ogni passo. Ultimo aggiornamento: 30/11/2026. Il dettaglio di tutto quello che è già stato fatto è in `docs/ROADMAP-archivio.md`.
+Da riproporre al termine di ogni passo. Ultimo aggiornamento: 01/12/2026. Il dettaglio di tutto quello che è già stato fatto è in `docs/ROADMAP-archivio.md`.
 
 > **Promemoria (richiesta di Gabriele, 22/11):** per l'area cliente e per gli utenti privati prendere spunto da **Stippl** e adottare le funzioni utili, sia per l'agenzia sia per il cliente/privato (elenco al punto A).
+
+> **BLOCCANTE PRIMA DEL LANCIO (richiesta di Gabriele, 01/12): secondo passaggio obbligatorio per i professionisti + regola nel database.** Quando si rende obbligatoria la verifica in due passaggi (variabile Vercel `MFA_REQUIRED_PRO=1`), **non basta**: va fatta nello stesso momento la **regola di sicurezza nel database** (migrazione dedicata, la prossima libera dopo la 0081: policy «restrictive» di Supabase su tutte le tabelle con dati, che richiedono `auth.jwt()->>'aal' = 'aal2'` a chi ha un secondo passaggio attivo; più la stessa verifica nelle funzioni di database richiamabili dall'esterno). Senza questa regola chi conosce la password può ancora parlare direttamente con l'archivio dei dati e aggirare il codice. **Da ricordare a Gabriele a ogni aggiornamento della scaletta finché non è fatto**; da provare con test automatici (accesso senza codice = nessun dato; con codice = tutto come prima) e sul sito vero prima del lancio. Promemoria anche in Amministrazione (scheda «Da fare prima del lancio»).
 
 ## Adesso
 **Operativo automatico quando il viaggio diventa «finale» (27/11) — FATTO (nessuna migrazione):** con «Operativo day by day» attivo (Impostazioni), nuova casella **«In automatico quando un viaggio diventa “finale”»** (attiva di base): quando si preme «Segna come finale» i servizi del viaggio entrano da soli nella scheda operativa, già **«Confermato»** (si presume che siano tutti confermati); quelli già presenti non si duplicano; nessuna AI. Resta il pulsante «Importa dai viaggi» per farlo a mano su un periodo.
