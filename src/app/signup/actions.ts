@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { cleanReferralCode } from "@/lib/referral";
 import { isBusinessKind, isTradeKind } from "@/lib/network/kinds";
 import { formToRecord, hasBusinessInput, validateNetworkProfile } from "@/lib/network/validate";
+import { INVITE_MESSAGES, checkSignupInvite, cleanInviteCode, signupInviteOnly } from "@/lib/signupInvite";
 
 type State = { error?: string; errors?: Record<string, string>; success?: boolean } | undefined;
 
@@ -26,7 +27,7 @@ export async function signup(_prevState: State, formData: FormData): Promise<Sta
   // Dati dell'attività: obbligatori per i fornitori, facoltativi per agenzie e tour operator (si completano nella Rete)
   const record = formToRecord(formData);
   const referral = cleanReferralCode(formData.get("referral"));
-  for (const k of ["email", "fullName", "kind", "acceptTerms", "acceptTruth", "referral", "accountMode"]) delete record[k];
+  for (const k of ["email", "fullName", "kind", "acceptTerms", "acceptTruth", "referral", "accountMode", "signup_invite"]) delete record[k];
   const trade = isTradeKind(kind);
   // Account aziendale (con il team) o individuale: il team è per agenzie, tour operator e DMC
   const accountMode = trade && formData.get("accountMode") === "azienda" ? "azienda" : "individuale";
@@ -38,6 +39,14 @@ export async function signup(_prevState: State, formData: FormData): Promise<Sta
     draft = record;
   }
 
+  // Registrazione su invito (migrazione 0086): il link personale vale per questa sola email e si usa una volta
+  const inviteCode = cleanInviteCode(formData.get("signup_invite"));
+  if (await signupInviteOnly()) {
+    if (!inviteCode) return { error: "In questa fase la registrazione è solo su invito: apri il link personale che hai ricevuto." };
+    const check = await checkSignupInvite(inviteCode, email);
+    if (check.state !== "ok") return { error: INVITE_MESSAGES[check.state] ?? INVITE_MESSAGES.non_trovato };
+  }
+
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
     email,
@@ -47,6 +56,7 @@ export async function signup(_prevState: State, formData: FormData): Promise<Sta
         full_name: fullName,
         business_kind: kind,
         account_mode: accountMode,
+        ...(inviteCode ? { signup_invite: inviteCode } : {}),
         ...(referral ? { referral_code: referral } : {}),
         ...(draft ? { network_draft: draft } : {}),
       },

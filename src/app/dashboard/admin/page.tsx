@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BadgeCheck, Flag, Sparkles, Users, MessageCircleQuestion } from "lucide-react";
+import { BadgeCheck, Flag, Sparkles, Users, MessageCircleQuestion, MailPlus } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { ASSISTANT_NAME } from "@/lib/assistant";
 import { KIND_INFO, BUSINESS_KINDS } from "@/lib/network/kinds";
@@ -45,6 +45,7 @@ export default async function AdminHome() {
       <div className="grid gap-3 sm:grid-cols-2">
         <Card href="/dashboard/admin/domande" icon={<MessageCircleQuestion size={20} />} title="Domande e idee degli utenti" text={`Dubbi che ${ASSISTANT_NAME} non ha saputo risolvere, idee e le pagine che creano più domande.`} badge={helpWaiting ?? 0} />
         <Card href="/dashboard/admin/rete" icon={<BadgeCheck size={20} />} title="Partner: verifica dei profili" text="Controlla partita IVA, licenze e assicurazioni, poi approva." badge={pending ?? 0} />
+        <Card href="/dashboard/admin/inviti" icon={<MailPlus size={20} />} title="Inviti alla registrazione" text="Link personali per la fase di prova: uno per persona, valido una volta." />
         <Card href="/dashboard/admin/utenti" icon={<Users size={20} />} title="Utenti" text="Elenco di tutti gli account, ricerca e sospensione." />
         <Card href="/dashboard/admin/segnalazioni" icon={<Flag size={20} />} title="Segnalazioni della Community" text="Post e commenti segnalati: gestisci o rimuovi." badge={ov?.segnalazioni_aperte ?? 0} />
         <Card href="/dashboard/admin/ai-rules" icon={<Sparkles size={20} />} title={`Regole di ${ASSISTANT_NAME}`} text="Le regole di base dell'assistente per tutte le agenzie." />

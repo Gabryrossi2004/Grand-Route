@@ -13,7 +13,7 @@ import { KIND_GROUPS, KIND_INFO, SELECTABLE_KINDS, isTradeKind, type BusinessKin
 const ICONS = { briefcase: Briefcase, building: Building2, map: MapPinned, compass: Compass, car: Car, hotel: Hotel, mountain: Mountain, shapes: Shapes, ship: Ship, wine: Wine, palette: Palette, camera: Camera };
 const input = "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]";
 
-export default function SignupForm({ initialKind, referral }: { initialKind?: string; referral?: string | null }) {
+export default function SignupForm({ initialKind, referral, inviteCode, inviteEmail }: { initialKind?: string; referral?: string | null; inviteCode?: string; inviteEmail?: string }) {
   const [state, setState] = useState<Awaited<ReturnType<typeof signup>>>();
   const [pending, start] = useTransition();
   // Invio manuale: con l'azione automatica il modulo si svuota dopo un errore e si perderebbe tutto quello che hai scritto
@@ -63,6 +63,7 @@ export default function SignupForm({ initialKind, referral }: { initialKind?: st
         <input type="hidden" name="kind" value={kind} />
         <input type="hidden" name="accountMode" value={trade ? mode : "individuale"} />
         {referral && <input type="hidden" name="referral" value={referral} />}
+        {inviteCode && <input type="hidden" name="signup_invite" value={inviteCode} />}
 
         <section>
           <h2 className="mb-3 text-base font-semibold text-slate-900">1. Che attività svolgi?</h2>
@@ -111,7 +112,8 @@ export default function SignupForm({ initialKind, referral }: { initialKind?: st
             </div>
             <div>
               <label htmlFor="email" className="mb-1 block text-sm font-medium text-slate-700">Email</label>
-              <input id="email" name="email" type="email" required className={input} />
+              <input id="email" name="email" type="email" required className={`${input} ${inviteEmail ? "bg-slate-50 text-slate-600" : ""}`} defaultValue={inviteEmail} readOnly={!!inviteEmail} />
+              {inviteEmail && <p className="mt-1 text-xs text-slate-500">L&apos;invito è personale: vale solo per questa email.</p>}
             </div>
             <div>
               <label htmlFor="password" className="mb-1 block text-sm font-medium text-slate-700">Password</label>

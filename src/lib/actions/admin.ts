@@ -40,3 +40,28 @@ export async function removeDemoData(): Promise<void> {
   await supabase.rpc("admin_demo_remove");
   revalidatePath("/dashboard/admin");
 }
+
+// Registrazioni su invito (migrazione 0086): link personali per la fase di prova
+export async function createSignupInvite(formData: FormData): Promise<void> {
+  const supabase = await createClient();
+  const email = String(formData.get("email") ?? "").trim();
+  const note = String(formData.get("note") ?? "").trim().slice(0, 200);
+  const days = Math.min(60, Math.max(1, Number(formData.get("days")) || 14));
+  await supabase.rpc("admin_signup_invite_create", { p_email: email, p_note: note, p_days: days });
+  revalidatePath("/dashboard/admin/inviti");
+}
+
+export async function revokeSignupInvite(formData: FormData): Promise<void> {
+  const supabase = await createClient();
+  const id = String(formData.get("id") ?? "");
+  if (!UUID.test(id)) return;
+  await supabase.rpc("admin_signup_invite_revoke", { p_id: id });
+  revalidatePath("/dashboard/admin/inviti");
+}
+
+export async function setSignupInviteOnly(formData: FormData): Promise<void> {
+  const supabase = await createClient();
+  await supabase.rpc("admin_signup_set_invite_only", { p_on: formData.get("on") === "1" });
+  revalidatePath("/dashboard/admin/inviti");
+  revalidatePath("/signup");
+}

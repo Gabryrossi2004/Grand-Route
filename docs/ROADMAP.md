@@ -24,6 +24,8 @@ Da riproporre al termine di ogni passo. Ultimo aggiornamento: 01/12/2026. Il det
 
 **Profili di prova delle nuove famiglie (01/12, migrazione 0085):** 17 profili fittizi in più (barche, cibo e vino, natura e sport, botteghe, guide, strutture, fotografi, assistenza in aeroporto), creati dal pulsante «Crea profili di prova» in Amministrazione insieme a quelli di base e tolti insieme a «Togli». Servono per la prova con le colleghe.
 
+**Registrazione su invito per la fase di prova (01/12, migrazione 0086):** i professionisti si registrano solo con un link personale (Amministrazione → Inviti alla registrazione), valido per una sola email e una sola volta, con il controllo nel database (vale anche saltando il sito). Clienti e viaggiatori restano liberi; i colleghi invitati nella squadra entrano col loro invito; i profili di prova non sono toccati. Un interruttore «Apri a tutti» lo spegne per il lancio (insieme a registrazione con partita IVA, approvazione manuale e anti-bot). I clienti ora nascono con `account_kind = client`.
+
 **Appunti per i piani (da riempire mentre si costruisce):** già nel codice: 3 pacchetti di budget per Zefiro (start/plus/pro, in `src/lib/aiPricing.ts`), budget condiviso tra colleghi, sconto Rotta e invito −20%, prova gratuita di 30 giorni con budget di benvenuto. Dati reali di consumo: arrivano dalla prova con le colleghe (Amministrazione → Domande e idee mostra anche il costo AI delle risposte).
 
 ## Adesso

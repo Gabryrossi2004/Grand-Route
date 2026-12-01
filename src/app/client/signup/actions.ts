@@ -24,7 +24,8 @@ export async function clientSignup(
   const { error } = await supabase.auth.signUp({
     email,
     password,
-    options: { data: { full_name: fullName } },
+    // account_kind: il database sa subito che è un cliente (non un professionista): serve anche alle registrazioni su invito
+    options: { data: { full_name: fullName, account_kind: "client" } },
   });
 
   if (error) {
