@@ -3,7 +3,7 @@
 import { useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AlertTriangle, CalendarClock, Check, ChevronDown, Clock, FileText, MapPin, Paperclip, Pencil, Plus, Trash2, Users, X } from "lucide-react";
+import { AlertTriangle, CalendarClock, Check, ChevronDown, Clock, CloudRain, FileText, MapPin, Paperclip, Pencil, Plus, Trash2, Users, Utensils, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import Modal from "@/components/Modal";
 import OrderForm from "@/components/orders/OrderForm";
@@ -272,6 +272,18 @@ export default function OrderCard({ order, me, invoiceBase, defaultOpen = false,
               </p>
             )}
           </div>
+          {o.dietary && (
+            <p className="mt-3 flex items-start gap-2 rounded-xl border border-[#c58f2d] bg-[#fff8ea] p-3 text-sm text-slate-800">
+              <Utensils size={16} className="mt-0.5 shrink-0 text-[#9a6412]" aria-hidden />
+              <span><strong>Allergie e diete:</strong> {o.dietary}</span>
+            </p>
+          )}
+          {o.weather_policy && (
+            <p className="mt-2 flex items-start gap-2 rounded-xl bg-sky-50 p-3 text-sm text-slate-800">
+              <CloudRain size={16} className="mt-0.5 shrink-0 text-sky-700" aria-hidden />
+              <span><strong>In caso di maltempo:</strong> {o.weather_policy}</span>
+            </p>
+          )}
           {o.details && <p className="mt-3 whitespace-pre-line rounded-xl bg-[#faf3e6] p-3 text-sm text-slate-700">{o.details}</p>}
           {o.status === "rifiutato" && <p className="mt-3 text-sm text-slate-600">Rifiutato{o.decline_reason ? `: «${o.decline_reason}»` : "."}</p>}
           {o.phase === "penale" && (
@@ -395,6 +407,7 @@ export default function OrderCard({ order, me, invoiceBase, defaultOpen = false,
             mode="edit"
             role={o.role}
             orderId={o.id}
+            fixedCounterpart={{ id: o.counterpart, name: o.counterpart_name, kind: o.counterpart_kind }}
             initial={{
               title: o.title,
               details: o.details ?? "",
@@ -411,6 +424,8 @@ export default function OrderCard({ order, me, invoiceBase, defaultOpen = false,
               currency: o.currency,
               free_cancel_days: String(o.free_cancel_days),
               penalty_pct: String(o.penalty_pct),
+              dietary: o.dietary ?? "",
+              weather_policy: o.weather_policy ?? "",
             }}
             onDone={() => setEditing(false)}
           />

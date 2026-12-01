@@ -83,6 +83,9 @@ export type OrderInput = {
   currency: string;
   free_cancel_days: string;
   penalty_pct: string;
+  // allergie, intolleranze e diete (si possono aggiornare senza nuova conferma) e cosa si fa in caso di maltempo
+  dietary?: string;
+  weather_policy?: string;
 };
 
 function checkOrder(i: OrderInput): string | null {
@@ -119,6 +122,8 @@ function orderPayload(i: OrderInput) {
     currency: i.currency,
     free_cancel_days: String(Math.round(Number(i.free_cancel_days))),
     penalty_pct: String(Math.round(Number(i.penalty_pct))),
+    dietary: (i.dietary ?? "").trim().slice(0, 600),
+    weather_policy: (i.weather_policy ?? "").trim().slice(0, 200),
   };
 }
 
@@ -157,7 +162,7 @@ export async function updateOrder(id: string, input: OrderInput): Promise<Action
   const { error } = await supabase.rpc("network_order_update", { p_id: id, p: orderPayload(input) });
   if (error) return { ok: false, error: message(error.message) };
   refresh();
-  await orderEvent(id, `Ha modificato l'ordine (${input.service_date.split("-").reverse().join("/")}${input.start_time ? ` ore ${input.start_time}` : ""}, ${eur(Number(input.quantity.replace(",", ".")) * Number(input.unit_price.replace(",", ".")))} ${input.currency} + IVA): va riconfermato se sono cambiati data, prezzo o condizioni.`);
+  await orderEvent(id, `Ha modificato l'ordine (${input.service_date.split("-").reverse().join("/")}${input.start_time ? ` ore ${input.start_time}` : ""}, ${eur(Number(input.quantity.replace(",", ".")) * Number(input.unit_price.replace(",", ".")))} ${input.currency} + IVA): va riconfermato se sono cambiati data, prezzo o condizioni.${input.dietary?.trim() ? ` Allergie e diete: «${input.dietary.trim().slice(0, 300)}».` : ""}`);
   await notify({ order: id }, { title: "Ordine modificato", body: `${input.title}: controlla e conferma le modifiche`, url: "/rete/lavori" });
   return { ok: true };
 }
@@ -566,10 +571,10 @@ export async function sendReminder(invoiceId: string): Promise<ActionResult> {
 const NOT_READY_FIELD = "Serve l'aggiornamento del database (migrazione 0082, in Supabase → SQL Editor).";
 const fieldMessage = (m?: string) => (m && !/function|relation|schema cache|does not exist|permission denied/i.test(m) ? m : NOT_READY_FIELD);
 
-export type AlertKind = "arrivato" | "ritardo" | "non_si_trova" | "problema_mezzo" | "problema" | "altro";
-const ALERT_KINDS: AlertKind[] = ["arrivato", "ritardo", "non_si_trova", "problema_mezzo", "problema", "altro"];
+export type AlertKind = "arrivato" | "ritardo" | "non_si_trova" | "problema_mezzo" | "problema" | "maltempo" | "altro";
+const ALERT_KINDS: AlertKind[] = ["arrivato", "ritardo", "non_si_trova", "problema_mezzo", "problema", "maltempo", "altro"];
 // Gli avvisi che richiedono di muoversi subito arrivano anche per email
-const ALERT_URGENT: AlertKind[] = ["non_si_trova", "problema_mezzo", "problema"];
+const ALERT_URGENT: AlertKind[] = ["non_si_trova", "problema_mezzo", "problema", "maltempo"];
 
 // Il fornitore avvisa l'agenzia dal posto («sono in ritardo di 15 minuti», «non trovo il cliente»…):
 // finisce nella conversazione del servizio e arriva una notifica sul telefono dell'agenzia
@@ -595,7 +600,7 @@ export async function sendServiceAlert(orderId: string, kind: AlertKind, minutes
   const url = th.ok ? `/rete/posta/${th.threadId}` : "/rete/lavori";
   await notify(
     { order: orderId },
-    { title: kind === "ritardo" ? "Il fornitore è in ritardo" : kind === "arrivato" ? "Il fornitore è sul posto" : "Avviso dal fornitore", body: text.replace(/^Avviso dal fornitore:\s*/, ""), url },
+    { title: kind === "ritardo" ? "Il fornitore è in ritardo" : kind === "arrivato" ? "Il fornitore è sul posto" : kind === "maltempo" ? "Maltempo: servizio da rimandare?" : "Avviso dal fornitore", body: text.replace(/^Avviso dal fornitore:\s*/, ""), url },
     ALERT_URGENT.includes(kind) ? { subject: "Avviso urgente dal fornitore", text } : undefined,
   );
   return { ok: true, text };

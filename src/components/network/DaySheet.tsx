@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CalendarDays, ChevronLeft, ChevronRight, MapPin, MessageSquare, Phone, Users } from "lucide-react";
+import { CalendarDays, ChevronLeft, ChevronRight, CloudRain, MapPin, MessageSquare, Phone, Users, Utensils } from "lucide-react";
 import ServiceActions from "@/components/network/ServiceActions";
 import PrintButton from "@/components/network/PrintButton";
 import { addDays, fmtDate, PHASES } from "@/lib/orders/shared";
@@ -87,6 +87,18 @@ export default function DaySheet({ rows, error, day, today, me, name }: { rows: 
                       {multi && <div className="pl-6 text-sm text-slate-600">Dal {fmtDate(r.service_date, { day: "numeric", month: "long" })} al {fmtDate(r.end_date, { day: "numeric", month: "long" })}</div>}
                       {r.reference && <div className="pl-6 text-sm text-slate-600">Pratica: {r.reference}</div>}
                     </dl>
+                    {r.dietary && (
+                      <p className="mt-2 flex items-start gap-2 rounded-lg border border-[#c58f2d] bg-[#fff8ea] px-3 py-2 text-sm font-medium text-slate-900 print:bg-transparent">
+                        <Utensils size={15} className="mt-0.5 shrink-0 text-[#9a6412]" aria-hidden />
+                        <span>Allergie e diete: {r.dietary}</span>
+                      </p>
+                    )}
+                    {r.weather_policy && (
+                      <p className="mt-2 flex items-start gap-2 rounded-lg bg-sky-50 px-3 py-2 text-sm text-slate-800 print:bg-transparent">
+                        <CloudRain size={15} className="mt-0.5 shrink-0 text-sky-700" aria-hidden />
+                        <span>In caso di maltempo: {r.weather_policy}</span>
+                      </p>
+                    )}
                     {r.details && <p className="mt-2 whitespace-pre-line rounded-lg bg-[#faf7ee] px-3 py-2 text-sm text-slate-800 print:bg-transparent print:px-0">{r.details}</p>}
                   </div>
                 </div>

@@ -26,6 +26,8 @@ Da riproporre al termine di ogni passo. Ultimo aggiornamento: 01/12/2026. Il det
 
 **Registrazione su invito per la fase di prova (01/12, migrazione 0086):** i professionisti si registrano solo con un link personale (Amministrazione → Inviti alla registrazione), valido per una sola email e una sola volta, con il controllo nel database (vale anche saltando il sito). Clienti e viaggiatori restano liberi; i colleghi invitati nella squadra entrano col loro invito; i profili di prova non sono toccati. Un interruttore «Apri a tutti» lo spegne per il lancio (insieme a registrazione con partita IVA, approvazione manuale e anti-bot). I clienti ora nascono con `account_kind = client`.
 
+**Area fornitori — terzo passo, parte 2 (migrazione 0087, sul ramo `parte-2-famiglie`, da pubblicare dopo la prova):** allergie e intolleranze negli ordini (obbligatorie per i fornitori del cibo, in evidenza nella Home, nel foglio del giorno e nel calendario del fornitore), condizioni di maltempo nell'ordine (da riconfermare se cambiano) e avviso «maltempo» dal giorno prima, mesi di lavoro e avvisi fuori stagione, prezzo a persona / a gruppo con avvisi sul minimo e massimo di persone. Resta: modulo charter per le barche (cauzione, caparra, skipper, carburante, più giorni).
+
 **Appunti per i piani (da riempire mentre si costruisce):** già nel codice: 3 pacchetti di budget per Zefiro (start/plus/pro, in `src/lib/aiPricing.ts`), budget condiviso tra colleghi, sconto Rotta e invito −20%, prova gratuita di 30 giorni con budget di benvenuto. Dati reali di consumo: arrivano dalla prova con le colleghe (Amministrazione → Domande e idee mostra anche il costo AI delle risposte).
 
 ## Adesso

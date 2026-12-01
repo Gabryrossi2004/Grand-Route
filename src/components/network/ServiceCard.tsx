@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Check, CheckCheck, Loader2, MapPin, MessageSquare, Phone, Users } from "lucide-react";
+import { Check, CheckCheck, CloudRain, Loader2, MapPin, MessageSquare, Phone, Users, Utensils } from "lucide-react";
 import { confirmOrder } from "@/lib/actions/orders";
 import { markReconfirmReceived } from "@/lib/actions/agenda";
 import { PHASES, fmtDate, fmtMoney } from "@/lib/orders/shared";
@@ -81,6 +81,18 @@ export default function ServiceCard({ row, me, today, showDate = false }: { row:
           </div>
         </div>
       </div>
+      {row.dietary && (
+        <p className="mt-2 flex items-start gap-2 rounded-lg border border-[#c58f2d] bg-[#fff8ea] px-3 py-2 text-sm text-slate-800">
+          <Utensils size={15} className="mt-0.5 shrink-0 text-[#9a6412]" aria-hidden />
+          <span><strong>Allergie e diete:</strong> {row.dietary}</span>
+        </p>
+      )}
+      {row.weather_policy && (
+        <p className="mt-2 flex items-start gap-2 rounded-lg bg-sky-50 px-3 py-2 text-sm text-slate-800">
+          <CloudRain size={15} className="mt-0.5 shrink-0 text-sky-700" aria-hidden />
+          <span><strong>Maltempo:</strong> {row.weather_policy}</span>
+        </p>
+      )}
       {row.details && <p className="mt-2 line-clamp-3 whitespace-pre-line rounded-lg bg-[#faf7ee] px-3 py-2 text-sm text-slate-700">{row.details}</p>}
       {error && <p className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
       <div className="mt-3 flex flex-wrap gap-2">

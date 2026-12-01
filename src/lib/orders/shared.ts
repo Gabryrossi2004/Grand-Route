@@ -57,6 +57,9 @@ export type OrderRow = {
   service_net_cost: number | null;
   extras: OrderExtra[];
   created_at: string;
+  // allergie e diete dei partecipanti; cosa si fa in caso di maltempo (migrazione 0087)
+  dietary?: string | null;
+  weather_policy?: string | null;
 };
 
 export type InvoiceListRow = {
@@ -87,7 +90,7 @@ export type InvoiceListRow = {
   reminders_sent?: number;
 };
 
-export type OrderPartner = { user_id: string; name: string; kind: string; free_cancel_days: number; penalty_pct: number };
+export type OrderPartner = { user_id: string; name: string; kind: string; free_cancel_days: number; penalty_pct: number; facts?: Record<string, unknown> | null };
 
 export const EXTRA_SILENCE_DAYS = 3;
 

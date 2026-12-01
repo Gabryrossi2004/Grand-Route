@@ -2,9 +2,10 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { AlertTriangle, BellRing, Check, CheckCircle2, Clock, Loader2, MapPinCheck, SearchX, Send, Wrench, X } from "lucide-react";
+import { AlertTriangle, BellRing, Check, CheckCircle2, Clock, CloudRain, Loader2, MapPinCheck, SearchX, Send, Wrench, X } from "lucide-react";
 import { sendServiceAlert, setServiceDone, type AlertKind } from "@/lib/actions/orders";
 import type { AgendaRow } from "@/lib/network/agenda";
+import { addDays } from "@/lib/orders/shared";
 
 const MINUTES = [5, 10, 15, 20, 30, 45, 60];
 
@@ -12,6 +13,7 @@ const CHOICES: { kind: AlertKind; label: string; hint: string; icon: typeof Cloc
   { kind: "arrivato", label: "Sono sul posto", hint: "L'agenzia sa che sei arrivato.", icon: MapPinCheck, tone: "border-emerald-300 text-emerald-800" },
   { kind: "ritardo", label: "Sono in ritardo", hint: "Scegli di quanti minuti.", icon: Clock, tone: "border-amber-300 text-amber-900" },
   { kind: "non_si_trova", label: "Non trovo il cliente", hint: "Puoi aggiungere dove ti trovi.", icon: SearchX, tone: "border-orange-300 text-orange-900" },
+  { kind: "maltempo", label: "Maltempo: propongo di rimandare", hint: "Anche il giorno prima del servizio.", icon: CloudRain, tone: "border-sky-300 text-sky-900" },
   { kind: "problema_mezzo", label: "Problema con il mezzo", hint: "Guasto, ritardo del mezzo…", icon: Wrench, tone: "border-red-300 text-red-800" },
   { kind: "problema", label: "Altro problema", hint: "Scrivi cosa è successo.", icon: AlertTriangle, tone: "border-red-300 text-red-800" },
 ];
@@ -32,7 +34,10 @@ export default function ServiceActions({ row, today }: { row: Pick<AgendaRow, "i
   const last = row.end_date ?? row.service_date;
   const inProgress = today >= row.service_date && today <= last;
   const canDone = last <= today;
-  if (!inProgress && !canDone) return null;
+  // l'avviso di maltempo si può mandare già il giorno prima, per decidere se rimandare
+  const weatherWindow = !inProgress && today >= addDays(row.service_date, -1) && today <= last;
+  if (!inProgress && !canDone && !weatherWindow) return null;
+  const choices = inProgress ? CHOICES : CHOICES.filter((c) => c.kind === "maltempo");
 
   const needsNote = kind === "problema" || kind === "altro";
   const send = () =>
@@ -69,9 +74,9 @@ export default function ServiceActions({ row, today }: { row: Pick<AgendaRow, "i
       {error && <p className="mb-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">{error}</p>}
 
       <div className="flex flex-wrap gap-2">
-        {inProgress && !open && (
+        {(inProgress || weatherWindow) && !open && (
           <button type="button" onClick={() => { setOpen(true); setSent(null); }} className={`${btn} border border-[#c58f2d] bg-[#faf3e6] text-[#233c5e] hover:bg-[#f5ead0]`}>
-            <BellRing size={16} aria-hidden /> Avvisa l&apos;agenzia
+            {weatherWindow ? <CloudRain size={16} aria-hidden /> : <BellRing size={16} aria-hidden />} {weatherWindow ? "Avvisa del maltempo" : "Avvisa l&apos;agenzia"}
           </button>
         )}
         {canDone && !row.done && (
@@ -94,7 +99,7 @@ export default function ServiceActions({ row, today }: { row: Pick<AgendaRow, "i
             <button type="button" onClick={() => { setOpen(false); setKind(null); setError(null); }} aria-label="Chiudi" className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100"><X size={18} /></button>
           </div>
           <div className="grid gap-2 sm:grid-cols-2">
-            {CHOICES.map((c) => {
+            {choices.map((c) => {
               const Icon = c.icon;
               const on = kind === c.kind;
               return (

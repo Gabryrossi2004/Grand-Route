@@ -46,6 +46,8 @@ export const SELECTABLE_KINDS: BusinessKind[] = KIND_GROUPS.flatMap((g) => g.kin
 
 export const kindLabel = (k: string | null | undefined) => (k && isBusinessKind(k) ? KIND_INFO[k].label : "Professionista");
 
+import { MONTHS_IT } from "@/lib/orders/context";
+
 export type FieldDef = {
   key: string;
   label: string;
@@ -91,6 +93,10 @@ const ins = (required: boolean, label = "Assicurazione di responsabilità civile
   { key: "ins_policy", label: "Numero di polizza", type: "text", required, showWhen },
   { key: "ins_expiry", label: "Scadenza della polizza", type: "date", required, showWhen },
 ];
+
+// Mesi in cui il fornitore lavora: gli ordini fuori stagione mostrano un avviso a chi ordina
+const MONTHS: FieldDef = { key: "months", label: "Mesi in cui lavori", type: "chips", options: [...MONTHS_IT], help: "Se lavori tutto l'anno, lascia vuoto." };
+const WEATHER: FieldDef = { key: "weather", label: "In caso di maltempo", type: "text", placeholder: "Es. si rimanda o si cambia programma", help: "Una riga. Valgono comunque le condizioni del tuo contratto." };
 
 // «Adatto a»: utile per cibo, natura, barche, cultura
 const SUITABLE: FieldDef = {
@@ -210,6 +216,7 @@ export const KIND_FIELDS: Record<BusinessKind, FieldDef[]> = {
     },
     { key: "rental_unit", label: "Come si noleggia", type: "chips", required: true, options: ["A ore", "Mezza giornata", "Giornata intera", "Più giorni o settimana"] },
     { key: "season", label: "Periodo dell'anno in cui lavori", type: "text", placeholder: "Es. aprile – ottobre" },
+    MONTHS,
     { key: "weather", label: "In caso di maltempo", type: "text", placeholder: "Es. si rimanda o si cambia percorso", help: "Una riga. Valgono comunque le condizioni del tuo contratto." },
     SUITABLE,
     { key: "license_number", label: "Titoli o autorizzazioni per il noleggio o il trasporto di passeggeri, se previsti", type: "text" },
@@ -240,6 +247,8 @@ export const KIND_FIELDS: Record<BusinessKind, FieldDef[]> = {
     { key: "group_max", label: "Persone al massimo", type: "number", required: true },
     { key: "duration", label: "Durata tipica", type: "text", placeholder: "Es. 2 ore" },
     { key: "season", label: "Periodo dell'anno", type: "text", placeholder: "Es. tartufo bianco: ottobre – dicembre", help: "Se il servizio è stagionale (vendemmia, tartufo, raccolta…)." },
+    MONTHS,
+    WEATHER,
     {
       key: "diets",
       label: "Menu e diete che sai gestire",
@@ -268,6 +277,8 @@ export const KIND_FIELDS: Record<BusinessKind, FieldDef[]> = {
     { key: "min_age", label: "Età minima", type: "number" },
     { key: "duration", label: "Durata tipica", type: "text", placeholder: "Es. mezza giornata" },
     { key: "season", label: "Periodo dell'anno", type: "text", placeholder: "Es. maggio – ottobre" },
+    MONTHS,
+    WEATHER,
     { key: "equipment", label: "Attrezzatura", type: "chips", options: ["Inclusa", "A noleggio", "Da portare"] },
     SUITABLE,
     { key: "license_number", label: "Abilitazione o titolo (guida ambientale, guida alpina, istruttore…), se previsto", type: "text" },
@@ -392,7 +403,7 @@ export const PUBLIC_FIELD_LABELS: Record<string, string> = {
   structure_location: "Dove si trova", category: "Categoria", rooms: "Camere", seats: "Coperti", cuisine: "Cucina", group_services: "Per i gruppi",
   portfolio: "Portfolio", photo_styles: "Cosa fotografa", deliverables: "Consegna", shoot_duration: "Durata di un servizio",
   airports: "Aeroporti", assist: "Assistenza", pax_max: "Persone assistite insieme", language_pairs: "Lingue",
-  years_active: "Anni di lavoro con agenzie e tour operator", association: "Associazione",
+  years_active: "Anni di lavoro con agenzie e tour operator", association: "Associazione", months: "Mesi in cui lavora",
 };
 
 // I dati descrittivi da mostrare, nell'ordine del modulo di ogni famiglia: [etichetta, valori]

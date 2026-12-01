@@ -17,6 +17,8 @@ export type IcsOrder = {
   counterpart_name: string;
   counterpart_phone: string | null;
   updated_at: string;
+  dietary?: string | null;
+  weather_policy?: string | null;
 };
 
 const CRLF = "\r\n";
@@ -114,6 +116,8 @@ export function buildIcs(orders: IcsOrder[], siteUrl: string, calName = "Grand R
     if (o.counterpart_phone) desc.push(`Telefono: ${o.counterpart_phone}`);
     if (o.pax) desc.push(`Persone: ${o.pax}`);
     if (o.lead_name) desc.push(`Riferimento cliente: ${o.lead_name}`);
+    if (o.dietary) desc.push(`ALLERGIE E DIETE: ${o.dietary}`);
+    if (o.weather_policy) desc.push(`Maltempo: ${o.weather_policy}`);
     if (o.reference) desc.push(`Pratica: ${o.reference}`);
     if (o.details) desc.push("", o.details.slice(0, 1500));
     desc.push("", `${siteUrl}/rete/lavori`);

@@ -150,7 +150,7 @@ export function validateNetworkProfile(
     // i campi che dipendono da un'altra scelta contano solo quando sono visibili nel modulo
     if (!fieldVisible(f, (k) => str(raw, `kd_${k}`))) continue;
     if (f.type === "chips") {
-      const v = list(raw, name, 10);
+      const v = list(raw, name, Math.max(10, f.options?.length ?? 10));
       if (f.required && v.length === 0) errors[name] = "Scegli almeno una voce.";
       if (v.length) kind_data[f.key] = v;
       continue;

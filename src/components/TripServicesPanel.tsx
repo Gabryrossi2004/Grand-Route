@@ -969,7 +969,7 @@ export default function TripServicesPanel({
             <OrderForm
               mode="create"
               role="buyer"
-              fixedCounterpart={{ id: partner.user_id, name: partner.name, free_cancel_days: partner.free_cancel_days, penalty_pct: partner.penalty_pct }}
+              fixedCounterpart={{ id: partner.user_id, name: partner.name, free_cancel_days: partner.free_cancel_days, penalty_pct: partner.penalty_pct, kind: partner.kind, facts: partner.facts ?? null }}
               buyerServiceId={orderFor.id}
               initial={{
                 title: orderFor.title,

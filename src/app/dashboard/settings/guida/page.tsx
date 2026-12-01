@@ -640,7 +640,14 @@ const sections: Section[] = [
             domande utili. Nella scheda pubblica, la sezione <strong>«In breve»</strong> mostra capienza, periodo, difficoltà,
             diete e simili; licenze, polizze e autorizzazioni restano riservate. Cambiare questi dati descrittivi non rimanda il
             profilo in verifica; cambiare licenze, assicurazioni o famiglia sì. Chi cerca può scrivere anche solo «tartufo
-            Piemonte» o «barca Sardegna». <br />
+            Piemonte» o «barca Sardegna». Negli ordini di servizio: per i fornitori che lavorano con il cibo (cantine, cooking class, chef,
+            ristoranti) l&apos;ordine chiede sempre <strong>allergie e intolleranze</strong> (o «nessuna»), che il fornitore vede in
+            evidenza nella sua Home, nel foglio del giorno e nel calendario; si possono aggiornare senza una nuova conferma e il
+            fornitore viene avvisato. Il <strong>prezzo</strong> si sceglie <strong>a persona</strong> (il totale segue il numero di
+            persone), <strong>a gruppo</strong> o altro; se il fornitore ha indicato un minimo o un massimo di persone, o i mesi in cui
+            lavora, ricevi un avviso quando l&apos;ordine li supera o cade fuori stagione (si può inviare comunque).{" "}
+            <strong>In caso di maltempo</strong> l&apos;ordine riporta cosa si è concordato (fa parte dell&apos;accordo: se cambia va
+            riconfermato) e il fornitore può mandare un avviso «maltempo» già il giorno prima. <br />
             Chi è fornitore entra direttamente nella sua <strong>Home</strong>: in alto le cose da fare (richieste da
             confermare, servizi da fatturare, fatture scadute, messaggi), poi i servizi di <strong>oggi</strong> e dei{" "}
             <strong>prossimi 7 giorni</strong>, con tasti grandi per il telefono: <strong>Conferma</strong>,{" "}

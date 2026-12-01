@@ -7,8 +7,9 @@ import DateField from "@/components/DateField";
 import { createOrder, updateOrder, type OrderInput } from "@/lib/actions/orders";
 import { CURRENCIES, UNITS, addDays, fmtDate, fmtMoney, todayRome, type OrderPartner } from "@/lib/orders/shared";
 import { kindLabel } from "@/lib/network/kinds";
+import { NO_ALLERGY_TEXT, isFoodPartner, peopleLimits, peopleWarning, priceModeOf, seasonWarning, suggestedPriceMode, type PriceMode } from "@/lib/orders/context";
 import { parseRequestEmail } from "@/lib/orders/emailParse";
-import { Mail } from "lucide-react";
+import { Mail, TriangleAlert, Utensils } from "lucide-react";
 
 const input = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]";
 const label = "mb-1 block text-sm font-medium text-slate-700";
@@ -27,7 +28,7 @@ export default function OrderForm({
   mode: "create" | "edit";
   role: "buyer" | "seller";
   partners?: OrderPartner[];
-  fixedCounterpart?: { id: string; name: string; free_cancel_days?: number; penalty_pct?: number } | null;
+  fixedCounterpart?: { id: string; name: string; free_cancel_days?: number; penalty_pct?: number; kind?: string; facts?: Record<string, unknown> | null } | null;
   orderId?: string;
   initial?: Partial<OrderInput>;
   buyerServiceId?: string | null;
@@ -39,6 +40,10 @@ export default function OrderForm({
   const [counterpart, setCounterpart] = useState(fixedCounterpart?.id ?? "");
   const partner = partners.find((p) => p.user_id === counterpart);
   const terms = fixedCounterpart ?? partner;
+  // Tipo e dati descrittivi del fornitore (o del cliente, se è lui il fornitore): servono agli avvisi e ai suggerimenti
+  const supplierKind = role === "buyer" ? (fixedCounterpart?.kind ?? partner?.kind) : undefined;
+  const supplierFacts = role === "buyer" ? (fixedCounterpart?.facts ?? partner?.facts ?? null) : null;
+  const food = isFoodPartner(supplierKind, supplierFacts);
   const [f, setF] = useState<OrderInput>({
     title: initial?.title ?? "",
     details: initial?.details ?? "",
@@ -55,9 +60,13 @@ export default function OrderForm({
     currency: initial?.currency ?? "EUR",
     free_cancel_days: initial?.free_cancel_days ?? String(terms?.free_cancel_days ?? 2),
     penalty_pct: initial?.penalty_pct ?? String(terms?.penalty_pct ?? 100),
+    dietary: initial?.dietary ?? "",
+    weather_policy: initial?.weather_policy ?? "",
   });
+  const [priceMode, setPriceMode] = useState<PriceMode>(mode === "edit" ? priceModeOf(initial?.unit) : suggestedPriceMode(fixedCounterpart?.kind));
+  const [noAllergy, setNoAllergy] = useState((initial?.dietary ?? "") === NO_ALLERGY_TEXT);
   const [multiDay, setMultiDay] = useState(!!initial?.end_date && initial.end_date !== initial.service_date);
-  const [more, setMore] = useState(!!(initial?.reference || initial?.lead_name || initial?.details));
+  const [more, setMore] = useState(!!(initial?.reference || initial?.lead_name || initial?.details || initial?.dietary || initial?.weather_policy));
   const set = (k: keyof OrderInput) => (v: string) => setF((x) => ({ ...x, [k]: v }));
   // Chi ordina vede se il fornitore ha segnato quei giorni come non disponibili (solo se li condivide con i partner)
   const availKey = mode === "create" && role === "buyer" && counterpart && f.service_date ? `${counterpart}|${f.service_date}|${multiDay ? (f.end_date ?? "") : ""}` : null;
@@ -101,8 +110,26 @@ export default function OrderForm({
   const pick = (id: string) => {
     setCounterpart(id);
     const p = partners.find((x) => x.user_id === id);
-    if (p && mode === "create") setF((x) => ({ ...x, free_cancel_days: String(p.free_cancel_days), penalty_pct: String(p.penalty_pct) }));
+    if (p && mode === "create") {
+      const weather = typeof p.facts?.weather === "string" ? p.facts.weather : "";
+      const m = suggestedPriceMode(p.kind);
+      setPriceMode(m);
+      setF((x) => ({
+        ...x,
+        free_cancel_days: String(p.free_cancel_days),
+        penalty_pct: String(p.penalty_pct),
+        weather_policy: x.weather_policy || weather,
+        ...(m === "persona" ? { unit: "persona", quantity: x.pax || x.quantity } : m === "gruppo" ? { unit: "gruppo", quantity: "1" } : {}),
+      }));
+    }
   };
+
+  // Prezzo a persona: la quantità segue il numero di persone; a gruppo: una volta sola; altro: come prima
+  const changeMode = (m: PriceMode) => {
+    setPriceMode(m);
+    setF((x) => (m === "persona" ? { ...x, unit: "persona", quantity: x.pax || x.quantity } : m === "gruppo" ? { ...x, unit: "gruppo", quantity: "1" } : { ...x, unit: x.unit === "persona" || x.unit === "gruppo" ? "servizio" : x.unit, quantity: "1" }));
+  };
+  const setPax = (v: string) => setF((x) => ({ ...x, pax: v, ...(priceMode === "persona" && Number(v) >= 1 ? { quantity: v } : {}) }));
 
   const amount = useMemo(() => {
     const q = Number(f.quantity.replace(",", "."));
@@ -111,11 +138,17 @@ export default function OrderForm({
   }, [f.quantity, f.unit_price]);
   const freeUntil = f.service_date ? addDays(f.service_date, -Math.max(0, Number(f.free_cancel_days) || 0)) : null;
   const past = f.service_date && f.service_date < todayRome();
+  const season = f.service_date ? seasonWarning(supplierFacts, f.service_date, multiDay ? (f.end_date ?? null) : null) : null;
+  const people = peopleWarning(supplierFacts, f.pax ?? "");
+  const limits = peopleLimits(supplierFacts);
+  // Il maltempo conta per barche, natura e sport, e per chi l'ha indicato nel profilo: per gli altri resta tra le note
+  const weatherMain = supplierKind === "barche" || supplierKind === "natura_sport" || typeof supplierFacts?.weather === "string";
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    const data = { ...f, end_date: multiDay ? f.end_date : "" };
+    if (food && !noAllergy && !(f.dietary ?? "").trim()) return setError("Per un servizio con il cibo scrivi le allergie e le intolleranze dei partecipanti, oppure spunta «Nessuna allergia o intolleranza».");
+    const data = { ...f, end_date: multiDay ? f.end_date : "", dietary: noAllergy && !(f.dietary ?? "").trim() ? NO_ALLERGY_TEXT : (f.dietary ?? "") };
     start(async () => {
       const r =
         mode === "edit" && orderId
@@ -219,6 +252,9 @@ export default function OrderForm({
         <p className="-mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">Il fornitore ha già altri servizi confermati in {avail.days === 1 ? "questo giorno" : "questo periodo"}: potrebbe non essere libero.</p>
       )}
       {avail?.state === "libero" && <p className="-mt-2 text-xs font-medium text-emerald-700">Il fornitore non ha segnalato impedimenti in questa data.</p>}
+      {season && (
+        <p className="-mt-2 flex items-start gap-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900"><TriangleAlert size={16} className="mt-0.5 shrink-0" aria-hidden /> {season}</p>
+      )}
       {past && mode === "create" && (
         <p className="-mt-2 text-xs text-slate-500">Data già passata: il servizio comparirà subito tra quelli svolti, pronto da fatturare.</p>
       )}
@@ -230,23 +266,61 @@ export default function OrderForm({
         </div>
         <div>
           <label className={label} htmlFor="of-pax">Persone</label>
-          <input id="of-pax" type="number" min={1} max={9999} value={f.pax} onChange={(e) => set("pax")(e.target.value)} className={input} />
+          <input id="of-pax" type="number" min={1} max={9999} value={f.pax} onChange={(e) => setPax(e.target.value)} className={input} />
         </div>
       </div>
 
+      {people ? (
+        <p className="-mt-2 flex items-start gap-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900"><TriangleAlert size={16} className="mt-0.5 shrink-0" aria-hidden /> {people}</p>
+      ) : limits.max != null || limits.min != null ? (
+        <p className="-mt-2 text-xs text-slate-500">Il fornitore indica {limits.min != null ? `da ${limits.min} ` : ""}{limits.max != null ? `fino a ${limits.max} ` : ""}persone.</p>
+      ) : null}
+
+      {food && (
+        <div className="rounded-xl border border-[#c58f2d] bg-[#fff8ea] p-4">
+          <label className={`${label} flex items-center gap-1.5`} htmlFor="of-diet"><Utensils size={15} aria-hidden /> Allergie, intolleranze e diete dei partecipanti *</label>
+          <textarea
+            id="of-diet"
+            value={noAllergy ? "" : (f.dietary ?? "")}
+            disabled={noAllergy}
+            onChange={(e) => set("dietary")(e.target.value)}
+            rows={2}
+            maxLength={600}
+            placeholder="Es. una persona celiaca, due vegetariani, allergia alle noci"
+            className={`${input} disabled:bg-slate-100`}
+          />
+          <label className="mt-2 flex min-h-9 items-center gap-2 text-sm text-slate-700">
+            <input type="checkbox" checked={noAllergy} onChange={(e) => setNoAllergy(e.target.checked)} className="h-5 w-5" /> Nessuna allergia o intolleranza
+          </label>
+          <p className="mt-1 text-xs text-slate-600">Il fornitore lo vede subito nel suo foglio del giorno. Se cambia qualcosa, aggiorna qui: lo avvisiamo senza chiedere una nuova conferma.</p>
+        </div>
+      )}
+
       <div className="rounded-xl border border-[#e6d7bb] bg-[#fffaf0] p-4">
+        <div className="mb-3">
+          <p className="mb-1.5 text-sm font-medium text-slate-700">Come si calcola il prezzo</p>
+          <div role="radiogroup" aria-label="Come si calcola il prezzo" className="inline-flex rounded-xl border border-[#e6d7bb] bg-white p-1">
+            {([["persona", "A persona"], ["gruppo", "A gruppo"], ["altro", "Altro (ore, giorni…)"]] as const).map(([m, t]) => (
+              <button key={m} type="button" role="radio" aria-checked={priceMode === m} onClick={() => changeMode(m)} className={`min-h-9 rounded-lg px-3 text-sm font-semibold transition ${priceMode === m ? "bg-[#233c5e] text-white" : "text-[#6b5f4a] hover:bg-[#faf3e6]"}`}>
+                {t}
+              </button>
+            ))}
+          </div>
+          {priceMode === "persona" && <p className="mt-1 text-xs text-slate-500">Il totale è il prezzo a persona per il numero di persone ({f.pax || "—"}): cambia le persone e si aggiorna da solo.</p>}
+          {priceMode === "gruppo" && <p className="mt-1 text-xs text-slate-500">Un unico prezzo per tutto il gruppo, qualunque sia il numero di persone.</p>}
+        </div>
         <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-[6rem_1fr_1fr_7rem]">
           <div>
             <label className={label} htmlFor="of-qty">Quantità</label>
-            <input id="of-qty" inputMode="decimal" value={f.quantity} onChange={(e) => set("quantity")(e.target.value)} className={input} />
+            <input id="of-qty" inputMode="decimal" value={f.quantity} onChange={(e) => set("quantity")(e.target.value)} readOnly={priceMode !== "altro"} className={`${input} ${priceMode !== "altro" ? "bg-slate-50 text-slate-600" : ""}`} />
           </div>
           <div>
             <label className={label} htmlFor="of-unit">Unità</label>
-            <input id="of-unit" list="of-units" value={f.unit} onChange={(e) => set("unit")(e.target.value)} maxLength={20} className={input} />
+            <input id="of-unit" list="of-units" value={f.unit} onChange={(e) => set("unit")(e.target.value)} maxLength={20} readOnly={priceMode !== "altro"} className={`${input} ${priceMode !== "altro" ? "bg-slate-50 text-slate-600" : ""}`} />
             <datalist id="of-units">{UNITS.map((u) => <option key={u} value={u} />)}</datalist>
           </div>
           <div>
-            <label className={label} htmlFor="of-price">Prezzo per unità, senza IVA *</label>
+            <label className={label} htmlFor="of-price">{priceMode === "persona" ? "Prezzo a persona, senza IVA *" : priceMode === "gruppo" ? "Prezzo per il gruppo, senza IVA *" : "Prezzo per unità, senza IVA *"}</label>
             <input id="of-price" inputMode="decimal" value={f.unit_price} onChange={(e) => set("unit_price")(e.target.value)} required placeholder="0,00" className={input} />
           </div>
           <div>
@@ -278,6 +352,14 @@ export default function OrderForm({
         )}
       </div>
 
+      {weatherMain && (
+        <div className="rounded-xl border border-[#e6d7bb] p-4">
+          <label className={label} htmlFor="of-weather">In caso di maltempo</label>
+          <input id="of-weather" value={f.weather_policy ?? ""} onChange={(e) => set("weather_policy")(e.target.value)} maxLength={200} className={input} placeholder="Es. si rimanda senza penale o si cambia percorso" />
+          <p className="mt-1 text-xs text-slate-500">Fa parte dell&apos;accordo: se lo cambi, l&apos;altra parte deve riconfermare. Il fornitore può avvisare del maltempo già il giorno prima.</p>
+        </div>
+      )}
+
       {!more ? (
         <button type="button" onClick={() => setMore(true)} className="w-fit text-sm font-medium text-[#233c5e] underline">
           Aggiungi riferimento pratica, nome del cliente o note
@@ -292,6 +374,18 @@ export default function OrderForm({
             <label className={label} htmlFor="of-lead">Nome di riferimento</label>
             <input id="of-lead" value={f.lead_name} onChange={(e) => set("lead_name")(e.target.value)} maxLength={120} className={input} placeholder="Solo se serve (es. capogruppo)" />
           </div>
+          {!food && (
+            <div className="sm:col-span-2">
+              <label className={label} htmlFor="of-diet2">Allergie, intolleranze e diete (facoltativo)</label>
+              <input id="of-diet2" value={f.dietary ?? ""} onChange={(e) => set("dietary")(e.target.value)} maxLength={600} className={input} placeholder="Solo se serve (es. un partecipante celiaco)" />
+            </div>
+          )}
+          {!weatherMain && (
+            <div className="sm:col-span-2">
+              <label className={label} htmlFor="of-weather2">In caso di maltempo (facoltativo)</label>
+              <input id="of-weather2" value={f.weather_policy ?? ""} onChange={(e) => set("weather_policy")(e.target.value)} maxLength={200} className={input} placeholder="Es. si rimanda senza penale" />
+            </div>
+          )}
           <div className="sm:col-span-2">
             <label className={label} htmlFor="of-details">Note per l&apos;altra parte</label>
             <textarea id="of-details" value={f.details} onChange={(e) => set("details")(e.target.value)} rows={3} maxLength={2000} className={input} placeholder="Orari, esigenze, contatti sul posto…" />

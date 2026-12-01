@@ -25,6 +25,9 @@ export type AgendaRow = {
   reconfirmed: boolean;
   // il fornitore ha segnato «Servizio svolto» (migrazione 0082)
   done?: boolean;
+  // allergie e diete; cosa si fa in caso di maltempo (migrazione 0087)
+  dietary?: string | null;
+  weather_policy?: string | null;
 };
 
 // Tocca a me confermare (richiesta nuova o modifica fatta dall'altra parte)
