@@ -27,7 +27,8 @@ export async function addDocument(input: { kind: string; title: string; expires_
   const title = input.title.trim().slice(0, 80);
   if (title.length < 2) return { ok: false, error: "Scrivi un nome per il documento." };
   if (input.expires_on && !cleanDate(input.expires_on)) return { ok: false, error: "La data di scadenza non è valida." };
-  if (input.path && !ownPath(user.id, input.path)) return { ok: false, error: "File non valido." };
+  // Per scelta non si conservano copie dei documenti: solo nome, scadenza e una nota breve (il file resta predisposto nel database ma non si usa)
+  if (input.path) return { ok: false, error: "Non carichiamo copie dei documenti: segna solo la scadenza." };
   const supabase = await createClient();
   const { error } = await supabase.from("network_documents").insert({
     user_id: user.id,

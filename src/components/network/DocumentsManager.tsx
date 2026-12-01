@@ -1,15 +1,13 @@
 "use client";
 
-import { useRef, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { AlertTriangle, CalendarClock, Check, FileText, Loader2, Paperclip, Pencil, Plus, ShieldCheck, Trash2, X } from "lucide-react";
-import { createClient } from "@/lib/supabase/client";
+import { AlertTriangle, CalendarClock, Check, FileText, Loader2, Pencil, Plus, ShieldCheck, Trash2, X } from "lucide-react";
 import { addDocument, getDocumentUrl, removeDocument, updateDocument } from "@/lib/actions/documents";
-import { DOC_FILE_TYPES, DOC_KINDS, MAX_DOC_BYTES, docKindLabel, docState, docStateLabel, type DocKind, type DocRow } from "@/lib/network/documents";
+import { DOC_KINDS, docKindLabel, docState, docStateLabel, type DocKind, type DocRow } from "@/lib/network/documents";
 import { fmtDate } from "@/lib/orders/shared";
 
-const FILES_BUCKET = "network-files";
 const TONE = {
   scaduto: "border-red-300 bg-red-50 text-red-800",
   in_scadenza: "border-amber-300 bg-amber-50 text-amber-900",
@@ -18,7 +16,7 @@ const TONE = {
 } as const;
 const field = "min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-[15px] outline-none focus:border-[#cda876]";
 
-// «Documenti e scadenze»: elenco con lo stato di ognuno, aggiunta con file facoltativo, rinnovo rapido della data.
+// «Documenti e scadenze»: elenco con lo stato di ognuno, rinnovo rapido della data.
 export default function DocumentsManager({ userId, today, docs, notReady }: { userId: string; today: string; docs: DocRow[]; notReady: boolean }) {
   const router = useRouter();
   const [pending, start] = useTransition();
@@ -29,27 +27,14 @@ export default function DocumentsManager({ userId, today, docs, notReady }: { us
   const [expires, setExpires] = useState("");
   const [noExpiry, setNoExpiry] = useState(false);
   const [note, setNote] = useState("");
-  const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [renewing, setRenewing] = useState<string | null>(null);
   const [renewDate, setRenewDate] = useState("");
   const [confirmDel, setConfirmDel] = useState<string | null>(null);
-  const fileRef = useRef<HTMLInputElement>(null);
 
   const states = docs.map((d) => docState(d.expires_on, today));
   const expired = states.filter((s) => s.state === "scaduto").length;
   const soon = states.filter((s) => s.state === "in_scadenza").length;
-
-  function pickFile(e: React.ChangeEvent<HTMLInputElement>) {
-    const f = e.target.files?.[0] ?? null;
-    e.target.value = "";
-    if (!f) return;
-    const ext = f.name.split(".").pop()?.toLowerCase() ?? "";
-    if (!DOC_FILE_TYPES[ext]) return setError("Formato non supportato: carica un PDF o una foto (JPG, PNG).");
-    if (f.size > MAX_DOC_BYTES) return setError("Il file supera i 10 MB.");
-    setError(null);
-    setFile(f);
-  }
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
@@ -58,26 +43,13 @@ export default function DocumentsManager({ userId, today, docs, notReady }: { us
     const name = (title.trim() || docKindLabel(kind)).slice(0, 80);
     if (!noExpiry && !expires) return setError("Scegli la data di scadenza, oppure spunta «Non scade».");
     setBusy(true);
-    let path: string | null = null;
-    let mime: string | null = null;
     try {
-      if (file) {
-        const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
-        mime = DOC_FILE_TYPES[ext];
-        path = `${userId}/docs/${crypto.randomUUID()}.${ext}`;
-        const up = await createClient().storage.from(FILES_BUCKET).upload(path, file, { contentType: mime, upsert: false });
-        if (up.error) throw new Error("Caricamento non riuscito. Controlla la connessione e riprova.");
-      }
-      const r = await addDocument({ kind, title: name, expires_on: noExpiry ? null : expires, note, path, size: file?.size ?? 0, mime });
-      if (!r.ok) {
-        if (path) await createClient().storage.from(FILES_BUCKET).remove([path]);
-        throw new Error(r.error);
-      }
+      const r = await addDocument({ kind, title: name, expires_on: noExpiry ? null : expires, note, path: null, size: 0, mime: null });
+      if (!r.ok) throw new Error(r.error);
       setTitle("");
       setExpires("");
       setNoExpiry(false);
       setNote("");
-      setFile(null);
       setAdding(false);
       router.refresh();
     } catch (err) {
@@ -115,7 +87,7 @@ export default function DocumentsManager({ userId, today, docs, notReady }: { us
       <p className="eyebrow">Partner</p>
       <h1 className="mt-1 text-3xl text-[#233c5e]">Documenti e scadenze</h1>
       <p className="mt-2 max-w-2xl text-sm text-slate-600">
-        Tieni qui patente, assicurazione, licenze, revisione e certificati. Sono <strong>privati</strong>: li vedi solo tu. Ti avvisiamo con una notifica sul telefono e una email{" "}
+        Segna qui le <strong>scadenze</strong> di patente, assicurazione, licenze, revisione e certificati: ti avvisiamo prima che scadano. Non carichiamo copie dei documenti e non ti chiediamo numeri o dati personali; le scadenze sono <strong>private</strong>, le vedi solo tu. Ti avvisiamo con una notifica sul telefono e una email{" "}
         <strong>30 giorni prima</strong>, <strong>7 giorni prima</strong> e <strong>il giorno della scadenza</strong>.
       </p>
 
@@ -172,18 +144,7 @@ export default function DocumentsManager({ userId, today, docs, notReady }: { us
           </div>
           <div>
             <label htmlFor="doc-note" className="mb-1 block text-sm font-medium text-slate-700">Nota (facoltativa)</label>
-            <input id="doc-note" value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} placeholder="Es. n. polizza 123456, compagnia…" className={field} />
-          </div>
-          <div>
-            <p className="mb-1 text-sm font-medium text-slate-700">File (facoltativo)</p>
-            <input ref={fileRef} type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" onChange={pickFile} className="sr-only" id="doc-file" />
-            <div className="flex flex-wrap items-center gap-2">
-              <button type="button" onClick={() => fileRef.current?.click()} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[#e6d7bb] bg-white px-3 text-sm font-semibold text-[#233c5e] hover:bg-[#faf3e6]">
-                <Paperclip size={16} aria-hidden /> {file ? "Cambia file" : "Allega PDF o foto"}
-              </button>
-              {file && <span className="min-w-0 truncate text-sm text-slate-600">{file.name} · {sizeLabel(file.size)} <button type="button" onClick={() => setFile(null)} className="ml-1 text-xs underline">togli</button></span>}
-            </div>
-            <p className="mt-1 text-xs text-slate-500">PDF, JPG o PNG fino a 10 MB. Resta privato.</p>
+            <input id="doc-note" value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} placeholder="Es. compagnia o promemoria (niente numeri di documento)" className={field} />
           </div>
           <button type="submit" disabled={busy} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#233c5e] px-4 text-sm font-semibold text-white transition hover:bg-[#17283f] active:scale-[0.98] disabled:opacity-60 sm:w-auto">
             {busy ? <Loader2 size={16} className="animate-spin" aria-hidden /> : <Check size={16} aria-hidden />} Salva documento
@@ -253,7 +214,7 @@ export default function DocumentsManager({ userId, today, docs, notReady }: { us
         })}
       </ul>
       <p className="mt-6 text-xs text-slate-500">
-        Le notifiche arrivano sul telefono solo se le hai attivate: lo trovi nella Home, in «Metti Grand Route sul telefono». <Link href="/rete/home" className="underline">Vai alla Home</Link>
+        È solo un promemoria personale: Grand Route non controlla né certifica i tuoi documenti e non sostituisce i tuoi obblighi di legge. Le notifiche arrivano sul telefono solo se le hai attivate: lo trovi nella Home, in «Metti Grand Route sul telefono». <Link href="/rete/home" className="underline">Vai alla Home</Link>
       </p>
     </div>
   );

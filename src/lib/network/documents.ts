@@ -4,7 +4,7 @@ export const DOC_KINDS = [
   { value: "assicurazione", label: "Assicurazione", hint: "RC professionale, polizza del mezzo o della struttura" },
   { value: "licenza", label: "Licenza o abilitazione", hint: "Guida turistica, NCC, licenza dell'attività" },
   { value: "revisione", label: "Revisione del mezzo", hint: "Revisione, bollo, collaudo" },
-  { value: "certificato", label: "Certificato", hint: "Sanitario, HACCP, sicurezza, antincendio" },
+  { value: "certificato", label: "Certificato", hint: "HACCP, sicurezza, antincendio, corsi obbligatori" },
   { value: "altro", label: "Altro", hint: "Qualsiasi altro documento con una scadenza" },
 ] as const;
 export type DocKind = (typeof DOC_KINDS)[number]["value"];
@@ -44,7 +44,7 @@ export function docStateLabel(s: DocState): string {
   if (d < 0) return d === -1 ? "Scaduto ieri" : `Scaduto da ${-d} giorni`;
   if (d === 0) return "Scade oggi";
   if (d === 1) return "Scade domani";
-  return s.state === "in_scadenza" ? `Scade tra ${d} giorni` : "In regola";
+  return s.state === "in_scadenza" ? `Scade tra ${d} giorni` : "Nessuna scadenza vicina";
 }
 
 // Prima i documenti scaduti, poi quelli in scadenza, poi gli altri; senza scadenza in fondo
