@@ -182,7 +182,8 @@ export default function SignupForm({ initialKind, referral }: { initialKind?: st
           <label className="flex items-start gap-2 text-xs text-slate-600">
             <input type="checkbox" name="acceptTruth" className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-[#233c5e] focus:ring-[#cda876]" />
             <span>
-              Dichiaro che i dati dell&apos;attività sono veritieri e che esercito l&apos;attività indicata. So che il profilo viene controllato prima di comparire
+              Dichiaro che i dati dell&apos;attività sono veritieri e che esercito l&apos;attività indicata, con le licenze e le assicurazioni previste dalla legge. So che Grand Route non è parte dei contratti
+              tra i professionisti né delle assicurazioni, e non le verifica. So che il profilo viene controllato prima di comparire
               nell&apos;elenco, e che le valutazioni nella Rete sono anonime (solo positivo o negativo) e non si danno a chi fa il mio stesso mestiere.
               {errors.acceptTruth && <span className="ml-1 font-medium text-[#c0392b]">{errors.acceptTruth}</span>}
             </span>

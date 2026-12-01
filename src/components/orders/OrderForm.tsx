@@ -303,6 +303,9 @@ export default function OrderForm({
         <p className="text-xs text-slate-500">Se cambi data, orario, prezzo o condizioni, l&apos;altra parte dovrà confermare di nuovo. Le sole note no.</p>
       )}
       {error && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
+      <p className="text-xs text-slate-500">
+        Grand Route registra l&apos;accordo ma non è parte del contratto: il servizio, l&apos;assicurazione e il pagamento riguardano solo le parti.
+      </p>
       <div className="flex flex-wrap gap-2">
         <button type="submit" disabled={pending || (mode === "create" && !counterpart)} className="rounded-full bg-[#233c5e] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#17283f] disabled:opacity-50">
           {pending ? "Salvataggio…" : mode === "edit" ? "Salva le modifiche" : role === "buyer" ? "Invia l'ordine" : "Registra e manda da confermare"}

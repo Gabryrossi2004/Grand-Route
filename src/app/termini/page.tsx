@@ -11,7 +11,7 @@ export default function TerminiPage() {
     <AuthShell wide>
       <AuthBrandHeader />
         <h1 className="mb-1 text-xl font-semibold text-slate-900">Termini di Servizio</h1>
-        <p className="mb-6 text-xs text-slate-500">Ultimo aggiornamento: 22 novembre 2026</p>
+        <p className="mb-6 text-xs text-slate-500">Ultimo aggiornamento: 1 dicembre 2026</p>
 
         <div className="flex flex-col gap-5 text-sm leading-relaxed text-slate-600">
           <section>
@@ -283,7 +283,7 @@ export default function TerminiPage() {
               La Rete è un elenco di professionisti del turismo (agenzie, tour operator, agenzie locali, trasporti, barche, cibo e vino,
               natura e sport, cultura e artigianato, guide, strutture, fotografi e assistenza ai viaggiatori e altri fornitori), riservato a chi svolge un&apos;attività e la dichiara con dati
               veritieri: partita IVA o equivalente, licenze e assicurazioni previste dalla propria attività.
-              Grand Route controlla i dati prima di pubblicare un profilo, ma non garantisce la qualità dei servizi
+              Grand Route controlla che i dati del profilo siano completi e coerenti prima di pubblicarlo, ma non verifica licenze, autorizzazioni o assicurazioni (che sono dichiarazioni del professionista) e non garantisce la qualità dei servizi
               dei professionisti in elenco e non è parte dei loro accordi: ogni contratto, preventivo e pagamento
               riguarda solo le parti. Email e telefono non sono pubblici: si scrive una richiesta e chi la riceve
               vede i recapiti di chi ha scritto. Le valutazioni sono anonime (solo positivo o negativo, senza testo),
@@ -322,6 +322,25 @@ export default function TerminiPage() {
               dell&apos;utente, li elabora con l&apos;assistente Zefiro per cercare, riassumere o proporre una risposta, con
               i limiti indicati alla sezione 10. I messaggi legati a un ordine di servizio fanno parte della traccia
               dell&apos;ordine.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="mb-1 font-semibold text-slate-800">22. Contratti dei servizi, assicurazioni e licenze</h2>
+            <p>
+              Il contratto relativo a un servizio ordinato, prenotato o concordato tramite Grand Route si conclude
+              esclusivamente tra il fornitore e l&apos;agenzia, il tour operator o il cliente che lo richiede. Grand
+              Route è un fornitore di strumenti informatici: non è parte del contratto, non è venditore, organizzatore,
+              intermediario, mandatario, garante o coobbligato, non fissa prezzi, condizioni, penali o tempi (li
+              indicano le parti) e non risponde dell&apos;esecuzione, della qualità, della sicurezza o del pagamento del
+              servizio. Ogni fornitore e ogni professionista è responsabile di possedere le licenze, le autorizzazioni e
+              le coperture assicurative richieste dalla legge e dal tipo di servizio (per sé, per i propri mezzi,
+              collaboratori, clienti e passeggeri). Grand Route non offre, non intermedia, non verifica e non garantisce
+              alcuna assicurazione, non è assicurato né coassicurato né beneficiario delle polizze altrui, e non è parte
+              di alcun rapporto assicurativo. Le informazioni su licenze, polizze e autorizzazioni inserite nei profili
+              sono dichiarazioni dell&apos;utente: prima di affidare un servizio, l&apos;agenzia o il cliente deve
+              verificarle direttamente con il fornitore (ad esempio chiedendo copia della polizza). Chi usa Grand Route
+              tiene indenne Grand Route da richieste di terzi derivanti dai servizi resi o ricevuti tra professionisti.
             </p>
           </section>
         </div>

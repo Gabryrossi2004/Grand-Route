@@ -81,12 +81,13 @@ export const KIND_TYPE_KEY: Partial<Record<BusinessKind, string>> = {
   esperienze: "activity_type",
 };
 
-const INS_COMPANY: FieldDef = { key: "ins_company", label: "Compagnia assicurativa", type: "text", required: true };
+const INS_HELP = "Dichiarazione tua: Grand Route non verifica le assicurazioni e non è parte di nessuna polizza né dei contratti dei servizi.";
+const INS_COMPANY: FieldDef = { key: "ins_company", label: "Compagnia assicurativa", type: "text", required: true, help: INS_HELP };
 const INS_POLICY: FieldDef = { key: "ins_policy", label: "Numero di polizza", type: "text", required: true };
 const INS_EXPIRY: FieldDef = { key: "ins_expiry", label: "Scadenza della polizza", type: "date", required: true };
 
 const ins = (required: boolean, label = "Assicurazione di responsabilità civile: compagnia", showWhen?: FieldDef["showWhen"]): FieldDef[] => [
-  { key: "ins_company", label, type: "text", required, showWhen },
+  { key: "ins_company", label, type: "text", required, showWhen, help: INS_HELP },
   { key: "ins_policy", label: "Numero di polizza", type: "text", required, showWhen },
   { key: "ins_expiry", label: "Scadenza della polizza", type: "date", required, showWhen },
 ];
@@ -320,7 +321,7 @@ export const KIND_FIELDS: Record<BusinessKind, FieldDef[]> = {
       showWhen: { key: "structure_type", in: RESTAURANTS },
     },
     { key: "venue_license", label: "Licenza o registrazione sanitaria dell'attività, se prevista", type: "text", showWhen: { key: "structure_type", in: RESTAURANTS } },
-    { key: "ins_company", label: "Assicurazione (compagnia)", type: "text" },
+    { key: "ins_company", label: "Assicurazione (compagnia)", type: "text", help: INS_HELP },
     { key: "ins_policy", label: "Numero di polizza", type: "text" },
     { key: "ins_expiry", label: "Scadenza della polizza", type: "date" },
   ],
