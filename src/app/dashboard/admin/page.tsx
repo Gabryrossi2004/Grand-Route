@@ -101,7 +101,7 @@ export default async function AdminHome() {
 
       <h2 className="mb-2 mt-10 text-xl font-medium text-[#233c5e]">Profili di prova</h2>
       <p className="mb-3 text-sm text-slate-600">
-        Per vedere come sarà il sito pieno: crea 14 profili fittizi (guide, autisti, strutture, esperienze, agenzie locali, tour operator e un&apos;agenzia) già verificati, con valutazioni e due messaggi per te in Rete. Non si può accedere con questi account. Tutti i profili di prova sono visibili agli utenti della Rete finché non li togli.
+        Per vedere come sarà il sito pieno: crea circa 30 profili fittizi (guide, autisti, barche, cibo e vino, natura e sport, botteghe, strutture, fotografi, assistenza in aeroporto, agenzie locali, tour operator e un&apos;agenzia) già verificati, con valutazioni e due messaggi per te in Rete. Non si può accedere con questi account. Tutti i profili di prova sono visibili agli utenti della Rete finché non li togli.
       </p>
       {demoError ? (
         <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">Serve l&apos;aggiornamento del database 0063 (Supabase → SQL Editor).</p>

@@ -30,6 +30,8 @@ export async function handleReport(formData: FormData): Promise<void> {
 export async function createDemoData(): Promise<void> {
   const supabase = await createClient();
   await supabase.rpc("admin_demo_create");
+  // profili delle nuove famiglie di fornitori (senza la migrazione 0085 si salta)
+  await supabase.rpc("admin_demo_add_families");
   revalidatePath("/dashboard/admin");
 }
 
