@@ -1,4 +1,4 @@
-import { EU_COUNTRIES, KIND_FIELDS, isBusinessKind, type BusinessKind } from "./kinds";
+import { EU_COUNTRIES, KIND_FIELDS, KIND_TYPE_KEY, fieldVisible, isBusinessKind, type BusinessKind } from "./kinds";
 
 // Controllo dei dati dell'attività. Gira sul server (e i messaggi servono anche alla pagina).
 
@@ -147,6 +147,8 @@ export function validateNetworkProfile(
   const today = new Date().toISOString().slice(0, 10);
   for (const f of KIND_FIELDS[kind]) {
     const name = `kd_${f.key}`;
+    // i campi che dipendono da un'altra scelta contano solo quando sono visibili nel modulo
+    if (!fieldVisible(f, (k) => str(raw, `kd_${k}`))) continue;
     if (f.type === "chips") {
       const v = list(raw, name, 10);
       if (f.required && v.length === 0) errors[name] = "Scegli almeno una voce.";
@@ -158,6 +160,19 @@ export function validateNetworkProfile(
       if (f.required) errors[name] = "Campo obbligatorio.";
       continue;
     }
+    if (f.key === "portfolio") {
+      // un indirizzo web (si mostra come link agli altri professionisti)
+      let u = v;
+      if (!/^https?:\/\//i.test(u)) u = `https://${u}`;
+      try {
+        const parsed = new URL(u);
+        if (!parsed.hostname.includes(".")) throw new Error("x");
+        kind_data[f.key] = parsed.toString();
+      } catch {
+        errors[name] = "Controlla l'indirizzo del portfolio.";
+      }
+      continue;
+    }
     if (f.type === "number" && !/^\d{1,5}$/.test(v)) errors[name] = "Scrivi un numero.";
     else if (f.type === "date") {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) errors[name] = "Scegli una data.";
@@ -167,6 +182,11 @@ export function validateNetworkProfile(
   }
 
   if (Object.keys(errors).length) return { ok: false, errors };
+
+  // Il «che cosa fai» scelto (es. «Cooking class», «Truffle hunt») diventa la prima etichetta: l'elenco e la ricerca lo trovano
+  const typeKey = KIND_TYPE_KEY[kind];
+  const typeLabel = typeKey ? kind_data[typeKey] : undefined;
+  const tags = [...new Set([...(typeof typeLabel === "string" ? [typeLabel.slice(0, 60)] : []), ...specialties])].slice(0, 8);
 
   return {
     ok: true,
@@ -188,7 +208,7 @@ export function validateNetworkProfile(
       description,
       countries_served,
       languages,
-      specialties,
+      specialties: tags,
       kind_data,
     },
   };

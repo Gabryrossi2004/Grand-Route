@@ -64,7 +64,7 @@ export default function PartnerSearchBar({
               if (timer.current) clearTimeout(timer.current);
               timer.current = setTimeout(() => go({ q: v }), 350);
             }}
-            placeholder="Es. guida Kyoto, transfer Sicilia, hotel"
+            placeholder="Es. guida Kyoto, tartufo Piemonte, barca Sardegna"
             aria-label="Cerca per nome, città, paese o attività"
             className={`${input} w-full pr-8`}
           />

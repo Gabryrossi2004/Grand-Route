@@ -4,7 +4,7 @@ import { BadgeCheck, Clock, XCircle } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { getNetworkUser } from "@/lib/team";
 import { getBusinessKind } from "@/lib/network/server";
-import { KIND_INFO, KIND_FIELDS, isBusinessKind, isTradeKind, type BusinessKind } from "@/lib/network/kinds";
+import { KIND_INFO, KIND_FIELDS, KIND_TYPE_KEY, isBusinessKind, isTradeKind, type BusinessKind } from "@/lib/network/kinds";
 import ProfileForm from "@/components/network/ProfileForm";
 import ShowcaseEditor, { type ShowcaseFile } from "@/components/network/ShowcaseEditor";
 import type { Values } from "@/components/network/BusinessFields";
@@ -40,6 +40,10 @@ export default async function NetworkProfilePageEdit() {
       const v = r.kind_data?.[f.key];
       if (v !== undefined) values[`kd_${f.key}`] = v;
     }
+    // «Che cosa fai» è anche la prima etichetta dell'elenco: nel modulo si sceglie una volta sola, qui si toglie dalle etichette
+    const typeKey = KIND_TYPE_KEY[kind];
+    const typeLabel = typeKey ? r.kind_data?.[typeKey] : undefined;
+    if (typeof typeLabel === "string") values.specialties = ((values.specialties as string[]) ?? []).filter((x) => x !== typeLabel.slice(0, 60));
   }
   const st = r?.status ? STATUS[r.status] : null;
   const showcaseReady = !!r && "gallery" in r;

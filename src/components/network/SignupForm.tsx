@@ -3,14 +3,14 @@
 import { areaHref, CLIENT_LOGIN } from "@/lib/areas";
 import { useState, useTransition } from "react";
 import Link from "next/link";
-import { Briefcase, Building2, Car, Compass, Hotel, MapPinned, Mountain, Shapes, User, Users } from "lucide-react";
+import { Briefcase, Building2, Camera, Car, Compass, Hotel, MapPinned, Mountain, Palette, Shapes, Ship, User, Users, Wine } from "lucide-react";
 import AuthBrandHeader from "@/components/AuthBrandHeader";
 import AuthShell from "@/components/AuthShell";
 import BusinessFields from "@/components/network/BusinessFields";
 import { signup } from "@/app/signup/actions";
-import { BUSINESS_KINDS, KIND_INFO, isBusinessKind, isTradeKind, type BusinessKind } from "@/lib/network/kinds";
+import { KIND_GROUPS, KIND_INFO, SELECTABLE_KINDS, isTradeKind, type BusinessKind } from "@/lib/network/kinds";
 
-const ICONS = { briefcase: Briefcase, building: Building2, map: MapPinned, compass: Compass, car: Car, hotel: Hotel, mountain: Mountain, shapes: Shapes };
+const ICONS = { briefcase: Briefcase, building: Building2, map: MapPinned, compass: Compass, car: Car, hotel: Hotel, mountain: Mountain, shapes: Shapes, ship: Ship, wine: Wine, palette: Palette, camera: Camera };
 const input = "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]";
 
 export default function SignupForm({ initialKind, referral }: { initialKind?: string; referral?: string | null }) {
@@ -22,7 +22,7 @@ export default function SignupForm({ initialKind, referral }: { initialKind?: st
     const fd = new FormData(e.currentTarget);
     start(async () => setState(await signup(undefined, fd)));
   };
-  const [kind, setKind] = useState<BusinessKind>(isBusinessKind(initialKind) ? initialKind : "agenzia");
+  const [kind, setKind] = useState<BusinessKind>(SELECTABLE_KINDS.includes(initialKind as BusinessKind) ? (initialKind as BusinessKind) : "agenzia");
   const trade = isTradeKind(kind);
   // Account individuale (si lavora da soli) o aziendale (si possono invitare i colleghi): solo per agenzie, TO e DMC
   const [mode, setMode] = useState<"individuale" | "azienda">("individuale");
@@ -52,7 +52,7 @@ export default function SignupForm({ initialKind, referral }: { initialKind?: st
     <AuthShell wide>
       <AuthBrandHeader />
       <h1 className="mb-1 text-xl font-semibold text-slate-900">Crea il tuo account</h1>
-      <p className="mb-6 text-sm text-slate-500">Per chi lavora nel turismo: agenzie, tour operator, guide, autisti, strutture e fornitori.</p>
+      <p className="mb-6 text-sm text-slate-500">Per chi lavora nel turismo: agenzie e tour operator, ma anche trasporti, barche, cibo e vino, natura e sport, cultura e artigianato, guide, strutture e altri servizi.</p>
       {referral && (
         <p className="-mt-3 mb-6 rounded-xl border border-[#cda876] bg-[#fdf6e6] px-4 py-3 text-sm text-[#233c5e]">
           <strong>Sei stato invitato da un collega!</strong> Quando il tuo profilo sarà verificato e avrai iniziato a lavorare su Grand Route avrai uno sconto di benvenuto.
@@ -66,29 +66,36 @@ export default function SignupForm({ initialKind, referral }: { initialKind?: st
 
         <section>
           <h2 className="mb-3 text-base font-semibold text-slate-900">1. Che attività svolgi?</h2>
-          <div className="grid gap-2 sm:grid-cols-2">
-            {BUSINESS_KINDS.map((k) => {
-              const Icon = ICONS[KIND_INFO[k].icon];
-              return (
-                <button
-                  key={k}
-                  type="button"
-                  onClick={() => setKind(k)}
-                  aria-pressed={kind === k}
-                  className={`flex items-start gap-3 rounded-xl border p-3 text-left transition ${
-                    kind === k ? "border-[#233c5e] bg-[#233c5e]/5 ring-2 ring-[#233c5e]/20" : "border-[#e6d7bb] bg-white hover:border-[#c58f2d]"
-                  }`}
-                >
-                  <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${kind === k ? "bg-[#233c5e] text-white" : "bg-[#faf3e6] text-[#233c5e]"}`}>
-                    <Icon size={18} />
-                  </span>
-                  <span>
-                    <span className="block text-sm font-semibold text-slate-900">{KIND_INFO[k].label}</span>
-                    <span className="block text-xs text-slate-500">{KIND_INFO[k].short}</span>
-                  </span>
-                </button>
-              );
-            })}
+          <div className="flex flex-col gap-4">
+            {KIND_GROUPS.map((g) => (
+              <div key={g.title}>
+                <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#756548]">{g.title}</p>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {g.kinds.map((k) => {
+                    const Icon = ICONS[KIND_INFO[k].icon];
+                    return (
+                      <button
+                        key={k}
+                        type="button"
+                        onClick={() => setKind(k)}
+                        aria-pressed={kind === k}
+                        className={`flex items-start gap-3 rounded-xl border p-3 text-left transition ${
+                          kind === k ? "border-[#233c5e] bg-[#233c5e]/5 ring-2 ring-[#233c5e]/20" : "border-[#e6d7bb] bg-white hover:border-[#c58f2d]"
+                        }`}
+                      >
+                        <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${kind === k ? "bg-[#233c5e] text-white" : "bg-[#faf3e6] text-[#233c5e]"}`}>
+                          <Icon size={18} />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block text-sm font-semibold text-slate-900">{KIND_INFO[k].label}</span>
+                          <span className="block text-xs text-slate-500">{KIND_INFO[k].short}</span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
           </div>
           <p className="mt-2 text-xs text-slate-500">
             {trade ? "Con questo account usi il gestionale e la sezione Partner." : "Con questo account usi la sezione Partner: profilo, elenco, richieste e valutazioni."}

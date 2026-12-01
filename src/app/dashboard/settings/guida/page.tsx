@@ -611,7 +611,7 @@ const sections: Section[] = [
   {
     id: "rete",
     title: "19. Partner: la rete dei professionisti",
-    intro: "Un elenco di agenzie, tour operator, agenzie locali, guide, autisti e strutture verificati, per trovare chi ti serve in ogni paese. Dal gestionale ci arrivi da Community → Partner.",
+    intro: "Un elenco di agenzie, tour operator, agenzie locali e fornitori (trasporti, barche, cibo e vino, natura e sport, cultura e artigianato, guide, strutture, foto e assistenza) verificati, per trovare chi ti serve in ogni paese. Dal gestionale ci arrivi da Community → Partner.",
     steps: [
       {
         id: "rete-profilo",
@@ -628,9 +628,19 @@ const sections: Section[] = [
       },
       {
         id: "rete-fornitori",
-        title: "Per guide, autisti e strutture: Home e Agenda",
+        title: "Per i fornitori (guide, autisti, strutture…): Home e Agenda",
         body: (
           <>
+            I fornitori scelgono la loro <strong>famiglia</strong> alla registrazione: <strong>Trasporti</strong> (transfer, NCC,
+            bus, noleggio di auto, moto e bici), <strong>Barche e mare</strong>, <strong>Cibo e vino</strong> (cantine, tartufo,
+            cooking class, chef privati…), <strong>Natura e sport</strong>, <strong>Cultura e artigianato</strong> (botteghe,
+            laboratori), <strong>Guide e accompagnatori</strong> (anche tour leader e interpreti), <strong>Dove stare e
+            mangiare</strong> (strutture, ristoranti per gruppi, enoteche) e <strong>Foto e assistenza ai viaggiatori</strong>{" "}
+            (fotografi, assistenza in aeroporto). Dentro ogni famiglia si sceglie il servizio preciso e il modulo mostra solo le
+            domande utili. Nella scheda pubblica, la sezione <strong>«In breve»</strong> mostra capienza, periodo, difficoltà,
+            diete e simili; licenze, polizze e autorizzazioni restano riservate. Cambiare questi dati descrittivi non rimanda il
+            profilo in verifica; cambiare licenze, assicurazioni o famiglia sì. Chi cerca può scrivere anche solo «tartufo
+            Piemonte» o «barca Sardegna». <br />
             Chi è fornitore entra direttamente nella sua <strong>Home</strong>: in alto le cose da fare (richieste da
             confermare, servizi da fatturare, fatture scadute, messaggi), poi i servizi di <strong>oggi</strong> e dei{" "}
             <strong>prossimi 7 giorni</strong>, con tasti grandi per il telefono: <strong>Conferma</strong>,{" "}
@@ -785,8 +795,8 @@ const sections: Section[] = [
         title: "Posta con i partner",
         body: (
           <>
-            La <strong>Posta</strong> (nel gestionale sta solo in <strong>Messaggi → Posta con i partner</strong>; guide, autisti e
-            strutture, che non hanno il gestionale, la trovano nel menu della sezione Partner) funziona come un&apos;email, ma tutta dentro Grand Route: scrivi a uno
+            La <strong>Posta</strong> (nel gestionale sta solo in <strong>Messaggi → Posta con i partner</strong>; i fornitori
+            (guide, autisti, strutture…), che non hanno il gestionale, la trovano nel menu della sezione Partner) funziona come un&apos;email, ma tutta dentro Grand Route: scrivi a uno
             o più partner con cui hai una collaborazione, con oggetto, testo e <strong>allegati</strong> (fino a 20 file da
             25 MB, anche trascinandoli). Le cartelle sono <strong>In arrivo, Richieste di servizio, Inviati, Preferiti, Archiviati e Tutti</strong>;
             la ricerca guarda oggetto, testo, nomi degli allegati e partner. Come in Outlook, la <strong>risposta si scrive in alto</strong> (il riquadro cresce mentre scrivi e la bozza resta salvata

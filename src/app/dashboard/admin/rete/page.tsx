@@ -64,7 +64,7 @@ export default async function AdminNetwork({ searchParams }: { searchParams: Pro
                 <Item k="Sito" v={r.website} />
                 <Item k="Paesi" v={r.countries_served.map(nameItOfCode).join(", ")} />
                 <Item k="Lingue" v={r.languages.join(", ")} />
-                {fields.map((f) => {
+                {fields.filter((f) => r.kind_data[f.key] !== undefined).map((f) => {
                   const v = r.kind_data[f.key];
                   return <Item key={f.key} k={f.label} v={Array.isArray(v) ? v.join(", ") : v} />;
                 })}

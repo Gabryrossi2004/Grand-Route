@@ -32,7 +32,7 @@ export default async function NetworkHome({ searchParams }: { searchParams: Prom
       <p className="eyebrow">Partner</p>
       <h1 className="mt-1 text-3xl text-[#233c5e] sm:text-4xl">Trova chi ti serve, in ogni paese</h1>
       <p className="mt-2 max-w-xl text-base text-slate-600">
-        Guide, autisti, strutture, agenzie locali e tour operator verificati. Le valutazioni sono anonime e i contatti restano riservati.
+        Trasporti, barche, cibo e vino, natura e sport, cultura e artigianato, guide, strutture, agenzie locali e tour operator verificati. Le valutazioni sono anonime e i contatti restano riservati.
       </p>
 
       <PartnerSearchBar

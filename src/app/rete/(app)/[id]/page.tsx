@@ -9,6 +9,7 @@ import { Rating, type NetworkRow } from "@/components/network/ProfileCard";
 import { ContactForm, ReviewButtons } from "@/components/network/ContactAndReview";
 import CollaborationBox, { type CollabState } from "@/components/network/CollaborationBox";
 import NetworkGallery from "@/components/network/NetworkGallery";
+import ProfileFacts from "@/components/network/ProfileFacts";
 import AvailabilityCalendar, { type AvailabilityDay } from "@/components/network/AvailabilityCalendar";
 import { addDays, todayRome } from "@/lib/orders/shared";
 import { FILES_BUCKET, brandOf, mediaUrl } from "@/lib/network/media";
@@ -83,6 +84,7 @@ export default async function NetworkProfilePage({ params }: { params: Promise<{
         <div className="grid gap-6 p-6 sm:grid-cols-[1.4fr_1fr]">
           <div className="space-y-5">
             <p className="whitespace-pre-line text-base leading-relaxed text-slate-700">{row.description}</p>
+            <ProfileFacts kind={row.kind} facts={row.facts} />
             {row.specialties.length > 0 && (
               <div className="flex flex-wrap gap-2">
                 {row.specialties.map((s) => (

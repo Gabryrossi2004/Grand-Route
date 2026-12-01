@@ -23,6 +23,8 @@ export type NetworkRow = {
   tagline?: string | null;
   brand_color?: string | null;
   gallery?: string[] | null;
+  // dati descrittivi del servizio (capienza, periodo…), solo nella scheda
+  facts?: Record<string, unknown> | null;
 };
 
 export function Rating({ row, big }: { row: Pick<NetworkRow, "rating_pos" | "rating_neg" | "rating_total">; big?: boolean }) {
@@ -68,15 +70,24 @@ export default function ProfileCard({ row }: { row: NetworkRow }) {
                 <span className="truncate">{row.business_name}</span>
                 <BadgeCheck size={18} className="shrink-0 text-[#c58f2d]" aria-label="Verificato" />
               </p>
-              <p className="mt-0.5 flex items-center gap-1 text-xs text-slate-500">
-                {kindLabel(row.kind)} · <MapPin size={12} /> {row.city}, {nameItOfCode(row.country)}
+              <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-slate-500">
+                <span>{kindLabel(row.kind)}</span>
+                <span className="inline-flex items-center gap-1"><MapPin size={12} className="shrink-0" /> {row.city}, {nameItOfCode(row.country)}</span>
               </p>
+              <div className="mt-1 sm:hidden"><Rating row={row} /></div>
             </div>
           </div>
-          <Rating row={row} />
+          <div className="hidden shrink-0 sm:block"><Rating row={row} /></div>
         </div>
         {row.tagline && <p className="mt-2 text-sm font-medium italic" style={{ color: brand }}>{row.tagline}</p>}
         <p className="mt-2 line-clamp-2 text-sm text-slate-600">{row.description}</p>
+        {(row.specialties ?? []).length > 0 && (
+          <div className="mt-2.5 flex flex-wrap gap-1.5">
+            {(row.specialties ?? []).slice(0, 3).map((t) => (
+              <span key={t} className="rounded-full border border-[#e6d7bb] bg-white px-2.5 py-0.5 text-xs font-medium text-[#756548]">{t}</span>
+            ))}
+          </div>
+        )}
         <div className="mt-3 flex flex-wrap gap-1.5">
           {served.map((c) => (
             <span key={c} className="rounded-full bg-[#faf3e6] px-2.5 py-1 text-xs font-medium text-[#233c5e]">{c}</span>

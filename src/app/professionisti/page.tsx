@@ -10,7 +10,7 @@ import { professionalLogin } from "./actions";
 
 const field = "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]";
 
-// Ingresso dei professionisti del turismo: agenzie, tour operator, agenzie locali, guide, autisti, strutture, esperienze.
+// Ingresso dei professionisti del turismo: agenzie, tour operator, agenzie locali e fornitori di ogni tipo.
 export default function ProfessionalsPage() {
   return (
     <Suspense>
@@ -67,7 +67,7 @@ function ProfessionalsLogin() {
           <Link href="/signup" className="font-semibold text-[#233c5e] hover:underline">Registra la tua agenzia o il tuo tour operator</Link>
         </p>
         <p className="mt-1">
-          <Link href="/signup?tipo=guida" className="font-semibold text-[#233c5e] hover:underline">Registrati come guida, autista, struttura o fornitore</Link>
+          <Link href="/signup?tipo=guida" className="font-semibold text-[#233c5e] hover:underline">Registrati come fornitore: trasporti, barche, cibo e vino, guide, strutture…</Link>
         </p>
       </div>
       <p className="mt-5 text-center text-xs text-slate-500">

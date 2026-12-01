@@ -280,8 +280,8 @@ export default function TerminiPage() {
           <section>
             <h2 className="mb-1 font-semibold text-slate-800">19. Rete professionale del turismo</h2>
             <p>
-              La Rete è un elenco di professionisti del turismo (agenzie, tour operator, agenzie locali, guide,
-              autisti, strutture e altri fornitori), riservato a chi svolge un&apos;attività e la dichiara con dati
+              La Rete è un elenco di professionisti del turismo (agenzie, tour operator, agenzie locali, trasporti, barche, cibo e vino,
+              natura e sport, cultura e artigianato, guide, strutture, fotografi e assistenza ai viaggiatori e altri fornitori), riservato a chi svolge un&apos;attività e la dichiara con dati
               veritieri: partita IVA o equivalente, licenze e assicurazioni previste dalla propria attività.
               Grand Route controlla i dati prima di pubblicare un profilo, ma non garantisce la qualità dei servizi
               dei professionisti in elenco e non è parte dei loro accordi: ogni contratto, preventivo e pagamento

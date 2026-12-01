@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { X } from "lucide-react";
 import { countryOptions } from "@/lib/geo/countryCodes";
-import { KIND_DOCS, KIND_FIELDS, KIND_INFO, KIND_SPECIALTIES, LANGUAGES, LEGAL_FORMS, type BusinessKind, type FieldDef } from "@/lib/network/kinds";
+import { KIND_DOCS, KIND_FIELDS, KIND_INFO, KIND_SPECIALTIES, KIND_TYPE_KEY, LANGUAGES, LEGAL_FORMS, fieldVisible, type BusinessKind, type FieldDef } from "@/lib/network/kinds";
 
 // I dati dell'attività: parte comune (sede, partita IVA, contatti, descrizione, paesi e lingue)
 // e parte propria di ogni tipo (licenze, assicurazioni, mezzi...). Si usa nella registrazione e nel profilo.
@@ -110,7 +110,7 @@ function CountryPicker({ name, value }: { name: string; value: string[] }) {
   );
 }
 
-function KindField({ f, values, errors }: { f: FieldDef; values: Values; errors: Record<string, string> }) {
+function KindField({ f, values, errors, onSelect }: { f: FieldDef; values: Values; errors: Record<string, string>; onSelect: (key: string, value: string) => void }) {
   const name = `kd_${f.key}`;
   const err = errors[name];
   if (f.type === "chips")
@@ -122,7 +122,7 @@ function KindField({ f, values, errors }: { f: FieldDef; values: Values; errors:
   return (
     <Field label={f.label} required={f.required} error={err} help={f.help}>
       {f.type === "select" ? (
-        <select name={name} defaultValue={one(values[name])} className={input}>
+        <select name={name} defaultValue={one(values[name])} onChange={(e) => onSelect(f.key, e.target.value)} className={input}>
           <option value="">Scegli…</option>
           {f.options?.map((o) => (
             <option key={o} value={o}>
@@ -151,6 +151,14 @@ export default function BusinessFields({ kind, values = {}, errors = {} }: { kin
   const countries = useMemo(() => countryOptions(), []);
   const isIT = country === "IT";
   const specialties = KIND_SPECIALTIES[kind];
+  // Le scelte a tendina decidono quali altri campi compaiono (es. «Cooking class» mostra «Dove si svolge il servizio»)
+  const [chosen, setChosen] = useState<Record<string, string>>(() => {
+    const init: Record<string, string> = {};
+    for (const f of KIND_FIELDS[kind]) if (f.type === "select") init[f.key] = one(values[`kd_${f.key}`]);
+    return init;
+  });
+  const visibleFields = KIND_FIELDS[kind].filter((f) => fieldVisible(f, (k) => chosen[k] ?? ""));
+  const hasTypeTag = !!KIND_TYPE_KEY[kind];
 
   return (
     <div className="flex flex-col gap-5">
@@ -244,19 +252,19 @@ export default function BusinessFields({ kind, values = {}, errors = {} }: { kin
         <Chips name="languages" options={LANGUAGES} value={many(values.languages)} max={12} allowCustom />
       </Field>
       {specialties.length > 0 && (
-        <Field label="In cosa sei specializzato/a" error={errors.specialties} help="Fino a 8 etichette.">
-          <Chips name="specialties" options={specialties} value={many(values.specialties)} max={8} allowCustom />
+        <Field label="In cosa sei specializzato/a" error={errors.specialties} help={`Fino a ${hasTypeTag ? 7 : 8} etichette.`}>
+          <Chips name="specialties" options={specialties} value={many(values.specialties)} max={hasTypeTag ? 7 : 8} allowCustom />
         </Field>
       )}
       <Field label="Presentazione" required error={errors.description} help="Cosa fai e cosa ti distingue (40–700 caratteri). Compare nell'elenco.">
         <textarea name="description" defaultValue={one(values.description)} rows={5} maxLength={700} className={input} />
       </Field>
 
-      <h3 className="text-lg font-semibold text-slate-900">Licenze, assicurazioni e dati specifici ({KIND_INFO[kind].label})</h3>
+      <h3 className="text-lg font-semibold text-slate-900">Il tuo servizio, licenze e assicurazioni ({KIND_INFO[kind].label})</h3>
       <div className="grid gap-4 sm:grid-cols-2">
-        {KIND_FIELDS[kind].map((f) => (
+        {visibleFields.map((f) => (
           <div key={f.key} className={f.type === "textarea" || f.type === "chips" ? "sm:col-span-2" : ""}>
-            <KindField f={f} values={values} errors={errors} />
+            <KindField f={f} values={values} errors={errors} onSelect={(key, v) => setChosen((c) => ({ ...c, [key]: v }))} />
           </div>
         ))}
       </div>
