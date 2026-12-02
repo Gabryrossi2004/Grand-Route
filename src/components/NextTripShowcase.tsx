@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, useSyncExternalStore, useTransition } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import {
   CalendarHeart,
   ChevronLeft,
@@ -13,7 +13,6 @@ import {
   Loader2,
   MapPinned,
   Plane,
-  Send,
   Sparkles,
   Sun,
   Trophy,
@@ -22,7 +21,6 @@ import {
 } from "lucide-react";
 import RequestQuoteButton from "@/components/RequestQuoteButton";
 import { getDestinationDetail } from "@/lib/actions/nextTrip";
-import { requestQuote } from "@/app/client/(portal)/actions";
 import { MOOD_LABELS, type Mood } from "@/data/travelMoods";
 import type { DestinationLite, NextTripIdea } from "@/lib/nextTripData";
 
@@ -399,8 +397,6 @@ export default function NextTripShowcase({ ideas, pool, hasVisited }: { ideas: N
   const [shown, setShown] = useState(6);
   const [open, setOpen] = useState<NextTripIdea | null>(null);
   const [loading, setLoading] = useState<string | null>(null);
-  const [sent, setSent] = useState<string | null>(null);
-  const [sending, startSend] = useTransition();
 
   const toggleDream = (code: string) => setDreams(dreams.includes(code) ? dreams.filter((c) => c !== code) : [...dreams, code]);
   const markExplored = (code: string) => {
@@ -557,7 +553,7 @@ export default function NextTripShowcase({ ideas, pool, hasVisited }: { ideas: N
         )}
       </div>
 
-      {/* I sogni salvati, da mandare all'agenzia */}
+      {/* I sogni salvati: restano privati */}
       {dreams.length > 0 && (
         <div className="mt-8 rounded-3xl border border-[#f3c6cc] bg-[#fff5f6] p-5">
           <p className="flex items-center gap-2 text-lg font-semibold text-[#9b2c3c]">
@@ -575,24 +571,7 @@ export default function NextTripShowcase({ ideas, pool, hasVisited }: { ideas: N
               </span>
             ))}
           </div>
-          {sent ? (
-            <p className="mt-3 text-sm text-emerald-700">{sent}</p>
-          ) : (
-            <button
-              type="button"
-              disabled={sending}
-              onClick={() =>
-                startSend(async () => {
-                  const names = dreams.map(nameOf).join(", ");
-                  const r = await requestQuote(`I miei sogni di viaggio: ${names}`.slice(0, 200), "Mi piacerebbe ricevere qualche idea per queste mete.");
-                  setSent(r.ok ? "Fatto! La tua agenzia ha ricevuto i tuoi sogni e ti proporrà qualcosa." : (r.error ?? "Errore"));
-                })
-              }
-              className="mt-4 flex items-center gap-2 rounded-full bg-[#9b2c3c] px-4 py-2 text-sm font-semibold text-white hover:bg-[#82222f] disabled:opacity-60"
-            >
-              <Send size={15} /> {sending ? "Invio…" : "Manda i miei sogni all'agenzia"}
-            </button>
-          )}
+          <p className="mt-3 text-xs text-[#9b2c3c]/80">I sogni restano solo per te: non li vede nessuno. Quando hai una data e un&apos;idea di spesa, apri la meta e chiedi un preventivo.</p>
         </div>
       )}
 
