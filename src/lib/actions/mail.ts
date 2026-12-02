@@ -9,6 +9,7 @@ import { reserveAiCall } from "@/lib/aiQuota";
 import { askMail, draftReply, summarizeThread, type MailAskResult, type MailSummary } from "@/lib/mailAi";
 import { orderRequestBody, orderRequestSubject, safeFileName } from "@/lib/mail/shared";
 import type { OrderRow } from "@/lib/orders/shared";
+import { siteOrigin } from "@/lib/areas";
 
 export type MailResult<T = object> = ({ ok: true } & T) | { ok: false; error: string };
 
@@ -116,7 +117,7 @@ async function notifyNewMessage(messageId: string, threadId: string) {
       const { expiredEndpoints } = await sendPushToTargets(push, { title: `${sender || "Nuovo messaggio"}: ${subject}`.slice(0, 120), body: body.slice(0, 140) || "Allegato", url: `/rete/posta/${threadId}` });
       if (expiredEndpoints.length) await supabase.from("push_subscriptions").delete().in("endpoint", expiredEndpoints);
     }
-    const site = process.env.NEXT_PUBLIC_SITE_URL || "https://grandroute.it";
+    const site = siteOrigin("pro");
     const link = `${site}/rete/posta/${threadId}`;
     const emails = [...new Set(list.filter((r) => r.send_email && r.email).map((r) => r.email as string))];
     const esc = (t: string) => t.replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" })[c] as string);

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Check, Copy, Link2, Loader2 } from "lucide-react";
 import { createSheetShare, getSheetShare, revokeSheetShare } from "@/lib/actions/sheetShare";
+import { areaHosts, areaHref } from "@/lib/areas";
 
 // Link pubblico della scheda paese da mandare al cliente (senza i consigli per l'agente e senza i fornitori)
 export default function ShareSheetBar({ code, onClose }: { code: string; onClose: () => void }) {
@@ -26,7 +27,8 @@ export default function ShareSheetBar({ code, onClose }: { code: string; onClose
     };
   }, [code]);
 
-  const url = token && typeof window !== "undefined" ? `${window.location.origin}/scheda/${token}` : "";
+  // link per i clienti: sul sito dei clienti se i due siti sono separati
+  const url = !token ? "" : areaHosts() ? areaHref("client", `/scheda/${token}`) : typeof window !== "undefined" ? `${window.location.origin}/scheda/${token}` : "";
 
   async function create() {
     setBusy(true);

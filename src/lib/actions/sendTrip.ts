@@ -49,7 +49,7 @@ export async function sendTripToClient(tripId: string): Promise<SendTripResult> 
     destination: trip.destination,
     startDate: trip.start_date,
     endDate: trip.end_date,
-    link: `${origin}/t/${trip.public_slug}`,
+    link: areaHosts() ? areaHref("client", `/t/${trip.public_slug}`) : `${origin}/t/${trip.public_slug}`,
     clientAreaLink: areaHosts() ? areaHref("client", CLIENT_LOGIN) : `${origin}${CLIENT_LOGIN}`,
   });
 

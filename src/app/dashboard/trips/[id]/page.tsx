@@ -71,6 +71,7 @@ import {
   uploadDocument,
 } from "./actions";
 import DateField from "@/components/DateField";
+import { areaHosts, areaHref } from "@/lib/areas";
 
 type ActivityWithPhotos = Activity & { activity_photos: ActivityPhoto[] };
 type DayWithActivities = TripDay & { activities: ActivityWithPhotos[] };
@@ -205,7 +206,8 @@ export default async function TripDetailPage({
 
   const host = (await headers()).get("host");
   const protocol = host?.includes("localhost") ? "http" : "https";
-  const publicUrl = `${protocol}://${host}/t/${trip.public_slug}`;
+  // il link per il cliente sta sul sito dei clienti (se i due siti sono separati)
+  const publicUrl = areaHosts() ? areaHref("client", `/t/${trip.public_slug}`) : `${protocol}://${host}/t/${trip.public_slug}`;
 
   // Link firmati per tutti i documenti (e le loro copertine) in UNA sola richiesta
   const docs = (documents as TripDocument[]) || [];

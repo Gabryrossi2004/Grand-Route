@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { sendMail } from "@/lib/email";
 import { sendPushToTargets, type PushTarget } from "@/lib/webpush";
+import { siteOrigin } from "@/lib/areas";
 
 type Target = {
   invoice_id: string;
@@ -29,7 +30,7 @@ export async function sendInvoiceReminders(supabase: SupabaseClient, secret: str
     if (!/function|does not exist|schema cache/i.test(error.message)) console.error("[cron] solleciti fatture:", error.message);
     return 0;
   }
-  const site = process.env.NEXT_PUBLIC_SITE_URL || "https://grandroute.it";
+  const site = siteOrigin("pro");
   let sent = 0;
   for (const t of (data ?? []) as Target[]) {
     if (!(Number(t.residuo) > 0)) {

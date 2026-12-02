@@ -1,5 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { buildIcs, type IcsOrder } from "@/lib/network/ics";
+import { areaHosts, siteOrigin } from "@/lib/areas";
 
 // Calendario dei servizi per il telefono: il fornitore si iscrive a questo indirizzo (webcal://…) da Google Calendar,
 // Apple Calendario o Outlook, che lo rileggono da soli. Non c'è login: lo protegge l'indirizzo segreto (64 caratteri
@@ -19,7 +20,7 @@ export async function GET(request: Request, ctx: { params: Promise<{ token: stri
   const orders = (data ?? []) as IcsOrder[];
   // un indirizzo valido ma senza servizi è un calendario vuoto; uno sbagliato (o sostituito) ha lo stesso aspetto, ma
   // non dà nessuna informazione: nessuno può capire se esiste
-  const origin = process.env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin;
+  const origin = areaHosts() || process.env.NEXT_PUBLIC_SITE_URL ? siteOrigin("pro") : new URL(request.url).origin;
   const body = buildIcs(orders, origin.replace(/\/$/, ""), "Grand Route · i miei servizi");
   return new Response(body, {
     status: 200,

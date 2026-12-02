@@ -10,6 +10,7 @@ import { buildDraft, DEFAULT_SETTINGS, partyFromProfile, type BillingSettings } 
 import { addDays, todayRome, type OrderRow } from "@/lib/orders/shared";
 import { ensureOrderThread } from "@/lib/actions/mail";
 import { charterPayload, checkCharter, type CharterInfo, type CharterInput } from "@/lib/charter";
+import { siteOrigin } from "@/lib/areas";
 
 export type ActionResult<T = object> = ({ ok: true } & T) | { ok: false; error: string };
 
@@ -39,7 +40,7 @@ async function notify(ref: { order?: string; invoice?: string }, push: { title: 
     if (mail) {
       const { data: email } = await supabase.rpc("network_party_email", args);
       if (typeof email === "string" && email.includes("@")) {
-        const site = process.env.NEXT_PUBLIC_SITE_URL || "https://grandroute.it";
+        const site = siteOrigin("pro");
         const link = `${site}${push.url}`;
         const safe = (t: string) => t.replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" })[c] as string);
         await sendMail({

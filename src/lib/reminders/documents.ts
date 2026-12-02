@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { sendPushToTargets, type PushTarget } from "@/lib/webpush";
 import { sendMail } from "@/lib/email";
 import { docKindLabel } from "@/lib/network/documents";
+import { siteOrigin } from "@/lib/areas";
 
 type Row = { document_id: string; user_id: string; email: string | null; title: string; kind: string; expires_on: string; days_left: number; stage: "30" | "7" | "0"; push: { endpoint: string; p256dh: string; auth_key: string }[] };
 
@@ -16,7 +17,7 @@ export async function sendDocumentReminders(supabase: SupabaseClient, secret: st
     console.error("[cron] documenti in scadenza:", error.message);
     return 0;
   }
-  const site = process.env.NEXT_PUBLIC_SITE_URL || "https://grandroute.it";
+  const site = siteOrigin("pro");
   const link = `${site}/rete/documenti`;
   let sent = 0;
   for (const r of (data as Row[] | null) ?? []) {

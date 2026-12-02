@@ -1,11 +1,13 @@
 import type { MetadataRoute } from "next";
 
-// Permette di installare Grand Route come app (icona nella schermata Home, schermo intero).
+// App dei PROFESSIONISTI (icona nella schermata Home, schermo intero): agenzie, tour operator e fornitori.
 // Si apre dalla porta dei professionisti: chi ha già fatto l'accesso entra direttamente nella propria area.
+// Quella dei clienti è in src/app/manifest-viaggi.webmanifest (con icona blu); le pagine dei clienti la usano.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Grand Route",
-    short_name: "Grand Route",
+    id: "/professionisti",
+    name: "Grand Route Pro",
+    short_name: "GR Pro",
     description: "Il gestionale e la rete dei professionisti del turismo.",
     lang: "it",
     start_url: "/professionisti",

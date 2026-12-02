@@ -6,6 +6,7 @@ import { getNetworkUser } from "@/lib/team";
 import { sendMail } from "@/lib/email";
 import { sendPushToTargets, type PushTarget } from "@/lib/webpush";
 import { answerHelp, matchFaq, type HelpFaq } from "@/lib/helpAi";
+import { siteOrigin } from "@/lib/areas";
 
 // «Chiedi a Zefiro come funziona» (migrazione 0081).
 // 1) risposta già data dal team, gratis; 2) Zefiro con l'AI, sul manuale; 3) se non sa, la domanda va al team.
@@ -18,7 +19,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const NOT_READY = "Questa funzione ha bisogno dell'aggiornamento del database (migrazione 0081).";
 // Domande con l'AI al giorno per persona: oltre, la domanda va direttamente al team
 const MAX_AI_PER_DAY = 20;
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://grandroute.it";
+const SITE = siteOrigin("pro");
 
 const clean = (s: unknown, max: number) => String(s ?? "").replace(/\s+/g, " ").trim().slice(0, max);
 

@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { sendMail } from "@/lib/email";
 import { sendPushToTargets, type PushTarget } from "@/lib/webpush";
 import { bodyToHtml, buildReminder, type ReminderService } from "@/lib/reminders/template";
+import { siteOrigin } from "@/lib/areas";
 
 type Target = {
   seller_id: string;
@@ -16,7 +17,7 @@ type Target = {
   tpl_outro: string | null;
 };
 
-const site = () => process.env.NEXT_PUBLIC_SITE_URL || "https://grandroute.it";
+const site = () => siteOrigin("pro");
 const romeToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
 // Invia l'email di riconferma del fornitore all'agenzia: a nome del fornitore, le risposte arrivano a lui
