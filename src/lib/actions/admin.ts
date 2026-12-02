@@ -26,6 +26,16 @@ export async function resetUserMfa(formData: FormData): Promise<void> {
   revalidatePath("/dashboard/admin/registro");
 }
 
+// Chiude l'account di un professionista che l'ha chiesto (migrazione 0092)
+export async function closeAccount(formData: FormData): Promise<void> {
+  const supabase = await createClient();
+  const id = String(formData.get("user_id") ?? "");
+  if (!UUID.test(id)) return;
+  await supabase.rpc("admin_close_account", { p_user: id });
+  revalidatePath("/dashboard/admin/eliminazioni");
+  revalidatePath("/dashboard/admin/registro");
+}
+
 export async function handleReport(formData: FormData): Promise<void> {
   const supabase = await createClient();
   const id = String(formData.get("report_id") ?? "");

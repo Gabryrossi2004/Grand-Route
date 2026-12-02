@@ -6,6 +6,8 @@ import { CLIENT_LOGIN, PRO_LOGIN } from "@/lib/areas";
 import { MFA_PATH, needsSecondStep } from "@/lib/mfa";
 import { isTradeKind } from "@/lib/network/kinds";
 import MfaManager from "./MfaManager";
+import DeleteAccount from "./DeleteAccount";
+import { getMyAccountDeletion } from "@/lib/actions/account";
 
 export const metadata = { title: "Sicurezza e accesso" };
 
@@ -29,6 +31,7 @@ export default async function SecurityPage({ searchParams }: { searchParams: Pro
   // dove tornare
   const home = meta.account_kind === "traveler" ? "/viaggiatore" : isPro ? (isTradeKind(meta.business_kind) ? "/dashboard" : "/rete/home") : "/client";
   const signInUrl = isPro ? PRO_LOGIN : CLIENT_LOGIN;
+  const deletion = await getMyAccountDeletion();
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#faf3e6] px-4 py-8">
@@ -56,6 +59,13 @@ export default async function SecurityPage({ searchParams }: { searchParams: Pro
             <MfaManager initial={list} home={home} signInUrl={signInUrl} forced={Boolean(obbligatoria)} />
           </div>
         </div>
+        {deletion && (
+          <section id="elimina" className="mt-6 scroll-mt-6 rounded-2xl border border-[#e6d7bb] bg-white p-6 shadow-sm sm:p-8" aria-labelledby="elimina-titolo">
+            <h2 id="elimina-titolo" className="font-[family-name:var(--font-display)] text-xl font-medium text-[#233c5e]">Elimina l&apos;account</h2>
+            <p className="mb-4 mt-1 text-sm text-slate-600">Puoi chiudere il tuo account Grand Route quando vuoi.</p>
+            <DeleteAccount initial={deletion} exitUrl={signInUrl} />
+          </section>
+        )}
       </div>
     </div>
   );

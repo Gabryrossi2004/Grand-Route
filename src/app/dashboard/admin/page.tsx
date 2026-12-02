@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Activity, BadgeCheck, ClipboardList, Flag, Sparkles, Users, MessageCircleQuestion, MailPlus } from "lucide-react";
+import { Activity, BadgeCheck, ClipboardList, UserX, Flag, Sparkles, Users, MessageCircleQuestion, MailPlus } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { ASSISTANT_NAME } from "@/lib/assistant";
 import { KIND_INFO, BUSINESS_KINDS } from "@/lib/network/kinds";
@@ -28,11 +28,12 @@ export default async function AdminHome() {
   const supabase = await createClient();
   const { data: isAdmin } = await supabase.rpc("is_platform_admin");
   if (!isAdmin) notFound();
-  const [{ data }, { data: demoData, error: demoError }, { count: pending }, { count: helpWaiting }] = await Promise.all([
+  const [{ data }, { data: demoData, error: demoError }, { count: pending }, { count: helpWaiting }, { count: deletions }] = await Promise.all([
     supabase.rpc("admin_overview"),
     supabase.rpc("admin_demo_count"),
     supabase.from("network_profiles").select("user_id", { count: "exact", head: true }).eq("status", "in_verifica"),
     supabase.from("help_questions").select("id", { count: "exact", head: true }).eq("status", "in_attesa"),
+    supabase.from("account_deletion_requests").select("user_id", { count: "exact", head: true }).eq("status", "in_attesa"),
   ]);
   const ov = (data ?? null) as Overview | null;
   const demo = typeof demoData === "number" ? demoData : 0;
@@ -48,6 +49,7 @@ export default async function AdminHome() {
         <Card href="/dashboard/admin/inviti" icon={<MailPlus size={20} />} title="Inviti alla registrazione" text="Link personali per la fase di prova: uno per persona, valido una volta." />
         <Card href="/dashboard/admin/attivita" icon={<Activity size={20} />} title="Prova in corso" text="Inviti usati e non, chi accede, quanto si usa il sito e uso per ogni account." />
         <Card href="/dashboard/admin/utenti" icon={<Users size={20} />} title="Utenti" text="Elenco di tutti gli account, ricerca, sospensione e verifica in due passaggi." />
+        <Card href="/dashboard/admin/eliminazioni" icon={<UserX size={20} />} title="Eliminazione degli account" text="Richieste dei professionisti di chiudere l'account: da gestire entro 30 giorni." badge={deletions ?? 0} />
         <Card href="/dashboard/admin/registro" icon={<ClipboardList size={20} />} title="Registro delle azioni" text="Cosa è stato fatto dall'amministrazione: sospensioni, inviti, verifiche tolte." />
         <Card href="/dashboard/admin/segnalazioni" icon={<Flag size={20} />} title="Segnalazioni della Community" text="Post e commenti segnalati: gestisci o rimuovi." badge={ov?.segnalazioni_aperte ?? 0} />
         <Card href="/dashboard/admin/ai-rules" icon={<Sparkles size={20} />} title={`Regole di ${ASSISTANT_NAME}`} text="Le regole di base dell'assistente per tutte le agenzie." />

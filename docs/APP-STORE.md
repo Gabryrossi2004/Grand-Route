@@ -33,7 +33,7 @@ cambiare nome, icona, permessi o funzioni del telefono.
 3. **Google Play Console** (25 $ una volta): creare le due app, la chiave di caricamento (keystore) e i suoi quattro segreti
    su GitHub, schede dello store (testi, schermate, icona 512, immagine 1024×500), «Sicurezza dei dati», informativa privacy.
    Prima pubblicazione in «test interno».
-4. **Eliminazione dell'account dall'app** (richiesta da Google e Apple): da costruire prima dell'invio.
+4. **Eliminazione dell'account dall'app** (richiesta da Google e Apple): FATTA (migrazione 0092), in «Sicurezza e accesso» → «Elimina l'account». Per la scheda di Google Play serve anche un indirizzo web per chiedere l'eliminazione: https://pro.grandroute.it/sicurezza#elimina (o viaggi.).
 5. **App Store** (99 $/anno, meglio con partita IVA): certificati, profili, capacità «Push Notifications», chiave APNs da
    caricare su Firebase; costruzione su un Mac o su GitHub con un runner macOS. Apple rifiuta le app che sono «solo un
    sito»: notifiche native e fotocamera sono le funzioni che lo evitano.

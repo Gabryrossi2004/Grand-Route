@@ -201,7 +201,9 @@ export default function PrivacyPage() {
               <a href="mailto:privacy@grandroute.it" className="font-medium text-[#233c5e] hover:underline">
                 privacy@grandroute.it
               </a>
-              . È inoltre possibile presentare reclamo al Garante per la protezione dei dati
+              . L&apos;account si può eliminare in ogni momento dal sito o dall&apos;app, in «Sicurezza e accesso» → «Elimina
+              l&apos;account»: per clienti e viaggiatori la cancellazione è immediata; per i professionisti avviene entro 30 giorni,
+              conservando solo ordini e fatture con i partner, resi anonimi, per gli obblighi di legge. È inoltre possibile presentare reclamo al Garante per la protezione dei dati
               personali (
               <a
                 href="https://www.garanteprivacy.it"

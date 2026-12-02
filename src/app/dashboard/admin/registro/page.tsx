@@ -14,6 +14,7 @@ const ACTIONS: Record<string, string> = {
   solo_invito: "Registrazione su invito",
   demo_crea: "Profili di prova creati",
   demo_rimuovi: "Profili di prova rimossi",
+  chiudi_account: "Account chiuso su richiesta",
 };
 
 // Registro delle azioni degli amministratori: chi ha fatto cosa e quando
