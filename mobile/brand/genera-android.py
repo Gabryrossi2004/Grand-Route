@@ -4,7 +4,7 @@
 import os
 
 COLORS = {
-    "pro": {"bg": "#D0B38B", "fg": "#293234"},
+    "pro": {"bg": "#CDA876", "fg": "#233C5E"},
     "viaggi": {"bg": "#233C5E", "fg": "#C39A5F"},
 }
 
