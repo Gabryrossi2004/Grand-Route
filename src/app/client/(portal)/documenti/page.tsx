@@ -6,6 +6,8 @@ import type { Client } from "@/lib/types";
 import ClientDetailsFields from "@/components/ClientDetailsFields";
 import SubmitButton from "@/components/SubmitButton";
 import { updateClientTravelDocuments } from "../actions";
+import ClientFiles from "@/components/ClientFiles";
+import { listClientUploads } from "@/lib/actions/clientUploads";
 import { getT } from "@/lib/i18n/server";
 
 export default async function ClientDocumentsPage() {
@@ -27,6 +29,15 @@ export default async function ClientDocumentsPage() {
     passport_expiry: decryptField(client.passport_expiry),
   }));
 
+  // Per ogni scheda: se l'agenzia permette di caricare i documenti e quali file ci sono già (senza la migrazione 0090 non compare nulla)
+  const uploads = await Promise.all(
+    clients.map(async (c) => {
+      const { data: st } = await supabase.rpc("client_upload_state", { p_client: c.id });
+      const state = (st ?? null) as { allowed?: boolean; agency?: string } | null;
+      return { allowed: Boolean(state?.allowed), agency: state?.agency ?? "", rows: state ? await listClientUploads(c.id) : [] };
+    }),
+  );
+
   return (
     <div>
       <Link href="/client" className="mb-4 flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900">
@@ -44,7 +55,8 @@ export default async function ClientDocumentsPage() {
       )}
 
       {clients.map((client, index) => (
-        <form key={client.id} action={updateClientTravelDocuments.bind(null, client.id)} className="mb-6">
+        <div key={client.id} className="mb-6">
+        <form action={updateClientTravelDocuments.bind(null, client.id)}>
           {clients.length > 1 && (
             <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
               {t("details.recordOf", { n: index + 1, total: clients.length })}
@@ -60,6 +72,8 @@ export default async function ClientDocumentsPage() {
             </SubmitButton>
           </div>
         </form>
+        <ClientFiles clientId={client.id} userId={user?.id} rows={uploads[index].rows} mode="client" allowed={uploads[index].allowed} agency={uploads[index].agency} />
+        </div>
       ))}
     </div>
   );

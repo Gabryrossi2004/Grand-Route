@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { encryptField } from "@/lib/encryption";
 import { companyIdOf } from "@/lib/team";
+import { removeClientUploadFiles } from "@/lib/actions/clientUploads";
 
 // Dati anagrafici e documenti d'identità: cifrati prima di essere salvati
 // (vedi src/lib/encryption.ts), così restano illeggibili anche con accesso
@@ -73,6 +74,7 @@ export async function updateClient(clientId: string, formData: FormData) {
 
 export async function deleteClient(clientId: string) {
   const supabase = await createClient();
+  await removeClientUploadFiles(clientId);
   await supabase.from("clients").delete().eq("id", clientId);
   revalidatePath("/dashboard/clients");
   redirect("/dashboard/clients");

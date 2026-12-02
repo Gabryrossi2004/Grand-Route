@@ -8,6 +8,9 @@ import { romeToday } from "@/lib/destinationInfo";
 import WelcomeZefiro from "@/components/WelcomeZefiro";
 import TripConfirmCard, { type PendingConfirm } from "@/components/TripConfirmCard";
 import Link from "next/link";
+import ClientTodoCard from "@/components/ClientTodoCard";
+import { buildClientTodo, type TodoClient, type TodoTrip } from "@/lib/clientTodo";
+import { decryptField } from "@/lib/encryption";
 import { clientStepKeys, progressOf, shouldShowWelcome, type OnboardingStatus, type OnboardingStep } from "@/lib/onboarding";
 
 export default async function ClientHomePage({ searchParams }: { searchParams: Promise<{ iniziare?: string }> }) {
@@ -28,7 +31,10 @@ export default async function ClientHomePage({ searchParams }: { searchParams: P
     firstName = me?.full_name?.split(" ")[0] ?? null;
   }
 
-  const { data: myClientRows } = await supabase.from("clients").select("id").eq("user_id", user?.id ?? "");
+  const { data: myClientRows } = await supabase
+    .from("clients")
+    .select("id, passport_number, passport_expiry, id_card_number, id_card_expiry")
+    .eq("user_id", user?.id ?? "");
   const clientIds = (myClientRows || []).map((row) => row.id);
 
   const { data: trips } =
@@ -68,6 +74,19 @@ export default async function ClientHomePage({ searchParams }: { searchParams: P
       const t = trip as unknown as WithCountries;
       return [...(t.countries ?? []), ...(t.auto_countries ?? [])];
     });
+
+  // «Da fare prima di partire»: dai dati già inseriti (decifrati qui, sul server, e mai mostrati: restano solo i promemoria)
+  const todoClients: TodoClient[] = (myClientRows || []).map((r) => {
+    const dec = (v: string | null) => {
+      try {
+        return decryptField(v);
+      } catch {
+        return null;
+      }
+    };
+    return { id: r.id, passport_number: dec(r.passport_number), passport_expiry: dec(r.passport_expiry), id_card_number: dec(r.id_card_number), id_card_expiry: dec(r.id_card_expiry) };
+  });
+  const todo = buildClientTodo(todoClients, typedTrips as unknown as TodoTrip[], today, locale.startsWith("en") ? "en" : "it");
 
   return (
     <div>
@@ -112,6 +131,7 @@ export default async function ClientHomePage({ searchParams }: { searchParams: P
       {ob && !shouldShowWelcome(ob, startSteps, reopenStart) && !progressOf(startSteps).complete && (
         <Link href="/client?iniziare=1" className="mb-6 inline-block text-xs font-medium text-[#756548] hover:text-[#233c5e] hover:underline">{t("portal.start.reopen")}</Link>
       )}
+      <ClientTodoCard items={todo} title={t("todo.title")} hint={t("todo.hint")} />
       {pendingConfirms.length > 0 && (
         <TripConfirmCard
           trips={pendingConfirms}

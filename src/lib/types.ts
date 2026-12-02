@@ -21,6 +21,7 @@ export type Profile = {
   emergency_phone: string | null;
   ai_rules: string | null;
   ai_preferences: Record<string, string> | null;
+  allow_client_uploads?: boolean;
   notify_trips: boolean;
   notify_community: boolean;
   notify_emergencies: boolean;

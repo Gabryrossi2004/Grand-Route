@@ -13,6 +13,7 @@ import ZefiroUsageCard from "./ZefiroUsageCard";
 import ClientZefiroCard from "./ClientZefiroCard";
 import OpsSettingsCard from "./OpsSettingsCard";
 import AutoMessagesCard from "./AutoMessagesCard";
+import ClientUploadsCard from "./ClientUploadsCard";
 import { parseAiPlan } from "@/lib/aiPricing";
 import { getAiUsageSummary } from "@/lib/aiQuota";
 import { parseLogoShape } from "@/lib/logoShape";
@@ -130,6 +131,7 @@ export default async function SettingsPage() {
       {titolare && (
       <div className="mt-6">
         <AutoMessagesCard initiallyOn={(profile as Profile).ai_preferences?.auto_messages === "on"} />
+        <ClientUploadsCard initiallyOn={Boolean((profile as Profile).allow_client_uploads)} />
         <OpsSettingsCard
           initiallyOn={(profile as Profile).ai_preferences?.ops_import === "on"}
           initiallyAuto={(profile as Profile).ai_preferences?.ops_auto !== "off"}

@@ -7,6 +7,8 @@ import { decryptField } from "@/lib/encryption";
 import type { Client, Trip } from "@/lib/types";
 import ClientDetailsFields from "@/components/ClientDetailsFields";
 import ClientLoyaltyCard from "@/components/ClientLoyaltyCard";
+import ClientFiles from "@/components/ClientFiles";
+import { listClientUploads } from "@/lib/actions/clientUploads";
 import SubmitButton from "@/components/SubmitButton";
 import { deleteClient, linkTripToClient, unlinkTripFromClient, updateClient } from "../actions";
 
@@ -135,6 +137,8 @@ export default async function ClientDetailPage({
           Salva modifiche
         </SubmitButton>
       </form>
+
+      {client.user_id && <ClientFiles clientId={id} rows={await listClientUploads(id)} mode="agency" />}
 
       <ClientLoyaltyCard clientId={id} ownerId={companyId} />
 
