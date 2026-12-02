@@ -3,11 +3,12 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { BUSINESS_KINDS, KIND_INFO, kindLabel } from "@/lib/network/kinds";
-import { setUserSuspended } from "@/lib/actions/admin";
+import ConfirmButton from "@/components/ConfirmButton";
+import { resetUserMfa, setUserSuspended } from "@/lib/actions/admin";
 
 type U = {
   id: string; email: string; full_name: string | null; agency_name: string | null; kind: string; created_at: string;
-  last_sign_in_at: string | null; suspended_at: string | null; suspended_reason: string | null; is_admin: boolean;
+  last_sign_in_at: string | null; suspended_at: string | null; suspended_reason: string | null; is_admin: boolean; mfa_on?: boolean;
 };
 
 const input = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]";
@@ -51,6 +52,7 @@ export default async function AdminUsers({ searchParams }: { searchParams: Promi
                   {u.is_admin && <span className="ml-2 rounded-full bg-[#233c5e] px-2 py-0.5 text-xs font-medium text-white">Amministratore</span>}
                   {u.email.endsWith("@demo.grandroute.invalid") && <span className="ml-2 rounded-full bg-[#c58f2d] px-2 py-0.5 text-xs font-medium text-white">Prova</span>}
                   {u.suspended_at && <span className="ml-2 rounded-full bg-[#b0413e] px-2 py-0.5 text-xs font-medium text-white">Sospeso</span>}
+                  {u.mfa_on && <span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800">2 passaggi</span>}
                 </p>
                 <p className="truncate text-sm text-slate-600">{u.email}</p>
               </div>
@@ -75,6 +77,14 @@ export default async function AdminUsers({ searchParams }: { searchParams: Promi
                     <button className="rounded-full bg-[#b0413e] px-4 py-2 text-sm font-semibold text-white">Sospendi</button>
                   </>
                 )}
+              </form>
+            )}
+            {!u.is_admin && u.mfa_on && (
+              <form action={resetUserMfa} className="mt-2 flex flex-wrap items-center gap-2">
+                <input type="hidden" name="user_id" value={u.id} />
+                <ConfirmButton message="Togliere la verifica in due passaggi a questo account? Verrà disconnesso e dovrà impostarla di nuovo al prossimo accesso." className="rounded-full border border-[#cda876] px-4 py-1.5 text-sm font-semibold text-[#233c5e] hover:bg-[#faf3e6]">
+                  Ha perso il telefono: togli la verifica
+                </ConfirmButton>
               </form>
             )}
           </article>
