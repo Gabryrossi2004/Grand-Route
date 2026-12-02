@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Atkinson_Hyperlegible, Fraunces, Lora, Work_Sans } from "next/font/google";
 import "./globals.css";
 import { getLang } from "@/lib/i18n/server";
+import NativeBridge from "@/components/NativeBridge";
 
 const uiSans = Work_Sans({
   variable: "--font-ui",
@@ -40,7 +41,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       lang={lang}
       className={`${uiSans.variable} ${displaySerif.variable} ${readableFont.variable} ${classicFont.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <NativeBridge />
+        {children}
+      </body>
     </html>
   );
 }

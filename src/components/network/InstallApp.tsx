@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { BellRing, Download, Share, Smartphone } from "lucide-react";
 import PushNotificationToggle from "@/components/PushNotificationToggle";
+import { isNativeApp } from "@/lib/nativeApp";
 
 type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
 
@@ -14,8 +15,15 @@ export default function InstallApp() {
   const [ios, setIos] = useState(false);
   const [evt, setEvt] = useState<InstallEvent | null>(null);
   const [done, setDone] = useState(false);
+  const [native, setNative] = useState(false);
 
   useEffect(() => {
+    // dentro l'app di Google Play / App Store non c'è niente da installare: restano solo le notifiche
+    if (isNativeApp()) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- si sa solo nel browser, dopo il primo disegno
+      setNative(true);
+      return;
+    }
     const nav = navigator as Navigator & { standalone?: boolean };
     setInstalled(window.matchMedia("(display-mode: standalone)").matches || !!nav.standalone);
     setIos(/iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
@@ -45,6 +53,15 @@ export default function InstallApp() {
     if (choice.outcome === "accepted") setDone(true);
     setEvt(null);
   }
+
+  if (native)
+    return (
+      <section className="rounded-2xl border border-[#e6d7bb] bg-white p-4 print:hidden">
+        <p className="mb-1.5 flex items-center gap-2 text-base font-semibold text-[#233c5e]"><BellRing size={18} aria-hidden /> Notifiche</p>
+        <PushNotificationToggle />
+        <p className="mt-1.5 text-xs text-slate-500">Ti avvisiamo di nuove richieste, avvisi dal posto, riconferme e documenti in scadenza. Puoi spegnerle quando vuoi.</p>
+      </section>
+    );
 
   return (
     <section className="rounded-2xl border border-[#e6d7bb] bg-white p-4 print:hidden">

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grand Route</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #faf3e6; color: #233c5e;
+         font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
+  h1 { font-size: 1.35rem; margin: 0 0 8px; }
+  p { margin: 0 auto 20px; max-width: 320px; line-height: 1.45; color: #3d3424; }
+  button { font: inherit; font-weight: 600; border: 0; border-radius: 999px; padding: 12px 24px; background: #233c5e; color: #faf3e6; }
+</style>
+</head>
+<body>
+<div>
+  <h1 id="t">Sei senza connessione</h1>
+  <p id="p">Grand Route ha bisogno di internet. Controlla la connessione e riprova.</p>
+  <button id="b" type="button" onclick="location.href='https://pro.grandroute.it'">Riprova</button>
+</div>
+<script>
+  if (!/^it/i.test(navigator.language || "it")) {
+    document.documentElement.lang = "en";
+    document.getElementById("t").textContent = "You are offline";
+    document.getElementById("p").textContent = "Grand Route needs an internet connection. Check it and try again.";
+    document.getElementById("b").textContent = "Try again";
+  }
+  window.addEventListener("online", function () { location.href = "https://pro.grandroute.it"; });
+</script>
+</body>
+</html>

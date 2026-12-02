@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Grand Route</string>
+    <string name="title_activity_main">Grand Route</string>
+    <string name="package_name">it.grandroute.viaggi</string>
+    <string name="custom_url_scheme">it.grandroute.viaggi</string>
+</resources>

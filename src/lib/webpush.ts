@@ -1,4 +1,6 @@
 import * as webpush from "web-push";
+import { sendFcm } from "@/lib/fcm";
+import { NATIVE_ENDPOINT_PREFIX } from "@/lib/nativePush";
 
 const vapidPublicKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
 const vapidPrivateKey = process.env.VAPID_PRIVATE_KEY;
@@ -15,20 +17,25 @@ export type PushPayload = {
   url?: string;
 };
 
-// Invia la stessa notifica a più iscrizioni, senza far fallire le altre se
+// Invia la stessa notifica a più iscrizioni (browser con web push, app native con Firebase), senza far fallire le altre se
 // una fallisce (es. il browser ha revocato il permesso): in quel caso
 // restituiamo l'endpoint così chi chiama può rimuovere la riga scaduta.
 export async function sendPushToTargets(
   targets: PushTarget[],
   payload: PushPayload,
 ): Promise<{ expiredEndpoints: string[] }> {
-  if (!vapidPublicKey || !vapidPrivateKey) return { expiredEndpoints: [] };
-
   const expiredEndpoints: string[] = [];
   const body = JSON.stringify(payload);
 
   await Promise.all(
     targets.map(async (target) => {
+      // iscrizioni delle app native (Android/iPhone): passano da Firebase invece che dal browser
+      if (target.endpoint.startsWith(NATIVE_ENDPOINT_PREFIX)) {
+        const r = await sendFcm(target.endpoint.slice(NATIVE_ENDPOINT_PREFIX.length), payload);
+        if (r === "expired") expiredEndpoints.push(target.endpoint);
+        return;
+      }
+      if (!vapidPublicKey || !vapidPrivateKey) return;
       try {
         await webpush.sendNotification(
           {

@@ -1,0 +1,34 @@
+{
+  "appId": "it.grandroute.viaggi",
+  "appName": "Grand Route",
+  "webDir": "www",
+  "backgroundColor": "#faf3e6",
+  "appendUserAgent": "GrandRouteApp/1 (viaggi)",
+  "server": {
+    "url": "https://viaggi.grandroute.it",
+    "errorPath": "offline.html",
+    "androidScheme": "https"
+  },
+  "android": {
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#233c5e",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP"
+    },
+    "PushNotifications": {
+      "presentationOptions": [
+        "badge",
+        "sound",
+        "alert"
+      ]
+    }
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "limitsNavigationsToAppBoundDomains": false
+  }
+}

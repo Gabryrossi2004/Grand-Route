@@ -270,10 +270,11 @@ export const entries = {
   "chat.notLinked": { it: "Non risulti collegato a questo viaggio.", en: "You don't appear to be linked to this trip." },
 
   // ── Push ──
+  "push.appSoon": { it: "Le notifiche nell'app arrivano a breve.", en: "Notifications in the app are coming soon." },
   "push.unsupported": { it: "Il tuo browser non supporta le notifiche push.", en: "Your browser doesn't support push notifications." },
   "push.denied": {
-    it: "Hai bloccato le notifiche per questo sito dal browser: per riattivarle devi sbloccarle dalle impostazioni del browser stesso.",
-    en: "You have blocked notifications for this site in your browser: to turn them on again, unblock them in the browser settings.",
+    it: "Hai bloccato le notifiche: per riattivarle sbloccale dalle impostazioni del browser (o del telefono, se usi l'app).",
+    en: "You have blocked notifications: to turn them on again, unblock them in your browser settings (or your phone settings, if you use the app).",
   },
   "push.enable": { it: "Attiva notifiche su questo dispositivo", en: "Turn on notifications on this device" },
   "push.disable": { it: "Disattiva su questo dispositivo", en: "Turn off on this device" },

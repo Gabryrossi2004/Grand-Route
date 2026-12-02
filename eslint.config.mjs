@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Le app native (involucri Capacitor) hanno i loro file Android/iOS
+    "mobile/**",
   ]),
 ]);
 

@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { BellRing, BellOff } from "lucide-react";
 import { removePushSubscription, savePushSubscription } from "@/lib/actions/push";
 import { useI18n } from "@/components/I18nProvider";
+import { isNativeApp, nativePushEnabled } from "@/lib/nativeApp";
+import { disableNativePush, enableNativePush, nativePushStatus } from "@/lib/nativePushClient";
 
 function urlBase64ToUint8Array(base64String: string) {
   const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
@@ -20,8 +22,19 @@ export default function PushNotificationToggle() {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const native = typeof window !== "undefined" && isNativeApp();
+
   useEffect(() => {
     async function checkStatus() {
+      // dentro l'app per Android/iPhone: notifiche native (Firebase), non quelle del browser
+      if (isNativeApp()) {
+        if (!nativePushEnabled) {
+          setStatus("unsupported");
+          return;
+        }
+        setStatus(await nativePushStatus().catch(() => "off" as const));
+        return;
+      }
       if (!("serviceWorker" in navigator) || !("PushManager" in window) || !process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY) {
         setStatus("unsupported");
         return;
@@ -40,6 +53,14 @@ export default function PushNotificationToggle() {
   async function enable() {
     setPending(true);
     setError(null);
+    if (native) {
+      const r = await enableNativePush().catch(() => ({ ok: false, error: "x" }));
+      setPending(false);
+      if (r.ok) setStatus("on");
+      else if (r.error === "denied") setStatus("denied");
+      else setError(t("push.enableError"));
+      return;
+    }
     try {
       const registration = await navigator.serviceWorker.register("/sw.js");
       const permission = await Notification.requestPermission();
@@ -67,6 +88,12 @@ export default function PushNotificationToggle() {
   async function disable() {
     setPending(true);
     setError(null);
+    if (native) {
+      await disableNativePush().catch(() => {});
+      setStatus("off");
+      setPending(false);
+      return;
+    }
     try {
       const registration = await navigator.serviceWorker.getRegistration("/sw.js");
       const subscription = await registration?.pushManager.getSubscription();
@@ -83,7 +110,7 @@ export default function PushNotificationToggle() {
   if (status === "checking") return null;
 
   if (status === "unsupported") {
-    return <p className="text-xs text-slate-500">{t("push.unsupported")}</p>;
+    return <p className="text-xs text-slate-500">{t(native ? "push.appSoon" : "push.unsupported")}</p>;
   }
 
   if (status === "denied") {

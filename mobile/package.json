@@ -1,0 +1,16 @@
+{
+  "name": "grand-route-mobile",
+  "private": true,
+  "description": "Le due app di Grand Route per Google Play e App Store (involucri Capacitor dei siti pro.grandroute.it e viaggi.grandroute.it)",
+  "scripts": {
+    "sync": "npm run sync -w pro && npm run sync -w viaggi",
+    "assets": "npm run assets -w pro && npm run assets -w viaggi"
+  },
+  "workspaces": [
+    "pro",
+    "viaggi"
+  ],
+  "engines": {
+    "node": ">=24"
+  }
+}

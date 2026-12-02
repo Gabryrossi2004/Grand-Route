@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Grand Route Pro</string>
+    <string name="title_activity_main">Grand Route Pro</string>
+    <string name="package_name">it.grandroute.pro</string>
+    <string name="custom_url_scheme">it.grandroute.pro</string>
+</resources>
