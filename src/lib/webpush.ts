@@ -1,6 +1,7 @@
 import * as webpush from "web-push";
 import { sendFcm } from "@/lib/fcm";
-import { NATIVE_ENDPOINT_PREFIX } from "@/lib/nativePush";
+import { AREA_OF_NATIVE_APP, NATIVE_ENDPOINT_PREFIX, nativeAppOf } from "@/lib/nativePush";
+import { areaOfPath } from "@/lib/areas";
 
 const vapidPublicKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
 const vapidPrivateKey = process.env.VAPID_PRIVATE_KEY;
@@ -26,11 +27,16 @@ export async function sendPushToTargets(
 ): Promise<{ expiredEndpoints: string[] }> {
   const expiredEndpoints: string[] = [];
   const body = JSON.stringify(payload);
+  // Una notifica che porta a una pagina dei professionisti o dei clienti arriva solo all'app di quell'area
+  // (se l'app è sconosciuta o la pagina è condivisa, a tutte)
+  const area = payload.url ? areaOfPath(payload.url.split(/[?#]/)[0]) : null;
 
   await Promise.all(
     targets.map(async (target) => {
       // iscrizioni delle app native (Android/iPhone): passano da Firebase invece che dal browser
       if (target.endpoint.startsWith(NATIVE_ENDPOINT_PREFIX)) {
+        const app = nativeAppOf(target.p256dh);
+        if (area && app && AREA_OF_NATIVE_APP[app] !== area) return;
         const r = await sendFcm(target.endpoint.slice(NATIVE_ENDPOINT_PREFIX.length), payload);
         if (r === "expired") expiredEndpoints.push(target.endpoint);
         return;

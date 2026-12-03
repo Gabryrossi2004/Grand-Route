@@ -86,13 +86,12 @@ export function startNativePush(go: (url: string) => void): () => void {
     const p = await PushNotifications.checkPermissions();
     if (p.receive !== "granted" || !readToken()) return;
     const s = await PushNotifications.addListener("registration", async ({ value }) => {
-      if (value !== readToken()) {
-        const old = readToken();
-        const saved = await saveNativePushToken(value, platform);
-        if (!saved.error) {
-          writeToken(value);
-          if (old) await removeNativePushToken(old);
-        }
+      // a ogni apertura si ripete il salvataggio: tiene aggiornati il codice e l'app a cui appartiene l'iscrizione
+      const old = readToken();
+      const saved = await saveNativePushToken(value, platform);
+      if (!saved.error) {
+        writeToken(value);
+        if (old && old !== value) await removeNativePushToken(old);
       }
     });
     subs.push(s);

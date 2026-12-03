@@ -5,6 +5,7 @@ import { BellRing, BellOff } from "lucide-react";
 import { removePushSubscription, savePushSubscription, sendTestPush } from "@/lib/actions/push";
 import { useI18n } from "@/components/I18nProvider";
 import { isNativeApp } from "@/lib/nativeApp";
+import { nativeAppFromUserAgent } from "@/lib/nativePush";
 import { disableNativePush, enableNativePush, nativePushAvailable, nativePushStatus } from "@/lib/nativePushClient";
 
 function urlBase64ToUint8Array(base64String: string) {
@@ -147,6 +148,23 @@ export default function PushNotificationToggle() {
           className="mt-2 block text-xs font-medium text-[#233c5e] underline disabled:opacity-60"
         >
           Invia una notifica di prova
+        </button>
+      )}
+      {status === "on" && native && (
+        <button
+          type="button"
+          disabled={pending}
+          onClick={async () => {
+            setTestMsg(null);
+            setPending(true);
+            const app = nativeAppFromUserAgent(navigator.userAgent);
+            const r = await sendTestPush(app === "viaggi" ? "client" : "pro").catch(() => ({ ok: false, sent: 0, error: "Non è stato possibile inviarla." }));
+            setPending(false);
+            setTestMsg(r.ok ? "Notifica inviata solo a quest'app: dovrebbe arrivare tra pochi secondi." : (r.error ?? "Errore"));
+          }}
+          className="mt-1 block text-xs font-medium text-[#233c5e] underline disabled:opacity-60"
+        >
+          Prova una notifica solo per quest&apos;app
         </button>
       )}
       {testMsg && <p className="mt-1 text-xs text-slate-600">{testMsg}</p>}

@@ -1,7 +1,8 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
-import { NATIVE_ENDPOINT_PREFIX, NATIVE_TOKEN_RE } from "@/lib/nativePush";
+import { NATIVE_ENDPOINT_PREFIX, NATIVE_TOKEN_RE, nativeAppFromUserAgent, nativeAppTag } from "@/lib/nativePush";
+import { headers } from "next/headers";
 import { fcmConfigured } from "@/lib/fcm";
 import { sendPushToTargets, type PushTarget } from "@/lib/webpush";
 
@@ -44,7 +45,7 @@ export async function saveNativePushToken(token: string, platform: "android" | "
   await supabase.from("push_subscriptions").delete().eq("endpoint", endpoint);
   const { error } = await supabase
     .from("push_subscriptions")
-    .upsert({ profile_id: user.id, endpoint, p256dh: "native", auth: platform }, { onConflict: "endpoint" });
+    .upsert({ profile_id: user.id, endpoint, p256dh: nativeAppTag(nativeAppFromUserAgent((await headers()).get("user-agent"))), auth: platform }, { onConflict: "endpoint" });
   if (error) return { error: "Errore durante l'attivazione delle notifiche." };
   return { error: undefined };
 }
@@ -63,7 +64,7 @@ export async function nativePushReady(): Promise<boolean> {
 
 // «Invia una notifica di prova» a tutti i dispositivi dell'utente (browser e app). Al massimo una ogni 10 secondi.
 const lastTest = new Map<string, number>();
-export async function sendTestPush(): Promise<{ ok: boolean; sent: number; error?: string }> {
+export async function sendTestPush(only?: "pro" | "client"): Promise<{ ok: boolean; sent: number; error?: string }> {
   const supabase = await createClient();
   const {
     data: { user },
@@ -75,7 +76,12 @@ export async function sendTestPush(): Promise<{ ok: boolean; sent: number; error
   const { data } = await supabase.from("push_subscriptions").select("endpoint, p256dh, auth").eq("profile_id", user.id);
   const targets: PushTarget[] = (data ?? []).map((r) => ({ endpoint: r.endpoint as string, p256dh: r.p256dh as string, auth_key: r.auth as string }));
   if (targets.length === 0) return { ok: false, sent: 0, error: "Nessun dispositivo con le notifiche attive." };
-  const { expiredEndpoints } = await sendPushToTargets(targets, { title: "Grand Route", body: "Funziona! Questa è una notifica di prova.", url: "/" });
+  const { expiredEndpoints } = await sendPushToTargets(targets, {
+    title: "Grand Route",
+    body: only ? "Funziona! Questa notifica è solo per quest'app." : "Funziona! Questa è una notifica di prova.",
+    // con «solo per quest'app» porta a una pagina della sua area: arriva solo all'app dei professionisti o dei clienti
+    url: only === "client" ? "/client/account" : only === "pro" ? "/dashboard" : "/",
+  });
   if (expiredEndpoints.length) await supabase.from("push_subscriptions").delete().in("endpoint", expiredEndpoints);
   return { ok: true, sent: targets.length - expiredEndpoints.length };
 }
