@@ -3,6 +3,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { NATIVE_ENDPOINT_PREFIX, NATIVE_TOKEN_RE } from "@/lib/nativePush";
 import { fcmConfigured } from "@/lib/fcm";
+import { sendPushToTargets, type PushTarget } from "@/lib/webpush";
 
 export async function savePushSubscription(subscription: { endpoint: string; keys: { p256dh: string; auth: string } }) {
   const supabase = await createClient();
@@ -58,4 +59,23 @@ export async function removeNativePushToken(token: string) {
 // Si decide a ogni richiesta, senza variabili da inserire nel sito al momento della costruzione.
 export async function nativePushReady(): Promise<boolean> {
   return fcmConfigured();
+}
+
+// «Invia una notifica di prova» a tutti i dispositivi dell'utente (browser e app). Al massimo una ogni 10 secondi.
+const lastTest = new Map<string, number>();
+export async function sendTestPush(): Promise<{ ok: boolean; sent: number; error?: string }> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { ok: false, sent: 0, error: "Devi essere loggato." };
+  const now = Date.now();
+  if (now - (lastTest.get(user.id) ?? 0) < 10_000) return { ok: false, sent: 0, error: "Aspetta qualche secondo prima di riprovare." };
+  lastTest.set(user.id, now);
+  const { data } = await supabase.from("push_subscriptions").select("endpoint, p256dh, auth").eq("profile_id", user.id);
+  const targets: PushTarget[] = (data ?? []).map((r) => ({ endpoint: r.endpoint as string, p256dh: r.p256dh as string, auth_key: r.auth as string }));
+  if (targets.length === 0) return { ok: false, sent: 0, error: "Nessun dispositivo con le notifiche attive." };
+  const { expiredEndpoints } = await sendPushToTargets(targets, { title: "Grand Route", body: "Funziona! Questa è una notifica di prova.", url: "/" });
+  if (expiredEndpoints.length) await supabase.from("push_subscriptions").delete().in("endpoint", expiredEndpoints);
+  return { ok: true, sent: targets.length - expiredEndpoints.length };
 }

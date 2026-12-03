@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { BellRing, BellOff } from "lucide-react";
-import { removePushSubscription, savePushSubscription } from "@/lib/actions/push";
+import { removePushSubscription, savePushSubscription, sendTestPush } from "@/lib/actions/push";
 import { useI18n } from "@/components/I18nProvider";
 import { isNativeApp } from "@/lib/nativeApp";
 import { disableNativePush, enableNativePush, nativePushAvailable, nativePushStatus } from "@/lib/nativePushClient";
@@ -21,6 +21,7 @@ export default function PushNotificationToggle() {
   const [status, setStatus] = useState<Status>("checking");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [testMsg, setTestMsg] = useState<string | null>(null);
 
   const native = typeof window !== "undefined" && isNativeApp();
 
@@ -132,6 +133,23 @@ export default function PushNotificationToggle() {
         {status === "on" ? <BellOff size={16} /> : <BellRing size={16} />}
         {pending ? t("common.wait") : status === "on" ? t("push.disable") : t("push.enable")}
       </button>
+      {status === "on" && (
+        <button
+          type="button"
+          disabled={pending}
+          onClick={async () => {
+            setTestMsg(null);
+            setPending(true);
+            const r = await sendTestPush().catch(() => ({ ok: false, sent: 0, error: "Non è stato possibile inviarla." }));
+            setPending(false);
+            setTestMsg(r.ok ? "Notifica inviata: dovrebbe arrivare tra pochi secondi." : (r.error ?? "Errore"));
+          }}
+          className="mt-2 block text-xs font-medium text-[#233c5e] underline disabled:opacity-60"
+        >
+          Invia una notifica di prova
+        </button>
+      )}
+      {testMsg && <p className="mt-1 text-xs text-slate-600">{testMsg}</p>}
       {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
     </div>
   );
