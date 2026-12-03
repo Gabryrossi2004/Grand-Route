@@ -4,7 +4,7 @@ import HeaderAutoHide from "@/components/HeaderAutoHide";
 import { clientSignOut } from "./actions";
 import { ClientSignOutForm, RegisterServiceWorker } from "@/components/ClientOfflineSupport";
 import LanguageSwitch from "@/components/LanguageSwitch";
-import { Gift, Globe2, IdCard, Luggage } from "lucide-react";
+import { Gift, Globe2, IdCard, Luggage, UserRound } from "lucide-react";
 import MobileTabBar from "@/components/MobileTabBar";
 import { getT } from "@/lib/i18n/server";
 import { redirectIfSuspended } from "@/lib/suspension";
@@ -70,6 +70,12 @@ export default async function ClientPortalLayout({ children }: { children: React
               <Gift size={15} className="text-[#c58f2d]" />
               <span className="hidden sm:inline">Vantaggi</span>
             </Link>
+            <Link
+              href="/client/account"
+              className="rounded-full px-2.5 py-1.5 font-medium sm:px-3.5 text-[#6b5f4a] transition hover:bg-[#faf3e6] hover:text-[#233c5e]"
+            >
+              {t("portal.nav.account")}
+            </Link>
             <ClientSignOutForm
               action={clientSignOut}
               label={t("common.logout")}
@@ -85,6 +91,7 @@ export default async function ClientPortalLayout({ children }: { children: React
           { href: "/client/mappamondo", label: "Mappamondo", icon: <Globe2 size={19} /> },
           { href: "/client/documenti", label: t("portal.nav.data"), icon: <IdCard size={19} /> },
           { href: "/client/vantaggi", label: "Vantaggi", icon: <Gift size={19} /> },
+          { href: "/client/account", label: t("portal.nav.account"), icon: <UserRound size={19} /> },
         ]}
       />
       <main className="mx-auto max-w-3xl px-4 pb-28 pt-4 sm:pb-12">

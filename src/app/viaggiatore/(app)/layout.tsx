@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 import HeaderAutoHide from "@/components/HeaderAutoHide";
-import { Globe2, Luggage, Plus } from "lucide-react";
+import { Globe2, Luggage, Plus, UserRound } from "lucide-react";
 import MobileTabBar from "@/components/MobileTabBar";
 import { travelerSignOut } from "../actions";
 import { redirectIfSuspended } from "@/lib/suspension";
@@ -46,6 +46,9 @@ export default async function TravelerLayout({ children }: { children: React.Rea
             <Link href="/viaggiatore/nuovo" className={link}>
               Nuovo
             </Link>
+            <Link href="/viaggiatore/account" className={link}>
+              Account
+            </Link>
             <form action={travelerSignOut}>
               <button type="submit" className="rounded-full px-3 py-1.5 font-medium text-[#756548] transition hover:bg-[#faf3e6] hover:text-[#233c5e]">
                 Esci
@@ -59,6 +62,7 @@ export default async function TravelerLayout({ children }: { children: React.Rea
           { href: "/viaggiatore", label: "Viaggi", icon: <Luggage size={19} />, exact: true, also: ["/viaggiatore/viaggi"] },
           { href: "/viaggiatore/mappamondo", label: "Mappamondo", icon: <Globe2 size={19} /> },
           { href: "/viaggiatore/nuovo", label: "Nuovo viaggio", icon: <Plus size={19} /> },
+          { href: "/viaggiatore/account", label: "Account", icon: <UserRound size={19} /> },
         ]}
       />
       <main className="relative z-10 mx-auto max-w-4xl px-3 pb-28 pt-4 sm:px-4 sm:pb-16">
