@@ -49,6 +49,7 @@ const navItems: NavItem[] = [
     account: true,
     children: [
       { href: "/dashboard/settings", label: "Impostazioni" },
+      { href: "/dashboard/settings#notifiche", label: "Notifiche", hint: "Sul telefono e sul computer" },
       { href: "/dashboard/team", label: "Team", hint: "Colleghi, ruoli e inviti" },
       { href: "/dashboard/interni", label: "Interni e smistamento", hint: "Reparti, ferie e chi riceve cosa" },
       { href: "/dashboard/registro", label: "Registro delle modifiche", hint: "Chi ha cambiato cosa e quando" },
@@ -142,6 +143,9 @@ export default function DashboardNav({
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const groupOpen = openGroup !== null;
   const [mobileOpen, setMobileOpen] = useState(false);
+  // Telefono: una sola sezione aperta alla volta (a tendina); all'apertura del menù si apre quella della pagina in cui sei
+  const [mobileGroup, setMobileGroup] = useState<string | null>(null);
+  const activeGroupLabel = (items.find((it) => isGroup(it) && it.children.some((c) => isActive(pathname, c.href))) as NavGroup | undefined)?.label ?? null;
   const wrapRef = useRef<HTMLDivElement>(null);
 
   // Chiude i menù quando si cambia pagina (durante il disegno, senza un giro in più)
@@ -252,7 +256,10 @@ export default function DashboardNav({
         type="button"
         aria-label={mobileOpen ? "Chiudi il menù" : "Apri il menù"}
         aria-expanded={mobileOpen}
-        onClick={() => setMobileOpen((v) => !v)}
+        onClick={() => {
+          setMobileGroup(activeGroupLabel);
+          setMobileOpen((v) => !v);
+        }}
         className="flex h-10 w-10 items-center justify-center rounded-full border border-[#e6d7bb] bg-white/70 text-[#233c5e] transition hover:bg-white xl:hidden"
       >
         {mobileOpen ? <X size={20} /> : <Menu size={20} />}
@@ -260,29 +267,47 @@ export default function DashboardNav({
       {mobileOpen && (
         <nav
           aria-label="Menù principale"
-          className="absolute right-0 top-full z-30 mt-2 w-[min(18rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl border border-[#e6d7bb] bg-[#faf3e6] p-2 shadow-xl xl:hidden"
+          className="absolute right-0 top-full z-30 mt-2 max-h-[calc(100dvh-5.5rem)] w-[min(18rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain rounded-2xl border border-[#e6d7bb] bg-[#faf3e6] p-2 shadow-xl xl:hidden"
         >
           {items.map((item) => {
             if (isGroup(item)) {
+              const open = mobileGroup === item.label;
+              const groupActive = item.children.some((c) => isActive(pathname, c.href));
+              const total = item.children.reduce((sum, c) => sum + countFor(c.href), 0);
               return (
-                <div key={item.label} className="mt-1">
-                  <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-[#a08a5e]">{item.label}</p>
-                  {item.children.map((child) => {
-                    const active = isActive(pathname, child.href);
-                    return (
-                      <Link
-                        key={child.href}
-                        href={child.href}
-                        aria-current={active ? "page" : undefined}
-                        className={`block rounded-xl py-3 pl-6 pr-3 text-base font-medium ${
-                          active ? "bg-[#f1e6cf] text-[#233c5e]" : "text-[#6b5f4a]"
-                        }`}
-                      >
-                        {child.label}
-                        {countFor(child.href) > 0 && <CountBadge count={countFor(child.href)} />}
-                      </Link>
-                    );
-                  })}
+                <div key={item.label} className="mt-0.5">
+                  <button
+                    type="button"
+                    aria-expanded={open}
+                    onClick={() => setMobileGroup(open ? null : item.label)}
+                    className={`flex w-full items-center gap-1 rounded-xl px-3 py-3 text-left text-base font-medium ${groupActive ? "text-[#233c5e]" : "text-[#6b5f4a]"} ${open ? "bg-[#f1e6cf]/60" : ""}`}
+                  >
+                    {item.account && <Settings size={16} aria-hidden className="mr-1" />}
+                    <span className="flex-1">{item.label}</span>
+                    {!open && total > 0 && <CountBadge count={total} />}
+                    <ChevronDown size={18} aria-hidden className={`ml-1 shrink-0 text-[#a08a5e] transition ${open ? "rotate-180" : ""}`} />
+                  </button>
+                  {open && (
+                    <div className="pb-1">
+                      {item.children.map((child) => {
+                        const active = isActive(pathname, child.href);
+                        return (
+                          <Link
+                            key={child.href}
+                            href={child.href}
+                            aria-current={active ? "page" : undefined}
+                            className={`block rounded-xl py-2.5 pl-8 pr-3 text-[15px] font-medium ${
+                              active ? "bg-[#f1e6cf] text-[#233c5e]" : "text-[#6b5f4a]"
+                            }`}
+                          >
+                            {child.label}
+                            {countFor(child.href) > 0 && <CountBadge count={countFor(child.href)} />}
+                            {child.hint && <span className="block text-xs font-normal text-[#8a7a5e]">{child.hint}</span>}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
               );
             }

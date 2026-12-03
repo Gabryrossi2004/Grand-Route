@@ -133,7 +133,7 @@ export default function SettingsForm({ profile, canEditAgency = true }: { profil
       </div>
       </fieldset>
 
-      <div>
+      <div id="notifiche" className="scroll-mt-24">
         <label className="mb-2 block text-sm font-medium text-slate-700">Notifiche push</label>
         <p className="mb-2 text-xs text-slate-500">
           Scegli di cosa vuoi essere avvisato su questo e sugli altri tuoi dispositivi.
