@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { BellRing, BellOff } from "lucide-react";
 import { removePushSubscription, savePushSubscription } from "@/lib/actions/push";
 import { useI18n } from "@/components/I18nProvider";
-import { isNativeApp, nativePushEnabled } from "@/lib/nativeApp";
-import { disableNativePush, enableNativePush, nativePushStatus } from "@/lib/nativePushClient";
+import { isNativeApp } from "@/lib/nativeApp";
+import { disableNativePush, enableNativePush, nativePushAvailable, nativePushStatus } from "@/lib/nativePushClient";
 
 function urlBase64ToUint8Array(base64String: string) {
   const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
@@ -28,7 +28,7 @@ export default function PushNotificationToggle() {
     async function checkStatus() {
       // dentro l'app per Android/iPhone: notifiche native (Firebase), non quelle del browser
       if (isNativeApp()) {
-        if (!nativePushEnabled) {
+        if (!(await nativePushAvailable())) {
           setStatus("unsupported");
           return;
         }

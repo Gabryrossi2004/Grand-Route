@@ -2,6 +2,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { NATIVE_ENDPOINT_PREFIX, NATIVE_TOKEN_RE } from "@/lib/nativePush";
+import { fcmConfigured } from "@/lib/fcm";
 
 export async function savePushSubscription(subscription: { endpoint: string; keys: { p256dh: string; auth: string } }) {
   const supabase = await createClient();
@@ -51,4 +52,10 @@ export async function removeNativePushToken(token: string) {
   if (!NATIVE_TOKEN_RE.test(token)) return;
   const supabase = await createClient();
   await supabase.from("push_subscriptions").delete().eq("endpoint", `${NATIVE_ENDPOINT_PREFIX}${token}`);
+}
+
+// Le notifiche delle app (Android/iPhone) sono pronte quando sul server c'è la chiave di Firebase (FIREBASE_SERVICE_ACCOUNT).
+// Si decide a ogni richiesta, senza variabili da inserire nel sito al momento della costruzione.
+export async function nativePushReady(): Promise<boolean> {
+  return fcmConfigured();
 }

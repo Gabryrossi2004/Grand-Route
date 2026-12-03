@@ -24,7 +24,7 @@ cambiare nome, icona, permessi o funzioni del telefono.
   controllati. Non provato su un telefono vero: serve installare l'APK di prova.
 
 ## Firebase (03/12)
-Progetto Firebase «Grand Route» (`grand-route-b51c4`, piano Spark gratuito) con le due app Android registrate. Il file `google-services.json` (identico per le due app, non segreto) è in `mobile/<app>/android/app/`. Manca, per accendere le notifiche: la chiave dell'account di servizio su Vercel (`FIREBASE_SERVICE_ACCOUNT`, Sensitive) e `NEXT_PUBLIC_NATIVE_PUSH=1` (Config), poi Redeploy. Per iPhone, più avanti: registrare le app iOS e caricare la chiave APNs.
+Progetto Firebase «Grand Route» (`grand-route-b51c4`, piano Spark gratuito) con le due app Android registrate. Il file `google-services.json` (identico per le due app, non segreto) è in `mobile/<app>/android/app/`. Manca, per accendere le notifiche: la chiave dell'account di servizio su Vercel (`FIREBASE_SERVICE_ACCOUNT`, Sensitive) (poi Redeploy). Non serve altro: il sito controlla da solo, a ogni richiesta, se la chiave c'è (`nativePushReady`). Per iPhone, più avanti: registrare le app iOS e caricare la chiave APNs.
 
 ## Da fare, in ordine
 1. **Provare le APK** su un telefono Android (scaricarle da GitHub → Actions → App Android → Artifacts, oppure dai file mandati in chat). Serve permettere «installa app sconosciute». Ogni APK di prova va disinstallata prima di installarne una nuova.

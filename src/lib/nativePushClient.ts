@@ -2,10 +2,17 @@
 
 // Notifiche nelle app native (Android/iPhone), dal lato della pagina. Nel browser non si usa: lì valgono le notifiche web.
 import { PushNotifications } from "@capacitor/push-notifications";
-import { nativePlatform, nativePushEnabled } from "@/lib/nativeApp";
-import { removeNativePushToken, saveNativePushToken } from "@/lib/actions/push";
+import { nativePlatform } from "@/lib/nativeApp";
+import { nativePushReady, removeNativePushToken, saveNativePushToken } from "@/lib/actions/push";
 
 const KEY = "gr-native-push-token";
+
+// Il server dice se Firebase è configurato; la risposta si ricorda per la durata della pagina
+let ready: Promise<boolean> | null = null;
+export function nativePushAvailable(): Promise<boolean> {
+  ready ??= nativePushReady().catch(() => false);
+  return ready;
+}
 
 const readToken = () => {
   try {
@@ -34,7 +41,7 @@ export async function nativePushStatus(): Promise<NativePushStatus> {
 // Chiede il permesso, registra il telefono presso Firebase e salva il suo codice sul server
 export async function enableNativePush(): Promise<{ ok: boolean; error?: string }> {
   const platform = nativePlatform();
-  if (!platform || !nativePushEnabled) return { ok: false };
+  if (!platform || !(await nativePushAvailable())) return { ok: false };
   let perm = await PushNotifications.checkPermissions();
   if (perm.receive === "prompt" || perm.receive === "prompt-with-rationale") perm = await PushNotifications.requestPermissions();
   if (perm.receive !== "granted") return { ok: false, error: "denied" };
@@ -68,13 +75,14 @@ export async function disableNativePush(): Promise<void> {
 // e apre la pagina giusta quando si tocca una notifica.
 export function startNativePush(go: (url: string) => void): () => void {
   const platform = nativePlatform();
-  if (!platform || !nativePushEnabled) return () => {};
+  if (!platform) return () => {};
   const subs: { remove: () => Promise<void> }[] = [];
   void PushNotifications.addListener("pushNotificationActionPerformed", (a) => {
     const url = (a.notification.data as { url?: string } | undefined)?.url;
     if (url && url.startsWith("/") && !url.startsWith("//")) go(url);
   }).then((s) => subs.push(s));
   void (async () => {
+    if (!(await nativePushAvailable())) return;
     const p = await PushNotifications.checkPermissions();
     if (p.receive !== "granted" || !readToken()) return;
     const s = await PushNotifications.addListener("registration", async ({ value }) => {

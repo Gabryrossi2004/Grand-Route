@@ -24,7 +24,3 @@ export function nativePlatform(): "android" | "ios" | null {
 export function isNativeUserAgent(ua: string | null | undefined): boolean {
   return !!ua && NATIVE_UA.test(ua);
 }
-
-// Le notifiche native richiedono Firebase (file google-services.json nell'app e FIREBASE_SERVICE_ACCOUNT sul server).
-// Finché non è configurato, NEXT_PUBLIC_NATIVE_PUSH resta spenta e l'app non prova nemmeno a registrarsi.
-export const nativePushEnabled = process.env.NEXT_PUBLIC_NATIVE_PUSH === "1";
