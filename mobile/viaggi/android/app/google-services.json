@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "272851969550",
+    "project_id": "grand-route-b51c4",
+    "storage_bucket": "grand-route-b51c4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:272851969550:android:598d61be0061f00399fe5f",
+        "android_client_info": {
+          "package_name": "it.grandroute.pro"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAaR94ALR747yf5eKDLrjdzIzvtAiRlpew"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:272851969550:android:a497e1a7989720e699fe5f",
+        "android_client_info": {
+          "package_name": "it.grandroute.viaggi"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAaR94ALR747yf5eKDLrjdzIzvtAiRlpew"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
