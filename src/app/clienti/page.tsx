@@ -10,6 +10,7 @@ import LanguageSwitch from "@/components/LanguageSwitch";
 import { useI18n } from "@/components/I18nProvider";
 import { areaHref, PRO_LOGIN } from "@/lib/areas";
 import { clientsLogin } from "./actions";
+import ResendConfirm from "@/components/ResendConfirm";
 
 const field = "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]";
 
@@ -60,6 +61,7 @@ function ClientsLogin() {
             )}
           </p>
         )}
+        {state?.unconfirmedEmail && <ResendConfirm email={state.unconfirmedEmail} />}
 
         <button type="submit" disabled={pending} className="mt-2 rounded-lg bg-[#233c5e] px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-[#e6d7bb] transition hover:bg-[#17283f] disabled:opacity-60">
           {pending ? t("auth.loggingIn") : t("auth.loginButton")}

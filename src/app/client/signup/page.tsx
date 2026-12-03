@@ -8,6 +8,7 @@ import AuthShell from "@/components/AuthShell";
 import LanguageSwitch from "@/components/LanguageSwitch";
 import { useI18n } from "@/components/I18nProvider";
 import { clientSignup } from "./actions";
+import ResendConfirm from "@/components/ResendConfirm";
 
 export default function ClientSignupPage() {
   const [state, formAction, pending] = useActionState(clientSignup, undefined);
@@ -22,6 +23,7 @@ export default function ClientSignupPage() {
           <p className="text-sm text-slate-500">
             {t("auth.checkEmailText")}
           </p>
+          <ResendConfirm email={state.email ?? ""} />
           <Link href="/clienti" className="mt-6 inline-block text-sm font-medium text-[#233c5e] hover:underline">
             {t("auth.goLogin")}
           </Link>

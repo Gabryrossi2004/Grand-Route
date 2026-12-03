@@ -6,6 +6,7 @@ import Link from "next/link";
 import AuthBrandHeader from "@/components/AuthBrandHeader";
 import AuthShell from "@/components/AuthShell";
 import { travelerSignup } from "../actions";
+import ResendConfirm from "@/components/ResendConfirm";
 
 const field = "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]";
 
@@ -18,7 +19,8 @@ export default function TravelerSignupPage() {
         <div className="text-center">
           <AuthBrandHeader />
           <h1 className="mb-2 text-xl font-semibold text-slate-900">Controlla la tua email</h1>
-          <p className="text-sm text-slate-500">Ti abbiamo mandato un link per confermare l&apos;indirizzo: aprilo e poi accedi.</p>
+          <p className="text-sm text-slate-500">Ti abbiamo mandato un link per confermare l&apos;indirizzo: aprilo e poi accedi. Se non lo trovi, guarda anche nello spam.</p>
+          <ResendConfirm email={state.email ?? ""} />
           <Link href="/clienti" className="mt-6 inline-block text-sm font-medium text-[#233c5e] hover:underline">
             Vai all&apos;accesso
           </Link>

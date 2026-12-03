@@ -410,6 +410,9 @@ export const entries = {
   "auth.legalNote": { it: "(documenti disponibili in italiano)", en: "(documents available in Italian)" },
   "auth.signingUp": { it: "Creazione account…", en: "Creating account…" },
   "auth.haveAccount": { it: "Hai già un account?", en: "Already have an account?" },
+  "auth.resend": { it: "Non è arrivata? Rimanda l'email", en: "Didn't get it? Resend the email" },
+  "auth.resendDone": { it: "Email inviata di nuovo. Può servire qualche minuto: guarda anche nello spam.", en: "Email sent again. It can take a few minutes: check spam too." },
+  "auth.resendFail": { it: "Non è stato possibile rimandarla adesso. Riprova tra qualche minuto.", en: "We couldn't resend it right now. Please try again in a few minutes." },
   "auth.checkEmail": { it: "Controlla la tua email", en: "Check your email" },
   "auth.checkEmailText": {
     it: "Ti abbiamo mandato un link di conferma. Clicca sul link e poi torna qui per accedere: troverai subito i tuoi viaggi, se la tua agenzia ha già usato questa email per te.",

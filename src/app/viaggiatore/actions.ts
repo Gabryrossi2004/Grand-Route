@@ -6,7 +6,7 @@ import { createClient, getCachedUser } from "@/lib/supabase/server";
 import { generatePublicSlug } from "@/lib/slug";
 import { addDaysIso } from "@/lib/itineraryInsert";
 
-type FormState = { error?: string; success?: boolean } | undefined;
+type FormState = { error?: string; success?: boolean; email?: string } | undefined;
 
 export async function travelerSignup(_prev: FormState, formData: FormData): Promise<FormState> {
   const email = String(formData.get("email") ?? "").trim();
@@ -25,7 +25,7 @@ export async function travelerSignup(_prev: FormState, formData: FormData): Prom
   if (error) return { error: error.message };
   // Senza conferma email c'è già una sessione: si entra subito
   if (data.session) redirect("/viaggiatore");
-  return { success: true };
+  return { success: true, email };
 }
 
 export async function travelerSignOut() {
