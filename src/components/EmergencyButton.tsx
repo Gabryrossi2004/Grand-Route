@@ -32,7 +32,7 @@ export default function EmergencyButton({
     <button
       type="button"
       onClick={handleClick}
-      className="fixed bottom-[calc(var(--tabbar-offset,0px)+1.25rem)] right-5 z-50 flex items-center gap-2 rounded-full bg-red-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-red-900/30 transition hover:bg-red-700"
+      className="fixed bottom-[calc(var(--tabbar-offset,0px)+1.25rem)] right-5 z-[45] flex items-center gap-2 rounded-full bg-red-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-red-900/30 transition hover:bg-red-700"
     >
       <PhoneCall size={18} />
       {sent ? t("sos.opened") : t("sos.button")}
