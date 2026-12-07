@@ -147,7 +147,8 @@ export default function ZefiroAvatar3D({
 
     const mouth = new Mesh(track(new TorusGeometry(0.15, 0.028, 10, 28, Math.PI)), ink);
     mouth.rotation.z = Math.PI; // arco rivolto verso il basso = sorriso
-    mouth.position.set(0, -0.08, faceZ + 0.01);
+    // Davanti alla superficie della nuvola: più indietro il respiro del corpo la nasconde a intermittenza
+    mouth.position.set(0, -0.08, faceZ + 0.05);
     root.add(mouth);
 
     // — Costume (sostituibile)
