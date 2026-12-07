@@ -1,0 +1,181 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Work+Sans:wght@400;500;600;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+html,body{width:1080px;height:1920px}
+.cap{left:70px;top:190px;width:940px}
+.cap h2{font-size:88px}
+.cap p{font-size:36px}
+.top{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,25,45,.78),rgba(15,25,45,0) 34%)}
+.brand{top:90px;left:70px}
+.bubble{font-size:32px}
+</style></head><body>
+<div id="root">
+<div class="sc" id="s1"><div class="bg" id="s1bg" style="background-image:url(foto/fuji-tramonto.jpg);background-position:62% 70%"></div>
+  <div class="top"></div>
+  <div class="cap" id="s1cap"><h2 id="s1h">Il tuo viaggio,<br><em>con Zefiro accanto</em></h2></div>
+  <div class="phone" id="s1ph" style="left:325px;top:2000px"><div class="scr" style="background-image:url(shots/v1-viaggio.png);background-position:0 -60px"></div><div class="notch"></div></div>
+  <div class="toast" id="t1" style="left:70px;top:470px;width:600px"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#f3cf8e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div><div><b>Viaggi del Sole</b><span>Il tuo viaggio in Giappone è pronto!</span></div></div>
+  <div class="layer" id="tr1"></div>
+  <img class="zef" id="z1">
+</div>
+<div class="sc" id="s2"><div class="bg" id="s2bg" style="background-image:url(foto/fuji-pagoda.jpg);background-position:68% 40%"></div>
+  <div class="layer" id="pet"></div><div class="top"></div>
+  <div class="cap"><h2 id="s2h">Il programma,<br><em>giorno per giorno</em></h2></div>
+  <div class="phone" id="s2ph" style="left:540px;top:660px"><div class="scr" id="s2scr" style="background-image:url(shots/full-v2-programma.jpg)"><div class="nav" style="background-image:url(shots/nav-client.png)"></div></div><div class="notch"></div></div>
+  <div class="bubble me" id="b1" style="left:60px;top:560px;width:470px">Dove ceniamo stasera?</div>
+  <div class="bubble" id="b2" style="left:50px;top:700px;width:500px"><span id="b2t"></span></div>
+  <img class="zef" id="z2"><div class="puff" id="pf2"></div>
+</div>
+<div class="sc" id="s3"><div class="bg" id="s3bg" style="background-image:url(foto/santorini-oia2.jpg);background-position:center 40%"></div>
+  <div class="top"></div>
+  <div class="cap"><h2 id="s3h">Spese di gruppo,<br><em>conti chiari</em></h2></div>
+  <div class="pop" id="p1"></div><div class="pop" id="p2"></div>
+  <div class="card" id="tot" style="left:430px;top:1370px;width:560px"><small>Totale del viaggio</small><div class="num" id="totn">0,00 €</div><div style="font-size:26px;color:#4a5a70">circa 182,60 € a testa</div></div>
+  <img class="zef" id="z3">
+</div>
+<div class="sc" id="s4"><div class="bg" id="s4bg" style="background-image:url(foto/islanda-verticale.jpg);background-position:center 50%"></div>
+  <div class="layer" id="snow"></div><div class="top"></div>
+  <div class="cap"><h2 id="s4h">La valigia,<br><em>senza dimenticare niente</em></h2></div>
+  <div class="check" id="ck" style="left:230px;top:560px;width:620px"><h4>Valigia per l’Islanda</h4>
+    <div class="row" id="r0"><div class="box">✓</div><span>Giacca a vento</span></div>
+    <div class="row" id="r1"><div class="box">✓</div><span>Scarponi impermeabili</span></div>
+    <div class="row" id="r2"><div class="box">✓</div><span>Costume per le terme</span></div>
+    <div class="row" id="r3"><div class="box">✓</div><span>Caricabatterie e power bank</span></div>
+    <div class="row" id="r4"><div class="box">✓</div><span>Patente e documenti</span></div></div>
+  <div class="bubble" id="b4" style="left:70px;top:1090px;width:430px">Lassù fa freddo:<br><b>giacca a vento!</b></div>
+  <img class="zef" id="z4">
+</div>
+<div class="sc" id="s5"><div class="bg" id="s5bg" style="background-image:url(foto/sahara-2.jpg);background-position:center 70%"></div>
+  <div class="layer" id="sand"></div><div class="top"></div>
+  <div class="cap"><h2 id="s5h">E quando vuoi,<br><em>un’agenzia vera</em></h2></div>
+  <div class="phone" id="s5ph" style="left:540px;top:660px"><div class="scr" id="s5scr" style="background-image:url(shots/full-v3-agenzie.jpg)"><div class="nav" style="background-image:url(shots/nav-traveler.png)"></div></div><div class="notch"></div></div>
+  <div class="toast" id="t5" style="left:50px;top:560px;width:470px"><div class="ic" style="background:#2f8f5b"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div><div><b>Richiesta inviata</b><span>Sakura Travel ti risponderà.</span></div></div>
+  <img class="zef" id="z5">
+</div>
+<div class="sc" id="s6"><div class="bg" id="s6bg" style="background-image:url(foto/santorini-buganvillea.jpg);background-position:center 60%;filter:blur(6px) brightness(.5)"></div>
+  <img class="zef" id="e0"><img class="zef" id="e1"><img class="zef" id="e2"><img class="zef" id="e3"><img class="zef" id="e4"><img class="zef" id="e5">
+  <div class="end">
+    <h1 id="eh" style="position:absolute;left:0;width:1080px;top:960px;font-size:124px">Grand Route</h1>
+    <p id="ep" style="position:absolute;left:0;width:1080px;top:1120px;font-size:40px">Il tuo viaggio, con Zefiro accanto.</p>
+    <div id="es" style="position:absolute;left:0;width:1080px;top:1210px"><div class="store"><div><span>Scaricala gratis su</span>Google Play</div></div></div>
+    <p id="eu" style="position:absolute;left:0;width:1080px;top:1350px;font-size:32px;color:#dfe6f0;font-weight:500">Link nella bio · grandroute.it</p>
+  </div>
+</div>
+<div class="layer" id="trf"></div>
+<img class="zef" id="fly" style="display:none"><div class="puff" id="pff"></div>
+<div class="flash" id="flash"></div>
+</div>
+<script src="lib.js"></script>
+<script>
+for (const id of ['s1h', 's2h', 's3h', 's4h', 's5h']) words(id);
+particles('pet', 34, 'petal', 1080, 1920, 11); particles('snow', 100, 'snow', 1080, 1920, 5); particles('sand', 60, 'sand', 1080, 1920, 3);
+puff('pf2'); puff('pff'); trail('tr1', 12); trail('trf', 12);
+const REPLY = 'A due passi c’è <b>Omoide Yokocho</b>: piccoli locali di yakitori, perfetti per la prima sera.';
+const W = { s1: [0, 4.4], s2: [4.0, 9.4], s3: [8.6, 12.9], s4: [12.2, 16.5], s5: [15.8, 19.8], s6: [19.2, 25] };
+const TOTAL = 24;
+const bob = (t, p = 0) => Math.sin(t * 2 + p) * 10;
+const hop = (t, a, b, h = 50) => -Math.abs(Math.sin(seg(t, a, b) * Math.PI * 2)) * h * (t > a && t < b ? 1 : 0);
+const z1pos = (t) => { const k = eout(seg(t, 0, 1.6)); const u = 1 - k; return [u * u * -520 + 2 * u * k * 900 + k * k * 330, u * u * 1500 + 2 * u * k * 1100 + k * k * 640]; };
+const PS = 1.15; // telefono un po' più grande nel formato verticale
+
+window.draw = (t) => {
+  for (const [id, [a, b]] of Object.entries(W)) $(id).style.display = t >= a && t < b ? 'block' : 'none';
+  // ---------- 1 Fuji: Zefiro arriva con una giravolta, poi entra nel viaggio
+  css('s1bg', { transform: `scale(${lerp(1.0, 1.1, seg(t, 0, 4.4))})` });
+  updWords('s1h', t, .3, .12);
+  css('s1cap', { opacity: 1 - seg(t, 3.2, 3.6) });
+  const ph = eout(seg(t, 1.9, 2.8)), dive = eio(seg(t, 3.2, 4.3));
+  css('s1ph', { top: `${lerp(2000, 560, ph)}px`, transform: `perspective(1600px) rotateX(${lerp(25, 0, ph)}deg) scale(${PS * lerp(1, 5.2, dive)})`, transformOrigin: '50% 26%' });
+  css('t1', { opacity: seg(t, 2.5, 2.8) * (1 - seg(t, 3.3, 3.5)), transform: `translateY(${lerp(-60, 0, back(seg(t, 2.5, 2.9)))}px)` });
+  {
+    let [x, y] = z1pos(t); y += t > 1.6 ? bob(t) : 0;
+    const fly = eio(seg(t, 2.7, 3.5)); x = lerp(x, 330, fly); y = lerp(y, 557, fly); const s = lerp(1.25, .36, fly);
+    css('z1', { left: `${x}px`, top: `${y}px`, transform: `rotate(${eio(seg(t, .4, 1.2)) * 360}deg) scale(${s * lerp(1, 5.2, dive)})`, opacity: 1 - seg(t, 3.6, 4.1) });
+    zef('z1', 'classico', t);
+    updTrail('tr1', (tt) => { const [a, b] = z1pos(tt); return [a + 210, b + 210]; }, t, 1 - seg(t, 1.4, 1.8));
+  }
+  css('flash', { opacity: Math.max(0, 1 - Math.abs(t - 4.2) / .3) * .35 });
+  // ---------- 2 Giappone
+  css('s2', { opacity: seg(t, 4.0, 4.4) });
+  css('s2bg', { transform: `scale(${lerp(1.18, 1.02, eout(seg(t, 4.0, 7.0)))})` });
+  updParticles('pet', t - 4);
+  updWords('s2h', t, 4.4, .1);
+  const k2 = eout(seg(t, 4.3, 5.2));
+  css('s2ph', { transform: `perspective(1800px) translateX(${lerp(600, 0, k2)}px) rotateY(${lerp(40, 12, k2)}deg) rotateZ(${lerp(8, 3, k2)}deg)` });
+  css('s2scr', { backgroundPosition: `0 ${-lerp(3870, 6200, eio(seg(t, 5.3, 8.3))) * 406 / SW}px` });
+  css('b1', { opacity: seg(t, 5.6, 5.9), transform: `scale(${lerp(.6, 1, back(seg(t, 5.6, 6.1)))})`, transformOrigin: 'right bottom' });
+  css('b2', { opacity: seg(t, 6.3, 6.6), transform: `scale(${lerp(.6, 1, back(seg(t, 6.3, 6.8)))})`, transformOrigin: 'left top' });
+  $('b2t').innerHTML = typed(REPLY, seg(t, 6.5, 7.9));
+  {
+    const x = lerp(-500, 40, eout(seg(t, 4.6, 5.6)));
+    const y = 1130 + bob(t) + hop(t, 7.9, 8.3, 60) - lerp(0, 1400, eio(seg(t, 8.25, 8.6)));
+    css('z2', { left: `${x}px`, top: `${y}px`, transform: `scale(.95) rotate(${Math.sin(t * 1.3) * 3}deg)` });
+    zef('z2', 'giappone', t - 4);
+    css('pf2', { left: `${x + 210}px`, top: `${y + 60}px` }); updPuff('pf2', seg(t, 7.9, 8.5), .45);
+  }
+  // ---------- 3 Santorini: tendina dall'alto dietro a Zefiro in volo
+  const wipe1 = eio(seg(t, 8.6, 9.4)), wy1 = lerp(-260, 2180, wipe1);
+  css('s3', { clipPath: t < 9.4 ? `inset(0 0 ${clamp(1920 - wy1, 0, 1920)}px 0)` : 'none' });
+  css('s3bg', { transform: `scale(${lerp(1.02, 1.12, seg(t, 8.6, 12.9))})` });
+  updWords('s3h', t, 9.3, .1);
+  const q = 900 / 1134;
+  css('p1', { left: '90px', top: '540px', width: '900px', height: `${380 * q}px`, backgroundImage: 'url(shots/v5-spese.png)', backgroundSize: `${SW * q}px auto`, backgroundPosition: `${-18 * q}px ${-10 * q}px`, opacity: seg(t, 9.6, 9.9), transform: `translateY(${lerp(80, 0, back(seg(t, 9.6, 10.2)))}px) rotate(-2deg)` });
+  css('p2', { left: '90px', top: '890px', width: '900px', height: `${520 * q}px`, backgroundImage: 'url(shots/v5-spese.png)', backgroundSize: `${SW * q}px auto`, backgroundPosition: `${-18 * q}px ${-930 * q}px`, opacity: seg(t, 10.1, 10.4), transform: `translateY(${lerp(80, 0, back(seg(t, 10.1, 10.7)))}px) rotate(2deg)` });
+  css('tot', { opacity: seg(t, 10.6, 10.9), transform: `scale(${lerp(.7, 1, back(seg(t, 10.6, 11.1)))}) rotate(-1deg)` });
+  $('totn').textContent = counter(730.40, eout(seg(t, 10.8, 12.0))) + ' €';
+  css('z3', { left: '0px', top: `${lerp(-520, 1290, back(seg(t, 9.5, 10.3))) + (t > 10.3 ? bob(t) : 0) + hop(t, 12.0, 12.4, 45)}px`, transform: `scale(.8) rotate(${Math.sin(t * 1.2) * 4}deg)` });
+  zef('z3', 'grecia', t - 9.0);
+  // ---------- 4 Islanda: cerchio che si apre
+  const iris1 = eio(seg(t, 12.2, 12.9));
+  css('s4', { clipPath: t < 12.9 ? `circle(${iris1 * 1150}px at 540px 960px)` : 'none' });
+  css('s4bg', { transform: `scale(${lerp(1.14, 1.02, seg(t, 12.2, 16.5))})` });
+  updParticles('snow', t);
+  updWords('s4h', t, 12.9, .1);
+  css('ck', { opacity: seg(t, 13.0, 13.3), transform: `translateY(${lerp(200, 0, back(seg(t, 13.0, 13.6)))}px)` });
+  for (let i = 0; i < 5; i++) { const on = t > 13.8 + i * .4; $('r' + i).className = 'row' + (on ? ' on' : ''); $('r' + i).firstChild.className = 'box' + (on ? ' on' : ''); }
+  css('b4', { opacity: seg(t, 14.0, 14.3) * (1 - seg(t, 15.4, 15.6)), transform: `scale(${lerp(.6, 1, back(seg(t, 14.0, 14.5)))})`, transformOrigin: 'right bottom' });
+  {
+    const shiver = t > 14.2 && t < 15.2 ? Math.sin(t * 70) * 6 : 0;
+    css('z4', { left: `${480 + shiver}px`, top: `${lerp(2000, 1180, back(seg(t, 13.1, 14.0))) + bob(t) + lerp(0, 1000, eio(seg(t, 15.4, 15.8)))}px`, transform: 'scale(.9)' });
+    zef('z4', 'nordico', t - 12.4);
+  }
+  // ---------- 5 deserto: tendina dal basso
+  const wipe2 = eio(seg(t, 15.8, 16.5)), wy2 = lerp(2180, -260, wipe2);
+  css('s5', { clipPath: t < 16.5 ? `inset(${clamp(wy2, 0, 1920)}px 0 0 0)` : 'none' });
+  css('s5bg', { transform: `scale(${lerp(1.02, 1.12, seg(t, 15.8, 19.8))})` });
+  updParticles('sand', t);
+  updWords('s5h', t, 16.5, .1);
+  const k5 = eout(seg(t, 16.3, 17.2));
+  css('s5ph', { transform: `perspective(1800px) translateY(${lerp(1200, 0, k5)}px) rotateY(${lerp(35, 12, k5)}deg) rotateZ(3deg)` });
+  css('s5scr', { backgroundPosition: `0 ${-lerp(2000, 4400, eio(seg(t, 17.2, 19.2))) * 406 / SW}px` });
+  css('t5', { opacity: seg(t, 18.4, 18.7), transform: `translateY(${lerp(-60, 0, back(seg(t, 18.4, 18.9)))}px)` });
+  css('z5', { left: `${lerp(-500, 40, eout(seg(t, 16.6, 17.5)))}px`, top: `${1130 + bob(t) + hop(t, 18.5, 18.95, 55)}px`, transform: `scale(.95) rotate(${Math.sin(t * 1.4) * 3}deg)` });
+  zef('z5', 'arabo', t - 16.4);
+  // ---------- 6 chiusura: la sfilata dei costumi
+  css('s6', { opacity: seg(t, 19.2, 19.6) });
+  css('s6bg', { transform: `scale(${lerp(1.05, 1.15, seg(t, 19.2, 24))})` });
+  ['classico', 'giappone', 'grecia', 'nordico', 'arabo', 'tropicale'].forEach((c, i) => {
+    const a = 19.5 + i * .14, k = seg(t, a, a + .5), cx = [210, 540, 870][i % 3], cy = i < 3 ? 420 : 720;
+    css('e' + i, { left: `${cx - 210}px`, top: `${cy - 210 + bob(t, i * 1.1)}px`, opacity: k > 0 ? 1 : 0, transform: `scale(${lerp(.2, .82, back(k))}) rotate(${Math.sin(t * 1.4 + i) * 4}deg)` });
+    zef('e' + i, c, t - 19.3 + i * .7);
+  });
+  css('eh', { opacity: seg(t, 20.5, 20.9), transform: `translateY(${lerp(30, 0, eout(seg(t, 20.5, 21.0)))}px)` });
+  css('ep', { opacity: seg(t, 20.9, 21.3) }); css('es', { opacity: seg(t, 21.3, 21.7), transform: `scale(${lerp(.8, 1, back(seg(t, 21.3, 21.8)))})` }); css('eu', { opacity: seg(t, 21.7, 22.1) });
+  // ---------- Zefiro in volo nelle tendine
+  let fy = null, fc = null, fk = 0;
+  if (t >= 8.6 && t < 9.4) { fy = wy1 - 210; fc = wipe1 < .5 ? 'giappone' : 'grecia'; fk = seg(t, 8.9, 9.35); }
+  if (t >= 15.8 && t < 16.5) { fy = wy2 - 210; fc = wipe2 < .5 ? 'nordico' : 'arabo'; fk = seg(t, 16.05, 16.45); }
+  $('fly').style.display = fy === null ? 'none' : 'block';
+  const fxAt = (k) => 330 + Math.sin(k * Math.PI) * 160;
+  if (fy !== null) {
+    const k = t < 12 ? wipe1 : wipe2;
+    css('fly', { left: `${fxAt(k)}px`, top: `${fy}px`, transform: `scale(.85) rotate(${t < 12 ? 8 : -8}deg)` }); zef('fly', fc, t - 8);
+    css('pff', { left: `${fxAt(k) + 210}px`, top: `${fy + 210}px` }); updPuff('pff', fk, .9);
+  } else updPuff('pff', 0);
+  updTrail('trf', (tt) => { const a = tt < 12; const k = a ? eio(seg(tt, 8.6, 9.4)) : eio(seg(tt, 15.8, 16.5)); return [fxAt(k) + 210, (a ? lerp(-260, 2180, k) : lerp(2180, -260, k))]; }, t, fy === null ? 0 : 1);
+  return decodeAll();
+};
+window.TOTAL = TOTAL;
+draw(Number(location.hash.slice(1) || 0));
+</script></body></html>

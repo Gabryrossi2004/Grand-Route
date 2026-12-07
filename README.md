@@ -10,7 +10,7 @@ Per scaricare tutto insieme: pulsante verde **Code** → **Download ZIP** (con q
 | Cartella | Cosa c'è dentro |
 |---|---|
 | [`1-google-play`](1-google-play) | Le 14 immagini per la scheda di Google Play (7 per **Grand Route**, 7 per **Grand Route Pro**), le icone 512×512, le immagini in evidenza 1024×500 e i crediti delle foto. |
-| [`2-video`](2-video) | Il video promozionale di 45 secondi (1920×1080, senza audio). |
+| [`2-video`](2-video) | I video promozionali, senza audio: **orizzontale** di 45 secondi (1920×1080) per Google Play e YouTube, **verticale** di 24 secondi (1080×1920) per Instagram Reels, TikTok e storie. |
 | [`3-presentazioni`](3-presentazioni) | Le presentazioni per **agenzie e tour operator** (12 slide) e per i **fornitori** (10 slide), in PDF. |
 | [`4-ricerca-di-mercato`](4-ricerca-di-mercato) | L'indagine di mercato con la strategia pubblicitaria e le criticità, in PDF. |
 | [`5-foto-paesaggi`](5-foto-paesaggi) | Le 17 foto di paesaggi in alta qualità, libere da diritti (CC0). Vanno bene anche per i social. Fonti in `CREDITI.txt`. |
