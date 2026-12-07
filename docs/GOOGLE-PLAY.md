@@ -7,6 +7,9 @@ Due app, stesso account Google Play:
 | Clienti e viaggiatori | **Grand Route** | `it.grandroute.viaggi` | viaggi.grandroute.it |
 | Professionisti | **Grand Route Pro** | `it.grandroute.pro` | pro.grandroute.it |
 
+**Archivio di tutto il materiale** (immagini, video, presentazioni, ricerca di mercato, foto, Zefiro): ramo
+[`archivio-marketing`](https://github.com/Gabryrossi2004/Grand-Route/tree/archivio-marketing).
+
 **Già pronto:** codice delle app, firma, testi, immagini 1024×500, icone 512, screenshot, video, risposte ai moduli di Google (qui sotto).
 **Da fare a mano (serve la tua identità o il tuo telefono):** account Play Console, 4 segreti su GitHub,
 i due account di prova, i 12 tester.
