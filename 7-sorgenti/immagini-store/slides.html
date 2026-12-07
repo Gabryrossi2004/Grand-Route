@@ -1,0 +1,112 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Work+Sans:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:'Work Sans',sans-serif;background:#152640}
+#s{position:relative;width:1080px;height:1920px;overflow:hidden}
+.abs{position:absolute}
+.bg{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat}
+.shade{position:absolute;inset:0}
+.brand{position:absolute;top:70px;left:70px;display:flex;align-items:center;gap:18px;color:#fff;font-weight:600;font-size:34px;letter-spacing:.01em;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.brand img{width:76px;height:76px;border-radius:20px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.brand small{display:block;font-size:22px;font-weight:500;opacity:.85}
+h1{font-family:'Fraunces',serif;font-weight:600;font-size:92px;line-height:1.0;letter-spacing:-.015em;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+h1 em{font-style:normal;color:#f3cf8e}
+.dark h1{color:#1c2f4a;text-shadow:none}.dark h1 em{color:#a46a1c}
+.sub{margin-top:26px;font-size:38px;line-height:1.28;color:#f2f5fa;text-shadow:0 2px 16px rgba(0,0,0,.4);font-weight:500}
+.dark .sub{color:#2d4669;text-shadow:none}
+.phone{position:absolute;width:640px;border-radius:74px;padding:15px;background:#0e1726;box-shadow:0 50px 110px rgba(0,0,0,.5),inset 0 0 0 3px #2b3a52}
+.phone .scr{width:610px;height:1320px;border-radius:60px;background-size:610px auto;background-repeat:no-repeat;background-position:0 0}
+.phone .notch{position:absolute;top:32px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#0e1726;box-shadow:0 0 0 3px #1b2638}
+.pop{position:absolute;border-radius:34px;background-repeat:no-repeat;box-shadow:0 34px 80px rgba(10,20,40,.45),0 0 0 2px rgba(255,255,255,.6)}
+.zef{position:absolute;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+.bubble{position:absolute;background:#fffaf0;color:#1c2f4a;border-radius:44px;padding:34px 40px;font-size:36px;line-height:1.3;font-weight:500;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.bubble b{color:#a46a1c}
+.bubble.me{background:#233c5e;color:#fff}
+.tail-l:after,.tail-r:after,.tail-b:after{content:'';position:absolute;width:44px;height:44px;background:inherit;transform:rotate(45deg);border-radius:6px}
+.tail-l:after{left:-14px;top:60px}.tail-r:after{right:-14px;top:60px}.tail-b:after{bottom:-14px;left:120px}
+.chip{position:absolute;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.95);color:#1c2f4a;border-radius:999px;padding:18px 30px;font-size:30px;font-weight:600;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.chip i{font-style:normal;font-size:34px}
+.glass{position:absolute;background:rgba(255,255,255,.14);backdrop-filter:blur(18px);border:2px solid rgba(255,255,255,.3);border-radius:40px}
+.label{position:absolute;font-family:'Work Sans';font-weight:700;letter-spacing:.14em;font-size:24px;color:#f3cf8e;text-transform:uppercase}
+</style></head><body><div id="s"></div>
+<script>
+const SH = 'shots/', PH = 'foto/', Z = 'big-';
+const W = 1170; // larghezza delle schermate originali
+const bg = (f, pos = 'center', extra = '') => `<div class="bg" style="background-image:url(${PH}${f}.jpg);background-position:${pos};${extra}"></div>`;
+const shade = (css) => `<div class="shade" style="background:${css}"></div>`;
+const brand = (pro) => `<div class="brand"><img src="${pro ? 'icona-pro-512.png' : 'icona-viaggi-512.png'}"><div>Grand Route${pro ? ' Pro' : ''}<small>${pro ? 'per agenzie e tour operator' : 'l’app per chi viaggia'}</small></div></div>`;
+const title = (t, s, x = 70, y = 200, w = 940, cls = '') => `<div class="abs ${cls}" style="left:${x}px;top:${y}px;width:${w}px"><h1>${t}</h1>${s ? `<div class="sub">${s}</div>` : ''}</div>`;
+// telefono: shot, posizione, rotazione, scorrimento (px della schermata originale)
+const phone = (shot, x, y, rot = 0, scroll = 0, scale = 1) => `<div class="phone" style="left:${x}px;top:${y}px;transform:rotate(${rot}deg) scale(${scale});transform-origin:top center"><div class="scr" style="background-image:url(${SH}${shot}.png);background-position:0 ${-scroll * 610 / W}px"></div><div class="notch"></div></div>`;
+// ritaglio ingrandito di una schermata: zona (sx,sy,sw,sh) in px originali, mostrata larga dw
+const pop = (shot, sx, sy, sw, sh, x, y, dw, rot = 0) => { const k = dw / sw; return `<div class="pop" style="left:${x}px;top:${y}px;width:${dw}px;height:${sh * k}px;background-image:url(${SH}${shot}.png);background-size:${W * k}px auto;background-position:${-sx * k}px ${-sy * k}px;transform:rotate(${rot}deg)"></div>`; };
+const zef = (v, x, y, w, rot = 0, flip = false) => `<img class="zef" src="${Z}${v}.png" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${rot}deg)${flip ? ' scaleX(-1)' : ''}">`;
+const bubble = (html, x, y, w, tail = 'tail-l', me = false) => `<div class="bubble ${tail} ${me ? 'me' : ''}" style="left:${x}px;top:${y}px;width:${w}px">${html}</div>`;
+const chip = (icon, t, x, y, rot = 0) => `<div class="chip" style="left:${x}px;top:${y}px;transform:rotate(${rot}deg)"><i>${icon}</i>${t}</div>`;
+
+const SLIDES = {
+  V1: () => bg('fuji-tramonto', '58% center') + shade('linear-gradient(180deg,rgba(20,30,60,.55) 0%,rgba(20,30,60,0) 34%,rgba(20,30,60,0) 55%,rgba(15,25,45,.75) 100%)') + brand() +
+    title('Ogni viaggio,<br><em>con Zefiro accanto</em>', 'Programma, spese, valigia e un assistente che conosce il tuo viaggio.', 70, 200) +
+    phone('v1-viaggio', 420, 1060, -9, 220) +
+    zef('giappone', -30, 900, 560, -6) +
+    bubble('Ciao! Sono <b>Zefiro</b>.<br>Ti accompagno in ogni viaggio.', 90, 790, 520, 'tail-b'),
+  V2: () => bg('fuji-pagoda', '72% center') + shade('linear-gradient(180deg,rgba(18,30,55,.6) 0%,rgba(18,30,55,.15) 30%,rgba(18,30,55,.55) 62%,rgba(18,30,55,.92) 100%)') + brand() +
+    title('Chiedi a Zefiro,<br><em>anche in viaggio</em>', 'Risponde conoscendo il tuo programma: orari, posti vicini, dove mangiare.', 70, 200) +
+    bubble('E stasera dove possiamo cenare vicino all’hotel?', 330, 800, 680, 'tail-r', true) +
+    bubble('A due passi dal Park Hyatt c’è <b>Omoide Yokocho</b>, una stradina piena di piccoli locali di yakitori: perfetta per la prima sera. Se preferite qualcosa di più tranquillo, chiedo all’agenzia di prenotarvi un tavolo.', 330, 1050, 680, 'tail-l') +
+    zef('giappone', -40, 1260, 440, 4) +
+    chip('🕘', 'Orari', 90, 1720, -3) + chip('📍', 'Posti vicini', 330, 1735, 2) + chip('🍜', 'Dove mangiare', 660, 1715, -2),
+  V3: () => bg('fuji-lago', '40% center') + shade('linear-gradient(180deg,rgba(18,30,55,.55) 0%,rgba(18,30,55,0) 32%,rgba(18,30,55,.1) 70%,rgba(18,30,55,.7) 100%)') + brand() +
+    title('Giorno per giorno,<br><em>ogni dettaglio</em>', 'Voli, hotel, trasferimenti e attività preparati dalla tua agenzia.', 70, 200) +
+    phone('v2-programma', 220, 760, 0, 0) +
+    pop('v2-programma', 100, 886, 980, 808, 60, 1180, 960, -3) +
+    zef('giappone', 790, 620, 300, 8),
+  V4: () => bg('santorini-oia2', '40% center') + shade('linear-gradient(180deg,rgba(18,30,55,.6) 0%,rgba(18,30,55,0) 35%,rgba(18,30,55,0) 70%,rgba(18,30,55,.6) 100%)') + brand() +
+    title('Trova un’agenzia<br><em>che conosce il posto</em>', 'Sfoglia le agenzie con foto e specialità, e chiedi un viaggio su misura.', 70, 200) +
+    phone('v3-agenzie', 380, 820, 5, 0) +
+    zef('grecia', -20, 900, 420, -8) +
+    bubble('Questa agenzia è <b>specializzata in Grecia</b>!', 40, 1330, 420, 'tail-b'),
+  V5: () => bg('amalfi-verticale', 'center 30%') + shade('linear-gradient(180deg,rgba(18,30,55,.6) 0%,rgba(18,30,55,0) 35%,rgba(18,30,55,.25) 60%,rgba(18,30,55,.75) 100%)') + brand() +
+    title('Spese di gruppo,<br><em>conti chiari</em>', 'Chi ha pagato, quanto spetta a ciascuno e chi deve dare a chi.', 70, 200) +
+    pop('v5-spese', 30, 0, 1110, 590, 70, 720, 900, -3) +
+    pop('v5-spese', 30, 1265, 1110, 800, 140, 1180, 860, 2) +
+    zef('tropicale', 760, 1560, 300, 10),
+  V6: () => bg('islanda-verticale', 'center 40%') + shade('linear-gradient(180deg,rgba(18,30,55,.65) 0%,rgba(18,30,55,0) 35%,rgba(18,30,55,0) 70%,rgba(18,30,55,.6) 100%)') + brand() +
+    title('La valigia,<br><em>pronta in un attimo</em>', 'Idee automatiche in base a clima e durata, da spuntare una a una.', 70, 200) +
+    phone('v6-valigia', 120, 780, -5, 0) +
+    zef('nordico', 660, 1200, 420, 6) +
+    bubble('Lassù fa freddo:<br><b>giacca a vento</b>!', 620, 1000, 400, 'tail-b'),
+  V7: () => bg('santorini-buganvillea', 'center') + shade('linear-gradient(180deg,rgba(18,30,55,.75) 0%,rgba(18,30,55,.35) 40%,rgba(18,30,55,.85) 100%)') + brand() +
+    title('Zefiro si veste<br><em>per ogni viaggio</em>', 'Dal Giappone all’Islanda, cambia costume con la destinazione.', 70, 200) +
+    zef('classico', 330, 700, 420) + zef('giappone', 30, 1000, 330, -8) + zef('grecia', 720, 1000, 330, 8) +
+    zef('nordico', 60, 1390, 320, -4) + zef('arabo', 380, 1300, 330) + zef('tropicale', 700, 1400, 320, 5),
+  V8: () => bg('sahara-tramonto', 'center') + shade('linear-gradient(180deg,rgba(18,30,55,.6) 0%,rgba(18,30,55,0) 35%,rgba(18,30,55,.2) 65%,rgba(18,30,55,.8) 100%)') + brand() +
+    title('Benvenuto a bordo:<br><em>ti guida Zefiro</em>', 'Al primo accesso ti mostra i primi passi uno alla volta.', 70, 200) +
+    phone('v0-benvenuto', 220, 760, 0, 0) + zef('arabo', 640, 640, 380, 10),
+  P1: () => `<div class="bg" style="background:radial-gradient(circle at 80% 10%,#f3e2c4 0,#dcc196 50%,#c9a56d 100%)"></div>` + brand(true).replace('class="brand"', 'class="brand" style="color:#1c2f4a;text-shadow:none"') +
+    title('Itinerari in 2 minuti<br><em>con Zefiro</em>', 'Due righe di richiesta, lo stile del viaggio: Zefiro prepara giorni, attività e consigli.', 70, 200, 940, 'dark') +
+    phone('z-genera', 380, 790, 4, 60) + zef('classico', -10, 820, 460, -6) +
+    bubble('Cultura e gastronomia?<br><b>Ci penso io.</b>', 40, 1330, 400, 'tail-b'),
+  P2: () => bg('kyoto', 'center') + shade('linear-gradient(180deg,rgba(18,30,55,.75) 0%,rgba(18,30,55,.2) 40%,rgba(18,30,55,.85) 100%)') + brand(true) +
+    title('Ogni mattina,<br><em>il briefing di Zefiro</em>', 'Viaggi in partenza, clienti da richiamare, cose da sistemare.', 70, 200) +
+    pop('p1-dashboard', 30, 1640, 1115, 900, 70, 780, 940, -2) + zef('classico', 640, 560, 360, 8),
+  P3: () => `<div class="bg" style="background:radial-gradient(circle at 80% 10%,#f3e2c4 0,#dcc196 50%,#c9a56d 100%)"></div>` + brand(true).replace('class="brand"', 'class="brand" style="color:#1c2f4a;text-shadow:none"') +
+    title('La tua agenzia<br><em>a colpo d’occhio</em>', 'Viaggi pubblicati, clienti, fatturato e incassi, sempre aggiornati.', 70, 200, 940, 'dark') +
+    phone('p1-dashboard', 220, 760, 0, 0) + pop('p1-dashboard', 30, 620, 1115, 930, 90, 1150, 900, -3),
+  P4: () => bg('fuji-pagoda', '70% center') + shade('linear-gradient(180deg,rgba(18,30,55,.7) 0%,rgba(18,30,55,.1) 40%,rgba(18,30,55,.7) 100%)') + brand(true) +
+    title('Viaggi belli<br><em>da mandare ai clienti</em>', 'Un link o l’app Grand Route: il cliente ha tutto sul telefono.', 70, 200) +
+    phone('p2-viaggio', 380, 780, 5, 0) + phone('v1-viaggio', -60, 900, -6, 150, .85),
+  P5: () => bg('lisbona', 'center') + shade('linear-gradient(180deg,rgba(18,30,55,.7) 0%,rgba(18,30,55,.1) 40%,rgba(18,30,55,.7) 100%)') + brand(true) +
+    title('Itinerari<br><em>giorno per giorno</em>', 'Voli, hotel e attività in pochi tocchi, o lascia fare a Zefiro.', 70, 200) +
+    phone('p3-itinerario', 220, 760, -3, 0),
+  P6: () => bg('positano-verticale', 'center') + shade('linear-gradient(180deg,rgba(18,30,55,.7) 0%,rgba(18,30,55,.1) 40%,rgba(18,30,55,.7) 100%)') + brand(true) +
+    title('Nuove richieste<br><em>dai viaggiatori</em>', 'Dalla vetrina di Grand Route, anche in esclusiva per 7 giorni.', 70, 200) +
+    pop('p4-richieste', 1525 * 0 + 30, 440, 1115, 1500, 70, 760, 940, -2),
+  P7: () => bg('fuji-tramonto', '55% center') + shade('linear-gradient(180deg,rgba(18,30,55,.7) 0%,rgba(18,30,55,.1) 40%,rgba(18,30,55,.85) 100%)') + brand(true) +
+    title('I tuoi clienti,<br><em>con Zefiro in viaggio</em>', 'Rispondono lui e la tua agenzia, conoscendo il programma che hai preparato.', 70, 200) +
+    phone('z-chat', 380, 780, 4, 0) + zef('giappone', -20, 980, 440, -6),
+};
+const id = location.hash.slice(1) || 'V1';
+document.getElementById('s').innerHTML = SLIDES[id]();
+</script></body></html>

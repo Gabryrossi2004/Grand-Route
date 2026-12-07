@@ -1,0 +1,197 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Work+Sans:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0f1b2e;font-family:'Work Sans',sans-serif}
+.sc{position:absolute;inset:0;overflow:hidden;opacity:0}
+.bg{position:absolute;inset:-4%;background-size:cover;background-position:center;will-change:transform}
+.shade{position:absolute;inset:0}
+.cap{position:absolute;left:110px;bottom:110px;color:#fff;max-width:900px}
+.cap h2{font-family:'Fraunces',serif;font-weight:600;font-size:78px;line-height:1.02;letter-spacing:-.01em;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.cap h2 em{font-style:normal;color:#f3cf8e}
+.cap p{margin-top:18px;font-size:32px;font-weight:500;color:#eef2f8;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.phone{position:absolute;width:430px;border-radius:58px;padding:12px;background:#0e1726;box-shadow:0 40px 90px rgba(0,0,0,.5),inset 0 0 0 3px #2b3a52}
+.scr{width:406px;height:878px;border-radius:47px;background-size:406px auto;background-repeat:no-repeat;overflow:hidden;position:relative}
+.nav{position:absolute;left:0;bottom:0;width:406px;height:67px;background-size:406px 67px}
+.notch{position:absolute;top:26px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#0e1726;box-shadow:0 0 0 3px #1b2638}
+.zef{position:absolute;width:420px;height:420px;filter:drop-shadow(0 26px 30px rgba(0,0,0,.35))}
+.bubble{position:absolute;background:#fffaf0;color:#1c2f4a;border-radius:34px;padding:26px 32px;font-size:30px;line-height:1.32;font-weight:500;box-shadow:0 20px 50px rgba(0,0,0,.35);max-width:620px}
+.bubble b{color:#a46a1c}
+.bubble.me{background:#233c5e;color:#fff}
+.pop{position:absolute;border-radius:28px;background-repeat:no-repeat;box-shadow:0 30px 70px rgba(10,20,40,.45),0 0 0 2px rgba(255,255,255,.7)}
+.brand{position:absolute;top:60px;left:80px;display:flex;align-items:center;gap:16px;color:#fff;font-weight:600;font-size:30px;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.brand img{width:64px;height:64px;border-radius:16px}
+.chip{position:absolute;background:#fff;color:#1c2f4a;border-radius:999px;padding:14px 26px;font-size:26px;font-weight:600;box-shadow:0 14px 34px rgba(0,0,0,.28);white-space:nowrap}
+.chip.on{background:#233c5e;color:#fff}
+.check{position:absolute;background:#fffdf7;border-radius:30px;padding:30px 36px;box-shadow:0 30px 70px rgba(0,0,0,.4);width:560px}
+.check h4{font-family:'Fraunces',serif;font-size:34px;color:#1c2f4a;margin-bottom:14px}
+.row{display:flex;align-items:center;gap:18px;font-size:28px;color:#1c2f4a;padding:12px 0;border-top:1px solid #efe6d4}
+.box{width:38px;height:38px;border-radius:10px;border:3px solid #9aa7b8;display:flex;align-items:center;justify-content:center;color:#fff;font-size:26px;font-weight:700;flex:none}
+.box.on{background:#2f8f5b;border-color:#2f8f5b}
+.row.on span{text-decoration:line-through;color:#8a96a6}
+.end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center}
+.end h1{font-family:'Fraunces',serif;font-size:120px;font-weight:600;letter-spacing:-.01em}
+.end p{font-size:40px;margin-top:10px;color:#f3cf8e;font-weight:600}
+.end small{display:block;margin-top:26px;font-size:30px;color:#dfe6f0}
+.store{margin-top:34px;display:inline-flex;align-items:center;gap:16px;background:#000;border:2px solid #fff;border-radius:22px;padding:16px 34px;font-size:34px;font-weight:600}
+.store span{font-size:20px;display:block;font-weight:500;opacity:.85;text-align:left}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+</style></head><body>
+<div id="root"></div>
+<script>
+// ---------- strumenti ----------
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eio = (k) => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const eout = (k) => 1 - Math.pow(1 - k, 3);
+const back = (k) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); };
+const fade = (t, a, b, d = .6) => Math.min(seg(t, a - d / 2, a + d / 2), 1 - seg(t, b - d / 2, b + d / 2));
+const $ = (id) => document.getElementById(id);
+const css = (id, o) => Object.assign($(id).style, o);
+const ZF = (costume, t, size = 600) => `zef/seq-${costume}/${String(Math.floor(t * 30) % 180).padStart(4, '0')}.png`;
+const SW = 1170; // larghezza schermate originali
+
+// ---------- scene ----------
+document.getElementById('root').innerHTML = `
+<div class="sc" id="s1"><div class="bg" id="s1bg" style="background-image:url(foto/fuji-tramonto.jpg);background-position:60% 70%"></div>
+  <div class="shade" style="background:linear-gradient(90deg,rgba(15,25,45,.65),rgba(15,25,45,0) 55%)"></div>
+  <div class="brand" id="brand"><img src="icona-viaggi-512.png">Grand Route</div>
+  <div class="cap" id="s1cap" style="bottom:auto;top:330px"><h2 id="s1h">Ciao, sono <em>Zefiro</em>.</h2><p id="s1p">Ti porto dentro ai tuoi viaggi.</p></div>
+  <div class="phone" id="s1ph" style="left:745px;top:1200px"><div class="scr" style="background-image:url(shots/v1-viaggio.png);background-position:0 -60px"></div><div class="notch"></div></div>
+  <img class="zef" id="z1">
+</div>
+<div class="sc" id="s2"><div class="bg" id="s2bg" style="background-image:url(foto/fuji-pagoda.jpg);background-position:70% 40%"></div>
+  <div class="shade" style="background:linear-gradient(0deg,rgba(15,25,45,.8),rgba(15,25,45,0) 45%)"></div>
+  <div class="cap" id="s2cap"><h2>Il programma,<br><em>giorno per giorno</em></h2><p>Voli, hotel e attività preparati dalla tua agenzia.</p></div>
+  <div class="phone" id="s2ph" style="left:1320px;top:100px"><div class="scr" id="s2scr" style="background-image:url(shots/full-v2-programma.jpg)"><div class="nav" style="background-image:url(shots/nav-client.png)"></div></div><div class="notch"></div></div>
+  <div class="bubble me" id="b1" style="left:620px;top:170px">Dove ceniamo stasera, vicino all’hotel?</div>
+  <div class="bubble" id="b2" style="left:620px;top:330px;width:620px"><span id="b2t"></span></div>
+  <img class="zef" id="z2">
+</div>
+<div class="sc" id="s3"><div class="bg" id="s3bg" style="background-image:url(foto/santorini-oia2.jpg);background-position:center 40%"></div>
+  <div class="shade" style="background:linear-gradient(0deg,rgba(15,25,45,.8),rgba(15,25,45,0) 50%)"></div>
+  <div class="cap" id="s3cap"><h2>Spese di gruppo,<br><em>conti chiari</em></h2><p>Chi ha pagato, quanto spetta a ciascuno, chi deve dare a chi.</p></div>
+  <div class="pop" id="p1"></div><div class="pop" id="p2"></div>
+  <img class="zef" id="z3">
+</div>
+<div class="sc" id="s4"><div class="bg" id="s4bg" style="background-image:url(foto/islanda-cascata.jpg);background-position:center 50%"></div>
+  <div class="shade" style="background:linear-gradient(0deg,rgba(15,25,45,.8),rgba(15,25,45,0) 50%)"></div>
+  <div class="cap" id="s4cap"><h2>La valigia,<br><em>senza dimenticare niente</em></h2><p>Idee in base a clima e durata, da spuntare.</p></div>
+  <div class="check" id="ck" style="left:1220px;top:150px"><h4>Valigia per l’Islanda</h4>
+    <div class="row" id="r0"><div class="box">✓</div><span>Giacca a vento</span></div>
+    <div class="row" id="r1"><div class="box">✓</div><span>Scarponi impermeabili</span></div>
+    <div class="row" id="r2"><div class="box">✓</div><span>Costume per le terme</span></div>
+    <div class="row" id="r3"><div class="box">✓</div><span>Caricabatterie e power bank</span></div>
+    <div class="row" id="r4"><div class="box">✓</div><span>Patente e documenti</span></div></div>
+  <img class="zef" id="z4">
+</div>
+<div class="sc" id="s5"><div class="bg" id="s5bg" style="background-image:url(foto/sahara-2.jpg);background-position:center 70%"></div>
+  <div class="shade" style="background:linear-gradient(0deg,rgba(15,25,45,.8),rgba(15,25,45,0) 50%)"></div>
+  <div class="cap" id="s5cap"><h2>E quando vuoi,<br><em>un’agenzia vera</em></h2><p>Sfoglia le agenzie e chiedi un viaggio su misura.</p></div>
+  <div class="phone" id="s5ph" style="left:1300px;top:100px"><div class="scr" id="s5scr" style="background-image:url(shots/full-v3-agenzie.jpg)"><div class="nav" style="background-image:url(shots/nav-traveler.png)"></div></div><div class="notch"></div></div>
+  <img class="zef" id="z5">
+</div>
+<div class="sc" id="s6" style="background:radial-gradient(circle at 75% 20%,#f1dfbf 0,#dcc196 50%,#c9a56d 100%)">
+  <div class="brand" style="color:#1c2f4a;text-shadow:none"><img src="icona-pro-512.png">Grand Route Pro</div>
+  <div class="cap" id="s6cap" style="color:#1c2f4a"><h2 style="text-shadow:none">Per le agenzie:<br><em style="color:#8a5718">itinerari in 2 minuti</em></h2><p style="color:#2d4669;text-shadow:none">Scrivi due righe, scegli lo stile: Zefiro prepara il viaggio.</p></div>
+  <div class="phone" id="s6a" style="left:1000px;top:100px"><div class="scr" style="background-image:url(shots/z-genera.png);background-position:0 -40px"></div><div class="notch"></div></div>
+  <div class="phone" id="s6b" style="left:1420px;top:100px"><div class="scr" id="s6bscr" style="background-image:url(shots/full-p3-itinerario.jpg)"></div><div class="notch"></div></div>
+  <div class="chip" id="c1" style="left:620px;top:260px">Cultura</div>
+  <div class="chip" id="c2" style="left:640px;top:350px">Gastronomia</div>
+  <div class="chip on" id="c3" style="left:600px;top:460px">✦ Genera itinerario</div>
+  <img class="zef" id="z6">
+</div>
+<div class="sc" id="s7"><div class="bg" id="s7bg" style="background-image:url(foto/santorini-buganvillea.jpg);background-position:center 60%;filter:blur(6px) brightness(.55)"></div>
+  <div class="end"><img class="zef" id="z7" style="position:relative;width:360px;height:360px"><h1 id="eh">Grand Route</h1><p id="ep">Il tuo viaggio, con Zefiro accanto.</p>
+  <div class="store" id="es"><div><span>Scaricala gratis su</span>Google Play</div></div><small id="eu">grandroute.it</small></div>
+</div>
+<div class="flash" id="flash"></div>`;
+
+const REPLY = 'A due passi dal Park Hyatt c’è <b>Omoide Yokocho</b>: una stradina piena di piccoli locali di yakitori, perfetta per la prima sera.';
+const typed = (html, k) => { // scrive il testo un pezzo alla volta senza rompere i tag
+  const plain = html.replace(/<[^>]+>/g, ''); const n = Math.floor(plain.length * k); let out = '', c = 0;
+  for (const part of html.split(/(<[^>]+>)/)) { if (part.startsWith('<')) { out += part; continue; } const take = Math.max(0, Math.min(part.length, n - c)); out += part.slice(0, take); c += part.length; }
+  return out;
+};
+const scenes = [['s1', 0, 8.6], ['s2', 8.6, 17], ['s3', 17, 22.4], ['s4', 22.4, 27.6], ['s5', 27.6, 32.6], ['s6', 32.6, 39.4], ['s7', 39.4, 46]];
+const TOTAL = 45;
+
+window.draw = (t) => {
+  for (const [id, a, b] of scenes) $(id).style.opacity = a === 0 ? (t < b - .3 ? 1 : 1 - seg(t, b - .3, b + .3)) : fade(t, a, b, .6);
+  // ---- S1: intro sul Fuji, Zefiro entra, poi si tuffa nel viaggio sul telefono
+  css('s1bg', { transform: `scale(${lerp(1.0, 1.12, seg(t, 0, 8.6))})` });
+  css('s1cap', { opacity: seg(t, .6, 1.3) * (1 - seg(t, 4.2, 4.8)), transform: `translateY(${lerp(30, 0, eout(seg(t, .6, 1.4)))}px)` });
+  css('s1p', { opacity: seg(t, 1.8, 2.5) });
+  css('brand', { opacity: seg(t, .3, 1) });
+  const ph = eout(seg(t, 4.2, 5.4));
+  const dive = eio(seg(t, 6.7, 8.4)); // zoom dentro la copertina del viaggio
+  css('s1ph', { top: `${lerp(1200, 110, ph)}px`, transform: `scale(${lerp(1, 5.2, dive)})`, transformOrigin: '50% 20%' });
+  // Zefiro: entra da destra, poi vola sul telefono e si rimpicciolisce dentro la copertina
+  const zin = eout(seg(t, 0, 1.6));
+  let zx = lerp(2000, 1160, zin), zy = lerp(330, 260, zin) + Math.sin(t * 2) * 10, zs = 1;
+  const fly = eio(seg(t, 5.4, 6.9));
+  zx = lerp(zx, 745 + 215 - 210, fly); zy = lerp(zy, 300 - 210, fly); zs = lerp(1, .32, fly);
+  css('z1', { left: `${zx}px`, top: `${zy}px`, transform: `scale(${zs * lerp(1, 5.2, dive)})`, opacity: 1 - seg(t, 7.2, 7.9) });
+  $('z1').src = ZF('classico', t);
+  // ---- S2: Giappone, programma che scorre e chat con Zefiro
+  const t2 = t - 8.6;
+  css('s2bg', { transform: `scale(${lerp(1.15, 1.02, eout(seg(t2, 0, 3)))})` });
+  css('s2cap', { opacity: seg(t2, .5, 1.2), transform: `translateY(${lerp(30, 0, eout(seg(t2, .5, 1.3)))}px)` });
+  css('s2ph', { transform: `translateX(${lerp(700, 0, eout(seg(t2, .3, 1.5)))}px) rotate(${lerp(8, 3, eout(seg(t2, .3, 1.5)))}deg)` });
+  css('s2scr', { backgroundPosition: `0 ${-lerp(3870, 6470, eio(seg(t2, 1.8, 6.0))) * 406 / SW}px` });
+  css('b1', { opacity: seg(t2, 3.2, 3.6), transform: `scale(${lerp(.6, 1, back(seg(t2, 3.2, 3.7)))})`, transformOrigin: 'right bottom' });
+  css('b2', { opacity: seg(t2, 4.3, 4.6), transform: `scale(${lerp(.6, 1, back(seg(t2, 4.3, 4.8)))})`, transformOrigin: 'left top' });
+  $('b2t').innerHTML = typed(REPLY, seg(t2, 4.6, 7.2));
+  css('z2', { left: `${lerp(-500, 220, eout(seg(t2, .8, 2.0)))}px`, top: `${300 + Math.sin(t * 2) * 10}px`, transform: `scale(.9) rotate(${Math.sin(t * 1.3) * 3}deg)` });
+  $('z2').src = ZF('giappone', t);
+  // ---- S3: Santorini, spese
+  const t3 = t - 17;
+  css('s3bg', { transform: `scale(${lerp(1.02, 1.12, seg(t3, 0, 5.4))}) translateX(${lerp(0, -30, seg(t3, 0, 5.4))}px)` });
+  css('s3cap', { opacity: seg(t3, .4, 1.1) });
+  const k1 = 620 / 1134, k2 = 620 / 1134;
+  css('p1', { left: '1160px', top: '120px', width: '620px', height: `${380 * k1}px`, backgroundImage: 'url(shots/v5-spese.png)', backgroundSize: `${SW * k1}px auto`, backgroundPosition: `${-18 * k1}px ${-10 * k1}px`,
+    opacity: seg(t3, .6, 1), transform: `translateY(${lerp(80, 0, back(seg(t3, .6, 1.3)))}px) rotate(-2deg)` });
+  css('p2', { left: '1110px', top: '420px', width: '620px', height: `${520 * k2}px`, backgroundImage: 'url(shots/v5-spese.png)', backgroundSize: `${SW * k2}px auto`, backgroundPosition: `${-18 * k2}px ${-930 * k2}px`,
+    opacity: seg(t3, 1.3, 1.7), transform: `translateY(${lerp(80, 0, back(seg(t3, 1.3, 2.0)))}px) rotate(2deg)` });
+  css('z3', { left: `${lerp(-500, 700, eout(seg(t3, .2, 1.4)))}px`, top: `${250 + Math.sin(t * 2) * 10}px`, transform: 'scale(.85)' });
+  $('z3').src = ZF('grecia', t);
+  // ---- S4: Islanda, valigia
+  const t4 = t - 22.4;
+  css('s4bg', { transform: `scale(${lerp(1.12, 1.02, seg(t4, 0, 5.2))})` });
+  css('s4cap', { opacity: seg(t4, .4, 1.1) });
+  css('ck', { opacity: seg(t4, .5, .9), transform: `translateY(${lerp(80, 0, back(seg(t4, .5, 1.2)))}px)` });
+  for (let i = 0; i < 5; i++) { const on = t4 > 1.5 + i * .55; $('r' + i).className = 'row' + (on ? ' on' : ''); $('r' + i).firstChild.className = 'box' + (on ? ' on' : ''); }
+  css('z4', { left: `${lerp(-500, 700, eout(seg(t4, .2, 1.4)))}px`, top: `${260 + Math.sin(t * 2) * 10}px`, transform: 'scale(.85)' });
+  $('z4').src = ZF('nordico', t);
+  // ---- S5: Marocco, agenzie
+  const t5 = t - 27.6;
+  css('s5bg', { transform: `scale(${lerp(1.02, 1.12, seg(t5, 0, 5))})` });
+  css('s5cap', { opacity: seg(t5, .4, 1.1) });
+  css('s5ph', { transform: `translateY(${lerp(900, 0, eout(seg(t5, .3, 1.4)))}px) rotate(-3deg)` });
+  css('s5scr', { backgroundPosition: `0 ${-lerp(2000, 4800, eio(seg(t5, 1.4, 4.6))) * 406 / SW}px` });
+  css('z5', { left: `${lerp(-500, 760, eout(seg(t5, .2, 1.4)))}px`, top: `${240 + Math.sin(t * 2) * 10}px`, transform: 'scale(.85)' });
+  $('z5').src = ZF('arabo', t);
+  // ---- S6: Pro
+  const t6 = t - 32.6;
+  css('s6cap', { opacity: seg(t6, .4, 1.1) });
+  css('s6a', { transform: `translateY(${lerp(900, 0, eout(seg(t6, .3, 1.3)))}px) rotate(-3deg)` });
+  css('s6b', { opacity: seg(t6, 3.4, 3.8), transform: `translateY(${lerp(900, 0, eout(seg(t6, 3.4, 4.4)))}px) rotate(3deg)` });
+  css('s6bscr', { backgroundPosition: `0 ${-lerp(3400, 4500, eio(seg(t6, 4.6, 6.6))) * 406 / SW}px` });
+  for (const [id, a] of [['c1', 1.1], ['c2', 1.6], ['c3', 2.3]]) css(id, { opacity: seg(t6, a, a + .3), transform: `scale(${lerp(.5, 1, back(seg(t6, a, a + .45))) * (id === 'c3' && t6 > 3 && t6 < 3.25 ? .92 : 1)})` });
+  $('c1').className = 'chip' + (t6 > 1.45 ? ' on' : ''); $('c2').className = 'chip' + (t6 > 1.95 ? ' on' : '');
+  css('z6', { left: `${lerp(-500, 180, eout(seg(t6, .2, 1.4)))}px`, top: `${170 + Math.sin(t * 2) * 10}px`, transform: 'scale(.8)' });
+  $('z6').src = ZF('classico', t);
+  // ---- S7: chiusura
+  const t7 = t - 39.4;
+  css('s7bg', { transform: `scale(${lerp(1.05, 1.15, seg(t7, 0, 6))})` });
+  css('z7', { transform: `scale(${lerp(.3, 1, back(seg(t7, .2, .9)))}) translateY(${Math.sin(t * 2) * 8}px)`, opacity: seg(t7, .2, .5) });
+  $('z7').src = ZF('classico', t);
+  css('eh', { opacity: seg(t7, .7, 1.2) }); css('ep', { opacity: seg(t7, 1.2, 1.7) }); css('es', { opacity: seg(t7, 1.8, 2.3) }); css('eu', { opacity: seg(t7, 2.2, 2.7) });
+  // lampo bianco nel tuffo dentro al viaggio
+  css('flash', { opacity: Math.max(0, 1 - Math.abs(t - 8.45) / .35) * .35 });
+  return Promise.all([...document.querySelectorAll('img')].map((i) => i.decode().catch(() => {})));
+};
+window.TOTAL = TOTAL;
+draw(Number(location.hash.slice(1) || 0));
+</script></body></html>
