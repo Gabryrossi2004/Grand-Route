@@ -42,15 +42,13 @@ export default async function ClientTripPage({
   const supabase = await createClient();
   const user = await getCachedUser();
 
-  const { data: myClientRows } = await supabase
-    .from("clients")
-    .select("id, full_name, id_card_number, passport_number")
-    .eq("user_id", user?.id ?? "");
+  // Schede del cliente e viaggio insieme; poi si controlla che il viaggio sia proprio di una sua scheda
+  const [{ data: myClientRows }, { data: trip }] = await Promise.all([
+    supabase.from("clients").select("id, full_name, id_card_number, passport_number").eq("user_id", user?.id ?? ""),
+    supabase.from("trips").select("*").eq("id", id).maybeSingle(),
+  ]);
   const clientIds = (myClientRows || []).map((row) => row.id);
-  if (clientIds.length === 0) notFound();
-
-  const { data: trip } = await supabase.from("trips").select("*").eq("id", id).in("client_id", clientIds).single();
-  if (!trip) notFound();
+  if (!trip || !clientIds.includes(trip.client_id)) notFound();
 
   const myClient = (myClientRows || []).find((row) => row.id === trip.client_id);
   const clientName = myClient?.full_name || "Il cliente";
@@ -166,6 +164,7 @@ export default async function ClientTripPage({
         agencyLabel={ownerProfile?.agency_name || t("common.agencyDefault")}
         stage={stage}
         zefiroEnabled={zefiroEnabled}
+        compactOnPhone={showEmergencyButton}
       />
       {zefiroEnabled && (
         <ZefiroClientFloating

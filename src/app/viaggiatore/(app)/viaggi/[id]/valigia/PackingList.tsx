@@ -115,7 +115,7 @@ export default function PackingList({
                 type="button"
                 onClick={() => setKinds((prev) => (on ? prev.filter((x) => x !== k.id) : [...prev, k.id]))}
                 aria-pressed={on}
-                className={`rounded-full border px-3 py-1 text-sm transition ${on ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-[#e6d7bb] bg-white text-[#233c5e] hover:bg-[#faf3e6]"}`}
+                className={`rounded-full border px-3 py-1.5 text-sm transition ${on ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-[#e6d7bb] bg-white text-[#233c5e] hover:bg-[#faf3e6]"}`}
               >
                 {k.label}
               </button>
@@ -129,7 +129,7 @@ export default function PackingList({
             onClick={() => add([...baseList(days), ...kinds.flatMap((k) => kindList(k, days))])}
             className="rounded-full bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white hover:bg-[#17283f] disabled:opacity-60"
           >
-            {items.length === 0 ? "Crea la lista" : "Aggiungi le idee alla lista"}
+            {pending ? "Preparo la lista…" : items.length === 0 ? "Crea la lista" : "Aggiungi le idee alla lista"}
           </button>
         </div>
       </section>
@@ -162,18 +162,21 @@ export default function PackingList({
                 <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-[#a87a1e]">{c}</h3>
                 <ul className="flex flex-col">
                   {byCategory.get(c)!.map((it) => (
-                    <li key={it.id} className="group flex items-center gap-2 border-b border-[#f4ecdb] py-1.5 last:border-0">
+                    <li key={it.id} className="group flex items-center gap-1 border-b border-[#f4ecdb] last:border-0">
+                      {/* tutta la riga si tocca per spuntare: sul telefono è più comodo del quadratino */}
                       <button
                         type="button"
                         onClick={() => toggle(it)}
-                        aria-label={it.done ? `Togli la spunta a ${it.text}` : `Spunta ${it.text}`}
-                        className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border ${it.done ? "border-emerald-600 bg-emerald-600 text-white" : "border-slate-300 bg-white"}`}
+                        aria-pressed={it.done}
+                        className="flex min-w-0 flex-1 items-center gap-2.5 py-2 text-left"
                       >
-                        {it.done && <Check size={13} />}
+                        <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border ${it.done ? "border-emerald-600 bg-emerald-600 text-white" : "border-slate-300 bg-white"}`}>
+                          {it.done && <Check size={13} />}
+                        </span>
+                        <span className={`min-w-0 flex-1 text-sm ${it.done ? "text-slate-400 line-through" : "text-slate-800"}`}>{it.text}</span>
                       </button>
-                      <span className={`min-w-0 flex-1 text-sm ${it.done ? "text-slate-400 line-through" : "text-slate-800"}`}>{it.text}</span>
-                      <button type="button" onClick={() => remove(it)} aria-label={`Elimina ${it.text}`} className="text-slate-300 hover:text-red-600 sm:opacity-0 sm:group-hover:opacity-100">
-                        <Trash2 size={14} />
+                      <button type="button" onClick={() => remove(it)} aria-label={`Elimina ${it.text}`} className="shrink-0 p-2 text-slate-300 hover:text-red-600 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus:opacity-100">
+                        <Trash2 size={15} />
                       </button>
                     </li>
                   ))}

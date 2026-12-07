@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { createClient, getCachedUser } from "@/lib/supabase/server";
 import HeaderAutoHide from "@/components/HeaderAutoHide";
 import { clientSignOut } from "./actions";
 import { ClientSignOutForm, RegisterServiceWorker } from "@/components/ClientOfflineSupport";
@@ -11,15 +10,7 @@ import { redirectIfSuspended } from "@/lib/suspension";
 
 export default async function ClientPortalLayout({ children }: { children: React.ReactNode }) {
   const { t } = await getT();
-  const supabase = await createClient();
-  const user = await getCachedUser();
   await redirectIfSuspended();
-
-  let fullName: string | null = null;
-  if (user) {
-    const { data } = await supabase.from("profiles").select("full_name").eq("id", user.id).single();
-    fullName = data?.full_name ?? null;
-  }
 
   return (
     <div

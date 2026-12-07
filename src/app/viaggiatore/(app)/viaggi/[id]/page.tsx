@@ -13,10 +13,11 @@ export default async function TravelerTripPage({ params }: { params: Promise<{ i
   const { id } = await params;
   const user = await getCachedUser();
   const supabase = await createClient();
-  const { data: trip } = await supabase.from("trips").select("id, title, destination, start_date, end_date, itinerary_mode").eq("id", id).eq("owner_id", user?.id ?? "").maybeSingle();
+  const [{ data: trip }, { data: days, error }] = await Promise.all([
+    supabase.from("trips").select("id, title, destination, start_date, end_date, itinerary_mode").eq("id", id).eq("owner_id", user?.id ?? "").maybeSingle(),
+    loadTripDays(supabase, id),
+  ]);
   if (!trip) notFound();
-
-  const { data: days, error } = await loadTripDays(supabase, id);
   const ordered = ((days as DayWithActivities[] | null) ?? []).map((d) => ({
     ...d,
     activities: [...(d.activities ?? [])].sort((a, b) => a.activity_order - b.activity_order),

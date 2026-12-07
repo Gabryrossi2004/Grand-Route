@@ -1,13 +1,12 @@
 "use client";
 
-import { useActionState } from "react";
 import { BookOpen, Pencil, Sparkles } from "lucide-react";
 import GenerateWithZefiro from "@/app/dashboard/trips/new/GenerateWithZefiro";
 import { triggerZefiroAction } from "@/components/ZefiroFloating";
 import DateField from "@/components/DateField";
 import { ASSISTANT_NAME } from "@/lib/assistant";
 import { createTravelerTrip } from "../../actions";
-import { useState } from "react";
+import { useActionState, useState } from "react";
 
 const field = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]";
 
@@ -60,9 +59,15 @@ export default function TravelerNewTrip({ left, total }: { left: number; total: 
         <form action={formAction} className="grid gap-3 sm:grid-cols-2">
           <input name="title" required minLength={2} maxLength={160} placeholder="Titolo (es. Estate in Portogallo)" className={field} />
           <input name="destination" maxLength={120} placeholder="Destinazione (facoltativa)" className={field} />
-          <input name="days" type="number" min={1} max={30} defaultValue={5} aria-label="Quanti giorni" className={field} />
-          <div>
-            <DateField id="start_date" name="start_date" value={start} onChange={setStart} className={field} />
+          <label className="text-xs font-medium text-slate-600">
+            Quanti giorni
+            <input name="days" type="number" inputMode="numeric" min={1} max={30} defaultValue={5} className={`${field} mt-1`} />
+          </label>
+          <div className="text-xs font-medium text-slate-600">
+            <label htmlFor="start_date">Partenza (facoltativa)</label>
+            <div className="mt-1">
+              <DateField id="start_date" name="start_date" value={start} onChange={setStart} placeholder="Scegli il giorno" className={field} />
+            </div>
           </div>
           {state?.error && <p className="text-sm text-red-600 sm:col-span-2">{state.error}</p>}
           <button type="submit" disabled={pending} className="rounded-lg bg-[#233c5e] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#17283f] disabled:opacity-60 sm:col-span-2 sm:w-fit">

@@ -20,6 +20,7 @@ export default function ClientTripChat({
   agencyLabel,
   stage,
   zefiroEnabled = false,
+  compactOnPhone = false,
 }: {
   tripId: string;
   messages: TripMessage[];
@@ -29,6 +30,8 @@ export default function ClientTripChat({
   stage: "preliminare" | "finale";
   // Zefiro risponde alle domande sul viaggio (se l'agenzia lo ha acceso)
   zefiroEnabled?: boolean;
+  // Sui telefoni stretti, con il tasto Emergenza accanto, resta solo l'icona (il nome lo legge chi usa lo screen reader)
+  compactOnPhone?: boolean;
 }) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
@@ -66,10 +69,10 @@ export default function ClientTripChat({
           setPreset(undefined);
               setOpen(true);
         }}
-        className="fixed bottom-4 left-4 z-40 flex min-h-12 items-center gap-2 rounded-full bg-[#233c5e] px-4 py-2.5 text-sm font-medium text-white shadow-lg transition hover:bg-[#17283f] print:hidden"
+        className="fixed bottom-[calc(var(--tabbar-offset,0px)+1rem)] left-4 z-40 flex min-h-12 items-center gap-2 rounded-full bg-[#233c5e] px-4 py-2.5 text-sm font-medium text-white shadow-lg transition hover:bg-[#17283f] print:hidden"
       >
         <MessageCircle size={18} />
-        {t("chat.button")}
+        <span className={compactOnPhone ? "max-[419px]:sr-only" : undefined}>{t("chat.button")}</span>
         {unread > 0 && (
           <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#cda876] px-1 text-xs font-bold text-[#17283f]">
             {unread}

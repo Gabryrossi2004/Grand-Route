@@ -9,14 +9,13 @@ export default async function ExpensesPage({ params }: { params: Promise<{ id: s
   const { id } = await params;
   const user = await getCachedUser();
   const supabase = await createClient();
-  const { data: trip } = await supabase.from("trips").select("*").eq("id", id).eq("owner_id", user?.id ?? "").maybeSingle();
-  if (!trip) notFound();
-
-  const [peopleRes, expensesRes, { data: profile }] = await Promise.all([
+  const [{ data: trip }, peopleRes, expensesRes, { data: profile }] = await Promise.all([
+    supabase.from("trips").select("*").eq("id", id).eq("owner_id", user?.id ?? "").maybeSingle(),
     supabase.from("trip_people").select("id, name").eq("trip_id", id).order("created_at"),
     supabase.from("trip_expenses").select("id, description, amount, category, paid_by, shared_with, expense_date, created_at").eq("trip_id", id).order("created_at", { ascending: false }),
     supabase.from("profiles").select("full_name").eq("id", user?.id ?? "").maybeSingle(),
   ]);
+  if (!trip) notFound();
   const notReady = Boolean(peopleRes.error || expensesRes.error);
 
   return (

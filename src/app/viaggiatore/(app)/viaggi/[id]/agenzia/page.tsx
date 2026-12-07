@@ -10,10 +10,12 @@ export default async function AgencyPage({ params }: { params: Promise<{ id: str
   const { id } = await params;
   const user = await getCachedUser();
   const supabase = await createClient();
-  const { data: trip } = await supabase.from("trips").select("id, title, destination, start_date, end_date").eq("id", id).eq("owner_id", user?.id ?? "").maybeSingle();
+  const [{ data: trip }, agenciesRes, requestsRes] = await Promise.all([
+    supabase.from("trips").select("id, title, destination, start_date, end_date").eq("id", id).eq("owner_id", user?.id ?? "").maybeSingle(),
+    supabase.rpc("list_agencies_for_travelers"),
+    supabase.rpc("my_traveler_requests"),
+  ]);
   if (!trip) notFound();
-
-  const [agenciesRes, requestsRes] = await Promise.all([supabase.rpc("list_agencies_for_travelers"), supabase.rpc("my_traveler_requests")]);
   const notReady = Boolean(agenciesRes.error);
   const match = trip.destination ? matchLibrary(trip.destination) : null;
   const tripCountry = match?.kind === "country" ? match.key : null;

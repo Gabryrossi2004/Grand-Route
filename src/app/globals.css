@@ -269,3 +269,11 @@ html,
 body {
   overflow-x: clip;
 }
+
+/* Barra del menu in basso sui telefoni: i pulsanti fluttuanti (chat, Zefiro, SOS) restano sopra e non la coprono */
+@media (max-width: 639.98px) {
+  body:has([data-tabbar="sm"]) { --tabbar-offset: calc(4.25rem + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 1023.98px) {
+  body:has([data-tabbar="lg"]) { --tabbar-offset: calc(4.25rem + env(safe-area-inset-bottom)); }
+}

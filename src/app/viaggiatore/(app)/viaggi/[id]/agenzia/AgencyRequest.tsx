@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { CheckCircle2, Send } from "lucide-react";
 import { sendTripToAgency } from "@/app/viaggiatore/tripActions";
@@ -35,6 +35,12 @@ export default function AgencyRequest({
   const [error, setError] = useState<string | null>(null);
   const [sentTo, setSentTo] = useState<string | null>(null);
   const [pending, start] = useTransition();
+  const formRef = useRef<HTMLElement>(null);
+
+  // Sul telefono il modulo compare in fondo all'elenco: ci si porta lì appena si sceglie l'agenzia
+  useEffect(() => {
+    if (chosen) formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [chosen]);
 
   if (notReady) {
     return <p className="rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-800">Per usare questa funzione serve l&apos;aggiornamento del database (migrazione 0060, Supabase → SQL Editor).</p>;
@@ -128,11 +134,11 @@ export default function AgencyRequest({
       )}
 
       {agency && (
-        <section className="flex flex-col gap-3 rounded-2xl border-2 border-[#233c5e] bg-white p-5">
+        <section ref={formRef} className="flex scroll-mt-20 flex-col gap-3 rounded-2xl border-2 border-[#233c5e] bg-white p-4 sm:p-5">
           <h3 className="font-semibold text-[#233c5e]">Mandare il viaggio a {agency.agency_name}</h3>
           <label className="text-sm text-slate-700">
             Come ti contattano (email o telefono)
-            <input value={contact} onChange={(e) => setContact(e.target.value)} maxLength={160} className={`${field} mt-1`} />
+            <input value={contact} onChange={(e) => setContact(e.target.value)} maxLength={160} autoComplete="email" className={`${field} mt-1`} />
           </label>
           <label className="text-sm text-slate-700">
             Messaggio (facoltativo): cosa ti serve, budget, date flessibili…

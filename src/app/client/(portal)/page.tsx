@@ -18,23 +18,20 @@ export default async function ClientHomePage({ searchParams }: { searchParams: P
   const supabase = await createClient();
   const user = await getCachedUser();
   const reopenStart = Boolean((await searchParams).iniziare);
-  const [{ data: onboardingData }, { data: pendingData }] = await Promise.all([supabase.rpc("onboarding_status"), supabase.rpc("client_pending_confirmations")]);
+  // Tutto in parallelo: il telefono aspetta un solo giro invece di quattro
+  const [{ data: onboardingData }, { data: pendingData }, { data: me }, { data: myClientRows }] = await Promise.all([
+    supabase.rpc("onboarding_status"),
+    supabase.rpc("client_pending_confirmations"),
+    supabase.from("profiles").select("full_name").eq("id", user?.id ?? "").maybeSingle(),
+    supabase.from("clients").select("id, passport_number, passport_expiry, id_card_number, id_card_expiry").eq("user_id", user?.id ?? ""),
+  ]);
   const pendingConfirms = (pendingData as PendingConfirm[] | null) ?? [];
   const ob = (onboardingData as OnboardingStatus | null) ?? null;
   const startSteps: OnboardingStep[] = ob
     ? clientStepKeys(ob).map((x) => ({ key: x.key, href: x.href, done: x.done, label: t(`portal.start.${x.key}`), hint: t(`portal.start.${x.key}Hint`) }))
     : [];
+  const firstName: string | null = me?.full_name?.split(" ")[0] || null;
 
-  let firstName: string | null = null;
-  if (user) {
-    const { data: me } = await supabase.from("profiles").select("full_name").eq("id", user.id).single();
-    firstName = me?.full_name?.split(" ")[0] ?? null;
-  }
-
-  const { data: myClientRows } = await supabase
-    .from("clients")
-    .select("id, passport_number, passport_expiry, id_card_number, id_card_expiry")
-    .eq("user_id", user?.id ?? "");
   const clientIds = (myClientRows || []).map((row) => row.id);
 
   const { data: trips } =
@@ -93,7 +90,7 @@ export default async function ClientHomePage({ searchParams }: { searchParams: P
       {current && <TodayTripCard trip={current as unknown as Parameters<typeof TodayTripCard>[0]["trip"]} today={today} />}
       <div
         style={heroStyle}
-        className="relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-[#233c5e] to-[#34527c] px-7 py-9 text-white"
+        className={`relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-[#233c5e] to-[#34527c] px-5 py-7 text-white sm:px-7 sm:py-9 ${singleAgency?.logo_url ? "pr-20 sm:pr-24" : ""}`}
       >
         <div className="pointer-events-none absolute -right-14 -top-14 h-56 w-56 rounded-full bg-[#cda876]/25" />
         <p className="eyebrow !text-white/70">{firstName ? t("portal.hello", { name: firstName }) : t("portal.welcome")}</p>
@@ -108,7 +105,7 @@ export default async function ClientHomePage({ searchParams }: { searchParams: P
           <img
             src={singleAgency.logo_url}
             alt=""
-            className="absolute right-6 top-6 h-12 w-12 rounded-xl bg-white/90 object-contain p-1.5"
+            className="absolute right-4 top-4 h-12 w-12 rounded-xl sm:right-6 sm:top-6 bg-white/90 object-contain p-1.5"
           />
         )}
       </div>

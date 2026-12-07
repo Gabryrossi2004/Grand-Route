@@ -53,7 +53,7 @@ export default function ZefiroClientFloating({
   }
 
   // Sopra il tasto SOS (alto circa 3rem) se presente, altrimenti nell'angolo
-  const position = sosVisible ? "bottom-[5.5rem]" : "bottom-4";
+  const position = sosVisible ? "bottom-[calc(var(--tabbar-offset,0px)+5.5rem)]" : "bottom-[calc(var(--tabbar-offset,0px)+1rem)]";
 
   return (
     <>

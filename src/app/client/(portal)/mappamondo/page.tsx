@@ -23,9 +23,12 @@ export default async function ClientGlobePage() {
           .order("start_date", { ascending: false })
       : { data: [] };
 
-  const trips = await loadGlobeTrips(supabase, (tripRows as { id: string; title: string; destination: string | null; start_date: string | null; end_date: string | null }[]) ?? []);
-
-  const [photoCounts, photoThumbs, placeNotes] = await Promise.all([countPhotosByCountry(), latestPhotoByCountry(), countJournalByPlace()]);
+  const [trips, photoCounts, photoThumbs, placeNotes] = await Promise.all([
+    loadGlobeTrips(supabase, (tripRows as { id: string; title: string; destination: string | null; start_date: string | null; end_date: string | null }[]) ?? []),
+    countPhotosByCountry(),
+    latestPhotoByCountry(),
+    countJournalByPlace(),
+  ]);
 
   return (
     <div className="flex flex-col gap-4">

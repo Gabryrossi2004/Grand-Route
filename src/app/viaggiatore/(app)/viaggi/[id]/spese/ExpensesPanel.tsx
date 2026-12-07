@@ -4,6 +4,7 @@ import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, Trash2, UserPlus, X } from "lucide-react";
 import { Bars } from "@/components/StatsCharts";
+import DateField from "@/components/DateField";
 import { addTripExpense, addTripPerson, deleteTripExpense, removeTripPerson, setTripBudget } from "@/app/viaggiatore/tripActions";
 import { balances, euroFromCents, settle } from "@/lib/splitExpenses";
 
@@ -72,8 +73,9 @@ export default function ExpensesPanel({
     });
   }
 
-  const payer = paidBy || people[0]?.id || "";
-  const sharedIds = shared ?? people.map((p) => p.id);
+  // se una persona viene tolta, chi ha pagato e tra chi si divide si aggiornano da soli
+  const payer = people.some((p) => p.id === paidBy) ? paidBy : (people[0]?.id ?? "");
+  const sharedIds = shared ? shared.filter((id) => nameOf.has(id)) : people.map((p) => p.id);
 
   function submitExpense(e: React.FormEvent) {
     e.preventDefault();
@@ -104,8 +106,8 @@ export default function ExpensesPanel({
           {people.map((p) => (
             <span key={p.id} className="flex items-center gap-1 rounded-full border border-[#e6d7bb] bg-[#faf3e6] py-1 pl-3 pr-1.5 text-sm text-[#233c5e]">
               {p.name}
-              <button type="button" aria-label={`Togli ${p.name}`} onClick={() => run(() => removeTripPerson(tripId, p.id))} className="rounded-full p-0.5 text-slate-400 hover:text-red-600">
-                <X size={13} />
+              <button type="button" aria-label={`Togli ${p.name}`} disabled={pending} onClick={() => run(() => removeTripPerson(tripId, p.id))} className="-my-1 rounded-full p-1.5 text-slate-400 hover:text-red-600">
+                <X size={14} />
               </button>
             </span>
           ))}
@@ -118,7 +120,7 @@ export default function ExpensesPanel({
           }}
           className="mt-3 flex flex-wrap gap-2"
         >
-          <input value={newPerson} onChange={(e) => setNewPerson(e.target.value)} maxLength={40} placeholder="Nome (es. Marco)" className={`${field} min-w-0 flex-1 sm:max-w-xs`} />
+          <input value={newPerson} onChange={(e) => setNewPerson(e.target.value)} maxLength={40} placeholder="Nome" className={`${field} min-w-0 flex-1 sm:max-w-xs`} />
           <button type="submit" disabled={pending || !newPerson.trim()} className="flex items-center gap-1 rounded-full border border-[#233c5e] px-4 py-2 text-sm font-semibold text-[#233c5e] hover:bg-[#233c5e] hover:text-white disabled:opacity-50">
             <UserPlus size={14} /> Aggiungi
           </button>
@@ -148,7 +150,7 @@ export default function ExpensesPanel({
                 </option>
               ))}
             </select>
-            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} aria-label="Giorno" className={field} />
+            <DateField name="expense_date" value={date} onChange={setDate} placeholder="Giorno (facoltativo)" className={`${field} w-full`} />
           </div>
           <div>
             <p className="mb-1 text-xs font-medium text-slate-600">Si divide tra:</p>
@@ -161,7 +163,7 @@ export default function ExpensesPanel({
                     type="button"
                     aria-pressed={on}
                     onClick={() => setShared(on ? sharedIds.filter((x) => x !== p.id) : [...sharedIds, p.id])}
-                    className={`rounded-full border px-3 py-1 text-sm ${on ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-[#e6d7bb] bg-white text-slate-500"}`}
+                    className={`rounded-full border px-3 py-1.5 text-sm ${on ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-[#e6d7bb] bg-white text-slate-500"}`}
                   >
                     {p.name}
                   </button>
@@ -175,6 +177,45 @@ export default function ExpensesPanel({
         </form>
       )}
       {error && <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-800">{error}</p>}
+
+      {budgetReady && (
+        <section className="rounded-2xl border border-[#e6d7bb] bg-white p-4">
+          <h2 className="mb-1 font-semibold text-[#233c5e]">Budget</h2>
+          {budget === null && <p className="mb-2 text-sm text-slate-600">Quanto vuoi spendere in tutto? Ti dico quanto ti resta man mano che aggiungi le spese.</p>}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              const v = budgetText.trim() === "" ? null : Number(budgetText.replace(",", "."));
+              if (v !== null && !(v >= 0)) return setError("Scrivi un importo valido.");
+              run(() => setTripBudget(tripId, v));
+            }}
+            className="flex gap-2"
+          >
+            <input value={budgetText} onChange={(e) => setBudgetText(e.target.value)} inputMode="decimal" placeholder="Budget totale in €" className={`${field} min-w-0 flex-1`} />
+            <button type="submit" disabled={pending} className="rounded-full border border-[#233c5e] px-4 py-2 text-sm font-semibold text-[#233c5e] hover:bg-[#233c5e] hover:text-white disabled:opacity-60">
+              Salva
+            </button>
+          </form>
+          {budget !== null && budget > 0 && (
+            <>
+              <div className="mt-3 h-2.5 rounded-full bg-[#f1ead9]">
+                <div className={`h-2.5 rounded-full ${total > budget ? "bg-red-500" : "bg-emerald-600"}`} style={{ width: `${spentPct}%` }} />
+              </div>
+              <p className="mt-1.5 text-sm text-slate-700">
+                {total > budget ? (
+                  <>
+                    Sforato di <strong className="text-red-600">{euro(total - budget)}</strong>
+                  </>
+                ) : (
+                  <>
+                    Ti restano <strong>{euro(budget - total)}</strong> su {euro(budget)}
+                  </>
+                )}
+              </p>
+            </>
+          )}
+        </section>
+      )}
 
       {expenses.length > 0 && (
         <>
@@ -192,22 +233,22 @@ export default function ExpensesPanel({
               </ul>
             )}
             <div className="mt-4 overflow-x-auto">
-              <table className="w-full text-left text-sm">
+              <table className="w-full whitespace-nowrap text-left text-[13px] sm:text-sm">
                 <thead className="text-xs text-slate-500">
                   <tr>
-                    <th className="py-1 pr-3 font-medium">Persona</th>
-                    <th className="py-1 pr-3 font-medium">Ha pagato</th>
-                    <th className="py-1 pr-3 font-medium">Gli spetta</th>
-                    <th className="py-1 font-medium">Saldo</th>
+                    <th className="py-1 pr-2 font-medium sm:pr-3">Persona</th>
+                    <th className="py-1 pr-2 text-right font-medium sm:pr-3">Ha pagato</th>
+                    <th className="py-1 pr-2 text-right font-medium sm:pr-3">Spetta</th>
+                    <th className="py-1 text-right font-medium">Saldo</th>
                   </tr>
                 </thead>
                 <tbody>
                   {rows.map((r) => (
                     <tr key={r.id} className="border-t border-[#f4ecdb]">
-                      <td className="py-1.5 pr-3 font-medium text-slate-800">{r.name}</td>
-                      <td className="py-1.5 pr-3">{euroFromCents(r.paid)}</td>
-                      <td className="py-1.5 pr-3">{euroFromCents(r.owed)}</td>
-                      <td className={`py-1.5 font-medium ${r.balance > 0 ? "text-emerald-700" : r.balance < 0 ? "text-red-600" : "text-slate-500"}`}>
+                      <td className="max-w-[6rem] truncate py-1.5 pr-2 font-medium text-slate-800 sm:pr-3">{r.name}</td>
+                      <td className="py-1.5 pr-2 text-right sm:pr-3">{euroFromCents(r.paid)}</td>
+                      <td className="py-1.5 pr-2 text-right sm:pr-3">{euroFromCents(r.owed)}</td>
+                      <td className={`py-1.5 text-right font-medium ${r.balance > 0 ? "text-emerald-700" : r.balance < 0 ? "text-red-600" : "text-slate-500"}`}>
                         {r.balance > 0 ? "+" : ""}
                         {euroFromCents(r.balance)}
                       </td>
@@ -218,50 +259,11 @@ export default function ExpensesPanel({
             </div>
           </section>
 
-          <div className="grid gap-5 md:grid-cols-2">
-            <section className="rounded-2xl border border-[#e6d7bb] bg-white p-4">
-              <h2 className="mb-1 font-semibold text-[#233c5e]">Totale: {euro(total)}</h2>
-              <p className="mb-3 text-xs text-slate-500">{people.length > 0 ? `Circa ${euro(total / people.length)} a testa.` : ""}</p>
-              <Bars rows={byCategory} format={(n) => euro(n)} />
-            </section>
-            {budgetReady && (
-              <section className="rounded-2xl border border-[#e6d7bb] bg-white p-4">
-                <h2 className="mb-1 font-semibold text-[#233c5e]">Budget</h2>
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    const v = budgetText.trim() === "" ? null : Number(budgetText.replace(",", "."));
-                    if (v !== null && !(v >= 0)) return setError("Scrivi un importo valido.");
-                    run(() => setTripBudget(tripId, v));
-                  }}
-                  className="flex gap-2"
-                >
-                  <input value={budgetText} onChange={(e) => setBudgetText(e.target.value)} inputMode="decimal" placeholder="Budget totale in €" className={`${field} min-w-0 flex-1`} />
-                  <button type="submit" disabled={pending} className="rounded-full border border-[#233c5e] px-4 py-2 text-sm font-semibold text-[#233c5e] hover:bg-[#233c5e] hover:text-white disabled:opacity-60">
-                    Salva
-                  </button>
-                </form>
-                {budget !== null && budget > 0 && (
-                  <>
-                    <div className="mt-3 h-2.5 rounded-full bg-[#f1ead9]">
-                      <div className={`h-2.5 rounded-full ${total > budget ? "bg-red-500" : "bg-emerald-600"}`} style={{ width: `${spentPct}%` }} />
-                    </div>
-                    <p className="mt-1.5 text-sm text-slate-700">
-                      {total > budget ? (
-                        <>
-                          Sforato di <strong className="text-red-600">{euro(total - budget)}</strong>
-                        </>
-                      ) : (
-                        <>
-                          Ti restano <strong>{euro(budget - total)}</strong> su {euro(budget)}
-                        </>
-                      )}
-                    </p>
-                  </>
-                )}
-              </section>
-            )}
-          </div>
+          <section className="rounded-2xl border border-[#e6d7bb] bg-white p-4">
+            <h2 className="mb-1 font-semibold text-[#233c5e]">Totale: {euro(total)}</h2>
+            <p className="mb-3 text-xs text-slate-500">{people.length > 0 ? `Circa ${euro(total / people.length)} a testa.` : ""}</p>
+            <Bars rows={byCategory} format={(n) => euro(n)} />
+          </section>
 
           <section className="rounded-2xl border border-[#e6d7bb] bg-white p-4">
             <h2 className="mb-2 font-semibold text-[#233c5e]">Le spese</h2>
@@ -282,9 +284,9 @@ export default function ExpensesPanel({
                     onClick={() => {
                       if (window.confirm(`Eliminare «${e.description}»?`)) run(() => deleteTripExpense(tripId, e.id));
                     }}
-                    className="text-slate-300 hover:text-red-600 sm:opacity-0 sm:group-hover:opacity-100"
+                    className="-m-1.5 shrink-0 p-1.5 text-slate-300 hover:text-red-600 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus:opacity-100"
                   >
-                    <Trash2 size={14} />
+                    <Trash2 size={15} />
                   </button>
                 </li>
               ))}

@@ -13,9 +13,11 @@ export const metadata = { title: "Area viaggiatori" };
 export default async function TravelerLayout({ children }: { children: React.ReactNode }) {
   const user = await getCachedUser();
   if (!user) redirect("/clienti?next=/viaggiatore");
-  await redirectIfSuspended();
   const supabase = await createClient();
-  const { data: profile } = await supabase.from("profiles").select("full_name, is_traveler, is_professional").eq("id", user.id).maybeSingle();
+  const [, { data: profile }] = await Promise.all([
+    redirectIfSuspended(),
+    supabase.from("profiles").select("is_traveler, is_professional").eq("id", user.id).maybeSingle(),
+  ]);
   if (profile && !profile.is_traveler) redirect(profile.is_professional ? "/dashboard" : "/client");
 
   const link = "rounded-full px-3 py-1.5 font-medium text-[#6b5f4a] transition hover:bg-[#faf3e6] hover:text-[#233c5e]";
@@ -61,11 +63,11 @@ export default async function TravelerLayout({ children }: { children: React.Rea
         items={[
           { href: "/viaggiatore", label: "Viaggi", icon: <Luggage size={19} />, exact: true, also: ["/viaggiatore/viaggi"] },
           { href: "/viaggiatore/mappamondo", label: "Mappamondo", icon: <Globe2 size={19} /> },
-          { href: "/viaggiatore/nuovo", label: "Nuovo viaggio", icon: <Plus size={19} /> },
+          { href: "/viaggiatore/nuovo", label: "Nuovo", icon: <Plus size={19} /> },
           { href: "/viaggiatore/account", label: "Account", icon: <UserRound size={19} /> },
         ]}
       />
-      <main className="relative z-10 mx-auto max-w-4xl px-3 pb-28 pt-4 sm:px-4 sm:pb-16">
+      <main className="relative mx-auto max-w-4xl px-3 pb-28 pt-4 sm:px-4 sm:pb-16">
         {children}
         <p className="mt-10 text-center text-xs text-slate-400 print:hidden">
           <Link href="/sicurezza" className="underline underline-offset-2 hover:text-[#233c5e]">Sicurezza dell&apos;account: verifica in due passaggi</Link>

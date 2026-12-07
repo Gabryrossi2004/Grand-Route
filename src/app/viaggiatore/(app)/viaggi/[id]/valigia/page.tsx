@@ -11,13 +11,12 @@ export default async function PackingPage({ params }: { params: Promise<{ id: st
   const { id } = await params;
   const user = await getCachedUser();
   const supabase = await createClient();
-  const { data: trip } = await supabase.from("trips").select("id, title, destination, start_date, end_date").eq("id", id).eq("owner_id", user?.id ?? "").maybeSingle();
-  if (!trip) notFound();
-
-  const [{ count: days }, itemsRes] = await Promise.all([
+  const [{ data: trip }, { count: days }, itemsRes] = await Promise.all([
+    supabase.from("trips").select("id, title, destination, start_date, end_date").eq("id", id).eq("owner_id", user?.id ?? "").maybeSingle(),
     supabase.from("trip_days").select("id", { count: "exact", head: true }).eq("trip_id", id),
     supabase.from("trip_packing_items").select("id, text, category, done, item_order").eq("trip_id", id).order("item_order"),
   ]);
+  if (!trip) notFound();
 
   // Cose da sapere sul paese (dalla libreria Grand Route): prese, documenti, moneta, fuso
   let country: { name: string; plugs: string; documents: string; currency: string; timezone: string } | null = null;
