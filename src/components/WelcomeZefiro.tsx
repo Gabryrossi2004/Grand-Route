@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { usePathname, useRouter } from "next/navigation";
 import { ArrowRight, CheckCircle2, Circle, Pointer, Sparkles, X } from "lucide-react";
 import Zefiro from "@/components/Zefiro";
@@ -64,8 +65,15 @@ export default function WelcomeZefiro({
   const L = { ...defaultWelcomeLabels(name), ...labels };
   const [phase, setPhase] = useState<"hello" | "point" | "list">(reopen ? "list" : "hello");
   const [closed, setClosed] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
+
+  // il riquadro si disegna sopra a tutta la pagina (fuori dal suo contenitore): serve il browser
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- si sa solo nel browser, dopo il primo disegno
+    setMounted(true);
+  }, []);
 
   // dal saluto si passa da soli al pulsante
   useEffect(() => {
@@ -93,33 +101,33 @@ export default function WelcomeZefiro({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  if (closed) return null;
+  if (closed || !mounted) return null;
   const { done, total } = progressOf(steps);
   const pct = total ? Math.round((done / total) * 100) : 0;
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label={L.cta}
-      className="modal-backdrop fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-[#17283f]/70 p-4 backdrop-blur-sm"
+      className="modal-backdrop fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto overscroll-contain bg-[#17283f]/70 px-3 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-[calc(0.75rem+env(safe-area-inset-top))] backdrop-blur-sm sm:items-center sm:p-4"
     >
       <div className="my-auto flex w-full max-w-md flex-col items-center">
         <div className="zf-enter">
           <div className="zf-float">
-            <Zefiro size={phase === "list" ? 96 : 140} state={phase === "hello" ? "happy" : "idle"} />
+            <Zefiro size={phase === "list" ? 72 : 112} state={phase === "hello" ? "happy" : "idle"} />
           </div>
         </div>
 
         <div
           key={phase}
-          className="zf-bubble relative mt-3 w-full rounded-3xl bg-[#fffaf0] p-5 text-center shadow-2xl ring-1 ring-[#cda876]/60"
+          className="zf-bubble relative mt-3 w-full rounded-3xl bg-[#fffaf0] p-4 text-center sm:p-5 shadow-2xl ring-1 ring-[#cda876]/60"
           onClick={() => phase === "hello" && setPhase("point")}
         >
           <span aria-hidden className="absolute -top-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 bg-[#fffaf0]" />
 
           {phase === "hello" && (
-            <p className="min-h-16 text-lg font-medium leading-snug text-[#233c5e]">
+            <p className="min-h-16 text-base font-medium leading-snug text-[#233c5e] sm:text-lg">
               <Typed text={`${L.hello} ${L.intro}`} />
             </p>
           )}
@@ -129,7 +137,7 @@ export default function WelcomeZefiro({
               <p className="text-base leading-snug text-[#233c5e]">
                 <Typed text={L.explain} speed={16} />
               </p>
-              <div className="relative mt-6 mb-10 flex justify-center">
+              <div className="relative mb-9 mt-5 flex justify-center">
                 <button
                   type="button"
                   autoFocus
@@ -137,7 +145,7 @@ export default function WelcomeZefiro({
                     void markOnboardingSeen();
                     setPhase("list");
                   }}
-                  className="zf-ring relative inline-flex items-center gap-2.5 rounded-full bg-[#233c5e] px-8 py-4 text-lg font-semibold text-[#fffaf0] shadow-lg transition hover:scale-105 hover:bg-[#17283f]"
+                  className="zf-ring relative inline-flex items-center gap-2.5 rounded-full bg-[#233c5e] px-7 py-3.5 text-base font-semibold sm:px-8 sm:py-4 sm:text-lg text-[#fffaf0] shadow-lg transition hover:scale-105 hover:bg-[#17283f]"
                 >
                   <Sparkles size={22} className="text-[#cda876]" aria-hidden /> {L.cta}
                 </button>
@@ -148,17 +156,17 @@ export default function WelcomeZefiro({
 
           {phase === "list" && (
             <div className="text-left">
-              <p className="text-center text-base leading-snug text-[#233c5e]">{reopen ? L.listAgain : L.listDone}</p>
+              <p className="text-center text-[15px] leading-snug text-[#233c5e] sm:text-base">{reopen ? L.listAgain : L.listDone}</p>
               <div className="mt-4 flex items-center gap-3">
                 <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#e6d7bb]" role="progressbar" aria-valuenow={done} aria-valuemin={0} aria-valuemax={total}>
                   <div className="h-full rounded-full bg-[#233c5e] transition-all" style={{ width: `${pct}%` }} />
                 </div>
                 <span className="shrink-0 text-xs font-semibold tabular-nums text-[#233c5e]">{done}/{total}</span>
               </div>
-              <ul className="mt-3 flex flex-col gap-1">
+              <ul className="mt-2 flex flex-col">
                 {steps.map((s) => (
                   <li key={s.key}>
-                    <Link href={s.href} className={`flex items-start gap-2.5 rounded-xl px-2.5 py-2 transition hover:bg-[#faf3e6] ${s.done ? "opacity-70" : ""}`}>
+                    <Link href={s.href} className={`flex items-start gap-2.5 rounded-xl px-2 py-1.5 transition hover:bg-[#faf3e6] ${s.done ? "opacity-70" : ""}`}>
                       {s.done === null ? (
                         <ArrowRight size={18} className="mt-0.5 shrink-0 text-[#c58f2d]" aria-hidden />
                       ) : s.done ? (
@@ -167,14 +175,14 @@ export default function WelcomeZefiro({
                         <Circle size={18} className="mt-0.5 shrink-0 text-[#c58f2d]" aria-hidden />
                       )}
                       <span className="min-w-0">
-                        <span className={`block text-sm font-semibold text-[#233c5e] ${s.done ? "line-through decoration-[#233c5e]/30" : ""}`}>{s.label}</span>
-                        <span className="block text-xs text-slate-500">{s.hint}</span>
+                        <span className={`block text-[15px] font-semibold leading-tight text-[#233c5e] sm:text-sm ${s.done ? "line-through decoration-[#233c5e]/30" : ""}`}>{s.label}</span>
+                        <span className="block text-xs leading-snug text-slate-500">{s.hint}</span>
                       </span>
                     </Link>
                   </li>
                 ))}
               </ul>
-              <button type="button" onClick={finish} className="mt-4 w-full rounded-full bg-[#233c5e] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#17283f]">
+              <button type="button" onClick={finish} className="mt-3 w-full rounded-full bg-[#233c5e] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#17283f]">
                 {L.close}
               </button>
             </div>
@@ -187,6 +195,7 @@ export default function WelcomeZefiro({
           </button>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
