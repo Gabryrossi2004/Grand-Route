@@ -80,8 +80,8 @@ export default async function TravelerHomePage({ searchParams }: { searchParams:
           <Store size={19} />
         </span>
         <span className="min-w-0 text-sm text-slate-700">
-          <strong className="block text-[#233c5e]">Hai in mente solo il paese? Fatti aiutare da un&apos;agenzia</strong>
-          Scegli tra le agenzie di Grand Route, guarda foto e specialità e chiedi un preventivo: ti preparano il viaggio su misura e ti seguono mentre sei via →
+          <strong className="block text-[#233c5e]">Hai un paese nel cuore? Trasformalo nel tuo prossimo viaggio</strong>
+          Scopri le agenzie di Grand Route, sfoglia foto e specialità e chiedi un preventivo: un esperto disegna il viaggio su misura per te e resta al tuo fianco anche mentre sei via →
         </span>
       </Link>
 
