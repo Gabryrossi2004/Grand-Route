@@ -192,7 +192,7 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          <section>
+          <section id="elimina-account" className="scroll-mt-6">
             <h2 className="mb-1 font-semibold text-slate-800">8. Diritti dell&apos;interessato</h2>
             <p>
               In qualsiasi momento è possibile esercitare i diritti previsti dagli artt. 15-22 GDPR:
@@ -202,7 +202,7 @@ export default function PrivacyPage() {
                 privacy@grandroute.it
               </a>
               . L&apos;account si può eliminare in ogni momento dal sito o dall&apos;app, in «Sicurezza e accesso» → «Elimina
-              l&apos;account»: per clienti e viaggiatori la cancellazione è immediata; per i professionisti avviene entro 30 giorni,
+              l&apos;account» (anche dalle app Grand Route e Grand Route Pro), oppure chiederlo scrivendo a privacy@grandroute.it dall&apos;indirizzo email dell&apos;account: per clienti e viaggiatori la cancellazione è immediata; per i professionisti avviene entro 30 giorni,
               conservando solo ordini e fatture con i partner, resi anonimi, per gli obblighi di legge. È inoltre possibile presentare reclamo al Garante per la protezione dei dati
               personali (
               <a

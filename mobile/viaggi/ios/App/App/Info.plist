@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Per mostrarti dove sei sul mappamondo e consigliarti cosa c'è vicino a te, solo quando lo chiedi.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Serve per fotografare i documenti da caricare (per esempio passaporto o carta d'identità).</string>
 	<key>NSPhotoLibraryUsageDescription</key>

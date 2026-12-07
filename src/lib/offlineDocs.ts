@@ -3,6 +3,8 @@
 // Documenti salvati sul telefono per usarli senza rete (biglietti, voucher).
 // Si usa la memoria "Cache Storage" del browser, accessibile solo da questo
 // sito; tutto viene cancellato quando il cliente esce dall'account.
+import { openFile } from "@/lib/nativeShare";
+
 const CACHE_NAME = "gr-docs-v1";
 const INDEX_KEY = "gr:offline-docs";
 
@@ -62,8 +64,7 @@ export async function openOfflineDoc(id: string): Promise<boolean> {
   const response = await cache.match(keyFor(id));
   if (!response) return false;
   const blob = await response.blob();
-  window.open(URL.createObjectURL(blob), "_blank");
-  return true;
+  return openFile(blob, readIndex()[id]?.name ?? "documento");
 }
 
 // Da chiamare all'uscita dall'account: niente resta sul telefono.

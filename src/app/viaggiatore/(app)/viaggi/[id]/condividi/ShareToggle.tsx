@@ -3,6 +3,7 @@
 import { useState, useSyncExternalStore, useTransition } from "react";
 import { Check, Copy, Link2, MessageCircle, Share2 } from "lucide-react";
 import { setTripShare } from "@/app/viaggiatore/tripActions";
+import { canShareLinks, shareLink } from "@/lib/nativeShare";
 
 export default function ShareToggle({ tripId, slug, initialOn, title }: { tripId: string; slug: string; initialOn: boolean; title: string }) {
   const [on, setOn] = useState(initialOn);
@@ -18,16 +19,13 @@ export default function ShareToggle({ tripId, slug, initialOn, title }: { tripId
   const url = `${origin}/t/${slug}`;
   const canShare = useSyncExternalStore(
     () => () => {},
-    () => typeof navigator.share === "function",
+    canShareLinks,
     () => false,
   );
 
   async function share() {
-    try {
-      await navigator.share({ title, text: `Ecco il programma del nostro viaggio «${title}». Aprilo e scarica anche tu l'app Grand Route:`, url });
-    } catch {
-      /* condivisione annullata */
-    }
+    const res = await shareLink({ title, text: `Ecco il programma del nostro viaggio «${title}». Aprilo e scarica anche tu l'app Grand Route:`, url });
+    if (res === "unsupported") await copy();
   }
 
   function toggle() {

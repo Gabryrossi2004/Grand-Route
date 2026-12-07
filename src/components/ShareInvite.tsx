@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Copy, Share2 } from "lucide-react";
+import { shareLink } from "@/lib/nativeShare";
 
 // Link personale «presenta un amico»: condivisione dal telefono o copia
 export default function ShareInvite({ code, agency }: { code: string; agency: string }) {
@@ -10,15 +11,8 @@ export default function ShareInvite({ code, agency }: { code: string; agency: st
   const text = `Ti consiglio ${agency} per il tuo prossimo viaggio: lascia qui i tuoi contatti e ti richiamano loro.`;
 
   async function share() {
-    try {
-      if (navigator.share) {
-        await navigator.share({ title: agency, text, url: url() });
-        return;
-      }
-    } catch (err) {
-      if ((err as { name?: string }).name === "AbortError") return;
-    }
-    await copy();
+    const res = await shareLink({ title: agency, text, url: url() });
+    if (res === "unsupported") await copy();
   }
   async function copy() {
     try {

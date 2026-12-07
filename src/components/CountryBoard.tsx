@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import JournalPanel from "@/components/JournalPanel";
 import { shrinkImage } from "@/lib/shrinkImage";
 import { addCountryPhoto, deleteCountryPhoto, listCountryPhotos, setPhotoCaption, type CountryPhoto } from "@/lib/actions/clientPhotos";
+import { saveFile, shareFile } from "@/lib/nativeShare";
 
 export type BoardTrip = { id: string; title: string; from: string | null; status: "done" | "current" | "upcoming" };
 
@@ -314,14 +315,7 @@ function Lightbox({
       setNote("Non riesco a scaricare la foto. Riprova.");
       return;
     }
-    const url = URL.createObjectURL(file);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = file.name;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    await saveFile(file, file.name);
   }
 
   async function share() {
@@ -332,14 +326,8 @@ function Lightbox({
       return;
     }
     const text = caption.trim() || nameIt;
-    try {
-      if (typeof navigator.canShare === "function" && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: nameIt, text });
-        return;
-      }
-    } catch (err) {
-      if ((err as { name?: string }).name === "AbortError") return; // ha chiuso lui la finestra di condivisione
-    }
+    const res = await shareFile(file, { title: nameIt, text });
+    if (res !== "unsupported") return; // condivisa, o ha chiuso lui la finestra di condivisione
     // Computer o browser senza condivisione di file: si scarica la foto, da caricare poi sul social
     await download();
     setNote("Su questo dispositivo non posso aprire direttamente Instagram: ho scaricato la foto, caricala dal social che preferisci. Dal telefono la condivisione è diretta.");

@@ -40,7 +40,8 @@ Progetto Firebase «Grand Route» (`grand-route-b51c4`, piano Spark gratuito) co
 5. **App Store** (99 $/anno, meglio con partita IVA): certificati, profili, capacità «Push Notifications», chiave APNs da
    caricare su Firebase; costruzione su un Mac o su GitHub con un runner macOS. Apple rifiuta le app che sono «solo un
    sito»: notifiche native e fotocamera sono le funzioni che lo evitano.
-6. **Dopo:** aprire nell'app i link `pro.`/`viaggi.` (App Links / Universal Links), scaricare file dentro l'app, condivisione nativa.
+6. **Google Play:** guida completa, testi e risposte ai moduli in `docs/GOOGLE-PLAY.md` (07/12).
+7. **Fatto (07/12):** condivisione nativa (`@capacitor/share`), file creati dalla pagina salvati/aperti con le app del telefono (`@capacitor/filesystem` + `src/lib/nativeShare.ts`), download dei file del sito nella cartella Download e stampa/PDF con la stampa di Android (`MainActivity.java`, interfaccia `GrandRouteAndroid`), posizione nell'app clienti, App Links per `viaggi.grandroute.it/t/…` (`src/app/.well-known/assetlinks.json`, impronte in `ANDROID_SHA256_VIAGGI`). Per iPhone: Universal Links ancora da fare.
 
 ## Comandi (per chi sviluppa)
 ```bash

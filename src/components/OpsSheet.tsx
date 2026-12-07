@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
+import { saveFile } from "@/lib/nativeShare";
 import {
   AlertTriangle,
   BellRing,
@@ -472,12 +473,10 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
         }
       }
       const buf = await wb.xlsx.writeBuffer();
-      const url = URL.createObjectURL(new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `operativo-${from}${from !== to ? `_${to}` : ""}.xlsx`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      await saveFile(
+        new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }),
+        `operativo-${from}${from !== to ? `_${to}` : ""}.xlsx`,
+      );
     } catch (e) {
       console.error(e);
       setError("Non sono riuscito a creare il file Excel. Riprova.");

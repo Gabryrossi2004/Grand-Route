@@ -18,6 +18,14 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- I viaggi condivisi (viaggi.grandroute.it/t/…) si aprono nell'app, se è installata.
+                 Serve il file https://viaggi.grandroute.it/.well-known/assetlinks.json (src/app/.well-known nel sito). -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="viaggi.grandroute.it" android:pathPrefix="/t/" />
+            </intent-filter>
         </activity>
 
         <provider
@@ -32,4 +40,7 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Posizione solo quando la si chiede dalla pagina (Zefiro «vicino a me», «Dove sono» sul mappamondo); mai in background -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 </manifest>
