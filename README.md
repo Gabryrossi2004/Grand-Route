@@ -13,7 +13,7 @@ Per scaricare tutto insieme: pulsante verde **Code** → **Download ZIP** (con q
 | [`2-video`](2-video) | Il video promozionale di 45 secondi (1920×1080, senza audio). |
 | [`3-presentazioni`](3-presentazioni) | Le presentazioni per **agenzie e tour operator** (12 slide) e per i **fornitori** (10 slide), in PDF. |
 | [`4-ricerca-di-mercato`](4-ricerca-di-mercato) | L'indagine di mercato con la strategia pubblicitaria e le criticità, in PDF. |
-| [`5-foto-paesaggi`](5-foto-paesaggi) | Le 18 foto di paesaggi in alta qualità, libere da diritti (CC0). Vanno bene anche per i social. Fonti in `CREDITI.txt`. |
+| [`5-foto-paesaggi`](5-foto-paesaggi) | Le 17 foto di paesaggi in alta qualità, libere da diritti (CC0). Vanno bene anche per i social. Fonti in `CREDITI.txt`. |
 | [`6-zefiro`](6-zefiro) | Zefiro con i sei costumi, sfondo trasparente, 1000×1000: classico, Giappone, Grecia, nordico, arabo, tropicale. |
 | [`7-sorgenti`](7-sorgenti) | I file per rifare o modificare presentazioni, immagini e video. Servono solo a chi li modifica. |
 
