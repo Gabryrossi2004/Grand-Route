@@ -7,9 +7,9 @@ Due app, stesso account Google Play:
 | Clienti e viaggiatori | **Grand Route** | `it.grandroute.viaggi` | viaggi.grandroute.it |
 | Professionisti | **Grand Route Pro** | `it.grandroute.pro` | pro.grandroute.it |
 
-**Già pronto:** codice delle app, firma, testi, immagini 1024×500, icone 512, risposte ai moduli di Google (qui sotto).
-**Da fare a mano (serve la tua identità o il tuo telefono):** account Play Console, 4 segreti su GitHub, screenshot dal
-telefono, i due account di prova, i 12 tester.
+**Già pronto:** codice delle app, firma, testi, immagini 1024×500, icone 512, screenshot, video, risposte ai moduli di Google (qui sotto).
+**Da fare a mano (serve la tua identità o il tuo telefono):** account Play Console, 4 segreti su GitHub,
+i due account di prova, i 12 tester.
 
 ---
 
@@ -92,11 +92,19 @@ Per i log e la diagnostica lo scopo è **Analisi** (per trovare gli errori), non
 Immagini (te le ho mandate): **icona 512×512** (`icona-viaggi-512.png` / `icona-pro-512.png`) e **immagine in evidenza
 1024×500** (`immagine-in-evidenza-viaggi-1024x500.png` / `immagine-in-evidenza-pro-1024x500.png`).
 
-**Screenshot del telefono (da 2 a 8):** già pronti, 1080×1920, schermate vere dell'app con dati di esempio dentro un
-telefono e una frase sopra. Si caricano nell'ordine del numero nel nome del file.
-- Grand Route (6): `grand-route-1-viaggio` … `grand-route-6-valigia` (viaggio, programma, agenzie, scheda agenzia, spese, valigia).
-- Grand Route Pro (4): `grand-route-pro-1-dashboard` … `grand-route-pro-4-richieste` (dashboard, viaggio, itinerario, richieste).
-Le foto dei viaggi sono illustrazioni disegnate apposta (nessun problema di diritti); nomi e dati sono inventati.
+**Screenshot del telefono (da 2 a 8):** già pronti, 1080×1920: foto vere di paesaggi come sfondo, schermate vere
+dell'app con dati di esempio e Zefiro in primo piano. Si caricano nell'ordine del numero nel nome del file.
+- Grand Route (7): `grand-route-1-zefiro` … `grand-route-7-costumi` (Zefiro, chat con Zefiro, programma, agenzie, spese,
+  valigia, i costumi di Zefiro).
+- Grand Route Pro (7): `grand-route-pro-1-genera` … `grand-route-pro-7-clienti` (itinerario con Zefiro, briefing,
+  dashboard, viaggio da mandare, itinerario, richieste, app del cliente).
+Le foto dei paesaggi sono libere da diritti (CC0, da Wikimedia Commons; elenco in `CREDITI-FOTO.txt`, insieme alle immagini);
+nomi e dati nelle schermate sono inventati.
+
+**Video promozionale (facoltativo, consigliato):** `grand-route-video-1920x1080.mp4`, 45 secondi, senza audio.
+Google Play accetta solo un link YouTube: caricalo su YouTube (visibilità **Pubblico** o **Non in elenco**, senza
+pubblicità), aggiungi se vuoi una musica gratuita dalla Libreria audio di YouTube Studio, poi incolla il link in
+**Scheda dello store → Video**. Lo stesso video va bene per tutte e due le app.
 
 **Categoria:** Grand Route → **Viaggi e info locali** · Grand Route Pro → **Affari**.
 **Email di contatto:** `privacy@grandroute.it` (o un indirizzo di assistenza, se ne crei uno). **Sito:** `https://grandroute.it`.
