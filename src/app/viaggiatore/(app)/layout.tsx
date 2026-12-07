@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 import HeaderAutoHide from "@/components/HeaderAutoHide";
-import { Globe2, Luggage, Plus, UserRound } from "lucide-react";
+import { Globe2, Luggage, Plus, Store, UserRound } from "lucide-react";
 import MobileTabBar from "@/components/MobileTabBar";
 import { travelerSignOut } from "../actions";
 import { redirectIfSuspended } from "@/lib/suspension";
@@ -42,6 +42,9 @@ export default async function TravelerLayout({ children }: { children: React.Rea
             <Link href="/viaggiatore" className={link}>
               Viaggi
             </Link>
+            <Link href="/viaggiatore/agenzie" className={link}>
+              Agenzie
+            </Link>
             <Link href="/viaggiatore/mappamondo" className={link}>
               Mappamondo
             </Link>
@@ -62,6 +65,7 @@ export default async function TravelerLayout({ children }: { children: React.Rea
       <MobileTabBar
         items={[
           { href: "/viaggiatore", label: "Viaggi", icon: <Luggage size={19} />, exact: true, also: ["/viaggiatore/viaggi"] },
+          { href: "/viaggiatore/agenzie", label: "Agenzie", icon: <Store size={19} /> },
           { href: "/viaggiatore/mappamondo", label: "Mappamondo", icon: <Globe2 size={19} /> },
           { href: "/viaggiatore/nuovo", label: "Nuovo", icon: <Plus size={19} /> },
           { href: "/viaggiatore/account", label: "Account", icon: <UserRound size={19} /> },

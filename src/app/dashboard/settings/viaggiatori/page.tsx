@@ -5,6 +5,7 @@ import { getTeamContext } from "@/lib/team";
 import SubmitButton from "@/components/SubmitButton";
 import CountryChips from "./CountryChips";
 import { saveTravelerListing } from "./actions";
+import TravelerPhotos from "./TravelerPhotos";
 
 export const metadata = { title: "Vetrina per i viaggiatori" };
 
@@ -18,6 +19,11 @@ export default async function TravelerListingPage({ searchParams }: { searchPara
   const listing = Boolean((profile as { traveler_listing?: boolean } | null)?.traveler_listing);
   const blurb = (profile as { traveler_blurb?: string | null } | null)?.traveler_blurb ?? "";
   const countries = ((profile as { traveler_countries?: string[] | null } | null)?.traveler_countries ?? []) as string[];
+  const extra = (profile ?? {}) as { traveler_city?: string | null; traveler_address?: string | null; traveler_cover?: string | null; traveler_gallery?: string[] | null };
+  const photosReady = Boolean(profile && "traveler_gallery" in profile);
+  // città e copertina della vetrina nella Rete: si usano se qui mancano
+  const { data: net } = await supabase.from("network_profiles").select("city, cover_path, status").eq("user_id", companyId).maybeSingle();
+  const netVerified = (net as { status?: string } | null)?.status === "verificato";
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-6">
@@ -27,8 +33,10 @@ export default async function TravelerListingPage({ searchParams }: { searchPara
         </Link>
         <h1 className="text-3xl font-medium tracking-tight text-[#233c5e]">Vetrina per i viaggiatori</h1>
         <p className="mt-1 text-sm text-slate-600">
-          I viaggiatori che organizzano da soli con Grand Route possono mandare il loro viaggio a un&apos;agenzia perché lo prepari. Se compari in elenco, ricevi la loro richiesta in
-          <strong> Clienti → Nuove richieste</strong>, con una <strong>copia del loro itinerario</strong> già pronta tra i tuoi viaggi: un nuovo cliente che arriva con un programma in mano.
+          Chi organizza da solo con l&apos;app Grand Route trova le agenzie nella voce <strong>«Agenzie»</strong>: può chiederti un preventivo anche solo con l&apos;idea (paese,
+          periodo, persone, budget) oppure mandarti il suo itinerario. Le richieste arrivano in <strong>Clienti → Nuove richieste</strong>; se c&apos;è un itinerario, ne trovi
+          una <strong>copia</strong> già pronta tra i tuoi viaggi. Una richiesta <strong>in esclusiva</strong> è solo per te per 7 giorni; altrimenti vedi a quante altre
+          agenzie è stata mandata (mai quali). I clienti delle agenzie non vedono questo elenco.
         </p>
       </div>
 
@@ -54,12 +62,37 @@ export default async function TravelerListingPage({ searchParams }: { searchPara
             className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
           />
         </label>
+        {photosReady && (
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="text-sm text-slate-700">
+              Città
+              <input
+                name="city"
+                maxLength={80}
+                defaultValue={extra.traveler_city ?? ""}
+                placeholder={netVerified && (net as { city?: string } | null)?.city ? `Dalla Rete: ${(net as { city?: string }).city}` : "Es. Roma"}
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+              />
+            </label>
+            <label className="text-sm text-slate-700">
+              Indirizzo del punto vendita (facoltativo)
+              <input
+                name="address"
+                maxLength={200}
+                defaultValue={extra.traveler_address ?? ""}
+                placeholder="Es. Via Roma 12"
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+              />
+            </label>
+            <p className="text-xs text-slate-500 sm:col-span-2">Con l&apos;indirizzo i viaggiatori vedono «Come arrivare» e possono venire a trovarti in agenzia.</p>
+          </div>
+        )}
         <div className="text-sm text-slate-700">
           <p className="mb-1">Paesi in cui sei specializzata (i viaggiatori diretti lì ti vedono per prima)</p>
           <CountryChips initial={countries} />
         </div>
         <p className="text-xs text-slate-500">
-          I viaggiatori vedono solo il nome dell&apos;agenzia, il logo, il colore, la presentazione e i paesi. Non vedono i tuoi contatti: sono loro a scriverti, con il loro consenso.
+          I viaggiatori vedono nome, logo, colore, presentazione, paesi, città, indirizzo (se lo metti) e foto. Non vedono email e telefono: sono loro a scriverti, con il loro consenso.
         </p>
         <div>
           <SubmitButton pendingLabel="Salvo…" className="rounded-lg bg-[#233c5e] px-5 py-2 text-sm font-semibold text-white hover:bg-[#17283f]">
@@ -67,6 +100,15 @@ export default async function TravelerListingPage({ searchParams }: { searchPara
           </SubmitButton>
         </div>
       </form>
+
+      {photosReady && (
+        <TravelerPhotos
+          userId={companyId}
+          cover={extra.traveler_cover ?? null}
+          gallery={extra.traveler_gallery ?? []}
+          fallbackCover={netVerified ? ((net as { cover_path?: string | null } | null)?.cover_path ?? null) : null}
+        />
+      )}
     </div>
   );
 }

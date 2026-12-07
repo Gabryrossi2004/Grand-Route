@@ -26,7 +26,7 @@ export default function MobileTabBar({ items, hideFrom = "sm" }: { items: TabIte
               <Link
                 href={it.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex flex-col items-center gap-0.5 px-0.5 pb-2 pt-2.5 text-[11px] font-medium leading-tight tracking-tight transition max-[380px]:text-[10px] ${active ? "text-[#233c5e]" : "text-[#8a7a5e]"}`}
+                className={`flex flex-col items-center gap-0.5 px-0.5 pb-2 pt-2.5 text-[11px] font-medium leading-tight tracking-tight transition ${active ? "text-[#233c5e]" : "text-[#8a7a5e]"}`}
               >
                 <span className={`relative flex h-7 w-12 items-center justify-center rounded-full ${active ? "bg-[#233c5e]/10" : ""}`}>
                   {it.icon}

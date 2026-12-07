@@ -160,30 +160,4 @@ export async function setTripShare(tripId: string, on: boolean): Promise<Result>
   return { ok: true };
 }
 
-// ── «Fallo preparare da un'agenzia» ──────────────────────────────────────────
-const RequestInput = z.object({
-  agencyId: z.string().uuid(),
-  message: z.string().trim().max(800),
-  contact: z.string().trim().min(3).max(160),
-  consent: z.literal(true),
-});
-
-export async function sendTripToAgency(tripId: string, input: z.input<typeof RequestInput>): Promise<Result> {
-  const parsed = RequestInput.safeParse(input);
-  const own = await ownedTrip(tripId);
-  if (!own) return { ok: false, error: "Viaggio non trovato." };
-  if (!parsed.success) return { ok: false, error: "Scrivi un contatto (email o telefono) e conferma il consenso." };
-  const { error } = await own.db.rpc("submit_traveler_request", {
-    p_trip_id: tripId,
-    p_agency_id: parsed.data.agencyId,
-    p_message: parsed.data.message,
-    p_contact: parsed.data.contact,
-  });
-  if (error) {
-    if (missing(error) || error.code === "PGRST202") return { ok: false, error: "Questa funzione richiede l'aggiornamento del database (migrazione 0060)." };
-    // I messaggi scritti nella funzione del database sono già in italiano e pensati per l'utente
-    return { ok: false, error: error.message && error.message.length < 200 && error.code === "P0001" ? error.message : "Non sono riuscito a mandare la richiesta. Riprova." };
-  }
-  revalidatePath(`/viaggiatore/viaggi/${tripId}/agenzia`);
-  return { ok: true };
-}
+// «Fallo preparare da un'agenzia»: le richieste alle agenzie della vetrina sono in agencyActions.ts

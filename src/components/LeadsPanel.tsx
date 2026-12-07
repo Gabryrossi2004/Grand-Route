@@ -1,4 +1,4 @@
-import { UserPlus } from "lucide-react";
+import { ShieldCheck, UserPlus, Users } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { convertLead, setLeadStatus } from "@/app/dashboard/settings/vantaggi/actions";
 
@@ -17,7 +17,15 @@ export default async function LeadsPanel({ ownerId }: { ownerId: string }) {
   const leads = (data as Lead[] | null) ?? [];
   if (error || leads.length === 0) return null;
   const refIds = [...new Set(leads.map((l) => l.referrer_client_id).filter(Boolean))] as string[];
-  const { data: refs } = refIds.length ? await supabase.from("clients").select("id, full_name").in("id", refIds) : { data: [] };
+  const travelerLeads = leads.filter((l) => l.source === "privato").map((l) => l.id);
+  const [{ data: refs }, { data: compRows }] = await Promise.all([
+    refIds.length ? supabase.from("clients").select("id, full_name").in("id", refIds) : Promise.resolve({ data: [] }),
+    // richieste dei viaggiatori: in esclusiva o mandate anche ad altre agenzie (quante, mai quali). Senza 0093 non compare nulla.
+    travelerLeads.length ? supabase.rpc("agency_request_competition", { p_leads: travelerLeads }) : Promise.resolve({ data: [] }),
+  ]);
+  const competition = new Map(
+    ((compRows as { lead_id: string; exclusive_until: string | null; others: number }[] | null) ?? []).map((c) => [c.lead_id, c]),
+  );
   const refName = new Map(((refs as { id: string; full_name: string }[] | null) ?? []).map((r) => [r.id, r.full_name]));
 
   return (
@@ -25,7 +33,7 @@ export default async function LeadsPanel({ ownerId }: { ownerId: string }) {
       <h2 className="mb-1 flex items-center gap-2 text-lg font-semibold text-[#233c5e]">
         <UserPlus size={18} className="text-[#c58f2d]" /> Nuove richieste ({leads.length})
       </h2>
-      <p className="mb-3 text-xs text-slate-500">Amici presentati dai tuoi clienti, clienti che chiedono un preventivo e viaggiatori che ti mandano il loro itinerario da organizzare (lo trovi già tra i tuoi viaggi). «Diventa cliente» crea la scheda, dà il bonus a chi ha presentato l&apos;amico e collega il viaggio.</p>
+      <p className="mb-3 text-xs text-slate-500">Amici presentati dai tuoi clienti, clienti che chiedono un preventivo e viaggiatori dalla vetrina di Grand Route (se mandano un loro itinerario, lo trovi già tra i tuoi viaggi). Una richiesta «in esclusiva» è stata mandata solo a voi: per 7 giorni il viaggiatore non può scrivere ad altre agenzie per quella destinazione; se non potete seguirlo, archiviatela e sarà libero di farlo. «Diventa cliente» crea la scheda, dà il bonus a chi ha presentato l&apos;amico e collega il viaggio.</p>
       <ul className="flex flex-col divide-y divide-[#f0e6d2]">
         {leads.map((l) => (
           <li key={l.id} className="flex flex-wrap items-start justify-between gap-2 py-2.5 text-sm">
@@ -44,6 +52,21 @@ export default async function LeadsPanel({ ownerId }: { ownerId: string }) {
                     : ""}
                 {new Date(l.created_at).toLocaleDateString("it-IT")}
               </p>
+              {competition.get(l.id)?.exclusive_until ? (
+                <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-800">
+                  <ShieldCheck size={12} /> In esclusiva per voi fino al{" "}
+                  {new Date(competition.get(l.id)!.exclusive_until!).toLocaleDateString("it-IT", { day: "numeric", month: "short", timeZone: "Europe/Rome" })}
+                </p>
+              ) : competition.has(l.id) ? (
+                <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800">
+                  <Users size={12} />{" "}
+                  {competition.get(l.id)!.others === 0
+                    ? "Per ora solo a voi (senza esclusiva)"
+                    : competition.get(l.id)!.others === 1
+                      ? "Mandata anche a un'altra agenzia"
+                      : `Mandata anche ad altre ${competition.get(l.id)!.others} agenzie`}
+                </p>
+              ) : null}
               {l.message && <p className="mt-0.5 text-slate-600">«{l.message}»</p>}
             </div>
             <div className="flex shrink-0 items-center gap-3">

@@ -277,3 +277,8 @@ body {
 @media (max-width: 1023.98px) {
   body:has([data-tabbar="lg"]) { --tabbar-offset: calc(4.25rem + env(safe-area-inset-bottom)); }
 }
+/* Telefoni stretti: le etichette della barra in basso (fino a 5 voci) restano intere */
+@media (max-width: 399.98px) {
+  [data-tabbar] a,
+  [data-ui="client"] [data-tabbar] a { font-size: 10.5px; letter-spacing: -0.01em; }
+}

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CalendarDays, MapPin, Plus } from "lucide-react";
+import { CalendarDays, MapPin, Plus, Store } from "lucide-react";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 import { getTravelerAllowance } from "@/lib/travelerAi";
 import WelcomeZefiro from "@/components/WelcomeZefiro";
@@ -70,6 +70,20 @@ export default async function TravelerHomePage({ searchParams }: { searchParams:
           ))}
         </ul>
       )}
+
+      {/* La vetrina delle agenzie: anche per chi ha in mente solo il paese */}
+      <Link
+        href="/viaggiatore/agenzie"
+        className="flex items-start gap-3 rounded-2xl border border-[#233c5e]/30 bg-white p-4 shadow-sm transition hover:border-[#233c5e] hover:shadow-md"
+      >
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#233c5e] text-white">
+          <Store size={19} />
+        </span>
+        <span className="min-w-0 text-sm text-slate-700">
+          <strong className="block text-[#233c5e]">Hai in mente solo il paese? Fatti aiutare da un&apos;agenzia</strong>
+          Scegli tra le agenzie di Grand Route, guarda foto e specialità e chiedi un preventivo: ti preparano il viaggio su misura e ti seguono mentre sei via →
+        </span>
+      </Link>
 
       {allowance.traveler && allowance.available && (
         <p className="rounded-2xl border border-[#e6d7bb] bg-white/70 px-4 py-3 text-xs text-slate-600">
