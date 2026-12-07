@@ -207,7 +207,7 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
         {stats.map((stat) => (
           <div key={stat.label} className="min-w-0 rounded-2xl border border-[#e6d7bb] bg-gradient-to-b from-white to-[#faf7ee] p-4 shadow-sm sm:p-5">
-            <p className="truncate font-[family-name:var(--font-display)] text-2xl font-medium text-[#233c5e] sm:text-3xl">{stat.value}</p>
+            <p className="truncate font-[family-name:var(--font-display)] text-xl font-medium text-[#233c5e] min-[420px]:text-2xl sm:text-3xl">{stat.value}</p>
             <p className="mt-1 text-sm text-slate-500">{stat.label}</p>
           </div>
         ))}

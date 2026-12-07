@@ -92,11 +92,11 @@ Per i log e la diagnostica lo scopo è **Analisi** (per trovare gli errori), non
 Immagini (te le ho mandate): **icona 512×512** (`icona-viaggi-512.png` / `icona-pro-512.png`) e **immagine in evidenza
 1024×500** (`immagine-in-evidenza-viaggi-1024x500.png` / `immagine-in-evidenza-pro-1024x500.png`).
 
-**Screenshot del telefono (da 2 a 8, consigliati 4):** falli dal telefono con l'account di prova (tasto accensione +
-volume giù), dentro l'app, senza dati veri di clienti.
-- Grand Route: 1) la Home con i viaggi; 2) il programma giorno per giorno di un viaggio; 3) la vetrina «Agenzie»;
-  4) il Mappamondo; (5) Spese o Valigia).
-- Grand Route Pro: 1) la Dashboard; 2) la scheda di un viaggio con l'itinerario; 3) l'Operativo; 4) l'elenco clienti.
+**Screenshot del telefono (da 2 a 8):** già pronti, 1080×1920, schermate vere dell'app con dati di esempio dentro un
+telefono e una frase sopra. Si caricano nell'ordine del numero nel nome del file.
+- Grand Route (6): `grand-route-1-viaggio` … `grand-route-6-valigia` (viaggio, programma, agenzie, scheda agenzia, spese, valigia).
+- Grand Route Pro (4): `grand-route-pro-1-dashboard` … `grand-route-pro-4-richieste` (dashboard, viaggio, itinerario, richieste).
+Le foto dei viaggi sono illustrazioni disegnate apposta (nessun problema di diritti); nomi e dati sono inventati.
 
 **Categoria:** Grand Route → **Viaggi e info locali** · Grand Route Pro → **Affari**.
 **Email di contatto:** `privacy@grandroute.it` (o un indirizzo di assistenza, se ne crei uno). **Sito:** `https://grandroute.it`.
