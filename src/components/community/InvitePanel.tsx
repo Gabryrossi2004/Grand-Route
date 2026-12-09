@@ -1,11 +1,16 @@
 "use client";
 
+import { useTexts } from "@/components/I18nProvider";
+import { COMMUNITY_TEXTS } from "@/components/community/community.texts";
+import { useI18n } from "@/components/I18nProvider";
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { createInvite, revokeInvite } from "@/app/dashboard/community/groups/actions";
 import type { CommunityGroupInvite } from "@/lib/types";
 
 function InviteRow({ groupId, invite }: { groupId: string; invite: CommunityGroupInvite }) {
+  const t = useTexts(COMMUNITY_TEXTS);
+  const { locale } = useI18n();
   const [copied, setCopied] = useState(false);
 
   const isExpired = invite.expires_at ? new Date(invite.expires_at) < new Date() : false;
@@ -19,7 +24,7 @@ function InviteRow({ groupId, invite }: { groupId: string; invite: CommunityGrou
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
     } catch {
-      window.prompt("Copia questo link:", url);
+      window.prompt(t("copyThisLink"), url);
     }
   }
 
@@ -27,12 +32,11 @@ function InviteRow({ groupId, invite }: { groupId: string; invite: CommunityGrou
     <div className="flex items-center justify-between gap-2 rounded-lg border border-gr-line px-3 py-2 text-sm">
       <div>
         <p className={isActive ? "text-slate-700" : "text-slate-500 line-through"}>
-          Usato {invite.use_count}
-          {invite.max_uses ? ` / ${invite.max_uses}` : ""} volte
+          {t("usedTimes", { n: invite.use_count, max: invite.max_uses ? ` / ${invite.max_uses}` : "" })}
         </p>
         <p className="text-xs text-slate-500">
-          {invite.expires_at ? `Scade il ${new Date(invite.expires_at).toLocaleDateString("it-IT", { timeZone: "Europe/Rome" })}` : "Senza scadenza"}
-          {invite.revoked ? " · Revocato" : ""}
+          {invite.expires_at ? t("expiresOn", { date: new Date(invite.expires_at).toLocaleDateString(locale, { timeZone: "Europe/Rome" }) }) : t("noExpiry")}
+          {invite.revoked ? t("revoked") : ""}
         </p>
       </div>
       <div className="flex shrink-0 items-center gap-2">
@@ -43,7 +47,7 @@ function InviteRow({ groupId, invite }: { groupId: string; invite: CommunityGrou
             className="flex items-center gap-1 rounded-md border border-gr-line px-2 py-1 text-xs font-medium text-gr-muted-2 hover:bg-gr-cream"
           >
             {copied ? <Check size={13} /> : <Copy size={13} />}
-            {copied ? "Copiato" : "Copia link"}
+            {copied ? t("copied") : t("copyLink")}
           </button>
         )}
         {!invite.revoked && (
@@ -52,7 +56,7 @@ function InviteRow({ groupId, invite }: { groupId: string; invite: CommunityGrou
             onClick={() => revokeInvite(groupId, invite.id)}
             className="text-xs font-medium text-red-500 hover:underline"
           >
-            Revoca
+            {t("revoke")}
           </button>
         )}
       </div>
@@ -61,28 +65,29 @@ function InviteRow({ groupId, invite }: { groupId: string; invite: CommunityGrou
 }
 
 export default function InvitePanel({ groupId, invites }: { groupId: string; invites: CommunityGroupInvite[] }) {
+  const t = useTexts(COMMUNITY_TEXTS);
   return (
     <div className="rounded-2xl border border-gr-line bg-white p-4 shadow-sm shadow-gr-line/30">
-      <h2 className="mb-3 text-sm font-semibold text-slate-900">Inviti</h2>
+      <h2 className="mb-3 text-sm font-semibold text-slate-900">{t("invites")}</h2>
 
       <form action={createInvite.bind(null, groupId)} className="mb-3 flex flex-wrap items-end gap-2">
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-600">Numero massimo di utilizzi</label>
+          <label className="mb-1 block text-xs font-medium text-slate-600">{t("maxUses")}</label>
           <input
             type="number"
             name="max_uses"
             min={1}
-            placeholder="illimitato"
+            placeholder={t("unlimited")}
             className="w-32 rounded-lg border border-slate-300 px-2 py-1.5 text-sm outline-none focus:border-gr-accent focus:ring-2 focus:ring-gr-sand"
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-600">Scade dopo (giorni)</label>
+          <label className="mb-1 block text-xs font-medium text-slate-600">{t("expiresAfter")}</label>
           <input
             type="number"
             name="expires_in_days"
             min={1}
-            placeholder="mai"
+            placeholder={t("never")}
             className="w-28 rounded-lg border border-slate-300 px-2 py-1.5 text-sm outline-none focus:border-gr-accent focus:ring-2 focus:ring-gr-sand"
           />
         </div>
@@ -90,12 +95,12 @@ export default function InvitePanel({ groupId, invites }: { groupId: string; inv
           type="submit"
           className="rounded-lg bg-gr-primary px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-gr-primary-dark"
         >
-          Genera link
+          {t("generate")}
         </button>
       </form>
 
       <div className="flex flex-col gap-2">
-        {invites.length === 0 && <p className="text-sm text-slate-500">Nessun invito creato ancora.</p>}
+        {invites.length === 0 && <p className="text-sm text-slate-500">{t("noInvites")}</p>}
         {invites.map((invite) => (
           <InviteRow key={invite.id} groupId={groupId} invite={invite} />
         ))}

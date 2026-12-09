@@ -2,6 +2,8 @@ import Link from "next/link";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 import CreateGroupForm from "@/components/community/CreateGroupForm";
 import JoinGroupForm from "@/components/community/JoinGroupForm";
+import { getProTexts } from "@/lib/i18n/server";
+import { COMMUNITY_TEXTS } from "@/components/community/community.texts";
 
 type GroupMembership = {
   role: "owner" | "member";
@@ -13,7 +15,13 @@ type GroupMembership = {
   } | null;
 };
 
+export async function generateMetadata() {
+  const { t } = await getProTexts(COMMUNITY_TEXTS);
+  return { title: t("myGroups") };
+}
+
 export default async function CommunityGroupsPage() {
+  const { t } = await getProTexts(COMMUNITY_TEXTS);
   const supabase = await createClient();
   const user = await getCachedUser();
 
@@ -29,11 +37,11 @@ export default async function CommunityGroupsPage() {
     <div className="mx-auto max-w-2xl">
       <div className="mb-6">
         <Link href="/dashboard/community" className="text-sm font-medium text-gr-primary hover:underline">
-          ← Torna alla community
+          {t("backCommunity")}
         </Link>
-        <h1 className="mt-2 text-3xl font-medium tracking-tight text-gr-primary">I miei gruppi</h1>
+        <h1 className="mt-2 text-3xl font-medium tracking-tight text-gr-primary">{t("myGroups")}</h1>
         <p className="mt-1 text-sm text-slate-500">
-          I gruppi di cui fai parte. Puoi crearne uno aperto (compare in vetrina) o privato (solo su invito: ideale per reti commerciali o colleghi).
+          {t("myGroupsIntro")}
         </p>
       </div>
 
@@ -45,7 +53,7 @@ export default async function CommunityGroupsPage() {
       <div className="flex flex-col gap-3">
         {groups.length === 0 && (
           <p className="rounded-xl border border-dashed border-gr-line bg-white/60 p-6 text-center text-sm text-slate-500">
-            Non fai ancora parte di nessun gruppo.
+            {t("noGroups")}
           </p>
         )}
         {groups.map((m) => (
@@ -62,7 +70,7 @@ export default async function CommunityGroupsPage() {
             </div>
             {m.role === "owner" && (
               <span className="shrink-0 rounded-full bg-gr-sand px-2.5 py-1 text-xs font-medium text-gr-muted-2">
-                Responsabile
+                {t("manager")}
               </span>
             )}
           </Link>

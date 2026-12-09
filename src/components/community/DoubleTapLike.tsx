@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import { Heart } from "lucide-react";
 import { likePost, unlikePost } from "@/app/dashboard/community/actions";
+import { useTexts } from "@/components/I18nProvider";
+import { COMMUNITY_TEXTS } from "@/components/community/community.texts";
 
 export default function DoubleTapLike({
   postId,
@@ -15,6 +17,7 @@ export default function DoubleTapLike({
   initialCount: number;
   children: React.ReactNode;
 }) {
+  const t = useTexts(COMMUNITY_TEXTS);
   const [liked, setLiked] = useState(initialLiked);
   const [count, setCount] = useState(initialCount);
   const [showBurst, setShowBurst] = useState(false);
@@ -71,7 +74,7 @@ export default function DoubleTapLike({
         className="flex w-fit items-center gap-1.5 text-sm text-slate-500 transition hover:text-red-500"
       >
         <Heart size={16} className={liked ? "fill-red-500 text-red-500" : ""} />
-        {count > 0 ? count : "Mi piace"}
+        {count > 0 ? count : t("like")}
       </button>
 
       <style jsx>{`

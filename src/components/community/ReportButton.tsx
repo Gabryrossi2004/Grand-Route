@@ -1,18 +1,15 @@
 "use client";
 
+import { useTexts } from "@/components/I18nProvider";
+import { COMMUNITY_TEXTS } from "@/components/community/community.texts";
 import { useState, useTransition } from "react";
 import { Flag } from "lucide-react";
 import { reportContent } from "@/app/dashboard/community/actions";
 
-const REASONS = [
-  { value: "offensivo", label: "Toni offensivi o scorretti" },
-  { value: "spam", label: "Pubblicità o spam" },
-  { value: "dati_personali", label: "Dati personali di clienti" },
-  { value: "falso", label: "Informazioni false o ingannevoli" },
-  { value: "altro", label: "Altro" },
-];
+const REASONS = ["offensivo", "spam", "dati_personali", "falso", "altro"] as const;
 
 export default function ReportButton({ groupId, postId, commentId }: { groupId: string; postId?: string; commentId?: string }) {
+  const t = useTexts(COMMUNITY_TEXTS);
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState("offensivo");
   const [note, setNote] = useState("");
@@ -23,23 +20,23 @@ export default function ReportButton({ groupId, postId, commentId }: { groupId: 
 
   return (
     <span className="relative inline-block">
-      <button type="button" onClick={() => setOpen((v) => !v)} className="flex items-center gap-1 text-xs text-slate-400 hover:text-red-500" aria-label="Segnala">
-        <Flag size={12} /> Segnala
+      <button type="button" onClick={() => setOpen((v) => !v)} className="flex items-center gap-1 text-xs text-slate-400 hover:text-red-500" aria-label={t("report")}>
+        <Flag size={12} /> {t("report")}
       </button>
       {open && (
         <div className="absolute right-0 z-20 mt-1 w-64 rounded-xl border border-gr-line bg-white p-3 shadow-lg">
-          <p className="mb-2 text-xs font-semibold text-slate-800">Perché lo segnali?</p>
+          <p className="mb-2 text-xs font-semibold text-slate-800">{t("whyReport")}</p>
           <select value={reason} onChange={(e) => setReason(e.target.value)} className="mb-2 w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs">
             {REASONS.map((r) => (
-              <option key={r.value} value={r.value}>
-                {r.label}
+              <option key={r} value={r}>
+                {t(`r_${r}`)}
               </option>
             ))}
           </select>
-          <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} maxLength={500} placeholder="Note (facoltative)" className="mb-2 w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs" />
+          <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} maxLength={500} placeholder={t("notesOptional")} className="mb-2 w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs" />
           <div className="flex justify-end gap-2">
             <button type="button" onClick={() => setOpen(false)} className="text-xs text-slate-500">
-              Annulla
+              {t("cancel")}
             </button>
             <button
               type="button"
@@ -47,13 +44,13 @@ export default function ReportButton({ groupId, postId, commentId }: { groupId: 
               onClick={() =>
                 start(async () => {
                   const r = await reportContent(groupId, { postId, commentId }, reason, note);
-                  setMessage("error" in r && r.error ? r.error : "Segnalazione inviata al responsabile del gruppo.");
+                  setMessage("error" in r && r.error ? r.error : t("reportSent"));
                   setOpen(false);
                 })
               }
               className="rounded-lg bg-red-600 px-3 py-1 text-xs font-semibold text-white disabled:opacity-60"
             >
-              Invia
+              {t("send")}
             </button>
           </div>
         </div>

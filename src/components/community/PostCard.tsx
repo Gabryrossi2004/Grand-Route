@@ -1,5 +1,7 @@
 import { Compass, HelpCircle, MessageCircle, Star, ThumbsDown, ThumbsUp } from "lucide-react";
-import { flagOf, nameItOfCode } from "@/lib/geo/countryCodes";
+import { countryNameIn, flagOf } from "@/lib/geo/countryCodes";
+import { getProTexts } from "@/lib/i18n/server";
+import { COMMUNITY_TEXTS } from "@/components/community/community.texts";
 import ReportButton from "@/components/community/ReportButton";
 import { sanitizeHtml } from "@/lib/sanitize";
 import { richTextClassName } from "@/lib/richText";
@@ -9,13 +11,13 @@ import CommentForm from "@/components/community/CommentForm";
 import DoubleTapLike from "@/components/community/DoubleTapLike";
 import type { CommunityComment, CommunityPost, CommunityPostPhoto, CommunityProfileDirectoryEntry } from "@/lib/types";
 
-function authorLabel(author: CommunityProfileDirectoryEntry | undefined) {
-  if (!author) return "Un professionista";
-  return author.agency_name || author.full_name || "Un professionista";
+function authorLabel(author: CommunityProfileDirectoryEntry | undefined, fallback: string) {
+  if (!author) return fallback;
+  return author.agency_name || author.full_name || fallback;
 }
 
-function formatDate(value: string) {
-  return new Date(value).toLocaleDateString("it-IT", {
+function formatDate(value: string, locale: string) {
+  return new Date(value).toLocaleDateString(locale, {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -37,7 +39,7 @@ function AuthorAvatar({ author }: { author: CommunityProfileDirectoryEntry | und
   );
 }
 
-export default function PostCard({
+export default async function PostCard({
   post,
   photos,
   comments,
@@ -63,6 +65,7 @@ export default function PostCard({
   canInteract?: boolean;
   groupName?: string;
 }) {
+  const { t, lang, locale } = await getProTexts(COMMUNITY_TEXTS);
   const author = authors[post.author_id];
   const canDeletePost = post.author_id === currentUserId || canModerate;
   const kind = post.kind ?? "chat";
@@ -74,9 +77,9 @@ export default function PostCard({
         <div className="flex items-center gap-2.5">
           <AuthorAvatar author={author} />
           <div>
-            <p className="text-sm font-semibold text-slate-900">{authorLabel(author)}</p>
+            <p className="text-sm font-semibold text-slate-900">{authorLabel(author, t("aProfessional"))}</p>
             <p className="text-xs text-slate-500">
-              {formatDate(post.created_at)}
+              {formatDate(post.created_at, locale)}
               {groupName && <span> · {groupName}</span>}
             </p>
           </div>
@@ -86,7 +89,7 @@ export default function PostCard({
         {canDeletePost && (
           <ConfirmDeleteButton
             action={deletePost.bind(null, groupId, post.id)}
-            confirmText="Eliminare questo post e tutti i suoi commenti?"
+            confirmText={t("confirmDeletePost")}
           />
         )}
         </div>
@@ -95,27 +98,27 @@ export default function PostCard({
       <DoubleTapLike postId={post.id} initialLiked={likedByMe} initialCount={likeCount}>
         {kind === "recensione" ? (
           <div className="mt-3 rounded-xl bg-gr-cream p-3">
-            <p className="text-xs font-semibold uppercase tracking-wide text-gr-muted">Recensione</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-gr-muted">{t("review")}</p>
             <h3 className="mt-0.5 font-semibold text-slate-900">{post.subject || post.title}</h3>
             <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span className="flex" aria-label={`${post.rating ?? 0} stelle su 5`}>
+              <span className="flex" aria-label={t("starsOf5", { n: post.rating ?? 0 })}>
                 {[1, 2, 3, 4, 5].map((n) => (
                   <Star key={n} size={16} className={n <= (post.rating ?? 0) ? "fill-gr-accent text-gr-accent" : "text-slate-300"} />
                 ))}
               </span>
               {post.country_code && (
                 <span className="text-xs text-slate-600">
-                  {flagOf(post.country_code)} {nameItOfCode(post.country_code)}
+                  {flagOf(post.country_code)} {countryNameIn(post.country_code, lang)}
                 </span>
               )}
               {post.would_resell === true && (
                 <span className="flex items-center gap-1 text-xs font-medium text-emerald-700">
-                  <ThumbsUp size={12} /> Lo rivenderei
+                  <ThumbsUp size={12} /> {t("wouldResell")}
                 </span>
               )}
               {post.would_resell === false && (
                 <span className="flex items-center gap-1 text-xs font-medium text-red-600">
-                  <ThumbsDown size={12} /> Non lo rivenderei
+                  <ThumbsDown size={12} /> {t("wouldNotResell")}
                 </span>
               )}
             </div>
@@ -143,7 +146,7 @@ export default function PostCard({
           </h3>
         ) : (
           <p className="mt-3 flex items-center gap-1 text-xs text-slate-400">
-            <MessageCircle size={12} /> Chat
+            <MessageCircle size={12} /> {t("chat")}
           </p>
         )}
         {post.body && (
@@ -170,7 +173,7 @@ export default function PostCard({
       <div className="mt-4 border-t border-slate-100 pt-3">
         {kind === "domanda" && comments.length > 0 && (
           <p className="mb-2 text-xs font-semibold text-slate-500">
-            {comments.length} {comments.length === 1 ? "risposta" : "risposte"}
+            {comments.length === 1 ? t("answer1") : t("answerN", { n: comments.length })}
           </p>
         )}
         {comments.map((comment) => {
@@ -179,7 +182,7 @@ export default function PostCard({
           return (
             <div key={comment.id} className="mb-2 flex items-start justify-between gap-2 text-sm">
               <p>
-                <span className="font-medium text-slate-800">{authorLabel(commentAuthor)}</span>{" "}
+                <span className="font-medium text-slate-800">{authorLabel(commentAuthor, t("aProfessional"))}</span>{" "}
                 <span className="text-slate-600">{comment.body}</span>
               </p>
               <span className="flex shrink-0 items-center gap-2">
@@ -189,8 +192,8 @@ export default function PostCard({
                 {canDeleteComment && (
                   <ConfirmDeleteButton
                     action={deleteComment.bind(null, groupId, comment.id)}
-                    confirmText="Eliminare questo commento?"
-                    label="Elimina"
+                    confirmText={t("confirmDeleteComment")}
+                    label={t("delete")}
                   />
                 )}
               </span>
@@ -201,10 +204,10 @@ export default function PostCard({
         {canInteract ? (
           <CommentForm
             action={addComment.bind(null, groupId, post.id)}
-            placeholder={kind === "domanda" ? "Scrivi una risposta…" : "Scrivi un commento…"}
+            placeholder={kind === "domanda" ? t("writeAnswer") : t("writeComment")}
           />
         ) : (
-          <p className="text-xs text-slate-400">Unisciti al gruppo per rispondere.</p>
+          <p className="text-xs text-slate-400">{t("joinToReply")}</p>
         )}
       </div>
     </article>

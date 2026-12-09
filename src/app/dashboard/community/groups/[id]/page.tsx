@@ -10,6 +10,8 @@ import PostCard from "@/components/community/PostCard";
 import InvitePanel from "@/components/community/InvitePanel";
 import ConfirmDeleteButton from "@/components/community/ConfirmDeleteButton";
 import { COMMUNITY_CATEGORIES, type CommunityGroup, type CommunityGroupInvite } from "@/lib/types";
+import { getProTexts } from "@/lib/i18n/server";
+import { COMMUNITY_TEXTS } from "@/components/community/community.texts";
 
 type MemberRow = {
   role: "owner" | "member";
@@ -18,19 +20,13 @@ type MemberRow = {
 };
 
 type ReportRow = { id: string; reporter_id: string; post_id: string | null; comment_id: string | null; reason: string; note: string | null; created_at: string };
-const REASON_LABEL: Record<string, string> = {
-  offensivo: "Toni offensivi o scorretti",
-  spam: "Pubblicità o spam",
-  dati_personali: "Dati personali di clienti",
-  falso: "Informazioni false o ingannevoli",
-  altro: "Altro",
-};
+const REASONS = ["offensivo", "spam", "dati_personali", "falso", "altro"] as const;
 const KIND_FILTERS = [
-  { value: "", label: "Tutto" },
-  { value: "recensione", label: "Recensioni" },
-  { value: "domanda", label: "Domande" },
-  { value: "chat", label: "Chat" },
-];
+  { value: "", label: "k_all" },
+  { value: "recensione", label: "k_recensione" },
+  { value: "domanda", label: "k_domanda" },
+  { value: "chat", label: "k_chat" },
+] as const;
 
 export default async function CommunityGroupPage({
   params,
@@ -41,6 +37,7 @@ export default async function CommunityGroupPage({
 }) {
   const { id } = await params;
   const { tipo } = await searchParams;
+  const { t } = await getProTexts(COMMUNITY_TEXTS);
   const kindFilter = KIND_FILTERS.some((k) => k.value && k.value === tipo) ? tipo : undefined;
   const supabase = await createClient();
   const user = await getCachedUser();
@@ -50,9 +47,9 @@ export default async function CommunityGroupPage({
   if (!user || !group) {
     return (
       <div className="mx-auto max-w-md text-center">
-        <p className="text-sm text-slate-500">Non hai accesso a questo gruppo, oppure non esiste più.</p>
+        <p className="text-sm text-slate-500">{t("noAccess")}</p>
         <Link href="/dashboard/community/groups" className="mt-4 inline-block text-sm font-medium text-gr-primary hover:underline">
-          ← Torna ai gruppi
+          {t("backGroupsArrow")}
         </Link>
       </div>
     );
@@ -72,7 +69,9 @@ export default async function CommunityGroupPage({
   const isOwner = membership?.role === "owner";
   const isMember = Boolean(membership);
   const isOpen = Boolean(typedGroup.is_open);
-  const categoryName = COMMUNITY_CATEGORIES.find((c) => c.value === typedGroup.category)?.label;
+  const categoryName = COMMUNITY_CATEGORIES.some((c) => c.value === typedGroup.category)
+    ? t(`cat_${typedGroup.category as (typeof COMMUNITY_CATEGORIES)[number]["value"]}`)
+    : undefined;
   const members = (memberRows as unknown as MemberRow[]) || [];
 
   let invites: CommunityGroupInvite[] = [];
@@ -103,13 +102,13 @@ export default async function CommunityGroupPage({
     <div className="mx-auto max-w-2xl">
       <div className="mb-6">
         <Link href="/dashboard/community" className="text-sm font-medium text-gr-primary hover:underline">
-          ← Torna alla community
+          {t("backCommunity")}
         </Link>
         <div className="mt-2 flex items-start justify-between gap-3">
           <div>
             <p className="mb-1 flex items-center gap-2 text-xs font-medium text-gr-muted">
-              {!isOpen && <span className="flex items-center gap-1"><Lock size={12} /> Gruppo privato</span>}
-              {isOpen && <span>Gruppo aperto</span>}
+              {!isOpen && <span className="flex items-center gap-1"><Lock size={12} /> {t("privateGroup")}</span>}
+              {isOpen && <span>{t("openGroup")}</span>}
               {categoryName && <span>· {categoryName}</span>}
             </p>
             <h1 className="text-3xl font-medium tracking-tight text-gr-primary">{typedGroup.name}</h1>
@@ -119,40 +118,40 @@ export default async function CommunityGroupPage({
             isOpen && (
               <form action={joinOpenGroup.bind(null, id)}>
                 <button type="submit" className="rounded-lg bg-gr-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gr-primary-dark">
-                  Entra nel gruppo
+                  {t("joinGroup")}
                 </button>
               </form>
             )
           ) : isOwner ? (
             <ConfirmDeleteButton
               action={deleteGroup.bind(null, id)}
-              confirmText="Eliminare definitivamente questo gruppo, tutti i suoi post e inviti?"
-              label="Elimina gruppo"
+              confirmText={t("confirmDeleteGroup")}
+              label={t("deleteGroup")}
             />
           ) : (
             <ConfirmDeleteButton
               action={leaveGroup.bind(null, id)}
-              confirmText="Uscire da questo gruppo?"
-              label="Esci dal gruppo"
+              confirmText={t("confirmLeave")}
+              label={t("leaveGroup")}
             />
           )}
         </div>
       </div>
 
       <div className="mb-6 rounded-2xl border border-gr-line bg-white p-4 shadow-sm shadow-gr-line/30">
-        <h2 className="mb-2 text-sm font-semibold text-slate-900">Membri ({members.length})</h2>
+        <h2 className="mb-2 text-sm font-semibold text-slate-900">{t("members", { n: members.length })}</h2>
         <div className="flex flex-col gap-1.5">
           {members.map((m) => (
             <div key={m.profile_id} className="flex items-center justify-between text-sm">
               <span className="text-slate-700">
-                {m.community_profile_directory?.agency_name || m.community_profile_directory?.full_name || "Professionista"}
-                {m.role === "owner" && <span className="ml-1.5 text-xs text-gr-muted">(Responsabile)</span>}
+                {m.community_profile_directory?.agency_name || m.community_profile_directory?.full_name || t("professional")}
+                {m.role === "owner" && <span className="ml-1.5 text-xs text-gr-muted">{t("managerParen")}</span>}
               </span>
               {isOwner && m.profile_id !== user.id && (
                 <ConfirmDeleteButton
                   action={removeMember.bind(null, id, m.profile_id)}
-                  confirmText="Rimuovere questo membro dal gruppo?"
-                  label="Rimuovi"
+                  confirmText={t("confirmRemoveMember")}
+                  label={t("remove")}
                 />
               )}
             </div>
@@ -162,7 +161,7 @@ export default async function CommunityGroupPage({
 
       {isOwner && reports.length > 0 && (
         <div className="mb-6 rounded-2xl border border-red-200 bg-red-50/60 p-4">
-          <h2 className="mb-2 text-sm font-semibold text-red-700">Segnalazioni da controllare ({reports.length})</h2>
+          <h2 className="mb-2 text-sm font-semibold text-red-700">{t("reportsToCheck", { n: reports.length })}</h2>
           <div className="flex flex-col gap-3">
             {reports.map((r) => {
               const post = r.post_id ? postById.get(r.post_id) : undefined;
@@ -171,16 +170,16 @@ export default async function CommunityGroupPage({
               return (
                 <div key={r.id} className="rounded-lg bg-white p-3 text-sm">
                   <p className="font-medium text-slate-800">
-                    {REASON_LABEL[r.reason] ?? r.reason}
+                    {(REASONS as readonly string[]).includes(r.reason) ? t(`r_${r.reason as (typeof REASONS)[number]}`) : r.reason}
                     <span className="ml-2 text-xs font-normal text-slate-500">
-                      {r.comment_id ? "su un commento" : "su un post"} · da {feed.authors[r.reporter_id]?.agency_name || "un membro"}
+                      {r.comment_id ? t("onComment") : t("onPost")} · {t("by", { name: feed.authors[r.reporter_id]?.agency_name || t("aMember") })}
                     </span>
                   </p>
                   {r.note && <p className="mt-0.5 text-slate-600">«{r.note}»</p>}
                   {text && <p className="mt-1 border-l-2 border-slate-200 pl-2 text-xs text-slate-500">{text}</p>}
                   <div className="mt-2 flex items-center gap-4">
-                    <ConfirmDeleteButton action={dismissReport.bind(null, id, r.id)} confirmText="Segnare come controllata? Il contenuto resta visibile." label="Va bene così" />
-                    <span className="text-xs text-slate-500">Per rimuoverlo, usa «Elimina» sul contenuto qui sotto.</span>
+                    <ConfirmDeleteButton action={dismissReport.bind(null, id, r.id)} confirmText={t("confirmDismiss")} label={t("dismiss")} />
+                    <span className="text-xs text-slate-500">{t("toRemove")}</span>
                   </div>
                 </div>
               );
@@ -201,7 +200,7 @@ export default async function CommunityGroupPage({
         </div>
       ) : (
         <p className="mb-6 rounded-xl border border-dashed border-gr-line bg-white/60 p-4 text-center text-sm text-slate-600">
-          Stai guardando l&apos;anteprima del gruppo. Entra per scrivere, rispondere e lasciare recensioni.
+          {t("preview")}
         </p>
       )}
 
@@ -214,7 +213,7 @@ export default async function CommunityGroupPage({
               href={k.value ? `/dashboard/community/groups/${id}?tipo=${k.value}` : `/dashboard/community/groups/${id}`}
               className={`rounded-full border px-3 py-1 text-xs font-semibold ${active ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line bg-white text-gr-muted-2 hover:bg-gr-sand"}`}
             >
-              {k.label}
+              {t(k.label)}
             </Link>
           );
         })}
@@ -223,7 +222,7 @@ export default async function CommunityGroupPage({
       <div className="flex flex-col gap-4">
         {feed.posts.length === 0 && (
           <p className="rounded-xl border border-dashed border-gr-line bg-white/60 p-6 text-center text-sm text-slate-500">
-            Ancora niente qui: scrivi la prima recensione o la prima domanda!
+            {t("empty")}
           </p>
         )}
         {feed.posts.map((post) => (

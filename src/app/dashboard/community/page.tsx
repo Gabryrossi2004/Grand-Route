@@ -5,24 +5,31 @@ import { loadCommunityFeed } from "@/lib/community";
 import { joinOpenGroup } from "@/app/dashboard/community/groups/actions";
 import PostCard from "@/components/community/PostCard";
 import { COMMUNITY_CATEGORIES, type CommunityGroup } from "@/lib/types";
+import { getProTexts } from "@/lib/i18n/server";
+import { COMMUNITY_TEXTS } from "@/components/community/community.texts";
 
-export const metadata = { title: "Community" };
+export async function generateMetadata() {
+  const { t } = await getProTexts(COMMUNITY_TEXTS);
+  return { title: t("title") };
+}
 
 type Counts = { group_id: string; members: number; posts: number; last_post: string | null };
 
-const categoryLabel = (v: string | null | undefined) => COMMUNITY_CATEGORIES.find((c) => c.value === v)?.label ?? "Altro";
 
-function ago(iso: string | null) {
-  if (!iso) return "nessun post ancora";
+type T = Awaited<ReturnType<typeof getProTexts<typeof COMMUNITY_TEXTS>>>["t"];
+function ago(iso: string | null, t: T) {
+  if (!iso) return t("noPosts");
   const days = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
-  if (days <= 0) return "attivo oggi";
-  if (days === 1) return "ultimo post ieri";
-  if (days < 30) return `ultimo post ${days} giorni fa`;
-  return "poco attivo";
+  if (days <= 0) return t("activeToday");
+  if (days === 1) return t("lastYesterday");
+  if (days < 30) return t("lastDays", { n: days });
+  return t("quiet");
 }
 
 export default async function CommunityPage({ searchParams }: { searchParams: Promise<{ cat?: string }> }) {
   const { cat } = await searchParams;
+  const { t } = await getProTexts(COMMUNITY_TEXTS);
+  const categoryLabel = (v: string | null | undefined) => (COMMUNITY_CATEGORIES.some((c) => c.value === v) ? t(`cat_${v as (typeof COMMUNITY_CATEGORIES)[number]["value"]}`) : t("cat_altro"));
   const supabase = await createClient();
   const user = await getCachedUser();
 
@@ -49,22 +56,22 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
     <div className="mx-auto flex max-w-4xl flex-col gap-8">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-medium tracking-tight text-gr-primary">Community</h1>
+          <h1 className="text-3xl font-medium tracking-tight text-gr-primary">{t("title")}</h1>
           <p className="mt-1 max-w-xl text-sm text-slate-600">
-            La vetrina dei professionisti del viaggio: entra nei gruppi, leggi le recensioni dei colleghi su hotel, tour e fornitori, fai domande.
+            {t("intro")}
           </p>
         </div>
         <Link
           href="/dashboard/community/groups"
           className="flex shrink-0 items-center gap-1.5 rounded-lg bg-gr-primary px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-gr-primary-dark"
         >
-          <Plus size={16} /> Crea un gruppo o entra con invito
+          <Plus size={16} /> {t("createOrJoin")}
         </Link>
       </div>
 
       {myGroups.length > 0 && (
         <section>
-          <h2 className="mb-2 text-lg font-semibold text-gr-primary">I tuoi gruppi</h2>
+          <h2 className="mb-2 text-lg font-semibold text-gr-primary">{t("yourGroups")}</h2>
           <div className="flex flex-wrap gap-2">
             {myGroups.map((g) => (
               <Link
@@ -82,7 +89,7 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
 
       {feed.posts.length > 0 && (
         <section>
-          <h2 className="mb-3 text-lg font-semibold text-gr-primary">Novità dai tuoi gruppi</h2>
+          <h2 className="mb-3 text-lg font-semibold text-gr-primary">{t("news")}</h2>
           <div className="flex max-w-2xl flex-col gap-4">
             {feed.posts.map((post) => {
               const gid = post.group_id ?? "";
@@ -107,13 +114,13 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
       )}
 
       <section>
-        <h2 className="mb-3 text-lg font-semibold text-gr-primary">Vetrina dei gruppi</h2>
+        <h2 className="mb-3 text-lg font-semibold text-gr-primary">{t("showcase")}</h2>
         <div className="mb-4 flex flex-wrap gap-1.5">
           <Link
             href="/dashboard/community"
             className={`rounded-full border px-3 py-1 text-xs font-semibold ${!cat ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line bg-white text-gr-muted-2 hover:bg-gr-sand"}`}
           >
-            Tutti
+            {t("all")}
           </Link>
           {COMMUNITY_CATEGORIES.map((c) => (
             <Link
@@ -121,14 +128,14 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
               href={`/dashboard/community?cat=${c.value}`}
               className={`rounded-full border px-3 py-1 text-xs font-semibold ${cat === c.value ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line bg-white text-gr-muted-2 hover:bg-gr-sand"}`}
             >
-              {c.label}
+              {categoryLabel(c.value)}
             </Link>
           ))}
         </div>
 
         {openGroups.length === 0 ? (
           <p className="rounded-xl border border-dashed border-gr-line bg-white/60 p-6 text-center text-sm text-slate-500">
-            Nessun gruppo aperto{cat ? " in questa categoria" : " ancora"}. Crea il primo: scegli un tema (un hotel, una destinazione, un tour operator) e invita i colleghi.
+            {cat ? t("noOpenInCat") : t("noOpenYet")}
           </p>
         ) : (
           <div className="grid gap-4 sm:grid-cols-2">
@@ -146,21 +153,21 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
                     <p className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
                       <span className="flex items-center gap-1"><Users size={12} /> {Number(c?.members ?? 0)}</span>
                       <span className="flex items-center gap-1"><MessageSquare size={12} /> {Number(c?.posts ?? 0)}</span>
-                      <span className="flex items-center gap-1"><Star size={12} /> {ago(c?.last_post ?? null)}</span>
+                      <span className="flex items-center gap-1"><Star size={12} /> {ago(c?.last_post ?? null, t)}</span>
                     </p>
                     {isMember ? (
                       <Link href={`/dashboard/community/groups/${g.id}`} className="inline-block rounded-lg border border-gr-primary px-3 py-1.5 text-sm font-semibold text-gr-primary hover:bg-gr-sand">
-                        Apri
+                        {t("open")}
                       </Link>
                     ) : (
                       <div className="flex items-center gap-2">
                         <form action={joinOpenGroup.bind(null, g.id)}>
                           <button type="submit" className="rounded-lg bg-gr-primary px-3 py-1.5 text-sm font-semibold text-white hover:bg-gr-primary-dark">
-                            Entra nel gruppo
+                            {t("joinGroup")}
                           </button>
                         </form>
                         <Link href={`/dashboard/community/groups/${g.id}`} className="text-sm font-medium text-gr-primary hover:underline">
-                          Dai un&apos;occhiata
+                          {t("takeLook")}
                         </Link>
                       </div>
                     )}

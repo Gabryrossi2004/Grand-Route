@@ -1,5 +1,8 @@
 "use client";
 
+import { useTexts } from "@/components/I18nProvider";
+import { COMMUNITY_TEXTS } from "@/components/community/community.texts";
+
 export default function ConfirmDeleteButton({
   action,
   confirmText,
@@ -9,6 +12,7 @@ export default function ConfirmDeleteButton({
   confirmText: string;
   label?: string;
 }) {
+  const t = useTexts(COMMUNITY_TEXTS);
   return (
     <button
       type="button"
@@ -17,7 +21,7 @@ export default function ConfirmDeleteButton({
       }}
       className="text-xs font-medium text-red-500 hover:underline"
     >
-      {label ?? "Elimina"}
+      {label ?? t("delete")}
     </button>
   );
 }
