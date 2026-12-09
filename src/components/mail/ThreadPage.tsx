@@ -3,10 +3,13 @@ import { createClient } from "@/lib/supabase/server";
 import { getNetworkUser, getTeamContext, getTeamPeople } from "@/lib/team";
 import ThreadView, { type ThreadTeam } from "@/components/mail/ThreadView";
 import type { MailAttachment, MailMessage } from "@/lib/mail/shared";
+import { getProTexts } from "@/lib/i18n/server";
+import { MAIL_TEXTS } from "./mail.texts";
 import type { OrderPartner, OrderRow } from "@/lib/orders/shared";
 
 // Una conversazione: messaggi, eventi dell'ordine, allegati. Aprendola si segna come letta.
 export default async function ThreadPage({ id, base, invoiceBase }: { id: string; base: string; invoiceBase: string }) {
+  const { t: tx } = await getProTexts(MAIL_TEXTS);
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const user = await getNetworkUser();
   if (!user) redirect(`/professionisti?next=${base}/${id}`);
@@ -69,7 +72,7 @@ export default async function ThreadPage({ id, base, invoiceBase }: { id: string
       isPrivate: !!a?.private,
       department: a?.assignee_id ? null : a?.department ?? null,
       handoff: a?.handoff_by && toMe && a.handoff_by !== user.personId
-        ? { by: nameOf(a.handoff_by) ?? "Un collega", note: a.handoff_note, at: a.handoff_at }
+        ? { by: nameOf(a.handoff_by) ?? tx("aColleague"), note: a.handoff_note, at: a.handoff_at }
         : null,
       isTitolare: team.isTitolare,
     };

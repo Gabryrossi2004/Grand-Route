@@ -54,18 +54,22 @@ export const MAX_FILE_BYTES = 25 * 1024 * 1024;
 export const MAX_FILES = 20;
 
 // Data come nelle email: oggi l'ora, quest'anno giorno e mese, altrimenti la data completa
-export function mailDate(iso: string, now = new Date()): string {
+export function mailDate(iso: string, locale = "it-IT", now = new Date()): string {
   const d = new Date(iso);
   const sameDay = d.toDateString() === now.toDateString();
-  if (sameDay) return d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
-  if (d.getFullYear() === now.getFullYear()) return d.toLocaleDateString("it-IT", { day: "numeric", month: "short", timeZone: "Europe/Rome" });
-  return d.toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit", year: "2-digit", timeZone: "Europe/Rome" });
+  if (sameDay) return d.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
+  if (d.getFullYear() === now.getFullYear()) return d.toLocaleDateString(locale, { day: "numeric", month: "short", timeZone: "Europe/Rome" });
+  return d.toLocaleDateString(locale, { day: "2-digit", month: "2-digit", year: "2-digit", timeZone: "Europe/Rome" });
 }
-export const mailDateFull = (iso: string) =>
-  new Date(iso).toLocaleString("it-IT", { weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
+export const mailDateFull = (iso: string, locale = "it-IT") =>
+  new Date(iso).toLocaleString(locale, { weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
 
-export const fileSize = (n: number | null | undefined) =>
-  !n ? "" : n >= 1_000_000 ? `${(n / 1_000_000).toFixed(1).replace(".", ",")} MB` : `${Math.max(1, Math.round(n / 1000))} KB`;
+export const fileSize = (n: number | null | undefined, locale = "it-IT") =>
+  !n
+    ? ""
+    : n >= 1_000_000
+      ? `${(n / 1_000_000).toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} MB`
+      : `${Math.max(1, Math.round(n / 1000))} KB`;
 
 // Nome di file sicuro per l'archivio (resta leggibile)
 export const safeFileName = (name: string) =>

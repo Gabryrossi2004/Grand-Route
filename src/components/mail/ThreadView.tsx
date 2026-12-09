@@ -7,9 +7,12 @@ import { Archive, ArrowLeft, Download, FileText, Forward, Hand, Inbox, Lock, Loc
 import Composer from "@/components/mail/Composer";
 import OrderCard from "@/components/orders/OrderCard";
 import { addParticipant, assignDepartment, assignThread, attachmentUrl, forwardMessage, setThreadPrivate, setThreadState, summarizeWithZefiro } from "@/lib/actions/mail";
-import { DEPARTMENTS, departmentLabel, fileSize, initials, mailDateFull, type MailAttachment, type MailMessage } from "@/lib/mail/shared";
+import { DEPARTMENTS, fileSize, initials, mailDateFull, type MailAttachment, type MailMessage } from "@/lib/mail/shared";
 import type { OrderPartner, OrderRow } from "@/lib/orders/shared";
 import type { MailSummary } from "@/lib/mailAi";
+import { useI18n, useTexts } from "@/components/I18nProvider";
+import { fill } from "@/lib/i18n/texts";
+import { MAIL_TEXTS } from "./mail.texts";
 
 type Person = { id: string; name: string };
 
@@ -40,6 +43,7 @@ function Body({ text }: { text: string }) {
 }
 
 function Attachments({ list, thumbs }: { list: MailAttachment[]; thumbs: Record<string, string> }) {
+  const { locale } = useI18n();
   const [busy, setBusy] = useState<string | null>(null);
   if (!list.length) return null;
   const open = async (a: MailAttachment) => {
@@ -62,7 +66,7 @@ function Attachments({ list, thumbs }: { list: MailAttachment[]; thumbs: Record<
             <FileText size={18} className="shrink-0 text-gr-accent-strong" />
             <span className="min-w-0">
               <span className="block max-w-[14rem] truncate font-medium text-slate-800">{a.name}</span>
-              <span className="text-xs text-slate-500">{fileSize(a.size_bytes)}</span>
+              <span className="text-xs text-slate-500">{fileSize(a.size_bytes, locale)}</span>
             </span>
             <Download size={15} className={`shrink-0 ${busy === a.id ? "animate-pulse" : ""} text-slate-400`} />
           </button>
@@ -100,6 +104,8 @@ function TeamBar({
   onDept: (department: string, note: string) => void;
   onPrivate: (v: boolean) => void;
 }) {
+  const t = useTexts(MAIL_TEXTS);
+  const deptName = (id: string) => (DEPARTMENTS.some((d) => d.id === id) ? t(`dept_${id as (typeof DEPARTMENTS)[number]["id"]}` as const) : id);
   const assignee = team.people.find((p) => p.id === team.assigneeId);
   const mineNow = team.assigneeId === mePerson;
   const colleagues = team.people.filter((p) => p.id !== mePerson);
@@ -108,28 +114,28 @@ function TeamBar({
     <div className="mt-3 space-y-2">
       {team.handoff && (
         <div className="rounded-xl border border-gr-accent bg-[#fff6e3] px-4 py-3 text-sm text-slate-800">
-          <p className="flex items-center gap-2 font-semibold text-gr-accent-deep"><Hand size={15} /> {team.handoff.by} {team.department ? "ha passato questa conversazione al tuo reparto" : "ti ha passato questa conversazione"}</p>
+          <p className="flex items-center gap-2 font-semibold text-gr-accent-deep"><Hand size={15} /> {team.handoff.by} {team.department ? t("passedToDept") : t("passedToYou")}</p>
           {team.handoff.note && <p className="mt-1 whitespace-pre-wrap">«{team.handoff.note}»</p>}
-          <p className="mt-1 text-xs text-slate-500">La nota è interna: il partner non la vede.</p>
+          <p className="mt-1 text-xs text-slate-500">{t("noteInternal")}</p>
         </div>
       )}
       <div className="flex flex-wrap items-center gap-2 rounded-xl bg-gr-cream px-3 py-2 text-sm">
         <span className="flex items-center gap-1.5 text-slate-600">
-          <Users size={15} className="text-gr-accent-deep" /> Lo segue:
+          <Users size={15} className="text-gr-accent-deep" /> {t("followedBy")}
           <strong className="text-slate-900">
-            {mineNow ? "tu" : assignee?.name ?? (team.department ? `reparto ${departmentLabel(team.department)}` : "nessuno (posta generale)")}
+            {mineNow ? t("you") : assignee?.name ?? (team.department ? fill(t("deptLower"), { name: deptName(team.department) }) : t("nobodyGeneral"))}
           </strong>
-          {team.isPrivate && <span className="rounded bg-gr-primary px-1.5 text-[11px] font-semibold uppercase text-white">Privata</span>}
+          {team.isPrivate && <span className="rounded bg-gr-primary px-1.5 text-[11px] font-semibold uppercase text-white">{t("private")}</span>}
         </span>
         <span className="ml-auto flex flex-wrap gap-1.5">
           {!mineNow && (
             <button type="button" disabled={pending} onClick={() => onAssign(mePerson, "")} className={btn}>
-              <Hand size={14} /> Prendi in carico
+              <Hand size={14} /> {t("takeOn")}
             </button>
           )}
           {colleagues.length > 0 && (
             <button type="button" disabled={pending} onClick={() => { setPassing(!passing); setPassTo(null); }} className={btn} aria-expanded={passing}>
-              <Send size={14} /> Passa a un collega
+              <Send size={14} /> {t("passToColleague")}
             </button>
           )}
           {team.isTitolare && (
@@ -138,16 +144,16 @@ function TeamBar({
               disabled={pending}
               onClick={() => onPrivate(!team.isPrivate)}
               className={btn}
-              title={team.isPrivate ? "Torna visibile agli altri titolari" : "La vedi e la segui solo tu: gli altri titolari e i colleghi non la vedono"}
+              title={team.isPrivate ? t("privateOffHint") : t("privateOnHint")}
             >
-              {team.isPrivate ? <LockOpen size={14} /> : <Lock size={14} />} {team.isPrivate ? "Togli privata" : "Rendi privata"}
+              {team.isPrivate ? <LockOpen size={14} /> : <Lock size={14} />} {team.isPrivate ? t("makePublic") : t("makePrivate")}
             </button>
           )}
         </span>
       </div>
       {passing && (
         <div className="space-y-2 rounded-xl border border-gr-line bg-white p-3 text-sm">
-          <p className="font-medium text-slate-700">A chi la passi? Una persona</p>
+          <p className="font-medium text-slate-700">{t("passWhoPerson")}</p>
           <div className="flex flex-wrap gap-1.5">
             {colleagues.map((p) => (
               <button key={p.id} type="button" onClick={() => setPassTo(p.id)} aria-pressed={passTo === p.id} className={`rounded-full border px-3 py-1 ${passTo === p.id ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line bg-white text-gr-primary"}`}>
@@ -155,27 +161,27 @@ function TeamBar({
               </button>
             ))}
           </div>
-          <p className="font-medium text-slate-700">Oppure a un reparto</p>
+          <p className="font-medium text-slate-700">{t("orDept")}</p>
           <div className="flex flex-wrap gap-1.5">
             {DEPARTMENTS.map((d) => (
               <button key={d.id} type="button" onClick={() => setPassTo(`dept:${d.id}`)} aria-pressed={passTo === `dept:${d.id}`} className={`rounded-full border px-3 py-1 ${passTo === `dept:${d.id}` ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line bg-white text-gr-primary"}`}>
-                {d.label}
+                {t(`dept_${d.id}` as const)}
               </button>
             ))}
           </div>
-          <textarea value={passNote} onChange={(e) => setPassNote(e.target.value)} rows={2} maxLength={1000} placeholder="Nota per il collega (facoltativa, il partner non la vede)" className="w-full rounded-lg border border-slate-300 px-3 py-2" />
+          <textarea value={passNote} onChange={(e) => setPassNote(e.target.value)} rows={2} maxLength={1000} placeholder={t("passNotePh")} className="w-full rounded-lg border border-slate-300 px-3 py-2" />
           <div className="flex flex-wrap items-center gap-2">
             <button type="button" disabled={pending || !passTo} onClick={() => (passTo?.startsWith("dept:") ? onDept(passTo.slice(5), passNote) : onAssign(passTo, passNote))} className="rounded-full bg-gr-primary px-4 py-1.5 font-semibold text-white disabled:opacity-50">
-              Passa la conversazione
+              {t("passIt")}
             </button>
             {team.assigneeId && (
               <button type="button" disabled={pending} onClick={() => onAssign(null, "")} className="px-2 text-slate-600 underline">
-                Rimettila nella posta generale
+                {t("backToGeneral")}
               </button>
             )}
-            <button type="button" onClick={() => setPassing(false)} className="px-2 text-slate-600">Annulla</button>
+            <button type="button" onClick={() => setPassing(false)} className="px-2 text-slate-600">{t("cancel")}</button>
           </div>
-          {!team.isTitolare && <p className="text-xs text-slate-500">Dopo averla passata non la vedrai più: la vedranno chi la riceve e i titolari.</p>}
+          {!team.isTitolare && <p className="text-xs text-slate-500">{t("afterPassing")}</p>}
         </div>
       )}
     </div>
@@ -211,6 +217,8 @@ export default function ThreadView({
   partners: OrderPartner[];
   invoiceBase: string;
 }) {
+  const t = useTexts(MAIL_TEXTS);
+  const { locale } = useI18n();
   const router = useRouter();
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -228,7 +236,7 @@ export default function ThreadView({
 
   // Chi ha scritto: «Tu», il collega per nome, oppure la persona e l'agenzia del partner
   const nameOf = (id: string | null, person?: string | null) => {
-    if ((person ?? id) === mePerson) return "Tu";
+    if ((person ?? id) === mePerson) return t("youCap");
     if (person && authors[person]) return authors[person];
     return people.find((p) => p.id === id)?.name ?? "Grand Route";
   };
@@ -249,7 +257,7 @@ export default function ThreadView({
     start(async () => {
       setError(null);
       const r = await fn();
-      if (!r.ok) setError(r.error ?? "Errore");
+      if (!r.ok) setError(r.error ?? t("error"));
       else {
         after?.();
         router.refresh();
@@ -261,27 +269,27 @@ export default function ThreadView({
   return (
     <div>
       <Link href={base} className="mb-3 flex w-fit items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-800">
-        <ArrowLeft size={14} /> Posta
+        <ArrowLeft size={14} /> {t("mail")}
       </Link>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <h1 className="break-words text-2xl font-semibold text-gr-primary sm:text-3xl">{thread.subject}</h1>
-          <p className="mt-1 text-sm text-slate-600">Con {others.map((p) => p.name).join(", ") || "—"}</p>
+          <p className="mt-1 text-sm text-slate-600">{fill(t("with"), { names: others.map((p) => p.name).join(", ") || "—" })}</p>
         </div>
       </div>
       <div className="mt-3 flex flex-wrap gap-1 border-y border-gr-sand py-1.5">
         <button type="button" disabled={pending} onClick={() => act(() => setThreadState(thread.id, { starred: !thread.starred }))} className={tool}>
-          <Star size={15} className={thread.starred ? "fill-gr-accent-strong text-gr-accent-strong" : ""} /> {thread.starred ? "Togli dai preferiti" : "Aggiungi ai preferiti"}
+          <Star size={15} className={thread.starred ? "fill-gr-accent-strong text-gr-accent-strong" : ""} /> {thread.starred ? t("unstar") : t("star")}
         </button>
         <button type="button" disabled={pending} onClick={() => act(() => setThreadState(thread.id, { archived: !thread.archived }), () => !thread.archived && router.push(base))} className={tool}>
-          {thread.archived ? <Inbox size={15} /> : <Archive size={15} />} {thread.archived ? "Riporta in arrivo" : "Archivia"}
+          {thread.archived ? <Inbox size={15} /> : <Archive size={15} />} {thread.archived ? t("backToInbox") : t("archive")}
         </button>
         <button type="button" disabled={pending} onClick={() => act(() => setThreadState(thread.id, { read: false }), () => router.push(base))} className={tool}>
-          <Mail size={15} /> Segna come non letto
+          <Mail size={15} /> {t("markUnread")}
         </button>
-        <button type="button" onClick={() => setAdding((v) => !v)} className={tool}><UserPlus size={15} /> Aggiungi un partner</button>
+        <button type="button" onClick={() => setAdding((v) => !v)} className={tool}><UserPlus size={15} /> {t("addPartner")}</button>
         <button type="button" disabled={pending} onClick={() => start(async () => { setError(null); const r = await summarizeWithZefiro(thread.id); if (r.ok) setSummary(r.summary); else setError(r.error); })} className={`${tool} text-gr-accent-deep`}>
-          <Sparkles size={15} /> Riassumi con Zefiro
+          <Sparkles size={15} /> {t("summarize")}
         </button>
       </div>
       {adding && (
@@ -291,7 +299,7 @@ export default function ThreadView({
               + {p.name}
             </button>
           ))}
-          <span className="w-full text-xs text-slate-500">Chi aggiungi vede anche i messaggi precedenti della conversazione.</span>
+          <span className="w-full text-xs text-slate-500">{t("addedSeesAll")}</span>
         </div>
       )}
       {team && (
@@ -326,13 +334,13 @@ export default function ThreadView({
       {summary && (
         <div className="mt-3 rounded-2xl border border-gr-line bg-gr-paper-2 p-4 text-sm text-slate-700">
           <div className="flex items-start justify-between gap-2">
-            <p className="flex items-center gap-2 font-semibold text-gr-accent-deep"><Sparkles size={15} /> Riassunto di Zefiro</p>
-            <button type="button" onClick={() => setSummary(null)} className="text-slate-400" aria-label="Chiudi"><X size={16} /></button>
+            <p className="flex items-center gap-2 font-semibold text-gr-accent-deep"><Sparkles size={15} /> {t("summaryTitle")}</p>
+            <button type="button" onClick={() => setSummary(null)} className="text-slate-400" aria-label={t("close")}><X size={16} /></button>
           </div>
           <p className="mt-1">{summary.summary}</p>
-          {summary.agreed.length > 0 && (<><p className="mt-2 font-medium text-slate-800">Concordato</p><ul className="list-disc pl-5">{summary.agreed.map((a) => <li key={a}>{a}</li>)}</ul></>)}
-          {summary.open.length > 0 && (<><p className="mt-2 font-medium text-slate-800">In sospeso</p><ul className="list-disc pl-5">{summary.open.map((a) => <li key={a}>{a}</li>)}</ul></>)}
-          <p className="mt-2 text-xs text-slate-400">Zefiro può sbagliare: fa fede il testo dei messaggi.</p>
+          {summary.agreed.length > 0 && (<><p className="mt-2 font-medium text-slate-800">{t("agreed")}</p><ul className="list-disc pl-5">{summary.agreed.map((a) => <li key={a}>{a}</li>)}</ul></>)}
+          {summary.open.length > 0 && (<><p className="mt-2 font-medium text-slate-800">{t("open")}</p><ul className="list-disc pl-5">{summary.open.map((a) => <li key={a}>{a}</li>)}</ul></>)}
+          <p className="mt-2 text-xs text-slate-400">{t("mayBeWrong")}</p>
         </div>
       )}
       {error && <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
@@ -344,12 +352,12 @@ export default function ThreadView({
       )}
 
       <div className="mt-4" id="rispondi">
-        <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-gr-primary"><MailOpen size={16} /> Rispondi a tutti</p>
+        <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-gr-primary"><MailOpen size={16} /> {t("replyAll")}</p>
         <Composer threadId={thread.id} base={base} compact />
       </div>
 
       <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-slate-500">
-        Conversazione · {realMessages.length === 1 ? "1 messaggio" : `${realMessages.length} messaggi`}, dal più recente
+        {realMessages.length === 1 ? t("convOne") : fill(t("convMany"), { n: realMessages.length })}
       </p>
 
       <div className="mt-2 space-y-3">
@@ -357,12 +365,12 @@ export default function ThreadView({
           <Fragment key={m.id}>
             {hidden.length > 0 && idx === visible.length - 1 && (
               <button type="button" onClick={() => setShowAll(true)} className="w-full rounded-xl border border-dashed border-gr-line py-2 text-sm font-medium text-gr-primary hover:bg-gr-cream">
-                Mostra {hidden.length} messaggi precedenti
+                {fill(t("showEarlier"), { n: hidden.length })}
               </button>
             )}
             {m.kind === "evento" ? (
               <p className="px-2 text-center text-xs text-slate-500">
-                <span className="font-medium text-slate-600">{nameOf(m.author_id, m.author_person)}</span> · {m.body} · {mailDateFull(m.created_at)}
+                <span className="font-medium text-slate-600">{nameOf(m.author_id, m.author_person)}</span> · {m.body} · {mailDateFull(m.created_at, locale)}
               </p>
             ) : (
               <article className="rounded-2xl border border-gr-line bg-white p-4 shadow-sm">
@@ -377,7 +385,7 @@ export default function ThreadView({
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-baseline justify-between gap-x-3">
                       <span className="font-semibold text-slate-900">{nameOf(m.author_id, m.author_person)}</span>
-                      <span className="text-xs text-slate-500">{mailDateFull(m.created_at)}</span>
+                      <span className="text-xs text-slate-500">{mailDateFull(m.created_at, locale)}</span>
                     </span>
                     {!(expanded[m.id] ?? openByDefault(m.id, idx)) && (
                       <span className="block truncate text-sm text-slate-500">
@@ -393,12 +401,12 @@ export default function ThreadView({
                     <Attachments list={byMessage(m.id)} thumbs={thumbs} />
                     <div className="mt-3 flex gap-2">
                       <button type="button" onClick={() => { setForwarding(m.id); setFwTo([]); setFwNote(""); }} className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-gr-primary">
-                        <Forward size={14} /> Inoltra
+                        <Forward size={14} /> {t("forward")}
                       </button>
                     </div>
                     {forwarding === m.id && (
                       <div className="mt-2 space-y-2 rounded-xl bg-gr-cream p-3 text-sm">
-                        <p className="font-medium text-slate-700">Inoltra a</p>
+                        <p className="font-medium text-slate-700">{t("forwardTo")}</p>
                         <div className="flex flex-wrap gap-1.5">
                           {partners.map((p) => (
                             <button key={p.user_id} type="button" onClick={() => setFwTo(fwTo.includes(p.user_id) ? fwTo.filter((x) => x !== p.user_id) : [...fwTo, p.user_id])} aria-pressed={fwTo.includes(p.user_id)} className={`rounded-full border px-3 py-1 ${fwTo.includes(p.user_id) ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line bg-white text-gr-primary"}`}>
@@ -406,12 +414,12 @@ export default function ThreadView({
                             </button>
                           ))}
                         </div>
-                        <textarea value={fwNote} onChange={(e) => setFwNote(e.target.value)} rows={2} placeholder="Aggiungi una nota (facoltativa)" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2" />
+                        <textarea value={fwNote} onChange={(e) => setFwNote(e.target.value)} rows={2} placeholder={t("addNotePh")} className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2" />
                         <div className="flex gap-2">
                           <button type="button" disabled={pending || fwTo.length === 0} onClick={() => start(async () => { setError(null); const r = await forwardMessage(m.id, fwTo, fwNote); if (!r.ok) setError(r.error); else router.push(`${base}/${r.threadId}`); })} className="rounded-full bg-gr-primary px-4 py-1.5 font-semibold text-white disabled:opacity-50">
-                            Inoltra con gli allegati
+                            {t("forwardWithFiles")}
                           </button>
-                          <button type="button" onClick={() => setForwarding(null)} className="px-2 text-slate-600">Annulla</button>
+                          <button type="button" onClick={() => setForwarding(null)} className="px-2 text-slate-600">{t("cancel")}</button>
                         </div>
                       </div>
                     )}

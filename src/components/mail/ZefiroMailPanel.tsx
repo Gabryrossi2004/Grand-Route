@@ -5,9 +5,12 @@ import Link from "next/link";
 import { Loader2, Sparkles, X } from "lucide-react";
 import { askZefiroMail } from "@/lib/actions/mail";
 import type { MailAskResult } from "@/lib/mailAi";
+import { useTexts } from "@/components/I18nProvider";
+import { MAIL_TEXTS } from "./mail.texts";
 
 // Zefiro (facoltativo): scrivi cosa cerchi nella posta, lui legge i messaggi trovati e risponde con i link
 export default function ZefiroMailPanel({ base }: { base: string }) {
+  const t = useTexts(MAIL_TEXTS);
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [res, setRes] = useState<{ result: MailAskResult; threads: Record<string, { thread_id: string; subject: string }> } | null>(null);
@@ -16,14 +19,14 @@ export default function ZefiroMailPanel({ base }: { base: string }) {
   if (!open)
     return (
       <button type="button" onClick={() => setOpen(true)} className="inline-flex items-center gap-1.5 rounded-full border border-gr-accent-strong px-4 py-2 text-sm font-semibold text-gr-accent-deep hover:bg-gr-cream">
-        <Sparkles size={15} /> Chiedi a Zefiro
+        <Sparkles size={15} /> {t("askZefiro")}
       </button>
     );
   return (
     <div className="w-full rounded-2xl border border-gr-accent-strong bg-gr-paper-2 p-4">
       <div className="flex items-start justify-between gap-2">
-        <p className="flex items-center gap-2 text-sm font-semibold text-gr-accent-deep"><Sparkles size={15} /> Zefiro cerca nella tua posta</p>
-        <button type="button" onClick={() => setOpen(false)} className="text-slate-400" aria-label="Chiudi"><X size={16} /></button>
+        <p className="flex items-center gap-2 text-sm font-semibold text-gr-accent-deep"><Sparkles size={15} /> {t("zefiroSearches")}</p>
+        <button type="button" onClick={() => setOpen(false)} className="text-slate-400" aria-label={t("close")}><X size={16} /></button>
       </div>
       <form
         className="mt-2 flex flex-wrap gap-2"
@@ -37,9 +40,9 @@ export default function ZefiroMailPanel({ base }: { base: string }) {
           });
         }}
       >
-        <input value={q} onChange={(e) => setQ(e.target.value)} maxLength={500} placeholder="Es. quanto abbiamo concordato con Best NCC per il transfer Deluca?" className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} maxLength={500} placeholder={t("askPh")} className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent" />
         <button disabled={pending || q.trim().length < 3} className="inline-flex items-center gap-2 rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">
-          {pending && <Loader2 size={14} className="animate-spin" />} Chiedi
+          {pending && <Loader2 size={14} className="animate-spin" />} {t("ask")}
         </button>
       </form>
       {error && <p className="mt-2 text-sm text-red-700">{error}</p>}
@@ -58,7 +61,7 @@ export default function ZefiroMailPanel({ base }: { base: string }) {
               })}
             </ul>
           )}
-          <p className="mt-2 text-xs text-slate-400">Zefiro legge solo la tua posta e può sbagliare: apri il messaggio per controllare.</p>
+          <p className="mt-2 text-xs text-slate-400">{t("zefiroReadsOnly")}</p>
         </div>
       )}
     </div>
