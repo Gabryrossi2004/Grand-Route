@@ -89,12 +89,12 @@ export default function ModulesCard({
                   on ? "border-[#233c5e] bg-[#233c5e]/5 ring-1 ring-[#233c5e]" : "border-slate-300 bg-white hover:border-[#cda876]"
                 }`}
               >
-                <span className="flex items-center gap-2 text-sm font-semibold text-slate-800">
+                <span className="flex flex-wrap items-center gap-x-2 gap-y-1 pr-5 text-sm font-semibold text-slate-800">
                   {p.label}
                   {suggested === p.id && (
-                    <span className="rounded-full bg-[#f2e2c4] px-2 py-0.5 text-[11px] font-semibold text-[#6b5f4a]">Il tuo profilo</span>
+                    <span className="whitespace-nowrap rounded-full bg-[#f2e2c4] px-2 py-0.5 text-[11px] font-semibold text-[#6b5f4a]">Il tuo profilo</span>
                   )}
-                  {on && <Check size={15} className="ml-auto text-[#233c5e]" aria-hidden />}
+                  {on && <Check size={15} className="absolute right-3 top-3 text-[#233c5e]" aria-hidden />}
                 </span>
                 <span className="mt-1 block text-xs text-slate-500">{p.description}</span>
               </button>
