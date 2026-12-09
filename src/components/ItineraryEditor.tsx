@@ -33,7 +33,8 @@ import {
   Trash2,
 } from "lucide-react";
 import type { Activity, ActivityPhoto, ActivityTemplate, TripDay, TripDocument } from "@/lib/types";
-import { activityTypes, detailFieldLabel, visibleDetailEntries } from "@/lib/activityTypes";
+import { activityTypeLabel, activityTypes, detailFieldLabel, labelIn, visibleDetailEntries } from "@/lib/activityTypes";
+import { fill, type TFn } from "@/lib/i18n/texts";
 import { richTextClassName, toSafeHtml } from "@/lib/richText";
 import { sanitizeHtml } from "@/lib/sanitize";
 import DropzoneUpload from "@/components/DropzoneUpload";
@@ -70,6 +71,8 @@ import {
   type DaySnapshot,
 } from "@/lib/actions/itineraryDelete";
 import RichTextEditor from "@/components/LazyRichTextEditor";
+import { useI18n, useTexts } from "@/components/I18nProvider";
+import { ITINERARY_TEXTS } from "./ItineraryEditor.texts";
 
 type ActivityWithPhotos = Activity & { activity_photos: ActivityPhoto[] };
 type DayWithActivities = TripDay & { activities: ActivityWithPhotos[] };
@@ -85,9 +88,15 @@ type UndoToast = {
   message?: string;
 };
 
-function dayLabel(day: DayWithActivities, index: number, long = false) {
-  if (!day.day_date) return `Giorno ${index + 1}`;
-  return new Date(day.day_date).toLocaleDateString("it-IT", {
+function dayLabel(
+  day: DayWithActivities,
+  index: number,
+  long: boolean,
+  t: TFn<typeof ITINERARY_TEXTS>,
+  locale: string,
+) {
+  if (!day.day_date) return fill(t("dayN"), { n: index + 1 });
+  return new Date(day.day_date).toLocaleDateString(locale, {
     weekday: long ? "long" : "short",
     day: "numeric",
     month: long ? "long" : "short",
@@ -107,6 +116,8 @@ export default function ItineraryEditor({
   documentsByActivity: Record<string, ActivityDocument[]>;
   mode?: "activities" | "days";
 }) {
+  const t = useTexts(ITINERARY_TEXTS);
+  const { locale } = useI18n();
   const [selectedDayId, setSelectedDayId] = useState<string | null>(days[0]?.id ?? null);
   const todayStr = new Date().toISOString().slice(0, 10);
   const [draggedDayId, setDraggedDayId] = useState<string | null>(null);
@@ -160,7 +171,7 @@ export default function ItineraryEditor({
       unhide(toast.kind, toast.id);
       dropToast(toast.key);
     } catch {
-      patchToast(toast.key, { state: "error", message: "Connessione interrotta: ricarica la pagina." });
+      patchToast(toast.key, { state: "error", message: t("connLostReload") });
       scheduleDismiss(toast.key, 6000);
     }
   }
@@ -188,7 +199,7 @@ export default function ItineraryEditor({
       scheduleDismiss(key);
     } catch {
       unhide(kind, id);
-      patchToast(key, { state: "error", message: "Connessione interrotta: non ho eliminato nulla. Riprova." });
+      patchToast(key, { state: "error", message: t("connLostNothingDeleted") });
       scheduleDismiss(key, 6000);
     }
   }
@@ -229,10 +240,10 @@ export default function ItineraryEditor({
           <StartDateControl tripId={tripId} firstDate={visibleDays[0]?.day_date ?? null} hasDays={visibleDays.length > 0} />
           <form action={addDay.bind(null, tripId)}>
             <SubmitButton
-              pendingLabel="Aggiungo…"
+              pendingLabel={t("adding")}
               className="w-full rounded-md bg-slate-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-60"
             >
-              + Aggiungi giorno
+              {t("addDay")}
             </SubmitButton>
           </form>
         </div>
@@ -280,11 +291,11 @@ export default function ItineraryEditor({
             onDeleteActivity={(activity) => removeItem("activity", activity.id, activity.title)}
             onDeleteDay={() => {
               const index = visibleDays.findIndex((d) => d.id === selectedDay.id);
-              void removeItem("day", selectedDay.id, dayLabel(selectedDay, index, true));
+              void removeItem("day", selectedDay.id, dayLabel(selectedDay, index, true, t, locale));
             }}
           />
         ) : (
-          <p className="text-sm text-slate-500">Aggiungi il primo giorno per iniziare l&apos;itinerario.</p>
+          <p className="text-sm text-slate-500">{t("addFirstDay")}</p>
         )}
       </div>
 
@@ -296,12 +307,12 @@ export default function ItineraryEditor({
                 {toast.state === "error"
                   ? toast.message
                   : toast.state === "undoing" || toast.undoRequested
-                    ? `Ripristino «${toast.label}»…`
-                    : `«${toast.label}» ${toast.kind === "day" ? "eliminato" : "eliminata"}`}
+                    ? fill(t("restoring"), { label: toast.label })
+                    : fill(t(toast.kind === "day" ? "dayDeleted" : "activityDeleted"), { label: toast.label })}
               </span>
               {(toast.state === "deleting" || toast.state === "ready") && !toast.undoRequested && (
                 <button type="button" onClick={() => requestUndo(toast.key)} className="shrink-0 font-semibold text-gr-accent-soft hover:text-gr-line">
-                  Annulla
+                  {t("undo")}
                 </button>
               )}
             </div>
@@ -337,6 +348,8 @@ function DaySidebarItem({
   onDragEnd: () => void;
   onDrop: () => void;
 }) {
+  const t = useTexts(ITINERARY_TEXTS);
+  const { lang, locale } = useI18n();
   const [isEditingTitle, setIsEditingTitle] = useState(false);
   const [titleInput, setTitleInput] = useState(day.title ?? "");
   const titleInputRef = useRef<HTMLInputElement>(null);
@@ -372,7 +385,7 @@ function DaySidebarItem({
         e.preventDefault();
         onDrop();
       }}
-      title="Trascina per scambiare il contenuto con un altro giorno"
+      title={t("dragSwapDay")}
       className={`cursor-grab rounded-lg border px-3 py-2 text-left transition active:cursor-grabbing ${
         isDragOver
           ? "border-gr-accent bg-gr-sand ring-2 ring-gr-accent-soft"
@@ -384,15 +397,15 @@ function DaySidebarItem({
       <div className="flex items-center justify-between gap-2">
         <p className="flex items-center gap-1 text-xs uppercase text-slate-500">
           <GripVertical size={12} className="text-slate-300" />
-          Giorno {index + 1}
+          {fill(t("dayN"), { n: index + 1 })}
         </p>
         {isToday && (
           <span className="rounded-full bg-gr-primary px-2 py-0.5 text-[10px] font-semibold text-white">
-            Oggi
+            {t("today")}
           </span>
         )}
       </div>
-      <p className="text-sm font-medium capitalize text-slate-900">{dayLabel(day, index, true)}</p>
+      <p className="text-sm font-medium capitalize text-slate-900">{dayLabel(day, index, true, t, locale)}</p>
       {isEditingTitle ? (
         <input
           ref={titleInputRef}
@@ -412,7 +425,7 @@ function DaySidebarItem({
               setIsEditingTitle(false);
             }
           }}
-          placeholder="Titolo del giorno (es. Benvenuti!)"
+          placeholder={t("dayTitlePh")}
           className="mt-1 w-full rounded border border-gr-accent-soft px-1.5 py-0.5 text-xs outline-none"
         />
       ) : (
@@ -425,7 +438,7 @@ function DaySidebarItem({
               key={type}
               className="h-2 w-2 rounded-full"
               style={{ backgroundColor: activityTypes[type].color }}
-              title={activityTypes[type].label}
+              title={activityTypeLabel(type, lang)}
             />
           ))}
         </div>
@@ -457,6 +470,8 @@ function DayPanel({
   onActivityDragEnd: () => void;
   onDeleteDay: () => void;
 }) {
+  const t = useTexts(ITINERARY_TEXTS);
+  const { locale } = useI18n();
   const [editingActivityId, setEditingActivityId] = useState<string | null>(null);
   const [collapsedIds, setCollapsedIds] = useState<Set<string>>(new Set());
   const [isAddingActivity, setIsAddingActivity] = useState(false);
@@ -558,10 +573,10 @@ function DayPanel({
                 role="button"
                 tabIndex={0}
                 onDoubleClick={() => setIsEditingStartDate(true)}
-                title="Doppio click per impostare la data di partenza: sposta tutte le date dell'itinerario di conseguenza"
+                title={t("dblClickStartDate")}
                 className="cursor-pointer rounded hover:bg-gr-cream"
               >
-                {dayLabel(day, 0, true)}
+                {dayLabel(day, 0, true, t, locale)}
               </span>
               {isEditingStartDate && (
                 <MiniDatePicker
@@ -577,7 +592,7 @@ function DayPanel({
               )}
             </span>
           ) : (
-            dayLabel(day, 0, true)
+            dayLabel(day, 0, true, t, locale)
           )}
           {" "}
           {isEditingDayTitle ? (
@@ -597,7 +612,7 @@ function DayPanel({
                   setIsEditingDayTitle(false);
                 }
               }}
-              placeholder="Titolo del giorno (es. Benvenuti!)"
+              placeholder={t("dayTitlePh")}
               className="ml-1 rounded border border-gr-accent-soft px-1.5 py-0.5 text-sm font-normal normal-case outline-none"
             />
           ) : (
@@ -605,10 +620,10 @@ function DayPanel({
               role="button"
               tabIndex={0}
               onClick={() => setIsEditingDayTitle(true)}
-              title="Clicca per modificare il titolo del giorno"
+              title={t("clickEditDayTitle")}
               className="cursor-pointer rounded font-normal normal-case text-slate-500 hover:bg-gr-cream"
             >
-              {day.title ? `— ${day.title}` : "+ aggiungi titolo"}
+              {day.title ? `— ${day.title}` : t("addTitle")}
             </span>
           )}
         </h3>
@@ -621,11 +636,11 @@ function DayPanel({
             >
               {allExpanded ? (
                 <>
-                  <ChevronsUp size={12} /> Chiudi tutte
+                  <ChevronsUp size={12} /> {t("collapseAll")}
                 </>
               ) : (
                 <>
-                  <ChevronsDown size={12} /> Apri tutte
+                  <ChevronsDown size={12} /> {t("expandAll")}
                 </>
               )}
             </button>
@@ -635,7 +650,7 @@ function DayPanel({
             onClick={onDeleteDay}
             className="flex min-h-10 items-center gap-1 rounded-md px-2 text-sm text-red-500 hover:underline sm:min-h-0 sm:px-0 sm:text-xs"
           >
-            <Trash2 size={12} /> Elimina giorno
+            <Trash2 size={12} /> {t("deleteDay")}
           </button>
           {mode === "activities" && (
             <button
@@ -643,7 +658,7 @@ function DayPanel({
               onClick={() => setIsAddingActivity(true)}
               className="order-first flex min-h-11 w-full items-center justify-center gap-1 rounded-md bg-gr-primary px-3 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark sm:order-none sm:min-h-0 sm:w-auto"
             >
-              <Plus size={15} /> Attività
+              <Plus size={15} /> {t("activity")}
             </button>
           )}
         </div>
@@ -681,10 +696,10 @@ function DayPanel({
         </SortableContext>
       </DndContext>
       )}
-      {mode === "activities" && orderedActivities.length === 0 && <p className="mb-2 text-sm text-slate-500">Nessuna attività ancora.</p>}
+      {mode === "activities" && orderedActivities.length === 0 && <p className="mb-2 text-sm text-slate-500">{t("noActivities")}</p>}
 
       {isAddingActivity && (
-        <Modal title="Nuova attività" onClose={() => setIsAddingActivity(false)}>
+        <Modal title={t("newActivity")} onClose={() => setIsAddingActivity(false)}>
           <ActivityForm
             action={addActivity.bind(null, tripId, day.id)}
             templates={templates}
@@ -735,6 +750,8 @@ function SortableActivityRow({
   onDragStart: () => void;
   onDragEnd: () => void;
 }) {
+  const t = useTexts(ITINERARY_TEXTS);
+  const { lang } = useI18n();
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: activity.id,
     disabled: isEditing,
@@ -747,7 +764,7 @@ function SortableActivityRow({
   };
 
   const editModal = isEditing && (
-    <Modal title={`Modifica: ${activity.title}`} onClose={onCancelEdit} wide>
+    <Modal title={fill(t("editTitle"), { title: activity.title })} onClose={onCancelEdit} wide>
       <ActivityForm
         action={updateActivity.bind(null, tripId, activity.id)}
         templates={templates}
@@ -774,7 +791,7 @@ function SortableActivityRow({
         onDragStart={onDragStart}
         onDragEnd={onDragEnd}
         onDoubleClick={onEdit}
-        title="Trascina per spostare in un altro giorno · doppio click per modificare"
+        title={t("dragMoveActivity")}
         style={{ ...style, borderLeftColor: meta.color }}
         className="group overflow-hidden rounded-xl border-l-[5px] bg-white shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md"
       >
@@ -784,7 +801,7 @@ function SortableActivityRow({
           draggable={false}
           {...attributes}
           {...listeners}
-          aria-label="Trascina per riordinare"
+          aria-label={t("dragReorder")}
           className="shrink-0 cursor-grab touch-none p-2 text-slate-400 opacity-60 sm:p-1 sm:text-slate-300 sm:opacity-0 transition-opacity hover:text-slate-500 focus:opacity-100 group-hover:opacity-100 active:cursor-grabbing"
         >
           <GripVertical size={16} />
@@ -808,7 +825,7 @@ function SortableActivityRow({
             )}
             {activity.title}
             {hasTimeClash && (
-              <span title="Stesso orario di un'altra attività" className="ml-1.5 inline-block align-middle">
+              <span title={t("timeClash")} className="ml-1.5 inline-block align-middle">
                 <AlertTriangle size={13} className="text-amber-500" />
               </span>
             )}
@@ -828,7 +845,7 @@ function SortableActivityRow({
                 style={{ color: meta.color, backgroundColor: "white" }}
                 className="mb-1 inline-block rounded-full px-2 py-0.5 text-[13px] font-semibold shadow-sm"
               >
-                {meta.label}
+                {activityTypeLabel(activity.activity_type, lang)}
               </span>
               {activity.location && <p className="text-xs text-slate-500">{activity.location}</p>}
               {activity.description && (
@@ -841,8 +858,8 @@ function SortableActivityRow({
                 <dl className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
                   {detailEntries.map(([key, value]) => (
                     <div key={key} className="flex gap-1">
-                      <dt className="font-medium">{detailFieldLabel(activity.activity_type, key)}:</dt>
-                      <dd>{value}</dd>
+                      <dt className="font-medium">{detailFieldLabel(activity.activity_type, key, lang)}:</dt>
+                      <dd>{labelIn(String(value), lang)}</dd>
                     </div>
                   ))}
                 </dl>
@@ -854,7 +871,7 @@ function SortableActivityRow({
                 <form action={saveActivityToLibrary.bind(null, tripId, activity.id)}>
                   <button
                     type="submit"
-                    title="Salva in libreria"
+                    title={t("saveToLibrary")}
                     className="rounded-md p-3 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 active:scale-90 sm:p-2"
                   >
                     <BookmarkPlus size={18} />
@@ -863,7 +880,7 @@ function SortableActivityRow({
                 <form action={duplicateActivity.bind(null, tripId, dayId, activity.id)}>
                   <button
                     type="submit"
-                    title="Duplica attività"
+                    title={t("duplicate")}
                     className="rounded-md p-3 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 active:scale-90 sm:p-2"
                   >
                     <Copy size={18} />
@@ -872,7 +889,7 @@ function SortableActivityRow({
                 <button
                   type="button"
                   onClick={onEdit}
-                  title="Modifica"
+                  title={t("edit")}
                   className="rounded-md p-3 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 active:scale-90 sm:p-2"
                 >
                   <Pencil size={18} />
@@ -880,7 +897,7 @@ function SortableActivityRow({
                 <button
                   type="button"
                   onClick={onDelete}
-                  title="Elimina"
+                  title={t("delete")}
                   className="rounded-md p-3 text-red-500 transition hover:bg-red-50 active:scale-90 sm:p-2"
                 >
                   <Trash2 size={18} />
@@ -891,7 +908,7 @@ function SortableActivityRow({
                   <button
                     type="submit"
                     disabled={index === 0}
-                    title="Sposta su"
+                    title={t("moveUp")}
                     className="rounded-md border border-slate-300 p-3 text-slate-500 transition hover:bg-slate-100 active:scale-90 disabled:opacity-30 disabled:active:scale-100 sm:p-1.5"
                   >
                     <ChevronUp size={16} />
@@ -901,7 +918,7 @@ function SortableActivityRow({
                   <button
                     type="submit"
                     disabled={index === total - 1}
-                    title="Sposta giù"
+                    title={t("moveDown")}
                     className="rounded-md border border-slate-300 p-3 text-slate-500 transition hover:bg-slate-100 active:scale-90 disabled:opacity-30 disabled:active:scale-100 sm:p-1.5"
                   >
                     <ChevronDown size={16} />
@@ -954,7 +971,7 @@ function SortableActivityRow({
                   <form action={deleteDocument.bind(null, tripId, document.id, document.file_path)}>
                     <button
                       type="submit"
-                      title="Elimina documento"
+                      title={t("deleteDocument")}
                       className="shrink-0 rounded-md p-1.5 text-red-500 transition hover:bg-red-50 active:scale-90"
                     >
                       <Trash2 size={15} />
@@ -967,10 +984,10 @@ function SortableActivityRow({
 
           <div className="mt-3 grid max-w-xl gap-2 sm:grid-cols-2">
             <UploadForm action={uploadActivityPhoto.bind(null, tripId, activity.id)}>
-              <DropzoneUpload name="photo" accept="image/*" label="Carica foto" compressImages />
+              <DropzoneUpload name="photo" accept="image/*" label={t("uploadPhoto")} compressImages />
             </UploadForm>
             <UploadForm action={uploadDocument.bind(null, tripId, activity.id)}>
-              <DropzoneUpload name="file" label="Carica documento" />
+              <DropzoneUpload name="file" label={t("uploadDocument")} />
             </UploadForm>
           </div>
         </div>
@@ -983,6 +1000,7 @@ function SortableActivityRow({
 
 // Data di partenza dell'itinerario: scegliendola, tutte le altre date si calcolano da sole.
 function StartDateControl({ tripId, firstDate, hasDays }: { tripId: string; firstDate: string | null; hasDays: boolean }) {
+  const t = useTexts(ITINERARY_TEXTS);
   const [value, setValue] = useState(firstDate ?? "");
   const [shownFor, setShownFor] = useState(firstDate);
   const [pending, startTransition] = useTransition();
@@ -998,7 +1016,7 @@ function StartDateControl({ tripId, firstDate, hasDays }: { tripId: string; firs
   return (
     <div className="flex flex-col gap-1">
       <label htmlFor="start_day_date" className="text-xs font-medium text-slate-600">
-        Data di partenza
+        {t("startDate")}
       </label>
       <DateField
         id="start_day_date"
@@ -1016,7 +1034,7 @@ function StartDateControl({ tripId, firstDate, hasDays }: { tripId: string; firs
         className="rounded-md border border-slate-300 px-2 py-1.5 text-sm outline-none focus:border-gr-accent"
       />
       <p className="text-[11px] leading-snug text-slate-500">
-        {pending ? "Aggiorno le date…" : "Le date degli altri giorni si calcolano da sole."}
+        {pending ? t("updatingDates") : t("datesAuto")}
       </p>
     </div>
   );
@@ -1026,6 +1044,7 @@ function StartDateControl({ tripId, firstDate, hasDays }: { tripId: string; firs
 // Itinerario "per giornata intera": un solo blocco di testo per il giorno, con tutte le attività
 // elencate. Si salva da solo poco dopo l'ultima modifica.
 function DayBlockEditor({ tripId, dayId, initialHtml }: { tripId: string; dayId: string; initialHtml: string }) {
+  const t = useTexts(ITINERARY_TEXTS);
   const [html, setHtml] = useState(initialHtml);
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -1051,11 +1070,11 @@ function DayBlockEditor({ tripId, dayId, initialHtml }: { tripId: string; dayId:
 
   return (
     <div className="mb-2">
-      <RichTextEditor value={html} onChange={onChange} placeholder="Scrivi il programma della giornata: elenca le attività, magari con gli orari…" />
+      <RichTextEditor value={html} onChange={onChange} placeholder={t("dayBlockPh")} />
       <p className="mt-1 h-4 text-xs text-slate-500" aria-live="polite">
-        {status === "saving" && "Salvo…"}
-        {status === "saved" && "Salvato"}
-        {status === "error" && <span className="text-red-600">Non è stato possibile salvare: riprova.</span>}
+        {status === "saving" && t("savingShort")}
+        {status === "saved" && t("saved")}
+        {status === "error" && <span className="text-red-600">{t("saveError")}</span>}
       </p>
     </div>
   );
