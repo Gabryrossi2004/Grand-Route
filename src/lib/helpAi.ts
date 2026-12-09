@@ -16,9 +16,20 @@ export type HelpFaq = { question: string; answer: string };
 const Schema = z.object({
   answer: z
     .string()
-    .describe("Risposta in italiano semplice, concreta, massimo 90 parole. Indica dove cliccare (menu → voce → pulsante). Se non lo sai, scrivi solo che giri la domanda al team di Grand Route."),
+    .describe("Risposta in italiano semplice (o nella lingua chiesta all’inizio del messaggio), concreta, massimo 90 parole. Indica dove cliccare (menu → voce → pulsante). Se non lo sai, scrivi solo che giri la domanda al team di Grand Route."),
   known: z.boolean().describe("true solo se la risposta si basa davvero sul manuale o sulle risposte del team; false se la funzione non è descritta o non sei sicuro"),
 });
+
+// Gestionale in inglese: la risposta va in inglese britannico, con i nomi dei pulsanti come li vede l'utente
+const EN_NOTE =
+  "LINGUA: l'utente usa il sito in inglese. Scrivi la risposta in inglese britannico semplice (you, frasi brevi). " +
+  "Il manuale è in italiano: traduci i nomi di menu e pulsanti come appaiono nell'interfaccia inglese, per esempio " +
+  "Viaggi=Trips, Nuovo viaggio=New trip, Clienti=Clients, Messaggi=Messages, Fornitori=Suppliers, Anagrafiche=Contacts, Operativo=Operations, " +
+  "Libreria=Library, Atlante=Atlas, Statistiche=Statistics, Impostazioni=Settings, Pubblica=Publish, Segna come finale=Mark as final, " +
+  "Servizi e fornitori=Services and suppliers, Tariffa & Termini=Rate & terms, Promemoria=Reminders, Posta con i partner=Partner mail, " +
+  "Le mie domande=My questions, Sconto Rotta=Route Discount, Funzioni del gestionale=Workspace features, Colori dell'agenzia=Agency colours, " +
+  "Il tuo gestionale=Your workspace, Sicurezza e accesso=Security & sign-in, Ordini e fatture fornitori=Supplier orders & invoices, " +
+  "Agenda=Diary, Cerca=Find, Richieste=Requests, Il mio profilo=My profile, Posta=Mail.\n\n";
 
 function tourText(): string {
   return agencyTourSteps()
@@ -32,6 +43,7 @@ export async function answerHelp(input: {
   page: string | null;
   context: string | null;
   faqs: HelpFaq[];
+  lang?: "it" | "en";
 }): Promise<{ answer: string; known: boolean; costEur: number } | null> {
   const client = new Anthropic();
   const manual = `MANUALE DI GRAND ROUTE (guida all'uso)\n\n${HELP_GUIDE_TEXT}\n\nGIRO GUIDATO (cosa c'è in ogni pagina)\n${tourText()}`;
@@ -55,7 +67,7 @@ export async function answerHelp(input: {
     messages: [
       {
         role: "user",
-        content: `RISPOSTE GIÀ DATE DAL TEAM (hanno la precedenza):\n${faqs}\n\nPAGINA IN CUI SI TROVA: ${input.page ?? "non indicata"}${input.context ? ` (${input.context})` : ""}\n\nDOMANDA: ${input.question}`,
+        content: `${input.lang === "en" ? EN_NOTE : ""}RISPOSTE GIÀ DATE DAL TEAM (hanno la precedenza):\n${faqs}\n\nPAGINA IN CUI SI TROVA: ${input.page ?? "non indicata"}${input.context ? ` (${input.context})` : ""}\n\nDOMANDA: ${input.question}`,
       },
     ],
     output_config: { effort: "low", format: zodOutputFormat(Schema) },

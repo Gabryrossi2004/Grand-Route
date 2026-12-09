@@ -1,4 +1,7 @@
 // Giro guidato di Zefiro per le agenzie: le tappe, i dati di esempio e quando parte da solo.
+import { DEMO_CLIENT_SUFFIX_EN, DEMO_TRIP_PREFIX_EN, tourStepsEn } from "./tour.en";
+
+export { DEMO_CLIENT_SUFFIX_EN, DEMO_TRIP_PREFIX_EN };
 
 // Il giro parte da solo per chi si registra dopo questa data (la vecchia lista «Per iniziare» per le agenzie non c'è più).
 // (Si può rifare in ogni momento da Account → «Rifai il giro con Zefiro».)
@@ -403,8 +406,32 @@ export const agencyTourSteps = (name?: string): TourStep[] => [
   },
 ];
 
-export function buildTourSteps(opts: TourOptions, name?: string): TourStep[] {
+// Stesse tappe con i testi inglesi (tour.en.ts); i valori di esempio inglesi usano « (sample)» / «Sample: »
+export function localizedTourSteps(name: string | undefined, lang: "it" | "en"): TourStep[] {
+  const steps = agencyTourSteps(name);
+  if (lang !== "en") return steps;
+  const en = tourStepsEn(name);
+  return steps.map((s) => {
+    const e = en[s.id];
+    if (!e) return s;
+    return {
+      ...s,
+      title: e.title,
+      text: e.text,
+      points: e.points ?? s.points,
+      shortText: e.shortText ?? s.shortText,
+      submitLabel: e.submitLabel ?? s.submitLabel,
+      clickLabel: e.clickLabel ?? s.clickLabel,
+      fill: s.fill && e.fill ? s.fill.map((f, i) => ({ ...f, value: e.fill?.[i] ?? f.value })) : s.fill,
+    };
+  });
+}
+
+export const isDemoClientName = (n: string) => n.endsWith(DEMO_CLIENT_SUFFIX) || n.endsWith(DEMO_CLIENT_SUFFIX_EN);
+export const isDemoTripTitle = (t: string) => t.startsWith(DEMO_TRIP_PREFIX) || t.startsWith(DEMO_TRIP_PREFIX_EN);
+
+export function buildTourSteps(opts: TourOptions, name?: string, lang: "it" | "en" = "it"): TourStep[] {
   const hidden = opts.hiddenRoutes ?? [];
   const isHidden = (route?: string) => !!route && hidden.some((h) => route === h || route.startsWith(`${h}/`));
-  return agencyTourSteps(name).filter((s) => (!s.only || opts.titolareAzienda) && !isHidden(s.route));
+  return localizedTourSteps(name, lang).filter((s) => (!s.only || opts.titolareAzienda) && !isHidden(s.route));
 }

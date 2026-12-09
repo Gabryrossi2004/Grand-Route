@@ -6,7 +6,9 @@ import { ArrowRight, ChevronDown, Loader2, Pointer, SkipForward, Wand2, X } from
 import Zefiro from "@/components/Zefiro";
 import HelpAsk from "@/components/help/HelpAsk";
 import { finishTour } from "@/app/dashboard/tour/actions";
-import { DEMO_CLIENT_SUFFIX, DEMO_TRIP_PREFIX, buildTourSteps, type TourStep } from "@/lib/tour";
+import { buildTourSteps, isDemoClientName, isDemoTripTitle, type TourStep } from "@/lib/tour";
+import { useI18n, useTexts } from "@/components/I18nProvider";
+import { TOUR_TEXTS } from "./tour.texts";
 
 // Chiavi condivise con Zefiro «piccolo» (ZefiroFloating): la posizione in cui lo lasci resta anche dopo il giro
 const POSITION_KEY = "zefiro:pos";
@@ -71,10 +73,12 @@ export default function GuidedTour({
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
+  const t = useTexts(TOUR_TEXTS);
+  const { lang } = useI18n();
   const hiddenKey = hiddenRoutes.join(",");
   const steps = useMemo(
-    () => stepsOverride ?? buildTourSteps({ titolareAzienda, hiddenRoutes: hiddenKey ? hiddenKey.split(",") : [] }, name),
-    [stepsOverride, titolareAzienda, hiddenKey, name],
+    () => stepsOverride ?? buildTourSteps({ titolareAzienda, hiddenRoutes: hiddenKey ? hiddenKey.split(",") : [] }, name, lang),
+    [stepsOverride, titolareAzienda, hiddenKey, name, lang],
   );
 
   const [active, setActive] = useState(false);
@@ -227,11 +231,11 @@ export default function GuidedTour({
       const m = pathname.match(new RegExp(`^/dashboard/(clients|trips)/(${UUID})$`, "i"));
       if (m?.[1] === "clients") {
         setClientId(m[2]);
-        setCreated((c) => ({ ...c, client: submitValue.current.endsWith(DEMO_CLIENT_SUFFIX) }));
+        setCreated((c) => ({ ...c, client: isDemoClientName(submitValue.current) }));
       }
       if (m?.[1] === "trips") {
         setTripId(m[2]);
-        setCreated((c) => ({ ...c, trip: submitValue.current.startsWith(DEMO_TRIP_PREFIX) }));
+        setCreated((c) => ({ ...c, trip: isDemoTripTitle(submitValue.current) }));
       }
       next();
       return;
@@ -578,7 +582,7 @@ export default function GuidedTour({
 
   const isFinal = Boolean(step.final);
   const ready = routeOk || preview;
-  const bodyText = ready ? (mobile && step.shortText ? step.shortText : step.text) : "Ti porto nella pagina giusta…";
+  const bodyText = ready ? (mobile && step.shortText ? step.shortText : step.text) : t("goingThere");
   // i testi lunghi si scrivono più in fretta: Zefiro non deve far aspettare
   const typeSpeed = Math.max(5, Math.min(14, 1800 / Math.max(1, bodyText.length)));
   const showPoints = ready && Boolean(step.points?.length) && !(mobile && step.shortText) && helpOpenFor !== step.id;
@@ -606,7 +610,7 @@ export default function GuidedTour({
   })();
 
   return (
-    <div className="tour-root pointer-events-none fixed inset-0 z-[80]" role="dialog" aria-modal="false" aria-label="Giro guidato di Zefiro">
+    <div className="tour-root pointer-events-none fixed inset-0 z-[80]" role="dialog" aria-modal="false" aria-label={t("dialog")}>
       {/* Oscura tutto tranne l'elemento in evidenza */}
       <div className={`absolute inset-0 transition-opacity duration-700 ${fade}`}>
         {hole ? (
@@ -653,7 +657,7 @@ export default function GuidedTour({
           onPointerMove={onCardMove}
           onPointerUp={onCardUp}
           onPointerCancel={onCardUp}
-          title="Trascina per spostare il fumetto"
+          title={t("dragBubble")}
         >
           <div className="flex min-w-0 flex-1 items-center gap-2">
             {inlineMascot && (
@@ -670,7 +674,7 @@ export default function GuidedTour({
           </div>
           {!isFinal && (
             <button type="button" onClick={skip} disabled={busy} className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium text-slate-500 transition hover:bg-gr-cream hover:text-gr-primary">
-              <X size={12} aria-hidden /> Salta il tutorial
+              <X size={12} aria-hidden /> {t("skipTutorial")}
             </button>
           )}
         </div>
@@ -686,7 +690,7 @@ export default function GuidedTour({
               onClick={() => setPointsOpenFor(step.id)}
               className="mt-2 inline-flex items-center gap-1 rounded-full bg-gr-sand/60 px-3 py-1 text-[13px] font-semibold text-gr-muted"
             >
-              Approfondisci ({step.points!.length}) <ChevronDown size={14} aria-hidden />
+              {t("more", { n: step.points!.length })} <ChevronDown size={14} aria-hidden />
             </button>
           )}
           {showPoints && (!mobile || pointsOpenFor === step.id) && (
@@ -711,7 +715,7 @@ export default function GuidedTour({
           )}
           {ready && isFinal && (
             <div className="mt-3">
-              <HelpAsk key="idea" mode="idea" context="giro: fine" label="C'è qualcosa che vorresti trovare e non c'è? Dimmelo" onOpen={() => setHelpOpenFor(step.id)} />
+              <HelpAsk key="idea" mode="idea" context="giro: fine" label={t("ideaLabel")} onOpen={() => setHelpOpenFor(step.id)} />
             </div>
           )}
 
@@ -725,7 +729,7 @@ export default function GuidedTour({
                     disabled={filling}
                     className={`inline-flex items-center gap-2 rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-gr-primary-dark disabled:opacity-70 ${filled ? "" : "zf-ring"}`}
                   >
-                    {filling ? <Loader2 size={15} className="animate-spin" aria-hidden /> : <Wand2 size={15} aria-hidden />} {filled ? "Compilato" : "Compila per me"}
+                    {filling ? <Loader2 size={15} className="animate-spin" aria-hidden /> : <Wand2 size={15} aria-hidden />} {filled ? t("filled") : t("fillForMe")}
                   </button>
                 )}
                 {step.submitLabel && (
@@ -740,7 +744,7 @@ export default function GuidedTour({
                   </button>
                 )}
                 <button type="button" onClick={next} className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-gr-cream">
-                  <SkipForward size={14} aria-hidden /> Salta questo passo
+                  <SkipForward size={14} aria-hidden /> {t("skipStep")}
                 </button>
               </>
             ) : step.kind === "click" ? (
@@ -756,14 +760,14 @@ export default function GuidedTour({
                   </button>
                 )}
                 <button type="button" onClick={next} className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-gr-cream">
-                  <SkipForward size={14} aria-hidden /> Salta questo passo
+                  <SkipForward size={14} aria-hidden /> {t("skipStep")}
                 </button>
               </>
             ) : isFinal ? (
               <>
                 {(created.client || created.trip) && (
                   <button type="button" disabled={busy} onClick={() => exit(true)} className="inline-flex items-center gap-2 rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-gr-primary-dark disabled:opacity-60">
-                    {busy ? <Loader2 size={15} className="animate-spin" aria-hidden /> : null} Cancella gli esempi
+                    {busy ? <Loader2 size={15} className="animate-spin" aria-hidden /> : null} {t("deleteSamples")}
                   </button>
                 )}
                 <button
@@ -774,12 +778,12 @@ export default function GuidedTour({
                     created.client || created.trip ? "border border-gr-accent text-gr-primary hover:bg-gr-cream" : "bg-gr-primary text-white hover:bg-gr-primary-dark"
                   }`}
                 >
-                  {created.client || created.trip ? "Tengo gli esempi" : "Fine"}
+                  {created.client || created.trip ? t("keepSamples") : t("done")}
                 </button>
               </>
             ) : (
               <button type="button" autoFocus onClick={next} disabled={!routeOk && !preview} className="inline-flex items-center gap-2 rounded-full bg-gr-primary px-5 py-2 text-sm font-semibold text-white transition hover:scale-[1.03] hover:bg-gr-primary-dark disabled:opacity-50">
-                {isWelcome ? "Iniziamo" : "Avanti"} <ArrowRight size={16} aria-hidden />
+                {isWelcome ? t("start") : t("next")} <ArrowRight size={16} aria-hidden />
               </button>
             )}
           </div>
@@ -801,7 +805,7 @@ export default function GuidedTour({
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        title="Trascinami dove vuoi: da questa posizione, a giro finito, resterò piccolo"
+        title={t("dragMe")}
       >
         <div style={{ transform: `rotate(${dragging ? 0 : tilt}deg)`, transition: "transform 0.45s ease-out" }}>
           <div className="zf-enter">

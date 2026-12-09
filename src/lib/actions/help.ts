@@ -6,6 +6,7 @@ import { getNetworkUser } from "@/lib/team";
 import { sendMail } from "@/lib/email";
 import { sendPushToTargets, type PushTarget } from "@/lib/webpush";
 import { answerHelp, matchFaq, type HelpFaq } from "@/lib/helpAi";
+import { getProLang } from "@/lib/i18n/server";
 import { siteOrigin } from "@/lib/areas";
 
 // «Chiedi a Zefiro come funziona» (migrazione 0081).
@@ -98,7 +99,7 @@ export async function askHelp(input: { question: string; page?: string | null; c
   let result: Awaited<ReturnType<typeof answerHelp>> = null;
   if ((count ?? 0) < MAX_AI_PER_DAY && process.env.ANTHROPIC_API_KEY) {
     try {
-      result = await answerHelp({ question, page, context, faqs: faqs.slice(0, 60) });
+      result = await answerHelp({ question, page, context, faqs: faqs.slice(0, 60), lang: await getProLang() });
     } catch (e) {
       console.error("[help] risposta AI non riuscita:", e);
     }

@@ -1,5 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import HelpAsk from "@/components/help/HelpAsk";
+import { getProTexts } from "@/lib/i18n/server";
+import { HELP_TEXTS } from "@/components/help/help.texts";
 
 type Q = {
   id: string;
@@ -13,10 +15,17 @@ type Q = {
   created_at: string;
 };
 
-const date = (iso: string) => new Date(iso).toLocaleDateString("it-IT", { day: "numeric", month: "long", timeZone: "Europe/Rome" });
+const fmt = (iso: string, locale: string) => new Date(iso).toLocaleDateString(locale, { day: "numeric", month: "long", timeZone: "Europe/Rome" });
 
 // Le domande fatte a Zefiro e le risposte del team di Grand Route
+export async function generateMetadata() {
+  const { t } = await getProTexts(HELP_TEXTS);
+  return { title: t("metaTitle") };
+}
+
 export default async function MyQuestions() {
+  const { t, locale } = await getProTexts(HELP_TEXTS);
+  const date = (iso: string) => fmt(iso, locale);
   const supabase = await createClient();
   const { data, error } = await supabase.from("help_questions").select("id, kind, question, zefiro_answer, status, admin_answer, answered_at, seen_at, created_at").order("created_at", { ascending: false }).limit(100);
   const rows = (data ?? []) as Q[];
@@ -25,10 +34,10 @@ export default async function MyQuestions() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <p className="text-sm font-medium text-gr-muted">Account</p>
-      <h1 className="mt-1 text-3xl font-medium tracking-tight text-gr-primary">Le mie domande</h1>
+      <p className="text-sm font-medium text-gr-muted">{t("account")}</p>
+      <h1 className="mt-1 text-3xl font-medium tracking-tight text-gr-primary">{t("title")}</h1>
       <p className="mt-2 text-base text-slate-600">
-        Un dubbio su come funziona il sito? Chiedi a Zefiro. Se non lo sa, la domanda arriva al team di Grand Route e la risposta compare qui, con un avviso.
+        {t("intro")}
       </p>
 
       <div className="mt-5 grid gap-3">
@@ -37,7 +46,7 @@ export default async function MyQuestions() {
       </div>
 
       {error ? (
-        <p className="mt-6 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">Questa pagina ha bisogno dell&apos;aggiornamento del database (migrazione 0081).</p>
+        <p className="mt-6 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">{t("needsDb")}</p>
       ) : rows.length > 0 ? (
         <ul className="mt-8 grid gap-3">
           {rows.map((q) => (
@@ -55,18 +64,18 @@ export default async function MyQuestions() {
                         : "bg-slate-100 text-slate-600"
                   }`}
                 >
-                  {q.status === "risposta" ? (!q.seen_at ? "Nuova risposta" : "Risposta del team") : q.status === "in_attesa" ? (q.kind === "idea" ? "Idea inviata" : "Al team") : q.status === "chiusa" ? "Archiviata" : "Ha risposto Zefiro"}
+                  {q.status === "risposta" ? (!q.seen_at ? t("st_new") : t("st_team")) : q.status === "in_attesa" ? (q.kind === "idea" ? t("st_ideaSent") : t("st_toTeam")) : q.status === "chiusa" ? t("st_closed") : t("st_zefiro")}
                 </span>
               </div>
               <p className="mt-0.5 text-xs text-slate-500">{date(q.created_at)}</p>
               {q.zefiro_answer && q.status !== "in_attesa" && !q.admin_answer && <p className="mt-2 whitespace-pre-line rounded-xl bg-gr-cream p-3 text-sm text-slate-700">{q.zefiro_answer}</p>}
               {q.admin_answer && (
                 <div className="mt-2 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900">
-                  <p className="mb-0.5 text-xs font-semibold">Il team di Grand Route{q.answered_at ? ` · ${date(q.answered_at)}` : ""}</p>
+                  <p className="mb-0.5 text-xs font-semibold">{t("teamName")}{q.answered_at ? ` · ${date(q.answered_at)}` : ""}</p>
                   <p className="whitespace-pre-line">{q.admin_answer}</p>
                 </div>
               )}
-              {q.status === "in_attesa" && q.kind === "domanda" && <p className="mt-2 text-sm text-slate-500">Il team ti risponderà presto.</p>}
+              {q.status === "in_attesa" && q.kind === "domanda" && <p className="mt-2 text-sm text-slate-500">{t("willReply")}</p>}
             </li>
           ))}
         </ul>
