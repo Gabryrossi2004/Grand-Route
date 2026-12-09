@@ -487,7 +487,7 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
       );
     } catch (e) {
       console.error(e);
-      setError("Non sono riuscito a creare il file Excel. Riprova.");
+      setError(t("excelError"));
     } finally {
       setExporting(false);
     }

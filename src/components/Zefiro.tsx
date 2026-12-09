@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useState } from "react";
 import AssistantIcon from "@/components/AssistantIcon";
 import { ASSISTANT_NAME } from "@/lib/assistant";
+import { useI18n } from "@/components/I18nProvider";
 import type { ZefiroState } from "@/components/ZefiroAvatar3D";
 import { useZefiroVariant } from "@/components/ZefiroStyle";
 import type { ZefiroVariantId } from "@/lib/assistant";
@@ -28,13 +29,14 @@ export default function Zefiro({
 }) {
   const [unsupported, setUnsupported] = useState(false);
   const chosen = useZefiroVariant();
+  const { lang } = useI18n();
 
   return (
     <div
       className={className}
       style={{ width: size, height: size }}
       role="img"
-      aria-label={`${ASSISTANT_NAME}, il tuo assistente di viaggio`}
+      aria-label={lang === "en" ? `${ASSISTANT_NAME}, your travel assistant` : `${ASSISTANT_NAME}, il tuo assistente di viaggio`}
     >
       {unsupported ? (
         <AssistantIcon size={Math.round(size * 0.7)} className="mx-auto mt-[15%]" />

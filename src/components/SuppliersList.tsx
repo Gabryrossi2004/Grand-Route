@@ -166,7 +166,7 @@ export default function SuppliersList({
         <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
           <p className="text-slate-500">{t("noSuppliers")}</p>
           <p className="mt-1 text-sm text-slate-500">
-            Hotel, compagnie di trasporto, guide: aggiungili qui per collegarli ai servizi dei tuoi viaggi.
+            {t("noSuppliersHint")}
           </p>
         </div>
       ) : filtered.length === 0 ? (

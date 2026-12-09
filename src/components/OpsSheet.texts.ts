@@ -45,6 +45,7 @@ export const OPS_TEXTS = defineTexts({
   reconfirmations: { it: "Riconferme", en: "Reconfirmations" },
   preparing: { it: "Preparo…", en: "Preparing…" },
   excel: { it: "Excel", en: "Excel" },
+  excelError: { it: "Non sono riuscito a creare il file Excel. Riprova.", en: "I couldn’t create the Excel file. Please try again." },
   printPdf: { it: "Stampa / PDF", en: "Print / PDF" },
   newRow: { it: "Nuova riga", en: "New row" },
   dbUpdate: {

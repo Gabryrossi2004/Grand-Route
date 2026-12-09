@@ -23,6 +23,7 @@ export const SUPPLIERS_TEXTS = defineTexts({
   addSupplier: { it: "Aggiungi fornitore", en: "Add supplier" },
   searchPh: { it: "Cerca per nome, email o telefono…", en: "Search by name, email or phone…" },
   newSupplierBtn: { it: "+ Nuovo fornitore", en: "+ New supplier" },
+  noSuppliersHint: { it: "Hotel, compagnie di trasporto, guide: aggiungili qui per collegarli ai servizi dei tuoi viaggi.", en: "Hotels, transport companies, guides: add them here to link them to your trips’ services." },
   noSuppliers: { it: "Non hai ancora nessun fornitore in rubrica.", en: "You don't have any suppliers in your directory yet." },
   noMatch: { it: "Nessun fornitore corrisponde alla ricerca.", en: "No suppliers match your search." },
   priceList: { it: "Listino prezzi", en: "Price list" },

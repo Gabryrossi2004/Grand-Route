@@ -6,8 +6,11 @@ import { Pencil, Sparkles, Trash2 } from "lucide-react";
 import type { PromptStyle } from "@/lib/types";
 import SubmitButton from "@/components/SubmitButton";
 import { addPromptStyle, deletePromptStyle, updatePromptStyle } from "@/app/dashboard/library/actions";
+import { useTexts } from "@/components/I18nProvider";
+import { LIBRARY_TEXTS } from "./library.texts";
 
 function StyleForm({ style, onDone }: { style?: PromptStyle; onDone: () => void }) {
+  const t = useTexts(LIBRARY_TEXTS);
   const isEdit = Boolean(style);
   const action = isEdit ? updatePromptStyle.bind(null, style!.id) : addPromptStyle;
   const router = useRouter();
@@ -23,20 +26,20 @@ function StyleForm({ style, onDone }: { style?: PromptStyle; onDone: () => void 
     <form action={dispatch} className="flex flex-col gap-3">
       <div>
         <label htmlFor="style_title" className="mb-1 block text-sm font-medium text-slate-700">
-          Nome dello stile *
+          {t("styleName")}
         </label>
         <input
           id="style_title"
           name="title"
           required
           defaultValue={style?.title ?? ""}
-          placeholder="Es. Famiglia con bambini"
+          placeholder={t("styleNamePh")}
           className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
         />
       </div>
       <div>
         <label htmlFor="style_prompt_text" className="mb-1 block text-sm font-medium text-slate-700">
-          Istruzioni di tono *
+          {t("styleText")}
         </label>
         <textarea
           id="style_prompt_text"
@@ -44,12 +47,11 @@ function StyleForm({ style, onDone }: { style?: PromptStyle; onDone: () => void 
           required
           rows={4}
           defaultValue={style?.prompt_text ?? ""}
-          placeholder="Descrivi il tono/taglio che deve usare l'assistente per questo tipo di viaggio o cliente…"
+          placeholder={t("styleTextPh")}
           className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
         />
         <p className="mt-1 text-xs text-slate-500">
-          Riguarda solo lo stile della scrittura: l&apos;assistente continua a non inventare mai dati non presenti nella
-          bozza.
+          {t("styleNote")}
         </p>
       </div>
       <div className="mt-1 flex justify-end gap-2">
@@ -59,13 +61,13 @@ function StyleForm({ style, onDone }: { style?: PromptStyle; onDone: () => void 
           disabled={pending}
           className="rounded-md px-3 py-1.5 text-sm font-medium text-slate-500 hover:bg-slate-50 disabled:opacity-60"
         >
-          Annulla
+          {t("cancel")}
         </button>
         <SubmitButton
-          pendingLabel={isEdit ? "Salvataggio…" : "Creazione…"}
+          pendingLabel={isEdit ? t("saving") : t("creating")}
           className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
         >
-          {isEdit ? "Salva modifiche" : "Aggiungi stile"}
+          {isEdit ? t("saveChanges") : t("addStyle")}
         </SubmitButton>
       </div>
     </form>
@@ -73,17 +75,17 @@ function StyleForm({ style, onDone }: { style?: PromptStyle; onDone: () => void 
 }
 
 export default function PromptStyleGrid({ styles }: { styles: PromptStyle[] }) {
+  const t = useTexts(LIBRARY_TEXTS);
   const [formTarget, setFormTarget] = useState<"new" | PromptStyle | null>(null);
 
   return (
     <div>
       <p className="mb-4 text-sm text-slate-500">
-        Scegli uno di questi stili (o aggiungine uno tuo) quando chiedi un itinerario all&apos;assistente, per guidare il
-        tono delle descrizioni verso il tipo di viaggio o di cliente giusto.
+        {t("stylesIntro")}
       </p>
 
       {styles.length === 0 && formTarget !== "new" && (
-        <p className="mb-4 text-sm text-slate-500">Nessuno stile ancora.</p>
+        <p className="mb-4 text-sm text-slate-500">{t("noStyles")}</p>
       )}
 
       <div className="mb-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -109,7 +111,7 @@ export default function PromptStyleGrid({ styles }: { styles: PromptStyle[] }) {
                   <button
                     type="button"
                     onClick={() => setFormTarget(style)}
-                    title="Modifica stile"
+                    title={t("editStyle")}
                     className="rounded-md p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
                   >
                     <Pencil size={13} />
@@ -140,7 +142,7 @@ export default function PromptStyleGrid({ styles }: { styles: PromptStyle[] }) {
           onClick={() => setFormTarget("new")}
           className="w-fit rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
         >
-          + Nuovo stile
+          {t("newStyle")}
         </button>
       )}
     </div>
