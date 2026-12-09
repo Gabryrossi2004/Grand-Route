@@ -109,8 +109,16 @@ ${rulesBlock}${chosenStylePart}${stylePart}`;
 
 export type DraftImage = {
   base64: string;
-  mediaType: "image/jpeg" | "image/png" | "image/webp" | "image/gif";
+  // anche "application/pdf": un PDF si legge come una foto (pagine con testo e immagini)
+  mediaType: "image/jpeg" | "image/png" | "image/webp" | "image/gif" | "application/pdf";
 };
+
+// Un allegato come blocco del messaggio per l'AI: foto oppure documento PDF
+export function attachmentBlock(a: DraftImage): Anthropic.ContentBlockParam {
+  return a.mediaType === "application/pdf"
+    ? { type: "document", source: { type: "base64", media_type: "application/pdf", data: a.base64 } }
+    : { type: "image", source: { type: "base64", media_type: a.mediaType, data: a.base64 } };
+}
 
 // Bozza come testo libero (incollato o estratto da un Excel/CSV), e/o una
 // foto della bozza: quando c'è un'immagine, Claude la legge direttamente
@@ -122,6 +130,8 @@ export async function generateItineraryFromDraft(params: {
   styleExamples: string[];
   styleInstructions?: string | null;
   image?: DraftImage | null;
+  // Più allegati insieme (foto e PDF), in aggiunta a image
+  images?: DraftImage[];
   // Durata del viaggio in giorni, se le date sono già note.
   tripDays?: number | null;
   // Regole di base della piattaforma + regole dell'agenzia, già formattate.
@@ -133,17 +143,17 @@ export async function generateItineraryFromDraft(params: {
 }): Promise<GeneratedItinerary> {
   const client = new Anthropic();
 
-  const userContent: Anthropic.MessageParam["content"] = params.image
+  const attachments = [...(params.image ? [params.image] : []), ...(params.images ?? [])];
+  const userContent: Anthropic.MessageParam["content"] = attachments.length
     ? [
-        {
-          type: "image",
-          source: { type: "base64", media_type: params.image.mediaType, data: params.image.base64 },
-        },
+        ...attachments.map(attachmentBlock),
         {
           type: "text",
           text:
             params.draftText ||
-            "Analizza questa foto della bozza di itinerario e trasformala secondo le istruzioni.",
+            (attachments.length > 1
+              ? "Analizza questi allegati (foto o documenti della bozza di itinerario) e trasformali secondo le istruzioni."
+              : "Analizza questo allegato (foto o documento della bozza di itinerario) e trasformalo secondo le istruzioni."),
         },
       ]
     : params.draftText;

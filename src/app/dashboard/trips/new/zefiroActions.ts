@@ -9,8 +9,7 @@ import { getTravelerAllowance, recordTravelerItineraries, travelerLimitMessage }
 import { generatePublicSlug } from "@/lib/slug";
 import { loadAiRules } from "@/lib/aiRulesServer";
 import { MAX_DRAFT_CHARS, reserveAiCall, tooLongMessage } from "@/lib/aiQuota";
-import { detectFileMime, validateImageFile, validateSpreadsheetFile, validateTextFile, verifyFileSignature } from "@/lib/fileValidation";
-import { parseExcelToText } from "@/lib/itineraryFileParsing";
+import { draftFilesFrom, readDraftFiles } from "@/lib/draftFiles";
 import { GeneratedItinerarySchema, generateItineraryFromDraft, type DraftImage, type GeneratedItinerary } from "@/lib/itineraryAi";
 import { generateProposalItinerary, planTripFromBrief } from "@/lib/tripBriefAi";
 import { addDaysIso, insertGeneratedItinerary } from "@/lib/itineraryInsert";
@@ -43,43 +42,15 @@ async function loadStyle(styleId: string | null): Promise<string | null> {
   return (data?.prompt_text as string | undefined) ?? null;
 }
 
-// Legge la descrizione del viaggio (testo) e l'eventuale file allegato:
-// foto della bozza oppure Excel/CSV/testo, che diventa testo.
-async function readBrief(formData: FormData): Promise<{ text: string; image: DraftImage | null } | { error: string }> {
-  let text = String(formData.get("brief") ?? "").trim();
-  let image: DraftImage | null = null;
-
-  const file = formData.get("file");
-  if (file instanceof File && file.size > 0) {
-    const name = file.name.toLowerCase();
-    if (file.type.startsWith("image/")) {
-      const problem = validateImageFile(file) ?? (await verifyFileSignature(file));
-      if (problem) return { error: await serverErr(problem) };
-      const buffer = Buffer.from(await file.arrayBuffer());
-      image = { base64: buffer.toString("base64"), mediaType: ((await detectFileMime(file)) ?? file.type) as DraftImage["mediaType"] };
-    } else if (name.endsWith(".txt") || name.endsWith(".md")) {
-      const problem = validateTextFile(file);
-      if (problem) return { error: await serverErr(problem) };
-      text = [text, Buffer.from(await file.arrayBuffer()).toString("utf-8")].filter(Boolean).join("\n\n");
-    } else if (name.endsWith(".csv") || name.endsWith(".xlsx")) {
-      const problem = validateSpreadsheetFile(file);
-      if (problem) return { error: await serverErr(problem) };
-      const buffer = Buffer.from(await file.arrayBuffer());
-      let fileText: string;
-      try {
-        fileText = name.endsWith(".csv") ? buffer.toString("utf-8") : await parseExcelToText(buffer);
-      } catch {
-        return { error: await serverErr("Non riesco a leggere il file. Controlla che sia valido.") };
-      }
-      text = [text, fileText].filter(Boolean).join("\n\n");
-    } else {
-      return { error: await serverErr("Formato non supportato: carica una foto (JPG/PNG), un Excel/CSV o un file di testo.") };
-    }
-  }
-
-  if (!text && !image) return { error: await serverErr("Scrivi a grandi linee che viaggio vuoi, e Zefiro lo prepara.") };
+// Legge la descrizione del viaggio (testo) e gli eventuali file allegati (anche più di uno):
+// foto e PDF li legge Zefiro direttamente; Word, Excel, CSV e testo diventano testo.
+async function readBrief(formData: FormData): Promise<{ text: string; images: DraftImage[] } | { error: string }> {
+  const read = await readDraftFiles(draftFilesFrom(formData, "file"), String(formData.get("brief") ?? "").trim());
+  if ("error" in read) return { error: await serverErr(read.error) };
+  const { text, images } = read;
+  if (!text && images.length === 0) return { error: await serverErr("Scrivi a grandi linee che viaggio vuoi, e Zefiro lo prepara.") };
   if (text.length > MAX_DRAFT_CHARS) return { error: await serverErr(tooLongMessage(MAX_DRAFT_CHARS)) };
-  return { text, image };
+  return { text, images };
 }
 
 // Primo passo: capisce la richiesta. Restituisce domande (se servono) oppure il
@@ -89,8 +60,7 @@ export async function planTripWithZefiro(formData: FormData): Promise<PlanResult
   const traveler = await getIsTraveler();
   let maxConcepts = 3;
   if (traveler) {
-    const file = formData.get("file");
-    if (file instanceof File && file.size > 0) return { error: await serverErr("Nell'area viaggiatori Zefiro legge solo la descrizione scritta: allega il testo nel campo sopra.") };
+    if (draftFilesFrom(formData, "file").length > 0) return { error: await serverErr("Nell'area viaggiatori Zefiro legge solo la descrizione scritta: allega il testo nel campo sopra.") };
     const allowance = await getTravelerAllowance();
     if (allowance.left <= 0) return { error: await serverErr(travelerLimitMessage(allowance)) };
     maxConcepts = allowance.left;
@@ -100,27 +70,27 @@ export async function planTripWithZefiro(formData: FormData): Promise<PlanResult
 
   const clarifications = String(formData.get("clarifications") ?? "").trim().slice(0, 4000);
   const brief = (clarifications ? `${read.text}\n\nCHIARIMENTI DELL'AGENTE (risposte alle tue domande):\n${clarifications}` : read.text).trim();
-  if (brief.length > MAX_BRIEF_CHARS && !read.image) return { error: await serverErr(tooLongMessage(MAX_BRIEF_CHARS)) };
+  if (brief.length > MAX_BRIEF_CHARS && read.images.length === 0) return { error: await serverErr(tooLongMessage(MAX_BRIEF_CHARS)) };
 
   const quota = await reserveAiCall("itinerary");
   if (!quota.ok) return { error: await serverErr(quota.error) };
   const rules = await loadAiRules({ consumer: traveler });
   const styleId = String(formData.get("prompt_style_id") ?? "") || null;
 
-  // Foto della bozza: è già un itinerario, si legge direttamente (una sola proposta).
-  if (read.image) {
+  // Foto o PDF della bozza: è già un itinerario, si legge direttamente (una sola proposta).
+  if (read.images.length > 0) {
     try {
       const generated = await generateItineraryFromDraft({
         draftText: brief,
         styleExamples: [],
-        image: read.image,
+        images: read.images,
         styleInstructions: await loadStyle(styleId),
         tripDays: null,
         rulesBlock: rules.text,
         allowQuestions: !clarifications,
       });
       if (generated.questions.length > 0 && generated.days.length === 0 && !clarifications) return { questions: generated.questions };
-      if (generated.days.length === 0) return { error: await serverErr("Non sono riuscito a leggere dei giorni dalla foto. Prova con una foto più nitida.") };
+      if (generated.days.length === 0) return { error: await serverErr("Non sono riuscito a leggere dei giorni dagli allegati. Prova con una foto più nitida o aggiungi due righe di descrizione.") };
       return { direct: { title: "Nuovo viaggio", itinerary: generated } };
     } catch {
       return { error: await serverErr("Non è stato possibile leggere la bozza. Riprova.") };

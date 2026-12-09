@@ -71,6 +71,8 @@ export const TRIP_PARTS_TEXTS = defineTexts({
     it: "Caricamento non riuscito. Controlla la connessione e riprova.",
     en: "Upload failed. Check your connection and try again.",
   },
+  tooBigTotal: { it: "Insieme i file superano 10 MB: allegane qualcuno in meno.", en: "Together the files are over 10 MB: attach a few fewer." },
+  filesCount: { it: "{n} file: {names}", en: "{n} files: {names}" },
   tooBig: { it: "Il file \"{name}\" è troppo grande (massimo 10 MB).", en: "The file \"{name}\" is too large (10 MB maximum)." },
   clickRetry: { it: "Clicca per riprovare", en: "Click to try again" },
   uploaded: { it: "Caricata", en: "Uploaded" },

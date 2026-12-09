@@ -46,9 +46,11 @@ export default function ClientRequestExtractor({
       </div>
       <DropzoneUpload
         name="file"
-        accept="image/jpeg,image/png,image/webp,image/gif,.txt,.md"
+        accept="image/*,.heic,.heif,application/pdf,.pdf,.docx,.xlsx,.csv,.txt,.md"
         label={t("emailUpload")}
         autoSubmit={false}
+        multiple
+        forAi
       />
       {state.error && <p className="text-sm text-red-600">{state.error}</p>}
       <div className="mt-1 flex justify-end gap-2">

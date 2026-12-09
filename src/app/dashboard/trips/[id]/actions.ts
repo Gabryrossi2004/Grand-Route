@@ -14,12 +14,10 @@ import {
   safeStorageName,
   validateDocumentFile,
   validateImageFile,
-  validateSpreadsheetFile,
-  validateTextFile,
   verifyFileSignature,
 } from "@/lib/fileValidation";
-import { generateItineraryFromDraft, type DraftImage } from "@/lib/itineraryAi";
-import { parseExcelToText } from "@/lib/itineraryFileParsing";
+import { generateItineraryFromDraft } from "@/lib/itineraryAi";
+import { draftFilesFrom, readDraftFiles } from "@/lib/draftFiles";
 import { companyIdOf } from "@/lib/team";
 import type {
   Activity,
@@ -1289,49 +1287,11 @@ export async function applyAiItineraryDraft(
   if (!user) return { error: await serverErr("Non autenticato.") };
   const companyId = await companyIdOf(user.id);
 
-  let draftText = String(formData.get("draft_text") ?? "").trim();
-  let image: DraftImage | null = null;
-
-  const draftFile = formData.get("draft_file");
-  if (draftFile instanceof File && draftFile.size > 0) {
-    if (draftFile.type.startsWith("image/")) {
-      const validationError = validateImageFile(draftFile) ?? (await verifyFileSignature(draftFile));
-      if (validationError) return { error: await serverErr(validationError) };
-      const buffer = Buffer.from(await draftFile.arrayBuffer());
-      image = {
-        base64: buffer.toString("base64"),
-        mediaType: ((await detectFileMime(draftFile)) ?? draftFile.type) as DraftImage["mediaType"],
-      };
-    } else if (draftFile.name.toLowerCase().endsWith(".csv")) {
-      const validationError = validateSpreadsheetFile(draftFile);
-      if (validationError) return { error: await serverErr(validationError) };
-      const buffer = Buffer.from(await draftFile.arrayBuffer());
-      draftText = [draftText, buffer.toString("utf-8")].filter(Boolean).join("\n\n");
-    } else if (draftFile.name.toLowerCase().endsWith(".txt") || draftFile.name.toLowerCase().endsWith(".md")) {
-      const validationError = validateTextFile(draftFile);
-      if (validationError) return { error: await serverErr(validationError) };
-      const buffer = Buffer.from(await draftFile.arrayBuffer());
-      draftText = [draftText, buffer.toString("utf-8")].filter(Boolean).join("\n\n");
-    } else if (draftFile.name.toLowerCase().endsWith(".xlsx")) {
-      const validationError = validateSpreadsheetFile(draftFile);
-      if (validationError) return { error: await serverErr(validationError) };
-      const buffer = Buffer.from(await draftFile.arrayBuffer());
-      let fileText: string;
-      try {
-        fileText = await parseExcelToText(buffer);
-      } catch {
-        return { error: await serverErr("Non sono riuscito a leggere il file Excel. Controlla che sia un file .xlsx valido.") };
-      }
-      draftText = [draftText, fileText].filter(Boolean).join("\n\n");
-    } else {
-      return {
-        error:
-          "Formato file non supportato: carica una foto (JPG/PNG), un file Excel (.xlsx), un .csv o un testo (.txt/.md).",
-      };
-    }
-  }
-
-  if (!draftText && !image) {
+  const read = await readDraftFiles(draftFilesFrom(formData, "draft_file"), String(formData.get("draft_text") ?? "").trim());
+  if ("error" in read) return { error: await serverErr(read.error) };
+  let draftText = read.text;
+  const images = read.images;
+  if (!draftText && images.length === 0) {
     return { error: await serverErr("Incolla un testo, oppure carica un file Excel o una foto della bozza.") };
   }
 
@@ -1416,7 +1376,7 @@ export async function applyAiItineraryDraft(
       draftText,
       styleExamples,
       styleInstructions,
-      image,
+      images,
       tripDays,
       rulesBlock: rules.text,
       allowQuestions: !clarifications,

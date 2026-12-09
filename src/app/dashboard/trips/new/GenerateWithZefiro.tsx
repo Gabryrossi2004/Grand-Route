@@ -258,7 +258,7 @@ export default function GenerateWithZefiro({
   function onContinueWithAnswers() {
     if (!lastForm.current || planning) return;
     const formData = new FormData();
-    lastForm.current.forEach((value, key) => formData.set(key, value));
+    lastForm.current.forEach((value, key) => { if (key !== "clarifications") formData.append(key, value); });
     formData.set("clarifications", formatClarifications(questions, answers));
     void runPlan(formData);
   }
@@ -456,9 +456,11 @@ export default function GenerateWithZefiro({
               {!traveler && (
                 <DropzoneUpload
                   name="file"
-                  accept="image/jpeg,image/png,image/webp,image/gif,.xlsx,.csv,.txt,.md"
+                  accept="image/*,.heic,.heif,application/pdf,.pdf,.docx,.xlsx,.csv,.txt,.md"
                   label={t("draftUpload")}
                   autoSubmit={false}
+                  multiple
+                  forAi
                 />
               )}
               {error && (

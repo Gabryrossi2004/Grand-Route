@@ -3,7 +3,7 @@ import { recordAiCost } from "@/lib/aiQuota";
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
-import type { DraftImage } from "@/lib/itineraryAi";
+import { attachmentBlock, type DraftImage } from "@/lib/itineraryAi";
 
 export const ClientRequestSchema = z.object({
   suggested_title: z
@@ -42,16 +42,15 @@ REGOLE FONDAMENTALI:
 export async function extractClientRequest(params: {
   text: string;
   image?: DraftImage | null;
+  images?: DraftImage[];
 }): Promise<ClientRequest> {
   const client = new Anthropic();
   const languageNote = await aiLanguageNote();
 
-  const userContent: Anthropic.MessageParam["content"] = params.image
+  const attachments = [...(params.image ? [params.image] : []), ...(params.images ?? [])];
+  const userContent: Anthropic.MessageParam["content"] = attachments.length
     ? [
-        {
-          type: "image",
-          source: { type: "base64", media_type: params.image.mediaType, data: params.image.base64 },
-        },
+        ...attachments.map(attachmentBlock),
         {
           type: "text",
           text: params.text || "Analizza questa mail/screenshot di richiesta cliente secondo le istruzioni.",

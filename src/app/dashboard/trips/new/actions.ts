@@ -5,18 +5,12 @@ import { redirect } from "next/navigation";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 import { generatePublicSlug } from "@/lib/slug";
-import {
-  detectFileMime,
-  validateImageFile,
-  validateTextFile,
-  verifyFileSignature,
-} from "@/lib/fileValidation";
 import { reserveAiCall, MAX_DRAFT_CHARS, tooLongMessage } from "@/lib/aiQuota";
 import {
   extractClientRequest as extractClientRequestAi,
   type ClientRequest,
 } from "@/lib/clientRequestAi";
-import type { DraftImage } from "@/lib/itineraryAi";
+import { draftFilesFrom, readDraftFiles } from "@/lib/draftFiles";
 import { parseMode } from "@/lib/itineraryMode";
 import { companyIdOf, getTeamContext } from "@/lib/team";
 
@@ -166,42 +160,12 @@ export async function createTrip(
 export async function extractClientRequest(
   formData: FormData,
 ): Promise<{ data: ClientRequest } | { error: string }> {
-  let text = String(formData.get("text") ?? "").trim();
-  let image: DraftImage | null = null;
+  const read = await readDraftFiles(draftFilesFrom(formData, "file"), String(formData.get("text") ?? "").trim());
+  if ("error" in read) return { error: await serverErr(read.error) };
+  const { text, images } = read;
 
-  const file = formData.get("file");
-  if (file instanceof File && file.size > 0) {
-    if (file.type.startsWith("image/")) {
-      const validationError =
-        validateImageFile(file) ?? (await verifyFileSignature(file));
-      if (validationError) return { error: await serverErr(validationError) };
-      const buffer = Buffer.from(await file.arrayBuffer());
-      image = {
-        base64: buffer.toString("base64"),
-        mediaType: ((await detectFileMime(file)) ??
-          file.type) as DraftImage["mediaType"],
-      };
-    } else if (
-      file.name.toLowerCase().endsWith(".txt") ||
-      file.name.toLowerCase().endsWith(".md")
-    ) {
-      const validationError = validateTextFile(file);
-      if (validationError) return { error: await serverErr(validationError) };
-      const buffer = Buffer.from(await file.arrayBuffer());
-      text = [text, buffer.toString("utf-8")].filter(Boolean).join("\n\n");
-    } else {
-      return {
-        error:
-          "Formato non supportato: carica una foto (JPG/PNG) o un file di testo (.txt/.md).",
-      };
-    }
-  }
-
-  if (!text && !image) {
-    return {
-      error:
-        "Incolla il testo della mail, oppure carica una foto o un file di testo.",
-    };
+  if (!text && images.length === 0) {
+    return { error: await serverErr("Incolla il testo della mail, oppure carica una foto o un file di testo.") };
   }
   if (text.length > MAX_DRAFT_CHARS)
     return { error: await serverErr(tooLongMessage(MAX_DRAFT_CHARS)) };
@@ -210,7 +174,7 @@ export async function extractClientRequest(
   if (!quota.ok) return { error: await serverErr(quota.error) };
 
   try {
-    const data = await extractClientRequestAi({ text, image });
+    const data = await extractClientRequestAi({ text, images });
     return { data };
   } catch {
     return {

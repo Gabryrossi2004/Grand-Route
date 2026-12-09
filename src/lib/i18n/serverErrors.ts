@@ -3,6 +3,18 @@ import { getProLang } from "./server";
 // Messaggi d'errore delle azioni del gestionale: il testo italiano è la chiave, qui c'è l'inglese.
 // serverErr("…") restituisce il messaggio nella lingua del gestionale scelta dall'utente.
 const EN: Record<string, string> = {
+  // Allegati della bozza (Zefiro)
+  "Puoi allegare al massimo 8 file alla volta.": "You can attach up to 8 files at a time.",
+  "«%» è troppo grande (massimo 9 MB).": "“%” is too large (9 MB maximum).",
+  "«%» è troppo grande (massimo 5 MB).": "“%” is too large (5 MB maximum).",
+  "«%» è una foto HEIC dell'iPhone che questo browser non riesce a convertire: aprila e salvala come JPG, oppure caricala dal telefono o da Safari.": "“%” is an iPhone HEIC photo this browser can’t convert: open it and save it as a JPG, or upload it from your phone or from Safari.",
+  "«%» è in un formato di immagine non supportato: usa JPG, PNG, WebP o GIF.": "“%” is in an unsupported image format: use JPG, PNG, WebP or GIF.",
+  "«%» è un Word vecchio (.doc): salvalo come .docx o PDF e riprova.": "“%” is an old Word file (.doc): save it as .docx or PDF and try again.",
+  "«%» è un Excel vecchio (.xls): salvalo come .xlsx e riprova.": "“%” is an old Excel file (.xls): save it as .xlsx and try again.",
+  "«%»: esportalo come PDF (o Word/Excel) e riprova.": "“%”: export it as a PDF (or Word/Excel) and try again.",
+  "«%»: formato non supportato. Puoi allegare foto, PDF, Word (.docx), Excel (.xlsx), CSV o testo.": "“%”: unsupported format. You can attach photos, PDF, Word (.docx), Excel (.xlsx), CSV or text.",
+  "Non riesco a leggere «%»: controlla che il file non sia danneggiato.": "I can’t read “%”: check the file isn’t damaged.",
+  "Non sono riuscito a leggere dei giorni dagli allegati. Prova con una foto più nitida o aggiungi due righe di descrizione.": "I couldn’t read any days from the attachments. Try a sharper photo or add a couple of lines of description.",
   "Accedi di nuovo.": "Please sign in again.",
   "Accesso non valido.": "Invalid access.",
   "Agenzia non valida.": "Invalid agency.",

@@ -18,6 +18,8 @@ export default function DropzoneUpload({
   label,
   autoSubmit = true,
   compressImages = false,
+  multiple = false,
+  forAi = false,
   processFile,
 }: {
   name: string;
@@ -30,6 +32,11 @@ export default function DropzoneUpload({
   // Mai per documenti scansionati o foto caricate per l'analisi AI, dove
   // la definizione originale conta.
   compressImages?: boolean;
+  // Più file insieme (es. gli allegati per Zefiro)
+  multiple?: boolean;
+  // Foto da far leggere a Zefiro: ridotte a una misura ancora nitidissima per l'AI (2400 px),
+  // così anche più foto del telefono restano sotto il limite di invio
+  forAi?: boolean;
   // Elaborazione aggiuntiva scelta da chi usa il componente (es. ritaglio del logo)
   processFile?: (file: File) => Promise<File>;
 }) {
@@ -58,13 +65,17 @@ export default function DropzoneUpload({
       if (processFile) files = await Promise.all(files.map((file) => processFile(file)));
       if (compressImages) {
         files = await Promise.all(files.map((file) => compressImageFile(file)));
+      } else if (forAi) {
+        files = await Promise.all(files.map((file) => compressImageFile(file, 2400, 0.9)));
       }
+      if (!multiple) files = files.slice(0, 1);
     } finally {
       setProcessing(false);
     }
     const tooBig = files.find((file) => file.size > MAX_UPLOAD_BYTES);
-    if (tooBig) {
-      const message = t("tooBig", { name: tooBig.name });
+    const total = files.reduce((sum, file) => sum + file.size, 0);
+    if (tooBig || total > MAX_UPLOAD_BYTES) {
+      const message = tooBig ? t("tooBig", { name: tooBig.name }) : t("tooBigTotal");
       if (upload) upload.reportError(message);
       else setLocalError(message);
       return;
@@ -72,7 +83,7 @@ export default function DropzoneUpload({
     const dataTransfer = new DataTransfer();
     files.forEach((file) => dataTransfer.items.add(file));
     inputRef.current.files = dataTransfer.files;
-    if (!upload) setFileName(files[0].name);
+    if (!upload) setFileName(files.length > 1 ? t("filesCount", { n: files.length, names: files.map((f) => f.name).join(", ") }) : files[0].name);
     if (autoSubmit) {
       inputRef.current.form?.requestSubmit();
     }
@@ -129,6 +140,7 @@ export default function DropzoneUpload({
         type="file"
         name={name}
         accept={accept}
+        multiple={multiple}
         className="hidden"
         onChange={(e) => applyFiles(e.target.files)}
       />

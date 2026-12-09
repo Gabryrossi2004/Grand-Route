@@ -36,7 +36,7 @@ export const NEW_TRIP_TEXTS = defineTexts({
   // Lettura della mail del cliente
   emailText: { it: "Testo della mail", en: "Email text" },
   emailTextPh: { it: "Incolla qui il testo della mail del cliente…", en: "Paste the client's email here…" },
-  emailUpload: { it: "Oppure carica una foto/screenshot della mail", en: "Or upload a photo/screenshot of the email" },
+  emailUpload: { it: "Oppure allega foto, screenshot o PDF della mail (anche più di uno)", en: "Or attach photos, screenshots or a PDF of the email (more than one is fine)" },
   cancel: { it: "Annulla", en: "Cancel" },
   readingRequest: { it: "Leggo la richiesta…", en: "Reading the request…" },
   letZefiroRead: { it: "Fai leggere a Zefiro", en: "Let Zefiro read it" },
@@ -148,8 +148,8 @@ export const NEW_TRIP_TEXTS = defineTexts({
   writingStyle: { it: "Stile di scrittura (opzionale)", en: "Writing style (optional)" },
   noStyle: { it: "Nessuno in particolare", en: "None in particular" },
   draftUpload: {
-    it: "Hai già una bozza? Carica un file (Excel/CSV, testo o foto)",
-    en: "Already have a draft? Upload a file (Excel/CSV, text or photo)",
+    it: "Hai già una bozza? Allega uno o più file: foto, PDF, Word, Excel o testo",
+    en: "Already have a draft? Attach one or more files: photos, PDF, Word, Excel or text",
   },
   readingTitle: { it: "Zefiro sta leggendo la richiesta…", en: "Zefiro is reading the request…" },
   readingHint: { it: "Prepara il piano del viaggio: pochi secondi.", en: "Preparing the trip plan: just a few seconds." },
