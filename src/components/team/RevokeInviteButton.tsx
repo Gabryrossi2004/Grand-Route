@@ -2,8 +2,11 @@
 
 import { useState, useTransition } from "react";
 import { revokeInvite } from "@/app/dashboard/team/actions";
+import { useTexts } from "@/components/I18nProvider";
+import { TEAM_TEXTS } from "./team.texts";
 
 export default function RevokeInviteButton({ id }: { id: string }) {
+  const t = useTexts(TEAM_TEXTS);
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
   return (
@@ -19,7 +22,7 @@ export default function RevokeInviteButton({ id }: { id: string }) {
         }
         className="rounded-full border border-gr-line bg-white px-3 py-1.5 text-xs font-medium text-gr-muted transition hover:bg-gr-cream disabled:opacity-60"
       >
-        {pending ? "…" : "Annulla invito"}
+        {pending ? "…" : t("cancelInvite")}
       </button>
       {error && <span className="text-xs text-red-700">{error}</span>}
     </>

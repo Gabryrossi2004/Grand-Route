@@ -2,10 +2,14 @@
 
 import { useState, useTransition } from "react";
 import { changeMemberRole, removeMember } from "@/app/dashboard/team/actions";
-import { ROLE_LABELS, TEAM_ROLES, type TeamRole } from "@/lib/teamRoles";
+import { TEAM_ROLES, roleLabel, type TeamRole } from "@/lib/teamRoles";
+import { useI18n, useTexts } from "@/components/I18nProvider";
+import { TEAM_TEXTS } from "./team.texts";
 
 // Ruolo e uscita di un collega (solo per i titolari)
 export default function MemberControls({ userId, role, name, isSelf }: { userId: string; role: TeamRole; name: string; isSelf: boolean }) {
+  const t = useTexts(TEAM_TEXTS);
+  const { lang } = useI18n();
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [current, setCurrent] = useState<TeamRole>(role);
@@ -24,8 +28,8 @@ export default function MemberControls({ userId, role, name, isSelf }: { userId:
   }
   function onRemove() {
     const question = isSelf
-      ? "Vuoi uscire dal team? Non vedrai più i dati dell'agenzia."
-      : `Rimuovere ${name} dal team? Perde subito l'accesso; i viaggi e i dati restano all'agenzia.`;
+      ? t("confirmLeave")
+      : t("confirmRemove", { name });
     if (!window.confirm(question)) return;
     setError(null);
     start(async () => {
@@ -37,7 +41,7 @@ export default function MemberControls({ userId, role, name, isSelf }: { userId:
   return (
     <div className="flex flex-wrap items-center gap-2">
       <select
-        aria-label={`Ruolo di ${name}`}
+        aria-label={t("roleOf", { name })}
         value={current}
         disabled={pending}
         onChange={(e) => onRole(e.target.value as TeamRole)}
@@ -45,7 +49,7 @@ export default function MemberControls({ userId, role, name, isSelf }: { userId:
       >
         {TEAM_ROLES.map((r) => (
           <option key={r} value={r}>
-            {ROLE_LABELS[r]}
+            {roleLabel(r, lang)}
           </option>
         ))}
       </select>
@@ -55,7 +59,7 @@ export default function MemberControls({ userId, role, name, isSelf }: { userId:
         disabled={pending}
         className="rounded-full border border-red-200 bg-white px-3 py-1.5 text-xs font-medium text-red-700 transition hover:bg-red-50 disabled:opacity-60"
       >
-        {isSelf ? "Esci" : "Rimuovi"}
+        {isSelf ? t("leave") : t("remove")}
       </button>
       {error && <p className="w-full text-xs text-red-700">{error}</p>}
     </div>

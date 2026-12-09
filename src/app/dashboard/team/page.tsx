@@ -3,7 +3,9 @@ import { ArrowLeft, Crown } from "lucide-react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getTeamContext } from "@/lib/team";
-import { ROLE_LABELS, isTeamRole, type TeamRole } from "@/lib/teamRoles";
+import { isTeamRole, roleLabel, type TeamRole } from "@/lib/teamRoles";
+import { getProTexts } from "@/lib/i18n/server";
+import { TEAM_TEXTS } from "@/components/team/team.texts";
 import { buildTeamInviteLink } from "@/lib/teamInvite";
 import TeamComingSoon from "@/components/TeamComingSoon";
 import TeamInviteForm from "@/components/team/TeamInviteForm";
@@ -12,29 +14,32 @@ import RevokeInviteButton from "@/components/team/RevokeInviteButton";
 import CopyLinkButton from "@/components/team/CopyLinkButton";
 import AccountModeCard from "@/components/team/AccountModeCard";
 
-export const metadata = { title: "Team" };
+export async function generateMetadata() {
+  const { t } = await getProTexts(TEAM_TEXTS);
+  return { title: t("team") };
+}
 
 type Person = { id: string; full_name: string | null; email: string | null };
 type Invite = { id: string; email: string; role: string; token: string; created_at: string; expires_at: string };
 
-const dayIt = (iso: string) => new Date(iso).toLocaleDateString("it-IT", { day: "numeric", month: "short", year: "numeric" });
+const dayIn = (iso: string, locale: string) => new Date(iso).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
 
 // Team dell'agenzia: colleghi, ruoli, inviti. Solo per i titolari di un account aziendale.
 export default async function TeamPage() {
   const team = await getTeamContext();
   if (!team) redirect("/professionisti?next=/dashboard/team");
   if (!team.isTitolare) return <TeamComingSoon kind="ownerOnly" />;
+  const { t, lang, locale } = await getProTexts(TEAM_TEXTS);
 
   const header = (
     <div>
       <Link href="/dashboard/settings" className="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-gr-primary">
-        <ArrowLeft size={15} aria-hidden /> Impostazioni
+        <ArrowLeft size={15} aria-hidden /> {t("settings")}
       </Link>
-      <p className="eyebrow mt-3">Account aziendale</p>
-      <h1 className="mt-1 text-3xl font-medium tracking-tight text-gr-primary sm:text-4xl">Team</h1>
+      <p className="eyebrow mt-3">{t("companyAccount")}</p>
+      <h1 className="mt-1 text-3xl font-medium tracking-tight text-gr-primary sm:text-4xl">{t("team")}</h1>
       <p className="mt-2 text-sm text-slate-600">
-        Tutti i colleghi vedono e modificano i viaggi, i clienti, i fornitori e i pagamenti dell&apos;agenzia. I titolari gestiscono anche il team, le
-        impostazioni e il piano.
+        {t("teamIntro")}
       </p>
     </div>
   );
@@ -67,7 +72,7 @@ export default async function TeamPage() {
   const founder = byId.get(team.companyId);
   const invites = (inviteRows as Invite[] | null) ?? [];
   const inviteLinks = await Promise.all(invites.map((i) => buildTeamInviteLink(i.token)));
-  const nameOf = (id: string) => byId.get(id)?.full_name || byId.get(id)?.email || "Collega";
+  const nameOf = (id: string) => byId.get(id)?.full_name || byId.get(id)?.email || t("colleague");
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
@@ -75,72 +80,72 @@ export default async function TeamPage() {
 
       {membersError && (
         <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">
-          Per il team serve l&apos;aggiornamento del database (migrazione 0075, in Supabase → SQL Editor).
+          {t("needs0075")}
         </p>
       )}
 
       <section className="rounded-2xl border border-gr-line bg-white p-5 shadow-sm">
-        <h2 className="mb-3 border-b border-gr-line pb-3 text-xl font-medium text-gr-primary">Chi fa parte del team</h2>
+        <h2 className="mb-3 border-b border-gr-line pb-3 text-xl font-medium text-gr-primary">{t("whoIsIn")}</h2>
         <ul className="flex flex-col divide-y divide-gr-sand-2">
           <li className="flex flex-wrap items-center justify-between gap-2 py-3">
             <span className="min-w-0">
               <span className="block truncate text-sm font-semibold text-slate-900">
-                {founder?.full_name || founder?.email || "Fondatore"} {team.companyId === team.userId && <span className="font-normal text-slate-500">(tu)</span>}
+                {founder?.full_name || founder?.email || t("founder")} {team.companyId === team.userId && <span className="font-normal text-slate-500">{t("you")}</span>}
               </span>
               <span className="block truncate text-xs text-slate-500">{founder?.email}</span>
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-gr-cream px-3 py-1 text-xs font-semibold text-gr-accent-strong">
-              <Crown size={13} aria-hidden /> Titolare · ha aperto l&apos;account
+              <Crown size={13} aria-hidden /> {t("ownerOpened")}
             </span>
           </li>
           {members.map((m) => (
             <li key={m.user_id} className="flex flex-wrap items-center justify-between gap-2 py-3">
               <span className="min-w-0">
                 <span className="block truncate text-sm font-semibold text-slate-900">
-                  {nameOf(m.user_id)} {m.user_id === team.userId && <span className="font-normal text-slate-500">(tu)</span>}
+                  {nameOf(m.user_id)} {m.user_id === team.userId && <span className="font-normal text-slate-500">{t("you")}</span>}
                 </span>
                 <span className="block truncate text-xs text-slate-500">
-                  {byId.get(m.user_id)?.email} · nel team dal {dayIt(m.created_at)}
+                  {byId.get(m.user_id)?.email} · {t("inTeamSince", { date: dayIn(m.created_at, locale) })}
                 </span>
               </span>
               <MemberControls userId={m.user_id} role={m.role as TeamRole} name={nameOf(m.user_id)} isSelf={m.user_id === team.userId} />
             </li>
           ))}
         </ul>
-        {members.length === 0 && <p className="mt-2 text-sm text-slate-500">Ancora nessun collega: invitalo qui sotto.</p>}
+        {members.length === 0 && <p className="mt-2 text-sm text-slate-500">{t("noColleagues")}</p>}
       </section>
 
       <Link href="/dashboard/interni" className="flex items-center justify-between gap-3 rounded-2xl border border-gr-line bg-gr-cream/60 px-5 py-4 text-sm transition hover:border-gr-accent-strong">
         <span>
-          <strong className="block text-base font-medium text-gr-primary">Interni e smistamento</strong>
-          <span className="text-slate-600">Reparti, numero interno, ferie con sostituto e chi riceve riconferme, ordini e fatture.</span>
+          <strong className="block text-base font-medium text-gr-primary">{t("interniTitle")}</strong>
+          <span className="text-slate-600">{t("interniLink")}</span>
         </span>
         <span aria-hidden className="text-gr-primary">→</span>
       </Link>
 
       <Link href="/dashboard/registro" className="flex items-center justify-between gap-3 rounded-2xl border border-gr-line bg-gr-cream/60 px-5 py-4 text-sm transition hover:border-gr-accent-strong">
         <span>
-          <strong className="block text-base font-medium text-gr-primary">Registro delle modifiche</strong>
-          <span className="text-slate-600">Chi ha cambiato cosa e quando: viaggi, servizi, pagamenti, clienti e altro.</span>
+          <strong className="block text-base font-medium text-gr-primary">{t("auditTitle")}</strong>
+          <span className="text-slate-600">{t("auditLink")}</span>
         </span>
         <span aria-hidden className="text-gr-primary">→</span>
       </Link>
 
       <section className="rounded-2xl border border-gr-line bg-white p-5 shadow-sm">
-        <h2 className="mb-3 border-b border-gr-line pb-3 text-xl font-medium text-gr-primary">Invita un collega</h2>
+        <h2 className="mb-3 border-b border-gr-line pb-3 text-xl font-medium text-gr-primary">{t("inviteColleague")}</h2>
         <TeamInviteForm />
       </section>
 
       {invites.length > 0 && (
         <section className="rounded-2xl border border-gr-line bg-gr-cream/60 p-5">
-          <h2 className="mb-3 text-lg font-medium text-gr-primary">Inviti in attesa</h2>
+          <h2 className="mb-3 text-lg font-medium text-gr-primary">{t("pendingInvites")}</h2>
           <ul className="flex flex-col gap-3">
             {invites.map((i, k) => (
               <li key={i.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white px-4 py-3 text-sm">
                 <span className="min-w-0">
                   <span className="block truncate font-medium text-slate-900">{i.email}</span>
                   <span className="block text-xs text-slate-500">
-                    {isTeamRole(i.role) ? ROLE_LABELS[i.role] : i.role} · scade il {dayIt(i.expires_at)}
+                    {isTeamRole(i.role) ? roleLabel(i.role, lang) : i.role} · {t("expiresOn", { date: dayIn(i.expires_at, locale) })}
                   </span>
                 </span>
                 <span className="flex flex-wrap items-center gap-2">

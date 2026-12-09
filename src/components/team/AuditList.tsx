@@ -8,7 +8,7 @@ const dayKey = (iso: string) => new Date(iso).toLocaleDateString("en-CA", { time
 
 // Elenco delle modifiche, un giorno per volta: usato dal registro dell'agenzia e dalla cronologia di un viaggio
 export default async function AuditList({ entries, showTrip = true }: { entries: AuditEntry[]; showTrip?: boolean }) {
-  const { t, locale } = await getProTexts(TRIP_FORMS_TEXTS);
+  const { t, locale, lang } = await getProTexts(TRIP_FORMS_TEXTS);
   const groups: { key: string; label: string; items: AuditEntry[] }[] = [];
   for (const e of entries) {
     const key = dayKey(e.updated_at);
@@ -23,9 +23,9 @@ export default async function AuditList({ entries, showTrip = true }: { entries:
           <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500 first-letter:uppercase">{g.label}</h3>
           <ul className="divide-y divide-gr-sand-2 overflow-hidden rounded-xl border border-gr-line bg-white">
             {g.items.map((e) => {
-              const lines = auditChangeLines(e);
+              const lines = auditChangeLines(e, lang);
               const names = e.cnt > 1 ? e.items.filter(Boolean) : [];
-              const head = auditHeadline(e);
+              const head = auditHeadline(e, lang);
               return (
                 <li key={e.id} className="flex gap-3 px-4 py-3 text-sm">
                   <span className="mt-0.5 w-11 shrink-0 text-xs tabular-nums text-slate-500">{time(e.updated_at, locale)}</span>

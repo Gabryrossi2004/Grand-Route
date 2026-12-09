@@ -26,6 +26,23 @@ export const ROLE_HINTS: Record<TeamRole, string> = {
   booking: "Fornitori, servizi e riconferme: lavora su tutti i dati",
 };
 
+const ROLE_LABELS_EN: Record<TeamRole, string> = {
+  titolare: "Owner",
+  operativo: "Operations",
+  contabilita: "Accounts",
+  booking: "Booking",
+};
+
+const ROLE_HINTS_EN: Record<TeamRole, string> = {
+  titolare: "Everything, including the team, agency settings and plan",
+  operativo: "Trips, clients, library: works on all the data",
+  contabilita: "Payments and receipts: works on all the data",
+  booking: "Suppliers, services and reconfirmations: works on all the data",
+};
+
+export const roleLabel = (r: TeamRole, lang: "it" | "en" = "it") => (lang === "en" ? ROLE_LABELS_EN : ROLE_LABELS)[r];
+export const roleHint = (r: TeamRole, lang: "it" | "en" = "it") => (lang === "en" ? ROLE_HINTS_EN : ROLE_HINTS)[r];
+
 export function isTeamRole(value: unknown): value is TeamRole {
   return typeof value === "string" && (TEAM_ROLES as readonly string[]).includes(value);
 }

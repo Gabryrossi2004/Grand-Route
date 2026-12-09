@@ -3,13 +3,18 @@ import { ArrowLeft } from "lucide-react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getTeamContext, getTeamPeople } from "@/lib/team";
-import { ROLE_LABELS } from "@/lib/teamRoles";
+import { roleLabel } from "@/lib/teamRoles";
+import { getProTexts } from "@/lib/i18n/server";
+import { TEAM_TEXTS } from "@/components/team/team.texts";
 import TeamComingSoon from "@/components/TeamComingSoon";
 import InternoCard, { type InternoData } from "@/components/team/InternoCard";
 import RoutingCard from "@/components/team/RoutingCard";
 import type { RoutingInput } from "@/app/dashboard/interni/actions";
 
-export const metadata = { title: "Interni e smistamento" };
+export async function generateMetadata() {
+  const { t } = await getProTexts(TEAM_TEXTS);
+  return { title: t("interniTitle") };
+}
 
 type InternoRow = {
   user_id: string;
@@ -41,6 +46,7 @@ export default async function InterniPage() {
     );
   }
 
+  const { t, lang } = await getProTexts(TEAM_TEXTS);
   const supabase = await createClient();
   const [{ data: internoRows, error }, { data: routingRow }, { data: emails }] = await Promise.all([
     supabase.from("team_interni").select("user_id, job_title, department, extension, partner_visible, away_from, away_until, substitute_id").eq("company_id", team.companyId),
@@ -57,7 +63,7 @@ export default async function InterniPage() {
       id: p.id,
       name: p.name,
       email: emailOf.get(p.id) ?? "",
-      roleLabel: ROLE_LABELS[p.role],
+      roleLabel: roleLabel(p.role, lang),
       isFounder: p.isFounder,
       isSelf: p.id === team.userId,
       canEdit: team.isTitolare || p.id === team.userId,
@@ -88,18 +94,18 @@ export default async function InterniPage() {
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
       <div>
         <Link href={team.isTitolare ? "/dashboard/team" : "/dashboard"} className="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-gr-primary">
-          <ArrowLeft size={15} aria-hidden /> {team.isTitolare ? "Team" : "Home"}
+          <ArrowLeft size={15} aria-hidden /> {team.isTitolare ? t("team") : t("home")}
         </Link>
-        <p className="eyebrow mt-3">Account aziendale</p>
-        <h1 className="mt-1 text-3xl font-medium tracking-tight text-gr-primary sm:text-4xl">Interni e smistamento</h1>
+        <p className="eyebrow mt-3">{t("companyAccount")}</p>
+        <h1 className="mt-1 text-3xl font-medium tracking-tight text-gr-primary sm:text-4xl">{t("interniTitle")}</h1>
         <p className="mt-2 text-sm text-slate-600">
-          Ogni persona ha il suo interno: ruolo, reparto e numero breve. Chi è «contattabile» può essere scelto dai partner quando scrivono all&apos;agenzia, invece di scrivere a tutti.
-          {team.isTitolare ? " Qui sotto i titolari decidono anche dove vanno riconferme, ordini, fatture e messaggi generali." : ""}
+          {t("interniIntro")}
+          {team.isTitolare ? t("interniOwners") : ""}
         </p>
       </div>
 
       {error && (
-        <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">Per gli interni serve l&apos;aggiornamento del database (migrazione 0078, in Supabase → SQL Editor).</p>
+        <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">{t("needs0078")}</p>
       )}
 
       {team.isTitolare && !error && <RoutingCard initial={routing} people={colleagues} />}
