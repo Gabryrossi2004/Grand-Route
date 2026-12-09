@@ -4,6 +4,8 @@ import { createClient } from "@/lib/supabase/server";
 import { decryptField } from "@/lib/encryption";
 import { levelFor, parseLevels, pointsFrom } from "@/lib/benefits";
 import { romeToday } from "@/lib/destinationInfo";
+import { getProTexts } from "@/lib/i18n/server";
+import { CONTACT_TODAY_TEXTS } from "./ContactTodayCard.texts";
 
 type Trip = { id: string; title: string; client_id: string | null; start_date: string | null; end_date: string | null };
 type Item = { key: string; icon: "cake" | "anniv" | "level" | "lead" | "offer" | "back"; text: string; href: string; rank: number };
@@ -21,12 +23,13 @@ const daysToNext = (iso: string, today: string) => {
   if (next < 0) next = dayNum(`${ty + 1}-${md}`) - dayNum(today);
   return next;
 };
-const when = (n: number) => (n === 0 ? "oggi" : n === 1 ? "domani" : `tra ${n} giorni`);
 
 // «Chi contattare oggi»: compleanni, anniversari, clienti vicini a un livello, amici presentati,
 // offerte in scadenza e clienti appena rientrati. Tutto calcolato dai dati, senza AI.
 export default async function ContactTodayCard({ ownerId, trips }: { ownerId: string; trips: Trip[] }) {
   const supabase = await createClient();
+  const { t } = await getProTexts(CONTACT_TODAY_TEXTS);
+  const when = (n: number) => (n === 0 ? t("today") : n === 1 ? t("tomorrow") : t("inDays", { n }));
   const today = romeToday();
   const tripIds = trips.map((t) => t.id);
   const [{ data: clientRows }, loyaltyRes, adjRes, leadsRes, offersRes, paidRes] = await Promise.all([
@@ -53,20 +56,20 @@ export default async function ContactTodayCard({ ownerId, trips }: { ownerId: st
     }
     if (!dob || !/^\d{4}-\d{2}-\d{2}/.test(dob)) continue;
     const n = daysToNext(dob, today);
-    if (n <= 3) items.push({ key: `b-${c.id}`, icon: "cake", text: `Compleanno di ${c.full_name} ${when(n)}: un messaggio di auguri fa sempre piacere.`, href: `/dashboard/clients/${c.id}`, rank: 10 - n });
+    if (n <= 3) items.push({ key: `b-${c.id}`, icon: "cake", text: t("birthday", { name: c.full_name, when: when(n) }), href: `/dashboard/clients/${c.id}`, rank: 10 - n });
   }
 
-  for (const t of trips) {
-    if (!t.end_date || !t.client_id) continue;
-    const ago = dayNum(today) - dayNum(t.end_date);
+  for (const trip of trips) {
+    if (!trip.end_date || !trip.client_id) continue;
+    const ago = dayNum(today) - dayNum(trip.end_date);
     // Appena rientrati: chiedere com'è andata e una recensione
     if (ago >= 1 && ago <= 3) {
-      items.push({ key: `r-${t.id}`, icon: "back", text: `${name.get(t.client_id) ?? "Il cliente"} è rientrato da «${t.title}»: chiedi com'è andata e invitalo a lasciare una recensione.`, href: `/dashboard/trips/${t.id}`, rank: 8 });
+      items.push({ key: `r-${trip.id}`, icon: "back", text: t("back", { name: name.get(trip.client_id) ?? t("theClient"), trip: trip.title }), href: `/dashboard/trips/${trip.id}`, rank: 8 });
     }
     // Anniversario del viaggio (dal secondo anno)
     if (ago > 300) {
-      const n = daysToNext(t.end_date, today);
-      if (n <= 3) items.push({ key: `a-${t.id}`, icon: "anniv", text: `${when(n).charAt(0).toUpperCase()}${when(n).slice(1)} è l'anniversario di «${t.title}» per ${name.get(t.client_id) ?? "il cliente"}: buon momento per proporre il prossimo viaggio.`, href: `/dashboard/clients/${t.client_id}`, rank: 6 });
+      const n = daysToNext(trip.end_date, today);
+      if (n <= 3) items.push({ key: `a-${trip.id}`, icon: "anniv", text: t(n === 0 ? "anniversaryToday" : n === 1 ? "anniversaryTomorrow" : "anniversaryIn", { n, trip: trip.title, name: name.get(trip.client_id) ?? t("theClientLower") }), href: `/dashboard/clients/${trip.client_id}`, rank: 6 });
     }
   }
 
@@ -87,7 +90,7 @@ export default async function ContactTodayCard({ ownerId, trips }: { ownerId: st
       if (pts <= 0) continue;
       const { next } = levelFor(pts, levels);
       if (next && next.min - pts <= Math.max(30, Math.round(next.min * 0.15))) {
-        items.push({ key: `l-${c.id}`, icon: "level", text: `${c.full_name} è a ${next.min - pts} punti dal livello «${next.name}»: proponigli un'offerta per arrivarci.`, href: `/dashboard/clients/${c.id}`, rank: 5 });
+        items.push({ key: `l-${c.id}`, icon: "level", text: t("level", { name: c.full_name, points: next.min - pts, level: next.name }), href: `/dashboard/clients/${c.id}`, rank: 5 });
       }
     }
   }
@@ -95,13 +98,13 @@ export default async function ContactTodayCard({ ownerId, trips }: { ownerId: st
   // Amici presentati ancora da chiamare
   const leads = leadsRes.error ? [] : ((leadsRes.data as { id: string; name: string }[] | null) ?? []);
   if (leads.length) {
-    items.push({ key: "leads", icon: "lead", text: leads.length === 1 ? `${leads[0].name} aspetta una tua risposta (nuova richiesta in Clienti).` : `${leads.length} nuove richieste (amici presentati e preventivi dei clienti) aspettano una risposta.`, href: "/dashboard/clients", rank: 9 });
+    items.push({ key: "leads", icon: "lead", text: leads.length === 1 ? t("leadOne", { name: leads[0].name }) : t("leadMany", { n: leads.length }), href: "/dashboard/clients", rank: 9 });
   }
 
   // Offerte che scadono entro 5 giorni
   for (const o of offersRes.error ? [] : ((offersRes.data as { id: string; title: string; valid_until: string }[] | null) ?? [])) {
     const n = dayNum(o.valid_until) - dayNum(today);
-    if (n >= 0 && n <= 5) items.push({ key: `o-${o.id}`, icon: "offer", text: `L'offerta «${o.title}» scade ${when(n)}: ricordala ai clienti interessati o prolungala.`, href: "/dashboard/settings/vantaggi", rank: 4 });
+    if (n >= 0 && n <= 5) items.push({ key: `o-${o.id}`, icon: "offer", text: t("offer", { offer: o.title, when: when(n) }), href: "/dashboard/settings/vantaggi", rank: 4 });
   }
 
   if (items.length === 0) return null;
@@ -109,8 +112,8 @@ export default async function ContactTodayCard({ ownerId, trips }: { ownerId: st
 
   return (
     <section className="rounded-2xl border border-gr-line bg-white p-5 shadow-sm">
-      <h2 className="mb-1 text-xl font-medium text-gr-primary">Chi contattare oggi</h2>
-      <p className="mb-3 text-xs text-slate-500">I consigli di Zefiro per tenere vivi i rapporti con i clienti (calcolati dai tuoi dati, senza costi).</p>
+      <h2 className="mb-1 text-xl font-medium text-gr-primary">{t("title")}</h2>
+      <p className="mb-3 text-xs text-slate-500">{t("intro")}</p>
       <ul className="flex flex-col divide-y divide-[#f0e6d2]">
         {items.slice(0, 8).map((it) => {
           const Icon = ICONS[it.icon];

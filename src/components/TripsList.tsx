@@ -5,6 +5,8 @@ import Link from "next/link";
 import { Search } from "lucide-react";
 import type { Trip, TripGroup } from "@/lib/types";
 import TripCard from "@/components/TripCard";
+import { useTexts } from "@/components/I18nProvider";
+import { TRIPS_TEXTS } from "@/app/dashboard/trips/trips.texts";
 
 type StatusFilter = "tutti" | "pubblicati" | "bozze";
 
@@ -23,6 +25,7 @@ export default function TripsList({
   groups: TripGroup[];
   team?: { userId: string; names: Record<string, string> } | null;
 }) {
+  const t = useTexts(TRIPS_TEXTS);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<StatusFilter>("tutti");
   const [mine, setMine] = useState(false);
@@ -54,9 +57,9 @@ export default function TripsList({
   }, [displayTrips, query, status, mine, team]);
 
   const statusOptions: { value: StatusFilter; label: string }[] = [
-    { value: "tutti", label: "Tutti" },
-    { value: "pubblicati", label: "Pubblicati" },
-    { value: "bozze", label: "Bozze" },
+    { value: "tutti", label: t("all") },
+    { value: "pubblicati", label: t("published") },
+    { value: "bozze", label: t("drafts") },
   ];
 
   return (
@@ -68,7 +71,7 @@ export default function TripsList({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Cerca per titolo, destinazione o codice…"
+            placeholder={t("search")}
             className="w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-sm outline-none transition focus:border-gr-accent focus:ring-2 focus:ring-gr-sand"
           />
         </div>
@@ -76,8 +79,8 @@ export default function TripsList({
         {team && (
           <div className="flex items-center gap-1 rounded-lg border border-gr-line bg-white p-1">
             {[
-              { value: true, label: "I miei viaggi" },
-              { value: false, label: "Tutti" },
+              { value: true, label: t("mine") },
+              { value: false, label: t("all") },
             ].map((option) => (
               <button
                 key={option.label}
@@ -112,14 +115,14 @@ export default function TripsList({
 
       {trips.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
-          <p className="text-slate-500">Nessun viaggio ancora. Puoi cominciare da zero oppure incollare il testo di un itinerario che hai già.</p>
+          <p className="text-slate-500">{t("empty")}</p>
           <Link href="/dashboard/trips/new" className="mt-3 inline-block text-sm font-medium text-gr-primary hover:underline">
-            Crea il primo viaggio
+            {t("createFirst")}
           </Link>
         </div>
       ) : filteredTrips.length === 0 ? (
         <p className="text-sm text-slate-500">
-          {mine ? "Nessun viaggio assegnato a te: chiedi al titolare o assegnatelo dalla pagina del viaggio." : "Nessun viaggio corrisponde alla ricerca."}
+          {mine ? t("noneMine") : t("noMatch")}
         </p>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

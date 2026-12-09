@@ -30,13 +30,7 @@ export type RottaRow = {
   reminder_sent_at: string | null;
 };
 
-export const STATE_TEXT: Record<RottaState, { label: string; why: string }> = {
-  verificato: { label: "Verificato", why: "Conta per lo sconto." },
-  in_attesa: { label: "In attesa di conferma", why: "Aspetta che il cliente confermi, oppure che un fornitore verificato confermi un servizio." },
-  senza_account: { label: "Cliente senza account", why: "Il cliente deve avere un account nell'area clienti (con un'email diversa dalla tua). Invitalo dalla scheda del viaggio." },
-  non_partito: { label: "Il cliente non è partito", why: "Il cliente ha indicato di non aver fatto il viaggio: non conta." },
-  oltre_limite: { label: "Oltre il limite", why: "Contano al massimo 2 viaggi per lo stesso cliente ogni 12 mesi." },
-};
+// Etichette e spiegazioni degli stati: ROTTA_TEXTS (st_<stato>) in rotta.texts.ts
 
 const esc = (v: string) => v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 

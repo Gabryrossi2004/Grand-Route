@@ -2,12 +2,14 @@
 
 import { useState } from "react";
 import { Check, Copy, Mail, MessageCircle } from "lucide-react";
-import { inviteMessage } from "@/lib/referral";
+import { useTexts } from "@/components/I18nProvider";
+import { INVITE_TEXTS } from "./InviteView.texts";
 
 // Il tuo link d'invito: copia, WhatsApp o email (nessun invito parte da solo: scegli tu a chi mandarlo)
 export default function InviteShare({ link }: { link: string }) {
   const [copied, setCopied] = useState(false);
-  const text = inviteMessage(link);
+  const t = useTexts(INVITE_TEXTS);
+  const text = t("message", { link });
 
   const copy = async () => {
     try {
@@ -26,7 +28,7 @@ export default function InviteShare({ link }: { link: string }) {
           readOnly
           value={link}
           onFocus={(e) => e.currentTarget.select()}
-          aria-label="Il tuo link d'invito"
+          aria-label={t("linkLabel")}
           className="min-w-0 flex-1 rounded-xl border border-gr-line bg-white px-3.5 py-2.5 text-sm text-slate-700 outline-none focus:border-gr-accent"
         />
         <button
@@ -34,7 +36,7 @@ export default function InviteShare({ link }: { link: string }) {
           onClick={copy}
           className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gr-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-gr-primary-dark"
         >
-          {copied ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />} {copied ? "Copiato!" : "Copia il link"}
+          {copied ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />} {copied ? t("copied") : t("copy")}
         </button>
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
@@ -47,7 +49,7 @@ export default function InviteShare({ link }: { link: string }) {
           <MessageCircle size={16} aria-hidden /> WhatsApp
         </a>
         <a
-          href={`mailto:?subject=${encodeURIComponent("Ti invito su Grand Route")}&body=${encodeURIComponent(text)}`}
+          href={`mailto:?subject=${encodeURIComponent(t("mailSubject"))}&body=${encodeURIComponent(text)}`}
           className="inline-flex items-center gap-2 rounded-full border border-gr-primary px-4 py-2 text-sm font-medium text-gr-primary transition hover:bg-gr-primary hover:text-white"
         >
           <Mail size={16} aria-hidden /> Email

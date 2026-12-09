@@ -71,6 +71,8 @@ import {
   uploadDocument,
 } from "./actions";
 import DateField from "@/components/DateField";
+import { getProTexts } from "@/lib/i18n/server";
+import { TRIP_TEXTS } from "./trip.texts";
 import { areaHosts, areaHref } from "@/lib/areas";
 
 type ActivityWithPhotos = Activity & { activity_photos: ActivityPhoto[] };
@@ -93,6 +95,7 @@ export default async function TripDetailPage({
   const { id } = await params;
   const { chat } = await searchParams;
   const supabase = await createClient();
+  const { t, locale } = await getProTexts(TRIP_TEXTS);
   // Dati dell'agenzia (per un collaboratore: quelli dell'agenzia in cui lavora)
   const team = await getTeamContext();
   const companyId = team?.companyId ?? "";
@@ -106,7 +109,7 @@ export default async function TripDetailPage({
   // Un errore temporaneo NON deve sembrare «viaggio inesistente»: mostriamo «Riprova»
   if (tripError) {
     console.error("[trip page] viaggio non caricato:", tripError.code, tripError.message);
-    return <LoadErrorCard what="il viaggio" code={tripError.code} message={tripError.message} />;
+    return <LoadErrorCard what={t("theTrip")} code={tripError.code} message={tripError.message} />;
   }
   if (!trip) notFound();
 
@@ -181,13 +184,13 @@ export default async function TripDetailPage({
   );
   const dayOptions = orderedDays.map((day, index) => ({
     id: day.id,
-    label: `Giorno ${index + 1}${day.day_date ? ` · ${new Date(`${day.day_date}T00:00:00`).toLocaleDateString("it-IT", { day: "numeric", month: "long" })}` : ""}${day.title ? ` — ${day.title}` : ""}`,
+    label: `${t("dayN", { n: index + 1 })}${day.day_date ? ` · ${new Date(`${day.day_date}T00:00:00`).toLocaleDateString(locale, { day: "numeric", month: "long" })}` : ""}${day.title ? ` — ${day.title}` : ""}`,
   }));
 
   const activityOptions = orderedDays.flatMap((day, dayIndex) =>
     day.activities.map((activity) => ({
       id: activity.id,
-      label: `Giorno ${dayIndex + 1} — ${activity.title}`,
+      label: `${t("dayN", { n: dayIndex + 1 })} — ${activity.title}`,
     })),
   );
 
@@ -261,7 +264,7 @@ export default async function TripDetailPage({
 
         {trip.client_id && (
           <ExpandableSection
-            title="Chat con il cliente"
+            title={t("clientChat")}
             defaultOpen={chat === "1"}
             badge={
               <>
@@ -274,7 +277,7 @@ export default async function TripDetailPage({
                   ).length;
                   return unreadCount > 0 ? (
                     <span className="whitespace-nowrap rounded-full bg-gr-accent px-2.5 py-0.5 text-xs font-bold normal-case tracking-normal text-gr-primary-dark">
-                      {unreadCount} {unreadCount === 1 ? "nuovo messaggio" : "nuovi messaggi"}
+                      {t(unreadCount === 1 ? "newMessage_one" : "newMessage_other", { n: unreadCount })}
                     </span>
                   ) : null;
                 })()}
@@ -287,11 +290,11 @@ export default async function TripDetailPage({
               messages={(tripMessages as TripMessage[] | null) ?? []}
               days={orderedDays.map((day, index) => ({
                 id: day.id,
-                label: `Giorno ${index + 1}`,
+                label: t("dayN", { n: index + 1 }),
                 activities: day.activities.map((activity) => ({ id: activity.id, label: activity.title })),
               }))}
               approvalStatus={(trip.approval_status ?? "none") as ApprovalStatus}
-              agencyLabel="Tu"
+              agencyLabel={t("you")}
               currentUserId={team?.userId}
               authorNames={Object.fromEntries(people.map((p) => [p.id, p.name.split(" ")[0] || p.name]))}
               preflight={checkTripBeforeSend({ trip, days: orderedDays, paymentsCount: ((tripPayments as TripPayment[]) || []).length, countries: [...((trip as Trip & { countries?: string[] | null }).countries ?? []), ...((trip as Trip & { auto_countries?: string[] | null }).auto_countries ?? [])] })}
@@ -307,11 +310,11 @@ export default async function TripDetailPage({
         )}
 
         <ExpandableSection
-          title="Tariffa & Termini"
+          title={t("rateTerms")}
           badge={
             trip.show_rate_block && (
               <span className="rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-semibold normal-case tracking-normal text-green-700">
-                visibile al cliente
+                {t("visibleToClient")}
               </span>
             )
           }
@@ -320,11 +323,11 @@ export default async function TripDetailPage({
         </ExpandableSection>
 
         <ExpandableSection
-          title="Emergenza"
+          title={t("emergency")}
           badge={
             trip.show_emergency_button && (
               <span className="rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-semibold normal-case tracking-normal text-green-700">
-                visibile al cliente
+                {t("visibleToClient")}
               </span>
             )
           }
@@ -333,9 +336,9 @@ export default async function TripDetailPage({
         </ExpandableSection>
 
         {history && (
-          <ExpandableSection title="Cronologia modifiche" badge={history.length > 0 && <span className="text-[10px] font-semibold normal-case tracking-normal text-slate-400">{history.length} recenti</span>}>
+          <ExpandableSection title={t("history")} badge={history.length > 0 && <span className="text-[10px] font-semibold normal-case tracking-normal text-slate-400">{t("recent", { n: history.length })}</span>}>
             {history.length === 0 ? (
-              <p className="text-sm text-slate-500">Nessuna modifica registrata per questo viaggio. Da qui si vede chi dei colleghi ha cambiato cosa.</p>
+              <p className="text-sm text-slate-500">{t("noHistory")}</p>
             ) : (
               <AuditList entries={history} showTrip={false} />
             )}
@@ -349,8 +352,8 @@ export default async function TripDetailPage({
       <section data-tour="itinerary" className="overflow-hidden rounded-2xl border border-gr-line bg-white shadow-md shadow-gr-line/30">
         <div data-tour="itinerary-zefiro" className="flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-gr-primary via-gr-primary-mid to-gr-primary-dark px-5 py-4">
           <div>
-            <h2 className="text-lg font-semibold text-white">Itinerario</h2>
-            <p className="text-xs text-[#cbd1d8]">Il cuore del viaggio: giorni, attività e dettagli per il cliente.</p>
+            <h2 className="text-lg font-semibold text-white">{t("itinerary")}</h2>
+            <p className="text-xs text-[#cbd1d8]">{t("itineraryIntro")}</p>
           </div>
           <ZefiroTripMenu hasContent={hasContent} />
           <GenerateWithZefiro
@@ -393,16 +396,15 @@ export default async function TripDetailPage({
         <div className="mb-4 flex items-center gap-2">
           <FileText size={18} className="text-slate-500" />
           <div>
-            <h2 className="text-lg font-semibold text-slate-900">Documenti del viaggio</h2>
+            <h2 className="text-lg font-semibold text-slate-900">{t("docsTitle")}</h2>
             <p className="text-sm text-slate-500">
-              Passaporto, visti e documenti di ingresso. Biglietti e voucher si caricano invece dentro ogni
-              singola attività, nell&apos;itinerario qui sopra.
+              {t("docsIntro")}
             </p>
           </div>
         </div>
         <div className="rounded-2xl border border-gr-line bg-gradient-to-b from-white to-gr-paper p-5 shadow-sm">
           {documentsWithUrl.length === 0 ? (
-            <p className="mb-4 text-sm text-slate-500">Nessun documento caricato ancora.</p>
+            <p className="mb-4 text-sm text-slate-500">{t("noDocs")}</p>
           ) : (
             <ul className="mb-4 flex flex-col gap-2">
               {documentsWithUrl.map((document) => (
@@ -412,7 +414,7 @@ export default async function TripDetailPage({
           )}
 
           <UploadForm action={uploadDocument.bind(null, id, null)} className="border-t border-slate-100 pt-4">
-            <DropzoneUpload name="file" label="Carica passaporto, visto o altro documento" />
+            <DropzoneUpload name="file" label={t("uploadDoc")} />
           </UploadForm>
         </div>
       </section>
@@ -420,7 +422,7 @@ export default async function TripDetailPage({
   );
 }
 
-function CoverHero({
+async function CoverHero({
   hasContent,
   trip,
   publicUrl,
@@ -447,9 +449,10 @@ function CoverHero({
   networkOrders: NetworkServiceOrder[];
   networkPartners: OrderPartner[];
 }) {
+  const { t, locale } = await getProTexts(TRIP_TEXTS);
   const dateRange =
     trip.start_date && trip.end_date
-      ? `${new Date(trip.start_date).toLocaleDateString("it-IT")} – ${new Date(trip.end_date).toLocaleDateString("it-IT")}`
+      ? `${new Date(trip.start_date).toLocaleDateString(locale)} – ${new Date(trip.end_date).toLocaleDateString(locale)}`
       : null;
 
   return (
@@ -463,7 +466,7 @@ function CoverHero({
                 : "rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur"
             }
           >
-            {trip.is_published ? "Pubblicato" : "Bozza"}
+            {trip.is_published ? t("published") : t("draft")}
           </span>
           <span
             className={
@@ -472,7 +475,7 @@ function CoverHero({
                 : "rounded-full bg-amber-500/90 px-3 py-1 text-xs font-semibold text-white"
             }
           >
-            Itinerario {trip.itinerary_stage === "finale" ? "finale" : "preliminare"}
+            {trip.itinerary_stage === "finale" ? t("stageFinal") : t("stagePreliminary")}
           </span>
         </div>
 
@@ -495,7 +498,7 @@ function CoverHero({
               <Link
                 data-no-cover-edit
                 href={`/dashboard/operativo?codice=${trip.code}`}
-                title="Codice del viaggio: aprilo nella scheda operativa"
+                title={t("codeHint")}
                 className="rounded-md bg-black/25 px-2 py-0.5 font-mono text-xs tracking-wider text-white hover:bg-black/40"
               >
                 {trip.code}
@@ -517,7 +520,7 @@ function CoverHero({
               }
             >
               <Rocket size={15} />
-              {trip.is_published ? "Metti in bozza" : "Pubblica"}
+              {trip.is_published ? t("unpublish") : t("publish")}
             </button>
           </form>
         )}
@@ -537,7 +540,7 @@ function CoverHero({
           className="flex items-center gap-1.5 rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
         >
           <Eye size={15} />
-          Preview
+          {t("preview")}
         </Link>
 
 
@@ -571,7 +574,7 @@ function CoverHero({
 
       {variantTrips.length > 0 && (
         <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 bg-slate-50 px-4 py-3">
-          <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">Varianti di questo viaggio:</span>
+          <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">{t("variants")}</span>
           {variantTrips.map((variant) => (
             <VariantLink key={variant.id} currentTripId={trip.id} variant={variant} />
           ))}
@@ -583,16 +586,17 @@ function CoverHero({
   );
 }
 
-function TripInfoForm({ trip }: { trip: Trip }) {
+async function TripInfoForm({ trip }: { trip: Trip }) {
+  const { t } = await getProTexts(TRIP_TEXTS);
   const needsAttention = !trip.destination || !trip.start_date;
 
   return (
     <ExpandableSection
-      title="Informazioni viaggio"
+      title={t("info")}
       badge={
         needsAttention && (
           <span className="rounded-full bg-gr-sand px-2 py-0.5 text-[10px] font-semibold normal-case tracking-normal text-gr-muted">
-            da completare
+            {t("toComplete")}
           </span>
         )
       }
@@ -600,26 +604,26 @@ function TripInfoForm({ trip }: { trip: Trip }) {
       <ActionForm action={updateTripInfo.bind(null, trip.id)} className="grid gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <label htmlFor="title" className={labelClass}>
-            Titolo
+            {t("titleLabel")}
           </label>
           <input id="title" name="title" defaultValue={trip.title} required className={inputClass} />
         </div>
         <div>
           <label htmlFor="destination" className={labelClass}>
-            Destinazione
+            {t("destination")}
           </label>
           <input id="destination" name="destination" defaultValue={trip.destination ?? ""} className={inputClass} />
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div>
             <label htmlFor="start_date" className={labelClass}>
-              Data inizio
+              {t("startDate")}
             </label>
             <DateField id="start_date" name="start_date" defaultValue={trip.start_date ?? ""} className={inputClass} />
           </div>
           <div>
             <label htmlFor="end_date" className={labelClass}>
-              Data fine
+              {t("endDate")}
             </label>
             <DateField id="end_date" name="end_date" defaultValue={trip.end_date ?? ""} openAt={trip.start_date} className={inputClass} />
           </div>
@@ -631,15 +635,15 @@ function TripInfoForm({ trip }: { trip: Trip }) {
             type="submit"
             className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
           >
-            Salva informazioni
+            {t("saveInfo")}
           </button>
         </div>
       </ActionForm>
 
       <details className="mt-6 border-t border-slate-100 pt-5">
-        <summary className={`${labelClass} cursor-pointer select-none`}>Personalizza interfaccia viaggio</summary>
+        <summary className={`${labelClass} cursor-pointer select-none`}>{t("customise")}</summary>
         <p className="mb-3 mt-2 text-xs text-slate-500">
-          Scegli lo stile grafico della pagina che vedrà il cliente (font, colori, sfondi). Puoi cambiarlo quando vuoi.
+          {t("customiseIntro")}
         </p>
         <ThemePicker tripId={trip.id} current={trip.theme} />
       </details>
@@ -650,19 +654,19 @@ function TripInfoForm({ trip }: { trip: Trip }) {
 
 // Errore del database mostrato con i dettagli tecnici (codice e messaggio), così si può capire
 // subito la causa. Non contiene dati personali: solo il tipo di errore.
-function LoadErrorCard({ what, code, message }: { what: string; code?: string; message?: string }) {
+async function LoadErrorCard({ what, code, message }: { what: string; code?: string; message?: string }) {
+  const { t } = await getProTexts(TRIP_TEXTS);
   return (
     <div className="mx-auto flex max-w-lg flex-col items-center gap-3 rounded-2xl border border-gr-line bg-white p-8 text-center shadow-sm">
-      <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-slate-900">Non riesco a caricare {what}</h2>
+      <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-slate-900">{t("loadError", { what })}</h2>
       <p className="text-sm text-slate-500">
-        I dati già salvati non sono stati persi. Ricarica la pagina tra qualche secondo. Se il problema resta, manda all&apos;assistenza
-        il dettaglio qui sotto.
+        {t("loadErrorText")}
       </p>
       <a href="" className="rounded-lg bg-gr-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gr-primary-dark">
-        Ricarica la pagina
+        {t("reload")}
       </a>
       <p className="break-all text-[11px] text-slate-400">
-        Dettaglio: {code ?? "?"} · {message ?? "errore sconosciuto"}
+        {t("detail", { code: code ?? "?", message: message ?? t("unknownError") })}
       </p>
     </div>
   );

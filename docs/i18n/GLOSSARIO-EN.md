@@ -27,7 +27,12 @@ qui sotto compare in una frase, si usa **sempre** la traduzione indicata.
 | Home (panoramica) | Home (overview) | |
 | titolare | owner | chi decide per l'agenzia |
 | collaboratore / collega | team member / colleague | |
-| Sconto Rotta | Route Discount | nome del programma |
+| Sconto Rotta | Route Discount | nome del programma (approvato da Gabriele, 09/12) |
+| Sconto Rotta e inviti | Route Discount and invitations | voce unica nel menu Account |
+| Invita un collega | Invite a colleague | |
+| partita IVA | VAT number | |
+| collaborazione (tra partner) | partnership | |
+| verificato | verified | |
 | piano (abbonamento) | plan | |
 
 ## Chi usa Grand Route
@@ -59,7 +64,7 @@ qui sotto compare in una frase, si usa **sempre** la traduzione indicata.
 | partenza / rientro | departure / return | |
 | destinazione | destination | |
 | scheda paese | country profile | |
-| Atlante | Atlas | |
+| Atlante | Atlas | approvato da Gabriele (09/12) |
 | Libreria | Library | |
 
 ## Operativo e fornitori
@@ -100,9 +105,11 @@ qui sotto compare in una frase, si usa **sempre** la traduzione indicata.
 | Bacheca della Community | Community board | |
 | notifiche | notifications | |
 | promemoria | reminder | |
+| sollecitare (il cliente) | remind (the client) | |
+| amico presentato | referred friend | |
 | Anagrafiche | Contacts | sezione del menu |
 
-## Da decidere con Gabriele
+## Decisioni prese
 
-- *Sconto Rotta* → **Route Discount**: va bene o si lascia il nome italiano come marchio?
-- *Atlante* → **Atlas**: oppure *Destination guides*?
+- *Sconto Rotta* → **Route Discount** e *Atlante* → **Atlas**: approvati da Gabriele il 09/12.
+- Sconti in inglese: *20% off* (non «−20%») nelle frasi; nei traguardi grafici resta «−10%».

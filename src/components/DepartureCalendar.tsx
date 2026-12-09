@@ -5,8 +5,20 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Trip } from "@/lib/types";
 import Modal from "@/components/Modal";
+import { useI18n, useTexts } from "@/components/I18nProvider";
+import { defineTexts } from "@/lib/i18n/texts";
 
-const WEEKDAY_LABELS = ["Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom"];
+const TEXTS = defineTexts({
+  weekdays: { it: "Lun,Mar,Mer,Gio,Ven,Sab,Dom", en: "Mon,Tue,Wed,Thu,Fri,Sat,Sun" },
+  prevMonth: { it: "Mese precedente", en: "Previous month" },
+  today: { it: "Oggi", en: "Today" },
+  nextMonth: { it: "Mese successivo", en: "Next month" },
+  departure: { it: "Partenza: {trip}", en: "Departure: {trip}" },
+  return: { it: "Rientro: {trip}", en: "Return: {trip}" },
+  departures: { it: "Partenze ({n})", en: "Departures ({n})" },
+  returns: { it: "Rientri ({n})", en: "Returns ({n})" },
+  noDate: { it: "Senza data assegnata", en: "No date set" },
+});
 
 // Formatta usando i componenti locali della data, MAI passando per
 // toISOString(): quella converte in UTC, e con un fuso avanti rispetto a UTC
@@ -21,6 +33,8 @@ function toDateKey(date: Date) {
 }
 
 export default function DepartureCalendar({ trips }: { trips: Trip[] }) {
+  const t = useTexts(TEXTS);
+  const { locale } = useI18n();
   const today = new Date();
   const [viewDate, setViewDate] = useState(new Date(today.getFullYear(), today.getMonth(), 1));
   const [selectedDay, setSelectedDay] = useState<{ date: Date; departures: Trip[]; returns: Trip[] } | null>(null);
@@ -59,7 +73,7 @@ export default function DepartureCalendar({ trips }: { trips: Trip[] }) {
   for (let d = 1; d <= daysInMonth; d++) cells.push(new Date(year, month, d));
   while (cells.length % 7 !== 0) cells.push(null);
 
-  const monthLabel = viewDate.toLocaleDateString("it-IT", { month: "long", year: "numeric" });
+  const monthLabel = viewDate.toLocaleDateString(locale, { month: "long", year: "numeric" });
   const todayKey = toDateKey(today);
 
   const tripsWithoutDate = trips.filter((trip) => !trip.start_date);
@@ -73,7 +87,7 @@ export default function DepartureCalendar({ trips }: { trips: Trip[] }) {
             type="button"
             onClick={() => setViewDate(new Date(year, month - 1, 1))}
             className="rounded-md border border-slate-300 p-1.5 text-slate-500 transition hover:bg-slate-50"
-            title="Mese precedente"
+            title={t("prevMonth")}
           >
             <ChevronLeft size={16} />
           </button>
@@ -82,13 +96,13 @@ export default function DepartureCalendar({ trips }: { trips: Trip[] }) {
             onClick={() => setViewDate(new Date(today.getFullYear(), today.getMonth(), 1))}
             className="rounded-md border border-gr-primary/30 px-3 py-1.5 text-xs font-medium text-gr-primary transition hover:bg-gr-primary/5"
           >
-            Oggi
+            {t("today")}
           </button>
           <button
             type="button"
             onClick={() => setViewDate(new Date(year, month + 1, 1))}
             className="rounded-md border border-slate-300 p-1.5 text-slate-500 transition hover:bg-slate-50"
-            title="Mese successivo"
+            title={t("nextMonth")}
           >
             <ChevronRight size={16} />
           </button>
@@ -96,7 +110,7 @@ export default function DepartureCalendar({ trips }: { trips: Trip[] }) {
       </div>
 
       <div className="grid grid-cols-7 gap-px overflow-hidden rounded-xl border border-gr-line bg-slate-200">
-        {WEEKDAY_LABELS.map((label) => (
+        {t("weekdays").split(",").map((label) => (
           <div key={label} className="bg-gr-primary px-2 py-1.5 text-center text-xs font-semibold text-white">
             {label}
           </div>
@@ -140,7 +154,7 @@ export default function DepartureCalendar({ trips }: { trips: Trip[] }) {
                 {visibleDepartures.map((trip) => (
                   <span
                     key={`dep-${trip.id}`}
-                    title={`Partenza: ${trip.title}`}
+                    title={t("departure", { trip: trip.title })}
                     className="block truncate rounded bg-gr-sand px-1.5 py-0.5 text-[11px] font-medium text-[#182026]"
                   >
                     ✈ {trip.title}
@@ -149,7 +163,7 @@ export default function DepartureCalendar({ trips }: { trips: Trip[] }) {
                 {visibleReturns.map((trip) => (
                   <span
                     key={`ret-${trip.id}`}
-                    title={`Rientro: ${trip.title}`}
+                    title={t("return", { trip: trip.title })}
                     className="block truncate rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-600"
                   >
                     ↩ {trip.title}
@@ -168,7 +182,7 @@ export default function DepartureCalendar({ trips }: { trips: Trip[] }) {
 
       {selectedDay && (
         <Modal
-          title={selectedDay.date.toLocaleDateString("it-IT", {
+          title={selectedDay.date.toLocaleDateString(locale, {
             weekday: "long",
             day: "numeric",
             month: "long",
@@ -179,7 +193,7 @@ export default function DepartureCalendar({ trips }: { trips: Trip[] }) {
             {selectedDay.departures.length > 0 && (
               <div>
                 <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
-                  Partenze ({selectedDay.departures.length})
+                  {t("departures", { n: selectedDay.departures.length })}
                 </h4>
                 <div className="flex flex-col gap-1.5">
                   {selectedDay.departures.map((trip) => (
@@ -198,7 +212,7 @@ export default function DepartureCalendar({ trips }: { trips: Trip[] }) {
             {selectedDay.returns.length > 0 && (
               <div>
                 <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
-                  Rientri ({selectedDay.returns.length})
+                  {t("returns", { n: selectedDay.returns.length })}
                 </h4>
                 <div className="flex flex-col gap-1.5">
                   {selectedDay.returns.map((trip) => (
@@ -220,7 +234,7 @@ export default function DepartureCalendar({ trips }: { trips: Trip[] }) {
 
       {tripsWithoutDate.length > 0 && (
         <div className="mt-6">
-          <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-500">Senza data assegnata</h3>
+          <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-500">{t("noDate")}</h3>
           <div className="flex flex-wrap gap-2">
             {tripsWithoutDate.map((trip) => (
               <Link

@@ -1,6 +1,7 @@
 "use client";
 
 import { X } from "lucide-react";
+import { useI18n } from "@/components/I18nProvider";
 
 export default function Modal({
   title,
@@ -15,6 +16,7 @@ export default function Modal({
   wide?: boolean;
   icon?: React.ReactNode;
 }) {
+  const { t } = useI18n();
   return (
     <div className="modal-backdrop fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-gr-primary-dark/45 p-2 pt-6 backdrop-blur-sm sm:p-4 sm:pt-12">
       <div className={`modal-card w-full ${wide ? "max-w-4xl" : "max-w-lg"} rounded-xl border border-gr-line bg-white shadow-2xl`}>
@@ -26,7 +28,7 @@ export default function Modal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Chiudi"
+            aria-label={t("common.close")}
             className="rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-700"
           >
             <X size={20} />

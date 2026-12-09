@@ -7,6 +7,8 @@ import { Trash2 } from "lucide-react";
 import type { Trip } from "@/lib/types";
 import Modal from "@/components/Modal";
 import { deleteTrip } from "@/app/dashboard/trips/[id]/actions";
+import { useI18n, useTexts } from "@/components/I18nProvider";
+import { TRIPS_TEXTS } from "@/app/dashboard/trips/trips.texts";
 
 function dayCount(trip: Trip) {
   // I giorni veri dell'itinerario contano più delle date: valgono anche senza date
@@ -16,17 +18,19 @@ function dayCount(trip: Trip) {
   return diff > 0 ? diff : null;
 }
 
-function formatDateRange(trip: Trip) {
-  if (!trip.start_date) return "Date da definire";
-  const start = new Date(trip.start_date).toLocaleDateString("it-IT");
+function formatDateRange(trip: Trip, locale: string, tbc: string) {
+  if (!trip.start_date) return tbc;
+  const start = new Date(trip.start_date).toLocaleDateString(locale);
   if (!trip.end_date) return start;
-  const end = new Date(trip.end_date).toLocaleDateString("it-IT");
+  const end = new Date(trip.end_date).toLocaleDateString(locale);
   return `${start} – ${end}`;
 }
 
 const LONG_PRESS_MS = 550;
 
 export default function TripCard({ trip, variantCount, assignee }: { trip: Trip; variantCount?: number; assignee?: string | null }) {
+  const t = useTexts(TRIPS_TEXTS);
+  const { locale } = useI18n();
   const [menuPos, setMenuPos] = useState<{ x: number; y: number } | null>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const longPressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -87,7 +91,7 @@ export default function TripCard({ trip, variantCount, assignee }: { trip: Trip;
           )}
           {dayCount(trip) && (
             <span className="absolute bottom-0 left-0 rounded-tr-xl bg-gr-primary px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-white">
-              {dayCount(trip)} {dayCount(trip) === 1 ? "giorno" : "giorni"}
+              {t(dayCount(trip) === 1 ? "day_one" : "day_other", { n: dayCount(trip) ?? 0 })}
             </span>
           )}
         </div>
@@ -96,20 +100,20 @@ export default function TripCard({ trip, variantCount, assignee }: { trip: Trip;
             <h3 className="text-lg font-medium text-gr-primary">{trip.title}</h3>
             {trip.is_published && (
               <span className="shrink-0 rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">
-                Pubblicato
+                {t("publishedOne")}
               </span>
             )}
           </div>
           {trip.destination && <p className="text-sm text-slate-500">{trip.destination}</p>}
-          {assignee && <p className="mt-1 text-xs font-medium text-gr-accent-strong">Lo segue: {assignee}</p>}
+          {assignee && <p className="mt-1 text-xs font-medium text-gr-accent-strong">{t("followedBy", { name: assignee })}</p>}
           <div className="mt-2 flex items-center justify-between gap-2">
             <p className="text-xs text-slate-500">
-              {formatDateRange(trip)}
+              {formatDateRange(trip, locale, t("datesTbc"))}
               {trip.code && <span className="ml-2 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] tracking-wider text-slate-600">{trip.code}</span>}
             </p>
             {variantCount != null && variantCount > 1 && (
               <span className="shrink-0 rounded-full bg-gr-sand px-2 py-0.5 text-[10px] font-semibold text-gr-muted">
-                {variantCount} varianti
+                {t("variants", { n: variantCount })}
               </span>
             )}
           </div>
@@ -131,17 +135,16 @@ export default function TripCard({ trip, variantCount, assignee }: { trip: Trip;
               }}
               className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-red-600 hover:bg-red-50"
             >
-              <Trash2 size={15} /> Elimina viaggio
+              <Trash2 size={15} /> {t("deleteTrip")}
             </button>
           </div>
         </>
       )}
 
       {confirmOpen && (
-        <Modal title="Eliminare questo viaggio?" onClose={() => setConfirmOpen(false)}>
+        <Modal title={t("deleteTitle")} onClose={() => setConfirmOpen(false)}>
           <p className="text-sm text-slate-600">
-            Stai per eliminare definitivamente <strong>&quot;{trip.title}&quot;</strong>, con tutto l&apos;itinerario,
-            i documenti e le foto collegate. Questa azione non si può annullare.
+            {t("deleteA")}<strong>&quot;{trip.title}&quot;</strong>{t("deleteB")}
           </p>
           {deleteState?.error && (
             <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{deleteState.error}</p>
@@ -152,7 +155,7 @@ export default function TripCard({ trip, variantCount, assignee }: { trip: Trip;
               onClick={() => setConfirmOpen(false)}
               className="rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"
             >
-              Annulla
+              {t("cancel")}
             </button>
             <form action={confirmDelete}>
               <button
@@ -160,7 +163,7 @@ export default function TripCard({ trip, variantCount, assignee }: { trip: Trip;
                 disabled={deleting}
                 className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"
               >
-                {deleting ? "Eliminazione…" : "Sì, elimina definitivamente"}
+                {deleting ? t("deleting") : t("confirmDelete")}
               </button>
             </form>
           </div>

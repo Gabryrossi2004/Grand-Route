@@ -3,9 +3,12 @@ import { createClient } from "@/lib/supabase/server";
 import { getTeamContext, getTeamPeople } from "@/lib/team";
 import type { Trip, TripGroup } from "@/lib/types";
 import TripsList from "@/components/TripsList";
+import { getProTexts } from "@/lib/i18n/server";
+import { TRIPS_TEXTS } from "./trips.texts";
 
 export default async function TripsPage() {
   const supabase = await createClient();
+  const { t } = await getProTexts(TRIPS_TEXTS);
   // Dati dell'agenzia (per un collaboratore: quelli dell'agenzia in cui lavora)
   const team = await getTeamContext();
   const companyId = team?.companyId ?? "";
@@ -33,12 +36,12 @@ export default async function TripsPage() {
   return (
     <div>
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-3xl font-medium tracking-tight text-gr-primary">Viaggi</h1>
+        <h1 className="text-3xl font-medium tracking-tight text-gr-primary">{t("title")}</h1>
         <Link
           href="/dashboard/trips/new"
           className="rounded-lg bg-gr-primary px-6 py-3 text-base font-semibold text-white shadow-sm shadow-gr-line transition hover:bg-gr-primary-dark"
         >
-          + Nuovo viaggio
+          {t("newTrip")}
         </Link>
       </div>
 
