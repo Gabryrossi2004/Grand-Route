@@ -1,12 +1,13 @@
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, Clock, XCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Users, XCircle } from "lucide-react";
 import { redirect } from "next/navigation";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 import RottaProgress from "@/components/RottaProgress";
 import ReminderButton from "@/components/ReminderButton";
 import { STATE_TEXT, type RottaRow, type RottaSummary } from "@/lib/rotta";
+import { getTeamContext } from "@/lib/team";
 
-export const metadata = { title: "Sconto Rotta" };
+export const metadata = { title: "Sconto Rotta e inviti" };
 
 const dayIt = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString("it-IT", { day: "numeric", month: "short", year: "numeric" });
 
@@ -14,7 +15,11 @@ export default async function RottaPage() {
   const user = await getCachedUser();
   if (!user) redirect("/professionisti?next=/dashboard/sconto");
   const supabase = await createClient();
-  const [{ data: summary, error }, { data: list }] = await Promise.all([supabase.rpc("rotta_summary"), supabase.rpc("rotta_trip_list")]);
+  const [{ data: summary, error }, { data: list }, team] = await Promise.all([
+    supabase.rpc("rotta_summary"),
+    supabase.rpc("rotta_trip_list"),
+    getTeamContext(),
+  ]);
   const s = (summary as RottaSummary | null) ?? null;
   const rows = (list as RottaRow[] | null) ?? [];
 
@@ -28,12 +33,24 @@ export default async function RottaPage() {
         <Link href="/dashboard" className="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-gr-primary">
           <ArrowLeft size={15} aria-hidden /> Home
         </Link>
-        <p className="eyebrow mt-3">Sconto sul piano</p>
-        <h1 className="mt-1 text-3xl font-medium tracking-tight text-gr-primary sm:text-4xl">Sconto Rotta</h1>
+        <p className="eyebrow mt-3">Sconti sul piano</p>
+        <h1 className="mt-1 text-3xl font-medium tracking-tight text-gr-primary sm:text-4xl">Sconto Rotta e inviti</h1>
         <p className="mt-2 text-sm text-slate-600">
           Più viaggi verificati hai su Grand Route, più lo sconto sul tuo piano. Lo sconto si applicherà quando partiranno i piani a pagamento: intanto i viaggi si contano già.
         </p>
       </div>
+
+      {/* L'invito dei colleghi (codice personale) resta di chi ha aperto l'account */}
+      {!team?.isMember && (
+        <Link
+          href="/dashboard/invita"
+          className="flex items-center gap-3 rounded-2xl border border-gr-line bg-white px-4 py-3 text-sm text-gr-primary shadow-sm transition hover:bg-gr-cream"
+        >
+          <Users size={20} className="shrink-0 text-gr-accent-strong" aria-hidden />
+          <span className="flex-1"><strong>Invita un collega:</strong> −20% per 3 mesi a te e a lui, quando è verificato e inizia a lavorare.</span>
+          <ArrowRight size={16} className="shrink-0" aria-hidden />
+        </Link>
+      )}
 
       {!s || error ? (
         <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">

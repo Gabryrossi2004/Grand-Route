@@ -57,8 +57,7 @@ const navItems: NavItem[] = [
       { href: "/dashboard/team", label: "Team", hint: "Colleghi, ruoli e inviti" },
       { href: "/dashboard/interni", label: "Interni e smistamento", hint: "Reparti, ferie e chi riceve cosa" },
       { href: "/dashboard/registro", label: "Registro delle modifiche", hint: "Chi ha cambiato cosa e quando" },
-      { href: "/dashboard/sconto", label: "Sconto Rotta", hint: "Viaggi verificati e sconto sul piano" },
-      { href: "/dashboard/invita", label: "Invita un collega", hint: "−20% per 3 mesi a entrambi" },
+      { href: "/dashboard/sconto", label: "Sconto Rotta e inviti", hint: "Sconto sul piano e colleghi da invitare" },
       { href: "/dashboard/settings/guida", label: "Guida all'uso" },
       { href: "/sicurezza", label: "Sicurezza e accesso", hint: "Verifica in due passaggi" },
       { href: "/dashboard/domande", label: "Le mie domande", hint: "Chiedi a Zefiro, o al team di Grand Route" },
@@ -80,14 +79,13 @@ const isGroup = (item: NavItem): item is NavGroup => "children" in item;
 export type NavTeam = { isMember: boolean; isTitolare: boolean; accountMode: "individuale" | "azienda" };
 
 // Voci nascoste secondo l'account: la Team solo ai titolari di un account aziendale; rete Partner, Posta,
-// ordini ai fornitori e «Invita un collega» per ora solo al fondatore (fase 2); Sconto Rotta solo ai titolari.
+// ordini ai fornitori per ora solo al fondatore (fase 2); Sconto Rotta e inviti solo ai titolari
+// (dentro la pagina l'invito dei colleghi lo vede solo chi ha aperto l'account).
 function hiddenFor(team: NavTeam): Set<string> {
   const hidden = new Set<string>();
   if (!(team.isTitolare && team.accountMode === "azienda")) hidden.add("/dashboard/team");
   if (team.accountMode !== "azienda") hidden.add("/dashboard/interni");
   if (!(team.isTitolare && team.accountMode === "azienda")) hidden.add("/dashboard/registro");
-  // l'invito dei colleghi con sconto (codice personale) resta di chi ha aperto l'account
-  if (team.isMember) hidden.add("/dashboard/invita");
   if (!team.isTitolare) hidden.add("/dashboard/sconto");
   return hidden;
 }
