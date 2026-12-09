@@ -7,7 +7,8 @@ import { useRouter } from "next/navigation";
 import { CheckCircle2, MessageSquareWarning, Send } from "lucide-react";
 import PushNotificationToggle from "@/components/PushNotificationToggle";
 import AssistantIcon from "@/components/AssistantIcon";
-import { useI18n } from "@/components/I18nProvider";
+import { useI18n, useTexts } from "@/components/I18nProvider";
+import { CHAT_PRO_TEXTS } from "./TripDialoguePanel.texts";
 import { DRAFT_KINDS, type DraftKind } from "@/lib/messageDrafts";
 import { draftClientMessage } from "@/lib/actions/zefiroAgency";
 import { templateMessage } from "@/lib/actions/messageTemplates";
@@ -56,7 +57,7 @@ export default function TripDialoguePanel({
   messages,
   days,
   approvalStatus,
-  agencyLabel = "Agenzia",
+  agencyLabel,
   currentUserId,
   authorNames,
   preset,
@@ -87,6 +88,8 @@ export default function TripDialoguePanel({
   const [showPreflight, setShowPreflight] = useState(false);
   const [drafting, setDrafting] = useState<DraftKind | `t:${TemplateKind}` | null>(null);
   const { t, locale } = useI18n();
+  const tx = useTexts(CHAT_PRO_TEXTS);
+  const agencyName = agencyLabel ?? tx("agency");
   const canApprove = stage === "preliminare";
   const router = useRouter();
   const [text, setText] = useState(preset?.text ?? "");
@@ -199,14 +202,14 @@ export default function TripDialoguePanel({
     setNotice(null);
     try {
       const result = await templateMessage(tripId, kind);
-      if (result.error || !result.text) setError(result.error ?? "Modello non disponibile.");
+      if (result.error || !result.text) setError(result.error ?? tx("templateUnavailable"));
       else {
         setText(result.text.slice(0, 2000));
-        setNotice("Modello compilato con i dati del viaggio: rileggilo e modificalo prima di inviarlo.");
+        setNotice(tx("templateFilled"));
         requestAnimationFrame(() => textRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
       }
     } catch {
-      setError("Non è stato possibile preparare il modello. Riprova.");
+      setError(tx("templateError"));
     } finally {
       setDrafting(null);
     }
@@ -221,12 +224,12 @@ export default function TripDialoguePanel({
       if ("error" in result) setError(result.error);
       else {
         setText(result.message.slice(0, 2000));
-        setNotice("Bozza di Zefiro: rileggila e modificala prima di inviarla.");
+        setNotice(tx("draftNotice"));
         // Porta la bozza in vista (la casella si allarga da sola)
         requestAnimationFrame(() => textRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
       }
     } catch {
-      setError("Non è stato possibile scrivere la bozza. Controlla la connessione e riprova.");
+      setError(tx("draftError"));
     } finally {
       setDrafting(null);
     }
@@ -237,10 +240,10 @@ export default function TripDialoguePanel({
     run(
       () => sendTripForApproval(tripId),
       () => {
-        addLocal("sent_for_approval", "Ti ho inviato l'itinerario: guardalo con calma e poi approvalo, oppure chiedimi le modifiche.", null, null);
+        addLocal("sent_for_approval", tx("sentForApprovalBody"), null, null);
         setStatusOverride("pending");
       },
-      "Itinerario inviato al cliente per l'approvazione ✓",
+      tx("sentForApproval"),
     );
   }
 
@@ -294,7 +297,7 @@ export default function TripDialoguePanel({
             onClick={() => (preflight.some((i) => i.level !== "nota") ? setShowPreflight(true) : doSend())}
             className="rounded-md bg-gr-primary px-3 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
           >
-            {shownStatus === "none" ? "Invia al cliente per approvazione" : "Invia di nuovo per approvazione"}
+            {shownStatus === "none" ? tx("sendForApproval") : tx("sendAgainForApproval")}
           </button>
         )}
         {role === "client" && canApprove && shownStatus === "pending" && mode === "message" && (
@@ -306,7 +309,7 @@ export default function TripDialoguePanel({
                 run(
                   () => approveTrip(tripId),
                   () => {
-                    addLocal("approved", "Itinerario approvato", null, null);
+                    addLocal("approved", tx("approvedBody"), null, null);
                     setStatusOverride("approved");
                   },
                   t("chat.noticeApproval"),
@@ -330,7 +333,7 @@ export default function TripDialoguePanel({
 
       {showPreflight && (
         <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900" role="alert">
-          <p className="mb-1.5 font-semibold">Prima di inviare, controlla:</p>
+          <p className="mb-1.5 font-semibold">{tx("checkBeforeSending")}</p>
           <ul className="mb-3 flex flex-col gap-1">
             {preflight.map((issue, i) => (
               <li key={i} className="flex items-start gap-2">
@@ -345,7 +348,7 @@ export default function TripDialoguePanel({
               onClick={() => setShowPreflight(false)}
               className="min-h-10 rounded-lg bg-gr-primary px-3 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark"
             >
-              Torna a modificare
+              {tx("backToEditing")}
             </button>
             <button
               type="button"
@@ -353,11 +356,11 @@ export default function TripDialoguePanel({
               disabled={preflight.some((i) => i.level === "problema")}
               className="min-h-10 rounded-lg border border-amber-400 bg-white px-3 py-1.5 text-sm font-medium text-amber-900 hover:bg-amber-100 disabled:opacity-50"
             >
-              Invia comunque
+              {tx("sendAnyway")}
             </button>
           </div>
           <p className="mt-2 text-xs text-amber-800">
-            Per una rilettura più approfondita usa «Suggerimenti» di Zefiro, nella scheda del viaggio.
+            {tx("deeperReview")}
           </p>
         </div>
       )}
@@ -368,8 +371,8 @@ export default function TripDialoguePanel({
             {role === "client"
               ? `${t("chat.emptyClient")}${zefiroHint ? t("chat.emptyZefiroHint") : ""}`
               : canApprove
-                ? "Nessun messaggio. Scrivi al cliente o invia l'itinerario in approvazione."
-                : "Nessun messaggio. Scrivi al cliente quando vuoi."}
+                ? tx("emptyApproval")
+                : tx("emptyAgency")}
           </p>
         )}
         {shownMessages.map((m) => {
@@ -401,8 +404,8 @@ export default function TripDialoguePanel({
               <span className="px-1 text-[11px] text-slate-500">
                 {m.author_role === "agency"
                   ? role === "agency" && currentUserId && m.author_id && m.author_id !== currentUserId
-                    ? (authorNames?.[m.author_id] ?? agencyLabel)
-                    : agencyLabel
+                    ? (authorNames?.[m.author_id] ?? agencyName)
+                    : agencyName
                   : t("common.client")}{" "}
                 · {formatWhen(m.created_at, locale)}
               </span>
@@ -439,7 +442,7 @@ export default function TripDialoguePanel({
         {role === "agency" && (
           <div className="rounded-xl border border-gr-line bg-gr-cream/60 p-2.5">
             <p className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-slate-600">
-              <AssistantIcon size={16} /> Zefiro scrive per me
+              <AssistantIcon size={16} /> {tx("zefiroWrites")}
             </p>
             <div className="flex flex-wrap gap-1.5">
               {DRAFT_KINDS.map((kind) => (
@@ -450,14 +453,14 @@ export default function TripDialoguePanel({
                   disabled={drafting !== null || (kind.id === "migliora" && !text.trim())}
                   className="min-h-9 rounded-full border border-gr-line bg-white px-3 py-1 text-xs font-medium text-gr-primary transition hover:bg-gr-cream disabled:opacity-50"
                 >
-                  {drafting === kind.id ? "Scrivo…" : kind.label}
+                  {drafting === kind.id ? tx("writing") : tx(`draft_${kind.id}` as const)}
                 </button>
               ))}
             </div>
             <p className="mt-1.5 text-[11px] text-slate-500">
-              Se scrivi qualche nota nella casella prima di toccare un pulsante, Zefiro ne tiene conto.
+              {tx("zefiroNotes")}
             </p>
-            <p className="mb-1.5 mt-3 text-xs font-medium text-slate-600">Modelli pronti (gratis, senza AI)</p>
+            <p className="mb-1.5 mt-3 text-xs font-medium text-slate-600">{tx("templates")}</p>
             <div className="flex flex-wrap gap-1.5">
               {TEMPLATE_KINDS.map((kind) => (
                 <button
@@ -467,7 +470,7 @@ export default function TripDialoguePanel({
                   disabled={drafting !== null}
                   className="min-h-9 rounded-full border border-dashed border-gr-accent-strong bg-white px-3 py-1 text-xs font-medium text-gr-primary transition hover:bg-gr-cream disabled:opacity-50"
                 >
-                  {drafting === `t:${kind.id}` ? "Compilo…" : kind.label}
+                  {drafting === `t:${kind.id}` ? tx("filling") : tx(`tpl_${kind.id}` as const)}
                 </button>
               ))}
             </div>

@@ -95,7 +95,7 @@ export default async function TripDetailPage({
   const { id } = await params;
   const { chat } = await searchParams;
   const supabase = await createClient();
-  const { t, locale } = await getProTexts(TRIP_TEXTS);
+  const { t, locale, lang } = await getProTexts(TRIP_TEXTS);
   // Dati dell'agenzia (per un collaboratore: quelli dell'agenzia in cui lavora)
   const team = await getTeamContext();
   const companyId = team?.companyId ?? "";
@@ -297,7 +297,7 @@ export default async function TripDetailPage({
               agencyLabel={t("you")}
               currentUserId={team?.userId}
               authorNames={Object.fromEntries(people.map((p) => [p.id, p.name.split(" ")[0] || p.name]))}
-              preflight={checkTripBeforeSend({ trip, days: orderedDays, paymentsCount: ((tripPayments as TripPayment[]) || []).length, countries: [...((trip as Trip & { countries?: string[] | null }).countries ?? []), ...((trip as Trip & { auto_countries?: string[] | null }).auto_countries ?? [])] })}
+              preflight={checkTripBeforeSend({ trip, days: orderedDays, paymentsCount: ((tripPayments as TripPayment[]) || []).length, countries: [...((trip as Trip & { countries?: string[] | null }).countries ?? []), ...((trip as Trip & { auto_countries?: string[] | null }).auto_countries ?? [])], lang })}
               stage={trip.itinerary_stage === "finale" ? "finale" : "preliminare"}
               extra={
                 <ClientZefiroTripSetting
