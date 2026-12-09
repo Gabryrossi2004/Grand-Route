@@ -1,4 +1,7 @@
 import { COUNTRY_NAMES_IT } from "@/lib/geo/countryNamesIt";
+import { COUNTRY_NAMES_EN } from "@/lib/geo/countryNamesEn";
+
+const NAME_EN_BY_CODE = new Map(COUNTRY_NAMES_EN);
 
 const NAME_BY_CODE = new Map(COUNTRY_NAMES_IT);
 // Codice ISO a due lettere dei paesi del mappamondo (le chiavi sono i nomi di countries.json).
@@ -276,6 +279,8 @@ export function nameItOfCode(code: string): string {
 // Nome del paese nella lingua del gestionale (italiano o inglese)
 export function countryNameIn(code: string, lang: "it" | "en"): string {
   if (lang === "it") return nameItOfCode(code);
+  const fixed = NAME_EN_BY_CODE.get(code.toUpperCase());
+  if (fixed) return fixed;
   try {
     return new Intl.DisplayNames(["en-GB"], { type: "region" }).of(code.toUpperCase()) ?? code;
   } catch {
