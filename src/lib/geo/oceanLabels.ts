@@ -11,26 +11,29 @@ export type OceanLabel = {
   spacing: number; // spaziatura tra le lettere, in gradi
   angle: number; // inclinazione in gradi (positivo = sale verso destra)
   italicSea?: boolean;
+  en: string; // il nome in inglese
+  enSpacing?: number;
 };
 
 export const OCEAN_LABELS: OceanLabel[] = [
-  { text: "OCEANO ATLANTICO", lon: -41, lat: 26, size: 3, spacing: 0.9, angle: 0 },
-  { text: "OCEANO ATLANTICO", lon: -14, lat: -26, size: 3, spacing: 0.9, angle: -50 },
-  { text: "OCEANO PACIFICO", lon: -139, lat: 20, size: 4.2, spacing: 1.6, angle: -16 },
-  { text: "OCEANO PACIFICO", lon: -122, lat: -24, size: 4.2, spacing: 1.6, angle: 0 },
-  { text: "OCEANO INDIANO", lon: 78, lat: -17, size: 3.4, spacing: 1.3, angle: 0 },
-  { text: "OCEANO GLACIALE ANTARTICO", lon: 20, lat: -62, size: 2, spacing: 0.6, angle: 0 },
-  { text: "Mar Mediterraneo", lon: 24, lat: 34, size: 1.1, spacing: 0.35, angle: -6, italicSea: true },
-  { text: "Mar dei Caraibi", lon: -75, lat: 15, size: 1.1, spacing: 0.3, angle: 0, italicSea: true },
-  { text: "Mar Arabico", lon: 64, lat: 14, size: 1.5, spacing: 0.5, angle: 0, italicSea: true },
+  { text: "OCEANO ATLANTICO", en: "ATLANTIC OCEAN", lon: -41, lat: 26, size: 3, spacing: 0.9, angle: 0 },
+  { text: "OCEANO ATLANTICO", en: "ATLANTIC OCEAN", lon: -14, lat: -26, size: 3, spacing: 0.9, angle: -50 },
+  { text: "OCEANO PACIFICO", en: "PACIFIC OCEAN", lon: -139, lat: 20, size: 4.2, spacing: 1.6, angle: -16 },
+  { text: "OCEANO PACIFICO", en: "PACIFIC OCEAN", lon: -122, lat: -24, size: 4.2, spacing: 1.6, angle: 0 },
+  { text: "OCEANO INDIANO", en: "INDIAN OCEAN", lon: 78, lat: -17, size: 3.4, spacing: 1.3, angle: 0 },
+  { text: "OCEANO GLACIALE ANTARTICO", en: "SOUTHERN OCEAN", lon: 20, lat: -62, size: 2, spacing: 0.6, angle: 0 },
+  { text: "Mar Mediterraneo", en: "Mediterranean Sea", enSpacing: 0.3, lon: 24, lat: 34, size: 1.1, spacing: 0.35, angle: -6, italicSea: true },
+  { text: "Mar dei Caraibi", en: "Caribbean Sea", lon: -75, lat: 15, size: 1.1, spacing: 0.3, angle: 0, italicSea: true },
+  { text: "Mar Arabico", en: "Arabian Sea", lon: 64, lat: 14, size: 1.5, spacing: 0.5, angle: 0, italicSea: true },
 ];
 
 const D2R = Math.PI / 180;
 
-export function buildOceanLabels(T: typeof THREE_NS, fontFamily: string, maxAnisotropy: number): THREE_NS.Group {
+export function buildOceanLabels(T: typeof THREE_NS, fontFamily: string, maxAnisotropy: number, lang: "it" | "en" = "it"): THREE_NS.Group {
   const group = new T.Group();
   const measure = document.createElement("canvas").getContext("2d")!;
-  for (const l of OCEAN_LABELS) {
+  for (const base of OCEAN_LABELS) {
+    const l = lang === "en" ? { ...base, text: base.en, spacing: base.enSpacing ?? base.spacing } : base;
     const chars = [...l.text];
     measure.font = `italic 100px ${fontFamily}`;
     const widthDeg = (chars.reduce((sum, ch) => sum + measure.measureText(ch).width, 0) / 100) * l.size + l.spacing * (chars.length - 1);

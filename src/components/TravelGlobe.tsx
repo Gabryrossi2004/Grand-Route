@@ -4,7 +4,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Camera, Crosshair, Images, Loader2, NotebookPen } from "lucide-react";
 import CountryBoard from "@/components/CountryBoard";
 import GlobeSearch, { type GlobeSearchItem } from "@/components/GlobeSearch";
-import { namesOf } from "@/lib/geo/countryCodes";
+import { codeOf, countryNameIn, namesOf } from "@/lib/geo/countryCodes";
+import { useI18n, useTexts } from "@/components/I18nProvider";
+import { GLOBE_TEXTS } from "@/components/atlas.texts";
 import { countryNameIt } from "@/lib/geo/countryNames";
 import { buildOceanLabels } from "@/lib/geo/oceanLabels";
 import { Q, areaAt, countryAt, decode, inRing, type Country, type Rings } from "@/lib/geo/countryData";
@@ -41,7 +43,6 @@ function readStyle(): GlobeStyle {
     return "antique";
   }
 }
-const STATUS_LABEL = { done: "Fatto", current: "In corso", upcoming: "In programma" } as const;
 
 // Una piccola "carta antica" nei colori di Grand Route: pergamena color crema, inchiostro blu navy,
 // dettagli in oro. I paesi visitati si colorano d'oro, quelli dei viaggi in programma d'oro più chiaro.
@@ -203,7 +204,13 @@ function drawTexture(raw: Country[], gold: Set<string>, soft: Set<string>, fontF
   return canvas;
 }
 
-const dateIt = (iso: string | null) => (iso ? new Date(`${iso}T00:00:00`).toLocaleDateString("it-IT", { month: "short", year: "numeric" }) : "");
+const dateIn = (iso: string | null, locale: string) => (iso ? new Date(`${iso}T00:00:00`).toLocaleDateString(locale, { month: "short", year: "numeric" }) : "");
+// Nome del paese (dal nome inglese dei confini) nella lingua di chi guarda
+const countryLabel = (name: string, lang: "it" | "en") => {
+  if (lang === "it") return countryNameIt(name);
+  const code = codeOf(name);
+  return code ? countryNameIn(code, "en") : name;
+};
 
 // Mappamondo 3D dei viaggi del cliente: i paesi visitati sono d'oro, i viaggi in programma più tenui.
 // La posizione attuale si legge solo dal telefono e non viene inviata né salvata.
@@ -244,6 +251,13 @@ export default function TravelGlobe({
   onZone?: (id: string) => void;
   onRegionChange?: (code: string | null) => void;
 }) {
+  const t = useTexts(GLOBE_TEXTS);
+  const { lang, locale } = useI18n();
+  const dateIt = (iso: string | null) => dateIn(iso, locale);
+  const countryNameItL = (name: string) => countryLabel(name, lang);
+  const statusLabel = (s: GlobeTrip["status"]) => t(`st_${s}` as const);
+  // testi usati dentro la scena 3D (preparata una volta sola)
+  const sceneText = useRef({ lang, youAreHere: t("youAreHere") });
   const agencyRef = useRef(agency);
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -397,7 +411,7 @@ export default function TravelGlobe({
         try {
           await document.fonts?.ready;
         } catch {}
-        const oceanLabels = buildOceanLabels(T, `${fam}, Georgia, serif`, renderer.capabilities.getMaxAnisotropy());
+        const oceanLabels = buildOceanLabels(T, `${fam}, Georgia, serif`, renderer.capabilities.getMaxAnisotropy(), sceneText.current.lang);
         yawG.add(oceanLabels);
 
         // Il paese scelto si evidenzia con un velo blu e un bordo marcato (un secondo strato trasparente sul globo)
@@ -637,7 +651,7 @@ export default function TravelGlobe({
           g.add(pulse);
           const label = document.createElement("div");
           label.className = "tg-tag tg-me";
-          label.textContent = "Sei qui";
+          label.textContent = sceneText.current.youAreHere;
           labels.appendChild(label);
           me = { group: g, pulse, head, label };
         };
@@ -1375,23 +1389,23 @@ export default function TravelGlobe({
               ? "radial-gradient(ellipse at 50% 42%, #14223a 0%, #0a1322 62%, #04080f 100%)"
               : "radial-gradient(ellipse at 50% 42%, #243f66 0%, #13233c 62%, #0b1626 100%)",
         }}
-        aria-label="Mappamondo dei tuoi viaggi"
+        aria-label={t("globeAria")}
       >
-        <canvas ref={canvasRef} className="absolute inset-0 h-full w-full cursor-grab touch-none" aria-label="Mappamondo 3D: trascina per girarlo" />
+        <canvas ref={canvasRef} className="absolute inset-0 h-full w-full cursor-grab touch-none" aria-label={t("canvasAria")} />
         <div ref={labelsRef} className="pointer-events-none absolute inset-0 overflow-hidden" />
         {!ready && !failed && (
           <div className="absolute inset-0 z-10 grid place-items-center text-sm text-white/80">
             <span className="flex items-center gap-2">
-              <Loader2 size={16} className="animate-spin" /> Carico il mondo…
+              <Loader2 size={16} className="animate-spin" /> {t("loading")}
             </span>
           </div>
         )}
         {ready && style === "physical" && (
-          <p className="pointer-events-none absolute bottom-1 right-3 z-[5] text-[10px] text-white/60">Immagini: NASA Blue Marble, Landsat (GIBS)</p>
+          <p className="pointer-events-none absolute bottom-1 right-3 z-[5] text-[10px] text-white/60">{t("imagery")}</p>
         )}
         {failed && (
           <div className="absolute inset-0 z-10 grid place-items-center p-6 text-center text-sm text-white/80">
-            Il tuo telefono non riesce a mostrare il globo 3D. Qui sotto trovi comunque l&apos;elenco dei tuoi viaggi.
+            {t("failed")}
           </div>
         )}
         {ready && (
@@ -1402,15 +1416,15 @@ export default function TravelGlobe({
             className="absolute left-3 top-3 z-10 flex items-center gap-1.5 rounded-full border border-white/25 bg-black/45 px-3 py-1.5 text-xs font-medium text-white backdrop-blur hover:bg-black/60 disabled:opacity-60"
           >
             <Crosshair size={13} />
-            {geoState === "asking" ? "Cerco la tua posizione…" : geoState === "on" ? "Aggiorna la mia posizione" : "Dove sono adesso"}
+            {geoState === "asking" ? t("locating") : geoState === "on" ? t("updateLocation") : t("whereAmI")}
           </button>
         )}
         {ready && (
-          <div className="absolute left-3 top-12 z-10 flex overflow-hidden rounded-full border border-white/25 bg-black/45 text-xs font-medium text-white backdrop-blur" role="group" aria-label="Aspetto del mappamondo">
+          <div className="absolute left-3 top-12 z-10 flex overflow-hidden rounded-full border border-white/25 bg-black/45 text-xs font-medium text-white backdrop-blur" role="group" aria-label={t("styleAria")}>
             {(
               [
-                ["antique", "Carta d'epoca"],
-                ["physical", styleBusy ? "Carico…" : "Fisico"],
+                ["antique", t("antique")],
+                ["physical", styleBusy ? t("styleLoading") : t("physical")],
               ] as const
             ).map(([id, label]) => (
               <button
@@ -1428,10 +1442,10 @@ export default function TravelGlobe({
         )}
         {ready && (
           <div className="absolute right-3 top-3 z-10 flex flex-col overflow-hidden rounded-full border border-white/25 bg-black/45 backdrop-blur">
-            <button type="button" aria-label="Ingrandisci" onClick={() => api.current?.zoom(0.6)} className="h-9 w-9 text-lg font-medium leading-none text-white hover:bg-black/60">
+            <button type="button" aria-label={t("zoomIn")} onClick={() => api.current?.zoom(0.6)} className="h-9 w-9 text-lg font-medium leading-none text-white hover:bg-black/60">
               +
             </button>
-            <button type="button" aria-label="Riduci" onClick={() => api.current?.zoom(1.6)} className="h-9 w-9 border-t border-white/20 text-lg font-medium leading-none text-white hover:bg-black/60">
+            <button type="button" aria-label={t("zoomOut")} onClick={() => api.current?.zoom(1.6)} className="h-9 w-9 border-t border-white/20 text-lg font-medium leading-none text-white hover:bg-black/60">
               −
             </button>
           </div>
@@ -1455,7 +1469,7 @@ export default function TravelGlobe({
             <button
               type="button"
               onClick={() => api.current?.clear()}
-              aria-label="Chiudi la scheda del paese"
+              aria-label={t("closeCountry")}
               className="absolute right-2 top-2 grid h-7 w-7 place-items-center rounded-full text-slate-500 hover:bg-black/5"
             >
               ×
@@ -1466,23 +1480,23 @@ export default function TravelGlobe({
                 <>
                   <p className="text-xs font-semibold text-gr-muted">
                     {stat && stat.count > 0
-                      ? `${stat.count} ${agency?.countLabel ?? "viaggi"}${agency?.showValue && stat.value > 0 ? ` · ${stat.value.toLocaleString("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: 0 })}` : ""}`
-                      : "Nessun viaggio nel periodo scelto"}
+                      ? `${stat.count} ${agency?.countLabel ?? t("trips")}${agency?.showValue && stat.value > 0 ? ` · ${stat.value.toLocaleString(locale, { style: "currency", currency: "EUR", maximumFractionDigits: 0 })}` : ""}`
+                      : t("noTripsPeriod")}
                   </p>
                   <p className="font-[family-name:var(--font-display)] text-lg font-semibold leading-tight">
-                    {countryNameIt(country)}
+                    {countryNameItL(country)}
                     {country === "Italy" && regionInfo && <span className="text-gr-accent-text"> · {regionInfo.name}</span>}
                   </p>
                   {stat && stat.trips.length > 0 && (
                     <ul className="mt-1 max-h-28 space-y-0.5 overflow-y-auto text-sm text-slate-600">
-                      {stat.trips.map((t) => (
-                        <li key={t.id} className="truncate">
-                          <a href={`/dashboard/trips/${t.id}`} className="underline decoration-gr-accent-strong underline-offset-2">
-                            {t.title}
+                      {stat.trips.map((tr) => (
+                        <li key={tr.id} className="truncate">
+                          <a href={`/dashboard/trips/${tr.id}`} className="underline decoration-gr-accent-strong underline-offset-2">
+                            {tr.title}
                           </a>
                           <span className="text-slate-500">
-                            {t.client ? ` · ${t.client}` : ""}
-                            {t.from ? ` · ${dateIt(t.from)}` : ""}
+                            {tr.client ? ` · ${tr.client}` : ""}
+                            {tr.from ? ` · ${dateIt(tr.from)}` : ""}
                           </span>
                         </li>
                       ))}
@@ -1495,7 +1509,7 @@ export default function TravelGlobe({
                         onClick={() => onOpenItaly(regionInfo.code)}
                         className="flex items-center gap-2 rounded-full bg-gr-accent-strong px-3.5 py-1.5 text-sm font-semibold text-white hover:bg-gr-accent-text"
                       >
-                        Scheda {regionInfo.name}
+                        {t("regionSheet", { region: regionInfo.name })}
                       </button>
                     )}
                     {country === "Italy" && onOpenItaly && (
@@ -1504,7 +1518,7 @@ export default function TravelGlobe({
                         onClick={() => onOpenItaly(null)}
                         className="flex items-center gap-2 rounded-full border border-gr-primary px-3.5 py-1.5 text-sm font-semibold text-gr-primary hover:bg-white"
                       >
-                        Regioni d&apos;Italia
+                        {t("italyRegions")}
                       </button>
                     )}
                     <button
@@ -1512,12 +1526,12 @@ export default function TravelGlobe({
                       onClick={() => onOpenSheet?.(country)}
                       className="flex items-center gap-2 rounded-full bg-gr-primary px-3.5 py-1.5 text-sm font-semibold text-white hover:bg-gr-primary-strong"
                     >
-                      Scheda paese
+                      {t("countrySheet")}
                     </button>
                   </div>
                   {country === "Italy" && regionInfo && zoneMarks && zoneMarks.length > 0 && (
                     <div className="mt-2 border-t border-gr-line pt-2">
-                      <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-gr-accent-text">Zone di {regionInfo.name}</p>
+                      <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-gr-accent-text">{t("zonesOf", { region: regionInfo.name })}</p>
                       <ol className="flex max-h-[4.5rem] flex-wrap gap-1 overflow-y-auto">
                         {zoneMarks.map((z, i) => (
                           <li key={z.id}>
@@ -1534,7 +1548,7 @@ export default function TravelGlobe({
                       </ol>
                     </div>
                   )}
-                  {country === "Italy" && onOpenItaly && !regionInfo && <p className="mt-1.5 text-xs text-slate-500">Tocca una regione sul globo per aprirne la scheda.</p>}
+                  {country === "Italy" && onOpenItaly && !regionInfo && <p className="mt-1.5 text-xs text-slate-500">{t("tapRegion")}</p>}
                 </>
               );
             })()}
@@ -1545,24 +1559,24 @@ export default function TravelGlobe({
             <button
               type="button"
               onClick={() => api.current?.clear()}
-              aria-label="Chiudi la scheda del paese"
+              aria-label={t("closeCountry")}
               className="absolute right-2 top-2 grid h-7 w-7 place-items-center rounded-full text-slate-500 hover:bg-black/5"
             >
               ×
             </button>
-            <p className="text-xs font-semibold text-gr-muted">{isVisited ? "Paese visitato" : isPlanned ? "In programma" : "Non ancora visitato"}</p>
-            <p className="font-[family-name:var(--font-display)] text-lg font-semibold leading-tight">{countryNameIt(country)}</p>
+            <p className="text-xs font-semibold text-gr-muted">{isVisited ? t("visited") : isPlanned ? t("planned") : t("notVisited")}</p>
+            <p className="font-[family-name:var(--font-display)] text-lg font-semibold leading-tight">{countryNameItL(country)}</p>
             {countryTrips.length > 0 && (
               <ul className="mt-1 space-y-0.5 text-sm text-slate-600">
-                {countryTrips.map((t) => (
-                  <li key={t.id}>
-                    <a href={`/client/trips/${t.id}`} className="underline decoration-gr-accent-strong underline-offset-2">
-                      {t.title}
+                {countryTrips.map((tr) => (
+                  <li key={tr.id}>
+                    <a href={`/client/trips/${tr.id}`} className="underline decoration-gr-accent-strong underline-offset-2">
+                      {tr.title}
                     </a>
                     <span className="text-slate-500">
                       {" "}
-                      · {STATUS_LABEL[t.status].toLowerCase()}
-                      {t.from ? `, ${dateIt(t.from)}` : ""}
+                      · {statusLabel(tr.status).toLowerCase()}
+                      {tr.from ? `, ${dateIt(tr.from)}` : ""}
                     </span>
                   </li>
                 ))}
@@ -1574,7 +1588,7 @@ export default function TravelGlobe({
               className="mt-2 flex items-center gap-2 rounded-full bg-gr-primary px-3.5 py-1.5 text-sm font-semibold text-white hover:bg-gr-primary-strong"
             >
               <Camera size={15} />
-              {photoCount > 0 ? `Bacheca · ${photoCount} foto` : "Bacheca · aggiungi foto"}
+              {photoCount > 0 ? t("boardPhotos", { n: photoCount }) : t("boardAdd")}
             </button>
           </div>
         )}
@@ -1584,9 +1598,9 @@ export default function TravelGlobe({
         <CountryBoard
           key={`${country}|${boardPlace ?? ""}`}
           country={country}
-          nameIt={countryNameIt(country)}
+          nameIt={countryNameItL(country)}
           userId={userId}
-          trips={countryTrips.map((t) => ({ id: t.id, title: t.title, from: t.from, status: t.status }))}
+          trips={countryTrips.map((tr) => ({ id: tr.id, title: tr.title, from: tr.from, status: tr.status }))}
           place={boardPlace}
           onClose={() => {
             setBoardOpen(false);
@@ -1596,13 +1610,13 @@ export default function TravelGlobe({
         />
       )}
 
-      {geoState === "denied" && <p className="text-sm text-amber-700">Non ho potuto leggere la tua posizione: controlla di aver dato il permesso al sito nelle impostazioni del telefono.</p>}
-      {geoState === "unsupported" && <p className="text-sm text-amber-700">Questo dispositivo non permette di leggere la posizione.</p>}
-      {geoState === "on" && <p className="text-xs text-slate-500">La tua posizione resta su questo telefono: non viene salvata né condivisa con nessuno.</p>}
+      {geoState === "denied" && <p className="text-sm text-amber-700">{t("geoDenied")}</p>}
+      {geoState === "unsupported" && <p className="text-sm text-amber-700">{t("geoUnsupported")}</p>}
+      {geoState === "on" && <p className="text-xs text-slate-500">{t("geoPrivate")}</p>}
 
       {mode === "client" && placeCards.length > 0 && (
         <div>
-          <h2 className="mb-2 font-[family-name:var(--font-display)] text-xl font-semibold text-gr-primary">I tuoi luoghi</h2>
+          <h2 className="mb-2 font-[family-name:var(--font-display)] text-xl font-semibold text-gr-primary">{t("yourPlaces")}</h2>
           <div className="-mx-1 flex snap-x gap-3 overflow-x-auto px-1 pb-2">
             {placeCards.map((card) => {
               const thumb = card.country ? photoThumbs[card.country] : undefined;
@@ -1628,10 +1642,10 @@ export default function TravelGlobe({
                       {card.from ? ` · ${dateIt(card.from)}` : ""}
                     </p>
                     <p className="mt-1 flex items-center gap-3 text-xs text-slate-600">
-                      <span className="flex items-center gap-1" title="Note del diario">
+                      <span className="flex items-center gap-1" title={t("diaryNotes")}>
                         <NotebookPen size={12} /> {notes}
                       </span>
-                      <span className="flex items-center gap-1" title="Foto del paese">
+                      <span className="flex items-center gap-1" title={t("countryPhotos")}>
                         <Images size={12} /> {photos}
                       </span>
                     </p>
@@ -1645,7 +1659,7 @@ export default function TravelGlobe({
 
       {countriesDone !== null && trips.length > 0 && (
         <p className="text-sm text-gr-muted">
-          {countriesDone === 0 ? "Nessun paese ancora visitato." : countriesDone === 1 ? "Hai visitato 1 paese." : `Hai visitato ${countriesDone} paesi.`}
+          {countriesDone === 0 ? t("visited0") : countriesDone === 1 ? t("visited1") : t("visitedN", { n: countriesDone })}
         </p>
       )}
 
@@ -1662,7 +1676,7 @@ export default function TravelGlobe({
           >
             <span className="block font-medium">{trip.title}</span>
             <span className={`block text-xs ${selected === trip.id ? "text-white/80" : "text-slate-500"}`}>
-              {STATUS_LABEL[trip.status]}
+              {statusLabel(trip.status)}
               {trip.from ? ` · ${dateIt(trip.from)}` : ""}
             </span>
           </button>

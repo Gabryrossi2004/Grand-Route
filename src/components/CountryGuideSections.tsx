@@ -1,6 +1,13 @@
+"use client";
+
 import { Briefcase, CalendarDays, Compass, MapPinned, Route } from "lucide-react";
 import type { CountrySheetContent } from "@/lib/countrySheetAi";
-import { MONTHS_LONG, MONTHS_SHORT, SEASON_LEVELS } from "@/lib/countrySheetShared";
+import { SEASON_LEVELS } from "@/lib/countrySheetShared";
+import { useI18n, useTexts } from "@/components/I18nProvider";
+import { SHEET_TEXTS } from "@/components/atlas.texts";
+
+const monthsOf = (locale: string, month: "long" | "narrow") =>
+  Array.from({ length: 12 }, (_, i) => new Date(Date.UTC(2000, i, 1)).toLocaleDateString(locale, { month, timeZone: "UTC" }));
 import UseItineraryButton from "@/components/UseItineraryButton";
 import type { LibraryItinerary } from "@/lib/libraryItinerary";
 
@@ -16,6 +23,11 @@ export default function CountryGuideSections({
   // Solo per l'agenzia: paese (codice e nome) per creare un viaggio da un itinerario
   useItinerary?: { code: string; label: string };
 }) {
+  const t = useTexts(SHEET_TEXTS);
+  const { locale } = useI18n();
+  const MONTHS_LONG = monthsOf(locale, "long");
+  const MONTHS_SHORT = monthsOf(locale, "narrow").map((m) => m.toUpperCase());
+  const levelLabel = (k: string) => (k in SEASON_LEVELS ? t(`lv_${k as "O" | "B" | "D" | "X"}`) : "—");
   const areas = content.areas ?? [];
   const experiences = content.experiences ?? [];
   const itineraries = content.itineraries ?? [];
@@ -26,12 +38,12 @@ export default function CountryGuideSections({
     <div className="flex flex-col gap-7 border-t border-gr-line px-5 pb-6 pt-6 sm:px-6">
       {areas.length > 0 && (
         <section>
-          <Title icon={<CalendarDays size={18} />}>Quando andare, zona per zona</Title>
+          <Title icon={<CalendarDays size={18} />}>{t("whenToGo")}</Title>
           <div className="overflow-x-auto rounded-2xl border border-gr-line bg-white">
             <table className="w-full min-w-[640px] border-collapse text-sm">
               <thead>
                 <tr className="text-[11px] font-semibold uppercase tracking-wide text-gr-accent-text">
-                  <th className="px-3 py-2 text-left">Zona</th>
+                  <th className="px-3 py-2 text-left">{t("area")}</th>
                   {MONTHS_SHORT.map((m, i) => (
                     <th key={i} className="w-9 px-0 py-2 text-center" title={MONTHS_LONG[i]}>
                       {m}
@@ -44,14 +56,15 @@ export default function CountryGuideSections({
                   <tr key={a.name} className="border-t border-[#f0e6d2]">
                     <td className="px-3 py-1.5 font-medium text-gr-primary-ink">{a.name}</td>
                     {Array.from({ length: 12 }, (_, i) => {
-                      const lv = SEASON_LEVELS[(a.seasons ?? "")[i]?.toUpperCase() ?? ""];
+                      const k = (a.seasons ?? "")[i]?.toUpperCase() ?? "";
+                      const lv = SEASON_LEVELS[k];
                       return (
                         <td key={i} className="p-0.5">
                           <span
                             className="block h-6 rounded"
                             style={{ background: lv?.bg ?? "#f1ede4" }}
-                            title={`${MONTHS_LONG[i]}: ${lv?.label ?? "—"}`}
-                            aria-label={`${MONTHS_LONG[i]}: ${lv?.label ?? "non indicato"}`}
+                            title={`${MONTHS_LONG[i]}: ${lv ? levelLabel(k) : "—"}`}
+                            aria-label={`${MONTHS_LONG[i]}: ${lv ? levelLabel(k) : t("notStated")}`}
                           />
                         </td>
                       );
@@ -64,7 +77,7 @@ export default function CountryGuideSections({
           <div className="mt-2 flex flex-wrap gap-3 text-xs text-slate-600">
             {Object.entries(SEASON_LEVELS).map(([k, v]) => (
               <span key={k} className="inline-flex items-center gap-1.5">
-                <span className="h-3 w-5 rounded" style={{ background: v.bg }} /> {v.label}
+                <span className="h-3 w-5 rounded" style={{ background: v.bg }} /> {levelLabel(k)}
               </span>
             ))}
           </div>
@@ -73,7 +86,7 @@ export default function CountryGuideSections({
 
       {areas.length > 0 && (
         <section>
-          <Title icon={<MapPinned size={18} />}>Le zone del paese</Title>
+          <Title icon={<MapPinned size={18} />}>{t("areas")}</Title>
           <div className="grid gap-3 md:grid-cols-2">
             {areas.map((a) => (
               <article key={a.name} className="flex flex-col gap-2 rounded-2xl border border-gr-line bg-white p-4 [break-inside:avoid]">
@@ -107,7 +120,7 @@ export default function CountryGuideSections({
 
       {experiences.length > 0 && (
         <section>
-          <Title icon={<Compass size={18} />}>Cosa fare</Title>
+          <Title icon={<Compass size={18} />}>{t("todo")}</Title>
           <ul className="grid gap-2 sm:grid-cols-2">
             {experiences.map((e) => (
               <li key={e.name} className="rounded-xl border border-gr-line bg-white px-3 py-2 text-sm [break-inside:avoid]">
@@ -121,18 +134,18 @@ export default function CountryGuideSections({
 
       {itineraries.length > 0 && (
         <section>
-          <Title icon={<Route size={18} />}>Itinerari consigliati</Title>
+          <Title icon={<Route size={18} />}>{t("itineraries")}</Title>
           <div className="grid gap-3 md:grid-cols-2">
             {itineraries.map((it) => (
               <article key={it.title} className="rounded-2xl border border-gr-line bg-white p-4 [break-inside:avoid]">
                 <div className="flex items-start justify-between gap-2">
                   <h4 className="font-semibold text-gr-primary-ink">{it.title}</h4>
-                  <span className="shrink-0 rounded-full bg-gr-primary px-2.5 py-0.5 text-xs font-bold text-white">{it.days} giorni</span>
+                  <span className="shrink-0 rounded-full bg-gr-primary px-2.5 py-0.5 text-xs font-bold text-white">{t("days", { n: it.days })}</span>
                 </div>
                 <p className="mt-1 text-sm font-medium text-gr-accent-text">{it.route}</p>
                 <p className="mt-1 text-sm text-slate-600">{it.description}</p>
                 {"plan" in it && Array.isArray((it as LibraryItinerary).plan) && (
-                  <p className="mt-1 text-xs font-medium text-emerald-700">Programma giorno per giorno già pronto</p>
+                  <p className="mt-1 text-xs font-medium text-emerald-700">{t("dayByDay")}</p>
                 )}
                 {useItinerary && <UseItineraryButton kind="country" code={useItinerary.code} label={useItinerary.label} itinerary={it as LibraryItinerary} />}
               </article>
@@ -143,13 +156,13 @@ export default function CountryGuideSections({
 
       {agentTips.length > 0 && (
         <section className="rounded-2xl border-2 border-gr-primary bg-[#eef2f8] p-4 print:hidden">
-          <Title icon={<Briefcase size={18} />}>Consigli per l&apos;agente</Title>
-          <p className="-mt-1 mb-2 text-xs text-slate-500">Solo per te: questa parte non compare nella stampa per il cliente.</p>
+          <Title icon={<Briefcase size={18} />}>{t("agentTips")}</Title>
+          <p className="-mt-1 mb-2 text-xs text-slate-500">{t("agentOnly")}</p>
           <ul className="flex flex-col gap-1.5 text-sm text-slate-700">
-            {agentTips.map((t, i) => (
+            {agentTips.map((tip, i) => (
               <li key={i} className="flex gap-2">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gr-primary" />
-                <span>{t}</span>
+                <span>{tip}</span>
               </li>
             ))}
           </ul>

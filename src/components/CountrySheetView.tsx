@@ -1,22 +1,14 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { useTexts } from "@/components/I18nProvider";
+import { SHEET_TEXTS } from "@/components/atlas.texts";
 import type { CountrySheetContent } from "@/lib/countrySheetAi";
 import type { SheetPhoto } from "@/lib/countryPhotos";
 import { photoSrc } from "@/lib/photoSrc";
 import CountryGuideSections from "@/components/CountryGuideSections";
 
-const FACTS: { key: keyof CountrySheetContent["facts"]; label: string }[] =
-  [
-    { key: "capital", label: "Capitale" },
-    { key: "languages", label: "Lingue" },
-    { key: "currency", label: "Moneta" },
-    { key: "timezone", label: "Fuso orario" },
-    { key: "flight", label: "Volo dall'Italia" },
-    { key: "bestPeriod", label: "Periodo migliore" },
-    { key: "climate", label: "Clima" },
-    { key: "plugs", label: "Prese elettriche" },
-    { key: "driving", label: "Guida" },
-    { key: "documents", label: "Documenti" },
-  ];
+const FACTS = ["capital", "languages", "currency", "timezone", "flight", "bestPeriod", "climate", "plugs", "driving", "documents"] as const satisfies readonly (keyof CountrySheetContent["facts"])[];
 
 // Come si vede una scheda paese: la usano il pannello dell'agenzia e la pagina pubblica per il cliente.
 // «extra» è per contenuti solo dell'agenzia (es. i suoi fornitori); i consigli per l'agente si nascondono ai clienti.
@@ -35,6 +27,7 @@ export default function CountrySheetView({
   showAgentTips?: boolean;
   useItinerary?: { code: string; label: string };
 }) {
+  const t = useTexts(SHEET_TEXTS);
   return (
     <>
     <div className="grid gap-6 p-5 sm:p-6 lg:grid-cols-[340px_minmax(0,1fr)]">
@@ -42,15 +35,15 @@ export default function CountrySheetView({
       <section className="flex flex-col gap-5">
         <div className="rounded-2xl border border-gr-line bg-white p-4">
           <h3 className="mb-2 font-[family-name:var(--font-display)] text-lg font-semibold text-gr-primary">
-            Scheda tecnica
+            {t("facts")}
           </h3>
           <dl className="flex flex-col gap-2 text-sm">
             {FACTS.map((f) => (
-              <div key={f.key}>
+              <div key={f}>
                 <dt className="text-xs font-semibold uppercase tracking-wide text-gr-accent-text">
-                  {f.label}
+                  {t(`f_${f}`)}
                 </dt>
-                <dd className="text-slate-700">{content.facts[f.key]}</dd>
+                <dd className="text-slate-700">{content.facts[f]}</dd>
               </div>
             ))}
           </dl>
@@ -60,12 +53,12 @@ export default function CountrySheetView({
             rel="noreferrer"
             className="mt-3 inline-block text-xs font-semibold text-gr-primary underline print:hidden"
           >
-            Verifica documenti e sicurezza su viaggiaresicuri.it
+            {t("checkDocs")}
           </a>
         </div>
-        <List title="Come muoversi" items={content.gettingAround} />
-        <List title="Da assaggiare" items={content.food} />
-        <List title="Consigli pratici" items={content.tips} />
+        <List title={t("gettingAround")} items={content.gettingAround} />
+        <List title={t("food")} items={content.food} />
+        <List title={t("tips")} items={content.tips} />
       </section>
 
       {/* descrizione + foto */}
@@ -96,7 +89,7 @@ export default function CountrySheetView({
                     rel="noreferrer"
                     className="block truncate text-[10px] text-white/80 hover:underline"
                   >
-                    Foto: {p.credit} · {p.license} · Wikimedia Commons
+                    {t("photoCredit", { credit: p.credit, license: p.license })}
                   </a>
                 </figcaption>
               </figure>
@@ -110,7 +103,7 @@ export default function CountrySheetView({
         </div>
         <div>
           <h3 className="mb-2 font-[family-name:var(--font-display)] text-lg font-semibold text-gr-primary">
-            Posti da visitare
+            {t("places")}
           </h3>
           <ul className="grid gap-2 sm:grid-cols-2">
             {content.places.map((pl) => (

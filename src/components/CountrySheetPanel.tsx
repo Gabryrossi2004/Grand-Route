@@ -1,6 +1,9 @@
 "use client";
 
-import { nameItOfCode } from "@/lib/geo/countryCodes";
+import { countryNameIn } from "@/lib/geo/countryCodes";
+import { useI18n, useTexts } from "@/components/I18nProvider";
+import Bold from "@/lib/i18n/Bold";
+import { SHEET_TEXTS } from "@/components/atlas.texts";
 import { useEffect, useState } from "react";
 import { Check, Link2, Loader2, Pencil, Printer, Sparkles, X } from "lucide-react";
 import {
@@ -34,6 +37,8 @@ export default function CountrySheetPanel({
   onClose: () => void;
   initial?: CountrySheet; // scheda già pronta (anteprima)
 }) {
+  const t = useTexts(SHEET_TEXTS);
+  const { lang, locale } = useI18n();
   const [sheet, setSheet] = useState<CountrySheet | null>(initial ?? null);
   const [loading, setLoading] = useState(!initial);
   const [busy, setBusy] = useState(false);
@@ -99,7 +104,7 @@ export default function CountrySheetPanel({
   }
 
   async function resetToLibrary() {
-    if (!window.confirm("Vuoi tornare alla scheda della libreria Grand Route? Le tue modifiche a questa scheda verranno cancellate.")) return;
+    if (!window.confirm(t("confirmReset"))) return;
     setBusy(true);
     setError(null);
     const res = await resetCountrySheet(code);
@@ -116,11 +121,11 @@ export default function CountrySheetPanel({
       className="fixed inset-0 z-50 flex items-stretch justify-center bg-[#0b1626]/70 backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
-      aria-label={`Scheda paese: ${name}`}
+      aria-label={t("sheetOf", { name })}
     >
       <button
         type="button"
-        aria-label="Chiudi"
+        aria-label={t("close")}
         onClick={onClose}
         className="absolute inset-0 cursor-default print:hidden"
       />
@@ -130,7 +135,7 @@ export default function CountrySheetPanel({
           <span className="text-4xl leading-none">{flagOf(code)}</span>
           <div className="min-w-0 flex-1">
             <p className="text-xs font-semibold uppercase tracking-wide text-[#e3c27a]">
-              Scheda paese
+              {t("countrySheet")}
             </p>
             <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold leading-tight">
               {name}
@@ -146,9 +151,9 @@ export default function CountrySheetPanel({
                   type="button"
                   onClick={() => setMode("customize")}
                   className="flex items-center gap-1.5 rounded-full bg-[#e3c27a] px-3 py-1.5 text-xs font-semibold text-gr-primary-ink hover:bg-[#f0d596]"
-                  title="Chiedi a Zefiro di adattare la scheda ai tuoi clienti"
+                  title={t("customizeTitle")}
                 >
-                  <Sparkles size={14} /> <span className="hidden sm:inline">Personalizza</span>
+                  <Sparkles size={14} /> <span className="hidden sm:inline">{t("customize")}</span>
                 </button>
                 <button
                   type="button"
@@ -157,35 +162,35 @@ export default function CountrySheetPanel({
                     setMode("edit");
                   }}
                   className="flex items-center gap-1.5 rounded-full border border-white/30 px-3 py-1.5 text-xs font-medium hover:bg-white/10"
-                  title="Modifica i testi a mano"
+                  title={t("editTitle")}
                 >
-                  <Pencil size={14} /> <span className="hidden sm:inline">Modifica</span>
+                  <Pencil size={14} /> <span className="hidden sm:inline">{t("edit")}</span>
                 </button>
                 {!initial && (
                   <button
                     type="button"
                     onClick={() => setShowShare((v) => !v)}
                     className="flex items-center gap-1.5 rounded-full border border-white/30 px-3 py-1.5 text-xs font-medium hover:bg-white/10"
-                    title="Crea un link da mandare al cliente"
+                    title={t("shareTitle")}
                   >
-                    <Link2 size={14} /> <span className="hidden sm:inline">Condividi</span>
+                    <Link2 size={14} /> <span className="hidden sm:inline">{t("share")}</span>
                   </button>
                 )}
                 <button
                   type="button"
                   onClick={() => window.print()}
                   className="flex items-center gap-1.5 rounded-full border border-white/30 px-3 py-1.5 text-xs font-medium hover:bg-white/10"
-                  title="Stampa o salva in PDF"
+                  title={t("printTitle")}
                 >
                   <Printer size={14} />{" "}
-                  <span className="hidden sm:inline">Stampa / PDF</span>
+                  <span className="hidden sm:inline">{t("print")}</span>
                 </button>
               </>
             )}
             <button
               type="button"
               onClick={onClose}
-              aria-label="Chiudi la scheda"
+              aria-label={t("closeSheet")}
               className="grid h-9 w-9 place-items-center rounded-full hover:bg-white/10"
             >
               <X size={20} />
@@ -196,16 +201,12 @@ export default function CountrySheetPanel({
         <div id="country-sheet-body" className="flex-1 overflow-y-auto">
           {loading ? (
             <p className="flex items-center gap-2 p-8 text-sm text-slate-500">
-              <Loader2 size={16} className="animate-spin" /> Apro la scheda…
+              <Loader2 size={16} className="animate-spin" /> {t("opening")}
             </p>
           ) : !sheet ? (
             <div className="flex flex-col items-start gap-3 p-6 sm:p-8">
               <p className="max-w-xl text-sm text-slate-700">
-                La scheda di <strong>{name}</strong> non è ancora pronta. Zefiro
-                prepara una scheda tecnica (capitale, moneta, fuso orario,
-                documenti, clima, posti da visitare, come muoversi, cucina,
-                consigli) e una descrizione con 4 foto. Resta salvata: la
-                prepari una volta sola e puoi rigenerarla quando vuoi.
+                <Bold text={t("notReady", { name })} />
               </p>
               <button
                 type="button"
@@ -218,9 +219,7 @@ export default function CountrySheetPanel({
                 ) : (
                   <Sparkles size={16} />
                 )}
-                {busy
-                  ? "Zefiro sta preparando la scheda (circa 30 secondi)…"
-                  : "Prepara la scheda con Zefiro"}
+                {busy ? t("generating") : t("generate")}
               </button>
               {error && (
                 <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-800">
@@ -231,11 +230,11 @@ export default function CountrySheetPanel({
           ) : mode === "edit" && draft ? (
             <>
               <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-2 border-b border-gr-line bg-gr-cream/95 px-5 py-3 backdrop-blur sm:px-6">
-                <p className="text-sm font-medium text-gr-primary">Stai modificando i testi della scheda</p>
+                <p className="text-sm font-medium text-gr-primary">{t("editing")}</p>
                 <div className="flex items-center gap-2">
                   {error && <span className="text-sm text-red-700">{error}</span>}
                   <button type="button" onClick={() => setMode("view")} className="rounded-full px-3 py-1.5 text-sm text-slate-600 hover:bg-white">
-                    Annulla
+                    {t("cancel")}
                   </button>
                   <button
                     type="button"
@@ -243,7 +242,7 @@ export default function CountrySheetPanel({
                     onClick={() => saveContent(draft)}
                     className="flex items-center gap-1.5 rounded-full bg-gr-primary px-4 py-1.5 text-sm font-semibold text-white hover:bg-gr-primary-strong disabled:opacity-60"
                   >
-                    {saving ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />} Salva
+                    {saving ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />} {t("save")}
                   </button>
                 </div>
               </div>
@@ -269,12 +268,12 @@ export default function CountrySheetPanel({
             {mode === "proposal" && (
               <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-2 border-b border-gr-accent-strong bg-[#fff6dd] px-5 py-3 sm:px-6 print:hidden">
                 <p className="flex items-center gap-2 text-sm font-medium text-gr-primary">
-                  <Sparkles size={16} className="text-gr-accent-strong" /> Proposta di Zefiro: controllala qui sotto
+                  <Sparkles size={16} className="text-gr-accent-strong" /> {t("proposal")}
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
                   {error && <span className="text-sm text-red-700">{error}</span>}
                   <button type="button" onClick={() => setMode("customize")} className="rounded-full px-3 py-1.5 text-sm text-gr-primary hover:bg-white">
-                    Cambia le richieste
+                    {t("changeRequests")}
                   </button>
                   <button
                     type="button"
@@ -284,7 +283,7 @@ export default function CountrySheetPanel({
                     }}
                     className="rounded-full px-3 py-1.5 text-sm text-gr-primary hover:bg-white"
                   >
-                    Ritocca a mano
+                    {t("touchUp")}
                   </button>
                   <button
                     type="button"
@@ -294,7 +293,7 @@ export default function CountrySheetPanel({
                     }}
                     className="rounded-full px-3 py-1.5 text-sm text-slate-600 hover:bg-white"
                   >
-                    Scarta
+                    {t("discard")}
                   </button>
                   <button
                     type="button"
@@ -302,7 +301,7 @@ export default function CountrySheetPanel({
                     onClick={() => saveContent(proposal!)}
                     className="flex items-center gap-1.5 rounded-full bg-gr-primary px-4 py-1.5 text-sm font-semibold text-white hover:bg-gr-primary-strong disabled:opacity-60"
                   >
-                    {saving ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />} Salva questa versione
+                    {saving ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />} {t("saveVersion")}
                   </button>
                 </div>
               </div>
@@ -311,14 +310,11 @@ export default function CountrySheetPanel({
               content={c!}
               photos={sheet.photos}
               showAgentTips
-              useItinerary={mode === "view" ? { code, label: nameItOfCode(code) } : undefined}
-              note={`${
-                mode === "proposal"
-                  ? "Proposta non ancora salvata"
-                  : sheet.fromLibrary
-                    ? "Scheda della libreria Grand Route"
-                    : "Versione personalizzata dalla tua agenzia"
-              } (aggiornata il ${new Date(sheet.updatedAt).toLocaleDateString("it-IT", { timeZone: "Europe/Rome" })}). Controlla sempre documenti e requisiti di ingresso prima della partenza.`}
+              useItinerary={mode === "view" ? { code, label: countryNameIn(code, lang) } : undefined}
+              note={t("noteUpdated", {
+                what: mode === "proposal" ? t("noteProposal") : sheet.fromLibrary ? t("noteLibrary") : t("noteCustom"),
+                date: new Date(sheet.updatedAt).toLocaleDateString(locale, { timeZone: "Europe/Rome" }),
+              })}
               extra={
                 <>
                   {error && <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-800 print:hidden">{error}</p>}

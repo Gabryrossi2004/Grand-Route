@@ -2,7 +2,9 @@
 
 import { useMemo, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
-import { countryOptions, flagOf } from "@/lib/geo/countryCodes";
+import { countryOptionsIn, flagOf } from "@/lib/geo/countryCodes";
+import { useI18n, useTexts } from "@/components/I18nProvider";
+import { ATLAS_TEXTS } from "@/components/atlas.texts";
 
 export type GlobeSearchItem = { kind: "country"; code: string; name: string } | { kind: "region"; code: string; name: string };
 
@@ -16,6 +18,8 @@ const fold = (s: string) =>
 
 // Ricerca di un paese (e, nel mappamondo dell'agenzia, di una regione italiana) da centrare sul globo
 export default function GlobeSearch({ regions, onPick }: { regions: { code: string; name: string }[]; onPick: (item: GlobeSearchItem) => void }) {
+  const t = useTexts(ATLAS_TEXTS);
+  const { lang } = useI18n();
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [active, setActive] = useState(0);
@@ -23,10 +27,10 @@ export default function GlobeSearch({ regions, onPick }: { regions: { code: stri
 
   const all = useMemo<(GlobeSearchItem & { key: string })[]>(
     () => [
-      ...countryOptions().map((c) => ({ kind: "country" as const, code: c.code, name: c.name, key: fold(c.name) })),
+      ...countryOptionsIn(lang).map((c) => ({ kind: "country" as const, code: c.code, name: c.name, key: fold(c.name) })),
       ...regions.map((r) => ({ kind: "region" as const, code: r.code, name: r.name, key: fold(r.name) })),
     ],
-    [regions],
+    [regions, lang],
   );
 
   const results = useMemo(() => {
@@ -48,8 +52,8 @@ export default function GlobeSearch({ regions, onPick }: { regions: { code: stri
     return (
       <button
         type="button"
-        aria-label="Cerca un paese"
-        title="Cerca un paese"
+        aria-label={t("searchCountry")}
+        title={t("searchCountry")}
         onClick={() => {
           setOpen(true);
           setTimeout(() => inputRef.current?.focus(), 0);
@@ -81,18 +85,18 @@ export default function GlobeSearch({ regions, onPick }: { regions: { code: stri
               setActive((a) => Math.max(a - 1, 0));
             } else if (e.key === "Enter" && results[active]) pick(results[active]);
           }}
-          placeholder={regions.length ? "Cerca un paese o una regione…" : "Cerca un paese…"}
-          aria-label="Cerca un paese"
+          placeholder={regions.length ? t("searchRegionPh") : t("searchCountryPh")}
+          aria-label={t("searchCountry")}
           className="min-w-0 flex-1 border-0 bg-transparent p-0 text-sm text-gr-primary-ink outline-none focus:shadow-none"
           style={{ boxShadow: "none" }}
         />
-        <button type="button" aria-label="Chiudi la ricerca" onClick={() => setOpen(false)} className="text-slate-400 hover:text-slate-700">
+        <button type="button" aria-label={t("closeSearch")} onClick={() => setOpen(false)} className="text-slate-400 hover:text-slate-700">
           <X size={15} />
         </button>
       </div>
       {q.trim() && (
         <ul className="max-h-64 overflow-y-auto border-t border-gr-line py-1" role="listbox">
-          {results.length === 0 && <li className="px-3 py-2 text-sm text-slate-500">Nessun risultato</li>}
+          {results.length === 0 && <li className="px-3 py-2 text-sm text-slate-500">{t("noResults")}</li>}
           {results.map((r, i) => (
             <li key={`${r.kind}-${r.code}`} role="option" aria-selected={i === active}>
               <button
@@ -103,7 +107,7 @@ export default function GlobeSearch({ regions, onPick }: { regions: { code: stri
               >
                 <span className="w-5 text-center text-base leading-none">{r.kind === "country" ? flagOf(r.code) : "🇮🇹"}</span>
                 <span className="min-w-0 flex-1 truncate text-gr-primary-ink">{r.name}</span>
-                {r.kind === "region" && <span className="text-[11px] text-slate-500">regione</span>}
+                {r.kind === "region" && <span className="text-[11px] text-slate-500">{t("region")}</span>}
               </button>
             </li>
           ))}

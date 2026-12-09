@@ -3,18 +3,12 @@
 import { useState } from "react";
 import { Loader2, Sparkles, X } from "lucide-react";
 import { SHEET_SECTIONS, type CustomizeOptions, type SheetSectionId } from "@/lib/countrySheetShared";
+import { useTexts } from "@/components/I18nProvider";
+import { SHEET_TEXTS } from "@/components/atlas.texts";
 
-const AUDIENCES = ["Coppie e viaggi di nozze", "Famiglie con bambini", "Gruppi", "Clientela di lusso", "Avventura e natura", "Giovani e budget", "Senior", "Cultura e arte"];
-const TONES: { id: CustomizeOptions["tone"]; label: string }[] = [
-  { id: "elegante", label: "Elegante" },
-  { id: "emozionale", label: "Caldo ed emozionale" },
-  { id: "pratico", label: "Pratico e sintetico" },
-];
-const LENGTHS: { id: CustomizeOptions["length"]; label: string }[] = [
-  { id: "breve", label: "Più breve" },
-  { id: "uguale", label: "Uguale" },
-  { id: "dettagliata", label: "Più dettagliata" },
-];
+const AUDIENCES = ["aud1", "aud2", "aud3", "aud4", "aud5", "aud6", "aud7", "aud8"] as const;
+const TONES = ["elegante", "emozionale", "pratico"] as const satisfies readonly CustomizeOptions["tone"][];
+const LENGTHS = ["breve", "uguale", "dettagliata"] as const satisfies readonly CustomizeOptions["length"][];
 
 // Le richieste per Zefiro: cosa cambiare, per chi, con quale tono e lunghezza, quali parti della scheda
 export default function CountrySheetCustomize({
@@ -34,6 +28,7 @@ export default function CountrySheetCustomize({
   onReset: () => void;
   onClose: () => void;
 }) {
+  const t = useTexts(SHEET_TEXTS);
   const [instructions, setInstructions] = useState("");
   const [audience, setAudience] = useState<string[]>([]);
   const [tone, setTone] = useState<CustomizeOptions["tone"]>("elegante");
@@ -47,30 +42,30 @@ export default function CountrySheetCustomize({
     <section className="mx-5 mt-5 rounded-2xl border border-gr-accent-strong bg-white p-4 sm:mx-6 print:hidden">
       <div className="flex items-start justify-between gap-3">
         <h3 className="flex items-center gap-2 font-[family-name:var(--font-display)] text-lg font-semibold text-gr-primary">
-          <Sparkles size={18} className="text-gr-accent-strong" /> Personalizza con Zefiro
+          <Sparkles size={18} className="text-gr-accent-strong" /> {t("cTitle")}
         </h3>
-        <button type="button" onClick={onClose} aria-label="Chiudi la personalizzazione" className="rounded-full p-1 text-slate-400 hover:text-slate-700">
+        <button type="button" onClick={onClose} aria-label={t("cClose")} className="rounded-full p-1 text-slate-400 hover:text-slate-700">
           <X size={18} />
         </button>
       </div>
-      <p className="mt-0.5 text-sm text-slate-500">Zefiro parte dalla scheda attuale e cambia solo ciò che chiedi. Vedrai la proposta prima di salvarla.</p>
+      <p className="mt-0.5 text-sm text-slate-500">{t("cIntro")}</p>
 
       <label className="mt-3 block text-sm font-medium text-slate-700">
-        Cosa vuoi cambiare?
+        {t("cWhat")}
         <textarea
           value={instructions}
           onChange={(e) => setInstructions(e.target.value)}
           rows={3}
-          placeholder="Es. metti in evidenza il mare e le isole; cita il nostro partner locale «Sole Tours»; togli i consigli sulla guida in auto; aggiungi un paragrafo sul periodo dei ciliegi in fiore…"
+          placeholder={t("cWhatPh")}
           className="mt-1 w-full rounded-xl border border-gr-line p-2.5 text-sm font-normal"
         />
       </label>
 
       <div className="mt-3 grid gap-3 lg:grid-cols-2">
         <div>
-          <p className="mb-1.5 text-sm font-medium text-slate-700">Per chi è pensata</p>
+          <p className="mb-1.5 text-sm font-medium text-slate-700">{t("cAudience")}</p>
           <div className="flex flex-wrap gap-1.5">
-            {AUDIENCES.map((a) => (
+            {AUDIENCES.map((k) => t(k)).map((a) => (
               <button key={a} type="button" onClick={() => setAudience((l) => toggle(l, a))} className={chip(audience.includes(a))}>
                 {a}
               </button>
@@ -79,21 +74,21 @@ export default function CountrySheetCustomize({
         </div>
         <div className="flex flex-col gap-3">
           <div>
-            <p className="mb-1.5 text-sm font-medium text-slate-700">Tono</p>
+            <p className="mb-1.5 text-sm font-medium text-slate-700">{t("cTone")}</p>
             <div className="flex flex-wrap gap-1.5">
-              {TONES.map((t) => (
-                <button key={t.id} type="button" onClick={() => setTone(t.id)} className={chip(tone === t.id)}>
-                  {t.label}
+              {TONES.map((id) => (
+                <button key={id} type="button" onClick={() => setTone(id)} className={chip(tone === id)}>
+                  {t(`tone_${id}`)}
                 </button>
               ))}
             </div>
           </div>
           <div>
-            <p className="mb-1.5 text-sm font-medium text-slate-700">Lunghezza</p>
+            <p className="mb-1.5 text-sm font-medium text-slate-700">{t("cLength")}</p>
             <div className="flex flex-wrap gap-1.5">
-              {LENGTHS.map((t) => (
-                <button key={t.id} type="button" onClick={() => setLength(t.id)} className={chip(length === t.id)}>
-                  {t.label}
+              {LENGTHS.map((id) => (
+                <button key={id} type="button" onClick={() => setLength(id)} className={chip(length === id)}>
+                  {t(`len_${id}`)}
                 </button>
               ))}
             </div>
@@ -102,12 +97,12 @@ export default function CountrySheetCustomize({
       </div>
 
       <div className="mt-3">
-        <p className="mb-1.5 text-sm font-medium text-slate-700">Parti da modificare</p>
+        <p className="mb-1.5 text-sm font-medium text-slate-700">{t("cSections")}</p>
         <div className="flex flex-wrap gap-x-4 gap-y-1.5">
           {SHEET_SECTIONS.map((sct) => (
             <label key={sct.id} className="inline-flex items-center gap-1.5 text-sm text-slate-700">
               <input type="checkbox" checked={sections.includes(sct.id)} onChange={() => setSections((l) => toggle(l, sct.id))} />
-              {sct.label}
+              {t(`sec_${sct.id}`)}
             </label>
           ))}
         </div>
@@ -123,14 +118,14 @@ export default function CountrySheetCustomize({
           className="flex items-center gap-2 rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gr-primary-strong disabled:opacity-60"
         >
           {busy ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
-          {busy ? "Zefiro sta preparando la proposta…" : "Prepara la proposta"}
+          {busy ? t("cPreparing") : t("cPrepare")}
         </button>
         <button type="button" onClick={onRegenerate} disabled={busy} className="text-sm text-slate-500 underline hover:text-gr-primary disabled:opacity-60">
-          Rifai la scheda da zero
+          {t("cRedo")}
         </button>
         {canReset && (
           <button type="button" onClick={onReset} disabled={busy} className="text-sm text-slate-500 underline hover:text-gr-primary disabled:opacity-60">
-            Torna alla scheda Grand Route
+            {t("cReset")}
           </button>
         )}
       </div>

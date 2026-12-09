@@ -4,6 +4,14 @@ import { createClient, getCachedUser } from "@/lib/supabase/server";
 import { fillMissingCountries } from "@/lib/tripCountries";
 import AgencyGlobeView, { type AgencyTrip } from "@/components/AgencyGlobeView";
 import { companyIdOf } from "@/lib/team";
+import { getProTexts } from "@/lib/i18n/server";
+import Bold from "@/lib/i18n/Bold";
+import { ATLAS_TEXTS } from "@/components/atlas.texts";
+
+export async function generateMetadata() {
+  const { t } = await getProTexts(ATLAS_TEXTS);
+  return { title: t("title") };
+}
 
 // La prima apertura ricava i paesi dei viaggi dalle località degli itinerari (poi restano salvati),
 // e la scheda paese con Zefiro richiede qualche secondo.
@@ -28,6 +36,7 @@ export default async function AgencyGlobePage() {
   const user = await getCachedUser();
   if (!user) redirect("/professionisti");
   const companyId = await companyIdOf(user.id);
+  const { t } = await getProTexts(ATLAS_TEXTS);
   const supabase = await createClient();
 
   const { data, error } = await supabase
@@ -41,9 +50,9 @@ export default async function AgencyGlobePage() {
     console.error("[mappamondo agenzia]", error.message);
     return (
       <div className="flex flex-col gap-3">
-        <h1 className="text-3xl font-medium tracking-tight text-gr-primary">Atlante</h1>
+        <h1 className="text-3xl font-medium tracking-tight text-gr-primary">{t("title")}</h1>
         <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
-          Per attivare il mappamondo dell&apos;agenzia serve un aggiornamento del database: esegui lo script <strong>0045_agency_globe.sql</strong> nell&apos;SQL Editor di Supabase, poi ricarica questa pagina.
+          <Bold text={t("needs0045")} />
         </div>
       </div>
     );
@@ -53,7 +62,7 @@ export default async function AgencyGlobePage() {
   // Paesi ricavati dall'itinerario: si calcolano solo quelli mancanti (poi restano salvati
   // e si azzerano da soli quando l'itinerario cambia)
   await fillMissingCountries(supabase, rows, PER_LOAD);
-  const pending = rows.filter((t) => t.auto_countries === null).length;
+  const pending = rows.filter((r) => r.auto_countries === null).length;
 
   // Incassi: un viaggio è "saldato" quando ha incassi registrati e sono tutti pagati
   const { data: payments } = await supabase.from("trip_payments").select("trip_id, amount, paid_date").eq("direction", "incasso").limit(20000);
@@ -67,16 +76,16 @@ export default async function AgencyGlobePage() {
     byTrip.set(p.trip_id, e);
   }
 
-  const trips: AgencyTrip[] = rows.map((t) => {
-    const pay = byTrip.get(t.id);
-    const countries = [...new Set([...(t.countries ?? []), ...(t.auto_countries ?? [])].map((c) => c.toUpperCase()))];
+  const trips: AgencyTrip[] = rows.map((r) => {
+    const pay = byTrip.get(r.id);
+    const countries = [...new Set([...(r.countries ?? []), ...(r.auto_countries ?? [])].map((c) => c.toUpperCase()))];
     return {
-      id: t.id,
-      title: t.title,
-      client: t.clients?.full_name ?? null,
-      from: t.start_date,
+      id: r.id,
+      title: r.title,
+      client: r.clients?.full_name ?? null,
+      from: r.start_date,
       countries,
-      confirmed: t.itinerary_stage === "finale" || t.approval_status === "approved",
+      confirmed: r.itinerary_stage === "finale" || r.approval_status === "approved",
       paid: !!pay && pay.total > 0 && pay.open === 0,
       value: pay?.total ?? 0,
     };
@@ -85,9 +94,9 @@ export default async function AgencyGlobePage() {
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <h1 className="text-3xl font-medium tracking-tight text-gr-primary">Atlante</h1>
+        <h1 className="text-3xl font-medium tracking-tight text-gr-primary">{t("title")}</h1>
         <p className="mt-1 max-w-2xl text-sm text-slate-600">
-          Dove hai venduto i tuoi viaggi, paese per paese. Tocca un paese per vedere i viaggi e aprire la <strong>scheda paese</strong> da presentare ai clienti.
+          <Bold text={t("intro")} />
         </p>
       </div>
       <AgencyGlobeView trips={trips} pending={pending} />
