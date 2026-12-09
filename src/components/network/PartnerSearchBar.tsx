@@ -1,5 +1,8 @@
 "use client";
 
+import { useTexts } from "@/components/I18nProvider";
+import { PARTNER_UI_TEXTS } from "@/components/network/collab.texts";
+
 import { useEffect, useRef, useState, useTransition } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Loader2, Search, X } from "lucide-react";
@@ -22,6 +25,7 @@ export default function PartnerSearchBar({
   kinds: { value: string; label: string }[];
   children: React.ReactNode;
 }) {
+  const t = useTexts(PARTNER_UI_TEXTS);
   const router = useRouter();
   const pathname = usePathname();
   const [pending, start] = useTransition();
@@ -64,30 +68,30 @@ export default function PartnerSearchBar({
               if (timer.current) clearTimeout(timer.current);
               timer.current = setTimeout(() => go({ q: v }), 350);
             }}
-            placeholder="Es. guida Kyoto, tartufo Piemonte, barca Sardegna"
-            aria-label="Cerca per nome, città, paese o attività"
+            placeholder={t("searchPh")}
+            aria-label={t("searchAria")}
             className={`${input} w-full pr-8`}
           />
           {text && (
-            <button type="button" aria-label="Cancella" onClick={() => { setText(""); go({ q: "" }); }} className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-slate-400 hover:text-slate-700">
+            <button type="button" aria-label={t("clear")} onClick={() => { setText(""); go({ q: "" }); }} className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-slate-400 hover:text-slate-700">
               <X size={14} />
             </button>
           )}
         </div>
-        <select value={country} onChange={(e) => { setCountry(e.target.value); go({ paese: e.target.value }); }} className={input} aria-label="Paese">
-          <option value="">Tutti i paesi</option>
+        <select value={country} onChange={(e) => { setCountry(e.target.value); go({ paese: e.target.value }); }} className={input} aria-label={t("country")}>
+          <option value="">{t("allCountries")}</option>
           {countries.map((c) => (
             <option key={c.code} value={c.code}>{c.name}</option>
           ))}
         </select>
-        <select value={kind} onChange={(e) => { setKind(e.target.value); go({ tipo: e.target.value }); }} className={input} aria-label="Tipo di attività">
-          <option value="">Tutte le attività</option>
+        <select value={kind} onChange={(e) => { setKind(e.target.value); go({ tipo: e.target.value }); }} className={input} aria-label={t("kind")}>
+          <option value="">{t("allKinds")}</option>
           {kinds.map((k) => (
             <option key={k.value} value={k.value}>{k.label}</option>
           ))}
         </select>
         <button type="submit" className="flex items-center justify-center gap-2 rounded-lg bg-gr-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gr-primary-dark">
-          {pending ? <Loader2 size={16} className="animate-spin" /> : <Search size={16} />} Cerca
+          {pending ? <Loader2 size={16} className="animate-spin" /> : <Search size={16} />} {t("search")}
         </button>
       </form>
       {hasFilters && (
@@ -96,7 +100,7 @@ export default function PartnerSearchBar({
           onClick={() => { setText(""); setCountry(""); setKind(""); go({ q: "", paese: "", tipo: "" }); }}
           className="mt-2 text-sm font-medium text-gr-primary underline"
         >
-          Togli tutti i filtri
+          {t("clearFilters")}
         </button>
       )}
       <div className={`transition-opacity ${pending ? "opacity-50" : ""}`} aria-busy={pending}>{children}</div>

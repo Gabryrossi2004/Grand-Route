@@ -1,0 +1,105 @@
+import { defineTexts } from "@/lib/i18n/texts";
+
+// Collaborazioni, richieste di contatto e valutazioni tra partner
+export const COLLAB_TEXTS = defineTexts({
+  error: { it: "Errore", en: "Error" },
+  partners: { it: "Siete partner: i dati di {name} sono nella tua rubrica.", en: "You're partners: {name}'s details are in your address book." },
+  ended: { it: "Collaborazione terminata.", en: "Collaboration ended." },
+  end: { it: "Termina la collaborazione", en: "End the collaboration" },
+  pendingSent: { it: "Richiesta di collaborazione inviata: in attesa di risposta.", en: "Collaboration request sent: awaiting a reply." },
+  cancelled: { it: "Richiesta annullata.", en: "Request cancelled." },
+  cancelRequest: { it: "Annulla la richiesta", en: "Cancel the request" },
+  proposes: { it: "{name} ti propone di collaborare.", en: "{name} would like to collaborate with you." },
+  ifAccept: { it: "Se accetti, i vostri dati vengono salvati nelle rispettive rubriche.", en: "If you accept, your details are saved in each other's address books." },
+  acceptedMsg: { it: "Collaborazione accettata: i dati sono stati salvati.", en: "Collaboration accepted: the details have been saved." },
+  accept: { it: "Accetta", en: "Accept" },
+  declinedMsg: { it: "Richiesta rifiutata.", en: "Request declined." },
+  decline: { it: "Rifiuta", en: "Decline" },
+  propose: { it: "Proponi una collaborazione", en: "Propose a collaboration" },
+  proposeTo: { it: "Proponi una collaborazione a {name}", en: "Propose a collaboration to {name}" },
+  proposePh: { it: "Facoltativo: presentati in due righe e spiega come vorresti lavorare insieme.", en: "Optional: introduce yourself in a couple of lines and explain how you'd like to work together." },
+  proposeNote: {
+    it: "Se accetta, i dati dell'attività di entrambi (nome, recapiti, partita IVA, sede) vengono salvati nelle rispettive rubriche, e tu ritrovi {name} in Anagrafiche → Fornitori.",
+    en: "If they accept, both businesses' details (name, contacts, VAT number, address) are saved in each other's address books, and you'll find {name} under Contacts → Suppliers.",
+  },
+  sentMsg: { it: "Richiesta inviata. Ti avviseremo nei Messaggi quando risponde.", en: "Request sent. We'll let you know in Messages when they reply." },
+  sending: { it: "Invio…", en: "Sending…" },
+  sendProposal: { it: "Invia la proposta", en: "Send the proposal" },
+  cancel: { it: "Annulla", en: "Cancel" },
+  // contatto
+  writeTo: { it: "Scrivi a {name}", en: "Write to {name}" },
+  contactPh: { it: "Presentati e spiega cosa ti serve: paese, date, numero di persone…", en: "Introduce yourself and explain what you need: country, dates, number of people…" },
+  contactNote: { it: "Chi riceve vede il tuo nome, la tua attività e i tuoi recapiti, e ti risponde direttamente.", en: "The recipient sees your name, your business and your contact details, and replies to you directly." },
+  contactSent: { it: "Richiesta inviata: riceverai la risposta ai recapiti del tuo profilo.", en: "Request sent: you'll receive the reply at the contact details in your profile." },
+  sendRequest: { it: "Invia la richiesta", en: "Send the request" },
+  // valutazioni
+  cantReview: {
+    it: "Non puoi valutare chi svolge la tua stessa attività: le valutazioni vengono solo da chi lavora con questo professionista da un altro ruolo.",
+    en: "You can't rate people in your own line of work: ratings only come from those who work with this professional in a different role.",
+  },
+  positive: { it: "Esperienza positiva", en: "Positive experience" },
+  negative: { it: "Esperienza negativa", en: "Negative experience" },
+  anonymous: {
+    it: "Anonima: nessuno vede chi vota. I totali compaiono dal terzo voto. Tocca di nuovo per ritirare il voto.",
+    en: "Anonymous: nobody sees who voted. Totals appear from the third vote. Tap again to withdraw your vote.",
+  },
+  // elenco
+  collaborations: { it: "Collaborazioni", en: "Collaborations" },
+  s_in_attesa: { it: "In attesa", en: "Pending" },
+  s_accettata: { it: "Partner", en: "Partner" },
+  s_rifiutata: { it: "Rifiutata", en: "Declined" },
+  s_annullata: { it: "Annullata", en: "Cancelled" },
+  s_terminata: { it: "Terminata", en: "Ended" },
+  proposesShort: { it: "Ti propone di collaborare", en: "Wants to collaborate" },
+  awaitingReply: { it: "In attesa di risposta", en: "Awaiting a reply" },
+  acceptSave: { it: "Accetta e salva i dati in rubrica", en: "Accept and save to address book" },
+});
+
+// «Metti Grand Route sul telefono»
+export const INSTALL_TEXTS = defineTexts({
+  notifications: { it: "Notifiche", en: "Notifications" },
+  notifNote: {
+    it: "Ti avvisiamo di nuove richieste, avvisi dal posto, riconferme e documenti in scadenza. Puoi spegnerle quando vuoi.",
+    en: "We'll notify you of new requests, on-site alerts, reconfirmations and expiring documents. You can turn them off whenever you like.",
+  },
+  title: { it: "Metti Grand Route sul telefono", en: "Put Grand Route on your phone" },
+  intro: { it: "Un'icona nella schermata Home e le notifiche per avvisi, richieste e scadenze.", en: "An icon on your Home screen and notifications for alerts, requests and deadlines." },
+  close: { it: "Chiudi", en: "Close" },
+  open: { it: "Apri", en: "Open" },
+  step1: { it: "1. Installa l'app", en: "1. Install the app" },
+  done: { it: "Fatto! ", en: "Done! " },
+  alreadyApp: { it: "Stai già usando Grand Route come app.", en: "You're already using Grand Route as an app." },
+  install: { it: "Installa l'app", en: "Install the app" },
+  ios1: { it: "Apri questa pagina con <b>Safari</b> (non da altre app).", en: "Open this page in <b>Safari</b> (not from another app)." },
+  ios2pre: { it: "Tocca il tasto <b>Condividi</b>", en: "Tap the <b>Share</b> button" },
+  ios2post: { it: " in basso.", en: " at the bottom." },
+  ios3: { it: "Scegli <b>Aggiungi alla schermata Home</b> e conferma.", en: "Choose <b>Add to Home Screen</b> and confirm." },
+  ios4: { it: "Apri Grand Route dall'icona che compare nella Home.", en: "Open Grand Route from the icon that appears on your Home screen." },
+  and1: { it: "Apri il <b>menu del browser</b> (i tre puntini in alto).", en: "Open the <b>browser menu</b> (the three dots at the top)." },
+  and2: { it: "Scegli <b>Installa app</b> oppure <b>Aggiungi a schermata Home</b>.", en: "Choose <b>Install app</b> or <b>Add to Home screen</b>." },
+  and3: { it: "Conferma: l'icona compare tra le tue app.", en: "Confirm: the icon appears among your apps." },
+  step2: { it: "2. Attiva le notifiche", en: "2. Turn on notifications" },
+  iosAfter: { it: "Su iPhone le notifiche si attivano dopo il passo 1: apri l'app dall'icona e torna qui.", en: "On iPhone, notifications can be turned on after step 1: open the app from its icon and come back here." },
+});
+
+// Piccoli pezzi della sezione Partner: ricerca, galleria, disponibilità, stampa, menu
+export const PARTNER_UI_TEXTS = defineTexts({
+  searchPh: { it: "Es. guida Kyoto, tartufo Piemonte, barca Sardegna", en: "E.g. guide Kyoto, truffles Piedmont, boat Sardinia" },
+  searchAria: { it: "Cerca per nome, città, paese o attività", en: "Search by name, town, country or activity" },
+  clear: { it: "Cancella", en: "Clear" },
+  country: { it: "Paese", en: "Country" },
+  allCountries: { it: "Tutti i paesi", en: "All countries" },
+  kind: { it: "Tipo di attività", en: "Type of business" },
+  allKinds: { it: "Tutte le attività", en: "All businesses" },
+  search: { it: "Cerca", en: "Search" },
+  clearFilters: { it: "Togli tutti i filtri", en: "Clear all filters" },
+  openPhoto: { it: "Apri la foto {n}", en: "Open photo {n}" },
+  close: { it: "Chiudi", en: "Close" },
+  prevPhoto: { it: "Foto precedente", en: "Previous photo" },
+  nextPhoto: { it: "Foto successiva", en: "Next photo" },
+  unavailable: { it: "Non disponibile", en: "Unavailable" },
+  busy: { it: "Già impegnato", en: "Already booked" },
+  free: { it: "Nessun impedimento segnalato", en: "No conflicts reported" },
+  print: { it: "Stampa / Salva PDF", en: "Print / Save as PDF" },
+  menu: { it: "Menu Partner", en: "Partner menu" },
+});

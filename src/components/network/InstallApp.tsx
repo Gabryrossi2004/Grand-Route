@@ -4,12 +4,16 @@ import { useEffect, useState } from "react";
 import { BellRing, Download, Share, Smartphone } from "lucide-react";
 import PushNotificationToggle from "@/components/PushNotificationToggle";
 import { isNativeApp } from "@/lib/nativeApp";
+import { useTexts } from "@/components/I18nProvider";
+import { INSTALL_TEXTS } from "@/components/network/collab.texts";
+import Bold from "@/lib/i18n/Bold";
 
 type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
 
 // «Metti Grand Route sul telefono»: installazione come app (icona nella schermata Home, schermo intero) e notifiche
 // (avvisi dall'agenzia, richieste, documenti in scadenza). Su iPhone le notifiche funzionano solo dopo l'installazione.
 export default function InstallApp() {
+  const t = useTexts(INSTALL_TEXTS);
   const [open, setOpen] = useState(false);
   const [installed, setInstalled] = useState(false);
   const [ios, setIos] = useState(false);
@@ -57,9 +61,9 @@ export default function InstallApp() {
   if (native)
     return (
       <section className="rounded-2xl border border-gr-line bg-white p-4 print:hidden">
-        <p className="mb-1.5 flex items-center gap-2 text-base font-semibold text-gr-primary"><BellRing size={18} aria-hidden /> Notifiche</p>
+        <p className="mb-1.5 flex items-center gap-2 text-base font-semibold text-gr-primary"><BellRing size={18} aria-hidden /> {t("notifications")}</p>
         <PushNotificationToggle />
-        <p className="mt-1.5 text-xs text-slate-500">Ti avvisiamo di nuove richieste, avvisi dal posto, riconferme e documenti in scadenza. Puoi spegnerle quando vuoi.</p>
+        <p className="mt-1.5 text-xs text-slate-500">{t("notifNote")}</p>
       </section>
     );
 
@@ -68,45 +72,45 @@ export default function InstallApp() {
       <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="flex w-full items-center gap-3 text-left">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gr-cream text-gr-primary"><Smartphone size={20} aria-hidden /></span>
         <span className="min-w-0 flex-1">
-          <span className="block text-base font-semibold text-gr-primary">Metti Grand Route sul telefono</span>
-          <span className="block text-sm text-slate-600">Un&apos;icona nella schermata Home e le notifiche per avvisi, richieste e scadenze.</span>
+          <span className="block text-base font-semibold text-gr-primary">{t("title")}</span>
+          <span className="block text-sm text-slate-600">{t("intro")}</span>
         </span>
-        <span className="text-sm font-semibold text-gr-muted">{open ? "Chiudi" : "Apri"}</span>
+        <span className="text-sm font-semibold text-gr-muted">{open ? t("close") : t("open")}</span>
       </button>
 
       {open && (
         <div className="mt-4 space-y-4 text-sm text-slate-700">
           <div>
-            <p className="mb-1.5 font-semibold text-gr-primary">1. Installa l&apos;app</p>
+            <p className="mb-1.5 font-semibold text-gr-primary">{t("step1")}</p>
             {installed ? (
-              <p className="text-emerald-700">{done ? "Fatto! " : ""}Stai già usando Grand Route come app.</p>
+              <p className="text-emerald-700">{done ? t("done") : ""}{t("alreadyApp")}</p>
             ) : evt ? (
               <button type="button" onClick={install} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-gr-primary px-4 font-semibold text-white active:scale-[0.97]">
-                <Download size={16} aria-hidden /> Installa l&apos;app
+                <Download size={16} aria-hidden /> {t("install")}
               </button>
             ) : ios ? (
               <ol className="list-decimal space-y-1 pl-5 text-slate-600">
-                <li>Apri questa pagina con <strong>Safari</strong> (non da altre app).</li>
-                <li>Tocca il tasto <strong>Condividi</strong> <Share size={14} className="inline align-text-bottom" aria-hidden /> in basso.</li>
-                <li>Scegli <strong>Aggiungi alla schermata Home</strong> e conferma.</li>
-                <li>Apri Grand Route dall&apos;icona che compare nella Home.</li>
+                <li><Bold text={t("ios1")} /></li>
+                <li><Bold text={t("ios2pre")} /> <Share size={14} className="inline align-text-bottom" aria-hidden />{t("ios2post")}</li>
+                <li><Bold text={t("ios3")} /></li>
+                <li>{t("ios4")}</li>
               </ol>
             ) : (
               <ol className="list-decimal space-y-1 pl-5 text-slate-600">
-                <li>Apri il <strong>menu del browser</strong> (i tre puntini in alto).</li>
-                <li>Scegli <strong>Installa app</strong> oppure <strong>Aggiungi a schermata Home</strong>.</li>
-                <li>Conferma: l&apos;icona compare tra le tue app.</li>
+                <li><Bold text={t("and1")} /></li>
+                <li><Bold text={t("and2")} /></li>
+                <li>{t("and3")}</li>
               </ol>
             )}
           </div>
           <div>
-            <p className="mb-1.5 font-semibold text-gr-primary">2. Attiva le notifiche</p>
+            <p className="mb-1.5 font-semibold text-gr-primary">{t("step2")}</p>
             {ios && !installed ? (
-              <p className="flex items-start gap-2 rounded-lg bg-amber-50 px-3 py-2 text-amber-900"><BellRing size={16} className="mt-0.5 shrink-0" aria-hidden /> Su iPhone le notifiche si attivano dopo il passo 1: apri l&apos;app dall&apos;icona e torna qui.</p>
+              <p className="flex items-start gap-2 rounded-lg bg-amber-50 px-3 py-2 text-amber-900"><BellRing size={16} className="mt-0.5 shrink-0" aria-hidden /> {t("iosAfter")}</p>
             ) : (
               <PushNotificationToggle />
             )}
-            <p className="mt-1.5 text-xs text-slate-500">Ti avvisiamo di nuove richieste, avvisi dal posto, riconferme e documenti in scadenza. Puoi spegnerle quando vuoi.</p>
+            <p className="mt-1.5 text-xs text-slate-500">{t("notifNote")}</p>
           </div>
         </div>
       )}

@@ -1,5 +1,8 @@
 "use client";
 
+import { useTexts } from "@/components/I18nProvider";
+import { PARTNER_UI_TEXTS } from "@/components/network/collab.texts";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -16,8 +19,9 @@ export function partnerItemActive(pathname: string, it: PartnerNavItem) {
 // Menu in alto della sezione Partner (computer): la voce della pagina in cui sei resta evidenziata
 export default function PartnerNav({ items, children, showFrom = "sm" }: { items: PartnerNavItem[]; children?: React.ReactNode; showFrom?: "sm" | "lg" }) {
   const pathname = usePathname();
+  const t = useTexts(PARTNER_UI_TEXTS);
   return (
-    <nav aria-label="Menu Partner" className={`hidden shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-gr-line bg-white p-1 text-sm ${showFrom === "lg" ? "lg:flex" : "sm:flex"}`}>
+    <nav aria-label={t("menu")} className={`hidden shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-gr-line bg-white p-1 text-sm ${showFrom === "lg" ? "lg:flex" : "sm:flex"}`}>
       {items.map((it) => {
         const on = partnerItemActive(pathname, it);
         return (

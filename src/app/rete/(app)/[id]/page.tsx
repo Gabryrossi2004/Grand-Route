@@ -20,7 +20,7 @@ import { FILES_BUCKET, brandOf, mediaUrl } from "@/lib/network/media";
 // Scheda pubblica di un professionista verificato. Nessun recapito: si scrive una richiesta.
 export default async function NetworkProfilePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const { t, lang } = await getProTexts(PARTNER_TEXTS);
+  const { t, lang, locale } = await getProTexts(PARTNER_TEXTS);
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const user = await getNetworkUser();
   const supabase = await createClient();
@@ -154,7 +154,7 @@ export default async function NetworkProfilePage({ params }: { params: Promise<{
           <div className="border-t border-gr-sand p-6">
             <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-slate-500">{t("availability")}</p>
             <p className="mb-3 text-sm text-slate-600">{t("availabilityNote", { name: row.business_name })}</p>
-            <AvailabilityCalendar days={(availRows ?? []) as AvailabilityDay[]} today={todayIso} months={3} withBusy={availShared.with_busy} />
+            <AvailabilityCalendar days={(availRows ?? []) as AvailabilityDay[]} today={todayIso} months={3} withBusy={availShared.with_busy} lang={lang} locale={locale} />
           </div>
         )}
         {isOther && (
