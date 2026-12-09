@@ -20,6 +20,7 @@ import { tourStartsAutomatically } from "@/lib/tour";
 import { hiddenModuleHrefs } from "@/lib/modules";
 import { paletteVars, parsePaletteChoice } from "@/lib/palettes";
 import PaletteVars from "@/components/PaletteVars";
+import { parsePersonalLayout } from "@/lib/personalLayout";
 
 export default async function DashboardLayout({
   children,
@@ -34,7 +35,7 @@ export default async function DashboardLayout({
   const isMember = team?.isMember ?? false;
 
   let profile: Profile | null = null;
-  type OwnPrefs = Partial<Pick<Profile, "ui_font_size" | "ui_font_family">> & { suspended_at?: string | null; is_traveler?: boolean };
+  type OwnPrefs = Partial<Pick<Profile, "ui_font_size" | "ui_font_family" | "ai_preferences">> & { suspended_at?: string | null; is_traveler?: boolean };
   let own: OwnPrefs | null = null;
   let unreadMessages = 0;
   let isAdmin = false;
@@ -48,7 +49,7 @@ export default async function DashboardLayout({
     const [{ data }, { data: ownData }, { count }, { data: adminFlag }, { data: todo }, { data: mailCount }, { data: tourRow }, { data: helpCounts }] = await Promise.all([
       supabase.from("profiles").select("*").eq("id", team?.companyId ?? user.id).single(),
       isMember
-        ? supabase.from("profiles").select("ui_font_size, ui_font_family, suspended_at, is_traveler").eq("id", user.id).maybeSingle()
+        ? supabase.from("profiles").select("ui_font_size, ui_font_family, ai_preferences, suspended_at, is_traveler").eq("id", user.id).maybeSingle()
         : Promise.resolve({ data: null }),
       // Messaggi dei clienti non ancora letti (0 se la chat non è ancora attiva)
       supabase
@@ -96,11 +97,14 @@ export default async function DashboardLayout({
   const moduleHrefs = hiddenModuleHrefs(profile?.ai_preferences);
   // Colori del gestionale scelti dall'agenzia (Impostazioni → Colori del gestionale); null = quelli di sempre
   const palette = paletteVars(parsePaletteChoice(profile?.ai_preferences), profile?.brand_color).vars;
+  // Scelte personali (vista compatta, ordine del menu): dal proprio profilo, come il carattere
+  const personal = parsePersonalLayout(isMember ? own?.ai_preferences : profile?.ai_preferences);
 
   return (
     <ZefiroStyleProvider mode={getAvatarStyle(profile?.ai_preferences)}>
     <div
       data-ui="agency"
+      data-density={personal.density === "compatta" ? "compatta" : undefined}
       style={(palette ?? undefined) as React.CSSProperties | undefined}
       className="relative min-h-screen bg-gradient-to-br from-gr-cream via-gr-bg-mid to-gr-bg-end"
     >
@@ -142,6 +146,7 @@ export default async function DashboardLayout({
             isAdmin={isAdmin}
             team={{ isMember, isTitolare: team?.isTitolare ?? true, accountMode: team?.accountMode ?? "individuale" }}
             hiddenModuleHrefs={moduleHrefs}
+            menuOrder={personal.menu}
           />
         </div>
       </HeaderAutoHide>

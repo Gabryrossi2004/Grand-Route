@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, Settings, X } from "lucide-react";
+import { menuKeyOfLabel } from "@/lib/personalLayout";
 
 type NavLink = { href: string; label: string; hint?: string };
 type NavGroup = { label: string; children: NavLink[]; account?: boolean };
@@ -51,6 +52,7 @@ const navItems: NavItem[] = [
       { href: "/dashboard/settings", label: "Impostazioni" },
       { href: "/dashboard/settings#funzioni", label: "Funzioni del gestionale", hint: "Scegli cosa usare: agenzia o tour operator" },
       { href: "/dashboard/settings#colori", label: "Colori del gestionale", hint: "Tema e sfondo per tutto il team" },
+      { href: "/dashboard/settings#il-tuo-gestionale", label: "Il tuo gestionale", hint: "Vista compatta, ordine del menu, pagina di partenza" },
       { href: "/dashboard/settings#notifiche", label: "Notifiche", hint: "Sul telefono e sul computer" },
       { href: "/dashboard/team", label: "Team", hint: "Colleghi, ruoli e inviti" },
       { href: "/dashboard/interni", label: "Interni e smistamento", hint: "Reparti, ferie e chi riceve cosa" },
@@ -112,6 +114,7 @@ export default function DashboardNav({
   isAdmin = false,
   team = { isMember: false, isTitolare: true, accountMode: "individuale" },
   hiddenModuleHrefs = [],
+  menuOrder,
 }: {
   signOut: () => Promise<void> | void;
   unreadMessages?: number;
@@ -123,6 +126,8 @@ export default function DashboardNav({
   team?: NavTeam;
   // pagine delle funzioni spente in Impostazioni → Funzioni del gestionale
   hiddenModuleHrefs?: string[];
+  // ordine personale delle voci (Impostazioni → Il tuo gestionale); Account resta sempre in fondo
+  menuOrder?: string[];
 }) {
   // Contatore accanto a una voce (messaggi dei clienti, ordini e fatture dei fornitori da guardare)
   const COUNTS: Record<string, number> = {
@@ -147,7 +152,10 @@ export default function DashboardNav({
       : navItems
   )
     .map((item) => (isGroup(item) ? { ...item, children: item.children.filter((c) => !hidden.has(c.href)) } : item))
-    .filter((item) => (isGroup(item) ? item.children.length > 0 : !hidden.has(item.href)));
+    .filter((item) => (isGroup(item) ? item.children.length > 0 : !hidden.has(item.href)))
+    .map((item, i) => ({ item, i, rank: rankOf(item, i, menuOrder) }))
+    .sort((a, b) => a.rank - b.rank || a.i - b.i)
+    .map(({ item }) => item);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const groupOpen = openGroup !== null;
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -343,4 +351,13 @@ export default function DashboardNav({
       )}
     </div>
   );
+}
+
+// Posizione di una voce secondo l'ordine personale; le voci non spostabili (Account) restano in fondo
+function rankOf(item: NavItem, index: number, order?: string[]) {
+  if (isGroup(item) && item.account) return 1000;
+  if (!order?.length) return index;
+  const key = menuKeyOfLabel(item.label);
+  const pos = key ? order.indexOf(key) : -1;
+  return pos === -1 ? 500 + index : pos;
 }

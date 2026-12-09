@@ -14,6 +14,8 @@ import ClientZefiroCard from "./ClientZefiroCard";
 import OpsSettingsCard from "./OpsSettingsCard";
 import ModulesCard from "./ModulesCard";
 import PaletteCard from "./PaletteCard";
+import PersonalLayoutCard from "./PersonalLayoutCard";
+import { parsePersonalLayout } from "@/lib/personalLayout";
 import { parsePaletteChoice } from "@/lib/palettes";
 import { defaultItineraryMode, isModuleOn, modulesOff } from "@/lib/modules";
 import AutoMessagesCard from "./AutoMessagesCard";
@@ -102,6 +104,12 @@ export default async function SettingsPage() {
         brandColor={(profile as Profile | null)?.brand_color ?? null}
         canEdit={titolare}
       />
+
+      {(() => {
+        // scelte personali: dal proprio profilo (per chi ha creato l'agenzia è lo stesso dell'agenzia)
+        const mine = parsePersonalLayout(((own ?? company) as Profile | null)?.ai_preferences);
+        return <PersonalLayoutCard initialDensity={mine.density} initialMenu={mine.menu} initialStart={mine.start} />;
+      })()}
 
       {titolare && (
       <Link

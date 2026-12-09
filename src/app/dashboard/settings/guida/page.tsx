@@ -53,6 +53,19 @@ const sections: Section[] = [
         ),
       },
       {
+        id: "il-tuo-gestionale",
+        title: "Il tuo gestionale: vista compatta, menu e pagina di partenza",
+        body: (
+          <>
+            Da <strong>Impostazioni → Il tuo gestionale</strong> (anche dal menu Account) ognuno sceglie per sé, senza cambiare nulla
+            per i colleghi: la <strong>vista compatta</strong> (meno spazio vuoto, più righe per schermata: la vedi subito in anteprima),
+            l&apos;<strong>ordine del menu</strong> in alto (con le frecce; Account resta in fondo) e la <strong>pagina di partenza</strong>,
+            cioè quella che si apre dopo l&apos;accesso (Home, Viaggi, Operativo, Messaggi, Clienti o Posta). Premi
+            <strong> Salva le mie scelte</strong>.
+          </>
+        ),
+      },
+      {
         id: "profilo",
         title: "Nome agenzia, colore e logo",
         body: (

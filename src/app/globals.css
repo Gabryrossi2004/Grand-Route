@@ -313,3 +313,10 @@ body {
   [data-tabbar] a,
   [data-ui="client"] [data-tabbar] a { font-size: 10.5px; letter-spacing: -0.01em; }
 }
+
+/* Vista compatta (Impostazioni → Il tuo gestionale, scelta personale): nel gestionale tutti gli spazi
+   (margini, distanze, riquadri) si riducono di circa un quarto. Le classi di Tailwind misurano gli spazi
+   in multipli di --spacing, quindi basta cambiare quella. Il testo resta della dimensione scelta. */
+[data-ui="agency"][data-density="compatta"] {
+  --spacing: 0.18rem;
+}

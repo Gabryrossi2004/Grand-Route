@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { decideAccess, safeNext } from "@/lib/areas";
 import { MFA_PATH, SECURITY_PATH, hasNoSecondStep, mfaRequiredForPros, needsSecondStep } from "@/lib/mfa";
 import { TEAM_INVITE_PATH } from "@/lib/teamInvite";
+import { parsePersonalLayout } from "@/lib/personalLayout";
 
 export type ProLoginState = { error?: string; otherDoor?: boolean } | undefined;
 
@@ -22,7 +23,7 @@ export async function professionalLogin(_prev: ProLoginState, formData: FormData
     return { error: "Devi ancora confermare l'email: apri il messaggio di Grand Route che ti abbiamo mandato (guarda anche nello spam) e premi il link." };
   if (error || !data.user) return { error: "Email o password non corrette." };
 
-  const { data: profile } = await supabase.from("profiles").select("is_professional, is_traveler").eq("id", data.user.id).maybeSingle();
+  const { data: profile } = await supabase.from("profiles").select("is_professional, is_traveler, ai_preferences").eq("id", data.user.id).maybeSingle();
   const decision = decideAccess("pro", {
     is_professional: (profile as { is_professional?: boolean | null } | null)?.is_professional ?? null,
     is_traveler: (profile as { is_traveler?: boolean | null } | null)?.is_traveler ?? null,
@@ -44,7 +45,9 @@ export async function professionalLogin(_prev: ProLoginState, formData: FormData
       redirect(`${TEAM_INVITE_PATH}/${encodeURIComponent(teamToken)}?esito=${outcome}`);
     }
   }
-  const target = safeNext("pro", next) ?? decision.to;
+  // Pagina di partenza scelta in Impostazioni → Il tuo gestionale (solo se si entra nel gestionale, senza un link preciso)
+  const start = parsePersonalLayout((profile as { ai_preferences?: unknown } | null)?.ai_preferences).start;
+  const target = safeNext("pro", next) ?? (decision.to === "/dashboard" ? start : decision.to);
   // Ha attivato la verifica in due passaggi: prima il codice dell'app
   const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel(data.session?.access_token);
   if (needsSecondStep(aal)) redirect(`${MFA_PATH}?porta=pro&next=${encodeURIComponent(target)}`);

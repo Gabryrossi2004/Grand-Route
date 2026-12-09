@@ -18,6 +18,7 @@ import { NOT_TITOLARE, companyIdOf, getTeamContext } from "@/lib/team";
 import { serializeModules } from "@/lib/modules";
 import { parseMode } from "@/lib/itineraryMode";
 import { parsePaletteChoice } from "@/lib/palettes";
+import { serializePersonalLayout } from "@/lib/personalLayout";
 
 export async function updateProfile(
   _prevState: { error?: string; success?: boolean } | undefined,
@@ -398,6 +399,27 @@ export async function savePalette(palette: string, background: string): Promise<
   if (error) {
     console.error("[savePalette]", error.message);
     return { error: "Non è stato possibile salvare i colori. Riprova tra poco." };
+  }
+  revalidatePath("/dashboard", "layout");
+  return { ok: true };
+}
+
+// Il tuo gestionale: vista compatta, ordine del menu e pagina di partenza. Scelte personali: ognuno le salva
+// nel proprio profilo (anche i colleghi non titolari).
+export async function savePersonalLayout(density: string, menu: string[], start: string): Promise<{ ok: true } | { error: string }> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { error: "Sessione scaduta: accedi di nuovo." };
+  if (!Array.isArray(menu) || menu.length > 20) return { error: "Scelta non valida." };
+
+  const { data: current } = await supabase.from("profiles").select("ai_preferences").eq("id", user.id).maybeSingle();
+  const merged = { ...((current?.ai_preferences as Record<string, string> | null) ?? {}), ...serializePersonalLayout({ density, menu, start }) };
+  const { error } = await supabase.from("profiles").update({ ai_preferences: merged }).eq("id", user.id);
+  if (error) {
+    console.error("[savePersonalLayout]", error.message);
+    return { error: "Non è stato possibile salvare. Riprova tra poco." };
   }
   revalidatePath("/dashboard", "layout");
   return { ok: true };
