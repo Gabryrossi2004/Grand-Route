@@ -11,12 +11,15 @@ import ClientFiles from "@/components/ClientFiles";
 import { listClientUploads } from "@/lib/actions/clientUploads";
 import SubmitButton from "@/components/SubmitButton";
 import { deleteClient, linkTripToClient, unlinkTripFromClient, updateClient } from "../actions";
+import { getProTexts } from "@/lib/i18n/server";
+import { CLIENTS_TEXTS } from "@/components/clients.texts";
 
 export default async function ClientDetailPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
+  const { t } = await getProTexts(CLIENTS_TEXTS);
   const { id } = await params;
   const supabase = await createClient();
   // Dati dell'agenzia (per un collaboratore: quelli dell'agenzia in cui lavora)
@@ -64,25 +67,24 @@ export default async function ClientDetailPage({
           data-tour="client-preview"
           className="flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
         >
-          <Eye size={15} /> Vedi come questo cliente
+          <Eye size={15} /> {t("viewAsClient")}
         </Link>
       </div>
 
       {client.user_id ? (
         <p className="-mt-4 text-xs text-green-600">
-          Questo cliente ha già un account nell&apos;area clienti.
+          {t("hasAccount")}
         </p>
       ) : (
         <p className="-mt-4 text-xs text-slate-500">
-          Questo cliente non si è ancora registrato nell&apos;area clienti. Quando lo farà con questa email, vedrà
-          subito i suoi viaggi.
+          {t("noAccount")}
         </p>
       )}
 
       <form data-tour="client-form" action={updateClient.bind(null, id)} className="flex flex-col gap-4 rounded-xl border border-gr-line bg-white p-6">
         <div>
           <label htmlFor="full_name" className="mb-1 block text-sm font-medium text-slate-700">
-            Nome e cognome
+            {t("fullName")}
           </label>
           <input
             id="full_name"
@@ -94,7 +96,7 @@ export default async function ClientDetailPage({
         </div>
         <div>
           <label htmlFor="email" className="mb-1 block text-sm font-medium text-slate-700">
-            Email
+            {t("email")}
           </label>
           <input
             id="email"
@@ -106,7 +108,7 @@ export default async function ClientDetailPage({
         </div>
         <div>
           <label htmlFor="phone" className="mb-1 block text-sm font-medium text-slate-700">
-            Telefono
+            {t("phone")}
           </label>
           <input
             id="phone"
@@ -117,7 +119,7 @@ export default async function ClientDetailPage({
         </div>
         <div>
           <label htmlFor="notes" className="mb-1 block text-sm font-medium text-slate-700">
-            Note
+            {t("notes")}
           </label>
           <textarea
             id="notes"
@@ -131,10 +133,10 @@ export default async function ClientDetailPage({
         <ClientDetailsFields client={decryptedClient} />
 
         <SubmitButton
-          pendingLabel="Salvataggio…"
+          pendingLabel={t("saving")}
           className="w-fit rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-60"
         >
-          Salva modifiche
+          {t("saveChanges")}
         </SubmitButton>
       </form>
 
@@ -143,9 +145,9 @@ export default async function ClientDetailPage({
       <ClientLoyaltyCard clientId={id} ownerId={companyId} />
 
       <section>
-        <h2 className="mb-3 text-lg font-semibold text-slate-900">Viaggi di questo cliente</h2>
+        <h2 className="mb-3 text-lg font-semibold text-slate-900">{t("clientTrips")}</h2>
         {!trips || trips.length === 0 ? (
-          <p className="mb-3 text-sm text-slate-500">Nessun viaggio collegato ancora.</p>
+          <p className="mb-3 text-sm text-slate-500">{t("noTrips")}</p>
         ) : (
           <ul className="mb-3 divide-y divide-slate-200 overflow-hidden rounded-xl border border-gr-line bg-white">
             {(trips as Trip[]).map((trip) => (
@@ -156,10 +158,10 @@ export default async function ClientDetailPage({
                 </Link>
                 <form action={unlinkTripFromClient.bind(null, id, trip.id)}>
                   <SubmitButton
-                    pendingLabel="Rimozione…"
+                    pendingLabel={t("removing")}
                     className="shrink-0 text-xs text-slate-500 hover:text-red-500 hover:underline disabled:opacity-60"
                   >
-                    Rimuovi associazione
+                    {t("unlink")}
                   </SubmitButton>
                 </form>
               </li>
@@ -176,7 +178,7 @@ export default async function ClientDetailPage({
               className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent"
             >
               <option value="" disabled>
-                Associa un viaggio esistente…
+                {t("linkExisting")}
               </option>
               {otherTrips.map((trip) => (
                 <option key={trip.id} value={trip.id}>
@@ -186,18 +188,18 @@ export default async function ClientDetailPage({
               ))}
             </select>
             <SubmitButton
-              pendingLabel="Associazione…"
+              pendingLabel={t("linking")}
               className="shrink-0 rounded-md border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-60"
             >
-              Associa
+              {t("link")}
             </SubmitButton>
           </form>
         )}
       </section>
 
       <form action={deleteClient.bind(null, id)}>
-        <SubmitButton pendingLabel="Eliminazione…" className="text-sm text-red-500 hover:underline disabled:opacity-60">
-          Elimina cliente
+        <SubmitButton pendingLabel={t("deleting")} className="text-sm text-red-500 hover:underline disabled:opacity-60">
+          {t("deleteClient")}
         </SubmitButton>
       </form>
     </div>

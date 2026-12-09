@@ -4,8 +4,11 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import type { Client } from "@/lib/types";
+import { useTexts } from "@/components/I18nProvider";
+import { CLIENTS_TEXTS } from "@/components/clients.texts";
 
 export default function ClientsList({ clients }: { clients: Client[] }) {
+  const t = useTexts(CLIENTS_TEXTS);
   const [query, setQuery] = useState("");
 
   const filtered = useMemo(() => {
@@ -26,7 +29,7 @@ export default function ClientsList({ clients }: { clients: Client[] }) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Cerca per nome, email o telefono…"
+            placeholder={t("searchPh")}
             className="w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-sm outline-none transition focus:border-gr-accent focus:ring-2 focus:ring-gr-sand"
           />
         </div>
@@ -34,13 +37,13 @@ export default function ClientsList({ clients }: { clients: Client[] }) {
 
       {clients.length === 0 ? (
         <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
-          <p className="text-slate-500">Non hai ancora nessun cliente in rubrica.</p>
+          <p className="text-slate-500">{t("noClients")}</p>
           <Link href="/dashboard/clients/new" className="mt-3 inline-block text-sm font-medium text-gr-primary hover:underline">
-            Aggiungi il primo cliente
+            {t("addFirst")}
           </Link>
         </div>
       ) : filtered.length === 0 ? (
-        <p className="text-sm text-slate-500">Nessun cliente corrisponde alla ricerca.</p>
+        <p className="text-sm text-slate-500">{t("noMatch")}</p>
       ) : (
         <div className="divide-y divide-slate-200 overflow-hidden rounded-xl border border-gr-line bg-white">
           {filtered.map((client) => (

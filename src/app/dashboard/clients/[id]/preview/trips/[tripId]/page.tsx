@@ -9,6 +9,8 @@ import type { Activity, ActivityPhoto, Profile, TripDay } from "@/lib/types";
 import TripItineraryView from "@/components/TripItineraryView";
 import { getLang } from "@/lib/i18n/server";
 import { translateItineraryView } from "@/lib/tripTranslation";
+import { getProTexts } from "@/lib/i18n/server";
+import { CLIENTS_TEXTS } from "@/components/clients.texts";
 
 type ActivityWithPhotos = Activity & { activity_photos: ActivityPhoto[] };
 type DayWithActivities = TripDay & { activities: ActivityWithPhotos[] };
@@ -21,6 +23,7 @@ export default async function ClientPreviewTripPage({
 }: {
   params: Promise<{ id: string; tripId: string }>;
 }) {
+  const { t } = await getProTexts(CLIENTS_TEXTS);
   const { id, tripId } = await params;
   const supabase = await createClient();
   // Dati dell'agenzia (per un collaboratore: quelli dell'agenzia in cui lavora)
@@ -62,10 +65,10 @@ export default async function ClientPreviewTripPage({
             href={`/dashboard/clients/${id}/preview`}
             className="mx-auto flex w-full max-w-3xl items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900"
           >
-            <ArrowLeft size={14} /> I miei viaggi
+            <ArrowLeft size={14} /> {t("myTrips")}
           </Link>
           <div className="mx-auto flex w-full max-w-3xl items-center gap-1.5 text-xs text-gr-primary-dark">
-            <Eye size={12} className="shrink-0" /> Anteprima in sola lettura
+            <Eye size={12} className="shrink-0" /> {t("readOnlyPreview")}
           </div>
         </div>
       }

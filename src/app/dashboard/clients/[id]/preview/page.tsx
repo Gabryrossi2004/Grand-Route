@@ -4,12 +4,15 @@ import { ArrowLeft, Eye } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { getTeamContext } from "@/lib/team";
 import ClientTripsGrid, { type TripWithAgency } from "@/components/ClientTripsGrid";
+import { getProTexts } from "@/lib/i18n/server";
+import { CLIENTS_TEXTS } from "@/components/clients.texts";
 
 export default async function ClientPreviewPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
+  const { t } = await getProTexts(CLIENTS_TEXTS);
   const { id } = await params;
   const supabase = await createClient();
   // Dati dell'agenzia (per un collaboratore: quelli dell'agenzia in cui lavora)
@@ -35,22 +38,21 @@ export default async function ClientPreviewPage({
         href={`/dashboard/clients/${id}`}
         className="mb-4 flex w-fit items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-900"
       >
-        <ArrowLeft size={14} /> Torna alla scheda cliente
+        <ArrowLeft size={14} /> {t("backToClient")}
       </Link>
 
       <div className="mb-6 flex items-center gap-2 rounded-xl border border-gr-sand bg-gr-cream px-4 py-3">
         <Eye size={16} className="shrink-0 text-gr-primary" />
         <p className="text-sm text-[#11161b]">
-          Stai vedendo in anteprima, in sola lettura, esattamente cosa vede <strong>{client.full_name}</strong> nella
-          sua area clienti.
+          {t("previewA")}<strong>{client.full_name}</strong>{t("previewB")}
         </p>
       </div>
 
-      <h1 className="mb-6 text-3xl font-medium tracking-tight text-gr-primary">I miei viaggi</h1>
+      <h1 className="mb-6 text-3xl font-medium tracking-tight text-gr-primary">{t("myTrips")}</h1>
       <ClientTripsGrid
         trips={(trips as TripWithAgency[]) || []}
         tripHref={(tripId) => `/dashboard/clients/${id}/preview/trips/${tripId}`}
-        emptyMessage="Nessun viaggio collegato a questo cliente ancora."
+        emptyMessage={t("noTripsForClient")}
       />
     </div>
   );

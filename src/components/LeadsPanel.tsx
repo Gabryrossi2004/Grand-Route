@@ -1,11 +1,15 @@
 import { ShieldCheck, UserPlus, Users } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { convertLead, setLeadStatus } from "@/app/dashboard/settings/vantaggi/actions";
+import { getProTexts } from "@/lib/i18n/server";
+import { fill } from "@/lib/i18n/texts";
+import { CLIENTS_TEXTS } from "@/components/clients.texts";
 
 type Lead = { id: string; name: string; contact: string; message: string | null; status: string; created_at: string; referrer_client_id: string | null; source?: string; trip_id?: string | null };
 
 // Richieste arrivate da «presenta un amico», dai preventivi dei clienti e dai viaggiatori privati
 export default async function LeadsPanel({ ownerId }: { ownerId: string }) {
+  const { t, locale } = await getProTexts(CLIENTS_TEXTS);
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("agency_leads")
@@ -31,40 +35,42 @@ export default async function LeadsPanel({ ownerId }: { ownerId: string }) {
   return (
     <section className="mb-6 rounded-2xl border border-[#e3b04b] bg-white p-4">
       <h2 className="mb-1 flex items-center gap-2 text-lg font-semibold text-gr-primary">
-        <UserPlus size={18} className="text-gr-accent-strong" /> Nuove richieste ({leads.length})
+        <UserPlus size={18} className="text-gr-accent-strong" /> {fill(t("newRequests"), { n: leads.length })}
       </h2>
-      <p className="mb-3 text-xs text-slate-500">Amici presentati dai tuoi clienti, clienti che chiedono un preventivo e viaggiatori dalla vetrina di Grand Route (se mandano un loro itinerario, lo trovi già tra i tuoi viaggi). Una richiesta «in esclusiva» è stata mandata solo a voi: per 7 giorni il viaggiatore non può scrivere ad altre agenzie per quella destinazione; se non potete seguirlo, archiviatela e sarà libero di farlo. «Diventa cliente» crea la scheda, dà il bonus a chi ha presentato l&apos;amico e collega il viaggio.</p>
+      <p className="mb-3 text-xs text-slate-500">{t("requestsHint")}</p>
       <ul className="flex flex-col divide-y divide-[#f0e6d2]">
         {leads.map((l) => (
           <li key={l.id} className="flex flex-wrap items-start justify-between gap-2 py-2.5 text-sm">
             <div className="min-w-0">
               <p className="font-semibold text-slate-900">
                 {l.name} <span className="font-normal text-slate-600">· {l.contact}</span>
-                {l.status === "contattata" && <span className="ml-2 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-500">contattata</span>}
+                {l.status === "contattata" && <span className="ml-2 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-500">{t("contacted")}</span>}
               </p>
               <p className="text-xs text-slate-500">
                 {l.source === "cliente"
-                  ? "Richiesta di preventivo di un tuo cliente · "
+                  ? t("fromClientQuote")
                   : l.source === "privato"
-                    ? "Viaggiatore dall'area viaggiatori · "
+                    ? t("fromTraveler")
                     : l.referrer_client_id && refName.get(l.referrer_client_id)
-                    ? `Presentato da ${refName.get(l.referrer_client_id)} · `
+                    ? fill(t("referredBy"), { name: refName.get(l.referrer_client_id) ?? "" })
                     : ""}
-                {new Date(l.created_at).toLocaleDateString("it-IT")}
+                {new Date(l.created_at).toLocaleDateString(locale)}
               </p>
               {competition.get(l.id)?.exclusive_until ? (
                 <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-800">
-                  <ShieldCheck size={12} /> In esclusiva per voi fino al{" "}
-                  {new Date(competition.get(l.id)!.exclusive_until!).toLocaleDateString("it-IT", { day: "numeric", month: "short", timeZone: "Europe/Rome" })}
+                  <ShieldCheck size={12} />{" "}
+                  {fill(t("exclusiveUntil"), {
+                    date: new Date(competition.get(l.id)!.exclusive_until!).toLocaleDateString(locale, { day: "numeric", month: "short", timeZone: "Europe/Rome" }),
+                  })}
                 </p>
               ) : competition.has(l.id) ? (
                 <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800">
                   <Users size={12} />{" "}
                   {competition.get(l.id)!.others === 0
-                    ? "Per ora solo a voi (senza esclusiva)"
+                    ? t("onlyYouNoExcl")
                     : competition.get(l.id)!.others === 1
-                      ? "Mandata anche a un'altra agenzia"
-                      : `Mandata anche ad altre ${competition.get(l.id)!.others} agenzie`}
+                      ? t("alsoOne")
+                      : fill(t("alsoMany"), { n: competition.get(l.id)!.others })}
                 </p>
               ) : null}
               {l.message && <p className="mt-0.5 text-slate-600">«{l.message}»</p>}
@@ -72,27 +78,27 @@ export default async function LeadsPanel({ ownerId }: { ownerId: string }) {
             <div className="flex shrink-0 items-center gap-3">
               {l.source === "cliente" && l.referrer_client_id ? (
                 <a href={`/dashboard/clients/${l.referrer_client_id}`} className="rounded-lg bg-gr-primary px-3 py-1.5 text-xs font-semibold text-white hover:bg-gr-primary-dark">
-                  Apri il cliente
+                  {t("openClient")}
                 </a>
               ) : (
                 <>
                   {l.source === "privato" && l.trip_id && (
                     <a href={`/dashboard/trips/${l.trip_id}`} className="rounded-lg border border-gr-primary px-3 py-1.5 text-xs font-semibold text-gr-primary hover:bg-[#eef2f8]">
-                      Apri l&apos;itinerario
+                      {t("openItinerary")}
                     </a>
                   )}
                 <form action={convertLead.bind(null, l.id)}>
-                  <button type="submit" className="rounded-lg bg-gr-primary px-3 py-1.5 text-xs font-semibold text-white hover:bg-gr-primary-dark">Diventa cliente</button>
+                  <button type="submit" className="rounded-lg bg-gr-primary px-3 py-1.5 text-xs font-semibold text-white hover:bg-gr-primary-dark">{t("becomeClient")}</button>
                 </form>
                 </>
               )}
               {l.status === "nuova" && (
                 <form action={setLeadStatus.bind(null, l.id, "contattata")}>
-                  <button type="submit" className="text-xs font-medium text-gr-primary hover:underline">Contattata</button>
+                  <button type="submit" className="text-xs font-medium text-gr-primary hover:underline">{t("markContacted")}</button>
                 </form>
               )}
               <form action={setLeadStatus.bind(null, l.id, "archiviata")}>
-                <button type="submit" className="text-xs font-medium text-slate-500 hover:underline">Archivia</button>
+                <button type="submit" className="text-xs font-medium text-slate-500 hover:underline">{t("archive")}</button>
               </form>
             </div>
           </li>
