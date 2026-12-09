@@ -64,7 +64,6 @@ const navItems: NavItem[] = [
       { href: "/dashboard/interni", label: "internal", hint: "internalHint" },
       { href: "/dashboard/registro", label: "changeLog", hint: "changeLogHint" },
       { href: "/dashboard/sconto", label: "routeDiscount", hint: "routeDiscountHint" },
-      { href: "/dashboard/invita", label: "invite", hint: "inviteHint" },
       { href: "/dashboard/settings/guida", label: "guide" },
       { href: "/sicurezza", label: "security", hint: "securityHint" },
       { href: "/dashboard/domande", label: "questions", hint: "questionsHint" },
@@ -86,14 +85,13 @@ const isGroup = (item: NavItem): item is NavGroup => "children" in item;
 export type NavTeam = { isMember: boolean; isTitolare: boolean; accountMode: "individuale" | "azienda" };
 
 // Voci nascoste secondo l'account: la Team solo ai titolari di un account aziendale; rete Partner, Posta,
-// ordini ai fornitori e «Invita un collega» per ora solo al fondatore (fase 2); Sconto Rotta solo ai titolari.
+// ordini ai fornitori per ora solo al fondatore (fase 2); Sconto Rotta e inviti solo ai titolari
+// (dentro la pagina l'invito dei colleghi lo vede solo chi ha aperto l'account).
 function hiddenFor(team: NavTeam): Set<string> {
   const hidden = new Set<string>();
   if (!(team.isTitolare && team.accountMode === "azienda")) hidden.add("/dashboard/team");
   if (team.accountMode !== "azienda") hidden.add("/dashboard/interni");
   if (!(team.isTitolare && team.accountMode === "azienda")) hidden.add("/dashboard/registro");
-  // l'invito dei colleghi con sconto (codice personale) resta di chi ha aperto l'account
-  if (team.isMember) hidden.add("/dashboard/invita");
   if (!team.isTitolare) hidden.add("/dashboard/sconto");
   return hidden;
 }

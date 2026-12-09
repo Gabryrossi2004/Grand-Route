@@ -240,18 +240,6 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
 
       <ZefiroBriefing items={briefing} hour={romeHour} view={hasTeam ? briefingView : undefined} lang={lang} />
 
-      {rottaSummary && <RottaCard s={rottaSummary} />}
-
-      {!isMember && (
-        <Link
-          href="/dashboard/invita"
-          className="flex items-center gap-3 rounded-2xl border border-gr-line bg-white px-4 py-3 text-sm text-gr-primary shadow-sm transition hover:bg-gr-cream"
-        >
-          <Users size={20} className="shrink-0 text-gr-accent-strong" aria-hidden />
-          <span><strong>{t("inviteStrong")}</strong> {t("inviteText")}</span>
-        </Link>
-      )}
-
       <Suspense fallback={null}>
         <ContactTodayCard ownerId={companyId} trips={allTrips} />
       </Suspense>
@@ -361,6 +349,19 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
             {t("createFirst")}
           </Link>
         </div>
+      )}
+
+      {/* Sconto Rotta e inviti in fondo: prima il lavoro di oggi, poi il resto */}
+      {rottaSummary && <RottaCard s={rottaSummary} />}
+
+      {!isMember && (
+        <Link
+          href="/dashboard/invita"
+          className="flex items-center gap-3 rounded-2xl border border-gr-line bg-white px-4 py-3 text-sm text-gr-primary shadow-sm transition hover:bg-gr-cream"
+        >
+          <Users size={20} className="shrink-0 text-gr-accent-strong" aria-hidden />
+          <span><strong>{t("inviteStrong")}</strong> {t("inviteText")}</span>
+        </Link>
       )}
     </div>
   );
