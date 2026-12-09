@@ -29,7 +29,7 @@ export default function PaletteCard({
   const hasBrand = isHex(brandColor);
   const options = [
     ...PALETTES,
-    { id: "agenzia" as const, label: "Colore del brand", primary: basePrimary({ palette: "agenzia", background }, brandColor), accent: "#cda876" },
+    { id: "agenzia" as const, label: "Come il colore del brand", primary: basePrimary({ palette: "agenzia", background }, brandColor), accent: "#cda876" },
   ];
 
   async function save() {
@@ -147,6 +147,11 @@ export default function PaletteCard({
           <span className="rounded-lg bg-gr-accent-strong px-3 py-1.5 text-xs font-medium text-white">Chiedi a Zefiro</span>
         </div>
       </div>
+      {palette === "agenzia" && (
+        <p className="mb-2 text-xs text-gr-muted-2">
+          Il gestionale segue il «Colore del brand» scelto più sotto, nei dati dell&apos;agenzia: se lo cambi lì, cambia anche qui.
+        </p>
+      )}
       {preview.adjusted && (
         <p className="mb-4 text-xs text-gr-muted-2">
           Abbiamo scurito un po&apos; il colore principale, così le scritte restano facili da leggere.

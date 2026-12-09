@@ -45,7 +45,7 @@ const sections: Section[] = [
         body: (
           <>
             Da <strong>Impostazioni → Colori del gestionale</strong> (anche dal menu Account) un titolare sceglie il <strong>tema</strong>
-            (Grand Route, Salvia, Bordeaux, Petrolio, Terracotta, Oceano oppure il <strong>colore del brand</strong> dell&apos;agenzia) e lo
+            (Grand Route, Salvia, Bordeaux, Petrolio, Terracotta, Oceano oppure <strong>come il colore del brand</strong>, cioè lo stesso colore che vedono i clienti: se lo cambi nei dati dell&apos;agenzia, cambia anche il gestionale) e lo
             <strong> sfondo</strong>: Sabbia, caldo, o Bianco, più essenziale. L&apos;anteprima cambia subito; con <strong>Salva i colori</strong>
             il gestionale cambia per tutto il team. Se un colore è troppo chiaro per leggere bene le scritte, Grand Route lo scurisce un po&apos;
             da solo. Le pagine che ricevono i clienti non cambiano: restano con il logo e il colore della tua agenzia.

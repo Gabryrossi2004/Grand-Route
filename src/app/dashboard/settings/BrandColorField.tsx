@@ -69,6 +69,10 @@ export default function BrandColorField({ defaultColor, logoUrl }: { defaultColo
       <label htmlFor="brand_color" className="mb-1 block text-sm font-medium text-slate-700">
         Colore del brand
       </label>
+      <p className="mb-2 text-xs text-slate-500">
+        È il colore che vedono i tuoi clienti: pagina del viaggio, area clienti e il tuo profilo nella rete Partner. I colori del gestionale
+        si scelgono a parte, in «Colori del gestionale» più in alto.
+      </p>
       <div className="flex items-center gap-3">
         <input
           id="brand_color"
