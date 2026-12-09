@@ -12,9 +12,9 @@ export const LANGS: { code: Lang; label: string; short: string }[] = [
 ];
 export const LANG_COOKIE = "gr_lang";
 
-// Inglese nel gestionale di agenzie, tour operator e fornitori: si accende quando la traduzione è completa.
-// Fino ad allora resta spento per tutti (si prova in anteprima con NEXT_PUBLIC_PRO_ENGLISH=1).
-export const PRO_ENGLISH_ENABLED = process.env.NEXT_PUBLIC_PRO_ENGLISH === "1";
+// Inglese nel gestionale di agenzie, tour operator e fornitori: acceso (traduzione completa, 09/12).
+// Per spegnerlo in fretta senza toccare il codice: variabile Vercel NEXT_PUBLIC_PRO_ENGLISH=0 e nuovo deploy.
+export const PRO_ENGLISH_ENABLED = process.env.NEXT_PUBLIC_PRO_ENGLISH !== "0";
 
 export function normalizeLang(value: unknown): Lang | null {
   return value === "it" || value === "en" ? value : null;
