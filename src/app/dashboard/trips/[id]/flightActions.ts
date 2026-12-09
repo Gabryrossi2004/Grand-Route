@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { getCachedUser } from "@/lib/supabase/server";
 import { CITY_EN, airportCode } from "@/lib/airports";
 
@@ -60,16 +61,16 @@ export async function searchFlight(
 ): Promise<{ data?: FlightLookupResult[]; error?: string }> {
   // Solo per utenti collegati: ogni ricerca consuma il piano a pagamento della ricerca voli
   const user = await getCachedUser();
-  if (!user) return { error: "Sessione scaduta: ricarica la pagina e accedi di nuovo." };
+  if (!user) return { error: await serverErr("Sessione scaduta: ricarica la pagina e accedi di nuovo.") };
 
   const apiKey = process.env.AERODATABOX_API_KEY;
   if (!apiKey) {
-    return { error: "La ricerca voli non è configurata (manca la chiave API)." };
+    return { error: await serverErr("La ricerca voli non è configurata (manca la chiave API).") };
   }
 
   const cleanNumber = flightNumber.replace(/\s+/g, "").toUpperCase();
-  if (!cleanNumber) return { error: "Inserisci un numero di volo." };
-  if (!date) return { error: "Imposta prima la data di questo giorno del viaggio." };
+  if (!cleanNumber) return { error: await serverErr("Inserisci un numero di volo.") };
+  if (!date) return { error: await serverErr("Imposta prima la data di questo giorno del viaggio.") };
 
   try {
     const res = await fetch(
@@ -84,20 +85,20 @@ export async function searchFlight(
     );
 
     if (res.status === 404) {
-      return { error: "Nessun volo trovato con questo numero per questa data." };
+      return { error: await serverErr("Nessun volo trovato con questo numero per questa data.") };
     }
     if (res.status === 429) {
-      return { error: "Hai raggiunto il limite di ricerche del piano gratuito per ora." };
+      return { error: await serverErr("Hai raggiunto il limite di ricerche del piano gratuito per ora.") };
     }
     if (!res.ok) {
-      return { error: "Errore durante la ricerca del volo. Riprova." };
+      return { error: await serverErr("Errore durante la ricerca del volo. Riprova.") };
     }
 
     const json = await res.json();
     const rawFlights: AeroDataBoxFlight[] = Array.isArray(json) ? json : [json];
 
     if (rawFlights.length === 0) {
-      return { error: "Nessun volo trovato con questo numero per questa data." };
+      return { error: await serverErr("Nessun volo trovato con questo numero per questa data.") };
     }
 
     type Leg = FlightLookupResult & { depLocal: string; arrLocal: string; depIata: string };
@@ -195,7 +196,7 @@ export async function searchFlight(
 
     return { data };
   } catch {
-    return { error: "Impossibile contattare il servizio di ricerca voli." };
+    return { error: await serverErr("Impossibile contattare il servizio di ricerca voli.") };
   }
 }
 
@@ -239,15 +240,15 @@ export async function findConnections(input: {
   airline?: string;
 }): Promise<{ data?: ConnectionOption[]; error?: string }> {
   const user = await getCachedUser();
-  if (!user) return { error: "Sessione scaduta: ricarica la pagina e accedi di nuovo." };
+  if (!user) return { error: await serverErr("Sessione scaduta: ricarica la pagina e accedi di nuovo.") };
   const apiKey = process.env.AERODATABOX_API_KEY;
-  if (!apiKey) return { error: "La ricerca voli non è configurata (manca la chiave API)." };
+  if (!apiKey) return { error: await serverErr("La ricerca voli non è configurata (manca la chiave API).") };
 
   const stop = input.stopIata.trim().toUpperCase();
   const dest = plain(input.destination);
-  if (!/^[A-Z]{3}$/.test(stop)) return { error: "Non conosco l'aeroporto dello scalo: inserisci il numero del secondo volo." };
-  if (!dest) return { error: "Scrivi la destinazione finale (es. BKK o Bangkok)." };
-  if (!input.arrivalDate || !/^\d{2}:\d{2}$/.test(input.arrivalTime)) return { error: "Manca l'orario di arrivo del primo volo." };
+  if (!/^[A-Z]{3}$/.test(stop)) return { error: await serverErr("Non conosco l'aeroporto dello scalo: inserisci il numero del secondo volo.") };
+  if (!dest) return { error: await serverErr("Scrivi la destinazione finale (es. BKK o Bangkok).") };
+  if (!input.arrivalDate || !/^\d{2}:\d{2}$/.test(input.arrivalTime)) return { error: await serverErr("Manca l'orario di arrivo del primo volo.") };
 
   const matchesDest = (a?: FidsAirport) => {
     if (!a) return false;
@@ -271,9 +272,9 @@ export async function findConnections(input: {
         `https://aerodatabox.p.rapidapi.com/flights/airports/iata/${stop}/${from}/${to}?withLeg=true&direction=Departure&withCancelled=false&withCodeshared=false&withCargo=false&withPrivate=false`,
         { headers: { "x-rapidapi-key": apiKey, "x-rapidapi-host": "aerodatabox.p.rapidapi.com" }, cache: "no-store" },
       );
-      if (res.status === 429) return { error: "Hai raggiunto il limite di ricerche del piano per ora." };
+      if (res.status === 429) return { error: await serverErr("Hai raggiunto il limite di ricerche del piano per ora.") };
       if (res.status === 204 || res.status === 404) continue;
-      if (!res.ok) return { error: "Errore durante la ricerca delle coincidenze. Riprova o inserisci il numero del volo." };
+      if (!res.ok) return { error: await serverErr("Errore durante la ricerca delle coincidenze. Riprova o inserisci il numero del volo.") };
       const json = (await res.json()) as { departures?: FidsItem[] };
       for (const f of json.departures ?? []) {
         const arrAirport = f.arrival?.airport ?? f.movement?.airport;
@@ -303,10 +304,10 @@ export async function findConnections(input: {
       if (found.length > 0) break;
     }
   } catch {
-    return { error: "Impossibile contattare il servizio di ricerca voli." };
+    return { error: await serverErr("Impossibile contattare il servizio di ricerca voli.") };
   }
 
-  if (found.length === 0) return { error: "Nessun volo trovato dallo scalo verso questa destinazione nelle 24 ore successive. Prova con il codice dell'aeroporto o inserisci il numero del volo." };
+  if (found.length === 0) return { error: await serverErr("Nessun volo trovato dallo scalo verso questa destinazione nelle 24 ore successive. Prova con il codice dell'aeroporto o inserisci il numero del volo.") };
   const unique = found.filter((f, i) => found.findIndex((g) => g.flightNumber === f.flightNumber && g.departureTime === f.departureTime) === i);
   unique.sort((a, b) => Number(b.sameAirline) - Number(a.sameAirline) || (a.departureDate + a.departureTime).localeCompare(b.departureDate + b.departureTime));
   return { data: unique.slice(0, 8) };
@@ -327,18 +328,18 @@ export async function searchRoute(input: {
   date: string;
 }): Promise<{ data?: FlightLookupResult[]; error?: string; fromCode?: string }> {
   const user = await getCachedUser();
-  if (!user) return { error: "Sessione scaduta: ricarica la pagina e accedi di nuovo." };
+  if (!user) return { error: await serverErr("Sessione scaduta: ricarica la pagina e accedi di nuovo.") };
   const apiKey = process.env.AERODATABOX_API_KEY;
-  if (!apiKey) return { error: "La ricerca voli non è configurata (manca la chiave API)." };
+  if (!apiKey) return { error: await serverErr("La ricerca voli non è configurata (manca la chiave API).") };
 
   const from = airportCode(String(input.from ?? "").slice(0, 60));
   const destText = String(input.to ?? "").slice(0, 60).trim();
   const destCode = /^[A-Za-z]{3}$/.test(destText) ? destText.toUpperCase() : airportCode(destText);
   const dest = plain(destText);
   const destEn = CITY_EN[dest] ?? dest;
-  if (!from) return { error: "Non riconosco l'aeroporto di partenza: scrivi la città (es. Roma) o il codice (es. FCO)." };
-  if (!dest) return { error: "Scrivi la destinazione (es. Delhi o DEL)." };
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(input.date ?? "")) return { error: "Imposta prima la data di questo giorno del viaggio." };
+  if (!from) return { error: await serverErr("Non riconosco l'aeroporto di partenza: scrivi la città (es. Roma) o il codice (es. FCO).") };
+  if (!dest) return { error: await serverErr("Scrivi la destinazione (es. Delhi o DEL).") };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(input.date ?? "")) return { error: await serverErr("Imposta prima la data di questo giorno del viaggio.") };
 
   const matchesDest = (a?: FidsAirport) => {
     if (!a) return false;
@@ -357,10 +358,10 @@ export async function searchRoute(input: {
         `https://aerodatabox.p.rapidapi.com/flights/airports/iata/${from}/${start}/${end}?withLeg=true&direction=Departure&withCancelled=false&withCodeshared=false&withCargo=false&withPrivate=false`,
         { headers: { "x-rapidapi-key": apiKey, "x-rapidapi-host": "aerodatabox.p.rapidapi.com" }, cache: "no-store" },
       );
-      if (res.status === 429) return { error: "Hai raggiunto il limite di ricerche del piano per ora." };
+      if (res.status === 429) return { error: await serverErr("Hai raggiunto il limite di ricerche del piano per ora.") };
       if (res.status === 400 || res.status === 404) return { error: `Non trovo l'aeroporto ${from}: controlla il codice.` };
       if (res.status === 204) continue;
-      if (!res.ok) return { error: "Errore durante la ricerca dei voli. Riprova." };
+      if (!res.ok) return { error: await serverErr("Errore durante la ricerca dei voli. Riprova.") };
       const json = (await res.json()) as { departures?: FidsItem[] };
       for (const f of json.departures ?? []) {
         const arrAirport = f.arrival?.airport ?? f.movement?.airport;
@@ -384,7 +385,7 @@ export async function searchRoute(input: {
       }
     }
   } catch {
-    return { error: "Impossibile contattare il servizio di ricerca voli." };
+    return { error: await serverErr("Impossibile contattare il servizio di ricerca voli.") };
   }
 
   if (found.length === 0) {

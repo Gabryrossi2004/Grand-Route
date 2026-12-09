@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
@@ -53,31 +54,31 @@ async function readBrief(formData: FormData): Promise<{ text: string; image: Dra
     const name = file.name.toLowerCase();
     if (file.type.startsWith("image/")) {
       const problem = validateImageFile(file) ?? (await verifyFileSignature(file));
-      if (problem) return { error: problem };
+      if (problem) return { error: await serverErr(problem) };
       const buffer = Buffer.from(await file.arrayBuffer());
       image = { base64: buffer.toString("base64"), mediaType: ((await detectFileMime(file)) ?? file.type) as DraftImage["mediaType"] };
     } else if (name.endsWith(".txt") || name.endsWith(".md")) {
       const problem = validateTextFile(file);
-      if (problem) return { error: problem };
+      if (problem) return { error: await serverErr(problem) };
       text = [text, Buffer.from(await file.arrayBuffer()).toString("utf-8")].filter(Boolean).join("\n\n");
     } else if (name.endsWith(".csv") || name.endsWith(".xlsx")) {
       const problem = validateSpreadsheetFile(file);
-      if (problem) return { error: problem };
+      if (problem) return { error: await serverErr(problem) };
       const buffer = Buffer.from(await file.arrayBuffer());
       let fileText: string;
       try {
         fileText = name.endsWith(".csv") ? buffer.toString("utf-8") : await parseExcelToText(buffer);
       } catch {
-        return { error: "Non riesco a leggere il file. Controlla che sia valido." };
+        return { error: await serverErr("Non riesco a leggere il file. Controlla che sia valido.") };
       }
       text = [text, fileText].filter(Boolean).join("\n\n");
     } else {
-      return { error: "Formato non supportato: carica una foto (JPG/PNG), un Excel/CSV o un file di testo." };
+      return { error: await serverErr("Formato non supportato: carica una foto (JPG/PNG), un Excel/CSV o un file di testo.") };
     }
   }
 
-  if (!text && !image) return { error: "Scrivi a grandi linee che viaggio vuoi, e Zefiro lo prepara." };
-  if (text.length > MAX_DRAFT_CHARS) return { error: tooLongMessage(MAX_DRAFT_CHARS) };
+  if (!text && !image) return { error: await serverErr("Scrivi a grandi linee che viaggio vuoi, e Zefiro lo prepara.") };
+  if (text.length > MAX_DRAFT_CHARS) return { error: await serverErr(tooLongMessage(MAX_DRAFT_CHARS)) };
   return { text, image };
 }
 
@@ -89,9 +90,9 @@ export async function planTripWithZefiro(formData: FormData): Promise<PlanResult
   let maxConcepts = 3;
   if (traveler) {
     const file = formData.get("file");
-    if (file instanceof File && file.size > 0) return { error: "Nell'area viaggiatori Zefiro legge solo la descrizione scritta: allega il testo nel campo sopra." };
+    if (file instanceof File && file.size > 0) return { error: await serverErr("Nell'area viaggiatori Zefiro legge solo la descrizione scritta: allega il testo nel campo sopra.") };
     const allowance = await getTravelerAllowance();
-    if (allowance.left <= 0) return { error: travelerLimitMessage(allowance) };
+    if (allowance.left <= 0) return { error: await serverErr(travelerLimitMessage(allowance)) };
     maxConcepts = allowance.left;
   }
   const read = await readBrief(formData);
@@ -99,10 +100,10 @@ export async function planTripWithZefiro(formData: FormData): Promise<PlanResult
 
   const clarifications = String(formData.get("clarifications") ?? "").trim().slice(0, 4000);
   const brief = (clarifications ? `${read.text}\n\nCHIARIMENTI DELL'AGENTE (risposte alle tue domande):\n${clarifications}` : read.text).trim();
-  if (brief.length > MAX_BRIEF_CHARS && !read.image) return { error: tooLongMessage(MAX_BRIEF_CHARS) };
+  if (brief.length > MAX_BRIEF_CHARS && !read.image) return { error: await serverErr(tooLongMessage(MAX_BRIEF_CHARS)) };
 
   const quota = await reserveAiCall("itinerary");
-  if (!quota.ok) return { error: quota.error };
+  if (!quota.ok) return { error: await serverErr(quota.error) };
   const rules = await loadAiRules();
   const styleId = String(formData.get("prompt_style_id") ?? "") || null;
 
@@ -119,17 +120,17 @@ export async function planTripWithZefiro(formData: FormData): Promise<PlanResult
         allowQuestions: !clarifications,
       });
       if (generated.questions.length > 0 && generated.days.length === 0 && !clarifications) return { questions: generated.questions };
-      if (generated.days.length === 0) return { error: "Non sono riuscito a leggere dei giorni dalla foto. Prova con una foto più nitida." };
+      if (generated.days.length === 0) return { error: await serverErr("Non sono riuscito a leggere dei giorni dalla foto. Prova con una foto più nitida.") };
       return { direct: { title: "Nuovo viaggio", itinerary: generated } };
     } catch {
-      return { error: "Non è stato possibile leggere la bozza. Riprova." };
+      return { error: await serverErr("Non è stato possibile leggere la bozza. Riprova.") };
     }
   }
 
   try {
     const plan = await planTripFromBrief({ brief, rulesBlock: rules.text, allowQuestions: !clarifications, model: traveler ? "haiku" : "sonnet" });
     if (plan.questions.length > 0 && plan.concepts.length === 0 && !clarifications) return { questions: plan.questions };
-    if (plan.concepts.length === 0) return { error: "Non sono riuscito a capire il viaggio. Aggiungi qualche dettaglio (destinazione, durata, chi viaggia)." };
+    if (plan.concepts.length === 0) return { error: await serverErr("Non sono riuscito a capire il viaggio. Aggiungi qualche dettaglio (destinazione, durata, chi viaggia).") };
     // Un viaggiatore non può superare gli itinerari che gli restano: si contano ora, prima di scriverli
     if (traveler) {
       plan.concepts = plan.concepts.slice(0, maxConcepts);
@@ -148,7 +149,7 @@ export async function planTripWithZefiro(formData: FormData): Promise<PlanResult
     };
   } catch (error) {
     console.error("[planTripWithZefiro]", (error as Error).message);
-    return { error: "Non è stato possibile preparare il piano. Riprova tra poco." };
+    return { error: await serverErr("Non è stato possibile preparare il piano. Riprova tra poco.") };
   }
 }
 
@@ -173,15 +174,15 @@ export async function generateProposal(input: {
       faithful: z.boolean().optional(),
     })
     .safeParse(input);
-  if (!parsed.success) return { error: "Richiesta non valida." };
+  if (!parsed.success) return { error: await serverErr("Richiesta non valida.") };
 
   const quota = await reserveAiCall("itinerary", { record: false });
-  if (!quota.ok) return { error: quota.error };
+  if (!quota.ok) return { error: await serverErr(quota.error) };
   const traveler = await getIsTraveler();
   if (traveler) {
     // gli itinerari sono già stati contati al momento del piano: qui si controlla solo il tetto di spesa
     const allowance = await getTravelerAllowance();
-    if (allowance.spentEur >= allowance.limitEur) return { error: travelerLimitMessage(allowance) };
+    if (allowance.spentEur >= allowance.limitEur) return { error: await serverErr(travelerLimitMessage(allowance)) };
   }
   const model = traveler ? ("haiku" as const) : ("sonnet" as const);
   const rules = await loadAiRules();
@@ -196,7 +197,7 @@ export async function generateProposal(input: {
         allowQuestions: false,
         model,
       });
-      if (generated.days.length === 0) return { error: "Non sono riuscito a ricavare dei giorni. Prova con più dettagli." };
+      if (generated.days.length === 0) return { error: await serverErr("Non sono riuscito a ricavare dei giorni. Prova con più dettagli.") };
       return { itinerary: generated };
     }
     const itinerary = await generateProposalItinerary({
@@ -210,7 +211,7 @@ export async function generateProposal(input: {
     return { itinerary };
   } catch (error) {
     console.error("[generateProposal]", (error as Error).message);
-    return { error: "Questa proposta non è riuscita. Riprova." };
+    return { error: await serverErr("Questa proposta non è riuscita. Riprova.") };
   }
 }
 
@@ -227,7 +228,7 @@ const SaveInput = z.object({
 // altre sono le sue varianti (stesso gruppo), quindi in "Viaggi" compare una sola scheda.
 export async function createTripFromProposals(input: z.input<typeof SaveInput>): Promise<{ error: string }> {
   const parsed = SaveInput.safeParse(input);
-  if (!parsed.success) return { error: "I dati del viaggio non sono validi. Rigenera le proposte." };
+  if (!parsed.success) return { error: await serverErr("I dati del viaggio non sono validi. Rigenera le proposte.") };
   const { title, destination, clientId, startDate, proposals } = parsed.data;
   const mode: ItineraryMode = parseMode(parsed.data.itineraryMode);
 
@@ -235,7 +236,7 @@ export async function createTripFromProposals(input: z.input<typeof SaveInput>):
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const companyId = await companyIdOf(user.id);
 
   const createdTripIds: string[] = [];
@@ -248,7 +249,7 @@ export async function createTripFromProposals(input: z.input<typeof SaveInput>):
   if (proposals.length > 1) {
     const { data: group } = await supabase.from("trip_groups").insert({ owner_id: companyId, client_id: clientId, title }).select("id").single();
     groupId = group?.id ?? null;
-    if (!groupId) return { error: "Non è stato possibile creare il gruppo di varianti. Riprova." };
+    if (!groupId) return { error: await serverErr("Non è stato possibile creare il gruppo di varianti. Riprova.") };
   }
 
   for (const proposal of proposals) {
@@ -282,14 +283,14 @@ export async function createTripFromProposals(input: z.input<typeof SaveInput>):
     }
     if (result.error || !result.data) {
       await cleanup();
-      return { error: "Non è stato possibile creare il viaggio. Riprova." };
+      return { error: await serverErr("Non è stato possibile creare il viaggio. Riprova.") };
     }
     createdTripIds.push(result.data.id as string);
 
     const inserted = await insertGeneratedItinerary(supabase, result.data.id as string, proposal.itinerary, startDate, mode);
     if ("error" in inserted) {
       await cleanup();
-      return { error: inserted.error };
+      return { error: await serverErr(inserted.error) };
     }
   }
 
@@ -311,18 +312,18 @@ export async function applyProposalsToTrip(
   input: z.input<typeof ApplyInput>,
 ): Promise<{ ok: true; filled: boolean; variants: number } | { error: string }> {
   const parsed = ApplyInput.safeParse(input);
-  if (!parsed.success) return { error: "I dati non sono validi. Rigenera le proposte." };
+  if (!parsed.success) return { error: await serverErr("I dati non sono validi. Rigenera le proposte.") };
   const { tripId, proposals } = parsed.data;
 
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const companyId = await companyIdOf(user.id);
 
   const { data: trip } = await supabase.from("trips").select("*").eq("id", tripId).eq("owner_id", companyId).maybeSingle();
-  if (!trip) return { error: "Viaggio non trovato." };
+  if (!trip) return { error: await serverErr("Viaggio non trovato.") };
 
   const { data: dayRows } = await supabase.from("trip_days").select("id").eq("trip_id", tripId);
   const dayIds = (dayRows ?? []).map((d) => d.id as string);
@@ -347,7 +348,7 @@ export async function applyProposalsToTrip(
       .select("id")
       .single();
     groupId = group?.id ?? null;
-    if (!groupId) return { error: "Non è stato possibile creare il gruppo di varianti. Riprova." };
+    if (!groupId) return { error: await serverErr("Non è stato possibile creare il gruppo di varianti. Riprova.") };
     await supabase.from("trips").update({ group_id: groupId }).eq("id", tripId);
   }
 
@@ -387,13 +388,13 @@ export async function applyProposalsToTrip(
     }
     if (result.error || !result.data) {
       if (createdIds.length > 0) await supabase.from("trips").delete().in("id", createdIds);
-      return { error: "Non è stato possibile creare le varianti. Riprova." };
+      return { error: await serverErr("Non è stato possibile creare le varianti. Riprova.") };
     }
     createdIds.push(result.data.id as string);
     const inserted = await insertGeneratedItinerary(supabase, result.data.id as string, proposal.itinerary, startDate, mode);
     if ("error" in inserted) {
       await supabase.from("trips").delete().in("id", createdIds);
-      return { error: inserted.error };
+      return { error: await serverErr(inserted.error) };
     }
   }
 
@@ -404,7 +405,7 @@ export async function applyProposalsToTrip(
     const inserted = await insertGeneratedItinerary(supabase, tripId, first.itinerary, startDate, mode);
     if ("error" in inserted) {
       if (createdIds.length > 0) await supabase.from("trips").delete().in("id", createdIds);
-      return { error: inserted.error };
+      return { error: await serverErr(inserted.error) };
     }
     const days = first.itinerary.days.length;
     const patch: Record<string, unknown> = {};
@@ -501,9 +502,9 @@ const LibraryItineraryInput = z.object({
 // «Crea il viaggio da questo itinerario» (Atlante): il programma si crea gratis dalla libreria
 export async function createTripFromLibraryItinerary(input: z.input<typeof LibraryItineraryInput>): Promise<{ error: string }> {
   const parsed = LibraryItineraryInput.safeParse(input);
-  if (!parsed.success) return { error: "Itinerario non valido." };
+  if (!parsed.success) return { error: await serverErr("Itinerario non valido.") };
   const user = await getCachedUser();
-  if (!user) return { error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const { kind, key, label, itinerary } = parsed.data;
   const { expandLibraryItinerary } = await import("@/lib/libraryProposals");
   const generated = expandLibraryItinerary(kind, key, itinerary);

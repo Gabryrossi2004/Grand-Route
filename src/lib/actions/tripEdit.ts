@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
@@ -28,10 +29,10 @@ async function loadTrip(tripId: string) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Sessione scaduta: accedi di nuovo." } as const;
+  if (!user) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") } as const;
   const companyId = await companyIdOf(user.id);
   const { data: trip } = await supabase.from("trips").select("id, itinerary_mode").eq("id", tripId).eq("owner_id", companyId).maybeSingle();
-  if (!trip) return { error: "Viaggio non trovato." } as const;
+  if (!trip) return { error: await serverErr("Viaggio non trovato.") } as const;
   const { data: days } = await supabase
     .from("trip_days")
     .select("id, day_date, day_order, title, activities(id, trip_day_id, start_time, activity_type, title, description, location, activity_order)")
@@ -98,18 +99,18 @@ function describe(snapshot: EditSnapshot, ops: EditOp[]): EditChange[] {
 
 export async function proposeTripEdits(tripId: string, instruction: string): Promise<ProposeResult> {
   const text = String(instruction ?? "").trim();
-  if (!text) return { error: "Scrivi cosa vuoi cambiare." };
-  if (text.length > 4000) return { error: "La richiesta è troppo lunga (massimo 4000 caratteri)." };
+  if (!text) return { error: await serverErr("Scrivi cosa vuoi cambiare.") };
+  if (text.length > 4000) return { error: await serverErr("La richiesta è troppo lunga (massimo 4000 caratteri).") };
 
   const loaded = await loadTrip(tripId);
-  if ("error" in loaded) return { error: loaded.error as string };
-  if (loaded.days.every((d) => d.activities.length === 0)) return { error: "L'itinerario è ancora vuoto: usa prima «Genera un itinerario»." };
+  if ("error" in loaded) return { error: await serverErr(loaded.error as string) };
+  if (loaded.days.every((d) => d.activities.length === 0)) return { error: await serverErr("L'itinerario è ancora vuoto: usa prima «Genera un itinerario».") };
 
   const quota = await reserveAiCall("itinerary");
-  if (!quota.ok) return { error: quota.error };
+  if (!quota.ok) return { error: await serverErr(quota.error) };
 
   const snapshot = buildSnapshot(loaded.days, { raw: loaded.daysMode });
-  if (JSON.stringify(snapshot).length > MAX_DRAFT_CHARS) return { error: "L'itinerario è troppo lungo per questa funzione." };
+  if (JSON.stringify(snapshot).length > MAX_DRAFT_CHARS) return { error: await serverErr("L'itinerario è troppo lungo per questa funzione.") };
   const rules = await loadAiRules();
   try {
     const result = await proposeEdits({ snapshot, instruction: text, rulesBlock: rules.text, daysMode: loaded.daysMode });
@@ -119,7 +120,7 @@ export async function proposeTripEdits(tripId: string, instruction: string): Pro
     return { summary: result.summary, changes };
   } catch (error) {
     console.error("[proposeTripEdits]", (error as Error).message);
-    return { error: "Non è stato possibile preparare le modifiche. Riprova tra poco." };
+    return { error: await serverErr("Non è stato possibile preparare le modifiche. Riprova tra poco.") };
   }
 }
 
@@ -128,9 +129,9 @@ const ApplyInput = z.object({ tripId: z.string().uuid(), ops: z.array(EditOpSche
 // Applica le modifiche scelte. Ogni operazione è ricontrollata: gli id devono appartenere a questo viaggio.
 export async function applyTripEdits(input: { tripId: string; ops: EditOp[] }): Promise<{ ok: true; applied: number } | { error: string }> {
   const parsed = ApplyInput.safeParse(input);
-  if (!parsed.success) return { error: "Le modifiche non sono valide. Riprova." };
+  if (!parsed.success) return { error: await serverErr("Le modifiche non sono valide. Riprova.") };
   const loaded = await loadTrip(parsed.data.tripId);
-  if ("error" in loaded) return { error: loaded.error as string };
+  if ("error" in loaded) return { error: await serverErr(loaded.error as string) };
   const { supabase, days } = loaded;
 
   const dayIds = new Set(days.map((d) => d.id));
@@ -204,6 +205,6 @@ export async function applyTripEdits(input: { tripId: string; ops: EditOp[] }): 
   }
 
   revalidatePath(`/dashboard/trips/${parsed.data.tripId}`);
-  if (applied === 0) return { error: "Non è stato possibile applicare le modifiche." };
+  if (applied === 0) return { error: await serverErr("Non è stato possibile applicare le modifiche.") };
   return { ok: true, applied };
 }

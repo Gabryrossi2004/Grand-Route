@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { reserveAiCall, MAX_PRICE_LIST_CHARS, tooLongMessage } from "@/lib/aiQuota";
 import { revalidatePath } from "next/cache";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
@@ -118,41 +119,41 @@ export async function extractPriceListFromFile(
   if (file instanceof File && file.size > 0) {
     if (file.name.toLowerCase().endsWith(".xlsx")) {
       const validationError = validateSpreadsheetFile(file);
-      if (validationError) return { error: validationError };
+      if (validationError) return { error: await serverErr(validationError) };
       const buffer = Buffer.from(await file.arrayBuffer());
       let fileText: string;
       try {
         fileText = await parseExcelToText(buffer);
       } catch {
-        return { error: "Non sono riuscito a leggere il file Excel. Controlla che sia un file .xlsx valido." };
+        return { error: await serverErr("Non sono riuscito a leggere il file Excel. Controlla che sia un file .xlsx valido.") };
       }
       draftText = [draftText, fileText].filter(Boolean).join("\n\n");
     } else if (file.name.toLowerCase().endsWith(".csv")) {
       const validationError = validateSpreadsheetFile(file);
-      if (validationError) return { error: validationError };
+      if (validationError) return { error: await serverErr(validationError) };
       const buffer = Buffer.from(await file.arrayBuffer());
       draftText = [draftText, buffer.toString("utf-8")].filter(Boolean).join("\n\n");
     } else if (file.name.toLowerCase().endsWith(".txt") || file.name.toLowerCase().endsWith(".md")) {
       const validationError = validateTextFile(file);
-      if (validationError) return { error: validationError };
+      if (validationError) return { error: await serverErr(validationError) };
       const buffer = Buffer.from(await file.arrayBuffer());
       draftText = [draftText, buffer.toString("utf-8")].filter(Boolean).join("\n\n");
     } else {
-      return { error: "Formato non supportato: carica un file Excel (.xlsx), un .csv o un testo (.txt/.md)." };
+      return { error: await serverErr("Formato non supportato: carica un file Excel (.xlsx), un .csv o un testo (.txt/.md).") };
     }
   }
 
-  if (!draftText) return { error: "Incolla il testo del listino, oppure carica un file Excel, CSV o di testo." };
-  if (draftText.length > MAX_PRICE_LIST_CHARS) return { error: tooLongMessage(MAX_PRICE_LIST_CHARS) };
+  if (!draftText) return { error: await serverErr("Incolla il testo del listino, oppure carica un file Excel, CSV o di testo.") };
+  if (draftText.length > MAX_PRICE_LIST_CHARS) return { error: await serverErr(tooLongMessage(MAX_PRICE_LIST_CHARS)) };
 
   const quota = await reserveAiCall("price_list");
-  if (!quota.ok) return { error: quota.error };
+  if (!quota.ok) return { error: await serverErr(quota.error) };
 
   try {
     const result = await extractPriceListItems(draftText);
     return { items: result.items };
   } catch {
-    return { error: "Non sono riuscito a interpretare il listino. Riprova, o inserisci le voci a mano." };
+    return { error: await serverErr("Non sono riuscito a interpretare il listino. Riprova, o inserisci le voci a mano.") };
   }
 }
 

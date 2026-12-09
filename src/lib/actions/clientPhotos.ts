@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { z } from "zod";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 
@@ -17,7 +18,7 @@ const countrySchema = z.string().trim().min(2).max(80);
 export async function listCountryPhotos(country: string): Promise<PhotoResult<{ photos: CountryPhoto[] }>> {
   const parsed = countrySchema.safeParse(country);
   const user = await getCachedUser();
-  if (!parsed.success || !user) return { ok: false, error: "Accesso non valido." };
+  if (!parsed.success || !user) return { ok: false, error: await serverErr("Accesso non valido.") };
 
   const supabase = await createClient();
   const { data, error } = await supabase
@@ -29,7 +30,7 @@ export async function listCountryPhotos(country: string): Promise<PhotoResult<{ 
     .limit(200);
   if (error) {
     console.error("[clientPhotos] list", error.message);
-    return { ok: false, error: NOT_READY };
+    return { ok: false, error: await serverErr(NOT_READY) };
   }
   const rows = (data ?? []) as { id: string; file_path: string; caption: string | null; trip_id: string | null; created_at: string }[];
   if (rows.length === 0) return { ok: true, photos: [] };
@@ -68,9 +69,9 @@ const addSchema = z.object({
 export async function addCountryPhoto(input: z.input<typeof addSchema>): Promise<PhotoResult<{ id: string }>> {
   const parsed = addSchema.safeParse(input);
   const user = await getCachedUser();
-  if (!parsed.success || !user) return { ok: false, error: "Dati non validi." };
+  if (!parsed.success || !user) return { ok: false, error: await serverErr("Dati non validi.") };
   const { country, path, tripId, caption } = parsed.data;
-  if (!path.startsWith(`${user.id}/`) || path.includes("..")) return { ok: false, error: "Dati non validi." };
+  if (!path.startsWith(`${user.id}/`) || path.includes("..")) return { ok: false, error: await serverErr("Dati non validi.") };
 
   const supabase = await createClient();
   const { data, error } = await supabase
@@ -82,19 +83,19 @@ export async function addCountryPhoto(input: z.input<typeof addSchema>): Promise
     console.error("[clientPhotos] add", error?.message);
     // la foto non è stata registrata: togliamo il file per non lasciare spazzatura
     await supabase.storage.from("client-photos").remove([path]);
-    return { ok: false, error: error?.message?.includes("numero massimo") ? error.message : "Non sono riuscito a salvare la foto. Riprova." };
+    return { ok: false, error: await serverErr(error?.message?.includes("numero massimo") ? error.message : "Non sono riuscito a salvare la foto. Riprova.") };
   }
   return { ok: true, id: data.id as string };
 }
 
 export async function deleteCountryPhoto(id: string): Promise<PhotoResult> {
   const user = await getCachedUser();
-  if (!user || !z.string().uuid().safeParse(id).success) return { ok: false, error: "Accesso non valido." };
+  if (!user || !z.string().uuid().safeParse(id).success) return { ok: false, error: await serverErr("Accesso non valido.") };
   const supabase = await createClient();
   const { data: row } = await supabase.from("client_photos").select("file_path").eq("id", id).eq("user_id", user.id).maybeSingle();
   if (!row) return { ok: true };
   const { error } = await supabase.from("client_photos").delete().eq("id", id).eq("user_id", user.id);
-  if (error) return { ok: false, error: "Non sono riuscito a eliminare la foto." };
+  if (error) return { ok: false, error: await serverErr("Non sono riuscito a eliminare la foto.") };
   await supabase.storage.from("client-photos").remove([row.file_path as string]);
   return { ok: true };
 }
@@ -102,10 +103,10 @@ export async function deleteCountryPhoto(id: string): Promise<PhotoResult> {
 export async function setPhotoCaption(id: string, caption: string): Promise<PhotoResult> {
   const user = await getCachedUser();
   const parsed = z.string().trim().max(300).safeParse(caption);
-  if (!user || !parsed.success || !z.string().uuid().safeParse(id).success) return { ok: false, error: "Dati non validi." };
+  if (!user || !parsed.success || !z.string().uuid().safeParse(id).success) return { ok: false, error: await serverErr("Dati non validi.") };
   const supabase = await createClient();
   const { error } = await supabase.from("client_photos").update({ caption: parsed.data || null }).eq("id", id).eq("user_id", user.id);
-  return error ? { ok: false, error: "Non sono riuscito a salvare la didascalia." } : { ok: true };
+  return error ? { ok: false, error: await serverErr("Non sono riuscito a salvare la didascalia.") } : { ok: true };
 }
 
 // L'ultima foto di ogni paese (link temporaneo), per i bollini sul mappamondo e le schede dei luoghi

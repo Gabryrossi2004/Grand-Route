@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { redirect } from "next/navigation";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
@@ -90,7 +91,7 @@ async function insertTripWithDays(
       .single());
 
   if (error || !trip) {
-    return { error: "Errore durante la creazione del viaggio. Riprova." };
+    return { error: await serverErr("Errore durante la creazione del viaggio. Riprova.") };
   }
 
   if (fields.startDate && fields.endDate) {
@@ -119,13 +120,13 @@ export async function createTrip(
   } = await supabase.auth.getUser();
 
   if (!user) {
-    return { error: "Devi essere loggato." };
+    return { error: await serverErr("Devi essere loggato.") };
   }
   const companyId = await companyIdOf(user.id);
 
   const title = String(formData.get("title") ?? "").trim();
   if (!title) {
-    return { error: "Il titolo del viaggio è obbligatorio." };
+    return { error: await serverErr("Il titolo del viaggio è obbligatorio.") };
   }
 
   const created = await insertTripWithDays(supabase, companyId, {
@@ -173,7 +174,7 @@ export async function extractClientRequest(
     if (file.type.startsWith("image/")) {
       const validationError =
         validateImageFile(file) ?? (await verifyFileSignature(file));
-      if (validationError) return { error: validationError };
+      if (validationError) return { error: await serverErr(validationError) };
       const buffer = Buffer.from(await file.arrayBuffer());
       image = {
         base64: buffer.toString("base64"),
@@ -185,7 +186,7 @@ export async function extractClientRequest(
       file.name.toLowerCase().endsWith(".md")
     ) {
       const validationError = validateTextFile(file);
-      if (validationError) return { error: validationError };
+      if (validationError) return { error: await serverErr(validationError) };
       const buffer = Buffer.from(await file.arrayBuffer());
       text = [text, buffer.toString("utf-8")].filter(Boolean).join("\n\n");
     } else {
@@ -203,10 +204,10 @@ export async function extractClientRequest(
     };
   }
   if (text.length > MAX_DRAFT_CHARS)
-    return { error: tooLongMessage(MAX_DRAFT_CHARS) };
+    return { error: await serverErr(tooLongMessage(MAX_DRAFT_CHARS)) };
 
   const quota = await reserveAiCall("client_request");
-  if (!quota.ok) return { error: quota.error };
+  if (!quota.ok) return { error: await serverErr(quota.error) };
 
   try {
     const data = await extractClientRequestAi({ text, image });

@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
@@ -39,10 +40,10 @@ const MAX_TRAVELER_PHOTOS = 6;
 async function photoContext() {
   const user = await getCachedUser();
   if (!user) return null;
-  if (!(await getTeamContext())?.isTitolare) return { error: "La vetrina dell'agenzia la cambia il titolare." } as const;
+  if (!(await getTeamContext())?.isTitolare) return { error: await serverErr("La vetrina dell'agenzia la cambia il titolare.") } as const;
   const supabase = await createClient();
   const { data, error } = await supabase.from("profiles").select("traveler_cover, traveler_gallery").eq("id", user.id).maybeSingle();
-  if (error || !data) return { error: "Per le foto serve l'aggiornamento del database (migrazione 0093)." } as const;
+  if (error || !data) return { error: await serverErr("Per le foto serve l'aggiornamento del database (migrazione 0093).") } as const;
   return { user, supabase, row: data as { traveler_cover: string | null; traveler_gallery: string[] | null } } as const;
 }
 const ownPath = (userId: string, path: string) => path.startsWith(`${userId}/`) && !path.includes("..") && path.length < 300;
@@ -57,11 +58,11 @@ async function dropPhoto(ctx: NonNullable<Exclude<Awaited<ReturnType<typeof phot
 
 export async function setTravelerCover(path: string | null): Promise<PhotoResult> {
   const ctx = await photoContext();
-  if (!ctx) return { ok: false, error: "Sessione scaduta: accedi di nuovo." };
-  if ("error" in ctx) return { ok: false, error: ctx.error as string };
-  if (path !== null && !ownPath(ctx.user.id, path)) return { ok: false, error: "Dati non validi." };
+  if (!ctx) return { ok: false, error: await serverErr("Sessione scaduta: accedi di nuovo.") };
+  if ("error" in ctx) return { ok: false, error: await serverErr(ctx.error as string) };
+  if (path !== null && !ownPath(ctx.user.id, path)) return { ok: false, error: await serverErr("Dati non validi.") };
   const { error } = await ctx.supabase.from("profiles").update({ traveler_cover: path }).eq("id", ctx.user.id);
-  if (error) return { ok: false, error: "Non sono riuscito a salvare. Riprova." };
+  if (error) return { ok: false, error: await serverErr("Non sono riuscito a salvare. Riprova.") };
   if (ctx.row.traveler_cover && ctx.row.traveler_cover !== path) await dropPhoto(ctx, ctx.row.traveler_cover);
   revalidatePath("/dashboard/settings/viaggiatori");
   return { ok: true };
@@ -69,25 +70,25 @@ export async function setTravelerCover(path: string | null): Promise<PhotoResult
 
 export async function addTravelerPhoto(path: string): Promise<PhotoResult> {
   const ctx = await photoContext();
-  if (!ctx) return { ok: false, error: "Sessione scaduta: accedi di nuovo." };
-  if ("error" in ctx) return { ok: false, error: ctx.error as string };
-  if (!ownPath(ctx.user.id, path)) return { ok: false, error: "Dati non validi." };
+  if (!ctx) return { ok: false, error: await serverErr("Sessione scaduta: accedi di nuovo.") };
+  if ("error" in ctx) return { ok: false, error: await serverErr(ctx.error as string) };
+  if (!ownPath(ctx.user.id, path)) return { ok: false, error: await serverErr("Dati non validi.") };
   const gallery = ctx.row.traveler_gallery ?? [];
   if (gallery.length >= MAX_TRAVELER_PHOTOS) return { ok: false, error: `Puoi mettere al massimo ${MAX_TRAVELER_PHOTOS} foto.` };
   const { error } = await ctx.supabase.from("profiles").update({ traveler_gallery: [...gallery, path] }).eq("id", ctx.user.id);
-  if (error) return { ok: false, error: "Non sono riuscito a salvare. Riprova." };
+  if (error) return { ok: false, error: await serverErr("Non sono riuscito a salvare. Riprova.") };
   revalidatePath("/dashboard/settings/viaggiatori");
   return { ok: true };
 }
 
 export async function removeTravelerPhoto(path: string): Promise<PhotoResult> {
   const ctx = await photoContext();
-  if (!ctx) return { ok: false, error: "Sessione scaduta: accedi di nuovo." };
-  if ("error" in ctx) return { ok: false, error: ctx.error as string };
+  if (!ctx) return { ok: false, error: await serverErr("Sessione scaduta: accedi di nuovo.") };
+  if ("error" in ctx) return { ok: false, error: await serverErr(ctx.error as string) };
   const gallery = ctx.row.traveler_gallery ?? [];
   if (!gallery.includes(path)) return { ok: true };
   const { error } = await ctx.supabase.from("profiles").update({ traveler_gallery: gallery.filter((p) => p !== path) }).eq("id", ctx.user.id);
-  if (error) return { ok: false, error: "Non sono riuscito a salvare. Riprova." };
+  if (error) return { ok: false, error: await serverErr("Non sono riuscito a salvare. Riprova.") };
   await dropPhoto(ctx, path);
   revalidatePath("/dashboard/settings/viaggiatori");
   return { ok: true };

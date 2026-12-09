@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { sendPushToTargets } from "@/lib/webpush";
@@ -192,13 +193,13 @@ export async function requestTripChanges(
 export async function sendTripForApproval(tripId: string): Promise<Result> {
   const supabase = await createClient();
   const who = await currentRole(supabase, tripId);
-  if (!who || who.role !== "agency") return { error: "Sessione scaduta: accedi di nuovo." };
+  if (!who || who.role !== "agency") return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
 
   const { data: trip } = await supabase.from("trips").select("client_id").eq("id", tripId).maybeSingle();
-  if (!trip?.client_id) return { error: "Collega prima un cliente a questo viaggio." };
+  if (!trip?.client_id) return { error: await serverErr("Collega prima un cliente a questo viaggio.") };
   const { data: client } = await supabase.from("clients").select("user_id").eq("id", trip.client_id).maybeSingle();
   if (!client?.user_id) {
-    return { error: "Il cliente non ha ancora un account nell'area clienti: invitalo a registrarsi." };
+    return { error: await serverErr("Il cliente non ha ancora un account nell'area clienti: invitalo a registrarsi.") };
   }
 
   const { error: updateError } = await supabase

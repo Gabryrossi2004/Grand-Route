@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { areaHosts, areaHref, CLIENT_LOGIN } from "@/lib/areas";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
@@ -19,21 +20,21 @@ export async function sendTripToClient(tripId: string): Promise<SendTripResult> 
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const companyId = await companyIdOf(user.id);
 
   // Solo il proprietario del viaggio può inviarlo
   const { data: trip } = await supabase.from("trips").select("*").eq("id", tripId).eq("owner_id", companyId).maybeSingle();
-  if (!trip) return { error: "Viaggio non trovato." };
-  if (!trip.is_published) return { error: "Pubblica prima il viaggio, poi invialo al cliente." };
-  if (!trip.client_id) return { error: "Collega prima un cliente a questo viaggio." };
+  if (!trip) return { error: await serverErr("Viaggio non trovato.") };
+  if (!trip.is_published) return { error: await serverErr("Pubblica prima il viaggio, poi invialo al cliente.") };
+  if (!trip.client_id) return { error: await serverErr("Collega prima un cliente a questo viaggio.") };
 
   const { data: client } = await supabase.from("clients").select("full_name, email").eq("id", trip.client_id).maybeSingle();
   const email = String(client?.email ?? "").trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: "Il cliente non ha un indirizzo email valido: aggiungilo nella sua scheda." };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: await serverErr("Il cliente non ha un indirizzo email valido: aggiungilo nella sua scheda.") };
 
   const last = trip.client_notified_at ? new Date(trip.client_notified_at).getTime() : 0;
-  if (Date.now() - last < COOLDOWN_MS) return { error: "Hai appena inviato questo viaggio: aspetta qualche secondo." };
+  if (Date.now() - last < COOLDOWN_MS) return { error: await serverErr("Hai appena inviato questo viaggio: aspetta qualche secondo.") };
 
   const { data: profile } = await supabase.from("profiles").select("agency_name, email").eq("id", companyId).maybeSingle();
   const agencyName = profile?.agency_name?.trim() || "La tua agenzia di viaggi";
@@ -61,7 +62,7 @@ export async function sendTripToClient(tripId: string): Promise<SendTripResult> 
       invalid: "Il servizio di posta non accetta il mittente: verifica il dominio su Resend.",
       failed: "Non è stato possibile inviare la mail. Riprova tra poco.",
     };
-    return { error: messages[result.error] ?? messages.failed };
+    return { error: await serverErr(messages[result.error] ?? messages.failed) };
   }
 
   const at = new Date().toISOString();

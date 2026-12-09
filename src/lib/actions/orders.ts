@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getNetworkUser } from "@/lib/team";
@@ -130,14 +131,14 @@ function orderPayload(i: OrderInput) {
 }
 
 export async function createOrder(role: "buyer" | "seller", counterpart: string, input: OrderInput, buyerServiceId?: string | null): Promise<ActionResult<{ id: string }>> {
-  if (!UUID.test(counterpart)) return { ok: false, error: "Scegli con chi lavori." };
+  if (!UUID.test(counterpart)) return { ok: false, error: await serverErr("Scegli con chi lavori.") };
   const bad = checkOrder(input);
-  if (bad) return { ok: false, error: bad };
+  if (bad) return { ok: false, error: await serverErr(bad) };
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("network_order_create", {
     p: { role, counterpart, buyer_service_id: buyerServiceId && UUID.test(buyerServiceId) ? buyerServiceId : "", ...orderPayload(input) },
   });
-  if (error || typeof data !== "string") return { ok: false, error: message(error?.message) };
+  if (error || typeof data !== "string") return { ok: false, error: await serverErr(message(error?.message)) };
   refresh();
   if (buyerServiceId) revalidatePath("/dashboard/trips", "layout");
   // La richiesta apre la sua conversazione nella posta, con il testo nello stile delle vostre email
@@ -157,12 +158,12 @@ export async function createOrder(role: "buyer" | "seller", counterpart: string,
 }
 
 export async function updateOrder(id: string, input: OrderInput): Promise<ActionResult> {
-  if (!UUID.test(id)) return { ok: false, error: "Ordine non trovato." };
+  if (!UUID.test(id)) return { ok: false, error: await serverErr("Ordine non trovato.") };
   const bad = checkOrder(input);
-  if (bad) return { ok: false, error: bad };
+  if (bad) return { ok: false, error: await serverErr(bad) };
   const supabase = await createClient();
   const { error } = await supabase.rpc("network_order_update", { p_id: id, p: orderPayload(input) });
-  if (error) return { ok: false, error: message(error.message) };
+  if (error) return { ok: false, error: await serverErr(message(error.message)) };
   refresh();
   await orderEvent(id, `Ha modificato l'ordine (${input.service_date.split("-").reverse().join("/")}${input.start_time ? ` ore ${input.start_time}` : ""}, ${eur(Number(input.quantity.replace(",", ".")) * Number(input.unit_price.replace(",", ".")))} ${input.currency} + IVA): va riconfermato se sono cambiati data, prezzo o condizioni.${input.dietary?.trim() ? ` Allergie e diete: «${input.dietary.trim().slice(0, 300)}».` : ""}`);
   await notify({ order: id }, { title: "Ordine modificato", body: `${input.title}: controlla e conferma le modifiche`, url: "/rete/lavori" });
@@ -172,7 +173,7 @@ export async function updateOrder(id: string, input: OrderInput): Promise<Action
 export async function confirmOrder(id: string): Promise<ActionResult> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("network_order_confirm", { p_id: id });
-  if (error) return { ok: false, error: message(error.message) };
+  if (error) return { ok: false, error: await serverErr(message(error.message)) };
   await orderEvent(id, "Ha confermato il servizio.");
   refresh();
   revalidatePath("/dashboard/trips", "layout");
@@ -183,7 +184,7 @@ export async function confirmOrder(id: string): Promise<ActionResult> {
 export async function declineOrder(id: string, reason: string): Promise<ActionResult> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("network_order_decline", { p_id: id, p_reason: reason });
-  if (error) return { ok: false, error: message(error.message) };
+  if (error) return { ok: false, error: await serverErr(message(error.message)) };
   await orderEvent(id, `Ha rifiutato il servizio${reason ? `: «${reason}»` : "."}`);
   refresh();
   await notify({ order: id }, { title: "Ordine rifiutato", body: reason || "La proposta non è stata accettata.", url: "/rete/lavori" }, { subject: "Ordine rifiutato", text: `Un ordine su Grand Route è stato rifiutato.${reason ? ` Motivo: ${reason}` : ""}` });
@@ -193,7 +194,7 @@ export async function declineOrder(id: string, reason: string): Promise<ActionRe
 export async function cancelOrder(id: string): Promise<ActionResult<{ penalty: number }>> {
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("network_order_cancel", { p_id: id });
-  if (error) return { ok: false, error: message(error.message) };
+  if (error) return { ok: false, error: await serverErr(message(error.message)) };
   const penalty = Number(data ?? 0);
   await orderEvent(id, penalty > 0 ? `Ha annullato il servizio oltre la data limite: penale di ${eur(penalty)}.` : "Ha annullato il servizio, senza penale.");
   refresh();
@@ -209,7 +210,7 @@ export async function cancelOrder(id: string): Promise<ActionResult<{ penalty: n
 export async function setPenalty(id: string, amount: number): Promise<ActionResult> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("network_order_set_penalty", { p_id: id, p_amount: Math.max(0, Math.round(amount * 100) / 100) });
-  if (error) return { ok: false, error: message(error.message) };
+  if (error) return { ok: false, error: await serverErr(message(error.message)) };
   await orderEvent(id, amount > 0 ? `Ha ridotto la penale a ${eur(amount)}.` : "Ha tolto la penale.");
   refresh();
   return { ok: true };
@@ -217,9 +218,9 @@ export async function setPenalty(id: string, amount: number): Promise<ActionResu
 
 // ---------------- Variazioni ----------------
 export async function addExtra(orderId: string, kind: "servizio" | "spesa", description: string, quantity: number, unitPrice: number, receiptPath: string | null): Promise<ActionResult> {
-  if (description.trim().length < 2) return { ok: false, error: "Scrivi di cosa si tratta." };
-  if (!(quantity > 0) || !Number.isFinite(unitPrice) || Math.abs(unitPrice) > 999999) return { ok: false, error: "Controlla quantità e importo." };
-  if (kind === "spesa" && unitPrice < 0) return { ok: false, error: "Una spesa anticipata non può essere negativa: per uno sconto scegli «extra / sconto»." };
+  if (description.trim().length < 2) return { ok: false, error: await serverErr("Scrivi di cosa si tratta.") };
+  if (!(quantity > 0) || !Number.isFinite(unitPrice) || Math.abs(unitPrice) > 999999) return { ok: false, error: await serverErr("Controlla quantità e importo.") };
+  if (kind === "spesa" && unitPrice < 0) return { ok: false, error: await serverErr("Una spesa anticipata non può essere negativa: per uno sconto scegli «extra / sconto».") };
   const supabase = await createClient();
   const { error } = await supabase.rpc("network_extra_add", {
     p_order: orderId,
@@ -229,7 +230,7 @@ export async function addExtra(orderId: string, kind: "servizio" | "spesa", desc
     p_unit_price: Math.round(unitPrice * 100) / 100,
     p_receipt: receiptPath && receiptPath.startsWith(`${orderId}/`) ? receiptPath : null,
   });
-  if (error) return { ok: false, error: message(error.message) };
+  if (error) return { ok: false, error: await serverErr(message(error.message)) };
   refresh();
   await orderEvent(orderId, `Ha aggiunto una variazione${kind === "spesa" ? " (spesa anticipata)" : ""}: ${description.trim()} (${quantity} × ${eur(unitPrice)} = ${eur(quantity * unitPrice)})${receiptPath ? ", con ricevuta" : ""}.`);
   if (quantity * unitPrice > 0)
@@ -238,10 +239,10 @@ export async function addExtra(orderId: string, kind: "servizio" | "spesa", desc
 }
 
 export async function updateExtra(id: string, kind: "servizio" | "spesa", description: string, quantity: number, unitPrice: number): Promise<ActionResult> {
-  if (description.trim().length < 2 || !(quantity > 0) || !Number.isFinite(unitPrice)) return { ok: false, error: "Controlla i dati della variazione." };
+  if (description.trim().length < 2 || !(quantity > 0) || !Number.isFinite(unitPrice)) return { ok: false, error: await serverErr("Controlla i dati della variazione.") };
   const supabase = await createClient();
   const { error } = await supabase.rpc("network_extra_update", { p_id: id, p_kind: kind, p_description: description.trim().slice(0, 300), p_quantity: quantity, p_unit_price: Math.round(unitPrice * 100) / 100 });
-  if (error) return { ok: false, error: message(error.message) };
+  if (error) return { ok: false, error: await serverErr(message(error.message)) };
   refresh();
   return { ok: true };
 }
@@ -249,7 +250,7 @@ export async function updateExtra(id: string, kind: "servizio" | "spesa", descri
 export async function deleteExtra(id: string): Promise<ActionResult> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("network_extra_delete", { p_id: id });
-  if (error) return { ok: false, error: message(error.message) };
+  if (error) return { ok: false, error: await serverErr(message(error.message)) };
   refresh();
   return { ok: true };
 }
@@ -257,7 +258,7 @@ export async function deleteExtra(id: string): Promise<ActionResult> {
 export async function decideExtra(id: string, orderId: string, accept: boolean, note: string): Promise<ActionResult> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("network_extra_decide", { p_id: id, p_accept: accept, p_note: note });
-  if (error) return { ok: false, error: message(error.message) };
+  if (error) return { ok: false, error: await serverErr(message(error.message)) };
   await orderEvent(orderId, accept ? "Ha accettato una variazione di prezzo." : `Ha contestato una variazione di prezzo${note ? `: «${note}»` : "."}`);
   refresh();
   if (!accept) await notify({ order: orderId }, { title: "Variazione contestata", body: note || "Il cliente ha contestato una variazione.", url: "/rete/lavori" });
@@ -266,10 +267,10 @@ export async function decideExtra(id: string, orderId: string, accept: boolean, 
 
 // Link temporaneo (1 minuto) per aprire una ricevuta
 export async function receiptUrl(path: string): Promise<ActionResult<{ url: string }>> {
-  if (!/^[0-9a-f-]{36}\/[\w.-]+$/i.test(path)) return { ok: false, error: "File non trovato." };
+  if (!/^[0-9a-f-]{36}\/[\w.-]+$/i.test(path)) return { ok: false, error: await serverErr("File non trovato.") };
   const supabase = await createClient();
   const { data, error } = await supabase.storage.from("network-orders").createSignedUrl(path, 60);
-  if (error || !data) return { ok: false, error: "File non trovato." };
+  if (error || !data) return { ok: false, error: await serverErr("File non trovato.") };
   return { ok: true, url: data.signedUrl };
 }
 
@@ -278,13 +279,13 @@ export async function syncServiceCost(orderId: string): Promise<ActionResult<{ a
   const supabase = await createClient();
   const { data: rows } = await supabase.rpc("network_orders_list", { p_role: "buyer" });
   const o = ((rows ?? []) as OrderRow[]).find((r) => r.id === orderId);
-  if (!o?.buyer_service_id || !o.invoice_id) return { ok: false, error: "Ordine non collegato a un viaggio o non ancora fatturato." };
+  if (!o?.buyer_service_id || !o.invoice_id) return { ok: false, error: await serverErr("Ordine non collegato a un viaggio o non ancora fatturato.") };
   const { data: inv } = await supabase.from("network_invoices").select("doc").eq("id", o.invoice_id).maybeSingle();
   const doc = (inv as { doc?: InvoiceDoc } | null)?.doc;
-  if (!doc?.lines) return { ok: false, error: "Fattura non trovata." };
+  if (!doc?.lines) return { ok: false, error: await serverErr("Fattura non trovata.") };
   const t = computeTotals({ ...doc, lines: doc.lines.filter((l) => l.order_id === orderId) });
   const { error } = await supabase.from("trip_services").update({ net_cost: t.totale }).eq("id", o.buyer_service_id);
-  if (error) return { ok: false, error: "Non sono riuscito ad aggiornare il viaggio." };
+  if (error) return { ok: false, error: await serverErr("Non sono riuscito ad aggiornare il viaggio.") };
   revalidatePath("/dashboard/trips", "layout");
   refresh();
   return { ok: true, amount: t.totale };
@@ -293,12 +294,12 @@ export async function syncServiceCost(orderId: string): Promise<ActionResult<{ a
 // ---------------- Impostazioni di fatturazione ----------------
 export async function saveBillingSettings(input: BillingSettings): Promise<ActionResult> {
   const user = await getNetworkUser();
-  if (!user) return { ok: false, error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { ok: false, error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const iban = (input.iban ?? "").replace(/\s+/g, "").toUpperCase() || null;
-  if (iban && !isValidIban(iban)) return { ok: false, error: "L'IBAN non è valido: controllalo." };
-  if (input.person && (!input.first_name?.trim() || !input.last_name?.trim())) return { ok: false, error: "Per una persona fisica servono nome e cognome." };
-  if (!["RF01", "RF02", "RF19"].includes(input.regime)) return { ok: false, error: "Scegli il regime fiscale." };
-  if (![0, 4, 5, 10, 22].includes(Number(input.default_vat))) return { ok: false, error: "Scegli l'aliquota IVA." };
+  if (iban && !isValidIban(iban)) return { ok: false, error: await serverErr("L'IBAN non è valido: controllalo.") };
+  if (input.person && (!input.first_name?.trim() || !input.last_name?.trim())) return { ok: false, error: await serverErr("Per una persona fisica servono nome e cognome.") };
+  if (!["RF01", "RF02", "RF19"].includes(input.regime)) return { ok: false, error: await serverErr("Scegli il regime fiscale.") };
+  if (![0, 4, 5, 10, 22].includes(Number(input.default_vat))) return { ok: false, error: await serverErr("Scegli l'aliquota IVA.") };
   if (!input.number_pattern.includes("{n}")) return { ok: false, error: "Il formato del numero deve contenere {n}." };
   const supabase = await createClient();
   const row = {
@@ -331,7 +332,7 @@ export async function saveBillingSettings(input: BillingSettings): Promise<Actio
     void _skip;
     ({ error } = await supabase.from("network_billing_settings").upsert(rest, { onConflict: "user_id" }));
   }
-  if (error) return { ok: false, error: message(error.message) };
+  if (error) return { ok: false, error: await serverErr(message(error.message)) };
   revalidatePath("/rete/fatture", "layout");
   return { ok: true };
 }
@@ -344,17 +345,17 @@ type Parties = {
 };
 
 export async function createInvoiceDraft(buyerId: string, orderIds: string[]): Promise<ActionResult<{ id: string }>> {
-  if (!UUID.test(buyerId) || orderIds.length === 0 || orderIds.some((x) => !UUID.test(x))) return { ok: false, error: "Scegli almeno un servizio." };
+  if (!UUID.test(buyerId) || orderIds.length === 0 || orderIds.some((x) => !UUID.test(x))) return { ok: false, error: await serverErr("Scegli almeno un servizio.") };
   const supabase = await createClient();
   const { data: partiesRaw, error: pErr } = await supabase.rpc("network_invoice_parties", { p_buyer: buyerId });
-  if (pErr) return { ok: false, error: message(pErr.message) };
+  if (pErr) return { ok: false, error: await serverErr(message(pErr.message)) };
   const parties = partiesRaw as Parties;
-  if (!parties.seller) return { ok: false, error: "Completa prima il tuo profilo (Partner → Il mio profilo): servono i tuoi dati in fattura." };
-  if (!parties.buyer) return { ok: false, error: "Mancano i dati di fatturazione del cliente." };
+  if (!parties.seller) return { ok: false, error: await serverErr("Completa prima il tuo profilo (Partner → Il mio profilo): servono i tuoi dati in fattura.") };
+  if (!parties.buyer) return { ok: false, error: await serverErr("Mancano i dati di fatturazione del cliente.") };
   const { data: rows, error: oErr } = await supabase.rpc("network_orders_list", { p_role: "seller" });
-  if (oErr) return { ok: false, error: message(oErr.message) };
+  if (oErr) return { ok: false, error: await serverErr(message(oErr.message)) };
   const orders = ((rows ?? []) as OrderRow[]).filter((o) => orderIds.includes(o.id));
-  if (orders.length !== orderIds.length) return { ok: false, error: "Alcuni servizi non sono più disponibili: ricarica la pagina." };
+  if (orders.length !== orderIds.length) return { ok: false, error: await serverErr("Alcuni servizi non sono più disponibili: ricarica la pagina.") };
   const settings: BillingSettings = { ...DEFAULT_SETTINGS, ...(parties.settings ?? {}) } as BillingSettings;
   const seller = partyFromProfile(parties.seller as never, settings);
   const buyer = partyFromProfile(parties.buyer as never, null);
@@ -370,7 +371,7 @@ export async function createInvoiceDraft(buyerId: string, orderIds: string[]): P
     p_due_date: addDays(today, settings.payment_days),
     p_totals: { imponibile: t.imponibile, iva: t.iva, ritenuta: t.ritenuta, bollo: t.bollo, totale: t.totale, netto: t.netto },
   });
-  if (error || typeof data !== "string") return { ok: false, error: message(error?.message) };
+  if (error || typeof data !== "string") return { ok: false, error: await serverErr(message(error?.message)) };
   refresh();
   return { ok: true, id: data };
 }
@@ -401,12 +402,12 @@ export async function saveInvoice(
   meta: { number: string; issueDate: string; dueDate: string | null },
   emit: boolean,
 ): Promise<ActionResult> {
-  if (!UUID.test(id)) return { ok: false, error: "Fattura non trovata." };
+  if (!UUID.test(id)) return { ok: false, error: await serverErr("Fattura non trovata.") };
   const supabase = await createClient();
   const { data: current } = await supabase.from("network_invoices").select("*").eq("id", id).maybeSingle();
   const cur = current as { doc: InvoiceDoc; currency: string; status: string; doc_type?: string } | null;
   const isCredit = cur?.doc_type === "TD04";
-  if (!cur || cur.status !== "bozza") return { ok: false, error: "Questa fattura non è più una bozza." };
+  if (!cur || cur.status !== "bozza") return { ok: false, error: await serverErr("Questa fattura non è più una bozza.") };
   // Intestazioni e regime restano quelli della bozza: dalla pagina cambiano solo righe, bollo, note e pagamento
   const clean: InvoiceDoc = {
     ...cur.doc,
@@ -422,7 +423,7 @@ export async function saveInvoice(
   const due = meta.dueDate && /^\d{4}-\d{2}-\d{2}$/.test(meta.dueDate) ? meta.dueDate : null;
   if (emit) {
     const errors = checkInvoice(clean, { number, issueDate: issue, currency: cur.currency }).filter((p) => p.level === "errore");
-    if (errors.length) return { ok: false, error: errors.map((e) => e.text).join(" ") };
+    if (errors.length) return { ok: false, error: await serverErr(errors.map((e) => e.text).join(" ")) };
   }
   const t = computeTotals(clean);
   const totals = { imponibile: t.imponibile, iva: t.iva, ritenuta: t.ritenuta, bollo: t.bollo, totale: t.totale, netto: t.netto };
@@ -434,7 +435,7 @@ export async function saveInvoice(
     p_due_date: due,
     p_totals: totals,
   });
-  if (error) return { ok: false, error: message(error.message) };
+  if (error) return { ok: false, error: await serverErr(message(error.message)) };
   refresh();
   revalidatePath(`/rete/fatture/${id}`);
   if (emit) {
@@ -460,7 +461,7 @@ export async function saveInvoice(
 export async function deleteInvoiceDraft(id: string): Promise<ActionResult> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("network_invoice_delete_draft", { p_id: id });
-  if (error) return { ok: false, error: message(error.message) };
+  if (error) return { ok: false, error: await serverErr(message(error.message)) };
   refresh();
   return { ok: true };
 }
@@ -468,7 +469,7 @@ export async function deleteInvoiceDraft(id: string): Promise<ActionResult> {
 export async function voidInvoice(id: string, note: string): Promise<ActionResult> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("network_invoice_void", { p_id: id, p_note: note });
-  if (error) return { ok: false, error: message(error.message) };
+  if (error) return { ok: false, error: await serverErr(message(error.message)) };
   refresh();
   revalidatePath(`/rete/fatture/${id}`);
   await notify({ invoice: id }, { title: "Fattura stornata", body: note || "Il fornitore ha stornato una fattura.", url: "/dashboard/ordini?vista=fatture" });
@@ -478,7 +479,7 @@ export async function voidInvoice(id: string, note: string): Promise<ActionResul
 export async function setInvoicePaid(id: string, paid: boolean, date: string | null): Promise<ActionResult> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("network_invoice_set_paid", { p_id: id, p_paid: paid, p_date: date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null });
-  if (error) return { ok: false, error: message(error.message) };
+  if (error) return { ok: false, error: await serverErr(message(error.message)) };
   refresh();
   revalidatePath(`/rete/fatture/${id}`);
   revalidatePath(`/dashboard/ordini/fatture/${id}`);
@@ -497,13 +498,13 @@ export async function setInvoicePaid(id: string, paid: boolean, date: string | n
 // Totale: copia tutte le righe della fattura (alla emissione la fattura è stornata e i servizi tornano da fatturare).
 // Parziale: una riga di rettifica da compilare (es. una differenza di prezzo).
 export async function createCreditNote(invoiceId: string, full: boolean): Promise<ActionResult<{ id: string }>> {
-  if (!UUID.test(invoiceId)) return { ok: false, error: "Fattura non trovata." };
+  if (!UUID.test(invoiceId)) return { ok: false, error: await serverErr("Fattura non trovata.") };
   const supabase = await createClient();
   const user = await getNetworkUser();
-  if (!user) return { ok: false, error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { ok: false, error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const { data } = await supabase.from("network_invoices").select("doc, number, issue_date, currency").eq("id", invoiceId).eq("seller_id", user.id).maybeSingle();
   const inv = data as { doc: InvoiceDoc; number: string; issue_date: string; currency: string } | null;
-  if (!inv) return { ok: false, error: "Fattura non trovata." };
+  if (!inv) return { ok: false, error: await serverErr("Fattura non trovata.") };
   const { data: settings } = await supabase.from("network_billing_settings").select("next_number, number_pattern").eq("user_id", user.id).maybeSingle();
   const s = (settings as { next_number?: number; number_pattern?: string } | null) ?? {};
   const today = todayRome();
@@ -539,7 +540,7 @@ export async function createCreditNote(invoiceId: string, full: boolean): Promis
     p_issue_date: today,
     p_totals: { imponibile: t.imponibile, iva: t.iva, ritenuta: t.ritenuta, bollo: t.bollo, totale: t.totale, netto: t.netto },
   });
-  if (error || typeof id !== "string") return { ok: false, error: message(error?.message) };
+  if (error || typeof id !== "string") return { ok: false, error: await serverErr(message(error?.message)) };
   refresh();
   return { ok: true, id };
 }
@@ -548,7 +549,7 @@ export async function createCreditNote(invoiceId: string, full: boolean): Promis
 export async function sendReminder(invoiceId: string): Promise<ActionResult> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("network_invoice_remind", { p_id: invoiceId });
-  if (error) return { ok: false, error: message(error.message) };
+  if (error) return { ok: false, error: await serverErr(message(error.message)) };
   const { data: inv } = await supabase.from("network_invoices").select("number, issue_date, due_date, netto, currency").eq("id", invoiceId).maybeSingle();
   const i = inv as { number: string; issue_date: string; due_date: string | null; netto: number; currency: string } | null;
   if (i) {
@@ -581,9 +582,9 @@ const ALERT_URGENT: AlertKind[] = ["non_si_trova", "problema_mezzo", "problema",
 // Il fornitore avvisa l'agenzia dal posto («sono in ritardo di 15 minuti», «non trovo il cliente»…):
 // finisce nella conversazione del servizio e arriva una notifica sul telefono dell'agenzia
 export async function sendServiceAlert(orderId: string, kind: AlertKind, minutes?: number, note?: string): Promise<ActionResult<{ text: string }>> {
-  if (!UUID.test(orderId) || !ALERT_KINDS.includes(kind)) return { ok: false, error: "Avviso non valido." };
+  if (!UUID.test(orderId) || !ALERT_KINDS.includes(kind)) return { ok: false, error: await serverErr("Avviso non valido.") };
   const user = await getNetworkUser();
-  if (!user) return { ok: false, error: "Accedi di nuovo." };
+  if (!user) return { ok: false, error: await serverErr("Accedi di nuovo.") };
   const supabase = await createClient();
   // la conversazione del servizio deve esistere perché l'avviso ci arrivi
   const th = await ensureOrderThread(orderId);
@@ -593,7 +594,7 @@ export async function sendServiceAlert(orderId: string, kind: AlertKind, minutes
     p_minutes: kind === "ritardo" ? Math.round(Number(minutes) || 0) : null,
     p_note: (note ?? "").trim().slice(0, 300) || null,
   });
-  if (error) return { ok: false, error: fieldMessage(error.message) };
+  if (error) return { ok: false, error: await serverErr(fieldMessage(error.message)) };
   const text = typeof data === "string" ? data : "Avviso inviato.";
   refresh();
   revalidatePath("/rete/agenda");
@@ -610,13 +611,13 @@ export async function sendServiceAlert(orderId: string, kind: AlertKind, minutes
 
 // «Servizio svolto» (o toglierlo): lo segna il fornitore, dal giorno del servizio
 export async function setServiceDone(orderId: string, done: boolean): Promise<ActionResult> {
-  if (!UUID.test(orderId)) return { ok: false, error: "Servizio non trovato." };
+  if (!UUID.test(orderId)) return { ok: false, error: await serverErr("Servizio non trovato.") };
   const user = await getNetworkUser();
-  if (!user) return { ok: false, error: "Accedi di nuovo." };
+  if (!user) return { ok: false, error: await serverErr("Accedi di nuovo.") };
   const supabase = await createClient();
   await ensureOrderThread(orderId);
   const { error } = await supabase.rpc("network_order_set_done", { p_id: orderId, p_done: done });
-  if (error) return { ok: false, error: fieldMessage(error.message) };
+  if (error) return { ok: false, error: await serverErr(fieldMessage(error.message)) };
   refresh();
   revalidatePath("/rete/agenda");
   revalidatePath("/rete/home");
@@ -632,23 +633,23 @@ const NOT_READY_CHARTER = "Serve l'aggiornamento del database (migrazione 0088, 
 const charterMessage = (m?: string) => (m && !/function|relation|schema cache|does not exist|permission denied|violates|check constraint/i.test(m) ? m : NOT_READY_CHARTER);
 
 export async function getCharter(orderId: string): Promise<ActionResult<{ info: CharterInfo }>> {
-  if (!UUID.test(orderId)) return { ok: false, error: "Ordine non trovato." };
+  if (!UUID.test(orderId)) return { ok: false, error: await serverErr("Ordine non trovato.") };
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("network_charter_get", { p_order: orderId });
-  if (error) return { ok: false, error: charterMessage(error.message) };
-  if (!data) return { ok: false, error: "Ordine non trovato." };
+  if (error) return { ok: false, error: await serverErr(charterMessage(error.message)) };
+  if (!data) return { ok: false, error: await serverErr("Ordine non trovato.") };
   return { ok: true, info: data as CharterInfo };
 }
 
 // Compila o cambia la scheda: se l'ordine era confermato e le condizioni cambiano, l'altra parte deve riconfermare
 export async function saveCharter(orderId: string, input: CharterInput): Promise<ActionResult<{ reconfirm: boolean }>> {
-  if (!UUID.test(orderId)) return { ok: false, error: "Ordine non trovato." };
+  if (!UUID.test(orderId)) return { ok: false, error: await serverErr("Ordine non trovato.") };
   const bad = checkCharter(input);
-  if (bad) return { ok: false, error: bad };
+  if (bad) return { ok: false, error: await serverErr(bad) };
   const supabase = await createClient();
   await ensureOrderThread(orderId);
   const { data, error } = await supabase.rpc("network_charter_set", { p_order: orderId, p: charterPayload(input) });
-  if (error) return { ok: false, error: charterMessage(error.message) };
+  if (error) return { ok: false, error: await serverErr(charterMessage(error.message)) };
   const res = (data ?? {}) as { changed?: boolean; reconfirm?: boolean };
   refresh();
   revalidatePath("/rete/agenda");
@@ -661,13 +662,13 @@ export async function saveCharter(orderId: string, input: CharterInput): Promise
 
 // Il fornitore segna caparra e cauzione (promemoria: i soldi non passano da Grand Route)
 export async function trackCharter(orderId: string, field: "deposit_received" | "caution_received" | "caution_returned", on: boolean): Promise<ActionResult> {
-  if (!UUID.test(orderId) || !["deposit_received", "caution_received", "caution_returned"].includes(field)) return { ok: false, error: "Dati non validi." };
+  if (!UUID.test(orderId) || !["deposit_received", "caution_received", "caution_returned"].includes(field)) return { ok: false, error: await serverErr("Dati non validi.") };
   const user = await getNetworkUser();
-  if (!user) return { ok: false, error: "Accedi di nuovo." };
+  if (!user) return { ok: false, error: await serverErr("Accedi di nuovo.") };
   const supabase = await createClient();
   await ensureOrderThread(orderId);
   const { error } = await supabase.rpc("network_charter_track", { p_order: orderId, p_field: field, p_on: on });
-  if (error) return { ok: false, error: charterMessage(error.message) };
+  if (error) return { ok: false, error: await serverErr(charterMessage(error.message)) };
   refresh();
   if (on) {
     const text = field === "deposit_received" ? "Caparra ricevuta" : field === "caution_received" ? "Cauzione ricevuta" : "Cauzione restituita";

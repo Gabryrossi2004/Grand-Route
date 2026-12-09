@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { z } from "zod";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 import { companyIdOf } from "@/lib/team";
@@ -55,7 +56,7 @@ async function ctx() {
 export async function createOpsRow(input: unknown): Promise<{ ok: true; row: OpsRow } | Fail> {
   const parsed = rowSchema.safeParse(input);
   const c = await ctx();
-  if (!c || !parsed.success) return { ok: false, error: "Dati non validi." };
+  if (!c || !parsed.success) return { ok: false, error: await serverErr("Dati non validi.") };
   const { data, error } = await c.supabase
     .from("ops_rows")
     .insert({ ...parsed.data, owner_id: c.companyId })
@@ -63,7 +64,7 @@ export async function createOpsRow(input: unknown): Promise<{ ok: true; row: Ops
     .single();
   if (error) {
     console.error("[operativo] create", error.message);
-    return { ok: false, error: error.code === "42P01" ? NOT_READY : SAVE_ERROR };
+    return { ok: false, error: await serverErr(error.code === "42P01" ? NOT_READY : SAVE_ERROR) };
   }
   return { ok: true, row: data as OpsRow };
 }
@@ -71,7 +72,7 @@ export async function createOpsRow(input: unknown): Promise<{ ok: true; row: Ops
 export async function updateOpsRow(id: string, patch: unknown): Promise<{ ok: true } | Fail> {
   const parsed = patchSchema.safeParse(patch);
   const c = await ctx();
-  if (!c || !parsed.success || !z.string().uuid().safeParse(id).success) return { ok: false, error: "Dati non validi." };
+  if (!c || !parsed.success || !z.string().uuid().safeParse(id).success) return { ok: false, error: await serverErr("Dati non validi.") };
   const { error } = await c.supabase
     .from("ops_rows")
     .update({ ...parsed.data, updated_at: new Date().toISOString() })
@@ -79,18 +80,18 @@ export async function updateOpsRow(id: string, patch: unknown): Promise<{ ok: tr
     .eq("owner_id", c.companyId);
   if (error) {
     console.error("[operativo] update", error.message);
-    return { ok: false, error: SAVE_ERROR };
+    return { ok: false, error: await serverErr(SAVE_ERROR) };
   }
   return { ok: true };
 }
 
 export async function deleteOpsRow(id: string): Promise<{ ok: true } | Fail> {
   const c = await ctx();
-  if (!c || !z.string().uuid().safeParse(id).success) return { ok: false, error: "Dati non validi." };
+  if (!c || !z.string().uuid().safeParse(id).success) return { ok: false, error: await serverErr("Dati non validi.") };
   const { error } = await c.supabase.from("ops_rows").delete().eq("id", id).eq("owner_id", c.companyId);
   if (error) {
     console.error("[operativo] delete", error.message);
-    return { ok: false, error: "Non sono riuscito a eliminare la riga. Riprova." };
+    return { ok: false, error: await serverErr("Non sono riuscito a eliminare la riga. Riprova.") };
   }
   return { ok: true };
 }
@@ -101,7 +102,7 @@ export async function deleteOpsRow(id: string): Promise<{ ok: true } | Fail> {
 export async function setOpsStatus(ids: string[], next: OpsStatus | ""): Promise<{ ok: true } | Fail> {
   const c = await ctx();
   const parsedIds = z.array(z.string().uuid()).min(1).max(500).safeParse(ids);
-  if (!c || !parsedIds.success || !status.safeParse(next).success) return { ok: false, error: "Dati non validi." };
+  if (!c || !parsedIds.success || !status.safeParse(next).success) return { ok: false, error: await serverErr("Dati non validi.") };
   const { error } = await c.supabase
     .from("ops_rows")
     .update({ status: next, updated_at: new Date().toISOString() })
@@ -109,7 +110,7 @@ export async function setOpsStatus(ids: string[], next: OpsStatus | ""): Promise
     .eq("owner_id", c.companyId);
   if (error) {
     console.error("[operativo] stato", error.message);
-    return { ok: false, error: error.message.includes("status") ? "Serve l'aggiornamento del database (SQL 0048)." : SAVE_ERROR };
+    return { ok: false, error: await serverErr(error.message.includes("status") ? "Serve l'aggiornamento del database (SQL 0048)." : SAVE_ERROR) };
   }
   return { ok: true };
 }
@@ -118,7 +119,7 @@ export async function setOpsStatus(ids: string[], next: OpsStatus | ""): Promise
 export async function getRiconferme(dates: string[]): Promise<{ ok: true; rows: OpsRow[] } | Fail> {
   const c = await ctx();
   const parsed = z.array(date).min(1).max(7).safeParse(dates);
-  if (!c || !parsed.success) return { ok: false, error: "Giorni non validi." };
+  if (!c || !parsed.success) return { ok: false, error: await serverErr("Giorni non validi.") };
   const { data, error } = await c.supabase
     .from("ops_rows")
     .select(SELECT)
@@ -129,7 +130,7 @@ export async function getRiconferme(dates: string[]): Promise<{ ok: true; rows: 
     .limit(2000);
   if (error) {
     console.error("[operativo] riconferme", error.message);
-    return { ok: false, error: error.message.includes("status") ? "Serve l'aggiornamento del database (SQL 0048)." : "Non sono riuscito a leggere i servizi. Riprova." };
+    return { ok: false, error: await serverErr(error.message.includes("status") ? "Serve l'aggiornamento del database (SQL 0048)." : "Non sono riuscito a leggere i servizi. Riprova.") };
   }
   return { ok: true, rows: (data ?? []) as OpsRow[] };
 }
@@ -145,14 +146,14 @@ export async function importOpsFromTrips(
   markConfirmed = false,
 ): Promise<{ ok: true; rows: OpsRow[]; skipped: number } | Fail> {
   const c = await ctx();
-  if (!c || !date.safeParse(from).success || !date.safeParse(to).success || from > to) return { ok: false, error: "Periodo non valido." };
-  if (tripId !== undefined && !z.string().uuid().safeParse(tripId).success) return { ok: false, error: "Viaggio non valido." };
-  if (nightsBetween(from, to) > (tripId ? 400 : 62)) return { ok: false, error: "Importa al massimo due mesi alla volta." };
+  if (!c || !date.safeParse(from).success || !date.safeParse(to).success || from > to) return { ok: false, error: await serverErr("Periodo non valido.") };
+  if (tripId !== undefined && !z.string().uuid().safeParse(tripId).success) return { ok: false, error: await serverErr("Viaggio non valido.") };
+  if (nightsBetween(from, to) > (tripId ? 400 : 62)) return { ok: false, error: await serverErr("Importa al massimo due mesi alla volta.") };
 
   // il pulsante «Importa dai viaggi» si attiva nelle Impostazioni (serve ai tour operator, non alle agenzie)
   const { data: profile } = await c.supabase.from("profiles").select("ai_preferences").eq("id", c.companyId).maybeSingle();
   if ((profile?.ai_preferences as Record<string, string> | null)?.ops_import !== "on")
-    return { ok: false, error: "L'importazione dai viaggi è spenta: puoi attivarla in Impostazioni → Operativo day by day." };
+    return { ok: false, error: await serverErr("L'importazione dai viaggi è spenta: puoi attivarla in Impostazioni → Operativo day by day.") };
   return importRows(c, from, to, includeUnconfirmed, tripId, markConfirmed);
 }
 
@@ -176,7 +177,7 @@ async function importRows(
   const { data: dayData, error: dayErr } = await dayQuery.limit(5000);
   if (dayErr) {
     console.error("[operativo] import days", dayErr.message);
-    return { ok: false, error: "Non sono riuscito a leggere i viaggi. Riprova." };
+    return { ok: false, error: await serverErr("Non sono riuscito a leggere i viaggi. Riprova.") };
   }
   const days = ((dayData ?? []) as unknown as ImportDay[]).filter(
     (d) => d.trips && (includeUnconfirmed || tripId || d.trips.itinerary_stage === "finale" || d.trips.approval_status === "approved"),
@@ -192,7 +193,7 @@ async function importRows(
       .in("trip_day_id", ids)
       .neq("activity_type", "info")
       .order("activity_order");
-    if (error) return { ok: false, error: "Non sono riuscito a leggere gli itinerari. Riprova." };
+    if (error) return { ok: false, error: await serverErr("Non sono riuscito a leggere gli itinerari. Riprova.") };
     // il blocco «Programma della giornata» degli itinerari a giornata intera non è un servizio
     acts.push(...((data ?? []) as ImportActivity[]).filter((a) => a.title !== DAY_BLOCK_TITLE));
   }
@@ -201,7 +202,7 @@ async function importRows(
   const already = new Set<string>();
   for (const ids of chunks(acts.map((a) => a.id), 150)) {
     const { data: existing, error: exErr } = await supabase.from("ops_rows").select("activity_id").eq("owner_id", companyId).in("activity_id", ids);
-    if (exErr) return { ok: false, error: exErr.code === "42P01" ? NOT_READY : "Non sono riuscito a leggere la scheda. Riprova." };
+    if (exErr) return { ok: false, error: await serverErr(exErr.code === "42P01" ? NOT_READY : "Non sono riuscito a leggere la scheda. Riprova.") };
     for (const r of existing ?? []) if (r.activity_id) already.add(r.activity_id);
   }
   const services = await loadServices(supabase, acts.map((a) => a.id));
@@ -302,7 +303,7 @@ const PERIOD_FIELDS =
 /** Righe di un periodo (giorno, settimana o mese): l'Operativo cambia periodo senza ricaricare tutta la pagina. */
 export async function loadOpsPeriod(view: OpsView, anchor: string): Promise<{ ok: true; view: OpsView; anchor: string; from: string; to: string; rows: OpsRow[] } | Fail> {
   const c = await ctx();
-  if (!c || !["giorno", "settimana", "mese"].includes(view) || !date.safeParse(anchor).success) return { ok: false, error: "Periodo non valido." };
+  if (!c || !["giorno", "settimana", "mese"].includes(view) || !date.safeParse(anchor).success) return { ok: false, error: await serverErr("Periodo non valido.") };
   const { from, to } = opsRange(view, anchor);
   const { data, error } = await c.supabase
     .from("ops_rows")
@@ -312,7 +313,7 @@ export async function loadOpsPeriod(view: OpsView, anchor: string): Promise<{ ok
     .lte("service_date", to)
     .order("service_date")
     .limit(5000);
-  if (error) return { ok: false, error: "Non sono riuscito a leggere la scheda. Riprova." };
+  if (error) return { ok: false, error: await serverErr("Non sono riuscito a leggere la scheda. Riprova.") };
   // righe importate: si allineano all'itinerario di adesso (le modifiche fatte a mano restano)
   const rows = await syncImportedRows(c.supabase, (data ?? []) as unknown as Parameters<typeof syncImportedRows>[1]);
   return { ok: true, view, anchor, from, to, rows };

@@ -31,6 +31,17 @@ export const defaultWelcomeLabels = (name?: string): WelcomeLabels => ({
   close: "Chiudi",
 });
 
+export const englishWelcomeLabels = (name?: string): WelcomeLabels => ({
+  hello: name ? `Hi ${name}!` : "Hi!",
+  intro: "I’m Zefiro, your assistant.",
+  explain: "Press the button: I’ll show you the first steps one at a time, and tick them off as soon as you’ve done them.",
+  cta: "Get started",
+  listDone: "This is where you start. Tap a step and I’ll take you to the right place.",
+  listAgain: "Here are your first steps. Tap one to go there.",
+  skip: "Later",
+  close: "Close",
+});
+
 // Scrive il testo lettera per lettera, come se Zefiro stesse parlando (subito intero se si preferiscono meno animazioni)
 function Typed({ text, speed = 26 }: { text: string; speed?: number }) {
   const [n, setN] = useState(0);

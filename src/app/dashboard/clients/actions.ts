@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -32,11 +33,11 @@ export async function createClientRecord(
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Devi essere loggato." };
+  if (!user) return { error: await serverErr("Devi essere loggato.") };
   const companyId = await companyIdOf(user.id);
 
   const fullName = String(formData.get("full_name") ?? "").trim();
-  if (!fullName) return { error: "Il nome è obbligatorio." };
+  if (!fullName) return { error: await serverErr("Il nome è obbligatorio.") };
 
   const { data: client, error } = await supabase
     .from("clients")
@@ -51,7 +52,7 @@ export async function createClientRecord(
     .select("id")
     .single();
 
-  if (error || !client) return { error: "Errore durante la creazione del cliente." };
+  if (error || !client) return { error: await serverErr("Errore durante la creazione del cliente.") };
 
   redirect(`/dashboard/clients/${client.id}`);
 }

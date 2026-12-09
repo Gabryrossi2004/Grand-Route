@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
@@ -29,10 +30,10 @@ async function load(tripId: string) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Sessione scaduta: accedi di nuovo." } as const;
+  if (!user) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") } as const;
   const companyId = await companyIdOf(user.id);
   const { data: trip } = await supabase.from("trips").select("*").eq("id", tripId).eq("owner_id", companyId).maybeSingle();
-  if (!trip) return { error: "Viaggio non trovato." } as const;
+  if (!trip) return { error: await serverErr("Viaggio non trovato.") } as const;
   const { data: days } = await supabase
     .from("trip_days")
     .select("id, day_date, day_order, title, activities(id, trip_day_id, start_time, activity_type, title, description, location, activity_order)")
@@ -65,9 +66,9 @@ export type DescribeProposal = { id: string; day: number; title: string; descrip
 
 export async function proposeDescriptions(tripId: string, styleId?: string | null): Promise<{ error: string } | { items: DescribeProposal[]; capped: boolean }> {
   const loaded = await load(tripId);
-  if ("error" in loaded) return { error: loaded.error as string };
+  if ("error" in loaded) return { error: await serverErr(loaded.error as string) };
   const { supabase, trip, days } = loaded;
-  if (parseMode(trip.itinerary_mode) === "days") return { error: "Nel viaggio per giornata intera il programma è un unico blocco di testo: qui non ci sono descrizioni singole." };
+  if (parseMode(trip.itinerary_mode) === "days") return { error: await serverErr("Nel viaggio per giornata intera il programma è un unico blocco di testo: qui non ci sono descrizioni singole.") };
 
   const missing: (DescribeInput & { order: number })[] = [];
   days.forEach((d, i) =>
@@ -77,12 +78,12 @@ export async function proposeDescriptions(tripId: string, styleId?: string | nul
         if (strip(a.description).length < 3) missing.push({ id: a.id, day: i + 1, type: a.activity_type, title: a.title, location: a.location, time: a.start_time?.slice(0, 5) ?? null, order: a.activity_order });
       }),
   );
-  if (missing.length === 0) return { error: "Tutte le attività hanno già una descrizione." };
+  if (missing.length === 0) return { error: await serverErr("Tutte le attività hanno già una descrizione.") };
   const capped = missing.length > 60;
   const batch = missing.slice(0, 60);
 
   const quota = await reserveAiCall("itinerary");
-  if (!quota.ok) return { error: quota.error };
+  if (!quota.ok) return { error: await serverErr(quota.error) };
   const rules = await loadAiRules();
   const styleInstructions = await loadStyle(supabase, styleId);
 
@@ -108,19 +109,19 @@ export async function proposeDescriptions(tripId: string, styleId?: string | nul
       const text = r.description.trim();
       if (m && text) items.push({ id: m.id, day: m.day, title: m.title, description: text.slice(0, 600) });
     }
-    if (items.length === 0) return { error: "Non ho trovato nulla di utile da scrivere. Aggiungi qualche dettaglio ai titoli e riprova." };
+    if (items.length === 0) return { error: await serverErr("Non ho trovato nulla di utile da scrivere. Aggiungi qualche dettaglio ai titoli e riprova.") };
     return { items, capped };
   } catch (error) {
     console.error("[proposeDescriptions]", (error as Error).message);
-    return { error: "Non è stato possibile scrivere le descrizioni. Riprova tra poco." };
+    return { error: await serverErr("Non è stato possibile scrivere le descrizioni. Riprova tra poco.") };
   }
 }
 
 export async function applyDescriptions(tripId: string, items: { id: string; description: string }[]): Promise<{ ok: true; applied: number } | { error: string }> {
   const parsed = z.array(z.object({ id: z.string().uuid(), description: z.string().min(1).max(1000) })).min(1).max(80).safeParse(items);
-  if (!parsed.success) return { error: "I dati non sono validi. Riprova." };
+  if (!parsed.success) return { error: await serverErr("I dati non sono validi. Riprova.") };
   const loaded = await load(tripId);
-  if ("error" in loaded) return { error: loaded.error as string };
+  if ("error" in loaded) return { error: await serverErr(loaded.error as string) };
   const { supabase, days } = loaded;
 
   const current = new Map<string, Act>();
@@ -134,49 +135,49 @@ export async function applyDescriptions(tripId: string, items: { id: string; des
     if (!error) applied++;
   }
   revalidatePath(`/dashboard/trips/${tripId}`);
-  return applied > 0 ? { ok: true, applied } : { error: "Non è stato possibile salvare le descrizioni." };
+  return applied > 0 ? { ok: true, applied } : { error: await serverErr("Non è stato possibile salvare le descrizioni.") };
 }
 
 // ── Checklist ───────────────────────────────────────────────────────────
 
 export async function proposeChecklist(tripId: string): Promise<{ error: string } | { items: string[] }> {
   const loaded = await load(tripId);
-  if ("error" in loaded) return { error: loaded.error as string };
+  if ("error" in loaded) return { error: await serverErr(loaded.error as string) };
   const { supabase, trip, days } = loaded;
-  if (days.every((d) => d.activities.length === 0)) return { error: "L'itinerario è ancora vuoto: scrivi prima qualche giorno, poi preparo la checklist." };
+  if (days.every((d) => d.activities.length === 0)) return { error: await serverErr("L'itinerario è ancora vuoto: scrivi prima qualche giorno, poi preparo la checklist.") };
 
   const { data: existingRows } = await supabase.from("trip_checklist_items").select("label").eq("trip_id", tripId);
   const existing = (existingRows ?? []).map((r) => String(r.label));
 
   const quota = await reserveAiCall("itinerary");
-  if (!quota.ok) return { error: quota.error };
+  if (!quota.ok) return { error: await serverErr(quota.error) };
   const rules = await loadAiRules();
   try {
     const items = await buildChecklist({ summary: summarize(trip, days), existing, rulesBlock: rules.text });
     const seen = new Set(existing.map((e) => e.toLowerCase().trim()));
     const fresh = items.map((i) => i.trim()).filter((i) => i && !seen.has(i.toLowerCase()));
-    if (fresh.length === 0) return { error: "La checklist è già completa: non ho altro da aggiungere." };
+    if (fresh.length === 0) return { error: await serverErr("La checklist è già completa: non ho altro da aggiungere.") };
     return { items: fresh };
   } catch (error) {
     console.error("[proposeChecklist]", (error as Error).message);
-    return { error: "Non è stato possibile preparare la checklist. Riprova tra poco." };
+    return { error: await serverErr("Non è stato possibile preparare la checklist. Riprova tra poco.") };
   }
 }
 
 export async function applyChecklist(tripId: string, labels: string[]): Promise<{ ok: true; added: number } | { error: string }> {
   const parsed = z.array(z.string().trim().min(1).max(200)).min(1).max(30).safeParse(labels);
-  if (!parsed.success) return { error: "I dati non sono validi. Riprova." };
+  if (!parsed.success) return { error: await serverErr("I dati non sono validi. Riprova.") };
   const loaded = await load(tripId);
-  if ("error" in loaded) return { error: loaded.error as string };
+  if ("error" in loaded) return { error: await serverErr(loaded.error as string) };
   const { supabase } = loaded;
 
   const { data: existing } = await supabase.from("trip_checklist_items").select("label, item_order").eq("trip_id", tripId);
   const seen = new Set((existing ?? []).map((r) => String(r.label).toLowerCase().trim()));
   let order = Math.max(-1, ...(existing ?? []).map((r) => Number(r.item_order) || 0)) + 1;
   const rows = parsed.data.filter((l) => !seen.has(l.toLowerCase())).map((label) => ({ trip_id: tripId, label, item_order: order++ }));
-  if (rows.length === 0) return { error: "Queste voci sono già nella checklist." };
+  if (rows.length === 0) return { error: await serverErr("Queste voci sono già nella checklist.") };
   const { error } = await supabase.from("trip_checklist_items").insert(rows);
-  if (error) return { error: "Non è stato possibile aggiungere le voci." };
+  if (error) return { error: await serverErr("Non è stato possibile aggiungere le voci.") };
   revalidatePath(`/dashboard/trips/${tripId}`);
   return { ok: true, added: rows.length };
 }
@@ -185,14 +186,14 @@ export async function applyChecklist(tripId: string, labels: string[]): Promise<
 
 export async function proposeSuggestions(tripId: string, dayId: string, preference: string, styleId?: string | null): Promise<{ error: string } | { suggestions: Suggestion[] }> {
   const loaded = await load(tripId);
-  if ("error" in loaded) return { error: loaded.error as string };
+  if ("error" in loaded) return { error: await serverErr(loaded.error as string) };
   const { supabase, trip, days } = loaded;
   const index = days.findIndex((d) => d.id === dayId);
-  if (index < 0) return { error: "Giorno non trovato." };
+  if (index < 0) return { error: await serverErr("Giorno non trovato.") };
   const day = days[index];
 
   const quota = await reserveAiCall("itinerary");
-  if (!quota.ok) return { error: quota.error };
+  if (!quota.ok) return { error: await serverErr(quota.error) };
   const rules = await loadAiRules();
   const styleInstructions = await loadStyle(supabase, styleId);
   const dayContent = [...day.activities]
@@ -208,11 +209,11 @@ export async function proposeSuggestions(tripId: string, dayId: string, preferen
       rulesBlock: rules.text,
       styleInstructions,
     });
-    if (suggestions.length === 0) return { error: "Non ho idee da proporre. Prova a dare una preferenza." };
+    if (suggestions.length === 0) return { error: await serverErr("Non ho idee da proporre. Prova a dare una preferenza.") };
     return { suggestions };
   } catch (error) {
     console.error("[proposeSuggestions]", (error as Error).message);
-    return { error: "Non è stato possibile preparare i suggerimenti. Riprova tra poco." };
+    return { error: await serverErr("Non è stato possibile preparare i suggerimenti. Riprova tra poco.") };
   }
 }
 
@@ -220,12 +221,12 @@ const esc = (v: string) => v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 
 export async function applySuggestions(tripId: string, dayId: string, suggestions: Suggestion[]): Promise<{ ok: true; added: number } | { error: string }> {
   const parsed = z.array(SuggestionSchema).min(1).max(5).safeParse(suggestions);
-  if (!parsed.success) return { error: "I dati non sono validi. Riprova." };
+  if (!parsed.success) return { error: await serverErr("I dati non sono validi. Riprova.") };
   const loaded = await load(tripId);
-  if ("error" in loaded) return { error: loaded.error as string };
+  if ("error" in loaded) return { error: await serverErr(loaded.error as string) };
   const { supabase, trip, days } = loaded;
   const day = days.find((d) => d.id === dayId);
-  if (!day) return { error: "Giorno non trovato." };
+  if (!day) return { error: await serverErr("Giorno non trovato.") };
 
   const time = (v: string | null) => (v && /^\d{1,2}:\d{2}$/.test(v.trim()) ? v.trim() : null);
 
@@ -239,10 +240,10 @@ export async function applySuggestions(tripId: string, dayId: string, suggestion
       const html = first.description ?? "";
       const next = /<\/ul>\s*$/i.test(html) ? html.replace(/<\/ul>\s*$/i, `${items}</ul>`) : `${html}<ul>${items}</ul>`;
       const { error } = await supabase.from("activities").update({ description: next }).eq("id", first.id);
-      if (error) return { error: "Non è stato possibile aggiungere le attività." };
+      if (error) return { error: await serverErr("Non è stato possibile aggiungere le attività.") };
     } else {
       const { error } = await supabase.from("activities").insert({ trip_day_id: dayId, title: DAY_BLOCK_TITLE, activity_type: "attivita", description: `<ul>${items}</ul>`, details: {}, activity_order: 0 });
-      if (error) return { error: "Non è stato possibile aggiungere le attività." };
+      if (error) return { error: await serverErr("Non è stato possibile aggiungere le attività.") };
     }
   } else {
     let order = Math.max(-1, ...day.activities.map((a) => a.activity_order)) + 1;
@@ -259,7 +260,7 @@ export async function applySuggestions(tripId: string, dayId: string, suggestion
         activity_order: order++,
       }));
     const { error } = await supabase.from("activities").insert(rows);
-    if (error) return { error: "Non è stato possibile aggiungere le attività." };
+    if (error) return { error: await serverErr("Non è stato possibile aggiungere le attività.") };
   }
   revalidatePath(`/dashboard/trips/${tripId}`);
   return { ok: true, added: parsed.data.length };

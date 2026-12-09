@@ -30,6 +30,18 @@ export const agencySteps = (s: OnboardingStatus): OnboardingStep[] => [
   { key: "partner", label: "Scopri i Partner", hint: "Guide, autisti e strutture verificati: cerca e chiedi una collaborazione.", href: "/rete", done: s.collabs > 0 || s.orders > 0 },
 ];
 
+// Primi passi del fornitore in inglese (stesse chiavi e link)
+const SUPPLIER_STEPS_EN: Record<string, { label: string; hint: string }> = {
+  showcase: { label: "Complete your showcase", hint: "A logo and a line introducing you: agencies choose from here." },
+  listed: { label: "Let agencies find you", hint: "Switch on your showcase in the Partner search." },
+  agenda: { label: "Set up your Diary", hint: "Mark the days you’re unavailable, or show your availability to partners." },
+  collab: { label: "Connect your first partner", hint: "Accept a request or contact an agency." },
+  order: { label: "Receive your first service", hint: "When an agency orders a service from you, you’ll see it here and confirm it with one tap." },
+};
+
+export const supplierStepsIn = (s: OnboardingStatus, lang: "it" | "en"): OnboardingStep[] =>
+  lang === "en" ? supplierSteps(s).map((x) => ({ ...x, ...(SUPPLIER_STEPS_EN[x.key] ?? {}) })) : supplierSteps(s);
+
 export const supplierSteps = (s: OnboardingStatus): OnboardingStep[] => [
   { key: "showcase", label: "Completa la tua vetrina", hint: "Logo e una frase che ti presenta: le agenzie scelgono da qui.", href: "/rete/profilo", done: s.showcase },
   { key: "listed", label: "Fatti trovare dalle agenzie", hint: "Attiva la vetrina nella ricerca Partner.", href: "/rete/profilo", done: s.listed },

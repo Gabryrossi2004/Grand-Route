@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 
 // Eliminazione dell'account (migrazione 0092). Clienti e viaggiatori: subito, con i loro file. Professionisti: richiesta,
@@ -42,15 +43,17 @@ export async function getMyAccountDeletion(): Promise<DeletionState> {
 
 export async function deleteMyAccount(confirm: string, reason: string): Promise<Result> {
   const user = await getCachedUser();
-  if (!user) return { ok: false, error: "Sessione scaduta: accedi di nuovo." };
-  if (confirm.trim().toUpperCase() !== "ELIMINA") return { ok: false, error: "Per confermare scrivi ELIMINA." };
+  if (!user) return { ok: false, error: await serverErr("Sessione scaduta: accedi di nuovo.") };
+  // in inglese si scrive DELETE: al database arriva sempre la parola italiana
+  const word = confirm.trim().toUpperCase();
+  if (word !== "ELIMINA" && word !== "DELETE") return { ok: false, error: await serverErr("Per confermare scrivi ELIMINA.") };
   const state = await getMyAccountDeletion();
-  if (!state) return { ok: false, error: "L'eliminazione dell'account non è ancora attiva. Riprova tra poco." };
+  if (!state) return { ok: false, error: await serverErr("L'eliminazione dell'account non è ancora attiva. Riprova tra poco.") };
   const supabase = await createClient();
   // prima i file (foto, documenti): dopo, senza account, non si potrebbero più togliere
   if (state.mode === "subito") await removeOwnFiles(user.id).catch(() => {});
-  const { data, error } = await supabase.rpc("delete_my_account", { p_confirm: confirm, p_reason: reason.slice(0, 500) || null });
-  if (error) return { ok: false, error: error.message.includes("ELIMINA") ? error.message : "Non è stato possibile completare la richiesta. Riprova." };
+  const { data, error } = await supabase.rpc("delete_my_account", { p_confirm: "ELIMINA", p_reason: reason.slice(0, 500) || null });
+  if (error) return { ok: false, error: await serverErr(error.message.includes("ELIMINA") ? error.message : "Non è stato possibile completare la richiesta. Riprova.") };
   if (data === "eliminato") {
     await supabase.auth.signOut().catch(() => {});
     return { ok: true, outcome: "eliminato" };
@@ -61,5 +64,5 @@ export async function deleteMyAccount(confirm: string, reason: string): Promise<
 export async function cancelMyAccountDeletion(): Promise<Result> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("cancel_my_account_deletion");
-  return error ? { ok: false, error: "Non è stato possibile annullare. Riprova." } : { ok: true, outcome: "annullata" };
+  return error ? { ok: false, error: await serverErr("Non è stato possibile annullare. Riprova.") } : { ok: true, outcome: "annullata" };
 }

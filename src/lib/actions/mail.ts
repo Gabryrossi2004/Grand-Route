@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getNetworkUser } from "@/lib/team";
@@ -56,9 +57,9 @@ export async function startMessage(
   body: string,
   targets: Record<string, string> = {},
 ): Promise<MailResult<{ threadId: string; messageId: string }>> {
-  if (threadId && !UUID.test(threadId)) return { ok: false, error: "Conversazione non trovata." };
-  if (!threadId && (recipients.length === 0 || recipients.some((r) => !UUID.test(r)))) return { ok: false, error: "Scegli almeno un destinatario." };
-  if (body.length > 50000) return { ok: false, error: "Il messaggio è troppo lungo." };
+  if (threadId && !UUID.test(threadId)) return { ok: false, error: await serverErr("Conversazione non trovata.") };
+  if (!threadId && (recipients.length === 0 || recipients.some((r) => !UUID.test(r)))) return { ok: false, error: await serverErr("Scegli almeno un destinatario.") };
+  if (body.length > 50000) return { ok: false, error: await serverErr("Il messaggio è troppo lungo.") };
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("mail_start", {
     p_thread: threadId,
@@ -67,7 +68,7 @@ export async function startMessage(
     p_body: body.replace(/\r/g, ""),
     ...(!threadId && Object.keys(targets).length ? { p_targets: cleanTargets(targets, recipients) } : {}),
   });
-  if (error || !data) return { ok: false, error: message(error?.message) };
+  if (error || !data) return { ok: false, error: await serverErr(message(error?.message)) };
   const d = data as { thread_id: string; message_id: string };
   return { ok: true, threadId: d.thread_id, messageId: d.message_id };
 }
@@ -80,13 +81,13 @@ function cleanTargets(targets: Record<string, string>, recipients: string[]): Re
 }
 
 export async function finishMessage(messageId: string, files: { path: string; name: string; size: number; mime: string }[]): Promise<MailResult<{ threadId: string }>> {
-  if (!UUID.test(messageId)) return { ok: false, error: "Messaggio non trovato." };
+  if (!UUID.test(messageId)) return { ok: false, error: await serverErr("Messaggio non trovato.") };
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("mail_finish", {
     p_message: messageId,
     p_files: files.slice(0, 20).map((f) => ({ path: f.path, name: f.name.slice(0, 200), size: Math.round(f.size), mime: (f.mime || "").slice(0, 100) })),
   });
-  if (error || typeof data !== "string") return { ok: false, error: message(error?.message) };
+  if (error || typeof data !== "string") return { ok: false, error: await serverErr(message(error?.message)) };
   await notifyNewMessage(messageId, data);
   refresh(data);
   return { ok: true, threadId: data };
@@ -140,10 +141,10 @@ async function notifyNewMessage(messageId: string, threadId: string) {
 
 // ---------------- Stato, partecipanti, allegati ----------------
 export async function setThreadState(threadId: string, state: { read?: boolean; starred?: boolean; archived?: boolean }): Promise<MailResult> {
-  if (!UUID.test(threadId)) return { ok: false, error: "Conversazione non trovata." };
+  if (!UUID.test(threadId)) return { ok: false, error: await serverErr("Conversazione non trovata.") };
   const supabase = await createClient();
   const { error } = await supabase.rpc("mail_set_state", { p_thread: threadId, p_read: state.read ?? null, p_starred: state.starred ?? null, p_archived: state.archived ?? null });
-  if (error) return { ok: false, error: message(error.message) };
+  if (error) return { ok: false, error: await serverErr(message(error.message)) };
   refresh(threadId);
   return { ok: true };
 }
@@ -152,20 +153,20 @@ export async function setThreadState(threadId: string, state: { read?: boolean; 
 // Passa la conversazione a un collega (con una nota interna che il partner non vede),
 // la prende in carico chi la apre (personId = sé stessi) o la rimette nella posta generale (null)
 export async function assignThread(threadId: string, personId: string | null, note: string): Promise<MailResult> {
-  if (!UUID.test(threadId) || (personId !== null && !UUID.test(personId))) return { ok: false, error: "Dati non validi." };
+  if (!UUID.test(threadId) || (personId !== null && !UUID.test(personId))) return { ok: false, error: await serverErr("Dati non validi.") };
   const supabase = await createClient();
   const { error } = await supabase.rpc("mail_assign", { p_thread: threadId, p_person: personId, p_note: note.trim().slice(0, 1000) || null });
-  if (error) return { ok: false, error: teamMessage(error.message) };
+  if (error) return { ok: false, error: await serverErr(teamMessage(error.message)) };
   refresh(threadId);
   return { ok: true };
 }
 
 // Passa la conversazione a un reparto (Booking, Operativo, Contabilità, Direzione): la vedono i suoi membri e i titolari
 export async function assignDepartment(threadId: string, department: string, note: string): Promise<MailResult> {
-  if (!UUID.test(threadId) || !/^(direzione|booking|operativo|contabilita)$/.test(department)) return { ok: false, error: "Dati non validi." };
+  if (!UUID.test(threadId) || !/^(direzione|booking|operativo|contabilita)$/.test(department)) return { ok: false, error: await serverErr("Dati non validi.") };
   const supabase = await createClient();
   const { error } = await supabase.rpc("mail_assign_dept", { p_thread: threadId, p_dept: department, p_note: note.trim().slice(0, 1000) || null });
-  if (error) return { ok: false, error: teamMessage(error.message) };
+  if (error) return { ok: false, error: await serverErr(teamMessage(error.message)) };
   refresh(threadId);
   return { ok: true };
 }
@@ -182,10 +183,10 @@ export async function getTeamContacts(companyId: string): Promise<TeamContact[]>
 
 // Solo i titolari: la conversazione la segue e la vede solo chi la rende privata
 export async function setThreadPrivate(threadId: string, isPrivate: boolean): Promise<MailResult> {
-  if (!UUID.test(threadId)) return { ok: false, error: "Conversazione non trovata." };
+  if (!UUID.test(threadId)) return { ok: false, error: await serverErr("Conversazione non trovata.") };
   const supabase = await createClient();
   const { error } = await supabase.rpc("mail_set_private", { p_thread: threadId, p_private: isPrivate });
-  if (error) return { ok: false, error: teamMessage(error.message) };
+  if (error) return { ok: false, error: await serverErr(teamMessage(error.message)) };
   refresh(threadId);
   return { ok: true };
 }
@@ -194,29 +195,29 @@ const teamMessage = (m?: string) =>
   m && !/function|relation|schema cache|does not exist|permission denied/i.test(m) ? m : "Per la posta del team serve l'aggiornamento del database (migrazione 0077 e 0078).";
 
 export async function addParticipant(threadId: string, userId: string): Promise<MailResult> {
-  if (!UUID.test(threadId) || !UUID.test(userId)) return { ok: false, error: "Dati non validi." };
+  if (!UUID.test(threadId) || !UUID.test(userId)) return { ok: false, error: await serverErr("Dati non validi.") };
   const supabase = await createClient();
   const { error } = await supabase.rpc("mail_add_participant", { p_thread: threadId, p_user: userId });
-  if (error) return { ok: false, error: message(error.message) };
+  if (error) return { ok: false, error: await serverErr(message(error.message)) };
   refresh(threadId);
   return { ok: true };
 }
 
 export async function attachmentUrl(path: string, name: string): Promise<MailResult<{ url: string }>> {
-  if (!/^[0-9a-f-]{36}\/[0-9a-f-]{36}\/[\w.-]+$/i.test(path)) return { ok: false, error: "File non trovato." };
+  if (!/^[0-9a-f-]{36}\/[0-9a-f-]{36}\/[\w.-]+$/i.test(path)) return { ok: false, error: await serverErr("File non trovato.") };
   const supabase = await createClient();
   const { data, error } = await supabase.storage.from("mail-files").createSignedUrl(path, 300, { download: name });
-  if (error || !data) return { ok: false, error: "File non trovato." };
+  if (error || !data) return { ok: false, error: await serverErr("File non trovato.") };
   return { ok: true, url: data.signedUrl };
 }
 
 // Inoltro: nuova conversazione con il messaggio citato e gli allegati copiati
 export async function forwardMessage(messageId: string, recipients: string[], note: string): Promise<MailResult<{ threadId: string }>> {
-  if (!UUID.test(messageId) || recipients.length === 0) return { ok: false, error: "Scegli almeno un destinatario." };
+  if (!UUID.test(messageId) || recipients.length === 0) return { ok: false, error: await serverErr("Scegli almeno un destinatario.") };
   const supabase = await createClient();
   const { data: m } = await supabase.from("mail_messages").select("id, thread_id, author_id, body, created_at").eq("id", messageId).maybeSingle();
   const orig = m as { id: string; thread_id: string; author_id: string | null; body: string; created_at: string } | null;
-  if (!orig) return { ok: false, error: "Messaggio non trovato." };
+  if (!orig) return { ok: false, error: await serverErr("Messaggio non trovato.") };
   const [{ data: t }, { data: atts }, { data: author }] = await Promise.all([
     supabase.from("mail_threads").select("subject").eq("id", orig.thread_id).maybeSingle(),
     supabase.from("mail_attachments").select("path, name, size_bytes, mime").eq("message_id", messageId),
@@ -238,13 +239,13 @@ export async function forwardMessage(messageId: string, recipients: string[], no
 
 // ---------------- Ordini: la richiesta apre la conversazione, gli eventi la aggiornano ----------------
 export async function ensureOrderThread(orderId: string): Promise<MailResult<{ threadId: string }>> {
-  if (!UUID.test(orderId)) return { ok: false, error: "Ordine non trovato." };
+  if (!UUID.test(orderId)) return { ok: false, error: await serverErr("Ordine non trovato.") };
   const supabase = await createClient();
   const { data: existing } = await supabase.from("mail_threads").select("id").eq("order_id", orderId).maybeSingle();
   if ((existing as { id?: string } | null)?.id) return { ok: true, threadId: (existing as { id: string }).id };
   const { data: rows } = await supabase.rpc("network_orders_list", { p_role: "all" });
   const o = ((rows ?? []) as OrderRow[]).find((r) => r.id === orderId);
-  if (!o) return { ok: false, error: "Ordine non trovato." };
+  if (!o) return { ok: false, error: await serverErr("Ordine non trovato.") };
   const kind = o.created_by === o.counterpart ? (o.role === "buyer" ? "lavoro" : "richiesta") : o.role === "buyer" ? "richiesta" : "lavoro";
   const user = await getNetworkUser();
   // il testo della richiesta lo scrive solo chi ha creato l'ordine; per gli altri la conversazione si apre vuota
@@ -255,7 +256,7 @@ export async function ensureOrderThread(orderId: string): Promise<MailResult<{ t
     p_subject: orderRequestSubject(o, kind),
     p_body: iCreated ? orderRequestBody(o, sender, kind) : "",
   });
-  if (error || typeof data !== "string") return { ok: false, error: message(error?.message) };
+  if (error || typeof data !== "string") return { ok: false, error: await serverErr(message(error?.message)) };
   refresh(data);
   return { ok: true, threadId: data };
 }
@@ -267,14 +268,14 @@ const STOP = new Set(
 
 export async function askZefiroMail(question: string): Promise<MailResult<{ result: MailAskResult; threads: Record<string, { thread_id: string; subject: string }> }>> {
   const q = question.trim().slice(0, 500);
-  if (q.length < 3) return { ok: false, error: "Scrivi cosa cerchi." };
+  if (q.length < 3) return { ok: false, error: await serverErr("Scrivi cosa cerchi.") };
   const quota = await reserveAiCall("mail");
-  if (!quota.ok) return { ok: false, error: quota.error };
+  if (!quota.ok) return { ok: false, error: await serverErr(quota.error) };
   const words = [...new Set(q.toLowerCase().normalize("NFC").split(/[^\p{L}\p{N}]+/u).filter((w) => w.length >= 3 && !STOP.has(w)))].slice(0, 8);
   const supabase = await createClient();
   let { data, error } = await supabase.rpc("mail_search_messages", { p_words: words, p_limit: 40 });
   if (!error && (data ?? []).length === 0 && words.length) ({ data, error } = await supabase.rpc("mail_search_messages", { p_words: [], p_limit: 40 }));
-  if (error) return { ok: false, error: message(error.message) };
+  if (error) return { ok: false, error: await serverErr(message(error.message)) };
   type Hit = { message_id: string; thread_id: string; subject: string; author: string; created_at: string; body: string };
   const hits = (data ?? []) as Hit[];
   const snippets = hits.map((h, i) => ({
@@ -287,13 +288,13 @@ export async function askZefiroMail(question: string): Promise<MailResult<{ resu
   }));
   try {
     const result = await askMail(q, snippets);
-    if (!result) return { ok: false, error: "Zefiro non è riuscito a rispondere. Prova con altre parole." };
+    if (!result) return { ok: false, error: await serverErr("Zefiro non è riuscito a rispondere. Prova con altre parole.") };
     const threads: Record<string, { thread_id: string; subject: string }> = {};
     for (const s of snippets) threads[s.ref] = { thread_id: s.thread_id, subject: s.subject };
     return { ok: true, result, threads };
   } catch (e) {
     console.error("[mail ai]", (e as Error).message);
-    return { ok: false, error: "Zefiro non è disponibile in questo momento." };
+    return { ok: false, error: await serverErr("Zefiro non è disponibile in questo momento.") };
   }
 }
 
@@ -316,29 +317,29 @@ async function transcriptOf(threadId: string): Promise<{ subject: string; text: 
 }
 
 export async function summarizeWithZefiro(threadId: string): Promise<MailResult<{ summary: MailSummary }>> {
-  if (!UUID.test(threadId)) return { ok: false, error: "Conversazione non trovata." };
+  if (!UUID.test(threadId)) return { ok: false, error: await serverErr("Conversazione non trovata.") };
   const quota = await reserveAiCall("mail");
-  if (!quota.ok) return { ok: false, error: quota.error };
+  if (!quota.ok) return { ok: false, error: await serverErr(quota.error) };
   const tr = await transcriptOf(threadId);
-  if (!tr) return { ok: false, error: "Conversazione non trovata." };
+  if (!tr) return { ok: false, error: await serverErr("Conversazione non trovata.") };
   try {
     const summary = await summarizeThread(tr.subject, tr.text);
-    return summary ? { ok: true, summary } : { ok: false, error: "Zefiro non è riuscito a riassumere." };
+    return summary ? { ok: true, summary } : { ok: false, error: await serverErr("Zefiro non è riuscito a riassumere.") };
   } catch {
-    return { ok: false, error: "Zefiro non è disponibile in questo momento." };
+    return { ok: false, error: await serverErr("Zefiro non è disponibile in questo momento.") };
   }
 }
 
 export async function draftReplyWithZefiro(threadId: string, hint: string): Promise<MailResult<{ text: string }>> {
-  if (!UUID.test(threadId)) return { ok: false, error: "Conversazione non trovata." };
+  if (!UUID.test(threadId)) return { ok: false, error: await serverErr("Conversazione non trovata.") };
   const quota = await reserveAiCall("mail");
-  if (!quota.ok) return { ok: false, error: quota.error };
+  if (!quota.ok) return { ok: false, error: await serverErr(quota.error) };
   const tr = await transcriptOf(threadId);
-  if (!tr) return { ok: false, error: "Conversazione non trovata." };
+  if (!tr) return { ok: false, error: await serverErr("Conversazione non trovata.") };
   try {
     const text = await draftReply(tr.subject, tr.text, (await myName()) || "me", hint.slice(0, 500));
-    return text ? { ok: true, text } : { ok: false, error: "Zefiro non è riuscito a scrivere la bozza." };
+    return text ? { ok: true, text } : { ok: false, error: await serverErr("Zefiro non è riuscito a scrivere la bozza.") };
   } catch {
-    return { ok: false, error: "Zefiro non è disponibile in questo momento." };
+    return { ok: false, error: await serverErr("Zefiro non è disponibile in questo momento.") };
   }
 }

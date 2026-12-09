@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { revalidatePath } from "next/cache";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 import { companyIdOf } from "@/lib/team";
@@ -60,51 +61,51 @@ function clean(text: unknown, max: number) {
 
 export async function saveFaq(input: { id?: string; question: string; answer: string }): Promise<Result> {
   const user = await getCachedUser();
-  if (!user) return { ok: false, error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { ok: false, error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const companyId = await companyIdOf(user.id);
   const question = clean(input.question, 300);
   const answer = clean(input.answer, 3000);
-  if (question.length < 3 || !answer) return { ok: false, error: "Scrivi sia la domanda sia la risposta." };
+  if (question.length < 3 || !answer) return { ok: false, error: await serverErr("Scrivi sia la domanda sia la risposta.") };
   const supabase = await createClient();
   const { error } = input.id
     ? await supabase.from("agency_faqs").update({ question, answer, updated_at: new Date().toISOString() }).eq("id", input.id).eq("owner_id", companyId)
     : await supabase.from("agency_faqs").insert({ owner_id: companyId, question, answer });
-  if (error) return { ok: false, error: MISSING.test(error.message) ? "Serve l'aggiornamento del database 0049." : "Salvataggio non riuscito, riprova." };
+  if (error) return { ok: false, error: await serverErr(MISSING.test(error.message) ? "Serve l'aggiornamento del database 0049." : "Salvataggio non riuscito, riprova.") };
   revalidatePath(PATH);
   return { ok: true };
 }
 
 export async function deleteFaq(id: string): Promise<Result> {
   const user = await getCachedUser();
-  if (!user) return { ok: false, error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { ok: false, error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const companyId = await companyIdOf(user.id);
   const supabase = await createClient();
   const { error } = await supabase.from("agency_faqs").delete().eq("id", id).eq("owner_id", companyId);
-  if (error) return { ok: false, error: "Eliminazione non riuscita, riprova." };
+  if (error) return { ok: false, error: await serverErr("Eliminazione non riuscita, riprova.") };
   revalidatePath(PATH);
   return { ok: true };
 }
 
 export async function updateMemory(id: string, answer: string): Promise<Result> {
   const user = await getCachedUser();
-  if (!user) return { ok: false, error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { ok: false, error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const companyId = await companyIdOf(user.id);
   const text = clean(answer, 4000);
-  if (!text) return { ok: false, error: "La risposta non può essere vuota." };
+  if (!text) return { ok: false, error: await serverErr("La risposta non può essere vuota.") };
   const supabase = await createClient();
   const { error } = await supabase.from("zefiro_memory").update({ answer: text, edited: true }).eq("id", id).eq("owner_id", companyId);
-  if (error) return { ok: false, error: "Salvataggio non riuscito, riprova." };
+  if (error) return { ok: false, error: await serverErr("Salvataggio non riuscito, riprova.") };
   revalidatePath(PATH);
   return { ok: true };
 }
 
 export async function deleteMemory(id: string): Promise<Result> {
   const user = await getCachedUser();
-  if (!user) return { ok: false, error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { ok: false, error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const companyId = await companyIdOf(user.id);
   const supabase = await createClient();
   const { error } = await supabase.from("zefiro_memory").delete().eq("id", id).eq("owner_id", companyId);
-  if (error) return { ok: false, error: "Eliminazione non riuscita, riprova." };
+  if (error) return { ok: false, error: await serverErr("Eliminazione non riuscita, riprova.") };
   revalidatePath(PATH);
   return { ok: true };
 }
@@ -112,10 +113,10 @@ export async function deleteMemory(id: string): Promise<Result> {
 // «Chiedi al Mappamondo»: domanda dell'agenzia, risposta dalle schede e dall'archivio, senza AI
 export async function askMappamondo(question: string): Promise<{ answer?: string; source?: string; country?: string; error?: string }> {
   const user = await getCachedUser();
-  if (!user) return { error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const companyId = await companyIdOf(user.id);
   const text = clean(question, 300);
-  if (text.length < 3) return { error: "Scrivi una domanda, per esempio «Quando andare a Zanzibar?»." };
+  if (text.length < 3) return { error: await serverErr("Scrivi una domanda, per esempio «Quando andare a Zanzibar?».") };
   const { answerAgencyQuestion } = await import("@/lib/mappamondoAnswer");
   const supabase = await createClient();
   const [faqs, memory] = await Promise.all([

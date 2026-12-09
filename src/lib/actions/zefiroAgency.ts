@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
@@ -32,23 +33,23 @@ export type DraftResult = { message: string } | { error: string };
 // nulla: il testo finisce nella casella di scrittura, da rileggere e modificare.
 export async function draftClientMessage(tripId: string, kind: DraftKind, note?: string): Promise<DraftResult> {
   const definition = DRAFT_KINDS.find((k) => k.id === kind);
-  if (!definition) return { error: "Tipo di messaggio non valido." };
+  if (!definition) return { error: await serverErr("Tipo di messaggio non valido.") };
   const agentNote = String(note ?? "").trim().slice(0, MAX_DRAFT_NOTE);
-  if (kind === "migliora" && !agentNote) return { error: "Scrivi prima il testo che vuoi migliorare." };
+  if (kind === "migliora" && !agentNote) return { error: await serverErr("Scrivi prima il testo che vuoi migliorare.") };
 
   const quota = await reserveAiCall("message_draft");
-  if (!quota.ok) return { error: quota.error };
+  if (!quota.ok) return { error: await serverErr(quota.error) };
 
   try {
     const supabase = await createClient();
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return { error: "Sessione scaduta: accedi di nuovo." };
+    if (!user) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
     const companyId = await companyIdOf(user.id);
 
     const { data: trip } = await supabase.from("trips").select("*").eq("id", tripId).eq("owner_id", companyId).maybeSingle();
-    if (!trip) return { error: "Viaggio non trovato." };
+    if (!trip) return { error: await serverErr("Viaggio non trovato.") };
 
     const [{ data: days }, { data: payments }, { data: client }, { data: profile }, { data: thread }] = await Promise.all([
       supabase.from("trip_days").select("*, activities(*)").eq("trip_id", tripId).order("day_order", { ascending: true }),
@@ -79,7 +80,7 @@ export async function draftClientMessage(tripId: string, kind: DraftKind, note?:
     const rules = buildAgencyRulesBlock(agency?.ai_preferences, agency?.ai_rules);
 
     if (kind === "risposta" && !((thread as TripMessage[]) ?? []).some((m) => m.author_role === "client")) {
-      return { error: "Non ci sono ancora messaggi del cliente a cui rispondere." };
+      return { error: await serverErr("Non ci sono ancora messaggi del cliente a cui rispondere.") };
     }
 
     const system = `Sei Zefiro, l'assistente di ${agencyName}. Scrivi in italiano un messaggio che l'agente di viaggio invierà al suo cliente${firstName ? ` ${firstName}` : ""} nella chat del viaggio, a nome dell'agenzia.
@@ -109,11 +110,11 @@ ${conversation ? `\nCONVERSAZIONE RECENTE (dal più vecchio)\n${conversation}\n`
     await recordAiCost("message_draft", response.usage);
 
     const text = response.parsed_output?.message?.trim();
-    if (!text || response.stop_reason === "refusal") return { error: "Non sono riuscito a scrivere la bozza. Riprova." };
+    if (!text || response.stop_reason === "refusal") return { error: await serverErr("Non sono riuscito a scrivere la bozza. Riprova.") };
     return { message: text };
   } catch (error) {
     console.error("[draftClientMessage]", (error as Error).message);
-    return { error: "Non è stato possibile scrivere la bozza. Riprova tra poco." };
+    return { error: await serverErr("Non è stato possibile scrivere la bozza. Riprova tra poco.") };
   }
 }
 
@@ -155,17 +156,17 @@ export type TranslateResult = { tripId: string; missing: number } | { error: str
 // un cliente collegato: si sceglie dopo. Foto e documenti non vengono copiati.
 export async function translateTrip(tripId: string, languageCode: string): Promise<TranslateResult> {
   const language = TRANSLATION_LANGUAGES.find((l) => l.code === languageCode);
-  if (!language) return { error: "Lingua non valida." };
+  if (!language) return { error: await serverErr("Lingua non valida.") };
 
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const companyId = await companyIdOf(user.id);
 
   const { data: trip } = await supabase.from("trips").select("*").eq("id", tripId).eq("owner_id", companyId).maybeSingle();
-  if (!trip) return { error: "Viaggio non trovato." };
+  if (!trip) return { error: await serverErr("Viaggio non trovato.") };
   const source = trip as Trip;
 
   const { data: dayRows } = await supabase
@@ -177,21 +178,21 @@ export async function translateTrip(tripId: string, languageCode: string): Promi
     ...d,
     activities: [...(d.activities ?? [])].sort((a, b) => a.activity_order - b.activity_order),
   }));
-  if (days.length === 0) return { error: "Il viaggio non ha ancora nessun giorno da tradurre." };
+  if (days.length === 0) return { error: await serverErr("Il viaggio non ha ancora nessun giorno da tradurre.") };
 
   const items = collectItems(source, days);
   const totalChars = items.reduce((sum, i) => sum + i.text.length, 0);
   if (items.length > MAX_TRANSLATION_ITEMS || totalChars > MAX_TRANSLATION_CHARS) {
-    return { error: "Il viaggio è troppo lungo per essere tradotto in un colpo solo. Prova a dividerlo." };
+    return { error: await serverErr("Il viaggio è troppo lungo per essere tradotto in un colpo solo. Prova a dividerlo.") };
   }
 
   const quota = await reserveAiCall("translation");
-  if (!quota.ok) return { error: quota.error };
+  if (!quota.ok) return { error: await serverErr(quota.error) };
 
   try {
     const { translated, missing } = await runTranslation(items, (chunk) => translateChunkWithAi(chunk, language.english));
     // Se nulla è stato tradotto è inutile creare la copia
-    if (translated.size === 0) return { error: "Non è stato possibile tradurre il viaggio. Riprova tra poco." };
+    if (translated.size === 0) return { error: await serverErr("Non è stato possibile tradurre il viaggio. Riprova tra poco.") };
 
     let groupId: string | null = source.group_id;
     if (!groupId) {
@@ -233,7 +234,7 @@ export async function translateTrip(tripId: string, languageCode: string): Promi
       .single();
     if (tripError || !newTrip) {
       console.error("[translateTrip] viaggio", tripError?.message);
-      return { error: "Non è stato possibile creare la copia tradotta. Riprova." };
+      return { error: await serverErr("Non è stato possibile creare la copia tradotta. Riprova.") };
     }
 
     const { data: newDays, error: daysError } = await supabase
@@ -251,7 +252,7 @@ export async function translateTrip(tripId: string, languageCode: string): Promi
     if (daysError) {
       console.error("[translateTrip] giorni", daysError.message);
       await supabase.from("trips").delete().eq("id", newTrip.id);
-      return { error: "Non è stato possibile creare la copia tradotta. Riprova." };
+      return { error: await serverErr("Non è stato possibile creare la copia tradotta. Riprova.") };
     }
     const dayIdByOrder = new Map((newDays ?? []).map((d) => [d.day_order, d.id as string]));
 
@@ -279,7 +280,7 @@ export async function translateTrip(tripId: string, languageCode: string): Promi
       if (activitiesError) {
         console.error("[translateTrip] attività", activitiesError.message);
         await supabase.from("trips").delete().eq("id", newTrip.id);
-        return { error: "Non è stato possibile creare la copia tradotta. Riprova." };
+        return { error: await serverErr("Non è stato possibile creare la copia tradotta. Riprova.") };
       }
     }
 
@@ -288,6 +289,6 @@ export async function translateTrip(tripId: string, languageCode: string): Promi
     return { tripId: newTrip.id as string, missing };
   } catch (error) {
     console.error("[translateTrip]", (error as Error).message);
-    return { error: "Non è stato possibile tradurre il viaggio. Riprova tra poco." };
+    return { error: await serverErr("Non è stato possibile tradurre il viaggio. Riprova tra poco.") };
   }
 }

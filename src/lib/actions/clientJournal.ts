@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { z } from "zod";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 
@@ -14,7 +15,7 @@ const countrySchema = z.string().trim().min(2).max(80);
 export async function listJournal(country: string): Promise<JournalResult<{ entries: JournalEntry[] }>> {
   const parsed = countrySchema.safeParse(country);
   const user = await getCachedUser();
-  if (!parsed.success || !user) return { ok: false, error: "Accesso non valido." };
+  if (!parsed.success || !user) return { ok: false, error: await serverErr("Accesso non valido.") };
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("client_journal")
@@ -26,7 +27,7 @@ export async function listJournal(country: string): Promise<JournalResult<{ entr
     .limit(300);
   if (error) {
     console.error("[clientJournal] list", error.message);
-    return { ok: false, error: NOT_READY };
+    return { ok: false, error: await serverErr(NOT_READY) };
   }
   const entries = ((data ?? []) as { id: string; place: string | null; entry_date: string; body: string; trip_id: string | null }[]).map((r) => ({
     id: r.id,
@@ -61,8 +62,8 @@ const addSchema = z.object({
 export async function addJournalEntry(input: z.input<typeof addSchema>): Promise<JournalResult<{ id: string }>> {
   const parsed = addSchema.safeParse(input);
   const user = await getCachedUser();
-  if (!user) return { ok: false, error: "Accesso non valido." };
-  if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "Dati non validi." };
+  if (!user) return { ok: false, error: await serverErr("Accesso non valido.") };
+  if (!parsed.success) return { ok: false, error: await serverErr(parsed.error.issues[0]?.message ?? "Dati non validi.") };
   const { country, place, tripId, entryDate, body } = parsed.data;
   const supabase = await createClient();
   const { data, error } = await supabase
@@ -72,17 +73,17 @@ export async function addJournalEntry(input: z.input<typeof addSchema>): Promise
     .single();
   if (error || !data) {
     console.error("[clientJournal] add", error?.message);
-    return { ok: false, error: error?.message?.includes("numero massimo") ? error.message : NOT_READY };
+    return { ok: false, error: await serverErr(error?.message?.includes("numero massimo") ? error.message : NOT_READY) };
   }
   return { ok: true, id: data.id as string };
 }
 
 export async function deleteJournalEntry(id: string): Promise<JournalResult> {
   const user = await getCachedUser();
-  if (!user || !z.string().uuid().safeParse(id).success) return { ok: false, error: "Accesso non valido." };
+  if (!user || !z.string().uuid().safeParse(id).success) return { ok: false, error: await serverErr("Accesso non valido.") };
   const supabase = await createClient();
   const { error } = await supabase.from("client_journal").delete().eq("id", id).eq("user_id", user.id);
-  return error ? { ok: false, error: "Non sono riuscito a eliminare la nota." } : { ok: true };
+  return error ? { ok: false, error: await serverErr("Non sono riuscito a eliminare la nota.") } : { ok: true };
 }
 
 // Quante note per luogo (nome in minuscolo), per le schede dei luoghi sotto il mappamondo

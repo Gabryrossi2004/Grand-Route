@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
@@ -46,7 +47,7 @@ export async function listAgencyItineraries(
   filter?: { kind: "country" | "italy"; key: string },
 ): Promise<{ ok: true; items: AgencyItinerary[] } | { ok: false; error: string; notReady?: boolean }> {
   const user = await getCachedUser();
-  if (!user) return { ok: false, error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { ok: false, error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const companyId = await companyIdOf(user.id);
   const supabase = await createClient();
   let query = supabase.from("agency_itineraries").select(COLUMNS).eq("owner_id", companyId).order("created_at", { ascending: false }).limit(300);
@@ -54,7 +55,7 @@ export async function listAgencyItineraries(
   const { data, error } = await query;
   if (error) {
     const notReady = error.code === "42P01" || error.code === "PGRST205";
-    return { ok: false, error: notReady ? NOT_READY : "Non sono riuscito a leggere gli itinerari. Riprova.", notReady };
+    return { ok: false, error: await serverErr(notReady ? NOT_READY : "Non sono riuscito a leggere gli itinerari. Riprova."), notReady };
   }
   return { ok: true, items: (data ?? []) as AgencyItinerary[] };
 }
@@ -91,17 +92,17 @@ const SaveFromTripInput = z.object({
 // «Salva come proposta»: il programma del viaggio (giorni e attività) diventa un itinerario della Libreria
 export async function saveTripAsItinerary(input: z.input<typeof SaveFromTripInput>): Promise<{ ok: true } | { ok: false; error: string }> {
   const parsed = SaveFromTripInput.safeParse(input);
-  if (!parsed.success) return { ok: false, error: "Controlla destinazione e titolo." };
+  if (!parsed.success) return { ok: false, error: await serverErr("Controlla destinazione e titolo.") };
   const user = await getCachedUser();
-  if (!user) return { ok: false, error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { ok: false, error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const companyId = await companyIdOf(user.id);
   const { tripId, kind, key, label, title, description, route } = parsed.data;
   const supabase = await createClient();
 
   const { data: trip } = await supabase.from("trips").select("id").eq("id", tripId).eq("owner_id", companyId).maybeSingle();
-  if (!trip) return { ok: false, error: "Viaggio non trovato." };
+  if (!trip) return { ok: false, error: await serverErr("Viaggio non trovato.") };
   const { data: days } = await supabase.from("trip_days").select("id, day_order, title").eq("trip_id", tripId).order("day_order");
-  if (!days || days.length === 0) return { ok: false, error: "Questo viaggio non ha ancora giorni da salvare." };
+  if (!days || days.length === 0) return { ok: false, error: await serverErr("Questo viaggio non ha ancora giorni da salvare.") };
   const { data: acts } = await supabase
     .from("activities")
     .select("trip_day_id, title, description, location, activity_type, details, start_time, activity_order")
@@ -133,7 +134,7 @@ export async function saveTripAsItinerary(input: z.input<typeof SaveFromTripInpu
     questions: [],
   };
   const checked = GeneratedItinerarySchema.safeParse(program);
-  if (!checked.success) return { ok: false, error: "Il programma di questo viaggio non si può salvare così com'è." };
+  if (!checked.success) return { ok: false, error: await serverErr("Il programma di questo viaggio non si può salvare così com'è.") };
 
   const { error } = await supabase.from("agency_itineraries").insert({
     owner_id: companyId,
@@ -148,7 +149,7 @@ export async function saveTripAsItinerary(input: z.input<typeof SaveFromTripInpu
     source_trip_id: tripId,
   });
   if (error) {
-    return { ok: false, error: error.code === "42P01" || error.code === "PGRST205" ? NOT_READY : "Non sono riuscito a salvare. Riprova." };
+    return { ok: false, error: await serverErr(error.code === "42P01" || error.code === "PGRST205" ? NOT_READY : "Non sono riuscito a salvare. Riprova.") };
   }
   revalidatePath("/dashboard/library");
   return { ok: true };
@@ -163,9 +164,9 @@ const UpdateInput = z.object({
 
 export async function updateAgencyItinerary(input: z.input<typeof UpdateInput>): Promise<{ ok: true } | { ok: false; error: string }> {
   const parsed = UpdateInput.safeParse(input);
-  if (!parsed.success) return { ok: false, error: "Il titolo deve avere almeno 2 caratteri." };
+  if (!parsed.success) return { ok: false, error: await serverErr("Il titolo deve avere almeno 2 caratteri.") };
   const user = await getCachedUser();
-  if (!user) return { ok: false, error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { ok: false, error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const companyId = await companyIdOf(user.id);
   const supabase = await createClient();
   const { error } = await supabase
@@ -173,32 +174,32 @@ export async function updateAgencyItinerary(input: z.input<typeof UpdateInput>):
     .update({ title: parsed.data.title, description: parsed.data.description || null, route: parsed.data.route || null })
     .eq("id", parsed.data.id)
     .eq("owner_id", companyId);
-  if (error) return { ok: false, error: "Non sono riuscito a salvare. Riprova." };
+  if (error) return { ok: false, error: await serverErr("Non sono riuscito a salvare. Riprova.") };
   revalidatePath("/dashboard/library");
   return { ok: true };
 }
 
 export async function deleteAgencyItinerary(id: string): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (!z.string().uuid().safeParse(id).success) return { ok: false, error: "Itinerario non valido." };
+  if (!z.string().uuid().safeParse(id).success) return { ok: false, error: await serverErr("Itinerario non valido.") };
   const user = await getCachedUser();
-  if (!user) return { ok: false, error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { ok: false, error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const companyId = await companyIdOf(user.id);
   const supabase = await createClient();
   const { error } = await supabase.from("agency_itineraries").delete().eq("id", id).eq("owner_id", companyId);
-  if (error) return { ok: false, error: "Non sono riuscito a eliminarlo. Riprova." };
+  if (error) return { ok: false, error: await serverErr("Non sono riuscito a eliminarlo. Riprova.") };
   revalidatePath("/dashboard/library");
   return { ok: true };
 }
 
 // «Crea il viaggio da questo itinerario» per un itinerario dell'agenzia
 export async function createTripFromAgencyItinerary(id: string): Promise<{ error: string }> {
-  if (!z.string().uuid().safeParse(id).success) return { error: "Itinerario non valido." };
+  if (!z.string().uuid().safeParse(id).success) return { error: await serverErr("Itinerario non valido.") };
   const user = await getCachedUser();
-  if (!user) return { error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const companyId = await companyIdOf(user.id);
   const supabase = await createClient();
   const { data } = await supabase.from("agency_itineraries").select(COLUMNS).eq("id", id).eq("owner_id", companyId).maybeSingle();
-  if (!data) return { error: "Itinerario non trovato." };
+  if (!data) return { error: await serverErr("Itinerario non trovato.") };
   const it = data as AgencyItinerary;
   const { createTripFromProposals } = await import("@/app/dashboard/trips/new/zefiroActions");
   return createTripFromProposals({

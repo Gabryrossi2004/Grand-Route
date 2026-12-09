@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { ACCEPT_MESSAGES } from "@/lib/teamInvite";
@@ -18,13 +19,13 @@ async function inviteInfo(token: string): Promise<InviteInfo> {
 export async function joinTeamSignup(token: string, _prev: JoinState, formData: FormData): Promise<JoinState> {
   const fullName = String(formData.get("fullName") ?? "").trim();
   const password = String(formData.get("password") ?? "");
-  if (fullName.length < 2) return { error: "Scrivi nome e cognome." };
-  if (password.length < 8) return { error: "La password deve avere almeno 8 caratteri." };
-  if (!formData.get("acceptTerms")) return { error: "Devi accettare i Termini di Servizio e l'Informativa sulla Privacy." };
+  if (fullName.length < 2) return { error: await serverErr("Scrivi nome e cognome.") };
+  if (password.length < 8) return { error: await serverErr("La password deve avere almeno 8 caratteri.") };
+  if (!formData.get("acceptTerms")) return { error: await serverErr("Devi accettare i Termini di Servizio e l'Informativa sulla Privacy.") };
 
   const info = await inviteInfo(token);
-  if (!info) return { error: ACCEPT_MESSAGES.non_trovato };
-  if (info.state !== "valido") return { error: ACCEPT_MESSAGES[info.state === "usato" ? "usato" : info.state === "scaduto" ? "scaduto" : "revocato"] };
+  if (!info) return { error: await serverErr(ACCEPT_MESSAGES.non_trovato) };
+  if (info.state !== "valido") return { error: await serverErr(ACCEPT_MESSAGES[info.state === "usato" ? "usato" : info.state === "scaduto" ? "scaduto" : "revocato"]) };
 
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
@@ -35,22 +36,22 @@ export async function joinTeamSignup(token: string, _prev: JoinState, formData: 
   });
   if (error) {
     if (/registered|exists/i.test(error.message)) {
-      return { error: "Questa email ha già un account: accedi con la tua password e poi riapri questo link." };
+      return { error: await serverErr("Questa email ha già un account: accedi con la tua password e poi riapri questo link.") };
     }
-    return { error: error.message };
+    return { error: await serverErr(error.message) };
   }
   if (!data.session) return { checkEmail: true };
 
   const { data: outcome } = await supabase.rpc("accept_team_invite");
   if (outcome === "ok" || outcome === "gia_membro") redirect("/dashboard");
-  return { error: ACCEPT_MESSAGES[String(outcome)] ?? "Account creato, ma non sono riuscito a farti entrare nel team. Riprova ad accedere." };
+  return { error: await serverErr(ACCEPT_MESSAGES[String(outcome)] ?? "Account creato, ma non sono riuscito a farti entrare nel team. Riprova ad accedere.") };
 }
 
 // Chi ha già un account (senza dati propri) ed è collegato con l'email dell'invito
 export async function joinTeamAsCurrentUser(token: string): Promise<{ error: string } | undefined> {
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("accept_team_invite", { p_token: token });
-  if (error) return { error: "Serve l'aggiornamento del database (migrazione 0075)." };
+  if (error) return { error: await serverErr("Serve l'aggiornamento del database (migrazione 0075).") };
   if (data === "ok" || data === "gia_membro") redirect("/dashboard");
-  return { error: ACCEPT_MESSAGES[String(data)] ?? "Non è stato possibile entrare nel team." };
+  return { error: await serverErr(ACCEPT_MESSAGES[String(data)] ?? "Non è stato possibile entrare nel team.") };
 }

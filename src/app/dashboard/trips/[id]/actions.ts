@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { reserveAiCall, MAX_DRAFT_CHARS, tooLongMessage } from "@/lib/aiQuota";
 import { loadAiRules } from "@/lib/aiRulesServer";
 import { revalidatePath } from "next/cache";
@@ -212,7 +213,7 @@ export async function updateTripInfo(tripId: string, formData: FormData): Promis
   const priceCommission = formData.get("price_commission") ? Number(formData.get("price_commission")) : null;
   const titleColor = String(formData.get("title_color") ?? "").trim() || null;
 
-  if (!title) return { error: "Il titolo non può essere vuoto." };
+  if (!title) return { error: await serverErr("Il titolo non può essere vuoto.") };
 
   const { data: updated, error } = await supabase
     .from("trips")
@@ -233,7 +234,7 @@ export async function updateTripInfo(tripId: string, formData: FormData): Promis
 
   if (error) {
     console.error("[updateTripInfo]", error.message);
-    return { error: "Non è stato possibile salvare le informazioni. Riprova." };
+    return { error: await serverErr("Non è stato possibile salvare le informazioni. Riprova.") };
   }
 
   revalidatePath(`/dashboard/trips/${tripId}`);
@@ -320,7 +321,7 @@ export async function deleteTrip(tripId: string): Promise<{ error: string } | un
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) {
-    return { error: "Sessione scaduta: ricarica la pagina ed effettua di nuovo l'accesso." };
+    return { error: await serverErr("Sessione scaduta: ricarica la pagina ed effettua di nuovo l'accesso.") };
   }
 
   const { error, count } = await supabase
@@ -329,11 +330,11 @@ export async function deleteTrip(tripId: string): Promise<{ error: string } | un
     .eq("id", tripId);
 
   if (error) {
-    return { error: "Impossibile eliminare il viaggio: " + error.message };
+    return { error: await serverErr("Impossibile eliminare il viaggio: ") + error.message };
   }
   if (!count) {
     return {
-      error: "Il viaggio non risulta eliminabile da questo account (non ne sei il proprietario o non esiste più).",
+      error: await serverErr("Il viaggio non risulta eliminabile da questo account (non ne sei il proprietario o non esiste più)."),
     };
   }
 
@@ -354,17 +355,17 @@ export async function deleteTripVariant(
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) {
-    return { error: "Sessione scaduta: ricarica la pagina ed effettua di nuovo l'accesso." };
+    return { error: await serverErr("Sessione scaduta: ricarica la pagina ed effettua di nuovo l'accesso.") };
   }
 
   const { error, count } = await supabase.from("trips").delete({ count: "exact" }).eq("id", variantId);
 
   if (error) {
-    return { error: "Impossibile eliminare la variante: " + error.message };
+    return { error: await serverErr("Impossibile eliminare la variante: ") + error.message };
   }
   if (!count) {
     return {
-      error: "La variante non risulta eliminabile da questo account (non ne sei il proprietario o non esiste più).",
+      error: await serverErr("La variante non risulta eliminabile da questo account (non ne sei il proprietario o non esiste più)."),
     };
   }
 
@@ -412,7 +413,7 @@ export async function saveDayBlock(tripId: string, dayId: string, html: string):
 
   if (first) {
     const { error } = await supabase.from("activities").update({ description: empty ? null : clean }).eq("id", first.id);
-    if (error) return { error: "Non è stato possibile salvare." };
+    if (error) return { error: await serverErr("Non è stato possibile salvare.") };
   } else if (!empty) {
     const { error } = await supabase.from("activities").insert({
       trip_day_id: dayId,
@@ -422,7 +423,7 @@ export async function saveDayBlock(tripId: string, dayId: string, html: string):
       details: {},
       activity_order: 0,
     });
-    if (error) return { error: "Non è stato possibile salvare." };
+    if (error) return { error: await serverErr("Non è stato possibile salvare.") };
   }
   revalidatePath(`/dashboard/trips/${tripId}`);
   return { ok: true };
@@ -556,7 +557,7 @@ export async function addActivity(tripId: string, dayId: string, formData: FormD
   const supabase = await createClient();
 
   const title = String(formData.get("title") ?? "").trim();
-  if (!title) return { error: "Scrivi il titolo dell'attività." };
+  if (!title) return { error: await serverErr("Scrivi il titolo dell'attività.") };
 
   const startTime = String(formData.get("start_time") ?? "") || null;
   const description = String(formData.get("description") ?? "").trim() || null;
@@ -585,7 +586,7 @@ export async function addActivity(tripId: string, dayId: string, formData: FormD
   });
   if (insertError) {
     console.error("[addActivity]", insertError.message);
-    return { error: "Non è stato possibile salvare l'attività. Riprova; se continua, ricarica la pagina." };
+    return { error: await serverErr("Non è stato possibile salvare l'attività. Riprova; se continua, ricarica la pagina.") };
   }
 
   if (activityType === "alloggio") {
@@ -601,7 +602,7 @@ export async function addActivity(tripId: string, dayId: string, formData: FormD
 export async function updateActivity(tripId: string, activityId: string, formData: FormData): Promise<{ ok: true } | { error: string }> {
   const supabase = await createClient();
   const title = String(formData.get("title") ?? "").trim();
-  if (!title) return { error: "Scrivi il titolo dell'attività." };
+  if (!title) return { error: await serverErr("Scrivi il titolo dell'attività.") };
 
   const startTime = String(formData.get("start_time") ?? "") || null;
   const description = String(formData.get("description") ?? "").trim() || null;
@@ -623,10 +624,10 @@ export async function updateActivity(tripId: string, activityId: string, formDat
     .select("id");
   if (updateError) {
     console.error("[updateActivity]", updateError.message);
-    return { error: "Non è stato possibile salvare le modifiche. Riprova; se continua, ricarica la pagina." };
+    return { error: await serverErr("Non è stato possibile salvare le modifiche. Riprova; se continua, ricarica la pagina.") };
   }
   if (!updated || updated.length === 0) {
-    return { error: "Questa attività non esiste più (forse è stata eliminata). Ricarica la pagina." };
+    return { error: await serverErr("Questa attività non esiste più (forse è stata eliminata). Ricarica la pagina.") };
   }
 
   revalidatePath(`/dashboard/trips/${tripId}`);
@@ -756,13 +757,13 @@ export async function uploadDocument(
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: SESSION_EXPIRED };
+  if (!user) return { error: await serverErr(SESSION_EXPIRED) };
   const companyId = await companyIdOf(user.id);
 
   const file = formData.get("file");
-  if (!(file instanceof File) || file.size === 0) return { error: NO_FILE };
+  if (!(file instanceof File) || file.size === 0) return { error: await serverErr(NO_FILE) };
   const fileError = validateDocumentFile(file) ?? (await verifyFileSignature(file, true));
-  if (fileError) return { error: fileError };
+  if (fileError) return { error: await serverErr(fileError) };
 
   const filePath = `${companyId}/${tripId}/${Date.now()}-${safeStorageName(file.name)}`;
 
@@ -772,7 +773,7 @@ export async function uploadDocument(
 
   if (uploadError) {
     console.error("[uploadDocument]", uploadError.message);
-    return { error: UPLOAD_FAILED };
+    return { error: await serverErr(UPLOAD_FAILED) };
   }
 
   const { error: insertError } = await supabase.from("documents").insert({
@@ -785,7 +786,7 @@ export async function uploadDocument(
   if (insertError) {
     console.error("[uploadDocument] salvataggio:", insertError.message);
     await supabase.storage.from("trip-documents").remove([filePath]);
-    return { error: UPLOAD_NOT_SAVED };
+    return { error: await serverErr(UPLOAD_NOT_SAVED) };
   }
 
   revalidatePath(`/dashboard/trips/${tripId}`);
@@ -829,7 +830,7 @@ export async function setDocumentVisibility(tripId: string, documentId: string, 
 
 // Zefiro nell'area clienti, per un viaggio: come nelle Impostazioni, sempre acceso o spento.
 export async function setTripClientZefiro(tripId: string, mode: string) {
-  if (!["default", "on", "off"].includes(mode)) return { error: "Valore non valido." };
+  if (!["default", "on", "off"].includes(mode)) return { error: await serverErr("Valore non valido.") };
   const supabase = await createClient();
   const { error } = await supabase.from("trips").update({ client_zefiro: mode }).eq("id", tripId);
   if (error) {
@@ -865,13 +866,13 @@ export async function uploadDocumentCover(
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: SESSION_EXPIRED };
+  if (!user) return { error: await serverErr(SESSION_EXPIRED) };
   const companyId = await companyIdOf(user.id);
 
   const file = formData.get("file");
-  if (!(file instanceof File) || file.size === 0) return { error: NO_FILE };
+  if (!(file instanceof File) || file.size === 0) return { error: await serverErr(NO_FILE) };
   const fileError = validateImageFile(file) ?? (await verifyFileSignature(file));
-  if (fileError) return { error: fileError };
+  if (fileError) return { error: await serverErr(fileError) };
 
   const { data: existing } = await supabase
     .from("documents")
@@ -885,7 +886,7 @@ export async function uploadDocumentCover(
     .upload(coverPath, file, { contentType: (await detectFileMime(file)) ?? (file.type || undefined) });
   if (uploadError) {
     console.error("[uploadDocumentCover]", uploadError.message);
-    return { error: UPLOAD_FAILED };
+    return { error: await serverErr(UPLOAD_FAILED) };
   }
 
   const { error: updateError } = await supabase
@@ -895,7 +896,7 @@ export async function uploadDocumentCover(
   if (updateError) {
     console.error("[uploadDocumentCover] salvataggio:", updateError.message);
     await supabase.storage.from("trip-documents").remove([coverPath]);
-    return { error: UPLOAD_NOT_SAVED };
+    return { error: await serverErr(UPLOAD_NOT_SAVED) };
   }
 
   if (existing?.cover_image_path) {
@@ -924,13 +925,13 @@ export async function uploadActivityPhoto(
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: SESSION_EXPIRED };
+  if (!user) return { error: await serverErr(SESSION_EXPIRED) };
   const companyId = await companyIdOf(user.id);
 
   const file = formData.get("photo");
-  if (!(file instanceof File) || file.size === 0) return { error: NO_FILE };
+  if (!(file instanceof File) || file.size === 0) return { error: await serverErr(NO_FILE) };
   const fileError = validateImageFile(file) ?? (await verifyFileSignature(file));
-  if (fileError) return { error: fileError };
+  if (fileError) return { error: await serverErr(fileError) };
 
   const filePath = `${companyId}/activities/${activityId}/${Date.now()}-${safeStorageName(file.name)}`;
 
@@ -940,7 +941,7 @@ export async function uploadActivityPhoto(
 
   if (uploadError) {
     console.error("[uploadActivityPhoto]", uploadError.message);
-    return { error: UPLOAD_FAILED };
+    return { error: await serverErr(UPLOAD_FAILED) };
   }
 
   const { data } = supabase.storage.from("public-assets").getPublicUrl(filePath);
@@ -951,7 +952,7 @@ export async function uploadActivityPhoto(
   if (insertError) {
     console.error("[uploadActivityPhoto] salvataggio:", insertError.message);
     await supabase.storage.from("public-assets").remove([filePath]);
-    return { error: UPLOAD_NOT_SAVED };
+    return { error: await serverErr(UPLOAD_NOT_SAVED) };
   }
 
   revalidatePath(`/dashboard/trips/${tripId}`);
@@ -973,13 +974,13 @@ export async function uploadCover(tripId: string, formData: FormData): Promise<{
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: SESSION_EXPIRED };
+  if (!user) return { error: await serverErr(SESSION_EXPIRED) };
   const companyId = await companyIdOf(user.id);
 
   const file = formData.get("cover");
-  if (!(file instanceof File) || file.size === 0) return { error: NO_FILE };
+  if (!(file instanceof File) || file.size === 0) return { error: await serverErr(NO_FILE) };
   const fileError = validateImageFile(file) ?? (await verifyFileSignature(file));
-  if (fileError) return { error: fileError };
+  if (fileError) return { error: await serverErr(fileError) };
 
   const filePath = `${companyId}/trips/${tripId}/cover-${Date.now()}-${safeStorageName(file.name)}`;
 
@@ -989,7 +990,7 @@ export async function uploadCover(tripId: string, formData: FormData): Promise<{
 
   if (uploadError) {
     console.error("[uploadCover]", uploadError.message);
-    return { error: UPLOAD_FAILED };
+    return { error: await serverErr(UPLOAD_FAILED) };
   }
 
   const { data } = supabase.storage.from("public-assets").getPublicUrl(filePath);
@@ -1001,7 +1002,7 @@ export async function uploadCover(tripId: string, formData: FormData): Promise<{
   if (updateError) {
     console.error("[uploadCover] salvataggio:", updateError.message);
     await supabase.storage.from("public-assets").remove([filePath]);
-    return { error: UPLOAD_NOT_SAVED };
+    return { error: await serverErr(UPLOAD_NOT_SAVED) };
   }
 
   revalidatePath(`/dashboard/trips/${tripId}`);
@@ -1285,7 +1286,7 @@ export async function applyAiItineraryDraft(
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Non autenticato." };
+  if (!user) return { error: await serverErr("Non autenticato.") };
   const companyId = await companyIdOf(user.id);
 
   let draftText = String(formData.get("draft_text") ?? "").trim();
@@ -1295,7 +1296,7 @@ export async function applyAiItineraryDraft(
   if (draftFile instanceof File && draftFile.size > 0) {
     if (draftFile.type.startsWith("image/")) {
       const validationError = validateImageFile(draftFile) ?? (await verifyFileSignature(draftFile));
-      if (validationError) return { error: validationError };
+      if (validationError) return { error: await serverErr(validationError) };
       const buffer = Buffer.from(await draftFile.arrayBuffer());
       image = {
         base64: buffer.toString("base64"),
@@ -1303,23 +1304,23 @@ export async function applyAiItineraryDraft(
       };
     } else if (draftFile.name.toLowerCase().endsWith(".csv")) {
       const validationError = validateSpreadsheetFile(draftFile);
-      if (validationError) return { error: validationError };
+      if (validationError) return { error: await serverErr(validationError) };
       const buffer = Buffer.from(await draftFile.arrayBuffer());
       draftText = [draftText, buffer.toString("utf-8")].filter(Boolean).join("\n\n");
     } else if (draftFile.name.toLowerCase().endsWith(".txt") || draftFile.name.toLowerCase().endsWith(".md")) {
       const validationError = validateTextFile(draftFile);
-      if (validationError) return { error: validationError };
+      if (validationError) return { error: await serverErr(validationError) };
       const buffer = Buffer.from(await draftFile.arrayBuffer());
       draftText = [draftText, buffer.toString("utf-8")].filter(Boolean).join("\n\n");
     } else if (draftFile.name.toLowerCase().endsWith(".xlsx")) {
       const validationError = validateSpreadsheetFile(draftFile);
-      if (validationError) return { error: validationError };
+      if (validationError) return { error: await serverErr(validationError) };
       const buffer = Buffer.from(await draftFile.arrayBuffer());
       let fileText: string;
       try {
         fileText = await parseExcelToText(buffer);
       } catch {
-        return { error: "Non sono riuscito a leggere il file Excel. Controlla che sia un file .xlsx valido." };
+        return { error: await serverErr("Non sono riuscito a leggere il file Excel. Controlla che sia un file .xlsx valido.") };
       }
       draftText = [draftText, fileText].filter(Boolean).join("\n\n");
     } else {
@@ -1331,7 +1332,7 @@ export async function applyAiItineraryDraft(
   }
 
   if (!draftText && !image) {
-    return { error: "Incolla un testo, oppure carica un file Excel o una foto della bozza." };
+    return { error: await serverErr("Incolla un testo, oppure carica un file Excel o una foto della bozza.") };
   }
 
   // Risposte dell'agente alle domande dell'AI (secondo giro): si aggiungono
@@ -1340,7 +1341,7 @@ export async function applyAiItineraryDraft(
   if (clarifications) {
     draftText = `${draftText}\n\nCHIARIMENTI DELL'AGENTE (risposte alle tue domande):\n${clarifications}`.trim();
   }
-  if (draftText.length > MAX_DRAFT_CHARS) return { error: tooLongMessage(MAX_DRAFT_CHARS) };
+  if (draftText.length > MAX_DRAFT_CHARS) return { error: await serverErr(tooLongMessage(MAX_DRAFT_CHARS)) };
 
   const promptStyleId = String(formData.get("prompt_style_id") ?? "") || null;
 
@@ -1358,7 +1359,7 @@ export async function applyAiItineraryDraft(
     ]);
   const styleInstructions = styleRow?.prompt_text ?? null;
 
-  if (!trip) return { error: "Viaggio non trovato." };
+  if (!trip) return { error: await serverErr("Viaggio non trovato.") };
   // Un viaggio creato con le date ha già i suoi giorni, ma vuoti: quelli si
   // possono sostituire. Si rifiuta solo se c'è già del contenuto da non
   // sovrascrivere.
@@ -1370,7 +1371,7 @@ export async function applyAiItineraryDraft(
       .in("trip_day_id", existingDayIds);
     if ((existingActivitiesCount ?? 0) > 0) {
       return {
-        error: "Questo viaggio ha già delle attività: la generazione automatica è pensata solo per un itinerario vuoto.",
+        error: await serverErr("Questo viaggio ha già delle attività: la generazione automatica è pensata solo per un itinerario vuoto."),
       };
     }
   }
@@ -1397,7 +1398,7 @@ export async function applyAiItineraryDraft(
   }
 
   const quota = await reserveAiCall("itinerary");
-  if (!quota.ok) return { error: quota.error };
+  if (!quota.ok) return { error: await serverErr(quota.error) };
 
   let generated;
   try {
@@ -1421,7 +1422,7 @@ export async function applyAiItineraryDraft(
       allowQuestions: !clarifications,
     });
   } catch {
-    return { error: "Non è stato possibile generare l'itinerario. Riprova, magari con un testo più chiaro." };
+    return { error: await serverErr("Non è stato possibile generare l'itinerario. Riprova, magari con un testo più chiaro.") };
   }
 
   // L'AI ha dei dubbi importanti: restituisce le domande, senza toccare il viaggio.
@@ -1429,7 +1430,7 @@ export async function applyAiItineraryDraft(
     return { error: null, questions: generated.questions };
   }
   if (generated.days.length === 0) {
-    return { error: "Non è stato possibile ricavare dei giorni dalla bozza. Prova con un testo più chiaro." };
+    return { error: await serverErr("Non è stato possibile ricavare dei giorni dalla bozza. Prova con un testo più chiaro.") };
   }
 
   const sortedDays = [...generated.days].sort((a, b) => a.day_index - b.day_index);

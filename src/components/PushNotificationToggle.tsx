@@ -141,13 +141,13 @@ export default function PushNotificationToggle() {
           onClick={async () => {
             setTestMsg(null);
             setPending(true);
-            const r = await sendTestPush().catch(() => ({ ok: false, sent: 0, error: "Non è stato possibile inviarla." }));
+            const r = await sendTestPush().catch(() => ({ ok: false, sent: 0, error: t("push.testFailed") }));
             setPending(false);
-            setTestMsg(r.ok ? "Notifica inviata: dovrebbe arrivare tra pochi secondi." : (r.error ?? "Errore"));
+            setTestMsg(r.ok ? t("push.testSent") : (r.error ?? t("push.error")));
           }}
           className="mt-2 block text-xs font-medium text-gr-primary underline disabled:opacity-60"
         >
-          Invia una notifica di prova
+          {t("push.test")}
         </button>
       )}
       {status === "on" && native && (
@@ -158,13 +158,13 @@ export default function PushNotificationToggle() {
             setTestMsg(null);
             setPending(true);
             const app = nativeAppFromUserAgent(navigator.userAgent);
-            const r = await sendTestPush(app === "viaggi" ? "client" : "pro").catch(() => ({ ok: false, sent: 0, error: "Non è stato possibile inviarla." }));
+            const r = await sendTestPush(app === "viaggi" ? "client" : "pro").catch(() => ({ ok: false, sent: 0, error: t("push.testFailed") }));
             setPending(false);
-            setTestMsg(r.ok ? "Notifica inviata solo a quest'app: dovrebbe arrivare tra pochi secondi." : (r.error ?? "Errore"));
+            setTestMsg(r.ok ? t("push.testSentApp") : (r.error ?? t("push.error")));
           }}
           className="mt-1 block text-xs font-medium text-gr-primary underline disabled:opacity-60"
         >
-          Prova una notifica solo per quest&apos;app
+          {t("push.testApp")}
         </button>
       )}
       {testMsg && <p className="mt-1 text-xs text-slate-600">{testMsg}</p>}

@@ -289,6 +289,12 @@ export const entries = {
   },
   "push.enable": { it: "Attiva notifiche su questo dispositivo", en: "Turn on notifications on this device" },
   "push.disable": { it: "Disattiva su questo dispositivo", en: "Turn off on this device" },
+  "push.testFailed": { it: "Non è stato possibile inviarla.", en: "It couldn't be sent." },
+  "push.testSent": { it: "Notifica inviata: dovrebbe arrivare tra pochi secondi.", en: "Notification sent: it should arrive in a few seconds." },
+  "push.testSentApp": { it: "Notifica inviata solo a quest'app: dovrebbe arrivare tra pochi secondi.", en: "Notification sent to this app only: it should arrive in a few seconds." },
+  "push.error": { it: "Errore", en: "Error" },
+  "push.test": { it: "Invia una notifica di prova", en: "Send a test notification" },
+  "push.testApp": { it: "Prova una notifica solo per quest'app", en: "Try a notification for this app only" },
   "push.enableError": {
     it: "Non è stato possibile attivare le notifiche su questo dispositivo.",
     en: "Notifications could not be turned on for this device.",

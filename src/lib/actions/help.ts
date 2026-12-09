@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { revalidatePath } from "next/cache";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 import { getNetworkUser } from "@/lib/team";
@@ -63,11 +64,11 @@ function refresh() {
 
 export async function askHelp(input: { question: string; page?: string | null; context?: string | null }): Promise<HelpResult> {
   const question = clean(input.question, 800);
-  if (question.length < 3) return { ok: false, error: "Scrivi la tua domanda." };
+  if (question.length < 3) return { ok: false, error: await serverErr("Scrivi la tua domanda.") };
   const page = clean(input.page, 200) || null;
   const context = clean(input.context, 120) || null;
   const user = await getCachedUser();
-  if (!user) return { ok: false, error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { ok: false, error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const supabase = await createClient();
   const who = await askerName();
 
@@ -76,7 +77,7 @@ export async function askHelp(input: { question: string; page?: string | null; c
     .insert({ question, page, context, asker_name: who || null })
     .select("id")
     .single();
-  if (error || !row) return { ok: false, error: NOT_READY };
+  if (error || !row) return { ok: false, error: await serverErr(NOT_READY) };
   const id = (row as { id: string }).id;
 
   // 1) una risposta del team quasi identica: gratis e immediata
@@ -138,14 +139,14 @@ export async function helpFeedback(id: string, helpful: boolean): Promise<{ ok: 
 // Un'idea o qualcosa che manca: va dritta al team, senza AI
 export async function sendIdea(input: { text: string; page?: string | null; context?: string | null }): Promise<{ ok: true } | { ok: false; error: string }> {
   const text = clean(input.text, 800);
-  if (text.length < 3) return { ok: false, error: "Scrivi la tua idea." };
+  if (text.length < 3) return { ok: false, error: await serverErr("Scrivi la tua idea.") };
   const supabase = await createClient();
   const who = await askerName();
   const page = clean(input.page, 200) || null;
   const { error } = await supabase
     .from("help_questions")
     .insert({ question: text, kind: "idea", status: "in_attesa", page, context: clean(input.context, 120) || null, asker_name: who || null });
-  if (error) return { ok: false, error: NOT_READY };
+  if (error) return { ok: false, error: await serverErr(NOT_READY) };
   await notifyTeam(text, who, page, "idea");
   refresh();
   return { ok: true };

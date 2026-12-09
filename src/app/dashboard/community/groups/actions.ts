@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -9,12 +10,12 @@ export async function createGroup(_prevState: { error?: string } | undefined, fo
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Devi essere loggato." };
+  if (!user) return { error: await serverErr("Devi essere loggato.") };
 
   const name = String(formData.get("name") ?? "").trim();
   const description = String(formData.get("description") ?? "").trim() || null;
-  if (!name) return { error: "Il nome del gruppo è obbligatorio." };
-  if (name.length > 80) return { error: "Il nome del gruppo è troppo lungo (massimo 80 caratteri)." };
+  if (!name) return { error: await serverErr("Il nome del gruppo è obbligatorio.") };
+  if (name.length > 80) return { error: await serverErr("Il nome del gruppo è troppo lungo (massimo 80 caratteri).") };
   const isOpen = String(formData.get("visibility") ?? "open") === "open";
   const categoryRaw = String(formData.get("category") ?? "");
   const category = ["hotel", "tour", "trasporti", "esperienze", "destinazioni", "fornitori", "altro"].includes(categoryRaw)
@@ -28,7 +29,7 @@ export async function createGroup(_prevState: { error?: string } | undefined, fo
     .single();
 
   if (error || !group) {
-    return { error: "Errore durante la creazione del gruppo." };
+    return { error: await serverErr("Errore durante la creazione del gruppo.") };
   }
 
   revalidatePath("/dashboard/community/groups");
@@ -38,13 +39,13 @@ export async function createGroup(_prevState: { error?: string } | undefined, fo
 export async function joinGroupByToken(_prevState: { error?: string } | undefined, formData: FormData) {
   const supabase = await createClient();
   const raw = String(formData.get("token") ?? "").trim();
-  if (!raw) return { error: "Inserisci un link o un codice di invito." };
+  if (!raw) return { error: await serverErr("Inserisci un link o un codice di invito.") };
 
   const token = raw.split("/").filter(Boolean).pop() ?? raw;
 
   const { data: groupId, error } = await supabase.rpc("redeem_community_invite", { p_token: token });
   if (error || !groupId) {
-    return { error: error?.message || "Invito non valido." };
+    return { error: await serverErr(error?.message || "Invito non valido.") };
   }
 
   revalidatePath("/dashboard/community/groups");

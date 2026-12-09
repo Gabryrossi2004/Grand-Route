@@ -5,8 +5,10 @@ import { usePathname, useRouter } from "next/navigation";
 import { ArrowLeft, ClipboardCheck, EyeOff, Languages, Lightbulb, ListPlus, ListTodo, MessageCircleQuestion, PencilLine, Route, Settings, TextCursorInput, Wand2 } from "lucide-react";
 import HelpAsk from "@/components/help/HelpAsk";
 import Zefiro from "@/components/Zefiro";
-import { ASSISTANT_NAME } from "@/lib/assistant";
 import { setAvatarVisible } from "@/app/dashboard/settings/actions";
+import { useTexts } from "@/components/I18nProvider";
+import Bold from "@/lib/i18n/Bold";
+import { ZFLOAT_TEXTS } from "./zefiroFloating.texts";
 
 const POSITION_KEY = "zefiro:pos";
 const SEEN_KEY = "zefiro:seen";
@@ -49,6 +51,7 @@ function readStored(): { fx: number; fy: number } | null {
 // vuole (la posizione viene ricordata su questo dispositivo) e, con un clic,
 // apre le sue azioni. Si nasconde dalle Impostazioni (o dal suo menu).
 export default function ZefiroFloating() {
+  const t = useTexts(ZFLOAT_TEXTS);
   const pathname = usePathname();
   const router = useRouter();
 
@@ -258,9 +261,9 @@ export default function ZefiroFloating() {
       <div
         role="button"
         tabIndex={0}
-        aria-label={`${ASSISTANT_NAME}: trascinami o clicca per chiedere aiuto`}
+        aria-label={t("aria")}
         aria-expanded={menuOpen}
-        title={`${ASSISTANT_NAME}: trascinami dove vuoi, clicca per chiedermi aiuto`}
+        title={t("title")}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={(event) => finishDrag(event)}
@@ -282,7 +285,7 @@ export default function ZefiroFloating() {
             menuBelow ? "top-full mt-2" : "bottom-full mb-2"
           } ${menuRight ? "right-0" : "left-0"}`}
         >
-          Ciao, sono <strong>{ASSISTANT_NAME}</strong>! Trascinami dove vuoi e cliccami quando ti serve una mano.
+          <Bold text={t("hint")} />
         </div>
       )}
 
@@ -293,7 +296,7 @@ export default function ZefiroFloating() {
           } ${menuRight ? "right-0" : "left-0"}`}
         >
           <button type="button" onClick={() => setHelpMode(null)} className="mb-2 inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-gr-primary">
-            <ArrowLeft size={13} aria-hidden /> Indietro
+            <ArrowLeft size={13} aria-hidden /> {t("back")}
           </button>
           <HelpAsk key={helpMode} mode={helpMode} collapsed={false} autoFocus context={`zefiro: ${pathname}`} />
         </div>
@@ -306,81 +309,81 @@ export default function ZefiroFloating() {
             menuBelow ? "top-full mt-2" : "bottom-full mb-2"
           } ${menuRight ? "right-0" : "left-0"}`}
         >
-          <p className="px-3 pb-1 pt-1.5 text-xs text-slate-500">Ciao! Come posso aiutarti?</p>
+          <p className="px-3 pb-1 pt-1.5 text-xs text-slate-500">{t("howCanIHelp")}</p>
           <button type="button" role="menuitem" onClick={() => setHelpMode("question")} className={itemClass}>
             <MessageCircleQuestion size={16} className="shrink-0 text-gr-accent-strong" />
             <span>
-              Come funziona…?
-              <span className="block text-[11px] text-slate-500">Chiedimi un dubbio sul sito</span>
+              {t("howWorks")}
+              <span className="block text-[11px] text-slate-500">{t("howWorksSub")}</span>
             </span>
           </button>
           <button type="button" role="menuitem" onClick={() => setHelpMode("idea")} className={itemClass}>
             <Lightbulb size={16} className="shrink-0 text-gr-accent-strong" />
             <span>
-              Un&apos;idea o manca qualcosa?
-              <span className="block text-[11px] text-slate-500">Arriva al team di Grand Route</span>
+              {t("idea")}
+              <span className="block text-[11px] text-slate-500">{t("ideaSub")}</span>
             </span>
           </button>
           <div className="my-1 border-t border-gr-sand" />
-          {!onTripPage && <p className="px-3 pb-0.5 pt-1 text-xs font-medium text-slate-500">Nuovo viaggio</p>}
+          {!onTripPage && <p className="px-3 pb-0.5 pt-1 text-xs font-medium text-slate-500">{t("newTrip")}</p>}
           {!onTripPage && (
             <>
               <button type="button" role="menuitem" onClick={() => startNewTrip("genera")} className={itemClass}>
                 <Wand2 size={16} className="shrink-0 text-gr-primary" />
                 <span>
-                  Genera itinerario
-                  <span className="block text-[11px] text-slate-500">Creato con AI</span>
+                  {t("generate")}
+                  <span className="block text-[11px] text-slate-500">{t("generateSub")}</span>
                 </span>
               </button>
               <button type="button" role="menuitem" onClick={() => startNewTrip("proposte")} className={itemClass}>
                 <Route size={16} className="shrink-0 text-emerald-700" />
                 <span>
-                  Consulta proposte
-                  <span className="block text-[11px] text-slate-500">Itinerari pronti, gratis</span>
+                  {t("proposals")}
+                  <span className="block text-[11px] text-slate-500">{t("proposalsSub")}</span>
                 </span>
               </button>
             </>
           )}
           {onTripPage && (
             <>
-              <p className="px-3 pb-0.5 pt-1 text-xs font-medium text-slate-500">Per questo viaggio</p>
+              <p className="px-3 pb-0.5 pt-1 text-xs font-medium text-slate-500">{t("forThisTrip")}</p>
               <button type="button" role="menuitem" onClick={() => tripAction("trip-generate")} className={itemClass}>
                 <Wand2 size={16} className="shrink-0 text-gr-primary" />
                 <span>
-                  Genera itinerario
-                  <span className="block text-[11px] text-slate-500">Creato con AI</span>
+                  {t("generate")}
+                  <span className="block text-[11px] text-slate-500">{t("generateSub")}</span>
                 </span>
               </button>
               <button type="button" role="menuitem" onClick={() => tripAction("trip-proposals")} className={itemClass}>
                 <Route size={16} className="shrink-0 text-emerald-700" />
                 <span>
-                  Consulta proposte
-                  <span className="block text-[11px] text-slate-500">Itinerari pronti, gratis</span>
+                  {t("proposals")}
+                  <span className="block text-[11px] text-slate-500">{t("proposalsSub")}</span>
                 </span>
               </button>
               <button type="button" role="menuitem" onClick={() => tripAction("trip-edit")} className={itemClass}>
                 <PencilLine size={16} className="shrink-0 text-gr-primary" />
-                Modifica
+                {t("edit")}
               </button>
               <button type="button" role="menuitem" onClick={() => tripAction("trip-suggest")} className={itemClass}>
                 <ListPlus size={16} className="shrink-0 text-gr-primary" />
-                Suggerisci attività
+                {t("suggest")}
               </button>
               <button type="button" role="menuitem" onClick={() => tripAction("trip-describe")} className={itemClass}>
                 <TextCursorInput size={16} className="shrink-0 text-gr-primary" />
-                Completa le descrizioni
+                {t("describe")}
               </button>
               <button type="button" role="menuitem" onClick={() => tripAction("trip-checklist")} className={itemClass}>
                 <ListTodo size={16} className="shrink-0 text-gr-primary" />
-                Checklist del viaggio
+                {t("checklist")}
               </button>
               <button type="button" role="menuitem" onClick={() => tripAction("trip-review")} className={itemClass}>
                 <ClipboardCheck size={16} className="shrink-0 text-gr-primary" />
-                Controlla il viaggio
+                {t("review")}
               </button>
               <button type="button" role="menuitem" onClick={() => tripAction("trip-translate")} className={itemClass}>
                 <Languages size={16} className="shrink-0 text-gr-primary" />
-                Traduci il viaggio
+                {t("translate")}
               </button>
             </>
           )}
@@ -395,13 +398,13 @@ export default function ZefiroFloating() {
             className={itemClass}
           >
             <Settings size={16} className="shrink-0 text-slate-500" />
-            Impostazioni di {ASSISTANT_NAME}
+            {t("settings")}
           </button>
           <button type="button" role="menuitem" onClick={hide} className={itemClass}>
             <EyeOff size={16} className="shrink-0 text-slate-500" />
             <span>
-              Nascondimi
-              <span className="block text-[11px] text-slate-500">Mi riattivi da Impostazioni</span>
+              {t("hide")}
+              <span className="block text-[11px] text-slate-500">{t("hideSub")}</span>
             </span>
           </button>
         </div>

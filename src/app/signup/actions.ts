@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { cleanReferralCode } from "@/lib/referral";
@@ -16,12 +17,12 @@ export async function signup(_prevState: State, formData: FormData): Promise<Sta
   const kindRaw = String(formData.get("kind") ?? "agenzia");
   const kind = isBusinessKind(kindRaw) ? kindRaw : "agenzia";
 
-  if (fullName.length < 2) return { error: "Scrivi nome e cognome." };
+  if (fullName.length < 2) return { error: await serverErr("Scrivi nome e cognome.") };
   if (password.length < 8) {
-    return { error: "La password deve avere almeno 8 caratteri." };
+    return { error: await serverErr("La password deve avere almeno 8 caratteri.") };
   }
   if (!formData.get("acceptTerms")) {
-    return { error: "Devi accettare i Termini di Servizio e l'Informativa sulla Privacy." };
+    return { error: await serverErr("Devi accettare i Termini di Servizio e l'Informativa sulla Privacy.") };
   }
 
   // Dati dell'attività: obbligatori per i fornitori, facoltativi per agenzie e tour operator (si completano nella Rete)
@@ -34,17 +35,17 @@ export async function signup(_prevState: State, formData: FormData): Promise<Sta
   let draft: Record<string, unknown> | null = null;
   if (!trade || hasBusinessInput(record)) {
     const checked = validateNetworkProfile(kind, record);
-    if (!checked.ok) return { error: "Controlla i campi evidenziati.", errors: checked.errors };
-    if (!formData.get("acceptTruth")) return { error: "Conferma che i dati dell'attività sono veritieri.", errors: { acceptTruth: "Obbligatorio." } };
+    if (!checked.ok) return { error: await serverErr("Controlla i campi evidenziati."), errors: checked.errors };
+    if (!formData.get("acceptTruth")) return { error: await serverErr("Conferma che i dati dell'attività sono veritieri."), errors: { acceptTruth: "Obbligatorio." } };
     draft = record;
   }
 
   // Registrazione su invito (migrazione 0086): il link personale vale per questa sola email e si usa una volta
   const inviteCode = cleanInviteCode(formData.get("signup_invite"));
   if (await signupInviteOnly()) {
-    if (!inviteCode) return { error: "In questa fase la registrazione è solo su invito: apri il link personale che hai ricevuto." };
+    if (!inviteCode) return { error: await serverErr("In questa fase la registrazione è solo su invito: apri il link personale che hai ricevuto.") };
     const check = await checkSignupInvite(inviteCode, email);
-    if (check.state !== "ok") return { error: INVITE_MESSAGES[check.state] ?? INVITE_MESSAGES.non_trovato };
+    if (check.state !== "ok") return { error: await serverErr(INVITE_MESSAGES[check.state] ?? INVITE_MESSAGES.non_trovato) };
   }
 
   const supabase = await createClient();
@@ -64,7 +65,7 @@ export async function signup(_prevState: State, formData: FormData): Promise<Sta
   });
 
   if (error) {
-    return { error: error.message };
+    return { error: await serverErr(error.message) };
   }
 
   // Se la conferma dell'email è spenta l'account è già attivo: si entra subito (niente «controlla la tua email» a vuoto)

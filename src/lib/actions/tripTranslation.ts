@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { createClient } from "@/lib/supabase/server";
 import { generateTranslation } from "@/lib/tripTranslation";
 import type { Activity, Trip, TripDay } from "@/lib/types";
@@ -11,11 +12,11 @@ export async function translateTripForReader(tripId: string): Promise<{ ok: true
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "session" };
+  if (!user) return { error: await serverErr("session") };
 
   // RLS: si vede il viaggio solo se è dell'agenzia o del cliente collegato
   const { data: trip } = await supabase.from("trips").select("*").eq("id", tripId).maybeSingle();
-  if (!trip) return { error: "notfound" };
+  if (!trip) return { error: await serverErr("notfound") };
   const { data: dayRows } = await supabase
     .from("trip_days")
     .select("*, activities(*)")

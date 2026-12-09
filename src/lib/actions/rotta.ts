@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
@@ -15,12 +16,12 @@ export async function sendConfirmationReminder(tripId: string): Promise<Reminder
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
 
   const { data, error } = await supabase.rpc("rotta_claim_reminder", { p_trip: tripId });
-  if (error) return { error: "Non è stato possibile preparare il promemoria. Riprova tra poco." };
+  if (error) return { error: await serverErr("Non è stato possibile preparare il promemoria. Riprova tra poco.") };
   const row = (data as { client_email: string; client_name: string; trip_title: string; agency_name: string; agency_email: string | null }[] | null)?.[0];
-  if (!row) return { error: "Il promemoria è già stato inviato per questo viaggio, oppure il viaggio non è più in attesa." };
+  if (!row) return { error: await serverErr("Il promemoria è già stato inviato per questo viaggio, oppure il viaggio non è più in attesa.") };
 
   const host = (await headers()).get("host");
   const protocol = host?.includes("localhost") ? "http" : "https";
@@ -37,7 +38,7 @@ export async function sendConfirmationReminder(tripId: string): Promise<Reminder
       invalid: "Il servizio di posta non accetta il mittente: verifica il dominio su Resend.",
       failed: "Non è stato possibile inviare la mail. Riprova tra poco.",
     };
-    return { error: messages[result.error] ?? messages.failed };
+    return { error: await serverErr(messages[result.error] ?? messages.failed) };
   }
   revalidatePath("/dashboard/sconto");
   return { ok: true, email: row.client_email };

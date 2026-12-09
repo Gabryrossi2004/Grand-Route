@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { NOT_TITOLARE, getTeamContext, type TeamContext } from "@/lib/team";
@@ -27,29 +28,29 @@ const RESULT_TEXT: Record<string, string> = {
 
 async function titolare(): Promise<{ error: string } | { team: TeamContext }> {
   const team = await getTeamContext();
-  if (!team) return { error: "Sessione scaduta: accedi di nuovo." };
-  if (!team.isTitolare) return { error: NOT_TITOLARE };
+  if (!team) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
+  if (!team.isTitolare) return { error: await serverErr(NOT_TITOLARE) };
   return { team };
 }
 
 // Invita un collega per email: crea l'invito, manda l'email (se il servizio è configurato) e restituisce il link da copiare
 export async function inviteMember(_prev: InviteState, formData: FormData): Promise<InviteState> {
   const check = await titolare();
-  if ("error" in check) return { error: check.error };
+  if ("error" in check) return { error: await serverErr(check.error) };
   const { team } = check;
-  if (team.accountMode !== "azienda") return { error: "Per invitare dei colleghi trasforma prima l'account in aziendale." };
+  if (team.accountMode !== "azienda") return { error: await serverErr("Per invitare dei colleghi trasforma prima l'account in aziendale.") };
 
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const role = String(formData.get("role") ?? "");
-  if (!EMAIL_RE.test(email) || email.length > 254) return { error: "Scrivi un'email valida." };
-  if (!isTeamRole(role)) return { error: "Scegli un ruolo." };
+  if (!EMAIL_RE.test(email) || email.length > 254) return { error: await serverErr("Scrivi un'email valida.") };
+  if (!isTeamRole(role)) return { error: await serverErr("Scegli un ruolo.") };
 
   const supabase = await createClient();
   // chi è già nel team non va invitato di nuovo
   const { data: members } = await supabase.from("team_members").select("user_id").eq("company_id", team.companyId);
   const ids = [team.companyId, ...((members as { user_id: string }[] | null) ?? []).map((m) => m.user_id)];
   const { data: already } = await supabase.from("profiles").select("id").in("id", ids).ilike("email", likeExact(email)).limit(1);
-  if (already && already.length > 0) return { error: "Questa persona fa già parte del team." };
+  if (already && already.length > 0) return { error: await serverErr("Questa persona fa già parte del team.") };
 
   // un solo invito valido per email: i precedenti ancora aperti si annullano
   await supabase
@@ -67,7 +68,7 @@ export async function inviteMember(_prev: InviteState, formData: FormData): Prom
     .single();
   if (error || !invite) {
     console.error("[team] invito non creato:", error?.message);
-    return { error: /team_invites|relation|does not exist/i.test(error?.message ?? "") ? "Serve l'aggiornamento del database (migrazione 0075)." : "Invito non creato. Riprova." };
+    return { error: await serverErr(/team_invites|relation|does not exist/i.test(error?.message ?? "") ? "Serve l'aggiornamento del database (migrazione 0075)." : "Invito non creato. Riprova.") };
   }
 
   const link = await buildTeamInviteLink((invite as { token: string }).token);
@@ -87,26 +88,26 @@ export async function inviteMember(_prev: InviteState, formData: FormData): Prom
 
 export async function revokeInvite(id: string): Promise<{ ok: true } | { error: string }> {
   const check = await titolare();
-  if ("error" in check) return { error: check.error };
+  if ("error" in check) return { error: await serverErr(check.error) };
   const supabase = await createClient();
   const { error } = await supabase
     .from("team_invites")
     .update({ revoked_at: new Date().toISOString() })
     .eq("id", id)
     .eq("company_id", check.team.companyId);
-  if (error) return { error: "Invito non annullato. Riprova." };
+  if (error) return { error: await serverErr("Invito non annullato. Riprova.") };
   revalidatePath("/dashboard/team");
   return { ok: true };
 }
 
 export async function changeMemberRole(userId: string, role: string): Promise<{ ok: true } | { error: string }> {
   const check = await titolare();
-  if ("error" in check) return { error: check.error };
-  if (!isTeamRole(role)) return { error: "Ruolo non valido." };
+  if ("error" in check) return { error: await serverErr(check.error) };
+  if (!isTeamRole(role)) return { error: await serverErr("Ruolo non valido.") };
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("team_set_role", { p_user: userId, p_role: role });
-  if (error) return { error: "Ruolo non cambiato. Riprova." };
-  if (data !== "ok") return { error: RESULT_TEXT[String(data)] ?? "Ruolo non cambiato." };
+  if (error) return { error: await serverErr("Ruolo non cambiato. Riprova.") };
+  if (data !== "ok") return { error: await serverErr(RESULT_TEXT[String(data)] ?? "Ruolo non cambiato.") };
   revalidatePath("/dashboard/team");
   return { ok: true };
 }
@@ -114,11 +115,11 @@ export async function changeMemberRole(userId: string, role: string): Promise<{ 
 // Toglie un collega: perde subito l'accesso ai dati dell'agenzia (che restano all'agenzia)
 export async function removeMember(userId: string): Promise<{ ok: true } | { error: string }> {
   const check = await titolare();
-  if ("error" in check) return { error: check.error };
+  if ("error" in check) return { error: await serverErr(check.error) };
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("team_remove", { p_user: userId });
-  if (error) return { error: "Non è stato possibile togliere il collega. Riprova." };
-  if (data !== "ok") return { error: RESULT_TEXT[String(data)] ?? "Non è stato possibile togliere il collega." };
+  if (error) return { error: await serverErr("Non è stato possibile togliere il collega. Riprova.") };
+  if (data !== "ok") return { error: await serverErr(RESULT_TEXT[String(data)] ?? "Non è stato possibile togliere il collega.") };
   revalidatePath("/dashboard/team");
   revalidatePath("/dashboard/trips");
   return { ok: true };
@@ -127,11 +128,11 @@ export async function removeMember(userId: string): Promise<{ ok: true } | { err
 // Account individuale ↔ aziendale (si torna a individuale solo senza colleghi)
 export async function setAccountMode(mode: "individuale" | "azienda"): Promise<{ ok: true } | { error: string }> {
   const check = await titolare();
-  if ("error" in check) return { error: check.error };
+  if ("error" in check) return { error: await serverErr(check.error) };
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("set_account_mode", { p_mode: mode });
-  if (error) return { error: "Serve l'aggiornamento del database (migrazione 0075)." };
-  if (data !== "ok") return { error: RESULT_TEXT[String(data)] ?? "Non è stato possibile cambiare il tipo di account." };
+  if (error) return { error: await serverErr("Serve l'aggiornamento del database (migrazione 0075).") };
+  if (data !== "ok") return { error: await serverErr(RESULT_TEXT[String(data)] ?? "Non è stato possibile cambiare il tipo di account.") };
   revalidatePath("/dashboard", "layout");
   return { ok: true };
 }

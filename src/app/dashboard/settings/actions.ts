@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { LANG_COOKIE, PRO_ENGLISH_ENABLED, normalizeLang } from "@/lib/i18n";
@@ -30,7 +31,7 @@ export async function updateProfile(
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Devi essere loggato." };
+  if (!user) return { error: await serverErr("Devi essere loggato.") };
   const team = await getTeamContext();
   const companyId = team?.companyId ?? user.id;
 
@@ -59,13 +60,13 @@ export async function updateProfile(
   if (companyId === user.id) {
     // account individuale o fondatore: tutto sul proprio profilo, come sempre
     const { error } = await supabase.from("profiles").update({ ...agency, ...personal }).eq("id", user.id);
-    if (error) return { error: "Errore durante il salvataggio." };
+    if (error) return { error: await serverErr("Errore durante il salvataggio.") };
   } else {
     const { error } = await supabase.from("profiles").update(personal).eq("id", user.id);
-    if (error) return { error: "Errore durante il salvataggio." };
+    if (error) return { error: await serverErr("Errore durante il salvataggio.") };
     if (team?.isTitolare) {
       const { error: agencyError } = await supabase.from("profiles").update(agency).eq("id", companyId);
-      if (agencyError) return { error: "Errore durante il salvataggio dei dati dell'agenzia." };
+      if (agencyError) return { error: await serverErr("Errore durante il salvataggio dei dati dell'agenzia.") };
     }
   }
   // il tipo di attività si salva a parte: funziona dopo la migrazione 0061, prima viene ignorato
@@ -85,15 +86,15 @@ export async function uploadLogo(formData: FormData): Promise<{ ok: true } | { e
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const companyId = await companyIdOf(user.id);
   // impostazioni dell'agenzia: solo i titolari
-  if (!(await getTeamContext())?.isTitolare) return { error: NOT_TITOLARE };
+  if (!(await getTeamContext())?.isTitolare) return { error: await serverErr(NOT_TITOLARE) };
 
   const file = formData.get("logo");
-  if (!(file instanceof File) || file.size === 0) return { error: "Nessun file selezionato." };
+  if (!(file instanceof File) || file.size === 0) return { error: await serverErr("Nessun file selezionato.") };
   const fileError = validateImageFile(file) ?? (await verifyFileSignature(file));
-  if (fileError) return { error: fileError };
+  if (fileError) return { error: await serverErr(fileError) };
 
   const { data: current } = await supabase.from("profiles").select("logo_url").eq("id", companyId).maybeSingle();
 
@@ -103,7 +104,7 @@ export async function uploadLogo(formData: FormData): Promise<{ ok: true } | { e
     .upload(path, file, { contentType: (await detectFileMime(file)) ?? (file.type || undefined) });
   if (uploadError) {
     console.error("[uploadLogo]", uploadError.message);
-    return { error: "Non è stato possibile caricare il logo. Riprova tra poco." };
+    return { error: await serverErr("Non è stato possibile caricare il logo. Riprova tra poco.") };
   }
 
   const { data } = supabase.storage.from("public-assets").getPublicUrl(path);
@@ -111,7 +112,7 @@ export async function uploadLogo(formData: FormData): Promise<{ ok: true } | { e
   if (updateError) {
     console.error("[uploadLogo] salvataggio:", updateError.message);
     await supabase.storage.from("public-assets").remove([path]);
-    return { error: "Il logo è stato caricato ma non è stato possibile salvarlo. Riprova." };
+    return { error: await serverErr("Il logo è stato caricato ma non è stato possibile salvarlo. Riprova.") };
   }
 
   // Pulizia: il vecchio logo non serve più (solo file della propria cartella).
@@ -142,10 +143,10 @@ export async function saveAiRules(formData: FormData): Promise<{ ok: true } | { 
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const companyId = await companyIdOf(user.id);
   // impostazioni dell'agenzia: solo i titolari
-  if (!(await getTeamContext())?.isTitolare) return { error: NOT_TITOLARE };
+  if (!(await getTeamContext())?.isTitolare) return { error: await serverErr(NOT_TITOLARE) };
 
   const { preferences, text } = readAiRules(formData);
   // Si uniscono alle altre preferenze già salvate (per esempio se Zefiro è
@@ -158,7 +159,7 @@ export async function saveAiRules(formData: FormData): Promise<{ ok: true } | { 
     .eq("id", companyId);
   if (error) {
     console.error("[saveAiRules]", error.message);
-    return { error: "Non è stato possibile salvare le regole. Riprova tra poco." };
+    return { error: await serverErr("Non è stato possibile salvare le regole. Riprova tra poco.") };
   }
   revalidatePath("/dashboard/settings");
   return { ok: true };
@@ -168,17 +169,17 @@ export async function saveAiRules(formData: FormData): Promise<{ ok: true } | { 
 // (anche non salvate), per provarle prima di tenerle.
 export async function testAiRules(formData: FormData): Promise<{ sample: string } | { error: string }> {
   const quota = await reserveAiCall("rules_test");
-  if (!quota.ok) return { error: quota.error };
+  if (!quota.ok) return { error: await serverErr(quota.error) };
 
   const { preferences, text } = readAiRules(formData);
   const platform = (await loadAiRules()).platform;
   const rulesBlock = formatRulesForPrompt(platform, buildAgencyRulesBlock(preferences, text));
   try {
     const sample = await generateRulesSample(rulesBlock);
-    return sample ? { sample } : { error: "Non è stato restituito nessun testo. Riprova." };
+    return sample ? { sample } : { error: await serverErr("Non è stato restituito nessun testo. Riprova.") };
   } catch (error) {
     console.error("[testAiRules]", error);
-    return { error: "Non è stato possibile preparare l'esempio. Riprova tra poco." };
+    return { error: await serverErr("Non è stato possibile preparare l'esempio. Riprova tra poco.") };
   }
 }
 
@@ -188,17 +189,17 @@ export async function setAvatarVisible(visible: boolean): Promise<{ ok: true } |
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const companyId = await companyIdOf(user.id);
   // impostazioni dell'agenzia: solo i titolari
-  if (!(await getTeamContext())?.isTitolare) return { error: NOT_TITOLARE };
+  if (!(await getTeamContext())?.isTitolare) return { error: await serverErr(NOT_TITOLARE) };
 
   const { data: current } = await supabase.from("profiles").select("ai_preferences").eq("id", companyId).maybeSingle();
   const merged = { ...((current?.ai_preferences as Record<string, string> | null) ?? {}), avatar: visible ? "on" : "off" };
   const { error } = await supabase.from("profiles").update({ ai_preferences: merged }).eq("id", companyId);
   if (error) {
     console.error("[setAvatarVisible]", error.message);
-    return { error: "Non è stato possibile salvare la preferenza. Riprova tra poco." };
+    return { error: await serverErr("Non è stato possibile salvare la preferenza. Riprova tra poco.") };
   }
   revalidatePath("/dashboard", "layout");
   return { ok: true };
@@ -206,22 +207,22 @@ export async function setAvatarVisible(visible: boolean): Promise<{ ok: true } |
 
 // Sceglie il costume di Zefiro.
 export async function setAvatarStyle(style: string): Promise<{ ok: true } | { error: string }> {
-  if (!(ZEFIRO_MODES as string[]).includes(style)) return { error: "Costume non valido." };
+  if (!(ZEFIRO_MODES as string[]).includes(style)) return { error: await serverErr("Costume non valido.") };
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const companyId = await companyIdOf(user.id);
   // impostazioni dell'agenzia: solo i titolari
-  if (!(await getTeamContext())?.isTitolare) return { error: NOT_TITOLARE };
+  if (!(await getTeamContext())?.isTitolare) return { error: await serverErr(NOT_TITOLARE) };
 
   const { data: current } = await supabase.from("profiles").select("ai_preferences").eq("id", companyId).maybeSingle();
   const merged = { ...((current?.ai_preferences as Record<string, string> | null) ?? {}), avatar_style: style };
   const { error } = await supabase.from("profiles").update({ ai_preferences: merged }).eq("id", companyId);
   if (error) {
     console.error("[setAvatarStyle]", error.message);
-    return { error: "Non è stato possibile salvare il costume. Riprova tra poco." };
+    return { error: await serverErr("Non è stato possibile salvare il costume. Riprova tra poco.") };
   }
   revalidatePath("/dashboard", "layout");
   return { ok: true };
@@ -229,15 +230,15 @@ export async function setAvatarStyle(style: string): Promise<{ ok: true } | { er
 
 export async function setLogoShape(shape: string): Promise<{ ok: true } | { error: string }> {
   const allowed = ["squadrato", "smussato", "tondo", "personalizzato"];
-  if (!allowed.includes(shape)) return { error: "Forma non valida." };
+  if (!allowed.includes(shape)) return { error: await serverErr("Forma non valida.") };
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const companyId = await companyIdOf(user.id);
   // impostazioni dell'agenzia: solo i titolari
-  if (!(await getTeamContext())?.isTitolare) return { error: NOT_TITOLARE };
+  if (!(await getTeamContext())?.isTitolare) return { error: await serverErr(NOT_TITOLARE) };
 
   const { error } = await supabase.from("profiles").update({ logo_shape: shape }).eq("id", companyId);
   if (error) {
@@ -253,15 +254,15 @@ export async function setLogoShape(shape: string): Promise<{ ok: true } | { erro
 }
 
 export async function setAiPlan(plan: string): Promise<{ ok: true } | { error: string }> {
-  if (!["start", "plus", "pro"].includes(plan)) return { error: "Pacchetto non valido." };
+  if (!["start", "plus", "pro"].includes(plan)) return { error: await serverErr("Pacchetto non valido.") };
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const companyId = await companyIdOf(user.id);
   // impostazioni dell'agenzia: solo i titolari
-  if (!(await getTeamContext())?.isTitolare) return { error: NOT_TITOLARE };
+  if (!(await getTeamContext())?.isTitolare) return { error: await serverErr(NOT_TITOLARE) };
 
   const { error } = await supabase.from("profiles").update({ ai_plan: plan }).eq("id", companyId);
   if (error) {
@@ -282,17 +283,17 @@ export async function setClientZefiroDefault(enabled: boolean): Promise<{ ok: tr
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const companyId = await companyIdOf(user.id);
   // impostazioni dell'agenzia: solo i titolari
-  if (!(await getTeamContext())?.isTitolare) return { error: NOT_TITOLARE };
+  if (!(await getTeamContext())?.isTitolare) return { error: await serverErr(NOT_TITOLARE) };
 
   const { data: current } = await supabase.from("profiles").select("ai_preferences").eq("id", companyId).maybeSingle();
   const merged = { ...((current?.ai_preferences as Record<string, string> | null) ?? {}), client_zefiro: enabled ? "on" : "off" };
   const { error } = await supabase.from("profiles").update({ ai_preferences: merged }).eq("id", companyId);
   if (error) {
     console.error("[setClientZefiroDefault]", error.message);
-    return { error: "Non è stato possibile salvare la preferenza. Riprova tra poco." };
+    return { error: await serverErr("Non è stato possibile salvare la preferenza. Riprova tra poco.") };
   }
   revalidatePath("/dashboard/settings");
   return { ok: true };
@@ -312,10 +313,10 @@ export async function saveClientZefiroConfig(
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const companyId = await companyIdOf(user.id);
   // impostazioni dell'agenzia: solo i titolari
-  if (!(await getTeamContext())?.isTitolare) return { error: NOT_TITOLARE };
+  if (!(await getTeamContext())?.isTitolare) return { error: await serverErr(NOT_TITOLARE) };
 
   const { data: current } = await supabase.from("profiles").select("ai_preferences").eq("id", companyId).maybeSingle();
   const merged: Record<string, string> = {
@@ -328,7 +329,7 @@ export async function saveClientZefiroConfig(
   const { error } = await supabase.from("profiles").update({ ai_preferences: merged }).eq("id", companyId);
   if (error) {
     console.error("[saveClientZefiroConfig]", error.message);
-    return { error: "Non è stato possibile salvare. Riprova tra poco." };
+    return { error: await serverErr("Non è stato possibile salvare. Riprova tra poco.") };
   }
   revalidatePath("/dashboard/settings");
   return { ok: true };
@@ -340,17 +341,17 @@ export async function setOpsImport(enabled: boolean, key: "ops_import" | "ops_au
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const companyId = await companyIdOf(user.id);
   // impostazioni dell'agenzia: solo i titolari
-  if (!(await getTeamContext())?.isTitolare) return { error: NOT_TITOLARE };
+  if (!(await getTeamContext())?.isTitolare) return { error: await serverErr(NOT_TITOLARE) };
 
   const { data: current } = await supabase.from("profiles").select("ai_preferences").eq("id", companyId).maybeSingle();
   const merged = { ...((current?.ai_preferences as Record<string, string> | null) ?? {}), [key]: enabled ? "on" : "off" };
   const { error } = await supabase.from("profiles").update({ ai_preferences: merged }).eq("id", companyId);
   if (error) {
     console.error("[setOpsImport]", error.message);
-    return { error: "Non è stato possibile salvare la preferenza. Riprova tra poco." };
+    return { error: await serverErr("Non è stato possibile salvare la preferenza. Riprova tra poco.") };
   }
   revalidatePath("/dashboard/settings");
   revalidatePath("/dashboard/operativo");
@@ -364,17 +365,17 @@ export async function saveModules(off: string[], itinerary: string): Promise<{ o
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Sessione scaduta: accedi di nuovo." };
-  if (!Array.isArray(off) || off.length > 20 || off.some((v) => typeof v !== "string")) return { error: "Scelta non valida." };
+  if (!user) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
+  if (!Array.isArray(off) || off.length > 20 || off.some((v) => typeof v !== "string")) return { error: await serverErr("Scelta non valida.") };
   const companyId = await companyIdOf(user.id);
-  if (!(await getTeamContext())?.isTitolare) return { error: NOT_TITOLARE };
+  if (!(await getTeamContext())?.isTitolare) return { error: await serverErr(NOT_TITOLARE) };
 
   const { data: current } = await supabase.from("profiles").select("ai_preferences").eq("id", companyId).maybeSingle();
   const merged = { ...((current?.ai_preferences as Record<string, string> | null) ?? {}), ...serializeModules(off, parseMode(itinerary)) };
   const { error } = await supabase.from("profiles").update({ ai_preferences: merged }).eq("id", companyId);
   if (error) {
     console.error("[saveModules]", error.message);
-    return { error: "Non è stato possibile salvare le funzioni. Riprova tra poco." };
+    return { error: await serverErr("Non è stato possibile salvare le funzioni. Riprova tra poco.") };
   }
   // il menu è nel layout del gestionale: va ridisegnato in tutte le pagine
   revalidatePath("/dashboard", "layout");
@@ -387,9 +388,9 @@ export async function savePalette(palette: string, background: string): Promise<
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const companyId = await companyIdOf(user.id);
-  if (!(await getTeamContext())?.isTitolare) return { error: NOT_TITOLARE };
+  if (!(await getTeamContext())?.isTitolare) return { error: await serverErr(NOT_TITOLARE) };
 
   // solo valori conosciuti (quelli sconosciuti tornano a «Grand Route» / «Sabbia»)
   const choice = parsePaletteChoice({ ui_palette: palette, ui_background: background });
@@ -402,7 +403,7 @@ export async function savePalette(palette: string, background: string): Promise<
     .eq("id", companyId);
   if (error) {
     console.error("[savePalette]", error.message);
-    return { error: "Non è stato possibile salvare i colori. Riprova tra poco." };
+    return { error: await serverErr("Non è stato possibile salvare i colori. Riprova tra poco.") };
   }
   revalidatePath("/dashboard", "layout");
   return { ok: true };
@@ -415,8 +416,8 @@ export async function savePersonalLayout(density: string, menu: string[], start:
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Sessione scaduta: accedi di nuovo." };
-  if (!Array.isArray(menu) || menu.length > 20) return { error: "Scelta non valida." };
+  if (!user) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
+  if (!Array.isArray(menu) || menu.length > 20) return { error: await serverErr("Scelta non valida.") };
 
   const { data: current } = await supabase.from("profiles").select("ai_preferences").eq("id", user.id).maybeSingle();
   const chosenLang = PRO_ENGLISH_ENABLED ? normalizeLang(lang) : null;
@@ -428,7 +429,7 @@ export async function savePersonalLayout(density: string, menu: string[], start:
   const { error } = await supabase.from("profiles").update({ ai_preferences: merged }).eq("id", user.id);
   if (error) {
     console.error("[savePersonalLayout]", error.message);
-    return { error: "Non è stato possibile salvare. Riprova tra poco." };
+    return { error: await serverErr("Non è stato possibile salvare. Riprova tra poco.") };
   }
   // la lingua si legge dal cookie in ogni pagina (veloce); a ogni accesso viene rimessa dal profilo
   if (chosenLang) (await cookies()).set(LANG_COOKIE, chosenLang, { maxAge: 60 * 60 * 24 * 365, path: "/", sameSite: "lax" });
@@ -442,17 +443,17 @@ export async function setAutoMessages(enabled: boolean): Promise<{ ok: true } | 
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const companyId = await companyIdOf(user.id);
   // impostazioni dell'agenzia: solo i titolari
-  if (!(await getTeamContext())?.isTitolare) return { error: NOT_TITOLARE };
+  if (!(await getTeamContext())?.isTitolare) return { error: await serverErr(NOT_TITOLARE) };
 
   const { data: current } = await supabase.from("profiles").select("ai_preferences").eq("id", companyId).maybeSingle();
   const merged = { ...((current?.ai_preferences as Record<string, string> | null) ?? {}), auto_messages: enabled ? "on" : "off" };
   const { error } = await supabase.from("profiles").update({ ai_preferences: merged }).eq("id", companyId);
   if (error) {
     console.error("[setAutoMessages]", error.message);
-    return { error: "Non è stato possibile salvare la preferenza. Riprova tra poco." };
+    return { error: await serverErr("Non è stato possibile salvare la preferenza. Riprova tra poco.") };
   }
   revalidatePath("/dashboard/settings");
   return { ok: true };

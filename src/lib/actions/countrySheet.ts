@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 import { reserveAiCall } from "@/lib/aiQuota";
 import { loadAiRules } from "@/lib/aiRulesServer";
@@ -43,9 +44,9 @@ async function ownsTrips(userId: string) {
 }
 
 export async function getCountrySheet(code: string): Promise<Result> {
-  if (!validCode(code)) return { ok: false, error: "Paese non valido." };
+  if (!validCode(code)) return { ok: false, error: await serverErr("Paese non valido.") };
   const ctx = await agencyUser();
-  if (!ctx) return { ok: false, error: "Accesso non valido." };
+  if (!ctx) return { ok: false, error: await serverErr("Accesso non valido.") };
   const { data, error } = await ctx.supabase
     .from("country_sheets")
     .select("country_code, content, photos, updated_at")
@@ -83,16 +84,16 @@ export async function getCountrySheet(code: string): Promise<Result> {
 }
 
 export async function generateCountrySheet(code: string): Promise<Result> {
-  if (!validCode(code)) return { ok: false, error: "Paese non valido." };
+  if (!validCode(code)) return { ok: false, error: await serverErr("Paese non valido.") };
   const ctx = await agencyUser();
-  if (!ctx) return { ok: false, error: "Accesso non valido." };
+  if (!ctx) return { ok: false, error: await serverErr("Accesso non valido.") };
 
   // la tabella esiste? (meglio scoprirlo prima di spendere una chiamata all'AI)
   const probe = await ctx.supabase.from("country_sheets").select("country_code").limit(1);
-  if (probe.error) return { ok: false, error: NOT_READY };
+  if (probe.error) return { ok: false, error: await serverErr(NOT_READY) };
 
   const quota = await reserveAiCall("itinerary");
-  if (!quota.ok) return { ok: false, error: quota.error };
+  if (!quota.ok) return { ok: false, error: await serverErr(quota.error) };
 
   const name = nameItOfCode(code);
   let content: CountrySheetContent | null = null;
@@ -101,9 +102,9 @@ export async function generateCountrySheet(code: string): Promise<Result> {
     content = await generateCountrySheetContent(name, code, rules.text);
   } catch (error) {
     console.error("[countrySheet] AI", error);
-    return { ok: false, error: "Zefiro non è riuscito a preparare la scheda. Riprova tra poco." };
+    return { ok: false, error: await serverErr("Zefiro non è riuscito a preparare la scheda. Riprova tra poco.") };
   }
-  if (!content) return { ok: false, error: "Zefiro non è riuscito a preparare la scheda. Riprova tra poco." };
+  if (!content) return { ok: false, error: await serverErr("Zefiro non è riuscito a preparare la scheda. Riprova tra poco.") };
 
   // 4 foto dei posti più importanti (Wikimedia Commons, licenze libere)
   let photos: SheetPhoto[] = [];
@@ -119,7 +120,7 @@ export async function generateCountrySheet(code: string): Promise<Result> {
     .upsert({ owner_id: ctx.companyId, country_code: code, content, photos, updated_at: updatedAt }, { onConflict: "owner_id,country_code" });
   if (error) {
     console.error("[countrySheet] salvataggio", error.message);
-    return { ok: false, error: "Scheda preparata ma non salvata. Riprova." };
+    return { ok: false, error: await serverErr("Scheda preparata ma non salvata. Riprova.") };
   }
   return { ok: true, sheet: { code, content, photos, updatedAt } };
 }
@@ -140,33 +141,33 @@ export async function previewCustomCountrySheet(
   current: unknown,
   options: unknown,
 ): Promise<{ ok: true; content: CountrySheetContent } | { ok: false; error: string }> {
-  if (!validCode(code)) return { ok: false, error: "Paese non valido." };
+  if (!validCode(code)) return { ok: false, error: await serverErr("Paese non valido.") };
   const ctx = await agencyUser();
-  if (!ctx) return { ok: false, error: "Accesso non valido." };
+  if (!ctx) return { ok: false, error: await serverErr("Accesso non valido.") };
   const cur = CountrySheetStoredSchema.safeParse(current);
   const opts = customizeSchema.safeParse(options);
-  if (!cur.success || !opts.success) return { ok: false, error: "Scegli almeno una parte della scheda da modificare." };
+  if (!cur.success || !opts.success) return { ok: false, error: await serverErr("Scegli almeno una parte della scheda da modificare.") };
 
   const quota = await reserveAiCall("itinerary");
-  if (!quota.ok) return { ok: false, error: quota.error };
+  if (!quota.ok) return { ok: false, error: await serverErr(quota.error) };
   try {
     const rules = await loadAiRules();
     const content = await customizeCountrySheetContent(cur.data, nameItOfCode(code), opts.data as Parameters<typeof customizeCountrySheetContent>[2], rules.text);
-    if (!content) return { ok: false, error: "Zefiro non è riuscito a preparare la proposta. Riprova." };
+    if (!content) return { ok: false, error: await serverErr("Zefiro non è riuscito a preparare la proposta. Riprova.") };
     return { ok: true, content };
   } catch (error) {
     console.error("[countrySheet] personalizza", error);
-    return { ok: false, error: "Zefiro non è disponibile in questo momento. Riprova tra poco." };
+    return { ok: false, error: await serverErr("Zefiro non è disponibile in questo momento. Riprova tra poco.") };
   }
 }
 
 /** Salva la versione dell'agenzia (proposta di Zefiro accettata o testi modificati a mano). */
 export async function saveCountrySheet(code: string, content: unknown, photos: unknown): Promise<Result> {
-  if (!validCode(code)) return { ok: false, error: "Paese non valido." };
+  if (!validCode(code)) return { ok: false, error: await serverErr("Paese non valido.") };
   const ctx = await agencyUser();
-  if (!ctx) return { ok: false, error: "Accesso non valido." };
+  if (!ctx) return { ok: false, error: await serverErr("Accesso non valido.") };
   const parsed = CountrySheetStoredSchema.safeParse(content);
-  if (!parsed.success) return { ok: false, error: "Alcuni campi non sono validi: controlla i testi." };
+  if (!parsed.success) return { ok: false, error: await serverErr("Alcuni campi non sono validi: controlla i testi.") };
   const photoList = z
     .array(z.object({ url: z.string().url().max(1000), title: z.string().max(300), credit: z.string().max(300), license: z.string().max(100), source: z.string().max(1000) }))
     .max(8)
@@ -180,7 +181,7 @@ export async function saveCountrySheet(code: string, content: unknown, photos: u
     );
   if (error) {
     console.error("[countrySheet] salva", error.message);
-    return { ok: false, error: error.code === "42P01" ? NOT_READY : "Non sono riuscito a salvare. Riprova." };
+    return { ok: false, error: await serverErr(error.code === "42P01" ? NOT_READY : "Non sono riuscito a salvare. Riprova.") };
   }
   return {
     ok: true,
@@ -190,10 +191,10 @@ export async function saveCountrySheet(code: string, content: unknown, photos: u
 
 /** Cancella la versione dell'agenzia e torna alla scheda della libreria Grand Route. */
 export async function resetCountrySheet(code: string): Promise<Result> {
-  if (!validCode(code)) return { ok: false, error: "Paese non valido." };
+  if (!validCode(code)) return { ok: false, error: await serverErr("Paese non valido.") };
   const ctx = await agencyUser();
-  if (!ctx) return { ok: false, error: "Accesso non valido." };
+  if (!ctx) return { ok: false, error: await serverErr("Accesso non valido.") };
   const { error } = await ctx.supabase.from("country_sheets").delete().eq("owner_id", ctx.companyId).eq("country_code", code);
-  if (error) return { ok: false, error: "Non sono riuscito a ripristinare la scheda. Riprova." };
+  if (error) return { ok: false, error: await serverErr("Non sono riuscito a ripristinare la scheda. Riprova.") };
   return getCountrySheet(code);
 }

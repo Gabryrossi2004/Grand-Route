@@ -4,12 +4,12 @@ import ServiceCard from "@/components/network/ServiceCard";
 import { addDays } from "@/lib/orders/shared";
 import { dayLabel, onDay, waitingForMe, type AgendaRow } from "@/lib/network/agenda";
 import { greetingFor, type AccountingBriefingData } from "@/lib/agencyBriefing";
-import WelcomeZefiro from "@/components/WelcomeZefiro";
+import WelcomeZefiro, { englishWelcomeLabels } from "@/components/WelcomeZefiro";
 import InstallApp from "@/components/network/InstallApp";
 import { makeT } from "@/lib/i18n/texts";
 import type { Lang } from "@/lib/i18n";
 import { SUPPLIER_HOME_TEXTS } from "@/components/network/supplierHome.texts";
-import { progressOf, shouldShowWelcome, supplierSteps, type OnboardingStatus } from "@/lib/onboarding";
+import { progressOf, shouldShowWelcome, supplierStepsIn, type OnboardingStatus } from "@/lib/onboarding";
 
 type Tile = { label: string; count: number; href: string; icon: React.ReactNode; urgent?: boolean };
 
@@ -36,7 +36,7 @@ export type SupplierHomeData = {
 // Home del fornitore (guida, autista, struttura…): cosa c'è oggi, cosa aspetta una risposta, cosa fatturare.
 export default function SupplierHomeView({ me, today, hour, agendaError, agenda, acc, profile, filesCount, unread, collab, mail, docs, pendingAgencies, onboarding, reopenStart, lang = "it", locale = "it-IT" }: SupplierHomeData) {
   const tx = makeT(SUPPLIER_HOME_TEXTS, lang);
-  const steps = onboarding ? supplierSteps(onboarding) : [];
+  const steps = onboarding ? supplierStepsIn(onboarding, lang) : [];
   const showWelcome = !!onboarding && shouldShowWelcome(onboarding, steps, reopenStart);
   const user = { id: me };
   // i servizi già svolti non si mostrano, tranne quelli di oggi che il fornitore ha appena segnato come svolti
@@ -92,7 +92,7 @@ export default function SupplierHomeView({ me, today, hour, agendaError, agenda,
         </h1>
       </div>
 
-      {showWelcome && <WelcomeZefiro steps={steps} reopen={reopenStart} />}
+      {showWelcome && <WelcomeZefiro steps={steps} reopen={reopenStart} labels={lang === "en" ? englishWelcomeLabels() : undefined} />}
       {!showWelcome && onboarding && !progressOf(steps).complete && (
         <Link href="/rete/home?iniziare=1" className="inline-block text-xs font-medium text-gr-muted hover:text-gr-primary hover:underline">{tx("reviewSteps")}</Link>
       )}

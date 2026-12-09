@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { detectFileMime, safeStorageName, validateImageFile, verifyFileSignature } from "@/lib/fileValidation";
@@ -20,7 +21,7 @@ export async function createPost(
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Devi essere loggato." };
+  if (!user) return { error: await serverErr("Devi essere loggato.") };
 
   const kindRaw = String(formData.get("kind") ?? "chat");
   const kind = kindRaw === "domanda" || kindRaw === "recensione" ? kindRaw : "chat";
@@ -32,8 +33,8 @@ export async function createPost(
   if (kind === "recensione") {
     const subject = String(formData.get("subject") ?? "").trim().slice(0, 160);
     const rating = Number(formData.get("rating"));
-    if (!subject) return { error: "Scrivi il nome del prodotto o del fornitore che stai recensendo." };
-    if (!Number.isInteger(rating) || rating < 1 || rating > 5) return { error: "Scegli un voto da 1 a 5 stelle." };
+    if (!subject) return { error: await serverErr("Scrivi il nome del prodotto o del fornitore che stai recensendo.") };
+    if (!Number.isInteger(rating) || rating < 1 || rating > 5) return { error: await serverErr("Scegli un voto da 1 a 5 stelle.") };
     const country = String(formData.get("country_code") ?? "").trim().toUpperCase();
     const resell = String(formData.get("would_resell") ?? "");
     review = {
@@ -44,11 +45,11 @@ export async function createPost(
       country_code: /^[A-Z]{2}$/.test(country) ? country : null,
       would_resell: resell === "si" ? true : resell === "no" ? false : null,
     };
-    if (empty && !review.pros && !review.cons) return { error: "Aggiungi almeno un commento, i pro o i contro." };
+    if (empty && !review.pros && !review.cons) return { error: await serverErr("Aggiungi almeno un commento, i pro o i contro.") };
   } else if (empty) {
-    return { error: kind === "domanda" ? "Scrivi la tua domanda." : "Scrivi qualcosa prima di pubblicare." };
+    return { error: await serverErr(kind === "domanda" ? "Scrivi la tua domanda." : "Scrivi qualcosa prima di pubblicare.") };
   }
-  if (kind === "domanda" && !title) return { error: "Dai un titolo breve alla domanda." };
+  if (kind === "domanda" && !title) return { error: await serverErr("Dai un titolo breve alla domanda.") };
 
   const photos = formData.getAll("photos").filter((f): f is File => f instanceof File && f.size > 0);
   if (photos.length > MAX_PHOTOS_PER_POST) {
@@ -56,7 +57,7 @@ export async function createPost(
   }
   for (const photo of photos) {
     const validationError = validateImageFile(photo) ?? (await verifyFileSignature(photo));
-    if (validationError) return { error: validationError };
+    if (validationError) return { error: await serverErr(validationError) };
   }
 
   const { data: post, error } = await supabase
@@ -66,7 +67,7 @@ export async function createPost(
     .single();
 
   if (error || !post) {
-    return { error: "Errore durante la pubblicazione." };
+    return { error: await serverErr("Errore durante la pubblicazione.") };
   }
 
   for (const photo of photos) {
@@ -136,16 +137,16 @@ export async function addComment(
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Devi essere loggato." };
+  if (!user) return { error: await serverErr("Devi essere loggato.") };
 
   const body = String(formData.get("body") ?? "").trim();
-  if (!body) return { error: "Scrivi un commento prima di inviarlo." };
+  if (!body) return { error: await serverErr("Scrivi un commento prima di inviarlo.") };
 
   const { error } = await supabase
     .from("community_comments")
     .insert({ post_id: postId, author_id: user.id, body });
 
-  if (error) return { error: "Errore durante l'invio del commento." };
+  if (error) return { error: await serverErr("Errore durante l'invio del commento.") };
 
   revalidatePath(communityPath(groupId));
   return { error: undefined };
@@ -169,9 +170,9 @@ export async function reportContent(
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Devi essere loggato." };
-  if (!REPORT_REASONS.includes(reason)) return { error: "Scegli un motivo." };
-  if (!target.postId && !target.commentId) return { error: "Contenuto non valido." };
+  if (!user) return { error: await serverErr("Devi essere loggato.") };
+  if (!REPORT_REASONS.includes(reason)) return { error: await serverErr("Scegli un motivo.") };
+  if (!target.postId && !target.commentId) return { error: await serverErr("Contenuto non valido.") };
   const { error } = await supabase.from("community_reports").insert({
     reporter_id: user.id,
     group_id: groupId,
@@ -181,7 +182,7 @@ export async function reportContent(
     note: note.trim().slice(0, 500) || null,
   });
   if (error) {
-    return { error: error.code === "23505" ? "Hai già segnalato questo contenuto." : "Non sono riuscito a inviare la segnalazione." };
+    return { error: await serverErr(error.code === "23505" ? "Hai già segnalato questo contenuto." : "Non sono riuscito a inviare la segnalazione.") };
   }
   revalidatePath(communityPath(groupId));
   return { ok: true as const };

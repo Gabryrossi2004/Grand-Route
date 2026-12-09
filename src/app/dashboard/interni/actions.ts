@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getTeamContext } from "@/lib/team";
@@ -17,11 +18,11 @@ const TEXT: Record<string, string> = {
   destinazione: "Destinazione non valida.",
 };
 
-function fail(message?: string): { error: string } {
+async function fail(message?: string): Promise<{ error: string }> {
   const m = message ?? "";
-  for (const key of Object.keys(TEXT)) if (m.includes(key)) return { error: TEXT[key] };
-  if (/function|schema cache|does not exist|permission denied/i.test(m)) return { error: "Serve l'aggiornamento del database (migrazione 0078, in Supabase → SQL Editor)." };
-  return { error: "Non è stato possibile salvare. Riprova." };
+  for (const key of Object.keys(TEXT)) if (m.includes(key)) return { error: await serverErr(TEXT[key]) };
+  if (/function|schema cache|does not exist|permission denied/i.test(m)) return { error: await serverErr("Serve l'aggiornamento del database (migrazione 0078, in Supabase → SQL Editor).") };
+  return { error: await serverErr("Non è stato possibile salvare. Riprova.") };
 }
 
 const DEPTS: string[] = DEPARTMENTS.map((d) => d.id);
@@ -29,10 +30,10 @@ const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export async function saveInterno(userId: string, input: { jobTitle: string; department: string; extension: string; visible: boolean }): Promise<Result> {
-  if (!UUID.test(userId)) return { error: "Persona non valida." };
-  if (input.department && !DEPTS.includes(input.department)) return { error: TEXT.reparto };
+  if (!UUID.test(userId)) return { error: await serverErr("Persona non valida.") };
+  if (input.department && !DEPTS.includes(input.department)) return { error: await serverErr(TEXT.reparto) };
   const team = await getTeamContext();
-  if (!team) return { error: "Sessione scaduta: accedi di nuovo." };
+  if (!team) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const supabase = await createClient();
   const { error } = await supabase.rpc("team_interno_save", {
     p_user: userId,
@@ -47,10 +48,10 @@ export async function saveInterno(userId: string, input: { jobTitle: string; dep
 }
 
 export async function saveAway(userId: string, input: { from: string; until: string; substitute: string }): Promise<Result> {
-  if (!UUID.test(userId)) return { error: "Persona non valida." };
+  if (!UUID.test(userId)) return { error: await serverErr("Persona non valida.") };
   const clear = !input.from && !input.until;
-  if (!clear && (!ISO.test(input.from) || !ISO.test(input.until))) return { error: TEXT.date };
-  if (!clear && !UUID.test(input.substitute)) return { error: TEXT.sostituto };
+  if (!clear && (!ISO.test(input.from) || !ISO.test(input.until))) return { error: await serverErr(TEXT.date) };
+  if (!clear && !UUID.test(input.substitute)) return { error: await serverErr(TEXT.sostituto) };
   const supabase = await createClient();
   const { error } = await supabase.rpc("team_away_save", {
     p_user: userId,
@@ -67,10 +68,10 @@ export async function saveAway(userId: string, input: { from: string; until: str
 export type RoutingInput = { mode: "own" | "person"; person: string; copy: boolean; orders: string; invoices: string; general: string };
 
 export async function saveRouting(input: RoutingInput): Promise<Result> {
-  if (input.mode !== "own" && input.mode !== "person") return { error: TEXT.modo };
-  if (input.person && !UUID.test(input.person)) return { error: TEXT.persona };
+  if (input.mode !== "own" && input.mode !== "person") return { error: await serverErr(TEXT.modo) };
+  if (input.person && !UUID.test(input.person)) return { error: await serverErr(TEXT.persona) };
   const team = await getTeamContext();
-  if (!team?.isTitolare) return { error: "Solo il titolare può cambiare lo Smistamento." };
+  if (!team?.isTitolare) return { error: await serverErr("Solo il titolare può cambiare lo Smistamento.") };
   const supabase = await createClient();
   const { error } = await supabase.rpc("team_routing_save", {
     p_mode: input.mode,

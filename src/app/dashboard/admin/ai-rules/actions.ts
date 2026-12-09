@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 
@@ -22,7 +23,7 @@ export async function saveRule(key: string, sortOrder: number, formData: FormDat
   const title = String(formData.get("title") ?? "").trim().slice(0, 120);
   const body = String(formData.get("body") ?? "").trim().slice(0, 2000);
   const enabled = formData.get("enabled") === "on";
-  if (!title || !body) return { error: "Titolo e testo della regola non possono essere vuoti." };
+  if (!title || !body) return { error: await serverErr("Titolo e testo della regola non possono essere vuoti.") };
 
   const { error } = await supabase.from("ai_platform_rules").upsert({
     key,
@@ -34,7 +35,7 @@ export async function saveRule(key: string, sortOrder: number, formData: FormDat
   });
   if (error) {
     console.error("[saveRule]", error.message);
-    return { error: "Non è stato possibile salvare la regola. Hai eseguito la migrazione 0033 su Supabase?" };
+    return { error: await serverErr("Non è stato possibile salvare la regola. Hai eseguito la migrazione 0033 su Supabase?") };
   }
   revalidatePath("/dashboard/admin/ai-rules");
   return { ok: true };
@@ -45,7 +46,7 @@ export async function resetRule(key: string): Promise<Result> {
   const { supabase, error: denied } = await requireAdmin();
   if (denied) return { error: denied };
   const { error } = await supabase.from("ai_platform_rules").delete().eq("key", key);
-  if (error) return { error: "Non è stato possibile ripristinare la regola." };
+  if (error) return { error: await serverErr("Non è stato possibile ripristinare la regola.") };
   revalidatePath("/dashboard/admin/ai-rules");
   return { ok: true };
 }
@@ -56,7 +57,7 @@ export async function addRule(formData: FormData): Promise<Result> {
 
   const title = String(formData.get("title") ?? "").trim().slice(0, 120);
   const body = String(formData.get("body") ?? "").trim().slice(0, 2000);
-  if (!title || !body) return { error: "Scrivi un titolo e il testo della regola." };
+  if (!title || !body) return { error: await serverErr("Scrivi un titolo e il testo della regola.") };
 
   const { error } = await supabase.from("ai_platform_rules").insert({
     key: `custom_${Date.now()}`,
@@ -67,7 +68,7 @@ export async function addRule(formData: FormData): Promise<Result> {
   });
   if (error) {
     console.error("[addRule]", error.message);
-    return { error: "Non è stato possibile aggiungere la regola." };
+    return { error: await serverErr("Non è stato possibile aggiungere la regola.") };
   }
   revalidatePath("/dashboard/admin/ai-rules");
   return { ok: true };

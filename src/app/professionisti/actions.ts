@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { LANG_COOKIE } from "@/lib/i18n";
@@ -22,8 +23,8 @@ export async function professionalLogin(_prev: ProLoginState, formData: FormData
   const { data, error } = await supabase.auth.signInWithPassword({ email, password });
   // Account creato ma email non ancora confermata: lo si dice chiaramente (non è la password sbagliata)
   if (error && (error.code === "email_not_confirmed" || /not confirmed/i.test(error.message)))
-    return { error: "Devi ancora confermare l'email: apri il messaggio di Grand Route che ti abbiamo mandato (guarda anche nello spam) e premi il link." };
-  if (error || !data.user) return { error: "Email o password non corrette." };
+    return { error: await serverErr("Devi ancora confermare l'email: apri il messaggio di Grand Route che ti abbiamo mandato (guarda anche nello spam) e premi il link.") };
+  if (error || !data.user) return { error: await serverErr("Email o password non corrette.") };
 
   const { data: profile } = await supabase.from("profiles").select("is_professional, is_traveler, ai_preferences").eq("id", data.user.id).maybeSingle();
   const decision = decideAccess("pro", {
@@ -33,7 +34,7 @@ export async function professionalLogin(_prev: ProLoginState, formData: FormData
   });
   if (!decision.ok) {
     await supabase.auth.signOut();
-    return { error: "Questo account è di un cliente o di un viaggiatore, non di un professionista del turismo.", otherDoor: true };
+    return { error: await serverErr("Questo account è di un cliente o di un viaggiatore, non di un professionista del turismo."), otherDoor: true };
   }
   // Chi si è registrato dal link di un collega: lega l'invito (una volta sola; senza la migrazione 0074 non succede nulla)
   await supabase.rpc("claim_referral");

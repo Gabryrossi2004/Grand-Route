@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
@@ -89,18 +90,18 @@ export async function deleteActivityNow(
   activityId: string,
 ): Promise<{ ok: true; snapshot: ActivitySnapshot } | { error: string }> {
   const supabase = await createClient();
-  if (!(await ownedTrip(supabase, tripId))) return { error: "Sessione scaduta: ricarica la pagina e accedi di nuovo." };
+  if (!(await ownedTrip(supabase, tripId))) return { error: await serverErr("Sessione scaduta: ricarica la pagina e accedi di nuovo.") };
 
   const { data: activity } = await supabase.from("activities").select("*").eq("id", activityId).maybeSingle();
-  if (!activity) return { error: "Attività non trovata: forse è già stata eliminata." };
+  if (!activity) return { error: await serverErr("Attività non trovata: forse è già stata eliminata.") };
   const { data: day } = await supabase.from("trip_days").select("id").eq("id", activity.trip_day_id).eq("trip_id", tripId).maybeSingle();
-  if (!day) return { error: "Attività non trovata in questo viaggio." };
+  if (!day) return { error: await serverErr("Attività non trovata in questo viaggio.") };
 
   const [snapshot] = await snapshotActivities(supabase, [activity as Row]);
   const { error } = await supabase.from("activities").delete().eq("id", activityId);
   if (error) {
     console.error("[deleteActivityNow]", error.message);
-    return { error: "Non è stato possibile eliminare l'attività. Riprova." };
+    return { error: await serverErr("Non è stato possibile eliminare l'attività. Riprova.") };
   }
   revalidatePath(`/dashboard/trips/${tripId}`);
   return { ok: true, snapshot };
@@ -129,28 +130,28 @@ function consistent(s: z.infer<typeof ActivitySnapshotSchema>, allowedDayIds: Se
 
 export async function restoreActivity(tripId: string, snapshot: ActivitySnapshot): Promise<{ ok: true } | { error: string }> {
   const parsed = ActivitySnapshotSchema.safeParse(snapshot);
-  if (!parsed.success) return { error: "Non è stato possibile annullare." };
+  if (!parsed.success) return { error: await serverErr("Non è stato possibile annullare.") };
   const supabase = await createClient();
-  if (!(await ownedTrip(supabase, tripId))) return { error: "Sessione scaduta: ricarica la pagina." };
+  if (!(await ownedTrip(supabase, tripId))) return { error: await serverErr("Sessione scaduta: ricarica la pagina.") };
 
   const { data: days } = await supabase.from("trip_days").select("id").eq("trip_id", tripId);
   const allowed = new Set((days ?? []).map((d) => String(d.id)));
   if (!consistent(parsed.data, allowed) || parsed.data.documents.some((d) => d.trip_id !== tripId)) {
-    return { error: "Non è stato possibile annullare: il giorno di questa attività non esiste più." };
+    return { error: await serverErr("Non è stato possibile annullare: il giorno di questa attività non esiste più.") };
   }
   const ok = await restoreActivities(supabase, [parsed.data as ActivitySnapshot]);
   revalidatePath(`/dashboard/trips/${tripId}`);
-  return ok ? { ok: true } : { error: "Non è stato possibile annullare. Riprova." };
+  return ok ? { ok: true } : { error: await serverErr("Non è stato possibile annullare. Riprova.") };
 }
 
 // ── Giorni ───────────────────────────────────────────────────────────────
 
 export async function deleteDayNow(tripId: string, dayId: string): Promise<{ ok: true; snapshot: DaySnapshot } | { error: string }> {
   const supabase = await createClient();
-  if (!(await ownedTrip(supabase, tripId))) return { error: "Sessione scaduta: ricarica la pagina e accedi di nuovo." };
+  if (!(await ownedTrip(supabase, tripId))) return { error: await serverErr("Sessione scaduta: ricarica la pagina e accedi di nuovo.") };
 
   const { data: day } = await supabase.from("trip_days").select("*").eq("id", dayId).eq("trip_id", tripId).maybeSingle();
-  if (!day) return { error: "Giorno non trovato: forse è già stato eliminato." };
+  if (!day) return { error: await serverErr("Giorno non trovato: forse è già stato eliminato.") };
 
   const [{ data: activities }, messages] = await Promise.all([
     supabase.from("activities").select("*").eq("trip_day_id", dayId),
@@ -165,7 +166,7 @@ export async function deleteDayNow(tripId: string, dayId: string): Promise<{ ok:
   const { error } = await supabase.from("trip_days").delete().eq("id", dayId);
   if (error) {
     console.error("[deleteDayNow]", error.message);
-    return { error: "Non è stato possibile eliminare il giorno. Riprova." };
+    return { error: await serverErr("Non è stato possibile eliminare il giorno. Riprova.") };
   }
   await syncTripDates(supabase, tripId);
   revalidatePath(`/dashboard/trips/${tripId}`);
@@ -181,21 +182,21 @@ const DaySnapshotSchema = z.object({
 
 export async function restoreDay(tripId: string, snapshot: DaySnapshot): Promise<{ ok: true } | { error: string }> {
   const parsed = DaySnapshotSchema.safeParse(snapshot);
-  if (!parsed.success) return { error: "Non è stato possibile annullare." };
+  if (!parsed.success) return { error: await serverErr("Non è stato possibile annullare.") };
   const supabase = await createClient();
-  if (!(await ownedTrip(supabase, tripId))) return { error: "Sessione scaduta: ricarica la pagina." };
+  if (!(await ownedTrip(supabase, tripId))) return { error: await serverErr("Sessione scaduta: ricarica la pagina.") };
 
   const day = parsed.data.day;
-  if (!uuid.safeParse(day.id).success || day.trip_id !== tripId) return { error: "Non è stato possibile annullare." };
+  if (!uuid.safeParse(day.id).success || day.trip_id !== tripId) return { error: await serverErr("Non è stato possibile annullare.") };
   const allowed = new Set([String(day.id)]);
   if (!parsed.data.activities.every((a) => consistent(a, allowed) && a.documents.every((d) => d.trip_id === tripId))) {
-    return { error: "Non è stato possibile annullare." };
+    return { error: await serverErr("Non è stato possibile annullare.") };
   }
 
   const { error } = await supabase.from("trip_days").upsert(day, { onConflict: "id" });
   if (error) {
     console.error("[restoreDay]", error.message);
-    return { error: "Non è stato possibile annullare. Riprova." };
+    return { error: await serverErr("Non è stato possibile annullare. Riprova.") };
   }
   await restoreActivities(supabase, parsed.data.activities as ActivitySnapshot[]);
   if (parsed.data.messageIds.length) await supabase.from("trip_messages").update({ day_id: day.id }).in("id", parsed.data.messageIds);

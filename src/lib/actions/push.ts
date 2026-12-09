@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { createClient } from "@/lib/supabase/server";
 import { NATIVE_ENDPOINT_PREFIX, NATIVE_TOKEN_RE, nativeAppFromUserAgent, nativeAppTag } from "@/lib/nativePush";
 import { headers } from "next/headers";
@@ -11,7 +12,7 @@ export async function savePushSubscription(subscription: { endpoint: string; key
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Devi essere loggato." };
+  if (!user) return { error: await serverErr("Devi essere loggato.") };
 
   const { error } = await supabase.from("push_subscriptions").upsert(
     {
@@ -23,7 +24,7 @@ export async function savePushSubscription(subscription: { endpoint: string; key
     { onConflict: "endpoint" },
   );
 
-  if (error) return { error: "Errore durante l'attivazione delle notifiche." };
+  if (error) return { error: await serverErr("Errore durante l'attivazione delle notifiche.") };
   return { error: undefined };
 }
 
@@ -34,19 +35,19 @@ export async function removePushSubscription(endpoint: string) {
 
 // App native (Android/iPhone): il codice del dispositivo dato da Firebase diventa un'iscrizione come quelle del browser
 export async function saveNativePushToken(token: string, platform: "android" | "ios") {
-  if (!NATIVE_TOKEN_RE.test(token) || (platform !== "android" && platform !== "ios")) return { error: "Dati non validi." };
+  if (!NATIVE_TOKEN_RE.test(token) || (platform !== "android" && platform !== "ios")) return { error: await serverErr("Dati non validi.") };
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Devi essere loggato." };
+  if (!user) return { error: await serverErr("Devi essere loggato.") };
   const endpoint = `${NATIVE_ENDPOINT_PREFIX}${token}`;
   // stesso telefono, altro account: l'iscrizione passa al nuovo account
   await supabase.from("push_subscriptions").delete().eq("endpoint", endpoint);
   const { error } = await supabase
     .from("push_subscriptions")
     .upsert({ profile_id: user.id, endpoint, p256dh: nativeAppTag(nativeAppFromUserAgent((await headers()).get("user-agent"))), auth: platform }, { onConflict: "endpoint" });
-  if (error) return { error: "Errore durante l'attivazione delle notifiche." };
+  if (error) return { error: await serverErr("Errore durante l'attivazione delle notifiche.") };
   return { error: undefined };
 }
 
@@ -69,13 +70,13 @@ export async function sendTestPush(only?: "pro" | "client"): Promise<{ ok: boole
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { ok: false, sent: 0, error: "Devi essere loggato." };
+  if (!user) return { ok: false, sent: 0, error: await serverErr("Devi essere loggato.") };
   const now = Date.now();
-  if (now - (lastTest.get(user.id) ?? 0) < 10_000) return { ok: false, sent: 0, error: "Aspetta qualche secondo prima di riprovare." };
+  if (now - (lastTest.get(user.id) ?? 0) < 10_000) return { ok: false, sent: 0, error: await serverErr("Aspetta qualche secondo prima di riprovare.") };
   lastTest.set(user.id, now);
   const { data } = await supabase.from("push_subscriptions").select("endpoint, p256dh, auth").eq("profile_id", user.id);
   const targets: PushTarget[] = (data ?? []).map((r) => ({ endpoint: r.endpoint as string, p256dh: r.p256dh as string, auth_key: r.auth as string }));
-  if (targets.length === 0) return { ok: false, sent: 0, error: "Nessun dispositivo con le notifiche attive." };
+  if (targets.length === 0) return { ok: false, sent: 0, error: await serverErr("Nessun dispositivo con le notifiche attive.") };
   const { expiredEndpoints } = await sendPushToTargets(targets, {
     title: "Grand Route",
     body: only ? "Funziona! Questa notifica è solo per quest'app." : "Funziona! Questa è una notifica di prova.",
