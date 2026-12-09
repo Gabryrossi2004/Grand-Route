@@ -22,6 +22,8 @@ import {
   updateTripService,
 } from "@/app/dashboard/trips/[id]/actions";
 import DateField from "@/components/DateField";
+import { useI18n, useTexts } from "@/components/I18nProvider";
+import { SERVICES_TEXTS } from "./TripServicesPanel.texts";
 
 type ActivityOption = { id: string; label: string };
 
@@ -49,6 +51,7 @@ function ServiceForm({
   activityOptions: ActivityOption[];
   onDone: () => void;
 }) {
+  const t = useTexts(SERVICES_TEXTS);
   const isEdit = Boolean(service);
   const action = isEdit ? updateTripService.bind(null, tripId, service!.id) : addTripService.bind(null, tripId);
   const router = useRouter();
@@ -64,14 +67,14 @@ function ServiceForm({
     <form action={dispatch} className="flex flex-col gap-3">
       <div>
         <label htmlFor="service_title" className="mb-1 block text-sm font-medium text-slate-700">
-          Servizio *
+          {t("service")}
         </label>
         <input
           id="service_title"
           name="title"
           required
           defaultValue={service?.title ?? ""}
-          placeholder="Es. Hotel Lotus - 3 notti"
+          placeholder={t("servicePh")}
           className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
         />
       </div>
@@ -79,7 +82,7 @@ function ServiceForm({
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
           <label htmlFor="service_supplier_id" className="mb-1 block text-sm font-medium text-slate-700">
-            Fornitore
+            {t("supplier")}
           </label>
           <select
             id="service_supplier_id"
@@ -87,7 +90,7 @@ function ServiceForm({
             defaultValue={service?.supplier_id ?? ""}
             className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent"
           >
-            <option value="">Nessuno</option>
+            <option value="">{t("none")}</option>
             {suppliers.map((supplier) => (
               <option key={supplier.id} value={supplier.id}>
                 {supplier.full_name}
@@ -97,7 +100,7 @@ function ServiceForm({
         </div>
         <div>
           <label htmlFor="service_status" className="mb-1 block text-sm font-medium text-slate-700">
-            Stato
+            {t("status")}
           </label>
           <select
             id="service_status"
@@ -107,7 +110,7 @@ function ServiceForm({
           >
             {serviceStatusOptions.map((option) => (
               <option key={option.value} value={option.value}>
-                {option.label}
+                {t(`st_${option.value}` as const)}
               </option>
             ))}
           </select>
@@ -117,7 +120,7 @@ function ServiceForm({
       {activityOptions.length > 0 && (
         <div>
           <label htmlFor="service_activity_id" className="mb-1 block text-sm font-medium text-slate-700">
-            Collega a un&apos;attività dell&apos;itinerario (opzionale)
+            {t("linkActivity")}
           </label>
           <select
             id="service_activity_id"
@@ -125,7 +128,7 @@ function ServiceForm({
             defaultValue={service?.activity_id ?? ""}
             className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent"
           >
-            <option value="">Nessuna</option>
+            <option value="">{t("noneF")}</option>
             {activityOptions.map((option) => (
               <option key={option.id} value={option.id}>
                 {option.label}
@@ -138,7 +141,7 @@ function ServiceForm({
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
           <label htmlFor="service_net_cost" className="mb-1 block text-sm font-medium text-slate-700">
-            Costo netto (€)
+            {t("netCost")}
           </label>
           <input
             id="service_net_cost"
@@ -152,7 +155,7 @@ function ServiceForm({
         </div>
         <div>
           <label htmlFor="service_sell_price" className="mb-1 block text-sm font-medium text-slate-700">
-            Prezzo di vendita (€)
+            {t("sellPrice")}
           </label>
           <input
             id="service_sell_price"
@@ -160,7 +163,7 @@ function ServiceForm({
             type="number"
             step="0.01"
             min="0"
-            placeholder="Opzionale, per il margine"
+            placeholder={t("sellPricePh")}
             defaultValue={service?.sell_price ?? ""}
             className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
@@ -169,7 +172,7 @@ function ServiceForm({
 
       <div>
         <label htmlFor="service_confirmation_number" className="mb-1 block text-sm font-medium text-slate-700">
-          Numero conferma
+          {t("confirmationNumber")}
         </label>
         <input
           id="service_confirmation_number"
@@ -181,7 +184,7 @@ function ServiceForm({
 
       <div>
         <label htmlFor="service_notes" className="mb-1 block text-sm font-medium text-slate-700">
-          Note
+          {t("notes")}
         </label>
         <textarea
           id="service_notes"
@@ -199,13 +202,13 @@ function ServiceForm({
           disabled={pending}
           className="rounded-md px-3 py-1.5 text-sm font-medium text-slate-500 hover:bg-slate-50 disabled:opacity-60"
         >
-          Annulla
+          {t("cancel")}
         </button>
         <SubmitButton
-          pendingLabel={isEdit ? "Salvataggio…" : "Creazione…"}
+          pendingLabel={isEdit ? t("saving") : t("creating")}
           className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
         >
-          {isEdit ? "Salva modifiche" : "Aggiungi servizio"}
+          {isEdit ? t("saveChanges") : t("addService")}
         </SubmitButton>
       </div>
     </form>
@@ -223,6 +226,7 @@ function PaymentForm({
   services: TripService[];
   onDone: () => void;
 }) {
+  const t = useTexts(SERVICES_TEXTS);
   const isEdit = Boolean(payment);
   const action = isEdit ? updateTripPayment.bind(null, tripId, payment!.id) : addTripPayment.bind(null, tripId);
   const router = useRouter();
@@ -239,7 +243,7 @@ function PaymentForm({
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
           <label htmlFor="payment_direction" className="mb-1 block text-sm font-medium text-slate-700">
-            Tipo
+            {t("type")}
           </label>
           <select
             id="payment_direction"
@@ -247,13 +251,13 @@ function PaymentForm({
             defaultValue={payment?.direction ?? "incasso"}
             className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent"
           >
-            <option value="incasso">Incasso dal cliente</option>
-            <option value="pagamento">Pagamento a un fornitore</option>
+            <option value="incasso">{t("incomeFromClient")}</option>
+            <option value="pagamento">{t("paymentToSupplier")}</option>
           </select>
         </div>
         <div>
           <label htmlFor="payment_amount" className="mb-1 block text-sm font-medium text-slate-700">
-            Importo (€) *
+            {t("amount")}
           </label>
           <input
             id="payment_amount"
@@ -271,7 +275,7 @@ function PaymentForm({
       {services.length > 0 && (
         <div>
           <label htmlFor="payment_service_id" className="mb-1 block text-sm font-medium text-slate-700">
-            Collega a un servizio (opzionale)
+            {t("linkService")}
           </label>
           <select
             id="payment_service_id"
@@ -279,7 +283,7 @@ function PaymentForm({
             defaultValue={payment?.service_id ?? ""}
             className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent"
           >
-            <option value="">Nessuno</option>
+            <option value="">{t("none")}</option>
             {services.map((service) => (
               <option key={service.id} value={service.id}>
                 {service.title}
@@ -291,14 +295,14 @@ function PaymentForm({
 
       <div>
         <label htmlFor="payment_due_date" className="mb-1 block text-sm font-medium text-slate-700">
-          Scadenza
+          {t("dueDate")}
         </label>
         <DateField id="payment_due_date" name="due_date" defaultValue={payment?.due_date ?? ""} className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent" />
       </div>
 
       <div>
         <label htmlFor="payment_notes" className="mb-1 block text-sm font-medium text-slate-700">
-          Note
+          {t("notes")}
         </label>
         <textarea
           id="payment_notes"
@@ -316,22 +320,22 @@ function PaymentForm({
           disabled={pending}
           className="rounded-md px-3 py-1.5 text-sm font-medium text-slate-500 hover:bg-slate-50 disabled:opacity-60"
         >
-          Annulla
+          {t("cancel")}
         </button>
         <SubmitButton
-          pendingLabel={isEdit ? "Salvataggio…" : "Creazione…"}
+          pendingLabel={isEdit ? t("saving") : t("creating")}
           className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
         >
-          {isEdit ? "Salva modifiche" : "Aggiungi scadenza"}
+          {isEdit ? t("saveChanges") : t("addDue")}
         </SubmitButton>
       </div>
     </form>
   );
 }
 
-function formatDate(value: string | null) {
+function formatDate(value: string | null, locale: string) {
   if (!value) return null;
-  return new Date(`${value}T00:00:00`).toLocaleDateString("it-IT");
+  return new Date(`${value}T00:00:00`).toLocaleDateString(locale);
 }
 
 // Costruisce il FormData completo per updateTripService partendo dal
@@ -363,9 +367,10 @@ function MailComposer({
   supplierEmail: string;
   onClose: () => void;
 }) {
-  const [subject, setSubject] = useState(`Richiesta disponibilità: ${service.title}`);
+  const t = useTexts(SERVICES_TEXTS);
+  const [subject, setSubject] = useState(t("mailSubject", { title: service.title }));
   const [body, setBody] = useState(
-    `Buongiorno,\n\nvorremmo verificare la disponibilità per il seguente servizio:\n\n${service.title}\n\nRestiamo in attesa di un vostro riscontro.\n\nCordiali saluti`,
+    t("mailBody", { title: service.title }),
   );
   const router = useRouter();
 
@@ -381,8 +386,7 @@ function MailComposer({
   return (
     <div className="mt-3 flex flex-col gap-2 rounded-lg border border-gr-accent/40 bg-gr-cream/60 p-3">
       <p className="text-xs text-slate-500">
-        Si aprirà la tua app di posta (Gmail, Outlook o quella che usi di solito), già pronta con questo testo: la
-        invii tu, dal tuo indirizzo. A: <span className="font-medium text-slate-700">{supplierEmail}</span>
+        {t("mailInfo")}<span className="font-medium text-slate-700">{supplierEmail}</span>
       </p>
       <input
         value={subject}
@@ -401,14 +405,14 @@ function MailComposer({
           onClick={onClose}
           className="rounded-md px-3 py-1.5 text-sm font-medium text-slate-500 hover:bg-slate-50"
         >
-          Chiudi
+          {t("close")}
         </button>
         <a
           href={mailtoHref}
           onClick={handleOpenMail}
           className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark"
         >
-          Apri nella tua email
+          {t("openInEmail")}
         </a>
       </div>
     </div>
@@ -424,6 +428,8 @@ function ReplyAnalyzer({
   service: TripService;
   onDone: () => void;
 }) {
+  const t = useTexts(SERVICES_TEXTS);
+  const { locale } = useI18n();
   const [rawText, setRawText] = useState("");
   const [analyzed, setAnalyzed] = useState(false);
   const [confirmationNumber, setConfirmationNumber] = useState(service.confirmation_number ?? "");
@@ -442,10 +448,10 @@ function ReplyAnalyzer({
 
   async function apply() {
     setPending(true);
-    const stamp = new Date().toLocaleDateString("it-IT", { timeZone: "Europe/Rome" });
+    const stamp = new Date().toLocaleDateString(locale, { timeZone: "Europe/Rome" });
     const notes = service.notes
-      ? `${service.notes}\n\n— Risposta fornitore (${stamp}) —\n${rawText}`
-      : `— Risposta fornitore (${stamp}) —\n${rawText}`;
+      ? `${service.notes}\n\n${t("supplierReply", { date: stamp })}\n${rawText}`
+      : `${t("supplierReply", { date: stamp })}\n${rawText}`;
     await updateTripService(
       tripId,
       service.id,
@@ -466,13 +472,13 @@ function ReplyAnalyzer({
       {!analyzed ? (
         <>
           <label className="text-sm font-medium text-slate-700">
-            Incolla qui il testo della risposta del fornitore
+            {t("pasteReply")}
           </label>
           <textarea
             value={rawText}
             onChange={(e) => setRawText(e.target.value)}
             rows={5}
-            placeholder="Es. Buongiorno, confermiamo la prenotazione. Numero conferma: ABC123. Totale: 250€..."
+            placeholder={t("pasteReplyPh")}
             className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
           <div className="flex justify-end gap-2">
@@ -481,7 +487,7 @@ function ReplyAnalyzer({
               onClick={onDone}
               className="rounded-md px-3 py-1.5 text-sm font-medium text-slate-500 hover:bg-slate-50"
             >
-              Annulla
+              {t("cancel")}
             </button>
             <button
               type="button"
@@ -489,19 +495,18 @@ function ReplyAnalyzer({
               disabled={!rawText.trim()}
               className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
             >
-              Analizza risposta
+              {t("analyseReply")}
             </button>
           </div>
         </>
       ) : (
         <>
           <p className="text-xs text-slate-500">
-            Questo è quello che ho trovato nel testo: controllalo e correggilo se serve prima di applicarlo al
-            servizio. Il testo originale resta comunque salvato nelle note.
+            {t("replyFound")}
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-600">Numero di conferma</label>
+              <label className="mb-1 block text-xs font-medium text-slate-600">{t("confirmationNumber2")}</label>
               <input
                 value={confirmationNumber}
                 onChange={(e) => setConfirmationNumber(e.target.value)}
@@ -509,7 +514,7 @@ function ReplyAnalyzer({
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-600">Costo netto (€)</label>
+              <label className="mb-1 block text-xs font-medium text-slate-600">{t("netCost")}</label>
               <input
                 type="number"
                 step="0.01"
@@ -521,7 +526,7 @@ function ReplyAnalyzer({
             </div>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-600">Stato del servizio</label>
+            <label className="mb-1 block text-xs font-medium text-slate-600">{t("serviceStatus")}</label>
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value as TripService["status"])}
@@ -529,7 +534,7 @@ function ReplyAnalyzer({
             >
               {serviceStatusOptions.map((option) => (
                 <option key={option.value} value={option.value}>
-                  {option.label}
+                  {t(`st_${option.value}` as const)}
                 </option>
               ))}
             </select>
@@ -541,7 +546,7 @@ function ReplyAnalyzer({
               disabled={pending}
               className="rounded-md px-3 py-1.5 text-sm font-medium text-slate-500 hover:bg-slate-50 disabled:opacity-60"
             >
-              Indietro
+              {t("back")}
             </button>
             <button
               type="button"
@@ -549,7 +554,7 @@ function ReplyAnalyzer({
               disabled={pending}
               className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
             >
-              {pending ? "Applicazione…" : "Applica al servizio"}
+              {pending ? t("applying") : t("applyToService")}
             </button>
           </div>
         </>
@@ -579,6 +584,9 @@ export default function TripServicesPanel({
   tripStart?: string | null;
   tripTitle?: string;
 }) {
+  const t = useTexts(SERVICES_TEXTS);
+  const { locale } = useI18n();
+  const euro = (v: number) => formatEuro(v, locale);
   const [isOpen, setIsOpen] = useState(false);
   const [orderFor, setOrderFor] = useState<TripService | null>(null);
   // Il fornitore è un partner della Rete? Allora il servizio si può ordinare da qui
@@ -626,7 +634,7 @@ export default function TripServicesPanel({
         className="flex items-center gap-1.5 rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
       >
         <ClipboardList size={15} />
-        Servizi e fornitori
+        {t("title")}
         {toBookCount > 0 && (
           <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[11px] font-semibold text-amber-700">
             {toBookCount}
@@ -635,10 +643,9 @@ export default function TripServicesPanel({
       </button>
 
       {isOpen && (
-        <Modal title="Servizi e fornitori" onClose={() => setIsOpen(false)} wide>
+        <Modal title={t("title")} onClose={() => setIsOpen(false)} wide>
           <p className="mb-4 -mt-2 text-sm text-slate-500">
-            Tieni traccia di cosa va prenotato con i fornitori e dei pagamenti di questo viaggio. Non è
-            obbligatorio, e non viene mai mostrato al cliente.
+            {t("intro")}
           </p>
 
           <div className="mb-4 flex gap-1 border-b border-gr-line">
@@ -651,7 +658,7 @@ export default function TripServicesPanel({
                   : "text-slate-500 hover:text-slate-700"
               }`}
             >
-              Servizi
+              {t("tabServices")}
             </button>
             <button
               type="button"
@@ -662,7 +669,7 @@ export default function TripServicesPanel({
                   : "text-slate-500 hover:text-slate-700"
               }`}
             >
-              Pagamenti e scadenze
+              {t("tabPayments")}
             </button>
           </div>
 
@@ -671,14 +678,14 @@ export default function TripServicesPanel({
               {servicesWithMargin > 0 && (
                 <div className="mb-4 rounded-lg bg-green-50 p-3">
                   <p className="text-xs font-medium uppercase tracking-wide text-green-700">
-                    Margine totale ({servicesWithMargin} {servicesWithMargin === 1 ? "servizio" : "servizi"} con prezzo di vendita)
+                    {t(servicesWithMargin === 1 ? "totalMarginOne" : "totalMarginMany", { n: servicesWithMargin })}
                   </p>
-                  <p className="text-lg font-semibold text-green-700">{formatEuro(totalMargin)}</p>
+                  <p className="text-lg font-semibold text-green-700">{euro(totalMargin)}</p>
                 </div>
               )}
 
               {sortedServices.length === 0 && serviceFormTarget !== "new" && (
-                <p className="mb-4 text-sm text-slate-500">Nessun servizio aggiunto ancora.</p>
+                <p className="mb-4 text-sm text-slate-500">{t("noServices")}</p>
               )}
 
               {sortedServices.length > 0 && (
@@ -706,23 +713,23 @@ export default function TripServicesPanel({
                                     style={{ color: meta.color, backgroundColor: meta.bg }}
                                     className="rounded-full px-2 py-0.5 text-xs font-medium"
                                   >
-                                    {meta.label}
+                                    {t(`st_${service.status}` as const)}
                                   </span>
                                 </div>
                                 <p className="mt-0.5 flex flex-wrap gap-x-3 text-xs text-slate-500">
                                   {supplierName(service.supplier_id) && (
-                                    <span>Fornitore: {supplierName(service.supplier_id)}</span>
+                                    <span>{t("supplierX", { name: supplierName(service.supplier_id) ?? "" })}</span>
                                   )}
-                                  {service.net_cost != null && <span>Costo netto: {formatEuro(service.net_cost)}</span>}
-                                  {service.sell_price != null && <span>Vendita: {formatEuro(service.sell_price)}</span>}
+                                  {service.net_cost != null && <span>{t("netCostX", { amount: euro(service.net_cost) })}</span>}
+                                  {service.sell_price != null && <span>{t("saleX", { amount: euro(service.sell_price) })}</span>}
                                   {service.sell_price != null && (
                                     <span className="font-medium text-green-700">
-                                      Margine: {formatEuro(service.sell_price - (service.net_cost ?? 0))}
+                                      {t("marginX", { amount: euro(service.sell_price - (service.net_cost ?? 0)) })}
                                     </span>
                                   )}
-                                  {service.confirmation_number && <span>Conferma: {service.confirmation_number}</span>}
+                                  {service.confirmation_number && <span>{t("confirmationX", { code: service.confirmation_number })}</span>}
                                   {activityLabel(service.activity_id) && (
-                                    <span>Collegato a: {activityLabel(service.activity_id)}</span>
+                                    <span>{t("linkedTo", { label: activityLabel(service.activity_id) ?? "" })}</span>
                                   )}
                                 </p>
                                 {service.notes && (
@@ -735,16 +742,16 @@ export default function TripServicesPanel({
                                     const ph = PHASES[orderPhase(ord)];
                                     return (
                                       <p className="mt-2 flex flex-wrap items-center gap-2 text-xs">
-                                        <Handshake size={14} className="text-gr-accent-strong" /> Ordine nella Rete:
+                                        <Handshake size={14} className="text-gr-accent-strong" /> {t("networkOrder")}
                                         <span className={`rounded-full px-2 py-0.5 font-semibold ${ph.tone}`}>{ph.label}</span>
-                                        <Link href="/dashboard/ordini" className="font-medium text-gr-primary underline">Apri gli ordini</Link>
+                                        <Link href="/dashboard/ordini" className="font-medium text-gr-primary underline">{t("openOrders")}</Link>
                                       </p>
                                     );
                                   }
                                   if (partner)
                                     return (
                                       <button type="button" onClick={() => setOrderFor(service)} className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-gr-accent-strong px-3 py-1 text-xs font-semibold text-gr-accent-deep hover:bg-gr-cream">
-                                        <Handshake size={14} /> Ordina a un partner
+                                        <Handshake size={14} /> {t("orderFromPartner")}
                                       </button>
                                     );
                                   return null;
@@ -758,7 +765,7 @@ export default function TripServicesPanel({
                                       setMailOpenId(mailOpenId === service.id ? null : service.id);
                                       setReplyOpenId(null);
                                     }}
-                                    title="Invia richiesta via email"
+                                    title={t("sendRequestEmail")}
                                     className="rounded-md p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
                                   >
                                     <Mail size={15} />
@@ -770,7 +777,7 @@ export default function TripServicesPanel({
                                     setReplyOpenId(replyOpenId === service.id ? null : service.id);
                                     setMailOpenId(null);
                                   }}
-                                  title="Incolla la risposta del fornitore"
+                                  title={t("pasteSupplierReply")}
                                   className="rounded-md p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
                                 >
                                   <Inbox size={15} />
@@ -778,7 +785,7 @@ export default function TripServicesPanel({
                                 <button
                                   type="button"
                                   onClick={() => setServiceFormTarget(service)}
-                                  title="Modifica servizio"
+                                  title={t("editService")}
                                   className="rounded-md p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
                                 >
                                   <Pencil size={15} />
@@ -827,16 +834,15 @@ export default function TripServicesPanel({
                   onClick={() => setServiceFormTarget("new")}
                   className="w-fit rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
                 >
-                  + Nuovo servizio
+                  {t("newService")}
                 </button>
               )}
 
               {suppliers.length === 0 && (
                 <p className="mt-4 text-xs text-slate-500">
-                  Non hai ancora fornitori in rubrica: puoi comunque aggiungere un servizio senza collegarlo a
-                  nessuno, o{" "}
+                  {t("noSuppliersA")}
                   <a href="/dashboard/suppliers" className="font-medium text-gr-primary hover:underline">
-                    crearne uno
+                    {t("createOne")}
                   </a>
                   .
                 </p>
@@ -848,17 +854,17 @@ export default function TripServicesPanel({
             <>
               <div className="mb-4 grid gap-3 sm:grid-cols-2">
                 <div className="rounded-lg bg-green-50 p-3">
-                  <p className="text-xs font-medium uppercase tracking-wide text-green-700">Da incassare dal cliente</p>
-                  <p className="text-lg font-semibold text-green-700">{formatEuro(daIncassare)}</p>
+                  <p className="text-xs font-medium uppercase tracking-wide text-green-700">{t("toCollect")}</p>
+                  <p className="text-lg font-semibold text-green-700">{euro(daIncassare)}</p>
                 </div>
                 <div className="rounded-lg bg-amber-50 p-3">
-                  <p className="text-xs font-medium uppercase tracking-wide text-amber-700">Da pagare ai fornitori</p>
-                  <p className="text-lg font-semibold text-amber-700">{formatEuro(daPagare)}</p>
+                  <p className="text-xs font-medium uppercase tracking-wide text-amber-700">{t("toPay")}</p>
+                  <p className="text-lg font-semibold text-amber-700">{euro(daPagare)}</p>
                 </div>
               </div>
 
               {sortedPayments.length === 0 && paymentFormTarget !== "new" && (
-                <p className="mb-4 text-sm text-slate-500">Nessuna scadenza aggiunta ancora.</p>
+                <p className="mb-4 text-sm text-slate-500">{t("noPayments")}</p>
               )}
 
               {sortedPayments.length > 0 && (
@@ -881,7 +887,7 @@ export default function TripServicesPanel({
                               <form action={toggleTripPaymentPaid.bind(null, tripId, payment.id, !payment.paid_date)}>
                                 <button
                                   type="submit"
-                                  title={payment.paid_date ? "Segna come non fatto" : isIncasso ? "Segna come incassato" : "Segna come pagato"}
+                                  title={payment.paid_date ? t("markUndone") : isIncasso ? t("markReceived") : t("markPaid")}
                                   className="mt-0.5 shrink-0 text-slate-500 transition hover:text-gr-primary"
                                 >
                                   {payment.paid_date ? (
@@ -898,18 +904,18 @@ export default function TripServicesPanel({
                                       isIncasso ? "bg-green-100 text-green-700" : "bg-amber-100 text-amber-700"
                                     }`}
                                   >
-                                    {isIncasso ? "Incasso cliente" : "Pagamento fornitore"}
+                                    {isIncasso ? t("clientIncome") : t("supplierPayment")}
                                   </span>
-                                  <span className="font-medium text-slate-900">{formatEuro(payment.amount)}</span>
+                                  <span className="font-medium text-slate-900">{euro(payment.amount)}</span>
                                   {payment.paid_date && (
                                     <span className="text-xs text-green-600">
-                                      {isIncasso ? "Incassato" : "Pagato"} il {formatDate(payment.paid_date)}
+                                      {isIncasso ? t("receivedOn", { date: formatDate(payment.paid_date, locale) }) : t("paidOn", { date: formatDate(payment.paid_date, locale) })}
                                     </span>
                                   )}
                                 </div>
                                 <p className="mt-0.5 flex flex-wrap gap-x-3 text-xs text-slate-500">
-                                  {payment.due_date && <span>Scadenza: {formatDate(payment.due_date)}</span>}
-                                  {serviceTitle(payment.service_id) && <span>Servizio: {serviceTitle(payment.service_id)}</span>}
+                                  {payment.due_date && <span>{t("dueX", { date: formatDate(payment.due_date, locale) })}</span>}
+                                  {serviceTitle(payment.service_id) && <span>{t("serviceX", { title: serviceTitle(payment.service_id) ?? "" })}</span>}
                                 </p>
                                 {payment.notes && <p className="mt-1 text-sm text-slate-600">{payment.notes}</p>}
                               </div>
@@ -918,7 +924,7 @@ export default function TripServicesPanel({
                               <button
                                 type="button"
                                 onClick={() => setPaymentFormTarget(payment)}
-                                title="Modifica scadenza"
+                                title={t("editPayment")}
                                 className="rounded-md p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
                               >
                                 <Pencil size={15} />
@@ -954,7 +960,7 @@ export default function TripServicesPanel({
                   onClick={() => setPaymentFormTarget("new")}
                   className="w-fit rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
                 >
-                  + Nuova scadenza
+                  {t("newPayment")}
                 </button>
               )}
             </>
@@ -965,7 +971,7 @@ export default function TripServicesPanel({
         const partner = partnerOf(orderFor.supplier_id);
         if (!partner) return null;
         return (
-          <Modal title="Ordina a un partner" onClose={() => setOrderFor(null)} wide>
+          <Modal title={t("orderFromPartner")} onClose={() => setOrderFor(null)} wide>
             <OrderForm
               mode="create"
               role="buyer"
