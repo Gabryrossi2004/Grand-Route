@@ -18,7 +18,7 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
   const { periodo: p } = await searchParams;
   const periodo = isPeriod(p) ? p : "3mesi";
   const { from, to } = periodRange(periodo, todayRome());
-  const { t } = await getProTexts(PARTNER_TEXTS);
+  const { t, lang, locale } = await getProTexts(PARTNER_TEXTS);
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("network_stats", { p_from: from, p_to: to });
   return (
@@ -30,7 +30,7 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
         {error || !data ? (
           <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">{t("needs0070")}</p>
         ) : (
-          <StatsView data={data as StatsData} periodo={periodo} />
+          <StatsView data={data as StatsData} periodo={periodo} lang={lang} locale={locale} />
         )}
       </div>
     </div>

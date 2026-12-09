@@ -2,20 +2,24 @@
 
 import { useState } from "react";
 import { niceMax } from "@/lib/network/stats";
+import { useI18n, useTexts } from "@/components/I18nProvider";
+import { PSTATS_TEXTS } from "@/components/network/partnerStats.texts";
 
 type Month = { month: string; services: number; revenue: number };
 
-const monthShort = (m: string) => new Date(`${m}-15T12:00:00Z`).toLocaleDateString("it-IT", { month: "short", timeZone: "UTC" }).replace(".", "");
-const monthLong = (m: string) => new Date(`${m}-15T12:00:00Z`).toLocaleDateString("it-IT", { month: "long", year: "numeric", timeZone: "UTC" });
+const monthShort = (m: string, locale: string) => new Date(`${m}-15T12:00:00Z`).toLocaleDateString(locale, { month: "short", timeZone: "UTC" }).replace(".", "");
+const monthLong = (m: string, locale: string) => new Date(`${m}-15T12:00:00Z`).toLocaleDateString(locale, { month: "long", year: "numeric", timeZone: "UTC" });
 
 // Andamento mensile del fatturato: una serie sola (nessuna legenda), colonne sottili con angoli arrotondati in alto.
 // I mesi del periodo scelto sono in blu pieno, gli altri in una tinta più chiara. Il valore compare al passaggio
 // (o con la tastiera); il picco ha l'etichetta; la tabella mostra tutti i numeri.
 export default function MonthlyChart({ months, currency, from, to }: { months: Month[]; currency: string; from: string; to: string }) {
+  const t = useTexts(PSTATS_TEXTS);
+  const { locale } = useI18n();
   const [active, setActive] = useState<number | null>(null);
   const [table, setTable] = useState(false);
-  const fmtFull = (n: number) => n.toLocaleString("it-IT", { style: "currency", currency, maximumFractionDigits: 0 });
-  const fmtAxis = (n: number) => n.toLocaleString("it-IT", { maximumFractionDigits: 0 });
+  const fmtFull = (n: number) => n.toLocaleString(locale, { style: "currency", currency, maximumFractionDigits: 0 });
+  const fmtAxis = (n: number) => n.toLocaleString(locale, { maximumFractionDigits: 0 });
   const max = niceMax(Math.max(0, ...months.map((m) => m.revenue)));
   const peak = months.reduce((best, m, i) => (m.revenue > (months[best]?.revenue ?? 0) ? i : best), 0);
   const inPeriod = (m: string) => m >= from.slice(0, 7) && m <= to.slice(0, 7);
@@ -25,21 +29,21 @@ export default function MonthlyChart({ months, currency, from, to }: { months: M
   return (
     <div>
       {total === 0 ? (
-        <p className="rounded-xl bg-gr-paper px-4 py-6 text-center text-sm text-slate-600">Nessun servizio svolto negli ultimi 12 mesi: quando ne avrai, qui vedrai l&apos;andamento.</p>
+        <p className="rounded-xl bg-gr-paper px-4 py-6 text-center text-sm text-slate-600">{t("noChart")}</p>
       ) : table ? (
         <div className="overflow-x-auto">
           <table className="w-full min-w-[320px] text-sm">
             <thead>
               <tr className="border-b border-gr-line text-left text-xs uppercase tracking-wider text-slate-500">
-                <th className="py-2 pr-2 font-semibold">Mese</th>
-                <th className="py-2 pr-2 text-right font-semibold">Servizi svolti</th>
-                <th className="py-2 text-right font-semibold">Fatturato</th>
+                <th className="py-2 pr-2 font-semibold">{t("month")}</th>
+                <th className="py-2 pr-2 text-right font-semibold">{t("servicesDoneCol")}</th>
+                <th className="py-2 text-right font-semibold">{t("turnover")}</th>
               </tr>
             </thead>
             <tbody>
               {months.map((m) => (
                 <tr key={m.month} className="border-b border-gr-sand">
-                  <td className="py-1.5 pr-2 capitalize">{monthLong(m.month)}</td>
+                  <td className="py-1.5 pr-2 capitalize">{monthLong(m.month, locale)}</td>
                   <td className="py-1.5 pr-2 text-right">{m.services}</td>
                   <td className="py-1.5 text-right font-medium">{fmtFull(m.revenue)}</td>
                 </tr>
@@ -70,7 +74,7 @@ export default function MonthlyChart({ months, currency, from, to }: { months: M
                       key={m.month}
                       type="button"
                       data-nofx
-                      aria-label={`${monthLong(m.month)}: ${fmtFull(m.revenue)}, ${m.services} ${m.services === 1 ? "servizio" : "servizi"}`}
+                      aria-label={`${monthLong(m.month, locale)}: ${fmtFull(m.revenue)}, ${m.services === 1 ? t("service1") : t("serviceN", { n: m.services })}`}
                       className="relative flex h-full min-w-0 flex-1 items-end justify-center outline-none focus-visible:bg-gr-cream"
                       onPointerEnter={() => setActive(i)}
                       onFocus={() => setActive(i)}
@@ -86,8 +90,8 @@ export default function MonthlyChart({ months, currency, from, to }: { months: M
                       {on && (
                         <span className={`pointer-events-none absolute z-10 w-max max-w-[11rem] rounded-lg border border-gr-line bg-white px-3 py-2 text-left shadow-lg ${anchor}`} style={{ bottom: h + 8 }}>
                           <span className="block text-base font-semibold text-slate-900">{fmtFull(m.revenue)}</span>
-                          <span className="block text-xs capitalize text-slate-500">{monthLong(m.month)}</span>
-                          <span className="block text-xs text-slate-500">{m.services} {m.services === 1 ? "servizio svolto" : "servizi svolti"}</span>
+                          <span className="block text-xs capitalize text-slate-500">{monthLong(m.month, locale)}</span>
+                          <span className="block text-xs text-slate-500">{m.services === 1 ? t("doneOne") : t("doneN", { n: m.services })}</span>
                         </span>
                       )}
                     </button>
@@ -99,7 +103,7 @@ export default function MonthlyChart({ months, currency, from, to }: { months: M
             <div className="mt-1.5 flex" aria-hidden>
               {months.map((m, i) => (
                 <span key={m.month} className="min-w-0 flex-1 text-center text-[11px] capitalize leading-tight text-slate-500">
-                  {monthShort(m.month)}
+                  {monthShort(m.month, locale)}
                   {(m.month.endsWith("-01") || (i === 0 && !months[1]?.month.endsWith("-01"))) && <span className="block text-[10px] text-slate-400">{m.month.slice(0, 4)}</span>}
                 </span>
               ))}
@@ -110,10 +114,10 @@ export default function MonthlyChart({ months, currency, from, to }: { months: M
       {total > 0 && (
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
           <span className="flex items-center gap-3">
-            <span className="flex items-center gap-1.5"><span className="inline-block h-2.5 w-2.5 rounded-sm bg-gr-primary" /> periodo scelto</span>
-            <span className="flex items-center gap-1.5"><span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#b4c0d3]" /> altri mesi</span>
+            <span className="flex items-center gap-1.5"><span className="inline-block h-2.5 w-2.5 rounded-sm bg-gr-primary" /> {t("chosenPeriod")}</span>
+            <span className="flex items-center gap-1.5"><span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#b4c0d3]" /> {t("otherMonths")}</span>
           </span>
-          <button type="button" onClick={() => setTable((v) => !v)} className="font-medium text-gr-primary underline">{table ? "Torna al grafico" : "Vedi come tabella"}</button>
+          <button type="button" onClick={() => setTable((v) => !v)} className="font-medium text-gr-primary underline">{table ? t("backToChart") : t("asTable")}</button>
         </div>
       )}
     </div>
