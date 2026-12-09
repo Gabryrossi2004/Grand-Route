@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useMemo } from "react";
 import { localeFor, translate, type Lang, type TKey, type Vars } from "@/lib/i18n";
+import { makeT, type Texts } from "@/lib/i18n/texts";
 
 type I18n = { lang: Lang; locale: string; t: (key: TKey, vars?: Vars) => string };
 
@@ -20,4 +21,10 @@ export function I18nProvider({ lang, children }: { lang: Lang; children: React.R
 
 export function useI18n() {
   return useContext(I18nContext);
+}
+
+/** Testi di un componente del gestionale: const t = useTexts(TEXTS); t("salva"). */
+export function useTexts<T extends Texts>(texts: T) {
+  const { lang } = useContext(I18nContext);
+  return useMemo(() => makeT(texts, lang), [texts, lang]);
 }

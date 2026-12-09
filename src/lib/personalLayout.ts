@@ -3,12 +3,13 @@
 //   ui_density   "normale" | "compatta"     (vista compatta: meno spazio vuoto, più righe per schermata)
 //   ui_menu      "viaggi,home,clienti…"      (ordine delle voci del menu in alto; Account resta sempre in fondo)
 //   ui_start     "/dashboard/trips"          (la pagina che si apre dopo l'accesso)
+//   ui_lang      "it" | "en"                 (lingua del gestionale; vale anche il cookie gr_lang, rimesso a ogni accesso)
 // Per chi ha creato l'agenzia il proprio profilo è anche quello dell'agenzia: le chiavi sono diverse da quelle
 // dell'agenzia (modules_off, ui_palette…) e i colleghi leggono queste dal loro profilo, quindi non si mescolano.
 
 export type Density = "normale" | "compatta";
 
-/** Le voci del menu in alto che si possono spostare (la chiave è l'etichetta usata in DashboardNav). */
+/** Le voci del menu in alto che si possono spostare (la chiave è l'id della voce in DashboardNav; i nomi sono nei testi). */
 export const MENU_ENTRIES = [
   { key: "home", label: "Home" },
   { key: "viaggi", label: "Viaggi" },
@@ -20,7 +21,6 @@ export const MENU_ENTRIES = [
 ] as const;
 export type MenuKey = (typeof MENU_ENTRIES)[number]["key"];
 export const DEFAULT_MENU: MenuKey[] = MENU_ENTRIES.map((e) => e.key);
-export const menuKeyOfLabel = (label: string) => MENU_ENTRIES.find((e) => e.label === label)?.key ?? null;
 
 /** Le pagine da cui si può partire dopo l'accesso. */
 export const START_PAGES = [
@@ -32,7 +32,7 @@ export const START_PAGES = [
   { href: "/dashboard/posta", label: "Posta con i partner" },
 ] as const;
 
-export type PersonalLayout = { density: Density; menu: MenuKey[]; start: string };
+export type PersonalLayout = { density: Density; menu: MenuKey[]; start: string; lang: "it" | "en" | null };
 
 function prefsOf(prefs: unknown): Record<string, unknown> {
   return prefs && typeof prefs === "object" ? (prefs as Record<string, unknown>) : {};
@@ -48,7 +48,8 @@ export function normalizeMenu(raw: unknown): MenuKey[] {
 export function parsePersonalLayout(prefs: unknown): PersonalLayout {
   const p = prefsOf(prefs);
   const start = START_PAGES.some((s) => s.href === p.ui_start) ? (p.ui_start as string) : "/dashboard";
-  return { density: p.ui_density === "compatta" ? "compatta" : "normale", menu: normalizeMenu(p.ui_menu), start };
+  const lang = p.ui_lang === "it" || p.ui_lang === "en" ? p.ui_lang : null;
+  return { density: p.ui_density === "compatta" ? "compatta" : "normale", menu: normalizeMenu(p.ui_menu), start, lang };
 }
 
 export function serializePersonalLayout(layout: { density: string; menu: unknown; start: string }) {

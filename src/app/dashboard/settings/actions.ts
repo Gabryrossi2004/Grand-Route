@@ -1,6 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
+import { LANG_COOKIE, PRO_ENGLISH_ENABLED, normalizeLang } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/server";
 import { detectFileMime, safeStorageName, validateImageFile, verifyFileSignature } from "@/lib/fileValidation";
 import { reserveAiCall } from "@/lib/aiQuota";
@@ -408,7 +410,7 @@ export async function savePalette(palette: string, background: string): Promise<
 
 // Il tuo gestionale: vista compatta, ordine del menu e pagina di partenza. Scelte personali: ognuno le salva
 // nel proprio profilo (anche i colleghi non titolari).
-export async function savePersonalLayout(density: string, menu: string[], start: string): Promise<{ ok: true } | { error: string }> {
+export async function savePersonalLayout(density: string, menu: string[], start: string, lang?: string): Promise<{ ok: true } | { error: string }> {
   const supabase = await createClient();
   const {
     data: { user },
@@ -417,12 +419,19 @@ export async function savePersonalLayout(density: string, menu: string[], start:
   if (!Array.isArray(menu) || menu.length > 20) return { error: "Scelta non valida." };
 
   const { data: current } = await supabase.from("profiles").select("ai_preferences").eq("id", user.id).maybeSingle();
-  const merged = { ...((current?.ai_preferences as Record<string, string> | null) ?? {}), ...serializePersonalLayout({ density, menu, start }) };
+  const chosenLang = PRO_ENGLISH_ENABLED ? normalizeLang(lang) : null;
+  const merged = {
+    ...((current?.ai_preferences as Record<string, string> | null) ?? {}),
+    ...serializePersonalLayout({ density, menu, start }),
+    ...(chosenLang ? { ui_lang: chosenLang } : {}),
+  };
   const { error } = await supabase.from("profiles").update({ ai_preferences: merged }).eq("id", user.id);
   if (error) {
     console.error("[savePersonalLayout]", error.message);
     return { error: "Non è stato possibile salvare. Riprova tra poco." };
   }
+  // la lingua si legge dal cookie in ogni pagina (veloce); a ogni accesso viene rimessa dal profilo
+  if (chosenLang) (await cookies()).set(LANG_COOKIE, chosenLang, { maxAge: 60 * 60 * 24 * 365, path: "/", sameSite: "lax" });
   revalidatePath("/dashboard", "layout");
   return { ok: true };
 }

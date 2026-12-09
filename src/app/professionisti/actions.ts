@@ -1,6 +1,8 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
+import { LANG_COOKIE } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/server";
 import { decideAccess, safeNext } from "@/lib/areas";
 import { MFA_PATH, SECURITY_PATH, hasNoSecondStep, mfaRequiredForPros, needsSecondStep } from "@/lib/mfa";
@@ -46,7 +48,10 @@ export async function professionalLogin(_prev: ProLoginState, formData: FormData
     }
   }
   // Pagina di partenza scelta in Impostazioni → Il tuo gestionale (solo se si entra nel gestionale, senza un link preciso)
-  const start = parsePersonalLayout((profile as { ai_preferences?: unknown } | null)?.ai_preferences).start;
+  const personal = parsePersonalLayout((profile as { ai_preferences?: unknown } | null)?.ai_preferences);
+  const start = personal.start;
+  // Lingua scelta in Impostazioni → Il tuo gestionale: torna anche su un computer nuovo
+  if (personal.lang) (await cookies()).set(LANG_COOKIE, personal.lang, { maxAge: 60 * 60 * 24 * 365, path: "/", sameSite: "lax" });
   const target = safeNext("pro", next) ?? (decision.to === "/dashboard" ? start : decision.to);
   // Ha attivato la verifica in due passaggi: prima il codice dell'app
   const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel(data.session?.access_token);

@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { I18nProvider } from "@/components/I18nProvider";
+import HtmlLang from "@/components/HtmlLang";
+import { getProLang } from "@/lib/i18n/server";
 import { redirect } from "next/navigation";
 import { Briefcase, CalendarDays, Home, Inbox, LayoutGrid, Mail, Search, UserRound } from "lucide-react";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
@@ -41,7 +44,12 @@ export default async function NetworkLayout({ children }: { children: React.Reac
   const unreadCount = (typeof unread === "number" ? unread : 0) + (typeof collabPending === "number" ? collabPending : 0);
   const trade = isTradeKind(p?.business_kind);
 
+  // Lingua del gestionale (scelta personale; l'inglese si accende quando la traduzione è completa)
+  const lang = await getProLang();
+
   return (
+    <I18nProvider lang={lang}>
+    <HtmlLang lang={lang} />
     <div data-ui="client" className="relative min-h-screen bg-gradient-to-br from-gr-cream via-gr-bg-mid to-gr-bg-end">
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden print:hidden">
         <div className="absolute -top-32 left-[-8%] h-96 w-96 rounded-full bg-gr-primary/10 blur-3xl" />
@@ -113,5 +121,6 @@ export default async function NetworkLayout({ children }: { children: React.Reac
       />
       <main className={`mx-auto px-4 pb-28 pt-4 print:max-w-none print:px-0 print:pb-0 print:pt-0 ${trade ? "max-w-4xl sm:pb-12" : "max-w-4xl lg:pb-12"}`}>{children}</main>
     </div>
+    </I18nProvider>
   );
 }

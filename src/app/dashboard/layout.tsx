@@ -1,5 +1,8 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { I18nProvider } from "@/components/I18nProvider";
+import HtmlLang from "@/components/HtmlLang";
+import { getProLang } from "@/lib/i18n/server";
 import { redirect } from "next/navigation";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 import { signOut } from "@/lib/actions/auth";
@@ -100,7 +103,12 @@ export default async function DashboardLayout({
   // Scelte personali (vista compatta, ordine del menu): dal proprio profilo, come il carattere
   const personal = parsePersonalLayout(isMember ? own?.ai_preferences : profile?.ai_preferences);
 
+  // Lingua del gestionale (scelta personale; l'inglese si accende quando la traduzione è completa)
+  const lang = await getProLang();
+
   return (
+    <I18nProvider lang={lang}>
+    <HtmlLang lang={lang} />
     <ZefiroStyleProvider mode={getAvatarStyle(profile?.ai_preferences)}>
     <div
       data-ui="agency"
@@ -159,6 +167,7 @@ export default async function DashboardLayout({
       )}
     </div>
     </ZefiroStyleProvider>
+    </I18nProvider>
   );
 }
 

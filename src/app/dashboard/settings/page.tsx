@@ -16,6 +16,7 @@ import ModulesCard from "./ModulesCard";
 import PaletteCard from "./PaletteCard";
 import PersonalLayoutCard from "./PersonalLayoutCard";
 import { parsePersonalLayout } from "@/lib/personalLayout";
+import { getProLang } from "@/lib/i18n/server";
 import { parsePaletteChoice } from "@/lib/palettes";
 import { defaultItineraryMode, isModuleOn, modulesOff } from "@/lib/modules";
 import AutoMessagesCard from "./AutoMessagesCard";
@@ -29,6 +30,7 @@ export default async function SettingsPage() {
   const supabase = await createClient();
   const team = await getTeamContext();
   const titolare = team?.isTitolare ?? true;
+  const lang = await getProLang();
 
   // Profilo dell'agenzia (per un collaboratore: quello dell'agenzia in cui lavora) e il proprio, per le preferenze personali
   const [{ data: company }, { data: own }] = await Promise.all([
@@ -108,7 +110,7 @@ export default async function SettingsPage() {
       {(() => {
         // scelte personali: dal proprio profilo (per chi ha creato l'agenzia è lo stesso dell'agenzia)
         const mine = parsePersonalLayout(((own ?? company) as Profile | null)?.ai_preferences);
-        return <PersonalLayoutCard initialDensity={mine.density} initialMenu={mine.menu} initialStart={mine.start} />;
+        return <PersonalLayoutCard initialDensity={mine.density} initialMenu={mine.menu} initialStart={mine.start} initialLang={lang} />;
       })()}
 
       {titolare && (

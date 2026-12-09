@@ -4,65 +4,71 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, Settings, X } from "lucide-react";
-import { menuKeyOfLabel } from "@/lib/personalLayout";
+import { useTexts } from "@/components/I18nProvider";
+import { NAV_TEXTS, type NavTextKey } from "./DashboardNav.texts";
 
-type NavLink = { href: string; label: string; hint?: string };
-type NavGroup = { label: string; children: NavLink[]; account?: boolean };
+// label e hint sono chiavi dei testi (DashboardNav.texts.ts); id = chiave per l'ordine personale del menu
+type NavLink = { href: string; label: string; hint?: string; id?: string };
+type NavGroup = { label: string; children: NavLink[]; account?: boolean; id?: string };
 type NavItem = NavLink | NavGroup;
 
 const navItems: NavItem[] = [
-  { href: "/dashboard", label: "Home" },
-  { href: "/dashboard/trips", label: "Viaggi" },
-  { href: "/dashboard/operativo", label: "Operativo" },
+  { href: "/dashboard", label: "home", id: "home" },
+  { href: "/dashboard/trips", label: "trips", id: "viaggi" },
+  { href: "/dashboard/operativo", label: "ops", id: "operativo" },
   {
-    label: "Messaggi",
+    label: "messages",
+    id: "messaggi",
     children: [
-      { href: "/dashboard/messages", label: "Messaggi dei clienti" },
-      { href: "/dashboard/posta", label: "Posta con i partner" },
+      { href: "/dashboard/messages", label: "clientMessages" },
+      { href: "/dashboard/posta", label: "partnerMail" },
     ],
   },
   {
-    label: "Anagrafiche",
+    label: "contacts",
+    id: "anagrafiche",
     children: [
-      { href: "/dashboard/clients", label: "Clienti" },
-      { href: "/dashboard/suppliers", label: "Fornitori" },
-      { href: "/dashboard/ordini", label: "Ordini e fatture fornitori" },
+      { href: "/dashboard/clients", label: "clients" },
+      { href: "/dashboard/suppliers", label: "suppliers" },
+      { href: "/dashboard/ordini", label: "orders" },
     ],
   },
   {
-    label: "Risorse",
+    label: "resources",
+    id: "risorse",
     children: [
-      { href: "/dashboard/mappamondo", label: "Atlante", hint: "Schede paese, guide e mappamondo" },
-      { href: "/dashboard/library", label: "Libreria", hint: "Attività, itinerari e stili salvati" },
+      { href: "/dashboard/mappamondo", label: "atlas", hint: "atlasHint" },
+      { href: "/dashboard/library", label: "library", hint: "libraryHint" },
     ],
   },
   // «Partner» (la rete dei professionisti) è la prima voce della Community, in evidenza
   {
-    label: "Community",
+    label: "community",
+    id: "community",
     children: [
-      { href: "/rete", label: "Partner", hint: "Fornitori e agenzie verificati: trova, ordina, fattura" },
-      { href: "/dashboard/community", label: "Bacheca della Community", hint: "Domande, recensioni e gruppi tra agenzie" },
+      { href: "/rete", label: "partners", hint: "partnersHint" },
+      { href: "/dashboard/community", label: "board", hint: "boardHint" },
     ],
   },
   // Menu personale a destra: impostazioni, guida e uscita (logo e nome dell'agenzia restano a sinistra nell'intestazione)
   {
-    label: "Account",
+    label: "account",
     account: true,
     children: [
-      { href: "/dashboard/settings", label: "Impostazioni" },
-      { href: "/dashboard/settings#funzioni", label: "Funzioni del gestionale", hint: "Scegli cosa usare: agenzia o tour operator" },
-      { href: "/dashboard/settings#colori", label: "Colori dell'agenzia", hint: "Per il team e per le pagine dei clienti" },
-      { href: "/dashboard/settings#il-tuo-gestionale", label: "Il tuo gestionale", hint: "Vista compatta, ordine del menu, pagina di partenza" },
-      { href: "/dashboard/settings#notifiche", label: "Notifiche", hint: "Sul telefono e sul computer" },
-      { href: "/dashboard/team", label: "Team", hint: "Colleghi, ruoli e inviti" },
-      { href: "/dashboard/interni", label: "Interni e smistamento", hint: "Reparti, ferie e chi riceve cosa" },
-      { href: "/dashboard/registro", label: "Registro delle modifiche", hint: "Chi ha cambiato cosa e quando" },
-      { href: "/dashboard/sconto", label: "Sconto Rotta", hint: "Viaggi verificati e sconto sul piano" },
-      { href: "/dashboard/invita", label: "Invita un collega", hint: "−20% per 3 mesi a entrambi" },
-      { href: "/dashboard/settings/guida", label: "Guida all'uso" },
-      { href: "/sicurezza", label: "Sicurezza e accesso", hint: "Verifica in due passaggi" },
-      { href: "/dashboard/domande", label: "Le mie domande", hint: "Chiedi a Zefiro, o al team di Grand Route" },
-      { href: "/dashboard?giro=1", label: "Rifai il giro con Zefiro", hint: "Il tutorial guidato, con dati di esempio" },
+      { href: "/dashboard/settings", label: "settings" },
+      { href: "/dashboard/settings#funzioni", label: "features", hint: "featuresHint" },
+      { href: "/dashboard/settings#colori", label: "colours", hint: "coloursHint" },
+      { href: "/dashboard/settings#il-tuo-gestionale", label: "yourWorkspace", hint: "yourWorkspaceHint" },
+      { href: "/dashboard/settings#notifiche", label: "notifications", hint: "notificationsHint" },
+      { href: "/dashboard/team", label: "team", hint: "teamHint" },
+      { href: "/dashboard/interni", label: "internal", hint: "internalHint" },
+      { href: "/dashboard/registro", label: "changeLog", hint: "changeLogHint" },
+      { href: "/dashboard/sconto", label: "routeDiscount", hint: "routeDiscountHint" },
+      { href: "/dashboard/invita", label: "invite", hint: "inviteHint" },
+      { href: "/dashboard/settings/guida", label: "guide" },
+      { href: "/sicurezza", label: "security", hint: "securityHint" },
+      { href: "/dashboard/domande", label: "questions", hint: "questionsHint" },
+      { href: "/dashboard?giro=1", label: "tour", hint: "tourHint" },
     ],
   },
 ];
@@ -138,6 +144,7 @@ export default function DashboardNav({
     "/dashboard/admin": helpWaiting,
   };
   const countFor = (href: string) => COUNTS[href] ?? 0;
+  const t = useTexts(NAV_TEXTS);
   const pathname = usePathname();
   // Gli amministratori hanno una voce in più nel menu Account
   const hidden = hiddenFor(team);
@@ -147,7 +154,7 @@ export default function DashboardNav({
   const items: NavItem[] = (
     isAdmin
       ? navItems.map((item) =>
-          isGroup(item) && item.account ? { ...item, children: [{ href: "/dashboard/admin", label: "Amministrazione" }, ...item.children] } : item,
+          isGroup(item) && item.account ? { ...item, children: [{ href: "/dashboard/admin", label: "admin" }, ...item.children] } : item,
         )
       : navItems
   )
@@ -155,7 +162,7 @@ export default function DashboardNav({
     .filter((item) => (isGroup(item) ? item.children.length > 0 : !hidden.has(item.href)))
     .map((item, i) => ({ item, i, rank: rankOf(item, i, menuOrder) }))
     .sort((a, b) => a.rank - b.rank || a.i - b.i)
-    .map(({ item }) => item);
+    .map(({ item }) => localize(item, t));
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const groupOpen = openGroup !== null;
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -198,7 +205,7 @@ export default function DashboardNav({
   return (
     <div ref={wrapRef} data-tour="nav" className="relative text-sm">
       {/* Computer */}
-      <nav className="hidden items-center gap-1 xl:flex" aria-label="Menù principale">
+      <nav className="hidden items-center gap-1 xl:flex" aria-label={t("mainMenu")}>
         {items.map((item) => {
           if (isGroup(item)) {
             const active = item.children.some((c) => isActive(pathname, c.href));
@@ -243,7 +250,7 @@ export default function DashboardNav({
                     {item.account && (
                       <form action={signOut} className="mt-1 border-t border-gr-line pt-1">
                         <button type="submit" role="menuitem" className="block w-full rounded-xl px-3 py-2 text-left font-medium text-gr-muted transition hover:bg-gr-sand-2">
-                          Esci
+                          {t("logout")}
                         </button>
                       </form>
                     )}
@@ -270,7 +277,7 @@ export default function DashboardNav({
       {/* Telefono */}
       <button
         type="button"
-        aria-label={mobileOpen ? "Chiudi il menù" : "Apri il menù"}
+        aria-label={mobileOpen ? t("closeMenu") : t("openMenu")}
         aria-expanded={mobileOpen}
         onClick={() => {
           setMobileGroup(activeGroupLabel);
@@ -282,7 +289,7 @@ export default function DashboardNav({
       </button>
       {mobileOpen && (
         <nav
-          aria-label="Menù principale"
+          aria-label={t("mainMenu")}
           className="absolute right-0 top-full z-30 mt-2 max-h-[calc(100dvh-5.5rem)] w-[min(18rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain rounded-2xl border border-gr-line bg-gr-cream p-2 shadow-xl xl:hidden"
         >
           {items.map((item) => {
@@ -344,7 +351,7 @@ export default function DashboardNav({
           })}
           <form action={signOut} className="mt-1 border-t border-gr-line pt-1">
             <button type="submit" className="block w-full rounded-xl px-3 py-3 text-left text-base font-medium text-gr-muted">
-              Esci
+              {t("logout")}
             </button>
           </form>
         </nav>
@@ -357,7 +364,12 @@ export default function DashboardNav({
 function rankOf(item: NavItem, index: number, order?: string[]) {
   if (isGroup(item) && item.account) return 1000;
   if (!order?.length) return index;
-  const key = menuKeyOfLabel(item.label);
-  const pos = key ? order.indexOf(key) : -1;
+  const pos = item.id ? order.indexOf(item.id) : -1;
   return pos === -1 ? 500 + index : pos;
+}
+
+// Etichette e suggerimenti nella lingua di chi usa il gestionale
+function localize(item: NavItem, t: (key: NavTextKey) => string): NavItem {
+  const link = (l: NavLink): NavLink => ({ ...l, label: t(l.label as NavTextKey), hint: l.hint ? t(l.hint as NavTextKey) : undefined });
+  return isGroup(item) ? { ...item, label: t(item.label as NavTextKey), children: item.children.map(link) } : link(item);
 }
