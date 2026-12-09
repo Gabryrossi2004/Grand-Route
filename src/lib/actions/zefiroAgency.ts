@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/server";
 import { recordAiCost, reserveAiCall } from "@/lib/aiQuota";
 import { buildClientTripDigest } from "@/lib/clientTripDigest";
 import { buildAgencyRulesBlock } from "@/lib/aiRules";
+import { aiLanguageNote } from "@/lib/aiLanguage";
 import { romeToday } from "@/lib/destinationInfo";
 import { DRAFT_KINDS, MAX_DRAFT_NOTE, type DraftKind } from "@/lib/messageDrafts";
 import { generatePublicSlug } from "@/lib/slug";
@@ -78,6 +79,7 @@ export async function draftClientMessage(tripId: string, kind: DraftKind, note?:
       .map((m) => `${m.author_role === "client" ? "CLIENTE" : "AGENZIA"}: ${m.body}`)
       .join("\n");
     const rules = buildAgencyRulesBlock(agency?.ai_preferences, agency?.ai_rules);
+    const languageNote = await aiLanguageNote();
 
     if (kind === "risposta" && !((thread as TripMessage[]) ?? []).some((m) => m.author_role === "client")) {
       return { error: await serverErr("Non ci sono ancora messaggi del cliente a cui rispondere.") };
@@ -97,7 +99,7 @@ REGOLE
 ${rules ? `\nPREFERENZE DELL'AGENZIA SULLO STILE\n${rules}\n` : ""}
 DATI DEL VIAGGIO
 ${digest}
-${conversation ? `\nCONVERSAZIONE RECENTE (dal più vecchio)\n${conversation}\n` : ""}${agentNote ? `\nNOTE DELL'AGENTE\n${agentNote}\n` : ""}`;
+${conversation ? `\nCONVERSAZIONE RECENTE (dal più vecchio)\n${conversation}\n` : ""}${agentNote ? `\nNOTE DELL'AGENTE\n${agentNote}\n` : ""}${languageNote ? `\n${languageNote}\n` : ""}`;
 
     const anthropic = new Anthropic();
     const response = await anthropic.messages.parse({
@@ -130,7 +132,7 @@ async function translateChunkWithAi(chunk: TranslationItem[], languageName: stri
   const response = await anthropic.messages.parse({
     model: "claude-sonnet-5-5",
     max_tokens: 16000,
-    system: `Sei un traduttore professionista di testi di viaggio. Traduci dall'italiano in ${languageName} ogni testo dell'elenco JSON che ricevi (campi "id" e "text").
+    system: `Sei un traduttore professionista di testi di viaggio. Traduci dalla lingua di partenza (di solito l'italiano) in ${languageName} ogni testo dell'elenco JSON che ricevi (campi "id" e "text").
 
 REGOLE
 1. Restituisci TUTTI gli elementi, ciascuno con lo stesso "id" ricevuto, senza saltarne né aggiungerne.

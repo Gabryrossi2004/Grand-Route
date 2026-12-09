@@ -104,7 +104,7 @@ export async function planTripWithZefiro(formData: FormData): Promise<PlanResult
 
   const quota = await reserveAiCall("itinerary");
   if (!quota.ok) return { error: await serverErr(quota.error) };
-  const rules = await loadAiRules();
+  const rules = await loadAiRules({ consumer: traveler });
   const styleId = String(formData.get("prompt_style_id") ?? "") || null;
 
   // Foto della bozza: è già un itinerario, si legge direttamente (una sola proposta).
@@ -185,7 +185,7 @@ export async function generateProposal(input: {
     if (allowance.spentEur >= allowance.limitEur) return { error: await serverErr(travelerLimitMessage(allowance)) };
   }
   const model = traveler ? ("haiku" as const) : ("sonnet" as const);
-  const rules = await loadAiRules();
+  const rules = await loadAiRules({ consumer: traveler });
   try {
     if (parsed.data.faithful) {
       const generated = await generateItineraryFromDraft({

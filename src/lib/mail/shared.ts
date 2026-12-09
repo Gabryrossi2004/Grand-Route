@@ -1,3 +1,4 @@
+import { unitLabel } from "@/lib/orders/shared";
 // Posta di Grand Route: tipi e piccole regole comuni a pagine e server.
 
 export type MailFolder = "inbox" | "mine" | "dept" | "general" | "private" | "orders" | "sent" | "starred" | "archived" | "all";
@@ -88,19 +89,21 @@ export const initials = (name: string) =>
     .map((w) => w[0]?.toUpperCase() ?? "")
     .join("") || "?";
 
+const MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const MONTHS = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
 
 // Oggetto della richiesta come le vostre email: «RICHIESTA SERVIZIO - 19 NOVEMBRE - DELUCA X4»
-export function orderRequestSubject(o: { service_date: string; lead_name?: string | null; pax?: string | number | null; title: string }, kind: "richiesta" | "lavoro" = "richiesta"): string {
+export function orderRequestSubject(o: { service_date: string; lead_name?: string | null; pax?: string | number | null; title: string }, kind: "richiesta" | "lavoro" = "richiesta", lang: "it" | "en" = "it"): string {
   const [, m, d] = o.service_date.split("-").map(Number);
-  const date = `${d} ${MONTHS[(m || 1) - 1]}`;
+  const date = `${d} ${(lang === "en" ? MONTHS_EN : MONTHS)[(m || 1) - 1]}`;
   const surname = (o.lead_name ?? "")
     .replace(/^(sig\.?\s?r?[ia]?\.?|sigg?\.|mr\.?|mrs\.?|ms\.?)\s+/i, "")
     .trim()
     .split(/\s+/)
     .pop();
   const who = surname ? ` - ${surname}${o.pax ? ` x${o.pax}` : ""}` : o.pax ? ` - x${o.pax}` : "";
-  return `${kind === "richiesta" ? "Richiesta servizio" : "Servizio svolto"} - ${date}${who}`.toUpperCase().slice(0, 200);
+  const label = lang === "en" ? (kind === "richiesta" ? "Service request" : "Service carried out") : kind === "richiesta" ? "Richiesta servizio" : "Servizio svolto";
+  return `${label} - ${date}${who}`.toUpperCase().slice(0, 200);
 }
 
 // Testo della richiesta, nello stesso stile delle email che già mandate ai fornitori
@@ -124,7 +127,9 @@ export function orderRequestBody(
   },
   sender: string,
   kind: "richiesta" | "lavoro" = "richiesta",
+  lang: "it" | "en" = "it",
 ): string {
+  if (lang === "en") return orderRequestBodyEn(o, sender, kind);
   const [y, m, d] = o.service_date.split("-").map(Number);
   const it = (iso: string) => iso.split("-").reverse().join("/");
   const q = Number(o.quantity);
@@ -152,6 +157,39 @@ export function orderRequestBody(
     kind === "richiesta" ? "Attendo una vostra cortese conferma (potete confermare con il pulsante in alto)." : "Potete confermarlo con il pulsante in alto.",
     "",
     "Saluti",
+    sender,
+  ];
+  return lines.filter((l, i) => l !== "" || (i > 0 && lines[i - 1] !== "")).join("\n").trim();
+}
+
+// Stessa richiesta in inglese (gestionale in inglese): stesso schema, date all'inglese
+function orderRequestBodyEn(o: Parameters<typeof orderRequestBody>[0], sender: string, kind: "richiesta" | "lavoro"): string {
+  const [y, m, d] = o.service_date.split("-").map(Number);
+  const dmy = (iso: string) => iso.split("-").reverse().join("/");
+  const q = Number(o.quantity);
+  const p = Number(o.unit_price);
+  const money = (n: number) => n.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const total = Math.round(q * p * 100) / 100;
+  const freeUntil = new Date(Date.UTC(y, m - 1, d - Number(o.free_cancel_days || 0)));
+  const unit = unitLabel(o.unit, "en");
+  const lines = [
+    "Good morning,",
+    kind === "richiesta" ? `I’m writing to request the following service for ${d} ${MONTHS_EN[m - 1]}:` : `I’m recording the following service carried out on ${d} ${MONTHS_EN[m - 1]}, to be confirmed:`,
+    "",
+    o.title.toUpperCase(),
+    o.lead_name ? `${o.lead_name.toUpperCase()}${o.pax ? ` (${o.pax} PAX)` : ""}` : o.pax ? `${o.pax} PAX` : "",
+    `DATE: ${dmy(o.service_date)}${o.end_date && o.end_date !== o.service_date ? ` - ${dmy(o.end_date)}` : ""}${o.start_time ? ` AT ${o.start_time.slice(0, 5)}` : ""}`,
+    o.place ? `PLACE / PICKUP: ${o.place.toUpperCase()}` : "",
+    `RATE: ${o.currency === "EUR" ? "€" : `${o.currency} `}${money(total)} + VAT${q !== 1 ? ` (${q} ${unit} × ${money(p)})` : ""}`,
+    kind === "richiesta" && Number(o.free_cancel_days) >= 0
+      ? `CANCELLATION: free until ${dmy(freeUntil.toISOString().slice(0, 10))} inclusive, then a ${o.penalty_pct}% fee`
+      : "",
+    o.reference ? `REFERENCE: ${o.reference}` : "",
+    o.details ? `\nNOTES:\n${o.details}` : "",
+    "",
+    kind === "richiesta" ? "I look forward to your confirmation (you can confirm with the button at the top)." : "You can confirm it with the button at the top.",
+    "",
+    "Kind regards",
     sender,
   ];
   return lines.filter((l, i) => l !== "" || (i > 0 && lines[i - 1] !== "")).join("\n").trim();

@@ -7,13 +7,15 @@ import {
   mergePlatformRules,
   type PlatformRule,
 } from "@/lib/aiRules";
+import { aiLanguageNote } from "@/lib/aiLanguage";
 
 // Legge le regole da usare per l'utente corrente: quelle di base della
 // piattaforma (salvate dall'amministratore, altrimenti le predefinite) e
 // quelle della sua agenzia. Se il database non risponde (o le migrazioni
 // non sono state eseguite) si usano le regole predefinite: l'AI funziona
 // comunque.
-export async function loadAiRules(): Promise<{ text: string; platform: Required<PlatformRule>[] }> {
+// consumer: viaggiatori privati (la loro area resta in italiano, niente nota di lingua)
+export async function loadAiRules(opts: { consumer?: boolean } = {}): Promise<{ text: string; platform: Required<PlatformRule>[] }> {
   const user = await getCachedUser();
   let platform = mergePlatformRules(null);
   let agencyBlock = "";
@@ -42,5 +44,11 @@ export async function loadAiRules(): Promise<{ text: string; platform: Required<
     }
   }
 
+  // gestionale in inglese: la regola «Scrivi sempre in italiano» diventa inglese, e la nota di lingua chiude le regole
+  const languageNote = opts.consumer ? "" : await aiLanguageNote();
+  if (languageNote) {
+    const forPrompt = platform.map((r) => (r.key === "language" ? { ...r, body: "Write everything in British English." } : r));
+    return { text: `${formatRulesForPrompt(forPrompt, agencyBlock)}\n\n${languageNote}`, platform };
+  }
   return { text: formatRulesForPrompt(platform, agencyBlock), platform };
 }

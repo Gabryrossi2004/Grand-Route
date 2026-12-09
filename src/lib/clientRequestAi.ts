@@ -1,3 +1,4 @@
+import { aiLanguageNote } from "@/lib/aiLanguage";
 import { recordAiCost } from "@/lib/aiQuota";
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
@@ -43,6 +44,7 @@ export async function extractClientRequest(params: {
   image?: DraftImage | null;
 }): Promise<ClientRequest> {
   const client = new Anthropic();
+  const languageNote = await aiLanguageNote();
 
   const userContent: Anthropic.MessageParam["content"] = params.image
     ? [
@@ -60,7 +62,7 @@ export async function extractClientRequest(params: {
   const response = await client.messages.parse({
     model: "claude-sonnet-5-5",
     max_tokens: 4000,
-    system: SYSTEM_PROMPT,
+    system: languageNote ? `${SYSTEM_PROMPT}\n\n${languageNote}` : SYSTEM_PROMPT,
     messages: [{ role: "user", content: userContent }],
     output_config: { effort: "medium", format: zodOutputFormat(ClientRequestSchema) },
   });

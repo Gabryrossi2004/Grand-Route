@@ -1,6 +1,7 @@
 "use server";
 
 import { serverErr } from "@/lib/i18n/serverErrors";
+import { getProLang } from "@/lib/i18n/server";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getNetworkUser } from "@/lib/team";
@@ -251,10 +252,11 @@ export async function ensureOrderThread(orderId: string): Promise<MailResult<{ t
   // il testo della richiesta lo scrive solo chi ha creato l'ordine; per gli altri la conversazione si apre vuota
   const iCreated = !!user && o.created_by === user.id;
   const sender = iCreated ? await myName() : "";
+  const lang = await getProLang();
   const { data, error } = await supabase.rpc("mail_order_thread", {
     p_order: orderId,
-    p_subject: orderRequestSubject(o, kind),
-    p_body: iCreated ? orderRequestBody(o, sender, kind) : "",
+    p_subject: orderRequestSubject(o, kind, lang),
+    p_body: iCreated ? orderRequestBody(o, sender, kind, lang) : "",
   });
   if (error || typeof data !== "string") return { ok: false, error: await serverErr(message(error?.message)) };
   refresh(data);
