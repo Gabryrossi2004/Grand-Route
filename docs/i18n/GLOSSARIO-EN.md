@@ -66,6 +66,8 @@ qui sotto compare in una frase, si usa **sempre** la traduzione indicata.
 | scheda paese | country profile | |
 | Atlante | Atlas | approvato da Gabriele (09/12) |
 | Libreria | Library | |
+| proposta (itinerario pronto in Libreria) | itinerary idea | «Consulta proposte» → *Browse itinerary ideas* |
+| variante (di un viaggio) | variant | |
 
 ## Operativo e fornitori
 

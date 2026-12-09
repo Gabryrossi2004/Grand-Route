@@ -8,9 +8,13 @@ import { ZefiroThinking } from "@/components/Zefiro";
 import { TRANSLATION_LANGUAGES } from "@/lib/translation";
 import { ASSISTANT_NAME } from "@/lib/assistant";
 import { translateTrip } from "@/lib/actions/zefiroAgency";
+import { useI18n, useTexts } from "@/components/I18nProvider";
+import { TRIP_DIALOGS_TEXTS } from "./tripDialogs.texts";
 
 // Finestra "Traduci con Zefiro": crea una copia del viaggio in un'altra lingua.
 export function TranslateTripDialog({ tripId, onClose }: { tripId: string; onClose: () => void }) {
+  const t = useTexts(TRIP_DIALOGS_TEXTS);
+  const { lang } = useI18n();
   const router = useRouter();
   const [language, setLanguage] = useState("en");
   const [busy, setBusy] = useState(false);
@@ -28,33 +32,32 @@ export function TranslateTripDialog({ tripId, onClose }: { tripId: string; onClo
       if (result.missing > 0) {
         // Alcuni testi sono rimasti in italiano: lo diciamo prima di aprire la copia
         window.alert(
-          `La copia è pronta, ma ${result.missing} ${result.missing === 1 ? "testo non è stato tradotto ed è rimasto" : "testi non sono stati tradotti e sono rimasti"} in italiano. Controllala prima di inviarla.`,
+          t(result.missing === 1 ? "missingOne" : "missingMany", { n: result.missing }),
         );
       }
       router.push(`/dashboard/trips/${result.tripId}`);
     } catch {
-      setError("Non è stato possibile tradurre il viaggio. Controlla la connessione e riprova.");
+      setError(t("translateError"));
     } finally {
       setBusy(false);
     }
   }
 
   return (
-        <Modal title="Traduci il viaggio" onClose={() => !busy && onClose()}>
+        <Modal title={t("translateTitle")} onClose={() => !busy && onClose()}>
           {busy ? (
             <ZefiroThinking
-              title="Sto traducendo il viaggio…"
-              hint="Ci vuole mezzo minuto circa, a seconda della lunghezza. Non chiudere la pagina."
+              title={t("translating")}
+              hint={t("translatingHint")}
             />
           ) : (
             <div className="flex flex-col gap-4">
               <p className="text-sm text-slate-600">
-                {ASSISTANT_NAME} crea una <strong>copia</strong> del viaggio con i testi tradotti: l&apos;originale non viene toccato.
-                La copia entra tra le varianti, non è pubblicata e non ha un cliente collegato.
+                {t("translateIntroA", { name: ASSISTANT_NAME })}<strong>{t("translateIntroB")}</strong>{t("translateIntroC")}
               </p>
               <div>
                 <label htmlFor="translate_language" className="mb-1 block text-sm font-medium text-slate-700">
-                  Lingua
+                  {t("language")}
                 </label>
                 <select
                   id="translate_language"
@@ -64,16 +67,16 @@ export function TranslateTripDialog({ tripId, onClose }: { tripId: string; onClo
                 >
                   {TRANSLATION_LANGUAGES.map((l) => (
                     <option key={l.code} value={l.code}>
-                      {l.name}
+                      {lang === "en" ? l.english : l.name}
                     </option>
                   ))}
                 </select>
               </div>
               <ul className="list-disc space-y-0.5 pl-5 text-xs text-slate-500">
-                <li>Si traducono titoli, descrizioni, tariffa e alcune note. Orari, codici, nomi di hotel e luoghi restano uguali.</li>
-                <li>Foto e documenti non vengono copiati: aggiungili alla copia se servono.</li>
-                <li>L&apos;interfaccia dell&apos;area clienti (pulsanti e titoli fissi) per ora resta in italiano.</li>
-                <li>Costa circa 10-20 centesimi e usa il tuo budget giornaliero. Rileggi sempre la traduzione prima di inviarla.</li>
+                <li>{t("tr1")}</li>
+                <li>{t("tr2")}</li>
+                <li>{t("tr3")}</li>
+                <li>{t("tr4")}</li>
               </ul>
               {error && (
                 <p className="text-sm text-red-700" role="alert">
@@ -85,7 +88,7 @@ export function TranslateTripDialog({ tripId, onClose }: { tripId: string; onClo
                 onClick={run}
                 className="min-h-11 rounded-xl bg-gr-primary px-4 py-2 text-sm font-medium text-white hover:bg-gr-primary-dark"
               >
-                Crea la copia tradotta
+                {t("createCopy")}
               </button>
             </div>
           )}
@@ -95,6 +98,7 @@ export function TranslateTripDialog({ tripId, onClose }: { tripId: string; onClo
 
 // Pulsante "Traduci con Zefiro" (usato dove serve un pulsante a sé).
 export default function TranslateTripButton({ tripId }: { tripId: string }) {
+  const t = useTexts(TRIP_DIALOGS_TEXTS);
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -104,7 +108,7 @@ export default function TranslateTripButton({ tripId }: { tripId: string }) {
         className="flex items-center gap-1.5 rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
       >
         <Languages size={15} />
-        Traduci con {ASSISTANT_NAME}
+        {t("translateWith", { name: ASSISTANT_NAME })}
       </button>
       {open && <TranslateTripDialog tripId={tripId} onClose={() => setOpen(false)} />}
     </>

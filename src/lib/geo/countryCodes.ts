@@ -273,6 +273,23 @@ export function nameItOfCode(code: string): string {
   }
 }
 
+// Nome del paese nella lingua del gestionale (italiano o inglese)
+export function countryNameIn(code: string, lang: "it" | "en"): string {
+  if (lang === "it") return nameItOfCode(code);
+  try {
+    return new Intl.DisplayNames(["en-GB"], { type: "region" }).of(code.toUpperCase()) ?? code;
+  } catch {
+    return code;
+  }
+}
+
+// Elenco dei paesi nella lingua del gestionale, in ordine alfabetico
+export function countryOptionsIn(lang: "it" | "en"): { code: string; name: string }[] {
+  if (lang === "it") return countryOptions();
+  const codes = [...new Set(COUNTRY_NAMES_IT.map(([code]) => code))];
+  return codes.map((code) => ({ code, name: countryNameIn(code, "en") })).sort((a, b) => a.name.localeCompare(b.name, "en"));
+}
+
 // Elenco dei paesi (codice + nome italiano) per i menu di scelta, in ordine alfabetico
 export function countryOptions(): { code: string; name: string }[] {
   return COUNTRY_NAMES_IT.map(([code, name]) => ({ code, name }));

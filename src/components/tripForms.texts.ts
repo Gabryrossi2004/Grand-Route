@@ -117,7 +117,7 @@ export const TRIP_FORMS_TEXTS = defineTexts({
   generateMore: { it: "Genera altre proposte", en: "Generate more ideas" },
   generate: { it: "Genera itinerario", en: "Generate itinerary" },
   madeWithAi: { it: "Creato con AI", en: "Made with AI" },
-  proposals: { it: "Consulta proposte", en: "Browse ready-made ideas" },
+  proposals: { it: "Consulta proposte", en: "Browse itinerary ideas" },
   proposalsHint: { it: "Itinerari pronti, gratis", en: "Ready-made itineraries, free" },
   edit: { it: "Modifica", en: "Edit" },
   suggest: { it: "Suggerisci attività", en: "Suggest activities" },

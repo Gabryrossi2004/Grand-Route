@@ -10,6 +10,8 @@ import SubmitButton from "@/components/SubmitButton";
 import { TranslateTripDialog } from "@/components/TranslateTripButton";
 import { ASSISTANT_NAME } from "@/lib/assistant";
 import { ZEFIRO_ACTION_EVENT } from "@/components/ZefiroFloating";
+import { useTexts } from "@/components/I18nProvider";
+import { MORE_MENU_TEXTS } from "./TripMoreMenu.texts";
 
 // Menu "Altro" della scheda viaggio: le azioni usate di rado, raccolte in un
 // solo pulsante per tenere pulita la barra principale.
@@ -38,6 +40,7 @@ export default function TripMoreMenu({
   tripTitle: string;
   destination: string | null;
 }) {
+  const t = useTexts(MORE_MENU_TEXTS);
   const [open, setOpen] = useState(false);
   const [translateOpen, setTranslateOpen] = useState(false);
   const [countriesOpen, setCountriesOpen] = useState(false);
@@ -53,7 +56,7 @@ export default function TripMoreMenu({
       const res = await stageAction();
       setOpen(false);
       const o = res.ops;
-      if (!o) return setStageNote({ ok: true, text: "Itinerario segnato come preliminare." });
+      if (!o) return setStageNote({ ok: true, text: t("markedPreliminary") });
       // importazione spenta: la prima volta spieghiamo come attivarla, poi non lo diciamo più
       if (o.status === "import_off" || o.status === "off") {
         if (o.status === "import_off") {
@@ -69,12 +72,12 @@ export default function TripMoreMenu({
         return;
       }
       const msg: Record<AutoImportResult["status"], { ok: boolean; text: string }> = {
-        added: { ok: true, text: `Itinerario finale: ${o.status === "added" ? o.count : 0} ${o.status === "added" && o.count === 1 ? "servizio aggiunto" : "servizi aggiunti"} all'Operativo, già «Confermato».` },
-        none: { ok: true, text: "Itinerario finale. Nessun servizio nuovo per l'Operativo: sono già tutti presenti, oppure l'itinerario non ha attività da importare (le «Info» e il programma a giornata intera non diventano servizi)." },
+        added: { ok: true, text: t(o.status === "added" && o.count === 1 ? "addedOne" : "addedMany", { n: o.status === "added" ? o.count : 0 }) },
+        none: { ok: true, text: t("addedNone") },
         off: { ok: true, text: "" },
         import_off: { ok: true, text: "" },
-        no_dates: { ok: false, text: "Itinerario finale, ma il viaggio non ha le date: aggiungile per far entrare i servizi nell'Operativo, poi segnalo di nuovo come finale." },
-        error: { ok: false, text: "Itinerario finale, ma non sono riuscito ad aggiungere i servizi all'Operativo. Puoi usare «Importa dai viaggi» nell'Operativo." },
+        no_dates: { ok: false, text: t("noDates") },
+        error: { ok: false, text: t("importError") },
       };
       setStageNote(msg[o.status]);
     });
@@ -109,22 +112,22 @@ export default function TripMoreMenu({
   return (
     <div ref={wrapRef} className="relative">
       {opsHint && (
-        <div className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-gr-primary-dark/45 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Servizi nell'Operativo">
+        <div className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-gr-primary-dark/45 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={t("opsDialog")}>
           <div className="modal-card w-full max-w-md rounded-2xl border border-gr-line bg-gr-paper-2 p-6 text-center shadow-2xl">
             <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gr-primary text-gr-accent">
               <FileCheck2 size={22} aria-hidden />
             </span>
-            <h3 className="mt-3 font-[family-name:var(--font-display)] text-xl font-semibold text-gr-primary">Itinerario finale</h3>
+            <h3 className="mt-3 font-[family-name:var(--font-display)] text-xl font-semibold text-gr-primary">{t("finalTitle")}</h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              Vuoi che i servizi dei viaggi finali entrino da soli nell&apos;<strong>Operativo</strong>, già confermati? Attiva
-              <strong> «Importa i servizi dagli itinerari»</strong> in Impostazioni → Operativo day by day.
+              {t("opsHintA")}<strong>{t("opsHintB")}</strong>{t("opsHintC")}
+              <strong>{t("opsHintD")}</strong>{t("opsHintE")}
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-2">
               <button type="button" onClick={() => setOpsHint(false)} className="rounded-full border border-[#cbbfa6] px-4 py-2 text-sm font-medium text-slate-600 hover:bg-white">
-                Non ora
+                {t("notNow")}
               </button>
               <Link href="/dashboard/settings#operativo" onClick={() => setOpsHint(false)} className="rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gr-primary-dark">
-                Vai alle Impostazioni
+                {t("goToSettings")}
               </Link>
             </div>
           </div>
@@ -137,7 +140,7 @@ export default function TripMoreMenu({
         >
           <p>{stageNote.text}</p>
           <div className="mt-2 flex items-center justify-end gap-3">
-            <Link href="/dashboard/operativo" className="text-xs font-semibold underline">Apri l&apos;Operativo</Link>
+            <Link href="/dashboard/operativo" className="text-xs font-semibold underline">{t("openOps")}</Link>
             <button type="button" onClick={() => setStageNote(null)} className="text-xs font-semibold">OK</button>
           </div>
         </div>
@@ -150,7 +153,7 @@ export default function TripMoreMenu({
         className="flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
       >
         <MoreHorizontal size={16} />
-        Altro
+        {t("more")}
       </button>
 
       {open && (
@@ -159,33 +162,33 @@ export default function TripMoreMenu({
           className="absolute left-0 top-full z-30 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-gr-line bg-gr-cream p-1.5 shadow-lg"
         >
           <Link href={`/trips/${tripId}/preview?pdf=1`} target="_blank" role="menuitem" className={item}>
-            <FileDown size={16} /> Salva in PDF
+            <FileDown size={16} /> {t("savePdf")}
           </Link>
 
           <button type="button" role="menuitem" className={item} onClick={toggleStage} disabled={stagePending}>
-            <FileCheck2 size={16} /> {stagePending ? "Un attimo…" : isFinal ? "Segna come preliminare" : "Segna come finale"}
+            <FileCheck2 size={16} /> {stagePending ? t("oneMoment") : isFinal ? t("markPreliminary") : t("markFinal")}
           </button>
-          <p className={hint}>Il cliente vede l&apos;etichetta «preliminare» o «finale» in cima all&apos;itinerario. Con l&apos;importazione attiva nelle Impostazioni, quando diventa «finale» i servizi entrano da soli nell&apos;Operativo, già confermati.</p>
+          <p className={hint}>{t("stageHint")}</p>
 
           {!hasContent && (
             <>
               <form action={modeAction}>
                 <button type="submit" role="menuitem" className={item}>
                   {mode === "days" ? <ListChecks size={16} /> : <CalendarDays size={16} />}
-                  {mode === "days" ? "Organizza per attività" : "Organizza per giornata intera"}
+                  {mode === "days" ? t("byActivity") : t("byDay")}
                 </button>
               </form>
               <p className={hint}>
                 {mode === "days"
-                  ? "Ora ogni giorno è un unico blocco di testo. Possibile solo finché l'itinerario è vuoto."
-                  : "Ora ogni attività ha la sua scheda. Possibile solo finché l'itinerario è vuoto."}
+                  ? t("byDayHint")
+                  : t("byActivityHint")}
               </p>
             </>
           )}
 
           <form action={duplicateAction}>
-            <SubmitButton pendingLabel="Creazione variante…" className={item}>
-              <Copy size={16} /> Crea variante
+            <SubmitButton pendingLabel={t("creatingVariant")} className={item}>
+              <Copy size={16} /> {t("createVariant")}
             </SubmitButton>
           </form>
 
@@ -199,7 +202,7 @@ export default function TripMoreMenu({
                 setProposalOpen(true);
               }}
             >
-              <BookmarkPlus size={16} /> Salva come proposta in Libreria
+              <BookmarkPlus size={16} /> {t("saveProposal")}
             </button>
           )}
 
@@ -212,7 +215,7 @@ export default function TripMoreMenu({
               setTranslateOpen(true);
             }}
           >
-            <Languages size={16} /> Traduci con {ASSISTANT_NAME}
+            <Languages size={16} /> {t("translateWith", { name: ASSISTANT_NAME })}
           </button>
 
           {countries !== undefined && (
@@ -226,9 +229,9 @@ export default function TripMoreMenu({
                   setCountriesOpen(true);
                 }}
               >
-                <Globe2 size={16} /> Paesi del viaggio
+                <Globe2 size={16} /> {t("countries")}
               </button>
-              <p className={hint}>Per il mappamondo dell&apos;agenzia: si ricavano dall&apos;itinerario, qui puoi aggiungerne altri.</p>
+              <p className={hint}>{t("countriesHint")}</p>
             </>
           )}
         </div>

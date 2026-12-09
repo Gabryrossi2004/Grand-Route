@@ -5,6 +5,8 @@ import Link from "next/link";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import Modal from "@/components/Modal";
 import { destinationOptions, saveTripAsItinerary, type DestinationOption } from "@/lib/actions/agencyItineraries";
+import { useTexts } from "@/components/I18nProvider";
+import { TRIP_DIALOGS_TEXTS } from "./tripDialogs.texts";
 
 const inputClass = "w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent";
 const labelClass = "mb-1 block text-sm font-medium text-slate-700";
@@ -23,6 +25,7 @@ export function DestinationSelect({
   onChange: (v: DestinationOption | null) => void;
   id?: string;
 }) {
+  const t = useTexts(TRIP_DIALOGS_TEXTS);
   const [query, setQuery] = useState("");
   const q = n(query);
   const suggestions = q.length >= 2 ? options.filter((o) => n(o.label).includes(q)).slice(0, 8) : [];
@@ -31,17 +34,17 @@ export function DestinationSelect({
       <div className="flex items-center justify-between gap-2 rounded-md border border-gr-accent bg-gr-cream/60 px-3 py-2 text-sm">
         <span className="font-medium text-gr-primary">
           {value.label}
-          {value.kind === "italy" && <span className="ml-1 text-xs font-normal text-slate-500">(regione italiana)</span>}
+          {value.kind === "italy" && <span className="ml-1 text-xs font-normal text-slate-500">{t("italianRegion")}</span>}
         </span>
         <button type="button" onClick={() => onChange(null)} className="text-xs font-medium text-gr-primary underline">
-          Cambia
+          {t("change")}
         </button>
       </div>
     );
   }
   return (
     <div>
-      <input id={id} value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Scrivi il paese o la regione (es. Giordania, Toscana)" className={inputClass} />
+      <input id={id} value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("placePh")} className={inputClass} />
       {suggestions.length > 0 && (
         <div className="mt-1.5 flex flex-wrap gap-1.5">
           {suggestions.map((o) => (
@@ -55,7 +58,7 @@ export function DestinationSelect({
               className="rounded-full border border-gr-line bg-white px-3 py-1 text-sm text-gr-primary hover:border-gr-accent hover:bg-gr-cream"
             >
               {o.label}
-              {o.kind === "italy" && <span className="ml-1 text-xs text-slate-500">(Italia)</span>}
+              {o.kind === "italy" && <span className="ml-1 text-xs text-slate-500">{t("italy")}</span>}
             </button>
           ))}
         </div>
@@ -79,6 +82,7 @@ export default function SaveAsProposalDialog({
   countries: string[];
   onClose: () => void;
 }) {
+  const t = useTexts(TRIP_DIALOGS_TEXTS);
   const [options, setOptions] = useState<DestinationOption[]>([]);
   const [place, setPlace] = useState<DestinationOption | null>(null);
   const [title, setTitle] = useState(tripTitle.slice(0, 160));
@@ -117,60 +121,60 @@ export default function SaveAsProposalDialog({
       if (!res.ok) setError(res.error);
       else setDone(true);
     } catch {
-      setError("Non sono riuscito a salvare. Controlla la connessione e riprova.");
+      setError(t("saveError"));
     } finally {
       setSaving(false);
     }
   }
 
   return (
-    <Modal title="Salva come proposta in Libreria" onClose={() => !saving && onClose()}>
+    <Modal title={t("saveProposalTitle")} onClose={() => !saving && onClose()}>
       {done ? (
         <div className="flex flex-col gap-3">
           <p className="flex items-start gap-2 text-sm text-slate-700">
             <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-emerald-600" />
             <span>
-              Fatto! L&apos;itinerario «{title}» ora compare nella scheda di <strong>{place?.label}</strong> dell&apos;Atlante e in «Consulta proposte» di Zefiro.
+              {t("doneA", { title })}<strong>{place?.label}</strong>{t("doneB")}
             </span>
           </p>
           <div className="flex justify-end gap-2">
             <Link href="/dashboard/library?tab=itinerari" className="rounded-md px-3 py-1.5 text-sm font-medium text-gr-primary hover:bg-slate-50">
-              Vai alla Libreria
+              {t("goToLibrary")}
             </Link>
             <button type="button" onClick={onClose} className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark">
-              Chiudi
+              {t("close")}
             </button>
           </div>
         </div>
       ) : (
         <div className="flex flex-col gap-3">
           <p className="-mt-2 text-sm text-slate-500">
-            Il programma giorno per giorno di questo viaggio (attività, hotel, descrizioni) diventa un vostro itinerario: lo ritrovate nella scheda del paese e potete riusarlo per altri clienti. Date e cliente non vengono salvati.
+            {t("proposalIntro")}
           </p>
           <div>
             <label htmlFor="sp_place" className={labelClass}>
-              Paese o regione italiana *
+              {t("placeLabel")}
             </label>
             <DestinationSelect id="sp_place" options={options} value={place} onChange={setPlace} />
           </div>
           <div>
             <label htmlFor="sp_title" className={labelClass}>
-              Titolo della proposta *
+              {t("proposalTitle")}
             </label>
-            <input id="sp_title" value={title} maxLength={160} onChange={(e) => setTitle(e.target.value)} className={inputClass} placeholder="Es. Giordania in 8 giorni con Wadi Rum" />
+            <input id="sp_title" value={title} maxLength={160} onChange={(e) => setTitle(e.target.value)} className={inputClass} placeholder={t("proposalTitlePh")} />
           </div>
           <div>
             <label htmlFor="sp_desc" className={labelClass}>
-              Descrizione breve
+              {t("shortDescription")}
             </label>
-            <textarea id="sp_desc" rows={3} maxLength={2000} value={description} onChange={(e) => setDescription(e.target.value)} className={inputClass} placeholder="A chi è adatto, cosa lo rende speciale…" />
+            <textarea id="sp_desc" rows={3} maxLength={2000} value={description} onChange={(e) => setDescription(e.target.value)} className={inputClass} placeholder={t("shortDescriptionPh")} />
           </div>
           <div>
             <label htmlFor="sp_route" className={labelClass}>
-              Percorso (facoltativo)
+              {t("route")}
             </label>
-            <input id="sp_route" value={route} maxLength={600} onChange={(e) => setRoute(e.target.value)} className={inputClass} placeholder="Es. Amman (1) → Petra (2) → Wadi Rum (1) → Aqaba (2)" />
-            <p className="mt-1 text-xs text-slate-500">Se lo lasci vuoto lo ricavo dagli hotel del viaggio.</p>
+            <input id="sp_route" value={route} maxLength={600} onChange={(e) => setRoute(e.target.value)} className={inputClass} placeholder={t("routePh")} />
+            <p className="mt-1 text-xs text-slate-500">{t("routeHint")}</p>
           </div>
           {error && (
             <p className="text-sm text-red-600" role="alert">
@@ -179,7 +183,7 @@ export default function SaveAsProposalDialog({
           )}
           <div className="flex justify-end gap-2">
             <button type="button" onClick={onClose} disabled={saving} className="rounded-md px-3 py-1.5 text-sm font-medium text-slate-500 hover:bg-slate-50 disabled:opacity-60">
-              Annulla
+              {t("cancel")}
             </button>
             <button
               type="button"
@@ -188,7 +192,7 @@ export default function SaveAsProposalDialog({
               className="flex items-center gap-1.5 rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-50"
             >
               {saving && <Loader2 size={14} className="animate-spin" />}
-              {saving ? "Salvo…" : "Salva in Libreria"}
+              {saving ? t("savingShort") : t("saveToLibrary")}
             </button>
           </div>
         </div>
