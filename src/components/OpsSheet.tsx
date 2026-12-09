@@ -27,7 +27,6 @@ import {
   OPS_COLOR_STYLE,
   OPS_COLORS,
   OPS_COLUMNS,
-  OPS_FIELD_LABEL,
   OPS_STATUSES,
   isoDate,
   opsStatusInfo,
@@ -44,6 +43,9 @@ import {
   type OpsTripRef,
   type OpsView,
 } from "@/lib/opsSheet";
+import { useI18n, useTexts } from "@/components/I18nProvider";
+import { fill } from "@/lib/i18n/texts";
+import { OPS_TEXTS } from "./OpsSheet.texts";
 
 type Props = {
   initialRows: OpsRow[];
@@ -74,8 +76,8 @@ const MENU_W = 30;
 
 const norm = (s: string) => s.trim().toLocaleLowerCase("it");
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-const dayLabel = (iso: string) => cap(parseIsoDate(iso).toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" }));
-const shortDate = (iso: string) => parseIsoDate(iso).toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric" });
+const dayLabel = (iso: string, locale: string) => cap(parseIsoDate(iso).toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long" }));
+const shortDate = (iso: string, locale: string) => parseIsoDate(iso).toLocaleDateString(locale, { day: "2-digit", month: "2-digit", year: "numeric" });
 const shiftDays = (iso: string, n: number) => {
   const d = parseIsoDate(iso);
   d.setDate(d.getDate() + n);
@@ -86,13 +88,13 @@ const shiftMonths = (iso: string, n: number) => {
   return isoDate(new Date(d.getFullYear(), d.getMonth() + n, 1));
 };
 
-function periodLabel(view: OpsView, from: string, to: string) {
+function periodLabel(view: OpsView, from: string, to: string, locale: string) {
   const f = parseIsoDate(from);
-  if (view === "mese") return cap(f.toLocaleDateString("it-IT", { month: "long", year: "numeric" }));
-  if (view === "giorno") return cap(f.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long", year: "numeric" }));
+  if (view === "mese") return cap(f.toLocaleDateString(locale, { month: "long", year: "numeric" }));
+  if (view === "giorno") return cap(f.toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" }));
   const t = parseIsoDate(to);
   const sameMonth = f.getMonth() === t.getMonth();
-  return `${f.toLocaleDateString("it-IT", sameMonth ? { day: "numeric" } : { day: "numeric", month: "long" })} – ${t.toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" })}`;
+  return `${f.toLocaleDateString(locale, sameMonth ? { day: "numeric" } : { day: "numeric", month: "long" })} – ${t.toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" })}`;
 }
 
 function sortRows(a: OpsRow, b: OpsRow, mode: "cliente" | "orario", fresh: Set<string>) {
@@ -119,6 +121,10 @@ type Widths = Record<string, number>;
 const defaultWidths = (): Widths => Object.fromEntries(OPS_COLUMNS.map((c) => [c.key, c.width]));
 
 export default function OpsSheet({ initialRows, view, anchor, from, to, today, trip, missingCode, trips, importEnabled, openRiconferme, suppliers, agencyName, clientNames, suggestions, onNavigate, busy = false }: Props) {
+  const t = useTexts(OPS_TEXTS);
+  const { locale } = useI18n();
+  const statusLabel = (id: string) => t(`st_${id as OpsStatus}` as const);
+  const colorLabel = (c: OpsColor) => t(`color_${c}` as const);
   const router = useRouter();
   const [rows, setRows] = useState<OpsRow[]>(initialRows);
   const [fresh, setFresh] = useState<Set<string>>(() => new Set());
@@ -217,7 +223,7 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
     return rows.filter((r) => {
       if (q) {
         const hay = norm(
-          [shortDate(r.service_date), r.trip_code, r.client, r.agent, r.supplier, r.supplier_contact, r.pax, r.service, r.meeting_time, r.meeting_point, r.notes, r.responsible, opsStatusInfo(r.status)?.label ?? ""].join(" "),
+          [shortDate(r.service_date, locale), r.trip_code, r.client, r.agent, r.supplier, r.supplier_contact, r.pax, r.service, r.meeting_time, r.meeting_point, r.notes, r.responsible, (r.status ? t(`st_${r.status as OpsStatus}` as const) : "")].join(" "),
         );
         if (!q.split(/\s+/).every((w) => hay.includes(w))) return false;
       }
@@ -230,7 +236,7 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
       }
       return true;
     });
-  }, [rows, search, filters]);
+  }, [rows, search, filters, t, locale]);
 
   const groups = useMemo(() => {
     const byDay = new Map<string, OpsRow[]>();
@@ -434,11 +440,13 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
     setImportMsg(
       res.rows.length === 0
         ? res.skipped > 0
-          ? "Nessuna novità: i servizi di questo periodo sono già tutti nella scheda."
+          ? t("importNothingNew")
           : importAll
-            ? "Non ho trovato servizi negli itinerari di questo periodo."
-            : "Non ho trovato servizi nei viaggi confermati di questo periodo. Puoi includere anche quelli non confermati."
-        : `Aggiunte ${res.rows.length} ${res.rows.length === 1 ? "riga" : "righe"}${res.skipped ? ` (${res.skipped} già presenti, non toccate)` : ""}.`,
+            ? t("importNoneAll")
+            : t("importNoneConfirmed")
+        : (res.rows.length === 1 ? t("importAddedOne") : fill(t("importAddedMany"), { n: res.rows.length })) +
+          (res.skipped ? fill(t("importSkipped"), { n: res.skipped }) : "") +
+          ".",
     );
   }
 
@@ -447,11 +455,11 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
     try {
       const ExcelJS = (await import("exceljs")).default;
       const wb = new ExcelJS.Workbook();
-      const ws = wb.addWorksheet(periodLabel(view, from, to).slice(0, 31).replace(/[\\/?*[\]:]/g, "-"), {
+      const ws = wb.addWorksheet(periodLabel(view, from, to, locale).slice(0, 31).replace(/[\\/?*[\]:]/g, "-"), {
         views: [{ state: "frozen", ySplit: 1 }],
         pageSetup: { orientation: "landscape", fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9 },
       });
-      ws.columns = OPS_COLUMNS.map((c) => ({ header: c.label.toUpperCase(), key: c.key, width: Math.max(8, Math.round((widths[c.key] ?? c.width) / 7)) }));
+      ws.columns = OPS_COLUMNS.map((c) => ({ header: t(`col_${c.key}` as const).toUpperCase(), key: c.key, width: Math.max(8, Math.round((widths[c.key] ?? c.width) / 7)) }));
       const head = ws.getRow(1);
       head.font = { bold: true, color: { argb: "FFFFFFFF" } };
       head.alignment = { vertical: "middle", horizontal: "center", wrapText: true };
@@ -459,7 +467,7 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
       head.eachCell((cell) => (cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF233C5E" } }));
       for (const g of groups) {
         for (const r of g.rows) {
-          const line = ws.addRow({ ...r, service_date: shortDate(r.service_date), status: opsStatusInfo(r.status)?.label ?? "" });
+          const line = ws.addRow({ ...r, service_date: shortDate(r.service_date, locale), status: r.status ? statusLabel(r.status) : "" });
           line.alignment = { vertical: "top", wrapText: true };
           OPS_COLUMNS.forEach((c, i) => {
             const cell = line.getCell(i + 1);
@@ -539,8 +547,8 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
       {/* ── Intestazione ── */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-medium tracking-tight text-gr-primary">Operativo day by day</h1>
-          <p className="text-sm text-slate-500">Tutti i servizi giorno per giorno: clicca una cella per scrivere; con Tab e le frecce passi da una cella all&apos;altra.</p>
+          <h1 className="text-3xl font-medium tracking-tight text-gr-primary">{t("title")}</h1>
+          <p className="text-sm text-slate-500">{t("subtitle")}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {importEnabled && (view !== "viaggio" || trip?.start) && (
@@ -552,7 +560,7 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
               }}
               className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-gr-line bg-white px-3 text-sm text-gr-primary hover:bg-gr-cream"
             >
-              <Download className="h-4 w-4" /> Importa dai viaggi
+              <Download className="h-4 w-4" /> {t("importFromTrips")}
             </button>
           )}
           <button
@@ -560,7 +568,7 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
             onClick={() => setRiconfermeOpen(true)}
             className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#1f9d55] bg-white px-3 text-sm font-medium text-[#1f7a45] hover:bg-green-50"
           >
-            <BellRing className="h-4 w-4" /> Riconferme
+            <BellRing className="h-4 w-4" /> {t("reconfirmations")}
           </button>
           <button
             type="button"
@@ -568,7 +576,7 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
             disabled={exporting || visible.length === 0}
             className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-gr-line bg-white px-3 text-sm text-gr-primary hover:bg-gr-cream disabled:opacity-50"
           >
-            <FileDown className="h-4 w-4" /> {exporting ? "Preparo…" : "Excel"}
+            <FileDown className="h-4 w-4" /> {exporting ? t("preparing") : t("excel")}
           </button>
           <button
             type="button"
@@ -576,14 +584,14 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
             disabled={visible.length === 0}
             className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-gr-line bg-white px-3 text-sm text-gr-primary hover:bg-gr-cream disabled:opacity-50"
           >
-            <Printer className="h-4 w-4" /> Stampa / PDF
+            <Printer className="h-4 w-4" /> {t("printPdf")}
           </button>
           <button
             type="button"
             onClick={() => addRow(defaultDate())}
             className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-gr-primary px-3 text-sm font-medium text-white hover:bg-gr-primary-strong"
           >
-            <Plus className="h-4 w-4" /> Nuova riga
+            <Plus className="h-4 w-4" /> {t("newRow")}
           </button>
         </div>
       </div>
@@ -594,16 +602,16 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
             <div>
               <p className="font-medium text-gr-primary">
                 {trip
-                  ? `Importa i servizi dell'itinerario del viaggio ${trip.code}`
-                  : `Importa i servizi degli itinerari ${from === to ? `del ${shortDate(from)}` : `dal ${shortDate(from)} al ${shortDate(to)}`}`}
+                  ? fill(t("importTripTitle"), { code: trip.code })
+                  : from === to
+                    ? fill(t("importDayTitle"), { date: shortDate(from, locale) })
+                    : fill(t("importRangeTitle"), { from: shortDate(from, locale), to: shortDate(to, locale) })}
               </p>
               <p className="mt-1 text-slate-500">
-                Ogni attività dell&apos;itinerario diventa una riga, con cliente, fornitore e contatto (dai «Servizi e fornitori» del viaggio), orario, punto di
-                ritrovo e numero di conferma. Le attività già importate non si duplicano e le righe che hai modificato restano come sono. Agente, persone e
-                responsabile si completano qui.
+                {t("importHint")}
               </p>
             </div>
-            <button type="button" onClick={() => setImportOpen(false)} className="rounded p-1 text-slate-400 hover:text-slate-600" aria-label="Chiudi">
+            <button type="button" onClick={() => setImportOpen(false)} className="rounded p-1 text-slate-400 hover:text-slate-600" aria-label={t("close")}>
               <X className="h-4 w-4" />
             </button>
           </div>
@@ -611,7 +619,7 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
             {!trip && (
               <label className="inline-flex items-center gap-2">
                 <input type="checkbox" checked={importAll} onChange={(e) => setImportAll(e.target.checked)} />
-                Includi anche i viaggi non confermati (preliminari e varianti)
+                {t("includeUnconfirmed")}
               </label>
             )}
             <button
@@ -620,7 +628,7 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
               disabled={importing}
               className="inline-flex h-9 items-center rounded-lg bg-gr-primary px-4 font-medium text-white hover:bg-gr-primary-strong disabled:opacity-60"
             >
-              {importing ? "Importo…" : "Importa"}
+              {importing ? t("importing") : t("import")}
             </button>
             {importMsg && <span className="text-gr-primary">{importMsg}</span>}
           </div>
@@ -632,10 +640,10 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
         <div className="inline-flex rounded-full border border-gr-line bg-white p-1 text-sm shadow-sm">
           {(
             [
-              ["Oggi", "giorno", today],
-              ["Domani", "giorno", tomorrow],
-              ["Settimana", "settimana", view === "settimana" ? anchor : today >= from && today <= to ? today : from],
-              ["Mese", "mese", view === "mese" ? anchor : from],
+              [t("today"), "giorno", today],
+              [t("tomorrow"), "giorno", tomorrow],
+              [t("week"), "settimana", view === "settimana" ? anchor : today >= from && today <= to ? today : from],
+              [t("month"), "mese", view === "mese" ? anchor : from],
             ] as [string, OpsView, string][]
           ).map(([label, v, d]) => {
             const active = v === view && (v !== "giorno" || d === anchor);
@@ -655,17 +663,17 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
           <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-gr-accent bg-gr-cream px-3 py-1.5 text-sm text-gr-primary">
             <span className="rounded bg-gr-primary px-1.5 py-0.5 font-mono text-xs tracking-wider text-white">{trip.code}</span>
             <span className="font-medium">{trip.client ? `${trip.client} · ` : ""}{trip.title}</span>
-            {trip.start && <span className="text-slate-500">{trip.end && trip.end !== trip.start ? `dal ${shortDate(trip.start)} al ${shortDate(trip.end)}` : shortDate(trip.start)}</span>}
+            {trip.start && <span className="text-slate-500">{trip.end && trip.end !== trip.start ? fill(t("fromTo"), { from: shortDate(trip.start, locale), to: shortDate(trip.end, locale) }) : shortDate(trip.start, locale)}</span>}
             <a href={`/dashboard/trips/${trip.id}`} className="inline-flex items-center gap-1 text-gr-muted-3 hover:text-gr-primary">
-              <ExternalLink className="h-3.5 w-3.5" /> viaggio
+              <ExternalLink className="h-3.5 w-3.5" /> {t("trip")}
             </a>
-            <button type="button" onClick={() => go("mese", trip.start ?? today)} className="inline-flex items-center gap-1 text-slate-500 hover:text-gr-primary" aria-label="Chiudi il viaggio">
+            <button type="button" onClick={() => go("mese", trip.start ?? today)} className="inline-flex items-center gap-1 text-slate-500 hover:text-gr-primary" aria-label={t("closeTrip")}>
               <X className="h-4 w-4" />
             </button>
           </div>
         ) : (
           <div className="relative inline-flex items-center gap-0.5 rounded-full border border-gr-line bg-white p-1 shadow-sm">
-            <button type="button" onClick={() => step(-1)} className="rounded-full p-1.5 text-gr-primary hover:bg-gr-cream" aria-label="Indietro">
+            <button type="button" onClick={() => step(-1)} className="rounded-full p-1.5 text-gr-primary hover:bg-gr-cream" aria-label={t("back")}>
               <ChevronLeft className="h-4 w-4" />
             </button>
             <button
@@ -674,9 +682,9 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
               aria-expanded={agendaOpen}
               className="inline-flex min-w-[10rem] items-center justify-center gap-2 rounded-full px-3 py-1 text-sm font-semibold text-gr-primary hover:bg-gr-cream"
             >
-              <CalendarDays className={`h-4 w-4 text-gr-accent-strong ${busy ? "animate-pulse" : ""}`} aria-hidden /> {periodLabel(view, from, to)}
+              <CalendarDays className={`h-4 w-4 text-gr-accent-strong ${busy ? "animate-pulse" : ""}`} aria-hidden /> {periodLabel(view, from, to, locale)}
             </button>
-            <button type="button" onClick={() => step(1)} className="rounded-full p-1.5 text-gr-primary hover:bg-gr-cream" aria-label="Avanti">
+            <button type="button" onClick={() => step(1)} className="rounded-full p-1.5 text-gr-primary hover:bg-gr-cream" aria-label={t("forward")}>
               <ChevronRight className="h-4 w-4" />
             </button>
             {agendaOpen && (
@@ -723,23 +731,23 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
                     onKeyDown={(e) => {
                       if (e.key === "Enter" && codeMatch) openTrip(codeMatch.code);
                     }}
-                    placeholder="Cerca codice, cliente, fornitore, servizio…"
+                    placeholder={t("searchPh")}
                     className="h-9 w-full rounded-lg border border-gr-line bg-white pl-8 pr-2 text-sm"
                   />
                 </label>
                 <div className="mt-3 grid grid-cols-2 gap-2">
                   {(
                     [
-                      ["client", "Cliente"],
-                      ["agent", "Agente"],
-                      ["supplier", "Fornitore"],
-                      ["responsible", "Responsabile"],
+                      ["client", t("col_client")],
+                      ["agent", t("col_agent")],
+                      ["supplier", t("col_supplier")],
+                      ["responsible", t("col_responsible")],
                     ] as const
                   ).map(([k, label]) => (
                     <label key={k} className="flex flex-col gap-1 text-xs font-medium text-slate-500">
                       {label}
                       <select value={filters[k]} onChange={(e) => setFilters((f) => ({ ...f, [k]: e.target.value }))} className={filterCls}>
-                        <option value="">Tutti</option>
+                        <option value="">{t("all")}</option>
                         {filterOptions[k].map((v) => (
                           <option key={v} value={v}>
                             {v}
@@ -750,47 +758,47 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
                   ))}
                   {view !== "giorno" && (
                     <label className="flex flex-col gap-1 text-xs font-medium text-slate-500">
-                      Giorno
+                      {t("day")}
                       <select value={filters.day} onChange={(e) => setFilters((f) => ({ ...f, day: e.target.value }))} className={filterCls}>
-                        <option value="">Tutti</option>
+                        <option value="">{t("all")}</option>
                         {filterOptions.day.map((d) => (
                           <option key={d} value={d}>
-                            {dayLabel(d)}
+                            {dayLabel(d, locale)}
                           </option>
                         ))}
                       </select>
                     </label>
                   )}
                   <label className="flex flex-col gap-1 text-xs font-medium text-slate-500">
-                    Stato
+                    {t("col_status")}
                     <select value={filters.status} onChange={(e) => setFilters((f) => ({ ...f, status: e.target.value }))} className={filterCls}>
-                      <option value="">Tutti</option>
+                      <option value="">{t("all")}</option>
                       {OPS_STATUSES.map((st) => (
                         <option key={st.id} value={st.id}>
-                          {st.label}
+                          {statusLabel(st.id)}
                         </option>
                       ))}
-                      <option value="nessuno">Senza stato</option>
-                      <option value="cambiate">Cambiate nell&apos;itinerario</option>
+                      <option value="nessuno">{t("noStatus")}</option>
+                      <option value="cambiate">{t("changedInItinerary")}</option>
                     </select>
                   </label>
                   <label className="flex flex-col gap-1 text-xs font-medium text-slate-500">
-                    Evidenziate
+                    {t("highlighted")}
                     <select value={filters.color} onChange={(e) => setFilters((f) => ({ ...f, color: e.target.value }))} className={filterCls}>
-                      <option value="">Tutte le righe</option>
-                      <option value="evidenziate">Solo evidenziate</option>
+                      <option value="">{t("allRows")}</option>
+                      <option value="evidenziate">{t("onlyHighlighted")}</option>
                       {OPS_COLORS.map((c) => (
                         <option key={c} value={c}>
-                          Solo {OPS_COLOR_STYLE[c].label.toLowerCase()}
+                          {fill(t("onlyColor"), { color: colorLabel(c) })}
                         </option>
                       ))}
                     </select>
                   </label>
                   <label className="flex flex-col gap-1 text-xs font-medium text-slate-500">
-                    Ordine
+                    {t("order")}
                     <select value={sortMode} onChange={(e) => setSortMode(e.target.value as "cliente" | "orario")} className={filterCls}>
-                      <option value="cliente">Per cliente</option>
-                      <option value="orario">Per orario</option>
+                      <option value="cliente">{t("byClient")}</option>
+                      <option value="orario">{t("byTime")}</option>
                     </select>
                   </label>
                 </div>
@@ -807,7 +815,7 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
                     <X className="h-4 w-4" /> Azzera
                   </button>
                   <button type="button" onClick={() => setFiltersOpen(false)} className="rounded-full bg-gr-primary px-4 py-1.5 text-sm font-semibold text-white hover:bg-gr-primary-dark">
-                    Fatto
+                    {t("done")}
                   </button>
                 </div>
               </div>
@@ -815,8 +823,8 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
           )}
         </div>
         <span className="text-sm text-slate-500">
-          {visible.length} {visible.length === 1 ? "servizio" : "servizi"}
-          {activeFilters && rows.length !== visible.length ? ` su ${rows.length}` : ""}
+          {visible.length} {visible.length === 1 ? t("serviceOne") : t("serviceMany")}
+          {activeFilters && rows.length !== visible.length ? fill(t("ofTotal"), { n: rows.length }) : ""}
         </span>
         {widthsChanged && (
           <button
@@ -827,9 +835,9 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
               saveWidths(base);
             }}
             className="inline-flex h-9 items-center gap-1 rounded-full px-3 text-sm text-slate-500 hover:bg-white hover:text-gr-primary"
-            title="Rimette le colonne alla larghezza di partenza"
+            title={t("resetWidthsHint")}
           >
-            <X className="h-3.5 w-3.5" /> Larghezze standard
+            <X className="h-3.5 w-3.5" /> {t("resetWidths")}
           </button>
         )}
       </div>
@@ -839,16 +847,16 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
         <div className="-mt-1 flex flex-wrap items-center gap-1.5">
           {search.trim() && <FilterChip label={`«${search.trim()}»`} onClear={() => setSearch("")} />}
           {(["client", "agent", "supplier", "responsible"] as const).map((k) => filters[k] && <FilterChip key={k} label={filters[k]} onClear={() => setFilters((f) => ({ ...f, [k]: "" }))} />)}
-          {filters.day && <FilterChip label={dayLabel(filters.day)} onClear={() => setFilters((f) => ({ ...f, day: "" }))} />}
+          {filters.day && <FilterChip label={dayLabel(filters.day, locale)} onClear={() => setFilters((f) => ({ ...f, day: "" }))} />}
           {filters.status && (
             <FilterChip
-              label={filters.status === "nessuno" ? "Senza stato" : filters.status === "cambiate" ? "Cambiate" : (opsStatusInfo(filters.status)?.label ?? filters.status)}
+              label={filters.status === "nessuno" ? t("noStatus") : filters.status === "cambiate" ? t("changed") : (opsStatusInfo(filters.status) ? statusLabel(filters.status as OpsStatus) : filters.status)}
               onClear={() => setFilters((f) => ({ ...f, status: "" }))}
             />
           )}
           {filters.color && (
             <FilterChip
-              label={filters.color === "evidenziate" ? "Evidenziate" : `Solo ${OPS_COLOR_STYLE[filters.color as OpsColor].label.toLowerCase()}`}
+              label={filters.color === "evidenziate" ? t("highlighted") : fill(t("onlyColor"), { color: colorLabel(filters.color as OpsColor) })}
               onClear={() => setFilters((f) => ({ ...f, color: "" }))}
             />
           )}
@@ -859,34 +867,34 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
         <div className="flex flex-wrap items-center gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-sm text-amber-900">
           <AlertTriangle className="h-4 w-4 shrink-0" />
           <span>
-            {changedCount === 1 ? "Una riga è cambiata" : `${changedCount} righe sono cambiate`} nell&apos;itinerario dopo l&apos;importazione: i campi che non avevi
-            toccato si sono aggiornati da soli, gli altri te li segnalo (triangolo arancione a inizio riga).
+            {changedCount === 1 ? t("changedOne") : fill(t("changedMany"), { n: changedCount })}
+            {t("changedHint")}
           </span>
           <button type="button" onClick={() => setFilters((f) => ({ ...f, status: "cambiate" }))} className="rounded-lg bg-amber-600 px-3 py-1 font-medium text-white hover:bg-amber-700">
-            Mostra solo queste
+            {t("showOnlyThese")}
           </button>
         </div>
       )}
       {codeMatch && (
         <div className="flex flex-wrap items-center gap-3 rounded-xl border border-gr-accent bg-gr-cream px-4 py-2.5 text-sm text-gr-primary">
           <span>
-            Codice <strong className="font-mono tracking-wider">{codeMatch.code}</strong>: {codeMatch.client ? `${codeMatch.client} · ` : ""}
+            {t("col_trip_code")} <strong className="font-mono tracking-wider">{codeMatch.code}</strong>: {codeMatch.client ? `${codeMatch.client} · ` : ""}
             {codeMatch.title}
           </span>
           <button type="button" onClick={() => openTrip(codeMatch.code)} className="rounded-lg bg-gr-primary px-3 py-1.5 font-medium text-white hover:bg-gr-primary-strong">
-            Mostra tutte le righe del viaggio
+            {t("showTripRows")}
           </button>
         </div>
       )}
       {missingCode && (
         <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-900">
-          Non ho trovato nessun viaggio con il codice <strong className="font-mono">{missingCode}</strong>: controlla di averlo scritto giusto.
+          {t("codeNotFoundA")}<strong className="font-mono">{missingCode}</strong>{t("codeNotFoundB")}
         </div>
       )}
       {error && (
         <div className="flex items-start justify-between gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-800">
           {error}
-          <button type="button" onClick={() => setError(null)} aria-label="Chiudi" className="text-red-500">
+          <button type="button" onClick={() => setError(null)} aria-label={t("close")} className="text-red-500">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -895,8 +903,8 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
       {/* ── Foglio ── */}
       <div id="ops-print">
         <p className="mb-2 hidden text-lg font-semibold text-gr-primary print:block">
-          Operativo · {trip ? `Viaggio ${trip.code} · ` : ""}
-          {periodLabel(view, from, to)}
+          {t("printTitle")}{trip ? fill(t("printTrip"), { code: trip.code }) : ""}
+          {periodLabel(view, from, to, locale)}
         </p>
         <div className="ops-scroll max-h-[calc(100vh-150px)] min-h-[320px] overflow-auto rounded-2xl border border-gr-line bg-white shadow-sm">
           <table className="table-fixed border-separate border-spacing-0 text-[13px] text-slate-800" style={{ width: tableWidth }}>
@@ -915,9 +923,9 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
                     className={`sticky top-0 border-b-2 border-r border-[#cdbb97] border-r-gr-line bg-[#f3ead8] px-2 py-2.5 text-center text-[12.5px] font-semibold uppercase leading-tight tracking-wide text-gr-primary [overflow-wrap:anywhere] ${STICKY_TH[i] ?? "z-20"}`}
                     style={i < 3 ? ({ "--l": `${lefts[i]}px` } as React.CSSProperties) : undefined}
                   >
-                    {c.label}
+                    {t(`col_${c.key}` as const)}
                     <ColResizer
-                      label={c.label}
+                      label={t(`col_${c.key}` as const)}
                       width={widths[c.key] ?? c.width}
                       onResize={(w, commit) => resizeCol(c.key, w, commit)}
                       onReset={() => resizeCol(c.key, c.width, true)}
@@ -966,8 +974,8 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
                         onClick={() => addRow(defaultDate())}
                         className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-gr-accent px-3 py-1.5 text-sm font-medium text-gr-primary hover:bg-gr-cream"
                       >
-                        <Plus className="h-4 w-4" /> Aggiungi riga
-                        {view !== "giorno" && <span className="font-normal text-slate-500">({dayLabel(defaultDate()).toLowerCase()})</span>}
+                        <Plus className="h-4 w-4" /> {t("addRow")}
+                        {view !== "giorno" && <span className="font-normal text-slate-500">({dayLabel(defaultDate(), locale).toLowerCase()})</span>}
                       </button>
                     </div>
                   </td>
@@ -979,20 +987,20 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
             <div className="sticky left-0 flex w-[min(100%,calc(100vw-34px))] flex-col items-center gap-3 px-4 py-14 text-center text-sm text-slate-500">
               {rows.length === 0 ? (
                 <>
-                  <p>{view === "viaggio" ? "Nessuna riga per questo viaggio." : "Nessun servizio in questo periodo."}</p>
+                  <p>{view === "viaggio" ? t("noRowsTrip") : t("noServicesPeriod")}</p>
                   <div className="flex flex-wrap justify-center gap-2">
                     {importEnabled && (view !== "viaggio" || trip?.start) && (
                       <button type="button" onClick={() => setImportOpen(true)} className="rounded-lg border border-gr-line px-3 py-2 text-gr-primary hover:bg-gr-cream">
-                        Importa dai viaggi
+                        {t("importFromTrips")}
                       </button>
                     )}
                     <button type="button" onClick={() => addRow(defaultDate())} className="inline-flex items-center gap-1.5 rounded-lg bg-gr-primary px-4 py-2 font-medium text-white">
-                      <Plus className="h-4 w-4" /> Aggiungi una riga
+                      <Plus className="h-4 w-4" /> {t("addARow")}
                     </button>
                   </div>
                 </>
               ) : (
-                <p>Nessuna riga corrisponde alla ricerca o ai filtri.</p>
+                <p>{t("noRowsMatch")}</p>
               )}
             </div>
           )}
@@ -1005,14 +1013,14 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
         <>
           <div className="fixed inset-0 z-40" onClick={() => setMenu(null)} />
           <div className="fixed z-50 w-56 rounded-xl border border-gr-line bg-white p-2 text-sm shadow-xl" style={{ left: Math.max(8, menu.x), top: Math.max(8, menu.y) }}>
-            <p className="px-2 pb-1 text-xs font-medium uppercase tracking-wide text-slate-400">Colore della riga</p>
+            <p className="px-2 pb-1 text-xs font-medium uppercase tracking-wide text-slate-400">{t("rowColor")}</p>
             <div className="flex flex-wrap gap-1.5 px-2 pb-2">
               {OPS_COLORS.map((c) => (
                 <button
                   key={c}
                   type="button"
-                  title={OPS_COLOR_STYLE[c].label}
-                  aria-label={OPS_COLOR_STYLE[c].label}
+                  title={colorLabel(c)}
+                  aria-label={colorLabel(c)}
                   onClick={() => {
                     void save(menuRow.id, { row_color: menuRow.row_color === c ? null : c });
                     setMenu(null);
@@ -1023,8 +1031,8 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
               ))}
               <button
                 type="button"
-                title="Nessun colore"
-                aria-label="Nessun colore"
+                title={t("noColor")}
+                aria-label={t("noColor")}
                 onClick={() => {
                   void save(menuRow.id, { row_color: null, cell_colors: {} });
                   setMenu(null);
@@ -1034,21 +1042,21 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
                 <X className="h-3.5 w-3.5" />
               </button>
             </div>
-            <p className="px-2 pb-2 text-xs text-slate-400">Per evidenziare una sola cella: cliccala e scegli il colore sotto.</p>
+            <p className="px-2 pb-2 text-xs text-slate-400">{t("cellColorHint")}</p>
             <div className="border-t border-slate-100 pt-1">
-              <MenuItem icon={<Plus className="h-4 w-4" />} label="Nuova riga nello stesso giorno" onClick={() => addRow(menuRow.service_date)} />
-              <MenuItem icon={<Copy className="h-4 w-4" />} label="Duplica la riga" onClick={() => addRow(menuRow.service_date, menuRow)} />
+              <MenuItem icon={<Plus className="h-4 w-4" />} label={t("newRowSameDay")} onClick={() => addRow(menuRow.service_date)} />
+              <MenuItem icon={<Copy className="h-4 w-4" />} label={t("duplicateRow")} onClick={() => addRow(menuRow.service_date, menuRow)} />
               {menuRow.trip_id && (
                 <MenuItem
                   icon={<ExternalLink className="h-4 w-4" />}
-                  label="Apri il viaggio"
+                  label={t("openTrip")}
                   onClick={() => {
                     setMenu(null);
                     window.open(`/dashboard/trips/${menuRow.trip_id}`, "_blank");
                   }}
                 />
               )}
-              <MenuItem icon={<Trash2 className="h-4 w-4" />} label="Elimina la riga" danger onClick={() => removeRow(menuRow)} />
+              <MenuItem icon={<Trash2 className="h-4 w-4" />} label={t("deleteRow")} danger onClick={() => removeRow(menuRow)} />
             </div>
           </div>
         </>
@@ -1072,14 +1080,14 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
             style={{ left: Math.max(8, changesFor.x), top: Math.max(8, changesFor.y) }}
           >
             <p className="mb-2 flex items-center gap-1.5 font-medium text-amber-800">
-              <AlertTriangle className="h-4 w-4" /> Cambiato nell&apos;itinerario
+              <AlertTriangle className="h-4 w-4" /> {t("changedTitle")}
             </p>
             <ul className="flex flex-col gap-2">
               {changesRow.changes._removed && (
                 <li className="rounded-lg bg-red-50 p-2 text-red-800">
-                  L&apos;attività è stata tolta dall&apos;itinerario.
+                  {t("activityRemoved")}
                   <button type="button" onClick={() => removeRow(changesRow)} className="ml-2 font-medium underline">
-                    Elimina la riga
+                    {t("deleteRow")}
                   </button>
                 </li>
               )}
@@ -1087,16 +1095,17 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
                 .filter(([k]) => k !== "_removed")
                 .map(([k, ch]) => (
                   <li key={k} className="rounded-lg bg-amber-50 p-2 text-slate-700">
-                    <span className="font-medium text-gr-primary">{OPS_FIELD_LABEL[k as OpsSourceKey]}</span>
+                    <span className="font-medium text-gr-primary">{k === "supplier_contact" ? t("field_supplier_contact") : t(`col_${k as OpsSourceKey}` as const)}</span>
                     {ch.applied ? (
                       <span className="block">
-                        aggiornato: <s className="text-slate-400">{fmtValue(k, ch.from)}</s> → <strong>{fmtValue(k, ch.to)}</strong>
+                        {t("updated")} <s className="text-slate-400">{fmtValue(k, ch.from, locale)}</s> → <strong>{fmtValue(k, ch.to, locale)}</strong>
                       </span>
                     ) : (
                       <span className="block">
-                        nell&apos;itinerario ora è <strong>{fmtValue(k, ch.to)}</strong>; qui c&apos;è «{fmtValue(k, ch.from)}», scritto a mano, e non l&apos;ho toccato.
+                        {t("manualA")}<strong>{fmtValue(k, ch.to, locale)}</strong>
+                        {fill(t("manualB"), { value: fmtValue(k, ch.from, locale) })}
                         <button type="button" onClick={() => applyChange(changesRow, k as OpsSourceKey)} className="ml-1 font-medium text-gr-primary underline">
-                          Usa quello dell&apos;itinerario
+                          {t("useItinerary")}
                         </button>
                       </span>
                     )}
@@ -1111,7 +1120,7 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
               }}
               className="mt-3 w-full rounded-lg bg-gr-primary py-1.5 font-medium text-white hover:bg-gr-primary-strong"
             >
-              Ho visto
+              {t("seen")}
             </button>
           </div>
         </>
@@ -1119,9 +1128,9 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
 
       {undo && (
         <div className="fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-4 rounded-xl bg-gr-primary px-4 py-3 text-sm text-white shadow-xl">
-          Riga eliminata
+          {t("rowDeleted")}
           <button type="button" onClick={restore} className="font-semibold text-gr-accent-pale hover:underline">
-            Annulla
+            {t("undo")}
           </button>
         </div>
       )}
@@ -1129,9 +1138,9 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
   );
 }
 
-function fmtValue(key: string, v: string) {
+function fmtValue(key: string, v: string, locale: string) {
   if (!v) return "vuoto";
-  return key === "service_date" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? shortDate(v) : v;
+  return key === "service_date" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? shortDate(v, locale) : v;
 }
 
 function MenuItem({ icon, label, onClick, danger }: { icon: React.ReactNode; label: string; onClick: () => void; danger?: boolean }) {
@@ -1170,6 +1179,9 @@ type GroupProps = {
 };
 
 function DayGroup({ day, isToday, rows, editing, draft, setDraft, onStartEdit, onBlurCommit, onKey, onPick, onNavigate, lefts, suggestFor, onCellColor, onMenu, onChanges, onStatus, onAdd, showHeader }: GroupProps) {
+  const t = useTexts(OPS_TEXTS);
+  const { locale } = useI18n();
+  const colorLabel = (c: OpsColor) => t(`color_${c}` as const);
   const d = parseIsoDate(day);
   return (
     <>
@@ -1179,18 +1191,18 @@ function DayGroup({ day, isToday, rows, editing, draft, setDraft, onStartEdit, o
         <td colSpan={OPS_COLUMNS.length + 1} className={`border-b border-gr-line px-0 py-0 ${isToday ? "bg-[#f6e7c4]" : "bg-[#faf6ec]"}`}>
           <div className="sticky left-0 flex w-max items-center gap-3 px-3 py-1.5">
             <span className="text-sm font-semibold text-gr-primary">
-              {dayLabel(day)}
-              {isToday && <span className="ml-2 rounded-full bg-gr-primary px-2 py-0.5 text-[11px] font-medium text-white">oggi</span>}
+              {dayLabel(day, locale)}
+              {isToday && <span className="ml-2 rounded-full bg-gr-primary px-2 py-0.5 text-[11px] font-medium text-white">{t("todayBadge")}</span>}
             </span>
             <span className="text-xs text-slate-500">
-              {rows.length} {rows.length === 1 ? "servizio" : "servizi"}
+              {rows.length} {rows.length === 1 ? t("serviceOne") : t("serviceMany")}
             </span>
             <button
               type="button"
               onClick={onAdd}
               className="ops-noprint inline-flex items-center gap-1 rounded-md border border-gr-accent bg-white px-2 py-0.5 text-xs font-medium text-gr-primary hover:bg-gr-primary hover:text-white"
             >
-              <Plus className="h-3.5 w-3.5" /> Aggiungi riga
+              <Plus className="h-3.5 w-3.5" /> {t("addRow")}
             </button>
           </div>
         </td>
@@ -1212,8 +1224,8 @@ function DayGroup({ day, isToday, rows, editing, draft, setDraft, onStartEdit, o
                   type="button"
                   onClick={(e) => onChanges(r.id, e.currentTarget)}
                   className="mb-0.5 rounded p-0.5 text-amber-500 hover:bg-amber-50"
-                  aria-label="Cambiato nell'itinerario"
-                  title="Cambiato nell'itinerario: clicca per vedere cosa"
+                  aria-label={t("changedTitle")}
+                  title={t("changedClickHint")}
                 >
                   <AlertTriangle className="h-4 w-4" />
                 </button>
@@ -1222,7 +1234,7 @@ function DayGroup({ day, isToday, rows, editing, draft, setDraft, onStartEdit, o
                 type="button"
                 onClick={(e) => onMenu(r.id, e.currentTarget)}
                 className="rounded p-0.5 text-slate-400 opacity-60 hover:bg-black/5 hover:text-gr-primary group-hover:opacity-100 [@media(hover:none)]:opacity-100"
-                aria-label="Azioni della riga"
+                aria-label={t("rowActions")}
               >
                 <MoreVertical className="h-4 w-4" />
               </button>
@@ -1253,7 +1265,7 @@ function DayGroup({ day, isToday, rows, editing, draft, setDraft, onStartEdit, o
                   ) : c.key === "service_date" ? (
                     <span className="flex flex-col leading-tight">
                       <span className="text-[15px] font-semibold text-gr-primary">{d.getDate()}</span>
-                      <span className="text-[10px] uppercase text-slate-400">{d.toLocaleDateString("it-IT", { weekday: "short" })}</span>
+                      <span className="text-[10px] uppercase text-slate-400">{d.toLocaleDateString(locale, { weekday: "short" })}</span>
                     </span>
                   ) : (
                     <span className="block min-h-[1.25rem] whitespace-pre-wrap [overflow-wrap:anywhere]">{r[c.key]}</span>
@@ -1263,13 +1275,13 @@ function DayGroup({ day, isToday, rows, editing, draft, setDraft, onStartEdit, o
                       className="ops-noprint absolute left-0 top-full z-30 mt-0.5 flex items-center gap-1 rounded-lg border border-gr-line bg-white px-2 py-1 shadow-lg"
                       onMouseDown={(e) => e.preventDefault()}
                     >
-                      <span className="mr-1 whitespace-nowrap text-[11px] text-slate-500">Evidenzia cella</span>
+                      <span className="mr-1 whitespace-nowrap text-[11px] text-slate-500">{t("highlightCell")}</span>
                       {OPS_COLORS.map((col) => (
                         <button
                           key={col}
                           type="button"
-                          title={OPS_COLOR_STYLE[col].label}
-                          aria-label={`Evidenzia in ${OPS_COLOR_STYLE[col].label.toLowerCase()}`}
+                          title={colorLabel(col)}
+                          aria-label={fill(t("highlightIn"), { color: colorLabel(col).toLowerCase() })}
                           onClick={(e) => {
                             e.stopPropagation();
                             onCellColor(r.id, c.key as OpsTextKey, cellColor === col ? null : col);
@@ -1281,7 +1293,7 @@ function DayGroup({ day, isToday, rows, editing, draft, setDraft, onStartEdit, o
                       {cellColor && (
                         <button
                           type="button"
-                          aria-label="Togli evidenziazione"
+                          aria-label={t("removeHighlight")}
                           onClick={(e) => {
                             e.stopPropagation();
                             onCellColor(r.id, c.key as OpsTextKey, null);
@@ -1343,6 +1355,7 @@ function CellEditor({
   onNavigate: (dir: "up" | "down" | "left" | "right") => void;
   suggestions: Suggestion[];
 }) {
+  const t = useTexts(OPS_TEXTS);
   const areaRef = useRef<HTMLTextAreaElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [active, setActive] = useState(0);
@@ -1419,7 +1432,7 @@ function CellEditor({
     matches.length > 0 && box ? (
       <ul
         role="listbox"
-        aria-label="Suggerimenti"
+        aria-label={t("suggestions")}
         className="fixed z-50 overflow-hidden rounded-lg border border-gr-line bg-white py-1 text-[13px] shadow-xl"
         style={{ left: box.left, top: box.top, width: box.width }}
       >
@@ -1442,7 +1455,7 @@ function CellEditor({
             </button>
           </li>
         ))}
-        <li className="border-t border-slate-100 px-3 pt-1 text-[10.5px] text-slate-400">Invio o Tab per scegliere · Esc per chiudere</li>
+        <li className="border-t border-slate-100 px-3 pt-1 text-[10.5px] text-slate-400">{t("suggestHint")}</li>
       </ul>
     ) : null;
 
@@ -1500,6 +1513,7 @@ function CellEditor({
 // Stato del servizio: tendina con ogni voce già del suo colore (la tendina del browser non si può colorare ovunque).
 // Si apre «sopra» la tabella (posizione fissa), così non viene tagliata dallo scorrimento della scheda.
 export function StatusPicker({ value, onChange }: { value: string; onChange: (next: OpsStatus) => void }) {
+  const t = useTexts(OPS_TEXTS);
   const [pos, setPos] = useState<{ left: number; top: number; width: number; up: boolean } | null>(null);
   const btn = useRef<HTMLButtonElement>(null);
   const st = opsStatusInfo(value);
@@ -1535,18 +1549,18 @@ export function StatusPicker({ value, onChange }: { value: string; onChange: (ne
         onClick={() => (pos ? setPos(null) : open())}
         aria-haspopup="listbox"
         aria-expanded={!!pos}
-        aria-label={`Stato del servizio: ${st?.label ?? "nessuno"}`}
+        aria-label={fill(t("serviceStatusOf"), { status: st ? t(`st_${st.id}` as const) : t("none") })}
         className="w-full cursor-pointer rounded-full px-2 py-0.5 text-center text-[11.5px] font-semibold leading-5"
         style={{ background: st?.bg ?? "#f1f5f9", color: st?.fg ?? "#94a3b8" }}
       >
-        {st?.label ?? "—"}
+        {st ? t(`st_${st.id}` as const) : "—"}
       </button>
       {pos && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setPos(null)} />
           <ul
             role="listbox"
-            aria-label="Stato del servizio"
+            aria-label={t("serviceStatus")}
             className="picker-pop fixed z-50 flex flex-col gap-1 rounded-xl border border-gr-line bg-white p-1.5 shadow-xl"
             style={{ left: pos.left, top: pos.top, width: pos.width }}
           >
@@ -1563,7 +1577,7 @@ export function StatusPicker({ value, onChange }: { value: string; onChange: (ne
                   className={`w-full rounded-full px-3 py-1 text-center text-[12px] font-semibold leading-5 transition hover:brightness-95 ${o.id === value ? "ring-2 ring-gr-primary ring-offset-1" : ""}`}
                   style={{ background: o.bg, color: o.fg }}
                 >
-                  {o.label}
+                  {t(`st_${o.id}` as const)}
                 </button>
               </li>
             ))}
@@ -1575,18 +1589,17 @@ export function StatusPicker({ value, onChange }: { value: string; onChange: (ne
 }
 
 function FilterChip({ label, onClear }: { label: string; onClear: () => void }) {
+  const t = useTexts(OPS_TEXTS);
   return (
     <span className="inline-flex max-w-[16rem] items-center gap-1 rounded-full border border-gr-accent bg-[#fdf6e6] py-0.5 pl-3 pr-1 text-xs font-medium text-gr-primary">
       <span className="truncate">{label}</span>
-      <button type="button" onClick={onClear} className="rounded-full p-0.5 text-gr-muted-3 hover:bg-white hover:text-gr-primary" aria-label={`Togli il filtro ${label}`}>
+      <button type="button" onClick={onClear} className="rounded-full p-0.5 text-gr-muted-3 hover:bg-white hover:text-gr-primary" aria-label={fill(t("clearFilter"), { label })}>
         <X className="h-3.5 w-3.5" />
       </button>
     </span>
   );
 }
 
-const WEEKDAYS = ["L", "M", "M", "G", "V", "S", "D"];
-const MONTH_NAMES = ["Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno", "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"];
 
 // Agenda del mese: ogni giorno segna quanti servizi ci sono; si sceglie un giorno o si apre tutto il mese
 function OpsAgenda({
@@ -1606,6 +1619,8 @@ function OpsAgenda({
   onMonth: (firstDay: string) => void;
   onClose: () => void;
 }) {
+  const t = useTexts(OPS_TEXTS);
+  const { locale } = useI18n();
   const start = parseIsoDate(anchor);
   const [month, setMonth] = useState({ y: start.getFullYear(), m: start.getMonth() });
   const [counts, setCounts] = useState<Record<string, number>>({});
@@ -1634,18 +1649,18 @@ function OpsAgenda({
       <div className="fixed inset-0 z-30" onClick={onClose} />
       <div className="picker-pop absolute left-1/2 top-full z-30 mt-2 w-[19rem] -translate-x-1/2 rounded-2xl border border-gr-line bg-gr-paper-2 p-3 shadow-xl">
         <div className="mb-2 flex items-center justify-between">
-          <button type="button" onClick={() => shift(-1)} className="rounded-full p-1.5 text-gr-primary hover:bg-white" aria-label="Mese precedente">
+          <button type="button" onClick={() => shift(-1)} className="rounded-full p-1.5 text-gr-primary hover:bg-white" aria-label={t("prevMonth")}>
             <ChevronLeft className="h-4 w-4" />
           </button>
-          <button type="button" onClick={() => onMonth(monthFrom)} className="rounded-full px-3 py-1 font-[family-name:var(--font-display)] text-base font-semibold text-gr-primary hover:bg-white" title="Apri tutto il mese">
-            {MONTH_NAMES[month.m]} {month.y}
+          <button type="button" onClick={() => onMonth(monthFrom)} className="rounded-full px-3 py-1 font-[family-name:var(--font-display)] text-base font-semibold text-gr-primary hover:bg-white" title={t("openMonth")}>
+            {cap(new Date(month.y, month.m, 1).toLocaleDateString(locale, { month: "long" }))} {month.y}
           </button>
-          <button type="button" onClick={() => shift(1)} className="rounded-full p-1.5 text-gr-primary hover:bg-white" aria-label="Mese successivo">
+          <button type="button" onClick={() => shift(1)} className="rounded-full p-1.5 text-gr-primary hover:bg-white" aria-label={t("nextMonth")}>
             <ChevronRight className="h-4 w-4" />
           </button>
         </div>
         <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold uppercase text-slate-400">
-          {WEEKDAYS.map((w, i) => (
+          {t("weekdaysShort").split(",").map((w, i) => (
             <span key={i}>{w}</span>
           ))}
         </div>
@@ -1660,7 +1675,7 @@ function OpsAgenda({
                 key={d}
                 type="button"
                 onClick={() => onDay(d)}
-                title={n ? `${n} ${n === 1 ? "servizio" : "servizi"}` : "Nessun servizio"}
+                title={n ? `${n} ${n === 1 ? t("serviceOne") : t("serviceMany")}` : t("noServices")}
                 className={`relative flex h-10 flex-col items-center justify-center rounded-xl text-sm transition ${
                   inRange ? "bg-gr-primary font-semibold text-white" : isToday ? "bg-gr-accent/30 font-semibold text-gr-primary" : "text-gr-primary hover:bg-white"
                 }`}
@@ -1676,9 +1691,9 @@ function OpsAgenda({
           })}
         </div>
         <div className="mt-3 flex items-center justify-between border-t border-[#efe3cb] pt-2 text-xs text-slate-500">
-          <span>Il numero indica i servizi del giorno</span>
+          <span>{t("dayCountHint")}</span>
           <button type="button" onClick={() => onDay(today)} className="rounded-full px-2.5 py-1 font-semibold text-gr-primary hover:bg-white">
-            Oggi
+            {t("today")}
           </button>
         </div>
       </div>
@@ -1689,6 +1704,7 @@ function OpsAgenda({
 // Maniglia sul bordo destro dell'intestazione: si trascina per cambiare la larghezza (anche col dito), con le frecce
 // da tastiera e doppio clic per tornare alla larghezza di partenza. Il testo delle celle va a capo da solo.
 function ColResizer({ label, width, onResize, onReset }: { label: string; width: number; onResize: (w: number, commit?: boolean) => void; onReset: () => void }) {
+  const t = useTexts(OPS_TEXTS);
   const drag = useRef<{ x: number; w: number } | null>(null);
   return (
     <span
@@ -1696,7 +1712,7 @@ function ColResizer({ label, width, onResize, onReset }: { label: string; width:
       aria-orientation="vertical"
       aria-label={`Larghezza della colonna ${label}`}
       tabIndex={0}
-      title="Trascina per cambiare la larghezza · doppio clic per ripristinarla"
+      title={t("colWidthHint")}
       className="ops-noprint group/rz absolute -right-1.5 top-0 z-40 flex h-full w-3 cursor-col-resize touch-none select-none items-stretch justify-center outline-none"
       onPointerDown={(e) => {
         e.preventDefault();
