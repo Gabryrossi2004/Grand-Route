@@ -42,7 +42,7 @@ export default function InvoiceView({
   const credit = docType === "TD04";
   const t = computeTotals(doc);
   return (
-    <div className="relative rounded-2xl border border-[#e6d7bb] bg-white p-5 text-slate-800 sm:p-8 print:border-0 print:p-0">
+    <div className="relative rounded-2xl border border-gr-line bg-white p-5 text-slate-800 sm:p-8 print:border-0 print:p-0">
       {status === "bozza" && (
         <p className="mb-4 rounded-lg bg-amber-50 px-3 py-2 text-center text-xs font-semibold uppercase tracking-wider text-amber-800">Bozza – non valida {credit ? "come nota di credito" : "come fattura"}</p>
       )}
@@ -51,7 +51,7 @@ export default function InvoiceView({
       )}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-2xl font-semibold text-[#233c5e]">{credit ? "Nota di credito" : "Fattura"} {number ?? "—"}</p>
+          <p className="text-2xl font-semibold text-gr-primary">{credit ? "Nota di credito" : "Fattura"} {number ?? "—"}</p>
           <p className="text-sm text-slate-600">del {fmtDate(issueDate) || "—"}{!credit && dueDate ? ` · scadenza ${fmtDate(dueDate)}` : ""}</p>
           {credit && linked && <p className="text-sm font-medium text-slate-700">Rettifica la fattura n. {linked.number} del {fmtDate(linked.date)}</p>}
         </div>
@@ -63,7 +63,7 @@ export default function InvoiceView({
       </div>
 
       {/* Telefono: righe una sotto l'altra */}
-      <ul className="mt-6 divide-y divide-[#f2e2c4] border-y border-[#e6d7bb] sm:hidden print:hidden">
+      <ul className="mt-6 divide-y divide-gr-sand border-y border-gr-line sm:hidden print:hidden">
         {doc.lines.map((l) => (
           <li key={l.id} className="py-2.5 text-sm">
             <p className="text-slate-800">{l.description}</p>
@@ -79,7 +79,7 @@ export default function InvoiceView({
       <div className="mt-6 hidden overflow-x-auto sm:block print:block">
         <table className="w-full min-w-[520px] text-sm">
           <thead>
-            <tr className="border-b border-[#e6d7bb] text-left text-xs uppercase tracking-wider text-slate-500">
+            <tr className="border-b border-gr-line text-left text-xs uppercase tracking-wider text-slate-500">
               <th className="py-2 pr-2 font-semibold">Descrizione</th>
               <th className="py-2 pr-2 text-right font-semibold">Q.tà</th>
               <th className="py-2 pr-2 text-right font-semibold">Prezzo</th>
@@ -89,7 +89,7 @@ export default function InvoiceView({
           </thead>
           <tbody>
             {doc.lines.map((l) => (
-              <tr key={l.id} className="border-b border-[#f2e2c4] align-top">
+              <tr key={l.id} className="border-b border-gr-sand align-top">
                 <td className="py-2 pr-2">{l.description}</td>
                 <td className="py-2 pr-2 text-right">{l.quantity}{l.unit ? ` ${l.unit}` : ""}</td>
                 <td className="py-2 pr-2 text-right">{fmtMoney(l.unit_price, currency)}</td>
@@ -117,14 +117,14 @@ export default function InvoiceView({
             </p>
           )}
         </div>
-        <div className="rounded-xl bg-[#faf3e6] p-4 text-sm">
+        <div className="rounded-xl bg-gr-cream p-4 text-sm">
           <p className="flex justify-between"><span>Imponibile</span><span>{fmtMoney(t.imponibile, currency)}</span></p>
           <p className="flex justify-between"><span>IVA</span><span>{fmtMoney(t.iva, currency)}</span></p>
-          <p className="mt-1 flex justify-between border-t border-[#e6d7bb] pt-1 font-semibold"><span>{credit ? "Totale nota" : "Totale fattura"}</span><span>{fmtMoney(t.totale, currency)}</span></p>
+          <p className="mt-1 flex justify-between border-t border-gr-line pt-1 font-semibold"><span>{credit ? "Totale nota" : "Totale fattura"}</span><span>{fmtMoney(t.totale, currency)}</span></p>
           {t.ritenuta > 0 && (
             <p className="flex justify-between gap-3 text-slate-600"><span>Ritenuta d&apos;acconto {doc.ritenuta.rate}%</span><span>− {fmtMoney(t.ritenuta, currency)}</span></p>
           )}
-          <p className="mt-1 flex justify-between border-t border-[#e6d7bb] pt-1 text-base font-semibold text-[#233c5e]"><span>{credit ? "Importo a credito del cliente" : "Da pagare"}</span><span>{fmtMoney(t.netto, currency)}</span></p>
+          <p className="mt-1 flex justify-between border-t border-gr-line pt-1 text-base font-semibold text-gr-primary"><span>{credit ? "Importo a credito del cliente" : "Da pagare"}</span><span>{fmtMoney(t.netto, currency)}</span></p>
         </div>
       </div>
       <p className="mt-6 text-[11px] text-slate-400 print:mt-10">

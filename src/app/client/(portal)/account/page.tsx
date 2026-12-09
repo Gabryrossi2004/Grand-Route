@@ -31,7 +31,7 @@ export default async function ClientAccountPage() {
         <ClientSignOutForm
           action={clientSignOut}
           label={t("common.logout")}
-          className="rounded-full border border-[#e6d7bb] bg-white px-6 py-2.5 text-sm font-semibold text-[#756548] transition hover:text-[#233c5e]"
+          className="rounded-full border border-gr-line bg-white px-6 py-2.5 text-sm font-semibold text-gr-muted transition hover:text-gr-primary"
         />
       }
     />

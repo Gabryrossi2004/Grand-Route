@@ -57,7 +57,7 @@ export default async function NetworkProfilePage({ params }: { params: Promise<{
       <Link href="/rete" className="mb-4 flex w-fit items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-800">
         <ArrowLeft size={14} /> Torna all&apos;elenco
       </Link>
-      <article className="overflow-hidden rounded-3xl border border-[#e6d7bb] bg-white shadow-sm">
+      <article className="overflow-hidden rounded-3xl border border-gr-line bg-white shadow-sm">
         <div className="relative text-white" style={{ background: `linear-gradient(135deg, ${brand}, color-mix(in srgb, ${brand} 65%, #ffffff))` }}>
           {cover && (
             // eslint-disable-next-line @next/next/no-img-element
@@ -88,7 +88,7 @@ export default async function NetworkProfilePage({ params }: { params: Promise<{
             {row.specialties.length > 0 && (
               <div className="flex flex-wrap gap-2">
                 {row.specialties.map((s) => (
-                  <span key={s} className="rounded-full border border-[#e6d7bb] px-3 py-1.5 text-xs text-[#233c5e]">{s}</span>
+                  <span key={s} className="rounded-full border border-gr-line px-3 py-1.5 text-xs text-gr-primary">{s}</span>
                 ))}
               </div>
             )}
@@ -96,17 +96,17 @@ export default async function NetworkProfilePage({ params }: { params: Promise<{
               <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Paesi in cui opera</p>
               <div className="flex flex-wrap gap-1.5">
                 {row.countries_served.map((c) => (
-                  <span key={c} className="rounded-full bg-[#faf3e6] px-2.5 py-1 text-xs font-medium text-[#233c5e]">{nameItOfCode(c)}</span>
+                  <span key={c} className="rounded-full bg-gr-cream px-2.5 py-1 text-xs font-medium text-gr-primary">{nameItOfCode(c)}</span>
                 ))}
               </div>
             </div>
           </div>
           <div className="space-y-4 text-sm text-slate-700">
-            <p className="flex gap-2"><Languages size={16} className="mt-0.5 shrink-0 text-[#c58f2d]" /> {row.languages.join(", ")}</p>
+            <p className="flex gap-2"><Languages size={16} className="mt-0.5 shrink-0 text-gr-accent-strong" /> {row.languages.join(", ")}</p>
             {row.website && (
               <p className="flex gap-2">
-                <Globe size={16} className="mt-0.5 shrink-0 text-[#c58f2d]" />
-                <a href={row.website} target="_blank" rel="noopener noreferrer nofollow" className="break-all text-[#233c5e] hover:underline">{row.website.replace(/^https?:\/\//, "")}</a>
+                <Globe size={16} className="mt-0.5 shrink-0 text-gr-accent-strong" />
+                <a href={row.website} target="_blank" rel="noopener noreferrer nofollow" className="break-all text-gr-primary hover:underline">{row.website.replace(/^https?:\/\//, "")}</a>
               </p>
             )}
             <div>
@@ -116,7 +116,7 @@ export default async function NetworkProfilePage({ params }: { params: Promise<{
           </div>
         </div>
         {(photos.length > 0 || fileList.length > 0) && (
-          <div className="space-y-5 border-t border-[#f2e2c4] p-6">
+          <div className="space-y-5 border-t border-gr-sand p-6">
             {photos.length > 0 && (
               <div>
                 <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Foto</p>
@@ -132,8 +132,8 @@ export default async function NetworkProfilePage({ params }: { params: Promise<{
                     return (
                       <li key={f.id}>
                         {href ? (
-                          <a href={href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-xl border border-[#e6d7bb] px-3 py-2.5 text-sm font-medium text-[#233c5e] hover:border-[#c58f2d]">
-                            <FileText size={18} className="shrink-0 text-[#c58f2d]" /> <span className="min-w-0 flex-1 truncate">{f.title}</span>
+                          <a href={href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-xl border border-gr-line px-3 py-2.5 text-sm font-medium text-gr-primary hover:border-gr-accent-strong">
+                            <FileText size={18} className="shrink-0 text-gr-accent-strong" /> <span className="min-w-0 flex-1 truncate">{f.title}</span>
                             {f.visibility === "partner" && <span title="Visibile solo ai partner"><Lock size={13} className="shrink-0 text-slate-400" /></span>}
                           </a>
                         ) : null}
@@ -147,18 +147,18 @@ export default async function NetworkProfilePage({ params }: { params: Promise<{
           </div>
         )}
         {availShared?.shared && (
-          <div className="border-t border-[#f2e2c4] p-6">
+          <div className="border-t border-gr-sand p-6">
             <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-slate-500">Disponibilità</p>
             <p className="mb-3 text-sm text-slate-600">{row.business_name} la condivide con i suoi partner. Per essere sicuro, conferma sempre con una richiesta di servizio.</p>
             <AvailabilityCalendar days={(availRows ?? []) as AvailabilityDay[]} today={todayIso} months={3} withBusy={availShared.with_busy} />
           </div>
         )}
         {isOther && (
-          <div className="border-t border-[#f2e2c4] bg-[#fffaf0] px-6 pt-6">
+          <div className="border-t border-gr-sand bg-gr-paper-2 px-6 pt-6">
             <CollaborationBox toUser={id} name={row.business_name} state={collab} />
           </div>
         )}
-        <div className="grid gap-6 border-t border-[#f2e2c4] bg-[#fffaf0] p-6 sm:grid-cols-2">
+        <div className="grid gap-6 border-t border-gr-sand bg-gr-paper-2 p-6 sm:grid-cols-2">
           {user && user.id !== id ? <ContactForm toUser={id} name={row.business_name} /> : <p className="text-sm text-slate-500">Questo è il tuo profilo.</p>}
           {user && user.id !== id && (
             <div>

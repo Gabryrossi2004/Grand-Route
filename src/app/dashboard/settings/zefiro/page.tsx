@@ -21,10 +21,10 @@ export default async function ZefiroArchivePage() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <Link href="/dashboard/settings" className="mb-4 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-[#233c5e]">
+      <Link href="/dashboard/settings" className="mb-4 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-gr-primary">
         <ArrowLeft size={14} /> Impostazioni
       </Link>
-      <h1 className="text-3xl font-medium tracking-tight text-[#233c5e]">Archivio di Zefiro</h1>
+      <h1 className="text-3xl font-medium tracking-tight text-gr-primary">Archivio di Zefiro</h1>
       <p className="mt-1 text-sm text-slate-600">
         Prima di usare l&apos;intelligenza artificiale, Zefiro cerca la risposta qui: nel viaggio del cliente, nelle schede dell&apos;
         Atlante, nelle tue domande frequenti e nelle risposte già date. Queste risposte sono immediate e non costano nulla.
@@ -38,17 +38,17 @@ export default async function ZefiroArchivePage() {
       )}
 
       <section className="mt-5 grid gap-3 sm:grid-cols-3">
-        <div className="rounded-2xl border border-[#e6d7bb] bg-white p-4">
-          <p className="text-xs uppercase tracking-wide text-[#a87a1e]">Questo mese, gratis</p>
+        <div className="rounded-2xl border border-gr-line bg-white p-4">
+          <p className="text-xs uppercase tracking-wide text-gr-accent-text">Questo mese, gratis</p>
           <p className="text-3xl font-semibold text-[#2f8a4f]">{data.month.free}</p>
         </div>
-        <div className="rounded-2xl border border-[#e6d7bb] bg-white p-4">
-          <p className="text-xs uppercase tracking-wide text-[#a87a1e]">Con l&apos;AI (clienti)</p>
-          <p className="text-3xl font-semibold text-[#233c5e]">{data.month.ai}</p>
+        <div className="rounded-2xl border border-gr-line bg-white p-4">
+          <p className="text-xs uppercase tracking-wide text-gr-accent-text">Con l&apos;AI (clienti)</p>
+          <p className="text-3xl font-semibold text-gr-primary">{data.month.ai}</p>
         </div>
-        <div className="rounded-2xl border border-[#e6d7bb] bg-white p-4">
-          <p className="text-xs uppercase tracking-wide text-[#a87a1e]">Risposte gratis</p>
-          <p className="text-3xl font-semibold text-[#233c5e]">{pct}%</p>
+        <div className="rounded-2xl border border-gr-line bg-white p-4">
+          <p className="text-xs uppercase tracking-wide text-gr-accent-text">Risposte gratis</p>
+          <p className="text-3xl font-semibold text-gr-primary">{pct}%</p>
         </div>
       </section>
       {Object.keys(data.month.bySource).length > 0 && (

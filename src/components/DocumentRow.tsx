@@ -66,14 +66,14 @@ export default function DocumentRow({ tripId, document }: { tripId: string; docu
                 setIsRenaming(false);
               }
             }}
-            className="w-full rounded border border-[#ddc8a0] px-1.5 py-0.5 text-sm outline-none"
+            className="w-full rounded border border-gr-accent-soft px-1.5 py-0.5 text-sm outline-none"
           />
         ) : document.signedUrl ? (
           <a
             href={document.signedUrl}
             target="_blank"
             rel="noreferrer"
-            className="block truncate text-sm font-medium text-[#233c5e] hover:underline"
+            className="block truncate text-sm font-medium text-gr-primary hover:underline"
           >
             {document.file_name}
           </a>
@@ -107,7 +107,7 @@ export default function DocumentRow({ tripId, document }: { tripId: string; docu
           onClick={() => setIsAddingCover((v) => !v)}
           title="Copertina"
           className={`rounded-md p-1.5 transition hover:bg-slate-100 ${
-            isAddingCover ? "text-[#233c5e]" : "text-slate-500 hover:text-slate-700"
+            isAddingCover ? "text-gr-primary" : "text-slate-500 hover:text-slate-700"
           }`}
         >
           {isAddingCover ? <X size={15} /> : <ImagePlus size={15} />}

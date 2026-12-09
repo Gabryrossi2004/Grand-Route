@@ -25,12 +25,12 @@ export default function MonthlyChart({ months, currency, from, to }: { months: M
   return (
     <div>
       {total === 0 ? (
-        <p className="rounded-xl bg-[#faf7ee] px-4 py-6 text-center text-sm text-slate-600">Nessun servizio svolto negli ultimi 12 mesi: quando ne avrai, qui vedrai l&apos;andamento.</p>
+        <p className="rounded-xl bg-gr-paper px-4 py-6 text-center text-sm text-slate-600">Nessun servizio svolto negli ultimi 12 mesi: quando ne avrai, qui vedrai l&apos;andamento.</p>
       ) : table ? (
         <div className="overflow-x-auto">
           <table className="w-full min-w-[320px] text-sm">
             <thead>
-              <tr className="border-b border-[#e6d7bb] text-left text-xs uppercase tracking-wider text-slate-500">
+              <tr className="border-b border-gr-line text-left text-xs uppercase tracking-wider text-slate-500">
                 <th className="py-2 pr-2 font-semibold">Mese</th>
                 <th className="py-2 pr-2 text-right font-semibold">Servizi svolti</th>
                 <th className="py-2 text-right font-semibold">Fatturato</th>
@@ -38,7 +38,7 @@ export default function MonthlyChart({ months, currency, from, to }: { months: M
             </thead>
             <tbody>
               {months.map((m) => (
-                <tr key={m.month} className="border-b border-[#f2e2c4]">
+                <tr key={m.month} className="border-b border-gr-sand">
                   <td className="py-1.5 pr-2 capitalize">{monthLong(m.month)}</td>
                   <td className="py-1.5 pr-2 text-right">{m.services}</td>
                   <td className="py-1.5 text-right font-medium">{fmtFull(m.revenue)}</td>
@@ -71,7 +71,7 @@ export default function MonthlyChart({ months, currency, from, to }: { months: M
                       type="button"
                       data-nofx
                       aria-label={`${monthLong(m.month)}: ${fmtFull(m.revenue)}, ${m.services} ${m.services === 1 ? "servizio" : "servizi"}`}
-                      className="relative flex h-full min-w-0 flex-1 items-end justify-center outline-none focus-visible:bg-[#faf3e6]"
+                      className="relative flex h-full min-w-0 flex-1 items-end justify-center outline-none focus-visible:bg-gr-cream"
                       onPointerEnter={() => setActive(i)}
                       onFocus={() => setActive(i)}
                       onBlur={() => setActive(null)}
@@ -84,7 +84,7 @@ export default function MonthlyChart({ months, currency, from, to }: { months: M
                         <span className="pointer-events-none absolute -translate-y-1 whitespace-nowrap text-[11px] font-medium text-slate-600" style={{ bottom: h + 2 }}>{fmtAxis(m.revenue)}</span>
                       )}
                       {on && (
-                        <span className={`pointer-events-none absolute z-10 w-max max-w-[11rem] rounded-lg border border-[#e6d7bb] bg-white px-3 py-2 text-left shadow-lg ${anchor}`} style={{ bottom: h + 8 }}>
+                        <span className={`pointer-events-none absolute z-10 w-max max-w-[11rem] rounded-lg border border-gr-line bg-white px-3 py-2 text-left shadow-lg ${anchor}`} style={{ bottom: h + 8 }}>
                           <span className="block text-base font-semibold text-slate-900">{fmtFull(m.revenue)}</span>
                           <span className="block text-xs capitalize text-slate-500">{monthLong(m.month)}</span>
                           <span className="block text-xs text-slate-500">{m.services} {m.services === 1 ? "servizio svolto" : "servizi svolti"}</span>
@@ -110,10 +110,10 @@ export default function MonthlyChart({ months, currency, from, to }: { months: M
       {total > 0 && (
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
           <span className="flex items-center gap-3">
-            <span className="flex items-center gap-1.5"><span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#233c5e]" /> periodo scelto</span>
+            <span className="flex items-center gap-1.5"><span className="inline-block h-2.5 w-2.5 rounded-sm bg-gr-primary" /> periodo scelto</span>
             <span className="flex items-center gap-1.5"><span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#b4c0d3]" /> altri mesi</span>
           </span>
-          <button type="button" onClick={() => setTable((v) => !v)} className="font-medium text-[#233c5e] underline">{table ? "Torna al grafico" : "Vedi come tabella"}</button>
+          <button type="button" onClick={() => setTable((v) => !v)} className="font-medium text-gr-primary underline">{table ? "Torna al grafico" : "Vedi come tabella"}</button>
         </div>
       )}
     </div>

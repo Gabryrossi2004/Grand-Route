@@ -14,33 +14,33 @@ export default function InvoiceTable({ rows, role, base }: { rows: InvoiceListRo
   return (
     <div>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        <div className="rounded-xl border border-[#e6d7bb] bg-white px-3 py-2">
-          <p className="text-lg font-semibold text-[#233c5e]">{fmtMoney(openEur)}</p>
+        <div className="rounded-xl border border-gr-line bg-white px-3 py-2">
+          <p className="text-lg font-semibold text-gr-primary">{fmtMoney(openEur)}</p>
           <p className="text-xs text-slate-500">{role === "seller" ? "Da incassare" : "Da pagare"}</p>
         </div>
-        <div className="rounded-xl border border-[#e6d7bb] bg-white px-3 py-2">
-          <p className={`text-lg font-semibold ${overdue.length ? "text-[#c0392b]" : "text-[#233c5e]"}`}>{overdue.length}</p>
+        <div className="rounded-xl border border-gr-line bg-white px-3 py-2">
+          <p className={`text-lg font-semibold ${overdue.length ? "text-[#c0392b]" : "text-gr-primary"}`}>{overdue.length}</p>
           <p className="text-xs text-slate-500">Scadute</p>
         </div>
         {role === "seller" && (
-          <div className="rounded-xl border border-[#e6d7bb] bg-white px-3 py-2">
-            <p className="text-lg font-semibold text-[#233c5e]">{drafts.length}</p>
+          <div className="rounded-xl border border-gr-line bg-white px-3 py-2">
+            <p className="text-lg font-semibold text-gr-primary">{drafts.length}</p>
             <p className="text-xs text-slate-500">Bozze</p>
           </div>
         )}
-        <a href={`/api/fatture/export?ruolo=${role}`} className="flex items-center gap-2 rounded-xl border border-[#e6d7bb] bg-white px-3 py-2 text-sm font-medium text-[#233c5e] hover:border-[#c58f2d]">
-          <FileSpreadsheet size={18} className="text-[#c58f2d]" /> Elenco per il commercialista (CSV)
+        <a href={`/api/fatture/export?ruolo=${role}`} className="flex items-center gap-2 rounded-xl border border-gr-line bg-white px-3 py-2 text-sm font-medium text-gr-primary hover:border-gr-accent-strong">
+          <FileSpreadsheet size={18} className="text-gr-accent-strong" /> Elenco per il commercialista (CSV)
         </a>
       </div>
       {rows.length === 0 ? (
-        <p className="mt-6 rounded-2xl border border-dashed border-[#e6d7bb] bg-white/70 p-8 text-center text-slate-600">
+        <p className="mt-6 rounded-2xl border border-dashed border-gr-line bg-white/70 p-8 text-center text-slate-600">
           {role === "seller" ? "Nessuna fattura ancora. Quando un servizio è svolto lo trovi in «Servizi» pronto da fatturare." : "Nessuna fattura ricevuta. Le fatture dei fornitori partner arrivano qui, collegate agli ordini."}
         </p>
       ) : (
-        <div className="mt-4 overflow-x-auto rounded-2xl border border-[#e6d7bb] bg-white">
+        <div className="mt-4 overflow-x-auto rounded-2xl border border-gr-line bg-white">
           <table className="w-full min-w-[640px] text-sm">
             <thead>
-              <tr className="border-b border-[#e6d7bb] text-left text-xs uppercase tracking-wider text-slate-500">
+              <tr className="border-b border-gr-line text-left text-xs uppercase tracking-wider text-slate-500">
                 <th className="px-3 py-2 font-semibold">Numero</th>
                 <th className="px-3 py-2 font-semibold">Data</th>
                 <th className="px-3 py-2 font-semibold">{role === "seller" ? "Cliente" : "Fornitore"}</th>
@@ -56,9 +56,9 @@ export default function InvoiceTable({ rows, role, base }: { rows: InvoiceListRo
                 const late = !credit && r.status === "emessa" && r.due_date && r.due_date < today;
                 const st = INVOICE_STATUS[r.status];
                 return (
-                  <tr key={r.id} className="border-b border-[#f2e2c4] last:border-0 hover:bg-[#fffaf0]">
+                  <tr key={r.id} className="border-b border-gr-sand last:border-0 hover:bg-gr-paper-2">
                     <td className="px-3 py-2.5 font-medium">
-                      <Link href={`${base}/${r.id}`} className="text-[#233c5e] underline">{r.number ?? "Bozza"}</Link>
+                      <Link href={`${base}/${r.id}`} className="text-gr-primary underline">{r.number ?? "Bozza"}</Link>
                       {credit && <span className="block text-xs font-normal text-violet-700">nota di credito{r.credit_of_number ? ` su fatt. ${r.credit_of_number}` : ""}</span>}
                     </td>
                     <td className="px-3 py-2.5">{fmtDate(r.issue_date) || "—"}</td>

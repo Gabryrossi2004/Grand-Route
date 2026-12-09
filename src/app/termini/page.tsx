@@ -89,7 +89,7 @@ export default function TerminiPage() {
               Il Fornitore può sospendere o chiudere un account in caso di violazione dei presenti
               Termini o di uso illecito del Servizio. L&apos;Utente può chiudere il proprio account in
               qualsiasi momento richiedendo la cancellazione dei propri dati scrivendo a{" "}
-              <a href="mailto:privacy@grandroute.it" className="font-medium text-[#233c5e] hover:underline">
+              <a href="mailto:privacy@grandroute.it" className="font-medium text-gr-primary hover:underline">
                 privacy@grandroute.it
               </a>
               .
@@ -108,7 +108,7 @@ export default function TerminiPage() {
               Fornitore agisce, in questo contesto, come responsabile del trattamento ai sensi
               dell&apos;art. 28 GDPR, fornendo esclusivamente l&apos;infrastruttura tecnica. Si veda
               l&apos;
-              <Link href="/privacy" className="font-medium text-[#233c5e] hover:underline">
+              <Link href="/privacy" className="font-medium text-gr-primary hover:underline">
                 Informativa sulla Privacy
               </Link>{" "}
               per maggiori dettagli.
@@ -123,7 +123,7 @@ export default function TerminiPage() {
               supporto al lavoro dell&apos;agenzia. Possono contenere errori o essere superate: le regole di
               ingresso, sanitarie e di sicurezza cambiano spesso. L&apos;Utente Agenzia è tenuto a
               verificarle sulle fonti ufficiali (ad esempio{" "}
-              <a href="https://www.viaggiaresicuri.it" className="font-medium text-[#233c5e] hover:underline">
+              <a href="https://www.viaggiaresicuri.it" className="font-medium text-gr-primary hover:underline">
                 viaggiaresicuri.it
               </a>
               , il sito delle autorità del paese di destinazione e le compagnie di trasporto) prima di
@@ -208,7 +208,7 @@ export default function TerminiPage() {
               autorità quando la legge lo richiede. Il responsabile di un gruppo agisce a titolo
               volontario e non è un dipendente o un rappresentante del Fornitore. Per segnalare un
               contenuto illecito o richiederne la rimozione si può anche scrivere a{" "}
-              <a href="mailto:privacy@grandroute.it" className="font-medium text-[#233c5e] hover:underline">
+              <a href="mailto:privacy@grandroute.it" className="font-medium text-gr-primary hover:underline">
                 privacy@grandroute.it
               </a>
               . La chiusura di un gruppo comporta l&apos;eliminazione dei suoi contenuti.
@@ -256,7 +256,7 @@ export default function TerminiPage() {
             <h2 className="mb-1 font-semibold text-slate-800">17. Contatti</h2>
             <p>
               Per qualsiasi domanda relativa a questi Termini è possibile scrivere a{" "}
-              <a href="mailto:privacy@grandroute.it" className="font-medium text-[#233c5e] hover:underline">
+              <a href="mailto:privacy@grandroute.it" className="font-medium text-gr-primary hover:underline">
                 privacy@grandroute.it
               </a>
               .
@@ -347,7 +347,7 @@ export default function TerminiPage() {
           </section>
         </div>
 
-        <Link href="/" className="mt-8 inline-block text-sm font-medium text-[#233c5e] hover:underline">
+        <Link href="/" className="mt-8 inline-block text-sm font-medium text-gr-primary hover:underline">
           ← Torna alla home
         </Link>
     </AuthShell>

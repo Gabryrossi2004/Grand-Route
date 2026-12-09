@@ -39,7 +39,7 @@ import { ensureOrderThread } from "@/lib/actions/mail";
 import { MessagesSquare } from "lucide-react";
 
 const btn = "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition disabled:opacity-50";
-const input = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]";
+const input = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent";
 const MAX_RECEIPT = 10 * 1024 * 1024;
 const RECEIPT_TYPES: Record<string, string> = { pdf: "application/pdf", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp" };
 
@@ -81,7 +81,7 @@ function ExtraForm({ order, extra, onDone }: { order: OrderRow; extra?: OrderExt
   };
 
   return (
-    <form onSubmit={submit} className="mt-3 rounded-xl border border-[#e6d7bb] bg-white p-4">
+    <form onSubmit={submit} className="mt-3 rounded-xl border border-gr-line bg-white p-4">
       <div className="flex flex-wrap gap-2">
         {(
           [
@@ -89,7 +89,7 @@ function ExtraForm({ order, extra, onDone }: { order: OrderRow; extra?: OrderExt
             ["spesa", "Spesa anticipata per il cliente", "Es. biglietti d'ingresso, pedaggi, parcheggi: in fattura senza IVA (art. 15)."],
           ] as const
         ).map(([k, l, h]) => (
-          <button key={k} type="button" onClick={() => setKind(k)} title={h} aria-pressed={kind === k} className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${kind === k ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-[#e6d7bb] text-[#233c5e]"}`}>
+          <button key={k} type="button" onClick={() => setKind(k)} title={h} aria-pressed={kind === k} className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${kind === k ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line text-gr-primary"}`}>
             {l}
           </button>
         ))}
@@ -112,7 +112,7 @@ function ExtraForm({ order, extra, onDone }: { order: OrderRow; extra?: OrderExt
       </p>
       {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
       <div className="mt-3 flex gap-2">
-        <button disabled={pending} className={`${btn} bg-[#233c5e] text-white`}>{pending ? "Salvataggio…" : extra ? "Salva" : "Aggiungi la variazione"}</button>
+        <button disabled={pending} className={`${btn} bg-gr-primary text-white`}>{pending ? "Salvataggio…" : extra ? "Salva" : "Aggiungi la variazione"}</button>
         <button type="button" onClick={onDone} className={`${btn} text-slate-600`}>Annulla</button>
       </div>
     </form>
@@ -150,7 +150,7 @@ function ExtraRow({ order, e, me, run, pending }: { order: OrderRow; e: OrderExt
               <span className="font-medium text-red-700">Contestata{e.contest_note ? `: «${e.contest_note}»` : ""}{order.role === "seller" ? " — modificala o toglila" : ""}</span>
             )}
             {e.receipt_path && (
-              <button type="button" onClick={async () => { const r = await receiptUrl(e.receipt_path!); if (r.ok) window.open(r.url, "_blank", "noopener"); }} className="ml-2 inline-flex items-center gap-1 text-[#233c5e] underline">
+              <button type="button" onClick={async () => { const r = await receiptUrl(e.receipt_path!); if (r.ok) window.open(r.url, "_blank", "noopener"); }} className="ml-2 inline-flex items-center gap-1 text-gr-primary underline">
                 <Paperclip size={12} /> ricevuta
               </button>
             )}
@@ -160,7 +160,7 @@ function ExtraRow({ order, e, me, run, pending }: { order: OrderRow; e: OrderExt
           <span className={`text-sm font-semibold ${total < 0 ? "text-emerald-700" : "text-slate-800"}`}>{fmtMoney(total, order.currency)}</span>
           {canEdit && (
             <>
-              <button type="button" onClick={() => setEditing(true)} className="rounded-md p-1.5 text-slate-400 hover:text-[#233c5e]" aria-label="Modifica la variazione"><Pencil size={14} /></button>
+              <button type="button" onClick={() => setEditing(true)} className="rounded-md p-1.5 text-slate-400 hover:text-gr-primary" aria-label="Modifica la variazione"><Pencil size={14} /></button>
               <button type="button" disabled={pending} onClick={() => run(() => deleteExtra(e.id))} className="rounded-md p-1.5 text-slate-400 hover:text-red-600" aria-label="Togli la variazione"><Trash2 size={14} /></button>
             </>
           )}
@@ -169,7 +169,7 @@ function ExtraRow({ order, e, me, run, pending }: { order: OrderRow; e: OrderExt
       {canDecide && !contesting && (
         <div className="mt-2 flex gap-2">
           <button type="button" disabled={pending} onClick={() => run(() => decideExtra(e.id, order.id, true, ""))} className={`${btn} bg-emerald-600 py-1.5 text-white`}><Check size={14} /> Accetta</button>
-          <button type="button" disabled={pending} onClick={() => setContesting(true)} className={`${btn} border border-[#e6d7bb] py-1.5 text-slate-700`}>Contesta</button>
+          <button type="button" disabled={pending} onClick={() => setContesting(true)} className={`${btn} border border-gr-line py-1.5 text-slate-700`}>Contesta</button>
         </div>
       )}
       {contesting && (
@@ -226,11 +226,11 @@ export default function OrderCard({ order, me, invoiceBase, defaultOpen = false,
   const neverConfirmed = o.phase === "svolto" && !o.confirmed_at;
 
   return (
-    <article className={`rounded-2xl border bg-white shadow-sm ${waiting ? "border-[#c58f2d]" : "border-[#e6d7bb]"}`}>
+    <article className={`rounded-2xl border bg-white shadow-sm ${waiting ? "border-gr-accent-strong" : "border-gr-line"}`}>
       <button type="button" onClick={() => setOpen((v) => !v)} className={`flex w-full items-start gap-3 p-4 text-left ${open ? "rounded-t-2xl" : "rounded-2xl"}`} aria-expanded={open}>
-        <div className="w-14 shrink-0 rounded-xl bg-[#faf3e6] py-1.5 text-center">
-          <p className="text-[11px] font-semibold uppercase text-[#a08a5e]">{new Date(`${o.service_date}T12:00:00Z`).toLocaleDateString("it-IT", { month: "short", timeZone: "UTC" })}</p>
-          <p className="text-xl font-semibold leading-none text-[#233c5e]">{Number(o.service_date.slice(8, 10))}</p>
+        <div className="w-14 shrink-0 rounded-xl bg-gr-cream py-1.5 text-center">
+          <p className="text-[11px] font-semibold uppercase text-gr-muted-3">{new Date(`${o.service_date}T12:00:00Z`).toLocaleDateString("it-IT", { month: "short", timeZone: "UTC" })}</p>
+          <p className="text-xl font-semibold leading-none text-gr-primary">{Number(o.service_date.slice(8, 10))}</p>
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -247,20 +247,20 @@ export default function OrderCard({ order, me, invoiceBase, defaultOpen = false,
           </p>
         </div>
         <div className="shrink-0 text-right">
-          <p className="text-base font-semibold text-[#233c5e]">{fmtMoney(total, o.currency)}</p>
+          <p className="text-base font-semibold text-gr-primary">{fmtMoney(total, o.currency)}</p>
           {pendingExtras !== 0 && <p className="text-xs text-amber-700">+{fmtMoney(pendingExtras, o.currency)} in attesa</p>}
           <ChevronDown size={16} className={`ml-auto mt-1 text-slate-400 transition ${open ? "rotate-180" : ""}`} />
         </div>
       </button>
 
       {open && (
-        <div className="border-t border-[#f2e2c4] px-4 pb-4 pt-3">
+        <div className="border-t border-gr-sand px-4 pb-4 pt-3">
           <div className="grid gap-2 text-sm text-slate-700 sm:grid-cols-2">
-            <p className="flex items-center gap-2"><CalendarClock size={15} className="text-[#c58f2d]" /> {fmtDay(o.service_date)}{o.end_date && o.end_date !== o.service_date ? ` → ${fmtDay(o.end_date)}` : ""}{o.start_time ? `, ore ${o.start_time.slice(0, 5)}` : ""}</p>
-            {o.place && <p className="flex items-center gap-2"><MapPin size={15} className="text-[#c58f2d]" /> {o.place}</p>}
-            {o.pax && <p className="flex items-center gap-2"><Users size={15} className="text-[#c58f2d]" /> {o.pax} persone{o.lead_name ? ` · rif. ${o.lead_name}` : ""}</p>}
-            {o.reference && <p className="flex items-center gap-2"><FileText size={15} className="text-[#c58f2d]" /> {o.reference}</p>}
-            <p className="flex items-center gap-2"><Clock size={15} className="text-[#c58f2d]" /> {o.quantity} {o.unit} × {fmtMoney(o.unit_price, o.currency)} = {fmtMoney(baseAmount(o), o.currency)} <span className="text-slate-400">+ IVA se dovuta</span></p>
+            <p className="flex items-center gap-2"><CalendarClock size={15} className="text-gr-accent-strong" /> {fmtDay(o.service_date)}{o.end_date && o.end_date !== o.service_date ? ` → ${fmtDay(o.end_date)}` : ""}{o.start_time ? `, ore ${o.start_time.slice(0, 5)}` : ""}</p>
+            {o.place && <p className="flex items-center gap-2"><MapPin size={15} className="text-gr-accent-strong" /> {o.place}</p>}
+            {o.pax && <p className="flex items-center gap-2"><Users size={15} className="text-gr-accent-strong" /> {o.pax} persone{o.lead_name ? ` · rif. ${o.lead_name}` : ""}</p>}
+            {o.reference && <p className="flex items-center gap-2"><FileText size={15} className="text-gr-accent-strong" /> {o.reference}</p>}
+            <p className="flex items-center gap-2"><Clock size={15} className="text-gr-accent-strong" /> {o.quantity} {o.unit} × {fmtMoney(o.unit_price, o.currency)} = {fmtMoney(baseAmount(o), o.currency)} <span className="text-slate-400">+ IVA se dovuta</span></p>
             {open_ && beforeService && (
               <p className="text-xs text-slate-500 sm:col-span-2">
                 Cancellazione gratuita fino al {fmtDate(o.free_until)} compreso, poi penale del {o.penalty_pct}% ({fmtMoney(penaltyPreview, o.currency)}).
@@ -268,13 +268,13 @@ export default function OrderCard({ order, me, invoiceBase, defaultOpen = false,
             )}
             {o.trip_id && (
               <p className="text-sm sm:col-span-2">
-                Viaggio: <Link href={`/dashboard/trips/${o.trip_id}`} className="font-medium text-[#233c5e] underline">{o.trip_title}</Link>
+                Viaggio: <Link href={`/dashboard/trips/${o.trip_id}`} className="font-medium text-gr-primary underline">{o.trip_title}</Link>
                 {o.service_net_cost != null && <span className="text-slate-500"> · costo nel viaggio {fmtMoney(o.service_net_cost)}</span>}
               </p>
             )}
           </div>
           {o.dietary && (
-            <p className="mt-3 flex items-start gap-2 rounded-xl border border-[#c58f2d] bg-[#fff8ea] p-3 text-sm text-slate-800">
+            <p className="mt-3 flex items-start gap-2 rounded-xl border border-gr-accent-strong bg-[#fff8ea] p-3 text-sm text-slate-800">
               <Utensils size={16} className="mt-0.5 shrink-0 text-[#9a6412]" aria-hidden />
               <span><strong>Allergie e diete:</strong> {o.dietary}</span>
             </p>
@@ -285,7 +285,7 @@ export default function OrderCard({ order, me, invoiceBase, defaultOpen = false,
               <span><strong>In caso di maltempo:</strong> {o.weather_policy}</span>
             </p>
           )}
-          {o.details && <p className="mt-3 whitespace-pre-line rounded-xl bg-[#faf3e6] p-3 text-sm text-slate-700">{o.details}</p>}
+          {o.details && <p className="mt-3 whitespace-pre-line rounded-xl bg-gr-cream p-3 text-sm text-slate-700">{o.details}</p>}
           <CharterCard order={o} />
           {o.status === "rifiutato" && <p className="mt-3 text-sm text-slate-600">Rifiutato{o.decline_reason ? `: «${o.decline_reason}»` : "."}</p>}
           {o.phase === "penale" && (
@@ -316,7 +316,7 @@ export default function OrderCard({ order, me, invoiceBase, defaultOpen = false,
             <div className="mt-4">
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Variazioni di prezzo</p>
               {o.extras.length > 0 && (
-                <ul className="divide-y divide-[#f2e2c4]">
+                <ul className="divide-y divide-gr-sand">
                   {o.extras.map((e) => (
                     <ExtraRow key={e.id} order={o} e={e} me={me} run={run} pending={pending} />
                   ))}
@@ -325,7 +325,7 @@ export default function OrderCard({ order, me, invoiceBase, defaultOpen = false,
               {open_ && !o.invoice_id && (addingExtra ? (
                 <ExtraForm order={o} onDone={() => setAddingExtra(false)} />
               ) : (
-                <button type="button" onClick={() => setAddingExtra(true)} className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-[#233c5e] underline">
+                <button type="button" onClick={() => setAddingExtra(true)} className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-gr-primary underline">
                   <Plus size={14} /> Aggiungi una variazione (extra, spesa, sconto)
                 </button>
               ))}
@@ -339,11 +339,11 @@ export default function OrderCard({ order, me, invoiceBase, defaultOpen = false,
             {waiting && !declining && (
               <>
                 <button type="button" disabled={pending} onClick={() => run(() => confirmOrder(o.id), "Confermato.")} className={`${btn} bg-emerald-600 text-white`}><Check size={16} /> Conferma</button>
-                <button type="button" disabled={pending} onClick={() => setDeclining(true)} className={`${btn} border border-[#e6d7bb] text-slate-700`}><X size={16} /> Rifiuta</button>
+                <button type="button" disabled={pending} onClick={() => setDeclining(true)} className={`${btn} border border-gr-line text-slate-700`}><X size={16} /> Rifiuta</button>
               </>
             )}
             {canEdit && !editing && (
-              <button type="button" onClick={() => setEditing(true)} className={`${btn} border border-[#e6d7bb] text-[#233c5e]`}><Pencil size={15} /> {waiting ? "Proponi una modifica" : "Modifica"}</button>
+              <button type="button" onClick={() => setEditing(true)} className={`${btn} border border-gr-line text-gr-primary`}><Pencil size={15} /> {waiting ? "Proponi una modifica" : "Modifica"}</button>
             )}
             {canCancel && !cancelAsk && (
               <button type="button" onClick={() => setCancelAsk(true)} className={`${btn} text-[#b0413e]`}>{waitingOther ? "Ritira la richiesta" : "Annulla il servizio"}</button>
@@ -360,16 +360,16 @@ export default function OrderCard({ order, me, invoiceBase, defaultOpen = false,
                     else router.push(`${mailBase}/${r.threadId}`);
                   })
                 }
-                className={`${btn} border border-[#e6d7bb] text-[#233c5e]`}
+                className={`${btn} border border-gr-line text-gr-primary`}
               >
                 <MessagesSquare size={15} /> Conversazione
               </button>
             )}
             {o.invoice_id && (
-              <Link href={`${invoiceBase}/${o.invoice_id}`} className={`${btn} border border-[#e6d7bb] text-[#233c5e]`}><FileText size={15} /> Apri la fattura</Link>
+              <Link href={`${invoiceBase}/${o.invoice_id}`} className={`${btn} border border-gr-line text-gr-primary`}><FileText size={15} /> Apri la fattura</Link>
             )}
             {o.role === "buyer" && o.invoice_id && o.buyer_service_id && o.invoice_status !== "bozza" && (
-              <button type="button" disabled={pending} onClick={() => run(() => syncServiceCost(o.id), "Costo del viaggio aggiornato con l'importo fatturato.")} className={`${btn} border border-[#e6d7bb] text-slate-700`}>
+              <button type="button" disabled={pending} onClick={() => run(() => syncServiceCost(o.id), "Costo del viaggio aggiornato con l'importo fatturato.")} className={`${btn} border border-gr-line text-slate-700`}>
                 Copia l&apos;importo fatturato nel costo del viaggio
               </button>
             )}

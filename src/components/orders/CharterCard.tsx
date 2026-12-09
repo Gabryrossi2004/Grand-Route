@@ -8,7 +8,7 @@ import { getCharter, saveCharter, trackCharter } from "@/lib/actions/orders";
 import { FUEL_LABELS, FUEL_OPTIONS, charterInput, depositAmount, type CharterInfo, type CharterInput } from "@/lib/charter";
 import { fmtDate, fmtMoney, orderTotal, type OrderRow } from "@/lib/orders/shared";
 
-const input = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]";
+const input = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent focus:ring-2 focus:ring-gr-sand";
 const label = "mb-1 block text-sm font-medium text-slate-700";
 
 // Scheda charter di un ordine di barche: le due parti la compilano insieme (porti e orari, imbarcazione, carburante,
@@ -88,7 +88,7 @@ export default function CharterCard({ order, initialInfo }: { order: OrderRow; i
     <div className="mt-3 rounded-xl border border-sky-200 bg-sky-50/50">
       <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="flex w-full items-center gap-2.5 p-3 text-left">
         <Anchor size={17} className="shrink-0 text-sky-800" aria-hidden />
-        <span className="min-w-0 flex-1 text-sm font-semibold text-[#233c5e]">Scheda charter</span>
+        <span className="min-w-0 flex-1 text-sm font-semibold text-gr-primary">Scheda charter</span>
         <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${order.has_charter ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-900"}`}>
           {order.has_charter ? "Compilata" : "Da compilare"}
         </span>
@@ -151,10 +151,10 @@ export default function CharterCard({ order, initialInfo }: { order: OrderRow; i
                 Se l&apos;ordine è già confermato e cambi porti, orari, caparra, cauzione o altre condizioni, l&apos;altra parte deve riconfermare. Grand Route registra gli accordi ma non incassa e non custodisce caparre né cauzioni: i pagamenti avvengono tra le parti.
               </p>
               <div className="flex flex-wrap gap-2">
-                <button type="submit" disabled={pending} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#233c5e] px-5 text-sm font-semibold text-white disabled:opacity-60">
+                <button type="submit" disabled={pending} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-gr-primary px-5 text-sm font-semibold text-white disabled:opacity-60">
                   {pending ? <Loader2 size={16} className="animate-spin" aria-hidden /> : <Check size={16} aria-hidden />} Salva la scheda
                 </button>
-                {info.exists && <button type="button" onClick={() => { setEditing(false); setError(null); }} className="min-h-11 rounded-xl border border-[#e6d7bb] bg-white px-4 text-sm font-semibold text-[#233c5e]">Annulla</button>}
+                {info.exists && <button type="button" onClick={() => { setEditing(false); setError(null); }} className="min-h-11 rounded-xl border border-gr-line bg-white px-4 text-sm font-semibold text-gr-primary">Annulla</button>}
               </div>
             </form>
           ) : info && c ? (
@@ -182,7 +182,7 @@ export default function CharterCard({ order, initialInfo }: { order: OrderRow; i
                     <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
                     {c.deposit_received_at ? <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">Ricevuta il {stamp(c.deposit_received_at)}</span> : <span className="text-xs text-slate-500">non ancora ricevuta</span>}
                     {info.is_seller && order.status === "confermato" && (
-                      <button type="button" disabled={pending} onClick={() => track("deposit_received", !c.deposit_received_at)} className="text-xs font-medium text-[#233c5e] underline">{c.deposit_received_at ? "Togli" : "Segna ricevuta"}</button>
+                      <button type="button" disabled={pending} onClick={() => track("deposit_received", !c.deposit_received_at)} className="text-xs font-medium text-gr-primary underline">{c.deposit_received_at ? "Togli" : "Segna ricevuta"}</button>
                     )}
                     </span>
                   </li>
@@ -201,10 +201,10 @@ export default function CharterCard({ order, initialInfo }: { order: OrderRow; i
                       <span className="text-xs text-slate-500">non ancora ricevuta</span>
                     )}
                     {info.is_seller && order.status === "confermato" && !c.caution_returned_at && (
-                      <button type="button" disabled={pending} onClick={() => track("caution_received", !c.caution_received_at)} className="text-xs font-medium text-[#233c5e] underline">{c.caution_received_at ? "Togli" : "Segna ricevuta"}</button>
+                      <button type="button" disabled={pending} onClick={() => track("caution_received", !c.caution_received_at)} className="text-xs font-medium text-gr-primary underline">{c.caution_received_at ? "Togli" : "Segna ricevuta"}</button>
                     )}
                     {info.is_seller && order.status === "confermato" && c.caution_received_at && (
-                      <button type="button" disabled={pending} onClick={() => track("caution_returned", !c.caution_returned_at)} className="text-xs font-medium text-[#233c5e] underline">{c.caution_returned_at ? "Togli «restituita»" : "Segna restituita"}</button>
+                      <button type="button" disabled={pending} onClick={() => track("caution_returned", !c.caution_returned_at)} className="text-xs font-medium text-gr-primary underline">{c.caution_returned_at ? "Togli «restituita»" : "Segna restituita"}</button>
                     )}
                     </span>
                   </li>
@@ -212,7 +212,7 @@ export default function CharterCard({ order, initialInfo }: { order: OrderRow; i
                 <p className="mt-2 text-xs text-slate-500">Sono promemoria: i pagamenti avvengono tra le parti, Grand Route non incassa né custodisce denaro.</p>
               </div>
               {info.can_edit && (
-                <button type="button" onClick={() => { setF(charterInput(info)); setEditing(true); setNote(null); }} className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[#e6d7bb] bg-white px-3 text-sm font-semibold text-[#233c5e] hover:bg-[#faf3e6]">
+                <button type="button" onClick={() => { setF(charterInput(info)); setEditing(true); setNote(null); }} className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-gr-line bg-white px-3 text-sm font-semibold text-gr-primary hover:bg-gr-cream">
                   <Pencil size={14} aria-hidden /> Modifica la scheda
                 </button>
               )}

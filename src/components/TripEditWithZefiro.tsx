@@ -102,7 +102,7 @@ export default function TripEditWithZefiro({ tripId }: { tripId: string }) {
             Fatto: {done === 1 ? "1 modifica applicata" : `${done} modifiche applicate`} all&apos;itinerario.
           </p>
           <div className="flex justify-end">
-            <button type="button" onClick={close} className="rounded-md bg-[#233c5e] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#17283f]">
+            <button type="button" onClick={close} className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark">
               Chiudi
             </button>
           </div>
@@ -113,7 +113,7 @@ export default function TripEditWithZefiro({ tripId }: { tripId: string }) {
           <ul className="flex flex-col gap-2">
             {changes.map((c) => (
               <li key={c.id}>
-                <label className={`flex cursor-pointer items-start gap-2.5 rounded-lg border p-3 ${c.keep ? "border-[#cda876] bg-[#faf3e6]/60" : "border-slate-200 opacity-70"}`}>
+                <label className={`flex cursor-pointer items-start gap-2.5 rounded-lg border p-3 ${c.keep ? "border-gr-accent bg-gr-cream/60" : "border-slate-200 opacity-70"}`}>
                   <input
                     type="checkbox"
                     checked={c.keep}
@@ -138,7 +138,7 @@ export default function TripEditWithZefiro({ tripId }: { tripId: string }) {
             <button type="button" onClick={() => setChanges(null)} disabled={busy} className="rounded-md px-3 py-1.5 text-sm font-medium text-slate-500 hover:bg-slate-50 disabled:opacity-60">
               Indietro
             </button>
-            <button type="button" onClick={apply} disabled={busy || chosen === 0} className="rounded-md bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white hover:bg-[#17283f] disabled:opacity-50">
+            <button type="button" onClick={apply} disabled={busy || chosen === 0} className="rounded-md bg-gr-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gr-primary-dark disabled:opacity-50">
               {chosen === 1 ? "Applica 1 modifica" : `Applica ${chosen} modifiche`}
             </button>
           </div>
@@ -154,7 +154,7 @@ export default function TripEditWithZefiro({ tripId }: { tripId: string }) {
             rows={4}
             autoFocus
             placeholder="Es. Sposta la cena del giorno 3 alle 21:00 e aggiungi un aperitivo prima."
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
           <div className="flex flex-wrap gap-1.5">
             {EXAMPLES.map((example) => (
@@ -162,14 +162,14 @@ export default function TripEditWithZefiro({ tripId }: { tripId: string }) {
                 key={example}
                 type="button"
                 onClick={() => setInstruction(example)}
-                className="rounded-full border border-slate-300 px-3 py-1 text-xs font-medium text-slate-600 hover:border-[#233c5e] hover:text-[#233c5e]"
+                className="rounded-full border border-slate-300 px-3 py-1 text-xs font-medium text-slate-600 hover:border-gr-primary hover:text-gr-primary"
               >
                 {example}
               </button>
             ))}
           </div>
           {questions && (
-            <div className="rounded-lg border border-[#cda876]/60 bg-[#faf3e6]/70 p-3 text-sm text-slate-800">
+            <div className="rounded-lg border border-gr-accent/60 bg-gr-cream/70 p-3 text-sm text-slate-800">
               <p className="mb-1 font-medium">{ASSISTANT_NAME} ha bisogno di un chiarimento:</p>
               <ul className="list-disc pl-5">
                 {questions.map((q, i) => (
@@ -189,7 +189,7 @@ export default function TripEditWithZefiro({ tripId }: { tripId: string }) {
             <button type="button" onClick={close} disabled={busy} className="rounded-md px-3 py-1.5 text-sm font-medium text-slate-500 hover:bg-slate-50 disabled:opacity-60">
               Annulla
             </button>
-            <button type="button" onClick={propose} disabled={busy || !instruction.trim()} className="rounded-md bg-[#233c5e] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#17283f] disabled:opacity-60">
+            <button type="button" onClick={propose} disabled={busy || !instruction.trim()} className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60">
               {busy ? "Un momento…" : "Proponi le modifiche"}
             </button>
           </div>

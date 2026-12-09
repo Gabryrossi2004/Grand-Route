@@ -22,22 +22,22 @@ export default async function NetworkMessages() {
   return (
     <div>
       <p className="eyebrow">Partner</p>
-      <h1 className="mt-1 text-3xl text-[#233c5e]">Richieste e collaborazioni</h1>
+      <h1 className="mt-1 text-3xl text-gr-primary">Richieste e collaborazioni</h1>
       <p className="mt-2 text-base text-slate-600">Chi ti scrive lascia i suoi recapiti: rispondi direttamente per email o telefono.</p>
       <CollabList rows={collabs} />
-      {rows.length > 0 && <h2 className="mt-8 text-xl font-semibold text-[#233c5e]">Richieste di contatto</h2>}
+      {rows.length > 0 && <h2 className="mt-8 text-xl font-semibold text-gr-primary">Richieste di contatto</h2>}
       {error ? (
         <p className="mt-6 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">Per attivare la sezione Partner serve l&apos;aggiornamento del database (migrazione 0061).</p>
       ) : rows.length === 0 ? (
-        collabs.length > 0 ? null : <div className="mt-6 rounded-2xl border border-dashed border-[#e6d7bb] bg-white/60 p-8 text-center text-slate-600">
-          Nessuna richiesta per ora. <Link href="/rete" className="font-semibold text-[#233c5e] underline">Cerca un professionista</Link> per scrivere per primo.
+        collabs.length > 0 ? null : <div className="mt-6 rounded-2xl border border-dashed border-gr-line bg-white/60 p-8 text-center text-slate-600">
+          Nessuna richiesta per ora. <Link href="/rete" className="font-semibold text-gr-primary underline">Cerca un professionista</Link> per scrivere per primo.
         </div>
       ) : (
         <div className="mt-6 grid gap-3">
           {rows.map((r) => (
-            <article key={`${r.direction}-${r.id}`} className={`rounded-2xl border bg-white p-4 shadow-sm ${r.direction === "ricevuta" && !r.read_at ? "border-[#c58f2d]" : "border-[#e6d7bb]"}`}>
+            <article key={`${r.direction}-${r.id}`} className={`rounded-2xl border bg-white p-4 shadow-sm ${r.direction === "ricevuta" && !r.read_at ? "border-gr-accent-strong" : "border-gr-line"}`}>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="flex items-center gap-2 text-base font-semibold text-[#233c5e]">
+                <p className="flex items-center gap-2 text-base font-semibold text-gr-primary">
                   {r.direction === "ricevuta" ? <ArrowDownLeft size={16} className="text-emerald-600" /> : <ArrowUpRight size={16} className="text-slate-400" />}
                   {r.direction === "ricevuta" ? "Da " : "A "}
                   <Link href={`/rete/${r.other_user}`} className="hover:underline">{r.other_name}</Link>
@@ -48,8 +48,8 @@ export default async function NetworkMessages() {
               <p className="mt-2 whitespace-pre-line text-sm text-slate-700">{r.message}</p>
               {r.direction === "ricevuta" && (
                 <p className="mt-3 flex flex-wrap gap-4 text-sm">
-                  {r.other_email && <a href={`mailto:${r.other_email}`} className="flex items-center gap-1.5 font-medium text-[#233c5e] hover:underline"><Mail size={15} /> {r.other_email}</a>}
-                  {r.other_phone && <a href={`tel:${r.other_phone}`} className="flex items-center gap-1.5 font-medium text-[#233c5e] hover:underline"><Phone size={15} /> {r.other_phone}</a>}
+                  {r.other_email && <a href={`mailto:${r.other_email}`} className="flex items-center gap-1.5 font-medium text-gr-primary hover:underline"><Mail size={15} /> {r.other_email}</a>}
+                  {r.other_phone && <a href={`tel:${r.other_phone}`} className="flex items-center gap-1.5 font-medium text-gr-primary hover:underline"><Phone size={15} /> {r.other_phone}</a>}
                 </p>
               )}
             </article>

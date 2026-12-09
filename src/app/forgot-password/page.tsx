@@ -32,7 +32,7 @@ function ForgotPassword() {
           <p className="text-sm text-slate-500">
             {t("auth.forgotSent")}
           </p>
-          <Link href={back} className="mt-6 inline-block text-sm font-medium text-[#233c5e] hover:underline">
+          <Link href={back} className="mt-6 inline-block text-sm font-medium text-gr-primary hover:underline">
             {t("auth.backToLogin")}
           </Link>
         </div>
@@ -58,7 +58,7 @@ function ForgotPassword() {
               name="email"
               type="email"
               required
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-gr-accent focus:ring-2 focus:ring-gr-sand"
             />
           </div>
 
@@ -67,14 +67,14 @@ function ForgotPassword() {
           <button
             type="submit"
             disabled={pending}
-            className="mt-2 rounded-lg bg-[#233c5e] px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-[#e6d7bb] transition hover:bg-[#17283f] disabled:opacity-60"
+            className="mt-2 rounded-lg bg-gr-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-gr-line transition hover:bg-gr-primary-dark disabled:opacity-60"
           >
             {pending ? t("auth.sending") : t("auth.sendLink")}
           </button>
         </form>
 
         <p className="mt-6 text-center text-sm text-slate-500">
-          <Link href={back} className="font-medium text-[#233c5e] hover:underline">
+          <Link href={back} className="font-medium text-gr-primary hover:underline">
             {t("auth.backToLogin")}
           </Link>
         </p>

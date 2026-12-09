@@ -27,15 +27,15 @@ export default async function TravelerGlobePage() {
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <h1 className="text-3xl font-medium tracking-tight text-[#233c5e]">Il tuo mappamondo</h1>
+        <h1 className="text-3xl font-medium tracking-tight text-gr-primary">Il tuo mappamondo</h1>
         <p className="mt-1 max-w-xl text-sm text-slate-600">
           I paesi dei tuoi viaggi diventano d&apos;oro e la linea tratteggiata segue il percorso. Tocca un paese o un luogo: si apre la bacheca dei ricordi, con le tue foto e il tuo diario di viaggio. Foto e note sono private.
         </p>
       </div>
       {trips.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#e6d7bb] bg-white/70 p-6 text-sm text-slate-600">
+        <div className="rounded-2xl border border-dashed border-gr-line bg-white/70 p-6 text-sm text-slate-600">
           Qui comparirà il mappamondo non appena un tuo viaggio avrà delle località (per esempio dalle proposte pronte).{" "}
-          <Link href="/viaggiatore/nuovo" className="font-medium text-[#233c5e] underline">
+          <Link href="/viaggiatore/nuovo" className="font-medium text-gr-primary underline">
             Crea un viaggio
           </Link>
         </div>

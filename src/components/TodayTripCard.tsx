@@ -25,21 +25,21 @@ export default async function TodayTripCard({ trip, today }: { trip: Trip; today
 
   return (
     <section className="mb-8 rounded-3xl border border-[#e3b04b] bg-white p-5">
-      <p className="text-xs font-semibold uppercase tracking-wide text-[#a87a1e]">Oggi nel tuo viaggio</p>
-      <h2 className="mt-1 text-xl font-semibold text-[#233c5e]">{(day as { title?: string | null } | null)?.title || trip.title}</h2>
+      <p className="text-xs font-semibold uppercase tracking-wide text-gr-accent-text">Oggi nel tuo viaggio</p>
+      <h2 className="mt-1 text-xl font-semibold text-gr-primary">{(day as { title?: string | null } | null)?.title || trip.title}</h2>
       {place && <p className="text-sm text-slate-600">{place}</p>}
       <div className="mt-3 flex flex-wrap gap-2">
-        <Link href={`/client/diario?trip=${trip.id}`} className="flex items-center gap-1.5 rounded-full bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white hover:bg-[#17283f]">
+        <Link href={`/client/diario?trip=${trip.id}`} className="flex items-center gap-1.5 rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gr-primary-dark">
           <NotebookPen size={15} /> Scrivi il diario di oggi
         </Link>
-        <Link href={`/client/trips/${trip.id}`} className="rounded-full border border-[#e6d7bb] px-4 py-2 text-sm font-medium text-[#233c5e] hover:bg-[#faf3e6]">
+        <Link href={`/client/trips/${trip.id}`} className="rounded-full border border-gr-line px-4 py-2 text-sm font-medium text-gr-primary hover:bg-gr-cream">
           Programma
         </Link>
       </div>
       {deals.length > 0 && (
         <div className="mt-4 border-t border-[#f0e6d2] pt-3">
           <p className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-slate-800">
-            <Tag size={14} className="text-[#c58f2d]" /> Le convenzioni della tua agenzia qui
+            <Tag size={14} className="text-gr-accent-strong" /> Le convenzioni della tua agenzia qui
           </p>
           <ul className="flex flex-col gap-1.5 text-sm">
             {deals.map((d) => (

@@ -103,9 +103,9 @@ export default function MiniDatePicker({
   }
 
   const navButton =
-    "rounded-lg p-1.5 text-[#756548] transition hover:bg-[#faf3e6] hover:text-[#233c5e]";
+    "rounded-lg p-1.5 text-gr-muted transition hover:bg-gr-cream hover:text-gr-primary";
   const titleButton =
-    "rounded-lg px-1.5 py-0.5 font-[family-name:var(--font-display)] text-[17px] text-[#233c5e] transition hover:bg-[#faf3e6]";
+    "rounded-lg px-1.5 py-0.5 font-[family-name:var(--font-display)] text-[17px] text-gr-primary transition hover:bg-gr-cream";
 
   const panel = (
     <div
@@ -113,9 +113,9 @@ export default function MiniDatePicker({
       style={fixedPos ? { position: "fixed", zIndex: 70, ...fixedPos } : undefined}
       className={`${
         fixedPos ? "" : "absolute left-0 top-full z-30 mt-2"
-      } picker-pop w-[19rem] rounded-2xl border border-[#e6d7bb] bg-white p-4 text-left normal-case shadow-[0_18px_40px_-12px_rgba(35,60,94,0.28)]`}
+      } picker-pop w-[19rem] rounded-2xl border border-gr-line bg-white p-4 text-left normal-case shadow-[0_18px_40px_-12px_rgba(35,60,94,0.28)]`}
     >
-      <div className="mb-3 flex items-center justify-between border-b border-[#f2e2c4] pb-3">
+      <div className="mb-3 flex items-center justify-between border-b border-gr-sand pb-3">
         {view === "days" && (
           <>
             <div className="flex items-baseline">
@@ -163,7 +163,7 @@ export default function MiniDatePicker({
         )}
         {view === "years" && (
           <>
-            <p className="px-1.5 font-[family-name:var(--font-display)] text-[17px] text-[#233c5e]">
+            <p className="px-1.5 font-[family-name:var(--font-display)] text-[17px] text-gr-primary">
               {yearPage} – {yearPage + 11}
             </p>
             <div className="flex items-center gap-0.5">
@@ -203,14 +203,14 @@ export default function MiniDatePicker({
                 onClick={() => pick(key)}
                 className={`mx-auto flex h-9 w-9 items-center justify-center rounded-full text-sm transition ${
                   isSelected
-                    ? "bg-[#233c5e] font-semibold text-white"
+                    ? "bg-gr-primary font-semibold text-white"
                     : inRange
-                      ? "bg-[#f2e2c4]/70 text-[#233c5e] hover:bg-[#f2e2c4]"
+                      ? "bg-gr-sand/70 text-gr-primary hover:bg-gr-sand"
                       : isToday
-                        ? "font-semibold text-[#233c5e] ring-1 ring-inset ring-[#cda876] hover:bg-[#faf3e6]"
+                        ? "font-semibold text-gr-primary ring-1 ring-inset ring-gr-accent hover:bg-gr-cream"
                         : isRangeEdge
-                          ? "font-semibold text-[#233c5e] hover:bg-[#faf3e6]"
-                          : "text-slate-700 hover:bg-[#faf3e6]"
+                          ? "font-semibold text-gr-primary hover:bg-gr-cream"
+                          : "text-slate-700 hover:bg-gr-cream"
                 }`}
               >
                 {date.getDate()}
@@ -232,8 +232,8 @@ export default function MiniDatePicker({
               }}
               className={`rounded-xl py-2.5 text-sm capitalize transition ${
                 index === month
-                  ? "bg-[#233c5e] font-semibold text-white"
-                  : "text-slate-700 hover:bg-[#faf3e6]"
+                  ? "bg-gr-primary font-semibold text-white"
+                  : "text-slate-700 hover:bg-gr-cream"
               }`}
             >
               {label}
@@ -253,7 +253,7 @@ export default function MiniDatePicker({
                 setView("months");
               }}
               className={`rounded-xl py-2.5 text-sm transition ${
-                y === year ? "bg-[#233c5e] font-semibold text-white" : "text-slate-700 hover:bg-[#faf3e6]"
+                y === year ? "bg-gr-primary font-semibold text-white" : "text-slate-700 hover:bg-gr-cream"
               }`}
             >
               {y}
@@ -262,13 +262,13 @@ export default function MiniDatePicker({
         </div>
       )}
 
-      <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#f2e2c4] pt-3">
+      <div className="mt-4 flex items-center justify-between gap-2 border-t border-gr-sand pt-3">
         {instant ? (
           <>
             <button
               type="button"
               onClick={() => pick(todayKey)}
-              className="rounded-lg px-2 py-1.5 text-sm font-medium text-[#233c5e] transition hover:bg-[#faf3e6]"
+              className="rounded-lg px-2 py-1.5 text-sm font-medium text-gr-primary transition hover:bg-gr-cream"
             >
               Oggi
             </button>
@@ -297,7 +297,7 @@ export default function MiniDatePicker({
                 type="button"
                 disabled={!selected}
                 onClick={() => selected && onConfirm(selected)}
-                className="rounded-md bg-[#233c5e] px-3 py-1.5 text-sm font-semibold text-white hover:bg-[#17283f] disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-md bg-gr-primary px-3 py-1.5 text-sm font-semibold text-white hover:bg-gr-primary-dark disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Conferma
               </button>

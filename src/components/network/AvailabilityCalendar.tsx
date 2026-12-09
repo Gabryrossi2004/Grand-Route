@@ -21,7 +21,7 @@ export default function AvailabilityCalendar({ days, today, months = 3, withBusy
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {grids.map((g) => (
           <div key={g.title}>
-            <p className="mb-1.5 text-sm font-semibold capitalize text-[#233c5e]">{g.title}</p>
+            <p className="mb-1.5 text-sm font-semibold capitalize text-gr-primary">{g.title}</p>
             <div className="grid grid-cols-7 gap-0.5 text-center text-[10px] font-semibold uppercase text-slate-400">
               {["L", "M", "M", "G", "V", "S", "D"].map((w, i) => (
                 <span key={i}>{w}</span>
@@ -42,7 +42,7 @@ export default function AvailabilityCalendar({ days, today, months = 3, withBusy
                   <span
                     key={c}
                     title={s === "non_disponibile" ? "Non disponibile" : s === "impegnato" ? "Già impegnato" : "Nessun impedimento segnalato"}
-                    className={`flex h-8 items-center justify-center rounded-md text-xs font-medium ${cls} ${past ? "opacity-40" : ""} ${c === today ? "ring-2 ring-[#233c5e]" : ""}`}
+                    className={`flex h-8 items-center justify-center rounded-md text-xs font-medium ${cls} ${past ? "opacity-40" : ""} ${c === today ? "ring-2 ring-gr-primary" : ""}`}
                   >
                     {Number(c.slice(8))}
                   </span>

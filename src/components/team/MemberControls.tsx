@@ -41,7 +41,7 @@ export default function MemberControls({ userId, role, name, isSelf }: { userId:
         value={current}
         disabled={pending}
         onChange={(e) => onRole(e.target.value as TeamRole)}
-        className="rounded-full border border-[#e6d7bb] bg-white px-3 py-1.5 text-xs font-medium text-[#233c5e] outline-none focus:border-[#cda876] disabled:opacity-60"
+        className="rounded-full border border-gr-line bg-white px-3 py-1.5 text-xs font-medium text-gr-primary outline-none focus:border-gr-accent disabled:opacity-60"
       >
         {TEAM_ROLES.map((r) => (
           <option key={r} value={r}>

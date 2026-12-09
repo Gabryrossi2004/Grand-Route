@@ -4,14 +4,14 @@ import Link from "next/link";
 import { useActionState, useState, useTransition } from "react";
 import { joinTeamAsCurrentUser, joinTeamSignup, type JoinState } from "./actions";
 
-const input = "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]";
+const input = "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-gr-accent focus:ring-2 focus:ring-gr-sand";
 
 // Registrazione del collaboratore: l'email è quella dell'invito, si sceglie solo nome e password
 export function JoinSignupForm({ token, email }: { token: string; email: string }) {
   const [state, action, pending] = useActionState<JoinState, FormData>(joinTeamSignup.bind(null, token), undefined);
   if (state?.checkEmail) {
     return (
-      <div className="rounded-xl border border-[#cda876] bg-[#fdf6e6] px-4 py-3 text-sm text-[#233c5e]">
+      <div className="rounded-xl border border-gr-accent bg-[#fdf6e6] px-4 py-3 text-sm text-gr-primary">
         <p className="font-semibold">Controlla la tua email</p>
         <p className="mt-1">
           Ti abbiamo mandato un link di conferma a {email}. Dopo averlo aperto,{" "}
@@ -41,15 +41,15 @@ export function JoinSignupForm({ token, email }: { token: string; email: string 
         <input type="checkbox" name="acceptTerms" required className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300" />
         <span>
           Ho letto e accetto i{" "}
-          <Link href="/termini" target="_blank" className="font-medium text-[#233c5e] hover:underline">Termini di Servizio</Link> e l&apos;
-          <Link href="/privacy" target="_blank" className="font-medium text-[#233c5e] hover:underline">Informativa sulla Privacy</Link>.
+          <Link href="/termini" target="_blank" className="font-medium text-gr-primary hover:underline">Termini di Servizio</Link> e l&apos;
+          <Link href="/privacy" target="_blank" className="font-medium text-gr-primary hover:underline">Informativa sulla Privacy</Link>.
         </span>
       </label>
       {state?.error && <p className="text-sm text-red-600">{state.error}</p>}
       <button
         type="submit"
         disabled={pending}
-        className="rounded-lg bg-[#233c5e] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#17283f] disabled:opacity-60"
+        className="rounded-lg bg-gr-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-gr-primary-dark disabled:opacity-60"
       >
         {pending ? "Un attimo…" : "Entra nel team"}
       </button>
@@ -72,7 +72,7 @@ export function JoinAsCurrentUser({ token }: { token: string }) {
             if (res?.error) setError(res.error);
           })
         }
-        className="rounded-lg bg-[#233c5e] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#17283f] disabled:opacity-60"
+        className="rounded-lg bg-gr-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-gr-primary-dark disabled:opacity-60"
       >
         {pending ? "Un attimo…" : "Entra nel team"}
       </button>

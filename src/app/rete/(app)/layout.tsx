@@ -42,19 +42,19 @@ export default async function NetworkLayout({ children }: { children: React.Reac
   const trade = isTradeKind(p?.business_kind);
 
   return (
-    <div data-ui="client" className="relative min-h-screen bg-gradient-to-br from-[#faf3e6] via-[#f7efdd] to-[#edddb8]">
+    <div data-ui="client" className="relative min-h-screen bg-gradient-to-br from-gr-cream via-gr-bg-mid to-gr-bg-end">
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden print:hidden">
-        <div className="absolute -top-32 left-[-8%] h-96 w-96 rounded-full bg-[#233c5e]/10 blur-3xl" />
-        <div className="absolute bottom-[-15%] right-[-8%] h-96 w-96 rounded-full bg-[#cda876]/20 blur-3xl" />
+        <div className="absolute -top-32 left-[-8%] h-96 w-96 rounded-full bg-gr-primary/10 blur-3xl" />
+        <div className="absolute bottom-[-15%] right-[-8%] h-96 w-96 rounded-full bg-gr-accent/20 blur-3xl" />
       </div>
-      <HeaderAutoHide className="bg-[#faf3e6]/80 backdrop-blur print:hidden">
+      <HeaderAutoHide className="bg-gr-cream/80 backdrop-blur print:hidden">
         <div className={`mx-auto flex items-center justify-between gap-2 px-3 py-3 sm:px-4 sm:py-4 ${trade ? "max-w-4xl" : "max-w-6xl"}`}>
-          <Link href={trade ? "/rete" : "/rete/home"} className="flex shrink-0 items-center gap-2 text-[#233c5e]">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#cda876]" />
+          <Link href={trade ? "/rete" : "/rete/home"} className="flex shrink-0 items-center gap-2 text-gr-primary">
+            <span className="h-2.5 w-2.5 rounded-full bg-gr-accent" />
             <span className="font-[family-name:var(--font-display)] text-base font-semibold tracking-wide sm:text-xl">Grand Route · Partner</span>
           </Link>
           <form action={signOut} className={trade ? "sm:hidden" : "lg:hidden"}>
-            <button type="submit" className="rounded-full border border-[#e6d7bb] bg-white px-3 py-1.5 text-[13px] font-medium text-[#756548]">
+            <button type="submit" className="rounded-full border border-gr-line bg-white px-3 py-1.5 text-[13px] font-medium text-gr-muted">
               Esci
             </button>
           </form>
@@ -84,7 +84,7 @@ export default async function NetworkLayout({ children }: { children: React.Reac
             }
           >
             <form action={signOut}>
-              <button type="submit" className="rounded-full px-3 py-1.5 font-medium text-[#756548] transition hover:bg-[#faf3e6] hover:text-[#233c5e]">Esci</button>
+              <button type="submit" className="rounded-full px-3 py-1.5 font-medium text-gr-muted transition hover:bg-gr-cream hover:text-gr-primary">Esci</button>
             </form>
           </PartnerNav>
         </div>

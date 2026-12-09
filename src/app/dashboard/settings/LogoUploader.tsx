@@ -66,15 +66,15 @@ export default function LogoUploader({ logoUrl, initialShape }: { logoUrl: strin
   }
 
   return (
-    <section className="mb-6 rounded-xl border border-[#e6d7bb] bg-white p-6">
-      <h2 className="mb-1 text-lg font-medium text-[#233c5e]">Logo dell&apos;agenzia</h2>
+    <section className="mb-6 rounded-xl border border-gr-line bg-white p-6">
+      <h2 className="mb-1 text-lg font-medium text-gr-primary">Logo dell&apos;agenzia</h2>
       <p className="mb-4 text-xs text-slate-500">
         Compare nell&apos;intestazione e nelle pagine dei tuoi viaggi. JPG, PNG, WebP o GIF, fino a 8 MB. Lo sfondo bianco
         e i bordi vuoti vengono tolti da soli.
       </p>
       <div className="flex items-center gap-4">
         {logoUrl ? (
-          <div className="flex h-20 min-w-20 max-w-48 shrink-0 items-center justify-center rounded-lg bg-[#faf3e6] px-2">
+          <div className="flex h-20 min-w-20 max-w-48 shrink-0 items-center justify-center rounded-lg bg-gr-cream px-2">
             <AgencyLogo src={logoUrl} shape={shape} size={64} />
           </div>
         ) : (
@@ -100,7 +100,7 @@ export default function LogoUploader({ logoUrl, initialShape }: { logoUrl: strin
               <label
                 key={option.id}
                 className={`flex cursor-pointer flex-col items-center gap-2 rounded-xl border px-2 py-3 text-center transition ${
-                  shape === option.id ? "border-[#cda876] bg-[#faf3e6]" : "border-slate-200 hover:bg-slate-50"
+                  shape === option.id ? "border-gr-accent bg-gr-cream" : "border-slate-200 hover:bg-slate-50"
                 }`}
               >
                 <input

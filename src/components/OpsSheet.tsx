@@ -519,7 +519,7 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
   // dove si ferma ogni colonna bloccata a sinistra
   const lefts = [MENU_W, MENU_W + (widths[OPS_COLUMNS[0].key] ?? OPS_COLUMNS[0].width), MENU_W + (widths[OPS_COLUMNS[0].key] ?? OPS_COLUMNS[0].width) + (widths[OPS_COLUMNS[1].key] ?? OPS_COLUMNS[1].width)];
   const menuRow = menu ? rows.find((r) => r.id === menu.id) : null;
-  const filterCls = "h-9 w-full rounded-lg border border-[#e6d7bb] bg-white px-2 text-sm font-normal text-[#233c5e]";
+  const filterCls = "h-9 w-full rounded-lg border border-gr-line bg-white px-2 text-sm font-normal text-gr-primary";
 
   return (
     <div className="flex flex-col gap-4" style={{ width: "calc(100vw - 32px)", marginLeft: "calc(50% - 50vw + 16px)" }}>
@@ -539,7 +539,7 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
       {/* ── Intestazione ── */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-medium tracking-tight text-[#233c5e]">Operativo day by day</h1>
+          <h1 className="text-3xl font-medium tracking-tight text-gr-primary">Operativo day by day</h1>
           <p className="text-sm text-slate-500">Tutti i servizi giorno per giorno: clicca una cella per scrivere; con Tab e le frecce passi da una cella all&apos;altra.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -550,7 +550,7 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
                 setImportOpen((v) => !v);
                 setImportMsg(null);
               }}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#e6d7bb] bg-white px-3 text-sm text-[#233c5e] hover:bg-[#faf3e6]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-gr-line bg-white px-3 text-sm text-gr-primary hover:bg-gr-cream"
             >
               <Download className="h-4 w-4" /> Importa dai viaggi
             </button>
@@ -566,7 +566,7 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
             type="button"
             onClick={exportExcel}
             disabled={exporting || visible.length === 0}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#e6d7bb] bg-white px-3 text-sm text-[#233c5e] hover:bg-[#faf3e6] disabled:opacity-50"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-gr-line bg-white px-3 text-sm text-gr-primary hover:bg-gr-cream disabled:opacity-50"
           >
             <FileDown className="h-4 w-4" /> {exporting ? "Preparo…" : "Excel"}
           </button>
@@ -574,14 +574,14 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
             type="button"
             onClick={() => window.print()}
             disabled={visible.length === 0}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#e6d7bb] bg-white px-3 text-sm text-[#233c5e] hover:bg-[#faf3e6] disabled:opacity-50"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-gr-line bg-white px-3 text-sm text-gr-primary hover:bg-gr-cream disabled:opacity-50"
           >
             <Printer className="h-4 w-4" /> Stampa / PDF
           </button>
           <button
             type="button"
             onClick={() => addRow(defaultDate())}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#233c5e] px-3 text-sm font-medium text-white hover:bg-[#1b3050]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-gr-primary px-3 text-sm font-medium text-white hover:bg-gr-primary-strong"
           >
             <Plus className="h-4 w-4" /> Nuova riga
           </button>
@@ -589,10 +589,10 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
       </div>
 
       {importOpen && importEnabled && (
-        <div className="rounded-2xl border border-[#e6d7bb] bg-white p-4 text-sm text-slate-700 shadow-sm">
+        <div className="rounded-2xl border border-gr-line bg-white p-4 text-sm text-slate-700 shadow-sm">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="font-medium text-[#233c5e]">
+              <p className="font-medium text-gr-primary">
                 {trip
                   ? `Importa i servizi dell'itinerario del viaggio ${trip.code}`
                   : `Importa i servizi degli itinerari ${from === to ? `del ${shortDate(from)}` : `dal ${shortDate(from)} al ${shortDate(to)}`}`}
@@ -618,18 +618,18 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
               type="button"
               onClick={runImport}
               disabled={importing}
-              className="inline-flex h-9 items-center rounded-lg bg-[#233c5e] px-4 font-medium text-white hover:bg-[#1b3050] disabled:opacity-60"
+              className="inline-flex h-9 items-center rounded-lg bg-gr-primary px-4 font-medium text-white hover:bg-gr-primary-strong disabled:opacity-60"
             >
               {importing ? "Importo…" : "Importa"}
             </button>
-            {importMsg && <span className="text-[#233c5e]">{importMsg}</span>}
+            {importMsg && <span className="text-gr-primary">{importMsg}</span>}
           </div>
         </div>
       )}
 
       {/* ── Periodo: Oggi / Domani / Settimana / Mese, frecce e agenda ── */}
       <div className="flex flex-wrap items-center gap-2">
-        <div className="inline-flex rounded-full border border-[#e6d7bb] bg-white p-1 text-sm shadow-sm">
+        <div className="inline-flex rounded-full border border-gr-line bg-white p-1 text-sm shadow-sm">
           {(
             [
               ["Oggi", "giorno", today],
@@ -644,7 +644,7 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
                 key={label}
                 type="button"
                 onClick={() => go(v, d)}
-                className={`rounded-full px-3.5 py-1.5 font-medium transition ${active ? "bg-[#233c5e] text-white shadow-sm" : "text-[#233c5e] hover:bg-[#faf3e6]"}`}
+                className={`rounded-full px-3.5 py-1.5 font-medium transition ${active ? "bg-gr-primary text-white shadow-sm" : "text-gr-primary hover:bg-gr-cream"}`}
               >
                 {label}
               </button>
@@ -652,31 +652,31 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
           })}
         </div>
         {view === "viaggio" && trip ? (
-          <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#cda876] bg-[#faf3e6] px-3 py-1.5 text-sm text-[#233c5e]">
-            <span className="rounded bg-[#233c5e] px-1.5 py-0.5 font-mono text-xs tracking-wider text-white">{trip.code}</span>
+          <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-gr-accent bg-gr-cream px-3 py-1.5 text-sm text-gr-primary">
+            <span className="rounded bg-gr-primary px-1.5 py-0.5 font-mono text-xs tracking-wider text-white">{trip.code}</span>
             <span className="font-medium">{trip.client ? `${trip.client} · ` : ""}{trip.title}</span>
             {trip.start && <span className="text-slate-500">{trip.end && trip.end !== trip.start ? `dal ${shortDate(trip.start)} al ${shortDate(trip.end)}` : shortDate(trip.start)}</span>}
-            <a href={`/dashboard/trips/${trip.id}`} className="inline-flex items-center gap-1 text-[#a08a5e] hover:text-[#233c5e]">
+            <a href={`/dashboard/trips/${trip.id}`} className="inline-flex items-center gap-1 text-gr-muted-3 hover:text-gr-primary">
               <ExternalLink className="h-3.5 w-3.5" /> viaggio
             </a>
-            <button type="button" onClick={() => go("mese", trip.start ?? today)} className="inline-flex items-center gap-1 text-slate-500 hover:text-[#233c5e]" aria-label="Chiudi il viaggio">
+            <button type="button" onClick={() => go("mese", trip.start ?? today)} className="inline-flex items-center gap-1 text-slate-500 hover:text-gr-primary" aria-label="Chiudi il viaggio">
               <X className="h-4 w-4" />
             </button>
           </div>
         ) : (
-          <div className="relative inline-flex items-center gap-0.5 rounded-full border border-[#e6d7bb] bg-white p-1 shadow-sm">
-            <button type="button" onClick={() => step(-1)} className="rounded-full p-1.5 text-[#233c5e] hover:bg-[#faf3e6]" aria-label="Indietro">
+          <div className="relative inline-flex items-center gap-0.5 rounded-full border border-gr-line bg-white p-1 shadow-sm">
+            <button type="button" onClick={() => step(-1)} className="rounded-full p-1.5 text-gr-primary hover:bg-gr-cream" aria-label="Indietro">
               <ChevronLeft className="h-4 w-4" />
             </button>
             <button
               type="button"
               onClick={() => setAgendaOpen((o) => !o)}
               aria-expanded={agendaOpen}
-              className="inline-flex min-w-[10rem] items-center justify-center gap-2 rounded-full px-3 py-1 text-sm font-semibold text-[#233c5e] hover:bg-[#faf3e6]"
+              className="inline-flex min-w-[10rem] items-center justify-center gap-2 rounded-full px-3 py-1 text-sm font-semibold text-gr-primary hover:bg-gr-cream"
             >
-              <CalendarDays className={`h-4 w-4 text-[#c58f2d] ${busy ? "animate-pulse" : ""}`} aria-hidden /> {periodLabel(view, from, to)}
+              <CalendarDays className={`h-4 w-4 text-gr-accent-strong ${busy ? "animate-pulse" : ""}`} aria-hidden /> {periodLabel(view, from, to)}
             </button>
-            <button type="button" onClick={() => step(1)} className="rounded-full p-1.5 text-[#233c5e] hover:bg-[#faf3e6]" aria-label="Avanti">
+            <button type="button" onClick={() => step(1)} className="rounded-full p-1.5 text-gr-primary hover:bg-gr-cream" aria-label="Avanti">
               <ChevronRight className="h-4 w-4" />
             </button>
             {agendaOpen && (
@@ -705,15 +705,15 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
             type="button"
             onClick={() => setFiltersOpen((o) => !o)}
             aria-expanded={filtersOpen}
-            className={`inline-flex h-9 items-center gap-2 rounded-full border px-4 text-sm font-medium shadow-sm transition ${activeFilters ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-[#e6d7bb] bg-white text-[#233c5e] hover:bg-[#faf3e6]"}`}
+            className={`inline-flex h-9 items-center gap-2 rounded-full border px-4 text-sm font-medium shadow-sm transition ${activeFilters ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line bg-white text-gr-primary hover:bg-gr-cream"}`}
           >
             <SlidersHorizontal className="h-4 w-4" aria-hidden /> Filtri
-            {activeCount > 0 && <span className="rounded-full bg-[#cda876] px-1.5 text-xs font-bold text-[#17283f]">{activeCount}</span>}
+            {activeCount > 0 && <span className="rounded-full bg-gr-accent px-1.5 text-xs font-bold text-gr-primary-dark">{activeCount}</span>}
           </button>
           {filtersOpen && (
             <>
               <div className="fixed inset-0 z-30" onClick={() => setFiltersOpen(false)} />
-              <div className="picker-pop absolute left-0 top-full z-30 mt-2 w-[min(22rem,calc(100vw-2rem))] rounded-2xl border border-[#e6d7bb] bg-[#fffaf0] p-4 shadow-xl">
+              <div className="picker-pop absolute left-0 top-full z-30 mt-2 w-[min(22rem,calc(100vw-2rem))] rounded-2xl border border-gr-line bg-gr-paper-2 p-4 shadow-xl">
                 <label className="relative block">
                   <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-slate-400" />
                   <input
@@ -724,7 +724,7 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
                       if (e.key === "Enter" && codeMatch) openTrip(codeMatch.code);
                     }}
                     placeholder="Cerca codice, cliente, fornitore, servizio…"
-                    className="h-9 w-full rounded-lg border border-[#e6d7bb] bg-white pl-8 pr-2 text-sm"
+                    className="h-9 w-full rounded-lg border border-gr-line bg-white pl-8 pr-2 text-sm"
                   />
                 </label>
                 <div className="mt-3 grid grid-cols-2 gap-2">
@@ -806,7 +806,7 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
                   >
                     <X className="h-4 w-4" /> Azzera
                   </button>
-                  <button type="button" onClick={() => setFiltersOpen(false)} className="rounded-full bg-[#233c5e] px-4 py-1.5 text-sm font-semibold text-white hover:bg-[#17283f]">
+                  <button type="button" onClick={() => setFiltersOpen(false)} className="rounded-full bg-gr-primary px-4 py-1.5 text-sm font-semibold text-white hover:bg-gr-primary-dark">
                     Fatto
                   </button>
                 </div>
@@ -826,7 +826,7 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
               setWidths(base);
               saveWidths(base);
             }}
-            className="inline-flex h-9 items-center gap-1 rounded-full px-3 text-sm text-slate-500 hover:bg-white hover:text-[#233c5e]"
+            className="inline-flex h-9 items-center gap-1 rounded-full px-3 text-sm text-slate-500 hover:bg-white hover:text-gr-primary"
             title="Rimette le colonne alla larghezza di partenza"
           >
             <X className="h-3.5 w-3.5" /> Larghezze standard
@@ -868,12 +868,12 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
         </div>
       )}
       {codeMatch && (
-        <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#cda876] bg-[#faf3e6] px-4 py-2.5 text-sm text-[#233c5e]">
+        <div className="flex flex-wrap items-center gap-3 rounded-xl border border-gr-accent bg-gr-cream px-4 py-2.5 text-sm text-gr-primary">
           <span>
             Codice <strong className="font-mono tracking-wider">{codeMatch.code}</strong>: {codeMatch.client ? `${codeMatch.client} · ` : ""}
             {codeMatch.title}
           </span>
-          <button type="button" onClick={() => openTrip(codeMatch.code)} className="rounded-lg bg-[#233c5e] px-3 py-1.5 font-medium text-white hover:bg-[#1b3050]">
+          <button type="button" onClick={() => openTrip(codeMatch.code)} className="rounded-lg bg-gr-primary px-3 py-1.5 font-medium text-white hover:bg-gr-primary-strong">
             Mostra tutte le righe del viaggio
           </button>
         </div>
@@ -894,11 +894,11 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
 
       {/* ── Foglio ── */}
       <div id="ops-print">
-        <p className="mb-2 hidden text-lg font-semibold text-[#233c5e] print:block">
+        <p className="mb-2 hidden text-lg font-semibold text-gr-primary print:block">
           Operativo · {trip ? `Viaggio ${trip.code} · ` : ""}
           {periodLabel(view, from, to)}
         </p>
-        <div className="ops-scroll max-h-[calc(100vh-150px)] min-h-[320px] overflow-auto rounded-2xl border border-[#e6d7bb] bg-white shadow-sm">
+        <div className="ops-scroll max-h-[calc(100vh-150px)] min-h-[320px] overflow-auto rounded-2xl border border-gr-line bg-white shadow-sm">
           <table className="table-fixed border-separate border-spacing-0 text-[13px] text-slate-800" style={{ width: tableWidth }}>
             <colgroup>
               <col className="ops-noprint" style={{ width: MENU_W }} />
@@ -912,7 +912,7 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
                 {OPS_COLUMNS.map((c, i) => (
                   <th
                     key={c.key}
-                    className={`sticky top-0 border-b-2 border-r border-[#cdbb97] border-r-[#e6d7bb] bg-[#f3ead8] px-2 py-2.5 text-center text-[12.5px] font-semibold uppercase leading-tight tracking-wide text-[#233c5e] [overflow-wrap:anywhere] ${STICKY_TH[i] ?? "z-20"}`}
+                    className={`sticky top-0 border-b-2 border-r border-[#cdbb97] border-r-gr-line bg-[#f3ead8] px-2 py-2.5 text-center text-[12.5px] font-semibold uppercase leading-tight tracking-wide text-gr-primary [overflow-wrap:anywhere] ${STICKY_TH[i] ?? "z-20"}`}
                     style={i < 3 ? ({ "--l": `${lefts[i]}px` } as React.CSSProperties) : undefined}
                   >
                     {c.label}
@@ -964,7 +964,7 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
                       <button
                         type="button"
                         onClick={() => addRow(defaultDate())}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-[#cda876] px-3 py-1.5 text-sm font-medium text-[#233c5e] hover:bg-[#faf3e6]"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-gr-accent px-3 py-1.5 text-sm font-medium text-gr-primary hover:bg-gr-cream"
                       >
                         <Plus className="h-4 w-4" /> Aggiungi riga
                         {view !== "giorno" && <span className="font-normal text-slate-500">({dayLabel(defaultDate()).toLowerCase()})</span>}
@@ -982,11 +982,11 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
                   <p>{view === "viaggio" ? "Nessuna riga per questo viaggio." : "Nessun servizio in questo periodo."}</p>
                   <div className="flex flex-wrap justify-center gap-2">
                     {importEnabled && (view !== "viaggio" || trip?.start) && (
-                      <button type="button" onClick={() => setImportOpen(true)} className="rounded-lg border border-[#e6d7bb] px-3 py-2 text-[#233c5e] hover:bg-[#faf3e6]">
+                      <button type="button" onClick={() => setImportOpen(true)} className="rounded-lg border border-gr-line px-3 py-2 text-gr-primary hover:bg-gr-cream">
                         Importa dai viaggi
                       </button>
                     )}
-                    <button type="button" onClick={() => addRow(defaultDate())} className="inline-flex items-center gap-1.5 rounded-lg bg-[#233c5e] px-4 py-2 font-medium text-white">
+                    <button type="button" onClick={() => addRow(defaultDate())} className="inline-flex items-center gap-1.5 rounded-lg bg-gr-primary px-4 py-2 font-medium text-white">
                       <Plus className="h-4 w-4" /> Aggiungi una riga
                     </button>
                   </div>
@@ -1004,7 +1004,7 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
       {menu && menuRow && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setMenu(null)} />
-          <div className="fixed z-50 w-56 rounded-xl border border-[#e6d7bb] bg-white p-2 text-sm shadow-xl" style={{ left: Math.max(8, menu.x), top: Math.max(8, menu.y) }}>
+          <div className="fixed z-50 w-56 rounded-xl border border-gr-line bg-white p-2 text-sm shadow-xl" style={{ left: Math.max(8, menu.x), top: Math.max(8, menu.y) }}>
             <p className="px-2 pb-1 text-xs font-medium uppercase tracking-wide text-slate-400">Colore della riga</p>
             <div className="flex flex-wrap gap-1.5 px-2 pb-2">
               {OPS_COLORS.map((c) => (
@@ -1017,7 +1017,7 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
                     void save(menuRow.id, { row_color: menuRow.row_color === c ? null : c });
                     setMenu(null);
                   }}
-                  className={`h-6 w-6 rounded-full border ${menuRow.row_color === c ? "ring-2 ring-[#233c5e] ring-offset-1" : "border-slate-300"}`}
+                  className={`h-6 w-6 rounded-full border ${menuRow.row_color === c ? "ring-2 ring-gr-primary ring-offset-1" : "border-slate-300"}`}
                   style={{ background: OPS_COLOR_STYLE[c].cell }}
                 />
               ))}
@@ -1087,7 +1087,7 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
                 .filter(([k]) => k !== "_removed")
                 .map(([k, ch]) => (
                   <li key={k} className="rounded-lg bg-amber-50 p-2 text-slate-700">
-                    <span className="font-medium text-[#233c5e]">{OPS_FIELD_LABEL[k as OpsSourceKey]}</span>
+                    <span className="font-medium text-gr-primary">{OPS_FIELD_LABEL[k as OpsSourceKey]}</span>
                     {ch.applied ? (
                       <span className="block">
                         aggiornato: <s className="text-slate-400">{fmtValue(k, ch.from)}</s> → <strong>{fmtValue(k, ch.to)}</strong>
@@ -1095,7 +1095,7 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
                     ) : (
                       <span className="block">
                         nell&apos;itinerario ora è <strong>{fmtValue(k, ch.to)}</strong>; qui c&apos;è «{fmtValue(k, ch.from)}», scritto a mano, e non l&apos;ho toccato.
-                        <button type="button" onClick={() => applyChange(changesRow, k as OpsSourceKey)} className="ml-1 font-medium text-[#233c5e] underline">
+                        <button type="button" onClick={() => applyChange(changesRow, k as OpsSourceKey)} className="ml-1 font-medium text-gr-primary underline">
                           Usa quello dell&apos;itinerario
                         </button>
                       </span>
@@ -1109,7 +1109,7 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
                 void save(changesRow.id, { changes: {} });
                 setChangesFor(null);
               }}
-              className="mt-3 w-full rounded-lg bg-[#233c5e] py-1.5 font-medium text-white hover:bg-[#1b3050]"
+              className="mt-3 w-full rounded-lg bg-gr-primary py-1.5 font-medium text-white hover:bg-gr-primary-strong"
             >
               Ho visto
             </button>
@@ -1118,9 +1118,9 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
       )}
 
       {undo && (
-        <div className="fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-4 rounded-xl bg-[#233c5e] px-4 py-3 text-sm text-white shadow-xl">
+        <div className="fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-4 rounded-xl bg-gr-primary px-4 py-3 text-sm text-white shadow-xl">
           Riga eliminata
-          <button type="button" onClick={restore} className="font-semibold text-[#e4cc98] hover:underline">
+          <button type="button" onClick={restore} className="font-semibold text-gr-accent-pale hover:underline">
             Annulla
           </button>
         </div>
@@ -1139,7 +1139,7 @@ function MenuItem({ icon, label, onClick, danger }: { icon: React.ReactNode; lab
     <button
       type="button"
       onClick={onClick}
-      className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left ${danger ? "text-red-700 hover:bg-red-50" : "text-[#233c5e] hover:bg-[#faf3e6]"}`}
+      className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left ${danger ? "text-red-700 hover:bg-red-50" : "text-gr-primary hover:bg-gr-cream"}`}
     >
       {icon}
       {label}
@@ -1176,11 +1176,11 @@ function DayGroup({ day, isToday, rows, editing, draft, setDraft, onStartEdit, o
       {/* nella vista di un solo giorno la fascia non serve: le righe stanno subito sotto i titoli */}
       {showHeader && (
       <tr>
-        <td colSpan={OPS_COLUMNS.length + 1} className={`border-b border-[#e6d7bb] px-0 py-0 ${isToday ? "bg-[#f6e7c4]" : "bg-[#faf6ec]"}`}>
+        <td colSpan={OPS_COLUMNS.length + 1} className={`border-b border-gr-line px-0 py-0 ${isToday ? "bg-[#f6e7c4]" : "bg-[#faf6ec]"}`}>
           <div className="sticky left-0 flex w-max items-center gap-3 px-3 py-1.5">
-            <span className="text-sm font-semibold text-[#233c5e]">
+            <span className="text-sm font-semibold text-gr-primary">
               {dayLabel(day)}
-              {isToday && <span className="ml-2 rounded-full bg-[#233c5e] px-2 py-0.5 text-[11px] font-medium text-white">oggi</span>}
+              {isToday && <span className="ml-2 rounded-full bg-gr-primary px-2 py-0.5 text-[11px] font-medium text-white">oggi</span>}
             </span>
             <span className="text-xs text-slate-500">
               {rows.length} {rows.length === 1 ? "servizio" : "servizi"}
@@ -1188,7 +1188,7 @@ function DayGroup({ day, isToday, rows, editing, draft, setDraft, onStartEdit, o
             <button
               type="button"
               onClick={onAdd}
-              className="ops-noprint inline-flex items-center gap-1 rounded-md border border-[#cda876] bg-white px-2 py-0.5 text-xs font-medium text-[#233c5e] hover:bg-[#233c5e] hover:text-white"
+              className="ops-noprint inline-flex items-center gap-1 rounded-md border border-gr-accent bg-white px-2 py-0.5 text-xs font-medium text-gr-primary hover:bg-gr-primary hover:text-white"
             >
               <Plus className="h-3.5 w-3.5" /> Aggiungi riga
             </button>
@@ -1221,7 +1221,7 @@ function DayGroup({ day, isToday, rows, editing, draft, setDraft, onStartEdit, o
               <button
                 type="button"
                 onClick={(e) => onMenu(r.id, e.currentTarget)}
-                className="rounded p-0.5 text-slate-400 opacity-60 hover:bg-black/5 hover:text-[#233c5e] group-hover:opacity-100 [@media(hover:none)]:opacity-100"
+                className="rounded p-0.5 text-slate-400 opacity-60 hover:bg-black/5 hover:text-gr-primary group-hover:opacity-100 [@media(hover:none)]:opacity-100"
                 aria-label="Azioni della riga"
               >
                 <MoreVertical className="h-4 w-4" />
@@ -1245,14 +1245,14 @@ function DayGroup({ day, isToday, rows, editing, draft, setDraft, onStartEdit, o
                 <td
                   key={c.key}
                   onClick={() => !isEditing && onStartEdit(r.id, c.key)}
-                  className={`${sticky || "relative"} cursor-text border-b border-r border-slate-200 px-2 py-1.5 align-top ${align} ${isEditing ? "outline outline-2 -outline-offset-2 outline-[#233c5e]" : "hover:shadow-[inset_0_0_0_1px_#cda876]"} ${c.key === "client" && !isEditing ? "font-medium" : ""} ${c.key === "trip_code" ? "font-mono text-[12px] tracking-wider" : ""} ${fieldChanged && !isEditing ? "ring-2 ring-inset ring-amber-300" : ""} ${cancelled && c.key !== "service_date" ? "text-red-900 line-through decoration-red-900/50" : ""}`}
+                  className={`${sticky || "relative"} cursor-text border-b border-r border-slate-200 px-2 py-1.5 align-top ${align} ${isEditing ? "outline outline-2 -outline-offset-2 outline-gr-primary" : "hover:shadow-[inset_0_0_0_1px_#cda876]"} ${c.key === "client" && !isEditing ? "font-medium" : ""} ${c.key === "trip_code" ? "font-mono text-[12px] tracking-wider" : ""} ${fieldChanged && !isEditing ? "ring-2 ring-inset ring-amber-300" : ""} ${cancelled && c.key !== "service_date" ? "text-red-900 line-through decoration-red-900/50" : ""}`}
                   style={{ background: isEditing ? "#ffffff" : bg, zIndex: isEditing ? 25 : undefined, ...(i < 3 ? ({ "--l": `${lefts[i]}px` } as React.CSSProperties) : {}) }}
                 >
                   {isEditing ? (
                     <CellEditor column={c} selectAll={!!editing?.selectAll} draft={draft} setDraft={setDraft} onCommit={() => onBlurCommit(editing!.token)} onKey={onKey} onPick={onPick} onNavigate={onNavigate} suggestions={suggestFor(c.key)} />
                   ) : c.key === "service_date" ? (
                     <span className="flex flex-col leading-tight">
-                      <span className="text-[15px] font-semibold text-[#233c5e]">{d.getDate()}</span>
+                      <span className="text-[15px] font-semibold text-gr-primary">{d.getDate()}</span>
                       <span className="text-[10px] uppercase text-slate-400">{d.toLocaleDateString("it-IT", { weekday: "short" })}</span>
                     </span>
                   ) : (
@@ -1260,7 +1260,7 @@ function DayGroup({ day, isToday, rows, editing, draft, setDraft, onStartEdit, o
                   )}
                   {isEditing && c.key !== "service_date" && (
                     <div
-                      className="ops-noprint absolute left-0 top-full z-30 mt-0.5 flex items-center gap-1 rounded-lg border border-[#e6d7bb] bg-white px-2 py-1 shadow-lg"
+                      className="ops-noprint absolute left-0 top-full z-30 mt-0.5 flex items-center gap-1 rounded-lg border border-gr-line bg-white px-2 py-1 shadow-lg"
                       onMouseDown={(e) => e.preventDefault()}
                     >
                       <span className="mr-1 whitespace-nowrap text-[11px] text-slate-500">Evidenzia cella</span>
@@ -1274,7 +1274,7 @@ function DayGroup({ day, isToday, rows, editing, draft, setDraft, onStartEdit, o
                             e.stopPropagation();
                             onCellColor(r.id, c.key as OpsTextKey, cellColor === col ? null : col);
                           }}
-                          className={`h-4 w-4 shrink-0 rounded-full border ${cellColor === col ? "ring-2 ring-[#233c5e] ring-offset-1" : "border-slate-300"}`}
+                          className={`h-4 w-4 shrink-0 rounded-full border ${cellColor === col ? "ring-2 ring-gr-primary ring-offset-1" : "border-slate-300"}`}
                           style={{ background: OPS_COLOR_STYLE[col].cell }}
                         />
                       ))}
@@ -1420,7 +1420,7 @@ function CellEditor({
       <ul
         role="listbox"
         aria-label="Suggerimenti"
-        className="fixed z-50 overflow-hidden rounded-lg border border-[#e6d7bb] bg-white py-1 text-[13px] shadow-xl"
+        className="fixed z-50 overflow-hidden rounded-lg border border-gr-line bg-white py-1 text-[13px] shadow-xl"
         style={{ left: box.left, top: box.top, width: box.width }}
       >
         {matches.map((m, i) => (
@@ -1435,7 +1435,7 @@ function CellEditor({
                 onPick(m.value);
               }}
               onMouseEnter={() => setActive(i)}
-              className={`block w-full truncate px-3 py-1.5 text-left ${i === active ? "bg-[#233c5e] text-white" : "text-slate-800 hover:bg-[#faf3e6]"}`}
+              className={`block w-full truncate px-3 py-1.5 text-left ${i === active ? "bg-gr-primary text-white" : "text-slate-800 hover:bg-gr-cream"}`}
             >
               {m.value}
               {m.hint && <span className={`ml-2 text-[11px] ${i === active ? "text-white/70" : "text-slate-400"}`}>{m.hint}</span>}
@@ -1547,7 +1547,7 @@ export function StatusPicker({ value, onChange }: { value: string; onChange: (ne
           <ul
             role="listbox"
             aria-label="Stato del servizio"
-            className="picker-pop fixed z-50 flex flex-col gap-1 rounded-xl border border-[#e6d7bb] bg-white p-1.5 shadow-xl"
+            className="picker-pop fixed z-50 flex flex-col gap-1 rounded-xl border border-gr-line bg-white p-1.5 shadow-xl"
             style={{ left: pos.left, top: pos.top, width: pos.width }}
           >
             {OPS_STATUSES.map((o) => (
@@ -1560,7 +1560,7 @@ export function StatusPicker({ value, onChange }: { value: string; onChange: (ne
                     setPos(null);
                     if (o.id !== value) onChange(o.id);
                   }}
-                  className={`w-full rounded-full px-3 py-1 text-center text-[12px] font-semibold leading-5 transition hover:brightness-95 ${o.id === value ? "ring-2 ring-[#233c5e] ring-offset-1" : ""}`}
+                  className={`w-full rounded-full px-3 py-1 text-center text-[12px] font-semibold leading-5 transition hover:brightness-95 ${o.id === value ? "ring-2 ring-gr-primary ring-offset-1" : ""}`}
                   style={{ background: o.bg, color: o.fg }}
                 >
                   {o.label}
@@ -1576,9 +1576,9 @@ export function StatusPicker({ value, onChange }: { value: string; onChange: (ne
 
 function FilterChip({ label, onClear }: { label: string; onClear: () => void }) {
   return (
-    <span className="inline-flex max-w-[16rem] items-center gap-1 rounded-full border border-[#cda876] bg-[#fdf6e6] py-0.5 pl-3 pr-1 text-xs font-medium text-[#233c5e]">
+    <span className="inline-flex max-w-[16rem] items-center gap-1 rounded-full border border-gr-accent bg-[#fdf6e6] py-0.5 pl-3 pr-1 text-xs font-medium text-gr-primary">
       <span className="truncate">{label}</span>
-      <button type="button" onClick={onClear} className="rounded-full p-0.5 text-[#a08a5e] hover:bg-white hover:text-[#233c5e]" aria-label={`Togli il filtro ${label}`}>
+      <button type="button" onClick={onClear} className="rounded-full p-0.5 text-gr-muted-3 hover:bg-white hover:text-gr-primary" aria-label={`Togli il filtro ${label}`}>
         <X className="h-3.5 w-3.5" />
       </button>
     </span>
@@ -1632,15 +1632,15 @@ function OpsAgenda({
   return (
     <>
       <div className="fixed inset-0 z-30" onClick={onClose} />
-      <div className="picker-pop absolute left-1/2 top-full z-30 mt-2 w-[19rem] -translate-x-1/2 rounded-2xl border border-[#e6d7bb] bg-[#fffaf0] p-3 shadow-xl">
+      <div className="picker-pop absolute left-1/2 top-full z-30 mt-2 w-[19rem] -translate-x-1/2 rounded-2xl border border-gr-line bg-gr-paper-2 p-3 shadow-xl">
         <div className="mb-2 flex items-center justify-between">
-          <button type="button" onClick={() => shift(-1)} className="rounded-full p-1.5 text-[#233c5e] hover:bg-white" aria-label="Mese precedente">
+          <button type="button" onClick={() => shift(-1)} className="rounded-full p-1.5 text-gr-primary hover:bg-white" aria-label="Mese precedente">
             <ChevronLeft className="h-4 w-4" />
           </button>
-          <button type="button" onClick={() => onMonth(monthFrom)} className="rounded-full px-3 py-1 font-[family-name:var(--font-display)] text-base font-semibold text-[#233c5e] hover:bg-white" title="Apri tutto il mese">
+          <button type="button" onClick={() => onMonth(monthFrom)} className="rounded-full px-3 py-1 font-[family-name:var(--font-display)] text-base font-semibold text-gr-primary hover:bg-white" title="Apri tutto il mese">
             {MONTH_NAMES[month.m]} {month.y}
           </button>
-          <button type="button" onClick={() => shift(1)} className="rounded-full p-1.5 text-[#233c5e] hover:bg-white" aria-label="Mese successivo">
+          <button type="button" onClick={() => shift(1)} className="rounded-full p-1.5 text-gr-primary hover:bg-white" aria-label="Mese successivo">
             <ChevronRight className="h-4 w-4" />
           </button>
         </div>
@@ -1662,12 +1662,12 @@ function OpsAgenda({
                 onClick={() => onDay(d)}
                 title={n ? `${n} ${n === 1 ? "servizio" : "servizi"}` : "Nessun servizio"}
                 className={`relative flex h-10 flex-col items-center justify-center rounded-xl text-sm transition ${
-                  inRange ? "bg-[#233c5e] font-semibold text-white" : isToday ? "bg-[#cda876]/30 font-semibold text-[#233c5e]" : "text-[#233c5e] hover:bg-white"
+                  inRange ? "bg-gr-primary font-semibold text-white" : isToday ? "bg-gr-accent/30 font-semibold text-gr-primary" : "text-gr-primary hover:bg-white"
                 }`}
               >
                 {Number(d.slice(8))}
                 {n > 0 && (
-                  <span className={`mt-0.5 min-w-4 rounded-full px-1 text-[9.5px] font-bold leading-[14px] ${inRange ? "bg-[#cda876] text-[#17283f]" : "bg-[#c58f2d] text-white"}`}>
+                  <span className={`mt-0.5 min-w-4 rounded-full px-1 text-[9.5px] font-bold leading-[14px] ${inRange ? "bg-gr-accent text-gr-primary-dark" : "bg-gr-accent-strong text-white"}`}>
                     {n}
                   </span>
                 )}
@@ -1677,7 +1677,7 @@ function OpsAgenda({
         </div>
         <div className="mt-3 flex items-center justify-between border-t border-[#efe3cb] pt-2 text-xs text-slate-500">
           <span>Il numero indica i servizi del giorno</span>
-          <button type="button" onClick={() => onDay(today)} className="rounded-full px-2.5 py-1 font-semibold text-[#233c5e] hover:bg-white">
+          <button type="button" onClick={() => onDay(today)} className="rounded-full px-2.5 py-1 font-semibold text-gr-primary hover:bg-white">
             Oggi
           </button>
         </div>
@@ -1721,7 +1721,7 @@ function ColResizer({ label, width, onResize, onReset }: { label: string; width:
         }
       }}
     >
-      <span className="w-0.5 rounded-full bg-transparent transition group-hover/rz:bg-[#cda876] group-focus-visible/rz:bg-[#233c5e]" />
+      <span className="w-0.5 rounded-full bg-transparent transition group-hover/rz:bg-gr-accent group-focus-visible/rz:bg-gr-primary" />
     </span>
   );
 }

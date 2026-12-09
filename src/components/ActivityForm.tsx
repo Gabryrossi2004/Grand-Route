@@ -374,13 +374,13 @@ export default function ActivityForm({
             type="time"
             value={startTime}
             onChange={(e) => setStartTime(e.target.value)}
-            className="rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+            className="rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
           <select
             name="activity_type"
             value={activityType}
             onChange={(e) => changeType(e.target.value as ActivityType)}
-            className="rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+            className="rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           >
             {activityTypeOptions.map((option) => (
               <option key={option.value} value={option.value}>
@@ -393,7 +393,7 @@ export default function ActivityForm({
               <select
                 value={templateId}
                 onChange={(e) => applyTemplate(e.target.value)}
-                className="rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+                className="rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
               >
                 <option value="">Scrivi da zero…</option>
                 {sortedTemplates.map((template) => (
@@ -419,7 +419,7 @@ export default function ActivityForm({
           onChange={(e) => setTitle(e.target.value)}
           placeholder="Titolo attività (es. Check-in hotel)"
           required
-          className="rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+          className="rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
         />
         <input
           name="location"
@@ -427,7 +427,7 @@ export default function ActivityForm({
           value={location}
           onChange={(e) => setLocation(e.target.value)}
           placeholder="Luogo (opzionale)"
-          className="rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+          className="rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
         />
         <input type="hidden" name="description" value={description} />
         <RichTextEditor
@@ -437,12 +437,12 @@ export default function ActivityForm({
         />
 
         {activityType === "volo" && (
-          <div className="rounded-md border border-[#f2e2c4] bg-[#faf3e6]/60 p-3">
+          <div className="rounded-md border border-gr-sand bg-gr-cream/60 p-3">
             <div className="mb-1.5 flex flex-wrap items-center gap-2 text-xs font-medium text-[#11161b]">
               <span className="flex items-center gap-1.5">
                 <Plane size={13} /> Compila automaticamente
               </span>
-              <span className="flex overflow-hidden rounded-full border border-[#ddc8a0] bg-white">
+              <span className="flex overflow-hidden rounded-full border border-gr-accent-soft bg-white">
                 {(["numero", "tratta"] as const).map((m) => (
                   <button
                     key={m}
@@ -451,7 +451,7 @@ export default function ActivityForm({
                       setFlightMode(m);
                       setFlightSearchState({ status: "idle" });
                     }}
-                    className={`px-2.5 py-0.5 text-xs font-medium ${flightMode === m ? "bg-[#233c5e] text-white" : "text-[#233c5e] hover:bg-[#faf3e6]"}`}
+                    className={`px-2.5 py-0.5 text-xs font-medium ${flightMode === m ? "bg-gr-primary text-white" : "text-gr-primary hover:bg-gr-cream"}`}
                   >
                     {m === "numero" ? "Numero di volo" : "Tratta"}
                   </button>
@@ -471,13 +471,13 @@ export default function ActivityForm({
                     }
                   }}
                   placeholder="Es. AZ610"
-                  className="w-32 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+                  className="w-32 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent"
                 />
                 <button
                   type="button"
                   onClick={runFlightSearch}
                   disabled={flightSearchState.status === "loading"}
-                  className="flex items-center gap-1 rounded-md bg-[#233c5e] px-3 py-1.5 text-sm font-medium text-white hover:bg-[#17283f] disabled:opacity-60"
+                  className="flex items-center gap-1 rounded-md bg-gr-primary px-3 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
                 >
                   <Search size={13} />
                   {flightSearchState.status === "loading" ? "Cerco…" : "Cerca"}
@@ -501,14 +501,14 @@ export default function ActivityForm({
                       }
                     }}
                     placeholder={f.ph}
-                    className="w-36 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+                    className="w-36 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent"
                   />
                 ))}
                 <button
                   type="button"
                   onClick={runRouteSearch}
                   disabled={flightSearchState.status === "loading"}
-                  className="flex items-center gap-1 rounded-md bg-[#233c5e] px-3 py-1.5 text-sm font-medium text-white hover:bg-[#17283f] disabled:opacity-60"
+                  className="flex items-center gap-1 rounded-md bg-gr-primary px-3 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
                 >
                   <Search size={13} />
                   {flightSearchState.status === "loading" ? "Cerco…" : "Cerca voli"}
@@ -530,12 +530,12 @@ export default function ActivityForm({
               </p>
             )}
             {firstLeg && flightSearchState.status !== "results" && (
-              <div className="mt-2 rounded-md border border-dashed border-[#ddc8a0] bg-white/70 p-2">
+              <div className="mt-2 rounded-md border border-dashed border-gr-accent-soft bg-white/70 p-2">
                 {conn.status === "closed" ? (
                   <button
                     type="button"
                     onClick={() => setConn({ status: "open", input: "" })}
-                    className="text-xs font-medium text-[#233c5e] hover:underline"
+                    className="text-xs font-medium text-gr-primary hover:underline"
                   >
                     + Il volo continua con una coincidenza (altro numero di
                     volo)
@@ -560,13 +560,13 @@ export default function ActivityForm({
                           }
                         }}
                         placeholder="Es. EY404"
-                        className="w-32 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm outline-none focus:border-[#cda876]"
+                        className="w-32 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm outline-none focus:border-gr-accent"
                       />
                       <button
                         type="button"
                         onClick={runConnectionSearch}
                         disabled={conn.status === "loading"}
-                        className="rounded-md bg-[#233c5e] px-3 py-1.5 text-sm font-medium text-white hover:bg-[#17283f] disabled:opacity-60"
+                        className="rounded-md bg-gr-primary px-3 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
                       >
                         {conn.status === "loading" ? "Cerco…" : "Aggiungi"}
                       </button>
@@ -595,13 +595,13 @@ export default function ActivityForm({
                           }
                         }}
                         placeholder="Es. BKK o Bangkok"
-                        className="w-40 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm outline-none focus:border-[#cda876]"
+                        className="w-40 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm outline-none focus:border-gr-accent"
                       />
                       <button
                         type="button"
                         onClick={runFindConnection}
                         disabled={connFinding || conn.status === "loading"}
-                        className="flex items-center gap-1 rounded-md border border-[#233c5e] bg-white px-3 py-1.5 text-sm font-medium text-[#233c5e] hover:bg-[#eef2f8] disabled:opacity-60"
+                        className="flex items-center gap-1 rounded-md border border-gr-primary bg-white px-3 py-1.5 text-sm font-medium text-gr-primary hover:bg-[#eef2f8] disabled:opacity-60"
                       >
                         <Search size={13} />
                         {connFinding ? "Cerco…" : "Trova la coincidenza"}
@@ -617,10 +617,10 @@ export default function ActivityForm({
                             <button
                               type="button"
                               onClick={() => applyConnection(r)}
-                              className="w-full rounded-md border border-[#e6d7bb] bg-white px-2 py-1.5 text-left text-xs text-slate-700 hover:border-[#ddc8a0] hover:bg-[#faf3e6]"
+                              className="w-full rounded-md border border-gr-line bg-white px-2 py-1.5 text-left text-xs text-slate-700 hover:border-gr-accent-soft hover:bg-gr-cream"
                             >
                               {"sameAirline" in r && r.sameAirline && (
-                                <span className="mr-1.5 rounded-full bg-[#233c5e] px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                                <span className="mr-1.5 rounded-full bg-gr-primary px-1.5 py-0.5 text-[10px] font-semibold text-white">
                                   Stessa compagnia
                                 </span>
                               )}
@@ -646,10 +646,10 @@ export default function ActivityForm({
                     <button
                       type="button"
                       onClick={() => applyFlightResult(result)}
-                      className="w-full rounded-md border border-[#e6d7bb] bg-white px-2 py-1.5 text-left text-xs text-slate-700 hover:border-[#ddc8a0] hover:bg-[#faf3e6]"
+                      className="w-full rounded-md border border-gr-line bg-white px-2 py-1.5 text-left text-xs text-slate-700 hover:border-gr-accent-soft hover:bg-gr-cream"
                     >
                       {result.stops && (
-                        <span className="mr-1.5 rounded-full bg-[#233c5e] px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                        <span className="mr-1.5 rounded-full bg-gr-primary px-1.5 py-0.5 text-[10px] font-semibold text-white">
                           Percorso completo · scalo {result.stops.join(", ")}
                         </span>
                       )}
@@ -677,7 +677,7 @@ export default function ActivityForm({
                     onChange={(e) =>
                       setDetails({ ...details, [field.key]: e.target.value })
                     }
-                    className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+                    className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent"
                   >
                     <option value="">—</option>
                     {field.options?.map((opt) => (
@@ -693,7 +693,7 @@ export default function ActivityForm({
                     onChange={(e) =>
                       setDetails({ ...details, [field.key]: e.target.value })
                     }
-                    className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+                    className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent"
                   />
                 )}
                 {field.key === CHECK_OUT_DATE_KEY && !isEdit && (
@@ -807,7 +807,7 @@ export default function ActivityForm({
                           href={document.signedUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="truncate font-medium text-[#233c5e] hover:underline"
+                          className="truncate font-medium text-gr-primary hover:underline"
                         >
                           {document.file_name}
                         </a>

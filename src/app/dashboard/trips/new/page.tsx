@@ -19,7 +19,7 @@ export default async function NewTripPage() {
 
   return (
     <div className="mx-auto max-w-lg">
-      <h1 className="mb-6 text-3xl font-medium tracking-tight text-[#233c5e]">Nuovo viaggio</h1>
+      <h1 className="mb-6 text-3xl font-medium tracking-tight text-gr-primary">Nuovo viaggio</h1>
       <NewTripForm
         clients={(clients as Client[]) || []}
         promptStyles={(promptStyles as PromptStyle[]) || []}

@@ -60,11 +60,11 @@ export default async function InvoicePage({ id, backHref, backLabel }: { id: str
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="eyebrow">{role === "seller" ? `${credit ? "Nota di credito" : "Fattura"} a ${inv.doc.buyer?.name ?? "cliente"}` : `${credit ? "Nota di credito" : "Fattura"} da ${inv.doc.seller?.name ?? "fornitore"}`}</p>
-          <h1 className="mt-1 text-3xl text-[#233c5e]">{inv.status === "bozza" ? `Bozza di ${kindLabel}` : `${credit ? "Nota di credito" : "Fattura"} ${inv.number}`}</h1>
+          <h1 className="mt-1 text-3xl text-gr-primary">{inv.status === "bozza" ? `Bozza di ${kindLabel}` : `${credit ? "Nota di credito" : "Fattura"} ${inv.number}`}</h1>
           {credit && linked && (
             <p className="mt-1 text-sm text-slate-600">
               {inv.credit_full ? "Storno totale" : "Rettifica parziale"} della fattura{" "}
-              <Link href={`${base}/${linked.id}`} className="font-medium text-[#233c5e] underline">n. {linked.number}</Link> del {fmtDate(linked.issue_date)}
+              <Link href={`${base}/${linked.id}`} className="font-medium text-gr-primary underline">n. {linked.number}</Link> del {fmtDate(linked.issue_date)}
             </p>
           )}
         </div>
@@ -103,7 +103,7 @@ export default async function InvoicePage({ id, backHref, backLabel }: { id: str
       {role === "seller" && inv.status === "bozza" ? (
         <>
           {credit && (
-            <p className="mb-4 rounded-xl bg-[#faf3e6] px-4 py-3 text-sm text-slate-700">
+            <p className="mb-4 rounded-xl bg-gr-cream px-4 py-3 text-sm text-slate-700">
               {inv.credit_full
                 ? "Nota di credito totale: le righe sono quelle della fattura. Quando la emetti, la fattura risulta stornata e i servizi tornano tra quelli da fatturare."
                 : "Nota di credito parziale: scrivi nella riga cosa correggi e la differenza (senza IVA). Esempio: «Rettifica prezzo transfer Moore 10/09», 50 €."}

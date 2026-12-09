@@ -58,16 +58,16 @@ export default async function RegistroPage({ searchParams }: { searchParams: Pro
     const s = p.toString();
     return `/dashboard/registro${s ? `?${s}` : ""}`;
   };
-  const chip = (on: boolean) => `shrink-0 rounded-full px-3 py-1.5 text-sm font-medium ${on ? "bg-[#233c5e] text-white" : "border border-[#e6d7bb] bg-white text-[#233c5e] hover:border-[#c58f2d]"}`;
+  const chip = (on: boolean) => `shrink-0 rounded-full px-3 py-1.5 text-sm font-medium ${on ? "bg-gr-primary text-white" : "border border-gr-line bg-white text-gr-primary hover:border-gr-accent-strong"}`;
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-5">
       <div>
-        <Link href="/dashboard/team" className="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-[#233c5e]">
+        <Link href="/dashboard/team" className="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-gr-primary">
           <ArrowLeft size={15} aria-hidden /> Team
         </Link>
         <p className="eyebrow mt-3">Account aziendale</p>
-        <h1 className="mt-1 text-3xl font-medium tracking-tight text-[#233c5e] sm:text-4xl">Registro delle modifiche</h1>
+        <h1 className="mt-1 text-3xl font-medium tracking-tight text-gr-primary sm:text-4xl">Registro delle modifiche</h1>
         <p className="mt-2 text-sm text-slate-600">
           Chi ha cambiato cosa e quando, su viaggi, attività, servizi, pagamenti, documenti, clienti, fornitori e operativo. Dei dati personali dei clienti e dei contatti dei fornitori si
           registra solo quale campo è cambiato, non il valore. Le modifiche si conservano 12 mesi.
@@ -97,7 +97,7 @@ export default async function RegistroPage({ searchParams }: { searchParams: Pro
       </nav>
 
       {rows.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#e6d7bb] bg-white/70 p-8 text-center text-slate-600">
+        <div className="rounded-2xl border border-dashed border-gr-line bg-white/70 p-8 text-center text-slate-600">
           {error ? "" : "Nessuna modifica in questo periodo. Il registro parte da quando l'agenzia lavora con un team: le modifiche fatte prima non ci sono."}
         </div>
       ) : (

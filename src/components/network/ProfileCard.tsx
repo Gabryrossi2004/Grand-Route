@@ -45,7 +45,7 @@ export default function ProfileCard({ row }: { row: NetworkRow }) {
   const logo = mediaUrl(row.logo_path, 200);
   const brand = brandOf(row.brand_color);
   return (
-    <Link href={`/rete/${row.user_id}`} className="block overflow-hidden rounded-2xl border border-[#e6d7bb] bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+    <Link href={`/rete/${row.user_id}`} className="block overflow-hidden rounded-2xl border border-gr-line bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
       {cover && (
         <div className="relative h-36 w-full bg-[#e9dfc9] sm:h-44">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -63,12 +63,12 @@ export default function ProfileCard({ row }: { row: NetworkRow }) {
           <div className="flex min-w-0 items-start gap-3">
             {!cover && logo && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={logo} alt="" className="h-12 w-12 shrink-0 rounded-xl border border-[#e6d7bb] bg-white object-cover" />
+              <img src={logo} alt="" className="h-12 w-12 shrink-0 rounded-xl border border-gr-line bg-white object-cover" />
             )}
             <div className="min-w-0">
-              <p className="flex items-center gap-1.5 text-lg font-semibold text-[#233c5e]" style={{ fontFamily: "var(--font-display)" }}>
+              <p className="flex items-center gap-1.5 text-lg font-semibold text-gr-primary" style={{ fontFamily: "var(--font-display)" }}>
                 <span className="truncate">{row.business_name}</span>
-                <BadgeCheck size={18} className="shrink-0 text-[#c58f2d]" aria-label="Verificato" />
+                <BadgeCheck size={18} className="shrink-0 text-gr-accent-strong" aria-label="Verificato" />
               </p>
               <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-slate-500">
                 <span>{kindLabel(row.kind)}</span>
@@ -84,13 +84,13 @@ export default function ProfileCard({ row }: { row: NetworkRow }) {
         {(row.specialties ?? []).length > 0 && (
           <div className="mt-2.5 flex flex-wrap gap-1.5">
             {(row.specialties ?? []).slice(0, 3).map((t) => (
-              <span key={t} className="rounded-full border border-[#e6d7bb] bg-white px-2.5 py-0.5 text-xs font-medium text-[#756548]">{t}</span>
+              <span key={t} className="rounded-full border border-gr-line bg-white px-2.5 py-0.5 text-xs font-medium text-gr-muted">{t}</span>
             ))}
           </div>
         )}
         <div className="mt-3 flex flex-wrap gap-1.5">
           {served.map((c) => (
-            <span key={c} className="rounded-full bg-[#faf3e6] px-2.5 py-1 text-xs font-medium text-[#233c5e]">{c}</span>
+            <span key={c} className="rounded-full bg-gr-cream px-2.5 py-1 text-xs font-medium text-gr-primary">{c}</span>
           ))}
           {row.countries_served.length > 5 && <span className="px-1 py-1 text-xs text-slate-400">+{row.countries_served.length - 5}</span>}
         </div>

@@ -27,18 +27,18 @@ export default function ServiceCard({ row, me, today, showDate = false }: { row:
   const action = "inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl px-3 text-sm font-semibold sm:flex-none";
 
   return (
-    <article className={`rounded-2xl border bg-white p-4 shadow-sm ${waiting ? "border-[#c58f2d]" : "border-[#e6d7bb]"}`}>
+    <article className={`rounded-2xl border bg-white p-4 shadow-sm ${waiting ? "border-gr-accent-strong" : "border-gr-line"}`}>
       <div className="flex items-start gap-3">
-        <div className="w-16 shrink-0 rounded-xl bg-[#faf3e6] px-1 py-2 text-center">
-          {showDate && <p className="text-[11px] font-semibold uppercase text-[#a08a5e]">{fmtDate(row.service_date, { weekday: "short", day: "numeric" })}</p>}
-          <p className={time ? "text-lg font-semibold leading-tight text-[#233c5e]" : "text-xs font-semibold leading-tight text-[#233c5e]"}>{time ?? (multiDay ? "Più giorni" : "Orario da definire")}</p>
+        <div className="w-16 shrink-0 rounded-xl bg-gr-cream px-1 py-2 text-center">
+          {showDate && <p className="text-[11px] font-semibold uppercase text-gr-muted-3">{fmtDate(row.service_date, { weekday: "short", day: "numeric" })}</p>}
+          <p className={time ? "text-lg font-semibold leading-tight text-gr-primary" : "text-xs font-semibold leading-tight text-gr-primary"}>{time ?? (multiDay ? "Più giorni" : "Orario da definire")}</p>
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${waiting ? "bg-amber-100 text-amber-900" : phase.tone}`}>
               {waiting ? "Tocca a te confermare" : phase.label}
             </span>
-            <span className="text-sm font-semibold text-[#233c5e]">{fmtMoney(row.amount, row.currency)}</span>
+            <span className="text-sm font-semibold text-gr-primary">{fmtMoney(row.amount, row.currency)}</span>
             {row.status === "confermato" && row.reconfirmed && (
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800"><CheckCheck size={13} /> Riconfermato</span>
             )}
@@ -69,10 +69,10 @@ export default function ServiceCard({ row, me, today, showDate = false }: { row:
             <span className="font-medium text-slate-800">{row.counterpart_name}</span> · {kindLabel(row.counterpart_kind)}
           </p>
           <div className="mt-1.5 space-y-0.5 text-sm text-slate-600">
-            {row.place && <p className="flex items-start gap-1.5"><MapPin size={14} className="mt-0.5 shrink-0 text-[#c58f2d]" /> {row.place}</p>}
+            {row.place && <p className="flex items-start gap-1.5"><MapPin size={14} className="mt-0.5 shrink-0 text-gr-accent-strong" /> {row.place}</p>}
             {(row.pax || row.lead_name) && (
               <p className="flex items-start gap-1.5">
-                <Users size={14} className="mt-0.5 shrink-0 text-[#c58f2d]" />
+                <Users size={14} className="mt-0.5 shrink-0 text-gr-accent-strong" />
                 {[row.pax ? `${row.pax} ${row.pax === 1 ? "persona" : "persone"}` : null, row.lead_name ? `rif. ${row.lead_name}` : null].filter(Boolean).join(" · ")}
               </p>
             )}
@@ -82,7 +82,7 @@ export default function ServiceCard({ row, me, today, showDate = false }: { row:
         </div>
       </div>
       {row.dietary && (
-        <p className="mt-2 flex items-start gap-2 rounded-lg border border-[#c58f2d] bg-[#fff8ea] px-3 py-2 text-sm text-slate-800">
+        <p className="mt-2 flex items-start gap-2 rounded-lg border border-gr-accent-strong bg-[#fff8ea] px-3 py-2 text-sm text-slate-800">
           <Utensils size={15} className="mt-0.5 shrink-0 text-[#9a6412]" aria-hidden />
           <span><strong>Allergie e diete:</strong> {row.dietary}</span>
         </p>
@@ -93,7 +93,7 @@ export default function ServiceCard({ row, me, today, showDate = false }: { row:
           <span><strong>Maltempo:</strong> {row.weather_policy}</span>
         </p>
       )}
-      {row.details && <p className="mt-2 line-clamp-3 whitespace-pre-line rounded-lg bg-[#faf7ee] px-3 py-2 text-sm text-slate-700">{row.details}</p>}
+      {row.details && <p className="mt-2 line-clamp-3 whitespace-pre-line rounded-lg bg-gr-paper px-3 py-2 text-sm text-slate-700">{row.details}</p>}
       {error && <p className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
       <div className="mt-3 flex flex-wrap gap-2">
         {waiting && (
@@ -131,16 +131,16 @@ export default function ServiceCard({ row, me, today, showDate = false }: { row:
           </button>
         )}
         {row.counterpart_phone && (
-          <a href={telLink(row.counterpart_phone)} className={`${action} border border-[#e6d7bb] bg-white text-[#233c5e] transition hover:border-[#c58f2d] hover:bg-[#faf3e6] active:scale-[0.97]`}>
+          <a href={telLink(row.counterpart_phone)} className={`${action} border border-gr-line bg-white text-gr-primary transition hover:border-gr-accent-strong hover:bg-gr-cream active:scale-[0.97]`}>
             <Phone size={16} /> Chiama
           </a>
         )}
         {row.place && (
-          <a href={mapsLink(row.place)} target="_blank" rel="noopener noreferrer" className={`${action} border border-[#e6d7bb] bg-white text-[#233c5e] transition hover:border-[#c58f2d] hover:bg-[#faf3e6] active:scale-[0.97]`}>
+          <a href={mapsLink(row.place)} target="_blank" rel="noopener noreferrer" className={`${action} border border-gr-line bg-white text-gr-primary transition hover:border-gr-accent-strong hover:bg-gr-cream active:scale-[0.97]`}>
             <MapPin size={16} /> Mappa
           </a>
         )}
-        <Link href={openHref} className={`${action} border border-[#e6d7bb] bg-white text-[#233c5e] transition hover:border-[#c58f2d] hover:bg-[#faf3e6] active:scale-[0.97]`}>
+        <Link href={openHref} className={`${action} border border-gr-line bg-white text-gr-primary transition hover:border-gr-accent-strong hover:bg-gr-cream active:scale-[0.97]`}>
           <MessageSquare size={16} /> {row.thread_id ? "Messaggi" : "Dettagli"}
         </Link>
       </div>

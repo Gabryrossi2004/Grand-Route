@@ -69,12 +69,12 @@ export default function TripsList({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cerca per titolo, destinazione o codice…"
-            className="w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-sm outline-none transition focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]"
+            className="w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-sm outline-none transition focus:border-gr-accent focus:ring-2 focus:ring-gr-sand"
           />
         </div>
         <div className="flex flex-wrap items-center gap-2">
         {team && (
-          <div className="flex items-center gap-1 rounded-lg border border-[#e6d7bb] bg-white p-1">
+          <div className="flex items-center gap-1 rounded-lg border border-gr-line bg-white p-1">
             {[
               { value: true, label: "I miei viaggi" },
               { value: false, label: "Tutti" },
@@ -85,7 +85,7 @@ export default function TripsList({
                 aria-pressed={mine === option.value}
                 onClick={() => setMine(option.value)}
                 className={`rounded-md px-3 py-1.5 text-sm font-medium transition ${
-                  mine === option.value ? "bg-[#c58f2d] text-white" : "text-slate-600 hover:bg-slate-100"
+                  mine === option.value ? "bg-gr-accent-strong text-white" : "text-slate-600 hover:bg-slate-100"
                 }`}
               >
                 {option.label}
@@ -93,14 +93,14 @@ export default function TripsList({
             ))}
           </div>
         )}
-        <div className="flex items-center gap-1 rounded-lg border border-[#e6d7bb] bg-white p-1">
+        <div className="flex items-center gap-1 rounded-lg border border-gr-line bg-white p-1">
           {statusOptions.map((option) => (
             <button
               key={option.value}
               type="button"
               onClick={() => setStatus(option.value)}
               className={`rounded-md px-3 py-1.5 text-sm font-medium transition ${
-                status === option.value ? "bg-[#233c5e] text-white" : "text-slate-600 hover:bg-slate-100"
+                status === option.value ? "bg-gr-primary text-white" : "text-slate-600 hover:bg-slate-100"
               }`}
             >
               {option.label}
@@ -113,7 +113,7 @@ export default function TripsList({
       {trips.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
           <p className="text-slate-500">Nessun viaggio ancora. Puoi cominciare da zero oppure incollare il testo di un itinerario che hai già.</p>
-          <Link href="/dashboard/trips/new" className="mt-3 inline-block text-sm font-medium text-[#233c5e] hover:underline">
+          <Link href="/dashboard/trips/new" className="mt-3 inline-block text-sm font-medium text-gr-primary hover:underline">
             Crea il primo viaggio
           </Link>
         </div>

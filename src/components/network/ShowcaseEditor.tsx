@@ -25,8 +25,8 @@ const FILE_TYPES: Record<string, string> = {
   png: "image/png",
 };
 const MAX_FILE_BYTES = 15 * 1024 * 1024;
-const btn = "rounded-full border border-[#233c5e] px-4 py-2 text-sm font-semibold text-[#233c5e] hover:bg-[#233c5e] hover:text-white disabled:opacity-60";
-const card = "rounded-2xl border border-[#e6d7bb] bg-white p-5";
+const btn = "rounded-full border border-gr-primary px-4 py-2 text-sm font-semibold text-gr-primary hover:bg-gr-primary hover:text-white disabled:opacity-60";
+const card = "rounded-2xl border border-gr-line bg-white p-5";
 
 // La vetrina del profilo: copertina, logo, slogan, colore, galleria e listini.
 export default function ShowcaseEditor({ userId, data, files }: { userId: string; data: ShowcaseData; files: ShowcaseFile[] }) {
@@ -135,10 +135,10 @@ export default function ShowcaseEditor({ userId, data, files }: { userId: string
   return (
     <section className="flex flex-col gap-4">
       <div className={card}>
-        <h2 className="text-xl font-semibold text-[#233c5e]">Come ti vedono gli altri</h2>
+        <h2 className="text-xl font-semibold text-gr-primary">Come ti vedono gli altri</h2>
         <p className="mt-1 text-sm text-slate-600">Copertina, logo, foto e listini compaiono nell&apos;elenco e nella tua scheda. La copertina si vede già nei risultati di ricerca.</p>
 
-        <div className="relative mt-4 overflow-hidden rounded-2xl border border-[#e6d7bb] bg-[#faf3e6]" style={{ minHeight: 140 }}>
+        <div className="relative mt-4 overflow-hidden rounded-2xl border border-gr-line bg-gr-cream" style={{ minHeight: 140 }}>
           {cover ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={cover} alt="Copertina" className="h-44 w-full object-cover sm:h-56" />
@@ -191,13 +191,13 @@ export default function ShowcaseEditor({ userId, data, files }: { userId: string
         >
           <div>
             <label htmlFor="tagline" className="mb-1 block text-sm font-medium text-slate-700">Slogan (una riga, max 90 caratteri)</label>
-            <input id="tagline" name="tagline" value={tagline} onChange={(e) => setTagline(e.target.value)} maxLength={90} placeholder="Es. Roma senza la fila, con chi la conosce davvero" className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]" />
+            <input id="tagline" name="tagline" value={tagline} onChange={(e) => setTagline(e.target.value)} maxLength={90} placeholder="Es. Roma senza la fila, con chi la conosce davvero" className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent" />
           </div>
           <div>
             <p className="mb-1.5 text-sm font-medium text-slate-700">Colore del tuo profilo</p>
             <div className="flex flex-wrap gap-2">
               {BRAND_COLORS.map((c) => (
-                <button key={c.value} type="button" onClick={() => setColor(c.value)} aria-pressed={color === c.value} aria-label={c.label} className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium ${color === c.value ? "border-[#233c5e] bg-[#faf3e6]" : "border-[#e6d7bb] bg-white"}`}>
+                <button key={c.value} type="button" onClick={() => setColor(c.value)} aria-pressed={color === c.value} aria-label={c.label} className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium ${color === c.value ? "border-gr-primary bg-gr-cream" : "border-gr-line bg-white"}`}>
                   <span className="h-4 w-4 rounded-full" style={{ background: c.value }} /> {c.label}
                 </button>
               ))}
@@ -205,14 +205,14 @@ export default function ShowcaseEditor({ userId, data, files }: { userId: string
             <input type="hidden" name="brand_color" value={color} />
           </div>
           <div className="flex items-center gap-3">
-            <button type="submit" disabled={pending || !!busy} className="rounded-full bg-[#233c5e] px-5 py-2 text-sm font-semibold text-white hover:bg-[#17283f] disabled:opacity-60">Salva slogan e colore</button>
+            <button type="submit" disabled={pending || !!busy} className="rounded-full bg-gr-primary px-5 py-2 text-sm font-semibold text-white hover:bg-gr-primary-dark disabled:opacity-60">Salva slogan e colore</button>
             {saved && <span className="text-sm text-emerald-700">Salvato.</span>}
           </div>
         </form>
       </div>
 
       <div className={card}>
-        <h3 className="text-lg font-semibold text-[#233c5e]">Galleria foto <span className="text-sm font-normal text-slate-500">({data.gallery.length}/{MAX_GALLERY})</span></h3>
+        <h3 className="text-lg font-semibold text-gr-primary">Galleria foto <span className="text-sm font-normal text-slate-500">({data.gallery.length}/{MAX_GALLERY})</span></h3>
         <p className="mt-1 text-sm text-slate-600">Fino a {MAX_GALLERY} foto: ambienti, mezzi, camere, esperienze. Si ridimensionano da sole.</p>
         {data.gallery.length > 0 && (
           <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -234,13 +234,13 @@ export default function ShowcaseEditor({ userId, data, files }: { userId: string
       </div>
 
       <div className={card}>
-        <h3 className="text-lg font-semibold text-[#233c5e]">Listini e documenti <span className="text-sm font-normal text-slate-500">({files.length}/{MAX_FILES})</span></h3>
+        <h3 className="text-lg font-semibold text-gr-primary">Listini e documenti <span className="text-sm font-normal text-slate-500">({files.length}/{MAX_FILES})</span></h3>
         <p className="mt-1 text-sm text-slate-600">PDF, Excel (.xlsx) o immagini fino a 15 MB. Scegli chi può aprirli: tutti i professionisti di Grand Route, oppure solo i tuoi partner (chi ha accettato una collaborazione).</p>
         {files.length > 0 && (
-          <ul className="mt-3 divide-y divide-[#f2e2c4] rounded-xl border border-[#e6d7bb]">
+          <ul className="mt-3 divide-y divide-gr-sand rounded-xl border border-gr-line">
             {files.map((f) => (
               <li key={f.id} className="flex flex-wrap items-center gap-3 px-3 py-2.5 text-sm">
-                <FileText size={18} className="shrink-0 text-[#c58f2d]" />
+                <FileText size={18} className="shrink-0 text-gr-accent-strong" />
                 <span className="min-w-0 flex-1 truncate font-medium text-slate-800">{f.title} <span className="font-normal text-slate-400">{sizeLabel(f.size_bytes)}</span></span>
                 <select value={f.visibility} onChange={(e) => run(() => setNetworkFileVisibility(f.id, e.target.value as "rete" | "partner"))} disabled={pending} className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs" aria-label="Chi può aprirlo">
                   <option value="rete">Tutti i professionisti</option>
@@ -253,7 +253,7 @@ export default function ShowcaseEditor({ userId, data, files }: { userId: string
         )}
         {files.length < MAX_FILES && (
           <div className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-[1.4fr_1fr_auto]">
-            <input value={fileTitle} onChange={(e) => setFileTitle(e.target.value)} maxLength={80} placeholder="Titolo (es. Listino 2027)" className="rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]" />
+            <input value={fileTitle} onChange={(e) => setFileTitle(e.target.value)} maxLength={80} placeholder="Titolo (es. Listino 2027)" className="rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent" />
             <select value={fileVis} onChange={(e) => setFileVis(e.target.value as "rete" | "partner")} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" aria-label="Chi può aprirlo">
               <option value="rete">Visibile a tutti i professionisti</option>
               <option value="partner">Solo ai partner</option>
@@ -267,7 +267,7 @@ export default function ShowcaseEditor({ userId, data, files }: { userId: string
         <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-500"><Lock size={12} /> I documenti non sono pubblici: li apre solo chi ha un accesso attivo alla sezione Partner{fileVis === "partner" ? " e ha una collaborazione con te" : ""}. <Users size={12} className="ml-1" /></p>
       </div>
 
-      {busy && <p className="flex items-center gap-2 rounded-xl bg-[#faf3e6] px-4 py-3 text-sm text-slate-700"><Loader2 size={16} className="animate-spin" /> {busy}</p>}
+      {busy && <p className="flex items-center gap-2 rounded-xl bg-gr-cream px-4 py-3 text-sm text-slate-700"><Loader2 size={16} className="animate-spin" /> {busy}</p>}
       {error && <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">{error}</p>}
     </section>
   );

@@ -90,9 +90,9 @@ export default async function ClientHomePage({ searchParams }: { searchParams: P
       {current && <TodayTripCard trip={current as unknown as Parameters<typeof TodayTripCard>[0]["trip"]} today={today} />}
       <div
         style={heroStyle}
-        className={`relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-[#233c5e] to-[#34527c] px-5 py-7 text-white sm:px-7 sm:py-9 ${singleAgency?.logo_url ? "pr-20 sm:pr-24" : ""}`}
+        className={`relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-gr-primary to-gr-primary-soft px-5 py-7 text-white sm:px-7 sm:py-9 ${singleAgency?.logo_url ? "pr-20 sm:pr-24" : ""}`}
       >
-        <div className="pointer-events-none absolute -right-14 -top-14 h-56 w-56 rounded-full bg-[#cda876]/25" />
+        <div className="pointer-events-none absolute -right-14 -top-14 h-56 w-56 rounded-full bg-gr-accent/25" />
         <p className="eyebrow !text-white/70">{firstName ? t("portal.hello", { name: firstName }) : t("portal.welcome")}</p>
         <h1 className="mt-2 text-3xl font-medium tracking-tight text-white sm:text-4xl">{t("portal.homeTitle")}</h1>
         <p className="mt-2 max-w-md text-sm text-white/80">
@@ -126,7 +126,7 @@ export default async function ClientHomePage({ searchParams }: { searchParams: P
         />
       )}
       {ob && !shouldShowWelcome(ob, startSteps, reopenStart) && !progressOf(startSteps).complete && (
-        <Link href="/client?iniziare=1" className="mb-6 inline-block text-xs font-medium text-[#756548] hover:text-[#233c5e] hover:underline">{t("portal.start.reopen")}</Link>
+        <Link href="/client?iniziare=1" className="mb-6 inline-block text-xs font-medium text-gr-muted hover:text-gr-primary hover:underline">{t("portal.start.reopen")}</Link>
       )}
       <ClientTodoCard items={todo} title={t("todo.title")} hint={t("todo.hint")} />
       {pendingConfirms.length > 0 && (

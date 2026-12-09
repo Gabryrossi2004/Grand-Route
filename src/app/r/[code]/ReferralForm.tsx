@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 
-const input = "w-full rounded-xl border border-[#e6d7bb] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#c58f2d]";
+const input = "w-full rounded-xl border border-gr-line bg-white px-3 py-2.5 text-sm outline-none focus:border-gr-accent-strong";
 
 export default function ReferralForm({
   action,
@@ -29,7 +29,7 @@ export default function ReferralForm({
         </span>
       </label>
       {state?.error && <p className="text-sm text-red-600">{state.error}</p>}
-      <button type="submit" disabled={pending} className="rounded-xl bg-[#233c5e] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#17283f] disabled:opacity-60">
+      <button type="submit" disabled={pending} className="rounded-xl bg-gr-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-gr-primary-dark disabled:opacity-60">
         {pending ? "Invio…" : "Voglio essere contattato"}
       </button>
     </form>

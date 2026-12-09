@@ -83,7 +83,7 @@ export function TranslateTripDialog({ tripId, onClose }: { tripId: string; onClo
               <button
                 type="button"
                 onClick={run}
-                className="min-h-11 rounded-xl bg-[#233c5e] px-4 py-2 text-sm font-medium text-white hover:bg-[#17283f]"
+                className="min-h-11 rounded-xl bg-gr-primary px-4 py-2 text-sm font-medium text-white hover:bg-gr-primary-dark"
               >
                 Crea la copia tradotta
               </button>

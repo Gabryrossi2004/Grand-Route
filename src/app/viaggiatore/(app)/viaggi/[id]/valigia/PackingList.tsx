@@ -9,7 +9,7 @@ import { PACK_CATEGORIES, TRIP_KINDS, baseList, kindList } from "@/lib/packing";
 export type PackRow = { id: string; text: string; category: string; done: boolean; item_order: number };
 type Country = { name: string; plugs: string; documents: string; currency: string; timezone: string };
 
-const field = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]";
+const field = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent";
 
 export default function PackingList({
   tripId,
@@ -84,8 +84,8 @@ export default function PackingList({
   return (
     <div className="flex flex-col gap-5">
       {country && (
-        <section className="rounded-2xl border border-[#e6d7bb] bg-white p-4 text-sm text-slate-700">
-          <h2 className="mb-2 font-semibold text-[#233c5e]">Da sapere per {country.name}</h2>
+        <section className="rounded-2xl border border-gr-line bg-white p-4 text-sm text-slate-700">
+          <h2 className="mb-2 font-semibold text-gr-primary">Da sapere per {country.name}</h2>
           <ul className="flex flex-col gap-1.5">
             <li>
               <strong>Prese:</strong> {country.plugs}
@@ -101,9 +101,9 @@ export default function PackingList({
         </section>
       )}
 
-      <section className="rounded-2xl border border-[#e6d7bb] bg-white p-4">
-        <h2 className="mb-1 flex items-center gap-2 font-semibold text-[#233c5e]">
-          <Wand2 size={16} className="text-[#c58f2d]" /> Idee per la valigia
+      <section className="rounded-2xl border border-gr-line bg-white p-4">
+        <h2 className="mb-1 flex items-center gap-2 font-semibold text-gr-primary">
+          <Wand2 size={16} className="text-gr-accent-strong" /> Idee per la valigia
         </h2>
         <p className="mb-3 text-sm text-slate-600">Che viaggio è? Scegli e aggiungo le cose utili (puoi toglierle dopo). Le quantità seguono i {days} giorni del viaggio.</p>
         <div className="flex flex-wrap gap-1.5">
@@ -115,7 +115,7 @@ export default function PackingList({
                 type="button"
                 onClick={() => setKinds((prev) => (on ? prev.filter((x) => x !== k.id) : [...prev, k.id]))}
                 aria-pressed={on}
-                className={`rounded-full border px-3 py-1.5 text-sm transition ${on ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-[#e6d7bb] bg-white text-[#233c5e] hover:bg-[#faf3e6]"}`}
+                className={`rounded-full border px-3 py-1.5 text-sm transition ${on ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line bg-white text-gr-primary hover:bg-gr-cream"}`}
               >
                 {k.label}
               </button>
@@ -127,7 +127,7 @@ export default function PackingList({
             type="button"
             disabled={pending}
             onClick={() => add([...baseList(days), ...kinds.flatMap((k) => kindList(k, days))])}
-            className="rounded-full bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white hover:bg-[#17283f] disabled:opacity-60"
+            className="rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gr-primary-dark disabled:opacity-60"
           >
             {pending ? "Preparo la lista…" : items.length === 0 ? "Crea la lista" : "Aggiungi le idee alla lista"}
           </button>
@@ -135,7 +135,7 @@ export default function PackingList({
       </section>
 
       {items.length > 0 && (
-        <section className="rounded-2xl border border-[#e6d7bb] bg-white p-4">
+        <section className="rounded-2xl border border-gr-line bg-white p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <p className="text-sm font-medium text-slate-700">
               Preparato: <strong>{done}</strong> su {items.length}
@@ -147,7 +147,7 @@ export default function PackingList({
                   setItems((prev) => prev.map((x) => ({ ...x, done: false })));
                   resetPackingChecks(tripId);
                 }}
-                className="flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-[#233c5e]"
+                className="flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-gr-primary"
               >
                 <RotateCcw size={12} /> Togli tutte le spunte
               </button>
@@ -159,7 +159,7 @@ export default function PackingList({
           <div className="flex flex-col gap-4">
             {categories.map((c) => (
               <div key={c}>
-                <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-[#a87a1e]">{c}</h3>
+                <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-gr-accent-text">{c}</h3>
                 <ul className="flex flex-col">
                   {byCategory.get(c)!.map((it) => (
                     <li key={it.id} className="group flex items-center gap-1 border-b border-[#f4ecdb] last:border-0">
@@ -187,14 +187,14 @@ export default function PackingList({
         </section>
       )}
 
-      <form onSubmit={submit} className="flex flex-wrap items-center gap-2 rounded-2xl border border-[#e6d7bb] bg-white p-3">
+      <form onSubmit={submit} className="flex flex-wrap items-center gap-2 rounded-2xl border border-gr-line bg-white p-3">
         <input value={text} onChange={(e) => setText(e.target.value)} maxLength={120} placeholder="Aggiungi una cosa (es. Binocolo)" className={`${field} w-full min-w-0 sm:w-auto sm:flex-1`} />
         <select value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Categoria" className={`${field} min-w-0 flex-1 sm:flex-none`}>
           {PACK_CATEGORIES.map((c) => (
             <option key={c}>{c}</option>
           ))}
         </select>
-        <button type="submit" disabled={pending || !text.trim()} className="flex items-center gap-1 rounded-full border border-[#233c5e] px-4 py-2 text-sm font-semibold text-[#233c5e] hover:bg-[#233c5e] hover:text-white disabled:opacity-50">
+        <button type="submit" disabled={pending || !text.trim()} className="flex items-center gap-1 rounded-full border border-gr-primary px-4 py-2 text-sm font-semibold text-gr-primary hover:bg-gr-primary hover:text-white disabled:opacity-50">
           <Plus size={14} /> Aggiungi
         </button>
       </form>

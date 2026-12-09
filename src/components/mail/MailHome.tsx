@@ -32,10 +32,10 @@ export default async function MailHome({ base, cartella, q, pagina }: { base: st
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl text-[#233c5e]">Posta</h1>
+        <h1 className="text-3xl text-gr-primary">Posta</h1>
         <div className="flex flex-wrap items-center gap-2">
           <ZefiroMailPanel base={base} />
-          <Link href={`${base}/nuovo`} className="inline-flex items-center gap-2 rounded-full bg-[#233c5e] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#17283f]">
+          <Link href={`${base}/nuovo`} className="inline-flex items-center gap-2 rounded-full bg-gr-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-gr-primary-dark">
             <PenSquare size={16} /> Scrivi
           </Link>
         </div>
@@ -44,13 +44,13 @@ export default async function MailHome({ base, cartella, q, pagina }: { base: st
         <input type="hidden" name="cartella" value={folder} />
         <div className="relative flex-1">
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-          <input name="q" defaultValue={query} placeholder="Cerca per oggetto, testo, allegato o partner" className="w-full rounded-full border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm outline-none focus:border-[#cda876]" />
+          <input name="q" defaultValue={query} placeholder="Cerca per oggetto, testo, allegato o partner" className="w-full rounded-full border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm outline-none focus:border-gr-accent" />
         </div>
-        <button className="rounded-full border border-[#e6d7bb] bg-white px-4 text-sm font-medium text-[#233c5e]">Cerca</button>
+        <button className="rounded-full border border-gr-line bg-white px-4 text-sm font-medium text-gr-primary">Cerca</button>
       </form>
       <nav className="mt-3 flex gap-1.5 overflow-x-auto pb-1" aria-label="Cartelle">
         {folders.map((f) => (
-          <Link key={f.id} href={href(f.id)} className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium ${!query && folder === f.id ? "bg-[#233c5e] text-white" : "border border-[#e6d7bb] bg-white text-[#233c5e]"}`}>
+          <Link key={f.id} href={href(f.id)} className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium ${!query && folder === f.id ? "bg-gr-primary text-white" : "border border-gr-line bg-white text-gr-primary"}`}>
             {f.label}
             {f.id === "inbox" && unreadCount > 0 && <span className="ml-1.5 rounded-full bg-[#c0392b] px-1.5 text-[11px] font-semibold text-white">{unreadCount}</span>}
           </Link>
@@ -59,7 +59,7 @@ export default async function MailHome({ base, cartella, q, pagina }: { base: st
       {query && <p className="mt-3 text-sm text-slate-600">Risultati per «{query}» in tutte le cartelle · <Link href={href(folder)} className="underline">togli la ricerca</Link></p>}
 
       {rows.length === 0 ? (
-        <div className="mt-6 rounded-2xl border border-dashed border-[#e6d7bb] bg-white/70 p-8 text-center text-slate-600">
+        <div className="mt-6 rounded-2xl border border-dashed border-gr-line bg-white/70 p-8 text-center text-slate-600">
           {query
             ? "Nessuna conversazione trovata."
             : folder === "inbox"
@@ -73,13 +73,13 @@ export default async function MailHome({ base, cartella, q, pagina }: { base: st
                   : "Nessuna conversazione in questa cartella."}
         </div>
       ) : (
-        <ul className="mt-4 divide-y divide-[#f2e2c4] overflow-hidden rounded-2xl border border-[#e6d7bb] bg-white">
+        <ul className="mt-4 divide-y divide-gr-sand overflow-hidden rounded-2xl border border-gr-line bg-white">
           {rows.map((r) => {
             const names = (r.participants ?? []).map((p) => p.name).join(", ") || "Solo tu";
             return (
               <li key={r.thread_id}>
-                <Link href={`${base}/${r.thread_id}`} className={`flex gap-3 px-4 py-3 hover:bg-[#fffaf0] ${r.unread ? "bg-[#fffdf7]" : ""}`}>
-                  <span className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${r.unread ? "bg-[#c58f2d]" : "bg-transparent"}`} aria-label={r.unread ? "Non letto" : undefined} />
+                <Link href={`${base}/${r.thread_id}`} className={`flex gap-3 px-4 py-3 hover:bg-gr-paper-2 ${r.unread ? "bg-[#fffdf7]" : ""}`}>
+                  <span className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${r.unread ? "bg-gr-accent-strong" : "bg-transparent"}`} aria-label={r.unread ? "Non letto" : undefined} />
                   <span className="min-w-0 flex-1">
                     <span className="flex items-baseline justify-between gap-2">
                       <span className={`truncate text-sm ${r.unread ? "font-bold text-slate-900" : "font-medium text-slate-700"}`}>
@@ -89,15 +89,15 @@ export default async function MailHome({ base, cartella, q, pagina }: { base: st
                       <span className={`shrink-0 text-xs ${r.unread ? "font-semibold text-slate-800" : "text-slate-500"}`}>{mailDate(r.last_message_at)}</span>
                     </span>
                     <span className="flex items-center gap-1.5">
-                      {r.order_id && <span className="shrink-0 rounded bg-[#faf3e6] px-1.5 text-[11px] font-semibold uppercase text-[#8a5a12]">Ordine</span>}
-                      {team && r.handed_to_me && <span className="inline-flex shrink-0 items-center gap-1 rounded bg-[#fff0cf] px-1.5 text-[11px] font-semibold text-[#8a5a12]"><Hand size={11} /> Passata a te</span>}
-                      {team && r.is_private && <span className="inline-flex shrink-0 items-center gap-1 rounded bg-[#233c5e] px-1.5 text-[11px] font-semibold text-white"><Lock size={10} /> Privata</span>}
-                      {team && !r.assignee_id && !r.department && <span className="shrink-0 rounded border border-[#e6d7bb] px-1.5 text-[11px] font-semibold text-slate-600">Generale</span>}
-                      {team && !r.assignee_id && r.department && <span className="shrink-0 rounded bg-[#e8eef6] px-1.5 text-[11px] font-semibold text-[#233c5e]">Reparto {departmentLabel(r.department)}</span>}
+                      {r.order_id && <span className="shrink-0 rounded bg-gr-cream px-1.5 text-[11px] font-semibold uppercase text-gr-accent-deep">Ordine</span>}
+                      {team && r.handed_to_me && <span className="inline-flex shrink-0 items-center gap-1 rounded bg-[#fff0cf] px-1.5 text-[11px] font-semibold text-gr-accent-deep"><Hand size={11} /> Passata a te</span>}
+                      {team && r.is_private && <span className="inline-flex shrink-0 items-center gap-1 rounded bg-gr-primary px-1.5 text-[11px] font-semibold text-white"><Lock size={10} /> Privata</span>}
+                      {team && !r.assignee_id && !r.department && <span className="shrink-0 rounded border border-gr-line px-1.5 text-[11px] font-semibold text-slate-600">Generale</span>}
+                      {team && !r.assignee_id && r.department && <span className="shrink-0 rounded bg-[#e8eef6] px-1.5 text-[11px] font-semibold text-gr-primary">Reparto {departmentLabel(r.department)}</span>}
                       {team && r.assignee_id && r.assignee_id !== ctx?.userId && <span className="max-w-[9rem] shrink-0 truncate rounded bg-slate-100 px-1.5 text-[11px] font-medium text-slate-600">→ {r.assignee_name ?? "collega"}</span>}
-                      <span className={`truncate text-sm ${r.unread ? "font-semibold text-[#233c5e]" : "text-[#233c5e]"}`}>{r.subject}</span>
+                      <span className={`truncate text-sm ${r.unread ? "font-semibold text-gr-primary" : "text-gr-primary"}`}>{r.subject}</span>
                       {r.has_attachments && <Paperclip size={13} className="shrink-0 text-slate-400" />}
-                      {r.starred && <Star size={13} className="shrink-0 fill-[#c58f2d] text-[#c58f2d]" />}
+                      {r.starred && <Star size={13} className="shrink-0 fill-gr-accent-strong text-gr-accent-strong" />}
                     </span>
                     <span className="block truncate text-sm text-slate-500">{r.last_author ? `${r.last_author}: ` : ""}{r.last_snippet}</span>
                   </span>

@@ -51,10 +51,10 @@ export default function ClientTripsGrid({
           <Link
             key={trip.id}
             href={tripHref(trip.id)}
-            className="group overflow-hidden rounded-3xl border border-[#e6d7bb] bg-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#233c5e]/10"
+            className="group overflow-hidden rounded-3xl border border-gr-line bg-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-gr-primary/10"
           >
             <div
-              className="relative h-44 w-full bg-[#233c5e]"
+              className="relative h-44 w-full bg-gr-primary"
               style={sanitizeHex(trip.profiles?.brand_color) ? { backgroundColor: darkenForWhiteText(sanitizeHex(trip.profiles?.brand_color)!) } : undefined}
             >
               {trip.cover_image_url && (

@@ -48,7 +48,7 @@ export default async function TripPreviewPage({
       agencyTerms={(owner as Profile | null)?.terms_and_conditions}
       brandColor={(owner as Profile | null)?.brand_color}
       headerExtra={
-        <div className="flex justify-center bg-[#faf3e6] px-4 py-3 print:hidden">
+        <div className="flex justify-center bg-gr-cream px-4 py-3 print:hidden">
           <PrintButton />
           {pdf === "1" && <AutoPrint />}
         </div>

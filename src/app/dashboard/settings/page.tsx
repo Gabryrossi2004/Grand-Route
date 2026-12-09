@@ -13,6 +13,8 @@ import ZefiroUsageCard from "./ZefiroUsageCard";
 import ClientZefiroCard from "./ClientZefiroCard";
 import OpsSettingsCard from "./OpsSettingsCard";
 import ModulesCard from "./ModulesCard";
+import PaletteCard from "./PaletteCard";
+import { parsePaletteChoice } from "@/lib/palettes";
 import { defaultItineraryMode, isModuleOn, modulesOff } from "@/lib/modules";
 import AutoMessagesCard from "./AutoMessagesCard";
 import ClientUploadsCard from "./ClientUploadsCard";
@@ -49,14 +51,14 @@ export default async function SettingsPage() {
 
   return (
     <div className="mx-auto max-w-lg">
-      <h1 className="mb-6 text-3xl font-medium tracking-tight text-[#233c5e]">Impostazioni</h1>
+      <h1 className="mb-6 text-3xl font-medium tracking-tight text-gr-primary">Impostazioni</h1>
 
       <Link
         href="/dashboard/settings/guida"
-        className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-[#e6d7bb] bg-gradient-to-r from-[#faf3e6] to-white px-5 py-4 transition hover:shadow-sm"
+        className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-gr-line bg-gradient-to-r from-gr-cream to-white px-5 py-4 transition hover:shadow-sm"
       >
         <span className="flex items-center gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#233c5e] text-white">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gr-primary text-white">
             <BookOpen size={16} />
           </span>
           <span>
@@ -71,10 +73,10 @@ export default async function SettingsPage() {
 
       <Link
         href="/dashboard/settings/vantaggi"
-        className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-[#e6d7bb] bg-white px-5 py-4 transition hover:shadow-sm"
+        className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-gr-line bg-white px-5 py-4 transition hover:shadow-sm"
       >
         <span className="flex items-center gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#233c5e] text-white">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gr-primary text-white">
             <Gift size={16} />
           </span>
           <span>
@@ -94,13 +96,20 @@ export default async function SettingsPage() {
         suggested={kind === "agenzia" ? "agenzia" : kind === "tour_operator" || kind === "dmc" ? "tour_operator" : null}
       />
 
+      <PaletteCard
+        initialPalette={parsePaletteChoice((profile as Profile | null)?.ai_preferences).palette}
+        initialBackground={parsePaletteChoice((profile as Profile | null)?.ai_preferences).background}
+        brandColor={(profile as Profile | null)?.brand_color ?? null}
+        canEdit={titolare}
+      />
+
       {titolare && (
       <Link
         href="/dashboard/settings/viaggiatori"
-        className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-[#e6d7bb] bg-white px-5 py-4 transition hover:shadow-sm"
+        className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-gr-line bg-white px-5 py-4 transition hover:shadow-sm"
       >
         <span className="flex items-center gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#233c5e] text-white">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gr-primary text-white">
             <Users size={16} />
           </span>
           <span>
@@ -114,10 +123,10 @@ export default async function SettingsPage() {
 
       <Link
         href="/dashboard/settings/zefiro"
-        className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-[#e6d7bb] bg-white px-5 py-4 transition hover:shadow-sm"
+        className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-gr-line bg-white px-5 py-4 transition hover:shadow-sm"
       >
         <span className="flex items-center gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#c58f2d] text-white">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gr-accent-strong text-white">
             <Archive size={16} />
           </span>
           <span>
@@ -168,7 +177,7 @@ export default async function SettingsPage() {
       {isAdmin === true && (
         <Link
           href="/dashboard/admin"
-          className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-[#233c5e]/30 bg-white px-5 py-4 transition hover:shadow-sm"
+          className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-gr-primary/30 bg-white px-5 py-4 transition hover:shadow-sm"
         >
           <span>
             <span className="block text-sm font-semibold text-slate-900">Amministrazione</span>

@@ -76,11 +76,11 @@ export default function JournalPanel({
   }
 
   const tripTitle = (id: string | null) => trips.find((t) => t.id === id)?.title;
-  const field = "rounded-xl border border-[#e6d7bb] bg-white px-3 py-2 text-sm outline-none focus:border-[#c58f2d]";
+  const field = "rounded-xl border border-gr-line bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent-strong";
 
   return (
     <div>
-      <form onSubmit={save} className="mb-5 flex flex-col gap-2 rounded-2xl border border-[#e6d7bb] bg-white p-3">
+      <form onSubmit={save} className="mb-5 flex flex-col gap-2 rounded-2xl border border-gr-line bg-white p-3">
         <textarea value={body} onChange={(e) => setBody(e.target.value)} rows={4} maxLength={4000} placeholder="Cosa hai visto, mangiato, provato oggi? Scrivi i tuoi ricordi…" className={`${field} resize-y`} />
         <div className="flex flex-wrap items-center gap-2">
           <input value={place} onChange={(e) => setPlace(e.target.value)} maxLength={80} placeholder="Luogo (es. Bangkok)" className={`${field} w-full sm:w-auto sm:min-w-0 sm:flex-1`} />
@@ -95,7 +95,7 @@ export default function JournalPanel({
               ))}
             </select>
           )}
-          <button type="submit" disabled={saving || !body.trim()} className="rounded-full bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1b3050] disabled:opacity-60">
+          <button type="submit" disabled={saving || !body.trim()} className="rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gr-primary-strong disabled:opacity-60">
             {saving ? "Salvo…" : "Aggiungi al diario"}
           </button>
         </div>
@@ -107,15 +107,15 @@ export default function JournalPanel({
           <Loader2 size={16} className="animate-spin" /> Carico il diario…
         </p>
       ) : entries.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#e6d7bb] bg-white/70 p-6 text-center text-sm text-slate-600">
+        <div className="rounded-2xl border border-dashed border-gr-line bg-white/70 p-6 text-center text-sm text-slate-600">
           Il tuo diario di questo paese è ancora vuoto. Le note sono private: le vedi solo tu.
         </div>
       ) : (
         <ul className="flex flex-col gap-3">
           {entries.map((en) => (
-            <li key={en.id} className="rounded-2xl border border-[#e6d7bb] bg-white p-4">
+            <li key={en.id} className="rounded-2xl border border-gr-line bg-white p-4">
               <div className="flex items-start justify-between gap-2">
-                <p className="text-xs font-semibold uppercase tracking-wide text-[#a87a1e]">
+                <p className="text-xs font-semibold uppercase tracking-wide text-gr-accent-text">
                   {longDate(en.entryDate)}
                   {en.place && <span className="text-slate-600"> · {en.place}</span>}
                   {tripTitle(en.tripId) && <span className="font-normal normal-case text-slate-500"> · {tripTitle(en.tripId)}</span>}

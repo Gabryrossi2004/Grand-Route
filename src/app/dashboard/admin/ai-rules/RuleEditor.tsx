@@ -15,7 +15,7 @@ export type EditableRule = {
   customized: boolean; // salvata (modificata) nel database
 };
 
-const inputClass = "w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]";
+const inputClass = "w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent";
 
 export default function RuleEditor({ rules }: { rules: EditableRule[] }) {
   const [resetting, setResetting] = useState<string | null>(null);
@@ -37,7 +37,7 @@ export default function RuleEditor({ rules }: { rules: EditableRule[] }) {
         <ActionForm
           key={`${rule.key}-${version}`}
           action={saveRule.bind(null, rule.key, rule.sort_order)}
-          className="rounded-xl border border-[#e6d7bb] bg-white p-5"
+          className="rounded-xl border border-gr-line bg-white p-5"
         >
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -59,7 +59,7 @@ export default function RuleEditor({ rules }: { rules: EditableRule[] }) {
           <div className="mt-3 flex flex-wrap items-center gap-3">
             <button
               type="submit"
-              className="rounded-md bg-[#233c5e] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#17283f]"
+              className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark"
             >
               Salva
             </button>

@@ -17,7 +17,7 @@ export default function RevokeInviteButton({ id }: { id: string }) {
             if ("error" in res) setError(res.error);
           })
         }
-        className="rounded-full border border-[#e6d7bb] bg-white px-3 py-1.5 text-xs font-medium text-[#756548] transition hover:bg-[#faf3e6] disabled:opacity-60"
+        className="rounded-full border border-gr-line bg-white px-3 py-1.5 text-xs font-medium text-gr-muted transition hover:bg-gr-cream disabled:opacity-60"
       >
         {pending ? "…" : "Annulla invito"}
       </button>

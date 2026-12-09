@@ -6,9 +6,9 @@ import { saveBillingSettings } from "@/lib/actions/orders";
 import { formatInvoiceNumber, isValidIban, NATURE, type Natura } from "@/lib/invoicing/engine";
 import type { BillingSettings } from "@/lib/invoicing/draft";
 
-const input = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]";
+const input = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent focus:ring-2 focus:ring-gr-sand";
 const label = "mb-1 block text-sm font-medium text-slate-700";
-const box = "rounded-2xl border border-[#e6d7bb] bg-white p-5";
+const box = "rounded-2xl border border-gr-line bg-white p-5";
 
 // Impostazioni della fattura del fornitore: si fanno una volta, poi ogni bozza si compila da sola.
 export default function BillingSettingsForm({ initial, legalForm }: { initial: BillingSettings; legalForm: string | null }) {
@@ -40,14 +40,14 @@ export default function BillingSettingsForm({ initial, legalForm }: { initial: B
       }}
     >
       <div className={box}>
-        <p className="text-base font-semibold text-[#233c5e]">Chi emette la fattura</p>
+        <p className="text-base font-semibold text-gr-primary">Chi emette la fattura</p>
         <p className="mt-1 text-sm text-slate-600">Partita IVA, indirizzo e codice fiscale arrivano dal tuo profilo Partner.</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {[
             [false, "Società o ditta (denominazione)"],
             [true, "Persona fisica (nome e cognome)"],
           ].map(([v, l]) => (
-            <button key={String(v)} type="button" onClick={() => set("person", v as boolean)} aria-pressed={s.person === v} className={`rounded-full border px-3 py-1.5 text-sm font-medium ${s.person === v ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-[#e6d7bb] text-[#233c5e]"}`}>
+            <button key={String(v)} type="button" onClick={() => set("person", v as boolean)} aria-pressed={s.person === v} className={`rounded-full border px-3 py-1.5 text-sm font-medium ${s.person === v ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line text-gr-primary"}`}>
               {l as string}
             </button>
           ))}
@@ -62,7 +62,7 @@ export default function BillingSettingsForm({ initial, legalForm }: { initial: B
       </div>
 
       <div className={box}>
-        <p className="text-base font-semibold text-[#233c5e]">Regime fiscale e IVA</p>
+        <p className="text-base font-semibold text-gr-primary">Regime fiscale e IVA</p>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <div>
             <label className={label} htmlFor="bs-reg">Regime</label>
@@ -109,7 +109,7 @@ export default function BillingSettingsForm({ initial, legalForm }: { initial: B
       </div>
 
       <div className={box}>
-        <p className="text-base font-semibold text-[#233c5e]">Pagamento e numerazione</p>
+        <p className="text-base font-semibold text-gr-primary">Pagamento e numerazione</p>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <div>
             <label className={label} htmlFor="bs-iban">IBAN</label>
@@ -146,7 +146,7 @@ export default function BillingSettingsForm({ initial, legalForm }: { initial: B
       </div>
 
       <div className={box}>
-        <p className="text-base font-semibold text-[#233c5e]">Le tue condizioni di cancellazione</p>
+        <p className="text-base font-semibold text-gr-primary">Le tue condizioni di cancellazione</p>
         <p className="mt-1 text-sm text-slate-600">Vengono proposte in ogni nuovo ordine (si possono cambiare ordine per ordine).</p>
         <div className="mt-3 flex flex-wrap items-center gap-2 text-sm text-slate-700">
           Gratuita fino a
@@ -158,7 +158,7 @@ export default function BillingSettingsForm({ initial, legalForm }: { initial: B
 
       {error && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
       {saved && <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800">Salvato. Le prossime fatture useranno queste impostazioni.</p>}
-      <button type="submit" disabled={pending || !ibanOk} className="w-fit rounded-full bg-[#233c5e] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#17283f] disabled:opacity-50">
+      <button type="submit" disabled={pending || !ibanOk} className="w-fit rounded-full bg-gr-primary px-6 py-2.5 text-sm font-semibold text-white hover:bg-gr-primary-dark disabled:opacity-50">
         {pending ? "Salvataggio…" : "Salva le impostazioni"}
       </button>
       <p className="text-xs text-slate-500">Grand Route prepara le fatture con i tuoi dati ma non è un consulente fiscale: per regime, aliquote e ritenuta fai riferimento al tuo commercialista.</p>

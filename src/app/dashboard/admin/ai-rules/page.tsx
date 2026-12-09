@@ -36,7 +36,7 @@ export default async function AiRulesAdminPage() {
       >
         <ArrowLeft size={14} /> Impostazioni
       </Link>
-      <h1 className="mb-2 text-3xl font-medium tracking-tight text-[#233c5e]">Regole di base di {ASSISTANT_NAME}</h1>
+      <h1 className="mb-2 text-3xl font-medium tracking-tight text-gr-primary">Regole di base di {ASSISTANT_NAME}</h1>
       <p className="mb-6 text-sm text-slate-600">
         Valgono per <strong>tutte le agenzie</strong>, sempre. Ogni agenzia può aggiungere le proprie regole di tono e
         stile, ma non può superare queste. Le modifiche sono attive subito, per le prossime richieste a {ASSISTANT_NAME}.

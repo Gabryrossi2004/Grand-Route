@@ -622,11 +622,11 @@ export default function GuidedTour({
               className={`pointer-events-none absolute rounded-2xl ${glide ? "transition-all duration-[600ms] ease-[cubic-bezier(0.4,0,0.2,1)]" : ""}`}
               style={{ left: hole.left, top: hole.top, width: hole.right - hole.left, height: hole.bottom - hole.top, boxShadow: "0 0 0 100vmax rgba(23, 40, 63, 0.48)" }}
             >
-              <div className="tour-ring absolute inset-0 rounded-2xl border-[3px] border-[#cda876]" />
+              <div className="tour-ring absolute inset-0 rounded-2xl border-[3px] border-gr-accent" />
             </div>
           </>
         ) : (
-          <div className="pointer-events-auto absolute inset-0 bg-[#17283f]/45" />
+          <div className="pointer-events-auto absolute inset-0 bg-gr-primary-dark/45" />
         )}
       </div>
 
@@ -637,14 +637,14 @@ export default function GuidedTour({
           className={`pointer-events-none absolute z-[4] ${glide ? "transition-all duration-[700ms] ease-[cubic-bezier(0.34,1.45,0.5,1)]" : ""}`}
           style={{ left: hand.x, top: hand.y, width: 44, height: 44 }}
         >
-          <Pointer size={44} className="tour-hand fill-white text-[#233c5e] drop-shadow-lg" style={{ ["--r" as string]: `${hand.r}deg` }} aria-hidden />
+          <Pointer size={44} className="tour-hand fill-white text-gr-primary drop-shadow-lg" style={{ ["--r" as string]: `${hand.r}deg` }} aria-hidden />
         </div>
       )}
 
       {/* Il fumetto */}
       <div
         ref={cardRef}
-        className={`pointer-events-auto absolute z-[3] rounded-3xl bg-[#fffaf0] p-5 shadow-2xl ring-1 ring-[#cda876]/70 transition-[left,top,opacity] ${glide ? "duration-[800ms] ease-[cubic-bezier(0.34,1.3,0.5,1)]" : "duration-200 ease-out"} ${fade}`}
+        className={`pointer-events-auto absolute z-[3] rounded-3xl bg-gr-paper-2 p-5 shadow-2xl ring-1 ring-gr-accent/70 transition-[left,top,opacity] ${glide ? "duration-[800ms] ease-[cubic-bezier(0.34,1.3,0.5,1)]" : "duration-200 ease-out"} ${fade}`}
         style={{ left: (mobile ? spot.left : spot.left + S - overlap) + offs.dx, top: spot.top + offs.dy, width: cardW, paddingLeft: mobile ? 20 : 30, maxHeight: vp.h - 16, overflowY: "auto" }}
       >
         <div
@@ -661,22 +661,22 @@ export default function GuidedTour({
                 <Zefiro size={40} state={filling || step.mood === "happy" ? "happy" : step.mood === "thinking" ? "thinking" : "idle"} />
               </span>
             )}
-            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#e6d7bb]" role="progressbar" aria-valuenow={i + 1} aria-valuemin={1} aria-valuemax={total}>
-              <div className="h-full rounded-full bg-[#233c5e] transition-all duration-500" style={{ width: `${((i + 1) / total) * 100}%` }} />
+            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-gr-line" role="progressbar" aria-valuenow={i + 1} aria-valuemin={1} aria-valuemax={total}>
+              <div className="h-full rounded-full bg-gr-primary transition-all duration-500" style={{ width: `${((i + 1) / total) * 100}%` }} />
             </div>
             <span className="shrink-0 text-[11px] font-semibold tabular-nums text-slate-500">
               {i + 1}/{total}
             </span>
           </div>
           {!isFinal && (
-            <button type="button" onClick={skip} disabled={busy} className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium text-slate-500 transition hover:bg-[#faf3e6] hover:text-[#233c5e]">
+            <button type="button" onClick={skip} disabled={busy} className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium text-slate-500 transition hover:bg-gr-cream hover:text-gr-primary">
               <X size={12} aria-hidden /> Salta il tutorial
             </button>
           )}
         </div>
 
         <div key={step.id} className="zf-bubble">
-          <h2 className="mt-3 font-[family-name:var(--font-display)] text-xl font-semibold leading-tight text-[#233c5e]">{step.title}</h2>
+          <h2 className="mt-3 font-[family-name:var(--font-display)] text-xl font-semibold leading-tight text-gr-primary">{step.title}</h2>
           <p className="mt-1.5 text-[15px] leading-snug text-slate-700">
             <Typed key={routeOk || preview ? `t${mobile}` : "w"} text={bodyText} speed={typeSpeed} />
           </p>
@@ -684,7 +684,7 @@ export default function GuidedTour({
             <button
               type="button"
               onClick={() => setPointsOpenFor(step.id)}
-              className="mt-2 inline-flex items-center gap-1 rounded-full bg-[#f2e2c4]/60 px-3 py-1 text-[13px] font-semibold text-[#756548]"
+              className="mt-2 inline-flex items-center gap-1 rounded-full bg-gr-sand/60 px-3 py-1 text-[13px] font-semibold text-gr-muted"
             >
               Approfondisci ({step.points!.length}) <ChevronDown size={14} aria-hidden />
             </button>
@@ -697,7 +697,7 @@ export default function GuidedTour({
                   className="tour-point flex gap-2 text-[14px] leading-snug text-slate-700"
                   style={{ animationDelay: `${mobile ? n * 90 : Math.round(bodyText.length * typeSpeed + 150 + n * 140)}ms` }}
                 >
-                  <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#cda876]" aria-hidden />
+                  <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-gr-accent" aria-hidden />
                   <span>{pt}</span>
                 </li>
               ))}
@@ -723,7 +723,7 @@ export default function GuidedTour({
                     type="button"
                     onClick={fillForMe}
                     disabled={filling}
-                    className={`inline-flex items-center gap-2 rounded-full bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#17283f] disabled:opacity-70 ${filled ? "" : "zf-ring"}`}
+                    className={`inline-flex items-center gap-2 rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-gr-primary-dark disabled:opacity-70 ${filled ? "" : "zf-ring"}`}
                   >
                     {filling ? <Loader2 size={15} className="animate-spin" aria-hidden /> : <Wand2 size={15} aria-hidden />} {filled ? "Compilato" : "Compila per me"}
                   </button>
@@ -733,13 +733,13 @@ export default function GuidedTour({
                     type="button"
                     onClick={submitNow}
                     className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition ${
-                      filled ? "bg-emerald-600 text-white hover:bg-emerald-700" : "border border-[#cda876] text-[#233c5e] hover:bg-[#faf3e6]"
+                      filled ? "bg-emerald-600 text-white hover:bg-emerald-700" : "border border-gr-accent text-gr-primary hover:bg-gr-cream"
                     }`}
                   >
                     {step.submitLabel} <ArrowRight size={15} aria-hidden />
                   </button>
                 )}
-                <button type="button" onClick={next} className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-[#faf3e6]">
+                <button type="button" onClick={next} className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-gr-cream">
                   <SkipForward size={14} aria-hidden /> Salta questo passo
                 </button>
               </>
@@ -750,19 +750,19 @@ export default function GuidedTour({
                     type="button"
                     onClick={clickNow}
                     disabled={!routeOk && !preview}
-                    className="zf-ring inline-flex items-center gap-2 rounded-full bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#17283f] disabled:opacity-60"
+                    className="zf-ring inline-flex items-center gap-2 rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-gr-primary-dark disabled:opacity-60"
                   >
                     <Wand2 size={15} aria-hidden /> {step.clickLabel}
                   </button>
                 )}
-                <button type="button" onClick={next} className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-[#faf3e6]">
+                <button type="button" onClick={next} className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-gr-cream">
                   <SkipForward size={14} aria-hidden /> Salta questo passo
                 </button>
               </>
             ) : isFinal ? (
               <>
                 {(created.client || created.trip) && (
-                  <button type="button" disabled={busy} onClick={() => exit(true)} className="inline-flex items-center gap-2 rounded-full bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#17283f] disabled:opacity-60">
+                  <button type="button" disabled={busy} onClick={() => exit(true)} className="inline-flex items-center gap-2 rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-gr-primary-dark disabled:opacity-60">
                     {busy ? <Loader2 size={15} className="animate-spin" aria-hidden /> : null} Cancella gli esempi
                   </button>
                 )}
@@ -771,14 +771,14 @@ export default function GuidedTour({
                   disabled={busy}
                   onClick={() => exit(false)}
                   className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition disabled:opacity-60 ${
-                    created.client || created.trip ? "border border-[#cda876] text-[#233c5e] hover:bg-[#faf3e6]" : "bg-[#233c5e] text-white hover:bg-[#17283f]"
+                    created.client || created.trip ? "border border-gr-accent text-gr-primary hover:bg-gr-cream" : "bg-gr-primary text-white hover:bg-gr-primary-dark"
                   }`}
                 >
                   {created.client || created.trip ? "Tengo gli esempi" : "Fine"}
                 </button>
               </>
             ) : (
-              <button type="button" autoFocus onClick={next} disabled={!routeOk && !preview} className="inline-flex items-center gap-2 rounded-full bg-[#233c5e] px-5 py-2 text-sm font-semibold text-white transition hover:scale-[1.03] hover:bg-[#17283f] disabled:opacity-50">
+              <button type="button" autoFocus onClick={next} disabled={!routeOk && !preview} className="inline-flex items-center gap-2 rounded-full bg-gr-primary px-5 py-2 text-sm font-semibold text-white transition hover:scale-[1.03] hover:bg-gr-primary-dark disabled:opacity-50">
                 {isWelcome ? "Iniziamo" : "Avanti"} <ArrowRight size={16} aria-hidden />
               </button>
             )}

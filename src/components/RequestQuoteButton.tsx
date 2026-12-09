@@ -25,7 +25,7 @@ export default function RequestQuoteButton({ title, size = "sm" }: { title: stri
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
   const text = big ? "text-base" : "text-xs";
-  const field = `w-full rounded-xl border border-[#e6d7bb] bg-white px-3 py-2 outline-none focus:border-[#c58f2d] ${text}`;
+  const field = `w-full rounded-xl border border-gr-line bg-white px-3 py-2 outline-none focus:border-gr-accent-strong ${text}`;
 
   if (result) return <p className={`${text} text-emerald-700`}>{result}</p>;
   if (!open)
@@ -33,7 +33,7 @@ export default function RequestQuoteButton({ title, size = "sm" }: { title: stri
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className={`flex items-center gap-1.5 rounded-full bg-[#233c5e] font-semibold text-white hover:bg-[#17283f] ${big ? "px-5 py-3 text-base shadow-lg shadow-[#233c5e]/20" : "px-3 py-1.5 text-xs"}`}
+        className={`flex items-center gap-1.5 rounded-full bg-gr-primary font-semibold text-white hover:bg-gr-primary-dark ${big ? "px-5 py-3 text-base shadow-lg shadow-gr-primary/20" : "px-3 py-1.5 text-xs"}`}
       >
         <Send size={big ? 17 : 13} /> {big ? (
           <>
@@ -62,7 +62,7 @@ export default function RequestQuoteButton({ title, size = "sm" }: { title: stri
         </select>
       </label>
       {later && (
-        <p className={`rounded-xl bg-[#faf3e6] px-3 py-2 ${text} text-slate-700`}>
+        <p className={`rounded-xl bg-gr-cream px-3 py-2 ${text} text-slate-700`}>
           Nessuna fretta: tieni la meta tra i tuoi sogni (il cuore) e torna qui quando hai un periodo in mente.
         </p>
       )}
@@ -96,7 +96,7 @@ export default function RequestQuoteButton({ title, size = "sm" }: { title: stri
             else setError(r.error ?? "Errore");
           })
         }
-        className={`w-fit rounded-full bg-[#233c5e] font-semibold text-white disabled:opacity-50 ${big ? "px-5 py-2.5 text-base" : "px-3 py-1.5 text-xs"}`}
+        className={`w-fit rounded-full bg-gr-primary font-semibold text-white disabled:opacity-50 ${big ? "px-5 py-2.5 text-base" : "px-3 py-1.5 text-xs"}`}
       >
         {pending ? "Invio…" : "Invia la richiesta"}
       </button>

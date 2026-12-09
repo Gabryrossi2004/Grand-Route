@@ -32,7 +32,7 @@ export default function ZefiroUsageCard({ summary }: { summary: AiUsageSummary }
   const budget = Math.max(AI_PLANS.find((p) => p.id === plan)?.dailyBudgetEur ?? summary.dailyBudgetEur, bonusBudget);
   const percent = Math.min(100, Math.round((summary.spentTodayEur / budget) * 100));
   const remaining = Math.max(0, budget - summary.spentTodayEur);
-  const barColor = percent >= 90 ? "bg-red-500" : percent >= 70 ? "bg-amber-500" : "bg-[#cda876]";
+  const barColor = percent >= 90 ? "bg-red-500" : percent >= 70 ? "bg-amber-500" : "bg-gr-accent";
   const avg = summary.callsMonth > 0 ? summary.spentMonthEur / summary.callsMonth : 0;
 
   async function choose(next: AiPlanId) {
@@ -58,15 +58,15 @@ export default function ZefiroUsageCard({ summary }: { summary: AiUsageSummary }
   }
 
   return (
-    <section className="mb-6 rounded-xl border border-[#e6d7bb] bg-white p-6">
-      <h2 className="mb-1 text-lg font-medium text-[#233c5e]">Consumi di {ASSISTANT_NAME}</h2>
+    <section className="mb-6 rounded-xl border border-gr-line bg-white p-6">
+      <h2 className="mb-1 text-lg font-medium text-gr-primary">Consumi di {ASSISTANT_NAME}</h2>
       <p className="mb-4 text-xs text-slate-500">
         Costo reale delle richieste fatte a {ASSISTANT_NAME}. Il budget giornaliero si rinnova a mezzanotte.
       </p>
 
       {summary.bonus && (
-        <p className="mb-4 flex items-start gap-2 rounded-lg border border-[#cda876] bg-[#fdf6e6] p-3 text-sm text-[#233c5e]">
-          <Gift size={18} className="mt-0.5 shrink-0 text-[#c58f2d]" aria-hidden />
+        <p className="mb-4 flex items-start gap-2 rounded-lg border border-gr-accent bg-[#fdf6e6] p-3 text-sm text-gr-primary">
+          <Gift size={18} className="mt-0.5 shrink-0 text-gr-accent-strong" aria-hidden />
           <span>
             <strong>Regalo di benvenuto:</strong> hai {ASSISTANT_NAME} <strong>{AI_PLANS.find((p) => p.id === summary.bonus!.plan)?.name}</strong> gratis ancora{" "}
             <strong>{summary.bonus.daysLeft} {summary.bonus.daysLeft === 1 ? "giorno" : "giorni"}</strong> (fino al {new Date(summary.bonus.until).toLocaleDateString("it-IT", { day: "numeric", month: "long", timeZone: "Europe/Rome" })}).
@@ -83,11 +83,11 @@ export default function ZefiroUsageCard({ summary }: { summary: AiUsageSummary }
       <div className="mb-1 flex items-baseline justify-between gap-3">
         <p className="text-sm font-medium text-slate-700">Oggi</p>
         <p className="text-sm text-slate-700">
-          <span className="text-xl font-semibold text-[#233c5e]">{formatEuro(summary.spentTodayEur)}</span> su{" "}
+          <span className="text-xl font-semibold text-gr-primary">{formatEuro(summary.spentTodayEur)}</span> su{" "}
           {formatEuro(budget)}
         </p>
       </div>
-      <div className="h-3 overflow-hidden rounded-full bg-[#f1e6cf]" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
+      <div className="h-3 overflow-hidden rounded-full bg-gr-sand-2" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
         <div className={`h-full rounded-full transition-all ${barColor}`} style={{ width: `${percent}%` }} />
       </div>
       <p className="mt-1 text-xs text-slate-500">
@@ -95,20 +95,20 @@ export default function ZefiroUsageCard({ summary }: { summary: AiUsageSummary }
       </p>
 
       <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
-        <div className="rounded-lg bg-[#faf3e6]/70 p-3">
+        <div className="rounded-lg bg-gr-cream/70 p-3">
           <dt className="text-xs text-slate-500">Questo mese</dt>
-          <dd className="font-semibold text-[#233c5e]">{formatEuro(summary.spentMonthEur)}</dd>
+          <dd className="font-semibold text-gr-primary">{formatEuro(summary.spentMonthEur)}</dd>
         </div>
-        <div className="rounded-lg bg-[#faf3e6]/70 p-3">
+        <div className="rounded-lg bg-gr-cream/70 p-3">
           <dt className="text-xs text-slate-500">Costo medio per richiesta</dt>
-          <dd className="font-semibold text-[#233c5e]">{summary.callsMonth ? formatEuro(avg) : "–"}</dd>
+          <dd className="font-semibold text-gr-primary">{summary.callsMonth ? formatEuro(avg) : "–"}</dd>
         </div>
       </dl>
 
       {summary.byPerson.length > 0 && (
         <div className="mt-4">
           <p className="mb-1 text-xs font-medium text-slate-500">Il budget è dell&apos;agenzia: lo condividono tutti. Chi l&apos;ha usato:</p>
-          <ul className="divide-y divide-[#f1e6cf] text-sm">
+          <ul className="divide-y divide-gr-sand-2 text-sm">
             {summary.byPerson.map((row) => (
               <li key={row.userId} className="flex items-center justify-between py-1.5">
                 <span className="text-slate-700">{row.name}</span>
@@ -122,7 +122,7 @@ export default function ZefiroUsageCard({ summary }: { summary: AiUsageSummary }
       )}
 
       {summary.byFeature.length > 0 && (
-        <ul className="mt-4 divide-y divide-[#f1e6cf] text-sm">
+        <ul className="mt-4 divide-y divide-gr-sand-2 text-sm">
           {summary.byFeature.map((row) => (
             <li key={row.kind} className="flex items-center justify-between py-1.5">
               <span className="text-slate-700">{FEATURE_LABELS[row.kind] ?? row.kind}</span>
@@ -141,7 +141,7 @@ export default function ZefiroUsageCard({ summary }: { summary: AiUsageSummary }
             <label
               key={option.id}
               className={`cursor-pointer rounded-xl border p-3 transition ${
-                plan === option.id ? "border-[#cda876] bg-[#faf3e6]" : "border-slate-200 hover:bg-slate-50"
+                plan === option.id ? "border-gr-accent bg-gr-cream" : "border-slate-200 hover:bg-slate-50"
               }`}
             >
               <input
@@ -152,7 +152,7 @@ export default function ZefiroUsageCard({ summary }: { summary: AiUsageSummary }
                 onChange={() => choose(option.id)}
                 className="sr-only"
               />
-              <span className="block text-sm font-semibold text-[#233c5e]">{option.name}</span>
+              <span className="block text-sm font-semibold text-gr-primary">{option.name}</span>
               <span className="block text-lg font-semibold text-slate-800">{formatEuro(option.dailyBudgetEur)} <span className="text-xs font-normal text-slate-500">al giorno</span></span>
               <span className="mt-1 block text-xs text-slate-500">{option.blurb}</span>
               {SHOW_PLAN_PRICES && (

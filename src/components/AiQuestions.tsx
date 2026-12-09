@@ -15,10 +15,10 @@ export default function AiQuestions({
   onChange: (index: number, value: string) => void;
 }) {
   return (
-    <div className="rounded-lg border border-[#cda876]/60 bg-[#faf3e6]/70 p-4">
+    <div className="rounded-lg border border-gr-accent/60 bg-gr-cream/70 p-4">
       <div className="mb-3 flex items-center gap-3">
         <Zefiro size={64} state="thinking" className="shrink-0" />
-        <p className="text-sm font-semibold text-[#233c5e]">Prima di partire, {ASSISTANT_NAME} ha qualche dubbio</p>
+        <p className="text-sm font-semibold text-gr-primary">Prima di partire, {ASSISTANT_NAME} ha qualche dubbio</p>
       </div>
       <p className="mb-3 text-xs text-slate-600">
         Rispondi a quelle che sai, anche in poche parole. Per le altre farà l&apos;ipotesi più ragionevole e te lo
@@ -35,7 +35,7 @@ export default function AiQuestions({
               rows={2}
               value={answers[index] ?? ""}
               onChange={(e) => onChange(index, e.target.value)}
-              className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+              className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent"
             />
           </div>
         ))}

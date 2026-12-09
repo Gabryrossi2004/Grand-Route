@@ -36,21 +36,21 @@ export default function TripConfirmCard({ trips, labels }: { trips: PendingConfi
 
   if (items.length === 0 && !note) return null;
   return (
-    <section className="mb-8 rounded-3xl border border-[#cda876] bg-gradient-to-b from-[#fdf6e6] to-[#faf3e6] p-5 shadow-sm">
-      <h2 className="flex items-center gap-2 text-xl font-medium text-[#233c5e]">
-        <Plane size={20} className="text-[#c58f2d]" aria-hidden /> {labels.title}
+    <section className="mb-8 rounded-3xl border border-gr-accent bg-gradient-to-b from-[#fdf6e6] to-gr-cream p-5 shadow-sm">
+      <h2 className="flex items-center gap-2 text-xl font-medium text-gr-primary">
+        <Plane size={20} className="text-gr-accent-strong" aria-hidden /> {labels.title}
       </h2>
       {items.length > 0 && <p className="mt-1 text-sm text-slate-600">{labels.hint}</p>}
       <ul className="mt-3 flex flex-col gap-3">
         {items.map((t) => (
-          <li key={t.trip_id} className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-[#e6d7bb]">
-            <p className="font-medium text-[#233c5e]">{(t.agency_name ? labels.ask : labels.askNoAgency).replace("{trip}", t.title).replace("{agency}", t.agency_name)}</p>
+          <li key={t.trip_id} className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-gr-line">
+            <p className="font-medium text-gr-primary">{(t.agency_name ? labels.ask : labels.askNoAgency).replace("{trip}", t.title).replace("{agency}", t.agency_name)}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <button
                 type="button"
                 disabled={pending}
                 onClick={() => answer(t.trip_id, "confermato")}
-                className="rounded-full bg-[#233c5e] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#17283f] disabled:opacity-60"
+                className="rounded-full bg-gr-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-gr-primary-dark disabled:opacity-60"
               >
                 {labels.yes}
               </button>
@@ -58,7 +58,7 @@ export default function TripConfirmCard({ trips, labels }: { trips: PendingConfi
                 type="button"
                 disabled={pending}
                 onClick={() => answer(t.trip_id, "non_partito")}
-                className="rounded-full border border-[#cbbfa6] px-5 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-[#faf3e6] disabled:opacity-60"
+                className="rounded-full border border-[#cbbfa6] px-5 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-gr-cream disabled:opacity-60"
               >
                 {labels.no}
               </button>

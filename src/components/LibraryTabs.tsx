@@ -33,14 +33,14 @@ export default function LibraryTabs({
 
   return (
     <div>
-      <div className="mb-5 flex gap-1 border-b border-[#e6d7bb]">
+      <div className="mb-5 flex gap-1 border-b border-gr-line">
         {tabs.map((t) => (
           <button
             key={t.id}
             type="button"
             onClick={() => setTab(t.id)}
             className={`px-3 py-2 text-sm font-medium transition ${
-              tab === t.id ? "border-b-2 border-[#233c5e] text-[#233c5e]" : "text-slate-500 hover:text-slate-700"
+              tab === t.id ? "border-b-2 border-gr-primary text-gr-primary" : "text-slate-500 hover:text-slate-700"
             }`}
           >
             {t.label}

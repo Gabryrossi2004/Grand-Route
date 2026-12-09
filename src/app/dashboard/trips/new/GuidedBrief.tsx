@@ -62,10 +62,10 @@ function Choice({ option, active, onClick }: { option: Option; active: boolean; 
     <button
       type="button"
       onClick={onClick}
-      className={`${rowClass} ${active ? "border-[#233c5e] bg-[#233c5e]/5 text-[#233c5e]" : "border-[#e6d7bb] bg-white text-slate-700 hover:bg-[#faf3e6]"}`}
+      className={`${rowClass} ${active ? "border-gr-primary bg-gr-primary/5 text-gr-primary" : "border-gr-line bg-white text-slate-700 hover:bg-gr-cream"}`}
     >
       <span className="flex items-center gap-3">
-        {option.icon && <span className="text-[#cda876]">{option.icon}</span>}
+        {option.icon && <span className="text-gr-accent">{option.icon}</span>}
         {option.label}
       </span>
       <ChevronRight size={16} className="text-slate-300" />
@@ -81,7 +81,7 @@ function Chips({ options, value, onChange }: { options: Option[]; value: string;
           key={o.value}
           type="button"
           onClick={() => onChange(value === o.value ? "" : o.value)}
-          className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${value === o.value ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-[#e6d7bb] bg-white text-[#6b5f4a] hover:bg-[#f2e2c4]"}`}
+          className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${value === o.value ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line bg-white text-gr-muted-2 hover:bg-gr-sand"}`}
         >
           {o.label}
         </button>
@@ -127,20 +127,20 @@ export default function GuidedBrief({ onDone, onSkip }: { onDone: (brief: string
     onDone(parts.join("\n"));
   }
 
-  const inputClass = "w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-[#cda876]";
+  const inputClass = "w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-gr-accent";
 
   return (
     <div className="flex flex-col gap-4">
       <div className="flex gap-1.5" aria-label={`Passo ${step + 1} di ${STEPS}`}>
         {Array.from({ length: STEPS }, (_, i) => (
-          <span key={i} className={`h-1.5 flex-1 rounded-full ${i <= step ? "bg-[#233c5e]" : "bg-[#e6d7bb]"}`} />
+          <span key={i} className={`h-1.5 flex-1 rounded-full ${i <= step ? "bg-gr-primary" : "bg-gr-line"}`} />
         ))}
       </div>
 
       {step === 0 && (
         <>
           <div>
-            <h3 className="text-lg font-semibold text-[#233c5e]">Che tipo di viaggio cerchi?</h3>
+            <h3 className="text-lg font-semibold text-gr-primary">Che tipo di viaggio cerchi?</h3>
             <p className="text-sm text-slate-500">Scegli fino a tre cose: relax totale, cultura o belle avventure.</p>
           </div>
           <div className="flex flex-col gap-2">
@@ -162,7 +162,7 @@ export default function GuidedBrief({ onDone, onSkip }: { onDone: (brief: string
       {step === 1 && (
         <>
           <div>
-            <h3 className="text-lg font-semibold text-[#233c5e]">Dove vuoi andare?</h3>
+            <h3 className="text-lg font-semibold text-gr-primary">Dove vuoi andare?</h3>
             <p className="text-sm text-slate-500">Un paese, una regione o una città. Se non lo sai, lascia vuoto e ti propongo io qualcosa.</p>
           </div>
           <input value={destination} onChange={(e) => setDestination(e.target.value)} placeholder="Es. Messico, Sicilia, Giappone…" className={inputClass} autoFocus />
@@ -172,7 +172,7 @@ export default function GuidedBrief({ onDone, onSkip }: { onDone: (brief: string
       {step === 2 && (
         <>
           <div>
-            <h3 className="text-lg font-semibold text-[#233c5e]">Chi parte?</h3>
+            <h3 className="text-lg font-semibold text-gr-primary">Chi parte?</h3>
           </div>
           <div className="flex flex-col gap-2">
             {WHO.map((o) => (
@@ -189,7 +189,7 @@ export default function GuidedBrief({ onDone, onSkip }: { onDone: (brief: string
       {step === 3 && (
         <>
           <div>
-            <h3 className="text-lg font-semibold text-[#233c5e]">Quanto dura e quando?</h3>
+            <h3 className="text-lg font-semibold text-gr-primary">Quanto dura e quando?</h3>
           </div>
           <div>
             <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">Giorni</p>
@@ -199,12 +199,12 @@ export default function GuidedBrief({ onDone, onSkip }: { onDone: (brief: string
                   key={d}
                   type="button"
                   onClick={() => setDays(days === String(d) ? "" : String(d))}
-                  className={`rounded-full border px-3.5 py-1.5 text-sm font-semibold ${days === String(d) ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-[#e6d7bb] bg-white text-[#6b5f4a] hover:bg-[#f2e2c4]"}`}
+                  className={`rounded-full border px-3.5 py-1.5 text-sm font-semibold ${days === String(d) ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line bg-white text-gr-muted-2 hover:bg-gr-sand"}`}
                 >
                   {d}
                 </button>
               ))}
-              <input value={days} onChange={(e) => setDays(e.target.value.replace(/[^0-9]/g, "").slice(0, 2))} inputMode="numeric" placeholder="altro" className="w-20 rounded-full border border-slate-300 px-3 py-1.5 text-sm outline-none focus:border-[#cda876]" />
+              <input value={days} onChange={(e) => setDays(e.target.value.replace(/[^0-9]/g, "").slice(0, 2))} inputMode="numeric" placeholder="altro" className="w-20 rounded-full border border-slate-300 px-3 py-1.5 text-sm outline-none focus:border-gr-accent" />
             </div>
           </div>
           <input value={period} onChange={(e) => setPeriod(e.target.value.slice(0, 80))} placeholder="Periodo (es. agosto, Pasqua, a ottobre)" className={inputClass} />
@@ -214,7 +214,7 @@ export default function GuidedBrief({ onDone, onSkip }: { onDone: (brief: string
       {step === 4 && (
         <>
           <div>
-            <h3 className="text-lg font-semibold text-[#233c5e]">Come ti piace viaggiare?</h3>
+            <h3 className="text-lg font-semibold text-gr-primary">Come ti piace viaggiare?</h3>
             <p className="text-sm text-slate-500">Tutto facoltativo: se salti, Zefiro sceglie la soluzione più adatta.</p>
           </div>
           <div className="flex flex-col gap-3">
@@ -237,7 +237,7 @@ export default function GuidedBrief({ onDone, onSkip }: { onDone: (brief: string
       {step === 5 && (
         <>
           <div>
-            <h3 className="text-lg font-semibold text-[#233c5e]">Budget e ultime richieste</h3>
+            <h3 className="text-lg font-semibold text-gr-primary">Budget e ultime richieste</h3>
           </div>
           <div>
             <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">Budget</p>
@@ -266,7 +266,7 @@ export default function GuidedBrief({ onDone, onSkip }: { onDone: (brief: string
           <button
             type="button"
             onClick={step === STEPS - 1 ? finish : next}
-            className="rounded-md bg-[#233c5e] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#17283f]"
+            className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark"
           >
             {step === STEPS - 1 ? "Prepara la richiesta" : "Avanti"}
           </button>

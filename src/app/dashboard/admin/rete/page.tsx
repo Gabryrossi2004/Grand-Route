@@ -35,10 +35,10 @@ export default async function AdminNetwork({ searchParams }: { searchParams: Pro
       <Link href="/dashboard/settings" className="mb-4 flex w-fit items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-800">
         <ArrowLeft size={14} /> Impostazioni
       </Link>
-      <h1 className="mb-4 text-3xl font-medium text-[#233c5e]">Partner: verifica dei profili</h1>
+      <h1 className="mb-4 text-3xl font-medium text-gr-primary">Partner: verifica dei profili</h1>
       <div className="mb-6 flex flex-wrap gap-2">
         {TABS.map((t) => (
-          <Link key={t.key} href={`/dashboard/admin/rete?s=${t.key}`} className={`rounded-full border px-4 py-1.5 text-sm font-medium ${s === t.key ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-[#e6d7bb] bg-white text-[#233c5e]"}`}>
+          <Link key={t.key} href={`/dashboard/admin/rete?s=${t.key}`} className={`rounded-full border px-4 py-1.5 text-sm font-medium ${s === t.key ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line bg-white text-gr-primary"}`}>
             {t.label}
           </Link>
         ))}
@@ -49,8 +49,8 @@ export default async function AdminNetwork({ searchParams }: { searchParams: Pro
         {rows.map((r) => {
           const fields = isBusinessKind(r.kind) ? KIND_FIELDS[r.kind] : [];
           return (
-            <details key={r.user_id} className="rounded-2xl border border-[#e6d7bb] bg-white p-4 shadow-sm" open={s === "in_verifica"}>
-              <summary className="cursor-pointer text-base font-semibold text-[#233c5e]">
+            <details key={r.user_id} className="rounded-2xl border border-gr-line bg-white p-4 shadow-sm" open={s === "in_verifica"}>
+              <summary className="cursor-pointer text-base font-semibold text-gr-primary">
                 {r.business_name} <span className="text-sm font-normal text-slate-500">· {kindLabel(r.kind)} · {r.city}, {nameItOfCode(r.country)}</span>
               </summary>
               <dl className="mt-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
@@ -69,7 +69,7 @@ export default async function AdminNetwork({ searchParams }: { searchParams: Pro
                   return <Item key={f.key} k={f.label} v={Array.isArray(v) ? v.join(", ") : v} />;
                 })}
               </dl>
-              <p className="mt-3 whitespace-pre-line rounded-xl bg-[#faf3e6] p-3 text-sm text-slate-700">{r.description}</p>
+              <p className="mt-3 whitespace-pre-line rounded-xl bg-gr-cream p-3 text-sm text-slate-700">{r.description}</p>
               <form action={setNetworkStatus} className="mt-4 flex flex-wrap items-end gap-2">
                 <input type="hidden" name="user_id" value={r.user_id} />
                 <label className="min-w-[220px] flex-1 text-xs font-medium text-slate-600">

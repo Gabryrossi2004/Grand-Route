@@ -80,7 +80,7 @@ export default function SupplierHomeView({ me, today, hour, agendaError, agenda,
     <div className="space-y-7">
       <div>
         <p className="eyebrow">{dayLabel(today, { weekday: "long", day: "numeric", month: "long" })}</p>
-        <h1 className="mt-1 text-3xl text-[#233c5e] sm:text-4xl">
+        <h1 className="mt-1 text-3xl text-gr-primary sm:text-4xl">
           {greetingFor(hour)}
           {p?.business_name ? `, ${p.business_name}` : ""}
         </h1>
@@ -88,7 +88,7 @@ export default function SupplierHomeView({ me, today, hour, agendaError, agenda,
 
       {showWelcome && <WelcomeZefiro steps={steps} reopen={reopenStart} />}
       {!showWelcome && onboarding && !progressOf(steps).complete && (
-        <Link href="/rete/home?iniziare=1" className="inline-block text-xs font-medium text-[#756548] hover:text-[#233c5e] hover:underline">Rivedi i primi passi con Zefiro</Link>
+        <Link href="/rete/home?iniziare=1" className="inline-block text-xs font-medium text-gr-muted hover:text-gr-primary hover:underline">Rivedi i primi passi con Zefiro</Link>
       )}
 
       {agendaError && (
@@ -100,7 +100,7 @@ export default function SupplierHomeView({ me, today, hour, agendaError, agenda,
       {/* Cose da fare */}
       <section>
         {tiles.length === 0 ? (
-          <p className="flex items-center gap-2 rounded-2xl border border-[#e6d7bb] bg-white px-4 py-3 text-base text-slate-700">
+          <p className="flex items-center gap-2 rounded-2xl border border-gr-line bg-white px-4 py-3 text-base text-slate-700">
             <CheckCircle2 size={20} className="shrink-0 text-emerald-600" /> Nessuna richiesta in sospeso: è tutto in ordine.
           </p>
         ) : (
@@ -110,10 +110,10 @@ export default function SupplierHomeView({ me, today, hour, agendaError, agenda,
                 key={t.label}
                 href={t.href}
                 className={`flex min-h-24 flex-col justify-between rounded-2xl border p-3.5 transition active:scale-[0.98] ${
-                  t.urgent ? "border-[#c58f2d] bg-[#fff8ea] hover:bg-[#fdf0d6]" : "border-[#e6d7bb] bg-white hover:bg-[#faf3e6]"
+                  t.urgent ? "border-gr-accent-strong bg-[#fff8ea] hover:bg-[#fdf0d6]" : "border-gr-line bg-white hover:bg-gr-cream"
                 }`}
               >
-                <span className={`flex items-center justify-between ${t.urgent ? "text-[#9a6412]" : "text-[#233c5e]"}`}>
+                <span className={`flex items-center justify-between ${t.urgent ? "text-[#9a6412]" : "text-gr-primary"}`}>
                   <span className="text-3xl font-semibold leading-none">{t.count}</span>
                   {t.icon}
                 </span>
@@ -126,7 +126,7 @@ export default function SupplierHomeView({ me, today, hour, agendaError, agenda,
 
       {toConfirm.length > 0 && (
         <section id="da-confermare" className="scroll-mt-24">
-          <h2 className="mb-2 text-lg font-semibold text-[#233c5e]">Da confermare</h2>
+          <h2 className="mb-2 text-lg font-semibold text-gr-primary">Da confermare</h2>
           <div className="space-y-3">
             {toConfirm.map((r) => (
               <ServiceCard key={r.id} row={r} me={user.id} today={today} showDate />
@@ -137,7 +137,7 @@ export default function SupplierHomeView({ me, today, hour, agendaError, agenda,
 
       {toMarkDone.length > 0 && (
         <section id="da-segnare" className="scroll-mt-24">
-          <h2 className="mb-1 text-lg font-semibold text-[#233c5e]">Da segnare come svolti</h2>
+          <h2 className="mb-1 text-lg font-semibold text-gr-primary">Da segnare come svolti</h2>
           <p className="mb-2 text-sm text-slate-600">Conferma i servizi che hai fatto: l&apos;agenzia lo vede e puoi poi fatturarli.</p>
           <div className="space-y-3">
             {toMarkDone.map((r) => (
@@ -149,20 +149,20 @@ export default function SupplierHomeView({ me, today, hour, agendaError, agenda,
 
       <section>
         <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h2 className="text-lg font-semibold text-[#233c5e]">Oggi</h2>
+          <h2 className="text-lg font-semibold text-gr-primary">Oggi</h2>
           <span className="flex items-center gap-4">
             {todayRows.length > 0 && (
-              <Link href="/rete/giorno" className="inline-flex min-h-9 items-center gap-1 text-sm font-semibold text-[#233c5e] underline">
+              <Link href="/rete/giorno" className="inline-flex min-h-9 items-center gap-1 text-sm font-semibold text-gr-primary underline">
                 <ClipboardList size={15} /> Foglio del giorno
               </Link>
             )}
-            <Link href="/rete/agenda" className="inline-flex min-h-9 items-center gap-1 text-sm font-medium text-[#233c5e] underline">
+            <Link href="/rete/agenda" className="inline-flex min-h-9 items-center gap-1 text-sm font-medium text-gr-primary underline">
               <CalendarDays size={15} /> Agenda
             </Link>
           </span>
         </div>
         {todayRows.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-[#e6d7bb] bg-white/60 px-4 py-4 text-sm text-slate-600">Oggi non hai servizi in programma.</p>
+          <p className="rounded-2xl border border-dashed border-gr-line bg-white/60 px-4 py-4 text-sm text-slate-600">Oggi non hai servizi in programma.</p>
         ) : (
           <div className="space-y-3">
             {todayRows.map((r) => (
@@ -174,7 +174,7 @@ export default function SupplierHomeView({ me, today, hour, agendaError, agenda,
 
       {upcoming.length > 0 && (
         <section>
-          <h2 className="mb-2 text-lg font-semibold text-[#233c5e]">Prossimi 7 giorni</h2>
+          <h2 className="mb-2 text-lg font-semibold text-gr-primary">Prossimi 7 giorni</h2>
           <div className="space-y-4">
             {upcoming.map((g) => (
               <div key={g.day}>
@@ -187,33 +187,33 @@ export default function SupplierHomeView({ me, today, hour, agendaError, agenda,
               </div>
             ))}
           </div>
-          <Link href="/rete/agenda" className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#233c5e]">
+          <Link href="/rete/agenda" className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-gr-primary">
             Apri l&apos;agenda completa <ArrowRight size={15} />
           </Link>
         </section>
       )}
 
       {p && missing > 0 && (
-        <section className="rounded-2xl border border-[#e6d7bb] bg-white p-4">
-          <h2 className="flex items-center gap-2 text-lg font-semibold text-[#233c5e]"><BadgeCheck size={19} /> La tua vetrina</h2>
+        <section className="rounded-2xl border border-gr-line bg-white p-4">
+          <h2 className="flex items-center gap-2 text-lg font-semibold text-gr-primary"><BadgeCheck size={19} /> La tua vetrina</h2>
           <p className="mt-1 text-sm text-slate-600">Le agenzie scelgono più volentieri chi ha una scheda completa. Ti mancano {missing === 1 ? "1 cosa" : `${missing} cose`}:</p>
           <ul className="mt-2 grid gap-1.5 text-sm sm:grid-cols-2">
             {checks.map((c) => (
               <li key={c.label} className={`flex items-center gap-2 ${c.ok ? "text-slate-500" : "font-medium text-slate-800"}`}>
-                {c.ok ? <CheckCircle2 size={16} className="shrink-0 text-emerald-600" /> : <Circle size={16} className="shrink-0 text-[#c58f2d]" />} {c.label}
+                {c.ok ? <CheckCircle2 size={16} className="shrink-0 text-emerald-600" /> : <Circle size={16} className="shrink-0 text-gr-accent-strong" />} {c.label}
               </li>
             ))}
           </ul>
-          <Link href="/rete/profilo" className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[#233c5e] px-4 text-sm font-semibold text-white hover:bg-[#17283f]">
+          <Link href="/rete/profilo" className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-gr-primary px-4 text-sm font-semibold text-white hover:bg-gr-primary-dark">
             Completa il profilo <ArrowRight size={15} />
           </Link>
         </section>
       )}
       {!p && (
-        <section className="rounded-2xl border border-[#c58f2d] bg-[#fff8ea] p-4">
-          <h2 className="text-lg font-semibold text-[#233c5e]">Completa il tuo profilo</h2>
+        <section className="rounded-2xl border border-gr-accent-strong bg-[#fff8ea] p-4">
+          <h2 className="text-lg font-semibold text-gr-primary">Completa il tuo profilo</h2>
           <p className="mt-1 text-sm text-slate-700">Senza profilo le agenzie non ti trovano nell&apos;elenco dei Partner.</p>
-          <Link href="/rete/profilo" className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[#233c5e] px-4 text-sm font-semibold text-white hover:bg-[#17283f]">
+          <Link href="/rete/profilo" className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-gr-primary px-4 text-sm font-semibold text-white hover:bg-gr-primary-dark">
             Compila il profilo <ArrowRight size={15} />
           </Link>
         </section>
@@ -231,7 +231,7 @@ export default function SupplierHomeView({ me, today, hour, agendaError, agenda,
           { href: "/rete", label: "Trova altri partner", icon: <Search size={18} /> },
           { href: "/rete/invita", label: "Invita un collega: −20% per 3 mesi", icon: <Users size={18} /> },
         ].map((q) => (
-          <Link key={q.href} href={q.href} className="flex min-h-12 items-center gap-2.5 rounded-2xl border border-[#e6d7bb] bg-white px-4 text-sm font-semibold text-[#233c5e] transition hover:bg-[#faf3e6] active:scale-[0.98]">
+          <Link key={q.href} href={q.href} className="flex min-h-12 items-center gap-2.5 rounded-2xl border border-gr-line bg-white px-4 text-sm font-semibold text-gr-primary transition hover:bg-gr-cream active:scale-[0.98]">
             {q.icon} {q.label}
           </Link>
         ))}

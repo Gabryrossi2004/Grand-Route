@@ -110,7 +110,7 @@ export default function AgencyGlobeView({ trips, pending }: { trips: AgencyTrip[
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-2">
-        <div className="flex overflow-hidden rounded-full border border-[#e6d7bb] bg-white text-sm" role="group" aria-label="Quali viaggi contare">
+        <div className="flex overflow-hidden rounded-full border border-gr-line bg-white text-sm" role="group" aria-label="Quali viaggi contare">
           {MODES.map((m) => (
             <button
               key={m.id}
@@ -118,7 +118,7 @@ export default function AgencyGlobeView({ trips, pending }: { trips: AgencyTrip[
               title={m.hint}
               onClick={() => setMode(m.id)}
               aria-pressed={mode === m.id}
-              className={`px-3.5 py-1.5 font-medium transition ${mode === m.id ? "bg-[#233c5e] text-white" : "text-[#1d2b40] hover:bg-[#f6eedc]"}`}
+              className={`px-3.5 py-1.5 font-medium transition ${mode === m.id ? "bg-gr-primary text-white" : "text-gr-primary-ink hover:bg-[#f6eedc]"}`}
             >
               {m.label}
             </button>
@@ -128,7 +128,7 @@ export default function AgencyGlobeView({ trips, pending }: { trips: AgencyTrip[
           value={year}
           onChange={(e) => setYear(e.target.value)}
           aria-label="Anno di partenza"
-          className="rounded-full border border-[#e6d7bb] bg-white px-3 py-1.5 text-sm"
+          className="rounded-full border border-gr-line bg-white px-3 py-1.5 text-sm"
         >
           <option value="all">Tutti gli anni</option>
           {years.map((y) => (
@@ -138,8 +138,8 @@ export default function AgencyGlobeView({ trips, pending }: { trips: AgencyTrip[
           ))}
         </select>
         <p className="text-sm text-slate-600">
-          <strong className="text-[#233c5e]">{filtered.length}</strong> {filtered.length === 1 ? "viaggio" : "viaggi"} in{" "}
-          <strong className="text-[#233c5e]">{ranking.length}</strong> {ranking.length === 1 ? "paese" : "paesi"}
+          <strong className="text-gr-primary">{filtered.length}</strong> {filtered.length === 1 ? "viaggio" : "viaggi"} in{" "}
+          <strong className="text-gr-primary">{ranking.length}</strong> {ranking.length === 1 ? "paese" : "paesi"}
           {mode !== "all" && totalValue > 0 ? ` · ${euro(totalValue)} di incassi` : ""}
         </p>
       </div>
@@ -165,22 +165,22 @@ export default function AgencyGlobeView({ trips, pending }: { trips: AgencyTrip[
           onRegionChange={regionChanged}
         />
 
-        <aside className="flex flex-col gap-2 rounded-2xl border border-[#e6d7bb] bg-white/80 p-4">
+        <aside className="flex flex-col gap-2 rounded-2xl border border-gr-line bg-white/80 p-4">
           <button
             type="button"
             onClick={() => {
               setItaly({ region: null, zone: null });
               setRegionReq({ code: null, nonce: Date.now() });
             }}
-            className="mb-2 flex items-center gap-3 rounded-xl border border-[#c58f2d] bg-[#faf3e6] px-3 py-2.5 text-left text-sm hover:bg-[#f6eedc]"
+            className="mb-2 flex items-center gap-3 rounded-xl border border-gr-accent-strong bg-gr-cream px-3 py-2.5 text-left text-sm hover:bg-[#f6eedc]"
           >
             <span className="text-2xl leading-none">🇮🇹</span>
             <span>
-              <span className="block font-semibold text-[#233c5e]">Italia, regione per regione</span>
+              <span className="block font-semibold text-gr-primary">Italia, regione per regione</span>
               <span className="block text-xs text-slate-500">20 regioni e le loro zone, con schede pronte per l&apos;incoming</span>
             </span>
           </button>
-          <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-[#233c5e]">Classifica dei paesi</h2>
+          <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-gr-primary">Classifica dei paesi</h2>
           {ranking.length === 0 ? (
             <p className="text-sm text-slate-600">
               Nessun viaggio con questi filtri. {mode === "sold" ? "Prova «Confermati» o «Tutti» per vedere anche i viaggi non ancora saldati." : ""}
@@ -198,8 +198,8 @@ export default function AgencyGlobeView({ trips, pending }: { trips: AgencyTrip[
                     >
                       <span className="w-5 text-right text-xs text-slate-400">{i + 1}</span>
                       <span className="text-lg leading-none">{flagOf(r.code)}</span>
-                      <span className="min-w-0 flex-1 truncate font-medium text-[#1d2b40]">{nameItOfCode(r.code)}</span>
-                      <span className="rounded-full bg-[#233c5e] px-2 py-0.5 text-xs font-bold text-white">{r.count}</span>
+                      <span className="min-w-0 flex-1 truncate font-medium text-gr-primary-ink">{nameItOfCode(r.code)}</span>
+                      <span className="rounded-full bg-gr-primary px-2 py-0.5 text-xs font-bold text-white">{r.count}</span>
                       {mode !== "all" && r.value > 0 && <span className="w-16 text-right text-xs text-slate-500">{euro(r.value)}</span>}
                     </button>
                   </li>

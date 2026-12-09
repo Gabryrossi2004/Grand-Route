@@ -18,9 +18,9 @@ export default async function ClientLoyaltyCard({ clientId, ownerId }: { clientI
   ]);
   if (error || !loyalty?.enabled) {
     return (
-      <section className="rounded-2xl border border-dashed border-[#e6d7bb] bg-white/60 p-4 text-sm text-slate-600">
-        <Gift size={16} className="mr-1 inline text-[#c58f2d]" /> Premia i clienti fedeli con punti e offerte riservate:{" "}
-        <Link href="/dashboard/settings/vantaggi" className="font-medium text-[#233c5e] underline">
+      <section className="rounded-2xl border border-dashed border-gr-line bg-white/60 p-4 text-sm text-slate-600">
+        <Gift size={16} className="mr-1 inline text-gr-accent-strong" /> Premia i clienti fedeli con punti e offerte riservate:{" "}
+        <Link href="/dashboard/settings/vantaggi" className="font-medium text-gr-primary underline">
           attiva i vantaggi per i clienti
         </Link>
         .
@@ -36,15 +36,15 @@ export default async function ClientLoyaltyCard({ clientId, ownerId }: { clientI
   const bonus = adjs.reduce((s, a) => s + a.points, 0);
   const points = pointsFrom(paid, Number(loyalty.euros_per_point), bonus);
   const { current, next } = levelFor(points, parseLevels(loyalty.levels));
-  const input = "rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:border-[#cda876]";
+  const input = "rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:border-gr-accent";
 
   return (
-    <section className="rounded-2xl border border-[#e6d7bb] bg-white p-4">
+    <section className="rounded-2xl border border-gr-line bg-white p-4">
       <h2 className="flex items-center gap-2 text-lg font-semibold text-slate-900">
-        <Gift size={18} className="text-[#c58f2d]" /> Punti fedeltà
+        <Gift size={18} className="text-gr-accent-strong" /> Punti fedeltà
       </h2>
       <p className="mt-1 text-sm text-slate-700">
-        <strong className="text-2xl text-[#233c5e]">{points}</strong> punti{current ? ` · livello «${current.name}»` : ""}
+        <strong className="text-2xl text-gr-primary">{points}</strong> punti{current ? ` · livello «${current.name}»` : ""}
         {next ? <span className="text-slate-500"> · mancano {next.min - points} punti per «{next.name}»</span> : null}
       </p>
       <p className="text-xs text-slate-500">
@@ -57,7 +57,7 @@ export default async function ClientLoyaltyCard({ clientId, ownerId }: { clientI
         </select>
         <input name="points" type="number" min="1" required placeholder="Punti" className={`${input} w-24`} />
         <input name="reason" required maxLength={200} placeholder="Motivo (es. ha presentato un amico)" className={`${input} min-w-0 flex-1`} />
-        <SubmitButton pendingLabel="…" className="rounded-lg bg-[#233c5e] px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-60">
+        <SubmitButton pendingLabel="…" className="rounded-lg bg-gr-primary px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-60">
           Registra
         </SubmitButton>
       </form>

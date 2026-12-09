@@ -55,22 +55,22 @@ export default function AgendaView({
     const s = q.toString();
     return s ? `/rete/agenda?${s}` : "/rete/agenda";
   };
-  const navBtn = "inline-flex h-11 min-w-11 items-center justify-center rounded-xl border border-[#e6d7bb] bg-white px-3 text-sm font-semibold text-[#233c5e] transition hover:bg-[#faf3e6] active:scale-[0.97]";
+  const navBtn = "inline-flex h-11 min-w-11 items-center justify-center rounded-xl border border-gr-line bg-white px-3 text-sm font-semibold text-gr-primary transition hover:bg-gr-cream active:scale-[0.97]";
 
   return (
     <div>
       <p className="eyebrow">Partner</p>
-      <h1 className="mt-1 text-3xl text-[#233c5e]">Agenda</h1>
+      <h1 className="mt-1 text-3xl text-gr-primary">Agenda</h1>
 
       {/* Settimana / Mese e spostamento */}
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <div className="flex rounded-xl border border-[#e6d7bb] bg-white p-1">
+        <div className="flex rounded-xl border border-gr-line bg-white p-1">
           {(["settimana", "mese"] as const).map((k) => (
             <Link
               key={k}
               href={link({ vista: k, data: refDate })}
               aria-current={vista === k ? "page" : undefined}
-              className={`rounded-lg px-4 py-2 text-sm font-semibold capitalize transition ${vista === k ? "bg-[#233c5e] text-white" : "text-[#6b5f4a] hover:bg-[#faf3e6]"}`}
+              className={`rounded-lg px-4 py-2 text-sm font-semibold capitalize transition ${vista === k ? "bg-gr-primary text-white" : "text-gr-muted-2 hover:bg-gr-cream"}`}
             >
               {k}
             </Link>
@@ -83,7 +83,7 @@ export default function AgendaView({
         </div>
       </div>
       <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-xl font-semibold capitalize text-[#233c5e]">{title}</h2>
+        <h2 className="text-xl font-semibold capitalize text-gr-primary">{title}</h2>
         <p className="text-sm text-slate-600">
           {inPeriod.length === 1 ? "1 servizio" : `${inPeriod.length} servizi`}
           {[...totals.entries()].map(([c, n]) => ` · ${fmtMoney(n, c)}`).join("")}
@@ -107,11 +107,11 @@ export default function AgendaView({
             const isToday = d === today;
             return (
               <section key={d} id={`giorno-${d}`} className="scroll-mt-24">
-                <p className={`mb-1.5 flex items-center gap-2 text-sm font-semibold capitalize ${isToday ? "text-[#233c5e]" : "text-slate-600"}`}>
+                <p className={`mb-1.5 flex items-center gap-2 text-sm font-semibold capitalize ${isToday ? "text-gr-primary" : "text-slate-600"}`}>
                   {dayLabel(d)}
-                  {isToday && <span className="rounded-full bg-[#233c5e] px-2 py-0.5 text-[11px] font-semibold normal-case text-white">Oggi</span>}
+                  {isToday && <span className="rounded-full bg-gr-primary px-2 py-0.5 text-[11px] font-semibold normal-case text-white">Oggi</span>}
                   {items.length > 0 && (
-                    <Link href={`/rete/giorno?data=${d}`} className="ml-auto inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[#e6d7bb] bg-white px-2.5 text-xs font-semibold normal-case text-[#233c5e] hover:bg-[#faf3e6]">
+                    <Link href={`/rete/giorno?data=${d}`} className="ml-auto inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-gr-line bg-white px-2.5 text-xs font-semibold normal-case text-gr-primary hover:bg-gr-cream">
                       <ClipboardList size={14} aria-hidden /> Foglio del giorno
                     </Link>
                   )}
@@ -129,7 +129,7 @@ export default function AgendaView({
                   </div>
                 )}
                 {items.length === 0 ? (
-                  <p className="rounded-xl border border-dashed border-[#e6d7bb] px-3 py-2 text-sm text-slate-400">{dayEvents.some((e) => e.kind === "non_disponibile") ? "Giorno libero da servizi" : "Nessun servizio"}</p>
+                  <p className="rounded-xl border border-dashed border-gr-line px-3 py-2 text-sm text-slate-400">{dayEvents.some((e) => e.kind === "non_disponibile") ? "Giorno libero da servizi" : "Nessun servizio"}</p>
                 ) : (
                   <div className="space-y-3">
                     {items.map((r) => (
@@ -142,8 +142,8 @@ export default function AgendaView({
           })}
         </div>
       ) : (
-        <div className="mt-4 overflow-hidden rounded-2xl border border-[#e6d7bb] bg-white">
-          <div className="grid grid-cols-7 border-b border-[#e6d7bb] bg-[#faf3e6] text-center text-xs font-semibold uppercase text-[#a08a5e]">
+        <div className="mt-4 overflow-hidden rounded-2xl border border-gr-line bg-white">
+          <div className="grid grid-cols-7 border-b border-gr-line bg-gr-cream text-center text-xs font-semibold uppercase text-gr-muted-3">
             {WEEKDAYS.map((w) => (
               <div key={w} className="py-2">{w}</div>
             ))}
@@ -160,9 +160,9 @@ export default function AgendaView({
                 <Link
                   key={d}
                   href={`${link({ vista: "settimana", data: d })}#giorno-${d}`}
-                  className={`min-h-16 border-b border-r border-[#f2e2c4] p-1 text-left transition hover:bg-[#faf3e6] sm:min-h-24 sm:p-1.5 ${off ? "bg-[repeating-linear-gradient(135deg,#efe6d2_0,#efe6d2_5px,#fbf8f1_5px,#fbf8f1_10px)]" : other ? "bg-[#fbf8f1] text-slate-400" : ""}`}
+                  className={`min-h-16 border-b border-r border-gr-sand p-1 text-left transition hover:bg-gr-cream sm:min-h-24 sm:p-1.5 ${off ? "bg-[repeating-linear-gradient(135deg,#efe6d2_0,#efe6d2_5px,#fbf8f1_5px,#fbf8f1_10px)]" : other ? "bg-[#fbf8f1] text-slate-400" : ""}`}
                 >
-                  <span className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold ${d === today ? "bg-[#233c5e] text-white" : ""}`}>
+                  <span className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold ${d === today ? "bg-gr-primary text-white" : ""}`}>
                     {Number(d.slice(8, 10))}
                   </span>
                   {(off || note) && (

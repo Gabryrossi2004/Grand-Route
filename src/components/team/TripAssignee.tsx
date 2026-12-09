@@ -34,9 +34,9 @@ export default function TripAssignee({
   }
 
   return (
-    <div className="flex w-fit max-w-full flex-wrap items-center gap-2 rounded-2xl border border-[#e6d7bb] bg-white px-4 py-2.5 text-sm shadow-sm">
-      <UserRound size={16} className="text-[#c58f2d]" aria-hidden />
-      <label htmlFor="trip-assignee" className="font-medium text-[#233c5e]">
+    <div className="flex w-fit max-w-full flex-wrap items-center gap-2 rounded-2xl border border-gr-line bg-white px-4 py-2.5 text-sm shadow-sm">
+      <UserRound size={16} className="text-gr-accent-strong" aria-hidden />
+      <label htmlFor="trip-assignee" className="font-medium text-gr-primary">
         Lo segue
       </label>
       <select
@@ -44,7 +44,7 @@ export default function TripAssignee({
         value={value}
         disabled={pending}
         onChange={(e) => save(e.target.value)}
-        className="rounded-full border border-[#e6d7bb] bg-[#faf3e6] px-3 py-1 text-sm text-[#233c5e] outline-none focus:border-[#cda876] disabled:opacity-60"
+        className="rounded-full border border-gr-line bg-gr-cream px-3 py-1 text-sm text-gr-primary outline-none focus:border-gr-accent disabled:opacity-60"
       >
         <option value="">Nessuno</option>
         {people.map((p) => (
@@ -55,7 +55,7 @@ export default function TripAssignee({
         ))}
       </select>
       {value !== currentUserId && (
-        <button type="button" disabled={pending} onClick={() => save(currentUserId)} className="text-xs font-medium text-[#233c5e] hover:underline disabled:opacity-60">
+        <button type="button" disabled={pending} onClick={() => save(currentUserId)} className="text-xs font-medium text-gr-primary hover:underline disabled:opacity-60">
           Lo seguo io
         </button>
       )}

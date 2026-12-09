@@ -33,10 +33,10 @@ export default async function TripsPage() {
   return (
     <div>
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-3xl font-medium tracking-tight text-[#233c5e]">Viaggi</h1>
+        <h1 className="text-3xl font-medium tracking-tight text-gr-primary">Viaggi</h1>
         <Link
           href="/dashboard/trips/new"
-          className="rounded-lg bg-[#233c5e] px-6 py-3 text-base font-semibold text-white shadow-sm shadow-[#e6d7bb] transition hover:bg-[#17283f]"
+          className="rounded-lg bg-gr-primary px-6 py-3 text-base font-semibold text-white shadow-sm shadow-gr-line transition hover:bg-gr-primary-dark"
         >
           + Nuovo viaggio
         </Link>

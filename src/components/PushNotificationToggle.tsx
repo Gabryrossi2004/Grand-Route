@@ -129,7 +129,7 @@ export default function PushNotificationToggle() {
         type="button"
         onClick={status === "on" ? disable : enable}
         disabled={pending}
-        className="flex items-center gap-2 rounded-lg border border-[#e6d7bb] bg-white px-3 py-2 text-sm font-medium text-[#233c5e] transition hover:bg-[#faf3e6] disabled:opacity-60"
+        className="flex items-center gap-2 rounded-lg border border-gr-line bg-white px-3 py-2 text-sm font-medium text-gr-primary transition hover:bg-gr-cream disabled:opacity-60"
       >
         {status === "on" ? <BellOff size={16} /> : <BellRing size={16} />}
         {pending ? t("common.wait") : status === "on" ? t("push.disable") : t("push.enable")}
@@ -145,7 +145,7 @@ export default function PushNotificationToggle() {
             setPending(false);
             setTestMsg(r.ok ? "Notifica inviata: dovrebbe arrivare tra pochi secondi." : (r.error ?? "Errore"));
           }}
-          className="mt-2 block text-xs font-medium text-[#233c5e] underline disabled:opacity-60"
+          className="mt-2 block text-xs font-medium text-gr-primary underline disabled:opacity-60"
         >
           Invia una notifica di prova
         </button>
@@ -162,7 +162,7 @@ export default function PushNotificationToggle() {
             setPending(false);
             setTestMsg(r.ok ? "Notifica inviata solo a quest'app: dovrebbe arrivare tra pochi secondi." : (r.error ?? "Errore"));
           }}
-          className="mt-1 block text-xs font-medium text-[#233c5e] underline disabled:opacity-60"
+          className="mt-1 block text-xs font-medium text-gr-primary underline disabled:opacity-60"
         >
           Prova una notifica solo per quest&apos;app
         </button>

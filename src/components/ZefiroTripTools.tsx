@@ -22,9 +22,9 @@ import {
 
 type Tool = "describe" | "checklist" | "suggest" | null;
 
-const btnPrimary = "rounded-md bg-[#233c5e] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#17283f] disabled:opacity-50";
+const btnPrimary = "rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-50";
 const btnGhost = "rounded-md px-3 py-1.5 text-sm font-medium text-slate-500 hover:bg-slate-50 disabled:opacity-60";
-const inputClass = "w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]";
+const inputClass = "w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent";
 
 // Tre strumenti di Zefiro dentro il viaggio: completa le descrizioni, checklist, suggerisci attività.
 // Si aprono dal personaggio o dal menu «Zefiro» dell'itinerario.
@@ -146,7 +146,7 @@ function DescribeModal({ tripId, mode, promptStyles, missing, onClose }: { tripI
           <ul className="flex max-h-[50vh] flex-col gap-2 overflow-y-auto pr-1">
             {items.map((i) => (
               <li key={i.id}>
-                <label className={`flex cursor-pointer items-start gap-2.5 rounded-lg border p-3 ${i.keep ? "border-[#cda876] bg-[#faf3e6]/60" : "border-slate-200 opacity-70"}`}>
+                <label className={`flex cursor-pointer items-start gap-2.5 rounded-lg border p-3 ${i.keep ? "border-gr-accent bg-gr-cream/60" : "border-slate-200 opacity-70"}`}>
                   <input type="checkbox" checked={i.keep} onChange={(e) => setItems((prev) => prev?.map((x) => (x.id === i.id ? { ...x, keep: e.target.checked } : x)) ?? null)} className="mt-0.5 h-4 w-4 shrink-0" />
                   <span className="min-w-0 text-sm text-slate-800">
                     <span className="block text-xs font-semibold text-slate-500">
@@ -269,7 +269,7 @@ function ChecklistModal({ tripId, onClose }: { tripId: string; onClose: () => vo
           <ul className="flex max-h-[50vh] flex-col gap-1.5 overflow-y-auto pr-1">
             {items.map((i, index) => (
               <li key={index}>
-                <label className={`flex cursor-pointer items-start gap-2.5 rounded-lg border px-3 py-2 ${i.keep ? "border-[#cda876] bg-[#faf3e6]/60" : "border-slate-200 opacity-70"}`}>
+                <label className={`flex cursor-pointer items-start gap-2.5 rounded-lg border px-3 py-2 ${i.keep ? "border-gr-accent bg-gr-cream/60" : "border-slate-200 opacity-70"}`}>
                   <input type="checkbox" checked={i.keep} onChange={(e) => setItems((prev) => prev?.map((x, j) => (j === index ? { ...x, keep: e.target.checked } : x)) ?? null)} className="mt-0.5 h-4 w-4 shrink-0" />
                   <span className="text-sm text-slate-800">{i.label}</span>
                 </label>
@@ -378,7 +378,7 @@ function SuggestModal({ tripId, mode, days, promptStyles, onClose }: { tripId: s
               const meta = activityTypes[s.activity_type];
               return (
                 <li key={index}>
-                  <label className={`flex cursor-pointer items-start gap-2.5 rounded-lg border p-3 ${s.keep ? "border-[#cda876] bg-[#faf3e6]/60" : "border-slate-200"}`}>
+                  <label className={`flex cursor-pointer items-start gap-2.5 rounded-lg border p-3 ${s.keep ? "border-gr-accent bg-gr-cream/60" : "border-slate-200"}`}>
                     <input type="checkbox" checked={s.keep} onChange={(e) => setItems((prev) => prev?.map((x, j) => (j === index ? { ...x, keep: e.target.checked } : x)) ?? null)} className="mt-0.5 h-4 w-4 shrink-0" />
                     <span className="min-w-0 text-sm text-slate-800">
                       <span className="flex flex-wrap items-center gap-2">

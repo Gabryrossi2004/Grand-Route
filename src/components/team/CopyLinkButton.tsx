@@ -18,7 +18,7 @@ export default function CopyLinkButton({ link, label = "Copia il link" }: { link
     <button
       type="button"
       onClick={copy}
-      className="inline-flex items-center gap-1.5 rounded-full border border-[#e6d7bb] bg-white px-3 py-1.5 text-xs font-medium text-[#233c5e] transition hover:bg-[#faf3e6]"
+      className="inline-flex items-center gap-1.5 rounded-full border border-gr-line bg-white px-3 py-1.5 text-xs font-medium text-gr-primary transition hover:bg-gr-cream"
     >
       <Copy size={13} aria-hidden /> {done ? "Copiato!" : label}
     </button>

@@ -6,7 +6,7 @@ import { cleanCode } from "@/lib/mfa";
 import { verifyAnyDevice } from "@/lib/mfaClient";
 
 const field =
-  "w-full rounded-lg border border-slate-300 px-3 py-3 text-center text-2xl font-semibold tracking-[0.4em] text-slate-900 outline-none transition focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]";
+  "w-full rounded-lg border border-slate-300 px-3 py-3 text-center text-2xl font-semibold tracking-[0.4em] text-slate-900 outline-none transition focus:border-gr-accent focus:ring-2 focus:ring-gr-sand";
 
 const MESSAGES = {
   wrong: "Codice non corretto. Controlla che sia quello attuale (cambia ogni 30 secondi) e che l'ora del telefono sia automatica.",
@@ -58,14 +58,14 @@ export default function VerifyForm({ dest, door }: { dest: string; door: string 
         <button
           type="submit"
           disabled={pending}
-          className="rounded-lg bg-[#233c5e] px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-[#e6d7bb] transition hover:bg-[#17283f] disabled:opacity-60"
+          className="rounded-lg bg-gr-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-gr-line transition hover:bg-gr-primary-dark disabled:opacity-60"
         >
           {pending ? "Controllo…" : "Conferma"}
         </button>
       </form>
       <form action={leaveVerify} className="mt-5 text-center">
         <input type="hidden" name="door" value={door} />
-        <button type="submit" className="text-xs font-medium text-slate-500 underline underline-offset-2 hover:text-[#233c5e]">
+        <button type="submit" className="text-xs font-medium text-slate-500 underline underline-offset-2 hover:text-gr-primary">
           Esci e usa un altro account
         </button>
       </form>

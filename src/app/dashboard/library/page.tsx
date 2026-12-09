@@ -28,7 +28,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
   return (
     <div>
       <div className="mb-1 flex items-center justify-between">
-        <h1 className="text-3xl font-medium tracking-tight text-[#233c5e]">Libreria</h1>
+        <h1 className="text-3xl font-medium tracking-tight text-gr-primary">Libreria</h1>
       </div>
       <p className="mb-6 text-sm text-slate-500">
         I Blocchi sono le attività salvate per riusarle in altri viaggi (apri un&apos;attività e clicca l&apos;icona

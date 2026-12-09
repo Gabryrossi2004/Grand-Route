@@ -20,8 +20,8 @@ type Offer = { id: string; kind?: string; active: boolean; valid_until: string |
 
 function Card({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border border-[#e6d7bb] bg-white p-5">
-      <h2 className="text-lg font-semibold text-[#233c5e]">{title}</h2>
+    <section className="rounded-2xl border border-gr-line bg-white p-5">
+      <h2 className="text-lg font-semibold text-gr-primary">{title}</h2>
       {note ? <p className="mb-3 text-xs text-slate-500">{note}</p> : <div className="mb-3" />}
       {children}
     </section>
@@ -30,9 +30,9 @@ function Card({ title, note, children }: { title: string; note?: string; childre
 
 function Kpi({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
-    <div className="rounded-2xl border border-[#e6d7bb] bg-white px-4 py-3">
+    <div className="rounded-2xl border border-gr-line bg-white px-4 py-3">
       <p className="text-xs font-medium text-slate-500">{label}</p>
-      <p className="mt-0.5 text-2xl font-semibold text-[#233c5e]">{value}</p>
+      <p className="mt-0.5 text-2xl font-semibold text-gr-primary">{value}</p>
       {sub && <p className="mt-0.5 text-xs text-slate-500">{sub}</p>}
     </div>
   );
@@ -161,13 +161,13 @@ export default async function BenefitsStatsPage() {
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-5">
       <div>
-        <Link href="/dashboard/statistiche" className="mb-2 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-[#233c5e]">
+        <Link href="/dashboard/statistiche" className="mb-2 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-gr-primary">
           <ArrowLeft size={14} /> Statistiche
         </Link>
-        <h1 className="text-3xl font-medium tracking-tight text-[#233c5e]">Statistiche sui vantaggi</h1>
+        <h1 className="text-3xl font-medium tracking-tight text-gr-primary">Statistiche sui vantaggi</h1>
         <p className="mt-1 text-sm text-slate-600">
           Quanto funziona il programma fedeltà, gli amici presentati e le offerte riservate. I numeri si calcolano dai pagamenti registrati come incassati e dai viaggi collegati ai clienti.{" "}
-          <Link href="/dashboard/settings/vantaggi" className="font-medium text-[#233c5e] underline decoration-dotted">
+          <Link href="/dashboard/settings/vantaggi" className="font-medium text-gr-primary underline decoration-dotted">
             Imposta i vantaggi
           </Link>
         </p>
@@ -186,7 +186,7 @@ export default async function BenefitsStatsPage() {
       )}
 
       {nothingYet ? (
-        <p className="rounded-2xl border border-[#e6d7bb] bg-white p-5 text-sm text-slate-600">Le statistiche compariranno quando avrai i primi clienti con viaggi.</p>
+        <p className="rounded-2xl border border-gr-line bg-white p-5 text-sm text-slate-600">Le statistiche compariranno quando avrai i primi clienti con viaggi.</p>
       ) : (
         <>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -212,7 +212,7 @@ export default async function BenefitsStatsPage() {
                   <ul className="flex flex-col divide-y divide-[#f0e6d2] text-sm">
                     {near.slice(0, 6).map((n) => (
                       <li key={n.id} className="flex justify-between gap-2 py-1.5">
-                        <Link href={`/dashboard/clients/${n.id}`} className="truncate text-[#233c5e] hover:underline">
+                        <Link href={`/dashboard/clients/${n.id}`} className="truncate text-gr-primary hover:underline">
                           {n.name}
                         </Link>
                         <span className="shrink-0 text-slate-500">
@@ -282,16 +282,16 @@ export default async function BenefitsStatsPage() {
             </Card>
             <Card title="Offerte e convenzioni">
               <div className="grid grid-cols-3 gap-2 text-center">
-                <div className="rounded-xl bg-[#faf3e6] px-2 py-3">
-                  <p className="text-2xl font-semibold text-[#233c5e]">{activeOffers.length - conventions}</p>
+                <div className="rounded-xl bg-gr-cream px-2 py-3">
+                  <p className="text-2xl font-semibold text-gr-primary">{activeOffers.length - conventions}</p>
                   <p className="text-xs text-slate-600">offerte attive</p>
                 </div>
-                <div className="rounded-xl bg-[#faf3e6] px-2 py-3">
-                  <p className="text-2xl font-semibold text-[#233c5e]">{conventions}</p>
+                <div className="rounded-xl bg-gr-cream px-2 py-3">
+                  <p className="text-2xl font-semibold text-gr-primary">{conventions}</p>
                   <p className="text-xs text-slate-600">convenzioni attive</p>
                 </div>
-                <div className="rounded-xl bg-[#faf3e6] px-2 py-3">
-                  <p className="text-2xl font-semibold text-[#233c5e]">{expiredOffers.length}</p>
+                <div className="rounded-xl bg-gr-cream px-2 py-3">
+                  <p className="text-2xl font-semibold text-gr-primary">{expiredOffers.length}</p>
                   <p className="text-xs text-slate-600">scadute</p>
                 </div>
               </div>

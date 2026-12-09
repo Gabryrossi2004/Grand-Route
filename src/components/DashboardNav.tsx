@@ -50,6 +50,7 @@ const navItems: NavItem[] = [
     children: [
       { href: "/dashboard/settings", label: "Impostazioni" },
       { href: "/dashboard/settings#funzioni", label: "Funzioni del gestionale", hint: "Scegli cosa usare: agenzia o tour operator" },
+      { href: "/dashboard/settings#colori", label: "Colori del gestionale", hint: "Tema e sfondo per tutto il team" },
       { href: "/dashboard/settings#notifiche", label: "Notifiche", hint: "Sul telefono e sul computer" },
       { href: "/dashboard/team", label: "Team", hint: "Colleghi, ruoli e inviti" },
       { href: "/dashboard/interni", label: "Interni e smistamento", hint: "Reparti, ferie e chi riceve cosa" },
@@ -66,7 +67,7 @@ const navItems: NavItem[] = [
 
 function CountBadge({ count }: { count: number }) {
   return (
-    <span className="ml-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#cda876] px-1 text-xs font-bold text-[#17283f]">
+    <span className="ml-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-gr-accent px-1 text-xs font-bold text-gr-primary-dark">
       {count}
     </span>
   );
@@ -95,8 +96,8 @@ function isActive(pathname: string, href: string) {
 }
 
 const linkBase = "whitespace-nowrap border-b-2 px-3 py-1.5 font-medium transition";
-const linkOn = "border-[#cda876] text-[#233c5e]";
-const linkOff = "border-transparent text-[#6b5f4a] hover:text-[#233c5e]";
+const linkOn = "border-gr-accent text-gr-primary";
+const linkOff = "border-transparent text-gr-muted-2 hover:text-gr-primary";
 
 // Su computer: voci in linea, con "Anagrafiche" che apre un sottomenù.
 // Su telefono: un solo pulsante menù che apre un elenco a tutta larghezza,
@@ -195,7 +196,7 @@ export default function DashboardNav({
             const active = item.children.some((c) => isActive(pathname, c.href));
             const open = openGroup === item.label;
             return (
-              <div key={item.label} className={`relative ${item.account ? "ml-2 border-l border-[#e6d7bb] pl-2" : ""}`}>
+              <div key={item.label} className={`relative ${item.account ? "ml-2 border-l border-gr-line pl-2" : ""}`}>
                 <button
                   type="button"
                   aria-expanded={open}
@@ -211,7 +212,7 @@ export default function DashboardNav({
                 {open && (
                   <div
                     role="menu"
-                    className={`absolute ${item.account ? "right-0" : "left-0"} top-full z-30 mt-2 min-w-44 max-w-80 overflow-hidden rounded-2xl border border-[#e6d7bb] bg-[#faf3e6] p-1.5 shadow-lg`}
+                    className={`absolute ${item.account ? "right-0" : "left-0"} top-full z-30 mt-2 min-w-44 max-w-80 overflow-hidden rounded-2xl border border-gr-line bg-gr-cream p-1.5 shadow-lg`}
                   >
                     {item.children.map((child) => {
                       const childActive = isActive(pathname, child.href);
@@ -221,19 +222,19 @@ export default function DashboardNav({
                           href={child.href}
                           role="menuitem"
                           aria-current={childActive ? "page" : undefined}
-                          className={`block whitespace-normal rounded-xl px-3 py-2 font-medium transition hover:bg-[#f1e6cf] ${child.hint ? "min-w-64" : ""} ${
-                            childActive ? "bg-[#f1e6cf] text-[#233c5e]" : "text-[#6b5f4a]"
+                          className={`block whitespace-normal rounded-xl px-3 py-2 font-medium transition hover:bg-gr-sand-2 ${child.hint ? "min-w-64" : ""} ${
+                            childActive ? "bg-gr-sand-2 text-gr-primary" : "text-gr-muted-2"
                           }`}
                         >
-                          <span className={child.href === "/rete" ? "font-semibold text-[#233c5e]" : undefined}>{child.label}</span>
+                          <span className={child.href === "/rete" ? "font-semibold text-gr-primary" : undefined}>{child.label}</span>
                           {countFor(child.href) > 0 && <CountBadge count={countFor(child.href)} />}
                           {child.hint && <span className="mt-0.5 block text-xs font-normal text-[#8a7a5e]">{child.hint}</span>}
                         </Link>
                       );
                     })}
                     {item.account && (
-                      <form action={signOut} className="mt-1 border-t border-[#e6d7bb] pt-1">
-                        <button type="submit" role="menuitem" className="block w-full rounded-xl px-3 py-2 text-left font-medium text-[#756548] transition hover:bg-[#f1e6cf]">
+                      <form action={signOut} className="mt-1 border-t border-gr-line pt-1">
+                        <button type="submit" role="menuitem" className="block w-full rounded-xl px-3 py-2 text-left font-medium text-gr-muted transition hover:bg-gr-sand-2">
                           Esci
                         </button>
                       </form>
@@ -267,14 +268,14 @@ export default function DashboardNav({
           setMobileGroup(activeGroupLabel);
           setMobileOpen((v) => !v);
         }}
-        className="flex h-10 w-10 items-center justify-center rounded-full border border-[#e6d7bb] bg-white/70 text-[#233c5e] transition hover:bg-white xl:hidden"
+        className="flex h-10 w-10 items-center justify-center rounded-full border border-gr-line bg-white/70 text-gr-primary transition hover:bg-white xl:hidden"
       >
         {mobileOpen ? <X size={20} /> : <Menu size={20} />}
       </button>
       {mobileOpen && (
         <nav
           aria-label="Menù principale"
-          className="absolute right-0 top-full z-30 mt-2 max-h-[calc(100dvh-5.5rem)] w-[min(18rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain rounded-2xl border border-[#e6d7bb] bg-[#faf3e6] p-2 shadow-xl xl:hidden"
+          className="absolute right-0 top-full z-30 mt-2 max-h-[calc(100dvh-5.5rem)] w-[min(18rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain rounded-2xl border border-gr-line bg-gr-cream p-2 shadow-xl xl:hidden"
         >
           {items.map((item) => {
             if (isGroup(item)) {
@@ -287,12 +288,12 @@ export default function DashboardNav({
                     type="button"
                     aria-expanded={open}
                     onClick={() => setMobileGroup(open ? null : item.label)}
-                    className={`flex w-full items-center gap-1 rounded-xl px-3 py-3 text-left text-base font-medium ${groupActive ? "text-[#233c5e]" : "text-[#6b5f4a]"} ${open ? "bg-[#f1e6cf]/60" : ""}`}
+                    className={`flex w-full items-center gap-1 rounded-xl px-3 py-3 text-left text-base font-medium ${groupActive ? "text-gr-primary" : "text-gr-muted-2"} ${open ? "bg-gr-sand-2/60" : ""}`}
                   >
                     {item.account && <Settings size={16} aria-hidden className="mr-1" />}
                     <span className="flex-1">{item.label}</span>
                     {!open && total > 0 && <CountBadge count={total} />}
-                    <ChevronDown size={18} aria-hidden className={`ml-1 shrink-0 text-[#a08a5e] transition ${open ? "rotate-180" : ""}`} />
+                    <ChevronDown size={18} aria-hidden className={`ml-1 shrink-0 text-gr-muted-3 transition ${open ? "rotate-180" : ""}`} />
                   </button>
                   {open && (
                     <div className="pb-1">
@@ -304,7 +305,7 @@ export default function DashboardNav({
                             href={child.href}
                             aria-current={active ? "page" : undefined}
                             className={`block rounded-xl py-2.5 pl-8 pr-3 text-[15px] font-medium ${
-                              active ? "bg-[#f1e6cf] text-[#233c5e]" : "text-[#6b5f4a]"
+                              active ? "bg-gr-sand-2 text-gr-primary" : "text-gr-muted-2"
                             }`}
                           >
                             {child.label}
@@ -325,7 +326,7 @@ export default function DashboardNav({
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={`block rounded-xl px-3 py-3 text-base font-medium ${
-                  active ? "bg-[#f1e6cf] text-[#233c5e]" : "text-[#6b5f4a]"
+                  active ? "bg-gr-sand-2 text-gr-primary" : "text-gr-muted-2"
                 }`}
               >
                 {item.label}
@@ -333,8 +334,8 @@ export default function DashboardNav({
               </Link>
             );
           })}
-          <form action={signOut} className="mt-1 border-t border-[#e6d7bb] pt-1">
-            <button type="submit" className="block w-full rounded-xl px-3 py-3 text-left text-base font-medium text-[#756548]">
+          <form action={signOut} className="mt-1 border-t border-gr-line pt-1">
+            <button type="submit" className="block w-full rounded-xl px-3 py-3 text-left text-base font-medium text-gr-muted">
               Esci
             </button>
           </form>

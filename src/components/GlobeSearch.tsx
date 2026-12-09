@@ -61,7 +61,7 @@ export default function GlobeSearch({ regions, onPick }: { regions: { code: stri
     );
 
   return (
-    <div className="w-[min(18rem,calc(100vw-5rem))] overflow-hidden rounded-2xl border border-white/25 bg-[#faf3e6] shadow-xl">
+    <div className="w-[min(18rem,calc(100vw-5rem))] overflow-hidden rounded-2xl border border-white/25 bg-gr-cream shadow-xl">
       <div className="flex items-center gap-2 px-3 py-2">
         <Search size={15} className="shrink-0 text-slate-500" />
         <input
@@ -83,7 +83,7 @@ export default function GlobeSearch({ regions, onPick }: { regions: { code: stri
           }}
           placeholder={regions.length ? "Cerca un paese o una regione…" : "Cerca un paese…"}
           aria-label="Cerca un paese"
-          className="min-w-0 flex-1 border-0 bg-transparent p-0 text-sm text-[#1d2b40] outline-none focus:shadow-none"
+          className="min-w-0 flex-1 border-0 bg-transparent p-0 text-sm text-gr-primary-ink outline-none focus:shadow-none"
           style={{ boxShadow: "none" }}
         />
         <button type="button" aria-label="Chiudi la ricerca" onClick={() => setOpen(false)} className="text-slate-400 hover:text-slate-700">
@@ -91,7 +91,7 @@ export default function GlobeSearch({ regions, onPick }: { regions: { code: stri
         </button>
       </div>
       {q.trim() && (
-        <ul className="max-h-64 overflow-y-auto border-t border-[#e6d7bb] py-1" role="listbox">
+        <ul className="max-h-64 overflow-y-auto border-t border-gr-line py-1" role="listbox">
           {results.length === 0 && <li className="px-3 py-2 text-sm text-slate-500">Nessun risultato</li>}
           {results.map((r, i) => (
             <li key={`${r.kind}-${r.code}`} role="option" aria-selected={i === active}>
@@ -102,7 +102,7 @@ export default function GlobeSearch({ regions, onPick }: { regions: { code: stri
                 className={`flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm ${i === active ? "bg-[#f1e4c6]" : ""}`}
               >
                 <span className="w-5 text-center text-base leading-none">{r.kind === "country" ? flagOf(r.code) : "🇮🇹"}</span>
-                <span className="min-w-0 flex-1 truncate text-[#1d2b40]">{r.name}</span>
+                <span className="min-w-0 flex-1 truncate text-gr-primary-ink">{r.name}</span>
                 {r.kind === "region" && <span className="text-[11px] text-slate-500">regione</span>}
               </button>
             </li>

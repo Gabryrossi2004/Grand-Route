@@ -21,7 +21,7 @@ export default function CollaborationBox({ toUser, name, state }: { toUser: stri
       else setError(r.error ?? "Errore");
     });
 
-  const box = "rounded-2xl border border-[#e6d7bb] bg-white p-4";
+  const box = "rounded-2xl border border-gr-line bg-white p-4";
   if (done) return <p className="rounded-xl bg-emerald-50 p-4 text-base text-emerald-800">{done}</p>;
 
   if (state?.status === "accettata")
@@ -49,11 +49,11 @@ export default function CollaborationBox({ toUser, name, state }: { toUser: stri
   if (state?.status === "in_attesa" && state.direction === "ricevuta")
     return (
       <div className={box}>
-        <p className="flex items-center gap-2 text-sm font-semibold text-[#233c5e]"><Handshake size={18} /> {name} ti propone di collaborare.</p>
+        <p className="flex items-center gap-2 text-sm font-semibold text-gr-primary"><Handshake size={18} /> {name} ti propone di collaborare.</p>
         <p className="mt-1 text-xs text-slate-500">Se accetti, i vostri dati vengono salvati nelle rispettive rubriche.</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <button type="button" disabled={pending} onClick={() => run(() => respondCollaboration(state.id, true), "Collaborazione accettata: i dati sono stati salvati.")} className="rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60">Accetta</button>
-          <button type="button" disabled={pending} onClick={() => run(() => respondCollaboration(state.id, false), "Richiesta rifiutata.")} className="rounded-full border border-[#e6d7bb] px-4 py-2 text-sm font-semibold text-slate-700 disabled:opacity-60">Rifiuta</button>
+          <button type="button" disabled={pending} onClick={() => run(() => respondCollaboration(state.id, false), "Richiesta rifiutata.")} className="rounded-full border border-gr-line px-4 py-2 text-sm font-semibold text-slate-700 disabled:opacity-60">Rifiuta</button>
         </div>
         {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
       </div>
@@ -62,7 +62,7 @@ export default function CollaborationBox({ toUser, name, state }: { toUser: stri
   return (
     <div className={box}>
       {!open ? (
-        <button type="button" onClick={() => setOpen(true)} className="flex items-center gap-2 rounded-full bg-[#c58f2d] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#a87820]">
+        <button type="button" onClick={() => setOpen(true)} className="flex items-center gap-2 rounded-full bg-gr-accent-strong px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#a87820]">
           <Handshake size={18} /> Proponi una collaborazione
         </button>
       ) : (
@@ -75,12 +75,12 @@ export default function CollaborationBox({ toUser, name, state }: { toUser: stri
             rows={3}
             maxLength={600}
             placeholder="Facoltativo: presentati in due righe e spiega come vorresti lavorare insieme."
-            className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]"
+            className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent focus:ring-2 focus:ring-gr-sand"
           />
           <p className="mt-1 text-xs text-slate-500">Se accetta, i dati dell&apos;attività di entrambi (nome, recapiti, partita IVA, sede) vengono salvati nelle rispettive rubriche, e tu ritrovi {name} in Anagrafiche → Fornitori.</p>
           {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
           <div className="mt-3 flex gap-2">
-            <button type="button" disabled={pending} onClick={() => run(() => requestCollaboration(toUser, text), "Richiesta inviata. Ti avviseremo nei Messaggi quando risponde.")} className="rounded-full bg-[#233c5e] px-5 py-2 text-sm font-semibold text-white disabled:opacity-60">
+            <button type="button" disabled={pending} onClick={() => run(() => requestCollaboration(toUser, text), "Richiesta inviata. Ti avviseremo nei Messaggi quando risponde.")} className="rounded-full bg-gr-primary px-5 py-2 text-sm font-semibold text-white disabled:opacity-60">
               {pending ? "Invio…" : "Invia la proposta"}
             </button>
             <button type="button" onClick={() => setOpen(false)} className="rounded-full px-4 py-2 text-sm font-medium text-slate-600">Annulla</button>

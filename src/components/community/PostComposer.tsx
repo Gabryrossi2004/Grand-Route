@@ -13,7 +13,7 @@ const KINDS: { value: CommunityPostKind; label: string; hint: string; icon: type
 ];
 
 const inputClass =
-  "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]";
+  "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-gr-accent focus:ring-2 focus:ring-gr-sand";
 
 export default function PostComposer({
   action,
@@ -52,7 +52,7 @@ export default function PostComposer({
         formData.set("rating", String(rating));
         formAction(formData);
       }}
-      className="flex flex-col gap-3 rounded-2xl border border-[#e6d7bb] bg-white p-4 shadow-sm shadow-[#e6d7bb]/30"
+      className="flex flex-col gap-3 rounded-2xl border border-gr-line bg-white p-4 shadow-sm shadow-gr-line/30"
     >
       <div className="flex flex-wrap gap-1.5">
         {KINDS.map((k) => {
@@ -64,7 +64,7 @@ export default function PostComposer({
               type="button"
               onClick={() => setKind(k.value)}
               className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
-                active ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-[#e6d7bb] bg-white text-[#6b5f4a] hover:bg-[#f2e2c4]"
+                active ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line bg-white text-gr-muted-2 hover:bg-gr-sand"
               }`}
             >
               <Icon size={14} />
@@ -82,7 +82,7 @@ export default function PostComposer({
             <div className="flex items-center gap-0.5" role="radiogroup" aria-label="Voto">
               {[1, 2, 3, 4, 5].map((n) => (
                 <button key={n} type="button" onClick={() => setRating(n)} aria-label={`${n} stelle`} className="p-0.5">
-                  <Star size={22} className={n <= rating ? "fill-[#cda876] text-[#cda876]" : "text-slate-300"} />
+                  <Star size={22} className={n <= rating ? "fill-gr-accent text-gr-accent" : "text-slate-300"} />
                 </button>
               ))}
             </div>
@@ -126,7 +126,7 @@ export default function PostComposer({
       </p>
 
       <div className="flex items-center justify-between">
-        <label className="flex cursor-pointer items-center gap-1.5 text-xs font-medium text-[#6b5f4a] hover:text-[#233c5e]">
+        <label className="flex cursor-pointer items-center gap-1.5 text-xs font-medium text-gr-muted-2 hover:text-gr-primary">
           <ImagePlus size={16} />
           {photoCount > 0 ? `${photoCount} foto selezionate` : "Allega foto"}
           <input
@@ -142,7 +142,7 @@ export default function PostComposer({
         <button
           type="submit"
           disabled={pending}
-          className="rounded-lg bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-[#e6d7bb] transition hover:bg-[#17283f] disabled:opacity-60"
+          className="rounded-lg bg-gr-primary px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-gr-line transition hover:bg-gr-primary-dark disabled:opacity-60"
         >
           {pending ? "Pubblicazione…" : "Pubblica"}
         </button>

@@ -25,10 +25,10 @@ export default function ShareInvite({ code, agency }: { code: string; agency: st
   return (
     <div>
       <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={share} className="flex items-center gap-2 rounded-full bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white hover:bg-[#17283f]">
+        <button type="button" onClick={share} className="flex items-center gap-2 rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gr-primary-dark">
           <Share2 size={15} /> Invita un amico
         </button>
-        <button type="button" onClick={copy} className="flex items-center gap-2 rounded-full border border-[#e6d7bb] bg-white px-4 py-2 text-sm font-medium text-[#233c5e] hover:bg-[#faf3e6]">
+        <button type="button" onClick={copy} className="flex items-center gap-2 rounded-full border border-gr-line bg-white px-4 py-2 text-sm font-medium text-gr-primary hover:bg-gr-cream">
           <Copy size={15} /> Copia il link
         </button>
       </div>

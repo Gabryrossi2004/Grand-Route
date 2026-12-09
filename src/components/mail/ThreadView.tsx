@@ -30,7 +30,7 @@ function Body({ text }: { text: string }) {
     <p className="whitespace-pre-wrap break-words text-[15px] leading-relaxed text-slate-800">
       {parts.map((p, i) =>
         /^https?:\/\//.test(p) ? (
-          <a key={i} href={p} target="_blank" rel="noopener noreferrer nofollow" className="text-[#233c5e] underline">{p}</a>
+          <a key={i} href={p} target="_blank" rel="noopener noreferrer nofollow" className="text-gr-primary underline">{p}</a>
         ) : (
           <Fragment key={i}>{p}</Fragment>
         ),
@@ -52,14 +52,14 @@ function Attachments({ list, thumbs }: { list: MailAttachment[]; thumbs: Record<
     <div className="mt-3 flex flex-wrap gap-2">
       {list.map((a) =>
         thumbs[a.id] ? (
-          <button key={a.id} type="button" onClick={() => open(a)} className="overflow-hidden rounded-xl border border-[#e6d7bb] bg-white text-left" title={a.name}>
+          <button key={a.id} type="button" onClick={() => open(a)} className="overflow-hidden rounded-xl border border-gr-line bg-white text-left" title={a.name}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={thumbs[a.id]} alt={a.name} className="h-28 w-40 object-cover" loading="lazy" />
             <span className="block max-w-40 truncate px-2 py-1 text-xs text-slate-600">{a.name}</span>
           </button>
         ) : (
-          <button key={a.id} type="button" onClick={() => open(a)} className="flex max-w-full items-center gap-2 rounded-xl border border-[#e6d7bb] bg-white px-3 py-2 text-left text-sm hover:border-[#c58f2d]">
-            <FileText size={18} className="shrink-0 text-[#c58f2d]" />
+          <button key={a.id} type="button" onClick={() => open(a)} className="flex max-w-full items-center gap-2 rounded-xl border border-gr-line bg-white px-3 py-2 text-left text-sm hover:border-gr-accent-strong">
+            <FileText size={18} className="shrink-0 text-gr-accent-strong" />
             <span className="min-w-0">
               <span className="block max-w-[14rem] truncate font-medium text-slate-800">{a.name}</span>
               <span className="text-xs text-slate-500">{fileSize(a.size_bytes)}</span>
@@ -103,23 +103,23 @@ function TeamBar({
   const assignee = team.people.find((p) => p.id === team.assigneeId);
   const mineNow = team.assigneeId === mePerson;
   const colleagues = team.people.filter((p) => p.id !== mePerson);
-  const btn = "inline-flex items-center gap-1.5 rounded-full border border-[#e6d7bb] bg-white px-3 py-1 text-sm font-medium text-[#233c5e] hover:border-[#c58f2d] disabled:opacity-50";
+  const btn = "inline-flex items-center gap-1.5 rounded-full border border-gr-line bg-white px-3 py-1 text-sm font-medium text-gr-primary hover:border-gr-accent-strong disabled:opacity-50";
   return (
     <div className="mt-3 space-y-2">
       {team.handoff && (
-        <div className="rounded-xl border border-[#cda876] bg-[#fff6e3] px-4 py-3 text-sm text-slate-800">
-          <p className="flex items-center gap-2 font-semibold text-[#8a5a12]"><Hand size={15} /> {team.handoff.by} {team.department ? "ha passato questa conversazione al tuo reparto" : "ti ha passato questa conversazione"}</p>
+        <div className="rounded-xl border border-gr-accent bg-[#fff6e3] px-4 py-3 text-sm text-slate-800">
+          <p className="flex items-center gap-2 font-semibold text-gr-accent-deep"><Hand size={15} /> {team.handoff.by} {team.department ? "ha passato questa conversazione al tuo reparto" : "ti ha passato questa conversazione"}</p>
           {team.handoff.note && <p className="mt-1 whitespace-pre-wrap">«{team.handoff.note}»</p>}
           <p className="mt-1 text-xs text-slate-500">La nota è interna: il partner non la vede.</p>
         </div>
       )}
-      <div className="flex flex-wrap items-center gap-2 rounded-xl bg-[#faf3e6] px-3 py-2 text-sm">
+      <div className="flex flex-wrap items-center gap-2 rounded-xl bg-gr-cream px-3 py-2 text-sm">
         <span className="flex items-center gap-1.5 text-slate-600">
-          <Users size={15} className="text-[#8a5a12]" /> Lo segue:
+          <Users size={15} className="text-gr-accent-deep" /> Lo segue:
           <strong className="text-slate-900">
             {mineNow ? "tu" : assignee?.name ?? (team.department ? `reparto ${departmentLabel(team.department)}` : "nessuno (posta generale)")}
           </strong>
-          {team.isPrivate && <span className="rounded bg-[#233c5e] px-1.5 text-[11px] font-semibold uppercase text-white">Privata</span>}
+          {team.isPrivate && <span className="rounded bg-gr-primary px-1.5 text-[11px] font-semibold uppercase text-white">Privata</span>}
         </span>
         <span className="ml-auto flex flex-wrap gap-1.5">
           {!mineNow && (
@@ -146,11 +146,11 @@ function TeamBar({
         </span>
       </div>
       {passing && (
-        <div className="space-y-2 rounded-xl border border-[#e6d7bb] bg-white p-3 text-sm">
+        <div className="space-y-2 rounded-xl border border-gr-line bg-white p-3 text-sm">
           <p className="font-medium text-slate-700">A chi la passi? Una persona</p>
           <div className="flex flex-wrap gap-1.5">
             {colleagues.map((p) => (
-              <button key={p.id} type="button" onClick={() => setPassTo(p.id)} aria-pressed={passTo === p.id} className={`rounded-full border px-3 py-1 ${passTo === p.id ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-[#e6d7bb] bg-white text-[#233c5e]"}`}>
+              <button key={p.id} type="button" onClick={() => setPassTo(p.id)} aria-pressed={passTo === p.id} className={`rounded-full border px-3 py-1 ${passTo === p.id ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line bg-white text-gr-primary"}`}>
                 {p.name}
               </button>
             ))}
@@ -158,14 +158,14 @@ function TeamBar({
           <p className="font-medium text-slate-700">Oppure a un reparto</p>
           <div className="flex flex-wrap gap-1.5">
             {DEPARTMENTS.map((d) => (
-              <button key={d.id} type="button" onClick={() => setPassTo(`dept:${d.id}`)} aria-pressed={passTo === `dept:${d.id}`} className={`rounded-full border px-3 py-1 ${passTo === `dept:${d.id}` ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-[#e6d7bb] bg-white text-[#233c5e]"}`}>
+              <button key={d.id} type="button" onClick={() => setPassTo(`dept:${d.id}`)} aria-pressed={passTo === `dept:${d.id}`} className={`rounded-full border px-3 py-1 ${passTo === `dept:${d.id}` ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line bg-white text-gr-primary"}`}>
                 {d.label}
               </button>
             ))}
           </div>
           <textarea value={passNote} onChange={(e) => setPassNote(e.target.value)} rows={2} maxLength={1000} placeholder="Nota per il collega (facoltativa, il partner non la vede)" className="w-full rounded-lg border border-slate-300 px-3 py-2" />
           <div className="flex flex-wrap items-center gap-2">
-            <button type="button" disabled={pending || !passTo} onClick={() => (passTo?.startsWith("dept:") ? onDept(passTo.slice(5), passNote) : onAssign(passTo, passNote))} className="rounded-full bg-[#233c5e] px-4 py-1.5 font-semibold text-white disabled:opacity-50">
+            <button type="button" disabled={pending || !passTo} onClick={() => (passTo?.startsWith("dept:") ? onDept(passTo.slice(5), passNote) : onAssign(passTo, passNote))} className="rounded-full bg-gr-primary px-4 py-1.5 font-semibold text-white disabled:opacity-50">
               Passa la conversazione
             </button>
             {team.assigneeId && (
@@ -256,7 +256,7 @@ export default function ThreadView({
       }
     });
 
-  const tool = "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-[#faf3e6] disabled:opacity-50";
+  const tool = "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-gr-cream disabled:opacity-50";
 
   return (
     <div>
@@ -265,13 +265,13 @@ export default function ThreadView({
       </Link>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="break-words text-2xl font-semibold text-[#233c5e] sm:text-3xl">{thread.subject}</h1>
+          <h1 className="break-words text-2xl font-semibold text-gr-primary sm:text-3xl">{thread.subject}</h1>
           <p className="mt-1 text-sm text-slate-600">Con {others.map((p) => p.name).join(", ") || "—"}</p>
         </div>
       </div>
-      <div className="mt-3 flex flex-wrap gap-1 border-y border-[#f2e2c4] py-1.5">
+      <div className="mt-3 flex flex-wrap gap-1 border-y border-gr-sand py-1.5">
         <button type="button" disabled={pending} onClick={() => act(() => setThreadState(thread.id, { starred: !thread.starred }))} className={tool}>
-          <Star size={15} className={thread.starred ? "fill-[#c58f2d] text-[#c58f2d]" : ""} /> {thread.starred ? "Togli dai preferiti" : "Aggiungi ai preferiti"}
+          <Star size={15} className={thread.starred ? "fill-gr-accent-strong text-gr-accent-strong" : ""} /> {thread.starred ? "Togli dai preferiti" : "Aggiungi ai preferiti"}
         </button>
         <button type="button" disabled={pending} onClick={() => act(() => setThreadState(thread.id, { archived: !thread.archived }), () => !thread.archived && router.push(base))} className={tool}>
           {thread.archived ? <Inbox size={15} /> : <Archive size={15} />} {thread.archived ? "Riporta in arrivo" : "Archivia"}
@@ -280,14 +280,14 @@ export default function ThreadView({
           <Mail size={15} /> Segna come non letto
         </button>
         <button type="button" onClick={() => setAdding((v) => !v)} className={tool}><UserPlus size={15} /> Aggiungi un partner</button>
-        <button type="button" disabled={pending} onClick={() => start(async () => { setError(null); const r = await summarizeWithZefiro(thread.id); if (r.ok) setSummary(r.summary); else setError(r.error); })} className={`${tool} text-[#8a5a12]`}>
+        <button type="button" disabled={pending} onClick={() => start(async () => { setError(null); const r = await summarizeWithZefiro(thread.id); if (r.ok) setSummary(r.summary); else setError(r.error); })} className={`${tool} text-gr-accent-deep`}>
           <Sparkles size={15} /> Riassumi con Zefiro
         </button>
       </div>
       {adding && (
-        <div className="mt-2 flex flex-wrap gap-1.5 rounded-xl bg-[#faf3e6] p-3 text-sm">
+        <div className="mt-2 flex flex-wrap gap-1.5 rounded-xl bg-gr-cream p-3 text-sm">
           {partners.filter((p) => !people.some((x) => x.id === p.user_id)).map((p) => (
-            <button key={p.user_id} type="button" disabled={pending} onClick={() => act(() => addParticipant(thread.id, p.user_id), () => setAdding(false))} className="rounded-full border border-[#e6d7bb] bg-white px-3 py-1 text-[#233c5e] hover:border-[#c58f2d]">
+            <button key={p.user_id} type="button" disabled={pending} onClick={() => act(() => addParticipant(thread.id, p.user_id), () => setAdding(false))} className="rounded-full border border-gr-line bg-white px-3 py-1 text-gr-primary hover:border-gr-accent-strong">
               + {p.name}
             </button>
           ))}
@@ -324,9 +324,9 @@ export default function ThreadView({
         />
       )}
       {summary && (
-        <div className="mt-3 rounded-2xl border border-[#e6d7bb] bg-[#fffaf0] p-4 text-sm text-slate-700">
+        <div className="mt-3 rounded-2xl border border-gr-line bg-gr-paper-2 p-4 text-sm text-slate-700">
           <div className="flex items-start justify-between gap-2">
-            <p className="flex items-center gap-2 font-semibold text-[#8a5a12]"><Sparkles size={15} /> Riassunto di Zefiro</p>
+            <p className="flex items-center gap-2 font-semibold text-gr-accent-deep"><Sparkles size={15} /> Riassunto di Zefiro</p>
             <button type="button" onClick={() => setSummary(null)} className="text-slate-400" aria-label="Chiudi"><X size={16} /></button>
           </div>
           <p className="mt-1">{summary.summary}</p>
@@ -344,7 +344,7 @@ export default function ThreadView({
       )}
 
       <div className="mt-4" id="rispondi">
-        <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-[#233c5e]"><MailOpen size={16} /> Rispondi a tutti</p>
+        <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-gr-primary"><MailOpen size={16} /> Rispondi a tutti</p>
         <Composer threadId={thread.id} base={base} compact />
       </div>
 
@@ -356,7 +356,7 @@ export default function ThreadView({
         {visible.map((m, idx) => (
           <Fragment key={m.id}>
             {hidden.length > 0 && idx === visible.length - 1 && (
-              <button type="button" onClick={() => setShowAll(true)} className="w-full rounded-xl border border-dashed border-[#e6d7bb] py-2 text-sm font-medium text-[#233c5e] hover:bg-[#faf3e6]">
+              <button type="button" onClick={() => setShowAll(true)} className="w-full rounded-xl border border-dashed border-gr-line py-2 text-sm font-medium text-gr-primary hover:bg-gr-cream">
                 Mostra {hidden.length} messaggi precedenti
               </button>
             )}
@@ -365,13 +365,13 @@ export default function ThreadView({
                 <span className="font-medium text-slate-600">{nameOf(m.author_id, m.author_person)}</span> · {m.body} · {mailDateFull(m.created_at)}
               </p>
             ) : (
-              <article className="rounded-2xl border border-[#e6d7bb] bg-white p-4 shadow-sm">
+              <article className="rounded-2xl border border-gr-line bg-white p-4 shadow-sm">
                 <button
                   type="button"
                   onClick={() => setExpanded((e) => ({ ...e, [m.id]: !(e[m.id] ?? openByDefault(m.id, idx)) }))}
                   className="-m-2 flex w-[calc(100%+1rem)] items-start gap-3 rounded-xl p-2 text-left"
                 >
-                  <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${m.author_id === me ? "bg-[#233c5e] text-white" : "bg-[#f2e2c4] text-[#233c5e]"}`}>
+                  <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${m.author_id === me ? "bg-gr-primary text-white" : "bg-gr-sand text-gr-primary"}`}>
                     {initials(nameOf(m.author_id, m.author_person))}
                   </span>
                   <span className="min-w-0 flex-1">
@@ -392,23 +392,23 @@ export default function ThreadView({
                     <Body text={m.body} />
                     <Attachments list={byMessage(m.id)} thumbs={thumbs} />
                     <div className="mt-3 flex gap-2">
-                      <button type="button" onClick={() => { setForwarding(m.id); setFwTo([]); setFwNote(""); }} className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-[#233c5e]">
+                      <button type="button" onClick={() => { setForwarding(m.id); setFwTo([]); setFwNote(""); }} className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-gr-primary">
                         <Forward size={14} /> Inoltra
                       </button>
                     </div>
                     {forwarding === m.id && (
-                      <div className="mt-2 space-y-2 rounded-xl bg-[#faf3e6] p-3 text-sm">
+                      <div className="mt-2 space-y-2 rounded-xl bg-gr-cream p-3 text-sm">
                         <p className="font-medium text-slate-700">Inoltra a</p>
                         <div className="flex flex-wrap gap-1.5">
                           {partners.map((p) => (
-                            <button key={p.user_id} type="button" onClick={() => setFwTo(fwTo.includes(p.user_id) ? fwTo.filter((x) => x !== p.user_id) : [...fwTo, p.user_id])} aria-pressed={fwTo.includes(p.user_id)} className={`rounded-full border px-3 py-1 ${fwTo.includes(p.user_id) ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-[#e6d7bb] bg-white text-[#233c5e]"}`}>
+                            <button key={p.user_id} type="button" onClick={() => setFwTo(fwTo.includes(p.user_id) ? fwTo.filter((x) => x !== p.user_id) : [...fwTo, p.user_id])} aria-pressed={fwTo.includes(p.user_id)} className={`rounded-full border px-3 py-1 ${fwTo.includes(p.user_id) ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line bg-white text-gr-primary"}`}>
                               {p.name}
                             </button>
                           ))}
                         </div>
                         <textarea value={fwNote} onChange={(e) => setFwNote(e.target.value)} rows={2} placeholder="Aggiungi una nota (facoltativa)" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2" />
                         <div className="flex gap-2">
-                          <button type="button" disabled={pending || fwTo.length === 0} onClick={() => start(async () => { setError(null); const r = await forwardMessage(m.id, fwTo, fwNote); if (!r.ok) setError(r.error); else router.push(`${base}/${r.threadId}`); })} className="rounded-full bg-[#233c5e] px-4 py-1.5 font-semibold text-white disabled:opacity-50">
+                          <button type="button" disabled={pending || fwTo.length === 0} onClick={() => start(async () => { setError(null); const r = await forwardMessage(m.id, fwTo, fwNote); if (!r.ok) setError(r.error); else router.push(`${base}/${r.threadId}`); })} className="rounded-full bg-gr-primary px-4 py-1.5 font-semibold text-white disabled:opacity-50">
                             Inoltra con gli allegati
                           </button>
                           <button type="button" onClick={() => setForwarding(null)} className="px-2 text-slate-600">Annulla</button>

@@ -9,7 +9,7 @@ import { MEDIA_BUCKET, mediaUrl } from "@/lib/network/media";
 import { addTravelerPhoto, removeTravelerPhoto, setTravelerCover } from "./actions";
 
 const MAX = 6;
-const btn = "inline-flex items-center gap-1.5 rounded-full border border-[#233c5e] px-4 py-2 text-sm font-semibold text-[#233c5e] hover:bg-[#233c5e] hover:text-white disabled:opacity-60";
+const btn = "inline-flex items-center gap-1.5 rounded-full border border-gr-primary px-4 py-2 text-sm font-semibold text-gr-primary hover:bg-gr-primary hover:text-white disabled:opacity-60";
 
 // Copertina e foto della vetrina per i viaggiatori. Se mancano, i viaggiatori vedono quelle della vetrina nella Rete.
 export default function TravelerPhotos({ userId, cover, gallery, fallbackCover }: { userId: string; cover: string | null; gallery: string[]; fallbackCover: string | null }) {
@@ -56,9 +56,9 @@ export default function TravelerPhotos({ userId, cover, gallery, fallbackCover }
 
   const shownCover = mediaUrl(cover ?? fallbackCover, 960);
   return (
-    <section className="flex flex-col gap-4 rounded-2xl border border-[#e6d7bb] bg-white p-5">
+    <section className="flex flex-col gap-4 rounded-2xl border border-gr-line bg-white p-5">
       <div>
-        <h2 className="font-semibold text-[#233c5e]">Foto della vetrina</h2>
+        <h2 className="font-semibold text-gr-primary">Foto della vetrina</h2>
         <p className="text-sm text-slate-600">
           Una copertina e fino a {MAX} foto: il punto vendita, il team, i viaggi che organizzate. Se non ne metti, usiamo quelle della tua vetrina nella Rete.
         </p>

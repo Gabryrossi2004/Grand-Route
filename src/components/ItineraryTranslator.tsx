@@ -25,7 +25,7 @@ export default function ItineraryTranslator({ tripId }: { tripId: string }) {
   }, [tripId, router]);
 
   return (
-    <div className="mx-auto mb-4 flex w-full max-w-3xl items-start gap-2 rounded-2xl border border-[#e6d7bb] bg-[#faf3e6] px-4 py-3 text-sm text-[#233c5e] print:hidden">
+    <div className="mx-auto mb-4 flex w-full max-w-3xl items-start gap-2 rounded-2xl border border-gr-line bg-gr-cream px-4 py-3 text-sm text-gr-primary print:hidden">
       {error ? <Languages size={16} className="mt-0.5 shrink-0" /> : <Loader2 size={16} className="mt-0.5 shrink-0 animate-spin" />}
       <div>
         <p>{error ? t("trip.translateFailed") : t("trip.translating")}</p>

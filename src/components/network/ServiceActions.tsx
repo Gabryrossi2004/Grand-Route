@@ -65,7 +65,7 @@ export default function ServiceActions({ row, today }: { row: Pick<AgendaRow, "i
   const btn = "inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl px-3 text-sm font-semibold transition active:scale-[0.97] disabled:opacity-60 sm:flex-none";
 
   return (
-    <div className="mt-3 border-t border-[#f2e2c4] pt-3 print:hidden">
+    <div className="mt-3 border-t border-gr-sand pt-3 print:hidden">
       {sent && (
         <p className="mb-2 flex items-start gap-2 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800" role="status">
           <Check size={16} className="mt-0.5 shrink-0" aria-hidden /> Avviso inviato all&apos;agenzia: {sent}
@@ -75,7 +75,7 @@ export default function ServiceActions({ row, today }: { row: Pick<AgendaRow, "i
 
       <div className="flex flex-wrap gap-2">
         {(inProgress || weatherWindow) && !open && (
-          <button type="button" onClick={() => { setOpen(true); setSent(null); }} className={`${btn} border border-[#c58f2d] bg-[#faf3e6] text-[#233c5e] hover:bg-[#f5ead0]`}>
+          <button type="button" onClick={() => { setOpen(true); setSent(null); }} className={`${btn} border border-gr-accent-strong bg-gr-cream text-gr-primary hover:bg-[#f5ead0]`}>
             {weatherWindow ? <CloudRain size={16} aria-hidden /> : <BellRing size={16} aria-hidden />} {weatherWindow ? "Avvisa del maltempo" : "Avvisa l&apos;agenzia"}
           </button>
         )}
@@ -93,9 +93,9 @@ export default function ServiceActions({ row, today }: { row: Pick<AgendaRow, "i
       </div>
 
       {open && (
-        <div className="mt-3 rounded-xl border border-[#e6d7bb] bg-white p-3">
+        <div className="mt-3 rounded-xl border border-gr-line bg-white p-3">
           <div className="mb-2 flex items-center justify-between">
-            <p className="text-sm font-semibold text-[#233c5e]">Cosa vuoi comunicare all&apos;agenzia?</p>
+            <p className="text-sm font-semibold text-gr-primary">Cosa vuoi comunicare all&apos;agenzia?</p>
             <button type="button" onClick={() => { setOpen(false); setKind(null); setError(null); }} aria-label="Chiudi" className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100"><X size={18} /></button>
           </div>
           <div className="grid gap-2 sm:grid-cols-2">
@@ -108,7 +108,7 @@ export default function ServiceActions({ row, today }: { row: Pick<AgendaRow, "i
                   type="button"
                   onClick={() => { setKind(c.kind); setError(null); }}
                   aria-pressed={on}
-                  className={`flex min-h-12 items-center gap-2.5 rounded-xl border bg-white px-3 py-2 text-left text-sm font-semibold transition active:scale-[0.98] ${c.tone} ${on ? "bg-[#faf3e6] ring-2 ring-[#233c5e]" : "hover:bg-slate-50"}`}
+                  className={`flex min-h-12 items-center gap-2.5 rounded-xl border bg-white px-3 py-2 text-left text-sm font-semibold transition active:scale-[0.98] ${c.tone} ${on ? "bg-gr-cream ring-2 ring-gr-primary" : "hover:bg-slate-50"}`}
                 >
                   <Icon size={18} className="shrink-0" aria-hidden />
                   <span className="min-w-0"><span className="block">{c.label}</span><span className="block text-xs font-normal text-slate-500">{c.hint}</span></span>
@@ -122,7 +122,7 @@ export default function ServiceActions({ row, today }: { row: Pick<AgendaRow, "i
               <p className="mb-1.5 text-sm font-medium text-slate-700">Di quanti minuti?</p>
               <div className="flex flex-wrap gap-1.5">
                 {MINUTES.map((m) => (
-                  <button key={m} type="button" onClick={() => setMinutes(m)} aria-pressed={minutes === m} className={`min-h-10 min-w-12 rounded-lg px-3 text-sm font-semibold ${minutes === m ? "bg-[#233c5e] text-white" : "border border-[#e6d7bb] bg-white text-[#233c5e]"}`}>
+                  <button key={m} type="button" onClick={() => setMinutes(m)} aria-pressed={minutes === m} className={`min-h-10 min-w-12 rounded-lg px-3 text-sm font-semibold ${minutes === m ? "bg-gr-primary text-white" : "border border-gr-line bg-white text-gr-primary"}`}>
                     {m}
                   </button>
                 ))}
@@ -154,9 +154,9 @@ export default function ServiceActions({ row, today }: { row: Pick<AgendaRow, "i
                 maxLength={300}
                 rows={2}
                 placeholder={kind === "non_si_trova" ? "Es. sono davanti al cancello nord" : kind === "ritardo" ? "Es. traffico sul raccordo" : ""}
-                className="w-full resize-none rounded-xl border border-slate-300 px-3 py-2 text-[15px] outline-none focus:border-[#cda876]"
+                className="w-full resize-none rounded-xl border border-slate-300 px-3 py-2 text-[15px] outline-none focus:border-gr-accent"
               />
-              <button type="button" disabled={pending} onClick={send} className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#233c5e] px-4 text-sm font-semibold text-white active:scale-[0.98] disabled:opacity-60 sm:w-auto">
+              <button type="button" disabled={pending} onClick={send} className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-gr-primary px-4 text-sm font-semibold text-white active:scale-[0.98] disabled:opacity-60 sm:w-auto">
                 {pending ? <Loader2 size={16} className="animate-spin" aria-hidden /> : <Send size={16} aria-hidden />} Invia avviso
               </button>
               <p className="mt-1.5 text-xs text-slate-500">L&apos;avviso arriva sul telefono dell&apos;agenzia e resta nella conversazione del servizio.</p>

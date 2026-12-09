@@ -28,8 +28,8 @@ export default function ClientUploadsCard({ initiallyOn }: { initiallyOn: boolea
   }
 
   return (
-    <section className="mb-6 rounded-xl border border-[#e6d7bb] bg-white p-6">
-      <h2 className="mb-1 text-lg font-medium text-[#233c5e]">Documenti caricati dai clienti</h2>
+    <section className="mb-6 rounded-xl border border-gr-line bg-white p-6">
+      <h2 className="mb-1 text-lg font-medium text-gr-primary">Documenti caricati dai clienti</h2>
       <p className="mb-3 text-xs text-slate-500">
         Se lo attivi, i clienti con un account possono caricare dalla loro area una copia del passaporto o della carta d&apos;identità
         (PDF o foto, fino a 8 file da 5 MB). Il file compare nella scheda di quel cliente e lo vedono solo il cliente, tu e il tuo team.

@@ -108,16 +108,16 @@ export default async function ContactTodayCard({ ownerId, trips }: { ownerId: st
   items.sort((a, b) => b.rank - a.rank);
 
   return (
-    <section className="rounded-2xl border border-[#e6d7bb] bg-white p-5 shadow-sm">
-      <h2 className="mb-1 text-xl font-medium text-[#233c5e]">Chi contattare oggi</h2>
+    <section className="rounded-2xl border border-gr-line bg-white p-5 shadow-sm">
+      <h2 className="mb-1 text-xl font-medium text-gr-primary">Chi contattare oggi</h2>
       <p className="mb-3 text-xs text-slate-500">I consigli di Zefiro per tenere vivi i rapporti con i clienti (calcolati dai tuoi dati, senza costi).</p>
       <ul className="flex flex-col divide-y divide-[#f0e6d2]">
         {items.slice(0, 8).map((it) => {
           const Icon = ICONS[it.icon];
           return (
             <li key={it.key}>
-              <Link href={it.href} className="flex items-start gap-3 py-2.5 text-sm text-slate-700 hover:text-[#233c5e]">
-                <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#faf3e6] text-[#c58f2d]">
+              <Link href={it.href} className="flex items-start gap-3 py-2.5 text-sm text-slate-700 hover:text-gr-primary">
+                <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gr-cream text-gr-accent-strong">
                   <Icon size={15} />
                 </span>
                 <span>{it.text}</span>

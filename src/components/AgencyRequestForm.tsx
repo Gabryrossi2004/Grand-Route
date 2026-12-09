@@ -8,7 +8,7 @@ import { countryOptions } from "@/lib/geo/countryCodes";
 
 export type RequestTrip = { id: string; title: string; country: string | null };
 
-const field = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]";
+const field = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent";
 
 // Richiesta di preventivo a un'agenzia della vetrina: con un viaggio già preparato o solo con l'idea (paese, periodo,
 // persone, budget). Si sceglie se dare l'esclusiva per 7 giorni (consigliato) o confrontare fino a 3 agenzie.
@@ -83,25 +83,25 @@ export default function AgencyRequestForm({
   }
 
   const choice = (on: boolean) =>
-    `flex cursor-pointer items-start gap-3 rounded-xl border-2 p-3 transition ${on ? "border-[#233c5e] bg-[#eef2f8]" : "border-[#e6d7bb] bg-white hover:border-[#cda876]"}`;
+    `flex cursor-pointer items-start gap-3 rounded-xl border-2 p-3 transition ${on ? "border-gr-primary bg-[#eef2f8]" : "border-gr-line bg-white hover:border-gr-accent"}`;
 
   return (
     <form onSubmit={send} className="flex flex-col gap-4">
       {!fixedTripId && (
         <fieldset className="flex flex-col gap-2">
-          <legend className="mb-1.5 text-sm font-semibold text-[#233c5e]">Cosa mandi all&apos;agenzia?</legend>
+          <legend className="mb-1.5 text-sm font-semibold text-gr-primary">Cosa mandi all&apos;agenzia?</legend>
           <div className="grid gap-2 sm:grid-cols-2">
             <label className={choice(!withTrip)}>
-              <input type="radio" name="kind" checked={!withTrip} onChange={() => setWithTrip(false)} className="mt-1 accent-[#233c5e]" />
+              <input type="radio" name="kind" checked={!withTrip} onChange={() => setWithTrip(false)} className="mt-1 accent-gr-primary" />
               <span className="text-sm">
-                <strong className="block text-[#233c5e]">Solo l&apos;idea</strong>
+                <strong className="block text-gr-primary">Solo l&apos;idea</strong>
                 Il paese, quando e con chi: l&apos;agenzia ti propone il viaggio.
               </span>
             </label>
             <label className={`${choice(withTrip)} ${trips.length === 0 ? "pointer-events-none opacity-50" : ""}`}>
-              <input type="radio" name="kind" checked={withTrip} disabled={trips.length === 0} onChange={() => setWithTrip(true)} className="mt-1 accent-[#233c5e]" />
+              <input type="radio" name="kind" checked={withTrip} disabled={trips.length === 0} onChange={() => setWithTrip(true)} className="mt-1 accent-gr-primary" />
               <span className="text-sm">
-                <strong className="block text-[#233c5e]">Un mio viaggio</strong>
+                <strong className="block text-gr-primary">Un mio viaggio</strong>
                 {trips.length === 0 ? "Non hai ancora viaggi preparati." : "L'agenzia riceve una copia del tuo itinerario."}
               </span>
             </label>
@@ -151,11 +151,11 @@ export default function AgencyRequestForm({
       )}
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="mb-1.5 text-sm font-semibold text-[#233c5e]">Come preferisci?</legend>
+        <legend className="mb-1.5 text-sm font-semibold text-gr-primary">Come preferisci?</legend>
         <label className={choice(exclusive)}>
-          <input type="radio" name="excl" checked={exclusive} onChange={() => setExclusive(true)} className="mt-1 accent-[#233c5e]" />
+          <input type="radio" name="excl" checked={exclusive} onChange={() => setExclusive(true)} className="mt-1 accent-gr-primary" />
           <span className="text-sm text-slate-700">
-            <strong className="flex flex-wrap items-center gap-1.5 text-[#233c5e]">
+            <strong className="flex flex-wrap items-center gap-1.5 text-gr-primary">
               <ShieldCheck size={15} /> Solo a {agency.name}, in esclusiva
               <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">Consigliato</span>
             </strong>
@@ -164,9 +164,9 @@ export default function AgencyRequestForm({
           </span>
         </label>
         <label className={choice(!exclusive)}>
-          <input type="radio" name="excl" checked={!exclusive} onChange={() => setExclusive(false)} className="mt-1 accent-[#233c5e]" />
+          <input type="radio" name="excl" checked={!exclusive} onChange={() => setExclusive(false)} className="mt-1 accent-gr-primary" />
           <span className="text-sm text-slate-700">
-            <strong className="flex items-center gap-1.5 text-[#233c5e]">
+            <strong className="flex items-center gap-1.5 text-gr-primary">
               <Users size={15} /> Voglio confrontare più agenzie
             </strong>
             Al massimo 3 per la stessa destinazione. Ogni agenzia vede a quante altre hai scritto, non quali.
@@ -183,7 +183,7 @@ export default function AgencyRequestForm({
         <textarea value={message} onChange={(e) => setMessage(e.target.value)} rows={3} maxLength={800} className={`${field} mt-1`} />
       </label>
       <label className="flex items-start gap-2 text-xs text-slate-600">
-        <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-[#233c5e]" />
+        <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-gr-primary" />
         <span>
           Acconsento a mandare a {agency.name} il mio nome, il contatto indicato e i dati del viaggio
           {withTrip ? " (con una copia dell'itinerario)" : ""}, per ricevere una proposta. L&apos;agenzia vede anche se la richiesta è in esclusiva o a quante altre
@@ -194,7 +194,7 @@ export default function AgencyRequestForm({
       <button
         type="submit"
         disabled={pending || !consent || contact.trim().length < 3}
-        className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#233c5e] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#17283f] disabled:opacity-50 sm:w-fit"
+        className="flex w-full items-center justify-center gap-1.5 rounded-full bg-gr-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-gr-primary-dark disabled:opacity-50 sm:w-fit"
       >
         <Send size={14} /> {pending ? "Invio…" : exclusive ? "Manda in esclusiva" : "Manda la richiesta"}
       </button>

@@ -19,7 +19,7 @@ import { ASSISTANT_NAME } from "@/lib/assistant";
 import { applyProposalsToTrip, consultProposals, createTripFromProposals, generateProposal, planTripWithZefiro, type PlanOk } from "./zefiroActions";
 import { destinationOptions, listAgencyItineraries, type DestinationOption } from "@/lib/actions/agencyItineraries";
 
-const inputClass = "w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]";
+const inputClass = "w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent";
 const labelClass = "mb-1 block text-sm font-medium text-slate-700";
 
 const EXAMPLE =
@@ -318,7 +318,7 @@ export default function GenerateWithZefiro({
         <button
           type="button"
           onClick={openChooser}
-          className="flex items-center gap-1.5 rounded-md bg-[#233c5e] px-3 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-[#17283f]"
+          className="flex items-center gap-1.5 rounded-md bg-gr-primary px-3 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-gr-primary-dark"
         >
           <Sparkles size={14} /> {ASSISTANT_NAME}: itinerari
         </button>
@@ -344,9 +344,9 @@ export default function GenerateWithZefiro({
                 <button
                   type="button"
                   onClick={() => resetAll("brief")}
-                  className="flex flex-col gap-2 rounded-2xl border-2 border-[#233c5e] bg-white p-4 text-left transition hover:bg-[#eef2f8]"
+                  className="flex flex-col gap-2 rounded-2xl border-2 border-gr-primary bg-white p-4 text-left transition hover:bg-[#eef2f8]"
                 >
-                  <span className="flex items-center gap-2 text-base font-semibold text-[#233c5e]">
+                  <span className="flex items-center gap-2 text-base font-semibold text-gr-primary">
                     <Sparkles size={18} /> Genera itinerario
                   </span>
                   <span className="text-sm text-slate-600">
@@ -354,7 +354,7 @@ export default function GenerateWithZefiro({
                       ? `${ASSISTANT_NAME} scrive un itinerario su misura per te, da quello che gli racconti.`
                       : `${ASSISTANT_NAME} scrive su misura per il tuo cliente, da una descrizione o da una bozza.`}
                   </span>
-                  <span className="mt-auto w-fit rounded-full bg-[#233c5e] px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                  <span className="mt-auto w-fit rounded-full bg-gr-primary px-2.5 py-0.5 text-[11px] font-semibold text-white">
                     {traveler ? `Creato con AI · ${traveler.left} su ${traveler.total} questo mese` : "Creato con AI"}
                   </span>
                 </button>
@@ -426,11 +426,11 @@ export default function GenerateWithZefiro({
                 onClick={() => {
                   if (briefRef.current) briefRef.current.value = EXAMPLE;
                 }}
-                className="w-fit text-xs font-medium text-[#233c5e] underline decoration-dotted"
+                className="w-fit text-xs font-medium text-gr-primary underline decoration-dotted"
               >
                 Inserisci un esempio
               </button>
-              <button type="button" onClick={() => setBriefMode("guided")} className="w-fit text-xs font-medium text-[#233c5e] underline decoration-dotted">
+              <button type="button" onClick={() => setBriefMode("guided")} className="w-fit text-xs font-medium text-gr-primary underline decoration-dotted">
                 Torna alle domande guidate
               </button>
               {!traveler && !(trip && trip.hasContent) && <ItineraryModePicker value={itineraryMode} onChange={setItineraryMode} />}
@@ -469,7 +469,7 @@ export default function GenerateWithZefiro({
                 <button type="button" onClick={close} disabled={planning} className="rounded-md px-3 py-1.5 text-sm font-medium text-slate-500 hover:bg-slate-50 disabled:opacity-60">
                   Annulla
                 </button>
-                <button type="submit" disabled={planning} className="rounded-md bg-[#233c5e] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#17283f] disabled:opacity-60">
+                <button type="submit" disabled={planning} className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60">
                   {planning ? "Un momento…" : `Genera con ${ASSISTANT_NAME}`}
                 </button>
               </div>
@@ -493,7 +493,7 @@ export default function GenerateWithZefiro({
                 <button type="button" onClick={reset} disabled={planning} className="rounded-md px-3 py-1.5 text-sm font-medium text-slate-500 hover:bg-slate-50 disabled:opacity-60">
                   Indietro
                 </button>
-                <button type="button" onClick={onContinueWithAnswers} disabled={planning} className="rounded-md bg-[#233c5e] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#17283f] disabled:opacity-60">
+                <button type="button" onClick={onContinueWithAnswers} disabled={planning} className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60">
                   Continua
                 </button>
               </div>
@@ -504,7 +504,7 @@ export default function GenerateWithZefiro({
             <div className="flex flex-col gap-4">
               <p className="text-sm text-slate-700">{doneMessage}</p>
               <div className="flex justify-end">
-                <button type="button" onClick={close} className="rounded-md bg-[#233c5e] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#17283f]">
+                <button type="button" onClick={close} className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark">
                   Chiudi
                 </button>
               </div>
@@ -604,7 +604,7 @@ export default function GenerateWithZefiro({
                 </button>
                 <div className="flex items-center gap-2">
                   {waiting && <span className="text-xs text-slate-500">Zefiro sta ancora scrivendo…</span>}
-                  <button type="button" onClick={save} disabled={!canSave} className="rounded-md bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white hover:bg-[#17283f] disabled:opacity-50">
+                  <button type="button" onClick={save} disabled={!canSave} className="rounded-md bg-gr-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gr-primary-dark disabled:opacity-50">
                     {saving
                       ? "Salvo…"
                       : trip
@@ -638,15 +638,15 @@ function ProposalCard({
 }) {
   const days = proposal.itinerary ? [...proposal.itinerary.days].sort((a, b) => a.day_index - b.day_index) : [];
   return (
-    <div className={`flex min-w-0 flex-col gap-2 rounded-xl border p-4 ${proposal.keep ? "border-[#cda876] bg-[#faf3e6]/50" : "border-slate-200 bg-white opacity-70"}`}>
+    <div className={`flex min-w-0 flex-col gap-2 rounded-xl border p-4 ${proposal.keep ? "border-gr-accent bg-gr-cream/50" : "border-slate-200 bg-white opacity-70"}`}>
       {!single && (
         <label className="flex items-start gap-2">
           <input type="checkbox" checked={proposal.keep} onChange={(e) => onToggle(e.target.checked)} className="mt-1 h-4 w-4 shrink-0" />
-          <span className="min-w-0 text-base font-semibold text-[#233c5e]">{proposal.name}</span>
+          <span className="min-w-0 text-base font-semibold text-gr-primary">{proposal.name}</span>
         </label>
       )}
       {proposal.agency && (
-        <span className="w-fit rounded-full bg-[#233c5e] px-2 py-0.5 text-[11px] font-semibold text-white">Vostro itinerario</span>
+        <span className="w-fit rounded-full bg-gr-primary px-2 py-0.5 text-[11px] font-semibold text-white">Vostro itinerario</span>
       )}
       {proposal.route && <p className="text-xs font-medium text-slate-600">{proposal.route}</p>}
       {proposal.summary && <p className="text-sm text-slate-700">{proposal.summary}</p>}
@@ -663,7 +663,7 @@ function ProposalCard({
               <AlertCircle size={15} /> {proposal.error}
             </p>
             {onRetry && (
-              <button type="button" onClick={onRetry} className="w-fit text-sm font-medium text-[#233c5e] underline">
+              <button type="button" onClick={onRetry} className="w-fit text-sm font-medium text-gr-primary underline">
                 Riprova
               </button>
             )}
@@ -741,7 +741,7 @@ function BrowseProposals({
     onPick(exact ? { kind: exact.kind, key: exact.key } : { text: query });
   }
 
-  const chip = "rounded-full border border-[#e6d7bb] bg-white px-3 py-1 text-sm text-[#233c5e] hover:border-[#cda876] hover:bg-[#faf3e6] disabled:opacity-60";
+  const chip = "rounded-full border border-gr-line bg-white px-3 py-1 text-sm text-gr-primary hover:border-gr-accent hover:bg-gr-cream disabled:opacity-60";
 
   return (
     <div className="flex flex-col gap-3">
@@ -755,7 +755,7 @@ function BrowseProposals({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Es. Giordania, Toscana, Petra, Bora Bora…"
-          className="w-full rounded-lg border border-slate-300 py-2.5 pl-9 pr-24 text-sm outline-none focus:border-[#cda876]"
+          className="w-full rounded-lg border border-slate-300 py-2.5 pl-9 pr-24 text-sm outline-none focus:border-gr-accent"
         />
         <button
           type="submit"
@@ -795,7 +795,7 @@ function BrowseProposals({
       {error && (
         <div className="flex flex-col gap-1.5 text-sm text-red-600" role="alert">
           <span>{error}</span>
-          <button type="button" onClick={onAi} className="w-fit font-medium text-[#233c5e] underline">
+          <button type="button" onClick={onAi} className="w-fit font-medium text-gr-primary underline">
             Genera con {ASSISTANT_NAME} (AI)
           </button>
         </div>

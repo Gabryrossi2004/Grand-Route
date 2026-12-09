@@ -8,12 +8,12 @@ export default async function NetworkJobs({ searchParams }: { searchParams: Prom
   const { vista } = await searchParams;
   const role = vista === "ordini" ? "buyer" : "seller";
   const tab = (href: string, label: string, on: boolean) => (
-    <Link href={href} className={`rounded-full px-4 py-2 text-sm font-semibold ${on ? "bg-[#233c5e] text-white" : "border border-[#e6d7bb] bg-white text-[#233c5e]"}`}>{label}</Link>
+    <Link href={href} className={`rounded-full px-4 py-2 text-sm font-semibold ${on ? "bg-gr-primary text-white" : "border border-gr-line bg-white text-gr-primary"}`}>{label}</Link>
   );
   return (
     <div>
       <p className="eyebrow">Partner</p>
-      <h1 className="mt-1 text-3xl text-[#233c5e]">{role === "seller" ? "I miei servizi" : "I miei ordini ai fornitori"}</h1>
+      <h1 className="mt-1 text-3xl text-gr-primary">{role === "seller" ? "I miei servizi" : "I miei ordini ai fornitori"}</h1>
       <p className="mt-2 max-w-2xl text-base text-slate-600">
         {role === "seller"
           ? "Gli ordini dei tuoi clienti in un posto solo: confermi, il giorno dopo il servizio risulta svolto e prepari la fattura già compilata."

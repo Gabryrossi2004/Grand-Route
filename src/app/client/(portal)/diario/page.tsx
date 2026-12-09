@@ -24,7 +24,7 @@ export default async function DiaryTodayPage({ searchParams }: { searchParams: P
   const trip =
     trips.find((t) => t.id === tripId) ?? trips.find((t) => t.start_date && t.end_date && t.start_date <= today && t.end_date >= today) ?? trips[0];
   if (!trip) {
-    return <p className="rounded-2xl border border-dashed border-[#e6d7bb] bg-white/70 p-6 text-sm text-slate-600">Il diario si apre quando la tua agenzia ti assegna un viaggio.</p>;
+    return <p className="rounded-2xl border border-dashed border-gr-line bg-white/70 p-6 text-sm text-slate-600">Il diario si apre quando la tua agenzia ti assegna un viaggio.</p>;
   }
   const codes = [...new Set([...(trip.countries ?? []), ...(trip.auto_countries ?? [])])].filter((x) => namesOf(x).length);
   const code = codes.includes(String(c ?? "").toUpperCase()) ? String(c).toUpperCase() : codes[0];
@@ -35,8 +35,8 @@ export default async function DiaryTodayPage({ searchParams }: { searchParams: P
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-wide text-[#a87a1e]">{trip.title}</p>
-        <h1 className="text-3xl font-medium tracking-tight text-[#233c5e]">Il diario di oggi</h1>
+        <p className="text-xs font-semibold uppercase tracking-wide text-gr-accent-text">{trip.title}</p>
+        <h1 className="text-3xl font-medium tracking-tight text-gr-primary">Il diario di oggi</h1>
         <p className="mt-1 text-sm text-slate-600">Due righe e qualche foto adesso valgono tanto tra qualche anno: cosa hai visto, mangiato, chi hai incontrato. Note e foto sono private e le ritrovi nel tuo mappamondo.</p>
       </div>
       {codes.length > 1 && (
@@ -45,7 +45,7 @@ export default async function DiaryTodayPage({ searchParams }: { searchParams: P
             <Link
               key={x}
               href={`/client/diario?trip=${trip.id}&c=${x}`}
-              className={`rounded-full border px-3 py-1 text-xs font-semibold ${x === code ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-[#e6d7bb] bg-white text-[#6b5f4a]"}`}
+              className={`rounded-full border px-3 py-1 text-xs font-semibold ${x === code ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line bg-white text-gr-muted-2"}`}
             >
               {flagOf(x)} {nameItOfCode(x)}
             </Link>

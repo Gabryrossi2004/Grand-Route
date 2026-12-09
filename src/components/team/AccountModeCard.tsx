@@ -16,9 +16,9 @@ export default function AccountModeCard({ mode, compact = false }: { mode: "indi
     return (
       <Link
         href="/dashboard/team"
-        className="mb-6 flex items-center gap-3 rounded-xl border border-[#e6d7bb] bg-white px-5 py-4 transition hover:shadow-sm"
+        className="mb-6 flex items-center gap-3 rounded-xl border border-gr-line bg-white px-5 py-4 transition hover:shadow-sm"
       >
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#233c5e] text-white">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gr-primary text-white">
           <Users size={16} aria-hidden />
         </span>
         <span>
@@ -30,9 +30,9 @@ export default function AccountModeCard({ mode, compact = false }: { mode: "indi
   }
 
   return (
-    <section className={`${compact ? "" : "mb-6"} rounded-2xl border border-[#e6d7bb] bg-white p-5 shadow-sm`}>
+    <section className={`${compact ? "" : "mb-6"} rounded-2xl border border-gr-line bg-white p-5 shadow-sm`}>
       <div className="flex items-start gap-3">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#faf3e6] text-[#c58f2d]">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gr-cream text-gr-accent-strong">
           <Users size={16} aria-hidden />
         </span>
         <div>
@@ -52,7 +52,7 @@ export default function AccountModeCard({ mode, compact = false }: { mode: "indi
                 else router.push("/dashboard/team");
               })
             }
-            className="mt-3 rounded-full bg-[#233c5e] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#1b2f4a] disabled:opacity-60"
+            className="mt-3 rounded-full bg-gr-primary px-4 py-2 text-xs font-semibold text-white transition hover:bg-gr-primary-hover disabled:opacity-60"
           >
             {pending ? "Un attimo…" : "Trasforma in account aziendale"}
           </button>

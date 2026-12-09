@@ -7,7 +7,7 @@ import { createSignupInvite, revokeSignupInvite, setSignupInviteOnly } from "@/l
 
 type Invite = { id: string; code: string; email: string; note: string | null; created_at: string; expires_at: string; used_at: string | null; revoked_at: string | null; state: "valido" | "usato" | "scaduto" | "revocato" };
 
-const input = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]";
+const input = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent";
 const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString("it-IT", { day: "numeric", month: "short", year: "numeric" }) : "");
 const TONE = { valido: "bg-emerald-100 text-emerald-800", usato: "bg-slate-100 text-slate-600", scaduto: "bg-amber-100 text-amber-800", revocato: "bg-red-100 text-red-800" } as const;
 const LABEL = { valido: "Da usare", usato: "Usato", scaduto: "Scaduto", revocato: "Annullato" } as const;
@@ -26,7 +26,7 @@ export default async function AdminInvites() {
       <Link href="/dashboard/admin" className="mb-4 flex w-fit items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-800">
         <ArrowLeft size={14} /> Amministrazione
       </Link>
-      <h1 className="mb-1 text-3xl font-medium text-[#233c5e]">Inviti alla registrazione</h1>
+      <h1 className="mb-1 text-3xl font-medium text-gr-primary">Inviti alla registrazione</h1>
       <p className="mb-5 max-w-2xl text-base text-slate-600">
         Nella fase di prova ci si registra solo con un link personale. Il link vale <strong>per una sola email</strong> (quella che scrivi qui) e <strong>si usa una volta</strong>: se lo gira a qualcun altro, non funziona.
       </p>
@@ -46,7 +46,7 @@ export default async function AdminInvites() {
             </form>
           </div>
 
-          <form action={createSignupInvite} className="mb-8 grid gap-2 rounded-2xl border border-[#e6d7bb] bg-white p-4 sm:grid-cols-[1.4fr_1fr_auto_auto]">
+          <form action={createSignupInvite} className="mb-8 grid gap-2 rounded-2xl border border-gr-line bg-white p-4 sm:grid-cols-[1.4fr_1fr_auto_auto]">
             <label className="text-xs font-medium text-slate-600">
               Email dell&apos;invitato
               <input name="email" type="email" required placeholder="collega@agenzia.it" className={`${input} mt-1 w-full`} />
@@ -64,16 +64,16 @@ export default async function AdminInvites() {
                 <option value="30">30 giorni</option>
               </select>
             </label>
-            <button className="self-end rounded-full bg-[#233c5e] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#17283f]">Crea invito</button>
+            <button className="self-end rounded-full bg-gr-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-gr-primary-dark">Crea invito</button>
           </form>
 
-          <h2 className="mb-2 text-lg font-medium text-[#233c5e]">Inviti creati</h2>
+          <h2 className="mb-2 text-lg font-medium text-gr-primary">Inviti creati</h2>
           {invites.length === 0 ? (
             <p className="text-slate-500">Nessun invito ancora. Creane uno qui sopra, poi copia il link e mandalo alla persona.</p>
           ) : (
             <ul className="space-y-3">
               {invites.map((i) => (
-                <li key={i.id} className="rounded-2xl border border-[#e6d7bb] bg-white p-4">
+                <li key={i.id} className="rounded-2xl border border-gr-line bg-white p-4">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-semibold text-slate-900">{i.email}</span>
                     <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${TONE[i.state]}`}>{LABEL[i.state]}</span>

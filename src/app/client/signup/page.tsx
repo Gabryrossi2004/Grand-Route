@@ -24,7 +24,7 @@ export default function ClientSignupPage() {
             {t("auth.checkEmailText")}
           </p>
           <ResendConfirm email={state.email ?? ""} />
-          <Link href="/clienti" className="mt-6 inline-block text-sm font-medium text-[#233c5e] hover:underline">
+          <Link href="/clienti" className="mt-6 inline-block text-sm font-medium text-gr-primary hover:underline">
             {t("auth.goLogin")}
           </Link>
         </div>
@@ -49,7 +49,7 @@ export default function ClientSignupPage() {
               name="fullName"
               type="text"
               required
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-gr-accent focus:ring-2 focus:ring-gr-sand"
             />
           </div>
           <div>
@@ -61,7 +61,7 @@ export default function ClientSignupPage() {
               name="email"
               type="email"
               required
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-gr-accent focus:ring-2 focus:ring-gr-sand"
             />
           </div>
           <div>
@@ -74,7 +74,7 @@ export default function ClientSignupPage() {
               type="password"
               required
               minLength={8}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-gr-accent focus:ring-2 focus:ring-gr-sand"
             />
           </div>
 
@@ -83,15 +83,15 @@ export default function ClientSignupPage() {
               type="checkbox"
               name="acceptTerms"
               required
-              className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-[#233c5e] focus:ring-[#cda876]"
+              className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-gr-primary focus:ring-gr-accent"
             />
             <span>
               {t("auth.acceptStart")}{" "}
-              <Link href="/termini" target="_blank" className="font-medium text-[#233c5e] hover:underline">
+              <Link href="/termini" target="_blank" className="font-medium text-gr-primary hover:underline">
                 {t("auth.terms")}
               </Link>{" "}
               {" "}{t("auth.acceptAnd")}{" "}
-              <Link href="/privacy" target="_blank" className="font-medium text-[#233c5e] hover:underline">
+              <Link href="/privacy" target="_blank" className="font-medium text-gr-primary hover:underline">
                 {t("auth.privacy")}
               </Link>{" "}
               <span className="text-slate-400">{t("auth.legalNote")}</span>
@@ -103,7 +103,7 @@ export default function ClientSignupPage() {
           <button
             type="submit"
             disabled={pending}
-            className="mt-2 rounded-lg bg-[#233c5e] px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-[#e6d7bb] transition hover:bg-[#17283f] disabled:opacity-60"
+            className="mt-2 rounded-lg bg-gr-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-gr-line transition hover:bg-gr-primary-dark disabled:opacity-60"
           >
             {pending ? t("auth.signingUp") : t("auth.register")}
           </button>
@@ -111,7 +111,7 @@ export default function ClientSignupPage() {
 
         <p className="mt-6 text-center text-sm text-slate-500">
           {t("auth.haveAccount")}{" "}
-          <Link href="/clienti" className="font-medium text-[#233c5e] hover:underline">
+          <Link href="/clienti" className="font-medium text-gr-primary hover:underline">
             {t("auth.loginButton")}
           </Link>
         </p>

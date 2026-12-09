@@ -73,9 +73,9 @@ export default function TripCard({ trip, variantCount, assignee }: { trip: Trip;
         onTouchStart={startLongPress}
         onTouchEnd={cancelLongPress}
         onTouchMove={cancelLongPress}
-        className="group block overflow-hidden rounded-2xl border border-[#e6d7bb] bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-[#e6d7bb] hover:shadow-lg hover:shadow-slate-200/60"
+        className="group block overflow-hidden rounded-2xl border border-gr-line bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-gr-line hover:shadow-lg hover:shadow-slate-200/60"
       >
-        <div className="relative h-36 overflow-hidden bg-gradient-to-br from-[#f2e2c4] to-[#e4cc98]">
+        <div className="relative h-36 overflow-hidden bg-gradient-to-br from-gr-sand to-gr-accent-pale">
           {trip.cover_image_url && (
             <Image
               src={trip.cover_image_url}
@@ -86,14 +86,14 @@ export default function TripCard({ trip, variantCount, assignee }: { trip: Trip;
             />
           )}
           {dayCount(trip) && (
-            <span className="absolute bottom-0 left-0 rounded-tr-xl bg-[#233c5e] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-white">
+            <span className="absolute bottom-0 left-0 rounded-tr-xl bg-gr-primary px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-white">
               {dayCount(trip)} {dayCount(trip) === 1 ? "giorno" : "giorni"}
             </span>
           )}
         </div>
         <div className="p-4">
           <div className="mb-1 flex items-center justify-between gap-2">
-            <h3 className="text-lg font-medium text-[#233c5e]">{trip.title}</h3>
+            <h3 className="text-lg font-medium text-gr-primary">{trip.title}</h3>
             {trip.is_published && (
               <span className="shrink-0 rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">
                 Pubblicato
@@ -101,14 +101,14 @@ export default function TripCard({ trip, variantCount, assignee }: { trip: Trip;
             )}
           </div>
           {trip.destination && <p className="text-sm text-slate-500">{trip.destination}</p>}
-          {assignee && <p className="mt-1 text-xs font-medium text-[#c58f2d]">Lo segue: {assignee}</p>}
+          {assignee && <p className="mt-1 text-xs font-medium text-gr-accent-strong">Lo segue: {assignee}</p>}
           <div className="mt-2 flex items-center justify-between gap-2">
             <p className="text-xs text-slate-500">
               {formatDateRange(trip)}
               {trip.code && <span className="ml-2 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] tracking-wider text-slate-600">{trip.code}</span>}
             </p>
             {variantCount != null && variantCount > 1 && (
-              <span className="shrink-0 rounded-full bg-[#f2e2c4] px-2 py-0.5 text-[10px] font-semibold text-[#756548]">
+              <span className="shrink-0 rounded-full bg-gr-sand px-2 py-0.5 text-[10px] font-semibold text-gr-muted">
                 {variantCount} varianti
               </span>
             )}
@@ -121,7 +121,7 @@ export default function TripCard({ trip, variantCount, assignee }: { trip: Trip;
           <div className="fixed inset-0 z-40" onClick={() => setMenuPos(null)} onContextMenu={(e) => e.preventDefault()} />
           <div
             style={{ top: menuPos.y, left: menuPos.x }}
-            className="fixed z-50 min-w-[180px] rounded-lg border border-[#e6d7bb] bg-white py-1 shadow-xl"
+            className="fixed z-50 min-w-[180px] rounded-lg border border-gr-line bg-white py-1 shadow-xl"
           >
             <button
               type="button"

@@ -14,9 +14,9 @@ export default function DaySheet({ rows, error, day, today, me, name }: { rows: 
   const timed = items.filter((r) => r.start_time);
   const untimed = items.filter((r) => !r.start_time);
   const list = [...timed, ...untimed];
-  const nav = "inline-flex h-11 min-w-11 items-center justify-center rounded-xl border border-[#e6d7bb] bg-white px-3 text-sm font-semibold text-[#233c5e] transition hover:bg-[#faf3e6] active:scale-[0.97]";
+  const nav = "inline-flex h-11 min-w-11 items-center justify-center rounded-xl border border-gr-line bg-white px-3 text-sm font-semibold text-gr-primary transition hover:bg-gr-cream active:scale-[0.97]";
   const href = (d: string) => (d === today ? "/rete/giorno" : `/rete/giorno?data=${d}`);
-  const act = "inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[#e6d7bb] bg-white px-3 text-sm font-semibold text-[#233c5e] transition hover:bg-[#faf3e6] active:scale-[0.97] print:hidden";
+  const act = "inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-gr-line bg-white px-3 text-sm font-semibold text-gr-primary transition hover:bg-gr-cream active:scale-[0.97] print:hidden";
 
   return (
     <div>
@@ -31,7 +31,7 @@ export default function DaySheet({ rows, error, day, today, me, name }: { rows: 
         </div>
       </div>
       <p className="hidden text-xs font-semibold uppercase tracking-widest text-slate-500 print:block">Grand Route · Foglio del giorno{name ? ` · ${name}` : ""}</p>
-      <h1 className="mt-3 text-3xl capitalize text-[#233c5e] print:mt-1">{dayLabel(day, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</h1>
+      <h1 className="mt-3 text-3xl capitalize text-gr-primary print:mt-1">{dayLabel(day, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</h1>
       <p className="mt-1 text-sm text-slate-600">{list.length === 0 ? "Nessun servizio" : list.length === 1 ? "1 servizio" : `${list.length} servizi`}</p>
 
       {error && (
@@ -39,7 +39,7 @@ export default function DaySheet({ rows, error, day, today, me, name }: { rows: 
       )}
 
       {list.length === 0 && !error ? (
-        <p className="mt-6 rounded-2xl border border-dashed border-[#e6d7bb] bg-white/60 px-4 py-6 text-center text-slate-600 print:hidden">
+        <p className="mt-6 rounded-2xl border border-dashed border-gr-line bg-white/60 px-4 py-6 text-center text-slate-600 print:hidden">
           Nessun servizio in questo giorno. Usa le frecce per cambiare giorno.
         </p>
       ) : (
@@ -50,10 +50,10 @@ export default function DaySheet({ rows, error, day, today, me, name }: { rows: 
             const multi = r.end_date && r.end_date !== r.service_date;
             const thread = r.thread_id ? `/rete/posta/${r.thread_id}` : r.role === "seller" ? "/rete/lavori" : "/rete/lavori?vista=ordini";
             return (
-              <li key={`${r.id}`} className="break-inside-avoid rounded-2xl border border-[#e6d7bb] bg-white p-4 shadow-sm print:rounded-lg print:border-slate-400 print:shadow-none">
+              <li key={`${r.id}`} className="break-inside-avoid rounded-2xl border border-gr-line bg-white p-4 shadow-sm print:rounded-lg print:border-slate-400 print:shadow-none">
                 <div className="flex items-start gap-3">
-                  <div className="w-[4.5rem] shrink-0 rounded-xl bg-[#faf3e6] px-1 py-2 text-center print:bg-transparent">
-                    <p className={r.start_time ? "text-2xl font-semibold leading-tight text-[#233c5e]" : "text-xs font-semibold leading-tight text-[#233c5e]"}>
+                  <div className="w-[4.5rem] shrink-0 rounded-xl bg-gr-cream px-1 py-2 text-center print:bg-transparent">
+                    <p className={r.start_time ? "text-2xl font-semibold leading-tight text-gr-primary" : "text-xs font-semibold leading-tight text-gr-primary"}>
                       {r.start_time ? r.start_time.slice(0, 5) : multi ? "Più giorni" : "Orario da definire"}
                     </p>
                   </div>
@@ -69,17 +69,17 @@ export default function DaySheet({ rows, error, day, today, me, name }: { rows: 
                       {r.counterpart_phone && (
                         <>
                           {" · "}
-                          <a href={telLink(r.counterpart_phone)} className="font-semibold text-[#233c5e] underline">{r.counterpart_phone}</a>
+                          <a href={telLink(r.counterpart_phone)} className="font-semibold text-gr-primary underline">{r.counterpart_phone}</a>
                         </>
                       )}
                     </p>
                     <dl className="mt-2 space-y-1 text-[15px] text-slate-800">
                       {r.place && (
-                        <div className="flex items-start gap-1.5"><MapPin size={16} className="mt-0.5 shrink-0 text-[#c58f2d]" aria-hidden /><dt className="sr-only">Punto d&apos;incontro</dt><dd>{r.place}</dd></div>
+                        <div className="flex items-start gap-1.5"><MapPin size={16} className="mt-0.5 shrink-0 text-gr-accent-strong" aria-hidden /><dt className="sr-only">Punto d&apos;incontro</dt><dd>{r.place}</dd></div>
                       )}
                       {(r.pax || r.lead_name) && (
                         <div className="flex items-start gap-1.5">
-                          <Users size={16} className="mt-0.5 shrink-0 text-[#c58f2d]" aria-hidden />
+                          <Users size={16} className="mt-0.5 shrink-0 text-gr-accent-strong" aria-hidden />
                           <dt className="sr-only">Persone</dt>
                           <dd>{[r.pax ? `${r.pax} ${r.pax === 1 ? "persona" : "persone"}` : null, r.lead_name ? `cliente: ${r.lead_name}` : null].filter(Boolean).join(" · ")}</dd>
                         </div>
@@ -88,7 +88,7 @@ export default function DaySheet({ rows, error, day, today, me, name }: { rows: 
                       {r.reference && <div className="pl-6 text-sm text-slate-600">Pratica: {r.reference}</div>}
                     </dl>
                     {r.dietary && (
-                      <p className="mt-2 flex items-start gap-2 rounded-lg border border-[#c58f2d] bg-[#fff8ea] px-3 py-2 text-sm font-medium text-slate-900 print:bg-transparent">
+                      <p className="mt-2 flex items-start gap-2 rounded-lg border border-gr-accent-strong bg-[#fff8ea] px-3 py-2 text-sm font-medium text-slate-900 print:bg-transparent">
                         <Utensils size={15} className="mt-0.5 shrink-0 text-[#9a6412]" aria-hidden />
                         <span>Allergie e diete: {r.dietary}</span>
                       </p>
@@ -99,7 +99,7 @@ export default function DaySheet({ rows, error, day, today, me, name }: { rows: 
                         <span>In caso di maltempo: {r.weather_policy}</span>
                       </p>
                     )}
-                    {r.details && <p className="mt-2 whitespace-pre-line rounded-lg bg-[#faf7ee] px-3 py-2 text-sm text-slate-800 print:bg-transparent print:px-0">{r.details}</p>}
+                    {r.details && <p className="mt-2 whitespace-pre-line rounded-lg bg-gr-paper px-3 py-2 text-sm text-slate-800 print:bg-transparent print:px-0">{r.details}</p>}
                   </div>
                 </div>
                 <div className="mt-3 flex flex-wrap gap-2 print:hidden">

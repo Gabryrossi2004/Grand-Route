@@ -107,7 +107,7 @@ export default function DropzoneUpload({
         }
       }}
       aria-busy={busy}
-      className={`flex flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed px-4 py-6 text-center transition-colors focus:outline-none focus:ring-2 focus:ring-[#e6d7bb] ${
+      className={`flex flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed px-4 py-6 text-center transition-colors focus:outline-none focus:ring-2 focus:ring-gr-line ${
         busy ? "cursor-wait" : "cursor-pointer"
       } ${
         errorMessage
@@ -115,9 +115,9 @@ export default function DropzoneUpload({
           : done
             ? "border-green-300 bg-green-50"
             : busy
-              ? "border-[#cda876] bg-[#faf3e6]"
+              ? "border-gr-accent bg-gr-cream"
               : dragOver
-                ? "border-[#cda876] bg-[#faf3e6]"
+                ? "border-gr-accent bg-gr-cream"
                 : "border-slate-300 bg-slate-50 hover:bg-slate-100"
       }`}
     >
@@ -144,7 +144,7 @@ export default function DropzoneUpload({
         </>
       ) : busy ? (
         <>
-          <Loader2 size={18} className="animate-spin text-[#233c5e]" />
+          <Loader2 size={18} className="animate-spin text-gr-primary" />
           <p className="text-sm font-medium text-slate-700">
             {processing
               ? "Preparo l'immagine…"

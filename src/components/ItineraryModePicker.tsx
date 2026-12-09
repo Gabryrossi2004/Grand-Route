@@ -36,10 +36,10 @@ export default function ItineraryModePicker({
               aria-checked={on}
               onClick={() => onChange(v)}
               className={`flex min-w-0 items-start gap-2.5 rounded-lg border p-3 text-left transition ${
-                on ? "border-[#233c5e] bg-[#233c5e]/5 ring-1 ring-[#233c5e]" : "border-slate-300 bg-white hover:border-[#cda876]"
+                on ? "border-gr-primary bg-gr-primary/5 ring-1 ring-gr-primary" : "border-slate-300 bg-white hover:border-gr-accent"
               }`}
             >
-              <Icon size={18} className={`mt-0.5 shrink-0 ${on ? "text-[#233c5e]" : "text-slate-400"}`} />
+              <Icon size={18} className={`mt-0.5 shrink-0 ${on ? "text-gr-primary" : "text-slate-400"}`} />
               <span className="min-w-0">
                 <span className="block text-sm font-semibold text-slate-800">{title}</span>
                 <span className="block text-xs text-slate-500">{text}</span>

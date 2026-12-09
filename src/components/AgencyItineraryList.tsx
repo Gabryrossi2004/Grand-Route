@@ -10,7 +10,7 @@ import {
   type AgencyItinerary,
 } from "@/lib/actions/agencyItineraries";
 
-const inputClass = "w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]";
+const inputClass = "w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent";
 
 // Scheda «Itinerari» della Libreria: gli itinerari dell'agenzia, divisi per paese/regione
 export default function AgencyItineraryList({
@@ -36,7 +36,7 @@ export default function AgencyItineraryList({
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="rounded-2xl border border-[#e6d7bb] bg-[#faf3e6]/60 p-4 text-sm text-slate-700">
+      <div className="rounded-2xl border border-gr-line bg-gr-cream/60 p-4 text-sm text-slate-700">
         <p>
           I vostri itinerari, pronti da riusare: compaiono nella <strong>scheda del paese</strong> (o della regione italiana) dell&apos;Atlante e in{" "}
           <strong>«Consulta proposte»</strong> di Zefiro, prima di quelli di Grand Route. Per aggiungerne uno parti da un viaggio già fatto: dal viaggio,
@@ -48,7 +48,7 @@ export default function AgencyItineraryList({
           <button
             type="button"
             onClick={() => setPicking(true)}
-            className="mt-3 flex items-center gap-1.5 rounded-md bg-[#233c5e] px-3 py-1.5 text-sm font-semibold text-white hover:bg-[#17283f]"
+            className="mt-3 flex items-center gap-1.5 rounded-md bg-gr-primary px-3 py-1.5 text-sm font-semibold text-white hover:bg-gr-primary-dark"
           >
             <BookmarkPlus size={15} /> Aggiungi un itinerario da un viaggio
           </button>
@@ -67,7 +67,7 @@ export default function AgencyItineraryList({
               type="button"
               disabled={!tripId}
               onClick={() => setDialogTrip(trips.find((t) => t.id === tripId) ?? null)}
-              className="rounded-md bg-[#233c5e] px-3 py-2 text-sm font-semibold text-white hover:bg-[#17283f] disabled:opacity-50"
+              className="rounded-md bg-gr-primary px-3 py-2 text-sm font-semibold text-white hover:bg-gr-primary-dark disabled:opacity-50"
             >
               Continua
             </button>
@@ -83,7 +83,7 @@ export default function AgencyItineraryList({
 
       {sorted.map((g) => (
         <section key={g.label}>
-          <h3 className="mb-2 font-[family-name:var(--font-display)] text-lg font-semibold text-[#233c5e]">{g.label}</h3>
+          <h3 className="mb-2 font-[family-name:var(--font-display)] text-lg font-semibold text-gr-primary">{g.label}</h3>
           <div className="grid gap-3 md:grid-cols-2">
             {g.items.map((it) => (
               <ItineraryCard key={it.id} it={it} />
@@ -121,7 +121,7 @@ function ItineraryCard({ it }: { it: AgencyItinerary }) {
 
   if (editing) {
     return (
-      <article className="flex flex-col gap-2 rounded-2xl border border-[#cda876] bg-white p-4">
+      <article className="flex flex-col gap-2 rounded-2xl border border-gr-accent bg-white p-4">
         <input value={title} maxLength={160} onChange={(e) => setTitle(e.target.value)} className={inputClass} />
         <input value={route} maxLength={600} onChange={(e) => setRoute(e.target.value)} className={inputClass} placeholder="Percorso" />
         <textarea value={description} rows={3} maxLength={2000} onChange={(e) => setDescription(e.target.value)} className={inputClass} placeholder="Descrizione" />
@@ -140,7 +140,7 @@ function ItineraryCard({ it }: { it: AgencyItinerary }) {
                 else setEditing(false);
               })
             }
-            className="rounded-md bg-[#233c5e] px-3 py-1.5 text-sm font-medium text-white hover:bg-[#17283f] disabled:opacity-60"
+            className="rounded-md bg-gr-primary px-3 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
           >
             {pending ? "Salvo…" : "Salva"}
           </button>
@@ -150,12 +150,12 @@ function ItineraryCard({ it }: { it: AgencyItinerary }) {
   }
 
   return (
-    <article className="flex flex-col gap-1 rounded-2xl border border-[#e6d7bb] bg-white p-4">
+    <article className="flex flex-col gap-1 rounded-2xl border border-gr-line bg-white p-4">
       <div className="flex items-start justify-between gap-2">
-        <h4 className="font-semibold text-[#1d2b40]">{it.title}</h4>
-        <span className="shrink-0 rounded-full bg-[#233c5e] px-2.5 py-0.5 text-xs font-bold text-white">{it.days} giorni</span>
+        <h4 className="font-semibold text-gr-primary-ink">{it.title}</h4>
+        <span className="shrink-0 rounded-full bg-gr-primary px-2.5 py-0.5 text-xs font-bold text-white">{it.days} giorni</span>
       </div>
-      {it.route && <p className="text-sm font-medium text-[#a87a1e]">{it.route}</p>}
+      {it.route && <p className="text-sm font-medium text-gr-accent-text">{it.route}</p>}
       {it.description && <p className="text-sm text-slate-600">{it.description}</p>}
       <details className="mt-1">
         <summary className="cursor-pointer text-xs font-medium text-emerald-700">Vedi i giorni</summary>
@@ -181,7 +181,7 @@ function ItineraryCard({ it }: { it: AgencyItinerary }) {
               if (res?.error) setError(res.error);
             })
           }
-          className="flex items-center gap-1.5 rounded-full border border-[#233c5e] px-3 py-1 text-xs font-semibold text-[#233c5e] hover:bg-[#233c5e] hover:text-white disabled:opacity-60"
+          className="flex items-center gap-1.5 rounded-full border border-gr-primary px-3 py-1 text-xs font-semibold text-gr-primary hover:bg-gr-primary hover:text-white disabled:opacity-60"
         >
           {creating ? <Loader2 size={13} className="animate-spin" /> : <CalendarPlus size={13} />}
           {creating ? "Creo il viaggio…" : "Crea il viaggio"}

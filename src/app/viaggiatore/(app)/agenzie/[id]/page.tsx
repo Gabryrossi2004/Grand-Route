@@ -33,7 +33,7 @@ export default async function TravelerAgencyPage({ params, searchParams }: { par
 
   return (
     <div className="flex flex-col gap-5">
-      <Link href={`/viaggiatore/agenzie${country ? `?paese=${country}` : ""}`} className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-[#233c5e]">
+      <Link href={`/viaggiatore/agenzie${country ? `?paese=${country}` : ""}`} className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-gr-primary">
         <ArrowLeft size={14} /> Tutte le agenzie
       </Link>
 
@@ -41,8 +41,8 @@ export default async function TravelerAgencyPage({ params, searchParams }: { par
 
       <MyAgencyRequests requests={mine} title="Le tue richieste a questa agenzia" />
 
-      <section className="rounded-2xl border-2 border-[#233c5e] bg-white p-4 sm:p-6">
-        <h2 className="mb-1 text-lg font-semibold text-[#233c5e]">Chiedi un preventivo</h2>
+      <section className="rounded-2xl border-2 border-gr-primary bg-white p-4 sm:p-6">
+        <h2 className="mb-1 text-lg font-semibold text-gr-primary">Chiedi un preventivo</h2>
         <p className="mb-4 text-sm text-slate-600">Raccontale il viaggio che hai in mente: ti risponde al contatto che indichi. Non serve aver già preparato un itinerario.</p>
         <AgencyRequestForm agency={{ id: agency.id, name: agency.name }} trips={trips} defaultCountry={country} defaultContact={user?.email ?? ""} />
       </section>

@@ -1451,7 +1451,7 @@ export default function TravelGlobe({
           </div>
         )}
         {country && mode === "agency" && (
-          <div data-globe-card className="absolute inset-x-3 bottom-3 z-10 max-w-sm rounded-2xl bg-[#faf3e6]/95 p-3.5 pr-10 text-[#1d2b40] shadow-xl">
+          <div data-globe-card className="absolute inset-x-3 bottom-3 z-10 max-w-sm rounded-2xl bg-gr-cream/95 p-3.5 pr-10 text-gr-primary-ink shadow-xl">
             <button
               type="button"
               onClick={() => api.current?.clear()}
@@ -1464,20 +1464,20 @@ export default function TravelGlobe({
               const stat = agency?.stats[country];
               return (
                 <>
-                  <p className="text-xs font-semibold text-[#756548]">
+                  <p className="text-xs font-semibold text-gr-muted">
                     {stat && stat.count > 0
                       ? `${stat.count} ${agency?.countLabel ?? "viaggi"}${agency?.showValue && stat.value > 0 ? ` · ${stat.value.toLocaleString("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: 0 })}` : ""}`
                       : "Nessun viaggio nel periodo scelto"}
                   </p>
                   <p className="font-[family-name:var(--font-display)] text-lg font-semibold leading-tight">
                     {countryNameIt(country)}
-                    {country === "Italy" && regionInfo && <span className="text-[#a87a1e]"> · {regionInfo.name}</span>}
+                    {country === "Italy" && regionInfo && <span className="text-gr-accent-text"> · {regionInfo.name}</span>}
                   </p>
                   {stat && stat.trips.length > 0 && (
                     <ul className="mt-1 max-h-28 space-y-0.5 overflow-y-auto text-sm text-slate-600">
                       {stat.trips.map((t) => (
                         <li key={t.id} className="truncate">
-                          <a href={`/dashboard/trips/${t.id}`} className="underline decoration-[#c58f2d] underline-offset-2">
+                          <a href={`/dashboard/trips/${t.id}`} className="underline decoration-gr-accent-strong underline-offset-2">
                             {t.title}
                           </a>
                           <span className="text-slate-500">
@@ -1493,7 +1493,7 @@ export default function TravelGlobe({
                       <button
                         type="button"
                         onClick={() => onOpenItaly(regionInfo.code)}
-                        className="flex items-center gap-2 rounded-full bg-[#c58f2d] px-3.5 py-1.5 text-sm font-semibold text-white hover:bg-[#a87a1e]"
+                        className="flex items-center gap-2 rounded-full bg-gr-accent-strong px-3.5 py-1.5 text-sm font-semibold text-white hover:bg-gr-accent-text"
                       >
                         Scheda {regionInfo.name}
                       </button>
@@ -1502,7 +1502,7 @@ export default function TravelGlobe({
                       <button
                         type="button"
                         onClick={() => onOpenItaly(null)}
-                        className="flex items-center gap-2 rounded-full border border-[#233c5e] px-3.5 py-1.5 text-sm font-semibold text-[#233c5e] hover:bg-white"
+                        className="flex items-center gap-2 rounded-full border border-gr-primary px-3.5 py-1.5 text-sm font-semibold text-gr-primary hover:bg-white"
                       >
                         Regioni d&apos;Italia
                       </button>
@@ -1510,23 +1510,23 @@ export default function TravelGlobe({
                     <button
                       type="button"
                       onClick={() => onOpenSheet?.(country)}
-                      className="flex items-center gap-2 rounded-full bg-[#233c5e] px-3.5 py-1.5 text-sm font-semibold text-white hover:bg-[#1b3050]"
+                      className="flex items-center gap-2 rounded-full bg-gr-primary px-3.5 py-1.5 text-sm font-semibold text-white hover:bg-gr-primary-strong"
                     >
                       Scheda paese
                     </button>
                   </div>
                   {country === "Italy" && regionInfo && zoneMarks && zoneMarks.length > 0 && (
-                    <div className="mt-2 border-t border-[#e6d7bb] pt-2">
-                      <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-[#a87a1e]">Zone di {regionInfo.name}</p>
+                    <div className="mt-2 border-t border-gr-line pt-2">
+                      <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-gr-accent-text">Zone di {regionInfo.name}</p>
                       <ol className="flex max-h-[4.5rem] flex-wrap gap-1 overflow-y-auto">
                         {zoneMarks.map((z, i) => (
                           <li key={z.id}>
                             <button
                               type="button"
                               onClick={() => onZone?.(z.id)}
-                              className="flex items-center gap-1 rounded-full border border-[#e6d7bb] bg-white py-0.5 pl-0.5 pr-2 text-xs font-medium text-[#233c5e] hover:border-[#c58f2d]"
+                              className="flex items-center gap-1 rounded-full border border-gr-line bg-white py-0.5 pl-0.5 pr-2 text-xs font-medium text-gr-primary hover:border-gr-accent-strong"
                             >
-                              <span className="grid h-[18px] w-[18px] place-items-center rounded-full bg-[#233c5e] text-[10px] font-bold text-white">{i + 1}</span>
+                              <span className="grid h-[18px] w-[18px] place-items-center rounded-full bg-gr-primary text-[10px] font-bold text-white">{i + 1}</span>
                               {z.name}
                             </button>
                           </li>
@@ -1541,7 +1541,7 @@ export default function TravelGlobe({
           </div>
         )}
         {country && mode === "client" && (
-          <div className="absolute inset-x-3 bottom-3 z-10 max-w-sm rounded-2xl bg-[#faf3e6]/95 p-3.5 pr-10 text-[#1d2b40] shadow-xl">
+          <div className="absolute inset-x-3 bottom-3 z-10 max-w-sm rounded-2xl bg-gr-cream/95 p-3.5 pr-10 text-gr-primary-ink shadow-xl">
             <button
               type="button"
               onClick={() => api.current?.clear()}
@@ -1550,13 +1550,13 @@ export default function TravelGlobe({
             >
               ×
             </button>
-            <p className="text-xs font-semibold text-[#756548]">{isVisited ? "Paese visitato" : isPlanned ? "In programma" : "Non ancora visitato"}</p>
+            <p className="text-xs font-semibold text-gr-muted">{isVisited ? "Paese visitato" : isPlanned ? "In programma" : "Non ancora visitato"}</p>
             <p className="font-[family-name:var(--font-display)] text-lg font-semibold leading-tight">{countryNameIt(country)}</p>
             {countryTrips.length > 0 && (
               <ul className="mt-1 space-y-0.5 text-sm text-slate-600">
                 {countryTrips.map((t) => (
                   <li key={t.id}>
-                    <a href={`/client/trips/${t.id}`} className="underline decoration-[#c58f2d] underline-offset-2">
+                    <a href={`/client/trips/${t.id}`} className="underline decoration-gr-accent-strong underline-offset-2">
                       {t.title}
                     </a>
                     <span className="text-slate-500">
@@ -1571,7 +1571,7 @@ export default function TravelGlobe({
             <button
               type="button"
               onClick={() => setBoardOpen(true)}
-              className="mt-2 flex items-center gap-2 rounded-full bg-[#233c5e] px-3.5 py-1.5 text-sm font-semibold text-white hover:bg-[#1b3050]"
+              className="mt-2 flex items-center gap-2 rounded-full bg-gr-primary px-3.5 py-1.5 text-sm font-semibold text-white hover:bg-gr-primary-strong"
             >
               <Camera size={15} />
               {photoCount > 0 ? `Bacheca · ${photoCount} foto` : "Bacheca · aggiungi foto"}
@@ -1602,7 +1602,7 @@ export default function TravelGlobe({
 
       {mode === "client" && placeCards.length > 0 && (
         <div>
-          <h2 className="mb-2 font-[family-name:var(--font-display)] text-xl font-semibold text-[#233c5e]">I tuoi luoghi</h2>
+          <h2 className="mb-2 font-[family-name:var(--font-display)] text-xl font-semibold text-gr-primary">I tuoi luoghi</h2>
           <div className="-mx-1 flex snap-x gap-3 overflow-x-auto px-1 pb-2">
             {placeCards.map((card) => {
               const thumb = card.country ? photoThumbs[card.country] : undefined;
@@ -1613,9 +1613,9 @@ export default function TravelGlobe({
                   key={`${card.tripId}-${card.index}`}
                   type="button"
                   onClick={() => api.current?.openPlace(card.index)}
-                  className="group w-40 shrink-0 snap-start overflow-hidden rounded-2xl border border-[#e6d7bb] bg-white text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                  className="group w-40 shrink-0 snap-start overflow-hidden rounded-2xl border border-gr-line bg-white text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
                 >
-                  <div className="relative h-24 bg-gradient-to-br from-[#243f66] to-[#c58f2d]">
+                  <div className="relative h-24 bg-gradient-to-br from-[#243f66] to-gr-accent-strong">
                     {thumb && (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={thumb} alt="" loading="lazy" className="h-full w-full object-cover" />
@@ -1644,7 +1644,7 @@ export default function TravelGlobe({
       )}
 
       {countriesDone !== null && trips.length > 0 && (
-        <p className="text-sm text-[#756548]">
+        <p className="text-sm text-gr-muted">
           {countriesDone === 0 ? "Nessun paese ancora visitato." : countriesDone === 1 ? "Hai visitato 1 paese." : `Hai visitato ${countriesDone} paesi.`}
         </p>
       )}
@@ -1657,7 +1657,7 @@ export default function TravelGlobe({
             onClick={() => focusTrip(trip)}
             aria-pressed={selected === trip.id}
             className={`min-w-0 rounded-xl border px-3 py-2 text-left text-sm leading-snug transition ${
-              selected === trip.id ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-[#e6d7bb] bg-white text-[#1d2b40] hover:border-[#233c5e]"
+              selected === trip.id ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line bg-white text-gr-primary-ink hover:border-gr-primary"
             }`}
           >
             <span className="block font-medium">{trip.title}</span>

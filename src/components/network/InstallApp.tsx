@@ -56,32 +56,32 @@ export default function InstallApp() {
 
   if (native)
     return (
-      <section className="rounded-2xl border border-[#e6d7bb] bg-white p-4 print:hidden">
-        <p className="mb-1.5 flex items-center gap-2 text-base font-semibold text-[#233c5e]"><BellRing size={18} aria-hidden /> Notifiche</p>
+      <section className="rounded-2xl border border-gr-line bg-white p-4 print:hidden">
+        <p className="mb-1.5 flex items-center gap-2 text-base font-semibold text-gr-primary"><BellRing size={18} aria-hidden /> Notifiche</p>
         <PushNotificationToggle />
         <p className="mt-1.5 text-xs text-slate-500">Ti avvisiamo di nuove richieste, avvisi dal posto, riconferme e documenti in scadenza. Puoi spegnerle quando vuoi.</p>
       </section>
     );
 
   return (
-    <section className="rounded-2xl border border-[#e6d7bb] bg-white p-4 print:hidden">
+    <section className="rounded-2xl border border-gr-line bg-white p-4 print:hidden">
       <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="flex w-full items-center gap-3 text-left">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#faf3e6] text-[#233c5e]"><Smartphone size={20} aria-hidden /></span>
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gr-cream text-gr-primary"><Smartphone size={20} aria-hidden /></span>
         <span className="min-w-0 flex-1">
-          <span className="block text-base font-semibold text-[#233c5e]">Metti Grand Route sul telefono</span>
+          <span className="block text-base font-semibold text-gr-primary">Metti Grand Route sul telefono</span>
           <span className="block text-sm text-slate-600">Un&apos;icona nella schermata Home e le notifiche per avvisi, richieste e scadenze.</span>
         </span>
-        <span className="text-sm font-semibold text-[#756548]">{open ? "Chiudi" : "Apri"}</span>
+        <span className="text-sm font-semibold text-gr-muted">{open ? "Chiudi" : "Apri"}</span>
       </button>
 
       {open && (
         <div className="mt-4 space-y-4 text-sm text-slate-700">
           <div>
-            <p className="mb-1.5 font-semibold text-[#233c5e]">1. Installa l&apos;app</p>
+            <p className="mb-1.5 font-semibold text-gr-primary">1. Installa l&apos;app</p>
             {installed ? (
               <p className="text-emerald-700">{done ? "Fatto! " : ""}Stai già usando Grand Route come app.</p>
             ) : evt ? (
-              <button type="button" onClick={install} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#233c5e] px-4 font-semibold text-white active:scale-[0.97]">
+              <button type="button" onClick={install} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-gr-primary px-4 font-semibold text-white active:scale-[0.97]">
                 <Download size={16} aria-hidden /> Installa l&apos;app
               </button>
             ) : ios ? (
@@ -100,7 +100,7 @@ export default function InstallApp() {
             )}
           </div>
           <div>
-            <p className="mb-1.5 font-semibold text-[#233c5e]">2. Attiva le notifiche</p>
+            <p className="mb-1.5 font-semibold text-gr-primary">2. Attiva le notifiche</p>
             {ios && !installed ? (
               <p className="flex items-start gap-2 rounded-lg bg-amber-50 px-3 py-2 text-amber-900"><BellRing size={16} className="mt-0.5 shrink-0" aria-hidden /> Su iPhone le notifiche si attivano dopo il passo 1: apri l&apos;app dall&apos;icona e torna qui.</p>
             ) : (

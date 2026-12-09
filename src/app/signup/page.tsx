@@ -22,13 +22,13 @@ export default async function SignupPage({ searchParams }: { searchParams: Promi
       <AuthShell>
         <div className="text-center">
           <AuthBrandHeader />
-          <span className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#faf3e6] text-[#233c5e]"><Mail size={22} aria-hidden /></span>
+          <span className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-gr-cream text-gr-primary"><Mail size={22} aria-hidden /></span>
           <h1 className="mb-2 text-xl font-semibold text-slate-900">Registrazione su invito</h1>
           <p className="text-sm text-slate-600">
             {code && check ? INVITE_MESSAGES[check.state] ?? INVITE_MESSAGES.non_trovato : "In questa fase Grand Route è aperto solo a chi ha ricevuto un invito personale."}
           </p>
           {!code && <p className="mt-3 text-sm text-slate-500">Se hai ricevuto un link, aprilo dal messaggio che ti è arrivato. Se vuoi provare Grand Route, scrivici: ti mandiamo un invito.</p>}
-          <Link href="/professionisti" className="mt-6 inline-block text-sm font-medium text-[#233c5e] hover:underline">
+          <Link href="/professionisti" className="mt-6 inline-block text-sm font-medium text-gr-primary hover:underline">
             Hai già un account? Accedi
           </Link>
         </div>

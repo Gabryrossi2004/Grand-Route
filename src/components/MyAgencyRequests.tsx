@@ -32,8 +32,8 @@ export default function MyAgencyRequests({ requests, title = "Le tue richieste" 
   }
 
   return (
-    <section className="rounded-2xl border border-[#e6d7bb] bg-white p-4">
-      <h2 className="mb-2 font-semibold text-[#233c5e]">{title}</h2>
+    <section className="rounded-2xl border border-gr-line bg-white p-4">
+      <h2 className="mb-2 font-semibold text-gr-primary">{title}</h2>
       <ul className="divide-y divide-[#f4ecdb] text-sm">
         {requests.map((r) => {
           const excl = exclusiveActive(r, now);

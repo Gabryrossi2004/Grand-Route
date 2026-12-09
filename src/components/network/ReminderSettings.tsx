@@ -11,7 +11,7 @@ const MODES = [
   { id: "off", title: "Spento", text: "Nessuna email e nessun avviso." },
 ] as const;
 
-const field = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm leading-relaxed outline-none focus:border-[#cda876]";
+const field = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm leading-relaxed outline-none focus:border-gr-accent";
 
 // Promemoria della sera prima: come funziona (automatico / lo rivedo io / spento) e il testo dell'email
 export default function ReminderSettings({ initial, sellerName, today }: { initial: ReminderPrefs; sellerName: string; today: string }) {
@@ -51,13 +51,13 @@ export default function ReminderSettings({ initial, sellerName, today }: { initi
   };
 
   return (
-    <section className="mt-4 rounded-2xl border border-[#e6d7bb] bg-white p-4">
+    <section className="mt-4 rounded-2xl border border-gr-line bg-white p-4">
       <div className="flex items-start gap-3">
-        <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${mode === "off" ? "bg-slate-100 text-slate-500" : "bg-[#233c5e] text-white"}`}>
+        <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${mode === "off" ? "bg-slate-100 text-slate-500" : "bg-gr-primary text-white"}`}>
           {mode === "off" ? <BellOff size={18} /> : <Bell size={18} />}
         </span>
         <div className="min-w-0 flex-1">
-          <p className="font-semibold text-[#233c5e]">Riconferma ai tuoi clienti la sera prima</p>
+          <p className="font-semibold text-gr-primary">Riconferma ai tuoi clienti la sera prima</p>
           <p className="mt-0.5 text-sm text-slate-600">
             Ogni giorno, dopo le 16:00, per le agenzie e i tour operator che non ti hanno ancora riconfermato i servizi di domani (il venerdì e il sabato fino a lunedì) prepariamo{" "}
             <strong>una sola email in blocco</strong> con tutti i loro servizi. Non serve se l&apos;agenzia ti ha già scritto oggi o se segni tu «Riconferma ricevuta».
@@ -66,8 +66,8 @@ export default function ReminderSettings({ initial, sellerName, today }: { initi
       </div>
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm font-medium text-slate-800">Ora: <span className="rounded-full bg-[#233c5e]/10 px-2.5 py-0.5 text-[#233c5e]">{MODES.find((m) => m.id === mode)?.title}</span></p>
-        <button type="button" onClick={() => setExpanded((v) => !v)} aria-expanded={expanded} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#e6d7bb] px-4 text-sm font-semibold text-[#233c5e] hover:bg-[#faf3e6]">
+        <p className="text-sm font-medium text-slate-800">Ora: <span className="rounded-full bg-gr-primary/10 px-2.5 py-0.5 text-gr-primary">{MODES.find((m) => m.id === mode)?.title}</span></p>
+        <button type="button" onClick={() => setExpanded((v) => !v)} aria-expanded={expanded} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-gr-line px-4 text-sm font-semibold text-gr-primary hover:bg-gr-cream">
           {expanded ? "Chiudi" : "Modifica"}
         </button>
       </div>
@@ -85,10 +85,10 @@ export default function ReminderSettings({ initial, sellerName, today }: { initi
             disabled={pending}
             onClick={() => pick(m.id)}
             data-nofx
-            className={`rounded-xl border p-3 text-left transition ${mode === m.id ? "border-[#233c5e] bg-[#233c5e]/5 ring-1 ring-[#233c5e]" : "border-[#e6d7bb] hover:border-[#c58f2d]"}`}
+            className={`rounded-xl border p-3 text-left transition ${mode === m.id ? "border-gr-primary bg-gr-primary/5 ring-1 ring-gr-primary" : "border-gr-line hover:border-gr-accent-strong"}`}
           >
             <span className="flex items-center gap-2 font-semibold text-slate-900">
-              <span className={`flex h-4 w-4 items-center justify-center rounded-full border ${mode === m.id ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-slate-300"}`}>{mode === m.id && <Check size={11} />}</span>
+              <span className={`flex h-4 w-4 items-center justify-center rounded-full border ${mode === m.id ? "border-gr-primary bg-gr-primary text-white" : "border-slate-300"}`}>{mode === m.id && <Check size={11} />}</span>
               {m.title}
             </span>
             <span className="mt-1 block text-sm text-slate-600">{m.text}</span>
@@ -99,16 +99,16 @@ export default function ReminderSettings({ initial, sellerName, today }: { initi
       {saved && <p className="mt-2 text-sm font-medium text-emerald-700">{saved}</p>}
       {error && <p className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
 
-      <button type="button" onClick={() => setEditing((v) => !v)} aria-expanded={editing} className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#e6d7bb] px-4 text-sm font-semibold text-[#233c5e] hover:bg-[#faf3e6]">
+      <button type="button" onClick={() => setEditing((v) => !v)} aria-expanded={editing} className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl border border-gr-line px-4 text-sm font-semibold text-gr-primary hover:bg-gr-cream">
         <Pencil size={15} /> {editing ? "Chiudi" : "Personalizza il testo dell'email"}
       </button>
 
       {editing && (
-        <div className="mt-3 space-y-3 rounded-xl bg-[#faf7ee] p-3 sm:p-4">
+        <div className="mt-3 space-y-3 rounded-xl bg-gr-paper p-3 sm:p-4">
           <p className="text-sm text-slate-600">
             L&apos;elenco dei servizi si aggiunge da solo tra apertura e chiusura. Nei testi puoi usare:{" "}
             {PLACEHOLDERS.map((p) => (
-              <code key={p} className="mr-1 rounded bg-white px-1.5 py-0.5 text-xs text-[#233c5e]">{p}</code>
+              <code key={p} className="mr-1 rounded bg-white px-1.5 py-0.5 text-xs text-gr-primary">{p}</code>
             ))}
             (agenzia, il tuo nome, i giorni). Se lasci vuoto si usa il testo standard.
           </p>
@@ -126,13 +126,13 @@ export default function ReminderSettings({ initial, sellerName, today }: { initi
           </label>
           <div>
             <p className="mb-1 flex items-center gap-1.5 text-sm font-medium text-slate-700"><Eye size={15} /> Così arriva all&apos;agenzia (esempio)</p>
-            <div className="rounded-lg border border-[#e6d7bb] bg-white p-3">
+            <div className="rounded-lg border border-gr-line bg-white p-3">
               <p className="mb-2 text-xs text-slate-500">Oggetto: <span className="text-slate-800">{preview.subject}</span></p>
               <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-slate-800">{preview.body}</pre>
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
-            <button type="button" disabled={pending} onClick={() => save({}, "Testo salvato.")} className="inline-flex min-h-11 items-center rounded-xl bg-[#233c5e] px-5 text-sm font-semibold text-white hover:bg-[#17283f] disabled:opacity-60">Salva il testo</button>
+            <button type="button" disabled={pending} onClick={() => save({}, "Testo salvato.")} className="inline-flex min-h-11 items-center rounded-xl bg-gr-primary px-5 text-sm font-semibold text-white hover:bg-gr-primary-dark disabled:opacity-60">Salva il testo</button>
             <button
               type="button"
               disabled={pending}

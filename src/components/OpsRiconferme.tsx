@@ -88,9 +88,9 @@ export default function OpsRiconferme({
   return (
     <div className="fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto bg-black/40 p-3 sm:p-6" onClick={onClose}>
       <div className="w-full max-w-3xl rounded-2xl bg-[#fbf7ee] shadow-2xl" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-start justify-between gap-3 border-b border-[#e6d7bb] px-5 py-4">
+        <div className="flex items-start justify-between gap-3 border-b border-gr-line px-5 py-4">
           <div>
-            <h2 className="text-2xl font-medium text-[#233c5e]">Riconferme</h2>
+            <h2 className="text-2xl font-medium text-gr-primary">Riconferme</h2>
             <p className="text-sm text-slate-600">
               Servizi di <strong>{daysLabel(days)}</strong>
               {days.join() === defaultDays.join() && defaultDays.length > 1 && " (il venerdì si riconferma fino a lunedì)"}
@@ -101,10 +101,10 @@ export default function OpsRiconferme({
                 type="date"
                 value={days.length === 1 ? days[0] : ""}
                 onChange={(e) => e.target.value && setDays([e.target.value])}
-                className="h-8 rounded-lg border border-[#e6d7bb] bg-white px-2 text-sm"
+                className="h-8 rounded-lg border border-gr-line bg-white px-2 text-sm"
               />
               {days.join() !== defaultDays.join() && (
-                <button type="button" onClick={() => setDays(defaultDays)} className="text-[#a08a5e] hover:text-[#233c5e]">
+                <button type="button" onClick={() => setDays(defaultDays)} className="text-gr-muted-3 hover:text-gr-primary">
                   torna a {defaultDays.length > 1 ? "venerdì → lunedì" : "domani"}
                 </button>
               )}
@@ -120,7 +120,7 @@ export default function OpsRiconferme({
           {rows === null && !error && <p className="text-sm text-slate-500">Cerco i servizi…</p>}
           {rows !== null && groups.length === 0 && <p className="text-sm text-slate-500">Nessun servizio da riconfermare in questi giorni.</p>}
           {toDo > 0 && (
-            <p className="text-sm text-[#233c5e]">
+            <p className="text-sm text-gr-primary">
               Fornitori riconfermati: <strong>{done}</strong> su {toDo}
             </p>
           )}
@@ -178,9 +178,9 @@ function SupplierCard({
     );
 
   return (
-    <section className={`rounded-xl border bg-white p-4 ${allDone ? "border-green-300" : "border-[#e6d7bb]"}`}>
+    <section className={`rounded-xl border bg-white p-4 ${allDone ? "border-green-300" : "border-gr-line"}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-lg font-medium text-[#233c5e]">{group.name}</h3>
+        <h3 className="text-lg font-medium text-gr-primary">{group.name}</h3>
         <span className="flex flex-wrap gap-1.5 text-xs">
           {Object.entries(
             group.rows.reduce<Record<string, number>>((acc, r) => ({ ...acc, [r.status || ""]: (acc[r.status || ""] ?? 0) + 1 }), {}),
@@ -198,16 +198,16 @@ function SupplierCard({
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
         <label className="text-xs text-slate-500">
           WhatsApp / telefono
-          <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="es. +39 333 1234567" className="mt-0.5 h-9 w-full rounded-lg border border-[#e6d7bb] px-2 text-sm text-slate-800" />
+          <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="es. +39 333 1234567" className="mt-0.5 h-9 w-full rounded-lg border border-gr-line px-2 text-sm text-slate-800" />
         </label>
         <label className="text-xs text-slate-500">
           Email
-          <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="es. prenotazioni@fornitore.it" className="mt-0.5 h-9 w-full rounded-lg border border-[#e6d7bb] px-2 text-sm text-slate-800" />
+          <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="es. prenotazioni@fornitore.it" className="mt-0.5 h-9 w-full rounded-lg border border-gr-line px-2 text-sm text-slate-800" />
         </label>
       </div>
       {!supplier && <p className="mt-1 text-xs text-slate-400">Fornitore non presente in rubrica: il numero è preso dalla colonna «Contatto», se c&apos;è.</p>}
 
-      <textarea value={text} onChange={(e) => setText(e.target.value)} rows={Math.min(14, text.split("\n").length + 1)} className="mt-3 w-full rounded-lg border border-[#e6d7bb] p-2.5 text-[13px] leading-relaxed text-slate-800" />
+      <textarea value={text} onChange={(e) => setText(e.target.value)} rows={Math.min(14, text.split("\n").length + 1)} className="mt-3 w-full rounded-lg border border-gr-line p-2.5 text-[13px] leading-relaxed text-slate-800" />
 
       <div className="mt-2 flex flex-wrap items-center gap-2">
         <a
@@ -225,7 +225,7 @@ function SupplierCard({
           href={email ? `mailto:${email.trim()}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}` : undefined}
           onClick={(e) => (email ? markSent() : e.preventDefault())}
           aria-disabled={!email}
-          className={`inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-medium ${email ? "bg-[#233c5e] text-white hover:bg-[#1b3050]" : "cursor-not-allowed bg-slate-200 text-slate-400"}`}
+          className={`inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-medium ${email ? "bg-gr-primary text-white hover:bg-gr-primary-strong" : "cursor-not-allowed bg-slate-200 text-slate-400"}`}
         >
           <Mail className="h-4 w-4" /> Email
         </a>
@@ -238,12 +238,12 @@ function SupplierCard({
               setTimeout(() => setCopied(false), 1500);
             } catch {}
           }}
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#e6d7bb] px-3 text-sm text-[#233c5e] hover:bg-[#faf3e6]"
+          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-gr-line px-3 text-sm text-gr-primary hover:bg-gr-cream"
         >
           <Copy className="h-4 w-4" /> {copied ? "Copiato" : "Copia testo"}
         </button>
         {!sent && (
-          <button type="button" onClick={markSent} className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2 text-sm text-slate-500 hover:text-[#233c5e]">
+          <button type="button" onClick={markSent} className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2 text-sm text-slate-500 hover:text-gr-primary">
             <Send className="h-4 w-4" /> Segna come inviata
           </button>
         )}

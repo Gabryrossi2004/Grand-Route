@@ -17,6 +17,7 @@ import { ZEFIRO_MODES } from "@/lib/assistant";
 import { NOT_TITOLARE, companyIdOf, getTeamContext } from "@/lib/team";
 import { serializeModules } from "@/lib/modules";
 import { parseMode } from "@/lib/itineraryMode";
+import { parsePaletteChoice } from "@/lib/palettes";
 
 export async function updateProfile(
   _prevState: { error?: string; success?: boolean } | undefined,
@@ -375,6 +376,29 @@ export async function saveModules(off: string[], itinerary: string): Promise<{ o
     return { error: "Non è stato possibile salvare le funzioni. Riprova tra poco." };
   }
   // il menu è nel layout del gestionale: va ridisegnato in tutte le pagine
+  revalidatePath("/dashboard", "layout");
+  return { ok: true };
+}
+
+// Colori del gestionale (tema e sfondo): valgono per tutto il team, li sceglie un titolare
+export async function savePalette(palette: string, background: string): Promise<{ ok: true } | { error: string }> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { error: "Sessione scaduta: accedi di nuovo." };
+  const companyId = await companyIdOf(user.id);
+  if (!(await getTeamContext())?.isTitolare) return { error: NOT_TITOLARE };
+
+  // solo valori conosciuti (quelli sconosciuti tornano a «Grand Route» / «Sabbia»)
+  const choice = parsePaletteChoice({ ui_palette: palette, ui_background: background });
+  const { data: current } = await supabase.from("profiles").select("ai_preferences").eq("id", companyId).maybeSingle();
+  const merged = { ...((current?.ai_preferences as Record<string, string> | null) ?? {}), ui_palette: choice.palette, ui_background: choice.background };
+  const { error } = await supabase.from("profiles").update({ ai_preferences: merged }).eq("id", companyId);
+  if (error) {
+    console.error("[savePalette]", error.message);
+    return { error: "Non è stato possibile salvare i colori. Riprova tra poco." };
+  }
   revalidatePath("/dashboard", "layout");
   return { ok: true };
 }

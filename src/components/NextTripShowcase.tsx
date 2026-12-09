@@ -130,7 +130,7 @@ function DestinationDetail({ x, dreamed, onDream }: { x: NextTripIdea; dreamed: 
 
   return (
     <div className="gr-fade">
-      <div className="relative h-80 overflow-hidden bg-gradient-to-br from-[#243f66] to-[#c58f2d] sm:h-[430px]">
+      <div className="relative h-80 overflow-hidden bg-gradient-to-br from-gr-primary-light to-gr-accent-strong sm:h-[430px]">
         {main && (
           // eslint-disable-next-line @next/next/no-img-element
           <img key={main.src} src={main.src} alt={main.title} referrerPolicy="no-referrer" className="gr-fade absolute inset-0 h-full w-full object-cover" />
@@ -140,7 +140,7 @@ function DestinationDetail({ x, dreamed, onDream }: { x: NextTripIdea; dreamed: 
         {x.season && (
           <span
             className={`pointer-events-none absolute left-4 top-4 flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold shadow ${
-              x.season.now ? "bg-[#f2c14e] text-[#3a2a06]" : "bg-white/90 text-[#233c5e]"
+              x.season.now ? "bg-[#f2c14e] text-[#3a2a06]" : "bg-white/90 text-gr-primary"
             }`}
           >
             <Sun size={15} /> {x.season.text}
@@ -152,7 +152,7 @@ function DestinationDetail({ x, dreamed, onDream }: { x: NextTripIdea; dreamed: 
           aria-pressed={dreamed}
           aria-label={dreamed ? "Nei tuoi sogni" : "Lo sogno"}
           className={`absolute right-4 top-4 flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold shadow transition active:scale-95 ${
-            dreamed ? "bg-[#e0475b] text-white" : "bg-white/90 text-[#233c5e] hover:bg-white"
+            dreamed ? "bg-[#e0475b] text-white" : "bg-white/90 text-gr-primary hover:bg-white"
           }`}
         >
           <Heart size={16} className={dreamed ? "fill-current" : ""} />
@@ -199,7 +199,7 @@ function DestinationDetail({ x, dreamed, onDream }: { x: NextTripIdea; dreamed: 
               type="button"
               onClick={() => setPhoto(i)}
               aria-label={p.title}
-              className={`relative h-16 w-full overflow-hidden rounded-lg sm:h-24 ${i === photo ? "ring-2 ring-[#c58f2d] ring-offset-1" : "opacity-70 hover:opacity-100"}`}
+              className={`relative h-16 w-full overflow-hidden rounded-lg sm:h-24 ${i === photo ? "ring-2 ring-gr-accent-strong ring-offset-1" : "opacity-70 hover:opacity-100"}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={p.src} alt="" loading="lazy" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
@@ -211,7 +211,7 @@ function DestinationDetail({ x, dreamed, onDream }: { x: NextTripIdea; dreamed: 
       <div className="grid gap-6 p-5 sm:grid-cols-[1.15fr_1fr] sm:p-7">
         <div className="space-y-5">
           {t && (
-            <div className="rounded-2xl border-l-4 border-[#c58f2d] bg-[#fbf6ec] p-4">
+            <div className="rounded-2xl border-l-4 border-gr-accent-strong bg-[#fbf6ec] p-4">
               <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-[#8a6418]">
                 {t.kind === "fact" ? <Lightbulb size={18} /> : <UtensilsCrossed size={17} />}
                 {t.kind === "fact" ? "Lo sapevi?" : "A tavola"}
@@ -223,7 +223,7 @@ function DestinationDetail({ x, dreamed, onDream }: { x: NextTripIdea; dreamed: 
                 <div className="mt-3 flex items-center justify-between gap-2">
                   <div className="flex gap-1">
                     {tips.map((_, i) => (
-                      <span key={i} className={`h-1.5 rounded-full transition-all ${i === tip % tips.length ? "w-5 bg-[#c58f2d]" : "w-1.5 bg-[#e6d7bb]"}`} />
+                      <span key={i} className={`h-1.5 rounded-full transition-all ${i === tip % tips.length ? "w-5 bg-gr-accent-strong" : "w-1.5 bg-gr-line"}`} />
                     ))}
                   </div>
                   <button
@@ -242,7 +242,7 @@ function DestinationDetail({ x, dreamed, onDream }: { x: NextTripIdea; dreamed: 
               <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Da vivere</p>
               <div className="flex flex-wrap gap-2">
                 {x.experiences.map((e) => (
-                  <span key={e} className="rounded-full border border-[#e6d7bb] bg-white px-3 py-1.5 text-xs text-[#233c5e]">
+                  <span key={e} className="rounded-full border border-gr-line bg-white px-3 py-1.5 text-xs text-gr-primary">
                     {e}
                   </span>
                 ))}
@@ -253,27 +253,27 @@ function DestinationDetail({ x, dreamed, onDream }: { x: NextTripIdea; dreamed: 
 
         <div className="flex flex-col gap-4">
           <p className="flex gap-3 text-sm text-slate-700">
-            <CalendarHeart size={20} className="mt-0.5 shrink-0 text-[#c58f2d]" />
+            <CalendarHeart size={20} className="mt-0.5 shrink-0 text-gr-accent-strong" />
             <span>
               <span className="block text-xs font-semibold text-slate-500">Quando andare</span>
               {x.bestPeriod}
             </span>
           </p>
           <p className="flex gap-3 text-sm text-slate-700">
-            <Plane size={20} className="mt-0.5 shrink-0 text-[#c58f2d]" />
+            <Plane size={20} className="mt-0.5 shrink-0 text-gr-accent-strong" />
             <span>
               <span className="block text-xs font-semibold text-slate-500">Volo dall&apos;Italia</span>
               {x.flight}
             </span>
           </p>
           <div className="flex gap-3 text-sm text-slate-700">
-            <MapPinned size={20} className="mt-0.5 shrink-0 text-[#c58f2d]" />
+            <MapPinned size={20} className="mt-0.5 shrink-0 text-gr-accent-strong" />
             <div>
               <span className="block text-xs font-semibold text-slate-500">Un itinerario per iniziare</span>
               <p className="font-semibold text-slate-900">
-                {x.itinerary.title} <span className="font-normal text-[#a87a1e]">· {x.itinerary.days} giorni</span>
+                {x.itinerary.title} <span className="font-normal text-gr-accent-text">· {x.itinerary.days} giorni</span>
               </p>
-              <p className="text-xs text-[#233c5e]">{x.itinerary.route}</p>
+              <p className="text-xs text-gr-primary">{x.itinerary.route}</p>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">{x.itinerary.description}</p>
             </div>
           </div>
@@ -313,10 +313,10 @@ function GuessGame({ pool, onOpen }: { pool: DestinationLite[]; onOpen: (code: s
 
   if (pool.length < 4) return null;
   return (
-    <div className="overflow-hidden rounded-3xl border border-[#e6d7bb] bg-[#233c5e] text-white shadow-sm">
+    <div className="overflow-hidden rounded-3xl border border-gr-line bg-gr-primary text-white shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-5">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#e4cc98]">Gioco</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gr-accent-pale">Gioco</p>
           <h3 className="text-2xl text-white">Indovina la meta</h3>
         </div>
         <div className="flex items-center gap-3 text-sm text-white/80">
@@ -427,8 +427,8 @@ export default function NextTripShowcase({ ideas, pool, hasVisited }: { ideas: N
 
   return (
     <section className="mt-12">
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#a87a1e]">Idee per te</p>
-      <h2 className="mt-1 text-2xl text-[#233c5e] sm:text-3xl">Il tuo prossimo viaggio</h2>
+      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gr-accent-text">Idee per te</p>
+      <h2 className="mt-1 text-2xl text-gr-primary sm:text-3xl">Il tuo prossimo viaggio</h2>
       <p className="mb-4 mt-1 text-sm text-slate-600">
         {hasVisited ? "Scelto in base ai paesi che hai già visitato." : "Qualche idea per la prossima partenza."} La tua agenzia lo prepara su misura per te.
       </p>
@@ -444,7 +444,7 @@ export default function NextTripShowcase({ ideas, pool, hasVisited }: { ideas: N
                 markExplored(o.code);
               }}
               className={`flex shrink-0 items-center gap-2 rounded-full border py-1 pl-1 pr-4 text-sm font-semibold transition ${
-                i === active ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-[#e6d7bb] bg-white text-[#233c5e] hover:border-[#c58f2d]"
+                i === active ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line bg-white text-gr-primary hover:border-gr-accent-strong"
               }`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -455,7 +455,7 @@ export default function NextTripShowcase({ ideas, pool, hasVisited }: { ideas: N
         </div>
       )}
 
-      <article className="overflow-hidden rounded-3xl border border-[#e6d7bb] bg-white shadow-sm">
+      <article className="overflow-hidden rounded-3xl border border-gr-line bg-white shadow-sm">
         <DestinationDetail key={x.code} x={x} dreamed={dreams.includes(x.code)} onDream={() => toggleDream(x.code)} />
       </article>
 
@@ -463,15 +463,15 @@ export default function NextTripShowcase({ ideas, pool, hasVisited }: { ideas: N
       <div className="mt-10">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#a87a1e]">
+            <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-gr-accent-text">
               <Compass size={14} /> Esplora il mondo
             </p>
-            <h3 className="mt-1 text-2xl text-[#233c5e]">Che viaggio sogni?</h3>
+            <h3 className="mt-1 text-2xl text-gr-primary">Che viaggio sogni?</h3>
           </div>
           <button
             type="button"
             onClick={surprise}
-            className="flex items-center gap-2 rounded-full bg-[#c58f2d] px-4 py-2.5 text-sm font-semibold text-white shadow hover:bg-[#ad7c22] active:scale-95"
+            className="flex items-center gap-2 rounded-full bg-gr-accent-strong px-4 py-2.5 text-sm font-semibold text-white shadow hover:bg-[#ad7c22] active:scale-95"
           >
             <Dices size={18} /> Sorprendimi
           </button>
@@ -479,12 +479,12 @@ export default function NextTripShowcase({ ideas, pool, hasVisited }: { ideas: N
         <div className="mt-2">
           <div className="flex items-center justify-between text-xs text-slate-500">
             <span>
-              Hai scoperto <strong className="text-[#233c5e]">{exploredCount}</strong> mete su {pool.length}
+              Hai scoperto <strong className="text-gr-primary">{exploredCount}</strong> mete su {pool.length}
             </span>
-            {exploredCount >= pool.length && <span className="font-semibold text-[#a87a1e]">Giramondo! 🌍</span>}
+            {exploredCount >= pool.length && <span className="font-semibold text-gr-accent-text">Giramondo! 🌍</span>}
           </div>
           <div className="mt-1 h-2 overflow-hidden rounded-full bg-[#efe3cc]">
-            <div className="h-full rounded-full bg-gradient-to-r from-[#c58f2d] to-[#f2c14e] transition-all" style={{ width: `${(exploredCount / Math.max(pool.length, 1)) * 100}%` }} />
+            <div className="h-full rounded-full bg-gradient-to-r from-gr-accent-strong to-[#f2c14e] transition-all" style={{ width: `${(exploredCount / Math.max(pool.length, 1)) * 100}%` }} />
           </div>
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
@@ -501,7 +501,7 @@ export default function NextTripShowcase({ ideas, pool, hasVisited }: { ideas: N
                 setShown(6);
               }}
               className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
-                mood === c.key ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-[#e6d7bb] bg-white text-[#233c5e] hover:border-[#c58f2d]"
+                mood === c.key ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line bg-white text-gr-primary hover:border-gr-accent-strong"
               }`}
             >
               {c.label}
@@ -510,9 +510,9 @@ export default function NextTripShowcase({ ideas, pool, hasVisited }: { ideas: N
         </div>
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
           {filtered.slice(0, shown).map((p) => (
-            <div key={p.code} className="group relative overflow-hidden rounded-2xl border border-[#e6d7bb] bg-white shadow-sm">
+            <div key={p.code} className="group relative overflow-hidden rounded-2xl border border-gr-line bg-white shadow-sm">
               <button type="button" onClick={() => void openDestination(p.code)} className="block w-full text-left">
-                <div className="relative h-32 overflow-hidden bg-gradient-to-br from-[#243f66] to-[#c58f2d] sm:h-40">
+                <div className="relative h-32 overflow-hidden bg-gradient-to-br from-gr-primary-light to-gr-accent-strong sm:h-40">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={p.photos[0]} alt="" loading="lazy" referrerPolicy="no-referrer" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
@@ -525,7 +525,7 @@ export default function NextTripShowcase({ ideas, pool, hasVisited }: { ideas: N
                     </span>
                   )}
                   {explored.includes(p.code) && (
-                    <span className="absolute left-2 top-2 rounded-full bg-white/85 px-2 py-0.5 text-[11px] font-semibold text-[#233c5e]">Scoperta</span>
+                    <span className="absolute left-2 top-2 rounded-full bg-white/85 px-2 py-0.5 text-[11px] font-semibold text-gr-primary">Scoperta</span>
                   )}
                 </div>
                 <div className="p-3">
@@ -536,7 +536,7 @@ export default function NextTripShowcase({ ideas, pool, hasVisited }: { ideas: N
                 type="button"
                 aria-label={dreams.includes(p.code) ? "Togli dai sogni" : "Aggiungi ai sogni"}
                 onClick={() => toggleDream(p.code)}
-                className={`absolute right-2 top-2 rounded-full p-2 shadow transition active:scale-90 ${dreams.includes(p.code) ? "bg-[#e0475b] text-white" : "bg-white/85 text-[#233c5e]"}`}
+                className={`absolute right-2 top-2 rounded-full p-2 shadow transition active:scale-90 ${dreams.includes(p.code) ? "bg-[#e0475b] text-white" : "bg-white/85 text-gr-primary"}`}
               >
                 <Heart size={16} className={dreams.includes(p.code) ? "fill-current" : ""} />
               </button>
@@ -546,7 +546,7 @@ export default function NextTripShowcase({ ideas, pool, hasVisited }: { ideas: N
         {filtered.length === 0 && <p className="mt-4 text-sm text-slate-500">Nessuna meta con questo filtro: prova un&apos;altra atmosfera.</p>}
         {filtered.length > shown && (
           <div className="mt-4 text-center">
-            <button type="button" onClick={() => setShown((s) => s + 6)} className="rounded-full border border-[#e6d7bb] bg-white px-5 py-2 text-sm font-semibold text-[#233c5e] hover:border-[#c58f2d]">
+            <button type="button" onClick={() => setShown((s) => s + 6)} className="rounded-full border border-gr-line bg-white px-5 py-2 text-sm font-semibold text-gr-primary hover:border-gr-accent-strong">
               Mostrane altre ({filtered.length - shown})
             </button>
           </div>
@@ -561,7 +561,7 @@ export default function NextTripShowcase({ ideas, pool, hasVisited }: { ideas: N
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             {dreams.map((c) => (
-              <span key={c} className="flex items-center gap-1 rounded-full bg-white py-1 pl-3 pr-1 text-sm text-[#233c5e] shadow-sm">
+              <span key={c} className="flex items-center gap-1 rounded-full bg-white py-1 pl-3 pr-1 text-sm text-gr-primary shadow-sm">
                 <button type="button" onClick={() => void openDestination(c)} className="font-semibold hover:underline">
                   {nameOf(c)}
                 </button>
@@ -580,10 +580,10 @@ export default function NextTripShowcase({ ideas, pool, hasVisited }: { ideas: N
       </div>
 
       {open && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-[#17283f]/60 p-2 backdrop-blur-sm sm:p-6" onClick={() => setOpen(null)}>
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-gr-primary-dark/60 p-2 backdrop-blur-sm sm:p-6" onClick={() => setOpen(null)}>
           <div className="relative mx-auto max-w-3xl overflow-hidden rounded-3xl bg-white shadow-2xl" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between border-b border-[#f2e2c4] px-4 py-2.5">
-              <button type="button" onClick={() => setOpen(null)} className="flex items-center gap-1 text-sm font-semibold text-[#233c5e] hover:text-[#c58f2d]">
+            <div className="flex items-center justify-between border-b border-gr-sand px-4 py-2.5">
+              <button type="button" onClick={() => setOpen(null)} className="flex items-center gap-1 text-sm font-semibold text-gr-primary hover:text-gr-accent-strong">
                 <ChevronLeft size={18} /> Torna alle mete
               </button>
               <button type="button" aria-label="Chiudi" onClick={() => setOpen(null)} className="rounded-full p-1.5 text-slate-500 hover:bg-slate-100">

@@ -19,11 +19,11 @@ export default async function DashboardOrders({ searchParams }: { searchParams: 
     failed = !!error;
   }
   const tab = (href: string, label: string, on: boolean) => (
-    <Link href={href} className={`rounded-full px-4 py-2 text-sm font-semibold ${on ? "bg-[#233c5e] text-white" : "border border-[#e6d7bb] bg-white text-[#233c5e]"}`}>{label}</Link>
+    <Link href={href} className={`rounded-full px-4 py-2 text-sm font-semibold ${on ? "bg-gr-primary text-white" : "border border-gr-line bg-white text-gr-primary"}`}>{label}</Link>
   );
   return (
     <div>
-      <h1 className="text-3xl font-medium tracking-tight text-[#233c5e]">Ordini e fatture dei fornitori</h1>
+      <h1 className="text-3xl font-medium tracking-tight text-gr-primary">Ordini e fatture dei fornitori</h1>
       <p className="mt-1 max-w-2xl text-sm text-slate-500">
         Ordini ai fornitori partner della Rete: il fornitore conferma, il giorno dopo il servizio risulta svolto e la fattura arriva qui già collegata al viaggio.
         Puoi ordinare anche da un viaggio, in «Servizi e fornitori».
@@ -31,7 +31,7 @@ export default async function DashboardOrders({ searchParams }: { searchParams: 
       <div className="mt-4 flex flex-wrap gap-2">
         {tab("/dashboard/ordini", "Ordini", !invoices)}
         {tab("/dashboard/ordini?vista=fatture", "Fatture ricevute", invoices)}
-        <Link href="/rete/lavori" className="ml-auto self-center text-sm font-medium text-[#233c5e] underline">Svolgi anche tu servizi per altri? Vai ai tuoi lavori</Link>
+        <Link href="/rete/lavori" className="ml-auto self-center text-sm font-medium text-gr-primary underline">Svolgi anche tu servizi per altri? Vai ai tuoi lavori</Link>
       </div>
       <div className="mt-6">
         {invoices ? (

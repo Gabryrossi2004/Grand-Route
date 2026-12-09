@@ -15,15 +15,15 @@ export type AccountViewLabels = {
 };
 
 export default function AccountView({ email, labels, signOut, extra }: { email?: string | null; labels: AccountViewLabels; signOut: React.ReactNode; extra?: React.ReactNode }) {
-  const row = "flex items-center gap-3 rounded-2xl border border-[#e6d7bb] bg-white p-4 shadow-sm transition active:scale-[0.99]";
+  const row = "flex items-center gap-3 rounded-2xl border border-gr-line bg-white p-4 shadow-sm transition active:scale-[0.99]";
   return (
     <div className="mx-auto max-w-lg">
-      <h1 className="text-3xl font-medium tracking-tight text-[#233c5e]">{labels.title}</h1>
+      <h1 className="text-3xl font-medium tracking-tight text-gr-primary">{labels.title}</h1>
       {email && <p className="mt-1 break-all text-sm text-slate-500">{email}</p>}
 
-      <section className="mt-5 rounded-2xl border border-[#e6d7bb] bg-white p-4 shadow-sm" aria-labelledby="acc-notif">
-        <h2 id="acc-notif" className="flex items-center gap-2 text-base font-semibold text-[#233c5e]">
-          <Bell size={18} className="text-[#c58f2d]" aria-hidden /> {labels.notifications}
+      <section className="mt-5 rounded-2xl border border-gr-line bg-white p-4 shadow-sm" aria-labelledby="acc-notif">
+        <h2 id="acc-notif" className="flex items-center gap-2 text-base font-semibold text-gr-primary">
+          <Bell size={18} className="text-gr-accent-strong" aria-hidden /> {labels.notifications}
         </h2>
         <p className="mb-3 mt-1 text-sm text-slate-600">{labels.notificationsHint}</p>
         <PushNotificationToggle />
@@ -33,9 +33,9 @@ export default function AccountView({ email, labels, signOut, extra }: { email?:
 
       <div className="mt-3 space-y-3">
         <Link href="/sicurezza" className={row}>
-          <ShieldCheck size={20} className="shrink-0 text-[#233c5e]" aria-hidden />
+          <ShieldCheck size={20} className="shrink-0 text-gr-primary" aria-hidden />
           <span className="min-w-0 flex-1">
-            <span className="block text-base font-semibold text-[#233c5e]">{labels.security}</span>
+            <span className="block text-base font-semibold text-gr-primary">{labels.security}</span>
             <span className="block text-sm text-slate-600">{labels.securityHint}</span>
           </span>
           <ChevronRight size={18} className="shrink-0 text-slate-400" aria-hidden />

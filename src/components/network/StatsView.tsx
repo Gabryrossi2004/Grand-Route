@@ -5,7 +5,7 @@ import { PERIODS, deltaText, hoursText, type PeriodId, type StatsData } from "@/
 import { dayLabel } from "@/lib/network/agenda";
 import { fmtMoney } from "@/lib/orders/shared";
 
-const card = "rounded-2xl border border-[#e6d7bb] bg-white p-4 sm:p-5";
+const card = "rounded-2xl border border-gr-line bg-white p-4 sm:p-5";
 const num = (n: number | null | undefined) => Number(n ?? 0);
 
 function Delta({ cur, prev }: { cur: number; prev: number }) {
@@ -23,7 +23,7 @@ function Tile({ label, value, children }: { label: string; value: string; childr
   return (
     <div className={card}>
       <p className="text-sm text-slate-600">{label}</p>
-      <p className="mt-1 font-[family-name:var(--font-display)] text-3xl font-medium leading-tight text-[#233c5e]">{value}</p>
+      <p className="mt-1 font-[family-name:var(--font-display)] text-3xl font-medium leading-tight text-gr-primary">{value}</p>
       {children}
     </div>
   );
@@ -31,7 +31,7 @@ function Tile({ label, value, children }: { label: string; value: string; childr
 
 function Row({ label, value, hint }: { label: string; value: React.ReactNode; hint?: string }) {
   return (
-    <div className="flex items-baseline justify-between gap-3 border-b border-[#f2e2c4] py-2 last:border-0">
+    <div className="flex items-baseline justify-between gap-3 border-b border-gr-sand py-2 last:border-0">
       <dt className="text-sm text-slate-600">{label}{hint && <span className="block text-xs text-slate-400">{hint}</span>}</dt>
       <dd className="text-right text-base font-semibold text-slate-900">{value}</dd>
     </div>
@@ -61,7 +61,7 @@ export default function StatsView({ data, periodo }: { data: StatsData; periodo:
             href={p.id === "3mesi" ? "/rete/statistiche" : `/rete/statistiche?periodo=${p.id}`}
             role="tab"
             aria-selected={periodo === p.id}
-            className={`min-h-11 rounded-full px-4 py-2.5 text-sm font-semibold ${periodo === p.id ? "bg-[#233c5e] text-white" : "border border-[#e6d7bb] bg-white text-[#233c5e]"}`}
+            className={`min-h-11 rounded-full px-4 py-2.5 text-sm font-semibold ${periodo === p.id ? "bg-gr-primary text-white" : "border border-gr-line bg-white text-gr-primary"}`}
           >
             {p.label}
           </Link>
@@ -72,7 +72,7 @@ export default function StatsView({ data, periodo }: { data: StatsData; periodo:
       </p>
 
       {empty && (
-        <p className="rounded-2xl border border-dashed border-[#e6d7bb] bg-white/70 px-4 py-5 text-slate-600">
+        <p className="rounded-2xl border border-dashed border-gr-line bg-white/70 px-4 py-5 text-slate-600">
           Ancora nessun dato in questo periodo. Appena avrai servizi, richieste e fatture, qui vedrai come stai lavorando.
         </p>
       )}
@@ -98,20 +98,20 @@ export default function StatsView({ data, periodo }: { data: StatsData; periodo:
             <p className="mt-1 text-xs text-slate-500">Nessuna fattura scaduta</p>
           )}
           {num(data.invoices.to_bill) > 0 && (
-            <Link href="/rete/lavori" className="mt-0.5 block text-xs font-medium text-[#233c5e] underline">{num(data.invoices.to_bill)} {num(data.invoices.to_bill) === 1 ? "servizio" : "servizi"} da fatturare</Link>
+            <Link href="/rete/lavori" className="mt-0.5 block text-xs font-medium text-gr-primary underline">{num(data.invoices.to_bill)} {num(data.invoices.to_bill) === 1 ? "servizio" : "servizi"} da fatturare</Link>
           )}
         </Tile>
       </div>
 
       <section className={card}>
-        <h2 className="text-lg font-semibold text-[#233c5e]">Fatturato mese per mese</h2>
+        <h2 className="text-lg font-semibold text-gr-primary">Fatturato mese per mese</h2>
         <p className="mb-3 text-sm text-slate-500">Servizi svolti degli ultimi 12 mesi, in {cur === "EUR" ? "euro" : cur}, senza IVA. Passa sopra una colonna per i dettagli.</p>
         <MonthlyChart months={data.months} currency={cur} from={data.from} to={data.to} />
       </section>
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <section className={card}>
-          <h2 className="text-lg font-semibold text-[#233c5e]">Come lavori con le agenzie</h2>
+          <h2 className="text-lg font-semibold text-gr-primary">Come lavori con le agenzie</h2>
           <dl className="mt-2">
             <Row label="Richieste ricevute" value={received} hint="servizi chiesti da agenzie e tour operator" />
             <Row label="Accettate" value={acceptedPct != null ? `${accepted} (${acceptedPct}%)` : "—"} />
@@ -123,7 +123,7 @@ export default function StatsView({ data, periodo }: { data: StatsData; periodo:
         </section>
 
         <section className={card}>
-          <h2 className="text-lg font-semibold text-[#233c5e]">Le agenzie che ti fanno lavorare di più</h2>
+          <h2 className="text-lg font-semibold text-gr-primary">Le agenzie che ti fanno lavorare di più</h2>
           {data.top_clients.length === 0 ? (
             <p className="mt-3 text-sm text-slate-600">Nessun servizio svolto nel periodo.</p>
           ) : (
@@ -135,7 +135,7 @@ export default function StatsView({ data, periodo }: { data: StatsData; periodo:
                     <span className="shrink-0 font-semibold text-slate-900">{fmtMoney(num(c.amount), cur)}</span>
                   </div>
                   <div className="mt-1 h-2 rounded-full bg-[#f2e8d2]" aria-hidden>
-                    <div className="h-2 rounded-full bg-[#233c5e]" style={{ width: `${Math.max(3, Math.round((num(c.amount) / topMax) * 100))}%` }} />
+                    <div className="h-2 rounded-full bg-gr-primary" style={{ width: `${Math.max(3, Math.round((num(c.amount) / topMax) * 100))}%` }} />
                   </div>
                   <p className="mt-0.5 text-xs text-slate-500">{c.services} {c.services === 1 ? "servizio" : "servizi"}</p>
                 </li>
@@ -146,25 +146,25 @@ export default function StatsView({ data, periodo }: { data: StatsData; periodo:
       </div>
 
       <section className={card}>
-        <h2 className="flex items-center gap-2 text-lg font-semibold text-[#233c5e]"><Eye size={19} /> La tua vetrina</h2>
+        <h2 className="flex items-center gap-2 text-lg font-semibold text-gr-primary"><Eye size={19} /> La tua vetrina</h2>
         <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div className="rounded-xl bg-[#faf7ee] p-3">
-            <p className="text-3xl font-semibold text-[#233c5e]">{views}</p>
+          <div className="rounded-xl bg-gr-paper p-3">
+            <p className="text-3xl font-semibold text-gr-primary">{views}</p>
             <p className="text-sm text-slate-600">{views === 1 ? "professionista ha visto" : "professionisti hanno visto"} la tua scheda</p>
             <Delta cur={views} prev={num(data.profile.views_prev)} />
           </div>
-          <div className="rounded-xl bg-[#faf7ee] p-3">
-            <p className="flex items-center gap-2 text-3xl font-semibold text-[#233c5e]"><Handshake size={22} aria-hidden /> {num(data.profile.collab_received)}</p>
+          <div className="rounded-xl bg-gr-paper p-3">
+            <p className="flex items-center gap-2 text-3xl font-semibold text-gr-primary"><Handshake size={22} aria-hidden /> {num(data.profile.collab_received)}</p>
             <p className="text-sm text-slate-600">richieste di collaborazione ricevute{num(data.profile.collab_received) > 0 ? `, ${num(data.profile.collab_accepted)} accettate` : ""}</p>
           </div>
-          <div className="rounded-xl bg-[#faf7ee] p-3">
-            <p className="text-3xl font-semibold text-[#233c5e]">{num(data.profile.partners)}</p>
+          <div className="rounded-xl bg-gr-paper p-3">
+            <p className="text-3xl font-semibold text-gr-primary">{num(data.profile.partners)}</p>
             <p className="text-sm text-slate-600">{num(data.profile.partners) === 1 ? "partner attivo" : "partner attivi"}</p>
           </div>
         </div>
         <p className="mt-3 text-xs text-slate-500">Le visite contano ogni professionista una volta al giorno e non mostrano chi sia stato. Non contano le tue.</p>
         {views < 5 && (
-          <Link href="/rete/profilo" className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[#233c5e] px-4 text-sm font-semibold text-white hover:bg-[#17283f]">
+          <Link href="/rete/profilo" className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-gr-primary px-4 text-sm font-semibold text-white hover:bg-gr-primary-dark">
             Completa la vetrina per farti trovare di più <ArrowRight size={15} />
           </Link>
         )}

@@ -104,7 +104,7 @@ export default function TripReview({ tripId, showButton = true }: { tripId: stri
         <button
           type="button"
           onClick={open}
-          className="rounded-lg border border-[#cda876]/60 bg-[#faf3e6]/60 px-4 py-2 text-sm font-semibold text-[#233c5e] transition hover:bg-[#f2e2c4]"
+          className="rounded-lg border border-gr-accent/60 bg-gr-cream/60 px-4 py-2 text-sm font-semibold text-gr-primary transition hover:bg-gr-sand"
         >
           {ASSISTANT_NAME}: suggerimenti
         </button>
@@ -144,7 +144,7 @@ export default function TripReview({ tripId, showButton = true }: { tripId: stri
                 <button
                   type="button"
                   onClick={start}
-                  className="rounded-md bg-[#233c5e] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#17283f]"
+                  className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark"
                 >
                   Analizza il viaggio
                 </button>
@@ -179,7 +179,7 @@ export default function TripReview({ tripId, showButton = true }: { tripId: stri
                     rows={2}
                     value={answers[index] ?? ""}
                     onChange={(e) => setAnswers((prev) => prev.map((value, i) => (i === index ? e.target.value : value)))}
-                    className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+                    className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
                   />
                 </div>
               ))}
@@ -199,7 +199,7 @@ export default function TripReview({ tripId, showButton = true }: { tripId: stri
                 <button
                   type="button"
                   onClick={() => requestSuggestions(questions, answers)}
-                  className="rounded-md bg-[#233c5e] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#17283f]"
+                  className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark"
                 >
                   Ottieni i suggerimenti
                 </button>
@@ -209,7 +209,7 @@ export default function TripReview({ tripId, showButton = true }: { tripId: stri
 
           {stage === "results" && result && (
             <div className="flex flex-col gap-5">
-              <p className="rounded-lg bg-[#faf3e6] px-4 py-3 text-sm leading-relaxed text-slate-700">{result.summary}</p>
+              <p className="rounded-lg bg-gr-cream px-4 py-3 text-sm leading-relaxed text-slate-700">{result.summary}</p>
 
               {result.suggestions.length === 0 && (
                 <p className="text-sm text-slate-600">Nessun suggerimento: l&apos;itinerario mi sembra a posto così.</p>
@@ -226,14 +226,14 @@ export default function TripReview({ tripId, showButton = true }: { tripId: stri
                       {group.items.map((item, index) => (
                         <li
                           key={index}
-                          className={`rounded-lg border border-[#e6d7bb] border-l-4 bg-white px-4 py-3 ${priorityMeta[group.priority].border}`}
+                          className={`rounded-lg border border-gr-line border-l-4 bg-white px-4 py-3 ${priorityMeta[group.priority].border}`}
                         >
                           <div className="mb-1 flex flex-wrap items-center gap-1.5">
                             <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${priorityMeta[group.priority].chip}`}>
                               {categoryLabel[item.category]}
                             </span>
                             {item.day_number !== null && (
-                              <span className="rounded-full bg-[#233c5e]/10 px-2 py-0.5 text-[11px] font-semibold text-[#233c5e]">
+                              <span className="rounded-full bg-gr-primary/10 px-2 py-0.5 text-[11px] font-semibold text-gr-primary">
                                 Giorno {item.day_number}
                               </span>
                             )}
@@ -267,7 +267,7 @@ export default function TripReview({ tripId, showButton = true }: { tripId: stri
                 <button
                   type="button"
                   onClick={close}
-                  className="rounded-md bg-[#233c5e] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#17283f]"
+                  className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark"
                 >
                   Chiudi
                 </button>

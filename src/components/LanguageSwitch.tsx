@@ -18,7 +18,7 @@ export default function LanguageSwitch({ className = "" }: { className?: string 
     <div
       role="group"
       aria-label={t("auth.langSwitchAria")}
-      className={`inline-flex items-center gap-0.5 rounded-full border border-[#e6d7bb] bg-white p-0.5 text-xs font-semibold ${className}`}
+      className={`inline-flex items-center gap-0.5 rounded-full border border-gr-line bg-white p-0.5 text-xs font-semibold ${className}`}
     >
       <Globe size={12} className="ml-1.5 text-slate-400" aria-hidden />
       {LANGS.map((l) => (
@@ -36,7 +36,7 @@ export default function LanguageSwitch({ className = "" }: { className?: string 
             });
           }}
           className={`min-h-7 rounded-full px-2 py-0.5 transition ${
-            lang === l.code ? "bg-[#233c5e] text-white" : "text-[#6b5f4a] hover:bg-[#faf3e6]"
+            lang === l.code ? "bg-gr-primary text-white" : "text-gr-muted-2 hover:bg-gr-cream"
           }`}
         >
           {l.short}

@@ -42,7 +42,7 @@ export default function ErrorPanel({ error, reset, text }: { error: Error & { di
   }
 
   return (
-    <div className="mx-auto flex max-w-lg flex-col items-center gap-4 rounded-2xl border border-[#e6d7bb] bg-white p-8 text-center shadow-sm">
+    <div className="mx-auto flex max-w-lg flex-col items-center gap-4 rounded-2xl border border-gr-line bg-white p-8 text-center shadow-sm">
       <span className="flex h-12 w-12 items-center justify-center rounded-full bg-amber-50 text-amber-600">
         <AlertTriangle size={24} />
       </span>
@@ -54,7 +54,7 @@ export default function ErrorPanel({ error, reset, text }: { error: Error & { di
         <button
           type="button"
           onClick={retry}
-          className="flex items-center gap-2 rounded-lg bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#17283f]"
+          className="flex items-center gap-2 rounded-lg bg-gr-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-gr-primary-dark"
         >
           <RefreshCw size={15} /> Riprova
         </button>

@@ -30,7 +30,7 @@ export default function LibraryGrid({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cerca nella libreria…"
-            className="w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-sm outline-none transition focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]"
+            className="w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-sm outline-none transition focus:border-gr-accent focus:ring-2 focus:ring-gr-sand"
           />
         </div>
       )}
@@ -52,7 +52,7 @@ export default function LibraryGrid({
               <div
                 key={template.id}
                 style={{ borderLeftColor: meta.color, backgroundColor: meta.bg }}
-                className="rounded-xl border-l-4 border-y border-r border-[#e6d7bb] bg-white p-4 shadow-sm"
+                className="rounded-xl border-l-4 border-y border-r border-gr-line bg-white p-4 shadow-sm"
               >
                 <div className="mb-2 flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2">

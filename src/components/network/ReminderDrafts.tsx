@@ -9,7 +9,7 @@ import { kindLabel } from "@/lib/network/kinds";
 
 export type ReminderDraft = { buyer_id: string; buyer_name: string; buyer_kind: string; services: ReminderService[]; n: number; sent_at: string | null; can_email: boolean };
 
-const field = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm leading-relaxed outline-none focus:border-[#cda876]";
+const field = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm leading-relaxed outline-none focus:border-gr-accent";
 const timeOf = (iso: string) => new Date(iso).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
 const dayOf = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("it-IT", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
 
@@ -58,8 +58,8 @@ export default function ReminderDrafts({ drafts, prefs, sellerName, today }: { d
 
   const toSend = drafts.filter((d) => !d.sent_at).length;
   return (
-    <section id="riconferme" className="mt-4 scroll-mt-24 rounded-2xl border border-[#c58f2d] bg-[#fff8ea] p-4">
-      <h2 className="flex items-center gap-2 text-lg font-semibold text-[#233c5e]"><Mail size={19} /> Riconferme da chiedere</h2>
+    <section id="riconferme" className="mt-4 scroll-mt-24 rounded-2xl border border-gr-accent-strong bg-[#fff8ea] p-4">
+      <h2 className="flex items-center gap-2 text-lg font-semibold text-gr-primary"><Mail size={19} /> Riconferme da chiedere</h2>
       <p className="mt-1 text-sm text-slate-700">
         {toSend > 0
           ? `${toSend === 1 ? "Questa agenzia non ti ha" : `Queste ${toSend} agenzie non ti hanno`} ancora riconfermato i servizi dei prossimi giorni.`
@@ -73,7 +73,7 @@ export default function ReminderDrafts({ drafts, prefs, sellerName, today }: { d
         {drafts.map((d) => {
           const t = texts[d.buyer_id];
           return (
-            <article key={d.buyer_id} className="rounded-xl border border-[#e6d7bb] bg-white p-3 sm:p-4">
+            <article key={d.buyer_id} className="rounded-xl border border-gr-line bg-white p-3 sm:p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="min-w-0">
                   <p className="font-semibold text-slate-900">{d.buyer_name}</p>
@@ -89,7 +89,7 @@ export default function ReminderDrafts({ drafts, prefs, sellerName, today }: { d
                 ))}
               </ul>
               <div className="mt-3 flex flex-wrap gap-2">
-                <button type="button" disabled={pending || !d.can_email} onClick={() => edit(d)} aria-expanded={open === d.buyer_id} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#233c5e] px-4 text-sm font-semibold text-white hover:bg-[#17283f] disabled:opacity-50">
+                <button type="button" disabled={pending || !d.can_email} onClick={() => edit(d)} aria-expanded={open === d.buyer_id} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-gr-primary px-4 text-sm font-semibold text-white hover:bg-gr-primary-dark disabled:opacity-50">
                   <Send size={15} /> {open === d.buyer_id ? "Chiudi" : d.sent_at ? "Scrivi di nuovo" : "Rivedi e invia l'email"}
                 </button>
                 <button type="button" disabled={pending} onClick={() => received(d)} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-emerald-600 px-4 text-sm font-semibold text-emerald-700 hover:bg-emerald-50 disabled:opacity-50">
@@ -98,7 +98,7 @@ export default function ReminderDrafts({ drafts, prefs, sellerName, today }: { d
               </div>
               {!d.can_email && <p className="mt-2 text-xs text-slate-500">Profilo di prova: non ha un indirizzo email vero.</p>}
               {open === d.buyer_id && t && (
-                <div className="mt-3 space-y-2 rounded-xl bg-[#faf7ee] p-3">
+                <div className="mt-3 space-y-2 rounded-xl bg-gr-paper p-3">
                   <label className="block text-sm font-medium text-slate-700">
                     Oggetto
                     <input value={t.subject} onChange={(e) => setTexts((x) => ({ ...x, [d.buyer_id]: { ...t, subject: e.target.value } }))} maxLength={200} className={`${field} mt-1`} />

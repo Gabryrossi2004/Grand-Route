@@ -11,7 +11,7 @@ import { signup } from "@/app/signup/actions";
 import { KIND_GROUPS, KIND_INFO, SELECTABLE_KINDS, isTradeKind, type BusinessKind } from "@/lib/network/kinds";
 
 const ICONS = { briefcase: Briefcase, building: Building2, map: MapPinned, compass: Compass, car: Car, hotel: Hotel, mountain: Mountain, shapes: Shapes, ship: Ship, wine: Wine, palette: Palette, camera: Camera };
-const input = "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]";
+const input = "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-gr-accent focus:ring-2 focus:ring-gr-sand";
 
 export default function SignupForm({ initialKind, referral, inviteCode, inviteEmail }: { initialKind?: string; referral?: string | null; inviteCode?: string; inviteEmail?: string }) {
   const [state, setState] = useState<Awaited<ReturnType<typeof signup>>>();
@@ -40,7 +40,7 @@ export default function SignupForm({ initialKind, referral, inviteCode, inviteEm
               Dopo il primo accesso il tuo profilo viene controllato dal nostro team: appena è verificato compari nell&apos;elenco dei Partner.
             </p>
           )}
-          <Link href="/professionisti" className="mt-6 inline-block text-sm font-medium text-[#233c5e] hover:underline">
+          <Link href="/professionisti" className="mt-6 inline-block text-sm font-medium text-gr-primary hover:underline">
             Vai al login
           </Link>
         </div>
@@ -54,7 +54,7 @@ export default function SignupForm({ initialKind, referral, inviteCode, inviteEm
       <h1 className="mb-1 text-xl font-semibold text-slate-900">Crea il tuo account</h1>
       <p className="mb-6 text-sm text-slate-500">Per chi lavora nel turismo: agenzie e tour operator, ma anche trasporti, barche, cibo e vino, natura e sport, cultura e artigianato, guide, strutture e altri servizi.</p>
       {referral && (
-        <p className="-mt-3 mb-6 rounded-xl border border-[#cda876] bg-[#fdf6e6] px-4 py-3 text-sm text-[#233c5e]">
+        <p className="-mt-3 mb-6 rounded-xl border border-gr-accent bg-[#fdf6e6] px-4 py-3 text-sm text-gr-primary">
           <strong>Sei stato invitato da un collega!</strong> Quando il tuo profilo sarà verificato e avrai iniziato a lavorare su Grand Route avrai uno sconto di benvenuto.
         </p>
       )}
@@ -70,7 +70,7 @@ export default function SignupForm({ initialKind, referral, inviteCode, inviteEm
           <div className="flex flex-col gap-4">
             {KIND_GROUPS.map((g) => (
               <div key={g.title}>
-                <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#756548]">{g.title}</p>
+                <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gr-muted">{g.title}</p>
                 <div className="grid gap-2 sm:grid-cols-2">
                   {g.kinds.map((k) => {
                     const Icon = ICONS[KIND_INFO[k].icon];
@@ -81,10 +81,10 @@ export default function SignupForm({ initialKind, referral, inviteCode, inviteEm
                         onClick={() => setKind(k)}
                         aria-pressed={kind === k}
                         className={`flex items-start gap-3 rounded-xl border p-3 text-left transition ${
-                          kind === k ? "border-[#233c5e] bg-[#233c5e]/5 ring-2 ring-[#233c5e]/20" : "border-[#e6d7bb] bg-white hover:border-[#c58f2d]"
+                          kind === k ? "border-gr-primary bg-gr-primary/5 ring-2 ring-gr-primary/20" : "border-gr-line bg-white hover:border-gr-accent-strong"
                         }`}
                       >
-                        <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${kind === k ? "bg-[#233c5e] text-white" : "bg-[#faf3e6] text-[#233c5e]"}`}>
+                        <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${kind === k ? "bg-gr-primary text-white" : "bg-gr-cream text-gr-primary"}`}>
                           <Icon size={18} />
                         </span>
                         <span className="min-w-0">
@@ -136,10 +136,10 @@ export default function SignupForm({ initialKind, referral, inviteCode, inviteEm
                     onClick={() => setMode(id)}
                     aria-pressed={mode === id}
                     className={`flex items-start gap-3 rounded-xl border p-3 text-left transition ${
-                      mode === id ? "border-[#233c5e] bg-[#233c5e]/5 ring-2 ring-[#233c5e]/20" : "border-[#e6d7bb] bg-white hover:border-[#c58f2d]"
+                      mode === id ? "border-gr-primary bg-gr-primary/5 ring-2 ring-gr-primary/20" : "border-gr-line bg-white hover:border-gr-accent-strong"
                     }`}
                   >
-                    <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${mode === id ? "bg-[#233c5e] text-white" : "bg-[#faf3e6] text-[#233c5e]"}`}>
+                    <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${mode === id ? "bg-gr-primary text-white" : "bg-gr-cream text-gr-primary"}`}>
                       <Icon size={18} />
                     </span>
                     <span>
@@ -157,8 +157,8 @@ export default function SignupForm({ initialKind, referral, inviteCode, inviteEm
         <section>
           <h2 className="mb-3 text-base font-semibold text-slate-900">3. I dati dell&apos;attività</h2>
           {trade ? (
-            <details className="rounded-xl border border-[#e6d7bb] p-4">
-              <summary className="cursor-pointer text-sm font-medium text-[#233c5e]">
+            <details className="rounded-xl border border-gr-line p-4">
+              <summary className="cursor-pointer text-sm font-medium text-gr-primary">
                 Facoltativo adesso: servono per comparire nell&apos;elenco dei Partner (puoi completarli dopo)
               </summary>
               <div className="mt-5">
@@ -174,15 +174,15 @@ export default function SignupForm({ initialKind, referral, inviteCode, inviteEm
         <section className="flex flex-col gap-3">
           <h2 className="text-base font-semibold text-slate-900">4. Consensi</h2>
           <label className="flex items-start gap-2 text-xs text-slate-600">
-            <input type="checkbox" name="acceptTerms" required className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-[#233c5e] focus:ring-[#cda876]" />
+            <input type="checkbox" name="acceptTerms" required className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-gr-primary focus:ring-gr-accent" />
             <span>
               Ho letto e accetto i{" "}
-              <Link href="/termini" target="_blank" className="font-medium text-[#233c5e] hover:underline">Termini di Servizio</Link> e l&apos;
-              <Link href="/privacy" target="_blank" className="font-medium text-[#233c5e] hover:underline">Informativa sulla Privacy</Link>.
+              <Link href="/termini" target="_blank" className="font-medium text-gr-primary hover:underline">Termini di Servizio</Link> e l&apos;
+              <Link href="/privacy" target="_blank" className="font-medium text-gr-primary hover:underline">Informativa sulla Privacy</Link>.
             </span>
           </label>
           <label className="flex items-start gap-2 text-xs text-slate-600">
-            <input type="checkbox" name="acceptTruth" className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-[#233c5e] focus:ring-[#cda876]" />
+            <input type="checkbox" name="acceptTruth" className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-gr-primary focus:ring-gr-accent" />
             <span>
               Dichiaro che i dati dell&apos;attività sono veritieri e che esercito l&apos;attività indicata, con le licenze e le assicurazioni previste dalla legge. So che Grand Route non è parte dei contratti
               tra i professionisti né delle assicurazioni, e non le verifica. So che il profilo viene controllato prima di comparire
@@ -200,7 +200,7 @@ export default function SignupForm({ initialKind, referral, inviteCode, inviteEm
         <button
           type="submit"
           disabled={pending}
-          className="rounded-lg bg-[#233c5e] px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-[#e6d7bb] transition hover:bg-[#17283f] disabled:opacity-60"
+          className="rounded-lg bg-gr-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-gr-line transition hover:bg-gr-primary-dark disabled:opacity-60"
         >
           {pending ? "Creazione account…" : "Registrati"}
         </button>
@@ -208,7 +208,7 @@ export default function SignupForm({ initialKind, referral, inviteCode, inviteEm
 
       <p className="mt-6 text-center text-sm text-slate-500">
         Hai già un account?{" "}
-        <Link href="/professionisti" className="font-medium text-[#233c5e] hover:underline">Accedi</Link>
+        <Link href="/professionisti" className="font-medium text-gr-primary hover:underline">Accedi</Link>
       </p>
       <p className="mt-2 text-center text-xs text-slate-500">
         Sei un cliente o un viaggiatore?{" "}

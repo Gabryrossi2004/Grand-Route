@@ -33,13 +33,13 @@ export default async function ClientGlobePage() {
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <h1 className="text-3xl font-medium tracking-tight text-[#233c5e]">Il tuo mappamondo</h1>
+        <h1 className="text-3xl font-medium tracking-tight text-gr-primary">Il tuo mappamondo</h1>
         <p className="mt-1 max-w-xl text-sm text-slate-600">
           I paesi dove sei stato diventano d&apos;oro e la linea tratteggiata segue il percorso dei tuoi viaggi. Trascina per girare il globo, pizzica per ingrandire, tocca un paese o un luogo qui sotto: si apre la bacheca dei ricordi, con le tue foto e il tuo diario di viaggio. In alto a sinistra scegli l&apos;aspetto: carta d&apos;epoca oppure mappamondo fisico.
         </p>
       </div>
       {trips.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#e6d7bb] bg-white/70 p-6 text-sm text-slate-600">
+        <div className="rounded-2xl border border-dashed border-gr-line bg-white/70 p-6 text-sm text-slate-600">
           Qui comparirà il mappamondo dei tuoi viaggi non appena la tua agenzia ne preparerà uno per te.
         </div>
       ) : (

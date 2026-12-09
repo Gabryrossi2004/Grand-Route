@@ -184,7 +184,7 @@ export default function CoverPhotoEditor({
       </button>
 
       {dragging && (
-        <div className="pointer-events-none absolute inset-2 z-20 flex flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-white bg-[#17283f]/70 text-white backdrop-blur-sm">
+        <div className="pointer-events-none absolute inset-2 z-20 flex flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-white bg-gr-primary-dark/70 text-white backdrop-blur-sm">
           <ImagePlus size={26} />
           <p className="text-sm font-semibold">
             Rilascia per usare questa foto come copertina

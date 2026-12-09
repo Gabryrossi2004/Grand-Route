@@ -10,8 +10,8 @@ type Overview = Record<string, number>;
 
 function Card({ href, icon, title, text, badge }: { href: string; icon: React.ReactNode; title: string; text: string; badge?: number }) {
   return (
-    <Link href={href} className="flex items-start gap-3 rounded-2xl border border-[#e6d7bb] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#233c5e] text-white">{icon}</span>
+    <Link href={href} className="flex items-start gap-3 rounded-2xl border border-gr-line bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gr-primary text-white">{icon}</span>
       <span className="min-w-0">
         <span className="flex items-center gap-2 text-base font-semibold text-slate-900">
           {title}
@@ -40,7 +40,7 @@ export default async function AdminHome() {
 
   return (
     <div>
-      <h1 className="mb-1 text-3xl font-medium text-[#233c5e]">Amministrazione</h1>
+      <h1 className="mb-1 text-3xl font-medium text-gr-primary">Amministrazione</h1>
       <p className="mb-6 text-base text-slate-600">Da qui controlli chi si iscrive, verifichi i profili dei Partner e gestisci le segnalazioni.</p>
 
       <div className="grid gap-3 sm:grid-cols-2">
@@ -72,31 +72,31 @@ export default async function AdminHome() {
         </ol>
       </section>
 
-      <h2 className="mb-3 mt-10 text-xl font-medium text-[#233c5e]">Chi c&apos;è sul sito</h2>
+      <h2 className="mb-3 mt-10 text-xl font-medium text-gr-primary">Chi c&apos;è sul sito</h2>
       {!ov ? (
         <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">Per vedere i numeri serve l&apos;aggiornamento del database 0062 (Supabase → SQL Editor).</p>
       ) : (
         <>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {BUSINESS_KINDS.map((k) => (
-              <div key={k} className="rounded-xl border border-[#e6d7bb] bg-white p-4">
-                <p className="text-2xl font-semibold text-[#233c5e]">{ov[k] ?? 0}</p>
+              <div key={k} className="rounded-xl border border-gr-line bg-white p-4">
+                <p className="text-2xl font-semibold text-gr-primary">{ov[k] ?? 0}</p>
                 <p className="text-xs text-slate-600">{KIND_INFO[k].label}</p>
               </div>
             ))}
-            <div className="rounded-xl border border-[#e6d7bb] bg-white p-4">
-              <p className="text-2xl font-semibold text-[#233c5e]">{ov.clienti ?? 0}</p>
+            <div className="rounded-xl border border-gr-line bg-white p-4">
+              <p className="text-2xl font-semibold text-gr-primary">{ov.clienti ?? 0}</p>
               <p className="text-xs text-slate-600">Clienti delle agenzie</p>
             </div>
-            <div className="rounded-xl border border-[#e6d7bb] bg-white p-4">
-              <p className="text-2xl font-semibold text-[#233c5e]">{ov.viaggiatori ?? 0}</p>
+            <div className="rounded-xl border border-gr-line bg-white p-4">
+              <p className="text-2xl font-semibold text-gr-primary">{ov.viaggiatori ?? 0}</p>
               <p className="text-xs text-slate-600">Viaggiatori privati</p>
             </div>
-            <div className="rounded-xl border border-[#e6d7bb] bg-white p-4">
-              <p className="text-2xl font-semibold text-[#233c5e]">{ov.nuovi_7_giorni ?? 0}</p>
+            <div className="rounded-xl border border-gr-line bg-white p-4">
+              <p className="text-2xl font-semibold text-gr-primary">{ov.nuovi_7_giorni ?? 0}</p>
               <p className="text-xs text-slate-600">Nuovi negli ultimi 7 giorni</p>
             </div>
-            <div className="rounded-xl border border-[#e6d7bb] bg-white p-4">
+            <div className="rounded-xl border border-gr-line bg-white p-4">
               <p className="text-2xl font-semibold text-[#b0413e]">{ov.sospesi ?? 0}</p>
               <p className="text-xs text-slate-600">Account sospesi</p>
             </div>
@@ -104,19 +104,19 @@ export default async function AdminHome() {
         </>
       )}
 
-      <h2 className="mb-2 mt-10 text-xl font-medium text-[#233c5e]">Profili di prova</h2>
+      <h2 className="mb-2 mt-10 text-xl font-medium text-gr-primary">Profili di prova</h2>
       <p className="mb-3 text-sm text-slate-600">
         Per vedere come sarà il sito pieno: crea circa 30 profili fittizi (guide, autisti, barche, cibo e vino, natura e sport, botteghe, strutture, fotografi, assistenza in aeroporto, agenzie locali, tour operator e un&apos;agenzia) già verificati, con valutazioni e due messaggi per te in Rete. Non si può accedere con questi account. Tutti i profili di prova sono visibili agli utenti della Rete finché non li togli.
       </p>
       {demoError ? (
         <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">Serve l&apos;aggiornamento del database 0063 (Supabase → SQL Editor).</p>
       ) : (
-        <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-[#e6d7bb] bg-white p-4">
+        <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-gr-line bg-white p-4">
           <p className="mr-auto text-sm text-slate-700">
             {demo > 0 ? <strong className="text-[#b0413e]">{demo} profili di prova attivi</strong> : "Nessun profilo di prova attivo."}
           </p>
           <form action={createDemoData}>
-            <button className="rounded-full bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white">{demo > 0 ? "Ricrea i profili di prova" : "Crea i profili di prova"}</button>
+            <button className="rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white">{demo > 0 ? "Ricrea i profili di prova" : "Crea i profili di prova"}</button>
           </form>
           {demo > 0 && (
             <form action={removeDemoData}>

@@ -34,7 +34,7 @@ function Swatch({
       aria-pressed={selected}
       style={{ backgroundColor: hex }}
       className={`flex h-9 w-9 items-center justify-center rounded-full border transition hover:scale-105 ${
-        selected ? "border-[#233c5e] ring-2 ring-[#cda876]" : "border-black/10"
+        selected ? "border-gr-primary ring-2 ring-gr-accent" : "border-black/10"
       }`}
     >
       {selected && <Check size={15} className="text-white drop-shadow" />}

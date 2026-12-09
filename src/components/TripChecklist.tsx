@@ -56,7 +56,7 @@ export default function TripChecklist({ tripId, items: initialItems }: { tripId:
       title="Promemoria"
       badge={
         pending > 0 && (
-          <span className="rounded-full bg-[#233c5e] px-2 py-0.5 text-[10px] font-semibold normal-case tracking-normal text-white">
+          <span className="rounded-full bg-gr-primary px-2 py-0.5 text-[10px] font-semibold normal-case tracking-normal text-white">
             {pending}
           </span>
         )
@@ -79,7 +79,7 @@ export default function TripChecklist({ tripId, items: initialItems }: { tripId:
                 type="button"
                 onClick={() => handleToggle(item)}
                 title={item.done ? "Segna come da fare" : "Segna come fatto"}
-                className="flex shrink-0 items-center text-slate-500 transition hover:text-[#233c5e] disabled:opacity-40"
+                className="flex shrink-0 items-center text-slate-500 transition hover:text-gr-primary disabled:opacity-40"
                 disabled={item.id.startsWith("temp-")}
               >
                 {item.done ? <CheckSquare size={18} className="text-green-600" /> : <Square size={18} />}
@@ -112,7 +112,7 @@ export default function TripChecklist({ tripId, items: initialItems }: { tripId:
           type="text"
           placeholder="Nuovo promemoria (es. Richiedere saldo)"
           required
-          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]"
+          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-gr-accent focus:ring-2 focus:ring-gr-sand"
         />
         <button
           type="submit"

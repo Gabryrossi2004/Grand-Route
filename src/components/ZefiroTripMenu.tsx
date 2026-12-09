@@ -30,7 +30,7 @@ export default function ZefiroTripMenu({ hasContent }: { hasContent: boolean }) 
     setOpen(false);
     triggerZefiroAction(action);
   };
-  const item = "flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-700 hover:bg-[#f1e6cf]";
+  const item = "flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-700 hover:bg-gr-sand-2";
 
   return (
     <div ref={ref} className="relative">
@@ -39,14 +39,14 @@ export default function ZefiroTripMenu({ hasContent }: { hasContent: boolean }) 
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-2 rounded-lg border border-[#cda876]/60 bg-[#faf3e6]/90 px-3.5 py-2 text-sm font-semibold text-[#233c5e] transition hover:bg-[#f2e2c4]"
+        className="flex items-center gap-2 rounded-lg border border-gr-accent/60 bg-gr-cream/90 px-3.5 py-2 text-sm font-semibold text-gr-primary transition hover:bg-gr-sand"
       >
         <AssistantIcon size={18} />
         {ASSISTANT_NAME}
         <ChevronDown size={14} className={`transition ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
-        <div role="menu" className="absolute right-0 top-full z-30 mt-2 w-64 rounded-2xl border border-[#e6d7bb] bg-[#faf3e6] p-1.5 shadow-lg">
+        <div role="menu" className="absolute right-0 top-full z-30 mt-2 w-64 rounded-2xl border border-gr-line bg-gr-cream p-1.5 shadow-lg">
           <button type="button" role="menuitem" className={item} onClick={() => run("trip-generate")}>
             <Wand2 size={16} className="shrink-0" />
             <span>

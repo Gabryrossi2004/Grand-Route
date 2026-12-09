@@ -13,7 +13,7 @@ export default function MobileTabBar({ items, hideFrom = "sm" }: { items: TabIte
     <nav
       aria-label="Menu"
       data-tabbar={hideFrom}
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-[#e6d7bb] bg-[#faf3e6]/95 backdrop-blur print:hidden ${hideFrom === "lg" ? "lg:hidden" : "sm:hidden"}`}
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-gr-line bg-gr-cream/95 backdrop-blur print:hidden ${hideFrom === "lg" ? "lg:hidden" : "sm:hidden"}`}
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       <ul className="mx-auto flex max-w-md">
@@ -26,9 +26,9 @@ export default function MobileTabBar({ items, hideFrom = "sm" }: { items: TabIte
               <Link
                 href={it.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex flex-col items-center gap-0.5 px-0.5 pb-2 pt-2.5 text-[11px] font-medium leading-tight tracking-tight transition ${active ? "text-[#233c5e]" : "text-[#8a7a5e]"}`}
+                className={`flex flex-col items-center gap-0.5 px-0.5 pb-2 pt-2.5 text-[11px] font-medium leading-tight tracking-tight transition ${active ? "text-gr-primary" : "text-[#8a7a5e]"}`}
               >
-                <span className={`relative flex h-7 w-12 items-center justify-center rounded-full ${active ? "bg-[#233c5e]/10" : ""}`}>
+                <span className={`relative flex h-7 w-12 items-center justify-center rounded-full ${active ? "bg-gr-primary/10" : ""}`}>
                   {it.icon}
                   {!!it.badge && (
                     <span className="absolute -right-0.5 -top-1 min-w-4 rounded-full bg-[#c0392b] px-1 text-center text-[10px] font-semibold leading-4 text-white">{it.badge > 9 ? "9+" : it.badge}</span>

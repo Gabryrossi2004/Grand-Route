@@ -58,7 +58,7 @@ export default async function ClientDetailPage({
   return (
     <div className="mx-auto flex max-w-lg flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="min-w-0 break-words text-3xl font-medium tracking-tight text-[#233c5e]">{client.full_name}</h1>
+        <h1 className="min-w-0 break-words text-3xl font-medium tracking-tight text-gr-primary">{client.full_name}</h1>
         <Link
           href={`/dashboard/clients/${id}/preview`}
           data-tour="client-preview"
@@ -79,7 +79,7 @@ export default async function ClientDetailPage({
         </p>
       )}
 
-      <form data-tour="client-form" action={updateClient.bind(null, id)} className="flex flex-col gap-4 rounded-xl border border-[#e6d7bb] bg-white p-6">
+      <form data-tour="client-form" action={updateClient.bind(null, id)} className="flex flex-col gap-4 rounded-xl border border-gr-line bg-white p-6">
         <div>
           <label htmlFor="full_name" className="mb-1 block text-sm font-medium text-slate-700">
             Nome e cognome
@@ -89,7 +89,7 @@ export default async function ClientDetailPage({
             name="full_name"
             defaultValue={client.full_name}
             required
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
         </div>
         <div>
@@ -101,7 +101,7 @@ export default async function ClientDetailPage({
             name="email"
             type="email"
             defaultValue={client.email ?? ""}
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
         </div>
         <div>
@@ -112,7 +112,7 @@ export default async function ClientDetailPage({
             id="phone"
             name="phone"
             defaultValue={client.phone ?? ""}
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
         </div>
         <div>
@@ -124,7 +124,7 @@ export default async function ClientDetailPage({
             name="notes"
             rows={3}
             defaultValue={client.notes ?? ""}
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
         </div>
 
@@ -147,7 +147,7 @@ export default async function ClientDetailPage({
         {!trips || trips.length === 0 ? (
           <p className="mb-3 text-sm text-slate-500">Nessun viaggio collegato ancora.</p>
         ) : (
-          <ul className="mb-3 divide-y divide-slate-200 overflow-hidden rounded-xl border border-[#e6d7bb] bg-white">
+          <ul className="mb-3 divide-y divide-slate-200 overflow-hidden rounded-xl border border-gr-line bg-white">
             {(trips as Trip[]).map((trip) => (
               <li key={trip.id} className="flex items-center justify-between gap-2 px-4 py-3 hover:bg-slate-50">
                 <Link href={`/dashboard/trips/${trip.id}`} className="min-w-0 flex-1">
@@ -173,7 +173,7 @@ export default async function ClientDetailPage({
               name="trip_id"
               required
               defaultValue=""
-              className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+              className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent"
             >
               <option value="" disabled>
                 Associa un viaggio esistente…

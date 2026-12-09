@@ -31,7 +31,7 @@ function StyleForm({ style, onDone }: { style?: PromptStyle; onDone: () => void 
           required
           defaultValue={style?.title ?? ""}
           placeholder="Es. Famiglia con bambini"
-          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
         />
       </div>
       <div>
@@ -45,7 +45,7 @@ function StyleForm({ style, onDone }: { style?: PromptStyle; onDone: () => void 
           rows={4}
           defaultValue={style?.prompt_text ?? ""}
           placeholder="Descrivi il tono/taglio che deve usare l'assistente per questo tipo di viaggio o cliente…"
-          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
         />
         <p className="mt-1 text-xs text-slate-500">
           Riguarda solo lo stile della scrittura: l&apos;assistente continua a non inventare mai dati non presenti nella
@@ -63,7 +63,7 @@ function StyleForm({ style, onDone }: { style?: PromptStyle; onDone: () => void 
         </button>
         <SubmitButton
           pendingLabel={isEdit ? "Salvataggio…" : "Creazione…"}
-          className="rounded-md bg-[#233c5e] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#17283f] disabled:opacity-60"
+          className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
         >
           {isEdit ? "Salva modifiche" : "Aggiungi stile"}
         </SubmitButton>
@@ -91,16 +91,16 @@ export default function PromptStyleGrid({ styles }: { styles: PromptStyle[] }) {
           const isEditingThis = formTarget !== "new" && formTarget?.id === style.id;
           if (isEditingThis) {
             return (
-              <div key={style.id} className="rounded-xl border border-[#cda876]/40 bg-[#faf3e6]/60 p-4 sm:col-span-2 lg:col-span-3">
+              <div key={style.id} className="rounded-xl border border-gr-accent/40 bg-gr-cream/60 p-4 sm:col-span-2 lg:col-span-3">
                 <StyleForm style={style} onDone={() => setFormTarget(null)} />
               </div>
             );
           }
           return (
-            <div key={style.id} className="rounded-xl border-l-4 border-y border-r border-[#cda876] bg-white p-4 shadow-sm">
+            <div key={style.id} className="rounded-xl border-l-4 border-y border-r border-gr-accent bg-white p-4 shadow-sm">
               <div className="mb-2 flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#cda876] text-white">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gr-accent text-white">
                     <Sparkles size={14} />
                   </span>
                   <p className="font-medium text-slate-900">{style.title}</p>
@@ -131,7 +131,7 @@ export default function PromptStyleGrid({ styles }: { styles: PromptStyle[] }) {
       </div>
 
       {formTarget === "new" ? (
-        <div className="rounded-xl border border-[#cda876]/40 bg-[#faf3e6]/60 p-4">
+        <div className="rounded-xl border border-gr-accent/40 bg-gr-cream/60 p-4">
           <StyleForm onDone={() => setFormTarget(null)} />
         </div>
       ) : (

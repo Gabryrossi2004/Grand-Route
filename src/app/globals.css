@@ -6,6 +6,37 @@
   --foreground: #233c5e;
 }
 
+/* Colori di Grand Route con un nome (classi come text-gr-primary, bg-gr-cream, border-gr-line).
+   Questi sono i colori di sempre; il gestionale delle agenzie li può sostituire con un tema
+   (Impostazioni → Colori del gestionale, vedi src/lib/palettes.ts), impostando le stesse variabili. */
+@theme static {
+  --color-gr-primary: #233c5e;
+  --color-gr-primary-dark: #17283f;
+  --color-gr-primary-ink: #1d2b40;
+  --color-gr-primary-strong: #1b3050;
+  --color-gr-primary-soft: #34527c;
+  --color-gr-primary-mid: #333d4a;
+  --color-gr-primary-light: #243f66;
+  --color-gr-primary-hover: #1b2f4a;
+  --color-gr-accent: #cda876;
+  --color-gr-accent-strong: #c58f2d;
+  --color-gr-accent-text: #a87a1e;
+  --color-gr-accent-deep: #8a5a12;
+  --color-gr-accent-soft: #ddc8a0;
+  --color-gr-accent-pale: #e4cc98;
+  --color-gr-line: #e6d7bb;
+  --color-gr-cream: #faf3e6;
+  --color-gr-sand: #f2e2c4;
+  --color-gr-sand-2: #f1e6cf;
+  --color-gr-paper: #faf7ee;
+  --color-gr-paper-2: #fffaf0;
+  --color-gr-bg-mid: #f7efdd;
+  --color-gr-bg-end: #edddb8;
+  --color-gr-muted: #756548;
+  --color-gr-muted-2: #6b5f4a;
+  --color-gr-muted-3: #a08a5e;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

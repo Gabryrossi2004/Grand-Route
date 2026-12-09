@@ -42,7 +42,7 @@ export default function EmergencyButtonForm({ trip, hasEmergencyPhone }: { trip:
       <button
         type="submit"
         disabled={!hasEmergencyPhone}
-        className="w-fit rounded-md bg-[#233c5e] px-4 py-2 text-sm font-medium text-white hover:bg-[#17283f] disabled:opacity-60"
+        className="w-fit rounded-md bg-gr-primary px-4 py-2 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
       >
         Salva
       </button>

@@ -13,7 +13,7 @@ function Section({ title, hint, children, count }: { title: string; hint?: strin
   if (count === 0) return null;
   return (
     <section className="mt-8">
-      <h2 className="text-xl font-semibold text-[#233c5e]">
+      <h2 className="text-xl font-semibold text-gr-primary">
         {title} <span className="text-base font-normal text-slate-400">({count})</span>
       </h2>
       {hint && <p className="mt-0.5 text-sm text-slate-500">{hint}</p>}
@@ -34,12 +34,12 @@ function BillableGroup({ buyer, name, orders }: { buyer: string; name: string; o
   return (
     <div className="rounded-2xl border border-emerald-200 bg-white p-4 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-base font-semibold text-[#233c5e]">{name}</p>
+        <p className="text-base font-semibold text-gr-primary">{name}</p>
         <p className="text-sm text-slate-600">
           Selezionati: <strong>{sel.length}</strong> · {byCurrency.size > 1 ? "valute diverse" : fmtMoney(total, currency)} <span className="text-slate-400">+ IVA se dovuta</span>
         </p>
       </div>
-      <ul className="mt-3 divide-y divide-[#f2e2c4]">
+      <ul className="mt-3 divide-y divide-gr-sand">
         {orders.map((o) => (
           <li key={o.id} className="flex items-center gap-3 py-2">
             <input
@@ -133,25 +133,25 @@ export default function OrdersBoard({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="grid w-full min-w-0 flex-1 grid-cols-2 gap-2 sm:grid-cols-4">
           {[
-            ["Da gestire", String(groups.action.length), groups.action.length > 0 ? "text-[#c0392b]" : "text-[#233c5e]"],
-            ["Nei prossimi 7 giorni", String(thisWeek), "text-[#233c5e]"],
-            ["In programma", fmtMoney(upcomingTotal), "text-[#233c5e]"],
+            ["Da gestire", String(groups.action.length), groups.action.length > 0 ? "text-[#c0392b]" : "text-gr-primary"],
+            ["Nei prossimi 7 giorni", String(thisWeek), "text-gr-primary"],
+            ["In programma", fmtMoney(upcomingTotal), "text-gr-primary"],
             [role === "seller" ? "Da fatturare" : "Svolti da fatturare", fmtMoney(billableTotal), "text-emerald-700"],
           ].map(([l, v, c]) => (
-            <div key={l} className="rounded-xl border border-[#e6d7bb] bg-white px-3 py-2">
+            <div key={l} className="rounded-xl border border-gr-line bg-white px-3 py-2">
               <p className={`text-lg font-semibold ${c}`}>{v}</p>
               <p className="text-xs text-slate-500">{l}</p>
             </div>
           ))}
         </div>
-        <button type="button" onClick={() => setCreating(true)} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#233c5e] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#17283f]">
+        <button type="button" onClick={() => setCreating(true)} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gr-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-gr-primary-dark">
           <Plus size={16} /> {role === "seller" ? "Registra un servizio" : "Nuovo ordine"}
         </button>
       </div>
 
       {groups.mine.length === 0 && (
-        <div className="mt-8 rounded-2xl border border-dashed border-[#e6d7bb] bg-white/70 p-8 text-center text-slate-600">
-          <FileText className="mx-auto mb-2 text-[#c58f2d]" />
+        <div className="mt-8 rounded-2xl border border-dashed border-gr-line bg-white/70 p-8 text-center text-slate-600">
+          <FileText className="mx-auto mb-2 text-gr-accent-strong" />
           {role === "seller" ? (
             <p>Qui arrivano gli ordini dei tuoi clienti (agenzie e tour operator partner). Puoi anche registrare tu un servizio: il cliente lo conferma, e quando è svolto lo trovi pronto da fatturare.</p>
           ) : (
@@ -189,7 +189,7 @@ export default function OrdersBoard({
 
       {groups.archive.length > 0 && (
         <div className="mt-8">
-          <button type="button" onClick={() => setShowArchive((v) => !v)} className="text-sm font-medium text-[#233c5e] underline">
+          <button type="button" onClick={() => setShowArchive((v) => !v)} className="text-sm font-medium text-gr-primary underline">
             {showArchive ? "Nascondi" : "Mostra"} fatturati, annullati e rifiutati ({groups.archive.length})
           </button>
           {showArchive && <div className="mt-3 grid grid-cols-1 gap-3">{groups.archive.map(card)}</div>}

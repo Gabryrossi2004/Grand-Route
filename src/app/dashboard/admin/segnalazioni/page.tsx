@@ -23,10 +23,10 @@ export default async function AdminReports({ searchParams }: { searchParams: Pro
       <Link href="/dashboard/admin" className="mb-4 flex w-fit items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-800">
         <ArrowLeft size={14} /> Amministrazione
       </Link>
-      <h1 className="mb-4 text-3xl font-medium text-[#233c5e]">Segnalazioni della Community</h1>
+      <h1 className="mb-4 text-3xl font-medium text-gr-primary">Segnalazioni della Community</h1>
       <div className="mb-5 flex gap-2">
         {[["aperte", "Da gestire"], ["gestite", "Gestite"]].map(([k, l]) => (
-          <Link key={k} href={`/dashboard/admin/segnalazioni?s=${k}`} className={`rounded-full border px-4 py-1.5 text-sm font-medium ${s === k ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-[#e6d7bb] bg-white text-[#233c5e]"}`}>
+          <Link key={k} href={`/dashboard/admin/segnalazioni?s=${k}`} className={`rounded-full border px-4 py-1.5 text-sm font-medium ${s === k ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line bg-white text-gr-primary"}`}>
             {l}
           </Link>
         ))}
@@ -35,18 +35,18 @@ export default async function AdminReports({ searchParams }: { searchParams: Pro
       {!error && rows.length === 0 && <p className="text-slate-500">Nessuna segnalazione in questa lista.</p>}
       <div className="grid gap-3">
         {rows.map((r) => (
-          <article key={r.id} className="rounded-2xl border border-[#e6d7bb] bg-white p-4 shadow-sm">
+          <article key={r.id} className="rounded-2xl border border-gr-line bg-white p-4 shadow-sm">
             <p className="text-sm text-slate-500">
-              <strong className="text-[#233c5e]">{REASONS[r.reason] ?? r.reason}</strong> · segnalato da {r.reporter_name ?? "—"} · gruppo {r.group_name ?? "—"} ·{" "}
+              <strong className="text-gr-primary">{REASONS[r.reason] ?? r.reason}</strong> · segnalato da {r.reporter_name ?? "—"} · gruppo {r.group_name ?? "—"} ·{" "}
               {new Date(r.created_at).toLocaleDateString("it-IT")}
             </p>
             <p className="mt-2 text-sm text-slate-600">Autore: {r.author_name ?? "—"} ({r.comment_id ? "commento" : "post"})</p>
-            <p className="mt-1 whitespace-pre-line rounded-xl bg-[#faf3e6] p-3 text-sm text-slate-800">{r.content ?? "(contenuto già rimosso)"}</p>
+            <p className="mt-1 whitespace-pre-line rounded-xl bg-gr-cream p-3 text-sm text-slate-800">{r.content ?? "(contenuto già rimosso)"}</p>
             {r.note && <p className="mt-2 text-sm italic text-slate-600">Nota di chi ha segnalato: {r.note}</p>}
             <form action={handleReport} className="mt-3 flex flex-wrap gap-2">
               <input type="hidden" name="report_id" value={r.id} />
               {r.handled ? (
-                <button name="action" value="riapri" className="rounded-full border border-[#e6d7bb] px-4 py-2 text-sm font-semibold text-[#233c5e]">Riapri</button>
+                <button name="action" value="riapri" className="rounded-full border border-gr-line px-4 py-2 text-sm font-semibold text-gr-primary">Riapri</button>
               ) : (
                 <>
                   <button name="action" value="gestita" className="rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white">Segna come gestita</button>

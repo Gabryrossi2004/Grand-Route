@@ -36,7 +36,7 @@ function SupplierForm({ supplier, onDone }: { supplier?: Supplier; onDone: () =>
           required
           defaultValue={supplier?.full_name ?? ""}
           placeholder="Es. Hotel Lotus, Transfer Express..."
-          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
         />
       </div>
       <div>
@@ -47,7 +47,7 @@ function SupplierForm({ supplier, onDone }: { supplier?: Supplier; onDone: () =>
           id="category"
           name="category"
           defaultValue={supplier?.category ?? "altro"}
-          className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+          className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent"
         >
           {supplierCategoryOptions.map((option) => (
             <option key={option.value} value={option.value}>
@@ -66,7 +66,7 @@ function SupplierForm({ supplier, onDone }: { supplier?: Supplier; onDone: () =>
             name="email"
             type="email"
             defaultValue={supplier?.email ?? ""}
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
         </div>
         <div>
@@ -77,7 +77,7 @@ function SupplierForm({ supplier, onDone }: { supplier?: Supplier; onDone: () =>
             id="phone"
             name="phone"
             defaultValue={supplier?.phone ?? ""}
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
         </div>
       </div>
@@ -90,7 +90,7 @@ function SupplierForm({ supplier, onDone }: { supplier?: Supplier; onDone: () =>
           name="notes"
           rows={2}
           defaultValue={supplier?.notes ?? ""}
-          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
         />
       </div>
       <SupplierPlacesField initialCountries={supplier?.countries ?? []} initialRegions={supplier?.regions ?? []} />
@@ -105,7 +105,7 @@ function SupplierForm({ supplier, onDone }: { supplier?: Supplier; onDone: () =>
         </button>
         <SubmitButton
           pendingLabel={isEdit ? "Salvataggio…" : "Creazione…"}
-          className="rounded-md bg-[#233c5e] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#17283f] disabled:opacity-60"
+          className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
         >
           {isEdit ? "Salva modifiche" : "Aggiungi fornitore"}
         </SubmitButton>
@@ -143,14 +143,14 @@ export default function SuppliersList({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Cerca per nome, email o telefono…"
-              className="w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-sm outline-none transition focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]"
+              className="w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-sm outline-none transition focus:border-gr-accent focus:ring-2 focus:ring-gr-sand"
             />
           </div>
         )}
         <button
           type="button"
           onClick={() => setModal("new")}
-          className="shrink-0 rounded-md bg-[#233c5e] px-4 py-2 text-sm font-medium text-white hover:bg-[#17283f]"
+          className="shrink-0 rounded-md bg-gr-primary px-4 py-2 text-sm font-medium text-white hover:bg-gr-primary-dark"
         >
           + Nuovo fornitore
         </button>
@@ -166,7 +166,7 @@ export default function SuppliersList({
       ) : filtered.length === 0 ? (
         <p className="text-sm text-slate-500">Nessun fornitore corrisponde alla ricerca.</p>
       ) : (
-        <div className="divide-y divide-slate-200 overflow-hidden rounded-xl border border-[#e6d7bb] bg-white">
+        <div className="divide-y divide-slate-200 overflow-hidden rounded-xl border border-gr-line bg-white">
           {filtered.map((supplier) => (
             <div key={supplier.id} className="flex items-center justify-between gap-3 px-5 py-4 hover:bg-slate-50">
               <div className="min-w-0 flex-1">
@@ -196,7 +196,7 @@ export default function SuppliersList({
                 >
                   <ClipboardList size={15} />
                   {(itemsBySupplier[supplier.id]?.length ?? 0) > 0 && (
-                    <span className="rounded-full bg-[#f2e2c4] px-1.5 text-[10px] font-semibold text-[#756548]">
+                    <span className="rounded-full bg-gr-sand px-1.5 text-[10px] font-semibold text-gr-muted">
                       {itemsBySupplier[supplier.id].length}
                     </span>
                   )}

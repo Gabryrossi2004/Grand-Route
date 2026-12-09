@@ -62,7 +62,7 @@ export default function ResetPasswordPage() {
           <p className="mb-6 text-sm text-slate-500">{t("auth.passwordUpdatedText")}</p>
           <Link
             href={isClient ? CLIENT_LOGIN : PRO_LOGIN}
-            className="inline-block rounded-lg bg-[#233c5e] px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-[#e6d7bb] transition hover:bg-[#17283f]"
+            className="inline-block rounded-lg bg-gr-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-gr-line transition hover:bg-gr-primary-dark"
           >
             {t("auth.goLogin")}
           </Link>
@@ -106,7 +106,7 @@ export default function ResetPasswordPage() {
               minLength={8}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-gr-accent focus:ring-2 focus:ring-gr-sand"
             />
           </div>
           <div>
@@ -120,7 +120,7 @@ export default function ResetPasswordPage() {
               minLength={8}
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-gr-accent focus:ring-2 focus:ring-gr-sand"
             />
           </div>
 
@@ -129,14 +129,14 @@ export default function ResetPasswordPage() {
           <button
             type="submit"
             disabled={status === "loading"}
-            className="mt-2 rounded-lg bg-[#233c5e] px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-[#e6d7bb] transition hover:bg-[#17283f] disabled:opacity-60"
+            className="mt-2 rounded-lg bg-gr-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-gr-line transition hover:bg-gr-primary-dark disabled:opacity-60"
           >
             {status === "loading" ? t("common.saving") : t("auth.saveNewPassword")}
           </button>
         </form>
 
         <p className="mt-6 text-center text-sm text-slate-500">
-          <Link href="/" className="font-medium text-[#233c5e] hover:underline">
+          <Link href="/" className="font-medium text-gr-primary hover:underline">
             {t("auth.backToLogin")}
           </Link>
         </p>

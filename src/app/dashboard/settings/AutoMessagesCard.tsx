@@ -28,8 +28,8 @@ export default function AutoMessagesCard({ initiallyOn }: { initiallyOn: boolean
   }
 
   return (
-    <section className="mb-6 rounded-xl border border-[#e6d7bb] bg-white p-6">
-      <h2 className="mb-1 text-lg font-medium text-[#233c5e]">Messaggi automatici ai clienti</h2>
+    <section className="mb-6 rounded-xl border border-gr-line bg-white p-6">
+      <h2 className="mb-1 text-lg font-medium text-gr-primary">Messaggi automatici ai clienti</h2>
       <p className="mb-4 text-xs text-slate-500">
         Grand Route manda da solo una notifica sul telefono dei clienti che hanno attivato le notifiche: la vigilia della partenza
         («Domani si parte!»), il primo giorno («Buon viaggio!») e il giorno dopo il rientro («Bentornato!», con l&apos;invito a

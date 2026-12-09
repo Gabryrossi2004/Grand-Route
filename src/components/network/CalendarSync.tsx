@@ -34,7 +34,7 @@ export default function CalendarSync() {
       type="button"
       onClick={() => setDevice(d)}
       aria-pressed={device === d}
-      className={`min-h-10 rounded-lg px-3 text-sm font-semibold transition ${device === d ? "bg-[#233c5e] text-white" : "border border-[#e6d7bb] bg-white text-[#233c5e] hover:bg-[#faf3e6]"}`}
+      className={`min-h-10 rounded-lg px-3 text-sm font-semibold transition ${device === d ? "bg-gr-primary text-white" : "border border-gr-line bg-white text-gr-primary hover:bg-gr-cream"}`}
     >
       {label}
     </button>
@@ -52,7 +52,7 @@ export default function CalendarSync() {
   }
 
   return (
-    <section className="mt-8 rounded-2xl border border-[#e6d7bb] bg-white p-4 print:hidden">
+    <section className="mt-8 rounded-2xl border border-gr-line bg-white p-4 print:hidden">
       <button
         type="button"
         onClick={() => {
@@ -62,12 +62,12 @@ export default function CalendarSync() {
         aria-expanded={open}
         className="flex w-full items-center gap-3 text-left"
       >
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#faf3e6] text-[#233c5e]"><CalendarPlus size={20} aria-hidden /></span>
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gr-cream text-gr-primary"><CalendarPlus size={20} aria-hidden /></span>
         <span className="min-w-0 flex-1">
-          <span className="block text-base font-semibold text-[#233c5e]">Calendario sul telefono</span>
+          <span className="block text-base font-semibold text-gr-primary">Calendario sul telefono</span>
           <span className="block text-sm text-slate-600">Vedi i tuoi servizi nel calendario del telefono, sempre aggiornati.</span>
         </span>
-        <span className="text-sm font-semibold text-[#756548]">{open ? "Chiudi" : "Apri"}</span>
+        <span className="text-sm font-semibold text-gr-muted">{open ? "Chiudi" : "Apri"}</span>
       </button>
 
       {open && (
@@ -83,7 +83,7 @@ export default function CalendarSync() {
 
               {device === "iphone" && (
                 <div className="space-y-2">
-                  <a href={webcal ?? "#"} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#233c5e] px-4 font-semibold text-white active:scale-[0.97]">
+                  <a href={webcal ?? "#"} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-gr-primary px-4 font-semibold text-white active:scale-[0.97]">
                     <CalendarPlus size={17} aria-hidden /> Aggiungi al calendario
                   </a>
                   <p className="text-slate-600">Tocca il tasto e conferma «Iscriviti». Se non succede nulla: Impostazioni → Calendario → Account → Aggiungi account → Altro → Aggiungi calendario con iscrizione, e incolla l&apos;indirizzo qui sotto.</p>
@@ -106,7 +106,7 @@ export default function CalendarSync() {
               )}
 
               <div>
-                <label htmlFor="cal-url" className="mb-1 block text-xs font-semibold uppercase text-[#a08a5e]">Il tuo indirizzo segreto</label>
+                <label htmlFor="cal-url" className="mb-1 block text-xs font-semibold uppercase text-gr-muted-3">Il tuo indirizzo segreto</label>
                 <div className="flex gap-2">
                   <input
                     id="cal-url"
@@ -115,14 +115,14 @@ export default function CalendarSync() {
                     onFocus={(e) => e.currentTarget.select()}
                     className="min-h-11 min-w-0 flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3 text-xs text-slate-700"
                   />
-                  <button type="button" onClick={copy} className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl border border-[#e6d7bb] bg-white px-3 font-semibold text-[#233c5e] hover:bg-[#faf3e6] active:scale-[0.97]">
+                  <button type="button" onClick={copy} className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl border border-gr-line bg-white px-3 font-semibold text-gr-primary hover:bg-gr-cream active:scale-[0.97]">
                     {copied ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />} {copied ? "Copiato" : "Copia"}
                   </button>
                 </div>
                 <p className="mt-1.5 text-xs text-slate-500">Chi ha questo indirizzo vede i tuoi servizi (clienti, orari, telefoni): non condividerlo.</p>
               </div>
 
-              <div className="border-t border-[#f2e2c4] pt-3">
+              <div className="border-t border-gr-sand pt-3">
                 {!confirmRenew ? (
                   <button type="button" onClick={() => setConfirmRenew(true)} className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 underline underline-offset-2">
                     <RefreshCw size={14} aria-hidden /> Genera un nuovo indirizzo
@@ -131,10 +131,10 @@ export default function CalendarSync() {
                   <div className="rounded-xl bg-amber-50 p-3">
                     <p className="text-amber-900">Il vecchio indirizzo smetterà di funzionare e dovrai iscrivere di nuovo il calendario. Usalo se pensi che qualcuno l&apos;abbia ricevuto per errore.</p>
                     <div className="mt-2 flex gap-2">
-                      <button type="button" disabled={pending} onClick={() => load(true)} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[#233c5e] px-3 font-semibold text-white disabled:opacity-60">
+                      <button type="button" disabled={pending} onClick={() => load(true)} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-gr-primary px-3 font-semibold text-white disabled:opacity-60">
                         {pending && <Loader2 size={14} className="animate-spin" aria-hidden />} Sì, genera
                       </button>
-                      <button type="button" onClick={() => setConfirmRenew(false)} className="min-h-10 rounded-lg border border-[#e6d7bb] bg-white px-3 font-semibold text-[#233c5e]">Annulla</button>
+                      <button type="button" onClick={() => setConfirmRenew(false)} className="min-h-10 rounded-lg border border-gr-line bg-white px-3 font-semibold text-gr-primary">Annulla</button>
                     </div>
                   </div>
                 )}

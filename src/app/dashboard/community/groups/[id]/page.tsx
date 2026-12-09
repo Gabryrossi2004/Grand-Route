@@ -51,7 +51,7 @@ export default async function CommunityGroupPage({
     return (
       <div className="mx-auto max-w-md text-center">
         <p className="text-sm text-slate-500">Non hai accesso a questo gruppo, oppure non esiste più.</p>
-        <Link href="/dashboard/community/groups" className="mt-4 inline-block text-sm font-medium text-[#233c5e] hover:underline">
+        <Link href="/dashboard/community/groups" className="mt-4 inline-block text-sm font-medium text-gr-primary hover:underline">
           ← Torna ai gruppi
         </Link>
       </div>
@@ -102,23 +102,23 @@ export default async function CommunityGroupPage({
   return (
     <div className="mx-auto max-w-2xl">
       <div className="mb-6">
-        <Link href="/dashboard/community" className="text-sm font-medium text-[#233c5e] hover:underline">
+        <Link href="/dashboard/community" className="text-sm font-medium text-gr-primary hover:underline">
           ← Torna alla community
         </Link>
         <div className="mt-2 flex items-start justify-between gap-3">
           <div>
-            <p className="mb-1 flex items-center gap-2 text-xs font-medium text-[#756548]">
+            <p className="mb-1 flex items-center gap-2 text-xs font-medium text-gr-muted">
               {!isOpen && <span className="flex items-center gap-1"><Lock size={12} /> Gruppo privato</span>}
               {isOpen && <span>Gruppo aperto</span>}
               {categoryName && <span>· {categoryName}</span>}
             </p>
-            <h1 className="text-3xl font-medium tracking-tight text-[#233c5e]">{typedGroup.name}</h1>
+            <h1 className="text-3xl font-medium tracking-tight text-gr-primary">{typedGroup.name}</h1>
             {typedGroup.description && <p className="mt-1 pl-3 text-sm text-slate-500">{typedGroup.description}</p>}
           </div>
           {!isMember ? (
             isOpen && (
               <form action={joinOpenGroup.bind(null, id)}>
-                <button type="submit" className="rounded-lg bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white hover:bg-[#17283f]">
+                <button type="submit" className="rounded-lg bg-gr-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gr-primary-dark">
                   Entra nel gruppo
                 </button>
               </form>
@@ -139,14 +139,14 @@ export default async function CommunityGroupPage({
         </div>
       </div>
 
-      <div className="mb-6 rounded-2xl border border-[#e6d7bb] bg-white p-4 shadow-sm shadow-[#e6d7bb]/30">
+      <div className="mb-6 rounded-2xl border border-gr-line bg-white p-4 shadow-sm shadow-gr-line/30">
         <h2 className="mb-2 text-sm font-semibold text-slate-900">Membri ({members.length})</h2>
         <div className="flex flex-col gap-1.5">
           {members.map((m) => (
             <div key={m.profile_id} className="flex items-center justify-between text-sm">
               <span className="text-slate-700">
                 {m.community_profile_directory?.agency_name || m.community_profile_directory?.full_name || "Professionista"}
-                {m.role === "owner" && <span className="ml-1.5 text-xs text-[#756548]">(Responsabile)</span>}
+                {m.role === "owner" && <span className="ml-1.5 text-xs text-gr-muted">(Responsabile)</span>}
               </span>
               {isOwner && m.profile_id !== user.id && (
                 <ConfirmDeleteButton
@@ -200,7 +200,7 @@ export default async function CommunityGroupPage({
           <PostComposer action={createPost.bind(null, id)} />
         </div>
       ) : (
-        <p className="mb-6 rounded-xl border border-dashed border-[#e6d7bb] bg-white/60 p-4 text-center text-sm text-slate-600">
+        <p className="mb-6 rounded-xl border border-dashed border-gr-line bg-white/60 p-4 text-center text-sm text-slate-600">
           Stai guardando l&apos;anteprima del gruppo. Entra per scrivere, rispondere e lasciare recensioni.
         </p>
       )}
@@ -212,7 +212,7 @@ export default async function CommunityGroupPage({
             <Link
               key={k.value}
               href={k.value ? `/dashboard/community/groups/${id}?tipo=${k.value}` : `/dashboard/community/groups/${id}`}
-              className={`rounded-full border px-3 py-1 text-xs font-semibold ${active ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-[#e6d7bb] bg-white text-[#6b5f4a] hover:bg-[#f2e2c4]"}`}
+              className={`rounded-full border px-3 py-1 text-xs font-semibold ${active ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line bg-white text-gr-muted-2 hover:bg-gr-sand"}`}
             >
               {k.label}
             </Link>
@@ -222,7 +222,7 @@ export default async function CommunityGroupPage({
 
       <div className="flex flex-col gap-4">
         {feed.posts.length === 0 && (
-          <p className="rounded-xl border border-dashed border-[#e6d7bb] bg-white/60 p-6 text-center text-sm text-slate-500">
+          <p className="rounded-xl border border-dashed border-gr-line bg-white/60 p-6 text-center text-sm text-slate-500">
             Ancora niente qui: scrivi la prima recensione o la prima domanda!
           </p>
         )}

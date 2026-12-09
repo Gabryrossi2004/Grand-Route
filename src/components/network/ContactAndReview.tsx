@@ -22,7 +22,7 @@ export function ContactForm({ toUser, name }: { toUser: string; name: string }) 
         rows={4}
         maxLength={1000}
         placeholder="Presentati e spiega cosa ti serve: paese, date, numero di persone…"
-        className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]"
+        className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent focus:ring-2 focus:ring-gr-sand"
       />
       <p className="mt-1 text-xs text-slate-500">Chi riceve vede il tuo nome, la tua attività e i tuoi recapiti, e ti risponde direttamente.</p>
       {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
@@ -37,7 +37,7 @@ export function ContactForm({ toUser, name }: { toUser: string; name: string }) 
             else setError(r.error ?? "Errore");
           })
         }
-        className="mt-3 flex items-center gap-2 rounded-full bg-[#233c5e] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#17283f] disabled:opacity-50"
+        className="mt-3 flex items-center gap-2 rounded-full bg-gr-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-gr-primary-dark disabled:opacity-50"
       >
         <Send size={16} /> {pending ? "Invio…" : "Invia la richiesta"}
       </button>
@@ -61,7 +61,7 @@ export function ReviewButtons({ reviewed, mine, canReview }: { reviewed: string;
       else setError(r.error ?? "Errore");
     });
   const btn = (v: boolean, on: string) =>
-    `flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition disabled:opacity-60 ${vote === v ? on : "border-[#e6d7bb] bg-white text-slate-700 hover:border-[#c58f2d]"}`;
+    `flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition disabled:opacity-60 ${vote === v ? on : "border-gr-line bg-white text-slate-700 hover:border-gr-accent-strong"}`;
   return (
     <div>
       <div className="flex flex-wrap gap-2">

@@ -31,7 +31,7 @@ export default function UseItineraryButton({
             if (res?.error) setError(res.error);
           })
         }
-        className="flex items-center gap-1.5 rounded-full border border-[#233c5e] px-3 py-1 text-xs font-semibold text-[#233c5e] hover:bg-[#233c5e] hover:text-white disabled:opacity-60"
+        className="flex items-center gap-1.5 rounded-full border border-gr-primary px-3 py-1 text-xs font-semibold text-gr-primary hover:bg-gr-primary hover:text-white disabled:opacity-60"
       >
         {pending ? <Loader2 size={13} className="animate-spin" /> : <CalendarPlus size={13} />}
         {pending ? "Creo il viaggio…" : "Crea il viaggio da questo itinerario"}

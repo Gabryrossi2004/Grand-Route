@@ -65,7 +65,7 @@ export default function ZefiroClientFloating({
               setShowHint(false);
               setOpen(true);
             }}
-            className="max-w-[12rem] rounded-2xl rounded-br-sm bg-white px-3 py-2 text-left text-xs text-[#233c5e] shadow-lg ring-1 ring-[#e6d7bb]"
+            className="max-w-[12rem] rounded-2xl rounded-br-sm bg-white px-3 py-2 text-left text-xs text-gr-primary shadow-lg ring-1 ring-gr-line"
           >
             {t("zefiro.hint")}
           </button>
@@ -75,7 +75,7 @@ export default function ZefiroClientFloating({
             type="button"
             onClick={() => setOpen(true)}
             aria-label={t("zefiro.floatingAria")}
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-lg ring-1 ring-[#e6d7bb]"
+            className="flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-lg ring-1 ring-gr-line"
           >
             <AssistantIcon size={34} />
           </button>

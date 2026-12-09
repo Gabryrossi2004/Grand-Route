@@ -18,19 +18,19 @@ export default async function TravelerAgenciesPage({ searchParams }: { searchPar
   const [agencies, requests] = await Promise.all([loadShowcaseAgencies(supabase, country), loadMyAgencyRequests(supabase)]);
   const shown = (agencies ?? []).filter((a) => !city || norm(`${a.city ?? ""} ${a.address ?? ""}`).includes(norm(city)));
   const qs = (id: string) => `/viaggiatore/agenzie/${id}${country ? `?paese=${country}` : ""}`;
-  const field = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]";
+  const field = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent";
 
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <h1 className="text-3xl font-medium tracking-tight text-[#233c5e]">Agenzie di viaggio</h1>
+        <h1 className="text-3xl font-medium tracking-tight text-gr-primary">Agenzie di viaggio</h1>
         <p className="mt-1 max-w-2xl text-sm text-slate-600">
           Hai in mente un paese? Un&apos;agenzia ti prepara il viaggio su misura, prenota voli e hotel e ti segue mentre sei via, con le tutele del pacchetto turistico.
           Scrivile anche se non hai ancora un itinerario.
         </p>
       </div>
 
-      <form className="grid gap-2 rounded-2xl border border-[#e6d7bb] bg-white p-3 sm:grid-cols-[1fr_1fr_auto]" action="/viaggiatore/agenzie">
+      <form className="grid gap-2 rounded-2xl border border-gr-line bg-white p-3 sm:grid-cols-[1fr_1fr_auto]" action="/viaggiatore/agenzie">
         <select name="paese" defaultValue={country ?? ""} aria-label="Paese" className={field}>
           <option value="">Tutti i paesi</option>
           {countryOptions().map((c) => (
@@ -40,7 +40,7 @@ export default async function TravelerAgenciesPage({ searchParams }: { searchPar
           ))}
         </select>
         <input name="citta" defaultValue={city} placeholder="Città dell'agenzia (facoltativa)" aria-label="Città" className={field} />
-        <button type="submit" className="flex items-center justify-center gap-1.5 rounded-lg bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white hover:bg-[#17283f]">
+        <button type="submit" className="flex items-center justify-center gap-1.5 rounded-lg bg-gr-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gr-primary-dark">
           <Search size={15} /> Cerca
         </button>
       </form>
@@ -50,7 +50,7 @@ export default async function TravelerAgenciesPage({ searchParams }: { searchPar
       {agencies === null ? (
         <p className="rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-800">Per usare la vetrina serve l&apos;aggiornamento del database (migrazione 0093, Supabase → SQL Editor).</p>
       ) : shown.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-[#e6d7bb] bg-white/70 p-6 text-sm text-slate-600">
+        <p className="rounded-2xl border border-dashed border-gr-line bg-white/70 p-6 text-sm text-slate-600">
           {agencies.length === 0 ? "Le agenzie stanno arrivando: riprova tra qualche giorno." : "Nessuna agenzia in questa città: prova a togliere la città o a cercarne una vicina."}
         </p>
       ) : (

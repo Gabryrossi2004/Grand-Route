@@ -26,7 +26,7 @@ export default function InviteLink({ code }: { code: string }) {
           <option key={k} value={k}>{KIND_INFO[k].label}</option>
         ))}
       </select>
-      <button type="button" onClick={copy} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[#233c5e] px-3 text-sm font-semibold text-white hover:bg-[#17283f]">
+      <button type="button" onClick={copy} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-gr-primary px-3 text-sm font-semibold text-white hover:bg-gr-primary-dark">
         {copied ? <Check size={15} aria-hidden /> : <Copy size={15} aria-hidden />} {copied ? "Link copiato" : "Copia il link"}
       </button>
     </div>

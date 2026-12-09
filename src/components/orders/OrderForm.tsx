@@ -11,7 +11,7 @@ import { NO_ALLERGY_TEXT, isFoodPartner, peopleLimits, peopleWarning, priceModeO
 import { parseRequestEmail } from "@/lib/orders/emailParse";
 import { Mail, TriangleAlert, Utensils } from "lucide-react";
 
-const input = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]";
+const input = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent focus:ring-2 focus:ring-gr-sand";
 const label = "mb-1 block text-sm font-medium text-slate-700";
 
 // Nuovo ordine (o modifica): una sola schermata, con i campi essenziali in alto e le condizioni già proposte.
@@ -163,9 +163,9 @@ export default function OrderForm({
   return (
     <form onSubmit={submit} className="flex flex-col gap-4">
       {mode === "create" && (
-        <div className="rounded-xl border border-dashed border-[#c58f2d] bg-[#fffaf0] p-3">
+        <div className="rounded-xl border border-dashed border-gr-accent-strong bg-gr-paper-2 p-3">
           {!pasteOpen ? (
-            <button type="button" onClick={() => setPasteOpen(true)} className="flex items-center gap-2 text-sm font-semibold text-[#8a5a12]">
+            <button type="button" onClick={() => setPasteOpen(true)} className="flex items-center gap-2 text-sm font-semibold text-gr-accent-deep">
               <Mail size={16} /> Hai già l&apos;email della richiesta? Incollala e compilo io i campi
             </button>
           ) : (
@@ -180,7 +180,7 @@ export default function OrderForm({
                 placeholder={"Oggetto: RICHIESTA SERVIZIO - 19 NOVEMBRE - DELUCA X4\n\nSIG.RI DELUCA (4 PAX)\nPICKUP: ROMA FCO APT, VOLO UA 177 ALLE ORE 11:55\nDROP OFF: HOTEL PALAZZO NAVONA\nTARIFFA: 100€ + IVA"}
               />
               <div className="mt-2 flex gap-2">
-                <button type="button" disabled={pasted.trim().length < 10} onClick={fromEmail} className="rounded-full bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">Compila i campi</button>
+                <button type="button" disabled={pasted.trim().length < 10} onClick={fromEmail} className="rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">Compila i campi</button>
                 <button type="button" onClick={() => setPasteOpen(false)} className="rounded-full px-3 py-2 text-sm text-slate-600">Chiudi</button>
               </div>
               <p className="mt-1 text-xs text-slate-500">Leggo date, orari, persone, percorso (pickup / drop off), tariffa e nome di riferimento. Controlla sempre prima di inviare.</p>
@@ -195,8 +195,8 @@ export default function OrderForm({
       )}
       {mode === "create" &&
         (fixedCounterpart ? (
-          <p className="rounded-xl bg-[#faf3e6] px-4 py-3 text-sm text-slate-700">
-            {role === "buyer" ? "Fornitore" : "Cliente"}: <strong className="text-[#233c5e]">{fixedCounterpart.name}</strong>
+          <p className="rounded-xl bg-gr-cream px-4 py-3 text-sm text-slate-700">
+            {role === "buyer" ? "Fornitore" : "Cliente"}: <strong className="text-gr-primary">{fixedCounterpart.name}</strong>
           </p>
         ) : (
           <div>
@@ -235,7 +235,7 @@ export default function OrderForm({
           </div>
         ) : (
           <div className="flex items-end">
-            <button type="button" onClick={() => setMultiDay(true)} className="pb-2 text-sm font-medium text-[#233c5e] underline">Dura più giorni</button>
+            <button type="button" onClick={() => setMultiDay(true)} className="pb-2 text-sm font-medium text-gr-primary underline">Dura più giorni</button>
           </div>
         )}
         <div>
@@ -282,7 +282,7 @@ export default function OrderForm({
         </p>
       )}
       {food && (
-        <div className="rounded-xl border border-[#c58f2d] bg-[#fff8ea] p-4">
+        <div className="rounded-xl border border-gr-accent-strong bg-[#fff8ea] p-4">
           <label className={`${label} flex items-center gap-1.5`} htmlFor="of-diet"><Utensils size={15} aria-hidden /> Allergie, intolleranze e diete dei partecipanti *</label>
           <textarea
             id="of-diet"
@@ -301,12 +301,12 @@ export default function OrderForm({
         </div>
       )}
 
-      <div className="rounded-xl border border-[#e6d7bb] bg-[#fffaf0] p-4">
+      <div className="rounded-xl border border-gr-line bg-gr-paper-2 p-4">
         <div className="mb-3">
           <p className="mb-1.5 text-sm font-medium text-slate-700">Come si calcola il prezzo</p>
-          <div role="radiogroup" aria-label="Come si calcola il prezzo" className="inline-flex rounded-xl border border-[#e6d7bb] bg-white p-1">
+          <div role="radiogroup" aria-label="Come si calcola il prezzo" className="inline-flex rounded-xl border border-gr-line bg-white p-1">
             {([["persona", "A persona"], ["gruppo", "A gruppo"], ["altro", "Altro (ore, giorni…)"]] as const).map(([m, t]) => (
-              <button key={m} type="button" role="radio" aria-checked={priceMode === m} onClick={() => changeMode(m)} className={`min-h-9 rounded-lg px-3 text-sm font-semibold transition ${priceMode === m ? "bg-[#233c5e] text-white" : "text-[#6b5f4a] hover:bg-[#faf3e6]"}`}>
+              <button key={m} type="button" role="radio" aria-checked={priceMode === m} onClick={() => changeMode(m)} className={`min-h-9 rounded-lg px-3 text-sm font-semibold transition ${priceMode === m ? "bg-gr-primary text-white" : "text-gr-muted-2 hover:bg-gr-cream"}`}>
                 {t}
               </button>
             ))}
@@ -336,12 +336,12 @@ export default function OrderForm({
           </div>
         </div>
         <p className="mt-2 text-sm text-slate-700">
-          Totale concordato: <strong className="text-[#233c5e]">{amount != null ? fmtMoney(amount, f.currency) : "—"}</strong>{" "}
+          Totale concordato: <strong className="text-gr-primary">{amount != null ? fmtMoney(amount, f.currency) : "—"}</strong>{" "}
           <span className="text-slate-500">+ IVA se dovuta. Extra, attese o spese si aggiungono poi come variazioni.</span>
         </p>
       </div>
 
-      <div className="rounded-xl border border-[#e6d7bb] p-4">
+      <div className="rounded-xl border border-gr-line p-4">
         <p className="text-sm font-medium text-slate-700">Cancellazione</p>
         <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-slate-700">
           Gratuita fino a
@@ -358,7 +358,7 @@ export default function OrderForm({
       </div>
 
       {weatherMain && (
-        <div className="rounded-xl border border-[#e6d7bb] p-4">
+        <div className="rounded-xl border border-gr-line p-4">
           <label className={label} htmlFor="of-weather">In caso di maltempo</label>
           <input id="of-weather" value={f.weather_policy ?? ""} onChange={(e) => set("weather_policy")(e.target.value)} maxLength={200} className={input} placeholder="Es. si rimanda senza penale o si cambia percorso" />
           <p className="mt-1 text-xs text-slate-500">Fa parte dell&apos;accordo: se lo cambi, l&apos;altra parte deve riconfermare. Il fornitore può avvisare del maltempo già il giorno prima.</p>
@@ -366,7 +366,7 @@ export default function OrderForm({
       )}
 
       {!more ? (
-        <button type="button" onClick={() => setMore(true)} className="w-fit text-sm font-medium text-[#233c5e] underline">
+        <button type="button" onClick={() => setMore(true)} className="w-fit text-sm font-medium text-gr-primary underline">
           Aggiungi riferimento pratica, nome del cliente o note
         </button>
       ) : (
@@ -406,7 +406,7 @@ export default function OrderForm({
         Grand Route registra l&apos;accordo ma non è parte del contratto: il servizio, l&apos;assicurazione e il pagamento riguardano solo le parti.
       </p>
       <div className="flex flex-wrap gap-2">
-        <button type="submit" disabled={pending || (mode === "create" && !counterpart)} className="rounded-full bg-[#233c5e] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#17283f] disabled:opacity-50">
+        <button type="submit" disabled={pending || (mode === "create" && !counterpart)} className="rounded-full bg-gr-primary px-6 py-2.5 text-sm font-semibold text-white hover:bg-gr-primary-dark disabled:opacity-50">
           {pending ? "Salvataggio…" : mode === "edit" ? "Salva le modifiche" : role === "buyer" ? "Invia l'ordine" : "Registra e manda da confermare"}
         </button>
         <button type="button" onClick={() => onDone()} className="rounded-full px-4 py-2.5 text-sm font-medium text-slate-600">Annulla</button>

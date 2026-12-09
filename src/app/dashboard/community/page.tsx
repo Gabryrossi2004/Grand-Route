@@ -49,14 +49,14 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
     <div className="mx-auto flex max-w-4xl flex-col gap-8">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-medium tracking-tight text-[#233c5e]">Community</h1>
+          <h1 className="text-3xl font-medium tracking-tight text-gr-primary">Community</h1>
           <p className="mt-1 max-w-xl text-sm text-slate-600">
             La vetrina dei professionisti del viaggio: entra nei gruppi, leggi le recensioni dei colleghi su hotel, tour e fornitori, fai domande.
           </p>
         </div>
         <Link
           href="/dashboard/community/groups"
-          className="flex shrink-0 items-center gap-1.5 rounded-lg bg-[#233c5e] px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-[#17283f]"
+          className="flex shrink-0 items-center gap-1.5 rounded-lg bg-gr-primary px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-gr-primary-dark"
         >
           <Plus size={16} /> Crea un gruppo o entra con invito
         </Link>
@@ -64,13 +64,13 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
 
       {myGroups.length > 0 && (
         <section>
-          <h2 className="mb-2 text-lg font-semibold text-[#233c5e]">I tuoi gruppi</h2>
+          <h2 className="mb-2 text-lg font-semibold text-gr-primary">I tuoi gruppi</h2>
           <div className="flex flex-wrap gap-2">
             {myGroups.map((g) => (
               <Link
                 key={g.id}
                 href={`/dashboard/community/groups/${g.id}`}
-                className="flex items-center gap-1.5 rounded-full border border-[#e6d7bb] bg-white px-3 py-1.5 text-sm font-medium text-[#233c5e] hover:bg-[#f2e2c4]"
+                className="flex items-center gap-1.5 rounded-full border border-gr-line bg-white px-3 py-1.5 text-sm font-medium text-gr-primary hover:bg-gr-sand"
               >
                 {!g.is_open && <Lock size={12} className="text-slate-400" />}
                 {g.name}
@@ -82,7 +82,7 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
 
       {feed.posts.length > 0 && (
         <section>
-          <h2 className="mb-3 text-lg font-semibold text-[#233c5e]">Novità dai tuoi gruppi</h2>
+          <h2 className="mb-3 text-lg font-semibold text-gr-primary">Novità dai tuoi gruppi</h2>
           <div className="flex max-w-2xl flex-col gap-4">
             {feed.posts.map((post) => {
               const gid = post.group_id ?? "";
@@ -107,11 +107,11 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
       )}
 
       <section>
-        <h2 className="mb-3 text-lg font-semibold text-[#233c5e]">Vetrina dei gruppi</h2>
+        <h2 className="mb-3 text-lg font-semibold text-gr-primary">Vetrina dei gruppi</h2>
         <div className="mb-4 flex flex-wrap gap-1.5">
           <Link
             href="/dashboard/community"
-            className={`rounded-full border px-3 py-1 text-xs font-semibold ${!cat ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-[#e6d7bb] bg-white text-[#6b5f4a] hover:bg-[#f2e2c4]"}`}
+            className={`rounded-full border px-3 py-1 text-xs font-semibold ${!cat ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line bg-white text-gr-muted-2 hover:bg-gr-sand"}`}
           >
             Tutti
           </Link>
@@ -119,7 +119,7 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
             <Link
               key={c.value}
               href={`/dashboard/community?cat=${c.value}`}
-              className={`rounded-full border px-3 py-1 text-xs font-semibold ${cat === c.value ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-[#e6d7bb] bg-white text-[#6b5f4a] hover:bg-[#f2e2c4]"}`}
+              className={`rounded-full border px-3 py-1 text-xs font-semibold ${cat === c.value ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line bg-white text-gr-muted-2 hover:bg-gr-sand"}`}
             >
               {c.label}
             </Link>
@@ -127,7 +127,7 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
         </div>
 
         {openGroups.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-[#e6d7bb] bg-white/60 p-6 text-center text-sm text-slate-500">
+          <p className="rounded-xl border border-dashed border-gr-line bg-white/60 p-6 text-center text-sm text-slate-500">
             Nessun gruppo aperto{cat ? " in questa categoria" : " ancora"}. Crea il primo: scegli un tema (un hotel, una destinazione, un tour operator) e invita i colleghi.
           </p>
         ) : (
@@ -136,9 +136,9 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
               const c = counts.get(g.id);
               const isMember = mine.has(g.id);
               return (
-                <div key={g.id} className="flex flex-col justify-between gap-3 rounded-2xl border border-[#e6d7bb] bg-white p-4 shadow-sm shadow-[#e6d7bb]/30">
+                <div key={g.id} className="flex flex-col justify-between gap-3 rounded-2xl border border-gr-line bg-white p-4 shadow-sm shadow-gr-line/30">
                   <div>
-                    <span className="rounded-full bg-[#f2e2c4] px-2.5 py-0.5 text-xs font-medium text-[#6b5f4a]">{categoryLabel(g.category)}</span>
+                    <span className="rounded-full bg-gr-sand px-2.5 py-0.5 text-xs font-medium text-gr-muted-2">{categoryLabel(g.category)}</span>
                     <h3 className="mt-2 font-semibold text-slate-900">{g.name}</h3>
                     {g.description && <p className="mt-0.5 line-clamp-2 text-sm text-slate-500">{g.description}</p>}
                   </div>
@@ -149,17 +149,17 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
                       <span className="flex items-center gap-1"><Star size={12} /> {ago(c?.last_post ?? null)}</span>
                     </p>
                     {isMember ? (
-                      <Link href={`/dashboard/community/groups/${g.id}`} className="inline-block rounded-lg border border-[#233c5e] px-3 py-1.5 text-sm font-semibold text-[#233c5e] hover:bg-[#f2e2c4]">
+                      <Link href={`/dashboard/community/groups/${g.id}`} className="inline-block rounded-lg border border-gr-primary px-3 py-1.5 text-sm font-semibold text-gr-primary hover:bg-gr-sand">
                         Apri
                       </Link>
                     ) : (
                       <div className="flex items-center gap-2">
                         <form action={joinOpenGroup.bind(null, g.id)}>
-                          <button type="submit" className="rounded-lg bg-[#233c5e] px-3 py-1.5 text-sm font-semibold text-white hover:bg-[#17283f]">
+                          <button type="submit" className="rounded-lg bg-gr-primary px-3 py-1.5 text-sm font-semibold text-white hover:bg-gr-primary-dark">
                             Entra nel gruppo
                           </button>
                         </form>
-                        <Link href={`/dashboard/community/groups/${g.id}`} className="text-sm font-medium text-[#233c5e] hover:underline">
+                        <Link href={`/dashboard/community/groups/${g.id}`} className="text-sm font-medium text-gr-primary hover:underline">
                           Dai un&apos;occhiata
                         </Link>
                       </div>

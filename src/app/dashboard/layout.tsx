@@ -18,6 +18,8 @@ import { getTeamContext } from "@/lib/team";
 import GuidedTour from "@/components/tour/GuidedTour";
 import { tourStartsAutomatically } from "@/lib/tour";
 import { hiddenModuleHrefs } from "@/lib/modules";
+import { paletteVars, parsePaletteChoice } from "@/lib/palettes";
+import PaletteVars from "@/components/PaletteVars";
 
 export default async function DashboardLayout({
   children,
@@ -92,24 +94,28 @@ export default async function DashboardLayout({
   const brandColor = profile?.brand_color || "#233c5e";
   // Funzioni spente dall'agenzia (Impostazioni → Funzioni del gestionale): via dal menu e dal giro guidato
   const moduleHrefs = hiddenModuleHrefs(profile?.ai_preferences);
+  // Colori del gestionale scelti dall'agenzia (Impostazioni → Colori del gestionale); null = quelli di sempre
+  const palette = paletteVars(parsePaletteChoice(profile?.ai_preferences), profile?.brand_color).vars;
 
   return (
     <ZefiroStyleProvider mode={getAvatarStyle(profile?.ai_preferences)}>
     <div
       data-ui="agency"
-      className="relative min-h-screen bg-gradient-to-br from-[#faf3e6] via-[#f7efdd] to-[#edddb8]"
+      style={(palette ?? undefined) as React.CSSProperties | undefined}
+      className="relative min-h-screen bg-gradient-to-br from-gr-cream via-gr-bg-mid to-gr-bg-end"
     >
+      <PaletteVars vars={palette} />
       <FontPreference
         fontSize={(isMember ? own?.ui_font_size : profile?.ui_font_size) ?? "normale"}
         fontFamily={(isMember ? own?.ui_font_family : profile?.ui_font_family) ?? "predefinito"}
       />
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-        <div className="absolute -top-32 right-[-8%] h-96 w-96 rounded-full bg-[#cda876]/20 blur-3xl" />
-        <div className="absolute bottom-[-15%] left-[-8%] h-96 w-96 rounded-full bg-[#233c5e]/10 blur-3xl" />
+        <div className="absolute -top-32 right-[-8%] h-96 w-96 rounded-full bg-gr-accent/20 blur-3xl" />
+        <div className="absolute bottom-[-15%] left-[-8%] h-96 w-96 rounded-full bg-gr-primary/10 blur-3xl" />
       </div>
-      <HeaderAutoHide className="border-b border-[#e6d7bb] bg-[#faf3e6]/90 backdrop-blur">
+      <HeaderAutoHide className="border-b border-gr-line bg-gr-cream/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-3 sm:px-6">
-          <Link href="/dashboard" className="flex min-w-0 items-center gap-2.5 text-[#233c5e]">
+          <Link href="/dashboard" className="flex min-w-0 items-center gap-2.5 text-gr-primary">
             {profile?.logo_url ? (
               <AgencyLogo src={profile.logo_url} shape={parseLogoShape(profile.logo_shape)} size={44} />
             ) : (

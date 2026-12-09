@@ -30,8 +30,8 @@ export default async function LeadsPanel({ ownerId }: { ownerId: string }) {
 
   return (
     <section className="mb-6 rounded-2xl border border-[#e3b04b] bg-white p-4">
-      <h2 className="mb-1 flex items-center gap-2 text-lg font-semibold text-[#233c5e]">
-        <UserPlus size={18} className="text-[#c58f2d]" /> Nuove richieste ({leads.length})
+      <h2 className="mb-1 flex items-center gap-2 text-lg font-semibold text-gr-primary">
+        <UserPlus size={18} className="text-gr-accent-strong" /> Nuove richieste ({leads.length})
       </h2>
       <p className="mb-3 text-xs text-slate-500">Amici presentati dai tuoi clienti, clienti che chiedono un preventivo e viaggiatori dalla vetrina di Grand Route (se mandano un loro itinerario, lo trovi già tra i tuoi viaggi). Una richiesta «in esclusiva» è stata mandata solo a voi: per 7 giorni il viaggiatore non può scrivere ad altre agenzie per quella destinazione; se non potete seguirlo, archiviatela e sarà libero di farlo. «Diventa cliente» crea la scheda, dà il bonus a chi ha presentato l&apos;amico e collega il viaggio.</p>
       <ul className="flex flex-col divide-y divide-[#f0e6d2]">
@@ -71,24 +71,24 @@ export default async function LeadsPanel({ ownerId }: { ownerId: string }) {
             </div>
             <div className="flex shrink-0 items-center gap-3">
               {l.source === "cliente" && l.referrer_client_id ? (
-                <a href={`/dashboard/clients/${l.referrer_client_id}`} className="rounded-lg bg-[#233c5e] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#17283f]">
+                <a href={`/dashboard/clients/${l.referrer_client_id}`} className="rounded-lg bg-gr-primary px-3 py-1.5 text-xs font-semibold text-white hover:bg-gr-primary-dark">
                   Apri il cliente
                 </a>
               ) : (
                 <>
                   {l.source === "privato" && l.trip_id && (
-                    <a href={`/dashboard/trips/${l.trip_id}`} className="rounded-lg border border-[#233c5e] px-3 py-1.5 text-xs font-semibold text-[#233c5e] hover:bg-[#eef2f8]">
+                    <a href={`/dashboard/trips/${l.trip_id}`} className="rounded-lg border border-gr-primary px-3 py-1.5 text-xs font-semibold text-gr-primary hover:bg-[#eef2f8]">
                       Apri l&apos;itinerario
                     </a>
                   )}
                 <form action={convertLead.bind(null, l.id)}>
-                  <button type="submit" className="rounded-lg bg-[#233c5e] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#17283f]">Diventa cliente</button>
+                  <button type="submit" className="rounded-lg bg-gr-primary px-3 py-1.5 text-xs font-semibold text-white hover:bg-gr-primary-dark">Diventa cliente</button>
                 </form>
                 </>
               )}
               {l.status === "nuova" && (
                 <form action={setLeadStatus.bind(null, l.id, "contattata")}>
-                  <button type="submit" className="text-xs font-medium text-[#233c5e] hover:underline">Contattata</button>
+                  <button type="submit" className="text-xs font-medium text-gr-primary hover:underline">Contattata</button>
                 </form>
               )}
               <form action={setLeadStatus.bind(null, l.id, "archiviata")}>

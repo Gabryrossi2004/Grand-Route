@@ -80,7 +80,7 @@ export default function DepartureCalendar({ trips }: { trips: Trip[] }) {
           <button
             type="button"
             onClick={() => setViewDate(new Date(today.getFullYear(), today.getMonth(), 1))}
-            className="rounded-md border border-[#233c5e]/30 px-3 py-1.5 text-xs font-medium text-[#233c5e] transition hover:bg-[#233c5e]/5"
+            className="rounded-md border border-gr-primary/30 px-3 py-1.5 text-xs font-medium text-gr-primary transition hover:bg-gr-primary/5"
           >
             Oggi
           </button>
@@ -95,9 +95,9 @@ export default function DepartureCalendar({ trips }: { trips: Trip[] }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-7 gap-px overflow-hidden rounded-xl border border-[#e6d7bb] bg-slate-200">
+      <div className="grid grid-cols-7 gap-px overflow-hidden rounded-xl border border-gr-line bg-slate-200">
         {WEEKDAY_LABELS.map((label) => (
-          <div key={label} className="bg-[#233c5e] px-2 py-1.5 text-center text-xs font-semibold text-white">
+          <div key={label} className="bg-gr-primary px-2 py-1.5 text-center text-xs font-semibold text-white">
             {label}
           </div>
         ))}
@@ -126,12 +126,12 @@ export default function DepartureCalendar({ trips }: { trips: Trip[] }) {
                 }
               }}
               className={`min-h-24 bg-white p-1.5 sm:min-h-28 ${
-                total > 0 ? "cursor-pointer transition hover:bg-[#faf3e6]" : ""
+                total > 0 ? "cursor-pointer transition hover:bg-gr-cream" : ""
               }`}
             >
               <span
                 className={`mb-1 inline-flex h-5 w-5 items-center justify-center rounded-full text-xs ${
-                  isToday ? "bg-[#233c5e] font-semibold text-white" : "text-slate-500"
+                  isToday ? "bg-gr-primary font-semibold text-white" : "text-slate-500"
                 }`}
               >
                 {date.getDate()}
@@ -141,7 +141,7 @@ export default function DepartureCalendar({ trips }: { trips: Trip[] }) {
                   <span
                     key={`dep-${trip.id}`}
                     title={`Partenza: ${trip.title}`}
-                    className="block truncate rounded bg-[#f2e2c4] px-1.5 py-0.5 text-[11px] font-medium text-[#182026]"
+                    className="block truncate rounded bg-gr-sand px-1.5 py-0.5 text-[11px] font-medium text-[#182026]"
                   >
                     ✈ {trip.title}
                   </span>
@@ -156,7 +156,7 @@ export default function DepartureCalendar({ trips }: { trips: Trip[] }) {
                   </span>
                 ))}
                 {hiddenCount > 0 && (
-                  <span className="block truncate rounded px-1.5 py-0.5 text-[11px] font-semibold text-[#233c5e]">
+                  <span className="block truncate rounded px-1.5 py-0.5 text-[11px] font-semibold text-gr-primary">
                     +{hiddenCount} altri
                   </span>
                 )}
@@ -186,7 +186,7 @@ export default function DepartureCalendar({ trips }: { trips: Trip[] }) {
                     <Link
                       key={trip.id}
                       href={`/dashboard/trips/${trip.id}`}
-                      className="flex items-center gap-2 rounded-lg bg-[#faf3e6] px-3 py-2 text-sm font-medium text-[#182026] hover:bg-[#f2e2c4]"
+                      className="flex items-center gap-2 rounded-lg bg-gr-cream px-3 py-2 text-sm font-medium text-[#182026] hover:bg-gr-sand"
                     >
                       ✈ {trip.title}
                       {trip.destination && <span className="text-slate-500">— {trip.destination}</span>}
@@ -226,7 +226,7 @@ export default function DepartureCalendar({ trips }: { trips: Trip[] }) {
               <Link
                 key={trip.id}
                 href={`/dashboard/trips/${trip.id}`}
-                className="rounded-lg border border-[#e6d7bb] bg-white px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-50"
+                className="rounded-lg border border-gr-line bg-white px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-50"
               >
                 {trip.title}
               </Link>

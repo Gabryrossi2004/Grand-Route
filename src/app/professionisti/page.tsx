@@ -8,7 +8,7 @@ import AuthShell from "@/components/AuthShell";
 import { areaHref, CLIENT_LOGIN } from "@/lib/areas";
 import { professionalLogin } from "./actions";
 
-const field = "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]";
+const field = "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-gr-accent focus:ring-2 focus:ring-gr-sand";
 
 // Ingresso dei professionisti del turismo: agenzie, tour operator, agenzie locali e fornitori di ogni tipo.
 export default function ProfessionalsPage() {
@@ -39,7 +39,7 @@ function ProfessionalsLogin() {
         <div>
           <div className="mb-1 flex items-center justify-between">
             <label htmlFor="password" className="block text-sm font-medium text-slate-700">Password</label>
-            <Link href="/forgot-password?area=professionisti" className="text-xs font-medium text-[#233c5e] hover:underline">Password dimenticata?</Link>
+            <Link href="/forgot-password?area=professionisti" className="text-xs font-medium text-gr-primary hover:underline">Password dimenticata?</Link>
           </div>
           <input id="password" name="password" type="password" required autoComplete="current-password" className={field} />
         </div>
@@ -56,18 +56,18 @@ function ProfessionalsLogin() {
           </p>
         )}
 
-        <button type="submit" disabled={pending} className="mt-2 rounded-lg bg-[#233c5e] px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-[#e6d7bb] transition hover:bg-[#17283f] disabled:opacity-60">
+        <button type="submit" disabled={pending} className="mt-2 rounded-lg bg-gr-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-gr-line transition hover:bg-gr-primary-dark disabled:opacity-60">
           {pending ? "Accesso in corso…" : "Accedi"}
         </button>
       </form>
 
-      <div className="mt-6 rounded-xl bg-[#faf7ee] p-3 text-center text-sm text-slate-600">
+      <div className="mt-6 rounded-xl bg-gr-paper p-3 text-center text-sm text-slate-600">
         <p className="font-medium text-slate-800">Prima volta?</p>
         <p className="mt-1">
-          <Link href="/signup" className="font-semibold text-[#233c5e] hover:underline">Registra la tua agenzia o il tuo tour operator</Link>
+          <Link href="/signup" className="font-semibold text-gr-primary hover:underline">Registra la tua agenzia o il tuo tour operator</Link>
         </p>
         <p className="mt-1">
-          <Link href="/signup?tipo=guida" className="font-semibold text-[#233c5e] hover:underline">Registrati come fornitore: trasporti, barche, cibo e vino, guide, strutture…</Link>
+          <Link href="/signup?tipo=guida" className="font-semibold text-gr-primary hover:underline">Registrati come fornitore: trasporti, barche, cibo e vino, guide, strutture…</Link>
         </p>
       </div>
       <p className="mt-5 text-center text-xs text-slate-500">

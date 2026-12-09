@@ -11,9 +11,9 @@ export default function SettingsForm({ profile, canEditAgency = true }: { profil
   const [state, formAction, pending] = useActionState(updateProfile, undefined);
 
   return (
-    <form action={formAction} className="flex flex-col gap-5 rounded-xl border border-[#e6d7bb] bg-white p-6">
+    <form action={formAction} className="flex flex-col gap-5 rounded-xl border border-gr-line bg-white p-6">
       {!canEditAgency && (
-        <p className="rounded-lg bg-[#faf3e6] px-3 py-2 text-xs text-[#6b5f4a]">
+        <p className="rounded-lg bg-gr-cream px-3 py-2 text-xs text-gr-muted-2">
           Nome, colori, termini e numero d&apos;emergenza dell&apos;agenzia li cambia il titolare. Qui puoi scegliere il testo e le notifiche che preferisci.
         </p>
       )}
@@ -26,7 +26,7 @@ export default function SettingsForm({ profile, canEditAgency = true }: { profil
           id="business_kind"
           name="business_kind"
           defaultValue={profile.business_kind ?? "agenzia"}
-          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876] sm:w-80"
+          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent sm:w-80"
         >
           <option value="agenzia">Agenzia di viaggi</option>
           <option value="tour_operator">Tour operator</option>
@@ -43,7 +43,7 @@ export default function SettingsForm({ profile, canEditAgency = true }: { profil
           id="agency_name"
           name="agency_name"
           defaultValue={profile.agency_name ?? ""}
-          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
         />
       </div>
 
@@ -87,7 +87,7 @@ export default function SettingsForm({ profile, canEditAgency = true }: { profil
           id="ui_font_family"
           name="ui_font_family"
           defaultValue={profile.ui_font_family ?? "predefinito"}
-          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
         >
           <option value="predefinito">Predefinito</option>
           <option value="leggibile">Leggibile (più chiaro e spazioso)</option>
@@ -110,7 +110,7 @@ export default function SettingsForm({ profile, canEditAgency = true }: { profil
           rows={8}
           defaultValue={profile.terms_and_conditions ?? ""}
           placeholder="Es. È richiesto un acconto del 25% per confermare la prenotazione..."
-          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
         />
       </div>
 
@@ -128,7 +128,7 @@ export default function SettingsForm({ profile, canEditAgency = true }: { profil
           type="tel"
           defaultValue={profile.emergency_phone ?? ""}
           placeholder="+39 333 1234567"
-          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
         />
       </div>
       </fieldset>
@@ -161,7 +161,7 @@ export default function SettingsForm({ profile, canEditAgency = true }: { profil
       <button
         type="submit"
         disabled={pending}
-        className="w-fit rounded-md bg-[#233c5e] px-4 py-2 text-sm font-medium text-white hover:bg-[#17283f] disabled:opacity-60"
+        className="w-fit rounded-md bg-gr-primary px-4 py-2 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
       >
         {pending ? "Salvataggio…" : "Salva impostazioni"}
       </button>

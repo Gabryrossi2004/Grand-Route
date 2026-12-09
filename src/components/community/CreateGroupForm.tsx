@@ -5,14 +5,14 @@ import { createGroup } from "@/app/dashboard/community/groups/actions";
 import { COMMUNITY_CATEGORIES } from "@/lib/types";
 
 const inputClass =
-  "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]";
+  "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-gr-accent focus:ring-2 focus:ring-gr-sand";
 
 export default function CreateGroupForm() {
   const [state, formAction, pending] = useActionState(createGroup, undefined);
   const [visibility, setVisibility] = useState("open");
 
   return (
-    <form action={formAction} className="flex flex-col gap-3 rounded-2xl border border-[#e6d7bb] bg-white p-4 shadow-sm shadow-[#e6d7bb]/30">
+    <form action={formAction} className="flex flex-col gap-3 rounded-2xl border border-gr-line bg-white p-4 shadow-sm shadow-gr-line/30">
       <h2 className="text-sm font-semibold text-slate-900">Crea un nuovo gruppo</h2>
       <input type="text" name="name" required maxLength={80} placeholder="Nome del gruppo (es. Hotel in Sicilia)" className={inputClass} />
       <textarea name="description" placeholder="Di cosa si parla? (facoltativo)" rows={2} className={inputClass} />
@@ -41,7 +41,7 @@ export default function CreateGroupForm() {
       <button
         type="submit"
         disabled={pending}
-        className="self-start rounded-lg bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-[#e6d7bb] transition hover:bg-[#17283f] disabled:opacity-60"
+        className="self-start rounded-lg bg-gr-primary px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-gr-line transition hover:bg-gr-primary-dark disabled:opacity-60"
       >
         {pending ? "Creazione…" : "Crea gruppo"}
       </button>

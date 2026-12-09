@@ -23,8 +23,8 @@ type TripRow = {
 
 function Card({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border border-[#e6d7bb] bg-white p-5">
-      <h2 className="text-lg font-semibold text-[#233c5e]">{title}</h2>
+    <section className="rounded-2xl border border-gr-line bg-white p-5">
+      <h2 className="text-lg font-semibold text-gr-primary">{title}</h2>
       {note && <p className="mb-3 text-xs text-slate-500">{note}</p>}
       {!note && <div className="mb-3" />}
       {children}
@@ -106,20 +106,20 @@ export default async function StatsPage() {
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-5">
       <div>
-        <Link href="/dashboard" className="mb-2 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-[#233c5e]">
+        <Link href="/dashboard" className="mb-2 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-gr-primary">
           <ArrowLeft size={14} /> Home
         </Link>
-        <h1 className="text-3xl font-medium tracking-tight text-[#233c5e]">Statistiche</h1>
+        <h1 className="text-3xl font-medium tracking-tight text-gr-primary">Statistiche</h1>
         <p className="mt-1 text-sm text-slate-600">
           Ultimi 12 mesi: <strong>{depYear}</strong> partenze e <strong>{euro(totalYear)}</strong> incassati.
         </p>
-        <Link href="/dashboard/statistiche/vantaggi" className="mt-2 inline-block rounded-full border border-[#e6d7bb] bg-white px-4 py-1.5 text-sm font-medium text-[#233c5e] hover:bg-[#faf3e6]">
+        <Link href="/dashboard/statistiche/vantaggi" className="mt-2 inline-block rounded-full border border-gr-line bg-white px-4 py-1.5 text-sm font-medium text-gr-primary hover:bg-gr-cream">
           Statistiche sui vantaggi →
         </Link>
       </div>
 
       {trips.length === 0 ? (
-        <p className="rounded-2xl border border-[#e6d7bb] bg-white p-5 text-sm text-slate-600">Le statistiche compariranno quando avrai i primi viaggi.</p>
+        <p className="rounded-2xl border border-gr-line bg-white p-5 text-sm text-slate-600">Le statistiche compariranno quando avrai i primi viaggi.</p>
       ) : (
         <>
           <div className="grid gap-5 md:grid-cols-2">
@@ -147,7 +147,7 @@ export default async function StatsPage() {
                 <ul className="flex flex-col divide-y divide-[#f0e6d2] text-sm">
                   {dormant.map(([id, e]) => (
                     <li key={id} className="flex justify-between gap-2 py-1.5">
-                      <Link href={`/dashboard/clients/${id}`} className="truncate text-[#233c5e] hover:underline">
+                      <Link href={`/dashboard/clients/${id}`} className="truncate text-gr-primary hover:underline">
                         {clientName.get(id) ?? "Cliente"}
                       </Link>
                       <span className="shrink-0 text-slate-500">

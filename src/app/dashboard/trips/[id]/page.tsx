@@ -77,7 +77,7 @@ type ActivityWithPhotos = Activity & { activity_photos: ActivityPhoto[] };
 type DayWithActivities = TripDay & { activities: ActivityWithPhotos[] };
 
 const inputClass =
-  "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]";
+  "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-gr-accent focus:ring-2 focus:ring-gr-sand";
 const labelClass = "mb-1 block text-sm font-medium text-slate-700";
 
 // Le funzioni di Zefiro chiamate da questa pagina possono richiedere qualche decina di secondi
@@ -273,7 +273,7 @@ export default async function TripDetailPage({
                     (m) => m.author_role === "client" && !m.read_at,
                   ).length;
                   return unreadCount > 0 ? (
-                    <span className="whitespace-nowrap rounded-full bg-[#cda876] px-2.5 py-0.5 text-xs font-bold normal-case tracking-normal text-[#17283f]">
+                    <span className="whitespace-nowrap rounded-full bg-gr-accent px-2.5 py-0.5 text-xs font-bold normal-case tracking-normal text-gr-primary-dark">
                       {unreadCount} {unreadCount === 1 ? "nuovo messaggio" : "nuovi messaggi"}
                     </span>
                   ) : null;
@@ -346,8 +346,8 @@ export default async function TripDetailPage({
       </div>
 
       <ZefiroDestination destination={trip.destination} title={trip.title} />
-      <section data-tour="itinerary" className="overflow-hidden rounded-2xl border border-[#e6d7bb] bg-white shadow-md shadow-[#e6d7bb]/30">
-        <div data-tour="itinerary-zefiro" className="flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-[#233c5e] via-[#333d4a] to-[#17283f] px-5 py-4">
+      <section data-tour="itinerary" className="overflow-hidden rounded-2xl border border-gr-line bg-white shadow-md shadow-gr-line/30">
+        <div data-tour="itinerary-zefiro" className="flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-gr-primary via-gr-primary-mid to-gr-primary-dark px-5 py-4">
           <div>
             <h2 className="text-lg font-semibold text-white">Itinerario</h2>
             <p className="text-xs text-[#cbd1d8]">Il cuore del viaggio: giorni, attività e dettagli per il cliente.</p>
@@ -400,7 +400,7 @@ export default async function TripDetailPage({
             </p>
           </div>
         </div>
-        <div className="rounded-2xl border border-[#e6d7bb] bg-gradient-to-b from-white to-[#faf7ee] p-5 shadow-sm">
+        <div className="rounded-2xl border border-gr-line bg-gradient-to-b from-white to-gr-paper p-5 shadow-sm">
           {documentsWithUrl.length === 0 ? (
             <p className="mb-4 text-sm text-slate-500">Nessun documento caricato ancora.</p>
           ) : (
@@ -453,8 +453,8 @@ function CoverHero({
       : null;
 
   return (
-    <section data-tour="trip-cover" className="rounded-2xl border border-[#e6d7bb] bg-white shadow-sm">
-      <CoverPhotoEditor tripId={trip.id} coverUrl={trip.cover_image_url} className="relative flex h-64 cursor-default flex-col justify-between overflow-hidden rounded-t-2xl bg-[#233c5e] p-6">
+    <section data-tour="trip-cover" className="rounded-2xl border border-gr-line bg-white shadow-sm">
+      <CoverPhotoEditor tripId={trip.id} coverUrl={trip.cover_image_url} className="relative flex h-64 cursor-default flex-col justify-between overflow-hidden rounded-t-2xl bg-gr-primary p-6">
         <div className="relative flex items-start justify-between gap-2">
           <span
             className={
@@ -591,7 +591,7 @@ function TripInfoForm({ trip }: { trip: Trip }) {
       title="Informazioni viaggio"
       badge={
         needsAttention && (
-          <span className="rounded-full bg-[#f2e2c4] px-2 py-0.5 text-[10px] font-semibold normal-case tracking-normal text-[#756548]">
+          <span className="rounded-full bg-gr-sand px-2 py-0.5 text-[10px] font-semibold normal-case tracking-normal text-gr-muted">
             da completare
           </span>
         )
@@ -652,13 +652,13 @@ function TripInfoForm({ trip }: { trip: Trip }) {
 // subito la causa. Non contiene dati personali: solo il tipo di errore.
 function LoadErrorCard({ what, code, message }: { what: string; code?: string; message?: string }) {
   return (
-    <div className="mx-auto flex max-w-lg flex-col items-center gap-3 rounded-2xl border border-[#e6d7bb] bg-white p-8 text-center shadow-sm">
+    <div className="mx-auto flex max-w-lg flex-col items-center gap-3 rounded-2xl border border-gr-line bg-white p-8 text-center shadow-sm">
       <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-slate-900">Non riesco a caricare {what}</h2>
       <p className="text-sm text-slate-500">
         I dati già salvati non sono stati persi. Ricarica la pagina tra qualche secondo. Se il problema resta, manda all&apos;assistenza
         il dettaglio qui sotto.
       </p>
-      <a href="" className="rounded-lg bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white hover:bg-[#17283f]">
+      <a href="" className="rounded-lg bg-gr-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gr-primary-dark">
         Ricarica la pagina
       </a>
       <p className="break-all text-[11px] text-slate-400">

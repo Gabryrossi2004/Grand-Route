@@ -11,7 +11,7 @@ type U = {
   last_sign_in_at: string | null; suspended_at: string | null; suspended_reason: string | null; is_admin: boolean; mfa_on?: boolean;
 };
 
-const input = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]";
+const input = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent";
 const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString("it-IT", { day: "numeric", month: "short", year: "numeric" }) : "mai");
 
 export default async function AdminUsers({ searchParams }: { searchParams: Promise<{ q?: string; tipo?: string }> }) {
@@ -28,7 +28,7 @@ export default async function AdminUsers({ searchParams }: { searchParams: Promi
       <Link href="/dashboard/admin" className="mb-4 flex w-fit items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-800">
         <ArrowLeft size={14} /> Amministrazione
       </Link>
-      <h1 className="mb-4 text-3xl font-medium text-[#233c5e]">Utenti</h1>
+      <h1 className="mb-4 text-3xl font-medium text-gr-primary">Utenti</h1>
       <form className="mb-5 grid gap-2 sm:grid-cols-[1.5fr_1fr_auto]">
         <input name="q" defaultValue={q} placeholder="Nome, email o agenzia" className={input} />
         <select name="tipo" defaultValue={tipo} className={input} aria-label="Tipo">
@@ -39,18 +39,18 @@ export default async function AdminUsers({ searchParams }: { searchParams: Promi
           <option value="cliente">Clienti delle agenzie</option>
           <option value="viaggiatore">Viaggiatori privati</option>
         </select>
-        <button className="rounded-lg bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white">Cerca</button>
+        <button className="rounded-lg bg-gr-primary px-4 py-2 text-sm font-semibold text-white">Cerca</button>
       </form>
       {error && <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">Serve l&apos;aggiornamento del database 0062.</p>}
       <div className="grid gap-3">
         {rows.map((u) => (
-          <article key={u.id} className={`rounded-2xl border bg-white p-4 shadow-sm ${u.suspended_at ? "border-[#b0413e]/50" : "border-[#e6d7bb]"}`}>
+          <article key={u.id} className={`rounded-2xl border bg-white p-4 shadow-sm ${u.suspended_at ? "border-[#b0413e]/50" : "border-gr-line"}`}>
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="min-w-0">
-                <p className="truncate text-base font-semibold text-[#233c5e]">
+                <p className="truncate text-base font-semibold text-gr-primary">
                   {u.agency_name || u.full_name || u.email}
-                  {u.is_admin && <span className="ml-2 rounded-full bg-[#233c5e] px-2 py-0.5 text-xs font-medium text-white">Amministratore</span>}
-                  {u.email.endsWith("@demo.grandroute.invalid") && <span className="ml-2 rounded-full bg-[#c58f2d] px-2 py-0.5 text-xs font-medium text-white">Prova</span>}
+                  {u.is_admin && <span className="ml-2 rounded-full bg-gr-primary px-2 py-0.5 text-xs font-medium text-white">Amministratore</span>}
+                  {u.email.endsWith("@demo.grandroute.invalid") && <span className="ml-2 rounded-full bg-gr-accent-strong px-2 py-0.5 text-xs font-medium text-white">Prova</span>}
                   {u.suspended_at && <span className="ml-2 rounded-full bg-[#b0413e] px-2 py-0.5 text-xs font-medium text-white">Sospeso</span>}
                   {u.mfa_on && <span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800">2 passaggi</span>}
                 </p>
@@ -82,7 +82,7 @@ export default async function AdminUsers({ searchParams }: { searchParams: Promi
             {!u.is_admin && u.mfa_on && (
               <form action={resetUserMfa} className="mt-2 flex flex-wrap items-center gap-2">
                 <input type="hidden" name="user_id" value={u.id} />
-                <ConfirmButton message="Togliere la verifica in due passaggi a questo account? Verrà disconnesso e dovrà impostarla di nuovo al prossimo accesso." className="rounded-full border border-[#cda876] px-4 py-1.5 text-sm font-semibold text-[#233c5e] hover:bg-[#faf3e6]">
+                <ConfirmButton message="Togliere la verifica in due passaggi a questo account? Verrà disconnesso e dovrà impostarla di nuovo al prossimo accesso." className="rounded-full border border-gr-accent px-4 py-1.5 text-sm font-semibold text-gr-primary hover:bg-gr-cream">
                   Ha perso il telefono: togli la verifica
                 </ConfirmButton>
               </form>

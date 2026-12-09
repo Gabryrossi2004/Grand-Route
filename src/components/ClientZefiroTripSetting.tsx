@@ -25,7 +25,7 @@ export default function ClientZefiroTripSetting({ tripId, initial }: { tripId: s
   }
 
   return (
-    <div className="border-t border-[#f2e2c4] pt-3">
+    <div className="border-t border-gr-sand pt-3">
       <label htmlFor="trip_zefiro" className="mb-1 block text-sm font-medium text-slate-700">
         {ASSISTANT_NAME} risponde al cliente
       </label>

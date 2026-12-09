@@ -81,13 +81,13 @@ export default function DiaryPhotoButton({
   }
 
   return (
-    <div className="rounded-2xl border border-[#e6d7bb] bg-white p-3">
+    <div className="rounded-2xl border border-gr-line bg-white p-3">
       <div className="flex flex-wrap items-center gap-3">
         <button
           type="button"
           onClick={() => input.current?.click()}
           disabled={busy !== null}
-          className="flex items-center gap-2 rounded-full border border-[#233c5e] px-4 py-2 text-sm font-semibold text-[#233c5e] hover:bg-[#233c5e] hover:text-white disabled:opacity-60"
+          className="flex items-center gap-2 rounded-full border border-gr-primary px-4 py-2 text-sm font-semibold text-gr-primary hover:bg-gr-primary hover:text-white disabled:opacity-60"
         >
           {busy ? <Loader2 size={16} className="animate-spin" /> : <Camera size={16} />}
           {busy ?? "Aggiungi le foto di oggi"}

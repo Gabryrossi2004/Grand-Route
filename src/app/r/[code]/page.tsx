@@ -21,7 +21,7 @@ export default async function ReferralPage({ params }: { params: Promise<{ code:
   const head = brand ? darkenForWhiteText(brand) : "#233c5e";
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-[#faf3e6] via-[#f7efdd] to-[#edddb8] px-4 py-10">
+    <main className="min-h-screen bg-gradient-to-br from-gr-cream via-gr-bg-mid to-gr-bg-end px-4 py-10">
       <div className="mx-auto max-w-md overflow-hidden rounded-3xl bg-white shadow-xl">
         <div className="px-6 py-8 text-white" style={{ backgroundColor: head }}>
           {info.logo_url && (

@@ -58,7 +58,7 @@ export default function SendTripToClient({ tripId, clientName, clientEmail, noti
               setError(null);
               setOpen(true);
             }}
-            className={`${base} border border-[#233c5e] text-[#233c5e] hover:bg-[#233c5e] hover:text-white`}
+            className={`${base} border border-gr-primary text-gr-primary hover:bg-gr-primary hover:text-white`}
           >
             <Mail size={15} />
             {sentAt ? "Invia di nuovo" : "Invia al cliente"}
@@ -72,7 +72,7 @@ export default function SendTripToClient({ tripId, clientName, clientEmail, noti
       )}
 
       {open && (
-        <div role="alertdialog" aria-label="Conferma invio al cliente" className="rounded-xl border border-[#cda876] bg-[#faf3e6] p-4">
+        <div role="alertdialog" aria-label="Conferma invio al cliente" className="rounded-xl border border-gr-accent bg-gr-cream p-4">
           <p className="text-sm text-slate-800">
             Invio il viaggio a <strong>{clientName || "questo cliente"}</strong> ({clientEmail})?
           </p>
@@ -86,7 +86,7 @@ export default function SendTripToClient({ tripId, clientName, clientEmail, noti
               type="button"
               onClick={confirmSend}
               disabled={pending}
-              className={`${base} bg-[#233c5e] text-white hover:bg-[#17283f] disabled:opacity-60`}
+              className={`${base} bg-gr-primary text-white hover:bg-gr-primary-dark disabled:opacity-60`}
             >
               <Send size={15} /> {pending ? "Invio in corso…" : "Sì, invia"}
             </button>

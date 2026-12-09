@@ -103,18 +103,18 @@ export default function TripMoreMenu({
   }, [open]);
 
   const item =
-    "flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-700 transition hover:bg-[#f1e6cf] disabled:opacity-60";
+    "flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-700 transition hover:bg-gr-sand-2 disabled:opacity-60";
   const hint = "px-3 pb-1 text-xs text-slate-500";
 
   return (
     <div ref={wrapRef} className="relative">
       {opsHint && (
-        <div className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-[#17283f]/45 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Servizi nell'Operativo">
-          <div className="modal-card w-full max-w-md rounded-2xl border border-[#e6d7bb] bg-[#fffaf0] p-6 text-center shadow-2xl">
-            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#233c5e] text-[#cda876]">
+        <div className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-gr-primary-dark/45 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Servizi nell'Operativo">
+          <div className="modal-card w-full max-w-md rounded-2xl border border-gr-line bg-gr-paper-2 p-6 text-center shadow-2xl">
+            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gr-primary text-gr-accent">
               <FileCheck2 size={22} aria-hidden />
             </span>
-            <h3 className="mt-3 font-[family-name:var(--font-display)] text-xl font-semibold text-[#233c5e]">Itinerario finale</h3>
+            <h3 className="mt-3 font-[family-name:var(--font-display)] text-xl font-semibold text-gr-primary">Itinerario finale</h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
               Vuoi che i servizi dei viaggi finali entrino da soli nell&apos;<strong>Operativo</strong>, già confermati? Attiva
               <strong> «Importa i servizi dagli itinerari»</strong> in Impostazioni → Operativo day by day.
@@ -123,7 +123,7 @@ export default function TripMoreMenu({
               <button type="button" onClick={() => setOpsHint(false)} className="rounded-full border border-[#cbbfa6] px-4 py-2 text-sm font-medium text-slate-600 hover:bg-white">
                 Non ora
               </button>
-              <Link href="/dashboard/settings#operativo" onClick={() => setOpsHint(false)} className="rounded-full bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white hover:bg-[#17283f]">
+              <Link href="/dashboard/settings#operativo" onClick={() => setOpsHint(false)} className="rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gr-primary-dark">
                 Vai alle Impostazioni
               </Link>
             </div>
@@ -156,7 +156,7 @@ export default function TripMoreMenu({
       {open && (
         <div
           role="menu"
-          className="absolute left-0 top-full z-30 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-[#e6d7bb] bg-[#faf3e6] p-1.5 shadow-lg"
+          className="absolute left-0 top-full z-30 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-gr-line bg-gr-cream p-1.5 shadow-lg"
         >
           <Link href={`/trips/${tripId}/preview?pdf=1`} target="_blank" role="menuitem" className={item}>
             <FileDown size={16} /> Salva in PDF

@@ -24,7 +24,7 @@ function InviteRow({ groupId, invite }: { groupId: string; invite: CommunityGrou
   }
 
   return (
-    <div className="flex items-center justify-between gap-2 rounded-lg border border-[#e6d7bb] px-3 py-2 text-sm">
+    <div className="flex items-center justify-between gap-2 rounded-lg border border-gr-line px-3 py-2 text-sm">
       <div>
         <p className={isActive ? "text-slate-700" : "text-slate-500 line-through"}>
           Usato {invite.use_count}
@@ -40,7 +40,7 @@ function InviteRow({ groupId, invite }: { groupId: string; invite: CommunityGrou
           <button
             type="button"
             onClick={copyLink}
-            className="flex items-center gap-1 rounded-md border border-[#e6d7bb] px-2 py-1 text-xs font-medium text-[#6b5f4a] hover:bg-[#faf3e6]"
+            className="flex items-center gap-1 rounded-md border border-gr-line px-2 py-1 text-xs font-medium text-gr-muted-2 hover:bg-gr-cream"
           >
             {copied ? <Check size={13} /> : <Copy size={13} />}
             {copied ? "Copiato" : "Copia link"}
@@ -62,7 +62,7 @@ function InviteRow({ groupId, invite }: { groupId: string; invite: CommunityGrou
 
 export default function InvitePanel({ groupId, invites }: { groupId: string; invites: CommunityGroupInvite[] }) {
   return (
-    <div className="rounded-2xl border border-[#e6d7bb] bg-white p-4 shadow-sm shadow-[#e6d7bb]/30">
+    <div className="rounded-2xl border border-gr-line bg-white p-4 shadow-sm shadow-gr-line/30">
       <h2 className="mb-3 text-sm font-semibold text-slate-900">Inviti</h2>
 
       <form action={createInvite.bind(null, groupId)} className="mb-3 flex flex-wrap items-end gap-2">
@@ -73,7 +73,7 @@ export default function InvitePanel({ groupId, invites }: { groupId: string; inv
             name="max_uses"
             min={1}
             placeholder="illimitato"
-            className="w-32 rounded-lg border border-slate-300 px-2 py-1.5 text-sm outline-none focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]"
+            className="w-32 rounded-lg border border-slate-300 px-2 py-1.5 text-sm outline-none focus:border-gr-accent focus:ring-2 focus:ring-gr-sand"
           />
         </div>
         <div>
@@ -83,12 +83,12 @@ export default function InvitePanel({ groupId, invites }: { groupId: string; inv
             name="expires_in_days"
             min={1}
             placeholder="mai"
-            className="w-28 rounded-lg border border-slate-300 px-2 py-1.5 text-sm outline-none focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]"
+            className="w-28 rounded-lg border border-slate-300 px-2 py-1.5 text-sm outline-none focus:border-gr-accent focus:ring-2 focus:ring-gr-sand"
           />
         </div>
         <button
           type="submit"
-          className="rounded-lg bg-[#233c5e] px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-[#17283f]"
+          className="rounded-lg bg-gr-primary px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-gr-primary-dark"
         >
           Genera link
         </button>

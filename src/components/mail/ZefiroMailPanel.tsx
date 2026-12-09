@@ -15,14 +15,14 @@ export default function ZefiroMailPanel({ base }: { base: string }) {
   const [pending, start] = useTransition();
   if (!open)
     return (
-      <button type="button" onClick={() => setOpen(true)} className="inline-flex items-center gap-1.5 rounded-full border border-[#c58f2d] px-4 py-2 text-sm font-semibold text-[#8a5a12] hover:bg-[#faf3e6]">
+      <button type="button" onClick={() => setOpen(true)} className="inline-flex items-center gap-1.5 rounded-full border border-gr-accent-strong px-4 py-2 text-sm font-semibold text-gr-accent-deep hover:bg-gr-cream">
         <Sparkles size={15} /> Chiedi a Zefiro
       </button>
     );
   return (
-    <div className="w-full rounded-2xl border border-[#c58f2d] bg-[#fffaf0] p-4">
+    <div className="w-full rounded-2xl border border-gr-accent-strong bg-gr-paper-2 p-4">
       <div className="flex items-start justify-between gap-2">
-        <p className="flex items-center gap-2 text-sm font-semibold text-[#8a5a12]"><Sparkles size={15} /> Zefiro cerca nella tua posta</p>
+        <p className="flex items-center gap-2 text-sm font-semibold text-gr-accent-deep"><Sparkles size={15} /> Zefiro cerca nella tua posta</p>
         <button type="button" onClick={() => setOpen(false)} className="text-slate-400" aria-label="Chiudi"><X size={16} /></button>
       </div>
       <form
@@ -37,8 +37,8 @@ export default function ZefiroMailPanel({ base }: { base: string }) {
           });
         }}
       >
-        <input value={q} onChange={(e) => setQ(e.target.value)} maxLength={500} placeholder="Es. quanto abbiamo concordato con Best NCC per il transfer Deluca?" className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]" />
-        <button disabled={pending || q.trim().length < 3} className="inline-flex items-center gap-2 rounded-full bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">
+        <input value={q} onChange={(e) => setQ(e.target.value)} maxLength={500} placeholder="Es. quanto abbiamo concordato con Best NCC per il transfer Deluca?" className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent" />
+        <button disabled={pending || q.trim().length < 3} className="inline-flex items-center gap-2 rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">
           {pending && <Loader2 size={14} className="animate-spin" />} Chiedi
         </button>
       </form>
@@ -52,7 +52,7 @@ export default function ZefiroMailPanel({ base }: { base: string }) {
                 const th = res.threads[t.ref];
                 return th ? (
                   <li key={t.ref}>
-                    <Link href={`${base}/${th.thread_id}`} className="font-medium text-[#233c5e] underline">{th.subject}</Link> <span className="text-slate-500">· {t.why}</span>
+                    <Link href={`${base}/${th.thread_id}`} className="font-medium text-gr-primary underline">{th.subject}</Link> <span className="text-slate-500">· {t.why}</span>
                   </li>
                 ) : null;
               })}

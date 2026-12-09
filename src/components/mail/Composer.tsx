@@ -9,7 +9,7 @@ import { MAX_FILES, MAX_FILE_BYTES, fileSize, safeFileName } from "@/lib/mail/sh
 import type { OrderPartner } from "@/lib/orders/shared";
 import { kindLabel } from "@/lib/network/kinds";
 
-const input = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]";
+const input = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent focus:ring-2 focus:ring-gr-sand";
 
 // Scrivere: risposta in una conversazione oppure nuovo messaggio (destinatari, oggetto, testo, allegati)
 export default function Composer({
@@ -150,7 +150,7 @@ export default function Composer({
 
   return (
     <div
-      className="rounded-2xl border border-[#e6d7bb] bg-white p-4 shadow-sm"
+      className="rounded-2xl border border-gr-line bg-white p-4 shadow-sm"
       onDragOver={(e) => e.preventDefault()}
       onDrop={(e) => {
         e.preventDefault();
@@ -165,7 +165,7 @@ export default function Composer({
               {to.map((id) => {
                 const p = partners.find((x) => x.user_id === id);
                 return (
-                  <span key={id} className="flex items-center gap-1 rounded-full bg-[#233c5e] py-1 pl-3 pr-1 text-xs font-medium text-white">
+                  <span key={id} className="flex items-center gap-1 rounded-full bg-gr-primary py-1 pl-3 pr-1 text-xs font-medium text-white">
                     {p?.name ?? "Partner"}
                     <button type="button" onClick={() => setTo(to.filter((x) => x !== id))} className="rounded-full p-0.5 hover:bg-white/20" aria-label="Togli"><X size={12} /></button>
                   </span>
@@ -174,10 +174,10 @@ export default function Composer({
               <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={to.length ? "Aggiungi…" : "Cerca un partner…"} className="min-w-32 flex-1 px-1 py-1 text-sm outline-none" aria-label="Destinatari" />
             </div>
             {search && (
-              <ul className="mt-1 max-h-48 overflow-y-auto rounded-lg border border-[#e6d7bb] bg-white text-sm shadow">
+              <ul className="mt-1 max-h-48 overflow-y-auto rounded-lg border border-gr-line bg-white text-sm shadow">
                 {filtered.slice(0, 8).map((p) => (
                   <li key={p.user_id}>
-                    <button type="button" onClick={() => { setTo([...to, p.user_id]); setSearch(""); }} className="block w-full px-3 py-2 text-left hover:bg-[#faf3e6]">
+                    <button type="button" onClick={() => { setTo([...to, p.user_id]); setSearch(""); }} className="block w-full px-3 py-2 text-left hover:bg-gr-cream">
                       {p.name} <span className="text-xs text-slate-500">· {kindLabel(p.kind)}</span>
                     </button>
                   </li>
@@ -188,7 +188,7 @@ export default function Composer({
             {!search && partners.length > 0 && to.length === 0 && (
               <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {partners.slice(0, 6).map((p) => (
-                  <button key={p.user_id} type="button" onClick={() => setTo([...to, p.user_id])} className="rounded-full border border-[#e6d7bb] px-2.5 py-1 text-xs text-[#233c5e] hover:border-[#c58f2d]">+ {p.name}</button>
+                  <button key={p.user_id} type="button" onClick={() => setTo([...to, p.user_id])} className="rounded-full border border-gr-line px-2.5 py-1 text-xs text-gr-primary hover:border-gr-accent-strong">+ {p.name}</button>
                 ))}
               </div>
             )}
@@ -199,13 +199,13 @@ export default function Composer({
               const people = list.filter((c) => c.kind === "person");
               const depts = list.filter((c) => c.kind === "dept");
               return (
-                <div key={`t-${id}`} className="mt-2 flex flex-wrap items-center gap-2 rounded-lg bg-[#faf3e6] px-3 py-2 text-sm">
+                <div key={`t-${id}`} className="mt-2 flex flex-wrap items-center gap-2 rounded-lg bg-gr-cream px-3 py-2 text-sm">
                   <label htmlFor={`mail-target-${id}`} className="font-medium text-slate-700">Scrivi a {name}:</label>
                   <select
                     id={`mail-target-${id}`}
                     value={targets[id] ?? ""}
                     onChange={(e) => setTargets((t) => ({ ...t, [id]: e.target.value }))}
-                    className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm outline-none focus:border-[#cda876]"
+                    className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm outline-none focus:border-gr-accent"
                   >
                     <option value="">Tutta l&apos;agenzia (lo smista il loro team)</option>
                     {people.length > 0 && (
@@ -255,7 +255,7 @@ export default function Composer({
       {files.length > 0 && (
         <ul className="mt-2 flex flex-wrap gap-2">
           {files.map((f, i) => (
-            <li key={`${f.name}-${i}`} className="flex items-center gap-1.5 rounded-lg border border-[#e6d7bb] bg-[#faf3e6] py-1 pl-2.5 pr-1 text-xs text-slate-700">
+            <li key={`${f.name}-${i}`} className="flex items-center gap-1.5 rounded-lg border border-gr-line bg-gr-cream py-1 pl-2.5 pr-1 text-xs text-slate-700">
               <Paperclip size={12} /> <span className="max-w-[12rem] truncate">{f.name}</span> <span className="text-slate-400">{fileSize(f.size)}</span>
               <button type="button" onClick={() => setFiles(files.filter((_, j) => j !== i))} className="rounded p-0.5 hover:bg-white" aria-label={`Togli ${f.name}`}><X size={12} /></button>
             </li>
@@ -263,23 +263,23 @@ export default function Composer({
         </ul>
       )}
       {aiOpen && threadId && (
-        <div className="mt-2 flex flex-wrap gap-2 rounded-xl bg-[#faf3e6] p-2">
+        <div className="mt-2 flex flex-wrap gap-2 rounded-xl bg-gr-cream p-2">
           <input value={hint} onChange={(e) => setHint(e.target.value)} maxLength={500} placeholder="Cosa vuoi rispondere? (es. confermiamo, chiedi l'orario del volo)" className={`${input} flex-1`} />
-          <button type="button" disabled={pending} onClick={suggest} className="rounded-full bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">Scrivi la bozza</button>
+          <button type="button" disabled={pending} onClick={suggest} className="rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">Scrivi la bozza</button>
         </div>
       )}
       {progress && <p className="mt-2 flex items-center gap-2 text-sm text-slate-600"><Loader2 size={14} className="animate-spin" /> {progress}</p>}
       {error && <p className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <button type="button" disabled={pending} onClick={send} className="inline-flex items-center gap-2 rounded-full bg-[#233c5e] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#17283f] disabled:opacity-50">
+        <button type="button" disabled={pending} onClick={send} className="inline-flex items-center gap-2 rounded-full bg-gr-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-gr-primary-dark disabled:opacity-50">
           {pending ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />} Invia
         </button>
-        <button type="button" onClick={() => fileInput.current?.click()} className="inline-flex items-center gap-1.5 rounded-full border border-[#e6d7bb] px-4 py-2 text-sm font-medium text-slate-700 hover:border-[#c58f2d]">
+        <button type="button" onClick={() => fileInput.current?.click()} className="inline-flex items-center gap-1.5 rounded-full border border-gr-line px-4 py-2 text-sm font-medium text-slate-700 hover:border-gr-accent-strong">
           <Paperclip size={15} /> Allega
         </button>
         <input ref={fileInput} type="file" multiple className="hidden" onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
         {threadId && (
-          <button type="button" onClick={() => setAiOpen((v) => !v)} className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-[#8a5a12] hover:bg-[#faf3e6]">
+          <button type="button" onClick={() => setAiOpen((v) => !v)} className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-gr-accent-deep hover:bg-gr-cream">
             <Sparkles size={15} /> Zefiro, aiutami a rispondere
           </button>
         )}

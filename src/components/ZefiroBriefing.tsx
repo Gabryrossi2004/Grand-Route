@@ -7,7 +7,7 @@ import { greetingFor, type BriefingItem } from "@/lib/agencyBriefing";
 const TONES = {
   alert: { icon: AlertTriangle, className: "text-red-600", bg: "bg-red-50" },
   warn: { icon: AlertTriangle, className: "text-amber-600", bg: "bg-amber-50" },
-  info: { icon: Info, className: "text-[#233c5e]", bg: "bg-[#eef2f8]" },
+  info: { icon: Info, className: "text-gr-primary", bg: "bg-[#eef2f8]" },
 } as const;
 
 const MAX_PER_COLUMN = 8;
@@ -16,10 +16,10 @@ function Column({ title, icon, items, empty }: { title: string; icon: React.Reac
   const urgent = items.filter((i) => i.tone === "alert").length;
   return (
     <div className="min-w-0">
-      <h3 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-[#233c5e]">
+      <h3 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-gr-primary">
         {icon} {title}
         {items.length > 0 && (
-          <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold normal-case tracking-normal ${urgent ? "bg-red-100 text-red-700" : "bg-[#233c5e]/10 text-[#233c5e]"}`}>
+          <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold normal-case tracking-normal ${urgent ? "bg-red-100 text-red-700" : "bg-gr-primary/10 text-gr-primary"}`}>
             {urgent ? `${urgent} urgenti · ` : ""}{items.length}
           </span>
         )}
@@ -61,19 +61,19 @@ export default function ZefiroBriefing({ items, hour, view }: { items: BriefingI
   const trips = sorted.filter((i) => (i.area ?? "viaggi") === "viaggi");
   const money = sorted.filter((i) => i.area === "contabilita");
   return (
-    <section data-tour="briefing" className="rounded-2xl border border-[#e6d7bb] bg-gradient-to-b from-white to-[#faf7ee] p-5 shadow-sm">
-      <div className="flex items-center gap-3 border-b border-[#e6d7bb] pb-3">
+    <section data-tour="briefing" className="rounded-2xl border border-gr-line bg-gradient-to-b from-white to-gr-paper p-5 shadow-sm">
+      <div className="flex items-center gap-3 border-b border-gr-line pb-3">
         <Zefiro size={64} className="shrink-0" />
         <div className="min-w-0 flex-1">
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Briefing di {ASSISTANT_NAME}</p>
-          <h2 className="text-xl font-medium text-[#233c5e]">
+          <h2 className="text-xl font-medium text-gr-primary">
             {greetingFor(hour)}! {items.length > 0 ? "Ecco cosa merita attenzione oggi." : "Oggi è tutto in ordine."}
           </h2>
         </div>
         {view && (
-          <div className="flex shrink-0 gap-1 self-start rounded-full border border-[#e6d7bb] bg-white p-0.5 text-xs font-medium" role="group" aria-label="Che viaggi guardare">
+          <div className="flex shrink-0 gap-1 self-start rounded-full border border-gr-line bg-white p-0.5 text-xs font-medium" role="group" aria-label="Che viaggi guardare">
             {([["miei", "I miei viaggi"], ["tutti", "Tutti"]] as const).map(([id, label]) => (
-              <Link key={id} href={`/dashboard?vista=${id}`} aria-current={view === id ? "true" : undefined} className={`rounded-full px-3 py-1 ${view === id ? "bg-[#233c5e] text-white" : "text-[#233c5e] hover:bg-[#faf3e6]"}`}>
+              <Link key={id} href={`/dashboard?vista=${id}`} aria-current={view === id ? "true" : undefined} className={`rounded-full px-3 py-1 ${view === id ? "bg-gr-primary text-white" : "text-gr-primary hover:bg-gr-cream"}`}>
                 {label}
               </Link>
             ))}

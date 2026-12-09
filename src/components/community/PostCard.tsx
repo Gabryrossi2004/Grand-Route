@@ -31,7 +31,7 @@ function AuthorAvatar({ author }: { author: CommunityProfileDirectoryEntry | und
     return <img src={author.logo_url} alt="" className="h-9 w-9 shrink-0 rounded-full object-cover" />;
   }
   return (
-    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#233c5e] text-white">
+    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gr-primary text-white">
       <Compass size={16} />
     </span>
   );
@@ -69,7 +69,7 @@ export default function PostCard({
   const reportGroupId = canInteract ? groupId : null;
 
   return (
-    <article className="rounded-2xl border border-[#e6d7bb] bg-white p-4 shadow-sm shadow-[#e6d7bb]/30">
+    <article className="rounded-2xl border border-gr-line bg-white p-4 shadow-sm shadow-gr-line/30">
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-2.5">
           <AuthorAvatar author={author} />
@@ -94,13 +94,13 @@ export default function PostCard({
 
       <DoubleTapLike postId={post.id} initialLiked={likedByMe} initialCount={likeCount}>
         {kind === "recensione" ? (
-          <div className="mt-3 rounded-xl bg-[#faf3e6] p-3">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#756548]">Recensione</p>
+          <div className="mt-3 rounded-xl bg-gr-cream p-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-gr-muted">Recensione</p>
             <h3 className="mt-0.5 font-semibold text-slate-900">{post.subject || post.title}</h3>
             <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
               <span className="flex" aria-label={`${post.rating ?? 0} stelle su 5`}>
                 {[1, 2, 3, 4, 5].map((n) => (
-                  <Star key={n} size={16} className={n <= (post.rating ?? 0) ? "fill-[#cda876] text-[#cda876]" : "text-slate-300"} />
+                  <Star key={n} size={16} className={n <= (post.rating ?? 0) ? "fill-gr-accent text-gr-accent" : "text-slate-300"} />
                 ))}
               </span>
               {post.country_code && (
@@ -138,7 +138,7 @@ export default function PostCard({
           </div>
         ) : kind === "domanda" ? (
           <h3 className="mt-3 flex items-start gap-1.5 font-semibold text-slate-900">
-            <HelpCircle size={18} className="mt-0.5 shrink-0 text-[#cda876]" />
+            <HelpCircle size={18} className="mt-0.5 shrink-0 text-gr-accent" />
             {post.title}
           </h3>
         ) : (

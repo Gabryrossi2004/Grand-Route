@@ -6,7 +6,7 @@ import { CheckCircle2, Loader2 } from "lucide-react";
 import Modal from "@/components/Modal";
 import { destinationOptions, saveTripAsItinerary, type DestinationOption } from "@/lib/actions/agencyItineraries";
 
-const inputClass = "w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]";
+const inputClass = "w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent";
 const labelClass = "mb-1 block text-sm font-medium text-slate-700";
 
 const n = (v: string) => v.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
@@ -28,12 +28,12 @@ export function DestinationSelect({
   const suggestions = q.length >= 2 ? options.filter((o) => n(o.label).includes(q)).slice(0, 8) : [];
   if (value) {
     return (
-      <div className="flex items-center justify-between gap-2 rounded-md border border-[#cda876] bg-[#faf3e6]/60 px-3 py-2 text-sm">
-        <span className="font-medium text-[#233c5e]">
+      <div className="flex items-center justify-between gap-2 rounded-md border border-gr-accent bg-gr-cream/60 px-3 py-2 text-sm">
+        <span className="font-medium text-gr-primary">
           {value.label}
           {value.kind === "italy" && <span className="ml-1 text-xs font-normal text-slate-500">(regione italiana)</span>}
         </span>
-        <button type="button" onClick={() => onChange(null)} className="text-xs font-medium text-[#233c5e] underline">
+        <button type="button" onClick={() => onChange(null)} className="text-xs font-medium text-gr-primary underline">
           Cambia
         </button>
       </div>
@@ -52,7 +52,7 @@ export function DestinationSelect({
                 onChange(o);
                 setQuery("");
               }}
-              className="rounded-full border border-[#e6d7bb] bg-white px-3 py-1 text-sm text-[#233c5e] hover:border-[#cda876] hover:bg-[#faf3e6]"
+              className="rounded-full border border-gr-line bg-white px-3 py-1 text-sm text-gr-primary hover:border-gr-accent hover:bg-gr-cream"
             >
               {o.label}
               {o.kind === "italy" && <span className="ml-1 text-xs text-slate-500">(Italia)</span>}
@@ -134,10 +134,10 @@ export default function SaveAsProposalDialog({
             </span>
           </p>
           <div className="flex justify-end gap-2">
-            <Link href="/dashboard/library?tab=itinerari" className="rounded-md px-3 py-1.5 text-sm font-medium text-[#233c5e] hover:bg-slate-50">
+            <Link href="/dashboard/library?tab=itinerari" className="rounded-md px-3 py-1.5 text-sm font-medium text-gr-primary hover:bg-slate-50">
               Vai alla Libreria
             </Link>
-            <button type="button" onClick={onClose} className="rounded-md bg-[#233c5e] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#17283f]">
+            <button type="button" onClick={onClose} className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark">
               Chiudi
             </button>
           </div>
@@ -185,7 +185,7 @@ export default function SaveAsProposalDialog({
               type="button"
               onClick={save}
               disabled={!place || title.trim().length < 2 || saving}
-              className="flex items-center gap-1.5 rounded-md bg-[#233c5e] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#17283f] disabled:opacity-50"
+              className="flex items-center gap-1.5 rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-50"
             >
               {saving && <Loader2 size={14} className="animate-spin" />}
               {saving ? "Salvo…" : "Salva in Libreria"}

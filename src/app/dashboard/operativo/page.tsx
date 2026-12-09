@@ -70,7 +70,7 @@ export default async function OperativoPage({ searchParams }: { searchParams: Pr
     console.error("[operativo]", rowsRes.error?.message ?? tripsRes.error?.message);
     return (
       <div className="flex flex-col gap-3">
-        <h1 className="text-3xl font-medium tracking-tight text-[#233c5e]">Operativo day by day</h1>
+        <h1 className="text-3xl font-medium tracking-tight text-gr-primary">Operativo day by day</h1>
         <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
           Per usare la scheda operativa serve un aggiornamento del database: esegui nell&apos;SQL Editor di Supabase gli script che mancano tra{" "}
           <strong>0046_ops_sheet.sql</strong>, <strong>0047_trip_code.sql</strong> e <strong>0048_ops_status.sql</strong>, poi ricarica questa pagina.

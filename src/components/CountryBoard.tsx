@@ -121,17 +121,17 @@ export default function CountryBoard({
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-label={`Bacheca: ${nameIt}`}>
       <button type="button" aria-label="Chiudi" onClick={onClose} className="absolute inset-0 bg-[#0b1626]/70 backdrop-blur-sm" />
-      <div className="relative flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl bg-[#faf3e6] text-[#1d2b40] shadow-2xl sm:rounded-3xl">
-        <div className="flex items-start gap-3 border-b border-[#e6d7bb] px-5 pb-3 pt-4">
+      <div className="relative flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl bg-gr-cream text-gr-primary-ink shadow-2xl sm:rounded-3xl">
+        <div className="flex items-start gap-3 border-b border-gr-line px-5 pb-3 pt-4">
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#a87a1e]">Bacheca dei ricordi</p>
-            <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold leading-tight text-[#233c5e]">{nameIt}</h2>
+            <p className="text-xs font-semibold uppercase tracking-wide text-gr-accent-text">Bacheca dei ricordi</p>
+            <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold leading-tight text-gr-primary">{nameIt}</h2>
             {trips.length > 0 && (
               <p className="mt-1 text-sm text-slate-600">
                 {trips.map((t, i) => (
                   <span key={t.id}>
                     {i > 0 && " · "}
-                    <a href={`/client/trips/${t.id}`} className="underline decoration-[#c58f2d] underline-offset-2 hover:text-[#233c5e]">
+                    <a href={`/client/trips/${t.id}`} className="underline decoration-gr-accent-strong underline-offset-2 hover:text-gr-primary">
                       {t.title}
                     </a>
                     <span className="text-slate-500"> ({STATUS_LABEL[t.status].toLowerCase()}{t.from ? `, ${monthYear(t.from)}` : ""})</span>
@@ -145,7 +145,7 @@ export default function CountryBoard({
           </button>
         </div>
 
-        <div className="flex gap-1 border-b border-[#e6d7bb] px-5 pt-2">
+        <div className="flex gap-1 border-b border-gr-line px-5 pt-2">
           {(
             [
               ["photos", `Foto${photos ? ` (${photos.length})` : ""}`],
@@ -156,7 +156,7 @@ export default function CountryBoard({
               key={key}
               type="button"
               onClick={() => setTab(key)}
-              className={`-mb-px rounded-t-lg border-b-2 px-4 py-2 text-sm font-semibold ${tab === key ? "border-[#233c5e] text-[#233c5e]" : "border-transparent text-slate-500 hover:text-[#233c5e]"}`}
+              className={`-mb-px rounded-t-lg border-b-2 px-4 py-2 text-sm font-semibold ${tab === key ? "border-gr-primary text-gr-primary" : "border-transparent text-slate-500 hover:text-gr-primary"}`}
             >
               {label}
             </button>
@@ -175,7 +175,7 @@ export default function CountryBoard({
               type="button"
               onClick={() => fileInput.current?.click()}
               disabled={busy !== null}
-              className="flex items-center gap-2 rounded-full bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1b3050] disabled:opacity-60"
+              className="flex items-center gap-2 rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gr-primary-strong disabled:opacity-60"
             >
               {busy ? <Loader2 size={16} className="animate-spin" /> : <ImagePlus size={16} />}
               {busy ?? "Aggiungi foto"}
@@ -186,7 +186,7 @@ export default function CountryBoard({
                 value={tripId}
                 onChange={(e) => setTripId(e.target.value)}
                 aria-label="A quale viaggio appartengono le foto"
-                className="rounded-full border border-[#e6d7bb] bg-white px-3 py-2 text-sm"
+                className="rounded-full border border-gr-line bg-white px-3 py-2 text-sm"
               >
                 <option value="">Nessun viaggio in particolare</option>
                 {trips.map((t) => (
@@ -204,7 +204,7 @@ export default function CountryBoard({
               <Loader2 size={16} className="animate-spin" /> Carico le foto…
             </p>
           ) : photos.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#e6d7bb] bg-white/70 p-6 text-center text-sm text-slate-600">
+            <div className="rounded-2xl border border-dashed border-gr-line bg-white/70 p-6 text-center text-sm text-slate-600">
               Qui puoi raccogliere le foto più belle di questo paese e condividerle con chi vuoi.
               <br />
               Sono private: le vedi solo tu.
@@ -380,10 +380,10 @@ function Lightbox({
           onBlur={saveCaption}
           maxLength={300}
           placeholder="Scrivi una didascalia (la userai quando condividi)"
-          className="w-full rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm text-white placeholder:text-white/50 focus:border-[#c58f2d] focus:outline-none"
+          className="w-full rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm text-white placeholder:text-white/50 focus:border-gr-accent-strong focus:outline-none"
         />
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" onClick={share} className="flex items-center gap-2 rounded-full bg-[#c58f2d] px-4 py-2 text-sm font-semibold text-[#14233a] hover:bg-[#d49a35]">
+          <button type="button" onClick={share} className="flex items-center gap-2 rounded-full bg-gr-accent-strong px-4 py-2 text-sm font-semibold text-[#14233a] hover:bg-[#d49a35]">
             <Share2 size={16} /> Condividi
           </button>
           <button type="button" onClick={download} className="flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-sm font-medium text-white hover:bg-white/10">

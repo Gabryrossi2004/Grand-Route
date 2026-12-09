@@ -7,7 +7,7 @@ import { updateTripRateBlock } from "@/app/dashboard/trips/[id]/actions";
 import SubmitButton from "@/components/SubmitButton";
 
 const textareaClass =
-  "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]";
+  "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-gr-accent focus:ring-2 focus:ring-gr-sand";
 const labelClass = "mb-1 block text-sm font-medium text-slate-700";
 
 export default function RateBlockForm({ trip, hasAgencyTerms }: { trip: Trip; hasAgencyTerms: boolean }) {

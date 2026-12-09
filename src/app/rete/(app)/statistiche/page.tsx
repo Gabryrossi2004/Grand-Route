@@ -18,7 +18,7 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
   return (
     <div>
       <p className="eyebrow">Partner</p>
-      <h1 className="mt-1 text-3xl text-[#233c5e]">Statistiche</h1>
+      <h1 className="mt-1 text-3xl text-gr-primary">Statistiche</h1>
       <p className="mt-2 max-w-2xl text-base text-slate-600">Come stai lavorando: servizi svolti, fatturato, incassi, le agenzie che ti scelgono di più e quanto viene vista la tua vetrina.</p>
       <div className="mt-5">
         {error || !data ? (

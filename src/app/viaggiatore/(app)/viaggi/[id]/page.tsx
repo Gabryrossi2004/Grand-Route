@@ -30,8 +30,8 @@ export default async function TravelerTripPage({ params }: { params: Promise<{ i
       {error ? (
         <p className="rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-800">Non sono riuscito a caricare l&apos;itinerario. Ricarica la pagina.</p>
       ) : (
-        <section className="overflow-hidden rounded-2xl border border-[#e6d7bb] bg-white shadow-md shadow-[#e6d7bb]/30">
-          <div className="bg-gradient-to-r from-[#233c5e] via-[#333d4a] to-[#17283f] px-5 py-3">
+        <section className="overflow-hidden rounded-2xl border border-gr-line bg-white shadow-md shadow-gr-line/30">
+          <div className="bg-gradient-to-r from-gr-primary via-[#333d4a] to-gr-primary-dark px-5 py-3">
             <h2 className="text-lg font-semibold text-white">Itinerario</h2>
             <p className="text-xs text-[#cbd1d8]">Giorno per giorno: aggiungi, sposta e cambia le attività come vuoi.</p>
           </div>
@@ -41,12 +41,12 @@ export default async function TravelerTripPage({ params }: { params: Promise<{ i
         </section>
       )}
 
-      <Link href={`/viaggiatore/viaggi/${trip.id}/agenzia`} className="rounded-2xl border border-[#233c5e]/40 bg-white px-4 py-3 text-sm text-slate-700 transition hover:border-[#233c5e]">
-        <strong className="text-[#233c5e]">Vuoi che sia un&apos;agenzia a prenotare e seguirti?</strong> Fallo preparare da un&apos;agenzia: le mandi questo itinerario e ti risponde →
+      <Link href={`/viaggiatore/viaggi/${trip.id}/agenzia`} className="rounded-2xl border border-gr-primary/40 bg-white px-4 py-3 text-sm text-slate-700 transition hover:border-gr-primary">
+        <strong className="text-gr-primary">Vuoi che sia un&apos;agenzia a prenotare e seguirti?</strong> Fallo preparare da un&apos;agenzia: le mandi questo itinerario e ti risponde →
       </Link>
 
-      <Link href="/viaggiatore/mappamondo" className="rounded-2xl border border-[#e6d7bb] bg-white px-4 py-3 text-sm text-slate-700 transition hover:border-[#cda876]">
-        <strong className="text-[#233c5e]">Diario e foto</strong> di questo viaggio: aprili dal mappamondo, toccando il paese o il luogo →
+      <Link href="/viaggiatore/mappamondo" className="rounded-2xl border border-gr-line bg-white px-4 py-3 text-sm text-slate-700 transition hover:border-gr-accent">
+        <strong className="text-gr-primary">Diario e foto</strong> di questo viaggio: aprili dal mappamondo, toccando il paese o il luogo →
       </Link>
 
       <div className="flex justify-end">

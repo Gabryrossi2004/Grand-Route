@@ -5,7 +5,7 @@ import { Route } from "lucide-react";
 import { saveRouting, type RoutingInput } from "@/app/dashboard/interni/actions";
 import { DEPARTMENTS } from "@/lib/mail/shared";
 
-const field = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]";
+const field = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent focus:ring-2 focus:ring-gr-sand";
 
 // Smistamento: dove vanno riconferme, richieste di servizio, fatture e messaggi generali (solo titolari)
 export default function RoutingCard({ initial, people }: { initial: RoutingInput; people: { id: string; name: string }[] }) {
@@ -46,24 +46,24 @@ export default function RoutingCard({ initial, people }: { initial: RoutingInput
     });
 
   return (
-    <section id="smistamento" className="rounded-2xl border border-[#e6d7bb] bg-white p-5 shadow-sm">
-      <h2 className="mb-1 flex items-center gap-2 text-xl font-medium text-[#233c5e]">
+    <section id="smistamento" className="rounded-2xl border border-gr-line bg-white p-5 shadow-sm">
+      <h2 className="mb-1 flex items-center gap-2 text-xl font-medium text-gr-primary">
         <Route size={18} aria-hidden /> Smistamento
       </h2>
-      <p className="mb-4 border-b border-[#e6d7bb] pb-3 text-sm text-slate-600">
+      <p className="mb-4 border-b border-gr-line pb-3 text-sm text-slate-600">
         Chi riceve cosa quando qualcuno scrive all&apos;agenzia. Se la persona scelta è in ferie, arriva al suo sostituto; se non c&apos;è nessuno, ai titolari.
       </p>
 
       <div className="flex flex-col gap-5">
-        <fieldset className="rounded-xl bg-[#faf3e6] p-4">
+        <fieldset className="rounded-xl bg-gr-cream p-4">
           <legend className="px-1 text-sm font-semibold text-slate-900">Riconferme dei fornitori — chi le riceve</legend>
           <div className="mt-2 flex flex-col gap-2 text-sm text-slate-700">
             <label className="flex items-start gap-2">
-              <input type="radio" name="reconfirm" checked={mode === "own"} onChange={() => setMode("own")} className="mt-0.5 h-4 w-4 accent-[#233c5e]" />
+              <input type="radio" name="reconfirm" checked={mode === "own"} onChange={() => setMode("own")} className="mt-0.5 h-4 w-4 accent-gr-primary" />
               <span>Ognuno riceve quelle delle proprie pratiche (chi segue il viaggio)</span>
             </label>
             <label className="flex items-start gap-2">
-              <input type="radio" name="reconfirm" checked={mode === "person"} onChange={() => setMode("person")} className="mt-0.5 h-4 w-4 accent-[#233c5e]" />
+              <input type="radio" name="reconfirm" checked={mode === "person"} onChange={() => setMode("person")} className="mt-0.5 h-4 w-4 accent-gr-primary" />
               <span>Una persona riceve tutte le riconferme (l&apos;addetto)</span>
             </label>
           </div>
@@ -79,7 +79,7 @@ export default function RoutingCard({ initial, people }: { initial: RoutingInput
             </select>
           </label>
           <label className="mt-3 flex items-start gap-2 text-sm text-slate-700">
-            <input type="checkbox" checked={copy} onChange={(e) => setCopy(e.target.checked)} disabled={!person} className="mt-0.5 h-4 w-4 accent-[#233c5e]" />
+            <input type="checkbox" checked={copy} onChange={(e) => setCopy(e.target.checked)} disabled={!person} className="mt-0.5 h-4 w-4 accent-gr-primary" />
             <span>
               {mode === "person" ? "…e in copia a chi segue la pratica" : "…e in copia all'addetto"}
               {!person && <span className="block text-xs text-slate-500">Scegli prima l&apos;addetto.</span>}
@@ -112,7 +112,7 @@ export default function RoutingCard({ initial, people }: { initial: RoutingInput
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <button type="button" onClick={save} disabled={pending || (mode === "person" && !person)} className="rounded-full bg-[#233c5e] px-5 py-2 text-sm font-semibold text-white hover:bg-[#17283f] disabled:opacity-60">
+        <button type="button" onClick={save} disabled={pending || (mode === "person" && !person)} className="rounded-full bg-gr-primary px-5 py-2 text-sm font-semibold text-white hover:bg-gr-primary-dark disabled:opacity-60">
           Salva lo Smistamento
         </button>
         {msg && <span className={`text-sm ${msg.kind === "ok" ? "text-emerald-700" : "text-red-700"}`}>{msg.text}</span>}

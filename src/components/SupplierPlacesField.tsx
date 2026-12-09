@@ -32,7 +32,7 @@ export default function SupplierPlacesField({ initialCountries = [], initialRegi
           {countries.map((c) => (
             <span key={c} className="inline-flex items-center gap-1 rounded-full bg-[#f6eedc] px-2.5 py-1 text-xs text-[#5b4a2c]">
               {flagOf(c)} {nameItOfCode(c)}
-              <button type="button" aria-label={`Togli ${nameItOfCode(c)}`} onClick={() => setCountries(countries.filter((x) => x !== c))} className="text-[#a87a1e] hover:text-red-600">
+              <button type="button" aria-label={`Togli ${nameItOfCode(c)}`} onClick={() => setCountries(countries.filter((x) => x !== c))} className="text-gr-accent-text hover:text-red-600">
                 <X size={12} />
               </button>
             </span>
@@ -56,7 +56,7 @@ export default function SupplierPlacesField({ initialCountries = [], initialRegi
           placeholder="Scrivi un paese, es. Kenya"
         />
         {matches.length > 0 && (
-          <ul className="absolute z-10 mt-1 w-full rounded-lg border border-[#e6d7bb] bg-white py-1 shadow-lg">
+          <ul className="absolute z-10 mt-1 w-full rounded-lg border border-gr-line bg-white py-1 shadow-lg">
             {matches.map((m) => (
               <li key={m.code}>
                 <button
@@ -65,7 +65,7 @@ export default function SupplierPlacesField({ initialCountries = [], initialRegi
                     setCountries([...countries, m.code]);
                     setQuery("");
                   }}
-                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm hover:bg-[#faf3e6]"
+                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm hover:bg-gr-cream"
                 >
                   {flagOf(m.code)} {m.name}
                 </button>
@@ -75,7 +75,7 @@ export default function SupplierPlacesField({ initialCountries = [], initialRegi
         )}
       </div>
       {countries.includes("IT") && (
-        <fieldset className="mt-2 rounded-lg border border-[#e6d7bb] p-2.5">
+        <fieldset className="mt-2 rounded-lg border border-gr-line p-2.5">
           <legend className="px-1 text-xs text-slate-500">Regioni italiane (nessuna = tutta Italia)</legend>
           <div className="grid grid-cols-2 gap-x-3 gap-y-1 sm:grid-cols-3">
             {ITALY_REGION_NAMES.map((r) => (

@@ -10,7 +10,7 @@ import { KIND_DOCS, KIND_FIELDS, KIND_INFO, KIND_SPECIALTIES, KIND_TYPE_KEY, LAN
 
 export type Values = Record<string, string | string[] | undefined>;
 
-const input = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none transition focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]";
+const input = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none transition focus:border-gr-accent focus:ring-2 focus:ring-gr-sand";
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? (v[0] ?? "") : (v ?? ""));
 const many = (v: string | string[] | undefined) => (Array.isArray(v) ? v : v ? [v] : []);
 
@@ -42,7 +42,7 @@ function Chips({ name, options, value, max, allowCustom }: { name: string; optio
             type="button"
             onClick={() => toggle(o)}
             aria-pressed={sel.includes(o)}
-            className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${sel.includes(o) ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-[#e6d7bb] bg-white text-[#233c5e] hover:border-[#c58f2d]"}`}
+            className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${sel.includes(o) ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line bg-white text-gr-primary hover:border-gr-accent-strong"}`}
           >
             {o}
           </button>
@@ -58,7 +58,7 @@ function Chips({ name, options, value, max, allowCustom }: { name: string; optio
               if (v && !sel.includes(v)) setSel((s) => [...s, v]);
               setDraft("");
             }}
-            className="shrink-0 rounded-lg border border-[#e6d7bb] bg-white px-3 text-sm font-medium text-[#233c5e] hover:border-[#c58f2d]"
+            className="shrink-0 rounded-lg border border-gr-line bg-white px-3 text-sm font-medium text-gr-primary hover:border-gr-accent-strong"
           >
             Aggiungi
           </button>
@@ -95,7 +95,7 @@ function CountryPicker({ name, value }: { name: string; value: string[] }) {
       </select>
       <div className="mt-2 flex flex-wrap gap-2">
         {sel.map((c) => (
-          <span key={c} className="flex items-center gap-1 rounded-full bg-[#233c5e] py-1 pl-3 pr-1 text-xs font-medium text-white">
+          <span key={c} className="flex items-center gap-1 rounded-full bg-gr-primary py-1 pl-3 pr-1 text-xs font-medium text-white">
             {nameOf(c)}
             <button type="button" aria-label={`Togli ${nameOf(c)}`} onClick={() => setSel(sel.filter((x) => x !== c))} className="rounded-full p-1 hover:bg-white/20">
               <X size={12} />
@@ -162,8 +162,8 @@ export default function BusinessFields({ kind, values = {}, errors = {} }: { kin
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="rounded-xl bg-[#faf3e6] p-4 text-sm text-slate-700">
-        <p className="font-semibold text-[#233c5e]">Per la verifica potremmo chiederti copia di:</p>
+      <div className="rounded-xl bg-gr-cream p-4 text-sm text-slate-700">
+        <p className="font-semibold text-gr-primary">Per la verifica potremmo chiederti copia di:</p>
         <ul className="mt-1 list-disc pl-5">
           {KIND_DOCS[kind].map((d) => (
             <li key={d}>{d}</li>

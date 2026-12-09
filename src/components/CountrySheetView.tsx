@@ -40,14 +40,14 @@ export default function CountrySheetView({
     <div className="grid gap-6 p-5 sm:p-6 lg:grid-cols-[340px_minmax(0,1fr)]">
       {/* scheda tecnica */}
       <section className="flex flex-col gap-5">
-        <div className="rounded-2xl border border-[#e6d7bb] bg-white p-4">
-          <h3 className="mb-2 font-[family-name:var(--font-display)] text-lg font-semibold text-[#233c5e]">
+        <div className="rounded-2xl border border-gr-line bg-white p-4">
+          <h3 className="mb-2 font-[family-name:var(--font-display)] text-lg font-semibold text-gr-primary">
             Scheda tecnica
           </h3>
           <dl className="flex flex-col gap-2 text-sm">
             {FACTS.map((f) => (
               <div key={f.key}>
-                <dt className="text-xs font-semibold uppercase tracking-wide text-[#a87a1e]">
+                <dt className="text-xs font-semibold uppercase tracking-wide text-gr-accent-text">
                   {f.label}
                 </dt>
                 <dd className="text-slate-700">{content.facts[f.key]}</dd>
@@ -58,7 +58,7 @@ export default function CountrySheetView({
             href="https://www.viaggiaresicuri.it"
             target="_blank"
             rel="noreferrer"
-            className="mt-3 inline-block text-xs font-semibold text-[#233c5e] underline print:hidden"
+            className="mt-3 inline-block text-xs font-semibold text-gr-primary underline print:hidden"
           >
             Verifica documenti e sicurezza su viaggiaresicuri.it
           </a>
@@ -109,16 +109,16 @@ export default function CountrySheetView({
           ))}
         </div>
         <div>
-          <h3 className="mb-2 font-[family-name:var(--font-display)] text-lg font-semibold text-[#233c5e]">
+          <h3 className="mb-2 font-[family-name:var(--font-display)] text-lg font-semibold text-gr-primary">
             Posti da visitare
           </h3>
           <ul className="grid gap-2 sm:grid-cols-2">
             {content.places.map((pl) => (
               <li
                 key={pl.name}
-                className="rounded-xl border border-[#e6d7bb] bg-white px-3 py-2 text-sm"
+                className="rounded-xl border border-gr-line bg-white px-3 py-2 text-sm"
               >
-                <span className="block font-semibold text-[#1d2b40]">
+                <span className="block font-semibold text-gr-primary-ink">
                   {pl.name}
                 </span>
                 <span className="text-slate-600">{pl.description}</span>
@@ -140,13 +140,13 @@ function List({ title, items }: { title: string; items: string[] }) {
   if (!items.length) return null;
   return (
     <div>
-      <h3 className="mb-1.5 font-[family-name:var(--font-display)] text-lg font-semibold text-[#233c5e]">
+      <h3 className="mb-1.5 font-[family-name:var(--font-display)] text-lg font-semibold text-gr-primary">
         {title}
       </h3>
       <ul className="flex flex-col gap-1.5 text-sm text-slate-700">
         {items.map((it, i) => (
           <li key={i} className="flex gap-2">
-            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#c58f2d]" />
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gr-accent-strong" />
             <span>{it}</span>
           </li>
         ))}

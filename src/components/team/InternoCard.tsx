@@ -23,7 +23,7 @@ export type InternoData = {
   substitute: string;
 };
 
-const field = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4] disabled:bg-slate-50 disabled:text-slate-500";
+const field = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent focus:ring-2 focus:ring-gr-sand disabled:bg-slate-50 disabled:text-slate-500";
 
 // Il «biglietto da visita» interno di una persona del team: ruolo, reparto, numero breve, contattabile dai partner, ferie
 export default function InternoCard({ person, colleagues }: { person: InternoData; colleagues: { id: string; name: string }[] }) {
@@ -59,7 +59,7 @@ export default function InternoCard({ person, colleagues }: { person: InternoDat
     });
 
   return (
-    <li className="rounded-2xl border border-[#e6d7bb] bg-white p-5 shadow-sm">
+    <li className="rounded-2xl border border-gr-line bg-white p-5 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="min-w-0">
           <p className="truncate text-base font-semibold text-slate-900">
@@ -67,7 +67,7 @@ export default function InternoCard({ person, colleagues }: { person: InternoDat
           </p>
           <p className="truncate text-xs text-slate-500">{person.email}</p>
         </div>
-        <span className="inline-flex items-center gap-1 rounded-full bg-[#faf3e6] px-3 py-1 text-xs font-semibold text-[#8a5a12]">
+        <span className="inline-flex items-center gap-1 rounded-full bg-gr-cream px-3 py-1 text-xs font-semibold text-gr-accent-deep">
           {person.isFounder && <Crown size={13} aria-hidden />} {person.roleLabel}
         </span>
       </div>
@@ -94,8 +94,8 @@ export default function InternoCard({ person, colleagues }: { person: InternoDat
           </span>
           <input value={extension} onChange={(e) => setExtension(e.target.value)} maxLength={12} disabled={!person.canEdit} placeholder="es. 21" className={field} />
         </label>
-        <label className="flex items-start gap-2 self-end rounded-lg bg-[#faf3e6] px-3 py-2 text-sm text-slate-700">
-          <input type="checkbox" checked={visible} onChange={(e) => setVisible(e.target.checked)} disabled={!person.canEdit} className="mt-0.5 h-4 w-4 accent-[#233c5e]" />
+        <label className="flex items-start gap-2 self-end rounded-lg bg-gr-cream px-3 py-2 text-sm text-slate-700">
+          <input type="checkbox" checked={visible} onChange={(e) => setVisible(e.target.checked)} disabled={!person.canEdit} className="mt-0.5 h-4 w-4 accent-gr-primary" />
           <span>
             <strong className="text-slate-900">Contattabile dai partner.</strong> Il partner può scegliere questa persona scrivendo all&apos;agenzia.
           </span>
@@ -103,15 +103,15 @@ export default function InternoCard({ person, colleagues }: { person: InternoDat
       </div>
       {person.canEdit && (
         <div className="mt-3 flex flex-wrap items-center gap-3">
-          <button type="button" onClick={saveCard} disabled={pending} className="rounded-full bg-[#233c5e] px-5 py-2 text-sm font-semibold text-white hover:bg-[#17283f] disabled:opacity-60">
+          <button type="button" onClick={saveCard} disabled={pending} className="rounded-full bg-gr-primary px-5 py-2 text-sm font-semibold text-white hover:bg-gr-primary-dark disabled:opacity-60">
             Salva
           </button>
           {msg && <span className={`text-sm ${msg.kind === "ok" ? "text-emerald-700" : "text-red-700"}`}>{msg.text}</span>}
         </div>
       )}
 
-      <div className="mt-5 border-t border-[#f1e6cf] pt-4">
-        <p className="flex items-center gap-2 text-sm font-semibold text-[#233c5e]">
+      <div className="mt-5 border-t border-gr-sand-2 pt-4">
+        <p className="flex items-center gap-2 text-sm font-semibold text-gr-primary">
           <Palmtree size={15} aria-hidden /> Ferie e sostituto
         </p>
         <p className="mt-1 text-xs text-slate-500">Nei giorni indicati le conversazioni nuove e gli avvisi vanno al sostituto, che vede anche quelle già aperte di chi sostituisce.</p>
@@ -138,7 +138,7 @@ export default function InternoCard({ person, colleagues }: { person: InternoDat
         </div>
         {person.canEdit && (
           <div className="mt-3 flex flex-wrap gap-2">
-            <button type="button" onClick={() => saveHoliday(false)} disabled={pending || !from || !until || !substitute} className="rounded-full border border-[#e6d7bb] bg-white px-4 py-1.5 text-sm font-medium text-[#233c5e] hover:border-[#c58f2d] disabled:opacity-50">
+            <button type="button" onClick={() => saveHoliday(false)} disabled={pending || !from || !until || !substitute} className="rounded-full border border-gr-line bg-white px-4 py-1.5 text-sm font-medium text-gr-primary hover:border-gr-accent-strong disabled:opacity-50">
               Salva le ferie
             </button>
             {(person.awayFrom || from) && (

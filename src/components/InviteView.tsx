@@ -10,11 +10,11 @@ export default function InviteView({ data, link, backHref }: { data: ReferralOve
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
       <div>
-        <Link href={backHref} className="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-[#233c5e]">
+        <Link href={backHref} className="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-gr-primary">
           <ArrowLeft size={15} aria-hidden /> Home
         </Link>
         <p className="eyebrow mt-3">Sconto sul piano</p>
-        <h1 className="mt-1 text-3xl font-medium tracking-tight text-[#233c5e] sm:text-4xl">Invita un collega</h1>
+        <h1 className="mt-1 text-3xl font-medium tracking-tight text-gr-primary sm:text-4xl">Invita un collega</h1>
         <p className="mt-2 text-sm text-slate-600">
           Per ogni collega che arriva dal tuo link, quando è verificato e ha iniziato a lavorare su Grand Route, <strong>−{REWARD_PCT}% per {REWARD_MONTHS} mesi</strong> a te e a lui. Lo sconto si applicherà quando partiranno i piani a pagamento.
         </p>
@@ -27,8 +27,8 @@ export default function InviteView({ data, link, backHref }: { data: ReferralOve
       ) : (
         <>
           {data.invited_by && (
-            <section className="flex items-start gap-3 rounded-2xl border border-[#cda876] bg-[#fdf6e6] p-4 text-sm text-[#233c5e]">
-              <Gift size={20} className="mt-0.5 shrink-0 text-[#c58f2d]" aria-hidden />
+            <section className="flex items-start gap-3 rounded-2xl border border-gr-accent bg-[#fdf6e6] p-4 text-sm text-gr-primary">
+              <Gift size={20} className="mt-0.5 shrink-0 text-gr-accent-strong" aria-hidden />
               <p>
                 <strong>Sei stato invitato da {data.invited_by.name}.</strong>{" "}
                 {data.invited_by.state === "attivo"
@@ -40,36 +40,36 @@ export default function InviteView({ data, link, backHref }: { data: ReferralOve
             </section>
           )}
 
-          <section className="rounded-2xl border border-[#e6d7bb] bg-white p-5 shadow-sm">
-            <h2 className="mb-3 text-lg font-semibold text-[#233c5e]">Il tuo link</h2>
+          <section className="rounded-2xl border border-gr-line bg-white p-5 shadow-sm">
+            <h2 className="mb-3 text-lg font-semibold text-gr-primary">Il tuo link</h2>
             <InviteShare link={link} />
           </section>
 
           <section className="grid grid-cols-3 gap-3 text-center">
-            <div className="rounded-2xl border border-[#e6d7bb] bg-white p-4">
-              <p className="font-[family-name:var(--font-display)] text-3xl font-medium text-[#233c5e]">{data.invitees.length}</p>
+            <div className="rounded-2xl border border-gr-line bg-white p-4">
+              <p className="font-[family-name:var(--font-display)] text-3xl font-medium text-gr-primary">{data.invitees.length}</p>
               <p className="text-xs text-slate-500">invitati</p>
             </div>
-            <div className="rounded-2xl border border-[#e6d7bb] bg-white p-4">
+            <div className="rounded-2xl border border-gr-line bg-white p-4">
               <p className="font-[family-name:var(--font-display)] text-3xl font-medium text-emerald-700">{data.active}</p>
               <p className="text-xs text-slate-500">attivi</p>
             </div>
-            <div className="rounded-2xl border border-[#e6d7bb] bg-white p-4">
-              <p className="font-[family-name:var(--font-display)] text-3xl font-medium text-[#233c5e]">{data.banked_months}</p>
+            <div className="rounded-2xl border border-gr-line bg-white p-4">
+              <p className="font-[family-name:var(--font-display)] text-3xl font-medium text-gr-primary">{data.banked_months}</p>
               <p className="text-xs text-slate-500">mesi di −{REWARD_PCT}% maturati</p>
             </div>
           </section>
 
           <section>
-            <h2 className="mb-2 flex items-center gap-2 text-lg font-semibold text-[#233c5e]"><Users size={18} className="text-[#c58f2d]" aria-hidden /> Chi hai invitato</h2>
+            <h2 className="mb-2 flex items-center gap-2 text-lg font-semibold text-gr-primary"><Users size={18} className="text-gr-accent-strong" aria-hidden /> Chi hai invitato</h2>
             {data.invitees.length === 0 ? (
-              <p className="rounded-xl border border-dashed border-[#e6d7bb] bg-white/70 p-4 text-sm text-slate-500">Nessun invito per ora. Il tuo link è pronto da mandare a un collega.</p>
+              <p className="rounded-xl border border-dashed border-gr-line bg-white/70 p-4 text-sm text-slate-500">Nessun invito per ora. Il tuo link è pronto da mandare a un collega.</p>
             ) : (
               <ul className="flex flex-col gap-2">
                 {data.invitees.map((i, n) => (
-                  <li key={n} className="rounded-xl border border-[#e6d7bb] bg-white p-3.5">
+                  <li key={n} className="rounded-xl border border-gr-line bg-white p-3.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="min-w-0 truncate font-medium text-[#233c5e]">{i.name}</p>
+                      <p className="min-w-0 truncate font-medium text-gr-primary">{i.name}</p>
                       <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${STATE_LABEL[i.state].tone}`}>{STATE_LABEL[i.state].label}</span>
                     </div>
                     <p className="mt-1 text-xs text-slate-500">Registrato il {dayIt(i.since)} — {STATE_LABEL[i.state].hint}</p>
@@ -79,8 +79,8 @@ export default function InviteView({ data, link, backHref }: { data: ReferralOve
             )}
           </section>
 
-          <section className="rounded-2xl border border-[#e6d7bb] bg-[#faf3e6]/60 p-5 text-sm text-slate-700">
-            <h2 className="text-base font-semibold text-[#233c5e]">Come funziona</h2>
+          <section className="rounded-2xl border border-gr-line bg-gr-cream/60 p-5 text-sm text-slate-700">
+            <h2 className="text-base font-semibold text-gr-primary">Come funziona</h2>
             <ul className="mt-2 list-disc space-y-1 pl-5">
               <li>Il collega si registra da questo link come professionista.</li>
               <li>L&apos;invito diventa <strong>attivo</strong> quando il nostro team ha verificato il suo profilo e lui ha iniziato a lavorare: un viaggio creato, un ordine o una collaborazione accettata.</li>

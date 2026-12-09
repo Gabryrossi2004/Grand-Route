@@ -16,10 +16,10 @@ export default function Modal({
   icon?: React.ReactNode;
 }) {
   return (
-    <div className="modal-backdrop fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#17283f]/45 p-2 pt-6 backdrop-blur-sm sm:p-4 sm:pt-12">
-      <div className={`modal-card w-full ${wide ? "max-w-4xl" : "max-w-lg"} rounded-xl border border-[#e6d7bb] bg-white shadow-2xl`}>
-        <div className="flex items-center justify-between gap-2 border-b border-[#f2e2c4] px-4 py-3 sm:px-6 sm:py-4">
-          <h3 className="flex min-w-0 items-center gap-2.5 text-lg font-medium text-[#233c5e] sm:text-xl">
+    <div className="modal-backdrop fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-gr-primary-dark/45 p-2 pt-6 backdrop-blur-sm sm:p-4 sm:pt-12">
+      <div className={`modal-card w-full ${wide ? "max-w-4xl" : "max-w-lg"} rounded-xl border border-gr-line bg-white shadow-2xl`}>
+        <div className="flex items-center justify-between gap-2 border-b border-gr-sand px-4 py-3 sm:px-6 sm:py-4">
+          <h3 className="flex min-w-0 items-center gap-2.5 text-lg font-medium text-gr-primary sm:text-xl">
             {icon}
             {title}
           </h3>

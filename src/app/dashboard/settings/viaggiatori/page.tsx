@@ -28,10 +28,10 @@ export default async function TravelerListingPage({ searchParams }: { searchPara
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-6">
       <div>
-        <Link href="/dashboard/settings" className="mb-2 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-[#233c5e]">
+        <Link href="/dashboard/settings" className="mb-2 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-gr-primary">
           <ArrowLeft size={14} /> Impostazioni
         </Link>
-        <h1 className="text-3xl font-medium tracking-tight text-[#233c5e]">Vetrina per i viaggiatori</h1>
+        <h1 className="text-3xl font-medium tracking-tight text-gr-primary">Vetrina per i viaggiatori</h1>
         <p className="mt-1 text-sm text-slate-600">
           Chi organizza da solo con l&apos;app Grand Route trova le agenzie nella voce <strong>«Agenzie»</strong>: può chiederti un preventivo anche solo con l&apos;idea (paese,
           periodo, persone, budget) oppure mandarti il suo itinerario. Le richieste arrivano in <strong>Clienti → Nuove richieste</strong>; se c&apos;è un itinerario, ne trovi
@@ -46,7 +46,7 @@ export default async function TravelerListingPage({ searchParams }: { searchPara
       {err === "titolare" && <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">La vetrina dell&apos;agenzia la cambia il titolare.</p>}
       {err === "db" && <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">Non sono riuscito a salvare. Riprova.</p>}
 
-      <form action={saveTravelerListing} className="flex flex-col gap-4 rounded-2xl border border-[#e6d7bb] bg-white p-5">
+      <form action={saveTravelerListing} className="flex flex-col gap-4 rounded-2xl border border-gr-line bg-white p-5">
         <label className="flex items-center gap-2 text-sm font-medium text-slate-800">
           <input type="checkbox" name="listing" defaultChecked={listing} className="h-4 w-4" />
           Mostra la mia agenzia nell&apos;elenco dei viaggiatori
@@ -59,7 +59,7 @@ export default async function TravelerListingPage({ searchParams }: { searchPara
             maxLength={600}
             defaultValue={blurb}
             placeholder="Es. Agenzia di Roma specializzata in viaggi di nozze e Asia. Rispondiamo entro un giorno lavorativo."
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
         </label>
         {photosReady && (
@@ -71,7 +71,7 @@ export default async function TravelerListingPage({ searchParams }: { searchPara
                 maxLength={80}
                 defaultValue={extra.traveler_city ?? ""}
                 placeholder={netVerified && (net as { city?: string } | null)?.city ? `Dalla Rete: ${(net as { city?: string }).city}` : "Es. Roma"}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
               />
             </label>
             <label className="text-sm text-slate-700">
@@ -81,7 +81,7 @@ export default async function TravelerListingPage({ searchParams }: { searchPara
                 maxLength={200}
                 defaultValue={extra.traveler_address ?? ""}
                 placeholder="Es. Via Roma 12"
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
               />
             </label>
             <p className="text-xs text-slate-500 sm:col-span-2">Con l&apos;indirizzo i viaggiatori vedono «Come arrivare» e possono venire a trovarti in agenzia.</p>
@@ -95,7 +95,7 @@ export default async function TravelerListingPage({ searchParams }: { searchPara
           I viaggiatori vedono nome, logo, colore, presentazione, paesi, città, indirizzo (se lo metti) e foto. Non vedono email e telefono: sono loro a scriverti, con il loro consenso.
         </p>
         <div>
-          <SubmitButton pendingLabel="Salvo…" className="rounded-lg bg-[#233c5e] px-5 py-2 text-sm font-semibold text-white hover:bg-[#17283f]">
+          <SubmitButton pendingLabel="Salvo…" className="rounded-lg bg-gr-primary px-5 py-2 text-sm font-semibold text-white hover:bg-gr-primary-dark">
             Salva
           </SubmitButton>
         </div>

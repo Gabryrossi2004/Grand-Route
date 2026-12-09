@@ -27,12 +27,12 @@ export default function InviteShare({ link }: { link: string }) {
           value={link}
           onFocus={(e) => e.currentTarget.select()}
           aria-label="Il tuo link d'invito"
-          className="min-w-0 flex-1 rounded-xl border border-[#e6d7bb] bg-white px-3.5 py-2.5 text-sm text-slate-700 outline-none focus:border-[#cda876]"
+          className="min-w-0 flex-1 rounded-xl border border-gr-line bg-white px-3.5 py-2.5 text-sm text-slate-700 outline-none focus:border-gr-accent"
         />
         <button
           type="button"
           onClick={copy}
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#233c5e] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#17283f]"
+          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gr-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-gr-primary-dark"
         >
           {copied ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />} {copied ? "Copiato!" : "Copia il link"}
         </button>
@@ -42,13 +42,13 @@ export default function InviteShare({ link }: { link: string }) {
           href={`https://wa.me/?text=${encodeURIComponent(text)}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-full border border-[#233c5e] px-4 py-2 text-sm font-medium text-[#233c5e] transition hover:bg-[#233c5e] hover:text-white"
+          className="inline-flex items-center gap-2 rounded-full border border-gr-primary px-4 py-2 text-sm font-medium text-gr-primary transition hover:bg-gr-primary hover:text-white"
         >
           <MessageCircle size={16} aria-hidden /> WhatsApp
         </a>
         <a
           href={`mailto:?subject=${encodeURIComponent("Ti invito su Grand Route")}&body=${encodeURIComponent(text)}`}
-          className="inline-flex items-center gap-2 rounded-full border border-[#233c5e] px-4 py-2 text-sm font-medium text-[#233c5e] transition hover:bg-[#233c5e] hover:text-white"
+          className="inline-flex items-center gap-2 rounded-full border border-gr-primary px-4 py-2 text-sm font-medium text-gr-primary transition hover:bg-gr-primary hover:text-white"
         >
           <Mail size={16} aria-hidden /> Email
         </a>

@@ -30,7 +30,7 @@ export default async function NetworkHome({ searchParams }: { searchParams: Prom
   return (
     <div>
       <p className="eyebrow">Partner</p>
-      <h1 className="mt-1 text-3xl text-[#233c5e] sm:text-4xl">Trova chi ti serve, in ogni paese</h1>
+      <h1 className="mt-1 text-3xl text-gr-primary sm:text-4xl">Trova chi ti serve, in ogni paese</h1>
       <p className="mt-2 max-w-xl text-base text-slate-600">
         Trasporti, barche, cibo e vino, natura e sport, cultura e artigianato, guide, strutture, agenzie locali e tour operator verificati. Le valutazioni sono anonime e i contatti restano riservati.
       </p>
@@ -44,7 +44,7 @@ export default async function NetworkHome({ searchParams }: { searchParams: Prom
       >
         {understood.length > 0 && !error && (
           <p className="mt-3 text-sm text-slate-600">
-            Cerco: {understood.map((u) => <span key={u} className="mr-1.5 rounded-full bg-[#233c5e]/10 px-2 py-0.5 font-medium text-[#233c5e]">{u}</span>)}
+            Cerco: {understood.map((u) => <span key={u} className="mr-1.5 rounded-full bg-gr-primary/10 px-2 py-0.5 font-medium text-gr-primary">{u}</span>)}
             {parsed.words.length > 0 && <span className="text-slate-500">con «{parsed.words.join(" ")}»</span>}
           </p>
         )}
@@ -53,8 +53,8 @@ export default async function NetworkHome({ searchParams }: { searchParams: Prom
             Per attivare la sezione Partner serve l&apos;aggiornamento del database (migrazione 0061, in Supabase → SQL Editor).
           </p>
         ) : rows.length === 0 ? (
-          <div className="mt-6 rounded-2xl border border-dashed border-[#e6d7bb] bg-white/60 p-8 text-center text-slate-600">
-            <p className="text-lg font-medium text-[#233c5e]">Nessun professionista trovato</p>
+          <div className="mt-6 rounded-2xl border border-dashed border-gr-line bg-white/60 p-8 text-center text-slate-600">
+            <p className="text-lg font-medium text-gr-primary">Nessun professionista trovato</p>
             <p className="mt-1 text-sm">
               {q || paese || tipo
                 ? "Prova con meno parole o togli un filtro."

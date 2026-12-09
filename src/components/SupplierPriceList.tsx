@@ -72,7 +72,7 @@ function ItemForm({
             required
             defaultValue={item?.title ?? ""}
             placeholder="Es. Camera doppia vista mare"
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
         </div>
         <div>
@@ -83,7 +83,7 @@ function ItemForm({
             id="category"
             name="category"
             defaultValue={item?.category ?? "altro"}
-            className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+            className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent"
           >
             {supplierCategoryOptions.map((option) => (
               <option key={option.value} value={option.value}>
@@ -102,7 +102,7 @@ function ItemForm({
           name="description"
           rows={2}
           defaultValue={item?.description ?? ""}
-          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
         />
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
@@ -116,7 +116,7 @@ function ItemForm({
             type="number"
             step="0.01"
             defaultValue={item?.price ?? ""}
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
         </div>
         <div>
@@ -128,7 +128,7 @@ function ItemForm({
             name="unit"
             placeholder="a notte, a persona…"
             defaultValue={item?.unit ?? ""}
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
         </div>
       </div>
@@ -137,13 +137,13 @@ function ItemForm({
           <label htmlFor="valid_from" className="mb-1 block text-sm font-medium text-slate-700">
             Valido dal
           </label>
-          <DateField id="valid_from" name="valid_from" defaultValue={item?.valid_from ?? ""} className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]" />
+          <DateField id="valid_from" name="valid_from" defaultValue={item?.valid_from ?? ""} className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent" />
         </div>
         <div>
           <label htmlFor="valid_to" className="mb-1 block text-sm font-medium text-slate-700">
             Valido al
           </label>
-          <DateField id="valid_to" name="valid_to" defaultValue={item?.valid_to ?? ""} className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]" />
+          <DateField id="valid_to" name="valid_to" defaultValue={item?.valid_to ?? ""} className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent" />
         </div>
       </div>
       <div>
@@ -155,7 +155,7 @@ function ItemForm({
           name="notes"
           rows={2}
           defaultValue={item?.notes ?? ""}
-          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
         />
       </div>
       <div className="mt-1 flex justify-end gap-2">
@@ -169,7 +169,7 @@ function ItemForm({
         </button>
         <SubmitButton
           pendingLabel={isEdit ? "Salvataggio…" : "Aggiunta…"}
-          className="rounded-md bg-[#233c5e] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#17283f] disabled:opacity-60"
+          className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
         >
           {isEdit ? "Salva modifiche" : "Aggiungi voce"}
         </SubmitButton>
@@ -213,10 +213,10 @@ function ImportPanel({ supplierId, onSaved }: { supplierId: string; onSaved: () 
 
   if (proposed) {
     return (
-      <div className="rounded-lg border border-[#e6d7bb] bg-[#faf7ee] p-4">
+      <div className="rounded-lg border border-gr-line bg-gr-paper p-4">
         <div className="mb-3 flex items-center justify-between">
           <h4 className="flex items-center gap-1.5 text-sm font-semibold text-slate-800">
-            <Sparkles size={14} className="text-[#cda876]" /> Voci trovate ({proposed.length}) — rivedi prima di
+            <Sparkles size={14} className="text-gr-accent" /> Voci trovate ({proposed.length}) — rivedi prima di
             salvare
           </h4>
           <button
@@ -234,12 +234,12 @@ function ImportPanel({ supplierId, onSaved }: { supplierId: string; onSaved: () 
                 <input
                   value={item.title}
                   onChange={(e) => updateProposed(index, { title: e.target.value })}
-                  className="min-w-0 rounded border border-slate-300 px-2 py-1 text-sm outline-none focus:border-[#cda876]"
+                  className="min-w-0 rounded border border-slate-300 px-2 py-1 text-sm outline-none focus:border-gr-accent"
                 />
                 <select
                   value={item.category}
                   onChange={(e) => updateProposed(index, { category: e.target.value as SupplierCategory })}
-                  className="rounded border border-slate-300 bg-white px-2 py-1 text-xs outline-none focus:border-[#cda876]"
+                  className="rounded border border-slate-300 bg-white px-2 py-1 text-xs outline-none focus:border-gr-accent"
                 >
                   {supplierCategoryOptions.map((option) => (
                     <option key={option.value} value={option.value}>
@@ -253,7 +253,7 @@ function ImportPanel({ supplierId, onSaved }: { supplierId: string; onSaved: () 
                   value={item.price ?? ""}
                   onChange={(e) => updateProposed(index, { price: e.target.value ? Number(e.target.value) : null })}
                   placeholder="Prezzo €"
-                  className="w-24 rounded border border-slate-300 px-2 py-1 text-sm outline-none focus:border-[#cda876]"
+                  className="w-24 rounded border border-slate-300 px-2 py-1 text-sm outline-none focus:border-gr-accent"
                 />
               </div>
               <button
@@ -272,7 +272,7 @@ function ImportPanel({ supplierId, onSaved }: { supplierId: string; onSaved: () 
             type="button"
             onClick={handleSave}
             disabled={saving || proposed.length === 0}
-            className="rounded-md bg-[#233c5e] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#17283f] disabled:opacity-60"
+            className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
           >
             {saving ? "Salvataggio…" : `Salva ${proposed.length} voci`}
           </button>
@@ -289,7 +289,7 @@ function ImportPanel({ supplierId, onSaved }: { supplierId: string; onSaved: () 
       <div className="mt-3 flex justify-end">
         <SubmitButton
           pendingLabel="Leggo il listino…"
-          className="flex items-center gap-1.5 rounded-md bg-[#233c5e] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#17283f] disabled:opacity-60"
+          className="flex items-center gap-1.5 rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
         >
           <Sparkles size={14} /> Fai leggere il listino a {ASSISTANT_NAME}
         </SubmitButton>
@@ -321,7 +321,7 @@ export default function SupplierPriceList({
           <button
             type="button"
             onClick={() => setItemModal("new")}
-            className="flex items-center gap-1 rounded-md border border-[#233c5e]/30 px-3 py-1.5 text-xs font-medium text-[#233c5e] hover:bg-[#233c5e]/5"
+            className="flex items-center gap-1 rounded-md border border-gr-primary/30 px-3 py-1.5 text-xs font-medium text-gr-primary hover:bg-gr-primary/5"
           >
             <Plus size={13} /> Aggiungi manualmente
           </button>
@@ -330,7 +330,7 @@ export default function SupplierPriceList({
         {items.length === 0 ? (
           <p className="text-sm text-slate-500">Nessuna voce in listino: importa un file o aggiungine una a mano.</p>
         ) : (
-          <div className="divide-y divide-slate-200 overflow-hidden rounded-xl border border-[#e6d7bb] bg-white">
+          <div className="divide-y divide-slate-200 overflow-hidden rounded-xl border border-gr-line bg-white">
             {items.map((item) => (
               <div key={item.id} className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-slate-50">
                 <div className="min-w-0 flex-1">

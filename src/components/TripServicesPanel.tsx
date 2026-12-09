@@ -72,7 +72,7 @@ function ServiceForm({
           required
           defaultValue={service?.title ?? ""}
           placeholder="Es. Hotel Lotus - 3 notti"
-          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
         />
       </div>
 
@@ -85,7 +85,7 @@ function ServiceForm({
             id="service_supplier_id"
             name="supplier_id"
             defaultValue={service?.supplier_id ?? ""}
-            className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+            className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent"
           >
             <option value="">Nessuno</option>
             {suppliers.map((supplier) => (
@@ -103,7 +103,7 @@ function ServiceForm({
             id="service_status"
             name="status"
             defaultValue={service?.status ?? "da_prenotare"}
-            className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+            className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent"
           >
             {serviceStatusOptions.map((option) => (
               <option key={option.value} value={option.value}>
@@ -123,7 +123,7 @@ function ServiceForm({
             id="service_activity_id"
             name="activity_id"
             defaultValue={service?.activity_id ?? ""}
-            className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+            className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent"
           >
             <option value="">Nessuna</option>
             {activityOptions.map((option) => (
@@ -147,7 +147,7 @@ function ServiceForm({
             step="0.01"
             min="0"
             defaultValue={service?.net_cost ?? ""}
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
         </div>
         <div>
@@ -162,7 +162,7 @@ function ServiceForm({
             min="0"
             placeholder="Opzionale, per il margine"
             defaultValue={service?.sell_price ?? ""}
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
         </div>
       </div>
@@ -175,7 +175,7 @@ function ServiceForm({
           id="service_confirmation_number"
           name="confirmation_number"
           defaultValue={service?.confirmation_number ?? ""}
-          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
         />
       </div>
 
@@ -188,7 +188,7 @@ function ServiceForm({
           name="notes"
           rows={2}
           defaultValue={service?.notes ?? ""}
-          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
         />
       </div>
 
@@ -203,7 +203,7 @@ function ServiceForm({
         </button>
         <SubmitButton
           pendingLabel={isEdit ? "Salvataggio…" : "Creazione…"}
-          className="rounded-md bg-[#233c5e] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#17283f] disabled:opacity-60"
+          className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
         >
           {isEdit ? "Salva modifiche" : "Aggiungi servizio"}
         </SubmitButton>
@@ -245,7 +245,7 @@ function PaymentForm({
             id="payment_direction"
             name="direction"
             defaultValue={payment?.direction ?? "incasso"}
-            className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+            className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent"
           >
             <option value="incasso">Incasso dal cliente</option>
             <option value="pagamento">Pagamento a un fornitore</option>
@@ -263,7 +263,7 @@ function PaymentForm({
             min="0"
             required
             defaultValue={payment?.amount ?? ""}
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
         </div>
       </div>
@@ -277,7 +277,7 @@ function PaymentForm({
             id="payment_service_id"
             name="service_id"
             defaultValue={payment?.service_id ?? ""}
-            className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+            className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent"
           >
             <option value="">Nessuno</option>
             {services.map((service) => (
@@ -293,7 +293,7 @@ function PaymentForm({
         <label htmlFor="payment_due_date" className="mb-1 block text-sm font-medium text-slate-700">
           Scadenza
         </label>
-        <DateField id="payment_due_date" name="due_date" defaultValue={payment?.due_date ?? ""} className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]" />
+        <DateField id="payment_due_date" name="due_date" defaultValue={payment?.due_date ?? ""} className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent" />
       </div>
 
       <div>
@@ -305,7 +305,7 @@ function PaymentForm({
           name="notes"
           rows={2}
           defaultValue={payment?.notes ?? ""}
-          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
         />
       </div>
 
@@ -320,7 +320,7 @@ function PaymentForm({
         </button>
         <SubmitButton
           pendingLabel={isEdit ? "Salvataggio…" : "Creazione…"}
-          className="rounded-md bg-[#233c5e] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#17283f] disabled:opacity-60"
+          className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
         >
           {isEdit ? "Salva modifiche" : "Aggiungi scadenza"}
         </SubmitButton>
@@ -379,7 +379,7 @@ function MailComposer({
   }
 
   return (
-    <div className="mt-3 flex flex-col gap-2 rounded-lg border border-[#cda876]/40 bg-[#faf3e6]/60 p-3">
+    <div className="mt-3 flex flex-col gap-2 rounded-lg border border-gr-accent/40 bg-gr-cream/60 p-3">
       <p className="text-xs text-slate-500">
         Si aprirà la tua app di posta (Gmail, Outlook o quella che usi di solito), già pronta con questo testo: la
         invii tu, dal tuo indirizzo. A: <span className="font-medium text-slate-700">{supplierEmail}</span>
@@ -387,13 +387,13 @@ function MailComposer({
       <input
         value={subject}
         onChange={(e) => setSubject(e.target.value)}
-        className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+        className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
       />
       <textarea
         value={body}
         onChange={(e) => setBody(e.target.value)}
         rows={5}
-        className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+        className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
       />
       <div className="flex justify-end gap-2">
         <button
@@ -406,7 +406,7 @@ function MailComposer({
         <a
           href={mailtoHref}
           onClick={handleOpenMail}
-          className="rounded-md bg-[#233c5e] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#17283f]"
+          className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark"
         >
           Apri nella tua email
         </a>
@@ -462,7 +462,7 @@ function ReplyAnalyzer({
   }
 
   return (
-    <div className="mt-3 flex flex-col gap-3 rounded-lg border border-[#cda876]/40 bg-[#faf3e6]/60 p-3">
+    <div className="mt-3 flex flex-col gap-3 rounded-lg border border-gr-accent/40 bg-gr-cream/60 p-3">
       {!analyzed ? (
         <>
           <label className="text-sm font-medium text-slate-700">
@@ -473,7 +473,7 @@ function ReplyAnalyzer({
             onChange={(e) => setRawText(e.target.value)}
             rows={5}
             placeholder="Es. Buongiorno, confermiamo la prenotazione. Numero conferma: ABC123. Totale: 250€..."
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
           <div className="flex justify-end gap-2">
             <button
@@ -487,7 +487,7 @@ function ReplyAnalyzer({
               type="button"
               onClick={analyze}
               disabled={!rawText.trim()}
-              className="rounded-md bg-[#233c5e] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#17283f] disabled:opacity-60"
+              className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
             >
               Analizza risposta
             </button>
@@ -505,7 +505,7 @@ function ReplyAnalyzer({
               <input
                 value={confirmationNumber}
                 onChange={(e) => setConfirmationNumber(e.target.value)}
-                className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+                className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
               />
             </div>
             <div>
@@ -516,7 +516,7 @@ function ReplyAnalyzer({
                 min="0"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+                className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
               />
             </div>
           </div>
@@ -525,7 +525,7 @@ function ReplyAnalyzer({
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value as TripService["status"])}
-              className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+              className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent"
             >
               {serviceStatusOptions.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -547,7 +547,7 @@ function ReplyAnalyzer({
               type="button"
               onClick={apply}
               disabled={pending}
-              className="rounded-md bg-[#233c5e] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#17283f] disabled:opacity-60"
+              className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
             >
               {pending ? "Applicazione…" : "Applica al servizio"}
             </button>
@@ -641,13 +641,13 @@ export default function TripServicesPanel({
             obbligatorio, e non viene mai mostrato al cliente.
           </p>
 
-          <div className="mb-4 flex gap-1 border-b border-[#e6d7bb]">
+          <div className="mb-4 flex gap-1 border-b border-gr-line">
             <button
               type="button"
               onClick={() => setTab("servizi")}
               className={`px-3 py-2 text-sm font-medium transition ${
                 tab === "servizi"
-                  ? "border-b-2 border-[#233c5e] text-[#233c5e]"
+                  ? "border-b-2 border-gr-primary text-gr-primary"
                   : "text-slate-500 hover:text-slate-700"
               }`}
             >
@@ -658,7 +658,7 @@ export default function TripServicesPanel({
               onClick={() => setTab("pagamenti")}
               className={`px-3 py-2 text-sm font-medium transition ${
                 tab === "pagamenti"
-                  ? "border-b-2 border-[#233c5e] text-[#233c5e]"
+                  ? "border-b-2 border-gr-primary text-gr-primary"
                   : "text-slate-500 hover:text-slate-700"
               }`}
             >
@@ -687,7 +687,7 @@ export default function TripServicesPanel({
                     const meta = serviceStatuses[service.status];
                     const isEditingThis = serviceFormTarget !== "new" && serviceFormTarget?.id === service.id;
                     return (
-                      <li key={service.id} className="rounded-lg border border-[#e6d7bb] p-3">
+                      <li key={service.id} className="rounded-lg border border-gr-line p-3">
                         {isEditingThis ? (
                           <ServiceForm
                             tripId={tripId}
@@ -735,15 +735,15 @@ export default function TripServicesPanel({
                                     const ph = PHASES[orderPhase(ord)];
                                     return (
                                       <p className="mt-2 flex flex-wrap items-center gap-2 text-xs">
-                                        <Handshake size={14} className="text-[#c58f2d]" /> Ordine nella Rete:
+                                        <Handshake size={14} className="text-gr-accent-strong" /> Ordine nella Rete:
                                         <span className={`rounded-full px-2 py-0.5 font-semibold ${ph.tone}`}>{ph.label}</span>
-                                        <Link href="/dashboard/ordini" className="font-medium text-[#233c5e] underline">Apri gli ordini</Link>
+                                        <Link href="/dashboard/ordini" className="font-medium text-gr-primary underline">Apri gli ordini</Link>
                                       </p>
                                     );
                                   }
                                   if (partner)
                                     return (
-                                      <button type="button" onClick={() => setOrderFor(service)} className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#c58f2d] px-3 py-1 text-xs font-semibold text-[#8a5a12] hover:bg-[#faf3e6]">
+                                      <button type="button" onClick={() => setOrderFor(service)} className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-gr-accent-strong px-3 py-1 text-xs font-semibold text-gr-accent-deep hover:bg-gr-cream">
                                         <Handshake size={14} /> Ordina a un partner
                                       </button>
                                     );
@@ -813,7 +813,7 @@ export default function TripServicesPanel({
               )}
 
               {serviceFormTarget === "new" ? (
-                <div className="rounded-lg border border-[#cda876]/40 bg-[#faf3e6]/60 p-3">
+                <div className="rounded-lg border border-gr-accent/40 bg-gr-cream/60 p-3">
                   <ServiceForm
                     tripId={tripId}
                     suppliers={suppliers}
@@ -835,7 +835,7 @@ export default function TripServicesPanel({
                 <p className="mt-4 text-xs text-slate-500">
                   Non hai ancora fornitori in rubrica: puoi comunque aggiungere un servizio senza collegarlo a
                   nessuno, o{" "}
-                  <a href="/dashboard/suppliers" className="font-medium text-[#233c5e] hover:underline">
+                  <a href="/dashboard/suppliers" className="font-medium text-gr-primary hover:underline">
                     crearne uno
                   </a>
                   .
@@ -867,7 +867,7 @@ export default function TripServicesPanel({
                     const isEditingThis = paymentFormTarget !== "new" && paymentFormTarget?.id === payment.id;
                     const isIncasso = payment.direction === "incasso";
                     return (
-                      <li key={payment.id} className="rounded-lg border border-[#e6d7bb] p-3">
+                      <li key={payment.id} className="rounded-lg border border-gr-line p-3">
                         {isEditingThis ? (
                           <PaymentForm
                             tripId={tripId}
@@ -882,7 +882,7 @@ export default function TripServicesPanel({
                                 <button
                                   type="submit"
                                   title={payment.paid_date ? "Segna come non fatto" : isIncasso ? "Segna come incassato" : "Segna come pagato"}
-                                  className="mt-0.5 shrink-0 text-slate-500 transition hover:text-[#233c5e]"
+                                  className="mt-0.5 shrink-0 text-slate-500 transition hover:text-gr-primary"
                                 >
                                   {payment.paid_date ? (
                                     <CheckCircle2 size={18} className="text-green-600" />
@@ -941,7 +941,7 @@ export default function TripServicesPanel({
               )}
 
               {paymentFormTarget === "new" ? (
-                <div className="rounded-lg border border-[#cda876]/40 bg-[#faf3e6]/60 p-3">
+                <div className="rounded-lg border border-gr-accent/40 bg-gr-cream/60 p-3">
                   <PaymentForm
                     tripId={tripId}
                     services={services}

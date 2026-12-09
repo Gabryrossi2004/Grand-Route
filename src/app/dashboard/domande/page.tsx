@@ -25,8 +25,8 @@ export default async function MyQuestions() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <p className="text-sm font-medium text-[#756548]">Account</p>
-      <h1 className="mt-1 text-3xl font-medium tracking-tight text-[#233c5e]">Le mie domande</h1>
+      <p className="text-sm font-medium text-gr-muted">Account</p>
+      <h1 className="mt-1 text-3xl font-medium tracking-tight text-gr-primary">Le mie domande</h1>
       <p className="mt-2 text-base text-slate-600">
         Un dubbio su come funziona il sito? Chiedi a Zefiro. Se non lo sa, la domanda arriva al team di Grand Route e la risposta compare qui, con un avviso.
       </p>
@@ -41,17 +41,17 @@ export default async function MyQuestions() {
       ) : rows.length > 0 ? (
         <ul className="mt-8 grid gap-3">
           {rows.map((q) => (
-            <li key={q.id} className="rounded-2xl border border-[#e6d7bb] bg-white p-4 shadow-sm">
+            <li key={q.id} className="rounded-2xl border border-gr-line bg-white p-4 shadow-sm">
               <div className="flex items-start justify-between gap-3">
                 <p className="text-[15px] font-medium text-slate-900">{q.question}</p>
                 <span
                   className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                     q.status === "risposta"
                       ? !q.seen_at
-                        ? "bg-[#233c5e] text-white"
+                        ? "bg-gr-primary text-white"
                         : "bg-emerald-50 text-emerald-700"
                       : q.status === "in_attesa"
-                        ? "bg-[#f2e2c4] text-[#756548]"
+                        ? "bg-gr-sand text-gr-muted"
                         : "bg-slate-100 text-slate-600"
                   }`}
                 >
@@ -59,7 +59,7 @@ export default async function MyQuestions() {
                 </span>
               </div>
               <p className="mt-0.5 text-xs text-slate-500">{date(q.created_at)}</p>
-              {q.zefiro_answer && q.status !== "in_attesa" && !q.admin_answer && <p className="mt-2 whitespace-pre-line rounded-xl bg-[#faf3e6] p-3 text-sm text-slate-700">{q.zefiro_answer}</p>}
+              {q.zefiro_answer && q.status !== "in_attesa" && !q.admin_answer && <p className="mt-2 whitespace-pre-line rounded-xl bg-gr-cream p-3 text-sm text-slate-700">{q.zefiro_answer}</p>}
               {q.admin_answer && (
                 <div className="mt-2 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900">
                   <p className="mb-0.5 text-xs font-semibold">Il team di Grand Route{q.answered_at ? ` · ${date(q.answered_at)}` : ""}</p>

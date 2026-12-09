@@ -15,13 +15,13 @@ export default function AuthBrandHeader({ area, label }: { area?: "pro" | "clien
         height={48}
         className="rounded-xl shadow-sm"
       />
-      <span className="font-[family-name:var(--font-display)] text-base font-semibold tracking-wide text-[#233c5e]">
+      <span className="font-[family-name:var(--font-display)] text-base font-semibold tracking-wide text-gr-primary">
         Grand Route
       </span>
       {area && label && (
         <span
           className={`-mt-1.5 rounded-full px-3 py-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] ${
-            area === "pro" ? "bg-[#233c5e] text-[#faf3e6]" : "bg-[#cda876]/25 text-[#8a5a12]"
+            area === "pro" ? "bg-gr-primary text-gr-cream" : "bg-gr-accent/25 text-gr-accent-deep"
           }`}
         >
           {label}

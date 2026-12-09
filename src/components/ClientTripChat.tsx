@@ -69,12 +69,12 @@ export default function ClientTripChat({
           setPreset(undefined);
               setOpen(true);
         }}
-        className="fixed bottom-[calc(var(--tabbar-offset,0px)+1rem)] left-4 z-40 flex min-h-12 items-center gap-2 rounded-full bg-[#233c5e] px-4 py-2.5 text-sm font-medium text-white shadow-lg transition hover:bg-[#17283f] print:hidden"
+        className="fixed bottom-[calc(var(--tabbar-offset,0px)+1rem)] left-4 z-40 flex min-h-12 items-center gap-2 rounded-full bg-gr-primary px-4 py-2.5 text-sm font-medium text-white shadow-lg transition hover:bg-gr-primary-dark print:hidden"
       >
         <MessageCircle size={18} />
         <span className={compactOnPhone ? "max-[419px]:sr-only" : undefined}>{t("chat.button")}</span>
         {unread > 0 && (
-          <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#cda876] px-1 text-xs font-bold text-[#17283f]">
+          <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-gr-accent px-1 text-xs font-bold text-gr-primary-dark">
             {unread}
           </span>
         )}

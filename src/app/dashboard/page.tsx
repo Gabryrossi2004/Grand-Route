@@ -205,24 +205,24 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="eyebrow">Panoramica</p>
-          <h1 className="mt-1 text-3xl font-medium tracking-tight text-[#233c5e] sm:text-4xl">I tuoi viaggi</h1>
+          <h1 className="mt-1 text-3xl font-medium tracking-tight text-gr-primary sm:text-4xl">I tuoi viaggi</h1>
         </div>
-        <Link href="/dashboard/statistiche" className="rounded-full border border-[#e6d7bb] bg-white px-4 py-1.5 text-sm font-medium text-[#233c5e] hover:bg-[#faf3e6]">
+        <Link href="/dashboard/statistiche" className="rounded-full border border-gr-line bg-white px-4 py-1.5 text-sm font-medium text-gr-primary hover:bg-gr-cream">
           Statistiche →
         </Link>
       </div>
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
         {stats.map((stat) => (
-          <div key={stat.label} className="min-w-0 rounded-2xl border border-[#e6d7bb] bg-gradient-to-b from-white to-[#faf7ee] p-4 shadow-sm sm:p-5">
-            <p className="truncate font-[family-name:var(--font-display)] text-xl font-medium text-[#233c5e] min-[420px]:text-2xl sm:text-3xl">{stat.value}</p>
+          <div key={stat.label} className="min-w-0 rounded-2xl border border-gr-line bg-gradient-to-b from-white to-gr-paper p-4 shadow-sm sm:p-5">
+            <p className="truncate font-[family-name:var(--font-display)] text-xl font-medium text-gr-primary min-[420px]:text-2xl sm:text-3xl">{stat.value}</p>
             <p className="mt-1 text-sm text-slate-500">{stat.label}</p>
           </div>
         ))}
 
         {/* L'incassato reale è il dato più importante (soldi già confermati, non
             una stima): unico riquadro pieno invece delle schede chiare uguali. */}
-        <div className="col-span-2 rounded-2xl bg-[#233c5e] p-4 shadow-sm shadow-[#233c5e]/30 sm:p-5 lg:col-span-1">
+        <div className="col-span-2 rounded-2xl bg-gr-primary p-4 shadow-sm shadow-gr-primary/30 sm:p-5 lg:col-span-1">
           <p className="font-[family-name:var(--font-display)] text-2xl font-medium text-white sm:text-3xl">
             {formatEuro(incassatoReale)}
           </p>
@@ -239,9 +239,9 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
       {!isMember && (
         <Link
           href="/dashboard/invita"
-          className="flex items-center gap-3 rounded-2xl border border-[#e6d7bb] bg-white px-4 py-3 text-sm text-[#233c5e] shadow-sm transition hover:bg-[#faf3e6]"
+          className="flex items-center gap-3 rounded-2xl border border-gr-line bg-white px-4 py-3 text-sm text-gr-primary shadow-sm transition hover:bg-gr-cream"
         >
-          <Users size={20} className="shrink-0 text-[#c58f2d]" aria-hidden />
+          <Users size={20} className="shrink-0 text-gr-accent-strong" aria-hidden />
           <span><strong>Invita un collega:</strong> −20% per 3 mesi a te e a lui, quando è verificato e inizia a lavorare.</span>
         </Link>
       )}
@@ -251,8 +251,8 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
       </Suspense>
 
       {clientAttention.length > 0 && (
-        <section className="rounded-2xl border border-[#cda876] bg-gradient-to-b from-[#fdf6e6] to-[#faf3e6] p-5 shadow-sm">
-          <h2 className="mb-3 border-b border-[#e6d7bb] pb-3 text-xl font-medium text-[#233c5e]">Dai tuoi clienti</h2>
+        <section className="rounded-2xl border border-gr-accent bg-gradient-to-b from-[#fdf6e6] to-gr-cream p-5 shadow-sm">
+          <h2 className="mb-3 border-b border-gr-line pb-3 text-xl font-medium text-gr-primary">Dai tuoi clienti</h2>
           <ul className="flex flex-col gap-1">
             {clientAttention.map(({ trip, unread, status }) => (
               <li key={trip.id}>
@@ -260,10 +260,10 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
                   href={`/dashboard/trips/${trip.id}`}
                   className="flex flex-wrap items-center justify-between gap-2 rounded-lg px-2 py-2 transition hover:bg-white/70"
                 >
-                  <span className="min-w-0 truncate font-medium text-[#233c5e]">{trip.title}</span>
+                  <span className="min-w-0 truncate font-medium text-gr-primary">{trip.title}</span>
                   <span className="flex items-center gap-2 text-xs">
                     {unread > 0 && (
-                      <span className="rounded-full bg-[#233c5e] px-2 py-0.5 font-semibold text-white">
+                      <span className="rounded-full bg-gr-primary px-2 py-0.5 font-semibold text-white">
                         {unread} {unread === 1 ? "messaggio" : "messaggi"}
                       </span>
                     )}
@@ -286,8 +286,8 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
       )}
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <section data-tour="departures" className="rounded-2xl border border-[#e6d7bb] bg-gradient-to-b from-white to-[#faf7ee] p-5 shadow-sm">
-          <h2 className="mb-3 border-b border-[#e6d7bb] pb-3 text-xl font-medium text-[#233c5e]">Prossime partenze</h2>
+        <section data-tour="departures" className="rounded-2xl border border-gr-line bg-gradient-to-b from-white to-gr-paper p-5 shadow-sm">
+          <h2 className="mb-3 border-b border-gr-line pb-3 text-xl font-medium text-gr-primary">Prossime partenze</h2>
           {upcomingTrips.length === 0 ? (
             <p className="text-sm text-slate-500">Nessuna partenza nei prossimi giorni.</p>
           ) : (
@@ -296,7 +296,7 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
                 <li key={trip.id}>
                   <Link
                     href={`/dashboard/trips/${trip.id}`}
-                    className="flex items-center justify-between gap-2 rounded-lg px-2 py-2 transition hover:bg-[#faf3e6]"
+                    className="flex items-center justify-between gap-2 rounded-lg px-2 py-2 transition hover:bg-gr-cream"
                   >
                     <span className="min-w-0">
                       <span className="block truncate text-sm font-medium text-slate-900">{trip.title}</span>
@@ -312,13 +312,13 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
               ))}
             </ul>
           )}
-          <a href="#calendario" className="mt-3 inline-block text-xs font-medium text-[#233c5e] hover:underline">
+          <a href="#calendario" className="mt-3 inline-block text-xs font-medium text-gr-primary hover:underline">
             Vai al calendario completo ↓
           </a>
         </section>
 
-        <section className="rounded-2xl border border-[#e6d7bb] bg-gradient-to-b from-white to-[#faf7ee] p-5 shadow-sm">
-          <h2 className="mb-3 border-b border-[#e6d7bb] pb-3 text-xl font-medium text-[#233c5e]">Promemoria da fare</h2>
+        <section className="rounded-2xl border border-gr-line bg-gradient-to-b from-white to-gr-paper p-5 shadow-sm">
+          <h2 className="mb-3 border-b border-gr-line pb-3 text-xl font-medium text-gr-primary">Promemoria da fare</h2>
           {!pendingItems || pendingItems.length === 0 ? (
             <p className="text-sm text-slate-500">Nessun promemoria aperto.</p>
           ) : (
@@ -327,7 +327,7 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
                 <li key={item.id}>
                   <Link
                     href={`/dashboard/trips/${item.trip_id}`}
-                    className="flex items-center justify-between gap-2 rounded-lg px-2 py-2 transition hover:bg-[#faf3e6]"
+                    className="flex items-center justify-between gap-2 rounded-lg px-2 py-2 transition hover:bg-gr-cream"
                   >
                     <span className="min-w-0 truncate text-sm text-slate-700">{item.label}</span>
                     {item.trips?.title && (
@@ -342,7 +342,7 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
       </div>
 
       <section id="calendario" data-tour="calendar" className="scroll-mt-24">
-        <h2 className="mb-1 text-xl font-medium text-[#233c5e]">Calendario delle partenze</h2>
+        <h2 className="mb-1 text-xl font-medium text-gr-primary">Calendario delle partenze</h2>
         <p className="mb-4 text-sm text-slate-500">Tutte le partenze (✈) e i rientri (↩) dei tuoi viaggi, mese per mese.</p>
         <DepartureCalendar trips={allTrips} />
       </section>
@@ -351,7 +351,7 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
           <Plane size={24} className="mx-auto mb-2 text-slate-300" />
           <p className="text-slate-500">Nessun viaggio ancora. Puoi cominciare da zero oppure incollare il testo di un itinerario che hai già.</p>
-          <Link href="/dashboard/trips/new" className="mt-2 inline-block text-sm font-medium text-[#233c5e] hover:underline">
+          <Link href="/dashboard/trips/new" className="mt-2 inline-block text-sm font-medium text-gr-primary hover:underline">
             Crea il primo viaggio
           </Link>
         </div>

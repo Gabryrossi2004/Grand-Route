@@ -40,6 +40,19 @@ const sections: Section[] = [
         ),
       },
       {
+        id: "colori",
+        title: "I colori del gestionale",
+        body: (
+          <>
+            Da <strong>Impostazioni → Colori del gestionale</strong> (anche dal menu Account) un titolare sceglie il <strong>tema</strong>
+            (Grand Route, Salvia, Bordeaux, Petrolio, Terracotta, Oceano oppure il <strong>colore del brand</strong> dell&apos;agenzia) e lo
+            <strong> sfondo</strong>: Sabbia, caldo, o Bianco, più essenziale. L&apos;anteprima cambia subito; con <strong>Salva i colori</strong>
+            il gestionale cambia per tutto il team. Se un colore è troppo chiaro per leggere bene le scritte, Grand Route lo scurisce un po&apos;
+            da solo. Le pagine che ricevono i clienti non cambiano: restano con il logo e il colore della tua agenzia.
+          </>
+        ),
+      },
+      {
         id: "profilo",
         title: "Nome agenzia, colore e logo",
         body: (
@@ -960,7 +973,7 @@ export default function GuidaPage() {
         <ArrowLeft size={14} /> Impostazioni
       </Link>
 
-      <h1 className="mb-2 text-3xl font-medium tracking-tight text-[#233c5e]">
+      <h1 className="mb-2 text-3xl font-medium tracking-tight text-gr-primary">
         Guida all&apos;uso del gestionale
       </h1>
       <p className="mb-8 pl-4 text-base text-slate-500">
@@ -968,12 +981,12 @@ export default function GuidaPage() {
         che arriva al cliente, e poi l&apos;assistente Zefiro, l&apos;Atlante, l&apos;Operativo e gli strumenti per i clienti.
       </p>
 
-      <nav className="mb-10 rounded-2xl border border-[#e6d7bb] bg-white p-6">
+      <nav className="mb-10 rounded-2xl border border-gr-line bg-white p-6">
         <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-500">Indice</p>
         <ol className="grid gap-2 text-base sm:grid-cols-2">
           {sections.map((section) => (
             <li key={section.id}>
-              <a href={`#${section.id}`} className="text-[#233c5e] hover:underline">
+              <a href={`#${section.id}`} className="text-gr-primary hover:underline">
                 {section.title}
               </a>
             </li>
@@ -987,7 +1000,7 @@ export default function GuidaPage() {
             <h2 className="mb-2 text-2xl font-semibold text-slate-900">{section.title}</h2>
             {section.intro && <p className="mb-6 text-base leading-relaxed text-slate-600">{section.intro}</p>}
 
-            <div className="flex flex-col gap-10 border-l-2 border-[#f2e2c4] pl-6">
+            <div className="flex flex-col gap-10 border-l-2 border-gr-sand pl-6">
               {section.steps.map((step) => (
                 <div key={step.id} id={step.id} className="scroll-mt-20">
                   <h3 className="mb-2 text-lg font-semibold text-slate-800">{step.title}</h3>
@@ -997,7 +1010,7 @@ export default function GuidaPage() {
                       {step.images.map((image) => (
                         <figure
                           key={image.src}
-                          className="overflow-hidden rounded-xl border border-[#e6d7bb] bg-slate-50 shadow-sm"
+                          className="overflow-hidden rounded-xl border border-gr-line bg-slate-50 shadow-sm"
                         >
                           <Image
                             src={image.src}
@@ -1007,7 +1020,7 @@ export default function GuidaPage() {
                             className="w-full"
                             sizes="(max-width: 768px) 100vw, 900px"
                           />
-                          <figcaption className="border-t border-[#e6d7bb] bg-white px-3 py-2.5 text-sm text-slate-500">
+                          <figcaption className="border-t border-gr-line bg-white px-3 py-2.5 text-sm text-slate-500">
                             {image.caption}
                           </figcaption>
                         </figure>
@@ -1021,7 +1034,7 @@ export default function GuidaPage() {
         ))}
       </div>
 
-      <div className="mt-14 rounded-2xl border border-[#e6d7bb] bg-gradient-to-b from-white to-[#faf7ec] p-6 text-center">
+      <div className="mt-14 rounded-2xl border border-gr-line bg-gradient-to-b from-white to-[#faf7ec] p-6 text-center">
         <p className="text-base text-slate-600">
           Hai ancora dubbi su qualcosa? Questa guida si aggiorna insieme al gestionale: se manca una spiegazione,
           segnalacelo.

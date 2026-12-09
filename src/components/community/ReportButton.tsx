@@ -27,7 +27,7 @@ export default function ReportButton({ groupId, postId, commentId }: { groupId: 
         <Flag size={12} /> Segnala
       </button>
       {open && (
-        <div className="absolute right-0 z-20 mt-1 w-64 rounded-xl border border-[#e6d7bb] bg-white p-3 shadow-lg">
+        <div className="absolute right-0 z-20 mt-1 w-64 rounded-xl border border-gr-line bg-white p-3 shadow-lg">
           <p className="mb-2 text-xs font-semibold text-slate-800">Perché lo segnali?</p>
           <select value={reason} onChange={(e) => setReason(e.target.value)} className="mb-2 w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs">
             {REASONS.map((r) => (

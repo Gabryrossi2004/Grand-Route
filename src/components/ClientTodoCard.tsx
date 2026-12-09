@@ -6,9 +6,9 @@ import type { TodoItem } from "@/lib/clientTodo";
 export default function ClientTodoCard({ items, title, hint }: { items: TodoItem[]; title: string; hint: string }) {
   if (items.length === 0) return null;
   return (
-    <section className="mb-6 rounded-2xl border border-[#e6d7bb] bg-white p-4 shadow-sm" aria-label={title}>
-      <h2 className="flex items-center gap-2 text-base font-semibold text-[#233c5e]">
-        <ClipboardCheck size={18} className="text-[#c58f2d]" aria-hidden /> {title}
+    <section className="mb-6 rounded-2xl border border-gr-line bg-white p-4 shadow-sm" aria-label={title}>
+      <h2 className="flex items-center gap-2 text-base font-semibold text-gr-primary">
+        <ClipboardCheck size={18} className="text-gr-accent-strong" aria-hidden /> {title}
       </h2>
       <ul className="mt-2 space-y-2">
         {items.map((i) => (
@@ -16,7 +16,7 @@ export default function ClientTodoCard({ items, title, hint }: { items: TodoItem
             <Link
               href={i.href}
               className={`flex items-start gap-2 rounded-xl px-3 py-2.5 text-sm leading-snug text-slate-800 transition active:scale-[0.99] ${
-                i.tone === "alert" ? "bg-red-50 hover:bg-red-100" : i.tone === "warn" ? "bg-amber-50 hover:bg-amber-100" : "bg-[#faf3e6] hover:bg-[#f4ead4]"
+                i.tone === "alert" ? "bg-red-50 hover:bg-red-100" : i.tone === "warn" ? "bg-amber-50 hover:bg-amber-100" : "bg-gr-cream hover:bg-[#f4ead4]"
               }`}
             >
               {i.tone !== "info" && <AlertTriangle size={16} className={`mt-0.5 shrink-0 ${i.tone === "alert" ? "text-red-700" : "text-amber-700"}`} aria-hidden />}

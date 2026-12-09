@@ -84,8 +84,8 @@ export default function ClientFiles({
   if (mode === "client" && !allowed && rows.length === 0) return null;
 
   return (
-    <section className="mt-4 rounded-xl border border-[#e6d7bb] bg-white p-4" aria-label={mode === "agency" ? t("files.agencyTitle") : t("files.title")}>
-      <h3 className="text-base font-semibold text-[#233c5e]">{mode === "agency" ? t("files.agencyTitle") : t("files.title")}</h3>
+    <section className="mt-4 rounded-xl border border-gr-line bg-white p-4" aria-label={mode === "agency" ? t("files.agencyTitle") : t("files.title")}>
+      <h3 className="text-base font-semibold text-gr-primary">{mode === "agency" ? t("files.agencyTitle") : t("files.title")}</h3>
       {mode === "client" && allowed && (
         <>
           <p className="mt-1 text-sm text-slate-600">{t("files.intro", { agency: agency || "—" })}</p>
@@ -102,7 +102,7 @@ export default function ClientFiles({
               type="button"
               disabled={busy || rows.length >= 8}
               onClick={() => input.current?.click()}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#233c5e] px-4 text-sm font-semibold text-white disabled:opacity-60"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gr-primary px-4 text-sm font-semibold text-white disabled:opacity-60"
             >
               {busy ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />} {busy ? t("files.uploading") : t("files.choose")}
             </button>
@@ -115,10 +115,10 @@ export default function ClientFiles({
       {rows.length === 0 ? (
         mode === "agency" && <p className="mt-2 text-sm text-slate-500">{t("files.agencyEmpty")}</p>
       ) : (
-        <ul className="mt-3 divide-y divide-[#f2e2c4]">
+        <ul className="mt-3 divide-y divide-gr-sand">
           {rows.map((r) => (
             <li key={r.id} className="flex flex-wrap items-center gap-2 py-2">
-              <FileText size={16} className="shrink-0 text-[#c58f2d]" aria-hidden />
+              <FileText size={16} className="shrink-0 text-gr-accent-strong" aria-hidden />
               <span className="min-w-0 flex-1 text-sm">
                 <span className="block truncate font-medium text-slate-800">{r.title}</span>
                 <span className="block text-xs text-slate-500">
@@ -127,7 +127,7 @@ export default function ClientFiles({
                 </span>
               </span>
               {r.url && (
-                <a href={r.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-[#e6d7bb] px-3 text-sm font-medium text-[#233c5e] hover:bg-[#faf3e6]">
+                <a href={r.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-gr-line px-3 text-sm font-medium text-gr-primary hover:bg-gr-cream">
                   <ExternalLink size={14} /> {t("files.open")}
                 </a>
               )}

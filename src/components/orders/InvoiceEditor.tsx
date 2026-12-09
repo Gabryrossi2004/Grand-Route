@@ -20,7 +20,7 @@ import {
 } from "@/lib/invoicing/engine";
 import { fmtMoney } from "@/lib/orders/shared";
 
-const input = "w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm outline-none focus:border-[#cda876]";
+const input = "w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm outline-none focus:border-gr-accent";
 
 // Bozza della fattura: tutto già compilato, si può ritoccare. I conti si rifanno da soli ad ogni modifica.
 export default function InvoiceEditor({
@@ -84,7 +84,7 @@ export default function InvoiceEditor({
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-3 rounded-2xl border border-[#e6d7bb] bg-white p-4 sm:grid-cols-3">
+      <div className="grid gap-3 rounded-2xl border border-gr-line bg-white p-4 sm:grid-cols-3">
         <div>
           <label className="mb-1 block text-sm font-medium text-slate-700" htmlFor="inv-number">Numero</label>
           <input id="inv-number" value={number} onChange={(e) => setNumber(e.target.value)} maxLength={20} className={input} />
@@ -104,11 +104,11 @@ export default function InvoiceEditor({
         </div>
       </div>
 
-      <div className="rounded-2xl border border-[#e6d7bb] bg-white p-4">
-        <p className="text-sm font-semibold text-[#233c5e]">Righe {credit ? "della nota di credito" : "della fattura"}</p>
+      <div className="rounded-2xl border border-gr-line bg-white p-4">
+        <p className="text-sm font-semibold text-gr-primary">Righe {credit ? "della nota di credito" : "della fattura"}</p>
         <div className="mt-3 space-y-3">
           {contentLines.map((l) => (
-            <div key={l.id} className="rounded-xl border border-[#f2e2c4] p-3">
+            <div key={l.id} className="rounded-xl border border-gr-sand p-3">
               <div className="flex gap-2">
                 <textarea value={l.description} onChange={(e) => setLine(l.id, { description: e.target.value })} rows={2} maxLength={1000} className={input} aria-label="Descrizione" />
                 <button type="button" onClick={() => setLines(contentLines.filter((x) => x.id !== l.id))} className="self-start rounded-md p-2 text-slate-400 hover:text-red-600" aria-label="Togli la riga"><Trash2 size={16} /></button>
@@ -139,11 +139,11 @@ export default function InvoiceEditor({
             </div>
           ))}
         </div>
-        <button type="button" onClick={addLine} className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-[#233c5e] underline"><Plus size={14} /> Aggiungi una riga</button>
+        <button type="button" onClick={addLine} className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-gr-primary underline"><Plus size={14} /> Aggiungi una riga</button>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-[1fr_18rem]">
-        <div className="space-y-3 rounded-2xl border border-[#e6d7bb] bg-white p-4">
+        <div className="space-y-3 rounded-2xl border border-gr-line bg-white p-4">
           <label className="flex items-start gap-2 text-sm text-slate-700">
             <input type="checkbox" checked={doc.bollo} onChange={(e) => setLines(contentLines, e.target.checked)} className="mt-0.5" />
             <span>
@@ -177,12 +177,12 @@ export default function InvoiceEditor({
             <textarea id="inv-notes" value={doc.notes ?? ""} onChange={(e) => setDoc((d) => ({ ...d, notes: e.target.value }))} rows={3} maxLength={1200} className={input} />
           </div>
         </div>
-        <div className="h-fit rounded-2xl bg-[#faf3e6] p-4 text-sm">
+        <div className="h-fit rounded-2xl bg-gr-cream p-4 text-sm">
           <p className="flex justify-between"><span>Imponibile</span><span>{fmtMoney(totals.imponibile, currency)}</span></p>
           <p className="flex justify-between"><span>IVA</span><span>{fmtMoney(totals.iva, currency)}</span></p>
-          <p className="mt-1 flex justify-between border-t border-[#e6d7bb] pt-1 font-semibold"><span>Totale</span><span>{fmtMoney(totals.totale, currency)}</span></p>
+          <p className="mt-1 flex justify-between border-t border-gr-line pt-1 font-semibold"><span>Totale</span><span>{fmtMoney(totals.totale, currency)}</span></p>
           {totals.ritenuta > 0 && <p className="flex justify-between text-slate-600"><span>Ritenuta</span><span>− {fmtMoney(totals.ritenuta, currency)}</span></p>}
-          <p className="mt-1 flex justify-between border-t border-[#e6d7bb] pt-1 text-base font-semibold text-[#233c5e]"><span>Da pagare</span><span>{fmtMoney(totals.netto, currency)}</span></p>
+          <p className="mt-1 flex justify-between border-t border-gr-line pt-1 text-base font-semibold text-gr-primary"><span>Da pagare</span><span>{fmtMoney(totals.netto, currency)}</span></p>
         </div>
       </div>
 
@@ -190,8 +190,8 @@ export default function InvoiceEditor({
         <div className="space-y-1 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm">
           {errors.map((p) => <p key={p.text} className="flex gap-2 text-red-700"><AlertTriangle size={15} className="mt-0.5 shrink-0" /> {p.text}</p>)}
           {warnings.map((p) => <p key={p.text} className="flex gap-2 text-amber-800"><AlertTriangle size={15} className="mt-0.5 shrink-0" /> {p.text}</p>)}
-          {errors.some((p) => p.text.includes("profilo")) && <Link href="/rete/profilo" className="inline-block font-medium text-[#233c5e] underline">Apri il profilo</Link>}
-          {errors.some((p) => p.text.includes("impostazioni")) && <Link href="/rete/fatture/impostazioni" className="ml-3 inline-block font-medium text-[#233c5e] underline">Apri le impostazioni di fatturazione</Link>}
+          {errors.some((p) => p.text.includes("profilo")) && <Link href="/rete/profilo" className="inline-block font-medium text-gr-primary underline">Apri il profilo</Link>}
+          {errors.some((p) => p.text.includes("impostazioni")) && <Link href="/rete/fatture/impostazioni" className="ml-3 inline-block font-medium text-gr-primary underline">Apri le impostazioni di fatturazione</Link>}
         </div>
       )}
       {errors.length === 0 && <p className="flex items-center gap-2 text-sm text-emerald-700"><CheckCircle2 size={16} /> Tutto a posto per emettere {what}.</p>}
@@ -200,21 +200,21 @@ export default function InvoiceEditor({
       {saved && <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{saved}</p>}
 
       {confirmEmit ? (
-        <div className="rounded-2xl border border-[#233c5e] bg-white p-4 text-sm text-slate-700">
-          <p className="font-semibold text-[#233c5e]">Emettere {what} {number}?</p>
+        <div className="rounded-2xl border border-gr-primary bg-white p-4 text-sm text-slate-700">
+          <p className="font-semibold text-gr-primary">Emettere {what} {number}?</p>
           <p className="mt-1">
             Dopo non si può più modificare (per correggerla serve una nota di credito). Il cliente la vede subito su Grand Route con il dettaglio dei servizi.
             Poi <strong>scarica il file XML e caricalo</strong> sul portale «Fatture e Corrispettivi» dell&apos;Agenzia delle Entrate o nel tuo programma di fatturazione: la fattura è valida solo dopo l&apos;invio allo SDI.
           </p>
           <div className="mt-3 flex gap-2">
-            <button type="button" disabled={pending} onClick={() => persist(true)} className="rounded-full bg-[#233c5e] px-5 py-2 font-semibold text-white disabled:opacity-50">{pending ? "Emissione…" : "Sì, emetti"}</button>
+            <button type="button" disabled={pending} onClick={() => persist(true)} className="rounded-full bg-gr-primary px-5 py-2 font-semibold text-white disabled:opacity-50">{pending ? "Emissione…" : "Sì, emetti"}</button>
             <button type="button" onClick={() => setConfirmEmit(false)} className="rounded-full px-4 py-2 font-medium text-slate-600">Indietro</button>
           </div>
         </div>
       ) : (
         <div className="flex flex-wrap gap-2">
           <button type="button" disabled={pending || errors.length > 0} onClick={() => setConfirmEmit(true)} className="rounded-full bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50">{credit ? "Emetti la nota di credito" : "Emetti la fattura"}</button>
-          <button type="button" disabled={pending} onClick={() => persist(false)} className="rounded-full border border-[#233c5e] px-5 py-2.5 text-sm font-semibold text-[#233c5e] disabled:opacity-50">Salva la bozza</button>
+          <button type="button" disabled={pending} onClick={() => persist(false)} className="rounded-full border border-gr-primary px-5 py-2.5 text-sm font-semibold text-gr-primary disabled:opacity-50">Salva la bozza</button>
           <a href={`/stampa/fattura/${id}`} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-medium text-slate-600 underline"><Printer size={15} /> Anteprima di stampa (dell&apos;ultima versione salvata)</a>
           <button
             type="button"

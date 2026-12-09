@@ -37,8 +37,8 @@ function Included({ hasEmergency }: { hasEmergency: boolean }) {
   return (
     <ul className="grid gap-3 sm:grid-cols-2">
       {items.map(({ icon: Icon, title, text }) => (
-        <li key={title} className="flex gap-3 rounded-2xl border border-[#e6d7bb] bg-white p-4">
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#faf3e6] text-[#c58f2d]">
+        <li key={title} className="flex gap-3 rounded-2xl border border-gr-line bg-white p-4">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gr-cream text-gr-accent-strong">
             <Icon size={18} />
           </span>
           <span>
@@ -61,13 +61,13 @@ export default async function ClientBenefitsPage() {
   return (
     <div className="flex flex-col gap-8">
       <div>
-        <h1 className="text-3xl font-medium tracking-tight text-[#233c5e]">I tuoi vantaggi</h1>
+        <h1 className="text-3xl font-medium tracking-tight text-gr-primary">I tuoi vantaggi</h1>
         <p className="mt-1 text-sm text-slate-600">Cosa hai in più viaggiando con la tua agenzia.</p>
       </div>
 
       {agencies.length === 0 && (
         <section>
-          <h2 className="mb-3 text-lg font-semibold text-[#233c5e]">Inclusi nel tuo viaggio</h2>
+          <h2 className="mb-3 text-lg font-semibold text-gr-primary">Inclusi nel tuo viaggio</h2>
           <Included hasEmergency={false} />
         </section>
       )}
@@ -85,7 +85,7 @@ export default async function ClientBenefitsPage() {
         return (
           <div key={i} className="flex flex-col gap-6">
             {agencies.length > 1 && (
-              <p className="flex items-center gap-2 text-sm font-semibold text-[#756548]">
+              <p className="flex items-center gap-2 text-sm font-semibold text-gr-muted">
                 {a.logo_url && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={a.logo_url} alt="" className="h-7 w-7 rounded-lg bg-white object-contain p-0.5" />
@@ -95,7 +95,7 @@ export default async function ClientBenefitsPage() {
             )}
 
             {a.enabled && (
-              <section className="overflow-hidden rounded-3xl bg-gradient-to-br from-[#233c5e] to-[#34527c] p-6 text-white">
+              <section className="overflow-hidden rounded-3xl bg-gradient-to-br from-gr-primary to-gr-primary-soft p-6 text-white">
                 <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-white/70">
                   <Gift size={14} /> Programma fedeltà{a.agency_name ? ` di ${a.agency_name}` : ""}
                 </p>
@@ -120,12 +120,12 @@ export default async function ClientBenefitsPage() {
 
             {offers.length > 0 && (
               <section>
-                <h2 className="mb-3 text-lg font-semibold text-[#233c5e]">Offerte riservate a te</h2>
+                <h2 className="mb-3 text-lg font-semibold text-gr-primary">Offerte riservate a te</h2>
                 <ul className="flex flex-col gap-3">
                   {offers.map((o) => (
                     <li key={o.id} className="rounded-2xl border border-[#e3b04b] bg-white p-4">
                       <p className="font-semibold text-slate-900">{o.title}</p>
-                      {o.valid_until && <p className="text-xs text-[#a87a1e]">Valida fino al {dateIt(o.valid_until)}</p>}
+                      {o.valid_until && <p className="text-xs text-gr-accent-text">Valida fino al {dateIt(o.valid_until)}</p>}
                       {o.body && <p className="mt-1 whitespace-pre-wrap text-sm text-slate-600">{o.body}</p>}
                       <p className="mt-2 text-xs text-slate-500">Per richiederla scrivi alla tua agenzia dalla chat del viaggio.</p>
                     </li>
@@ -136,12 +136,12 @@ export default async function ClientBenefitsPage() {
 
             {deals.length > 0 && (
               <section>
-                <h2 className="mb-1 text-lg font-semibold text-[#233c5e]">Convenzioni nei luoghi dei tuoi viaggi</h2>
+                <h2 className="mb-1 text-lg font-semibold text-gr-primary">Convenzioni nei luoghi dei tuoi viaggi</h2>
                 <p className="mb-3 text-sm text-slate-600">Vantaggi con i partner della tua agenzia sul posto.</p>
                 <ul className="grid gap-3 sm:grid-cols-2">
                   {deals.map((o) => (
-                    <li key={o.id} className="rounded-2xl border border-[#e6d7bb] bg-white p-4">
-                      <p className="text-xs font-semibold text-[#a87a1e]">
+                    <li key={o.id} className="rounded-2xl border border-gr-line bg-white p-4">
+                      <p className="text-xs font-semibold text-gr-accent-text">
                         {o.country_code ? `${flagOf(o.country_code)} ${nameItOfCode(o.country_code)}` : "Tutti i viaggi"}
                         {o.place ? ` · ${o.place}` : ""}
                       </p>
@@ -154,13 +154,13 @@ export default async function ClientBenefitsPage() {
             )}
 
             <section>
-              <h2 className="mb-3 text-lg font-semibold text-[#233c5e]">Inclusi nel tuo viaggio</h2>
+              <h2 className="mb-3 text-lg font-semibold text-gr-primary">Inclusi nel tuo viaggio</h2>
               <Included hasEmergency={a.has_emergency} />
             </section>
 
             {code && (
               <section className="rounded-2xl border border-[#e3b04b] bg-white p-5">
-                <h2 className="text-lg font-semibold text-[#233c5e]">Presenta un amico</h2>
+                <h2 className="text-lg font-semibold text-gr-primary">Presenta un amico</h2>
                 <p className="mb-3 mt-1 text-sm text-slate-600">
                   Manda il tuo link a chi vuole partire: lascia i suoi contatti e {a.agency_name || "l'agenzia"} lo richiama.
                   {a.enabled && Number(a.referral_bonus) > 0 ? ` Se diventa cliente ricevi ${Number(a.referral_bonus)} punti.` : ""}
@@ -171,10 +171,10 @@ export default async function ClientBenefitsPage() {
 
             {a.enabled && levels.length > 1 && (
               <section>
-                <h2 className="mb-3 text-lg font-semibold text-[#233c5e]">I livelli</h2>
+                <h2 className="mb-3 text-lg font-semibold text-gr-primary">I livelli</h2>
                 <ul className="flex flex-col gap-2">
                   {levels.map((l) => (
-                    <li key={l.name} className={`rounded-xl border p-3 text-sm ${current?.name === l.name ? "border-[#233c5e] bg-[#233c5e]/5" : "border-[#e6d7bb] bg-white"}`}>
+                    <li key={l.name} className={`rounded-xl border p-3 text-sm ${current?.name === l.name ? "border-gr-primary bg-gr-primary/5" : "border-gr-line bg-white"}`}>
                       <span className="font-semibold text-slate-900">{l.name}</span> <span className="text-slate-500">· da {l.min} punti</span>
                       <span className="block text-slate-600">{l.perks}</span>
                     </li>
@@ -185,8 +185,8 @@ export default async function ClientBenefitsPage() {
 
             {a.enabled && a.history.length > 0 && (
               <section>
-                <h2 className="mb-2 text-lg font-semibold text-[#233c5e]">Bonus e premi</h2>
-                <ul className="divide-y divide-[#f0e6d2] rounded-2xl border border-[#e6d7bb] bg-white px-4 text-sm">
+                <h2 className="mb-2 text-lg font-semibold text-gr-primary">Bonus e premi</h2>
+                <ul className="divide-y divide-[#f0e6d2] rounded-2xl border border-gr-line bg-white px-4 text-sm">
                   {a.history.map((h, k) => (
                     <li key={k} className="flex justify-between gap-2 py-2">
                       <span>{h.reason}</span>

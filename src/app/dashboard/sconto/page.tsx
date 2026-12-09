@@ -25,11 +25,11 @@ export default async function RottaPage() {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
       <div>
-        <Link href="/dashboard" className="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-[#233c5e]">
+        <Link href="/dashboard" className="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-gr-primary">
           <ArrowLeft size={15} aria-hidden /> Home
         </Link>
         <p className="eyebrow mt-3">Sconto sul piano</p>
-        <h1 className="mt-1 text-3xl font-medium tracking-tight text-[#233c5e] sm:text-4xl">Sconto Rotta</h1>
+        <h1 className="mt-1 text-3xl font-medium tracking-tight text-gr-primary sm:text-4xl">Sconto Rotta</h1>
         <p className="mt-2 text-sm text-slate-600">
           Più viaggi verificati hai su Grand Route, più lo sconto sul tuo piano. Lo sconto si applicherà quando partiranno i piani a pagamento: intanto i viaggi si contano già.
         </p>
@@ -41,14 +41,14 @@ export default async function RottaPage() {
         </p>
       ) : (
         <>
-          <section className="rounded-2xl border border-[#e6d7bb] bg-white p-5 shadow-sm">
+          <section className="rounded-2xl border border-gr-line bg-white p-5 shadow-sm">
             <div className="grid grid-cols-3 gap-3 text-center">
               <div>
-                <p className="font-[family-name:var(--font-display)] text-3xl font-medium text-[#233c5e]">{s.verified}</p>
+                <p className="font-[family-name:var(--font-display)] text-3xl font-medium text-gr-primary">{s.verified}</p>
                 <p className="text-xs text-slate-500">viaggi verificati</p>
               </div>
               <div>
-                <p className="font-[family-name:var(--font-display)] text-3xl font-medium text-[#233c5e]">−{s.discount}%</p>
+                <p className="font-[family-name:var(--font-display)] text-3xl font-medium text-gr-primary">−{s.discount}%</p>
                 <p className="text-xs text-slate-500">sconto raggiunto</p>
               </div>
               <div>
@@ -64,8 +64,8 @@ export default async function RottaPage() {
             </p>
           </section>
 
-          <section className="rounded-2xl border border-[#e6d7bb] bg-[#faf3e6]/60 p-5 text-sm text-slate-700">
-            <h2 className="text-base font-semibold text-[#233c5e]">Quando un viaggio conta</h2>
+          <section className="rounded-2xl border border-gr-line bg-gr-cream/60 p-5 text-sm text-slate-700">
+            <h2 className="text-base font-semibold text-gr-primary">Quando un viaggio conta</h2>
             <ul className="mt-2 list-disc space-y-1 pl-5">
               <li>l&apos;itinerario è in stadio <strong>Finale</strong> e il rientro è già avvenuto (negli ultimi 12 mesi);</li>
               <li>il viaggio ha un <strong>cliente con un account</strong> nell&apos;area clienti, con un&apos;email diversa dalla tua;</li>
@@ -76,12 +76,12 @@ export default async function RottaPage() {
 
           {pending.length > 0 && (
             <section>
-              <h2 className="mb-2 flex items-center gap-2 text-lg font-semibold text-[#233c5e]"><Clock size={18} className="text-amber-700" aria-hidden /> In attesa di conferma</h2>
+              <h2 className="mb-2 flex items-center gap-2 text-lg font-semibold text-gr-primary"><Clock size={18} className="text-amber-700" aria-hidden /> In attesa di conferma</h2>
               <ul className="flex flex-col gap-2">
                 {pending.map((r) => (
-                  <li key={r.trip_id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#e6d7bb] bg-white p-3.5">
+                  <li key={r.trip_id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gr-line bg-white p-3.5">
                     <div className="min-w-0">
-                      <Link href={`/dashboard/trips/${r.trip_id}`} className="block truncate font-medium text-[#233c5e] hover:underline">{r.title}</Link>
+                      <Link href={`/dashboard/trips/${r.trip_id}`} className="block truncate font-medium text-gr-primary hover:underline">{r.title}</Link>
                       <p className="text-xs text-slate-500">{r.client_name} · rientro {dayIt(r.end_day)}</p>
                     </div>
                     <ReminderButton tripId={r.trip_id} sentAt={r.reminder_sent_at} />
@@ -92,15 +92,15 @@ export default async function RottaPage() {
           )}
 
           <section>
-            <h2 className="mb-2 flex items-center gap-2 text-lg font-semibold text-[#233c5e]"><CheckCircle2 size={18} className="text-emerald-600" aria-hidden /> Verificati</h2>
+            <h2 className="mb-2 flex items-center gap-2 text-lg font-semibold text-gr-primary"><CheckCircle2 size={18} className="text-emerald-600" aria-hidden /> Verificati</h2>
             {verified.length === 0 ? (
-              <p className="rounded-xl border border-dashed border-[#e6d7bb] bg-white/70 p-4 text-sm text-slate-500">Ancora nessun viaggio verificato.</p>
+              <p className="rounded-xl border border-dashed border-gr-line bg-white/70 p-4 text-sm text-slate-500">Ancora nessun viaggio verificato.</p>
             ) : (
               <ul className="flex flex-col gap-2">
                 {verified.map((r) => (
-                  <li key={r.trip_id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#e6d7bb] bg-white p-3.5">
+                  <li key={r.trip_id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-gr-line bg-white p-3.5">
                     <div className="min-w-0">
-                      <Link href={`/dashboard/trips/${r.trip_id}`} className="block truncate font-medium text-[#233c5e] hover:underline">{r.title}</Link>
+                      <Link href={`/dashboard/trips/${r.trip_id}`} className="block truncate font-medium text-gr-primary hover:underline">{r.title}</Link>
                       <p className="text-xs text-slate-500">{r.client_name} · rientro {dayIt(r.end_day)}</p>
                     </div>
                     <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800">
@@ -114,12 +114,12 @@ export default async function RottaPage() {
 
           {others.length > 0 && (
             <section>
-              <h2 className="mb-2 flex items-center gap-2 text-lg font-semibold text-[#233c5e]"><XCircle size={18} className="text-slate-400" aria-hidden /> Non contano</h2>
+              <h2 className="mb-2 flex items-center gap-2 text-lg font-semibold text-gr-primary"><XCircle size={18} className="text-slate-400" aria-hidden /> Non contano</h2>
               <ul className="flex flex-col gap-2">
                 {others.map((r) => (
-                  <li key={r.trip_id} className="rounded-xl border border-[#e6d7bb] bg-white/70 p-3.5">
+                  <li key={r.trip_id} className="rounded-xl border border-gr-line bg-white/70 p-3.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <Link href={`/dashboard/trips/${r.trip_id}`} className="min-w-0 truncate font-medium text-[#233c5e] hover:underline">{r.title}</Link>
+                      <Link href={`/dashboard/trips/${r.trip_id}`} className="min-w-0 truncate font-medium text-gr-primary hover:underline">{r.title}</Link>
                       <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">{STATE_TEXT[r.state].label}</span>
                     </div>
                     <p className="mt-1 text-xs text-slate-500">{r.client_name} · rientro {dayIt(r.end_day)} — {STATE_TEXT[r.state].why}</p>

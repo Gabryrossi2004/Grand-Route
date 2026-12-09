@@ -13,12 +13,12 @@ export default async function ModuleOffNotice({ id }: { id: ModuleId }) {
   if (isModuleOn((data as { ai_preferences?: unknown } | null)?.ai_preferences, id)) return null;
   const label = MODULES.find((m) => m.id === id)?.label ?? "Questa funzione";
   return (
-    <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#e6d7bb] bg-[#faf3e6] px-4 py-3 text-sm text-[#6b5f4a]">
+    <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gr-line bg-gr-cream px-4 py-3 text-sm text-gr-muted-2">
       <span>
-        <strong className="text-[#233c5e]">{label}</strong> è spenta per la tua agenzia: non compare nel menu, ma i dati sono tutti qui.
+        <strong className="text-gr-primary">{label}</strong> è spenta per la tua agenzia: non compare nel menu, ma i dati sono tutti qui.
       </span>
       {team.isTitolare && (
-        <Link href="/dashboard/settings#funzioni" className="font-medium text-[#233c5e] underline underline-offset-2">
+        <Link href="/dashboard/settings#funzioni" className="font-medium text-gr-primary underline underline-offset-2">
           Riaccendila nelle Impostazioni
         </Link>
       )}

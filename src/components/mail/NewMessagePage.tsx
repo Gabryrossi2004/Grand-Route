@@ -12,7 +12,7 @@ export default async function NewMessagePage({ base, a, oggetto }: { base: strin
   return (
     <div>
       <Link href={base} className="mb-3 flex w-fit items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-800"><ArrowLeft size={14} /> Posta</Link>
-      <h1 className="mb-4 text-3xl text-[#233c5e]">Nuovo messaggio</h1>
+      <h1 className="mb-4 text-3xl text-gr-primary">Nuovo messaggio</h1>
       <Composer base={base} partners={partners} initialTo={to} initialSubject={(oggetto ?? "").slice(0, 200)} />
     </div>
   );

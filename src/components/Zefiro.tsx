@@ -49,10 +49,10 @@ export default function Zefiro({
 // una risposta (generazione, suggerimenti, esempi).
 export function ZefiroThinking({ title, hint }: { title: string; hint?: string }) {
   return (
-    <div className="flex items-center gap-4 rounded-xl border border-[#e6d7bb] bg-[#faf3e6]/70 px-4 py-3" role="status">
+    <div className="flex items-center gap-4 rounded-xl border border-gr-line bg-gr-cream/70 px-4 py-3" role="status">
       <Zefiro size={84} state="thinking" className="shrink-0" />
       <div>
-        <p className="text-sm font-semibold text-[#233c5e]">{title}</p>
+        <p className="text-sm font-semibold text-gr-primary">{title}</p>
         {hint && <p className="mt-0.5 text-xs text-slate-600">{hint}</p>}
       </div>
     </div>

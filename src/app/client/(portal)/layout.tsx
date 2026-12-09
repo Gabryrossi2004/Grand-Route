@@ -15,16 +15,16 @@ export default async function ClientPortalLayout({ children }: { children: React
   return (
     <div
       data-ui="client"
-      className="relative min-h-screen bg-gradient-to-br from-[#faf3e6] via-[#f7efdd] to-[#edddb8]"
+      className="relative min-h-screen bg-gradient-to-br from-gr-cream via-gr-bg-mid to-gr-bg-end"
     >
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-        <div className="absolute -top-32 left-[-8%] h-96 w-96 rounded-full bg-[#233c5e]/10 blur-3xl" />
-        <div className="absolute bottom-[-15%] right-[-8%] h-96 w-96 rounded-full bg-[#cda876]/20 blur-3xl" />
+        <div className="absolute -top-32 left-[-8%] h-96 w-96 rounded-full bg-gr-primary/10 blur-3xl" />
+        <div className="absolute bottom-[-15%] right-[-8%] h-96 w-96 rounded-full bg-gr-accent/20 blur-3xl" />
       </div>
-      <HeaderAutoHide className="bg-[#faf3e6]/80 backdrop-blur">
+      <HeaderAutoHide className="bg-gr-cream/80 backdrop-blur">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-4 sm:py-4">
-          <Link href="/client" className="flex shrink-0 items-center gap-2 whitespace-nowrap text-[#233c5e]">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#cda876]" />
+          <Link href="/client" className="flex shrink-0 items-center gap-2 whitespace-nowrap text-gr-primary">
+            <span className="h-2.5 w-2.5 rounded-full bg-gr-accent" />
             <span className="font-[family-name:var(--font-display)] text-base font-semibold tracking-wide sm:text-xl">
               {t("portal.title")}
             </span>
@@ -32,45 +32,45 @@ export default async function ClientPortalLayout({ children }: { children: React
           <ClientSignOutForm
             action={clientSignOut}
             label={t("common.logout")}
-            className="rounded-full border border-[#e6d7bb] bg-white px-3 py-1.5 text-[13px] font-medium text-[#756548] transition hover:text-[#233c5e] sm:hidden"
+            className="rounded-full border border-gr-line bg-white px-3 py-1.5 text-[13px] font-medium text-gr-muted transition hover:text-gr-primary sm:hidden"
           />
-          <nav className="hidden shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-[#e6d7bb] bg-white p-1 text-sm sm:flex">
+          <nav className="hidden shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-gr-line bg-white p-1 text-sm sm:flex">
             <Link
               href="/client"
-              className="rounded-full px-2.5 py-1.5 font-medium sm:px-3.5 text-[#6b5f4a] transition hover:bg-[#faf3e6] hover:text-[#233c5e]"
+              className="rounded-full px-2.5 py-1.5 font-medium sm:px-3.5 text-gr-muted-2 transition hover:bg-gr-cream hover:text-gr-primary"
             >
               {t("portal.nav.trips")}
             </Link>
             <Link
               href="/client/mappamondo"
-              className="rounded-full px-2.5 py-1.5 font-medium sm:px-3.5 text-[#6b5f4a] transition hover:bg-[#faf3e6] hover:text-[#233c5e]"
+              className="rounded-full px-2.5 py-1.5 font-medium sm:px-3.5 text-gr-muted-2 transition hover:bg-gr-cream hover:text-gr-primary"
             >
               Mappamondo
             </Link>
             <Link
               href="/client/documenti"
-              className="rounded-full px-2.5 py-1.5 font-medium sm:px-3.5 text-[#6b5f4a] transition hover:bg-[#faf3e6] hover:text-[#233c5e]"
+              className="rounded-full px-2.5 py-1.5 font-medium sm:px-3.5 text-gr-muted-2 transition hover:bg-gr-cream hover:text-gr-primary"
             >
               {t("portal.nav.data")}
             </Link>
             <Link
               href="/client/vantaggi"
               aria-label="Vantaggi"
-              className="flex items-center gap-1 rounded-full px-2.5 py-1.5 font-medium sm:px-3.5 text-[#6b5f4a] transition hover:bg-[#faf3e6] hover:text-[#233c5e]"
+              className="flex items-center gap-1 rounded-full px-2.5 py-1.5 font-medium sm:px-3.5 text-gr-muted-2 transition hover:bg-gr-cream hover:text-gr-primary"
             >
-              <Gift size={15} className="text-[#c58f2d]" />
+              <Gift size={15} className="text-gr-accent-strong" />
               <span className="hidden sm:inline">Vantaggi</span>
             </Link>
             <Link
               href="/client/account"
-              className="rounded-full px-2.5 py-1.5 font-medium sm:px-3.5 text-[#6b5f4a] transition hover:bg-[#faf3e6] hover:text-[#233c5e]"
+              className="rounded-full px-2.5 py-1.5 font-medium sm:px-3.5 text-gr-muted-2 transition hover:bg-gr-cream hover:text-gr-primary"
             >
               {t("portal.nav.account")}
             </Link>
             <ClientSignOutForm
               action={clientSignOut}
               label={t("common.logout")}
-              className="rounded-full px-2.5 py-1.5 font-medium sm:px-3.5 text-[#756548] transition hover:bg-[#faf3e6] hover:text-[#233c5e]"
+              className="rounded-full px-2.5 py-1.5 font-medium sm:px-3.5 text-gr-muted transition hover:bg-gr-cream hover:text-gr-primary"
             />
           </nav>
         </div>
@@ -91,7 +91,7 @@ export default async function ClientPortalLayout({ children }: { children: React
         </div>
         {children}
         <p className="mt-10 text-center text-xs text-slate-400 print:hidden">
-          <Link href="/sicurezza" className="underline underline-offset-2 hover:text-[#233c5e]">Sicurezza dell&apos;account: verifica in due passaggi</Link>
+          <Link href="/sicurezza" className="underline underline-offset-2 hover:text-gr-primary">Sicurezza dell&apos;account: verifica in due passaggi</Link>
         </p>
       </main>
     </div>

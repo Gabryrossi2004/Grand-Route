@@ -21,7 +21,7 @@ export default async function TeamInvitePage({ params, searchParams }: { params:
   const role = info && isTeamRole(info.role) ? ROLE_LABELS[info.role] : null;
 
   const message = (text: string) => (
-    <p className="rounded-xl border border-[#e6d7bb] bg-[#faf3e6] px-4 py-3 text-sm text-[#6b5f4a]">{text}</p>
+    <p className="rounded-xl border border-gr-line bg-gr-cream px-4 py-3 text-sm text-gr-muted-2">{text}</p>
   );
 
   let body: React.ReactNode;
@@ -40,7 +40,7 @@ export default async function TeamInvitePage({ params, searchParams }: { params:
         </p>
         {sameEmail ? <JoinAsCurrentUser token={token} /> : message(ACCEPT_MESSAGES.email)}
         <form action={signOut}>
-          <button type="submit" className="text-xs font-medium text-[#233c5e] hover:underline">
+          <button type="submit" className="text-xs font-medium text-gr-primary hover:underline">
             Non sei tu? Esci
           </button>
         </form>
@@ -56,13 +56,13 @@ export default async function TeamInvitePage({ params, searchParams }: { params:
       <h1 className="mb-1 text-xl font-semibold text-slate-900">{info ? `${info.agency} ti invita nel team` : "Invito nel team"}</h1>
       {info && role && (
         <p className="mb-5 text-sm text-slate-500">
-          Ruolo: <strong className="text-[#233c5e]">{role}</strong>. Vedrai e potrai lavorare su viaggi, clienti, fornitori e pagamenti dell&apos;agenzia.
+          Ruolo: <strong className="text-gr-primary">{role}</strong>. Vedrai e potrai lavorare su viaggi, clienti, fornitori e pagamenti dell&apos;agenzia.
         </p>
       )}
       {body}
       <p className="mt-6 text-center text-sm text-slate-500">
         Hai già un account?{" "}
-        <Link href="/professionisti" className="font-medium text-[#233c5e] hover:underline">
+        <Link href="/professionisti" className="font-medium text-gr-primary hover:underline">
           Accedi
         </Link>
       </p>

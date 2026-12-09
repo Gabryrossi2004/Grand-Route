@@ -9,7 +9,7 @@ export function Columns({ data, format }: { data: { label: string; value: number
         <div key={d.hint} className="group flex h-full flex-1 flex-col items-center justify-end gap-1" title={`${d.hint}: ${format(d.value)}`}>
           <span className="text-[10px] font-medium text-slate-600">{d.value ? format(d.value) : ""}</span>
           <div
-            className="w-full max-w-9 rounded-t bg-[#233c5e] transition group-hover:bg-[#c58f2d]"
+            className="w-full max-w-9 rounded-t bg-gr-primary transition group-hover:bg-gr-accent-strong"
             style={{ height: `${(d.value / max) * 100}%`, minHeight: d.value ? 3 : 0 }}
           />
           <span className="text-[11px] text-slate-500">{d.label}</span>
@@ -34,7 +34,7 @@ export function Bars({ rows, format }: { rows: { label: string; value: number; s
             </span>
           </div>
           <div className="mt-0.5 h-2 rounded-full bg-[#f1ead9]">
-            <div className="h-2 rounded-full bg-[#233c5e] transition group-hover:bg-[#c58f2d]" style={{ width: `${(r.value / max) * 100}%` }} />
+            <div className="h-2 rounded-full bg-gr-primary transition group-hover:bg-gr-accent-strong" style={{ width: `${(r.value / max) * 100}%` }} />
           </div>
         </li>
       ))}

@@ -27,13 +27,13 @@ export default function CollabList({ rows }: { rows: CollabRow[] }) {
   if (rows.length === 0) return null;
   return (
     <div className="mt-6">
-      <h2 className="flex items-center gap-2 text-xl font-semibold text-[#233c5e]"><Handshake size={20} /> Collaborazioni</h2>
+      <h2 className="flex items-center gap-2 text-xl font-semibold text-gr-primary"><Handshake size={20} /> Collaborazioni</h2>
       {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
       <div className="mt-3 grid gap-3">
         {rows.map((r) => (
-          <article key={r.id} className={`rounded-2xl border bg-white p-4 shadow-sm ${r.status === "in_attesa" && r.direction === "ricevuta" ? "border-[#c58f2d]" : "border-[#e6d7bb]"}`}>
+          <article key={r.id} className={`rounded-2xl border bg-white p-4 shadow-sm ${r.status === "in_attesa" && r.direction === "ricevuta" ? "border-gr-accent-strong" : "border-gr-line"}`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-base font-semibold text-[#233c5e]">
+              <p className="text-base font-semibold text-gr-primary">
                 <Link href={`/rete/${r.other_user}`} className="hover:underline">{r.other_name}</Link>{" "}
                 <span className="text-xs font-normal text-slate-500">{kindLabel(r.other_kind)}</span>
               </p>
@@ -45,15 +45,15 @@ export default function CollabList({ rows }: { rows: CollabRow[] }) {
             {r.message && <p className="mt-2 whitespace-pre-line text-sm text-slate-700">{r.message}</p>}
             {r.status === "accettata" && (
               <p className="mt-3 flex flex-wrap gap-4 text-sm">
-                {r.other_email && <a href={`mailto:${r.other_email}`} className="flex items-center gap-1.5 font-medium text-[#233c5e] hover:underline"><Mail size={15} /> {r.other_email}</a>}
-                {r.other_phone && <a href={`tel:${r.other_phone}`} className="flex items-center gap-1.5 font-medium text-[#233c5e] hover:underline"><Phone size={15} /> {r.other_phone}</a>}
+                {r.other_email && <a href={`mailto:${r.other_email}`} className="flex items-center gap-1.5 font-medium text-gr-primary hover:underline"><Mail size={15} /> {r.other_email}</a>}
+                {r.other_phone && <a href={`tel:${r.other_phone}`} className="flex items-center gap-1.5 font-medium text-gr-primary hover:underline"><Phone size={15} /> {r.other_phone}</a>}
               </p>
             )}
             <div className="mt-3 flex flex-wrap gap-2">
               {r.status === "in_attesa" && r.direction === "ricevuta" && (
                 <>
                   <button type="button" disabled={pending} onClick={() => run(() => respondCollaboration(r.id, true))} className="rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60">Accetta e salva i dati in rubrica</button>
-                  <button type="button" disabled={pending} onClick={() => run(() => respondCollaboration(r.id, false))} className="rounded-full border border-[#e6d7bb] px-4 py-2 text-sm font-semibold text-slate-700 disabled:opacity-60">Rifiuta</button>
+                  <button type="button" disabled={pending} onClick={() => run(() => respondCollaboration(r.id, false))} className="rounded-full border border-gr-line px-4 py-2 text-sm font-semibold text-slate-700 disabled:opacity-60">Rifiuta</button>
                 </>
               )}
               {r.status === "in_attesa" && r.direction === "inviata" && (

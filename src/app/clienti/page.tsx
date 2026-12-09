@@ -12,7 +12,7 @@ import { areaHref, PRO_LOGIN } from "@/lib/areas";
 import { clientsLogin } from "./actions";
 import ResendConfirm from "@/components/ResendConfirm";
 
-const field = "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]";
+const field = "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-gr-accent focus:ring-2 focus:ring-gr-sand";
 
 // Ingresso dei clienti: chi viaggia con un'agenzia e chi organizza il viaggio da solo, con un solo accesso.
 export default function ClientsPage() {
@@ -45,7 +45,7 @@ function ClientsLogin() {
         <div>
           <div className="mb-1 flex items-center justify-between">
             <label htmlFor="password" className="block text-sm font-medium text-slate-700">{t("auth.password")}</label>
-            <Link href="/forgot-password?area=clienti" className="text-xs font-medium text-[#233c5e] hover:underline">{t("auth.forgot")}</Link>
+            <Link href="/forgot-password?area=clienti" className="text-xs font-medium text-gr-primary hover:underline">{t("auth.forgot")}</Link>
           </div>
           <input id="password" name="password" type="password" required autoComplete="current-password" className={field} />
         </div>
@@ -63,7 +63,7 @@ function ClientsLogin() {
         )}
         {state?.unconfirmedEmail && <ResendConfirm email={state.unconfirmedEmail} />}
 
-        <button type="submit" disabled={pending} className="mt-2 rounded-lg bg-[#233c5e] px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-[#e6d7bb] transition hover:bg-[#17283f] disabled:opacity-60">
+        <button type="submit" disabled={pending} className="mt-2 rounded-lg bg-gr-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-gr-line transition hover:bg-gr-primary-dark disabled:opacity-60">
           {pending ? t("auth.loggingIn") : t("auth.loginButton")}
         </button>
       </form>
@@ -71,17 +71,17 @@ function ClientsLogin() {
       <div className="mt-6">
         <p className="mb-2 text-center text-sm font-medium text-slate-800">{t("auth.firstTime")}</p>
         <div className="space-y-2">
-          <Link href="/client/signup" className="flex items-start gap-3 rounded-xl border border-[#e6d7bb] p-3 text-left transition hover:border-[#c58f2d] hover:bg-[#faf3e6]">
-            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#233c5e] text-[#faf3e6]"><Briefcase size={16} /></span>
+          <Link href="/client/signup" className="flex items-start gap-3 rounded-xl border border-gr-line p-3 text-left transition hover:border-gr-accent-strong hover:bg-gr-cream">
+            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gr-primary text-gr-cream"><Briefcase size={16} /></span>
             <span>
-              <span className="block text-sm font-semibold text-[#233c5e]">{t("auth.optAgency")}</span>
+              <span className="block text-sm font-semibold text-gr-primary">{t("auth.optAgency")}</span>
               <span className="block text-xs text-slate-500">{t("auth.optAgencyHint")}</span>
             </span>
           </Link>
-          <Link href="/viaggiatore/signup" className="flex items-start gap-3 rounded-xl border border-[#e6d7bb] p-3 text-left transition hover:border-[#c58f2d] hover:bg-[#faf3e6]">
-            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#cda876] text-[#233c5e]"><Compass size={16} /></span>
+          <Link href="/viaggiatore/signup" className="flex items-start gap-3 rounded-xl border border-gr-line p-3 text-left transition hover:border-gr-accent-strong hover:bg-gr-cream">
+            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gr-accent text-gr-primary"><Compass size={16} /></span>
             <span>
-              <span className="block text-sm font-semibold text-[#233c5e]">{t("auth.optSolo")}</span>
+              <span className="block text-sm font-semibold text-gr-primary">{t("auth.optSolo")}</span>
               <span className="block text-xs text-slate-500">{t("auth.optSoloHint")}</span>
             </span>
           </Link>

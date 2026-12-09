@@ -8,7 +8,7 @@ import { dayLabel } from "@/lib/network/agenda";
 
 export type CalEvent = { id: string; kind: "non_disponibile" | "nota"; title: string; day_from: string; day_to: string };
 
-const field = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]";
+const field = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent";
 const range = (e: CalEvent) =>
   e.day_from === e.day_to ? dayLabel(e.day_from, { weekday: "short", day: "numeric", month: "long" }) : `${dayLabel(e.day_from, { day: "numeric", month: "long" })} – ${dayLabel(e.day_to, { day: "numeric", month: "long" })}`;
 
@@ -59,20 +59,20 @@ export default function CalendarEvents({ events, today, share }: { events: CalEv
     });
 
   return (
-    <section className="mt-3 rounded-2xl border border-[#e6d7bb] bg-white p-4">
+    <section className="mt-3 rounded-2xl border border-gr-line bg-white p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <p className="font-semibold text-[#233c5e]">I tuoi impegni</p>
+          <p className="font-semibold text-gr-primary">I tuoi impegni</p>
           <p className="text-sm text-slate-600">Segna i giorni in cui non lavori e le note: restano nel calendario e li vedi solo tu.</p>
         </div>
-        <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#e6d7bb] px-4 text-sm font-semibold text-[#233c5e] hover:bg-[#faf3e6]">
+        <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-gr-line px-4 text-sm font-semibold text-gr-primary hover:bg-gr-cream">
           <Plus size={16} /> {open ? "Chiudi" : "Aggiungi"}
         </button>
       </div>
 
-      <div className="mt-3 rounded-xl border border-[#e6d7bb] p-3">
+      <div className="mt-3 rounded-xl border border-gr-line p-3">
         <div className="flex items-start gap-3">
-          <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${shareOn ? "bg-[#233c5e] text-white" : "bg-slate-100 text-slate-500"}`}>{shareOn ? <Eye size={18} /> : <EyeOff size={18} />}</span>
+          <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${shareOn ? "bg-gr-primary text-white" : "bg-slate-100 text-slate-500"}`}>{shareOn ? <Eye size={18} /> : <EyeOff size={18} />}</span>
           <div className="min-w-0 flex-1">
             <p className="font-semibold text-slate-900">Mostra la mia disponibilità ai partner</p>
           </div>
@@ -95,7 +95,7 @@ export default function CalendarEvents({ events, today, share }: { events: CalEv
                 : "Spento: nessuno vede il tuo calendario. Se lo accendi, i partner con cui hai una collaborazione attiva vedono solo i giorni in cui non sei disponibile, così ti chiamano quando sei libero."}
             </p>
         {shareOn && (
-          <label className="mt-2 flex cursor-pointer items-start gap-2.5 rounded-lg bg-[#faf7ee] px-3 py-2 text-sm text-slate-700">
+          <label className="mt-2 flex cursor-pointer items-start gap-2.5 rounded-lg bg-gr-paper px-3 py-2 text-sm text-slate-700">
             <input type="checkbox" checked={shareBusy} disabled={pending} onChange={(e) => saveShare(true, e.target.checked)} className="mt-0.5 h-4 w-4" />
             <span>Mostra anche i giorni in cui ho già dei servizi confermati (solo «già impegnato», senza dettagli)</span>
           </label>
@@ -104,13 +104,13 @@ export default function CalendarEvents({ events, today, share }: { events: CalEv
       </div>
 
       {open && (
-        <div className="mt-3 space-y-3 rounded-xl bg-[#faf7ee] p-3">
+        <div className="mt-3 space-y-3 rounded-xl bg-gr-paper p-3">
           <div className="flex gap-2" role="radiogroup" aria-label="Tipo di impegno">
             {([
               ["non_disponibile", "Non disponibile", CalendarOff],
               ["nota", "Nota", StickyNote],
             ] as const).map(([k, label, Icon]) => (
-              <button key={k} type="button" role="radio" aria-checked={kind === k} onClick={() => setKind(k)} data-nofx className={`inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border px-3 text-sm font-semibold ${kind === k ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-[#e6d7bb] bg-white text-[#233c5e]"}`}>
+              <button key={k} type="button" role="radio" aria-checked={kind === k} onClick={() => setKind(k)} data-nofx className={`inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border px-3 text-sm font-semibold ${kind === k ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line bg-white text-gr-primary"}`}>
                 <Icon size={16} /> {label}
               </button>
             ))}
@@ -130,12 +130,12 @@ export default function CalendarEvents({ events, today, share }: { events: CalEv
             <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} placeholder={kind === "nota" ? "Es. rinnovo assicurazione" : "Es. ferie, altro lavoro, giorno di riposo"} className={`${field} mt-1`} />
           </label>
           {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
-          <button type="button" disabled={pending} onClick={save} className="inline-flex min-h-11 items-center rounded-xl bg-[#233c5e] px-5 text-sm font-semibold text-white hover:bg-[#17283f] disabled:opacity-60">Salva nel calendario</button>
+          <button type="button" disabled={pending} onClick={save} className="inline-flex min-h-11 items-center rounded-xl bg-gr-primary px-5 text-sm font-semibold text-white hover:bg-gr-primary-dark disabled:opacity-60">Salva nel calendario</button>
         </div>
       )}
 
       {events.length > 0 && (
-        <ul className="mt-3 divide-y divide-[#f2e2c4]">
+        <ul className="mt-3 divide-y divide-gr-sand">
           {events.map((e) => (
             <li key={e.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
               <div className="flex min-w-0 items-start gap-2.5">

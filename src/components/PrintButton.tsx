@@ -5,7 +5,7 @@ export default function PrintButton({ label = "Stampa / Salva come PDF" }: { lab
     <button
       type="button"
       onClick={() => window.print()}
-      className="print:hidden rounded-md bg-[#233c5e] px-4 py-2 text-sm font-medium text-white hover:bg-[#17283f]"
+      className="print:hidden rounded-md bg-gr-primary px-4 py-2 text-sm font-medium text-white hover:bg-gr-primary-dark"
     >
       {label}
     </button>

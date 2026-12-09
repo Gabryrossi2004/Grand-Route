@@ -72,10 +72,10 @@ export default function ZefiroCard({
   }
 
   return (
-    <section id="zefiro" className="mb-6 scroll-mt-24 rounded-xl border border-[#e6d7bb] bg-white p-6">
-      <h2 className="mb-4 text-lg font-medium text-[#233c5e]">Aspetto di {ASSISTANT_NAME}</h2>
+    <section id="zefiro" className="mb-6 scroll-mt-24 rounded-xl border border-gr-line bg-white p-6">
+      <h2 className="mb-4 text-lg font-medium text-gr-primary">Aspetto di {ASSISTANT_NAME}</h2>
       <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center">
-        <div className="shrink-0 self-center rounded-2xl bg-[#faf3e6]/80 p-2">
+        <div className="shrink-0 self-center rounded-2xl bg-gr-cream/80 p-2">
           <Zefiro size={170} state={mood} variant={previewVariant} />
         </div>
         <fieldset className="min-w-0 flex-1">
@@ -93,7 +93,7 @@ export default function ZefiroCard({
                 key={option.id}
                 className={`flex cursor-pointer items-start gap-2.5 rounded-lg border px-3 py-2 transition ${
                   option.id === "dinamico" ? "sm:col-span-2" : ""
-                } ${style === option.id ? "border-[#cda876] bg-[#faf3e6]" : "border-slate-200 hover:bg-slate-50"}`}
+                } ${style === option.id ? "border-gr-accent bg-gr-cream" : "border-slate-200 hover:bg-slate-50"}`}
               >
                 <input
                   type="radio"

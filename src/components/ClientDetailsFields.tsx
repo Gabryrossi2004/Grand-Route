@@ -7,7 +7,7 @@ import DateField from "@/components/DateField";
 import { useI18n } from "@/components/I18nProvider";
 
 const inputClass =
-  "w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]";
+  "w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent";
 const labelClass = "mb-1 block text-sm font-medium text-slate-700";
 
 // Campo testo che, come per una password, resta nascosto finché non lo
@@ -66,7 +66,7 @@ export default function ClientDetailsFields({
 }) {
   const { t } = useI18n();
   return (
-    <details open={defaultOpen} className="rounded-lg border border-[#e6d7bb] bg-slate-50 p-3">
+    <details open={defaultOpen} className="rounded-lg border border-gr-line bg-slate-50 p-3">
       <summary className="cursor-pointer select-none text-sm font-medium text-slate-700">{summaryLabel ?? t("details.summaryOptional")}</summary>
       <div className="mt-3 grid gap-4 sm:grid-cols-2">
         <div>

@@ -16,7 +16,7 @@ const FACTS: { key: keyof CountrySheetContent["facts"]; label: string }[] = [
   { key: "documents", label: "Documenti" },
 ];
 
-const input = "w-full rounded-lg border border-[#e6d7bb] bg-white px-2.5 py-1.5 text-sm text-slate-800";
+const input = "w-full rounded-lg border border-gr-line bg-white px-2.5 py-1.5 text-sm text-slate-800";
 const lines = (items: string[]) => items.join("\n");
 const toItems = (text: string) => text.split("\n").map((s) => s.trim()).filter(Boolean);
 
@@ -27,11 +27,11 @@ export default function CountrySheetEditor({ draft, onChange }: { draft: Country
   return (
     <div className="grid gap-6 p-5 sm:p-6 lg:grid-cols-[340px_minmax(0,1fr)]">
       <section className="flex flex-col gap-4">
-        <div className="rounded-2xl border border-[#e6d7bb] bg-white p-4">
-          <h3 className="mb-2 font-[family-name:var(--font-display)] text-lg font-semibold text-[#233c5e]">Scheda tecnica</h3>
+        <div className="rounded-2xl border border-gr-line bg-white p-4">
+          <h3 className="mb-2 font-[family-name:var(--font-display)] text-lg font-semibold text-gr-primary">Scheda tecnica</h3>
           <div className="flex flex-col gap-2">
             {FACTS.map((f) => (
-              <label key={f.key} className="text-xs font-semibold uppercase tracking-wide text-[#a87a1e]">
+              <label key={f.key} className="text-xs font-semibold uppercase tracking-wide text-gr-accent-text">
                 {f.label}
                 <textarea
                   value={draft.facts[f.key]}
@@ -50,12 +50,12 @@ export default function CountrySheetEditor({ draft, onChange }: { draft: Country
       </section>
 
       <section className="flex flex-col gap-4">
-        <label className="text-sm font-semibold text-[#233c5e]">
+        <label className="text-sm font-semibold text-gr-primary">
           Frase iniziale
           <input value={draft.tagline} onChange={(e) => set({ tagline: e.target.value })} className={`${input} mt-1 font-normal`} />
         </label>
         <div>
-          <p className="mb-1 text-sm font-semibold text-[#233c5e]">Descrizione</p>
+          <p className="mb-1 text-sm font-semibold text-gr-primary">Descrizione</p>
           <div className="flex flex-col gap-2">
             {draft.description.map((para, i) => (
               <div key={i} className="flex gap-2">
@@ -78,17 +78,17 @@ export default function CountrySheetEditor({ draft, onChange }: { draft: Country
             <button
               type="button"
               onClick={() => set({ description: [...draft.description, ""] })}
-              className="flex w-fit items-center gap-1.5 rounded-full border border-dashed border-[#c58f2d] px-3 py-1 text-sm text-[#233c5e]"
+              className="flex w-fit items-center gap-1.5 rounded-full border border-dashed border-gr-accent-strong px-3 py-1 text-sm text-gr-primary"
             >
               <Plus size={14} /> Aggiungi un paragrafo
             </button>
           </div>
         </div>
         <div>
-          <p className="mb-1 text-sm font-semibold text-[#233c5e]">Posti da visitare</p>
+          <p className="mb-1 text-sm font-semibold text-gr-primary">Posti da visitare</p>
           <div className="flex flex-col gap-2">
             {draft.places.map((pl, i) => (
-              <div key={i} className="flex gap-2 rounded-xl border border-[#e6d7bb] bg-white p-2">
+              <div key={i} className="flex gap-2 rounded-xl border border-gr-line bg-white p-2">
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
                   <input
                     value={pl.name}
@@ -117,7 +117,7 @@ export default function CountrySheetEditor({ draft, onChange }: { draft: Country
             <button
               type="button"
               onClick={() => set({ places: [...draft.places, { name: "", description: "", search: "" }] })}
-              className="flex w-fit items-center gap-1.5 rounded-full border border-dashed border-[#c58f2d] px-3 py-1 text-sm text-[#233c5e]"
+              className="flex w-fit items-center gap-1.5 rounded-full border border-dashed border-gr-accent-strong px-3 py-1 text-sm text-gr-primary"
             >
               <Plus size={14} /> Aggiungi un luogo
             </button>
@@ -131,7 +131,7 @@ export default function CountrySheetEditor({ draft, onChange }: { draft: Country
 function ListField({ title, value, onChange }: { title: string; value: string[]; onChange: (v: string[]) => void }) {
   return (
     <label className="block">
-      <span className="font-[family-name:var(--font-display)] text-lg font-semibold text-[#233c5e]">{title}</span>
+      <span className="font-[family-name:var(--font-display)] text-lg font-semibold text-gr-primary">{title}</span>
       <span className="block text-xs text-slate-500">Una voce per riga</span>
       <textarea defaultValue={lines(value)} onBlur={(e) => onChange(toItems(e.target.value))} rows={Math.max(3, value.length + 1)} className={`${input} mt-1`} />
     </label>

@@ -26,7 +26,7 @@ export default function ExpandableSection({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex min-w-[280px] flex-1 items-center justify-between gap-2 rounded-2xl border border-[#e6d7bb] bg-gradient-to-b from-white to-[#faf7ee] px-6 py-4 text-left text-sm font-semibold uppercase tracking-wide text-slate-500 shadow-sm transition hover:border-[#cda876]"
+        className="flex min-w-[280px] flex-1 items-center justify-between gap-2 rounded-2xl border border-gr-line bg-gradient-to-b from-white to-gr-paper px-6 py-4 text-left text-sm font-semibold uppercase tracking-wide text-slate-500 shadow-sm transition hover:border-gr-accent"
       >
         <span className="flex min-w-0 flex-col items-start gap-1.5">
           <span>{title}</span>

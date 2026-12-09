@@ -64,11 +64,11 @@ export default function InvoiceActions({
     <div className="space-y-3">
       <div className="flex flex-wrap gap-2">
         {canXml && (
-          <a href={`/api/fatture/${id}/xml`} className={`${btn} bg-[#233c5e] text-white`}>
+          <a href={`/api/fatture/${id}/xml`} className={`${btn} bg-gr-primary text-white`}>
             <Download size={16} /> Scarica l&apos;XML ({invoice ? "fattura" : "nota di credito"} elettronica)
           </a>
         )}
-        <a href={`/stampa/fattura/${id}`} target="_blank" rel="noopener" className={`${btn} border border-[#e6d7bb] text-[#233c5e]`}>
+        <a href={`/stampa/fattura/${id}`} target="_blank" rel="noopener" className={`${btn} border border-gr-line text-gr-primary`}>
           <Printer size={16} /> Stampa o salva in PDF
         </a>
         {invoice && status === "emessa" && !paying && (
@@ -77,17 +77,17 @@ export default function InvoiceActions({
           </button>
         )}
         {invoice && status === "pagata" && (
-          <button type="button" disabled={pending} onClick={() => run(() => setInvoicePaid(id, false, null))} className={`${btn} border border-[#e6d7bb] text-slate-700`}>
+          <button type="button" disabled={pending} onClick={() => run(() => setInvoicePaid(id, false, null))} className={`${btn} border border-gr-line text-slate-700`}>
             Non è ancora pagata
           </button>
         )}
         {invoice && role === "seller" && status === "emessa" && (
-          <button type="button" disabled={pending} onClick={() => run(() => sendReminder(id), "Sollecito inviato al cliente (email e notifica).")} className={`${btn} border ${overdue ? "border-[#c0392b] text-[#c0392b]" : "border-[#e6d7bb] text-slate-700"}`}>
+          <button type="button" disabled={pending} onClick={() => run(() => sendReminder(id), "Sollecito inviato al cliente (email e notifica).")} className={`${btn} border ${overdue ? "border-[#c0392b] text-[#c0392b]" : "border-gr-line text-slate-700"}`}>
             <BellRing size={15} /> Manda un sollecito ora
           </button>
         )}
         {invoice && role === "seller" && (status === "emessa" || status === "pagata") && !hasFullCredit && !crediting && (
-          <button type="button" onClick={() => setCrediting(true)} className={`${btn} border border-[#e6d7bb] text-[#233c5e]`}>
+          <button type="button" onClick={() => setCrediting(true)} className={`${btn} border border-gr-line text-gr-primary`}>
             <FileMinus size={15} /> Nota di credito
           </button>
         )}
@@ -106,14 +106,14 @@ export default function InvoiceActions({
         </p>
       )}
       {crediting && (
-        <div className="space-y-3 rounded-xl border border-[#e6d7bb] bg-white p-4 text-sm text-slate-700">
-          <p className="font-semibold text-[#233c5e]">Che nota di credito ti serve?</p>
+        <div className="space-y-3 rounded-xl border border-gr-line bg-white p-4 text-sm text-slate-700">
+          <p className="font-semibold text-gr-primary">Che nota di credito ti serve?</p>
           <div className="grid gap-2 sm:grid-cols-2">
-            <button type="button" disabled={pending} onClick={() => credit(true)} className="rounded-xl border border-[#e6d7bb] p-3 text-left hover:border-[#c58f2d]">
+            <button type="button" disabled={pending} onClick={() => credit(true)} className="rounded-xl border border-gr-line p-3 text-left hover:border-gr-accent-strong">
               <span className="block font-semibold text-slate-900">Totale</span>
               <span className="block text-xs text-slate-600">Annulla tutta la fattura (es. fattura sbagliata). Quando la emetti, la fattura risulta stornata e i servizi tornano da fatturare.</span>
             </button>
-            <button type="button" disabled={pending} onClick={() => credit(false)} className="rounded-xl border border-[#e6d7bb] p-3 text-left hover:border-[#c58f2d]">
+            <button type="button" disabled={pending} onClick={() => credit(false)} className="rounded-xl border border-gr-line p-3 text-left hover:border-gr-accent-strong">
               <span className="block font-semibold text-slate-900">Parziale</span>
               <span className="block text-xs text-slate-600">Corregge solo una parte (es. un prezzo da 130 a 80 €): scrivi la differenza. La fattura resta, il cliente paga il resto.</span>
             </button>

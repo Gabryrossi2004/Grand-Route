@@ -27,11 +27,11 @@ export default async function TeamPage() {
 
   const header = (
     <div>
-      <Link href="/dashboard/settings" className="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-[#233c5e]">
+      <Link href="/dashboard/settings" className="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-gr-primary">
         <ArrowLeft size={15} aria-hidden /> Impostazioni
       </Link>
       <p className="eyebrow mt-3">Account aziendale</p>
-      <h1 className="mt-1 text-3xl font-medium tracking-tight text-[#233c5e] sm:text-4xl">Team</h1>
+      <h1 className="mt-1 text-3xl font-medium tracking-tight text-gr-primary sm:text-4xl">Team</h1>
       <p className="mt-2 text-sm text-slate-600">
         Tutti i colleghi vedono e modificano i viaggi, i clienti, i fornitori e i pagamenti dell&apos;agenzia. I titolari gestiscono anche il team, le
         impostazioni e il piano.
@@ -79,9 +79,9 @@ export default async function TeamPage() {
         </p>
       )}
 
-      <section className="rounded-2xl border border-[#e6d7bb] bg-white p-5 shadow-sm">
-        <h2 className="mb-3 border-b border-[#e6d7bb] pb-3 text-xl font-medium text-[#233c5e]">Chi fa parte del team</h2>
-        <ul className="flex flex-col divide-y divide-[#f1e6cf]">
+      <section className="rounded-2xl border border-gr-line bg-white p-5 shadow-sm">
+        <h2 className="mb-3 border-b border-gr-line pb-3 text-xl font-medium text-gr-primary">Chi fa parte del team</h2>
+        <ul className="flex flex-col divide-y divide-gr-sand-2">
           <li className="flex flex-wrap items-center justify-between gap-2 py-3">
             <span className="min-w-0">
               <span className="block truncate text-sm font-semibold text-slate-900">
@@ -89,7 +89,7 @@ export default async function TeamPage() {
               </span>
               <span className="block truncate text-xs text-slate-500">{founder?.email}</span>
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#faf3e6] px-3 py-1 text-xs font-semibold text-[#c58f2d]">
+            <span className="inline-flex items-center gap-1 rounded-full bg-gr-cream px-3 py-1 text-xs font-semibold text-gr-accent-strong">
               <Crown size={13} aria-hidden /> Titolare · ha aperto l&apos;account
             </span>
           </li>
@@ -110,30 +110,30 @@ export default async function TeamPage() {
         {members.length === 0 && <p className="mt-2 text-sm text-slate-500">Ancora nessun collega: invitalo qui sotto.</p>}
       </section>
 
-      <Link href="/dashboard/interni" className="flex items-center justify-between gap-3 rounded-2xl border border-[#e6d7bb] bg-[#faf3e6]/60 px-5 py-4 text-sm transition hover:border-[#c58f2d]">
+      <Link href="/dashboard/interni" className="flex items-center justify-between gap-3 rounded-2xl border border-gr-line bg-gr-cream/60 px-5 py-4 text-sm transition hover:border-gr-accent-strong">
         <span>
-          <strong className="block text-base font-medium text-[#233c5e]">Interni e smistamento</strong>
+          <strong className="block text-base font-medium text-gr-primary">Interni e smistamento</strong>
           <span className="text-slate-600">Reparti, numero interno, ferie con sostituto e chi riceve riconferme, ordini e fatture.</span>
         </span>
-        <span aria-hidden className="text-[#233c5e]">→</span>
+        <span aria-hidden className="text-gr-primary">→</span>
       </Link>
 
-      <Link href="/dashboard/registro" className="flex items-center justify-between gap-3 rounded-2xl border border-[#e6d7bb] bg-[#faf3e6]/60 px-5 py-4 text-sm transition hover:border-[#c58f2d]">
+      <Link href="/dashboard/registro" className="flex items-center justify-between gap-3 rounded-2xl border border-gr-line bg-gr-cream/60 px-5 py-4 text-sm transition hover:border-gr-accent-strong">
         <span>
-          <strong className="block text-base font-medium text-[#233c5e]">Registro delle modifiche</strong>
+          <strong className="block text-base font-medium text-gr-primary">Registro delle modifiche</strong>
           <span className="text-slate-600">Chi ha cambiato cosa e quando: viaggi, servizi, pagamenti, clienti e altro.</span>
         </span>
-        <span aria-hidden className="text-[#233c5e]">→</span>
+        <span aria-hidden className="text-gr-primary">→</span>
       </Link>
 
-      <section className="rounded-2xl border border-[#e6d7bb] bg-white p-5 shadow-sm">
-        <h2 className="mb-3 border-b border-[#e6d7bb] pb-3 text-xl font-medium text-[#233c5e]">Invita un collega</h2>
+      <section className="rounded-2xl border border-gr-line bg-white p-5 shadow-sm">
+        <h2 className="mb-3 border-b border-gr-line pb-3 text-xl font-medium text-gr-primary">Invita un collega</h2>
         <TeamInviteForm />
       </section>
 
       {invites.length > 0 && (
-        <section className="rounded-2xl border border-[#e6d7bb] bg-[#faf3e6]/60 p-5">
-          <h2 className="mb-3 text-lg font-medium text-[#233c5e]">Inviti in attesa</h2>
+        <section className="rounded-2xl border border-gr-line bg-gr-cream/60 p-5">
+          <h2 className="mb-3 text-lg font-medium text-gr-primary">Inviti in attesa</h2>
           <ul className="flex flex-col gap-3">
             {invites.map((i, k) => (
               <li key={i.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white px-4 py-3 text-sm">

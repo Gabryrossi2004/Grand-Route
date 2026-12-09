@@ -38,15 +38,15 @@ export default async function ClientPreviewPage({
         <ArrowLeft size={14} /> Torna alla scheda cliente
       </Link>
 
-      <div className="mb-6 flex items-center gap-2 rounded-xl border border-[#f2e2c4] bg-[#faf3e6] px-4 py-3">
-        <Eye size={16} className="shrink-0 text-[#233c5e]" />
+      <div className="mb-6 flex items-center gap-2 rounded-xl border border-gr-sand bg-gr-cream px-4 py-3">
+        <Eye size={16} className="shrink-0 text-gr-primary" />
         <p className="text-sm text-[#11161b]">
           Stai vedendo in anteprima, in sola lettura, esattamente cosa vede <strong>{client.full_name}</strong> nella
           sua area clienti.
         </p>
       </div>
 
-      <h1 className="mb-6 text-3xl font-medium tracking-tight text-[#233c5e]">I miei viaggi</h1>
+      <h1 className="mb-6 text-3xl font-medium tracking-tight text-gr-primary">I miei viaggi</h1>
       <ClientTripsGrid
         trips={(trips as TripWithAgency[]) || []}
         tripHref={(tripId) => `/dashboard/clients/${id}/preview/trips/${tripId}`}

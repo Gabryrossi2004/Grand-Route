@@ -27,12 +27,12 @@ export default function CommentForm({
         name="body"
         required
         placeholder={placeholder ?? "Scrivi un commento…"}
-        className="flex-1 rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none transition focus:border-[#cda876] focus:ring-2 focus:ring-[#f2e2c4]"
+        className="flex-1 rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none transition focus:border-gr-accent focus:ring-2 focus:ring-gr-sand"
       />
       <button
         type="submit"
         disabled={pending}
-        className="shrink-0 rounded-lg bg-[#233c5e] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#17283f] disabled:opacity-60"
+        className="shrink-0 rounded-lg bg-gr-primary px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-gr-primary-dark disabled:opacity-60"
       >
         Invia
       </button>

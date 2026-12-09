@@ -41,13 +41,13 @@ export default function CountrySheetCustomize({
   const [sections, setSections] = useState<SheetSectionId[]>(["description"]);
   const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
   const chip = (on: boolean) =>
-    `rounded-full border px-3 py-1 text-sm transition ${on ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-[#e6d7bb] bg-white text-[#233c5e] hover:border-[#c58f2d]"}`;
+    `rounded-full border px-3 py-1 text-sm transition ${on ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line bg-white text-gr-primary hover:border-gr-accent-strong"}`;
 
   return (
-    <section className="mx-5 mt-5 rounded-2xl border border-[#c58f2d] bg-white p-4 sm:mx-6 print:hidden">
+    <section className="mx-5 mt-5 rounded-2xl border border-gr-accent-strong bg-white p-4 sm:mx-6 print:hidden">
       <div className="flex items-start justify-between gap-3">
-        <h3 className="flex items-center gap-2 font-[family-name:var(--font-display)] text-lg font-semibold text-[#233c5e]">
-          <Sparkles size={18} className="text-[#c58f2d]" /> Personalizza con Zefiro
+        <h3 className="flex items-center gap-2 font-[family-name:var(--font-display)] text-lg font-semibold text-gr-primary">
+          <Sparkles size={18} className="text-gr-accent-strong" /> Personalizza con Zefiro
         </h3>
         <button type="button" onClick={onClose} aria-label="Chiudi la personalizzazione" className="rounded-full p-1 text-slate-400 hover:text-slate-700">
           <X size={18} />
@@ -62,7 +62,7 @@ export default function CountrySheetCustomize({
           onChange={(e) => setInstructions(e.target.value)}
           rows={3}
           placeholder="Es. metti in evidenza il mare e le isole; cita il nostro partner locale «Sole Tours»; togli i consigli sulla guida in auto; aggiungi un paragrafo sul periodo dei ciliegi in fiore…"
-          className="mt-1 w-full rounded-xl border border-[#e6d7bb] p-2.5 text-sm font-normal"
+          className="mt-1 w-full rounded-xl border border-gr-line p-2.5 text-sm font-normal"
         />
       </label>
 
@@ -120,16 +120,16 @@ export default function CountrySheetCustomize({
           type="button"
           disabled={busy || sections.length === 0}
           onClick={() => onRun({ instructions, audience, tone, length, sections })}
-          className="flex items-center gap-2 rounded-full bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1b3050] disabled:opacity-60"
+          className="flex items-center gap-2 rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gr-primary-strong disabled:opacity-60"
         >
           {busy ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
           {busy ? "Zefiro sta preparando la proposta…" : "Prepara la proposta"}
         </button>
-        <button type="button" onClick={onRegenerate} disabled={busy} className="text-sm text-slate-500 underline hover:text-[#233c5e] disabled:opacity-60">
+        <button type="button" onClick={onRegenerate} disabled={busy} className="text-sm text-slate-500 underline hover:text-gr-primary disabled:opacity-60">
           Rifai la scheda da zero
         </button>
         {canReset && (
-          <button type="button" onClick={onReset} disabled={busy} className="text-sm text-slate-500 underline hover:text-[#233c5e] disabled:opacity-60">
+          <button type="button" onClick={onReset} disabled={busy} className="text-sm text-slate-500 underline hover:text-gr-primary disabled:opacity-60">
             Torna alla scheda Grand Route
           </button>
         )}

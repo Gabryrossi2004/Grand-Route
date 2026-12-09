@@ -43,7 +43,7 @@ export default async function ClientDocumentsPage() {
       <Link href="/client" className="mb-4 flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900">
         <ArrowLeft size={14} /> {t("portal.backToTrips")}
       </Link>
-      <h1 className="mb-2 text-3xl font-medium tracking-tight text-[#233c5e]">
+      <h1 className="mb-2 text-3xl font-medium tracking-tight text-gr-primary">
         {t("details.title")}
       </h1>
       <p className="mb-6 pl-3 text-sm text-slate-500">
@@ -66,7 +66,7 @@ export default async function ClientDocumentsPage() {
           <div className="mt-3 flex justify-end">
             <SubmitButton
               pendingLabel={t("common.saving")}
-              className="rounded-md bg-[#233c5e] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#17283f] disabled:opacity-60"
+              className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
             >
               {t("common.save")}
             </SubmitButton>

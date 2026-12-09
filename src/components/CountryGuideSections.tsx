@@ -23,14 +23,14 @@ export default function CountryGuideSections({
   if (!areas.length && !experiences.length && !itineraries.length && !agentTips.length) return null;
 
   return (
-    <div className="flex flex-col gap-7 border-t border-[#e6d7bb] px-5 pb-6 pt-6 sm:px-6">
+    <div className="flex flex-col gap-7 border-t border-gr-line px-5 pb-6 pt-6 sm:px-6">
       {areas.length > 0 && (
         <section>
           <Title icon={<CalendarDays size={18} />}>Quando andare, zona per zona</Title>
-          <div className="overflow-x-auto rounded-2xl border border-[#e6d7bb] bg-white">
+          <div className="overflow-x-auto rounded-2xl border border-gr-line bg-white">
             <table className="w-full min-w-[640px] border-collapse text-sm">
               <thead>
-                <tr className="text-[11px] font-semibold uppercase tracking-wide text-[#a87a1e]">
+                <tr className="text-[11px] font-semibold uppercase tracking-wide text-gr-accent-text">
                   <th className="px-3 py-2 text-left">Zona</th>
                   {MONTHS_SHORT.map((m, i) => (
                     <th key={i} className="w-9 px-0 py-2 text-center" title={MONTHS_LONG[i]}>
@@ -42,7 +42,7 @@ export default function CountryGuideSections({
               <tbody>
                 {areas.map((a) => (
                   <tr key={a.name} className="border-t border-[#f0e6d2]">
-                    <td className="px-3 py-1.5 font-medium text-[#1d2b40]">{a.name}</td>
+                    <td className="px-3 py-1.5 font-medium text-gr-primary-ink">{a.name}</td>
                     {Array.from({ length: 12 }, (_, i) => {
                       const lv = SEASON_LEVELS[(a.seasons ?? "")[i]?.toUpperCase() ?? ""];
                       return (
@@ -76,8 +76,8 @@ export default function CountryGuideSections({
           <Title icon={<MapPinned size={18} />}>Le zone del paese</Title>
           <div className="grid gap-3 md:grid-cols-2">
             {areas.map((a) => (
-              <article key={a.name} className="flex flex-col gap-2 rounded-2xl border border-[#e6d7bb] bg-white p-4 [break-inside:avoid]">
-                <h4 className="font-[family-name:var(--font-display)] text-base font-semibold text-[#233c5e]">{a.name}</h4>
+              <article key={a.name} className="flex flex-col gap-2 rounded-2xl border border-gr-line bg-white p-4 [break-inside:avoid]">
+                <h4 className="font-[family-name:var(--font-display)] text-base font-semibold text-gr-primary">{a.name}</h4>
                 <div className="flex gap-0.5" aria-hidden>
                   {Array.from({ length: 12 }, (_, i) => {
                     const lv = SEASON_LEVELS[(a.seasons ?? "")[i]?.toUpperCase() ?? ""];
@@ -110,8 +110,8 @@ export default function CountryGuideSections({
           <Title icon={<Compass size={18} />}>Cosa fare</Title>
           <ul className="grid gap-2 sm:grid-cols-2">
             {experiences.map((e) => (
-              <li key={e.name} className="rounded-xl border border-[#e6d7bb] bg-white px-3 py-2 text-sm [break-inside:avoid]">
-                <span className="block font-semibold text-[#1d2b40]">{e.name}</span>
+              <li key={e.name} className="rounded-xl border border-gr-line bg-white px-3 py-2 text-sm [break-inside:avoid]">
+                <span className="block font-semibold text-gr-primary-ink">{e.name}</span>
                 <span className="text-slate-600">{e.description}</span>
               </li>
             ))}
@@ -124,12 +124,12 @@ export default function CountryGuideSections({
           <Title icon={<Route size={18} />}>Itinerari consigliati</Title>
           <div className="grid gap-3 md:grid-cols-2">
             {itineraries.map((it) => (
-              <article key={it.title} className="rounded-2xl border border-[#e6d7bb] bg-white p-4 [break-inside:avoid]">
+              <article key={it.title} className="rounded-2xl border border-gr-line bg-white p-4 [break-inside:avoid]">
                 <div className="flex items-start justify-between gap-2">
-                  <h4 className="font-semibold text-[#1d2b40]">{it.title}</h4>
-                  <span className="shrink-0 rounded-full bg-[#233c5e] px-2.5 py-0.5 text-xs font-bold text-white">{it.days} giorni</span>
+                  <h4 className="font-semibold text-gr-primary-ink">{it.title}</h4>
+                  <span className="shrink-0 rounded-full bg-gr-primary px-2.5 py-0.5 text-xs font-bold text-white">{it.days} giorni</span>
                 </div>
-                <p className="mt-1 text-sm font-medium text-[#a87a1e]">{it.route}</p>
+                <p className="mt-1 text-sm font-medium text-gr-accent-text">{it.route}</p>
                 <p className="mt-1 text-sm text-slate-600">{it.description}</p>
                 {"plan" in it && Array.isArray((it as LibraryItinerary).plan) && (
                   <p className="mt-1 text-xs font-medium text-emerald-700">Programma giorno per giorno già pronto</p>
@@ -142,13 +142,13 @@ export default function CountryGuideSections({
       )}
 
       {agentTips.length > 0 && (
-        <section className="rounded-2xl border-2 border-[#233c5e] bg-[#eef2f8] p-4 print:hidden">
+        <section className="rounded-2xl border-2 border-gr-primary bg-[#eef2f8] p-4 print:hidden">
           <Title icon={<Briefcase size={18} />}>Consigli per l&apos;agente</Title>
           <p className="-mt-1 mb-2 text-xs text-slate-500">Solo per te: questa parte non compare nella stampa per il cliente.</p>
           <ul className="flex flex-col gap-1.5 text-sm text-slate-700">
             {agentTips.map((t, i) => (
               <li key={i} className="flex gap-2">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#233c5e]" />
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gr-primary" />
                 <span>{t}</span>
               </li>
             ))}
@@ -161,8 +161,8 @@ export default function CountryGuideSections({
 
 function Title({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
   return (
-    <h3 className="mb-3 flex items-center gap-2 font-[family-name:var(--font-display)] text-xl font-semibold text-[#233c5e]">
-      <span className="text-[#c58f2d]">{icon}</span>
+    <h3 className="mb-3 flex items-center gap-2 font-[family-name:var(--font-display)] text-xl font-semibold text-gr-primary">
+      <span className="text-gr-accent-strong">{icon}</span>
       {children}
     </h3>
   );

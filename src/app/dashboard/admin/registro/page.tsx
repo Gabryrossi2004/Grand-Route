@@ -30,14 +30,14 @@ export default async function AdminLog() {
       <Link href="/dashboard/admin" className="mb-4 flex w-fit items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-800">
         <ArrowLeft size={14} /> Amministrazione
       </Link>
-      <h1 className="mb-1 text-3xl font-medium text-[#233c5e]">Registro delle azioni</h1>
+      <h1 className="mb-1 text-3xl font-medium text-gr-primary">Registro delle azioni</h1>
       <p className="mb-5 text-base text-slate-600">Cosa è stato fatto dall&apos;amministrazione: sospensioni, verifiche tolte, inviti, profili di prova. Ultime 200 azioni.</p>
       {error && <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">Serve l&apos;aggiornamento del database 0089 (Supabase → SQL Editor).</p>}
       <ul className="grid gap-2">
         {rows.map((r) => (
-          <li key={r.id} className="rounded-xl border border-[#e6d7bb] bg-white px-4 py-3">
+          <li key={r.id} className="rounded-xl border border-gr-line bg-white px-4 py-3">
             <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
-              <span className="font-semibold text-[#233c5e]">{ACTIONS[r.action] ?? r.action}{r.target_label ? ` · ${r.target_label}` : ""}</span>
+              <span className="font-semibold text-gr-primary">{ACTIONS[r.action] ?? r.action}{r.target_label ? ` · ${r.target_label}` : ""}</span>
               <span className="text-xs text-slate-500">
                 {new Date(r.created_at).toLocaleString("it-IT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} · {r.admin_label || "amministratore"}
               </span>

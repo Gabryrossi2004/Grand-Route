@@ -25,7 +25,7 @@ export default async function SuppliersPage() {
   return (
     <div>
       <div className="mb-6">
-        <h1 className="text-3xl font-medium tracking-tight text-[#233c5e]">Fornitori</h1>
+        <h1 className="text-3xl font-medium tracking-tight text-gr-primary">Fornitori</h1>
         <p className="mt-1 text-sm text-slate-500">
           La rubrica di hotel, trasporti, guide e altri fornitori: riusali nei servizi dei tuoi viaggi.
         </p>

@@ -20,7 +20,7 @@ export default function ResendConfirm({ email }: { email: string }) {
             setMsg(await resendConfirmation(email).catch(() => ({ ok: false })));
           })
         }
-        className="text-sm font-medium text-[#233c5e] underline disabled:opacity-60"
+        className="text-sm font-medium text-gr-primary underline disabled:opacity-60"
       >
         {t("auth.resend")}
       </button>

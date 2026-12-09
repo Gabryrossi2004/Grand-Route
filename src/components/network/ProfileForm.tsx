@@ -26,7 +26,7 @@ export default function ProfileForm({
   };
   const [k, setK] = useState<BusinessKind>(kind);
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-6 rounded-2xl border border-[#e6d7bb] bg-white p-5 sm:p-7">
+    <form onSubmit={onSubmit} className="flex flex-col gap-6 rounded-2xl border border-gr-line bg-white p-5 sm:p-7">
       {kindLocked ? (
         <input type="hidden" name="kind" value={k} />
       ) : (
@@ -48,7 +48,7 @@ export default function ProfileForm({
       </label>
       {state?.error && <p className="text-sm text-red-600">{state.error}</p>}
       {state?.ok && <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800">Salvato.</p>}
-      <button type="submit" disabled={pending} className="w-fit rounded-full bg-[#233c5e] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#17283f] disabled:opacity-60">
+      <button type="submit" disabled={pending} className="w-fit rounded-full bg-gr-primary px-6 py-2.5 text-sm font-semibold text-white hover:bg-gr-primary-dark disabled:opacity-60">
         {pending ? "Salvataggio…" : "Salva il profilo"}
       </button>
     </form>

@@ -247,7 +247,7 @@ export default function ZefiroFloating() {
   const menuRight = pos.x > window.innerWidth / 2;
 
   const itemClass =
-    "flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm text-slate-700 transition hover:bg-[#faf3e6]";
+    "flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm text-slate-700 transition hover:bg-gr-cream";
 
   return (
     <div
@@ -266,7 +266,7 @@ export default function ZefiroFloating() {
         onPointerUp={(event) => finishDrag(event)}
         onPointerCancel={(event) => finishDrag(event, true)}
         onKeyDown={onKeyDown}
-        className={`select-none rounded-full outline-none transition-opacity focus-visible:ring-2 focus-visible:ring-[#cda876] ${
+        className={`select-none rounded-full outline-none transition-opacity focus-visible:ring-2 focus-visible:ring-gr-accent ${
           dragging ? "cursor-grabbing opacity-100" : "cursor-grab opacity-95 hover:opacity-100"
         }`}
         style={{ width: size, height: size, filter: "drop-shadow(0 6px 8px rgba(35, 60, 94, 0.22))" }}
@@ -278,7 +278,7 @@ export default function ZefiroFloating() {
 
       {hint && !menuOpen && (
         <div
-          className={`pointer-events-none absolute w-52 rounded-2xl bg-white px-3 py-2 text-xs leading-snug text-slate-700 shadow-lg ring-1 ring-[#e6d7bb] ${
+          className={`pointer-events-none absolute w-52 rounded-2xl bg-white px-3 py-2 text-xs leading-snug text-slate-700 shadow-lg ring-1 ring-gr-line ${
             menuBelow ? "top-full mt-2" : "bottom-full mb-2"
           } ${menuRight ? "right-0" : "left-0"}`}
         >
@@ -288,11 +288,11 @@ export default function ZefiroFloating() {
 
       {menuOpen && helpMode && (
         <div
-          className={`absolute w-80 max-w-[calc(100vw-24px)] rounded-2xl border border-[#e6d7bb] bg-[#fffaf0] p-3 shadow-xl ${
+          className={`absolute w-80 max-w-[calc(100vw-24px)] rounded-2xl border border-gr-line bg-gr-paper-2 p-3 shadow-xl ${
             menuBelow ? "top-full mt-2" : "bottom-full mb-2"
           } ${menuRight ? "right-0" : "left-0"}`}
         >
-          <button type="button" onClick={() => setHelpMode(null)} className="mb-2 inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-[#233c5e]">
+          <button type="button" onClick={() => setHelpMode(null)} className="mb-2 inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-gr-primary">
             <ArrowLeft size={13} aria-hidden /> Indietro
           </button>
           <HelpAsk key={helpMode} mode={helpMode} collapsed={false} autoFocus context={`zefiro: ${pathname}`} />
@@ -302,31 +302,31 @@ export default function ZefiroFloating() {
       {menuOpen && !helpMode && (
         <div
           role="menu"
-          className={`absolute w-64 rounded-2xl border border-[#e6d7bb] bg-white p-2 shadow-xl ${
+          className={`absolute w-64 rounded-2xl border border-gr-line bg-white p-2 shadow-xl ${
             menuBelow ? "top-full mt-2" : "bottom-full mb-2"
           } ${menuRight ? "right-0" : "left-0"}`}
         >
           <p className="px-3 pb-1 pt-1.5 text-xs text-slate-500">Ciao! Come posso aiutarti?</p>
           <button type="button" role="menuitem" onClick={() => setHelpMode("question")} className={itemClass}>
-            <MessageCircleQuestion size={16} className="shrink-0 text-[#c58f2d]" />
+            <MessageCircleQuestion size={16} className="shrink-0 text-gr-accent-strong" />
             <span>
               Come funziona…?
               <span className="block text-[11px] text-slate-500">Chiedimi un dubbio sul sito</span>
             </span>
           </button>
           <button type="button" role="menuitem" onClick={() => setHelpMode("idea")} className={itemClass}>
-            <Lightbulb size={16} className="shrink-0 text-[#c58f2d]" />
+            <Lightbulb size={16} className="shrink-0 text-gr-accent-strong" />
             <span>
               Un&apos;idea o manca qualcosa?
               <span className="block text-[11px] text-slate-500">Arriva al team di Grand Route</span>
             </span>
           </button>
-          <div className="my-1 border-t border-[#f2e2c4]" />
+          <div className="my-1 border-t border-gr-sand" />
           {!onTripPage && <p className="px-3 pb-0.5 pt-1 text-xs font-medium text-slate-500">Nuovo viaggio</p>}
           {!onTripPage && (
             <>
               <button type="button" role="menuitem" onClick={() => startNewTrip("genera")} className={itemClass}>
-                <Wand2 size={16} className="shrink-0 text-[#233c5e]" />
+                <Wand2 size={16} className="shrink-0 text-gr-primary" />
                 <span>
                   Genera itinerario
                   <span className="block text-[11px] text-slate-500">Creato con AI</span>
@@ -345,7 +345,7 @@ export default function ZefiroFloating() {
             <>
               <p className="px-3 pb-0.5 pt-1 text-xs font-medium text-slate-500">Per questo viaggio</p>
               <button type="button" role="menuitem" onClick={() => tripAction("trip-generate")} className={itemClass}>
-                <Wand2 size={16} className="shrink-0 text-[#233c5e]" />
+                <Wand2 size={16} className="shrink-0 text-gr-primary" />
                 <span>
                   Genera itinerario
                   <span className="block text-[11px] text-slate-500">Creato con AI</span>
@@ -359,32 +359,32 @@ export default function ZefiroFloating() {
                 </span>
               </button>
               <button type="button" role="menuitem" onClick={() => tripAction("trip-edit")} className={itemClass}>
-                <PencilLine size={16} className="shrink-0 text-[#233c5e]" />
+                <PencilLine size={16} className="shrink-0 text-gr-primary" />
                 Modifica
               </button>
               <button type="button" role="menuitem" onClick={() => tripAction("trip-suggest")} className={itemClass}>
-                <ListPlus size={16} className="shrink-0 text-[#233c5e]" />
+                <ListPlus size={16} className="shrink-0 text-gr-primary" />
                 Suggerisci attività
               </button>
               <button type="button" role="menuitem" onClick={() => tripAction("trip-describe")} className={itemClass}>
-                <TextCursorInput size={16} className="shrink-0 text-[#233c5e]" />
+                <TextCursorInput size={16} className="shrink-0 text-gr-primary" />
                 Completa le descrizioni
               </button>
               <button type="button" role="menuitem" onClick={() => tripAction("trip-checklist")} className={itemClass}>
-                <ListTodo size={16} className="shrink-0 text-[#233c5e]" />
+                <ListTodo size={16} className="shrink-0 text-gr-primary" />
                 Checklist del viaggio
               </button>
               <button type="button" role="menuitem" onClick={() => tripAction("trip-review")} className={itemClass}>
-                <ClipboardCheck size={16} className="shrink-0 text-[#233c5e]" />
+                <ClipboardCheck size={16} className="shrink-0 text-gr-primary" />
                 Controlla il viaggio
               </button>
               <button type="button" role="menuitem" onClick={() => tripAction("trip-translate")} className={itemClass}>
-                <Languages size={16} className="shrink-0 text-[#233c5e]" />
+                <Languages size={16} className="shrink-0 text-gr-primary" />
                 Traduci il viaggio
               </button>
             </>
           )}
-          <div className="my-1 border-t border-[#f2e2c4]" />
+          <div className="my-1 border-t border-gr-sand" />
           <button
             type="button"
             role="menuitem"

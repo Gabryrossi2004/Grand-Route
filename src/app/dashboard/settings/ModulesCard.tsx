@@ -59,15 +59,15 @@ export default function ModulesCard({
   }
 
   return (
-    <section id="funzioni" className="mb-6 scroll-mt-24 rounded-xl border border-[#e6d7bb] bg-white p-6">
-      <h2 className="mb-1 text-lg font-medium text-[#233c5e]">Funzioni del gestionale</h2>
+    <section id="funzioni" className="mb-6 scroll-mt-24 rounded-xl border border-gr-line bg-white p-6">
+      <h2 className="mb-1 text-lg font-medium text-gr-primary">Funzioni del gestionale</h2>
       <p className="mb-4 text-xs text-slate-500">
         Scegli cosa usa la tua attività. Le funzioni spente spariscono dal menu, dalla Home e dal giro guidato: i dati restano e puoi riaccenderle
         quando vuoi. La scelta vale per tutto il team.
       </p>
 
       {!canEdit && (
-        <p className="mb-4 rounded-lg bg-[#faf3e6] px-3 py-2 text-sm text-[#6b5f4a]">Le funzioni le sceglie un titolare dell&apos;agenzia.</p>
+        <p className="mb-4 rounded-lg bg-gr-cream px-3 py-2 text-sm text-gr-muted-2">Le funzioni le sceglie un titolare dell&apos;agenzia.</p>
       )}
 
       <fieldset disabled={!canEdit || saving} className="disabled:opacity-80">
@@ -86,15 +86,15 @@ export default function ModulesCard({
                   setMessage(null);
                 }}
                 className={`relative min-w-0 rounded-lg border p-3 text-left transition ${
-                  on ? "border-[#233c5e] bg-[#233c5e]/5 ring-1 ring-[#233c5e]" : "border-slate-300 bg-white hover:border-[#cda876]"
+                  on ? "border-gr-primary bg-gr-primary/5 ring-1 ring-gr-primary" : "border-slate-300 bg-white hover:border-gr-accent"
                 }`}
               >
                 <span className="flex flex-wrap items-center gap-x-2 gap-y-1 pr-5 text-sm font-semibold text-slate-800">
                   {p.label}
                   {suggested === p.id && (
-                    <span className="whitespace-nowrap rounded-full bg-[#f2e2c4] px-2 py-0.5 text-[11px] font-semibold text-[#6b5f4a]">Il tuo profilo</span>
+                    <span className="whitespace-nowrap rounded-full bg-gr-sand px-2 py-0.5 text-[11px] font-semibold text-gr-muted-2">Il tuo profilo</span>
                   )}
-                  {on && <Check size={15} className="absolute right-3 top-3 text-[#233c5e]" aria-hidden />}
+                  {on && <Check size={15} className="absolute right-3 top-3 text-gr-primary" aria-hidden />}
                 </span>
                 <span className="mt-1 block text-xs text-slate-500">{p.description}</span>
               </button>
@@ -139,7 +139,7 @@ export default function ModulesCard({
             type="button"
             onClick={save}
             disabled={!dirty || saving}
-            className="rounded-full bg-[#233c5e] px-5 py-2 text-sm font-medium text-white transition hover:bg-[#17283f] disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-full bg-gr-primary px-5 py-2 text-sm font-medium text-white transition hover:bg-gr-primary-dark disabled:cursor-not-allowed disabled:opacity-50"
           >
             {saving ? "Salvo…" : "Salva le funzioni"}
           </button>

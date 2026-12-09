@@ -61,14 +61,14 @@ export default function NewTripForm({
         <button
           type="button"
           onClick={() => setShowExtractor(true)}
-          className="flex items-center gap-1.5 rounded-md border border-[#233c5e]/30 px-3 py-1.5 text-sm font-medium text-[#233c5e] hover:bg-[#233c5e]/5"
+          className="flex items-center gap-1.5 rounded-md border border-gr-primary/30 px-3 py-1.5 text-sm font-medium text-gr-primary hover:bg-gr-primary/5"
         >
           <Sparkles size={14} /> Parti da una richiesta
         </button>
         <GenerateWithZefiro clients={clients} promptStyles={promptStyles} defaultMode={defaultMode} />
       </div>
 
-      <form action={formAction} className="flex flex-col gap-4 rounded-xl border border-[#e6d7bb] bg-white p-6">
+      <form action={formAction} className="flex flex-col gap-4 rounded-xl border border-gr-line bg-white p-6">
         <div>
           <label htmlFor="title" className="mb-1 block text-sm font-medium text-slate-700">
             Titolo del viaggio *
@@ -80,7 +80,7 @@ export default function NewTripForm({
             type="text"
             required
             placeholder="Es. Luna di miele in Giappone"
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
         </div>
 
@@ -94,7 +94,7 @@ export default function NewTripForm({
             name="destination"
             type="text"
             placeholder="Es. Giappone"
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
         </div>
 
@@ -103,13 +103,13 @@ export default function NewTripForm({
             <label htmlFor="start_date" className="mb-1 block text-sm font-medium text-slate-700">
               Data inizio
             </label>
-            <DateField id="start_date" name="start_date" value={startDate} onChange={setStartDate} highlightFrom={startDate} highlightTo={endDate} className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]" />
+            <DateField id="start_date" name="start_date" value={startDate} onChange={setStartDate} highlightFrom={startDate} highlightTo={endDate} className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent" />
           </div>
           <div>
             <label htmlFor="end_date" className="mb-1 block text-sm font-medium text-slate-700">
               Data fine
             </label>
-            <DateField id="end_date" name="end_date" value={endDate} onChange={setEndDate} openAt={startDate} highlightFrom={startDate} highlightTo={endDate} className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]" />
+            <DateField id="end_date" name="end_date" value={endDate} onChange={setEndDate} openAt={startDate} highlightFrom={startDate} highlightTo={endDate} className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent" />
           </div>
         </div>
 
@@ -124,7 +124,7 @@ export default function NewTripForm({
               ref={clientSelectRef}
               id="client_id"
               name="client_id"
-              className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+              className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
             >
               <option value="">Nessuno</option>
               {clients.map((client) => (
@@ -146,7 +146,7 @@ export default function NewTripForm({
             name="client_request_notes"
             rows={3}
             placeholder="Numero di persone, preferenze, budget, richieste particolari…"
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
         </div>
 
@@ -159,7 +159,7 @@ export default function NewTripForm({
             name="price_mode"
             value={priceMode}
             onChange={(e) => setPriceMode(e.target.value as PriceMode)}
-            className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+            className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent"
           >
             <option value="nessuno">Senza costi (non mostrare nessun prezzo)</option>
             <option value="lordo">Prezzo lordo (un unico totale)</option>
@@ -177,7 +177,7 @@ export default function NewTripForm({
                 type="number"
                 step="0.01"
                 min="0"
-                className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+                className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent"
               />
             </div>
           )}
@@ -194,7 +194,7 @@ export default function NewTripForm({
                   type="number"
                   step="0.01"
                   min="0"
-                  className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+                  className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent"
                 />
               </div>
               <div>
@@ -207,7 +207,7 @@ export default function NewTripForm({
                   type="number"
                   step="0.01"
                   min="0"
-                  className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+                  className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent"
                 />
               </div>
             </div>
@@ -219,7 +219,7 @@ export default function NewTripForm({
         <button
           type="submit"
           disabled={pending}
-          className="mt-2 w-fit rounded-md bg-[#233c5e] px-4 py-2 text-sm font-medium text-white hover:bg-[#17283f] disabled:opacity-60"
+          className="mt-2 w-fit rounded-md bg-gr-primary px-4 py-2 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
         >
           {pending ? "Creazione…" : "Crea viaggio"}
         </button>

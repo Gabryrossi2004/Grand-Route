@@ -292,7 +292,7 @@ export default function TripDialoguePanel({
             type="button"
             disabled={busy}
             onClick={() => (preflight.some((i) => i.level !== "nota") ? setShowPreflight(true) : doSend())}
-            className="rounded-md bg-[#233c5e] px-3 py-1.5 text-sm font-medium text-white hover:bg-[#17283f] disabled:opacity-60"
+            className="rounded-md bg-gr-primary px-3 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
           >
             {shownStatus === "none" ? "Invia al cliente per approvazione" : "Invia di nuovo per approvazione"}
           </button>
@@ -320,7 +320,7 @@ export default function TripDialoguePanel({
               type="button"
               disabled={busy}
               onClick={() => setMode("changes")}
-              className="flex min-h-11 items-center gap-1.5 rounded-xl border border-[#cda876] bg-white px-4 py-2 text-sm font-semibold text-[#233c5e] hover:bg-[#faf3e6]"
+              className="flex min-h-11 items-center gap-1.5 rounded-xl border border-gr-accent bg-white px-4 py-2 text-sm font-semibold text-gr-primary hover:bg-gr-cream"
             >
               <MessageSquareWarning size={16} /> {t("chat.askChanges")}
             </button>
@@ -343,7 +343,7 @@ export default function TripDialoguePanel({
             <button
               type="button"
               onClick={() => setShowPreflight(false)}
-              className="min-h-10 rounded-lg bg-[#233c5e] px-3 py-1.5 text-sm font-medium text-white hover:bg-[#17283f]"
+              className="min-h-10 rounded-lg bg-gr-primary px-3 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark"
             >
               Torna a modificare
             </button>
@@ -362,7 +362,7 @@ export default function TripDialoguePanel({
         </div>
       )}
 
-      <div className="flex max-h-[45vh] min-h-32 flex-col gap-2 overflow-y-auto rounded-xl bg-[#faf3e6]/60 p-3" aria-live="polite">
+      <div className="flex max-h-[45vh] min-h-32 flex-col gap-2 overflow-y-auto rounded-xl bg-gr-cream/60 p-3" aria-live="polite">
         {shownMessages.length === 0 && (
           <p className="m-auto text-center text-sm text-slate-500">
             {role === "client"
@@ -384,7 +384,7 @@ export default function TripDialoguePanel({
                     : m.kind === "change_request"
                       ? "bg-orange-100 text-orange-900"
                       : mine
-                        ? "bg-[#233c5e] text-white"
+                        ? "bg-gr-primary text-white"
                         : "bg-white text-slate-800 shadow-sm"
                 }`}
               >
@@ -414,7 +414,7 @@ export default function TripDialoguePanel({
 
       <div className="flex flex-col gap-2">
         {mode === "changes" && (
-          <p className="text-sm font-medium text-[#233c5e]">{t("chat.whatChange")}</p>
+          <p className="text-sm font-medium text-gr-primary">{t("chat.whatChange")}</p>
         )}
         {days.length > 0 && (
           <select
@@ -437,7 +437,7 @@ export default function TripDialoguePanel({
           </select>
         )}
         {role === "agency" && (
-          <div className="rounded-xl border border-[#e6d7bb] bg-[#faf3e6]/60 p-2.5">
+          <div className="rounded-xl border border-gr-line bg-gr-cream/60 p-2.5">
             <p className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-slate-600">
               <AssistantIcon size={16} /> Zefiro scrive per me
             </p>
@@ -448,7 +448,7 @@ export default function TripDialoguePanel({
                   type="button"
                   onClick={() => draft(kind.id)}
                   disabled={drafting !== null || (kind.id === "migliora" && !text.trim())}
-                  className="min-h-9 rounded-full border border-[#e6d7bb] bg-white px-3 py-1 text-xs font-medium text-[#233c5e] transition hover:bg-[#faf3e6] disabled:opacity-50"
+                  className="min-h-9 rounded-full border border-gr-line bg-white px-3 py-1 text-xs font-medium text-gr-primary transition hover:bg-gr-cream disabled:opacity-50"
                 >
                   {drafting === kind.id ? "Scrivo…" : kind.label}
                 </button>
@@ -465,7 +465,7 @@ export default function TripDialoguePanel({
                   type="button"
                   onClick={() => applyTemplate(kind.id)}
                   disabled={drafting !== null}
-                  className="min-h-9 rounded-full border border-dashed border-[#c58f2d] bg-white px-3 py-1 text-xs font-medium text-[#233c5e] transition hover:bg-[#faf3e6] disabled:opacity-50"
+                  className="min-h-9 rounded-full border border-dashed border-gr-accent-strong bg-white px-3 py-1 text-xs font-medium text-gr-primary transition hover:bg-gr-cream disabled:opacity-50"
                 >
                   {drafting === `t:${kind.id}` ? "Compilo…" : kind.label}
                 </button>
@@ -480,14 +480,14 @@ export default function TripDialoguePanel({
           maxLength={2000}
           rows={mode === "changes" ? 4 : 3}
           placeholder={mode === "changes" ? t("chat.placeholderChange") : t("chat.placeholderMessage")}
-          className="w-full resize-y rounded-md border border-slate-300 px-3 py-2 text-sm leading-relaxed outline-none focus:border-[#cda876]"
+          className="w-full resize-y rounded-md border border-slate-300 px-3 py-2 text-sm leading-relaxed outline-none focus:border-gr-accent"
         />
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             disabled={busy || !text.trim()}
             onClick={submit}
-            className="flex min-h-11 items-center gap-1.5 rounded-xl bg-[#233c5e] px-4 py-2 text-sm font-medium text-white hover:bg-[#17283f] disabled:opacity-50"
+            className="flex min-h-11 items-center gap-1.5 rounded-xl bg-gr-primary px-4 py-2 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-50"
           >
             <Send size={15} /> {mode === "changes" ? t("chat.sendRequest") : t("common.send")}
           </button>
@@ -516,7 +516,7 @@ export default function TripDialoguePanel({
         )}
       </div>
 
-      <div className="border-t border-[#f2e2c4] pt-3">
+      <div className="border-t border-gr-sand pt-3">
         <p className="mb-1 text-xs text-slate-500">{t("chat.pushHint")}</p>
         <PushNotificationToggle />
       </div>

@@ -85,8 +85,8 @@ export default function ClientZefiroCard({
   const planName = (id: AiPlanId) => AI_PLANS.find((p) => p.id === id)?.name ?? id;
 
   return (
-    <section className="mb-6 rounded-xl border border-[#e6d7bb] bg-white p-6">
-      <h2 className="mb-1 text-lg font-medium text-[#233c5e]">{ASSISTANT_NAME} per i clienti</h2>
+    <section className="mb-6 rounded-xl border border-gr-line bg-white p-6">
+      <h2 className="mb-1 text-lg font-medium text-gr-primary">{ASSISTANT_NAME} per i clienti</h2>
       <p className="mb-4 text-xs text-slate-500">
         I tuoi clienti possono fargli domande nell&apos;area clienti, anche quando sei chiuso. Scegli tu di cosa può parlare.
       </p>
@@ -105,7 +105,7 @@ export default function ClientZefiroCard({
               <label
                 key={topic.id}
                 className={`flex items-start gap-2.5 rounded-lg border px-3 py-2.5 ${
-                  checked && available ? "border-[#cda876] bg-[#faf3e6]" : "border-slate-200"
+                  checked && available ? "border-gr-accent bg-gr-cream" : "border-slate-200"
                 } ${available ? "cursor-pointer" : "opacity-60"}`}
               >
                 <input
@@ -121,7 +121,7 @@ export default function ClientZefiroCard({
                   <span className="flex flex-wrap items-center gap-2 text-sm font-medium text-slate-800">
                     {topic.label}
                     {GATE_TOPICS_BY_PLAN && topic.minPlan !== "start" && (
-                      <span className="rounded-full bg-[#233c5e] px-2 py-0.5 text-[10px] font-semibold text-white">
+                      <span className="rounded-full bg-gr-primary px-2 py-0.5 text-[10px] font-semibold text-white">
                         {available ? `Pacchetto ${planName(topic.minPlan)}` : `Da ${planName(topic.minPlan)}`}
                       </span>
                     )}
@@ -149,7 +149,7 @@ export default function ClientZefiroCard({
             maxLength={MAX_CLIENT_GUIDE_CHARS}
             onChange={(e) => setGuide(e.target.value)}
             placeholder={GUIDE_EXAMPLE}
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
           <p className="mt-1 text-right text-xs text-slate-500">
             {guide.length}/{MAX_CLIENT_GUIDE_CHARS}
@@ -161,7 +161,7 @@ export default function ClientZefiroCard({
             type="button"
             onClick={saveConfig}
             disabled={savingConfig}
-            className="rounded-md bg-[#233c5e] px-4 py-2 text-sm font-medium text-white hover:bg-[#17283f] disabled:opacity-60"
+            className="rounded-md bg-gr-primary px-4 py-2 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
           >
             {savingConfig ? "Salvataggio…" : "Salva argomenti e guida"}
           </button>

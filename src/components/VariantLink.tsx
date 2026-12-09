@@ -66,7 +66,7 @@ export default function VariantLink({
         onTouchEnd={cancelLongPress}
         onTouchMove={cancelLongPress}
         title="Tasto destro (o tieni premuto) per eliminare questa variante"
-        className="flex items-center gap-1.5 rounded-full border border-[#e6d7bb] bg-white px-3 py-1 text-sm font-medium text-[#233c5e] transition hover:bg-[#faf3e6]"
+        className="flex items-center gap-1.5 rounded-full border border-gr-line bg-white px-3 py-1 text-sm font-medium text-gr-primary transition hover:bg-gr-cream"
       >
         {variant.title}
         {!variant.is_published && <span className="text-xs text-slate-500">(bozza)</span>}
@@ -81,7 +81,7 @@ export default function VariantLink({
           />
           <div
             style={{ top: menuPos.y, left: menuPos.x }}
-            className="fixed z-50 min-w-[200px] rounded-lg border border-[#e6d7bb] bg-white py-1 shadow-xl"
+            className="fixed z-50 min-w-[200px] rounded-lg border border-gr-line bg-white py-1 shadow-xl"
           >
             <button
               type="button"

@@ -79,7 +79,7 @@ export default function HelpAsk({
           setOpen(true);
           onOpen?.();
         }}
-        className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#756548] underline decoration-[#cda876] decoration-dotted underline-offset-4 transition hover:text-[#233c5e]"
+        className="inline-flex items-center gap-1.5 text-[13px] font-medium text-gr-muted underline decoration-gr-accent decoration-dotted underline-offset-4 transition hover:text-gr-primary"
       >
         <MessageCircleQuestion size={15} aria-hidden /> {label ?? (mode === "idea" ? "Hai un'idea o manca qualcosa?" : "Hai un dubbio? Chiedi a Zefiro")}
       </button>
@@ -95,10 +95,10 @@ export default function HelpAsk({
   }
 
   return (
-    <div className="rounded-2xl border border-[#e6d7bb] bg-white/80 p-3">
+    <div className="rounded-2xl border border-gr-line bg-white/80 p-3">
       {!res ? (
         <form onSubmit={submit}>
-          <label htmlFor={`help-${context ?? "q"}`} className="mb-1.5 block text-[13px] font-medium text-[#233c5e]">
+          <label htmlFor={`help-${context ?? "q"}`} className="mb-1.5 block text-[13px] font-medium text-gr-primary">
             {mode === "idea" ? "Cosa vorresti trovare, o cosa miglioreresti?" : "Cosa vuoi sapere?"}
           </label>
           <div className="flex items-end gap-2">
@@ -116,13 +116,13 @@ export default function HelpAsk({
               maxLength={800}
               autoFocus={autoFocus}
               placeholder={mode === "idea" ? "Es. mi servirebbe esportare i clienti in Excel" : "Es. come mando il viaggio a due clienti?"}
-              className="min-h-[44px] w-full resize-none rounded-xl border border-slate-300 bg-white px-3 py-2 text-[14px] outline-none focus:border-[#cda876]"
+              className="min-h-[44px] w-full resize-none rounded-xl border border-slate-300 bg-white px-3 py-2 text-[14px] outline-none focus:border-gr-accent"
             />
             <button
               type="submit"
               disabled={busy || text.trim().length < 3}
               aria-label={mode === "idea" ? "Invia l'idea" : "Chiedi"}
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#233c5e] text-white transition hover:bg-[#17283f] disabled:opacity-50"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gr-primary text-white transition hover:bg-gr-primary-dark disabled:opacity-50"
             >
               {busy ? <Loader2 size={17} className="animate-spin" aria-hidden /> : <Send size={17} aria-hidden />}
             </button>
@@ -138,8 +138,8 @@ export default function HelpAsk({
           <p className="mb-1 text-xs font-medium text-slate-500">«{text}»</p>
           {res.answer && <p className="whitespace-pre-line">{res.answer}</p>}
           {res.forwarded || voted === "no" ? (
-            <p className="mt-2 flex items-start gap-2 rounded-xl bg-[#faf3e6] px-3 py-2 text-[13px]">
-              <Users size={15} className="mt-0.5 shrink-0 text-[#756548]" aria-hidden />
+            <p className="mt-2 flex items-start gap-2 rounded-xl bg-gr-cream px-3 py-2 text-[13px]">
+              <Users size={15} className="mt-0.5 shrink-0 text-gr-muted" aria-hidden />
               <span>
                 {res.forwarded && !res.answer ? "Questa non la so con certezza: " : ""}ho girato la domanda al team di Grand Route. Ti risponderanno presto: trovi la risposta in{" "}
                 <Link href="/dashboard/domande" className="font-semibold underline">
@@ -154,15 +154,15 @@ export default function HelpAsk({
             </p>
           ) : (
             <div className="mt-2 flex flex-wrap items-center gap-2">
-              <button type="button" onClick={() => vote(true)} className="inline-flex items-center gap-1.5 rounded-full border border-[#e6d7bb] px-3 py-1 text-xs font-medium text-[#233c5e] hover:bg-[#faf3e6]">
+              <button type="button" onClick={() => vote(true)} className="inline-flex items-center gap-1.5 rounded-full border border-gr-line px-3 py-1 text-xs font-medium text-gr-primary hover:bg-gr-cream">
                 <ThumbsUp size={13} aria-hidden /> Mi è stato utile
               </button>
-              <button type="button" onClick={() => vote(false)} className="inline-flex items-center gap-1.5 rounded-full border border-[#e6d7bb] px-3 py-1 text-xs font-medium text-[#233c5e] hover:bg-[#faf3e6]">
+              <button type="button" onClick={() => vote(false)} className="inline-flex items-center gap-1.5 rounded-full border border-gr-line px-3 py-1 text-xs font-medium text-gr-primary hover:bg-gr-cream">
                 <Users size={13} aria-hidden /> Non basta: chiedi al team
               </button>
             </div>
           )}
-          <button type="button" onClick={again} className="mt-2 text-xs font-medium text-[#756548] underline underline-offset-2 hover:text-[#233c5e]">
+          <button type="button" onClick={again} className="mt-2 text-xs font-medium text-gr-muted underline underline-offset-2 hover:text-gr-primary">
             Fai un&apos;altra domanda
           </button>
         </div>

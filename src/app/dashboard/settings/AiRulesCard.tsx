@@ -73,12 +73,12 @@ export default function AiRulesCard({ profile }: { profile: Profile }) {
   }
 
   const selectClass =
-    "w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]";
+    "w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent";
 
   return (
-    <section className="mb-6 rounded-xl border border-[#e6d7bb] bg-white p-6">
+    <section className="mb-6 rounded-xl border border-gr-line bg-white p-6">
       <div className="mb-1 flex items-center justify-between gap-3">
-        <h2 className="text-lg font-medium text-[#233c5e]">Regole per {ASSISTANT_NAME}</h2>
+        <h2 className="text-lg font-medium text-gr-primary">Regole per {ASSISTANT_NAME}</h2>
         <Zefiro size={72} state={testing ? "thinking" : sample ? "happy" : "idle"} className="shrink-0" />
       </div>
       <p className="mb-5 text-xs text-slate-500">
@@ -119,7 +119,7 @@ export default function AiRulesCard({ profile }: { profile: Profile }) {
           maxLength={MAX_AGENCY_RULES_CHARS}
           onChange={(e) => setText(e.target.value)}
           placeholder={"Es.\nNon usare mai la parola «imperdibile».\nAlla fine di ogni giorno ricorda il punto di incontro del giorno dopo."}
-          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
         />
         <p className="mt-1 text-right text-xs text-slate-500">
           {text.length}/{MAX_AGENCY_RULES_CHARS}
@@ -131,7 +131,7 @@ export default function AiRulesCard({ profile }: { profile: Profile }) {
               key={example}
               type="button"
               onClick={() => addExample(example)}
-              className="flex items-start gap-1 rounded-xl border border-[#e6d7bb] bg-[#faf3e6]/60 px-3 py-1.5 text-left text-xs text-[#233c5e] transition hover:bg-[#f2e2c4]"
+              className="flex items-start gap-1 rounded-xl border border-gr-line bg-gr-cream/60 px-3 py-1.5 text-left text-xs text-gr-primary transition hover:bg-gr-sand"
             >
               <Plus size={12} /> {example}
             </button>
@@ -144,7 +144,7 @@ export default function AiRulesCard({ profile }: { profile: Profile }) {
           type="button"
           onClick={save}
           disabled={saving}
-          className="rounded-md bg-[#233c5e] px-4 py-2 text-sm font-medium text-white hover:bg-[#17283f] disabled:opacity-60"
+          className="rounded-md bg-gr-primary px-4 py-2 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
         >
           {saving ? "Salvataggio…" : "Salva le regole"}
         </button>
@@ -152,7 +152,7 @@ export default function AiRulesCard({ profile }: { profile: Profile }) {
           type="button"
           onClick={test}
           disabled={testing}
-          className="flex items-center gap-1.5 rounded-md border border-[#cda876]/60 bg-[#faf3e6]/60 px-4 py-2 text-sm font-medium text-[#233c5e] hover:bg-[#f2e2c4] disabled:opacity-60"
+          className="flex items-center gap-1.5 rounded-md border border-gr-accent/60 bg-gr-cream/60 px-4 py-2 text-sm font-medium text-gr-primary hover:bg-gr-sand disabled:opacity-60"
         >
           {testing ? <Loader2 size={14} className="animate-spin" /> : <AssistantIcon size={18} />}
           {testing ? "Preparo l'esempio…" : "Prova le mie regole"}
@@ -171,7 +171,7 @@ export default function AiRulesCard({ profile }: { profile: Profile }) {
         </p>
       )}
       {sample && (
-        <div className="mt-4 rounded-lg border border-[#e6d7bb] bg-[#faf3e6]/60 p-4">
+        <div className="mt-4 rounded-lg border border-gr-line bg-gr-cream/60 p-4">
           <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-slate-500">Esempio con le tue regole</p>
           <p className="whitespace-pre-line text-sm leading-relaxed text-slate-800">{sample}</p>
           <p className="mt-2 text-xs text-slate-500">Ti piace? Premi &quot;Salva le regole&quot;.</p>

@@ -28,10 +28,10 @@ export default async function CommunityGroupsPage() {
   return (
     <div className="mx-auto max-w-2xl">
       <div className="mb-6">
-        <Link href="/dashboard/community" className="text-sm font-medium text-[#233c5e] hover:underline">
+        <Link href="/dashboard/community" className="text-sm font-medium text-gr-primary hover:underline">
           ← Torna alla community
         </Link>
-        <h1 className="mt-2 text-3xl font-medium tracking-tight text-[#233c5e]">I miei gruppi</h1>
+        <h1 className="mt-2 text-3xl font-medium tracking-tight text-gr-primary">I miei gruppi</h1>
         <p className="mt-1 text-sm text-slate-500">
           I gruppi di cui fai parte. Puoi crearne uno aperto (compare in vetrina) o privato (solo su invito: ideale per reti commerciali o colleghi).
         </p>
@@ -44,7 +44,7 @@ export default async function CommunityGroupsPage() {
 
       <div className="flex flex-col gap-3">
         {groups.length === 0 && (
-          <p className="rounded-xl border border-dashed border-[#e6d7bb] bg-white/60 p-6 text-center text-sm text-slate-500">
+          <p className="rounded-xl border border-dashed border-gr-line bg-white/60 p-6 text-center text-sm text-slate-500">
             Non fai ancora parte di nessun gruppo.
           </p>
         )}
@@ -52,7 +52,7 @@ export default async function CommunityGroupsPage() {
           <Link
             key={m.community_groups!.id}
             href={`/dashboard/community/groups/${m.community_groups!.id}`}
-            className="flex items-center justify-between gap-3 rounded-xl border border-[#e6d7bb] bg-white p-4 shadow-sm shadow-[#e6d7bb]/30 transition hover:bg-[#faf3e6]"
+            className="flex items-center justify-between gap-3 rounded-xl border border-gr-line bg-white p-4 shadow-sm shadow-gr-line/30 transition hover:bg-gr-cream"
           >
             <div>
               <p className="font-semibold text-slate-900">{m.community_groups!.name}</p>
@@ -61,7 +61,7 @@ export default async function CommunityGroupsPage() {
               )}
             </div>
             {m.role === "owner" && (
-              <span className="shrink-0 rounded-full bg-[#f2e2c4] px-2.5 py-1 text-xs font-medium text-[#6b5f4a]">
+              <span className="shrink-0 rounded-full bg-gr-sand px-2.5 py-1 text-xs font-medium text-gr-muted-2">
                 Responsabile
               </span>
             )}

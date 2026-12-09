@@ -113,10 +113,10 @@ export default function ZefiroClientChat({
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex items-center gap-3 rounded-2xl bg-[#faf3e6]/80 px-3 py-2">
+      <div className="flex items-center gap-3 rounded-2xl bg-gr-cream/80 px-3 py-2">
         <Zefiro size={88} state={busy ? "thinking" : mood} className="shrink-0" />
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-[#233c5e]">{t("zefiro.hello")}</p>
+          <p className="text-sm font-semibold text-gr-primary">{t("zefiro.hello")}</p>
           <p className="text-xs text-slate-600">
             {topics.includes("consigli") || topics.includes("servizi") || topics.includes("paese")
               ? t("zefiro.introMore")
@@ -125,7 +125,7 @@ export default function ZefiroClientChat({
         </div>
       </div>
 
-      <div className="flex max-h-[38vh] min-h-24 flex-col gap-2 overflow-y-auto rounded-xl bg-[#faf3e6]/60 p-3" aria-live="polite">
+      <div className="flex max-h-[38vh] min-h-24 flex-col gap-2 overflow-y-auto rounded-xl bg-gr-cream/60 p-3" aria-live="polite">
         {bubbles.length === 0 && !busy && (
           <div className="flex flex-wrap gap-2">
             {startersFor(topics).map((starterKey) => (
@@ -133,7 +133,7 @@ export default function ZefiroClientChat({
                 key={starterKey}
                 type="button"
                 onClick={() => send(t(starterKey))}
-                className="min-h-10 rounded-full border border-[#e6d7bb] bg-white px-3.5 py-1.5 text-left text-sm text-[#233c5e] transition hover:bg-[#faf3e6]"
+                className="min-h-10 rounded-full border border-gr-line bg-white px-3.5 py-1.5 text-left text-sm text-gr-primary transition hover:bg-gr-cream"
               >
                 {t(starterKey)}
               </button>
@@ -144,7 +144,7 @@ export default function ZefiroClientChat({
           <div key={i} className={`flex max-w-[88%] flex-col gap-1 ${b.role === "user" ? "items-end self-end" : "items-start self-start"}`}>
             <div
               className={`whitespace-pre-line break-words rounded-2xl px-3.5 py-2 text-sm ${
-                b.role === "user" ? "bg-[#233c5e] text-white" : "bg-white text-slate-800 shadow-sm"
+                b.role === "user" ? "bg-gr-primary text-white" : "bg-white text-slate-800 shadow-sm"
               }`}
             >
               {b.content}
@@ -153,7 +153,7 @@ export default function ZefiroClientChat({
               <button
                 type="button"
                 onClick={() => onAskAgency(b.question ?? "")}
-                className="flex min-h-9 items-center gap-1.5 rounded-full border border-[#cda876] bg-white px-3 py-1 text-xs font-medium text-[#233c5e] hover:bg-[#faf3e6]"
+                className="flex min-h-9 items-center gap-1.5 rounded-full border border-gr-accent bg-white px-3 py-1 text-xs font-medium text-gr-primary hover:bg-gr-cream"
               >
                 <MessageCircle size={13} /> {t("zefiro.askAgency")}
               </button>
@@ -205,14 +205,14 @@ export default function ZefiroClientChat({
           maxLength={500}
           rows={2}
           placeholder={t("zefiro.placeholder")}
-          className="min-h-12 flex-1 rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+          className="min-h-12 flex-1 rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
         />
         <button
           type="button"
           onClick={() => send(text)}
           disabled={busy || !text.trim()}
           aria-label={t("zefiro.sendAria")}
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#233c5e] text-white hover:bg-[#17283f] disabled:opacity-50"
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gr-primary text-white hover:bg-gr-primary-dark disabled:opacity-50"
         >
           <Send size={18} />
         </button>

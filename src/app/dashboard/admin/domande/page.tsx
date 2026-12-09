@@ -109,7 +109,7 @@ export default async function AdminHelp({ searchParams }: { searchParams: Promis
       <Link href="/dashboard/admin" className="mb-4 flex w-fit items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-800">
         <ArrowLeft size={14} /> Amministrazione
       </Link>
-      <h1 className="mb-1 text-3xl font-medium text-[#233c5e]">Domande e idee degli utenti</h1>
+      <h1 className="mb-1 text-3xl font-medium text-gr-primary">Domande e idee degli utenti</h1>
       <p className="mb-6 text-base text-slate-600">
         Quello che chiedono a Zefiro mentre usano il sito. Quando rispondi puoi «insegnare» la risposta a Zefiro: la prossima volta risponde lui, gratis.
       </p>
@@ -119,8 +119,8 @@ export default async function AdminHelp({ searchParams }: { searchParams: Promis
       ) : (
         <>
           <section className="mb-8 grid gap-4 lg:grid-cols-[2fr_1fr]">
-            <div className="rounded-2xl border border-[#e6d7bb] bg-white p-5">
-              <h2 className="mb-3 text-lg font-medium text-[#233c5e]">Dove nascono i dubbi (ultimi 90 giorni)</h2>
+            <div className="rounded-2xl border border-gr-line bg-white p-5">
+              <h2 className="mb-3 text-lg font-medium text-gr-primary">Dove nascono i dubbi (ultimi 90 giorni)</h2>
               {places.length === 0 ? (
                 <p className="text-sm text-slate-500">Ancora nessuna domanda.</p>
               ) : (
@@ -131,8 +131,8 @@ export default async function AdminHelp({ searchParams }: { searchParams: Promis
                         <span className="truncate">{name}</span>
                         <span className="tabular-nums text-slate-500">{n}</span>
                       </div>
-                      <div className="h-2 overflow-hidden rounded-full bg-[#f2e2c4]">
-                        <div className="h-full rounded-full bg-[#233c5e]" style={{ width: `${(n / maxPlace) * 100}%` }} />
+                      <div className="h-2 overflow-hidden rounded-full bg-gr-sand">
+                        <div className="h-full rounded-full bg-gr-primary" style={{ width: `${(n / maxPlace) * 100}%` }} />
                       </div>
                     </li>
                   ))}
@@ -152,7 +152,7 @@ export default async function AdminHelp({ searchParams }: { searchParams: Promis
               <Link
                 key={k}
                 href={`/dashboard/admin/domande?s=${k}`}
-                className={`rounded-full border px-4 py-1.5 text-sm font-medium ${s === k ? "border-[#233c5e] bg-[#233c5e] text-white" : "border-[#e6d7bb] bg-white text-[#233c5e]"}`}
+                className={`rounded-full border px-4 py-1.5 text-sm font-medium ${s === k ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line bg-white text-gr-primary"}`}
               >
                 {l}
                 {k === "attesa" && count.attesa > 0 ? ` (${count.attesa})` : ""}
@@ -167,8 +167,8 @@ export default async function AdminHelp({ searchParams }: { searchParams: Promis
             ) : (
               <div className="grid gap-3">
                 {faqs.map((f) => (
-                  <article key={f.id} className="rounded-2xl border border-[#e6d7bb] bg-white p-4 shadow-sm">
-                    <p className="font-medium text-[#233c5e]">{f.question}</p>
+                  <article key={f.id} className="rounded-2xl border border-gr-line bg-white p-4 shadow-sm">
+                    <p className="font-medium text-gr-primary">{f.question}</p>
                     <p className="mt-1 whitespace-pre-line text-sm text-slate-700">{f.answer}</p>
                     <div className="mt-2 flex items-center justify-between gap-3 text-xs text-slate-500">
                       <span>Usata {f.uses} {f.uses === 1 ? "volta" : "volte"}</span>
@@ -186,15 +186,15 @@ export default async function AdminHelp({ searchParams }: { searchParams: Promis
           ) : (
             <div className="grid gap-3">
               {list.map((q) => (
-                <article key={q.id} className="rounded-2xl border border-[#e6d7bb] bg-white p-4 shadow-sm">
+                <article key={q.id} className="rounded-2xl border border-gr-line bg-white p-4 shadow-sm">
                   <p className="text-xs text-slate-500">
-                    <strong className="text-[#233c5e]">{q.asker_name || "Utente"}</strong> · {where(q)} · {date(q.created_at)}
-                    {q.kind === "idea" && <span className="ml-1 rounded-full bg-[#f2e2c4] px-2 py-0.5 font-semibold text-[#756548]">idea</span>}
+                    <strong className="text-gr-primary">{q.asker_name || "Utente"}</strong> · {where(q)} · {date(q.created_at)}
+                    {q.kind === "idea" && <span className="ml-1 rounded-full bg-gr-sand px-2 py-0.5 font-semibold text-gr-muted">idea</span>}
                   </p>
                   <p className="mt-2 whitespace-pre-line text-[15px] text-slate-900">{q.question}</p>
                   {q.zefiro_answer && (
-                    <div className="mt-2 rounded-xl bg-[#faf3e6] p-3 text-sm text-slate-700">
-                      <p className="mb-0.5 text-xs font-semibold text-[#756548]">
+                    <div className="mt-2 rounded-xl bg-gr-cream p-3 text-sm text-slate-700">
+                      <p className="mb-0.5 text-xs font-semibold text-gr-muted">
                         Zefiro ({q.zefiro_source === "faq" ? "risposta del team" : "AI"})
                         {q.helpful === true && " · utile"}
                         {q.helpful === false && " · non è bastata"}
@@ -211,21 +211,21 @@ export default async function AdminHelp({ searchParams }: { searchParams: Promis
                   )}
                   {q.status !== "chiusa" && (
                     <details className="mt-3" open={q.status === "in_attesa"}>
-                      <summary className="cursor-pointer text-sm font-semibold text-[#233c5e]">{q.admin_answer ? "Rispondi di nuovo" : q.kind === "idea" ? "Rispondi o ringrazia" : "Rispondi"}</summary>
+                      <summary className="cursor-pointer text-sm font-semibold text-gr-primary">{q.admin_answer ? "Rispondi di nuovo" : q.kind === "idea" ? "Rispondi o ringrazia" : "Rispondi"}</summary>
                       <form action={adminAnswerHelp} className="mt-2 grid gap-2">
                         <input type="hidden" name="id" value={q.id} />
-                        <textarea name="answer" required rows={4} maxLength={3000} defaultValue={q.admin_answer ?? ""} placeholder="Scrivi la risposta: arriva per email, notifica e in «Le mie domande»." className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]" />
+                        <textarea name="answer" required rows={4} maxLength={3000} defaultValue={q.admin_answer ?? ""} placeholder="Scrivi la risposta: arriva per email, notifica e in «Le mie domande»." className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent" />
                         {q.kind === "domanda" && (
-                          <div className="rounded-xl border border-[#e6d7bb] p-3">
+                          <div className="rounded-xl border border-gr-line p-3">
                             <label className="flex items-center gap-2 text-sm text-slate-700">
-                              <input type="checkbox" name="teach" defaultChecked className="h-4 w-4 accent-[#233c5e]" /> Insegnala a Zefiro (la userà per tutti)
+                              <input type="checkbox" name="teach" defaultChecked className="h-4 w-4 accent-gr-primary" /> Insegnala a Zefiro (la userà per tutti)
                             </label>
-                            <input name="faq_question" defaultValue={q.question.slice(0, 300)} maxLength={300} aria-label="Domanda come la ricorderà Zefiro" className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:border-[#cda876]" />
+                            <input name="faq_question" defaultValue={q.question.slice(0, 300)} maxLength={300} aria-label="Domanda come la ricorderà Zefiro" className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:border-gr-accent" />
                             <p className="mt-1 text-xs text-slate-500">Scrivi la domanda in modo generico, senza nomi di clienti o dati personali.</p>
                           </div>
                         )}
                         <div className="flex flex-wrap gap-2">
-                          <button className="rounded-full bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white">Invia la risposta</button>
+                          <button className="rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white">Invia la risposta</button>
                         </div>
                       </form>
                       <form action={adminCloseHelp} className="mt-2">
@@ -246,8 +246,8 @@ export default async function AdminHelp({ searchParams }: { searchParams: Promis
 
 function Stat({ value, label }: { value: string | number; label: string }) {
   return (
-    <div className="rounded-xl border border-[#e6d7bb] bg-white p-4">
-      <p className="text-2xl font-semibold text-[#233c5e]">{value}</p>
+    <div className="rounded-xl border border-gr-line bg-white p-4">
+      <p className="text-2xl font-semibold text-gr-primary">{value}</p>
       <p className="text-xs text-slate-600">{label}</p>
     </div>
   );

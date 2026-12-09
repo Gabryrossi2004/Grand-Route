@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Loader2, Search, X } from "lucide-react";
 
-const input = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#cda876]";
+const input = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent";
 
 // Barra di ricerca dei Partner: l'elenco si aggiorna da solo mentre scrivi o cambi paese / attività
 export default function PartnerSearchBar({
@@ -52,7 +52,7 @@ export default function PartnerSearchBar({
           if (timer.current) clearTimeout(timer.current);
           go({});
         }}
-        className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-2 rounded-2xl border border-[#e6d7bb] bg-white p-3 sm:grid-cols-[1.4fr_1fr_1fr_auto] [&>*]:min-w-0"
+        className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-2 rounded-2xl border border-gr-line bg-white p-3 sm:grid-cols-[1.4fr_1fr_1fr_auto] [&>*]:min-w-0"
       >
         <div className="relative">
           <input
@@ -86,7 +86,7 @@ export default function PartnerSearchBar({
             <option key={k.value} value={k.value}>{k.label}</option>
           ))}
         </select>
-        <button type="submit" className="flex items-center justify-center gap-2 rounded-lg bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white hover:bg-[#17283f]">
+        <button type="submit" className="flex items-center justify-center gap-2 rounded-lg bg-gr-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gr-primary-dark">
           {pending ? <Loader2 size={16} className="animate-spin" /> : <Search size={16} />} Cerca
         </button>
       </form>
@@ -94,7 +94,7 @@ export default function PartnerSearchBar({
         <button
           type="button"
           onClick={() => { setText(""); setCountry(""); setKind(""); go({ q: "", paese: "", tipo: "" }); }}
-          className="mt-2 text-sm font-medium text-[#233c5e] underline"
+          className="mt-2 text-sm font-medium text-gr-primary underline"
         >
           Togli tutti i filtri
         </button>

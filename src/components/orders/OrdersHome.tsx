@@ -24,7 +24,7 @@ export default async function OrdersHome({ role, base, invoiceBase, switchHref }
     <div>
       {switchHref && (
         <div className="mb-3 flex flex-wrap items-center gap-2 text-sm">
-          <Link href={switchHref.href} className="rounded-full border border-[#e6d7bb] bg-white px-3 py-1.5 font-medium text-[#233c5e] hover:border-[#c58f2d]">{switchHref.label}</Link>
+          <Link href={switchHref.href} className="rounded-full border border-gr-line bg-white px-3 py-1.5 font-medium text-gr-primary hover:border-gr-accent-strong">{switchHref.label}</Link>
         </div>
       )}
       {role === "seller" && !profile && (
@@ -33,9 +33,9 @@ export default async function OrdersHome({ role, base, invoiceBase, switchHref }
         </p>
       )}
       {role === "seller" && profile && !settings && (
-        <p className="mb-4 flex flex-wrap items-center gap-2 rounded-xl bg-[#faf3e6] px-4 py-3 text-sm text-slate-700">
-          <Settings size={16} className="text-[#c58f2d]" /> Imposta una volta regime fiscale, IVA, IBAN e numerazione: poi ogni fattura si compila da sola.
-          <Link href="/rete/fatture/impostazioni" className="font-semibold text-[#233c5e] underline">Impostazioni di fatturazione</Link>
+        <p className="mb-4 flex flex-wrap items-center gap-2 rounded-xl bg-gr-cream px-4 py-3 text-sm text-slate-700">
+          <Settings size={16} className="text-gr-accent-strong" /> Imposta una volta regime fiscale, IVA, IBAN e numerazione: poi ogni fattura si compila da sola.
+          <Link href="/rete/fatture/impostazioni" className="font-semibold text-gr-primary underline">Impostazioni di fatturazione</Link>
         </p>
       )}
       <OrdersBoard role={role} orders={orders} me={user.id} partners={(partners ?? []) as OrderPartner[]} invoiceBase={invoiceBase} />

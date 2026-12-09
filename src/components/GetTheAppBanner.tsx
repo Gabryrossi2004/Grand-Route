@@ -67,11 +67,11 @@ export default function GetTheAppBanner({ playUrl, appStoreUrl }: { playUrl: str
   }
 
   const storeUrl = platform === "android" ? playUrl : platform === "ios" ? appStoreUrl : null;
-  const button = "inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-[#cda876] px-4 text-sm font-semibold text-[#17283f] active:scale-[0.97]";
+  const button = "inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-gr-accent px-4 text-sm font-semibold text-gr-primary-dark active:scale-[0.97]";
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 px-3 print:hidden" style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 0.75rem)" }}>
-      <div className="mx-auto max-w-lg rounded-2xl bg-[#233c5e] p-3.5 text-white shadow-2xl shadow-[#17283f]/40">
+      <div className="mx-auto max-w-lg rounded-2xl bg-gr-primary p-3.5 text-white shadow-2xl shadow-gr-primary-dark/40">
         <div className="flex items-start gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/icons/client-192.png" alt="" className="h-11 w-11 shrink-0 rounded-xl" />

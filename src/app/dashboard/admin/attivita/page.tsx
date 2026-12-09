@@ -21,8 +21,8 @@ const daysAgo = (d: string | null) => (d ? Math.floor((Date.now() - new Date(d).
 
 function Stat({ n, label, tone }: { n: number | string; label: string; tone?: "warn" }) {
   return (
-    <div className="rounded-xl border border-[#e6d7bb] bg-white p-4">
-      <p className={`text-2xl font-semibold ${tone === "warn" ? "text-[#b0413e]" : "text-[#233c5e]"}`}>{n}</p>
+    <div className="rounded-xl border border-gr-line bg-white p-4">
+      <p className={`text-2xl font-semibold ${tone === "warn" ? "text-[#b0413e]" : "text-gr-primary"}`}>{n}</p>
       <p className="text-xs text-slate-600">{label}</p>
     </div>
   );
@@ -43,14 +43,14 @@ export default async function AdminActivity() {
       <Link href="/dashboard/admin" className="mb-4 flex w-fit items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-800">
         <ArrowLeft size={14} /> Amministrazione
       </Link>
-      <h1 className="mb-1 text-3xl font-medium text-[#233c5e]">Prova in corso</h1>
+      <h1 className="mb-1 text-3xl font-medium text-gr-primary">Prova in corso</h1>
       <p className="mb-6 text-base text-slate-600">Chi ha accettato l&apos;invito, chi usa il sito e quanto. Non compaiono i profili di prova.</p>
 
       {missing || !s ? (
         <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">Serve l&apos;aggiornamento del database 0089 (Supabase → SQL Editor).</p>
       ) : (
         <>
-          <h2 className="mb-2 text-lg font-medium text-[#233c5e]">Inviti</h2>
+          <h2 className="mb-2 text-lg font-medium text-gr-primary">Inviti</h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <Stat n={s.inviti_usati} label="Inviti usati" />
             <Stat n={s.inviti_in_attesa} label="Inviti in attesa" />
@@ -58,7 +58,7 @@ export default async function AdminActivity() {
             <Stat n={s.inviti_revocati} label="Inviti annullati" />
           </div>
 
-          <h2 className="mb-2 mt-8 text-lg font-medium text-[#233c5e]">Come va</h2>
+          <h2 className="mb-2 mt-8 text-lg font-medium text-gr-primary">Come va</h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <Stat n={s.professionisti} label="Professionisti registrati" />
             <Stat n={s.attivi_7_giorni} label="Entrati negli ultimi 7 giorni" />
@@ -69,7 +69,7 @@ export default async function AdminActivity() {
             <Stat n={s.messaggi_7_giorni} label="Messaggi negli ultimi 7 giorni" />
           </div>
 
-          <h2 className="mb-1 mt-8 text-lg font-medium text-[#233c5e]">Uso per account</h2>
+          <h2 className="mb-1 mt-8 text-lg font-medium text-gr-primary">Uso per account</h2>
           <p className="mb-3 text-sm text-slate-600">
             Più recenti in alto. «Ultima attività» è l&apos;ultimo tra accesso, ordine creato e messaggio scritto. Questi numeri servono a decidere i piani: chi usa cosa, e quanto spazio occupano i documenti.
           </p>
@@ -77,10 +77,10 @@ export default async function AdminActivity() {
             {rows.map((u) => {
               const quiet = daysAgo(u.last_activity);
               return (
-                <article key={u.id} className={`rounded-2xl border bg-white p-4 shadow-sm ${u.suspended ? "border-[#b0413e]/50" : "border-[#e6d7bb]"}`}>
+                <article key={u.id} className={`rounded-2xl border bg-white p-4 shadow-sm ${u.suspended ? "border-[#b0413e]/50" : "border-gr-line"}`}>
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="truncate text-base font-semibold text-[#233c5e]">
+                      <p className="truncate text-base font-semibold text-gr-primary">
                         {u.name}
                         {u.suspended && <span className="ml-2 rounded-full bg-[#b0413e] px-2 py-0.5 text-xs font-medium text-white">Sospeso</span>}
                         {u.mfa_on && <span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800">2 passaggi</span>}
@@ -103,8 +103,8 @@ export default async function AdminActivity() {
                       ["Documenti", u.documents],
                       ["Viaggi", u.trips],
                     ].map(([l, n]) => (
-                      <div key={String(l)} className="rounded-lg bg-[#faf7ee] px-2 py-1.5">
-                        <dd className="text-lg font-semibold text-[#233c5e]">{n}</dd>
+                      <div key={String(l)} className="rounded-lg bg-gr-paper px-2 py-1.5">
+                        <dd className="text-lg font-semibold text-gr-primary">{n}</dd>
                         <dt className="text-[11px] text-slate-600">{l}</dt>
                       </div>
                     ))}

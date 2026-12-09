@@ -39,7 +39,7 @@ export default function ClientRequestExtractor({
           name="text"
           rows={6}
           placeholder="Incolla qui il testo della mail del cliente…"
-          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#cda876]"
+          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
         />
       </div>
       <DropzoneUpload
@@ -60,7 +60,7 @@ export default function ClientRequestExtractor({
         </button>
         <SubmitButton
           pendingLabel="Leggo la richiesta…"
-          className="flex items-center gap-1.5 rounded-md bg-[#233c5e] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#17283f] disabled:opacity-60"
+          className="flex items-center gap-1.5 rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
         >
           <Sparkles size={14} /> Fai leggere a {ASSISTANT_NAME}
         </SubmitButton>

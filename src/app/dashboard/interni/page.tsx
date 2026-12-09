@@ -90,11 +90,11 @@ export default async function InterniPage() {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
       <div>
-        <Link href={team.isTitolare ? "/dashboard/team" : "/dashboard"} className="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-[#233c5e]">
+        <Link href={team.isTitolare ? "/dashboard/team" : "/dashboard"} className="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-gr-primary">
           <ArrowLeft size={15} aria-hidden /> {team.isTitolare ? "Team" : "Home"}
         </Link>
         <p className="eyebrow mt-3">Account aziendale</p>
-        <h1 className="mt-1 text-3xl font-medium tracking-tight text-[#233c5e] sm:text-4xl">Interni e smistamento</h1>
+        <h1 className="mt-1 text-3xl font-medium tracking-tight text-gr-primary sm:text-4xl">Interni e smistamento</h1>
         <p className="mt-2 text-sm text-slate-600">
           Ogni persona ha il suo interno: ruolo, reparto e numero breve. Chi è «contattabile» può essere scelto dai partner quando scrivono all&apos;agenzia, invece di scrivere a tutti.
           {team.isTitolare ? " Qui sotto i titolari decidono anche dove vanno riconferme, ordini, fatture e messaggi generali." : ""}

@@ -29,8 +29,8 @@ export default function OpsSettingsCard({ initiallyOn, initiallyAuto }: { initia
   }
 
   return (
-    <section id="operativo" className="mb-6 scroll-mt-24 rounded-xl border border-[#e6d7bb] bg-white p-6">
-      <h2 className="mb-1 text-lg font-medium text-[#233c5e]">Operativo day by day</h2>
+    <section id="operativo" className="mb-6 scroll-mt-24 rounded-xl border border-gr-line bg-white p-6">
+      <h2 className="mb-1 text-lg font-medium text-gr-primary">Operativo day by day</h2>
       <p className="mb-4 text-xs text-slate-500">
         Per i tour operator e chi gestisce i servizi a destinazione: nella scheda «Operativo» compare il pulsante «Importa dai viaggi», che trasforma
         le attività degli itinerari in righe già compilate (cliente, fornitore, contatto, orario, punto di ritrovo, conferma). Le agenzie che

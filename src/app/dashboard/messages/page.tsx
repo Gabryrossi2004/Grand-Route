@@ -58,12 +58,12 @@ export default async function MessagesPage() {
     <div className="flex flex-col gap-6">
       <div>
         <p className="eyebrow">Chat</p>
-        <h1 className="mt-1 text-3xl font-medium tracking-tight text-[#233c5e] sm:text-4xl">Messaggi dei clienti</h1>
+        <h1 className="mt-1 text-3xl font-medium tracking-tight text-gr-primary sm:text-4xl">Messaggi dei clienti</h1>
       </div>
 
       {conversations.length === 0 ? (
-        <div className="rounded-2xl border border-[#e6d7bb] bg-white p-8 text-center text-sm text-slate-500">
-          <MessageCircle className="mx-auto mb-2 text-[#cda876]" />
+        <div className="rounded-2xl border border-gr-line bg-white p-8 text-center text-sm text-slate-500">
+          <MessageCircle className="mx-auto mb-2 text-gr-accent" />
           Nessuna conversazione ancora. Quando un cliente ti scrive dal suo viaggio, la trovi qui.
         </div>
       ) : (
@@ -72,11 +72,11 @@ export default async function MessagesPage() {
             <li key={trip.id}>
               <Link
                 href={`/dashboard/trips/${trip.id}?chat=1`}
-                className="flex items-center gap-3 rounded-2xl border border-[#e6d7bb] bg-gradient-to-b from-white to-[#faf7ee] px-4 py-3 shadow-sm transition hover:border-[#cda876]"
+                className="flex items-center gap-3 rounded-2xl border border-gr-line bg-gradient-to-b from-white to-gr-paper px-4 py-3 shadow-sm transition hover:border-gr-accent"
               >
                 <span className="min-w-0 flex-1">
                   <span className="flex items-baseline justify-between gap-2">
-                    <span className={`truncate ${unread > 0 ? "font-semibold" : "font-medium"} text-[#233c5e]`}>
+                    <span className={`truncate ${unread > 0 ? "font-semibold" : "font-medium"} text-gr-primary`}>
                       {clientName(trip) || "Cliente"} · {trip.title}
                     </span>
                     <span className="shrink-0 text-xs text-slate-500">{when(last.created_at)}</span>
@@ -87,7 +87,7 @@ export default async function MessagesPage() {
                   </span>
                 </span>
                 {unread > 0 && (
-                  <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-[#cda876] px-1.5 text-xs font-bold text-[#17283f]">
+                  <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-gr-accent px-1.5 text-xs font-bold text-gr-primary-dark">
                     {unread}
                   </span>
                 )}

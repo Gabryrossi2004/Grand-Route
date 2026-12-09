@@ -21,13 +21,13 @@ export default async function SuspendedPage() {
         </p>
         <p className="mt-3 text-sm text-slate-600">
           Per capire come riattivarlo scrivi a{" "}
-          <a href="mailto:privacy@grandroute.it" className="font-medium text-[#233c5e] hover:underline">
+          <a href="mailto:privacy@grandroute.it" className="font-medium text-gr-primary hover:underline">
             privacy@grandroute.it
           </a>
           .
         </p>
         <form action={signOut} className="mt-6">
-          <button type="submit" className="rounded-lg border border-[#e6d7bb] bg-white px-5 py-2 text-sm font-semibold text-[#233c5e] hover:bg-[#faf3e6]">
+          <button type="submit" className="rounded-lg border border-gr-line bg-white px-5 py-2 text-sm font-semibold text-gr-primary hover:bg-gr-cream">
             Esci
           </button>
         </form>

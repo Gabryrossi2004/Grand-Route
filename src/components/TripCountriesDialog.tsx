@@ -35,10 +35,10 @@ export default function TripCountriesDialog({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" role="dialog" aria-modal="true" aria-label="Paesi del viaggio">
-      <div className="w-full max-w-md rounded-2xl bg-[#faf3e6] p-5 shadow-xl">
+      <div className="w-full max-w-md rounded-2xl bg-gr-cream p-5 shadow-xl">
         <div className="mb-3 flex items-start justify-between gap-3">
           <div>
-            <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-[#233c5e]">Paesi del viaggio</h2>
+            <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-gr-primary">Paesi del viaggio</h2>
             <p className="text-sm text-slate-600">Servono al mappamondo dell&apos;agenzia per contare i viaggi venduti paese per paese.</p>
           </div>
           <button type="button" onClick={onClose} aria-label="Chiudi" className="grid h-8 w-8 place-items-center rounded-full text-slate-500 hover:bg-black/5">
@@ -46,7 +46,7 @@ export default function TripCountriesDialog({
           </button>
         </div>
 
-        <p className="text-xs font-semibold uppercase tracking-wide text-[#a87a1e]">Dall&apos;itinerario (automatici)</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-gr-accent-text">Dall&apos;itinerario (automatici)</p>
         <p className="mb-3 mt-1 text-sm text-slate-700">
           {auto === null
             ? "Si calcolano alla prossima apertura dell'Atlante."
@@ -55,11 +55,11 @@ export default function TripCountriesDialog({
               : auto.map((c) => `${flagOf(c)} ${nameItOfCode(c)}`).join(" · ")}
         </p>
 
-        <p className="text-xs font-semibold uppercase tracking-wide text-[#a87a1e]">Aggiunti a mano</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-gr-accent-text">Aggiunti a mano</p>
         <div className="mb-2 mt-1 flex flex-wrap gap-1.5">
           {codes.length === 0 && <span className="text-sm text-slate-500">Nessuno</span>}
           {codes.map((c) => (
-            <span key={c} className="flex items-center gap-1 rounded-full border border-[#e6d7bb] bg-white py-1 pl-2.5 pr-1 text-sm">
+            <span key={c} className="flex items-center gap-1 rounded-full border border-gr-line bg-white py-1 pl-2.5 pr-1 text-sm">
               {flagOf(c)} {nameItOfCode(c)}
               <button type="button" aria-label={`Togli ${nameItOfCode(c)}`} onClick={() => setCodes((l) => l.filter((x) => x !== c))} className="grid h-5 w-5 place-items-center rounded-full text-slate-500 hover:bg-black/5">
                 <X size={12} />
@@ -72,10 +72,10 @@ export default function TripCountriesDialog({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cerca un paese da aggiungere…"
-            className="w-full rounded-xl border border-[#e6d7bb] bg-white px-3 py-2 text-sm focus:border-[#233c5e] focus:outline-none"
+            className="w-full rounded-xl border border-gr-line bg-white px-3 py-2 text-sm focus:border-gr-primary focus:outline-none"
           />
           {matches.length > 0 && (
-            <ul className="absolute inset-x-0 top-full z-10 mt-1 overflow-hidden rounded-xl border border-[#e6d7bb] bg-white shadow-lg">
+            <ul className="absolute inset-x-0 top-full z-10 mt-1 overflow-hidden rounded-xl border border-gr-line bg-white shadow-lg">
               {matches.map((o) => (
                 <li key={o.code}>
                   <button
@@ -99,7 +99,7 @@ export default function TripCountriesDialog({
           <button type="button" onClick={onClose} className="rounded-full px-4 py-2 text-sm font-medium text-slate-600 hover:bg-black/5">
             Annulla
           </button>
-          <button type="button" onClick={save} disabled={busy} className="flex items-center gap-2 rounded-full bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1b3050] disabled:opacity-60">
+          <button type="button" onClick={save} disabled={busy} className="flex items-center gap-2 rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gr-primary-strong disabled:opacity-60">
             {busy && <Loader2 size={14} className="animate-spin" />} Salva
           </button>
         </div>

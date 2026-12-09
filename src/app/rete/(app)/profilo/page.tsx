@@ -56,8 +56,8 @@ export default async function NetworkProfilePageEdit() {
   return (
     <div>
       <p className="eyebrow">Partner</p>
-      <h1 className="mt-1 text-3xl text-[#233c5e]">Il mio profilo</h1>
-      <Link href="/sicurezza" className="mt-1 inline-block text-sm font-medium text-[#756548] underline decoration-[#cda876] underline-offset-4 hover:text-[#233c5e]">
+      <h1 className="mt-1 text-3xl text-gr-primary">Il mio profilo</h1>
+      <Link href="/sicurezza" className="mt-1 inline-block text-sm font-medium text-gr-muted underline decoration-gr-accent underline-offset-4 hover:text-gr-primary">
         Sicurezza e accesso: verifica in due passaggi
       </Link>
       <p className="mt-2 max-w-xl text-base text-slate-600">
@@ -73,7 +73,7 @@ export default async function NetworkProfilePageEdit() {
           </div>
         </div>
       ) : (
-        <p className="mt-4 rounded-2xl bg-[#faf3e6] p-4 text-sm text-slate-700">Non hai ancora un profilo Partner: compilalo per comparire nell&apos;elenco dopo la verifica.</p>
+        <p className="mt-4 rounded-2xl bg-gr-cream p-4 text-sm text-slate-700">Non hai ancora un profilo Partner: compilalo per comparire nell&apos;elenco dopo la verifica.</p>
       )}
       {r && (
         <div className="mt-6">
@@ -95,14 +95,14 @@ export default async function NetworkProfilePageEdit() {
         </div>
       )}
       {!r && (
-        <div className="mt-6 rounded-2xl border border-dashed border-[#c58f2d] bg-white p-5">
-          <p className="text-base font-semibold text-[#233c5e]">Copertina, logo, foto e listini</p>
+        <div className="mt-6 rounded-2xl border border-dashed border-gr-accent-strong bg-white p-5">
+          <p className="text-base font-semibold text-gr-primary">Copertina, logo, foto e listini</p>
           <p className="mt-1 text-sm text-slate-600">
             Si sbloccano appena salvi i dati dell&apos;attività qui sotto: compila il modulo, premi <strong>Salva il profilo</strong> e questa sezione compare sopra.
           </p>
         </div>
       )}
-      <h2 className="mt-8 text-xl font-semibold text-[#233c5e]">Dati dell&apos;attività</h2>
+      <h2 className="mt-8 text-xl font-semibold text-gr-primary">Dati dell&apos;attività</h2>
       <div className="mt-3">
         <ProfileForm kind={kind} kindLocked={!!kindFromProfile && !isTradeKind(kindFromProfile)} values={values} listed={r?.listed ?? true} />
       </div>

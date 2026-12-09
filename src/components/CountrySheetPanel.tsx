@@ -124,9 +124,9 @@ export default function CountrySheetPanel({
         onClick={onClose}
         className="absolute inset-0 cursor-default print:hidden"
       />
-      <div className="country-sheet-print relative flex max-h-full w-full max-w-5xl flex-col overflow-hidden bg-[#faf3e6] text-[#1d2b40] shadow-2xl sm:max-h-[92vh] sm:rounded-3xl">
+      <div className="country-sheet-print relative flex max-h-full w-full max-w-5xl flex-col overflow-hidden bg-gr-cream text-gr-primary-ink shadow-2xl sm:max-h-[92vh] sm:rounded-3xl">
         {/* intestazione */}
-        <div className="flex items-start gap-3 border-b border-[#e6d7bb] bg-[#233c5e] px-5 py-4 text-white">
+        <div className="flex items-start gap-3 border-b border-gr-line bg-gr-primary px-5 py-4 text-white">
           <span className="text-4xl leading-none">{flagOf(code)}</span>
           <div className="min-w-0 flex-1">
             <p className="text-xs font-semibold uppercase tracking-wide text-[#e3c27a]">
@@ -145,7 +145,7 @@ export default function CountrySheetPanel({
                 <button
                   type="button"
                   onClick={() => setMode("customize")}
-                  className="flex items-center gap-1.5 rounded-full bg-[#e3c27a] px-3 py-1.5 text-xs font-semibold text-[#1d2b40] hover:bg-[#f0d596]"
+                  className="flex items-center gap-1.5 rounded-full bg-[#e3c27a] px-3 py-1.5 text-xs font-semibold text-gr-primary-ink hover:bg-[#f0d596]"
                   title="Chiedi a Zefiro di adattare la scheda ai tuoi clienti"
                 >
                   <Sparkles size={14} /> <span className="hidden sm:inline">Personalizza</span>
@@ -211,7 +211,7 @@ export default function CountrySheetPanel({
                 type="button"
                 onClick={generate}
                 disabled={busy || !!error?.includes("SQL")}
-                className="flex items-center gap-2 rounded-full bg-[#233c5e] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1b3050] disabled:opacity-60"
+                className="flex items-center gap-2 rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gr-primary-strong disabled:opacity-60"
               >
                 {busy ? (
                   <Loader2 size={16} className="animate-spin" />
@@ -230,8 +230,8 @@ export default function CountrySheetPanel({
             </div>
           ) : mode === "edit" && draft ? (
             <>
-              <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-2 border-b border-[#e6d7bb] bg-[#faf3e6]/95 px-5 py-3 backdrop-blur sm:px-6">
-                <p className="text-sm font-medium text-[#233c5e]">Stai modificando i testi della scheda</p>
+              <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-2 border-b border-gr-line bg-gr-cream/95 px-5 py-3 backdrop-blur sm:px-6">
+                <p className="text-sm font-medium text-gr-primary">Stai modificando i testi della scheda</p>
                 <div className="flex items-center gap-2">
                   {error && <span className="text-sm text-red-700">{error}</span>}
                   <button type="button" onClick={() => setMode("view")} className="rounded-full px-3 py-1.5 text-sm text-slate-600 hover:bg-white">
@@ -241,7 +241,7 @@ export default function CountrySheetPanel({
                     type="button"
                     disabled={saving}
                     onClick={() => saveContent(draft)}
-                    className="flex items-center gap-1.5 rounded-full bg-[#233c5e] px-4 py-1.5 text-sm font-semibold text-white hover:bg-[#1b3050] disabled:opacity-60"
+                    className="flex items-center gap-1.5 rounded-full bg-gr-primary px-4 py-1.5 text-sm font-semibold text-white hover:bg-gr-primary-strong disabled:opacity-60"
                   >
                     {saving ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />} Salva
                   </button>
@@ -267,13 +267,13 @@ export default function CountrySheetPanel({
               />
             )}
             {mode === "proposal" && (
-              <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-2 border-b border-[#c58f2d] bg-[#fff6dd] px-5 py-3 sm:px-6 print:hidden">
-                <p className="flex items-center gap-2 text-sm font-medium text-[#233c5e]">
-                  <Sparkles size={16} className="text-[#c58f2d]" /> Proposta di Zefiro: controllala qui sotto
+              <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-2 border-b border-gr-accent-strong bg-[#fff6dd] px-5 py-3 sm:px-6 print:hidden">
+                <p className="flex items-center gap-2 text-sm font-medium text-gr-primary">
+                  <Sparkles size={16} className="text-gr-accent-strong" /> Proposta di Zefiro: controllala qui sotto
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
                   {error && <span className="text-sm text-red-700">{error}</span>}
-                  <button type="button" onClick={() => setMode("customize")} className="rounded-full px-3 py-1.5 text-sm text-[#233c5e] hover:bg-white">
+                  <button type="button" onClick={() => setMode("customize")} className="rounded-full px-3 py-1.5 text-sm text-gr-primary hover:bg-white">
                     Cambia le richieste
                   </button>
                   <button
@@ -282,7 +282,7 @@ export default function CountrySheetPanel({
                       setDraft(structuredClone(proposal!));
                       setMode("edit");
                     }}
-                    className="rounded-full px-3 py-1.5 text-sm text-[#233c5e] hover:bg-white"
+                    className="rounded-full px-3 py-1.5 text-sm text-gr-primary hover:bg-white"
                   >
                     Ritocca a mano
                   </button>
@@ -300,7 +300,7 @@ export default function CountrySheetPanel({
                     type="button"
                     disabled={saving}
                     onClick={() => saveContent(proposal!)}
-                    className="flex items-center gap-1.5 rounded-full bg-[#233c5e] px-4 py-1.5 text-sm font-semibold text-white hover:bg-[#1b3050] disabled:opacity-60"
+                    className="flex items-center gap-1.5 rounded-full bg-gr-primary px-4 py-1.5 text-sm font-semibold text-white hover:bg-gr-primary-strong disabled:opacity-60"
                   >
                     {saving ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />} Salva questa versione
                   </button>

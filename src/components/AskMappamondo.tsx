@@ -22,9 +22,9 @@ export default function AskMappamondo({ compact = false }: { compact?: boolean }
   }
 
   return (
-    <div className={`rounded-2xl border border-[#e6d7bb] bg-white ${compact ? "p-3" : "p-4"}`}>
-      <p className="mb-1 flex items-center gap-1.5 text-sm font-semibold text-[#233c5e]">
-        <Sparkles size={15} className="text-[#c58f2d]" /> Chiedi all&apos;Atlante
+    <div className={`rounded-2xl border border-gr-line bg-white ${compact ? "p-3" : "p-4"}`}>
+      <p className="mb-1 flex items-center gap-1.5 text-sm font-semibold text-gr-primary">
+        <Sparkles size={15} className="text-gr-accent-strong" /> Chiedi all&apos;Atlante
       </p>
       <p className="mb-2 text-xs text-slate-500">Risposta immediata dalle schede paese e dalle guide, gratis (senza AI).</p>
       <form
@@ -38,9 +38,9 @@ export default function AskMappamondo({ compact = false }: { compact?: boolean }
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           placeholder="Es. Quando conviene andare a Phuket?"
-          className="min-w-0 flex-1 rounded-lg border border-[#e6d7bb] px-3 py-1.5 text-sm outline-none focus:border-[#c58f2d]"
+          className="min-w-0 flex-1 rounded-lg border border-gr-line px-3 py-1.5 text-sm outline-none focus:border-gr-accent-strong"
         />
-        <button type="submit" disabled={busy} className="flex items-center gap-1 rounded-lg bg-[#233c5e] px-3 py-1.5 text-sm font-medium text-white disabled:opacity-60">
+        <button type="submit" disabled={busy} className="flex items-center gap-1 rounded-lg bg-gr-primary px-3 py-1.5 text-sm font-medium text-white disabled:opacity-60">
           <Search size={13} /> {busy ? "Cerco…" : "Chiedi"}
         </button>
       </form>

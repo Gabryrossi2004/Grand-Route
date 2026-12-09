@@ -60,8 +60,8 @@ export default function ShareSheetBar({ code, onClose }: { code: string; onClose
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-2 border-b border-[#e6d7bb] bg-[#eef2f8] px-5 py-3 text-sm print:hidden sm:px-6">
-      <Link2 size={16} className="shrink-0 text-[#233c5e]" />
+    <div className="flex flex-wrap items-center gap-2 border-b border-gr-line bg-[#eef2f8] px-5 py-3 text-sm print:hidden sm:px-6">
+      <Link2 size={16} className="shrink-0 text-gr-primary" />
       {token === undefined ? (
         <span className="flex items-center gap-2 text-slate-600">
           <Loader2 size={14} className="animate-spin" /> Controllo…
@@ -69,7 +69,7 @@ export default function ShareSheetBar({ code, onClose }: { code: string; onClose
       ) : token ? (
         <>
           <input readOnly value={url} onFocus={(e) => e.currentTarget.select()} className="min-w-0 flex-1 rounded-lg border border-[#c9d4e6] bg-white px-3 py-1.5 text-xs text-slate-700" />
-          <button type="button" onClick={copy} className="flex items-center gap-1.5 rounded-full bg-[#233c5e] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1b3050]">
+          <button type="button" onClick={copy} className="flex items-center gap-1.5 rounded-full bg-gr-primary px-3 py-1.5 text-xs font-semibold text-white hover:bg-gr-primary-strong">
             {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? "Copiato" : "Copia link"}
           </button>
           <button type="button" onClick={revoke} disabled={busy} className="rounded-full px-3 py-1.5 text-xs text-red-700 hover:bg-white disabled:opacity-60">
@@ -79,7 +79,7 @@ export default function ShareSheetBar({ code, onClose }: { code: string; onClose
       ) : (
         <>
           <span className="min-w-0 flex-1 text-slate-700">Crea un link da mandare al cliente: vede la scheda con il nome e il logo della tua agenzia, senza i tuoi consigli riservati e senza i fornitori.</span>
-          <button type="button" onClick={create} disabled={busy || !!error?.includes("0050")} className="flex items-center gap-1.5 rounded-full bg-[#233c5e] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1b3050] disabled:opacity-60">
+          <button type="button" onClick={create} disabled={busy || !!error?.includes("0050")} className="flex items-center gap-1.5 rounded-full bg-gr-primary px-3 py-1.5 text-xs font-semibold text-white hover:bg-gr-primary-strong disabled:opacity-60">
             {busy ? <Loader2 size={13} className="animate-spin" /> : <Link2 size={13} />} Crea il link
           </button>
         </>

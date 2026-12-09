@@ -300,7 +300,7 @@ export default function ItineraryEditor({
                     : `«${toast.label}» ${toast.kind === "day" ? "eliminato" : "eliminata"}`}
               </span>
               {(toast.state === "deleting" || toast.state === "ready") && !toast.undoRequested && (
-                <button type="button" onClick={() => requestUndo(toast.key)} className="shrink-0 font-semibold text-[#ddc8a0] hover:text-[#e6d7bb]">
+                <button type="button" onClick={() => requestUndo(toast.key)} className="shrink-0 font-semibold text-gr-accent-soft hover:text-gr-line">
                   Annulla
                 </button>
               )}
@@ -375,10 +375,10 @@ function DaySidebarItem({
       title="Trascina per scambiare il contenuto con un altro giorno"
       className={`cursor-grab rounded-lg border px-3 py-2 text-left transition active:cursor-grabbing ${
         isDragOver
-          ? "border-[#cda876] bg-[#f2e2c4] ring-2 ring-[#ddc8a0]"
+          ? "border-gr-accent bg-gr-sand ring-2 ring-gr-accent-soft"
           : isActive
-            ? "border-[#d3b589] bg-[#faf3e6]"
-            : "border-[#e6d7bb] bg-white hover:bg-slate-50"
+            ? "border-[#d3b589] bg-gr-cream"
+            : "border-gr-line bg-white hover:bg-slate-50"
       }`}
     >
       <div className="flex items-center justify-between gap-2">
@@ -387,7 +387,7 @@ function DaySidebarItem({
           Giorno {index + 1}
         </p>
         {isToday && (
-          <span className="rounded-full bg-[#233c5e] px-2 py-0.5 text-[10px] font-semibold text-white">
+          <span className="rounded-full bg-gr-primary px-2 py-0.5 text-[10px] font-semibold text-white">
             Oggi
           </span>
         )}
@@ -413,7 +413,7 @@ function DaySidebarItem({
             }
           }}
           placeholder="Titolo del giorno (es. Benvenuti!)"
-          className="mt-1 w-full rounded border border-[#ddc8a0] px-1.5 py-0.5 text-xs outline-none"
+          className="mt-1 w-full rounded border border-gr-accent-soft px-1.5 py-0.5 text-xs outline-none"
         />
       ) : (
         day.title && <p className="mt-0.5 truncate text-xs italic text-slate-500">{day.title}</p>
@@ -549,7 +549,7 @@ function DayPanel({
   }
 
   return (
-    <div className="rounded-xl border border-[#e6d7bb] bg-white p-3 sm:p-5">
+    <div className="rounded-xl border border-gr-line bg-white p-3 sm:p-5">
       <div className="mb-3 flex flex-col gap-2 rounded-lg bg-white/95 py-1 backdrop-blur sm:sticky sm:top-4 sm:z-10 sm:flex-row sm:items-center sm:justify-between">
         <h3 className="font-medium capitalize text-slate-900">
           {day.day_order === 0 ? (
@@ -559,7 +559,7 @@ function DayPanel({
                 tabIndex={0}
                 onDoubleClick={() => setIsEditingStartDate(true)}
                 title="Doppio click per impostare la data di partenza: sposta tutte le date dell'itinerario di conseguenza"
-                className="cursor-pointer rounded hover:bg-[#faf3e6]"
+                className="cursor-pointer rounded hover:bg-gr-cream"
               >
                 {dayLabel(day, 0, true)}
               </span>
@@ -598,7 +598,7 @@ function DayPanel({
                 }
               }}
               placeholder="Titolo del giorno (es. Benvenuti!)"
-              className="ml-1 rounded border border-[#ddc8a0] px-1.5 py-0.5 text-sm font-normal normal-case outline-none"
+              className="ml-1 rounded border border-gr-accent-soft px-1.5 py-0.5 text-sm font-normal normal-case outline-none"
             />
           ) : (
             <span
@@ -606,7 +606,7 @@ function DayPanel({
               tabIndex={0}
               onClick={() => setIsEditingDayTitle(true)}
               title="Clicca per modificare il titolo del giorno"
-              className="cursor-pointer rounded font-normal normal-case text-slate-500 hover:bg-[#faf3e6]"
+              className="cursor-pointer rounded font-normal normal-case text-slate-500 hover:bg-gr-cream"
             >
               {day.title ? `— ${day.title}` : "+ aggiungi titolo"}
             </span>
@@ -641,7 +641,7 @@ function DayPanel({
             <button
               type="button"
               onClick={() => setIsAddingActivity(true)}
-              className="order-first flex min-h-11 w-full items-center justify-center gap-1 rounded-md bg-[#233c5e] px-3 py-1.5 text-sm font-medium text-white hover:bg-[#17283f] sm:order-none sm:min-h-0 sm:w-auto"
+              className="order-first flex min-h-11 w-full items-center justify-center gap-1 rounded-md bg-gr-primary px-3 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark sm:order-none sm:min-h-0 sm:w-auto"
             >
               <Plus size={15} /> Attività
             </button>
@@ -942,7 +942,7 @@ function SortableActivityRow({
                         href={document.signedUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="truncate font-medium text-[#233c5e] hover:underline"
+                        className="truncate font-medium text-gr-primary hover:underline"
                       >
                         {document.file_name}
                       </a>
@@ -1013,7 +1013,7 @@ function StartDateControl({ tripId, firstDate, hasDays }: { tripId: string; firs
             await rebaseTripDates(tripId, fd);
           });
         }}
-        className="rounded-md border border-slate-300 px-2 py-1.5 text-sm outline-none focus:border-[#cda876]"
+        className="rounded-md border border-slate-300 px-2 py-1.5 text-sm outline-none focus:border-gr-accent"
       />
       <p className="text-[11px] leading-snug text-slate-500">
         {pending ? "Aggiorno le date…" : "Le date degli altri giorni si calcolano da sole."}
