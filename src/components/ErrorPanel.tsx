@@ -3,6 +3,8 @@
 import { startTransition, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, RefreshCw } from "lucide-react";
+import { useTexts } from "@/components/I18nProvider";
+import { ERRORS_TEXTS } from "./errors.texts";
 
 const RELOAD_KEY = "gr:reloaded-after-deploy";
 
@@ -15,7 +17,8 @@ function isVersionMismatch(error: Error) {
 
 // Schermata d'errore condivisa: messaggio chiaro, «Riprova» (rilegge i dati dal server senza
 // ricaricare tutto) e «Ricarica la pagina». Dopo un aggiornamento del sito ricarica da sola.
-export default function ErrorPanel({ error, reset, text }: { error: Error & { digest?: string }; reset: () => void; text: string }) {
+export default function ErrorPanel({ error, reset, text }: { error: Error & { digest?: string }; reset: () => void; text?: string }) {
+  const t = useTexts(ERRORS_TEXTS);
   const router = useRouter();
 
   useEffect(() => {
@@ -47,8 +50,8 @@ export default function ErrorPanel({ error, reset, text }: { error: Error & { di
         <AlertTriangle size={24} />
       </span>
       <div>
-        <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-slate-900">Qualcosa è andato storto</h2>
-        <p className="mt-1 text-sm text-slate-500">{text}</p>
+        <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-slate-900">{t("title")}</h2>
+        <p className="mt-1 text-sm text-slate-500">{text ?? t("dashboard")}</p>
       </div>
       <div className="flex flex-wrap justify-center gap-2">
         <button
@@ -56,17 +59,17 @@ export default function ErrorPanel({ error, reset, text }: { error: Error & { di
           onClick={retry}
           className="flex items-center gap-2 rounded-lg bg-gr-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-gr-primary-dark"
         >
-          <RefreshCw size={15} /> Riprova
+          <RefreshCw size={15} /> {t("retry")}
         </button>
         <button
           type="button"
           onClick={() => window.location.reload()}
           className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
         >
-          Ricarica la pagina
+          {t("reload")}
         </button>
       </div>
-      {error?.digest && <p className="text-[11px] text-slate-400">Codice per l&apos;assistenza: {error.digest}</p>}
+      {error?.digest && <p className="text-[11px] text-slate-400">{t("supportCode", { code: error.digest })}</p>}
     </div>
   );
 }

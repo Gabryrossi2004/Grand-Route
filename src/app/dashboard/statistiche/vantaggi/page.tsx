@@ -2,14 +2,20 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { getTeamContext } from "@/lib/team";
-import { DEFAULT_LEVELS, levelFor, parseLevels, pointsFrom } from "@/lib/benefits";
+import { DEFAULT_LEVELS, DEFAULT_LEVELS_EN, levelFor, parseLevels, pointsFrom } from "@/lib/benefits";
 import { romeToday } from "@/lib/destinationInfo";
 import { Bars, Columns } from "@/components/StatsCharts";
+import { getProTexts } from "@/lib/i18n/server";
+import Bold from "@/lib/i18n/Bold";
+import { STATS_TEXTS } from "../stats.texts";
 
-export const metadata = { title: "Statistiche sui vantaggi" };
+export async function generateMetadata() {
+  const { t } = await getProTexts(STATS_TEXTS);
+  return { title: t("bTitle") };
+}
 
-const MONTHS = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
-const euro = (n: number) => n.toLocaleString("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+const monthNames = (locale: string) => Array.from({ length: 12 }, (_, i) => new Date(Date.UTC(2000, i, 1)).toLocaleDateString(locale, { month: "short", timeZone: "UTC" }).replace(".", ""));
+const euroIn = (locale: string) => (n: number) => n.toLocaleString(locale, { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 const pct = (a: number, b: number) => (b > 0 ? `${Math.round((a / b) * 100)}%` : "—");
 
 type Client = { id: string; full_name: string; referred_by_client_id?: string | null };
@@ -41,6 +47,10 @@ function Kpi({ label, value, sub }: { label: string; value: string; sub?: string
 // Che cosa fanno i vantaggi per l'agenzia: clienti nel programma, livelli, punti, amici presentati,
 // richieste di preventivo e offerte. Si calcola tutto dai dati che ci sono già.
 export default async function BenefitsStatsPage() {
+  const { t, lang, locale } = await getProTexts(STATS_TEXTS);
+  const MONTHS = monthNames(locale);
+  const euro = euroIn(locale);
+  const num = (n: number) => n.toLocaleString(locale);
   const supabase = await createClient();
   // Dati dell'agenzia (per un collaboratore: quelli dell'agenzia in cui lavora)
   const companyId = (await getTeamContext())?.companyId ?? "";
@@ -69,10 +79,10 @@ export default async function BenefitsStatsPage() {
   const loyaltyReady = !loyaltyError;
   const enabled = Boolean(loyalty?.enabled);
   const rate = Number(loyalty?.euros_per_point ?? 10) || 10;
-  const levels = loyalty ? parseLevels(loyalty.levels) : DEFAULT_LEVELS;
+  const levels = loyalty ? parseLevels(loyalty.levels) : lang === "en" ? DEFAULT_LEVELS_EN : DEFAULT_LEVELS;
 
   // incassi per viaggio (pagamenti dei clienti registrati come pagati)
-  const tripIds = trips.map((t) => t.id);
+  const tripIds = trips.map((tr) => tr.id);
   const { data: paidRows } = tripIds.length
     ? await supabase.from("trip_payments").select("trip_id, amount").in("trip_id", tripIds).eq("direction", "incasso").not("paid_date", "is", null)
     : { data: [] };
@@ -82,11 +92,11 @@ export default async function BenefitsStatsPage() {
   const nameOf = new Map(clients.map((c) => [c.id, c.full_name]));
   const stat = new Map<string, { trips: number; paid: number; bonus: number }>();
   for (const c of clients) stat.set(c.id, { trips: 0, paid: 0, bonus: 0 });
-  for (const t of trips) {
-    const e = t.client_id ? stat.get(t.client_id) : null;
+  for (const tr of trips) {
+    const e = tr.client_id ? stat.get(tr.client_id) : null;
     if (!e) continue;
     e.trips++;
-    e.paid += paidByTrip.get(t.id) ?? 0;
+    e.paid += paidByTrip.get(tr.id) ?? 0;
   }
   for (const a of adjustments) {
     const e = stat.get(a.client_id);
@@ -108,7 +118,7 @@ export default async function BenefitsStatsPage() {
       row.clients++;
       row.paid += e.paid;
     }
-    if (e.trips > 0 && next && next.min - points <= Math.max(50, Math.round(next.min * 0.2))) near.push({ id, name: nameOf.get(id) ?? "Cliente", missing: next.min - points, next: next.name });
+    if (e.trips > 0 && next && next.min - points <= Math.max(50, Math.round(next.min * 0.2))) near.push({ id, name: nameOf.get(id) ?? t("client"), missing: next.min - points, next: next.name });
   }
   near.sort((a, b) => a.missing - b.missing);
 
@@ -139,7 +149,7 @@ export default async function BenefitsStatsPage() {
   const topReferrers = [...referrers.entries()]
     .sort((a, b) => b[1].won - a[1].won || b[1].leads - a[1].leads)
     .slice(0, 8)
-    .map(([id, e]) => ({ label: nameOf.get(id) ?? "Cliente", value: e.leads, sub: `${e.won} ${e.won === 1 ? "è diventato cliente" : "sono diventati clienti"}` }));
+    .map(([id, e]) => ({ label: nameOf.get(id) ?? t("client"), value: e.leads, sub: t(e.won === 1 ? "won1" : "wonN", { n: e.won }) }));
 
   // richieste ricevute negli ultimi 12 mesi
   const today = romeToday();
@@ -162,53 +172,53 @@ export default async function BenefitsStatsPage() {
     <div className="mx-auto flex max-w-5xl flex-col gap-5">
       <div>
         <Link href="/dashboard/statistiche" className="mb-2 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-gr-primary">
-          <ArrowLeft size={14} /> Statistiche
+          <ArrowLeft size={14} /> {t("title")}
         </Link>
-        <h1 className="text-3xl font-medium tracking-tight text-gr-primary">Statistiche sui vantaggi</h1>
+        <h1 className="text-3xl font-medium tracking-tight text-gr-primary">{t("bTitle")}</h1>
         <p className="mt-1 text-sm text-slate-600">
-          Quanto funziona il programma fedeltà, gli amici presentati e le offerte riservate. I numeri si calcolano dai pagamenti registrati come incassati e dai viaggi collegati ai clienti.{" "}
+          {t("bIntro")}{" "}
           <Link href="/dashboard/settings/vantaggi" className="font-medium text-gr-primary underline decoration-dotted">
-            Imposta i vantaggi
+            {t("setUp")}
           </Link>
         </p>
       </div>
 
       {!loyaltyReady && (
-        <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">Per attivare i vantaggi serve l&apos;aggiornamento del database 0053 (Supabase → SQL Editor).</p>
+        <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">{t("needs0053")}</p>
       )}
       {loyaltyReady && !enabled && (
         <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">
-          Il programma fedeltà non è ancora attivo: i punti e i livelli qui sotto sono quelli che avrebbero i tuoi clienti.{" "}
+          {t("notActive")}{" "}
           <Link href="/dashboard/settings/vantaggi" className="font-medium underline">
-            Attivalo
+            {t("activate")}
           </Link>
         </p>
       )}
 
       {nothingYet ? (
-        <p className="rounded-2xl border border-gr-line bg-white p-5 text-sm text-slate-600">Le statistiche compariranno quando avrai i primi clienti con viaggi.</p>
+        <p className="rounded-2xl border border-gr-line bg-white p-5 text-sm text-slate-600">{t("bEmpty")}</p>
       ) : (
         <>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-            <Kpi label="Clienti con viaggi" value={String(withTrips.length)} sub={`su ${clients.length} in anagrafica`} />
-            <Kpi label="Clienti che tornano" value={pct(returning.length, withTrips.length)} sub={`${returning.length} con 2 o più viaggi`} />
+            <Kpi label={t("kClients")} value={String(withTrips.length)} sub={t("kClientsSub", { n: clients.length })} />
+            <Kpi label={t("kReturning")} value={pct(returning.length, withTrips.length)} sub={t("kReturningSub", { n: returning.length })} />
             <Kpi
-              label="Incassato per cliente"
+              label={t("kPerClient")}
               value={withTrips.length ? euro(totalPaid / withTrips.length) : "—"}
-              sub={returning.length ? `chi torna: ${euro(returning.reduce((s, e) => s + e.paid, 0) / returning.length)}` : undefined}
+              sub={returning.length ? t("kPerClientSub", { amount: euro(returning.reduce((s, e) => s + e.paid, 0) / returning.length) }) : undefined}
             />
-            <Kpi label="Amici diventati clienti" value={`${friendsWon.length}`} sub={`su ${friends.length} presentati (${pct(friendsWon.length, friends.length)})`} />
+            <Kpi label={t("kFriends")} value={`${friendsWon.length}`} sub={t("kFriendsSub", { n: friends.length, pct: pct(friendsWon.length, friends.length) })} />
           </div>
 
           <div className="grid gap-5 md:grid-cols-2">
-            <Card title="Clienti per livello" note="Quanti clienti con viaggi sono in ogni livello, in base ai punti.">
+            <Card title={t("levelsTitle")} note={t("levelsNote")}>
               <Bars
-                rows={perLevel.map((l) => ({ label: `${l.name}${l.min ? ` (da ${l.min} punti)` : ""}`, value: l.clients, sub: l.clients ? `${euro(l.paid / l.clients)} a testa` : undefined }))}
-                format={(n) => `${n} ${n === 1 ? "cliente" : "clienti"}`}
+                rows={perLevel.map((l) => ({ label: `${l.name}${l.min ? t("fromPoints", { n: l.min }) : ""}`, value: l.clients, sub: l.clients ? t("each", { amount: euro(l.paid / l.clients) }) : undefined }))}
+                format={(n) => t(n === 1 ? "client1" : "clientN", { n })}
               />
               {near.length > 0 && (
                 <div className="mt-4 border-t border-[#f0e6d2] pt-3">
-                  <p className="mb-1.5 text-xs font-medium text-slate-600">Vicini al livello successivo: un buon momento per scrivere</p>
+                  <p className="mb-1.5 text-xs font-medium text-slate-600">{t("nearTitle")}</p>
                   <ul className="flex flex-col divide-y divide-[#f0e6d2] text-sm">
                     {near.slice(0, 6).map((n) => (
                       <li key={n.id} className="flex justify-between gap-2 py-1.5">
@@ -216,7 +226,7 @@ export default async function BenefitsStatsPage() {
                           {n.name}
                         </Link>
                         <span className="shrink-0 text-slate-500">
-                          {n.missing} punti a «{n.next}»
+                          {t("nearPoints", { n: n.missing, level: n.next })}
                         </span>
                       </li>
                     ))}
@@ -225,78 +235,80 @@ export default async function BenefitsStatsPage() {
               )}
             </Card>
 
-            <Card title="Punti" note={`Un punto ogni ${rate} € incassati, più i bonus che assegni tu.`}>
+            <Card title={t("pointsTitle")} note={t("pointsNote", { rate })}>
               <Bars
                 rows={[
-                  { label: "Guadagnati con i viaggi", value: earnedTrips },
-                  { label: "Bonus «presenta un amico»", value: referralBonus },
-                  { label: "Bonus di compleanno", value: birthdayBonus },
-                  { label: "Altri bonus dati a mano", value: otherBonus },
-                  { label: "Usati dai clienti", value: pointsUsed, sub: redemptions ? `${redemptions} ${redemptions === 1 ? "premio" : "premi"}` : undefined },
+                  { label: t("pEarned"), value: earnedTrips },
+                  { label: t("pReferral"), value: referralBonus },
+                  { label: t("pBirthday"), value: birthdayBonus },
+                  { label: t("pOther"), value: otherBonus },
+                  { label: t("pUsed"), value: pointsUsed, sub: redemptions ? t(redemptions === 1 ? "reward1" : "rewardN", { n: redemptions }) : undefined },
                 ]}
-                format={(n) => `${n.toLocaleString("it-IT")} punti`}
+                format={(n) => t("points", { n: num(n) })}
               />
               <p className="mt-3 text-xs text-slate-500">
-                In circolazione: <strong>{Math.max(0, earnedTrips + bonusGiven - pointsUsed).toLocaleString("it-IT")}</strong> punti. Se i punti usati restano pochi, i clienti forse non sanno
-                come spenderli: ricordalo nei messaggi e nei livelli.
+                <Bold text={t("inCirculation", { n: num(Math.max(0, earnedTrips + bonusGiven - pointsUsed)) })} />
               </p>
             </Card>
           </div>
 
           <div className="grid gap-5 md:grid-cols-2">
-            <Card title="Amici presentati" note="Richieste arrivate dal link «presenta un amico» dei tuoi clienti.">
+            <Card title={t("friendsTitle")} note={t("friendsNote")}>
               <Bars
                 rows={[
-                  { label: "Richieste ricevute", value: friends.length },
-                  { label: "Contattati", value: friends.filter((l) => l.status === "contattata" || l.status === "cliente").length },
-                  { label: "Diventati clienti", value: friendsWon.length },
+                  { label: t("fReceived"), value: friends.length },
+                  { label: t("fContacted"), value: friends.filter((l) => l.status === "contattata" || l.status === "cliente").length },
+                  { label: t("fWon"), value: friendsWon.length },
                 ]}
                 format={(n) => String(n)}
               />
               <p className="mt-3 text-sm text-slate-700">
                 {attributionReady ? (
                   referredIds.size ? (
-                    <>
-                      I clienti presentati hanno incassato finora <strong>{euro(referredPaid)}</strong> ({referredIds.size} {referredIds.size === 1 ? "cliente" : "clienti"}
-                      {referralBonus ? `, a fronte di ${referralBonus.toLocaleString("it-IT")} punti di bonus` : ""}).
-                    </>
+                    <Bold
+                      text={t("referredPaid", {
+                        amount: euro(referredPaid),
+                        clients: t(referredIds.size === 1 ? "client1" : "clientN", { n: referredIds.size }),
+                        bonus: referralBonus ? t("referredBonus", { n: num(referralBonus) }) : "",
+                      })}
+                    />
                   ) : (
-                    <span className="text-slate-500">Quando un amico diventa cliente qui compare quanto incassa.</span>
+                    <span className="text-slate-500">{t("referredLater")}</span>
                   )
                 ) : (
-                  <span className="text-slate-500">Per vedere quanto incassano i clienti presentati serve l&apos;aggiornamento del database 0057 (Supabase → SQL Editor).</span>
+                  <span className="text-slate-500">{t("needs0057")}</span>
                 )}
               </p>
             </Card>
-            <Card title="Chi presenta più amici" note="I clienti che portano più persone.">
-              {topReferrers.length ? <Bars rows={topReferrers} format={(n) => `${n} ${n === 1 ? "amico" : "amici"}`} /> : <p className="text-sm text-slate-500">Nessun amico ancora presentato. Ricorda ai clienti il loro link nella sezione «Vantaggi».</p>}
+            <Card title={t("topRefTitle")} note={t("topRefNote")}>
+              {topReferrers.length ? <Bars rows={topReferrers} format={(n) => t(n === 1 ? "friend1" : "friendN", { n })} /> : <p className="text-sm text-slate-500">{t("noReferrals")}</p>}
             </Card>
           </div>
 
           <div className="grid gap-5 md:grid-cols-2">
-            <Card title="Richieste dai clienti e dagli amici" note="Ultimi 12 mesi: amici presentati e preventivi chiesti dai clienti nel loro prossimo viaggio.">
+            <Card title={t("requestsTitle")} note={t("requestsNote")}>
               <Columns data={requestsByMonth} format={(n) => String(n)} />
               <p className="mt-3 text-sm text-slate-700">
-                Preventivi chiesti dai clienti: <strong>{quotes.length}</strong>, diventati viaggi: <strong>{quotesWon.length}</strong> ({pct(quotesWon.length, quotes.length)}). In 12 mesi: {requestsYear} richieste.
+                <Bold text={t("quotesLine", { quotes: quotes.length, won: quotesWon.length, pct: pct(quotesWon.length, quotes.length), year: requestsYear })} />
               </p>
             </Card>
-            <Card title="Offerte e convenzioni">
+            <Card title={t("offersTitle")}>
               <div className="grid grid-cols-3 gap-2 text-center">
                 <div className="rounded-xl bg-gr-cream px-2 py-3">
                   <p className="text-2xl font-semibold text-gr-primary">{activeOffers.length - conventions}</p>
-                  <p className="text-xs text-slate-600">offerte attive</p>
+                  <p className="text-xs text-slate-600">{t("activeOffers")}</p>
                 </div>
                 <div className="rounded-xl bg-gr-cream px-2 py-3">
                   <p className="text-2xl font-semibold text-gr-primary">{conventions}</p>
-                  <p className="text-xs text-slate-600">convenzioni attive</p>
+                  <p className="text-xs text-slate-600">{t("activeDeals")}</p>
                 </div>
                 <div className="rounded-xl bg-gr-cream px-2 py-3">
                   <p className="text-2xl font-semibold text-gr-primary">{expiredOffers.length}</p>
-                  <p className="text-xs text-slate-600">scadute</p>
+                  <p className="text-xs text-slate-600">{t("expired")}</p>
                 </div>
               </div>
               <p className="mt-3 text-xs text-slate-500">
-                Per ora non si conta quante volte i clienti aprono ogni offerta. Un modo per misurarla: chiedi sempre ai clienti, quando prenotano, se arrivano da un&apos;offerta.
+                {t("offersHint")}
               </p>
             </Card>
           </div>
