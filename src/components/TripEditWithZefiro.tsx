@@ -8,17 +8,14 @@ import { ZefiroThinking } from "@/components/Zefiro";
 import { ZEFIRO_ACTION_EVENT } from "@/components/ZefiroFloating";
 import { ASSISTANT_NAME } from "@/lib/assistant";
 import { applyTripEdits, proposeTripEdits, type EditChange } from "@/lib/actions/tripEdit";
+import { useTexts } from "@/components/I18nProvider";
+import { ZEFIRO_TRIP_TEXTS } from "./zefiroTrip.texts";
 
-const EXAMPLES = [
-  "Sposta le cene alle 20:30",
-  "Rendi il giorno 3 più rilassato",
-  "Aggiungi una visita al mercato il giorno 2",
-  "Togli le attività in più il giorno 4",
-];
 
 // "Modifica con Zefiro": si scrive a parole cosa cambiare, Zefiro propone le modifiche precise,
 // si scelgono e si applicano. Niente cambia senza conferma.
 export default function TripEditWithZefiro({ tripId }: { tripId: string }) {
+  const t = useTexts(ZEFIRO_TRIP_TEXTS);
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [instruction, setInstruction] = useState("");
@@ -65,7 +62,7 @@ export default function TripEditWithZefiro({ tripId }: { tripId: string }) {
         setChanges(result.changes.map((c) => ({ ...c, keep: true })));
       }
     } catch {
-      setError("Connessione interrotta. Riprova.");
+      setError(t("connectionLost"));
     } finally {
       setBusy(false);
     }
@@ -85,7 +82,7 @@ export default function TripEditWithZefiro({ tripId }: { tripId: string }) {
         router.refresh();
       }
     } catch {
-      setError("Connessione interrotta. Riprova.");
+      setError(t("connectionLost"));
     } finally {
       setBusy(false);
     }
@@ -95,15 +92,15 @@ export default function TripEditWithZefiro({ tripId }: { tripId: string }) {
   const chosen = changes?.filter((c) => c.keep).length ?? 0;
 
   return (
-    <Modal title={`Modifica con ${ASSISTANT_NAME}`} icon={<AssistantIcon size={26} />} onClose={close}>
+    <Modal title={t("editWith", { name: ASSISTANT_NAME })} icon={<AssistantIcon size={26} />} onClose={close}>
       {done !== null ? (
         <div className="flex flex-col gap-4">
           <p className="text-sm text-slate-700">
-            Fatto: {done === 1 ? "1 modifica applicata" : `${done} modifiche applicate`} all&apos;itinerario.
+            {done === 1 ? t("doneOne") : t("doneMany", { n: done })}
           </p>
           <div className="flex justify-end">
             <button type="button" onClick={close} className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark">
-              Chiudi
+              {t("close")}
             </button>
           </div>
         </div>
@@ -133,31 +130,31 @@ export default function TripEditWithZefiro({ tripId }: { tripId: string }) {
               {error}
             </p>
           )}
-          {busy && <ZefiroThinking title="Applico le modifiche…" hint="Pochi secondi." />}
+          {busy && <ZefiroThinking title={t("applying")} hint={t("fewSeconds")} />}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <button type="button" onClick={() => setChanges(null)} disabled={busy} className="rounded-md px-3 py-1.5 text-sm font-medium text-slate-500 hover:bg-slate-50 disabled:opacity-60">
-              Indietro
+              {t("back")}
             </button>
             <button type="button" onClick={apply} disabled={busy || chosen === 0} className="rounded-md bg-gr-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gr-primary-dark disabled:opacity-50">
-              {chosen === 1 ? "Applica 1 modifica" : `Applica ${chosen} modifiche`}
+              {chosen === 1 ? t("applyOne") : t("applyMany", { n: chosen })}
             </button>
           </div>
         </div>
       ) : (
         <div className="flex flex-col gap-3">
           <p className="-mt-2 text-sm text-slate-500">
-            Scrivi cosa vuoi cambiare nell&apos;itinerario. {ASSISTANT_NAME} ti mostra le modifiche e le applica solo dopo la tua conferma.
+            {t("editIntro", { name: ASSISTANT_NAME })}
           </p>
           <textarea
             value={instruction}
             onChange={(e) => setInstruction(e.target.value)}
             rows={4}
             autoFocus
-            placeholder="Es. Sposta la cena del giorno 3 alle 21:00 e aggiungi un aperitivo prima."
+            placeholder={t("editPh")}
             className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
           <div className="flex flex-wrap gap-1.5">
-            {EXAMPLES.map((example) => (
+            {t("examples").split("|").map((example) => (
               <button
                 key={example}
                 type="button"
@@ -170,13 +167,13 @@ export default function TripEditWithZefiro({ tripId }: { tripId: string }) {
           </div>
           {questions && (
             <div className="rounded-lg border border-gr-accent/60 bg-gr-cream/70 p-3 text-sm text-slate-800">
-              <p className="mb-1 font-medium">{ASSISTANT_NAME} ha bisogno di un chiarimento:</p>
+              <p className="mb-1 font-medium">{t("needsClarification", { name: ASSISTANT_NAME })}</p>
               <ul className="list-disc pl-5">
                 {questions.map((q, i) => (
                   <li key={i}>{q}</li>
                 ))}
               </ul>
-              <p className="mt-1 text-xs text-slate-500">Aggiungi la risposta nella richiesta qui sopra e riprova.</p>
+              <p className="mt-1 text-xs text-slate-500">{t("addAnswer")}</p>
             </div>
           )}
           {error && (
@@ -184,13 +181,13 @@ export default function TripEditWithZefiro({ tripId }: { tripId: string }) {
               {error}
             </p>
           )}
-          {busy && <ZefiroThinking title={`${ASSISTANT_NAME} sta leggendo l'itinerario…`} hint="Prepara le modifiche: pochi secondi." />}
+          {busy && <ZefiroThinking title={t("reading", { name: ASSISTANT_NAME })} hint={t("readingHint")} />}
           <div className="flex justify-end gap-2">
             <button type="button" onClick={close} disabled={busy} className="rounded-md px-3 py-1.5 text-sm font-medium text-slate-500 hover:bg-slate-50 disabled:opacity-60">
-              Annulla
+              {t("cancel")}
             </button>
             <button type="button" onClick={propose} disabled={busy || !instruction.trim()} className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60">
-              {busy ? "Un momento…" : "Proponi le modifiche"}
+              {busy ? t("oneMoment") : t("propose")}
             </button>
           </div>
         </div>

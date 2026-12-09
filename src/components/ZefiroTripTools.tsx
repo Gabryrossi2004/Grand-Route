@@ -19,6 +19,8 @@ import {
   proposeSuggestions,
   type DescribeProposal,
 } from "@/lib/actions/zefiroTools";
+import { useTexts } from "@/components/I18nProvider";
+import { ZEFIRO_TRIP_TEXTS } from "./zefiroTrip.texts";
 
 type Tool = "describe" | "checklist" | "suggest" | null;
 
@@ -62,14 +64,15 @@ export default function ZefiroTripTools({
 }
 
 function StyleSelect({ promptStyles, value, onChange }: { promptStyles: PromptStyle[]; value: string; onChange: (v: string) => void }) {
+  const t = useTexts(ZEFIRO_TRIP_TEXTS);
   if (promptStyles.length === 0) return null;
   return (
     <div>
       <label htmlFor="zt_style" className="mb-1 block text-sm font-medium text-slate-700">
-        Stile di scrittura (opzionale)
+        {t("writingStyle")}
       </label>
       <select id="zt_style" value={value} onChange={(e) => onChange(e.target.value)} className={inputClass}>
-        <option value="">Nessuno in particolare</option>
+        <option value="">{t("noStyle")}</option>
         {promptStyles.map((s) => (
           <option key={s.id} value={s.id}>
             {s.title}
@@ -83,6 +86,7 @@ function StyleSelect({ promptStyles, value, onChange }: { promptStyles: PromptSt
 // ── Completa le descrizioni ──────────────────────────────────────────────
 
 function DescribeModal({ tripId, mode, promptStyles, missing, onClose }: { tripId: string; mode: "activities" | "days"; promptStyles: PromptStyle[]; missing: number; onClose: () => void }) {
+  const t = useTexts(ZEFIRO_TRIP_TEXTS);
   const router = useRouter();
   const [style, setStyle] = useState("");
   const [busy, setBusy] = useState(false);
@@ -102,7 +106,7 @@ function DescribeModal({ tripId, mode, promptStyles, missing, onClose }: { tripI
         setCapped(r.capped);
       }
     } catch {
-      setError("Connessione interrotta. Riprova.");
+      setError(t("connectionLost"));
     } finally {
       setBusy(false);
     }
@@ -121,7 +125,7 @@ function DescribeModal({ tripId, mode, promptStyles, missing, onClose }: { tripI
         router.refresh();
       }
     } catch {
-      setError("Connessione interrotta. Riprova.");
+      setError(t("connectionLost"));
     } finally {
       setBusy(false);
     }
@@ -129,20 +133,20 @@ function DescribeModal({ tripId, mode, promptStyles, missing, onClose }: { tripI
 
   const chosenCount = items?.filter((i) => i.keep).length ?? 0;
   return (
-    <Modal title="Completa le descrizioni" icon={<AssistantIcon size={26} />} onClose={() => !busy && onClose()}>
+    <Modal title={t("describeTitle")} icon={<AssistantIcon size={26} />} onClose={() => !busy && onClose()}>
       {done !== null ? (
         <div className="flex flex-col gap-4">
-          <p className="text-sm text-slate-700">Fatto: {done === 1 ? "1 descrizione aggiunta" : `${done} descrizioni aggiunte`}.</p>
+          <p className="text-sm text-slate-700">{done === 1 ? t("descDoneOne") : t("descDoneMany", { n: done })}</p>
           <div className="flex justify-end">
             <button type="button" onClick={onClose} className={btnPrimary}>
-              Chiudi
+              {t("close")}
             </button>
           </div>
         </div>
       ) : items ? (
         <div className="flex flex-col gap-3">
-          <p className="-mt-2 text-sm text-slate-500">Controlla le descrizioni e togli la spunta a quelle che non vuoi. Potrai sempre modificarle.</p>
-          {capped && <p className="text-xs text-amber-700">Ho scritto le prime 60 attività: per le altre ripeti l&apos;operazione.</p>}
+          <p className="-mt-2 text-sm text-slate-500">{t("descReview")}</p>
+          {capped && <p className="text-xs text-amber-700">{t("descCapped")}</p>}
           <ul className="flex max-h-[50vh] flex-col gap-2 overflow-y-auto pr-1">
             {items.map((i) => (
               <li key={i.id}>
@@ -150,7 +154,7 @@ function DescribeModal({ tripId, mode, promptStyles, missing, onClose }: { tripI
                   <input type="checkbox" checked={i.keep} onChange={(e) => setItems((prev) => prev?.map((x) => (x.id === i.id ? { ...x, keep: e.target.checked } : x)) ?? null)} className="mt-0.5 h-4 w-4 shrink-0" />
                   <span className="min-w-0 text-sm text-slate-800">
                     <span className="block text-xs font-semibold text-slate-500">
-                      Giorno {i.day} · {i.title}
+                      {t("dayTitle", { n: i.day, title: i.title })}
                     </span>
                     {i.description}
                   </span>
@@ -159,48 +163,48 @@ function DescribeModal({ tripId, mode, promptStyles, missing, onClose }: { tripI
             ))}
           </ul>
           {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
-          {busy && <ZefiroThinking title="Salvo le descrizioni…" hint="Pochi secondi." />}
+          {busy && <ZefiroThinking title={t("savingDescs")} hint={t("fewSeconds")} />}
           <div className="flex items-center justify-between gap-2">
             <button type="button" onClick={() => setItems(null)} disabled={busy} className={btnGhost}>
-              Indietro
+              {t("back")}
             </button>
             <button type="button" onClick={apply} disabled={busy || chosenCount === 0} className={btnPrimary}>
-              {chosenCount === 1 ? "Aggiungi 1 descrizione" : `Aggiungi ${chosenCount} descrizioni`}
+              {chosenCount === 1 ? t("addDescOne") : t("addDescMany", { n: chosenCount })}
             </button>
           </div>
         </div>
       ) : mode === "days" ? (
         <div className="flex flex-col gap-4">
-          <p className="text-sm text-slate-700">Questo viaggio è organizzato per giornata intera: il programma di ogni giorno è già un unico blocco di testo, non ci sono descrizioni singole da completare.</p>
+          <p className="text-sm text-slate-700">{t("descFullDay")}</p>
           <div className="flex justify-end">
             <button type="button" onClick={onClose} className={btnPrimary}>
-              Chiudi
+              {t("close")}
             </button>
           </div>
         </div>
       ) : missing === 0 ? (
         <div className="flex flex-col gap-4">
-          <p className="text-sm text-slate-700">Tutte le attività di questo viaggio hanno già una descrizione.</p>
+          <p className="text-sm text-slate-700">{t("descAllDone")}</p>
           <div className="flex justify-end">
             <button type="button" onClick={onClose} className={btnPrimary}>
-              Chiudi
+              {t("close")}
             </button>
           </div>
         </div>
       ) : (
         <div className="flex flex-col gap-3">
           <p className="-mt-2 text-sm text-slate-500">
-            {ASSISTANT_NAME} scrive la descrizione delle <strong>{missing}</strong> attività che ancora non ne hanno una, nel tuo stile. Non inventa prezzi, orari di apertura o nomi di locali.
+            {t("descIntroA", { name: ASSISTANT_NAME })}<strong>{missing}</strong>{t("descIntroB")}
           </p>
           <StyleSelect promptStyles={promptStyles} value={style} onChange={setStyle} />
           {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
-          {busy && <ZefiroThinking title={`${ASSISTANT_NAME} sta scrivendo…`} hint="Può richiedere un po': circa mezzo minuto." />}
+          {busy && <ZefiroThinking title={t("writing", { name: ASSISTANT_NAME })} hint={t("writingHint")} />}
           <div className="flex justify-end gap-2">
             <button type="button" onClick={onClose} disabled={busy} className={btnGhost}>
-              Annulla
+              {t("cancel")}
             </button>
             <button type="button" onClick={run} disabled={busy} className={btnPrimary}>
-              {busy ? "Un momento…" : "Scrivi le descrizioni"}
+              {busy ? t("oneMoment") : t("writeDescs")}
             </button>
           </div>
         </div>
@@ -212,6 +216,7 @@ function DescribeModal({ tripId, mode, promptStyles, missing, onClose }: { tripI
 // ── Checklist ────────────────────────────────────────────────────────────
 
 function ChecklistModal({ tripId, onClose }: { tripId: string; onClose: () => void }) {
+  const t = useTexts(ZEFIRO_TRIP_TEXTS);
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -226,7 +231,7 @@ function ChecklistModal({ tripId, onClose }: { tripId: string; onClose: () => vo
       if ("error" in r) setError(r.error);
       else setItems(r.items.map((label) => ({ label, keep: true })));
     } catch {
-      setError("Connessione interrotta. Riprova.");
+      setError(t("connectionLost"));
     } finally {
       setBusy(false);
     }
@@ -245,7 +250,7 @@ function ChecklistModal({ tripId, onClose }: { tripId: string; onClose: () => vo
         router.refresh();
       }
     } catch {
-      setError("Connessione interrotta. Riprova.");
+      setError(t("connectionLost"));
     } finally {
       setBusy(false);
     }
@@ -253,19 +258,19 @@ function ChecklistModal({ tripId, onClose }: { tripId: string; onClose: () => vo
 
   const chosenCount = items?.filter((i) => i.keep).length ?? 0;
   return (
-    <Modal title="Checklist del viaggio" icon={<AssistantIcon size={26} />} onClose={() => !busy && onClose()}>
+    <Modal title={t("checklistTitle")} icon={<AssistantIcon size={26} />} onClose={() => !busy && onClose()}>
       {done !== null ? (
         <div className="flex flex-col gap-4">
-          <p className="text-sm text-slate-700">Fatto: {done === 1 ? "1 voce aggiunta" : `${done} voci aggiunte`} ai promemoria del viaggio.</p>
+          <p className="text-sm text-slate-700">{done === 1 ? t("checkDoneOne") : t("checkDoneMany", { n: done })}</p>
           <div className="flex justify-end">
             <button type="button" onClick={onClose} className={btnPrimary}>
-              Chiudi
+              {t("close")}
             </button>
           </div>
         </div>
       ) : items ? (
         <div className="flex flex-col gap-3">
-          <p className="-mt-2 text-sm text-slate-500">Togli la spunta alle voci che non servono: le altre si aggiungono ai promemoria del viaggio.</p>
+          <p className="-mt-2 text-sm text-slate-500">{t("checkReview")}</p>
           <ul className="flex max-h-[50vh] flex-col gap-1.5 overflow-y-auto pr-1">
             {items.map((i, index) => (
               <li key={index}>
@@ -279,26 +284,26 @@ function ChecklistModal({ tripId, onClose }: { tripId: string; onClose: () => vo
           {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
           <div className="flex items-center justify-between gap-2">
             <button type="button" onClick={() => setItems(null)} disabled={busy} className={btnGhost}>
-              Indietro
+              {t("back")}
             </button>
             <button type="button" onClick={apply} disabled={busy || chosenCount === 0} className={btnPrimary}>
-              {busy ? "Aggiungo…" : chosenCount === 1 ? "Aggiungi 1 voce" : `Aggiungi ${chosenCount} voci`}
+              {busy ? t("adding") : chosenCount === 1 ? t("addItemOne") : t("addItemMany", { n: chosenCount })}
             </button>
           </div>
         </div>
       ) : (
         <div className="flex flex-col gap-3">
           <p className="-mt-2 text-sm text-slate-500">
-            {ASSISTANT_NAME} legge l&apos;itinerario e prepara i promemoria da spuntare prima della partenza: documenti, prenotazioni, assicurazione, informazioni da dare al cliente e preparazione pratica. Per visti e requisiti ti ricorda di verificarli, senza citare regole.
+            {t("checkIntro", { name: ASSISTANT_NAME })}
           </p>
           {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
-          {busy && <ZefiroThinking title={`${ASSISTANT_NAME} sta preparando la checklist…`} hint="Pochi secondi." />}
+          {busy && <ZefiroThinking title={t("preparingChecklist", { name: ASSISTANT_NAME })} hint={t("fewSeconds")} />}
           <div className="flex justify-end gap-2">
             <button type="button" onClick={onClose} disabled={busy} className={btnGhost}>
-              Annulla
+              {t("cancel")}
             </button>
             <button type="button" onClick={run} disabled={busy} className={btnPrimary}>
-              {busy ? "Un momento…" : "Prepara la checklist"}
+              {busy ? t("oneMoment") : t("prepareChecklist")}
             </button>
           </div>
         </div>
@@ -310,6 +315,7 @@ function ChecklistModal({ tripId, onClose }: { tripId: string; onClose: () => vo
 // ── Suggerisci attività ──────────────────────────────────────────────────
 
 function SuggestModal({ tripId, mode, days, promptStyles, onClose }: { tripId: string; mode: "activities" | "days"; days: { id: string; label: string }[]; promptStyles: PromptStyle[]; onClose: () => void }) {
+  const t = useTexts(ZEFIRO_TRIP_TEXTS);
   const router = useRouter();
   const [dayId, setDayId] = useState(days[0]?.id ?? "");
   const [preference, setPreference] = useState("");
@@ -328,7 +334,7 @@ function SuggestModal({ tripId, mode, days, promptStyles, onClose }: { tripId: s
       if ("error" in r) setError(r.error);
       else setItems(r.suggestions.map((s) => ({ ...s, keep: false })));
     } catch {
-      setError("Connessione interrotta. Riprova.");
+      setError(t("connectionLost"));
     } finally {
       setBusy(false);
     }
@@ -347,7 +353,7 @@ function SuggestModal({ tripId, mode, days, promptStyles, onClose }: { tripId: s
         router.refresh();
       }
     } catch {
-      setError("Connessione interrotta. Riprova.");
+      setError(t("connectionLost"));
     } finally {
       setBusy(false);
     }
@@ -356,23 +362,23 @@ function SuggestModal({ tripId, mode, days, promptStyles, onClose }: { tripId: s
   const chosenCount = items?.filter((i) => i.keep).length ?? 0;
   const dayLabel = days.find((d) => d.id === dayId)?.label ?? "";
   return (
-    <Modal title="Suggerisci attività" icon={<AssistantIcon size={26} />} onClose={() => !busy && onClose()}>
+    <Modal title={t("suggestTitle")} icon={<AssistantIcon size={26} />} onClose={() => !busy && onClose()}>
       {days.length === 0 ? (
-        <p className="text-sm text-slate-700">Aggiungi prima almeno un giorno all&apos;itinerario.</p>
+        <p className="text-sm text-slate-700">{t("addDayFirst")}</p>
       ) : done !== null ? (
         <div className="flex flex-col gap-4">
           <p className="text-sm text-slate-700">
-            Fatto: {done === 1 ? "1 attività aggiunta" : `${done} attività aggiunte`} a «{dayLabel}».
+            {done === 1 ? t("actDoneOne", { day: dayLabel }) : t("actDoneMany", { n: done, day: dayLabel })}
           </p>
           <div className="flex justify-end">
             <button type="button" onClick={onClose} className={btnPrimary}>
-              Chiudi
+              {t("close")}
             </button>
           </div>
         </div>
       ) : items ? (
         <div className="flex flex-col gap-3">
-          <p className="-mt-2 text-sm text-slate-500">Scegli quelle che vuoi aggiungere a «{dayLabel}».</p>
+          <p className="-mt-2 text-sm text-slate-500">{t("pickToAdd", { day: dayLabel })}</p>
           <ul className="flex flex-col gap-2">
             {items.map((s, index) => {
               const meta = activityTypes[s.activity_type];
@@ -399,18 +405,18 @@ function SuggestModal({ tripId, mode, days, promptStyles, onClose }: { tripId: s
               );
             })}
           </ul>
-          {mode === "days" && <p className="text-xs text-slate-500">In questo viaggio le attività scelte vengono aggiunte come righe dell&apos;elenco del giorno.</p>}
+          {mode === "days" && <p className="text-xs text-slate-500">{t("daysModeNote")}</p>}
           {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <button type="button" onClick={() => setItems(null)} disabled={busy} className={btnGhost}>
-              Indietro
+              {t("back")}
             </button>
             <div className="flex gap-2">
               <button type="button" onClick={run} disabled={busy} className={btnGhost}>
-                Altre idee
+                {t("moreIdeas")}
               </button>
               <button type="button" onClick={apply} disabled={busy || chosenCount === 0} className={btnPrimary}>
-                {busy ? "Aggiungo…" : chosenCount === 1 ? "Aggiungi 1 attività" : `Aggiungi ${chosenCount} attività`}
+                {busy ? t("adding") : chosenCount === 1 ? t("addActOne") : t("addActMany", { n: chosenCount })}
               </button>
             </div>
           </div>
@@ -418,11 +424,11 @@ function SuggestModal({ tripId, mode, days, promptStyles, onClose }: { tripId: s
       ) : (
         <div className="flex flex-col gap-3">
           <p className="-mt-2 text-sm text-slate-500">
-            {ASSISTANT_NAME} guarda cosa c&apos;è già in quel giorno e propone 4 attività che si inseriscono bene: scegli quali aggiungere.
+            {t("suggestIntro", { name: ASSISTANT_NAME })}
           </p>
           <div>
             <label htmlFor="zt_day" className="mb-1 block text-sm font-medium text-slate-700">
-              Per quale giorno?
+              {t("whichDay")}
             </label>
             <select id="zt_day" value={dayId} onChange={(e) => setDayId(e.target.value)} className={inputClass}>
               {days.map((d) => (
@@ -434,19 +440,19 @@ function SuggestModal({ tripId, mode, days, promptStyles, onClose }: { tripId: s
           </div>
           <div>
             <label htmlFor="zt_pref" className="mb-1 block text-sm font-medium text-slate-700">
-              Che cosa cerchi? (opzionale)
+              {t("lookingFor")}
             </label>
-            <input id="zt_pref" value={preference} onChange={(e) => setPreference(e.target.value)} placeholder="Es. qualcosa per la sera, con bambini, all'aperto…" className={inputClass} />
+            <input id="zt_pref" value={preference} onChange={(e) => setPreference(e.target.value)} placeholder={t("lookingForPh")} className={inputClass} />
           </div>
           <StyleSelect promptStyles={promptStyles} value={style} onChange={setStyle} />
           {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
-          {busy && <ZefiroThinking title={`${ASSISTANT_NAME} sta pensando alle idee…`} hint="Pochi secondi." />}
+          {busy && <ZefiroThinking title={t("thinking", { name: ASSISTANT_NAME })} hint={t("fewSeconds")} />}
           <div className="flex justify-end gap-2">
             <button type="button" onClick={onClose} disabled={busy} className={btnGhost}>
-              Annulla
+              {t("cancel")}
             </button>
             <button type="button" onClick={run} disabled={busy || !dayId} className={btnPrimary}>
-              {busy ? "Un momento…" : "Suggerisci"}
+              {busy ? t("oneMoment") : t("suggest")}
             </button>
           </div>
         </div>

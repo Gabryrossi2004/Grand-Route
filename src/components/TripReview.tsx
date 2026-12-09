@@ -9,29 +9,23 @@ import { ASSISTANT_NAME } from "@/lib/assistant";
 import AssistantIcon from "@/components/AssistantIcon";
 import Zefiro, { ZefiroThinking } from "@/components/Zefiro";
 import { ZEFIRO_ACTION_EVENT } from "@/components/ZefiroFloating";
+import { useTexts } from "@/components/I18nProvider";
+import { REVIEW_TEXTS } from "./TripReview.texts";
 
 type Stage = "intro" | "loading-questions" | "questions" | "loading-suggestions" | "results";
 type Question = { question: string; why: string | null };
 
-const categoryLabel: Record<ReviewCategory, string> = {
-  errore: "Errore",
-  logistica: "Logistica",
-  orari: "Orari",
-  ritmo: "Ritmo",
-  completezza: "Completezza",
-  esperienza: "Esperienza",
-  stile: "Stile",
-};
 
 const priorityMeta = {
-  alta: { label: "Da sistemare", border: "border-l-red-500", chip: "bg-red-50 text-red-700" },
-  media: { label: "Consigliato", border: "border-l-amber-500", chip: "bg-amber-50 text-amber-700" },
-  bassa: { label: "Facoltativo", border: "border-l-slate-300", chip: "bg-slate-100 text-slate-600" },
+  alta: { border: "border-l-red-500", chip: "bg-red-50 text-red-700" },
+  media: { border: "border-l-amber-500", chip: "bg-amber-50 text-amber-700" },
+  bassa: { border: "border-l-slate-300", chip: "bg-slate-100 text-slate-600" },
 } as const;
 
 // "Suggerimenti": l'AI rilegge il viaggio, chiede se serve un po' di contesto
 // e propone correzioni e miglioramenti. Sono solo proposte da leggere.
 export default function TripReview({ tripId, showButton = true }: { tripId: string; showButton?: boolean }) {
+  const t = useTexts(REVIEW_TEXTS);
   const [isOpen, setIsOpen] = useState(false);
   const [stage, setStage] = useState<Stage>("intro");
   const [questions, setQuestions] = useState<Question[]>([]);
@@ -62,7 +56,7 @@ export default function TripReview({ tripId, showButton = true }: { tripId: stri
   async function start() {
     setError(null);
     setStage("loading-questions");
-    const response = await getReviewQuestions(tripId).catch(() => ({ error: "Connessione interrotta. Riprova." }));
+    const response = await getReviewQuestions(tripId).catch(() => ({ error: t("connectionLost") }));
     if ("error" in response) {
       setError(response.error);
       setStage("intro");
@@ -82,7 +76,7 @@ export default function TripReview({ tripId, showButton = true }: { tripId: stri
     setStage("loading-suggestions");
     const payload = asked.map((item, index) => ({ question: item.question, answer: given[index] ?? "" }));
     const response = await getReviewSuggestions(tripId, payload).catch(() => ({
-      error: "Connessione interrotta. Riprova.",
+      error: t("connectionLost"),
     }));
     if ("error" in response) {
       setError(response.error);
@@ -112,7 +106,7 @@ export default function TripReview({ tripId, showButton = true }: { tripId: stri
 
       {isOpen && (
         <Modal
-          title={`I suggerimenti di ${ASSISTANT_NAME}`}
+          title={t("title", { name: ASSISTANT_NAME })}
           icon={<AssistantIcon size={26} />}
           onClose={close}
           wide={stage === "results"}
@@ -120,13 +114,10 @@ export default function TripReview({ tripId, showButton = true }: { tripId: stri
           {stage === "intro" && (
             <div className="flex flex-col gap-4">
               <p className="text-sm text-slate-600">
-                {ASSISTANT_NAME} rilegge l&apos;itinerario e propone correzioni e miglioramenti: orari che non tornano, tappe
-                troppo ravvicinate, giorni troppo pieni o vuoti, descrizioni mancanti, idee per migliorare
-                l&apos;esperienza.
+                {t("introA", { name: ASSISTANT_NAME })}
               </p>
               <p className="text-sm text-slate-600">
-                Prima potrebbe farti <strong>qualche domanda</strong> per capire meglio il contesto (chi viaggia, ritmo,
-                budget). Puoi rispondere o saltarle. <strong>Non modifica nulla</strong>: sono proposte, decidi tu.
+                {t("introB1")}<strong>{t("introB2")}</strong>{t("introB3")}<strong>{t("introB4")}</strong>{t("introB5")}
               </p>
               {error && (
                 <p className="text-sm text-red-600" role="alert">
@@ -139,14 +130,14 @@ export default function TripReview({ tripId, showButton = true }: { tripId: stri
                   onClick={close}
                   className="rounded-md px-3 py-1.5 text-sm font-medium text-slate-500 hover:bg-slate-50"
                 >
-                  Annulla
+                  {t("cancel")}
                 </button>
                 <button
                   type="button"
                   onClick={start}
                   className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark"
                 >
-                  Analizza il viaggio
+                  {t("analyse")}
                 </button>
               </div>
             </div>
@@ -156,17 +147,17 @@ export default function TripReview({ tripId, showButton = true }: { tripId: stri
             <ZefiroThinking
               title={
                 stage === "loading-questions"
-                  ? `${ASSISTANT_NAME} sta rileggendo il viaggio…`
-                  : `${ASSISTANT_NAME} sta preparando i suggerimenti…`
+                  ? t("rereading", { name: ASSISTANT_NAME })
+                  : t("preparing", { name: ASSISTANT_NAME })
               }
-              hint="Può richiedere qualche decina di secondi."
+              hint={t("waitHint")}
             />
           )}
 
           {stage === "questions" && (
             <div className="flex flex-col gap-4">
               <p className="text-sm text-slate-600">
-                Per consigliarti meglio, qualche domanda. Rispondi a quelle che vuoi, anche in poche parole.
+                {t("questionsIntro")}
               </p>
               {questions.map((item, index) => (
                 <div key={index}>
@@ -194,14 +185,14 @@ export default function TripReview({ tripId, showButton = true }: { tripId: stri
                   onClick={() => requestSuggestions(questions, [])}
                   className="rounded-md px-3 py-1.5 text-sm font-medium text-slate-500 hover:bg-slate-50"
                 >
-                  Salta le domande
+                  {t("skip")}
                 </button>
                 <button
                   type="button"
                   onClick={() => requestSuggestions(questions, answers)}
                   className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark"
                 >
-                  Ottieni i suggerimenti
+                  {t("getSuggestions")}
                 </button>
               </div>
             </div>
@@ -212,7 +203,7 @@ export default function TripReview({ tripId, showButton = true }: { tripId: stri
               <p className="rounded-lg bg-gr-cream px-4 py-3 text-sm leading-relaxed text-slate-700">{result.summary}</p>
 
               {result.suggestions.length === 0 && (
-                <p className="text-sm text-slate-600">Nessun suggerimento: l&apos;itinerario mi sembra a posto così.</p>
+                <p className="text-sm text-slate-600">{t("noSuggestions")}</p>
               )}
 
               {grouped
@@ -220,7 +211,7 @@ export default function TripReview({ tripId, showButton = true }: { tripId: stri
                 .map((group) => (
                   <section key={group.priority}>
                     <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                      {priorityMeta[group.priority].label} ({group.items.length})
+                      {t(`pri_${group.priority}` as const)} ({group.items.length})
                     </h4>
                     <ul className="flex flex-col gap-2">
                       {group.items.map((item, index) => (
@@ -230,11 +221,11 @@ export default function TripReview({ tripId, showButton = true }: { tripId: stri
                         >
                           <div className="mb-1 flex flex-wrap items-center gap-1.5">
                             <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${priorityMeta[group.priority].chip}`}>
-                              {categoryLabel[item.category]}
+                              {t(`cat_${item.category}` as const)}
                             </span>
                             {item.day_number !== null && (
                               <span className="rounded-full bg-gr-primary/10 px-2 py-0.5 text-[11px] font-semibold text-gr-primary">
-                                Giorno {item.day_number}
+                                {t("dayN", { n: item.day_number })}
                               </span>
                             )}
                             {item.activity_title && (
@@ -250,8 +241,7 @@ export default function TripReview({ tripId, showButton = true }: { tripId: stri
                 ))}
 
               <p className="text-xs text-slate-500">
-                Sono proposte di {ASSISTANT_NAME}, non verificate: controllale prima di applicarle. Dopo aver fatto modifiche
-                puoi rianalizzare il viaggio.
+                {t("disclaimer", { name: ASSISTANT_NAME })}
               </p>
               <div className="flex justify-end gap-2">
                 <button
@@ -262,14 +252,14 @@ export default function TripReview({ tripId, showButton = true }: { tripId: stri
                   }}
                   className="flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-50"
                 >
-                  <RotateCcw size={14} /> Rianalizza
+                  <RotateCcw size={14} /> {t("reanalyse")}
                 </button>
                 <button
                   type="button"
                   onClick={close}
                   className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark"
                 >
-                  Chiudi
+                  {t("close")}
                 </button>
               </div>
             </div>
