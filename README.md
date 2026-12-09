@@ -1,7 +1,8 @@
 # Archivio Grand Route: materiale marketing
 
 Qui c'è tutto il materiale preparato per il lancio: immagini per Google Play, video, presentazioni,
-ricerca di mercato, foto e Zefiro. Questo ramo (`archivio-marketing`) è separato dal codice dell'app,
+ricerca di mercato, foto, Zefiro e Instagram.
+La lista delle cose da fare è in [`SCALETTA.md`](SCALETTA.md). Questo ramo (`archivio-marketing`) è separato dal codice dell'app,
 così l'app non si appesantisce.
 
 Per scaricare un file: aprilo qui su GitHub e premi il pulsante **Download** (la freccia in alto a destra).
@@ -15,6 +16,7 @@ Per scaricare tutto insieme: pulsante verde **Code** → **Download ZIP** (con q
 | [`4-ricerca-di-mercato`](4-ricerca-di-mercato) | L'indagine di mercato con la strategia pubblicitaria e le criticità, in PDF. |
 | [`5-foto-paesaggi`](5-foto-paesaggi) | Le 17 foto di paesaggi in alta qualità, libere da diritti (CC0). Vanno bene anche per i social. Fonti in `CREDITI.txt`. |
 | [`6-zefiro`](6-zefiro) | Zefiro con i sei costumi, sfondo trasparente, 1000×1000: classico, Giappone, Grecia, nordico, arabo, tropicale. |
+| [`8-instagram`](8-instagram) | Il piano dei primi 6 mesi (link) e le immagini con le didascalie dei primi 9 contenuti. |
 | [`7-sorgenti`](7-sorgenti) | I file per rifare o modificare presentazioni, immagini e video. Servono solo a chi li modifica. |
 
 ## Le versioni modificabili online
@@ -25,6 +27,7 @@ PDF o Word:
 - Presentazione per agenzie e tour operator: https://claude.ai/artifact/DdMg47gzKyFRsYX74SBYSE
 - Presentazione per i fornitori: https://claude.ai/artifact/4QhmXgW9AYikjBn39LNtiJ
 - Ricerca di mercato e strategia pubblicitaria: https://claude.ai/artifact/Bb7qBDh7uCpidvuKHzneSe
+- Piano contenuti Instagram, primi 6 mesi: https://claude.ai/artifact/1UtcVU9qrS8fGJtobdvc1a
 
 Le versioni online restano private finché non le condividi dal pulsante **Condividi**.
 

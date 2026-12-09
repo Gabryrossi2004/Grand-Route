@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Work+Sans:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+:root{--navy:#1b2f4b;--navy2:#233c5e;--cream:#f6efe1;--paper:#fbf8f1;--gold:#e2bd84;--gold2:#f3cf8e;--ink:#1c2f4a;--mute:#5b6b80}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#777;font-family:'Work Sans',sans-serif;display:flex;flex-wrap:wrap;gap:40px;padding:40px}
+.s{position:relative;overflow:hidden;flex:none}
+.post{width:1080px;height:1350px}.tall{width:1080px;height:1920px}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.fill{position:absolute;inset:0}
+.brand{position:absolute;top:64px;left:72px;display:flex;align-items:center;gap:18px;font-weight:600;font-size:30px;letter-spacing:.01em}
+.brand img{width:62px;height:62px;border-radius:16px}
+.brand.light{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35)}.brand.dark{color:var(--navy)}
+.tag{display:inline-block;font-size:26px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+h1,h2{font-family:'Fraunces',serif;font-weight:600;letter-spacing:-.012em;line-height:1.04}
+h1 em,h2 em{font-style:normal;color:var(--gold2)}
+.pill{display:inline-flex;align-items:center;gap:14px;border-radius:999px;padding:16px 30px;font-size:28px;font-weight:600}
+.big .pill{font-size:38px;padding:22px 38px}
+.zef{position:absolute;filter:drop-shadow(0 24px 28px rgba(0,0,0,.28))}
+.pg{position:absolute;top:76px;right:76px;font-size:26px;font-weight:600;letter-spacing:.06em}
+.src{position:absolute;left:72px;right:72px;bottom:56px;font-size:21px;line-height:1.4}
+</style></head><body>
+
+<!-- 1. Post: perché nasce Grand Route -->
+<section class="s post" id="01-post-perche-nasce-grand-route">
+  <div class="bg" style="background-image:url(img/positano-verticale.jpg);background-position:50% 30%"></div>
+  <div class="fill" style="background:linear-gradient(180deg,rgba(15,27,46,.45) 0%,rgba(15,27,46,0) 22%,rgba(15,27,46,0) 38%,rgba(15,27,46,.78) 62%,rgba(15,27,46,.95) 100%)"></div>
+  <div class="brand light"><img src="img/icona-viaggi-512.png">Grand Route</div>
+  <img class="zef" src="img/zefiro-classico.png" style="width:300px;right:50px;top:300px">
+  <div style="position:absolute;left:72px;right:72px;bottom:96px;color:#fff">
+    <span class="tag" style="color:var(--gold2)">Piacere, Grand Route</span>
+    <h1 style="font-size:92px;margin-top:22px">Le agenzie vendono viaggi.<br><em>Il resto lo facciamo noi.</em></h1>
+    <p style="font-size:34px;line-height:1.38;margin-top:28px;color:#eef2f8;max-width:860px">Preventivi, riconferme, fornitori, incassi e il cliente sempre informato: tutto in un’unica app.</p>
+    <div class="pill" style="margin-top:38px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.55);color:#fff">In arrivo su Google Play</div>
+  </div>
+</section>
+
+<!-- 2. Reel: Zefiro si presenta (copertina) -->
+<section class="s tall" id="02-reel-zefiro-si-presenta-copertina">
+  <div class="bg" style="background-image:url(img/santorini-oia2.jpg);background-position:62% 50%"></div>
+  <div class="fill" style="background:linear-gradient(180deg,rgba(15,27,46,.25) 0%,rgba(15,27,46,.1) 30%,rgba(15,27,46,.55) 62%,rgba(15,27,46,.92) 100%)"></div>
+  <div class="brand light" style="top:290px">
+    <img src="img/icona-viaggi-512.png">Grand Route</div>
+  <img class="zef" src="img/zefiro-grecia.png" style="width:640px;left:220px;top:470px">
+  <div style="position:absolute;left:0;right:0;top:1150px;text-align:center;color:#fff">
+    <h1 style="font-size:128px">Piacere,<br><em>Zefiro</em></h1>
+    <p style="font-size:38px;font-weight:500;margin-top:26px;color:#eef2f8">l’assistente di viaggio di Grand Route</p>
+  </div>
+</section>
+
+<!-- 3. Storia: sondaggio -->
+<section class="s tall" id="03-storia-sondaggio-chi-sei">
+  <div class="fill" style="background:var(--cream)"></div>
+  <div class="fill" style="background:radial-gradient(circle at 50% 30%,#fff 0,rgba(255,255,255,0) 55%)"></div>
+  <div class="brand dark" style="top:270px;left:50%;transform:translateX(-50%)"><img src="img/icona-viaggi-512.png">Grand Route</div>
+  <img class="zef" src="img/zefiro-giappone.png" style="width:520px;left:280px;top:400px;filter:drop-shadow(0 24px 30px rgba(27,47,75,.18))">
+  <div style="position:absolute;left:80px;right:80px;top:950px;text-align:center;color:var(--navy)">
+    <h1 style="font-size:104px">Tu chi sei?</h1>
+    <p style="font-size:38px;line-height:1.36;margin-top:26px;color:var(--mute)">Stiamo preparando contenuti per tutti e due.<br>Dicci da che parte stai.</p>
+  </div>
+  <div style="position:absolute;left:50%;top:1330px;transform:translateX(-50%);font-size:60px;color:var(--gold)">↓</div>
+</section>
+
+<!-- 4. Post: il dato del lunedì -->
+<section class="s post" id="04-post-dato-agenzie-dimezzate">
+  <div class="fill" style="background:var(--navy)"></div>
+  <div class="fill" style="background:radial-gradient(circle at 85% 8%,rgba(226,189,132,.22),rgba(226,189,132,0) 45%)"></div>
+  <div class="brand light"><img src="img/icona-viaggi-512.png">Grand Route</div>
+  <div style="position:absolute;left:72px;right:72px;top:200px;color:#fff">
+    <span class="tag" style="color:var(--gold2)">Il dato del lunedì</span>
+    <h1 style="font-size:84px;margin-top:22px">In sei anni le agenzie italiane sono <em>quasi dimezzate</em>.</h1>
+  </div>
+  <div style="position:absolute;left:72px;right:72px;top:640px;color:#fff">
+    <div style="display:flex;justify-content:space-between;font-size:28px;color:#c9d3e1;font-weight:500"><span>Sei anni prima</span><b style="font-family:Fraunces;font-size:44px;color:#fff;font-weight:600">≈ 13.000</b></div>
+    <div style="height:56px;border-radius:14px;background:#8a9ab0;margin-top:12px"></div>
+    <div style="display:flex;justify-content:space-between;font-size:28px;color:#c9d3e1;font-weight:500;margin-top:40px"><span>2024</span><b style="font-family:Fraunces;font-size:44px;color:var(--gold2);font-weight:600">≈ 7.100</b></div>
+    <div style="height:56px;border-radius:14px;background:var(--gold);width:54.6%;margin-top:12px"></div>
+  </div>
+  <div style="position:absolute;left:72px;right:72px;top:1000px;color:#fff;font-size:36px;line-height:1.36">
+    Eppure il mercato cresce: <b style="color:var(--gold2)">+5%</b> nel 2025, tra 6,2 e 6,5 miliardi di euro. Chi resta deve fare di più con meno persone.
+  </div>
+  <div class="src" style="color:#93a3b9">Fonti: Fiavet Confcommercio, via Il Post (2025); Osservatorio Innovazione Digitale nel Turismo, Politecnico di Milano (2025).</div>
+</section>
+
+<!-- 5. Reel: il telefono che squilla (copertina) -->
+<section class="s tall" id="05-reel-telefono-che-squilla-copertina">
+  <div class="fill" style="background:var(--cream)"></div>
+  <div class="brand dark" style="top:290px"><img src="img/icona-viaggi-512.png">Grand Route</div>
+  <svg style="position:absolute;left:290px;top:470px" width="500" height="500" viewBox="0 0 500 500" fill="none">
+    <circle cx="250" cy="250" r="170" fill="#fff"/>
+    <path d="M330 125a175 175 0 0 1 45 45M362 92a220 220 0 0 1 46 46M170 375a175 175 0 0 1-45-45M138 408a220 220 0 0 1-46-46" stroke="#e2bd84" stroke-width="18" stroke-linecap="round"/>
+    <path d="M206 168c-8-16-27-22-42-13l-20 12c-12 7-17 21-13 34 18 62 66 110 128 128 13 4 27-1 34-13l12-20c9-15 3-34-13-42l-30-15c-13-6-28-3-37 8l-9 11c-26-12-46-32-58-58l11-9c11-9 14-24 8-37z" fill="#1b2f4b"/>
+  </svg>
+  <div style="position:absolute;left:80px;right:80px;top:1060px;text-align:center;color:var(--navy)">
+    <span class="tag" style="color:#a46a1c">Una giornata in agenzia · 1</span>
+    <h1 style="font-size:112px;margin-top:24px">Il telefono squilla.<br>Di nuovo.</h1>
+  </div>
+</section>
+
+<!-- 6. Carosello: 5 cose che rubano tempo (7 pagine) -->
+<section class="s post" id="06-carosello-5-ladri-di-tempo-1">
+  <div class="fill" style="background:var(--navy)"></div>
+  <div class="fill" style="background:radial-gradient(circle at 15% 90%,rgba(226,189,132,.2),rgba(226,189,132,0) 45%)"></div>
+  <div class="brand light"><img src="img/icona-viaggi-512.png">Grand Route</div>
+  <div class="pg" style="color:#93a3b9">1/7</div>
+  <div style="position:absolute;left:72px;right:72px;top:300px;color:#fff">
+    <span class="tag" style="color:var(--gold2)">Vita d’agenzia</span>
+    <h1 style="font-size:116px;margin-top:26px">5 cose che rubano tempo <em>in agenzia</em></h1>
+    <p style="font-size:36px;margin-top:36px;color:#c9d3e1">Quante ne riconosci?</p>
+  </div>
+  <img class="zef" src="img/zefiro-nordico.png" style="width:360px;right:46px;bottom:40px">
+  <div style="position:absolute;left:72px;bottom:90px;font-size:32px;font-weight:600;color:var(--gold2)">Scorri →</div>
+</section>
+<template id="tp"><section class="s post"><div class="fill" style="background:var(--cream)"></div>
+  <div class="brand dark"><img src="img/icona-viaggi-512.png">Grand Route</div><div class="pg" style="color:var(--mute)"></div>
+  <div style="position:absolute;left:72px;right:72px;top:270px;color:var(--navy)">
+    <div class="n" style="font-family:Fraunces;font-weight:600;font-size:250px;line-height:.9;color:var(--gold)"></div>
+    <h2 style="font-size:98px;margin-top:40px"></h2>
+    <p style="font-size:40px;line-height:1.4;margin-top:34px;color:#3d4e66;max-width:900px"></p>
+  </div>
+  <div style="position:absolute;left:72px;right:72px;bottom:80px;background:var(--navy);border-radius:32px;padding:34px 40px;color:#fff">
+    <div style="font-size:24px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)">Con Grand Route</div>
+    <div class="sol" style="font-size:36px;line-height:1.36;margin-top:12px"></div></div></section></template>
+
+<section class="s post" id="06-carosello-5-ladri-di-tempo-7">
+  <div class="fill" style="background:var(--navy)"></div>
+  <div class="brand light"><img src="img/icona-viaggi-512.png">Grand Route</div>
+  <div class="pg" style="color:#93a3b9">7/7</div>
+  <img class="zef" src="img/zefiro-classico.png" style="width:400px;left:340px;top:170px">
+  <div style="position:absolute;left:72px;right:72px;top:610px;text-align:center;color:#fff">
+    <h1 style="font-size:84px">Grand Route mette tutto questo <em>in un unico posto</em>.</h1>
+    <p style="font-size:34px;line-height:1.4;margin-top:30px;color:#c9d3e1">E lo porta anche nel telefono del cliente.</p>
+    <div class="pill" style="margin-top:46px;background:var(--gold);color:var(--navy)">Presto su Google Play</div>
+    <p style="font-size:30px;margin-top:44px;color:var(--gold2);font-weight:600">Quale ti fa perdere più tempo? Scrivilo nei commenti.</p>
+  </div>
+</section>
+
+<!-- 7. Post: il consiglio del lunedì -->
+<section class="s post" id="07-post-quanto-costa-una-riconferma">
+  <div class="fill" style="background:var(--paper)"></div>
+  <div class="brand dark"><img src="img/icona-viaggi-512.png">Grand Route</div>
+  <div style="position:absolute;left:72px;right:72px;top:200px;color:var(--navy)">
+    <span class="tag" style="color:#a46a1c">Il consiglio del lunedì</span>
+    <h1 style="font-size:96px;margin-top:22px">Quanto ti costa davvero una riconferma?</h1>
+  </div>
+  <div style="position:absolute;left:72px;right:72px;top:620px;display:flex;flex-direction:column;gap:30px" class="big">
+    <div style="display:flex;gap:18px;align-items:center">
+      <div class="pill" style="background:#fff;color:var(--navy);box-shadow:0 10px 26px rgba(27,47,75,.1)">1 telefonata</div><span style="font-size:44px;color:var(--gold);font-weight:700">+</span>
+      <div class="pill" style="background:#fff;color:var(--navy);box-shadow:0 10px 26px rgba(27,47,75,.1)">1 email</div><span style="font-size:44px;color:var(--gold);font-weight:700">+</span>
+      <div class="pill" style="background:#fff;color:var(--navy);box-shadow:0 10px 26px rgba(27,47,75,.1)">1 attesa</div>
+    </div>
+    <div style="display:flex;gap:18px;align-items:center"><span style="font-size:48px;color:var(--gold);font-weight:700">×</span>
+      <div class="pill" style="background:#fff;color:var(--navy);box-shadow:0 10px 26px rgba(27,47,75,.1)">le pratiche della settimana</div></div>
+    <div style="display:flex;gap:18px;align-items:center"><span style="font-size:48px;color:var(--gold);font-weight:700">=</span>
+      <div class="pill" style="background:var(--navy);color:#fff">ore che non usi per vendere</div></div>
+  </div>
+  <div style="position:absolute;left:72px;right:72px;bottom:110px;font-size:36px;line-height:1.4;color:#3d4e66">Fai il conto per la tua agenzia e scrivi il risultato nei commenti. <b style="color:var(--navy)">Il numero ti sorprenderà.</b></div>
+</section>
+
+<!-- 8. Reel: consiglio n. 1 (copertina) -->
+<section class="s tall" id="08-reel-consiglio-1-copertina">
+  <div class="bg" style="background-image:url(img/amalfi-verticale.jpg);background-position:50% 40%"></div>
+  <div class="fill" style="background:linear-gradient(180deg,rgba(15,27,46,.35) 0%,rgba(15,27,46,.15) 25%,rgba(15,27,46,.78) 55%,rgba(15,27,46,.95) 100%)"></div>
+  <div class="brand light" style="top:290px"><img src="img/icona-viaggi-512.png">Grand Route</div>
+  <div style="position:absolute;left:80px;right:80px;top:980px;color:#fff">
+    <span class="tag" style="color:var(--gold2)">Consiglio n. 1</span>
+    <h1 style="font-size:104px;margin-top:24px">3 cose da mandare al cliente <em>prima che parta</em></h1>
+  </div>
+</section>
+
+<!-- 9. Storia: domanda -->
+<section class="s tall" id="09-storia-domanda-cosa-ti-fa-perdere-tempo">
+  <div class="bg" style="background-image:url(img/lisbona.jpg);background-position:40% 50%"></div>
+  <div class="fill" style="background:linear-gradient(180deg,rgba(15,27,46,.55),rgba(15,27,46,.85))"></div>
+  <div class="brand light" style="top:270px;left:50%;transform:translateX(-50%)"><img src="img/icona-viaggi-512.png">Grand Route</div>
+  <div style="position:absolute;left:80px;right:80px;top:520px;text-align:center;color:#fff">
+    <h1 style="font-size:96px">Qual è la cosa che ti fa perdere <em>più tempo</em> in agenzia?</h1>
+    <p style="font-size:36px;margin-top:30px;color:#eef2f8">Rispondi qui sotto: leggiamo tutto.</p>
+  </div>
+  <img class="zef" src="img/zefiro-tropicale.png" style="width:300px;right:60px;top:1440px">
+</section>
+
+<script>
+const items=[
+ ['Preventivi a mano','Word, PDF e copia-incolla per ogni proposta. E a ogni modifica del cliente si ricomincia da capo.','Preventivi e itinerari nascono nell’app, sempre aggiornati e pronti da inviare.'],
+ ['WhatsApp a ogni ora','«A che ora è il transfer?» «Dov’è il voucher?» Anche la domenica sera.','Il cliente trova orari, voucher e documenti nella sua app. E Zefiro risponde alle domande.'],
+ ['Fornitori sparsi','Ordini, riconferme e fatture tra email, telefonate e fogli Excel.','Ordini e riconferme ai fornitori partono e si seguono da un unico posto.'],
+ ['Acconti da rincorrere','Chi ha pagato? Chi deve ancora saldare? Tutto a memoria o su un foglio.','Acconti e saldi di ogni pratica, visibili in una sola schermata.'],
+ ['Clienti che spariscono','Dopo il viaggio il contatto si perde. E il prossimo lo prenotano online.','Il cliente tiene la tua agenzia nel telefono, anche dopo il rientro.']];
+const last=document.getElementById('06-carosello-5-ladri-di-tempo-7');
+items.forEach(([t,p,so],i)=>{const s=document.getElementById('tp').content.firstElementChild.cloneNode(true);
+ s.id='06-carosello-5-ladri-di-tempo-'+(i+2);s.querySelector('.pg').textContent=(i+2)+'/7';
+ s.querySelector('.n').textContent=i+1;s.querySelector('h2').textContent=t;s.querySelector('p').textContent=p;s.querySelector('.sol').textContent=so;
+ last.before(s);});
+</script>
+</body></html>
