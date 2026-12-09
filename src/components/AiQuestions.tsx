@@ -1,7 +1,8 @@
 "use client";
 
 import Zefiro from "@/components/Zefiro";
-import { ASSISTANT_NAME } from "@/lib/assistant";
+import { useTexts } from "@/components/I18nProvider";
+import { NEW_TRIP_TEXTS } from "./newTrip.texts";
 
 // Domande dell'AI all'agente prima di generare l'itinerario: si risponde (anche
 // solo a qualcuna) e si preme di nuovo il pulsante di generazione.
@@ -14,15 +15,15 @@ export default function AiQuestions({
   answers: string[];
   onChange: (index: number, value: string) => void;
 }) {
+  const t = useTexts(NEW_TRIP_TEXTS);
   return (
     <div className="rounded-lg border border-gr-accent/60 bg-gr-cream/70 p-4">
       <div className="mb-3 flex items-center gap-3">
         <Zefiro size={64} state="thinking" className="shrink-0" />
-        <p className="text-sm font-semibold text-gr-primary">Prima di partire, {ASSISTANT_NAME} ha qualche dubbio</p>
+        <p className="text-sm font-semibold text-gr-primary">{t("questionsTitle")}</p>
       </div>
       <p className="mb-3 text-xs text-slate-600">
-        Rispondi a quelle che sai, anche in poche parole. Per le altre farà l&apos;ipotesi più ragionevole e te lo
-        segnalerà nelle note.
+        {t("questionsHint")}
       </p>
       <div className="flex flex-col gap-3">
         {questions.map((question, index) => (

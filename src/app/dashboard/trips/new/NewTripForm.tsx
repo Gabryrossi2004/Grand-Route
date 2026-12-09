@@ -11,6 +11,8 @@ import GenerateWithZefiro from "./GenerateWithZefiro";
 import DateField from "@/components/DateField";
 import ItineraryModePicker from "@/components/ItineraryModePicker";
 import type { ItineraryMode } from "@/lib/itineraryMode";
+import { useTexts } from "@/components/I18nProvider";
+import { NEW_TRIP_TEXTS } from "@/components/newTrip.texts";
 
 export default function NewTripForm({
   clients,
@@ -22,6 +24,7 @@ export default function NewTripForm({
   // come l'agenzia organizza di solito gli itinerari (Impostazioni → Funzioni del gestionale)
   defaultMode?: ItineraryMode;
 }) {
+  const t = useTexts(NEW_TRIP_TEXTS);
   const [state, formAction, pending] = useActionState(createTrip, undefined);
   const [priceMode, setPriceMode] = useState<PriceMode>("nessuno");
   const [showExtractor, setShowExtractor] = useState(false);
@@ -63,7 +66,7 @@ export default function NewTripForm({
           onClick={() => setShowExtractor(true)}
           className="flex items-center gap-1.5 rounded-md border border-gr-primary/30 px-3 py-1.5 text-sm font-medium text-gr-primary hover:bg-gr-primary/5"
         >
-          <Sparkles size={14} /> Parti da una richiesta
+          <Sparkles size={14} /> {t("startFromRequest")}
         </button>
         <GenerateWithZefiro clients={clients} promptStyles={promptStyles} defaultMode={defaultMode} />
       </div>
@@ -71,7 +74,7 @@ export default function NewTripForm({
       <form action={formAction} className="flex flex-col gap-4 rounded-xl border border-gr-line bg-white p-6">
         <div>
           <label htmlFor="title" className="mb-1 block text-sm font-medium text-slate-700">
-            Titolo del viaggio *
+            {t("tripTitle")}
           </label>
           <input
             ref={titleRef}
@@ -79,21 +82,21 @@ export default function NewTripForm({
             name="title"
             type="text"
             required
-            placeholder="Es. Luna di miele in Giappone"
+            placeholder={t("tripTitlePh")}
             className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
         </div>
 
         <div>
           <label htmlFor="destination" className="mb-1 block text-sm font-medium text-slate-700">
-            Destinazione
+            {t("destination")}
           </label>
           <input
             ref={destinationRef}
             id="destination"
             name="destination"
             type="text"
-            placeholder="Es. Giappone"
+            placeholder={t("destinationPh")}
             className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
         </div>
@@ -101,13 +104,13 @@ export default function NewTripForm({
         <div className="grid grid-cols-2 gap-4">
           <div>
             <label htmlFor="start_date" className="mb-1 block text-sm font-medium text-slate-700">
-              Data inizio
+              {t("startDate")}
             </label>
             <DateField id="start_date" name="start_date" value={startDate} onChange={setStartDate} highlightFrom={startDate} highlightTo={endDate} className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent" />
           </div>
           <div>
             <label htmlFor="end_date" className="mb-1 block text-sm font-medium text-slate-700">
-              Data fine
+              {t("endDate")}
             </label>
             <DateField id="end_date" name="end_date" value={endDate} onChange={setEndDate} openAt={startDate} highlightFrom={startDate} highlightTo={endDate} className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent" />
           </div>
@@ -118,7 +121,7 @@ export default function NewTripForm({
         {clients.length > 0 && (
           <div>
             <label htmlFor="client_id" className="mb-1 block text-sm font-medium text-slate-700">
-              Cliente collegato (opzionale)
+              {t("linkedClient")}
             </label>
             <select
               ref={clientSelectRef}
@@ -126,7 +129,7 @@ export default function NewTripForm({
               name="client_id"
               className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
             >
-              <option value="">Nessuno</option>
+              <option value="">{t("none")}</option>
               {clients.map((client) => (
                 <option key={client.id} value={client.id}>
                   {client.full_name}
@@ -138,21 +141,21 @@ export default function NewTripForm({
 
         <div>
           <label htmlFor="client_request_notes" className="mb-1 block text-sm font-medium text-slate-700">
-            Note sulla richiesta del cliente
+            {t("requestNotes")}
           </label>
           <textarea
             ref={notesRef}
             id="client_request_notes"
             name="client_request_notes"
             rows={3}
-            placeholder="Numero di persone, preferenze, budget, richieste particolari…"
+            placeholder={t("requestNotesPh")}
             className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
         </div>
 
         <div className="rounded-md bg-slate-50 p-3">
           <label htmlFor="price_mode" className="mb-1 block text-sm font-medium text-slate-700">
-            Come mostrare il prezzo al cliente
+            {t("priceModeLabel")}
           </label>
           <select
             id="price_mode"
@@ -161,15 +164,15 @@ export default function NewTripForm({
             onChange={(e) => setPriceMode(e.target.value as PriceMode)}
             className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent"
           >
-            <option value="nessuno">Senza costi (non mostrare nessun prezzo)</option>
-            <option value="lordo">Prezzo lordo (un unico totale)</option>
-            <option value="commissioni">Con commissioni esposte (costo + commissione separati)</option>
+            <option value="nessuno">{t("priceNone")}</option>
+            <option value="lordo">{t("priceGross")}</option>
+            <option value="commissioni">{t("priceCommission")}</option>
           </select>
 
           {priceMode === "lordo" && (
             <div className="mt-3">
               <label htmlFor="price_amount" className="mb-1 block text-xs font-medium text-slate-600">
-                Prezzo totale (€)
+                {t("totalPrice")}
               </label>
               <input
                 id="price_amount"
@@ -186,7 +189,7 @@ export default function NewTripForm({
             <div className="mt-3 grid grid-cols-2 gap-3">
               <div>
                 <label htmlFor="price_net" className="mb-1 block text-xs font-medium text-slate-600">
-                  Costo netto (€)
+                  {t("netCost")}
                 </label>
                 <input
                   id="price_net"
@@ -199,7 +202,7 @@ export default function NewTripForm({
               </div>
               <div>
                 <label htmlFor="price_commission" className="mb-1 block text-xs font-medium text-slate-600">
-                  Tua commissione (€)
+                  {t("yourCommission")}
                 </label>
                 <input
                   id="price_commission"
@@ -221,12 +224,12 @@ export default function NewTripForm({
           disabled={pending}
           className="mt-2 w-fit rounded-md bg-gr-primary px-4 py-2 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
         >
-          {pending ? "Creazione…" : "Crea viaggio"}
+          {pending ? t("creating") : t("createTrip")}
         </button>
       </form>
 
       {showExtractor && (
-        <Modal title="Compila da richiesta cliente" onClose={() => setShowExtractor(false)}>
+        <Modal title={t("fillFromRequest")} onClose={() => setShowExtractor(false)}>
           <ClientRequestExtractor onExtracted={handleExtracted} onCancel={() => setShowExtractor(false)} />
         </Modal>
       )}

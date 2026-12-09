@@ -2,10 +2,12 @@
 
 import { CalendarDays, ListChecks } from "lucide-react";
 import type { ItineraryMode } from "@/lib/itineraryMode";
+import { useTexts } from "@/components/I18nProvider";
+import { NEW_TRIP_TEXTS } from "./newTrip.texts";
 
-const OPTIONS: { value: ItineraryMode; title: string; text: string; Icon: typeof ListChecks }[] = [
-  { value: "activities", title: "Per attività", text: "Una scheda per ogni attività, con orario, tipo e dettagli. La scelta più usata dai tour operator.", Icon: ListChecks },
-  { value: "days", title: "Giornata intera", text: "Un unico blocco di testo per giorno, con tutte le attività elencate dentro.", Icon: CalendarDays },
+const OPTIONS: { value: ItineraryMode; title: "modeActivities" | "modeDays"; text: "modeActivitiesText" | "modeDaysText"; Icon: typeof ListChecks }[] = [
+  { value: "activities", title: "modeActivities", text: "modeActivitiesText", Icon: ListChecks },
+  { value: "days", title: "modeDays", text: "modeDaysText", Icon: CalendarDays },
 ];
 
 // Come organizzare l'itinerario: una scheda per attività oppure un blocco unico per ogni giornata.
@@ -14,7 +16,7 @@ export default function ItineraryModePicker({
   onChange,
   name,
   id = "itinerary_mode",
-  legend = "Come organizzare l'itinerario",
+  legend,
 }: {
   value: ItineraryMode;
   onChange: (value: ItineraryMode) => void;
@@ -22,9 +24,10 @@ export default function ItineraryModePicker({
   id?: string;
   legend?: string;
 }) {
+  const t = useTexts(NEW_TRIP_TEXTS);
   return (
     <fieldset>
-      <legend className="mb-1 block text-sm font-medium text-slate-700">{legend}</legend>
+      <legend className="mb-1 block text-sm font-medium text-slate-700">{legend ?? t("modeLegend")}</legend>
       <div role="radiogroup" id={id} className="grid gap-2 sm:grid-cols-2">
         {OPTIONS.map(({ value: v, title, text, Icon }) => {
           const on = value === v;
@@ -41,8 +44,8 @@ export default function ItineraryModePicker({
             >
               <Icon size={18} className={`mt-0.5 shrink-0 ${on ? "text-gr-primary" : "text-slate-400"}`} />
               <span className="min-w-0">
-                <span className="block text-sm font-semibold text-slate-800">{title}</span>
-                <span className="block text-xs text-slate-500">{text}</span>
+                <span className="block text-sm font-semibold text-slate-800">{t(title)}</span>
+                <span className="block text-xs text-slate-500">{t(text)}</span>
               </span>
             </button>
           );
