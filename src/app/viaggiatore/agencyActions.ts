@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 import { sendPushToTargets, type PushTarget } from "@/lib/webpush";
+import { langOf } from "@/lib/i18n/recipientLang";
 
 type Result = { ok: true } | { ok: false; error: string };
 
@@ -59,9 +60,12 @@ export async function sendAgencyRequest(input: z.input<typeof RequestInput>): Pr
     const { data: targets } = await db.rpc("traveler_request_push_targets", { p_lead: leadId });
     const list = (targets as PushTarget[] | null) ?? [];
     if (list.length) {
+      const en = (await langOf(db, d.agencyId)) === "en";
       await sendPushToTargets(list, {
-        title: d.exclusive ? "Nuova richiesta in esclusiva" : "Nuova richiesta da un viaggiatore",
-        body: d.exclusive ? "Un viaggiatore ha scelto solo voi: avete 7 giorni per rispondere." : "Un viaggiatore vi chiede un preventivo dalla vetrina di Grand Route.",
+        title: en ? (d.exclusive ? "New exclusive request" : "New request from a traveller") : d.exclusive ? "Nuova richiesta in esclusiva" : "Nuova richiesta da un viaggiatore",
+        body: en
+          ? d.exclusive ? "A traveller has chosen only you: you have 7 days to reply." : "A traveller is asking you for a quote from the Grand Route showcase."
+          : d.exclusive ? "Un viaggiatore ha scelto solo voi: avete 7 giorni per rispondere." : "Un viaggiatore vi chiede un preventivo dalla vetrina di Grand Route.",
         url: "/dashboard/clients",
       });
     }

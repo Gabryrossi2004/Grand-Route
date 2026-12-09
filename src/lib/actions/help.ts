@@ -1,5 +1,6 @@
 "use server";
 
+import { langOf } from "@/lib/i18n/recipientLang";
 import { serverErr } from "@/lib/i18n/serverErrors";
 import { revalidatePath } from "next/cache";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
@@ -174,18 +175,23 @@ export async function adminAnswerHelp(formData: FormData) {
   }
   const info = data as { email?: string | null; push?: PushTarget[] } | null;
   const link = `${SITE}/dashboard/domande`;
+  // Nella lingua del gestionale di chi ha fatto la domanda
+  const { data: q } = await supabase.from("help_questions").select("user_id").eq("id", id).maybeSingle();
+  const en = (await langOf(supabase, (q as { user_id?: string } | null)?.user_id)) === "en";
   try {
     if (info?.push?.length) {
-      const { expiredEndpoints } = await sendPushToTargets(info.push, { title: "Il team di Grand Route ti ha risposto", body: answer.slice(0, 140), url: "/dashboard/domande" });
+      const { expiredEndpoints } = await sendPushToTargets(info.push, { title: en ? "The Grand Route team has replied" : "Il team di Grand Route ti ha risposto", body: answer.slice(0, 140), url: "/dashboard/domande" });
       if (expiredEndpoints.length) await supabase.from("push_subscriptions").delete().in("endpoint", expiredEndpoints);
     }
     if (info?.email) {
       const esc = (s: string) => s.replace(/[&<>]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[ch] as string);
       await sendMail({
         to: info.email,
-        subject: "Grand Route ha risposto alla tua domanda",
-        text: `Ciao, ecco la risposta del team di Grand Route:\n\n${answer}\n\nLa trovi anche qui: ${link}`,
-        html: `<p>Ciao, ecco la risposta del team di Grand Route:</p><blockquote>${esc(answer).replace(/\n/g, "<br>")}</blockquote><p><a href="${link}">Le tue domande</a></p>`,
+        subject: en ? "Grand Route has answered your question" : "Grand Route ha risposto alla tua domanda",
+        text: en
+          ? `Hello, here is the Grand Route team's answer:\n\n${answer}\n\nYou'll also find it here: ${link}`
+          : `Ciao, ecco la risposta del team di Grand Route:\n\n${answer}\n\nLa trovi anche qui: ${link}`,
+        html: `<p>${en ? "Hello, here is the Grand Route team's answer:" : "Ciao, ecco la risposta del team di Grand Route:"}</p><blockquote>${esc(answer).replace(/\n/g, "<br>")}</blockquote><p><a href="${link}">${en ? "Your questions" : "Le tue domande"}</a></p>`,
       });
     }
   } catch (e) {

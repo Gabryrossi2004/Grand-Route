@@ -1,6 +1,7 @@
 "use server";
 
 import { serverErr } from "@/lib/i18n/serverErrors";
+import { langsOf } from "@/lib/i18n/recipientLang";
 import { getProLang } from "@/lib/i18n/server";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
@@ -112,28 +113,44 @@ async function notifyNewMessage(messageId: string, threadId: string) {
     ]);
     type Row = { user_id: string; email: string | null; send_email: boolean } & PushTarget;
     const list = (rows ?? []) as Row[];
-    const subject = (thread as { subject?: string } | null)?.subject ?? "Nuovo messaggio";
+    const threadSubject = (thread as { subject?: string } | null)?.subject;
     const body = (msg as { body?: string } | null)?.body ?? "";
-    const push = list.filter((r) => r.endpoint);
-    if (push.length) {
-      const { expiredEndpoints } = await sendPushToTargets(push, { title: `${sender || "Nuovo messaggio"}: ${subject}`.slice(0, 120), body: body.slice(0, 140) || "Allegato", url: `/rete/posta/${threadId}` });
+    // Ognuno riceve avvisi ed email nella lingua del suo gestionale
+    const langs = await langsOf(supabase, list.map((r) => r.user_id));
+    const isEn = (r: Row) => langs.get(r.user_id) === "en";
+    for (const en of [false, true]) {
+      const push = list.filter((r) => r.endpoint && isEn(r) === en);
+      if (!push.length) continue;
+      const subject = threadSubject ?? (en ? "New message" : "Nuovo messaggio");
+      const { expiredEndpoints } = await sendPushToTargets(push, { title: `${sender || (en ? "New message" : "Nuovo messaggio")}: ${subject}`.slice(0, 120), body: body.slice(0, 140) || (en ? "Attachment" : "Allegato"), url: `/rete/posta/${threadId}` });
       if (expiredEndpoints.length) await supabase.from("push_subscriptions").delete().in("endpoint", expiredEndpoints);
     }
     const site = siteOrigin("pro");
     const link = `${site}/rete/posta/${threadId}`;
-    const emails = [...new Set(list.filter((r) => r.send_email && r.email).map((r) => r.email as string))];
+    const emailLang = new Map<string, boolean>();
+    for (const r of list) if (r.send_email && r.email && !emailLang.has(r.email)) emailLang.set(r.email, isEn(r));
+    const emails = [...emailLang.keys()];
     const esc = (t: string) => t.replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" })[c] as string);
     const preview = body.length > 3000 ? `${body.slice(0, 3000)}…` : body;
     await Promise.all(
-      emails.map((to) =>
-        sendMail({
+      emails.map((to) => {
+        const subject = threadSubject ?? "Nuovo messaggio";
+        if (emailLang.get(to))
+          return sendMail({
+            to,
+            subject: `${threadSubject ?? "New message"} – new message from ${sender || "a partner"}`,
+            text: `${sender || "A partner"} has written to you on Grand Route:\n\n${preview}\n\nTo reply, open the conversation (replies to this email are not delivered): ${link}`,
+            html: `<p><strong>${esc(sender || "A partner")}</strong> has written to you on Grand Route:</p><blockquote style="border-left:3px solid #cda876;padding-left:12px;color:#333;white-space:pre-wrap">${esc(preview)}</blockquote><p><a href="${link}">Open the conversation and reply</a></p><p style="color:#888;font-size:12px">Replies to this email are not delivered: please reply on Grand Route.</p>`,
+            fromName: sender ? `${sender} via Grand Route` : null,
+          });
+        return sendMail({
           to,
           subject: `${subject} – nuovo messaggio da ${sender || "un partner"}`,
           text: `${sender || "Un partner"} ti ha scritto su Grand Route:\n\n${preview}\n\nPer rispondere apri la conversazione (le risposte a questa email non arrivano): ${link}`,
           html: `<p><strong>${esc(sender || "Un partner")}</strong> ti ha scritto su Grand Route:</p><blockquote style="border-left:3px solid #cda876;padding-left:12px;color:#333;white-space:pre-wrap">${esc(preview)}</blockquote><p><a href="${link}">Apri la conversazione e rispondi</a></p><p style="color:#888;font-size:12px">Le risposte a questa email non arrivano: rispondi da Grand Route.</p>`,
           fromName: sender ? `${sender} via Grand Route` : null,
-        }),
-      ),
+        });
+      }),
     );
   } catch (e) {
     console.error("[mail notify]", (e as Error).message);

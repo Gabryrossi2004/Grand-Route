@@ -1,6 +1,8 @@
 "use server";
 
 import { serverErr } from "@/lib/i18n/serverErrors";
+import { getProLang } from "@/lib/i18n/server";
+import { partyLang } from "@/lib/i18n/recipientLang";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getNetworkUser } from "@/lib/team";
@@ -80,7 +82,8 @@ export async function sendReminderDraft(input: { buyerId: string; subject: strin
   const row = (data as { buyer_name: string; buyer_email: string; seller_name: string; seller_email: string | null }[] | null)?.[0];
   if (!row?.buyer_email || row.buyer_email.endsWith("@demo.grandroute.invalid")) return { ok: false, error: await serverErr("Questo è un profilo di prova: non ha un indirizzo email vero.") };
   const recipients = routedEmails.length ? routedEmails : [row.buyer_email];
-  const results = await Promise.all(recipients.map((to) => deliverReminder({ to, subject, body, sellerId: user.id, sellerName: row.seller_name, sellerEmail: row.seller_email })));
+  const lang = await getProLang();
+  const results = await Promise.all(recipients.map((to) => deliverReminder({ to, subject, body, sellerId: user.id, sellerName: row.seller_name, sellerEmail: row.seller_email, lang })));
   const sent = results.find((r) => r.ok) ?? results[0];
   if (!sent.ok) return { ok: false, error: await serverErr(sent.error === "not_configured" ? "L'invio delle email non è ancora configurato sul sito." : "Non sono riuscito a inviare l'email: riprova tra poco.") };
   const { error: markError } = await supabase.rpc("network_reminder_mark_sent", { p_buyer: input.buyerId });
@@ -93,7 +96,14 @@ export async function sendReminderDraft(input: { buyerId: string; subject: strin
     if (first) {
       const { data: targets } = await supabase.rpc("network_party_push_targets", { p_order: first, p_invoice: null });
       const list = (targets as PushTarget[] | null) ?? [];
-      if (list.length) await sendPushToTargets(list, { title: "Riconferma dei servizi", body: `${row.seller_name} chiede di riconfermare i servizi: guarda la tua email`, url: "/rete/posta" });
+      if (list.length) {
+        const en = (await partyLang(supabase, { order: first })) === "en";
+        await sendPushToTargets(list, {
+          title: en ? "Service reconfirmation" : "Riconferma dei servizi",
+          body: en ? `${row.seller_name} asks you to reconfirm the services: check your email` : `${row.seller_name} chiede di riconfermare i servizi: guarda la tua email`,
+          url: "/rete/posta",
+        });
+      }
     }
   } catch (e) {
     console.error("[riconferma] notifica:", (e as Error).message);

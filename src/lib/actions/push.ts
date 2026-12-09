@@ -6,6 +6,7 @@ import { NATIVE_ENDPOINT_PREFIX, NATIVE_TOKEN_RE, nativeAppFromUserAgent, native
 import { headers } from "next/headers";
 import { fcmConfigured } from "@/lib/fcm";
 import { sendPushToTargets, type PushTarget } from "@/lib/webpush";
+import { getProLang } from "@/lib/i18n/server";
 
 export async function savePushSubscription(subscription: { endpoint: string; keys: { p256dh: string; auth: string } }) {
   const supabase = await createClient();
@@ -77,9 +78,12 @@ export async function sendTestPush(only?: "pro" | "client"): Promise<{ ok: boole
   const { data } = await supabase.from("push_subscriptions").select("endpoint, p256dh, auth").eq("profile_id", user.id);
   const targets: PushTarget[] = (data ?? []).map((r) => ({ endpoint: r.endpoint as string, p256dh: r.p256dh as string, auth_key: r.auth as string }));
   if (targets.length === 0) return { ok: false, sent: 0, error: await serverErr("Nessun dispositivo con le notifiche attive.") };
+  const en = only !== "client" && (await getProLang()) === "en";
   const { expiredEndpoints } = await sendPushToTargets(targets, {
     title: "Grand Route",
-    body: only ? "Funziona! Questa notifica è solo per quest'app." : "Funziona! Questa è una notifica di prova.",
+    body: en
+      ? only ? "It works! This notification is only for this app." : "It works! This is a test notification."
+      : only ? "Funziona! Questa notifica è solo per quest'app." : "Funziona! Questa è una notifica di prova.",
     // con «solo per quest'app» porta a una pagina della sua area: arriva solo all'app dei professionisti o dei clienti
     url: only === "client" ? "/client/account" : only === "pro" ? "/dashboard" : "/",
   });

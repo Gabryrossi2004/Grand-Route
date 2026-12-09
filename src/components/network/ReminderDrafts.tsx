@@ -29,7 +29,7 @@ export default function ReminderDrafts({ drafts, prefs, sellerName, today }: { d
 
   if (drafts.length === 0) return null;
 
-  const fresh = (d: ReminderDraft) => buildReminder({ seller: sellerName || tr("yourName"), buyer: d.buyer_name, today }, d.services, { subject: prefs.subject, intro: prefs.intro, outro: prefs.outro });
+  const fresh = (d: ReminderDraft) => buildReminder({ seller: sellerName || tr("yourName"), buyer: d.buyer_name, today, lang }, d.services, { subject: prefs.subject, intro: prefs.intro, outro: prefs.outro });
   const edit = (d: ReminderDraft) => {
     setError(null);
     setDone(null);

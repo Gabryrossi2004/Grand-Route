@@ -3,6 +3,7 @@ import { sendMail } from "@/lib/email";
 import { sendPushToTargets, type PushTarget } from "@/lib/webpush";
 import { bodyToHtml, buildReminder, type ReminderService } from "@/lib/reminders/template";
 import { siteOrigin } from "@/lib/areas";
+import { langsOf, type Lang } from "@/lib/i18n/recipientLang";
 
 type Target = {
   seller_id: string;
@@ -21,13 +22,14 @@ const site = () => siteOrigin("pro");
 const romeToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
 // Invia l'email di riconferma del fornitore all'agenzia: a nome del fornitore, le risposte arrivano a lui
-export async function deliverReminder(p: { to: string; subject: string; body: string; sellerId: string; sellerName: string; sellerEmail: string | null }) {
+export async function deliverReminder(p: { to: string; subject: string; body: string; sellerId: string; sellerName: string; sellerEmail: string | null; lang?: Lang }) {
   const link = `${site()}/rete/posta/nuovo?a=${p.sellerId}`;
+  const label = p.lang === "en" ? "Reply on Grand Route" : "Rispondi su Grand Route";
   return sendMail({
     to: p.to,
     subject: p.subject,
-    text: `${p.body}\n\nRispondi su Grand Route: ${link}`,
-    html: bodyToHtml(p.body, { url: link, label: "Rispondi su Grand Route" }),
+    text: `${p.body}\n\n${label}: ${link}`,
+    html: bodyToHtml(p.body, { url: link, label }),
     replyTo: p.sellerEmail,
     fromName: `${p.sellerName} via Grand Route`,
   });
@@ -64,11 +66,15 @@ export async function sendServiceReminders(
   for (const t of (data ?? []) as Target[]) {
     out.agencies++;
     out.services += t.services.length;
+    // L'email è del fornitore: nella sua lingua (come la vede nelle bozze). Le notifiche: nella lingua di chi le riceve.
+    const langs = await langsOf(supabase, [t.seller_id, t.buyer_id], secret);
+    const sellerLang = langs.get(t.seller_id) ?? "it";
+    const buyerEn = langs.get(t.buyer_id) === "en";
     // A chi va l'email: nell'agenzia con un team, secondo lo Smistamento (chi segue la pratica, l'addetto, i titolari)
     const recipients = await routeRecipients(supabase, secret, t);
     for (const rcp of recipients) {
-      const mail = buildReminder({ seller: t.seller_name, buyer: t.buyer_name, today }, rcp.services, { subject: t.tpl_subject, intro: t.tpl_intro, outro: t.tpl_outro });
-      const sent = await deliverReminder({ to: rcp.email, subject: mail.subject, body: mail.body, sellerId: t.seller_id, sellerName: t.seller_name, sellerEmail: t.seller_email });
+      const mail = buildReminder({ seller: t.seller_name, buyer: t.buyer_name, today, lang: sellerLang }, rcp.services, { subject: t.tpl_subject, intro: t.tpl_intro, outro: t.tpl_outro });
+      const sent = await deliverReminder({ to: rcp.email, subject: mail.subject, body: mail.body, sellerId: t.seller_id, sellerName: t.seller_name, sellerEmail: t.seller_email, lang: sellerLang });
       if (sent.ok) out.emails++;
       else console.error("[cron] promemoria servizi: email non inviata a", t.buyer_id, sent.error);
       const k = rcp.services.length;
@@ -77,8 +83,10 @@ export async function sendServiceReminders(
         : await supabase.rpc("network_user_push_targets", { p_secret: secret, p_user: t.buyer_id });
       if ((buyerTargets as PushTarget[] | null)?.length)
         await sendPushToTargets(buyerTargets as PushTarget[], {
-          title: "Riconferma dei servizi",
-          body: `${t.seller_name} chiede di riconfermare ${k} ${k === 1 ? "servizio" : "servizi"}: guarda la tua email`,
+          title: buyerEn ? "Service reconfirmation" : "Riconferma dei servizi",
+          body: buyerEn
+            ? `${t.seller_name} asks you to reconfirm ${k} ${k === 1 ? "service" : "services"}: check your email`
+            : `${t.seller_name} chiede di riconfermare ${k} ${k === 1 ? "servizio" : "servizi"}: guarda la tua email`,
           url: "/rete/posta",
         });
     }
@@ -86,20 +94,28 @@ export async function sendServiceReminders(
     const { data: sellerTargets } = await supabase.rpc("network_user_push_targets", { p_secret: secret, p_user: t.seller_id });
     if ((sellerTargets as PushTarget[] | null)?.length)
       await sendPushToTargets(sellerTargets as PushTarget[], {
-        title: "Promemoria inviato",
-        body: `${t.buyer_name} non aveva ancora riconfermato: email con ${n} ${n === 1 ? "servizio" : "servizi"} inviata a tuo nome`,
+        title: sellerLang === "en" ? "Reminder sent" : "Promemoria inviato",
+        body:
+          sellerLang === "en"
+            ? `${t.buyer_name} hadn't reconfirmed yet: an email with ${n} ${n === 1 ? "service" : "services"} was sent on your behalf`
+            : `${t.buyer_name} non aveva ancora riconfermato: email con ${n} ${n === 1 ? "servizio" : "servizi"} inviata a tuo nome`,
         url: "/rete/agenda",
       });
   }
 
   // fornitori in modalità «lo rivedo io»: un avviso al giorno
   const { data: notices } = await supabase.rpc("network_service_reminder_manual_targets", { p_secret: secret });
-  for (const n of (notices ?? []) as { seller_id: string; agencies: number; services: number }[]) {
+  const noticeRows = (notices ?? []) as { seller_id: string; agencies: number; services: number }[];
+  const noticeLangs = await langsOf(supabase, noticeRows.map((n) => n.seller_id), secret);
+  for (const n of noticeRows) {
+    const en = noticeLangs.get(n.seller_id) === "en";
     const { data: sellerTargets } = await supabase.rpc("network_user_push_targets", { p_secret: secret, p_user: n.seller_id });
     if ((sellerTargets as PushTarget[] | null)?.length) {
       await sendPushToTargets(sellerTargets as PushTarget[], {
-        title: "Riconferme da chiedere",
-        body: `${n.agencies} ${n.agencies === 1 ? "agenzia non ha" : "agenzie non hanno"} ancora riconfermato (${n.services} ${n.services === 1 ? "servizio" : "servizi"}): rivedi e invia le email`,
+        title: en ? "Reconfirmations to request" : "Riconferme da chiedere",
+        body: en
+          ? `${n.agencies} ${n.agencies === 1 ? "agency hasn't" : "agencies haven't"} reconfirmed yet (${n.services} ${n.services === 1 ? "service" : "services"}): review and send the emails`
+          : `${n.agencies} ${n.agencies === 1 ? "agenzia non ha" : "agenzie non hanno"} ancora riconfermato (${n.services} ${n.services === 1 ? "servizio" : "servizi"}): rivedi e invia le email`,
         url: "/rete/agenda",
       });
       out.notices++;

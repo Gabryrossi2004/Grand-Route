@@ -1,6 +1,7 @@
 "use server";
 
 import { serverErr } from "@/lib/i18n/serverErrors";
+import { partyLang } from "@/lib/i18n/recipientLang";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getNetworkUser } from "@/lib/team";
@@ -28,9 +29,16 @@ function refresh() {
 }
 
 // Avvisa l'altra parte (notifica sul telefono e, per le cose importanti, email). Non blocca mai l'azione.
-async function notify(ref: { order?: string; invoice?: string }, push: { title: string; body: string; url: string }, mail?: { subject: string; text: string }) {
+type Push = { title: string; body: string; url: string };
+type Mail = { subject: string; text: string };
+type InLang<T> = T | ((en: boolean) => T);
+async function notify(ref: { order?: string; invoice?: string }, pushIn: InLang<Push>, mailIn?: InLang<Mail>) {
   try {
     const supabase = await createClient();
+    // Testi nella lingua del gestionale di chi li riceve
+    const en = typeof pushIn === "function" || typeof mailIn === "function" ? (await partyLang(supabase, ref)) === "en" : false;
+    const push = typeof pushIn === "function" ? pushIn(en) : pushIn;
+    const mail = typeof mailIn === "function" ? mailIn(en) : mailIn;
     const args = { p_order: ref.order ?? null, p_invoice: ref.invoice ?? null };
     const { data: targets } = await supabase.rpc("network_party_push_targets", args);
     const list = (targets as PushTarget[] | null) ?? [];
@@ -47,8 +55,8 @@ async function notify(ref: { order?: string; invoice?: string }, push: { title: 
         await sendMail({
           to: email,
           subject: mail.subject,
-          text: `${mail.text}\n\nApri su Grand Route: ${link}`,
-          html: `<p>${safe(mail.text).replace(/\n/g, "<br>")}</p><p><a href="${link}">Apri su Grand Route</a></p>`,
+          text: `${mail.text}\n\n${en ? "Open on Grand Route" : "Apri su Grand Route"}: ${link}`,
+          html: `<p>${safe(mail.text).replace(/\n/g, "<br>")}</p><p><a href="${link}">${en ? "Open on Grand Route" : "Apri su Grand Route"}</a></p>`,
         });
       }
     }
@@ -146,13 +154,21 @@ export async function createOrder(role: "buyer" | "seller", counterpart: string,
   const url = thread.ok ? `/rete/posta/${thread.threadId}` : role === "buyer" ? "/rete/lavori" : "/rete/lavori?vista=ordini";
   await notify(
     { order: data },
-    role === "buyer"
-      ? { title: "Nuova richiesta di servizio", body: `${input.title} – ${input.service_date}`, url }
-      : { title: "Un fornitore ha registrato un servizio", body: `${input.title} – ${input.service_date}`, url },
-    {
-      subject: role === "buyer" ? `Nuova richiesta di servizio: ${input.title}` : `Servizio registrato: ${input.title}`,
-      text: role === "buyer" ? `Hai ricevuto una nuova richiesta di servizio su Grand Route: ${input.title} (${input.service_date}). Confermala o rispondi nella conversazione.` : `Un tuo fornitore ha registrato un servizio su Grand Route: ${input.title} (${input.service_date}). Controllalo e confermalo.`,
-    },
+    (en) => ({
+      title: role === "buyer" ? (en ? "New service request" : "Nuova richiesta di servizio") : en ? "A supplier has registered a service" : "Un fornitore ha registrato un servizio",
+      body: `${input.title} – ${input.service_date}`,
+      url,
+    }),
+    (en) =>
+      en
+        ? {
+            subject: role === "buyer" ? `New service request: ${input.title}` : `Service registered: ${input.title}`,
+            text: role === "buyer" ? `You have received a new service request on Grand Route: ${input.title} (${input.service_date}). Confirm it or reply in the conversation.` : `One of your suppliers has registered a service on Grand Route: ${input.title} (${input.service_date}). Check it and confirm it.`,
+          }
+        : {
+            subject: role === "buyer" ? `Nuova richiesta di servizio: ${input.title}` : `Servizio registrato: ${input.title}`,
+            text: role === "buyer" ? `Hai ricevuto una nuova richiesta di servizio su Grand Route: ${input.title} (${input.service_date}). Confermala o rispondi nella conversazione.` : `Un tuo fornitore ha registrato un servizio su Grand Route: ${input.title} (${input.service_date}). Controllalo e confermalo.`,
+          },
   );
   return { ok: true, id: data };
 }
@@ -166,7 +182,7 @@ export async function updateOrder(id: string, input: OrderInput): Promise<Action
   if (error) return { ok: false, error: await serverErr(message(error.message)) };
   refresh();
   await orderEvent(id, `Ha modificato l'ordine (${input.service_date.split("-").reverse().join("/")}${input.start_time ? ` ore ${input.start_time}` : ""}, ${eur(Number(input.quantity.replace(",", ".")) * Number(input.unit_price.replace(",", ".")))} ${input.currency} + IVA): va riconfermato se sono cambiati data, prezzo o condizioni.${input.dietary?.trim() ? ` Allergie e diete: «${input.dietary.trim().slice(0, 300)}».` : ""}`);
-  await notify({ order: id }, { title: "Ordine modificato", body: `${input.title}: controlla e conferma le modifiche`, url: "/rete/lavori" });
+  await notify({ order: id }, (en) => ({ title: en ? "Order changed" : "Ordine modificato", body: en ? `${input.title}: check and confirm the changes` : `${input.title}: controlla e conferma le modifiche`, url: "/rete/lavori" }));
   return { ok: true };
 }
 
@@ -177,7 +193,7 @@ export async function confirmOrder(id: string): Promise<ActionResult> {
   await orderEvent(id, "Ha confermato il servizio.");
   refresh();
   revalidatePath("/dashboard/trips", "layout");
-  await notify({ order: id }, { title: "Ordine confermato", body: "Il servizio è confermato.", url: "/rete/lavori" });
+  await notify({ order: id }, (en) => ({ title: en ? "Order confirmed" : "Ordine confermato", body: en ? "The service is confirmed." : "Il servizio è confermato.", url: "/rete/lavori" }));
   return { ok: true };
 }
 
@@ -187,7 +203,8 @@ export async function declineOrder(id: string, reason: string): Promise<ActionRe
   if (error) return { ok: false, error: await serverErr(message(error.message)) };
   await orderEvent(id, `Ha rifiutato il servizio${reason ? `: «${reason}»` : "."}`);
   refresh();
-  await notify({ order: id }, { title: "Ordine rifiutato", body: reason || "La proposta non è stata accettata.", url: "/rete/lavori" }, { subject: "Ordine rifiutato", text: `Un ordine su Grand Route è stato rifiutato.${reason ? ` Motivo: ${reason}` : ""}` });
+  await notify({ order: id }, (en) => ({ title: en ? "Order declined" : "Ordine rifiutato", body: reason || (en ? "The proposal was not accepted." : "La proposta non è stata accettata."), url: "/rete/lavori" }),
+    (en) => (en ? { subject: "Order declined", text: `An order on Grand Route has been declined.${reason ? ` Reason: ${reason}` : ""}` } : { subject: "Ordine rifiutato", text: `Un ordine su Grand Route è stato rifiutato.${reason ? ` Motivo: ${reason}` : ""}` }));
   return { ok: true };
 }
 
@@ -201,8 +218,14 @@ export async function cancelOrder(id: string): Promise<ActionResult<{ penalty: n
   revalidatePath("/dashboard/trips", "layout");
   await notify(
     { order: id },
-    { title: "Servizio annullato", body: penalty > 0 ? `Annullato con penale di ${penalty.toFixed(2)}` : "Annullato senza penale.", url: "/rete/lavori" },
-    { subject: "Servizio annullato", text: `Un servizio su Grand Route è stato annullato${penalty > 0 ? `, con una penale di ${penalty.toFixed(2)} secondo le condizioni concordate` : " senza penale"}.` },
+    (en) =>
+      en
+        ? { title: "Service cancelled", body: penalty > 0 ? `Cancelled with a ${penalty.toFixed(2)} penalty` : "Cancelled with no penalty.", url: "/rete/lavori" }
+        : { title: "Servizio annullato", body: penalty > 0 ? `Annullato con penale di ${penalty.toFixed(2)}` : "Annullato senza penale.", url: "/rete/lavori" },
+    (en) =>
+      en
+        ? { subject: "Service cancelled", text: `A service on Grand Route has been cancelled${penalty > 0 ? `, with a ${penalty.toFixed(2)} penalty under the agreed terms` : " with no penalty"}.` }
+        : { subject: "Servizio annullato", text: `Un servizio su Grand Route è stato annullato${penalty > 0 ? `, con una penale di ${penalty.toFixed(2)} secondo le condizioni concordate` : " senza penale"}.` },
   );
   return { ok: true, penalty };
 }
@@ -234,7 +257,7 @@ export async function addExtra(orderId: string, kind: "servizio" | "spesa", desc
   refresh();
   await orderEvent(orderId, `Ha aggiunto una variazione${kind === "spesa" ? " (spesa anticipata)" : ""}: ${description.trim()} (${quantity} × ${eur(unitPrice)} = ${eur(quantity * unitPrice)})${receiptPath ? ", con ricevuta" : ""}.`);
   if (quantity * unitPrice > 0)
-    await notify({ order: orderId }, { title: "Nuova variazione di prezzo", body: `${description.trim()}: hai ${3} giorni per contestarla`, url: "/rete/lavori?vista=ordini" });
+    await notify({ order: orderId }, (en) => ({ title: en ? "New price change" : "Nuova variazione di prezzo", body: en ? `${description.trim()}: you have 3 days to dispute it` : `${description.trim()}: hai 3 giorni per contestarla`, url: "/rete/lavori?vista=ordini" }));
   return { ok: true };
 }
 
@@ -261,7 +284,7 @@ export async function decideExtra(id: string, orderId: string, accept: boolean, 
   if (error) return { ok: false, error: await serverErr(message(error.message)) };
   await orderEvent(orderId, accept ? "Ha accettato una variazione di prezzo." : `Ha contestato una variazione di prezzo${note ? `: «${note}»` : "."}`);
   refresh();
-  if (!accept) await notify({ order: orderId }, { title: "Variazione contestata", body: note || "Il cliente ha contestato una variazione.", url: "/rete/lavori" });
+  if (!accept) await notify({ order: orderId }, (en) => ({ title: en ? "Price change disputed" : "Variazione contestata", body: note || (en ? "The client has disputed a price change." : "Il cliente ha contestato una variazione."), url: "/rete/lavori" }));
   return { ok: true };
 }
 
@@ -446,14 +469,20 @@ export async function saveInvoice(
   if (emit && isCredit)
     await notify(
       { invoice: id },
-      { title: "Nota di credito ricevuta", body: `Nota di credito ${number}: ${t.netto.toFixed(2)} ${cur.currency}`, url: `/dashboard/ordini/fatture/${id}` },
-      { subject: `Nota di credito ${number} ricevuta su Grand Route`, text: `Un tuo fornitore ha emesso la nota di credito ${number} (${t.netto.toFixed(2)} ${cur.currency}). La trovi su Grand Route collegata alla fattura.` },
+      (en) => ({ title: en ? "Credit note received" : "Nota di credito ricevuta", body: `${en ? "Credit note" : "Nota di credito"} ${number}: ${t.netto.toFixed(2)} ${cur.currency}`, url: `/dashboard/ordini/fatture/${id}` }),
+      (en) =>
+        en
+          ? { subject: `Credit note ${number} received on Grand Route`, text: `One of your suppliers has issued credit note ${number} (${t.netto.toFixed(2)} ${cur.currency}). You'll find it on Grand Route, linked to the invoice.` }
+          : { subject: `Nota di credito ${number} ricevuta su Grand Route`, text: `Un tuo fornitore ha emesso la nota di credito ${number} (${t.netto.toFixed(2)} ${cur.currency}). La trovi su Grand Route collegata alla fattura.` },
     );
   else if (emit)
     await notify(
       { invoice: id },
-      { title: "Nuova fattura ricevuta", body: `Fattura ${number}: ${t.netto.toFixed(2)} da pagare`, url: `/dashboard/ordini/fatture/${id}` },
-      { subject: `Fattura ${number} ricevuta su Grand Route`, text: `Un tuo fornitore ha emesso la fattura ${number} (da pagare: ${t.netto.toFixed(2)} ${cur.currency}). La trovi su Grand Route con il dettaglio dei servizi.` },
+      (en) => ({ title: en ? "New invoice received" : "Nuova fattura ricevuta", body: en ? `Invoice ${number}: ${t.netto.toFixed(2)} to pay` : `Fattura ${number}: ${t.netto.toFixed(2)} da pagare`, url: `/dashboard/ordini/fatture/${id}` }),
+      (en) =>
+        en
+          ? { subject: `Invoice ${number} received on Grand Route`, text: `One of your suppliers has issued invoice ${number} (to pay: ${t.netto.toFixed(2)} ${cur.currency}). You'll find it on Grand Route with the breakdown of services.` }
+          : { subject: `Fattura ${number} ricevuta su Grand Route`, text: `Un tuo fornitore ha emesso la fattura ${number} (da pagare: ${t.netto.toFixed(2)} ${cur.currency}). La trovi su Grand Route con il dettaglio dei servizi.` },
     );
   return { ok: true };
 }
@@ -472,7 +501,7 @@ export async function voidInvoice(id: string, note: string): Promise<ActionResul
   if (error) return { ok: false, error: await serverErr(message(error.message)) };
   refresh();
   revalidatePath(`/rete/fatture/${id}`);
-  await notify({ invoice: id }, { title: "Fattura stornata", body: note || "Il fornitore ha stornato una fattura.", url: "/dashboard/ordini?vista=fatture" });
+  await notify({ invoice: id }, (en) => ({ title: en ? "Invoice reversed" : "Fattura stornata", body: note || (en ? "The supplier has reversed an invoice." : "Il fornitore ha stornato una fattura."), url: "/dashboard/ordini?vista=fatture" }));
   return { ok: true };
 }
 
@@ -484,7 +513,7 @@ export async function setInvoicePaid(id: string, paid: boolean, date: string | n
   revalidatePath(`/rete/fatture/${id}`);
   revalidatePath(`/dashboard/ordini/fatture/${id}`);
   if (paid) {
-    await notify({ invoice: id }, { title: "Fattura segnata come pagata", body: "Controlla l'incasso.", url: `/rete/fatture/${id}` });
+    await notify({ invoice: id }, (en) => ({ title: en ? "Invoice marked as paid" : "Fattura segnata come pagata", body: en ? "Check the payment has come in." : "Controlla l'incasso.", url: `/rete/fatture/${id}` }));
     const [{ data: inv }, { data: linked }] = await Promise.all([
       supabase.from("network_invoices").select("number").eq("id", id).maybeSingle(),
       supabase.from("network_orders").select("id").eq("invoice_id", id),
@@ -558,11 +587,20 @@ export async function sendReminder(invoiceId: string): Promise<ActionResult> {
     const it = (d: string | null) => (d ? d.split("-").reverse().join("/") : "");
     await notify(
       { invoice: invoiceId },
-      { title: "Sollecito di pagamento", body: `Fattura ${i.number}: ${Number(i.netto).toFixed(2)} ${i.currency}${i.due_date ? `, scaduta il ${it(i.due_date)}` : ""}`, url: `/dashboard/ordini/fatture/${invoiceId}` },
-      {
-        subject: `Sollecito di pagamento – fattura n. ${i.number} del ${it(i.issue_date)}`,
-        text: `Gentile cliente,\nti ricordiamo che la fattura n. ${i.number} del ${it(i.issue_date)}${i.due_date ? `, scaduta il ${it(i.due_date)},` : ""} risulta ancora da pagare (${Number(i.netto).toFixed(2)} ${i.currency}). Se hai già pagato, segnala la fattura come pagata su Grand Route. Il dettaglio dei servizi è collegato alla fattura.`,
-      },
+      (en) =>
+        en
+          ? { title: "Payment reminder", body: `Invoice ${i.number}: ${Number(i.netto).toFixed(2)} ${i.currency}${i.due_date ? `, due on ${it(i.due_date)}` : ""}`, url: `/dashboard/ordini/fatture/${invoiceId}` }
+          : { title: "Sollecito di pagamento", body: `Fattura ${i.number}: ${Number(i.netto).toFixed(2)} ${i.currency}${i.due_date ? `, scaduta il ${it(i.due_date)}` : ""}`, url: `/dashboard/ordini/fatture/${invoiceId}` },
+      (en) =>
+        en
+          ? {
+              subject: `Payment reminder – invoice no. ${i.number} of ${it(i.issue_date)}`,
+              text: `Dear customer,\nthis is a reminder that invoice no. ${i.number} of ${it(i.issue_date)}${i.due_date ? `, due on ${it(i.due_date)},` : ""} is still unpaid (${Number(i.netto).toFixed(2)} ${i.currency}). If you have already paid, mark the invoice as paid on Grand Route. The breakdown of services is linked to the invoice.`,
+            }
+          : {
+              subject: `Sollecito di pagamento – fattura n. ${i.number} del ${it(i.issue_date)}`,
+              text: `Gentile cliente,\nti ricordiamo che la fattura n. ${i.number} del ${it(i.issue_date)}${i.due_date ? `, scaduta il ${it(i.due_date)},` : ""} risulta ancora da pagare (${Number(i.netto).toFixed(2)} ${i.currency}). Se hai già pagato, segnala la fattura come pagata su Grand Route. Il dettaglio dei servizi è collegato alla fattura.`,
+            },
     );
   }
   refresh();
@@ -575,6 +613,20 @@ const NOT_READY_FIELD = "Serve l'aggiornamento del database (migrazione 0082, in
 const fieldMessage = (m?: string) => (m && !/function|relation|schema cache|does not exist|permission denied/i.test(m) ? m : NOT_READY_FIELD);
 
 export type AlertKind = "arrivato" | "ritardo" | "non_si_trova" | "problema_mezzo" | "problema" | "maltempo" | "altro";
+// Lo stesso testo dell'avviso (scritto dal database in italiano) per chi usa il gestionale in inglese
+function alertTextEn(kind: AlertKind, minutes?: number | null, note?: string | null): string {
+  const base: Record<AlertKind, string> = {
+    arrivato: "Message from the supplier: I'm on site.",
+    ritardo: `Message from the supplier: I'm running ${Math.round(Number(minutes) || 0)} minutes late.`,
+    non_si_trova: "Message from the supplier: I can't find the client at the meeting point.",
+    problema_mezzo: "Message from the supplier: I have a problem with the vehicle.",
+    problema: "Message from the supplier: there's a problem with the service.",
+    maltempo: "Message from the supplier: bad weather, I suggest postponing the service or changing the plan.",
+    altro: "Message from the supplier.",
+  };
+  const n = (note ?? "").trim().slice(0, 300);
+  return n ? `${base[kind]} “${n}”` : base[kind];
+}
 const ALERT_KINDS: AlertKind[] = ["arrivato", "ritardo", "non_si_trova", "problema_mezzo", "problema", "maltempo", "altro"];
 // Gli avvisi che richiedono di muoversi subito arrivano anche per email
 const ALERT_URGENT: AlertKind[] = ["non_si_trova", "problema_mezzo", "problema", "maltempo"];
@@ -603,8 +655,11 @@ export async function sendServiceAlert(orderId: string, kind: AlertKind, minutes
   const url = th.ok ? `/rete/posta/${th.threadId}` : "/rete/lavori";
   await notify(
     { order: orderId },
-    { title: kind === "ritardo" ? "Il fornitore è in ritardo" : kind === "arrivato" ? "Il fornitore è sul posto" : kind === "maltempo" ? "Maltempo: servizio da rimandare?" : "Avviso dal fornitore", body: text.replace(/^Avviso dal fornitore:\s*/, ""), url },
-    ALERT_URGENT.includes(kind) ? { subject: "Avviso urgente dal fornitore", text } : undefined,
+    (en) =>
+      en
+        ? { title: kind === "ritardo" ? "The supplier is running late" : kind === "arrivato" ? "The supplier is on site" : kind === "maltempo" ? "Bad weather: postpone the service?" : "Message from the supplier", body: alertTextEn(kind, minutes, note).replace(/^Message from the supplier:\s*/, ""), url }
+        : { title: kind === "ritardo" ? "Il fornitore è in ritardo" : kind === "arrivato" ? "Il fornitore è sul posto" : kind === "maltempo" ? "Maltempo: servizio da rimandare?" : "Avviso dal fornitore", body: text.replace(/^Avviso dal fornitore:\s*/, ""), url },
+    ALERT_URGENT.includes(kind) ? (en) => (en ? { subject: "Urgent message from the supplier", text: alertTextEn(kind, minutes, note) } : { subject: "Avviso urgente dal fornitore", text }) : undefined,
   );
   return { ok: true, text };
 }
@@ -623,7 +678,7 @@ export async function setServiceDone(orderId: string, done: boolean): Promise<Ac
   revalidatePath("/rete/home");
   revalidatePath("/rete/giorno");
   revalidatePath("/dashboard/trips", "layout");
-  if (done) await notify({ order: orderId }, { title: "Servizio svolto", body: "Il fornitore ha segnato il servizio come svolto.", url: "/rete/lavori" });
+  if (done) await notify({ order: orderId }, (en) => ({ title: en ? "Service completed" : "Servizio svolto", body: en ? "The supplier has marked the service as completed." : "Il fornitore ha segnato il servizio come svolto.", url: "/rete/lavori" }));
   return { ok: true };
 }
 
@@ -655,7 +710,10 @@ export async function saveCharter(orderId: string, input: CharterInput): Promise
   revalidatePath("/rete/agenda");
   if (res.changed) {
     await orderEvent(orderId, res.reconfirm ? "Ha modificato la scheda charter: l'ordine va riconfermato." : "Ha compilato o aggiornato la scheda charter.");
-    await notify({ order: orderId }, { title: res.reconfirm ? "Scheda charter modificata: da riconfermare" : "Scheda charter aggiornata", body: "Controlla porti, orari, caparra e cauzione.", url: "/rete/lavori" });
+    await notify({ order: orderId }, (en) =>
+      en
+        ? { title: res.reconfirm ? "Charter sheet changed: to be reconfirmed" : "Charter sheet updated", body: "Check ports, times, deposit and security deposit.", url: "/rete/lavori" }
+        : { title: res.reconfirm ? "Scheda charter modificata: da riconfermare" : "Scheda charter aggiornata", body: "Controlla porti, orari, caparra e cauzione.", url: "/rete/lavori" });
   }
   return { ok: true, reconfirm: !!res.reconfirm };
 }
@@ -671,8 +729,11 @@ export async function trackCharter(orderId: string, field: "deposit_received" | 
   if (error) return { ok: false, error: await serverErr(charterMessage(error.message)) };
   refresh();
   if (on) {
-    const text = field === "deposit_received" ? "Caparra ricevuta" : field === "caution_received" ? "Cauzione ricevuta" : "Cauzione restituita";
-    await notify({ order: orderId }, { title: text, body: "Il fornitore l'ha segnato nella scheda charter.", url: "/rete/lavori" });
+    await notify({ order: orderId }, (en) =>
+      en
+        ? { title: field === "deposit_received" ? "Deposit received" : field === "caution_received" ? "Security deposit received" : "Security deposit returned", body: "The supplier has recorded it on the charter sheet.", url: "/rete/lavori" }
+        : { title: field === "deposit_received" ? "Caparra ricevuta" : field === "caution_received" ? "Cauzione ricevuta" : "Cauzione restituita", body: "Il fornitore l'ha segnato nella scheda charter.", url: "/rete/lavori" },
+    );
   }
   return { ok: true };
 }

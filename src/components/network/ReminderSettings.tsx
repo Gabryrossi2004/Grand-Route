@@ -3,10 +3,10 @@
 import { useState, useTransition } from "react";
 import { Bell, BellOff, Check, Eye, Pencil } from "lucide-react";
 import { setReminderPrefs, type ReminderPrefs } from "@/lib/actions/agenda";
-import { useTexts } from "@/components/I18nProvider";
+import { useI18n, useTexts } from "@/components/I18nProvider";
 import { REMINDER_TEXTS } from "@/components/network/reminder.texts";
 import Bold from "@/lib/i18n/Bold";
-import { DEFAULT_INTRO, DEFAULT_OUTRO, DEFAULT_SUBJECT, PLACEHOLDERS, buildReminder, type ReminderService } from "@/lib/reminders/template";
+import { buildReminder, reminderDefaults, type ReminderService } from "@/lib/reminders/template";
 
 const MODES = ["auto", "manual", "off"] as const;
 
@@ -15,6 +15,9 @@ const field = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text
 // Promemoria della sera prima: come funziona (automatico / lo rivedo io / spento) e il testo dell'email
 export default function ReminderSettings({ initial, sellerName, today }: { initial: ReminderPrefs; sellerName: string; today: string }) {
   const t = useTexts(REMINDER_TEXTS);
+  const { lang } = useI18n();
+  const def = reminderDefaults(lang);
+  const en = lang === "en";
   const [mode, setMode] = useState(initial.mode);
   const [subject, setSubject] = useState(initial.subject);
   const [intro, setIntro] = useState(initial.intro);
@@ -29,10 +32,10 @@ export default function ReminderSettings({ initial, sellerName, today }: { initi
   tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
   const d1 = tomorrow.toISOString().slice(0, 10);
   const sample: ReminderService[] = [
-    { id: "x1", date: d1, time: "09:00", title: "Transfer aeroporto → hotel", place: "Aeroporto di Fiumicino", pax: 4, lead_name: "Sig.ri Deluca", reference: null, quantity: 1, unit: "servizio", amount: 100, currency: "EUR" },
-    { id: "x2", date: d1, time: "17:30", title: "Transfer hotel → stazione", place: "Hotel Palazzo Navona", pax: 2, lead_name: "Rossi", reference: null, quantity: 1, unit: "servizio", amount: 60, currency: "EUR" },
+    { id: "x1", date: d1, time: "09:00", title: en ? "Airport → hotel transfer" : "Transfer aeroporto → hotel", place: en ? "Fiumicino Airport" : "Aeroporto di Fiumicino", pax: 4, lead_name: en ? "Mr & Mrs Deluca" : "Sig.ri Deluca", reference: null, quantity: 1, unit: "servizio", amount: 100, currency: "EUR" },
+    { id: "x2", date: d1, time: "17:30", title: en ? "Hotel → station transfer" : "Transfer hotel → stazione", place: "Hotel Palazzo Navona", pax: 2, lead_name: "Rossi", reference: null, quantity: 1, unit: "servizio", amount: 60, currency: "EUR" },
   ];
-  const preview = buildReminder({ seller: sellerName || t("yourName"), buyer: "Essence of Italy", today }, sample, { subject, intro, outro });
+  const preview = buildReminder({ seller: sellerName || t("yourName"), buyer: "Essence of Italy", today, lang }, sample, { subject, intro, outro });
 
   const save = (next: Partial<ReminderPrefs>, message: string) => {
     setError(null);
@@ -106,22 +109,22 @@ export default function ReminderSettings({ initial, sellerName, today }: { initi
         <div className="mt-3 space-y-3 rounded-xl bg-gr-paper p-3 sm:p-4">
           <p className="text-sm text-slate-600">
             {t("placeholdersPre")}{" "}
-            {PLACEHOLDERS.map((p) => (
+            {def.placeholders.map((p) => (
               <code key={p} className="mr-1 rounded bg-white px-1.5 py-0.5 text-xs text-gr-primary">{p}</code>
             ))}
             {t("placeholdersPost")}
           </p>
           <label className="block text-sm font-medium text-slate-700">
             {t("subject")}
-            <input value={subject} onChange={(e) => setSubject(e.target.value)} maxLength={200} placeholder={DEFAULT_SUBJECT} className={`${field} mt-1`} />
+            <input value={subject} onChange={(e) => setSubject(e.target.value)} maxLength={200} placeholder={def.subject} className={`${field} mt-1`} />
           </label>
           <label className="block text-sm font-medium text-slate-700">
             {t("opening")}
-            <textarea value={intro} onChange={(e) => setIntro(e.target.value)} rows={4} maxLength={1500} placeholder={DEFAULT_INTRO} className={`${field} mt-1`} />
+            <textarea value={intro} onChange={(e) => setIntro(e.target.value)} rows={4} maxLength={1500} placeholder={def.intro} className={`${field} mt-1`} />
           </label>
           <label className="block text-sm font-medium text-slate-700">
             {t("closing")}
-            <textarea value={outro} onChange={(e) => setOutro(e.target.value)} rows={4} maxLength={1500} placeholder={DEFAULT_OUTRO} className={`${field} mt-1`} />
+            <textarea value={outro} onChange={(e) => setOutro(e.target.value)} rows={4} maxLength={1500} placeholder={def.outro} className={`${field} mt-1`} />
           </label>
           <div>
             <p className="mb-1 flex items-center gap-1.5 text-sm font-medium text-slate-700"><Eye size={15} /> {t("preview")}</p>

@@ -1,5 +1,6 @@
 "use server";
 
+import { langOf } from "@/lib/i18n/recipientLang";
 import { serverErr } from "@/lib/i18n/serverErrors";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
@@ -27,14 +28,23 @@ type PushRow = { endpoint: string; p256dh: string; auth_key: string; recipient_r
 async function notifyOtherParty(
   supabase: Awaited<ReturnType<typeof createClient>>,
   tripId: string,
-  title: string,
-  body: string,
+  titleIn: string | { it: string; en: string },
+  bodyIn: string | { it: string; en: string },
 ) {
   try {
     const { data } = await supabase.rpc("get_trip_message_push_targets", { p_trip_id: tripId });
     const targets = (data as PushRow[] | null) ?? [];
     if (targets.length === 0) return;
-    const url = targets[0].recipient_role === "client" ? `/client/trips/${tripId}` : `/dashboard/trips/${tripId}`;
+    const toAgency = targets[0].recipient_role !== "client";
+    const url = toAgency ? `/dashboard/trips/${tripId}` : `/client/trips/${tripId}`;
+    // All'agenzia nella lingua del suo gestionale; ai clienti in italiano
+    let lang: "it" | "en" = "it";
+    if (toAgency && (typeof titleIn !== "string" || typeof bodyIn !== "string")) {
+      const { data: trip } = await supabase.from("trips").select("owner_id").eq("id", tripId).maybeSingle();
+      lang = await langOf(supabase, (trip as { owner_id?: string } | null)?.owner_id);
+    }
+    const title = typeof titleIn === "string" ? titleIn : titleIn[lang];
+    const body = typeof bodyIn === "string" ? bodyIn : bodyIn[lang];
     const { expiredEndpoints } = await sendPushToTargets(targets, { title, body: body.slice(0, 140), url });
     if (expiredEndpoints.length > 0) {
       await supabase.from("push_subscriptions").delete().in("endpoint", expiredEndpoints);
@@ -128,7 +138,7 @@ export async function sendTripMessage(
   await notifyOtherParty(
     supabase,
     tripId,
-    who.role === "agency" ? "Nuovo messaggio dalla tua agenzia" : "Nuovo messaggio da un cliente",
+    who.role === "agency" ? "Nuovo messaggio dalla tua agenzia" : { it: "Nuovo messaggio da un cliente", en: "New message from a client" },
     `${who.title}: ${text}`,
   );
   refresh(tripId);
@@ -147,7 +157,7 @@ export async function approveTrip(tripId: string): Promise<Result> {
     console.error("[approveTrip]", error.code, error.message);
     return { error: errorMessageFor(error, t) };
   }
-  await notifyOtherParty(supabase, tripId, "Itinerario approvato", `Il cliente ha approvato "${who.title}".`);
+  await notifyOtherParty(supabase, tripId, { it: "Itinerario approvato", en: "Itinerary approved" }, { it: `Il cliente ha approvato "${who.title}".`, en: `The client has approved “${who.title}”.` });
   refresh(tripId);
   return { ok: true };
 }
@@ -184,7 +194,7 @@ export async function requestTripChanges(
     console.error("[requestTripChanges]", error.code, error.message);
     return { error: errorMessageFor(error, t) };
   }
-  await notifyOtherParty(supabase, tripId, "Richiesta di modifiche", `${who.title}: ${text}`);
+  await notifyOtherParty(supabase, tripId, { it: "Richiesta di modifiche", en: "Change request" }, `${who.title}: ${text}`);
   refresh(tripId);
   return { ok: true };
 }

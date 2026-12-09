@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { encryptField } from "@/lib/encryption";
 import { sendPushToTargets, type PushTarget } from "@/lib/webpush";
+import { langOf } from "@/lib/i18n/recipientLang";
 
 export async function clientSignOut() {
   const supabase = await createClient();
@@ -23,9 +24,11 @@ export async function notifyEmergencyPush(tripId: string, tripTitle: string) {
   const typedTargets = (targets as PushTarget[]) || [];
   if (typedTargets.length === 0) return;
 
+  const { data: trip } = await supabase.from("trips").select("owner_id").eq("id", tripId).maybeSingle();
+  const en = (await langOf(supabase, (trip as { owner_id?: string } | null)?.owner_id)) === "en";
   const { expiredEndpoints } = await sendPushToTargets(typedTargets, {
-    title: "Emergenza segnalata",
-    body: `Un cliente ha premuto il tasto emergenza per "${tripTitle}".`,
+    title: en ? "Emergency reported" : "Emergenza segnalata",
+    body: en ? `A client has pressed the emergency button for “${tripTitle}”.` : `Un cliente ha premuto il tasto emergenza per "${tripTitle}".`,
     url: "/dashboard",
   });
 
