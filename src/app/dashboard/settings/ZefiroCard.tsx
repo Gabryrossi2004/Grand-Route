@@ -6,6 +6,8 @@ import Zefiro from "@/components/Zefiro";
 import { ZEFIRO_RESET_EVENT } from "@/components/ZefiroFloating";
 import { ASSISTANT_NAME, ZEFIRO_VARIANTS, type ZefiroMode, type ZefiroVariantId } from "@/lib/assistant";
 import { setAvatarStyle, setAvatarVisible } from "./actions";
+import { useTexts } from "@/components/I18nProvider";
+import { SETTINGS_TEXTS } from "./settings.texts";
 
 // Mostra o nasconde Zefiro che fluttua sullo schermo, e lo rimette al suo posto.
 export default function ZefiroCard({
@@ -15,6 +17,7 @@ export default function ZefiroCard({
   initiallyVisible: boolean;
   initialStyle: ZefiroMode;
 }) {
+  const t = useTexts(SETTINGS_TEXTS);
   const router = useRouter();
   const [visible, setVisible] = useState(initiallyVisible);
   const [saving, setSaving] = useState(false);
@@ -47,7 +50,7 @@ export default function ZefiroCard({
       }
     } catch {
       setStyle(previous);
-      setMessage("Non è stato possibile salvare. Controlla la connessione e riprova.");
+      setMessage(t("saveFailedConn"));
     }
   }
 
@@ -65,7 +68,7 @@ export default function ZefiroCard({
       }
     } catch {
       setVisible(!next);
-      setMessage("Non è stato possibile salvare. Controlla la connessione e riprova.");
+      setMessage(t("saveFailedConn"));
     } finally {
       setSaving(false);
     }
@@ -73,19 +76,19 @@ export default function ZefiroCard({
 
   return (
     <section id="zefiro" className="mb-6 scroll-mt-24 rounded-xl border border-gr-line bg-white p-6">
-      <h2 className="mb-4 text-lg font-medium text-gr-primary">Aspetto di {ASSISTANT_NAME}</h2>
+      <h2 className="mb-4 text-lg font-medium text-gr-primary">{t("lookTitle", { name: ASSISTANT_NAME })}</h2>
       <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center">
         <div className="shrink-0 self-center rounded-2xl bg-gr-cream/80 p-2">
           <Zefiro size={170} state={mood} variant={previewVariant} />
         </div>
         <fieldset className="min-w-0 flex-1">
-          <legend className="mb-2 text-sm font-medium text-slate-700">Costume</legend>
+          <legend className="mb-2 text-sm font-medium text-slate-700">{t("costume")}</legend>
           <div className="grid gap-2 sm:grid-cols-2">
             {[
               {
                 id: "dinamico" as ZefiroMode,
-                name: "Dinamico",
-                description: "Cambia con la meta del viaggio",
+                name: t("dynamic"),
+                description: t("dynamicHint"),
               },
               ...ZEFIRO_VARIANTS,
             ].map((option) => (
@@ -104,7 +107,7 @@ export default function ZefiroCard({
                   className="mt-1"
                 />
                 <span className="min-w-0">
-                  <span className="block text-sm font-medium text-slate-800">{option.name}</span>
+                  <span className="block text-sm font-medium text-slate-800">{option.id === "dinamico" ? option.name : t(`var_${option.id}` as const)}</span>
                   {option.id === "dinamico" && (
                     <span className="block text-xs text-slate-500">{option.description}</span>
                   )}
@@ -122,14 +125,14 @@ export default function ZefiroCard({
           disabled={saving}
           onChange={(e) => toggle(e.target.checked)}
         />
-        Mostra {ASSISTANT_NAME} sullo schermo (trascinabile)
+        {t("showOnScreen", { name: ASSISTANT_NAME })}
       </label>
       <button
         type="button"
         onClick={() => window.dispatchEvent(new Event(ZEFIRO_RESET_EVENT))}
         className="mt-4 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
       >
-        Riporta {ASSISTANT_NAME} al suo posto
+        {t("resetPosition", { name: ASSISTANT_NAME })}
       </button>
       {message && (
         <p className="mt-3 text-sm text-red-700" role="alert">

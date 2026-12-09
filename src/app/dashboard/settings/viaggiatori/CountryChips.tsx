@@ -2,13 +2,17 @@
 
 import { useState } from "react";
 import { X } from "lucide-react";
-import { countryOptions, flagOf } from "@/lib/geo/countryCodes";
+import { countryOptionsIn, flagOf } from "@/lib/geo/countryCodes";
+import { useI18n, useTexts } from "@/components/I18nProvider";
+import { SHOWCASE_TEXTS } from "../settings.texts";
 
 const n = (v: string) => v.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 
 // Scelta di più paesi scrivendo il nome; i codici vanno nel modulo come «countries»
 export default function CountryChips({ initial }: { initial: string[] }) {
-  const options = countryOptions();
+  const t = useTexts(SHOWCASE_TEXTS);
+  const { lang } = useI18n();
+  const options = countryOptionsIn(lang);
   const [codes, setCodes] = useState<string[]>(initial);
   const [query, setQuery] = useState("");
   const q = n(query);
@@ -23,7 +27,7 @@ export default function CountryChips({ initial }: { initial: string[] }) {
         {codes.map((c) => (
           <span key={c} className="flex items-center gap-1 rounded-full border border-gr-line bg-gr-cream py-1 pl-2.5 pr-1.5 text-sm text-gr-primary">
             {flagOf(c)} {nameOf(c)}
-            <button type="button" aria-label={`Togli ${nameOf(c)}`} onClick={() => setCodes(codes.filter((x) => x !== c))} className="rounded-full p-0.5 text-slate-400 hover:text-red-600">
+            <button type="button" aria-label={t("removeX", { name: nameOf(c) })} onClick={() => setCodes(codes.filter((x) => x !== c))} className="rounded-full p-0.5 text-slate-400 hover:text-red-600">
               <X size={13} />
             </button>
           </span>
@@ -41,7 +45,7 @@ export default function CountryChips({ initial }: { initial: string[] }) {
             }
           }
         }}
-        placeholder="Scrivi un paese (es. Giappone) e scegli"
+        placeholder={t("countryPh")}
         className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
       />
       {suggestions.length > 0 && (

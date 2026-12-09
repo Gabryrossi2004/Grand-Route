@@ -60,6 +60,6 @@ export function planById(id: AiPlanId) {
   return AI_PLANS.find((p) => p.id === id) ?? AI_PLANS[0];
 }
 
-export function formatEuro(amount: number) {
-  return amount.toLocaleString("it-IT", { style: "currency", currency: "EUR", minimumFractionDigits: 2, maximumFractionDigits: amount < 1 ? 3 : 2 });
+export function formatEuro(amount: number, locale = "it-IT") {
+  return amount.toLocaleString(locale, { style: "currency", currency: "EUR", minimumFractionDigits: 2, maximumFractionDigits: amount < 1 ? 3 : 2 });
 }

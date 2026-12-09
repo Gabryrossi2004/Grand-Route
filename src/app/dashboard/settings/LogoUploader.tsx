@@ -8,11 +8,14 @@ import UploadForm from "@/components/UploadForm";
 import { LOGO_SHAPES, type LogoShape } from "@/lib/logoShape";
 import { trimLogoFile, trimLogoFromUrl } from "@/lib/trimLogo";
 import { setLogoShape, uploadLogo } from "./actions";
+import { useTexts } from "@/components/I18nProvider";
+import { SETTINGS_TEXTS } from "./settings.texts";
 
 // Il logo si carica subito, con l'esito (o l'errore e la sua causa) in vista:
 // non dipende dal pulsante "Salva impostazioni" del resto della pagina.
 // La forma si sceglie con un tocco e si salva subito.
 export default function LogoUploader({ logoUrl, initialShape }: { logoUrl: string | null; initialShape: LogoShape }) {
+  const t = useTexts(SETTINGS_TEXTS);
   const router = useRouter();
   const [shape, setShape] = useState<LogoShape>(initialShape);
   const [message, setMessage] = useState<string | null>(null);
@@ -59,7 +62,7 @@ export default function LogoUploader({ logoUrl, initialShape }: { logoUrl: strin
       }
     } catch (error) {
       setShape(previous);
-      setMessage(error instanceof Error && error.message ? error.message : "Non è stato possibile salvare. Riprova.");
+      setMessage(error instanceof Error && error.message ? error.message : t("saveFailed"));
     } finally {
       setBusy(false);
     }
@@ -67,10 +70,9 @@ export default function LogoUploader({ logoUrl, initialShape }: { logoUrl: strin
 
   return (
     <section className="mb-6 rounded-xl border border-gr-line bg-white p-6">
-      <h2 className="mb-1 text-lg font-medium text-gr-primary">Logo dell&apos;agenzia</h2>
+      <h2 className="mb-1 text-lg font-medium text-gr-primary">{t("logoTitle")}</h2>
       <p className="mb-4 text-xs text-slate-500">
-        Compare nell&apos;intestazione e nelle pagine dei tuoi viaggi. JPG, PNG, WebP o GIF, fino a 8 MB. Lo sfondo bianco
-        e i bordi vuoti vengono tolti da soli.
+        {t("logoHint")}
       </p>
       <div className="flex items-center gap-4">
         {logoUrl ? (
@@ -79,14 +81,14 @@ export default function LogoUploader({ logoUrl, initialShape }: { logoUrl: strin
           </div>
         ) : (
           <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg border border-dashed border-slate-300 text-xs text-slate-500">
-            Nessun logo
+            {t("noLogo")}
           </div>
         )}
         <UploadForm action={uploadLogo} className="min-w-0 flex-1">
           <DropzoneUpload
             name="logo"
             accept="image/*"
-            label={logoUrl ? "Cambia logo" : "Carica logo"}
+            label={logoUrl ? t("changeLogo") : t("uploadLogo")}
             processFile={trimLogoFile}
           />
         </UploadForm>
@@ -94,7 +96,7 @@ export default function LogoUploader({ logoUrl, initialShape }: { logoUrl: strin
 
       {logoUrl && (
         <fieldset className="mt-5" disabled={busy}>
-          <legend className="mb-2 text-sm font-medium text-slate-700">Forma del logo</legend>
+          <legend className="mb-2 text-sm font-medium text-slate-700">{t("logoShape")}</legend>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {LOGO_SHAPES.map((option) => (
               <label
@@ -114,11 +116,11 @@ export default function LogoUploader({ logoUrl, initialShape }: { logoUrl: strin
                 <span className="flex h-14 items-center justify-center">
                   <AgencyLogo src={logoUrl} shape={option.id} size={48} />
                 </span>
-                <span className="text-xs font-medium text-slate-800">{option.label}</span>
+                <span className="text-xs font-medium text-slate-800">{t(`shape_${option.id}` as const)}</span>
               </label>
             ))}
           </div>
-          {busy && <p className="mt-2 text-xs text-slate-500">Salvataggio…</p>}
+          {busy && <p className="mt-2 text-xs text-slate-500">{t("saving")}</p>}
           {message && (
             <p className="mt-2 text-sm text-red-700" role="alert">
               {message}

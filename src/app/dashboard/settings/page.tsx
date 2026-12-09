@@ -25,8 +25,11 @@ import { parseAiPlan } from "@/lib/aiPricing";
 import { getAiUsageSummary } from "@/lib/aiQuota";
 import { parseLogoShape } from "@/lib/logoShape";
 import { getAvatarStyle, isAvatarVisible } from "@/lib/assistant";
+import { getProTexts } from "@/lib/i18n/server";
+import { SETTINGS_TEXTS } from "./settings.texts";
 
 export default async function SettingsPage() {
+  const { t } = await getProTexts(SETTINGS_TEXTS);
   const supabase = await createClient();
   const team = await getTeamContext();
   const titolare = team?.isTitolare ?? true;
@@ -55,7 +58,7 @@ export default async function SettingsPage() {
 
   return (
     <div className="mx-auto max-w-lg">
-      <h1 className="mb-6 text-3xl font-medium tracking-tight text-gr-primary">Impostazioni</h1>
+      <h1 className="mb-6 text-3xl font-medium tracking-tight text-gr-primary">{t("title")}</h1>
 
       <Link
         href="/dashboard/settings/guida"
@@ -66,9 +69,9 @@ export default async function SettingsPage() {
             <BookOpen size={16} />
           </span>
           <span>
-            <span className="block text-sm font-semibold text-slate-900">Guida all&apos;uso del gestionale</span>
+            <span className="block text-sm font-semibold text-slate-900">{t("guideTitle")}</span>
             <span className="block text-xs text-slate-500">
-              Spiegazione passo per passo con schermate, pensata per chi parte da zero.
+              {t("guideHint")}
             </span>
           </span>
         </span>
@@ -84,8 +87,8 @@ export default async function SettingsPage() {
             <Gift size={16} />
           </span>
           <span>
-            <span className="block text-sm font-semibold text-slate-900">Vantaggi per i clienti</span>
-            <span className="block text-xs text-slate-500">Programma fedeltà a punti, livelli e offerte riservate a chi viaggia con te.</span>
+            <span className="block text-sm font-semibold text-slate-900">{t("perksTitle")}</span>
+            <span className="block text-xs text-slate-500">{t("perksHint")}</span>
           </span>
         </span>
         <ChevronRight size={16} className="shrink-0 text-slate-500" />
@@ -123,8 +126,8 @@ export default async function SettingsPage() {
             <Users size={16} />
           </span>
           <span>
-            <span className="block text-sm font-semibold text-slate-900">Vetrina per i viaggiatori</span>
-            <span className="block text-xs text-slate-500">Compari nell&apos;elenco di chi organizza da solo e riceve richieste con l&apos;itinerario già pronto.</span>
+            <span className="block text-sm font-semibold text-slate-900">{t("showcaseTitle")}</span>
+            <span className="block text-xs text-slate-500">{t("showcaseHint")}</span>
           </span>
         </span>
         <ChevronRight size={16} className="shrink-0 text-slate-500" />
@@ -140,9 +143,9 @@ export default async function SettingsPage() {
             <Archive size={16} />
           </span>
           <span>
-            <span className="block text-sm font-semibold text-slate-900">Archivio di {ASSISTANT_NAME}</span>
+            <span className="block text-sm font-semibold text-slate-900">{t("archiveTitle", { name: ASSISTANT_NAME })}</span>
             <span className="block text-xs text-slate-500">
-              Domande frequenti, risposte salvate e quante risposte sono state date gratis senza AI.
+              {t("archiveHint")}
             </span>
           </span>
         </span>
@@ -190,8 +193,8 @@ export default async function SettingsPage() {
           className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-gr-primary/30 bg-white px-5 py-4 transition hover:shadow-sm"
         >
           <span>
-            <span className="block text-sm font-semibold text-slate-900">Amministrazione</span>
-            <span className="block text-xs text-slate-500">Verifica dei profili della Rete, utenti e sospensioni, segnalazioni e regole di {ASSISTANT_NAME}.</span>
+            <span className="block text-sm font-semibold text-slate-900">{t("adminTitle")}</span>
+            <span className="block text-xs text-slate-500">{t("adminHint", { name: ASSISTANT_NAME })}</span>
           </span>
           <ChevronRight size={16} className="shrink-0 text-slate-500" />
         </Link>

@@ -5,9 +5,13 @@ import { useState, useTransition } from "react";
 import { Users } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { setAccountMode } from "@/app/dashboard/team/actions";
+import { useTexts } from "@/components/I18nProvider";
+import Bold from "@/lib/i18n/Bold";
+import { SETTINGS_TEXTS } from "@/app/dashboard/settings/settings.texts";
 
 // Account individuale → aziendale (per invitare i colleghi). Con l'account aziendale porta alla pagina Team.
 export default function AccountModeCard({ mode, compact = false }: { mode: "individuale" | "azienda"; compact?: boolean }) {
+  const t = useTexts(SETTINGS_TEXTS);
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const router = useRouter();
@@ -22,8 +26,8 @@ export default function AccountModeCard({ mode, compact = false }: { mode: "indi
           <Users size={16} aria-hidden />
         </span>
         <span>
-          <span className="block text-sm font-semibold text-slate-900">Team</span>
-          <span className="block text-xs text-slate-500">Account aziendale: invita i colleghi, cambia i ruoli, togli chi non lavora più con te.</span>
+          <span className="block text-sm font-semibold text-slate-900">{t("team")}</span>
+          <span className="block text-xs text-slate-500">{t("teamHint")}</span>
         </span>
       </Link>
     );
@@ -36,10 +40,9 @@ export default function AccountModeCard({ mode, compact = false }: { mode: "indi
           <Users size={16} aria-hidden />
         </span>
         <div>
-          <h2 className="text-sm font-semibold text-slate-900">Lavori con dei colleghi?</h2>
+          <h2 className="text-sm font-semibold text-slate-900">{t("withColleagues")}</h2>
           <p className="mt-1 text-xs text-slate-600">
-            Il tuo account è <strong>individuale</strong>. Trasformalo in account aziendale per invitare i colleghi: ognuno entra con la sua
-            email e lavora sugli stessi viaggi, clienti e fornitori.
+            <Bold text={t("individualHint")} />
           </p>
           <button
             type="button"
@@ -54,7 +57,7 @@ export default function AccountModeCard({ mode, compact = false }: { mode: "indi
             }
             className="mt-3 rounded-full bg-gr-primary px-4 py-2 text-xs font-semibold text-white transition hover:bg-gr-primary-hover disabled:opacity-60"
           >
-            {pending ? "Un attimo…" : "Trasforma in account aziendale"}
+            {pending ? t("oneMoment") : t("makeBusiness")}
           </button>
           {error && <p className="mt-2 text-xs text-red-700">{error}</p>}
         </div>

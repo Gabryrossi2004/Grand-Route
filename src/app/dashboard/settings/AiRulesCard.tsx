@@ -3,18 +3,22 @@
 import { useState } from "react";
 import { Loader2, Plus } from "lucide-react";
 import type { Profile } from "@/lib/types";
-import { MAX_AGENCY_RULES_CHARS, PREFERENCE_OPTIONS, RULE_EXAMPLES, type PreferenceKey } from "@/lib/aiRules";
+import { MAX_AGENCY_RULES_CHARS, PREFERENCE_OPTIONS, type PreferenceKey } from "@/lib/aiRules";
 import { saveAiRules, testAiRules } from "./actions";
 import { ASSISTANT_NAME } from "@/lib/assistant";
 import AssistantIcon from "@/components/AssistantIcon";
 import Zefiro from "@/components/Zefiro";
+import { useTexts } from "@/components/I18nProvider";
+import { SETTINGS_TEXTS } from "./settings.texts";
 
 const keys = Object.keys(PREFERENCE_OPTIONS) as PreferenceKey[];
+const RULE_EXAMPLE_KEYS = ["ex1", "ex2", "ex3", "ex4", "ex5"] as const;
 
 // "Regole per l'AI" dell'agenzia: scelte rapide + regole scritte a mano, e una
 // prova per vedere subito l'effetto. Valgono solo per questa agenzia, in
 // aggiunta alle regole di base della piattaforma.
 export default function AiRulesCard({ profile }: { profile: Profile }) {
+  const t = useTexts(SETTINGS_TEXTS);
   const [prefs, setPrefs] = useState<Record<string, string>>(() =>
     Object.fromEntries(keys.map((key) => [key, profile.ai_preferences?.[key] ?? ""])),
   );
@@ -39,11 +43,11 @@ export default function AiRulesCard({ profile }: { profile: Profile }) {
       const result = await saveAiRules(buildFormData());
       if ("error" in result) setStatus({ kind: "error", message: result.error });
       else {
-        setStatus({ kind: "saved", message: "Regole salvate" });
+        setStatus({ kind: "saved", message: t("rulesSaved") });
         setTimeout(() => setStatus(null), 2500);
       }
     } catch {
-      setStatus({ kind: "error", message: "Salvataggio non riuscito. Controlla la connessione e riprova." });
+      setStatus({ kind: "error", message: t("rulesSaveFailed") });
     } finally {
       setSaving(false);
     }
@@ -58,7 +62,7 @@ export default function AiRulesCard({ profile }: { profile: Profile }) {
       if ("error" in result) setTestError(result.error);
       else setSample(result.sample);
     } catch {
-      setTestError("Prova non riuscita. Controlla la connessione e riprova.");
+      setTestError(t("testFailed"));
     } finally {
       setTesting(false);
     }
@@ -78,19 +82,18 @@ export default function AiRulesCard({ profile }: { profile: Profile }) {
   return (
     <section className="mb-6 rounded-xl border border-gr-line bg-white p-6">
       <div className="mb-1 flex items-center justify-between gap-3">
-        <h2 className="text-lg font-medium text-gr-primary">Regole per {ASSISTANT_NAME}</h2>
+        <h2 className="text-lg font-medium text-gr-primary">{t("rulesTitle", { name: ASSISTANT_NAME })}</h2>
         <Zefiro size={72} state={testing ? "thinking" : sample ? "happy" : "idle"} className="shrink-0" />
       </div>
       <p className="mb-5 text-xs text-slate-500">
-        Come deve scrivere e ragionare {ASSISTANT_NAME}. Valgono solo per la tua agenzia, in aggiunta alle regole di base di
-        Grand Route.
+        {t("rulesHint", { name: ASSISTANT_NAME })}
       </p>
 
       <div className="grid gap-4 sm:grid-cols-2">
         {keys.map((key) => (
           <div key={key}>
             <label htmlFor={`pref_${key}`} className="mb-1 block text-sm font-medium text-slate-700">
-              {PREFERENCE_OPTIONS[key].label}
+              {t(`pref_${key}` as const)}
             </label>
             <select
               id={`pref_${key}`}
@@ -100,7 +103,7 @@ export default function AiRulesCard({ profile }: { profile: Profile }) {
             >
               {PREFERENCE_OPTIONS[key].choices.map((choice) => (
                 <option key={choice.value} value={choice.value}>
-                  {choice.label}
+                  {t(`ch_${key}_${choice.value}` as keyof typeof SETTINGS_TEXTS)}
                 </option>
               ))}
             </select>
@@ -110,7 +113,7 @@ export default function AiRulesCard({ profile }: { profile: Profile }) {
 
       <div className="mt-5">
         <label htmlFor="ai_rules" className="mb-1 block text-sm font-medium text-slate-700">
-          Le tue regole (una per riga)
+          {t("yourRules")}
         </label>
         <textarea
           id="ai_rules"
@@ -118,15 +121,15 @@ export default function AiRulesCard({ profile }: { profile: Profile }) {
           value={text}
           maxLength={MAX_AGENCY_RULES_CHARS}
           onChange={(e) => setText(e.target.value)}
-          placeholder={"Es.\nNon usare mai la parola «imperdibile».\nAlla fine di ogni giorno ricorda il punto di incontro del giorno dopo."}
+          placeholder={t("rulesPh")}
           className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
         />
         <p className="mt-1 text-right text-xs text-slate-500">
           {text.length}/{MAX_AGENCY_RULES_CHARS}
         </p>
-        <p className="mb-1.5 text-xs font-medium text-slate-600">Esempi (clic per aggiungere)</p>
+        <p className="mb-1.5 text-xs font-medium text-slate-600">{t("examplesClick")}</p>
         <div className="flex flex-wrap gap-2">
-          {RULE_EXAMPLES.map((example) => (
+          {RULE_EXAMPLE_KEYS.map((k) => t(k)).map((example) => (
             <button
               key={example}
               type="button"
@@ -146,7 +149,7 @@ export default function AiRulesCard({ profile }: { profile: Profile }) {
           disabled={saving}
           className="rounded-md bg-gr-primary px-4 py-2 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
         >
-          {saving ? "Salvataggio…" : "Salva le regole"}
+          {saving ? t("saving") : t("saveRules")}
         </button>
         <button
           type="button"
@@ -155,7 +158,7 @@ export default function AiRulesCard({ profile }: { profile: Profile }) {
           className="flex items-center gap-1.5 rounded-md border border-gr-accent/60 bg-gr-cream/60 px-4 py-2 text-sm font-medium text-gr-primary hover:bg-gr-sand disabled:opacity-60"
         >
           {testing ? <Loader2 size={14} className="animate-spin" /> : <AssistantIcon size={18} />}
-          {testing ? "Preparo l'esempio…" : "Prova le mie regole"}
+          {testing ? t("preparingSample") : t("testRules")}
         </button>
         {status?.kind === "saved" && <span className="text-sm font-medium text-green-700">{status.message}</span>}
         {status?.kind === "error" && (
@@ -172,9 +175,9 @@ export default function AiRulesCard({ profile }: { profile: Profile }) {
       )}
       {sample && (
         <div className="mt-4 rounded-lg border border-gr-line bg-gr-cream/60 p-4">
-          <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-slate-500">Esempio con le tue regole</p>
+          <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-slate-500">{t("sampleTitle")}</p>
           <p className="whitespace-pre-line text-sm leading-relaxed text-slate-800">{sample}</p>
-          <p className="mt-2 text-xs text-slate-500">Ti piace? Premi &quot;Salva le regole&quot;.</p>
+          <p className="mt-2 text-xs text-slate-500">{t("likeIt")}</p>
         </div>
       )}
     </section>

@@ -12,14 +12,8 @@ import {
   resolveTopics,
 } from "@/lib/zefiroTopics";
 import { saveClientZefiroConfig, setClientZefiroDefault } from "./actions";
-
-const GUIDE_EXAMPLE = `Ristoranti che consigliamo a Marrakech:
-- Al Fassia: cucina marocchina tradizionale, ottimo tajine (prenotare)
-- Nomad: terrazza sulla piazza, buono per un aperitivo
-
-Tempo libero: hammam Les Bains de Marrakech, giardino Majorelle (al mattino presto).
-
-In caso di bisogno chiamare il nostro referente locale: +212 000 000 000.`;
+import { useI18n, useTexts } from "@/components/I18nProvider";
+import { SETTINGS_TEXTS } from "./settings.texts";
 
 // Zefiro per i clienti: interruttore generale, argomenti su cui può rispondere
 // e guida scritta dall'agenzia.
@@ -34,6 +28,8 @@ export default function ClientZefiroCard({
   plan: AiPlanId;
   initialGuide: string;
 }) {
+  const t = useTexts(SETTINGS_TEXTS);
+  const { lang } = useI18n();
   const router = useRouter();
   const [on, setOn] = useState(initiallyOn);
   const [saving, setSaving] = useState(false);
@@ -57,7 +53,7 @@ export default function ClientZefiroCard({
       }
     } catch {
       setOn(!next);
-      setMessage("Non è stato possibile salvare. Riprova.");
+      setMessage(t("saveFailed"));
     } finally {
       setSaving(false);
     }
@@ -76,7 +72,7 @@ export default function ClientZefiroCard({
         router.refresh();
       }
     } catch {
-      setMessage("Non è stato possibile salvare. Riprova.");
+      setMessage(t("saveFailed"));
     } finally {
       setSavingConfig(false);
     }
@@ -86,17 +82,17 @@ export default function ClientZefiroCard({
 
   return (
     <section className="mb-6 rounded-xl border border-gr-line bg-white p-6">
-      <h2 className="mb-1 text-lg font-medium text-gr-primary">{ASSISTANT_NAME} per i clienti</h2>
+      <h2 className="mb-1 text-lg font-medium text-gr-primary">{t("clientZTitle", { name: ASSISTANT_NAME })}</h2>
       <p className="mb-4 text-xs text-slate-500">
-        I tuoi clienti possono fargli domande nell&apos;area clienti, anche quando sei chiuso. Scegli tu di cosa può parlare.
+        {t("clientZHint")}
       </p>
       <label className="flex items-center gap-2 text-sm font-medium text-slate-800">
         <input type="checkbox" checked={on} disabled={saving} onChange={(e) => toggle(e.target.checked)} />
-        {ASSISTANT_NAME} risponde ai clienti nell&apos;area clienti
+        {t("clientZOn", { name: ASSISTANT_NAME })}
       </label>
 
       <fieldset className={`mt-5 ${on ? "" : "opacity-50"}`} disabled={!on}>
-        <legend className="mb-2 text-sm font-medium text-slate-700">Argomenti</legend>
+        <legend className="mb-2 text-sm font-medium text-slate-700">{t("topics")}</legend>
         <div className="flex flex-col gap-2">
           {ZEFIRO_TOPICS.map((topic) => {
             const available = isTopicAvailable(topic, plan);
@@ -119,15 +115,15 @@ export default function ClientZefiroCard({
                 />
                 <span className="min-w-0">
                   <span className="flex flex-wrap items-center gap-2 text-sm font-medium text-slate-800">
-                    {topic.label}
+                    {t(`topic_${topic.id}` as keyof typeof SETTINGS_TEXTS)}
                     {GATE_TOPICS_BY_PLAN && topic.minPlan !== "start" && (
                       <span className="rounded-full bg-gr-primary px-2 py-0.5 text-[10px] font-semibold text-white">
-                        {available ? `Pacchetto ${planName(topic.minPlan)}` : `Da ${planName(topic.minPlan)}`}
+                        {available ? t("packageX", { plan: planName(topic.minPlan) }) : t("fromX", { plan: planName(topic.minPlan) })}
                       </span>
                     )}
                   </span>
-                  <span className="block text-xs text-slate-500">{topic.description}</span>
-                  <span className="block text-xs italic text-slate-400">es. «{topic.examples.join("», «")}»</span>
+                  <span className="block text-xs text-slate-500">{t(`topic_${topic.id}_d` as keyof typeof SETTINGS_TEXTS)}</span>
+                  <span className="block text-xs italic text-slate-400">{t("examplesInline", { list: t(`topic_${topic.id}_e` as keyof typeof SETTINGS_TEXTS).split("|").join(lang === "en" ? "”, “" : "», «") })}</span>
                 </span>
               </label>
             );
@@ -136,11 +132,10 @@ export default function ClientZefiroCard({
 
         <div className="mt-5">
           <label htmlFor="client_guide" className="mb-1 block text-sm font-medium text-slate-700">
-            La tua guida per i clienti
+            {t("yourGuide")}
           </label>
           <p className="mb-1.5 text-xs text-slate-500">
-            I tuoi consigli (ristoranti, cose da fare, contatti utili) hanno la precedenza su qualsiasi altra fonte: così {ASSISTANT_NAME}{" "}
-            consiglia ciò che consigli tu, senza inventare. Scrivi pure per località.
+            {t("yourGuideHint", { name: ASSISTANT_NAME })}
           </p>
           <textarea
             id="client_guide"
@@ -148,7 +143,7 @@ export default function ClientZefiroCard({
             value={guide}
             maxLength={MAX_CLIENT_GUIDE_CHARS}
             onChange={(e) => setGuide(e.target.value)}
-            placeholder={GUIDE_EXAMPLE}
+            placeholder={t("guidePh")}
             className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
           <p className="mt-1 text-right text-xs text-slate-500">
@@ -163,17 +158,17 @@ export default function ClientZefiroCard({
             disabled={savingConfig}
             className="rounded-md bg-gr-primary px-4 py-2 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
           >
-            {savingConfig ? "Salvataggio…" : "Salva argomenti e guida"}
+            {savingConfig ? t("saving") : t("saveTopics")}
           </button>
-          {saved && <span className="text-sm font-medium text-green-700">Salvato</span>}
+          {saved && <span className="text-sm font-medium text-green-700">{t("saved")}</span>}
         </div>
       </fieldset>
 
       <ul className="mt-4 list-disc space-y-0.5 pl-5 text-xs text-slate-500">
-        <li>Ogni risposta usa il tuo budget giornaliero; i clienti ne possono usare al massimo il 70%.</li>
-        <li>Ogni cliente può fare al massimo 8 domande all&apos;ora e 25 al giorno.</li>
-        <li>Documenti e visti, salute, norme e sicurezza restano sempre all&apos;agenzia: Zefiro rimanda alla chat.</li>
-        <li>Per un singolo viaggio puoi cambiare la scelta, nella scheda «Chat con il cliente».</li>
+        <li>{t("rule1")}</li>
+        <li>{t("rule2")}</li>
+        <li>{t("rule3")}</li>
+        <li>{t("rule4")}</li>
       </ul>
       {message && (
         <p className="mt-3 text-sm text-red-700" role="alert">

@@ -2,9 +2,12 @@
 
 import { useState } from "react";
 import { setOpsImport } from "./actions";
+import { useTexts } from "@/components/I18nProvider";
+import { SETTINGS_TEXTS } from "./settings.texts";
 
 // Scheda operativa «day by day»: importazione dei servizi dagli itinerari (per i tour operator)
 export default function OpsSettingsCard({ initiallyOn, initiallyAuto }: { initiallyOn: boolean; initiallyAuto: boolean }) {
+  const t = useTexts(SETTINGS_TEXTS);
   const [on, setOn] = useState(initiallyOn);
   const [auto, setAuto] = useState(initiallyAuto);
   const [saving, setSaving] = useState(false);
@@ -22,7 +25,7 @@ export default function OpsSettingsCard({ initiallyOn, initiallyAuto }: { initia
       }
     } catch {
       setOn(!next);
-      setMessage("Non è stato possibile salvare. Riprova.");
+      setMessage(t("saveFailed"));
     } finally {
       setSaving(false);
     }
@@ -30,15 +33,13 @@ export default function OpsSettingsCard({ initiallyOn, initiallyAuto }: { initia
 
   return (
     <section id="operativo" className="mb-6 scroll-mt-24 rounded-xl border border-gr-line bg-white p-6">
-      <h2 className="mb-1 text-lg font-medium text-gr-primary">Operativo day by day</h2>
+      <h2 className="mb-1 text-lg font-medium text-gr-primary">{t("opsTitle")}</h2>
       <p className="mb-4 text-xs text-slate-500">
-        Per i tour operator e chi gestisce i servizi a destinazione: nella scheda «Operativo» compare il pulsante «Importa dai viaggi», che trasforma
-        le attività degli itinerari in righe già compilate (cliente, fornitore, contatto, orario, punto di ritrovo, conferma). Le agenzie che
-        scrivono le righe a mano possono lasciarlo spento.
+        {t("opsHint")}
       </p>
       <label className="flex items-center gap-2 text-sm font-medium text-slate-800">
         <input type="checkbox" checked={on} disabled={saving} onChange={(e) => toggle(e.target.checked)} />
-        Importa i servizi dagli itinerari nella scheda operativa
+        {t("opsImport")}
       </label>
       <label className={`mt-3 flex items-start gap-2 text-sm font-medium ${on ? "text-slate-800" : "text-slate-400"}`}>
         <input
@@ -59,17 +60,16 @@ export default function OpsSettingsCard({ initiallyOn, initiallyAuto }: { initia
               }
             } catch {
               setAuto(!next);
-              setMessage("Non è stato possibile salvare. Riprova.");
+              setMessage(t("saveFailed"));
             } finally {
               setSaving(false);
             }
           }}
         />
         <span>
-          Aggiungi i servizi all&apos;Operativo quando un viaggio diventa «finale»
+          {t("opsAuto")}
           <span className="block text-xs font-normal text-slate-500">
-            Si presume che i servizi siano tutti confermati: entrano da soli nell&apos;Operativo, già segnati come confermati. Quelli già presenti non si
-            duplicano.
+            {t("opsAutoHint")}
           </span>
         </span>
       </label>
