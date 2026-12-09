@@ -14,7 +14,9 @@ import type {
 } from "@/lib/types";
 import {
   activityTypeOptions,
+  activityTypeLabel,
   detailFields,
+  labelIn,
   CHECK_OUT_DATE_KEY,
 } from "@/lib/activityTypes";
 import RichTextEditor from "@/components/LazyRichTextEditor";
@@ -34,6 +36,9 @@ import {
   type ConnectionOption,
   type FlightLookupResult,
 } from "@/app/dashboard/trips/[id]/flightActions";
+import { useI18n, useTexts } from "@/components/I18nProvider";
+import { fill } from "@/lib/i18n/texts";
+import { ACTIVITY_FORM_TEXTS } from "./ActivityForm.texts";
 
 // Quanto il titolo scritto dall'utente assomiglia al titolo di un template di
 // libreria (parole in comune / parole totali): usato solo per ordinare i
@@ -75,6 +80,8 @@ export default function ActivityForm({
   documents?: (TripDocument & { signedUrl: string | null })[];
   dayDate?: string | null;
 }) {
+  const t = useTexts(ACTIVITY_FORM_TEXTS);
+  const { lang } = useI18n();
   const isEdit = Boolean(initialActivity);
 
   const [activityType, setActivityType] = useState<ActivityType>(
@@ -153,7 +160,7 @@ export default function ActivityForm({
     if (result.departureTime) setStartTime(result.departureTime);
     if (!title.trim() && result.departureAirport && result.arrivalAirport) {
       setTitle(
-        `Volo ${result.departureAirport.split(" – ")[0]} → ${result.arrivalAirport.split(" – ")[0]}`,
+        fill(t("flightTitle"), { from: result.departureAirport.split(" – ")[0], to: result.arrivalAirport.split(" – ")[0] }),
       );
     }
     setFlightSearchState({ status: "idle" });
@@ -188,7 +195,13 @@ export default function ActivityForm({
       numero_volo: `${first.flightNumber} + ${second.flightNumber}`,
       aeroporto_arrivo: second.arrivalAirport || prev.aeroporto_arrivo,
       orario_arrivo: second.arrivalTime || prev.orario_arrivo,
-      scalo: `${first.arrivalAirport || stop}: arrivo ${first.arrivalTime}, ripartenza con ${second.flightNumber} alle ${second.departureTime}${wait ? ` (attesa ${wait})` : ""}`,
+      scalo:
+        fill(t("stopover"), {
+          stop: first.arrivalAirport || stop,
+          arr: first.arrivalTime,
+          flight: second.flightNumber,
+          dep: second.departureTime,
+        }) + (wait ? fill(t("wait"), { wait }) : ""),
       _arrivo_citta: second.arrivalCity,
       _arrivo_iata: second.arrivalIata,
       _arrivo_data: second.arrivalDate,
@@ -196,10 +209,10 @@ export default function ActivityForm({
     const from = first.departureAirport.split(" – ")[0];
     const to = second.arrivalAirport.split(" – ")[0];
     // Se il titolo è quello automatico della prima tratta, diventa il percorso completo
-    setTitle((t) =>
-      !t.trim() || /^Volo [A-Z]{3} → [A-Z]{3}/.test(t)
-        ? `Volo ${from} → ${to} (scalo ${stop})`
-        : t,
+    setTitle((cur) =>
+      !cur.trim() || /^(Volo|Flight) [A-Z]{3} → [A-Z]{3}/.test(cur)
+        ? fill(t("flightTitleStop"), { from, to, stop })
+        : cur,
     );
     setFirstLeg(null);
     setConn({ status: "closed" });
@@ -212,7 +225,7 @@ export default function ActivityForm({
       setConn({
         status: "open",
         input,
-        error: "Inserisci il numero del secondo volo.",
+        error: t("needSecondFlight"),
       });
       return;
     }
@@ -224,7 +237,7 @@ export default function ActivityForm({
       setConn({
         status: "open",
         input,
-        error: result.error ?? "Volo non trovato.",
+        error: result.error ?? t("flightNotFound"),
       });
       return;
     }
@@ -251,7 +264,7 @@ export default function ActivityForm({
     });
     setConnFinding(false);
     if (result.error || !result.data) {
-      setConn({ status: "open", input, error: result.error ?? "Nessuna coincidenza trovata." });
+      setConn({ status: "open", input, error: result.error ?? t("noConnection") });
       return;
     }
     setConn({ status: "results", input, results: result.data });
@@ -259,17 +272,17 @@ export default function ActivityForm({
 
   async function runRouteSearch() {
     if (!dayDate) {
-      setFlightSearchState({ status: "error", message: "Imposta prima la data di questo giorno del viaggio." });
+      setFlightSearchState({ status: "error", message: t("setDayDate") });
       return;
     }
     if (!routeFrom.trim() || !routeTo.trim()) {
-      setFlightSearchState({ status: "error", message: "Scrivi da dove parte e dove arriva (es. Roma → Delhi)." });
+      setFlightSearchState({ status: "error", message: t("routeNeeded") });
       return;
     }
     setFlightSearchState({ status: "loading" });
     const result = await searchRoute({ from: routeFrom, to: routeTo, date: dayDate });
     if (result.error || !result.data) {
-      setFlightSearchState({ status: "error", message: result.error ?? "Nessun volo trovato." });
+      setFlightSearchState({ status: "error", message: result.error ?? t("noFlights") });
       return;
     }
     setFlightSearchState({ status: "results", results: result.data });
@@ -279,14 +292,14 @@ export default function ActivityForm({
     if (!dayDate) {
       setFlightSearchState({
         status: "error",
-        message: "Imposta prima la data di questo giorno del viaggio.",
+        message: t("setDayDate"),
       });
       return;
     }
     if (!flightNumberInput.trim()) {
       setFlightSearchState({
         status: "error",
-        message: "Inserisci un numero di volo.",
+        message: t("needFlightNumber"),
       });
       return;
     }
@@ -295,7 +308,7 @@ export default function ActivityForm({
     if (result.error || !result.data) {
       setFlightSearchState({
         status: "error",
-        message: result.error ?? "Volo non trovato.",
+        message: result.error ?? t("flightNotFound"),
       });
       return;
     }
@@ -345,7 +358,7 @@ export default function ActivityForm({
         const result = await action(formData);
         if (result && typeof result === "object" && result.error) return result.error;
       } catch {
-        return "Salvataggio non riuscito: controlla la connessione e riprova. Se continua, ricarica la pagina.";
+        return t("saveFailed");
       }
       router.refresh();
       if (isEdit) {
@@ -384,7 +397,7 @@ export default function ActivityForm({
           >
             {activityTypeOptions.map((option) => (
               <option key={option.value} value={option.value}>
-                {option.label}
+                {activityTypeLabel(option.value, lang)}
               </option>
             ))}
           </select>
@@ -395,19 +408,19 @@ export default function ActivityForm({
                 onChange={(e) => applyTemplate(e.target.value)}
                 className="rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
               >
-                <option value="">Scrivi da zero…</option>
+                <option value="">{t("fromScratch")}</option>
                 {sortedTemplates.map((template) => (
                   <option key={template.id} value={template.id}>
                     {template.id === bestMatchId
-                      ? "⭐ Suggerito: "
-                      : "Dalla libreria: "}
+                      ? t("suggested")
+                      : t("fromLibrary")}
                     {template.title}
                   </option>
                 ))}
               </select>
             ) : (
               <span className="flex items-center text-xs text-slate-500">
-                Nessuna attività di questo tipo in libreria
+                {t("noTemplates")}
               </span>
             ))}
         </div>
@@ -417,7 +430,7 @@ export default function ActivityForm({
           type="text"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="Titolo attività (es. Check-in hotel)"
+          placeholder={t("titlePh")}
           required
           className="rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
         />
@@ -426,21 +439,21 @@ export default function ActivityForm({
           type="text"
           value={location}
           onChange={(e) => setLocation(e.target.value)}
-          placeholder="Luogo (opzionale)"
+          placeholder={t("locationPh")}
           className="rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
         />
         <input type="hidden" name="description" value={description} />
         <RichTextEditor
           value={description}
           onChange={setDescription}
-          placeholder="Descrizione (opzionale)"
+          placeholder={t("descriptionPh")}
         />
 
         {activityType === "volo" && (
           <div className="rounded-md border border-gr-sand bg-gr-cream/60 p-3">
             <div className="mb-1.5 flex flex-wrap items-center gap-2 text-xs font-medium text-[#11161b]">
               <span className="flex items-center gap-1.5">
-                <Plane size={13} /> Compila automaticamente
+                <Plane size={13} /> {t("autofill")}
               </span>
               <span className="flex overflow-hidden rounded-full border border-gr-accent-soft bg-white">
                 {(["numero", "tratta"] as const).map((m) => (
@@ -453,7 +466,7 @@ export default function ActivityForm({
                     }}
                     className={`px-2.5 py-0.5 text-xs font-medium ${flightMode === m ? "bg-gr-primary text-white" : "text-gr-primary hover:bg-gr-cream"}`}
                   >
-                    {m === "numero" ? "Numero di volo" : "Tratta"}
+                    {m === "numero" ? t("byNumber") : t("byRoute")}
                   </button>
                 ))}
               </span>
@@ -470,7 +483,7 @@ export default function ActivityForm({
                       runFlightSearch();
                     }
                   }}
-                  placeholder="Es. AZ610"
+                  placeholder={t("flightNumberPh")}
                   className="w-32 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent"
                 />
                 <button
@@ -480,14 +493,14 @@ export default function ActivityForm({
                   className="flex items-center gap-1 rounded-md bg-gr-primary px-3 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
                 >
                   <Search size={13} />
-                  {flightSearchState.status === "loading" ? "Cerco…" : "Cerca"}
+                  {flightSearchState.status === "loading" ? t("searching") : t("search")}
                 </button>
               </div>
             ) : (
               <div className="flex flex-wrap items-center gap-2">
                 {[
-                  { value: routeFrom, set: setRouteFrom, ph: "Da: Roma o FCO" },
-                  { value: routeTo, set: setRouteTo, ph: "A: Delhi o DEL" },
+                  { value: routeFrom, set: setRouteFrom, ph: t("fromPh") },
+                  { value: routeTo, set: setRouteTo, ph: t("toPh") },
                 ].map((f, i) => (
                   <input
                     key={i}
@@ -511,17 +524,16 @@ export default function ActivityForm({
                   className="flex items-center gap-1 rounded-md bg-gr-primary px-3 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
                 >
                   <Search size={13} />
-                  {flightSearchState.status === "loading" ? "Cerco…" : "Cerca voli"}
+                  {flightSearchState.status === "loading" ? t("searching") : t("searchFlights")}
                 </button>
                 <p className="w-full text-[11px] text-slate-500">
-                  «Cerca voli» mostra i voli diretti nella data di questo giorno e li inserisce qui. Con uno scalo: cerca fino allo scalo (es. Roma → Doha), scegli il volo, poi «Il volo continua con una coincidenza» → «Trova la coincidenza».
+                  {t("searchFlightsHint")}
                 </p>
               </div>
             )}
             {!dayDate && (
               <p className="mt-1.5 text-xs text-amber-600">
-                Questo giorno non ha una data: imposta prima la data per poter
-                cercare il volo.
+                {t("noDayDate")}
               </p>
             )}
             {flightSearchState.status === "error" && (
@@ -537,14 +549,12 @@ export default function ActivityForm({
                     onClick={() => setConn({ status: "open", input: "" })}
                     className="text-xs font-medium text-gr-primary hover:underline"
                   >
-                    + Il volo continua con una coincidenza (altro numero di
-                    volo)
+                    {t("continuesWithConnection")}
                   </button>
                 ) : (
                   <>
                     <p className="mb-1 text-xs font-medium text-slate-600">
-                      Secondo volo, da {firstLeg.arrivalAirport.split(" – ")[0]}{" "}
-                      alla destinazione finale:
+                      {fill(t("secondFlight"), { from: firstLeg.arrivalAirport.split(" – ")[0] })}
                     </p>
                     <div className="flex gap-2">
                       <input
@@ -559,7 +569,7 @@ export default function ActivityForm({
                             runConnectionSearch();
                           }
                         }}
-                        placeholder="Es. EY404"
+                        placeholder={t("secondFlightPh")}
                         className="w-32 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm outline-none focus:border-gr-accent"
                       />
                       <button
@@ -568,20 +578,18 @@ export default function ActivityForm({
                         disabled={conn.status === "loading"}
                         className="rounded-md bg-gr-primary px-3 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60"
                       >
-                        {conn.status === "loading" ? "Cerco…" : "Aggiungi"}
+                        {conn.status === "loading" ? t("searching") : t("add")}
                       </button>
                       <button
                         type="button"
                         onClick={() => setConn({ status: "closed" })}
                         className="px-2 text-xs text-slate-500 hover:underline"
                       >
-                        Annulla
+                        {t("cancel")}
                       </button>
                     </div>
                     <p className="mb-1 mt-2 text-xs font-medium text-slate-600">
-                      Non conosci il numero? Scrivi la destinazione finale e cerco io i voli in
-                      partenza da {firstLeg.arrivalAirport.split(" – ")[0]} nelle 24 ore dopo
-                      l&apos;arrivo:
+                      {fill(t("dontKnowNumber"), { from: firstLeg.arrivalAirport.split(" – ")[0] })}
                     </p>
                     <div className="flex gap-2">
                       <input
@@ -594,7 +602,7 @@ export default function ActivityForm({
                             runFindConnection();
                           }
                         }}
-                        placeholder="Es. BKK o Bangkok"
+                        placeholder={t("finalDestPh")}
                         className="w-40 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm outline-none focus:border-gr-accent"
                       />
                       <button
@@ -604,7 +612,7 @@ export default function ActivityForm({
                         className="flex items-center gap-1 rounded-md border border-gr-primary bg-white px-3 py-1.5 text-sm font-medium text-gr-primary hover:bg-[#eef2f8] disabled:opacity-60"
                       >
                         <Search size={13} />
-                        {connFinding ? "Cerco…" : "Trova la coincidenza"}
+                        {connFinding ? t("searching") : t("findConnection")}
                       </button>
                     </div>
                     {conn.status === "open" && conn.error && (
@@ -621,14 +629,14 @@ export default function ActivityForm({
                             >
                               {"sameAirline" in r && r.sameAirline && (
                                 <span className="mr-1.5 rounded-full bg-gr-primary px-1.5 py-0.5 text-[10px] font-semibold text-white">
-                                  Stessa compagnia
+                                  {t("sameAirline")}
                                 </span>
                               )}
                               {r.airline} {r.flightNumber}: {r.departureAirport}{" "}
                               ({r.departureTime}) → {r.arrivalAirport}
                               {r.arrivalTime ? ` (${r.arrivalTime})` : ""}
                               {"wait" in r && (
-                                <span className="ml-1 text-slate-500">· attesa {r.wait}</span>
+                                <span className="ml-1 text-slate-500">{fill(t("waitShort"), { wait: r.wait })}</span>
                               )}
                             </button>
                           </li>
@@ -650,7 +658,7 @@ export default function ActivityForm({
                     >
                       {result.stops && (
                         <span className="mr-1.5 rounded-full bg-gr-primary px-1.5 py-0.5 text-[10px] font-semibold text-white">
-                          Percorso completo · scalo {result.stops.join(", ")}
+                          {fill(t("fullRoute"), { stops: result.stops.join(", ") })}
                         </span>
                       )}
                       {result.airline} {result.flightNumber}:{" "}
@@ -669,7 +677,7 @@ export default function ActivityForm({
             {fields.map((field) => (
               <div key={field.key}>
                 <label className="mb-1 block text-xs font-medium text-slate-600">
-                  {field.label}
+                  {labelIn(field.label, lang)}
                 </label>
                 {field.type === "select" ? (
                   <select
@@ -682,7 +690,7 @@ export default function ActivityForm({
                     <option value="">—</option>
                     {field.options?.map((opt) => (
                       <option key={opt} value={opt}>
-                        {opt}
+                        {labelIn(opt, lang)}
                       </option>
                     ))}
                   </select>
@@ -698,8 +706,7 @@ export default function ActivityForm({
                 )}
                 {field.key === CHECK_OUT_DATE_KEY && !isEdit && (
                   <p className="mt-1 text-xs text-slate-500">
-                    Crea automaticamente i giorni mancanti e aggiunge il
-                    check-out nel giorno giusto.
+                    {t("checkoutAuto")}
                   </p>
                 )}
               </div>
@@ -720,7 +727,7 @@ export default function ActivityForm({
               disabled={pending}
               className="flex w-fit items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium text-slate-500 hover:bg-slate-50 disabled:opacity-60"
             >
-              <X size={15} /> Annulla
+              <X size={15} /> {t("cancel")}
             </button>
           )}
           <button
@@ -730,10 +737,10 @@ export default function ActivityForm({
           >
             {!pending && (isEdit ? <Check size={15} /> : <Plus size={15} />)}
             {pending
-              ? "Salvataggio…"
+              ? t("saving")
               : isEdit
-                ? "Salva modifiche"
-                : "Aggiungi attività"}
+                ? t("saveChanges")
+                : t("addActivity")}
           </button>
         </div>
       </form>
@@ -741,7 +748,7 @@ export default function ActivityForm({
       {isEdit && initialActivity && tripId && (
         <div className="mt-4 grid gap-4 border-t border-slate-100 pt-4 sm:grid-cols-2">
           <div>
-            <p className="mb-2 text-sm font-medium text-slate-700">Foto</p>
+            <p className="mb-2 text-sm font-medium text-slate-700">{t("photos")}</p>
             {photos && photos.length > 0 && (
               <div className="mb-3 flex flex-wrap gap-2">
                 {photos.map((photo) => (
@@ -765,7 +772,7 @@ export default function ActivityForm({
                     >
                       <button
                         type="submit"
-                        title="Elimina foto"
+                        title={t("deletePhoto")}
                         className="absolute -right-2 -top-2 hidden rounded-full bg-red-600 p-1.5 text-white group-hover:block"
                       >
                         <Trash2 size={14} />
@@ -785,14 +792,14 @@ export default function ActivityForm({
               <DropzoneUpload
                 name="photo"
                 accept="image/*"
-                label="Carica foto"
+                label={t("uploadPhoto")}
                 compressImages
               />
             </UploadForm>
           </div>
 
           <div>
-            <p className="mb-2 text-sm font-medium text-slate-700">Documenti</p>
+            <p className="mb-2 text-sm font-medium text-slate-700">{t("documents")}</p>
             {documents && documents.length > 0 && (
               <ul className="mb-3 flex flex-col gap-1">
                 {documents.map((document) => (
@@ -825,7 +832,7 @@ export default function ActivityForm({
                     >
                       <button
                         type="submit"
-                        title="Elimina documento"
+                        title={t("deleteDocument")}
                         className="shrink-0 rounded-md p-1.5 text-red-500 transition hover:bg-red-50"
                       >
                         <Trash2 size={14} />
@@ -840,7 +847,7 @@ export default function ActivityForm({
             >
               <DropzoneUpload
                 name="file"
-                label="Carica documento (voucher, biglietto…)"
+                label={t("uploadDocument")}
               />
             </UploadForm>
           </div>

@@ -26,6 +26,66 @@ export const activityTypes: Record<ActivityType, { label: string; color: string;
   altro: { label: "Altro", color: "#64748b", bg: "#f8fafc", icon: CircleEllipsis },
 };
 
+// Etichette in inglese (gestionale in inglese), cercate partendo dall'etichetta italiana.
+// Vale anche per le scelte del «Trattamento»: nel database resta il valore italiano, si traduce solo cosa si vede.
+const EN_LABELS: Record<string, string> = {
+  "Volo": "Flight",
+  "Alloggio": "Accommodation",
+  "Transfer": "Transfer",
+  "Treno": "Train",
+  "Traghetto": "Ferry",
+  "Crociera": "Cruise",
+  "Ristorante": "Restaurant",
+  "Attività": "Activity",
+  "Info": "Info",
+  "Altro": "Other",
+  "Compagnia aerea": "Airline",
+  "Numero volo": "Flight number",
+  "PNR / Codice prenotazione": "PNR / booking reference",
+  "Aeroporto di partenza": "Departure airport",
+  "Aeroporto di arrivo": "Arrival airport",
+  "Orario di arrivo": "Arrival time",
+  "Scalo / coincidenza": "Stopover / connection",
+  "Tipologia camera": "Room type",
+  "Trattamento": "Board",
+  "Orario check-in": "Check-in time",
+  "Orario check-out": "Check-out time",
+  "Data check-out": "Check-out date",
+  "Numero di conferma": "Confirmation number",
+  "Azienda / Autista": "Company / driver",
+  "Codice prenotazione": "Booking reference",
+  "Luogo di arrivo": "Drop-off point",
+  "Compagnia": "Operator",
+  "Numero treno": "Train number",
+  "Carrozza / Posto": "Coach / seat",
+  "Stazione di arrivo": "Arrival station",
+  "Numero corsa": "Sailing number",
+  "Porto di arrivo": "Arrival port",
+  "Compagnia crociere": "Cruise line",
+  "Nome nave": "Ship name",
+  "Numero cabina": "Cabin number",
+  "Porto di partenza": "Departure port",
+  "Porto di arrivo / sbarco": "Arrival / disembarkation port",
+  "Numero persone": "Number of people",
+  "Note prenotazione": "Booking notes",
+  "Punto di incontro": "Meeting point",
+  "Durata": "Duration",
+  "Solo pernottamento": "Room only",
+  "B&B": "B&B",
+  "Mezza pensione": "Half board",
+  "Pensione completa": "Full board",
+  "All inclusive": "All inclusive",
+};
+
+/** Etichetta nella lingua del gestionale: labelIn(activityTypes.volo.label, "en") → "Flight". */
+export function labelIn(itLabel: string, lang: "it" | "en" = "it"): string {
+  return lang === "en" ? (EN_LABELS[itLabel] ?? itLabel) : itLabel;
+}
+
+export function activityTypeLabel(type: ActivityType, lang: "it" | "en" = "it"): string {
+  return labelIn(activityTypes[type]?.label ?? type, lang);
+}
+
 export const activityTypeOptions = Object.entries(activityTypes).map(([value, meta]) => ({
   value: value as ActivityType,
   ...meta,
@@ -129,9 +189,9 @@ export const detailFieldLabels: Record<string, string> = Object.values(detailFie
   .flat()
   .reduce((acc, field) => ({ ...acc, [field.key]: field.label }), {} as Record<string, string>);
 
-export function detailFieldLabel(type: ActivityType, key: string): string {
+export function detailFieldLabel(type: ActivityType, key: string, lang: "it" | "en" = "it"): string {
   const field = detailFields[type]?.find((f) => f.key === key);
-  return field?.label ?? detailFieldLabels[key] ?? key;
+  return labelIn(field?.label ?? detailFieldLabels[key] ?? key, lang);
 }
 
 // Le chiavi che iniziano con "_" sono dati interni (es. usati per creare in
