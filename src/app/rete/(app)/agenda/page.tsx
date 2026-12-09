@@ -6,8 +6,13 @@ import type { ReminderDraft } from "@/components/network/ReminderDrafts";
 import type { CalEvent } from "@/components/network/CalendarEvents";
 import { todayRome } from "@/lib/orders/shared";
 import { agendaRange, isIsoDate, type AgendaRow } from "@/lib/network/agenda";
+import { getProTexts } from "@/lib/i18n/server";
+import { PARTNER_TEXTS } from "@/components/network/partner.texts";
 
-export const metadata = { title: "Agenda" };
+export async function generateMetadata() {
+  const { t } = await getProTexts(PARTNER_TEXTS);
+  return { title: t("t_agenda") };
+}
 
 // Agenda dei servizi: qui si caricano i dati, la pagina è in AgendaView
 export default async function AgendaPage({ searchParams }: { searchParams: Promise<{ vista?: string; data?: string }> }) {

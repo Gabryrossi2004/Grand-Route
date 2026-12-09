@@ -4,8 +4,13 @@ import { getNetworkUser } from "@/lib/team";
 import DaySheet from "@/components/network/DaySheet";
 import { todayRome } from "@/lib/orders/shared";
 import { isIsoDate, type AgendaRow } from "@/lib/network/agenda";
+import { getProTexts } from "@/lib/i18n/server";
+import { PARTNER_TEXTS } from "@/components/network/partner.texts";
 
-export const metadata = { title: "Foglio del giorno" };
+export async function generateMetadata() {
+  const { t } = await getProTexts(PARTNER_TEXTS);
+  return { title: t("t_day") };
+}
 
 // Foglio del giorno: qui si caricano i dati, la pagina è in DaySheet
 export default async function DaySheetPage({ searchParams }: { searchParams: Promise<{ data?: string }> }) {

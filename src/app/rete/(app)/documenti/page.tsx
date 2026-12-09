@@ -4,8 +4,13 @@ import { getNetworkUser } from "@/lib/team";
 import DocumentsManager from "@/components/network/DocumentsManager";
 import { todayRome } from "@/lib/orders/shared";
 import { sortDocs, type DocRow } from "@/lib/network/documents";
+import { getProTexts } from "@/lib/i18n/server";
+import { PARTNER_TEXTS } from "@/components/network/partner.texts";
 
-export const metadata = { title: "Documenti e scadenze" };
+export async function generateMetadata() {
+  const { t } = await getProTexts(PARTNER_TEXTS);
+  return { title: t("t_documents") };
+}
 
 // Documenti con scadenza (patente, assicurazione, licenza…): privati, con promemoria automatico prima della scadenza.
 export default async function DocumentsPage() {

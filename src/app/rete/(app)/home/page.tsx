@@ -5,8 +5,13 @@ import SupplierHomeView from "@/components/network/SupplierHomeView";
 import { addDays, todayRome } from "@/lib/orders/shared";
 import type { AgendaRow } from "@/lib/network/agenda";
 import type { OnboardingStatus } from "@/lib/onboarding";
+import { getProTexts } from "@/lib/i18n/server";
+import { PARTNER_TEXTS } from "@/components/network/partner.texts";
 
-export const metadata = { title: "Home" };
+export async function generateMetadata() {
+  const { t } = await getProTexts(PARTNER_TEXTS);
+  return { title: t("t_home") };
+}
 
 // Home del fornitore: qui si caricano i dati, la pagina è in SupplierHomeView
 export default async function SupplierHome({ searchParams }: { searchParams: Promise<{ iniziare?: string }> }) {

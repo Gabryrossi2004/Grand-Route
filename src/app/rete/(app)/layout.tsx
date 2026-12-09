@@ -2,6 +2,8 @@ import Link from "next/link";
 import { I18nProvider } from "@/components/I18nProvider";
 import HtmlLang from "@/components/HtmlLang";
 import { getProLang } from "@/lib/i18n/server";
+import { makeT } from "@/lib/i18n/texts";
+import { PARTNER_TEXTS } from "@/components/network/partner.texts";
 import { redirect } from "next/navigation";
 import { Briefcase, CalendarDays, Home, Inbox, LayoutGrid, Mail, Search, UserRound } from "lucide-react";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
@@ -46,6 +48,7 @@ export default async function NetworkLayout({ children }: { children: React.Reac
 
   // Lingua del gestionale (scelta personale; l'inglese si accende quando la traduzione è completa)
   const lang = await getProLang();
+  const tx = makeT(PARTNER_TEXTS, lang);
 
   return (
     <I18nProvider lang={lang}>
@@ -59,11 +62,11 @@ export default async function NetworkLayout({ children }: { children: React.Reac
         <div className={`mx-auto flex items-center justify-between gap-2 px-3 py-3 sm:px-4 sm:py-4 ${trade ? "max-w-4xl" : "max-w-6xl"}`}>
           <Link href={trade ? "/rete" : "/rete/home"} className="flex shrink-0 items-center gap-2 text-gr-primary">
             <span className="h-2.5 w-2.5 rounded-full bg-gr-accent" />
-            <span className="font-[family-name:var(--font-display)] text-base font-semibold tracking-wide sm:text-xl">Grand Route · Partner</span>
+            <span className="font-[family-name:var(--font-display)] text-base font-semibold tracking-wide sm:text-xl">{tx("brand")}</span>
           </Link>
           <form action={signOut} className={trade ? "sm:hidden" : "lg:hidden"}>
             <button type="submit" className="rounded-full border border-gr-line bg-white px-3 py-1.5 text-[13px] font-medium text-gr-muted">
-              Esci
+              {tx("logout")}
             </button>
           </form>
           <PartnerNav
@@ -72,27 +75,27 @@ export default async function NetworkLayout({ children }: { children: React.Reac
               trade
                 ? [
                     // agenzie e tour operator: la Posta sta nel gestionale, in Messaggi
-                    { href: "/rete", label: "Trova" },
-                    { href: "/rete/messaggi", label: "Richieste", badge: unreadCount },
-                    { href: "/rete/lavori", label: "Servizi", badge: jobsCount, also: ["/rete/fatture"] },
-                    { href: "/rete/profilo", label: "Il mio profilo" },
-                    { href: "/dashboard", label: "Gestionale" },
+                    { href: "/rete", label: tx("nav_find") },
+                    { href: "/rete/messaggi", label: tx("nav_requests"), badge: unreadCount },
+                    { href: "/rete/lavori", label: tx("nav_services"), badge: jobsCount, also: ["/rete/fatture"] },
+                    { href: "/rete/profilo", label: tx("nav_myProfile") },
+                    { href: "/dashboard", label: tx("nav_backoffice") },
                   ]
                 : [
                     // fornitori (guide, autisti, strutture…): la loro Home e l'Agenda prima di tutto
-                    { href: "/rete/home", label: "Home" },
-                    { href: "/rete/agenda", label: "Agenda" },
-                    { href: "/rete/posta", label: "Posta", badge: mailUnread },
-                    { href: "/rete/lavori", label: "Servizi", badge: jobsCount, also: ["/rete/fatture"] },
-                    { href: "/rete/statistiche", label: "Statistiche" },
-                    { href: "/rete/messaggi", label: "Richieste", badge: unreadCount },
-                    { href: "/rete", label: "Trova" },
-                    { href: "/rete/profilo", label: "Profilo" },
+                    { href: "/rete/home", label: tx("nav_home") },
+                    { href: "/rete/agenda", label: tx("nav_agenda") },
+                    { href: "/rete/posta", label: tx("nav_mail"), badge: mailUnread },
+                    { href: "/rete/lavori", label: tx("nav_services"), badge: jobsCount, also: ["/rete/fatture"] },
+                    { href: "/rete/statistiche", label: tx("nav_stats") },
+                    { href: "/rete/messaggi", label: tx("nav_requests"), badge: unreadCount },
+                    { href: "/rete", label: tx("nav_find") },
+                    { href: "/rete/profilo", label: tx("nav_profile") },
                   ]
             }
           >
             <form action={signOut}>
-              <button type="submit" className="rounded-full px-3 py-1.5 font-medium text-gr-muted transition hover:bg-gr-cream hover:text-gr-primary">Esci</button>
+              <button type="submit" className="rounded-full px-3 py-1.5 font-medium text-gr-muted transition hover:bg-gr-cream hover:text-gr-primary">{tx("logout")}</button>
             </form>
           </PartnerNav>
         </div>
@@ -103,19 +106,19 @@ export default async function NetworkLayout({ children }: { children: React.Reac
           trade
             ? [
                 // agenzie e tour operator: dal telefono si torna al gestionale da qui (sul computer c'è il link in alto)
-                { href: "/dashboard", label: "Gestionale", icon: <LayoutGrid size={19} />, exact: true, also: [] },
-                { href: "/rete", label: "Trova", icon: <Search size={19} />, exact: true, also: [] },
-                { href: "/rete/messaggi", label: "Richieste", icon: <Inbox size={19} />, badge: unreadCount },
-                { href: "/rete/lavori", label: "Servizi", icon: <Briefcase size={19} />, badge: jobsCount, also: ["/rete/fatture"] },
-                { href: "/rete/profilo", label: "Profilo", icon: <UserRound size={19} /> },
+                { href: "/dashboard", label: tx("nav_backoffice"), icon: <LayoutGrid size={19} />, exact: true, also: [] },
+                { href: "/rete", label: tx("nav_find"), icon: <Search size={19} />, exact: true, also: [] },
+                { href: "/rete/messaggi", label: tx("nav_requests"), icon: <Inbox size={19} />, badge: unreadCount },
+                { href: "/rete/lavori", label: tx("nav_services"), icon: <Briefcase size={19} />, badge: jobsCount, also: ["/rete/fatture"] },
+                { href: "/rete/profilo", label: tx("nav_profile"), icon: <UserRound size={19} /> },
               ]
             : [
                 // sul telefono le richieste di contatto e «Trova» sono nella Home
-                { href: "/rete/home", label: "Home", icon: <Home size={19} />, badge: unreadCount },
-                { href: "/rete/agenda", label: "Agenda", icon: <CalendarDays size={19} /> },
-                { href: "/rete/posta", label: "Posta", icon: <Mail size={19} />, badge: mailUnread },
-                { href: "/rete/lavori", label: "Servizi", icon: <Briefcase size={19} />, badge: jobsCount, also: ["/rete/fatture"] },
-                { href: "/rete/profilo", label: "Profilo", icon: <UserRound size={19} /> },
+                { href: "/rete/home", label: tx("nav_home"), icon: <Home size={19} />, badge: unreadCount },
+                { href: "/rete/agenda", label: tx("nav_agenda"), icon: <CalendarDays size={19} /> },
+                { href: "/rete/posta", label: tx("nav_mail"), icon: <Mail size={19} />, badge: mailUnread },
+                { href: "/rete/lavori", label: tx("nav_services"), icon: <Briefcase size={19} />, badge: jobsCount, also: ["/rete/fatture"] },
+                { href: "/rete/profilo", label: tx("nav_profile"), icon: <UserRound size={19} /> },
               ]
         }
       />

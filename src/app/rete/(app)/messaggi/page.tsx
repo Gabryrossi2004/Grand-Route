@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { ArrowDownLeft, ArrowUpRight, Mail, Phone } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
-import { kindLabel } from "@/lib/network/kinds";
+import { kindLabelIn } from "@/lib/network/kinds.texts";
+import { getProTexts } from "@/lib/i18n/server";
+import { PARTNER_TEXTS } from "@/components/network/partner.texts";
 import CollabList, { type CollabRow } from "@/components/network/CollabList";
 
 type Row = {
@@ -11,26 +13,27 @@ type Row = {
 
 // Richieste ricevute (con i recapiti di chi ha scritto) e inviate
 export default async function NetworkMessages() {
+  const { t, lang, locale } = await getProTexts(PARTNER_TEXTS);
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("network_inbox");
   const rows = (data ?? []) as Row[];
   const { data: collabData } = await supabase.rpc("network_collab_list");
   const collabs = ((collabData ?? []) as CollabRow[]).filter((c) => c.status !== "annullata");
   if (!error && rows.some((r) => r.direction === "ricevuta" && !r.read_at)) await supabase.rpc("network_mark_all_read");
-  const fmt = (d: string) => new Date(d).toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
+  const fmt = (d: string) => new Date(d).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" });
 
   return (
     <div>
-      <p className="eyebrow">Partner</p>
-      <h1 className="mt-1 text-3xl text-gr-primary">Richieste e collaborazioni</h1>
-      <p className="mt-2 text-base text-slate-600">Chi ti scrive lascia i suoi recapiti: rispondi direttamente per email o telefono.</p>
+      <p className="eyebrow">{t("partner")}</p>
+      <h1 className="mt-1 text-3xl text-gr-primary">{t("requestsTitle")}</h1>
+      <p className="mt-2 text-base text-slate-600">{t("requestsIntro")}</p>
       <CollabList rows={collabs} />
-      {rows.length > 0 && <h2 className="mt-8 text-xl font-semibold text-gr-primary">Richieste di contatto</h2>}
+      {rows.length > 0 && <h2 className="mt-8 text-xl font-semibold text-gr-primary">{t("contactRequests")}</h2>}
       {error ? (
-        <p className="mt-6 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">Per attivare la sezione Partner serve l&apos;aggiornamento del database (migrazione 0061).</p>
+        <p className="mt-6 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">{t("needs0061short")}</p>
       ) : rows.length === 0 ? (
         collabs.length > 0 ? null : <div className="mt-6 rounded-2xl border border-dashed border-gr-line bg-white/60 p-8 text-center text-slate-600">
-          Nessuna richiesta per ora. <Link href="/rete" className="font-semibold text-gr-primary underline">Cerca un professionista</Link> per scrivere per primo.
+          {t("noRequests")} <Link href="/rete" className="font-semibold text-gr-primary underline">{t("searchPro")}</Link> {t("writeFirst")}
         </div>
       ) : (
         <div className="mt-6 grid gap-3">
@@ -39,9 +42,9 @@ export default async function NetworkMessages() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="flex items-center gap-2 text-base font-semibold text-gr-primary">
                   {r.direction === "ricevuta" ? <ArrowDownLeft size={16} className="text-emerald-600" /> : <ArrowUpRight size={16} className="text-slate-400" />}
-                  {r.direction === "ricevuta" ? "Da " : "A "}
+                  {r.direction === "ricevuta" ? t("from") : t("to")}
                   <Link href={`/rete/${r.other_user}`} className="hover:underline">{r.other_name}</Link>
-                  <span className="text-xs font-normal text-slate-500">{kindLabel(r.other_kind)}</span>
+                  <span className="text-xs font-normal text-slate-500">{kindLabelIn(r.other_kind, lang)}</span>
                 </p>
                 <span className="text-xs text-slate-500">{fmt(r.created_at)}</span>
               </div>
