@@ -7,9 +7,10 @@ import { Check, CheckCheck, CloudRain, Loader2, MapPin, MessageSquare, Phone, Us
 import { confirmOrder } from "@/lib/actions/orders";
 import { markReconfirmReceived } from "@/lib/actions/agenda";
 import { PHASES, fmtDate, fmtMoney } from "@/lib/orders/shared";
-import { kindLabel } from "@/lib/network/kinds";
+import { kindLabelIn } from "@/lib/network/kinds.texts";
+import { SERVICE_TEXTS } from "@/components/network/service.texts";
 import ServiceActions from "@/components/network/ServiceActions";
-import { useTexts } from "@/components/I18nProvider";
+import { useI18n, useTexts } from "@/components/I18nProvider";
 import { ORDERS_TEXTS } from "@/components/orders/orders.texts";
 import { mapsLink, needsReconfirm, telLink, waitingForMe, type AgendaRow } from "@/lib/network/agenda";
 
@@ -17,6 +18,8 @@ import { mapsLink, needsReconfirm, telLink, waitingForMe, type AgendaRow } from 
 // (conferma, chiama, mappa, messaggi) che si premono bene anche col pollice.
 export default function ServiceCard({ row, me, today, showDate = false }: { row: AgendaRow; me: string; today: string; showDate?: boolean }) {
   const tOrd = useTexts(ORDERS_TEXTS);
+  const t = useTexts(SERVICE_TEXTS);
+  const { lang, locale } = useI18n();
   const router = useRouter();
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -33,8 +36,8 @@ export default function ServiceCard({ row, me, today, showDate = false }: { row:
     <article className={`rounded-2xl border bg-white p-4 shadow-sm ${waiting ? "border-gr-accent-strong" : "border-gr-line"}`}>
       <div className="flex items-start gap-3">
         <div className="w-16 shrink-0 rounded-xl bg-gr-cream px-1 py-2 text-center">
-          {showDate && <p className="text-[11px] font-semibold uppercase text-gr-muted-3">{fmtDate(row.service_date, { weekday: "short", day: "numeric" })}</p>}
-          <p className={time ? "text-lg font-semibold leading-tight text-gr-primary" : "text-xs font-semibold leading-tight text-gr-primary"}>{time ?? (multiDay ? "Più giorni" : "Orario da definire")}</p>
+          {showDate && <p className="text-[11px] font-semibold uppercase text-gr-muted-3">{fmtDate(row.service_date, { weekday: "short", day: "numeric" }, locale)}</p>}
+          <p className={time ? "text-lg font-semibold leading-tight text-gr-primary" : "text-xs font-semibold leading-tight text-gr-primary"}>{time ?? (multiDay ? t("multiDay") : t("timeTbc"))}</p>
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -43,7 +46,7 @@ export default function ServiceCard({ row, me, today, showDate = false }: { row:
             </span>
             <span className="text-sm font-semibold text-gr-primary">{fmtMoney(row.amount, row.currency)}</span>
             {row.status === "confermato" && row.reconfirmed && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800"><CheckCheck size={13} /> Riconfermato</span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800"><CheckCheck size={13} /> {t("reconfirmed")}</span>
             )}
             {row.role === "seller" && row.status === "confermato" && row.reconfirmed && row.service_date >= today && (
               <button
@@ -59,41 +62,41 @@ export default function ServiceCard({ row, me, today, showDate = false }: { row:
                 }
                 className="text-xs font-medium text-slate-500 underline"
               >
-                Togli
+                {t("remove")}
               </button>
             )}
             {askedReconfirm && (
-              <span className="rounded-full border border-amber-300 px-2.5 py-0.5 text-xs font-medium text-amber-800">In attesa di riconferma</span>
+              <span className="rounded-full border border-amber-300 px-2.5 py-0.5 text-xs font-medium text-amber-800">{t("awaitingReconfirm")}</span>
             )}
           </div>
           <p className="mt-1 text-base font-semibold leading-snug text-slate-900">{row.title}</p>
           <p className="text-sm text-slate-600">
-            {row.role === "seller" ? "Per " : "Da "}
-            <span className="font-medium text-slate-800">{row.counterpart_name}</span> · {kindLabel(row.counterpart_kind)}
+            {row.role === "seller" ? t("for") : t("from")}
+            <span className="font-medium text-slate-800">{row.counterpart_name}</span> · {kindLabelIn(row.counterpart_kind, lang)}
           </p>
           <div className="mt-1.5 space-y-0.5 text-sm text-slate-600">
             {row.place && <p className="flex items-start gap-1.5"><MapPin size={14} className="mt-0.5 shrink-0 text-gr-accent-strong" /> {row.place}</p>}
             {(row.pax || row.lead_name) && (
               <p className="flex items-start gap-1.5">
                 <Users size={14} className="mt-0.5 shrink-0 text-gr-accent-strong" />
-                {[row.pax ? `${row.pax} ${row.pax === 1 ? "persona" : "persone"}` : null, row.lead_name ? `rif. ${row.lead_name}` : null].filter(Boolean).join(" · ")}
+                {[row.pax ? (row.pax === 1 ? t("person1") : t("personN", { n: row.pax })) : null, row.lead_name ? t("ref", { name: row.lead_name }) : null].filter(Boolean).join(" · ")}
               </p>
             )}
-            {multiDay && <p className="text-xs text-slate-500">Fino al {fmtDate(row.end_date, { weekday: "short", day: "numeric", month: "short" })}</p>}
-            {row.reference && <p className="text-xs text-slate-500">Riferimento: {row.reference}</p>}
+            {multiDay && <p className="text-xs text-slate-500">{t("until", { date: fmtDate(row.end_date, { weekday: "short", day: "numeric", month: "short" }, locale) })}</p>}
+            {row.reference && <p className="text-xs text-slate-500">{t("reference", { ref: row.reference })}</p>}
           </div>
         </div>
       </div>
       {row.dietary && (
         <p className="mt-2 flex items-start gap-2 rounded-lg border border-gr-accent-strong bg-[#fff8ea] px-3 py-2 text-sm text-slate-800">
           <Utensils size={15} className="mt-0.5 shrink-0 text-[#9a6412]" aria-hidden />
-          <span><strong>Allergie e diete:</strong> {row.dietary}</span>
+          <span><strong>{t("diets")}</strong> {row.dietary}</span>
         </p>
       )}
       {row.weather_policy && (
         <p className="mt-2 flex items-start gap-2 rounded-lg bg-sky-50 px-3 py-2 text-sm text-slate-800">
           <CloudRain size={15} className="mt-0.5 shrink-0 text-sky-700" aria-hidden />
-          <span><strong>Maltempo:</strong> {row.weather_policy}</span>
+          <span><strong>{t("weather")}</strong> {row.weather_policy}</span>
         </p>
       )}
       {row.details && <p className="mt-2 line-clamp-3 whitespace-pre-line rounded-lg bg-gr-paper px-3 py-2 text-sm text-slate-700">{row.details}</p>}
@@ -113,7 +116,7 @@ export default function ServiceCard({ row, me, today, showDate = false }: { row:
             }
             className={`${action} w-full bg-emerald-600 text-white sm:w-auto`}
           >
-            {pending ? <Loader2 size={16} className="animate-spin" /> : <Check size={16} />} Conferma
+            {pending ? <Loader2 size={16} className="animate-spin" /> : <Check size={16} />} {t("confirm")}
           </button>
         )}
         {askedReconfirm && (
@@ -130,21 +133,21 @@ export default function ServiceCard({ row, me, today, showDate = false }: { row:
             }
             className={`${action} w-full border border-emerald-600 text-emerald-700 hover:bg-emerald-50 sm:w-auto`}
           >
-            {pending ? <Loader2 size={16} className="animate-spin" /> : <CheckCheck size={16} />} Riconferma ricevuta
+            {pending ? <Loader2 size={16} className="animate-spin" /> : <CheckCheck size={16} />} {t("reconfirmReceived")}
           </button>
         )}
         {row.counterpart_phone && (
           <a href={telLink(row.counterpart_phone)} className={`${action} border border-gr-line bg-white text-gr-primary transition hover:border-gr-accent-strong hover:bg-gr-cream active:scale-[0.97]`}>
-            <Phone size={16} /> Chiama
+            <Phone size={16} /> {t("call")}
           </a>
         )}
         {row.place && (
           <a href={mapsLink(row.place)} target="_blank" rel="noopener noreferrer" className={`${action} border border-gr-line bg-white text-gr-primary transition hover:border-gr-accent-strong hover:bg-gr-cream active:scale-[0.97]`}>
-            <MapPin size={16} /> Mappa
+            <MapPin size={16} /> {t("map")}
           </a>
         )}
         <Link href={openHref} className={`${action} border border-gr-line bg-white text-gr-primary transition hover:border-gr-accent-strong hover:bg-gr-cream active:scale-[0.97]`}>
-          <MessageSquare size={16} /> {row.thread_id ? "Messaggi" : "Dettagli"}
+          <MessageSquare size={16} /> {row.thread_id ? t("messages") : t("details")}
         </Link>
       </div>
       <ServiceActions row={{ ...row, done: !!row.done }} today={today} />

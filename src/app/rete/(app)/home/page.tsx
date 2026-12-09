@@ -17,6 +17,7 @@ export async function generateMetadata() {
 export default async function SupplierHome({ searchParams }: { searchParams: Promise<{ iniziare?: string }> }) {
   const user = await getNetworkUser();
   if (!user) redirect("/professionisti?next=/rete/home");
+  const { lang, locale } = await getProTexts(PARTNER_TEXTS);
   const supabase = await createClient();
   const today = todayRome();
   // «Per iniziare» riaperta dal link sotto il titolo
@@ -53,6 +54,8 @@ export default async function SupplierHome({ searchParams }: { searchParams: Pro
       docs={(docs as { expired?: number; soon?: number; total?: number } | null) ?? null}
       onboarding={(onboarding as OnboardingStatus | null) ?? null}
       reopenStart={reopenStart}
+      lang={lang}
+      locale={locale}
       pendingAgencies={((drafts ?? []) as { sent_at: string | null }[]).filter((d) => !d.sent_at).length}
     />
   );

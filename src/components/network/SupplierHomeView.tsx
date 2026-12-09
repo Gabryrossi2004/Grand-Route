@@ -6,6 +6,9 @@ import { dayLabel, onDay, waitingForMe, type AgendaRow } from "@/lib/network/age
 import { greetingFor, type AccountingBriefingData } from "@/lib/agencyBriefing";
 import WelcomeZefiro from "@/components/WelcomeZefiro";
 import InstallApp from "@/components/network/InstallApp";
+import { makeT } from "@/lib/i18n/texts";
+import type { Lang } from "@/lib/i18n";
+import { SUPPLIER_HOME_TEXTS } from "@/components/network/supplierHome.texts";
 import { progressOf, shouldShowWelcome, supplierSteps, type OnboardingStatus } from "@/lib/onboarding";
 
 type Tile = { label: string; count: number; href: string; icon: React.ReactNode; urgent?: boolean };
@@ -26,10 +29,13 @@ export type SupplierHomeData = {
   pendingAgencies: number;
   onboarding: OnboardingStatus | null;
   reopenStart: boolean;
+  lang?: Lang;
+  locale?: string;
 };
 
 // Home del fornitore (guida, autista, struttura…): cosa c'è oggi, cosa aspetta una risposta, cosa fatturare.
-export default function SupplierHomeView({ me, today, hour, agendaError, agenda, acc, profile, filesCount, unread, collab, mail, docs, pendingAgencies, onboarding, reopenStart }: SupplierHomeData) {
+export default function SupplierHomeView({ me, today, hour, agendaError, agenda, acc, profile, filesCount, unread, collab, mail, docs, pendingAgencies, onboarding, reopenStart, lang = "it", locale = "it-IT" }: SupplierHomeData) {
+  const tx = makeT(SUPPLIER_HOME_TEXTS, lang);
   const steps = onboarding ? supplierSteps(onboarding) : [];
   const showWelcome = !!onboarding && shouldShowWelcome(onboarding, steps, reopenStart);
   const user = { id: me };
@@ -46,17 +52,17 @@ export default function SupplierHomeView({ me, today, hour, agendaError, agenda,
   const p = profile as { business_name?: string; status?: string; cover_path?: string | null; logo_path?: string | null; tagline?: string | null; gallery?: string[] | null; listed?: boolean } | null;
 
   const tiles: Tile[] = [
-    { label: toConfirm.length === 1 ? "richiesta da confermare" : "richieste da confermare", count: toConfirm.length, href: "#da-confermare", icon: <ClipboardList size={20} />, urgent: true },
-    { label: (docs?.expired ?? 0) === 1 ? "documento scaduto" : "documenti scaduti", count: docs?.expired ?? 0, href: "/rete/documenti", icon: <ShieldAlert size={20} />, urgent: true },
-    { label: (docs?.soon ?? 0) === 1 ? "documento in scadenza" : "documenti in scadenza", count: docs?.soon ?? 0, href: "/rete/documenti", icon: <ShieldAlert size={20} /> },
-    { label: "variazioni contestate", count: a?.extras_contested ?? 0, href: "/rete/lavori", icon: <ClipboardList size={20} />, urgent: true },
-    { label: (a?.to_collect ?? []).length === 1 ? "fattura scaduta non pagata" : "fatture scadute non pagate", count: (a?.to_collect ?? []).length, href: "/rete/fatture", icon: <Receipt size={20} />, urgent: true },
-    { label: (a?.billable ?? 0) === 1 ? "servizio da fatturare" : "servizi da fatturare", count: a?.billable ?? 0, href: "/rete/lavori", icon: <FileText size={20} /> },
-    { label: (a?.drafts ?? 0) === 1 ? "fattura in bozza" : "fatture in bozza", count: a?.drafts ?? 0, href: "/rete/fatture", icon: <FileText size={20} /> },
-    { label: pendingAgencies === 1 ? "agenzia da sollecitare per la riconferma" : "agenzie da sollecitare per la riconferma", count: pendingAgencies, href: "/rete/agenda#riconferme", icon: <Mail size={20} />, urgent: true },
-    { label: "messaggi da leggere", count: typeof mail === "number" ? mail : 0, href: "/rete/posta", icon: <Mail size={20} /> },
+    { label: toConfirm.length === 1 ? tx("toConfirm1") : tx("toConfirmN"), count: toConfirm.length, href: "#da-confermare", icon: <ClipboardList size={20} />, urgent: true },
+    { label: (docs?.expired ?? 0) === 1 ? tx("expired1") : tx("expiredN"), count: docs?.expired ?? 0, href: "/rete/documenti", icon: <ShieldAlert size={20} />, urgent: true },
+    { label: (docs?.soon ?? 0) === 1 ? tx("soon1") : tx("soonN"), count: docs?.soon ?? 0, href: "/rete/documenti", icon: <ShieldAlert size={20} /> },
+    { label: tx("contested"), count: a?.extras_contested ?? 0, href: "/rete/lavori", icon: <ClipboardList size={20} />, urgent: true },
+    { label: (a?.to_collect ?? []).length === 1 ? tx("overdue1") : tx("overdueN"), count: (a?.to_collect ?? []).length, href: "/rete/fatture", icon: <Receipt size={20} />, urgent: true },
+    { label: (a?.billable ?? 0) === 1 ? tx("billable1") : tx("billableN"), count: a?.billable ?? 0, href: "/rete/lavori", icon: <FileText size={20} /> },
+    { label: (a?.drafts ?? 0) === 1 ? tx("draft1") : tx("draftN"), count: a?.drafts ?? 0, href: "/rete/fatture", icon: <FileText size={20} /> },
+    { label: pendingAgencies === 1 ? tx("chase1") : tx("chaseN"), count: pendingAgencies, href: "/rete/agenda#riconferme", icon: <Mail size={20} />, urgent: true },
+    { label: tx("unreadMail"), count: typeof mail === "number" ? mail : 0, href: "/rete/posta", icon: <Mail size={20} /> },
     {
-      label: "richieste di contatto o collaborazione",
+      label: tx("contactReq"),
       count: (typeof unread === "number" ? unread : 0) + (typeof collab === "number" ? collab : 0),
       href: "/rete/messaggi",
       icon: <Inbox size={20} />,
@@ -66,12 +72,12 @@ export default function SupplierHomeView({ me, today, hour, agendaError, agenda,
   // Vetrina: cosa manca per essere scelti dalle agenzie
   const checks = p
     ? [
-        { ok: p.status === "verificato", label: p.status === "in_verifica" ? "Profilo in verifica dal team" : "Profilo verificato" },
-        { ok: !!p.cover_path, label: "Foto di copertina" },
-        { ok: !!p.logo_path, label: "Logo o foto profilo" },
-        { ok: !!p.tagline, label: "Slogan di una riga" },
-        { ok: (p.gallery ?? []).length >= 3, label: "Almeno 3 foto nella galleria" },
-        { ok: (filesCount ?? 0) > 0, label: "Almeno un listino" },
+        { ok: p.status === "verificato", label: p.status === "in_verifica" ? tx("chkVerifying") : tx("chkVerified") },
+        { ok: !!p.cover_path, label: tx("chkCover") },
+        { ok: !!p.logo_path, label: tx("chkLogo") },
+        { ok: !!p.tagline, label: tx("chkTagline") },
+        { ok: (p.gallery ?? []).length >= 3, label: tx("chkGallery") },
+        { ok: (filesCount ?? 0) > 0, label: tx("chkPriceList") },
       ]
     : [];
   const missing = checks.filter((c) => !c.ok).length;
@@ -79,21 +85,21 @@ export default function SupplierHomeView({ me, today, hour, agendaError, agenda,
   return (
     <div className="space-y-7">
       <div>
-        <p className="eyebrow">{dayLabel(today, { weekday: "long", day: "numeric", month: "long" })}</p>
+        <p className="eyebrow">{dayLabel(today, { weekday: "long", day: "numeric", month: "long" }, locale)}</p>
         <h1 className="mt-1 text-3xl text-gr-primary sm:text-4xl">
-          {greetingFor(hour)}
+          {greetingFor(hour, lang)}
           {p?.business_name ? `, ${p.business_name}` : ""}
         </h1>
       </div>
 
       {showWelcome && <WelcomeZefiro steps={steps} reopen={reopenStart} />}
       {!showWelcome && onboarding && !progressOf(steps).complete && (
-        <Link href="/rete/home?iniziare=1" className="inline-block text-xs font-medium text-gr-muted hover:text-gr-primary hover:underline">Rivedi i primi passi con Zefiro</Link>
+        <Link href="/rete/home?iniziare=1" className="inline-block text-xs font-medium text-gr-muted hover:text-gr-primary hover:underline">{tx("reviewSteps")}</Link>
       )}
 
       {agendaError && (
         <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">
-          Per vedere i servizi qui serve l&apos;aggiornamento del database (migrazione 0069, in Supabase → SQL Editor). Intanto li trovi in Servizi.
+          {tx("needs0069")}
         </p>
       )}
 
@@ -101,7 +107,7 @@ export default function SupplierHomeView({ me, today, hour, agendaError, agenda,
       <section>
         {tiles.length === 0 ? (
           <p className="flex items-center gap-2 rounded-2xl border border-gr-line bg-white px-4 py-3 text-base text-slate-700">
-            <CheckCircle2 size={20} className="shrink-0 text-emerald-600" /> Nessuna richiesta in sospeso: è tutto in ordine.
+            <CheckCircle2 size={20} className="shrink-0 text-emerald-600" /> {tx("allClear")}
           </p>
         ) : (
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
@@ -126,7 +132,7 @@ export default function SupplierHomeView({ me, today, hour, agendaError, agenda,
 
       {toConfirm.length > 0 && (
         <section id="da-confermare" className="scroll-mt-24">
-          <h2 className="mb-2 text-lg font-semibold text-gr-primary">Da confermare</h2>
+          <h2 className="mb-2 text-lg font-semibold text-gr-primary">{tx("toConfirmTitle")}</h2>
           <div className="space-y-3">
             {toConfirm.map((r) => (
               <ServiceCard key={r.id} row={r} me={user.id} today={today} showDate />
@@ -137,8 +143,8 @@ export default function SupplierHomeView({ me, today, hour, agendaError, agenda,
 
       {toMarkDone.length > 0 && (
         <section id="da-segnare" className="scroll-mt-24">
-          <h2 className="mb-1 text-lg font-semibold text-gr-primary">Da segnare come svolti</h2>
-          <p className="mb-2 text-sm text-slate-600">Conferma i servizi che hai fatto: l&apos;agenzia lo vede e puoi poi fatturarli.</p>
+          <h2 className="mb-1 text-lg font-semibold text-gr-primary">{tx("toMarkTitle")}</h2>
+          <p className="mb-2 text-sm text-slate-600">{tx("toMarkIntro")}</p>
           <div className="space-y-3">
             {toMarkDone.map((r) => (
               <ServiceCard key={r.id} row={r} me={user.id} today={today} showDate />
@@ -149,20 +155,20 @@ export default function SupplierHomeView({ me, today, hour, agendaError, agenda,
 
       <section>
         <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h2 className="text-lg font-semibold text-gr-primary">Oggi</h2>
+          <h2 className="text-lg font-semibold text-gr-primary">{tx("today")}</h2>
           <span className="flex items-center gap-4">
             {todayRows.length > 0 && (
               <Link href="/rete/giorno" className="inline-flex min-h-9 items-center gap-1 text-sm font-semibold text-gr-primary underline">
-                <ClipboardList size={15} /> Foglio del giorno
+                <ClipboardList size={15} /> {tx("daySheet")}
               </Link>
             )}
             <Link href="/rete/agenda" className="inline-flex min-h-9 items-center gap-1 text-sm font-medium text-gr-primary underline">
-              <CalendarDays size={15} /> Agenda
+              <CalendarDays size={15} /> {tx("agenda")}
             </Link>
           </span>
         </div>
         {todayRows.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-gr-line bg-white/60 px-4 py-4 text-sm text-slate-600">Oggi non hai servizi in programma.</p>
+          <p className="rounded-2xl border border-dashed border-gr-line bg-white/60 px-4 py-4 text-sm text-slate-600">{tx("nothingToday")}</p>
         ) : (
           <div className="space-y-3">
             {todayRows.map((r) => (
@@ -174,11 +180,11 @@ export default function SupplierHomeView({ me, today, hour, agendaError, agenda,
 
       {upcoming.length > 0 && (
         <section>
-          <h2 className="mb-2 text-lg font-semibold text-gr-primary">Prossimi 7 giorni</h2>
+          <h2 className="mb-2 text-lg font-semibold text-gr-primary">{tx("next7")}</h2>
           <div className="space-y-4">
             {upcoming.map((g) => (
               <div key={g.day}>
-                <p className="mb-1.5 text-sm font-semibold capitalize text-slate-600">{dayLabel(g.day)}</p>
+                <p className="mb-1.5 text-sm font-semibold capitalize text-slate-600">{dayLabel(g.day, undefined, locale)}</p>
                 <div className="space-y-3">
                   {g.items.map((r) => (
                     <ServiceCard key={r.id} row={r} me={user.id} today={today} />
@@ -188,15 +194,15 @@ export default function SupplierHomeView({ me, today, hour, agendaError, agenda,
             ))}
           </div>
           <Link href="/rete/agenda" className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-gr-primary">
-            Apri l&apos;agenda completa <ArrowRight size={15} />
+            {tx("fullAgenda")} <ArrowRight size={15} />
           </Link>
         </section>
       )}
 
       {p && missing > 0 && (
         <section className="rounded-2xl border border-gr-line bg-white p-4">
-          <h2 className="flex items-center gap-2 text-lg font-semibold text-gr-primary"><BadgeCheck size={19} /> La tua vetrina</h2>
-          <p className="mt-1 text-sm text-slate-600">Le agenzie scelgono più volentieri chi ha una scheda completa. Ti mancano {missing === 1 ? "1 cosa" : `${missing} cose`}:</p>
+          <h2 className="flex items-center gap-2 text-lg font-semibold text-gr-primary"><BadgeCheck size={19} /> {tx("showcase")}</h2>
+          <p className="mt-1 text-sm text-slate-600">{missing === 1 ? tx("missing1") : tx("missingN", { n: missing })}</p>
           <ul className="mt-2 grid gap-1.5 text-sm sm:grid-cols-2">
             {checks.map((c) => (
               <li key={c.label} className={`flex items-center gap-2 ${c.ok ? "text-slate-500" : "font-medium text-slate-800"}`}>
@@ -205,16 +211,16 @@ export default function SupplierHomeView({ me, today, hour, agendaError, agenda,
             ))}
           </ul>
           <Link href="/rete/profilo" className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-gr-primary px-4 text-sm font-semibold text-white hover:bg-gr-primary-dark">
-            Completa il profilo <ArrowRight size={15} />
+            {tx("completeProfile")} <ArrowRight size={15} />
           </Link>
         </section>
       )}
       {!p && (
         <section className="rounded-2xl border border-gr-accent-strong bg-[#fff8ea] p-4">
-          <h2 className="text-lg font-semibold text-gr-primary">Completa il tuo profilo</h2>
-          <p className="mt-1 text-sm text-slate-700">Senza profilo le agenzie non ti trovano nell&apos;elenco dei Partner.</p>
+          <h2 className="text-lg font-semibold text-gr-primary">{tx("completeYourProfile")}</h2>
+          <p className="mt-1 text-sm text-slate-700">{tx("noProfile")}</p>
           <Link href="/rete/profilo" className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-gr-primary px-4 text-sm font-semibold text-white hover:bg-gr-primary-dark">
-            Compila il profilo <ArrowRight size={15} />
+            {tx("fillProfile")} <ArrowRight size={15} />
           </Link>
         </section>
       )}
@@ -223,13 +229,13 @@ export default function SupplierHomeView({ me, today, hour, agendaError, agenda,
 
       <section className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
         {[
-          { href: "/rete/lavori", label: "Registra un servizio", icon: <Plus size={18} /> },
-          { href: "/rete/documenti", label: "Documenti e scadenze", icon: <ShieldCheck size={18} /> },
-          { href: "/rete/fatture", label: "Le mie fatture", icon: <Receipt size={18} /> },
-          { href: "/rete/statistiche", label: "Statistiche e andamento", icon: <BarChart3 size={18} /> },
-          { href: "/rete/messaggi", label: "Richieste e collaborazioni", icon: <Inbox size={18} /> },
-          { href: "/rete", label: "Trova altri partner", icon: <Search size={18} /> },
-          { href: "/rete/invita", label: "Invita un collega: −20% per 3 mesi", icon: <Users size={18} /> },
+          { href: "/rete/lavori", label: tx("q_service"), icon: <Plus size={18} /> },
+          { href: "/rete/documenti", label: tx("q_docs"), icon: <ShieldCheck size={18} /> },
+          { href: "/rete/fatture", label: tx("q_invoices"), icon: <Receipt size={18} /> },
+          { href: "/rete/statistiche", label: tx("q_stats"), icon: <BarChart3 size={18} /> },
+          { href: "/rete/messaggi", label: tx("q_requests"), icon: <Inbox size={18} /> },
+          { href: "/rete", label: tx("q_find"), icon: <Search size={18} /> },
+          { href: "/rete/invita", label: tx("q_invite"), icon: <Users size={18} /> },
         ].map((q) => (
           <Link key={q.href} href={q.href} className="flex min-h-12 items-center gap-2.5 rounded-2xl border border-gr-line bg-white px-4 text-sm font-semibold text-gr-primary transition hover:bg-gr-cream active:scale-[0.98]">
             {q.icon} {q.label}
