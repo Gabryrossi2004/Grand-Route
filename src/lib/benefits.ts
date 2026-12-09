@@ -8,6 +8,13 @@ export const DEFAULT_LEVELS: LoyaltyLevel[] = [
   { name: "Giramondo", min: 1000, perks: "Un servizio in omaggio o uno sconto sul prossimo viaggio, deciso con l'agenzia." },
 ];
 
+// Gli stessi livelli di partenza per un'agenzia che usa il gestionale in inglese
+export const DEFAULT_LEVELS_EN: LoyaltyLevel[] = [
+  { name: "Traveller", min: 0, perks: "Dedicated chat support and an emergency number during the trip." },
+  { name: "Explorer", min: 300, perks: "Priority on exclusive offers and check-in handled by the agency." },
+  { name: "Globetrotter", min: 1000, perks: "A complimentary service or a discount on the next trip, agreed with the agency." },
+];
+
 export function parseLevels(raw: unknown): LoyaltyLevel[] {
   if (!Array.isArray(raw)) return DEFAULT_LEVELS;
   const list = raw
