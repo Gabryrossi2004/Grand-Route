@@ -1,6 +1,8 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { useTexts } from "@/components/I18nProvider";
+import { TRIP_PARTS_TEXTS } from "./tripParts.texts";
 
 export type UploadResult = { ok: true } | { error: string } | void;
 
@@ -19,7 +21,7 @@ type UploadContextValue = {
 
 const UploadStatusContext = createContext<UploadContextValue | null>(null);
 
-// Usato da DropzoneUpload per mostrare "Caricamento…", "Caricata" o l'errore.
+// Usato da DropzoneUpload per mostrare «Caricamento…», «Caricata» o l'errore.
 // Fuori da un UploadForm restituisce null e la zona di caricamento si
 // comporta come prima (serve a quelle che non caricano subito il file).
 export function useUploadStatus() {
@@ -38,6 +40,7 @@ export default function UploadForm({
   children: React.ReactNode;
   className?: string;
 }) {
+  const t = useTexts(TRIP_PARTS_TEXTS);
   const [status, setStatus] = useState<UploadStatus>({ state: "idle" });
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -61,7 +64,7 @@ export default function UploadForm({
     const formData = new FormData(form);
     const file = Array.from(formData.values()).find((value): value is File => value instanceof File);
     if (!file || file.size === 0) {
-      setStatus({ state: "error", message: "Nessun file selezionato." });
+      setStatus({ state: "error", message: t("noFile") });
       settleLater(10000);
       return;
     }
@@ -84,7 +87,7 @@ export default function UploadForm({
       form.reset();
       setStatus({
         state: "error",
-        message: "Caricamento non riuscito. Controlla la connessione e riprova.",
+        message: t("uploadFailed"),
       });
       settleLater(10000);
     }

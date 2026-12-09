@@ -5,8 +5,11 @@ import { CheckSquare, Square, Trash2 } from "lucide-react";
 import type { TripChecklistItem } from "@/lib/types";
 import ExpandableSection from "@/components/ExpandableSection";
 import { addChecklistItem, deleteChecklistItem, toggleChecklistItem } from "@/app/dashboard/trips/[id]/actions";
+import { useTexts } from "@/components/I18nProvider";
+import { TRIP_PARTS_TEXTS } from "./tripParts.texts";
 
 export default function TripChecklist({ tripId, items: initialItems }: { tripId: string; items: TripChecklistItem[] }) {
+  const t = useTexts(TRIP_PARTS_TEXTS);
   const [items, setItems] = useState(initialItems);
   const [label, setLabel] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -53,7 +56,7 @@ export default function TripChecklist({ tripId, items: initialItems }: { tripId:
 
   return (
     <ExpandableSection
-      title="Promemoria"
+      title={t("reminders")}
       badge={
         pending > 0 && (
           <span className="rounded-full bg-gr-primary px-2 py-0.5 text-[10px] font-semibold normal-case tracking-normal text-white">
@@ -63,11 +66,11 @@ export default function TripChecklist({ tripId, items: initialItems }: { tripId:
       }
     >
       <p className="mb-3 text-sm text-slate-500">
-        Una checklist privata, visibile solo a te: non appare mai sulla pagina del cliente.
+        {t("remindersIntro")}
       </p>
 
       {sorted.length === 0 ? (
-        <p className="mb-3 text-sm text-slate-500">Nessun promemoria ancora.</p>
+        <p className="mb-3 text-sm text-slate-500">{t("noReminders")}</p>
       ) : (
         <ul className="mb-3 flex flex-col gap-1">
           {sorted.map((item) => (
@@ -78,7 +81,7 @@ export default function TripChecklist({ tripId, items: initialItems }: { tripId:
               <button
                 type="button"
                 onClick={() => handleToggle(item)}
-                title={item.done ? "Segna come da fare" : "Segna come fatto"}
+                title={item.done ? t("markTodo") : t("markDone")}
                 className="flex shrink-0 items-center text-slate-500 transition hover:text-gr-primary disabled:opacity-40"
                 disabled={item.id.startsWith("temp-")}
               >
@@ -94,7 +97,7 @@ export default function TripChecklist({ tripId, items: initialItems }: { tripId:
               <button
                 type="button"
                 onClick={() => handleDelete(item)}
-                title="Elimina promemoria"
+                title={t("deleteReminder")}
                 className="shrink-0 rounded-md p-1 text-slate-300 opacity-0 transition hover:bg-red-50 hover:text-red-500 group-hover:opacity-100 disabled:opacity-0"
                 disabled={item.id.startsWith("temp-")}
               >
@@ -110,7 +113,7 @@ export default function TripChecklist({ tripId, items: initialItems }: { tripId:
           value={label}
           onChange={(e) => setLabel(e.target.value)}
           type="text"
-          placeholder="Nuovo promemoria (es. Richiedere saldo)"
+          placeholder={t("newReminder")}
           required
           className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-gr-accent focus:ring-2 focus:ring-gr-sand"
         />
@@ -119,7 +122,7 @@ export default function TripChecklist({ tripId, items: initialItems }: { tripId:
           disabled={submitting}
           className="shrink-0 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60"
         >
-          + Aggiungi
+          {t("add")}
         </button>
       </form>
     </ExpandableSection>

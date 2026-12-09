@@ -3,11 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Calendar, X } from "lucide-react";
 import MiniDatePicker, { type PickerPosition } from "@/components/MiniDatePicker";
+import { useI18n, useTexts } from "@/components/I18nProvider";
+import { TRIP_PARTS_TEXTS } from "./tripParts.texts";
 
-function formatDisplay(value: string) {
+function formatDisplay(value: string, locale: string) {
   const [y, m, d] = value.split("-").map(Number);
   if (!y || !m || !d) return "";
-  return new Date(y, m - 1, d).toLocaleDateString("it-IT", { day: "numeric", month: "short", year: "numeric" });
+  return new Date(y, m - 1, d).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
 }
 
 const POPOVER_WIDTH = 304; // 19rem
@@ -24,7 +26,7 @@ export default function DateField({
   value,
   onChange,
   className,
-  placeholder = "Scegli una data",
+  placeholder,
   openAt,
   highlightFrom,
   highlightTo,
@@ -40,6 +42,8 @@ export default function DateField({
   highlightFrom?: string | null;
   highlightTo?: string | null;
 }) {
+  const t = useTexts(TRIP_PARTS_TEXTS);
+  const { locale } = useI18n();
   const [inner, setInner] = useState(defaultValue ?? "");
   const current = value ?? inner;
   const [open, setOpen] = useState(false);
@@ -89,15 +93,15 @@ export default function DateField({
       >
         <Calendar size={15} className="shrink-0 text-slate-500" />
         <span className={`min-w-0 flex-1 truncate ${current ? "text-slate-900" : "text-slate-500"}`}>
-          {current ? formatDisplay(current) : placeholder}
+          {current ? formatDisplay(current, locale) : (placeholder ?? t("pickDate"))}
         </span>
       </button>
       {current && (
         <button
           type="button"
           onClick={() => setValue("")}
-          title="Cancella la data"
-          aria-label="Cancella la data"
+          title={t("clearDate")}
+          aria-label={t("clearDate")}
           className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-slate-300 transition hover:bg-slate-100 hover:text-slate-600"
         >
           <X size={13} />

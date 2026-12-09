@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useI18n, useTexts } from "@/components/I18nProvider";
+import { TRIP_PARTS_TEXTS } from "./tripParts.texts";
 
-const WEEKDAY_LABELS = ["Lu", "Ma", "Me", "Gi", "Ve", "Sa", "Do"];
-const MONTH_LABELS = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
 
 // Formatta usando i componenti locali della data (anno/mese/giorno così come
 // l'ha costruita "new Date(year, month, day)"), MAI passando per
@@ -52,6 +52,10 @@ export default function MiniDatePicker({
   fixedPos?: PickerPosition;
   ignoreRef?: React.RefObject<HTMLElement | null>;
 }) {
+  const t = useTexts(TRIP_PARTS_TEXTS);
+  const { locale } = useI18n();
+  const WEEKDAY_LABELS = t("weekdays2").split(",");
+  const MONTH_LABELS = t("monthsShort").split(",");
   const [selected, setSelected] = useState<string | null>(initialDate);
   const [view, setView] = useState<View>("days");
   const containerRef = useRef<HTMLDivElement>(null);
@@ -91,7 +95,7 @@ export default function MiniDatePicker({
   for (let i = 0; i < startWeekday; i++) cells.push(null);
   for (let d = 1; d <= daysInMonth; d++) cells.push(new Date(year, month, d));
 
-  const monthName = viewDate.toLocaleDateString("it-IT", { month: "long" });
+  const monthName = viewDate.toLocaleDateString(locale, { month: "long" });
   const todayKey = toDateKey(today);
 
   function pick(key: string) {
@@ -130,7 +134,7 @@ export default function MiniDatePicker({
               <button
                 type="button"
                 onClick={() => setViewDate(new Date(year, month - 1, 1))}
-                title="Mese precedente"
+                title={t("prevMonth")}
                 className={navButton}
               >
                 <ChevronLeft size={17} />
@@ -138,7 +142,7 @@ export default function MiniDatePicker({
               <button
                 type="button"
                 onClick={() => setViewDate(new Date(year, month + 1, 1))}
-                title="Mese successivo"
+                title={t("nextMonth")}
                 className={navButton}
               >
                 <ChevronRight size={17} />
@@ -152,10 +156,10 @@ export default function MiniDatePicker({
               {year}
             </button>
             <div className="flex items-center gap-0.5">
-              <button type="button" onClick={() => setViewDate(new Date(year - 1, month, 1))} className={navButton} title="Anno precedente">
+              <button type="button" onClick={() => setViewDate(new Date(year - 1, month, 1))} className={navButton} title={t("prevYear")}>
                 <ChevronLeft size={17} />
               </button>
-              <button type="button" onClick={() => setViewDate(new Date(year + 1, month, 1))} className={navButton} title="Anno successivo">
+              <button type="button" onClick={() => setViewDate(new Date(year + 1, month, 1))} className={navButton} title={t("nextYear")}>
                 <ChevronRight size={17} />
               </button>
             </div>
@@ -167,10 +171,10 @@ export default function MiniDatePicker({
               {yearPage} – {yearPage + 11}
             </p>
             <div className="flex items-center gap-0.5">
-              <button type="button" onClick={() => setYearPage(yearPage - 12)} className={navButton} title="Anni precedenti">
+              <button type="button" onClick={() => setYearPage(yearPage - 12)} className={navButton} title={t("prevYears")}>
                 <ChevronLeft size={17} />
               </button>
-              <button type="button" onClick={() => setYearPage(yearPage + 12)} className={navButton} title="Anni successivi">
+              <button type="button" onClick={() => setYearPage(yearPage + 12)} className={navButton} title={t("nextYears")}>
                 <ChevronRight size={17} />
               </button>
             </div>
@@ -270,7 +274,7 @@ export default function MiniDatePicker({
               onClick={() => pick(todayKey)}
               className="rounded-lg px-2 py-1.5 text-sm font-medium text-gr-primary transition hover:bg-gr-cream"
             >
-              Oggi
+              {t("today")}
             </button>
             {onClear && (
               <button
@@ -278,7 +282,7 @@ export default function MiniDatePicker({
                 onClick={onClear}
                 className="rounded-lg px-2 py-1.5 text-sm font-medium text-slate-500 transition hover:bg-slate-50 hover:text-slate-600"
               >
-                Cancella
+                {t("clear")}
               </button>
             )}
           </>
@@ -291,7 +295,7 @@ export default function MiniDatePicker({
                 onClick={onCancel}
                 className="rounded-md px-3 py-1.5 text-sm font-medium text-slate-500 hover:bg-slate-50"
               >
-                Annulla
+                {t("cancel")}
               </button>
               <button
                 type="button"
@@ -299,7 +303,7 @@ export default function MiniDatePicker({
                 onClick={() => selected && onConfirm(selected)}
                 className="rounded-md bg-gr-primary px-3 py-1.5 text-sm font-semibold text-white hover:bg-gr-primary-dark disabled:cursor-not-allowed disabled:opacity-40"
               >
-                Conferma
+                {t("confirm")}
               </button>
             </div>
           </>

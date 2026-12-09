@@ -3,6 +3,8 @@
 import { useState, useTransition } from "react";
 import { Check, Mail, Send, X } from "lucide-react";
 import { sendTripToClient } from "@/lib/actions/sendTrip";
+import { useI18n, useTexts } from "@/components/I18nProvider";
+import { TRIP_PARTS_TEXTS } from "./tripParts.texts";
 
 type Props = {
   tripId: string;
@@ -11,12 +13,14 @@ type Props = {
   notifiedAt: string | null;
 };
 
-const when = (iso: string) =>
-  new Date(iso).toLocaleString("it-IT", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
+const when = (iso: string, locale: string) =>
+  new Date(iso).toLocaleString(locale, { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
 
-// Pulsante "Invia al cliente" con conferma: la mail parte solo dopo aver
-// premuto "Sì, invia" (così non si invia per sbaglio un viaggio ancora in modifica).
+// Pulsante «Invia al cliente» con conferma: la mail parte solo dopo aver
+// premuto «Sì, invia» (così non si invia per sbaglio un viaggio ancora in modifica).
 export default function SendTripToClient({ tripId, clientName, clientEmail, notifiedAt }: Props) {
+  const t = useTexts(TRIP_PARTS_TEXTS);
+  const { locale } = useI18n();
   const [open, setOpen] = useState(false);
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -27,10 +31,10 @@ export default function SendTripToClient({ tripId, clientName, clientEmail, noti
   if (!clientEmail) {
     return (
       <span
-        title="Collega un cliente a questo viaggio e aggiungi la sua email nella scheda cliente"
+        title={t("needClientEmail")}
         className={`${base} cursor-not-allowed border border-slate-200 text-slate-400`}
       >
-        <Mail size={15} /> Invia al cliente
+        <Mail size={15} /> {t("sendToClient")}
       </span>
     );
   }
@@ -61,24 +65,24 @@ export default function SendTripToClient({ tripId, clientName, clientEmail, noti
             className={`${base} border border-gr-primary text-gr-primary hover:bg-gr-primary hover:text-white`}
           >
             <Mail size={15} />
-            {sentAt ? "Invia di nuovo" : "Invia al cliente"}
+            {sentAt ? t("sendAgain") : t("sendToClient")}
           </button>
           {sentAt && (
             <span className="flex items-center gap-1 text-xs font-medium text-green-700">
-              <Check size={13} /> Inviato il {when(sentAt)}
+              <Check size={13} /> {t("sentOn", { date: when(sentAt, locale) })}
             </span>
           )}
         </>
       )}
 
       {open && (
-        <div role="alertdialog" aria-label="Conferma invio al cliente" className="rounded-xl border border-gr-accent bg-gr-cream p-4">
+        <div role="alertdialog" aria-label={t("confirmSendLabel")} className="rounded-xl border border-gr-accent bg-gr-cream p-4">
           <p className="text-sm text-slate-800">
-            Invio il viaggio a <strong>{clientName || "questo cliente"}</strong> ({clientEmail})?
+            {t("sendQuestionA")}<strong>{clientName || t("thisClient")}</strong> ({clientEmail})?
           </p>
           <p className="mt-1 text-xs text-slate-600">
-            Gli arriva una mail con il link al viaggio pubblicato. Se ha già un account, lo trova anche nell&apos;area clienti.
-            {sentAt && " Questo viaggio gli è già stato inviato."}
+            {t("sendInfo")}
+            {sentAt && t("alreadySent")}
           </p>
           {error && <p className="mt-2 text-sm font-medium text-red-600">{error}</p>}
           <div className="mt-3 flex flex-wrap gap-2">
@@ -88,7 +92,7 @@ export default function SendTripToClient({ tripId, clientName, clientEmail, noti
               disabled={pending}
               className={`${base} bg-gr-primary text-white hover:bg-gr-primary-dark disabled:opacity-60`}
             >
-              <Send size={15} /> {pending ? "Invio in corso…" : "Sì, invia"}
+              <Send size={15} /> {pending ? t("sending") : t("yesSend")}
             </button>
             <button
               type="button"
@@ -96,7 +100,7 @@ export default function SendTripToClient({ tripId, clientName, clientEmail, noti
               disabled={pending}
               className={`${base} border border-slate-300 text-slate-700 hover:bg-white`}
             >
-              <X size={15} /> Annulla
+              <X size={15} /> {t("cancel")}
             </button>
           </div>
         </div>

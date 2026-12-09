@@ -14,10 +14,13 @@ import {
   renameDocument,
   uploadDocumentCover,
 } from "@/app/dashboard/trips/[id]/actions";
+import { useTexts } from "@/components/I18nProvider";
+import { TRIP_PARTS_TEXTS } from "./tripParts.texts";
 
 type DocumentWithUrls = TripDocument & { signedUrl: string | null; coverUrl: string | null };
 
 export default function DocumentRow({ tripId, document }: { tripId: string; document: DocumentWithUrls }) {
+  const t = useTexts(TRIP_PARTS_TEXTS);
   const [isRenaming, setIsRenaming] = useState(false);
   const [isAddingCover, setIsAddingCover] = useState(false);
   const [name, setName] = useState(document.file_name);
@@ -84,7 +87,7 @@ export default function DocumentRow({ tripId, document }: { tripId: string; docu
         {isAddingCover && (
           <div className="mt-2 flex items-start gap-2">
             <UploadForm action={uploadDocumentCover.bind(null, tripId, document.id)}>
-              <DropzoneUpload name="file" accept="image/*" label="Carica foto di copertina" compressImages />
+              <DropzoneUpload name="file" accept="image/*" label={t("uploadCover")} compressImages />
             </UploadForm>
             {document.cover_image_path && (
               <form action={deleteDocumentCover.bind(null, tripId, document.id, document.cover_image_path)}>
@@ -92,7 +95,7 @@ export default function DocumentRow({ tripId, document }: { tripId: string; docu
                   pendingLabel="…"
                   className="rounded-md border border-slate-300 px-2 py-1 text-xs font-medium text-slate-500 hover:bg-slate-50"
                 >
-                  Rimuovi copertina
+                  {t("removeCover")}
                 </SubmitButton>
               </form>
             )}
@@ -105,7 +108,7 @@ export default function DocumentRow({ tripId, document }: { tripId: string; docu
         <button
           type="button"
           onClick={() => setIsAddingCover((v) => !v)}
-          title="Copertina"
+          title={t("cover")}
           className={`rounded-md p-1.5 transition hover:bg-slate-100 ${
             isAddingCover ? "text-gr-primary" : "text-slate-500 hover:text-slate-700"
           }`}
@@ -115,7 +118,7 @@ export default function DocumentRow({ tripId, document }: { tripId: string; docu
         <button
           type="button"
           onClick={() => setIsRenaming(true)}
-          title="Rinomina"
+          title={t("rename")}
           className="rounded-md p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
         >
           <Pencil size={15} />

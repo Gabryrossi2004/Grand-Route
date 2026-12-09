@@ -5,6 +5,8 @@ import Link from "next/link";
 import { Trash2 } from "lucide-react";
 import Modal from "@/components/Modal";
 import { deleteTripVariant } from "@/app/dashboard/trips/[id]/actions";
+import { useTexts } from "@/components/I18nProvider";
+import { TRIP_PARTS_TEXTS } from "./tripParts.texts";
 
 const LONG_PRESS_MS = 550;
 
@@ -18,6 +20,7 @@ export default function VariantLink({
   currentTripId: string;
   variant: { id: string; title: string; is_published: boolean };
 }) {
+  const t = useTexts(TRIP_PARTS_TEXTS);
   const [menuPos, setMenuPos] = useState<{ x: number; y: number } | null>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const longPressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -65,11 +68,11 @@ export default function VariantLink({
         onTouchStart={startLongPress}
         onTouchEnd={cancelLongPress}
         onTouchMove={cancelLongPress}
-        title="Tasto destro (o tieni premuto) per eliminare questa variante"
+        title={t("variantHint")}
         className="flex items-center gap-1.5 rounded-full border border-gr-line bg-white px-3 py-1 text-sm font-medium text-gr-primary transition hover:bg-gr-cream"
       >
         {variant.title}
-        {!variant.is_published && <span className="text-xs text-slate-500">(bozza)</span>}
+        {!variant.is_published && <span className="text-xs text-slate-500">({t("draftLower")})</span>}
       </Link>
 
       {menuPos && (
@@ -91,17 +94,16 @@ export default function VariantLink({
               }}
               className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-red-600 hover:bg-red-50"
             >
-              <Trash2 size={15} /> Elimina variante
+              <Trash2 size={15} /> {t("deleteVariant")}
             </button>
           </div>
         </>
       )}
 
       {confirmOpen && (
-        <Modal title="Eliminare questa variante?" onClose={() => setConfirmOpen(false)}>
+        <Modal title={t("deleteVariantTitle")} onClose={() => setConfirmOpen(false)}>
           <p className="text-sm text-slate-600">
-            Stai per eliminare definitivamente <strong>&quot;{variant.title}&quot;</strong>, con tutto
-            l&apos;itinerario, i documenti e le foto collegate. Questa azione non si può annullare.
+            {t("deleteA")}<strong>&quot;{variant.title}&quot;</strong>{t("deleteB")}
           </p>
           {deleteState?.error && (
             <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{deleteState.error}</p>
@@ -112,7 +114,7 @@ export default function VariantLink({
               onClick={() => setConfirmOpen(false)}
               className="rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"
             >
-              Annulla
+              {t("cancel")}
             </button>
             <form action={confirmDelete}>
               <button
@@ -120,7 +122,7 @@ export default function VariantLink({
                 disabled={deleting}
                 className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"
               >
-                {deleting ? "Eliminazione…" : "Sì, elimina definitivamente"}
+                {deleting ? t("deleting") : t("confirmDelete")}
               </button>
             </form>
           </div>

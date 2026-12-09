@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useZefiroStyle } from "@/components/ZefiroStyle";
 import { updateTripTitle } from "@/app/dashboard/trips/[id]/actions";
+import { useTexts } from "@/components/I18nProvider";
+import { TRIP_PARTS_TEXTS } from "./tripParts.texts";
 
 export default function TripTitleEditor({
   tripId,
@@ -15,6 +17,7 @@ export default function TripTitleEditor({
   destination?: string | null;
   color?: string | null;
 }) {
+  const t = useTexts(TRIP_PARTS_TEXTS);
   const [isEditing, setIsEditing] = useState(false);
   // Titolo mostrato: si aggiorna subito, senza aspettare il server
   const [shown, setShown] = useState(title);
@@ -86,7 +89,7 @@ export default function TripTitleEditor({
   return (
     <h1
       onDoubleClick={() => setIsEditing(true)}
-      title="Doppio click per modificare il titolo"
+      title={t("dblClickTitle")}
       style={{ color: color || "#ffffff" }}
       className="cursor-pointer rounded text-3xl font-bold leading-tight drop-shadow-sm hover:bg-white/10"
     >

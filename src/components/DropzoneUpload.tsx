@@ -5,6 +5,8 @@ import { AlertCircle, CheckCircle2, ImagePlus, Loader2 } from "lucide-react";
 import { compressImageFile } from "@/lib/compressImage";
 import { normalizeImageFile } from "@/lib/normalizeImage";
 import { useUploadStatus } from "@/components/UploadForm";
+import { useTexts } from "@/components/I18nProvider";
+import { TRIP_PARTS_TEXTS } from "./tripParts.texts";
 
 // Il limite delle richieste verso il server è di 10 MB: oltre, il caricamento
 // fallirebbe comunque, quindi lo diciamo subito, prima di inviare.
@@ -31,6 +33,7 @@ export default function DropzoneUpload({
   // Elaborazione aggiuntiva scelta da chi usa il componente (es. ritaglio del logo)
   processFile?: (file: File) => Promise<File>;
 }) {
+  const t = useTexts(TRIP_PARTS_TEXTS);
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragOver, setDragOver] = useState(false);
   const [fileName, setFileName] = useState<string | null>(null);
@@ -61,7 +64,7 @@ export default function DropzoneUpload({
     }
     const tooBig = files.find((file) => file.size > MAX_UPLOAD_BYTES);
     if (tooBig) {
-      const message = `Il file "${tooBig.name}" è troppo grande (massimo 10 MB).`;
+      const message = t("tooBig", { name: tooBig.name });
       if (upload) upload.reportError(message);
       else setLocalError(message);
       return;
@@ -135,27 +138,27 @@ export default function DropzoneUpload({
           <p className="text-sm font-medium text-red-700" role="alert">
             {errorMessage}
           </p>
-          <p className="text-xs text-red-600/80">Clicca per riprovare</p>
+          <p className="text-xs text-red-600/80">{t("clickRetry")}</p>
         </>
       ) : done ? (
         <>
           <CheckCircle2 size={18} className="text-green-600" />
-          <p className="text-sm font-medium text-green-700">Caricata</p>
+          <p className="text-sm font-medium text-green-700">{t("uploaded")}</p>
         </>
       ) : busy ? (
         <>
           <Loader2 size={18} className="animate-spin text-gr-primary" />
           <p className="text-sm font-medium text-slate-700">
             {processing
-              ? "Preparo l'immagine…"
-              : `Caricamento${upload?.status.state === "uploading" ? ` di ${upload.status.fileName}` : ""}…`}
+              ? t("preparingImage")
+              : upload?.status.state === "uploading" ? t("uploadingName", { name: upload.status.fileName }) : t("uploading")}
           </p>
         </>
       ) : (
         <>
           <ImagePlus size={18} className="text-slate-500" />
           <p className="text-sm font-medium text-slate-700">{fileName ?? label}</p>
-          <p className="text-xs text-slate-500">Trascina, clicca per scegliere, o incolla con Ctrl+V</p>
+          <p className="text-xs text-slate-500">{t("dropHint")}</p>
         </>
       )}
     </div>
