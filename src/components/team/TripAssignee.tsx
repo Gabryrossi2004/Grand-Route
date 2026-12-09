@@ -3,6 +3,8 @@
 import { useState, useTransition } from "react";
 import { UserRound } from "lucide-react";
 import { assignTrip } from "@/lib/actions/tripAssign";
+import { useTexts } from "@/components/I18nProvider";
+import { TRIP_FORMS_TEXTS } from "@/components/tripForms.texts";
 
 // Chi del team segue questo viaggio
 export default function TripAssignee({
@@ -16,6 +18,7 @@ export default function TripAssignee({
   people: { id: string; name: string }[];
   currentUserId: string;
 }) {
+  const t = useTexts(TRIP_FORMS_TEXTS);
   const [value, setValue] = useState(assignedTo ?? "");
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -37,7 +40,7 @@ export default function TripAssignee({
     <div className="flex w-fit max-w-full flex-wrap items-center gap-2 rounded-2xl border border-gr-line bg-white px-4 py-2.5 text-sm shadow-sm">
       <UserRound size={16} className="text-gr-accent-strong" aria-hidden />
       <label htmlFor="trip-assignee" className="font-medium text-gr-primary">
-        Lo segue
+        {t("followedBy")}
       </label>
       <select
         id="trip-assignee"
@@ -46,17 +49,17 @@ export default function TripAssignee({
         onChange={(e) => save(e.target.value)}
         className="rounded-full border border-gr-line bg-gr-cream px-3 py-1 text-sm text-gr-primary outline-none focus:border-gr-accent disabled:opacity-60"
       >
-        <option value="">Nessuno</option>
+        <option value="">{t("nobody")}</option>
         {people.map((p) => (
           <option key={p.id} value={p.id}>
             {p.name}
-            {p.id === currentUserId ? " (tu)" : ""}
+            {p.id === currentUserId ? t("youSuffix") : ""}
           </option>
         ))}
       </select>
       {value !== currentUserId && (
         <button type="button" disabled={pending} onClick={() => save(currentUserId)} className="text-xs font-medium text-gr-primary hover:underline disabled:opacity-60">
-          Lo seguo io
+          {t("illHandle")}
         </button>
       )}
       {error && <span className="w-full text-xs text-red-700">{error}</span>}

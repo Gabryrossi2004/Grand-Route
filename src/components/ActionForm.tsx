@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTexts } from "@/components/I18nProvider";
+import { TRIP_FORMS_TEXTS } from "@/components/tripForms.texts";
 
 export type ActionResult = { ok: true } | { error: string } | void;
 
@@ -16,6 +18,7 @@ export default function ActionForm({
   children: React.ReactNode;
   className?: string;
 }) {
+  const t = useTexts(TRIP_FORMS_TEXTS);
   const [result, setResult] = useState<{ kind: "ok" } | { kind: "error"; message: string } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -38,7 +41,7 @@ export default function ActionForm({
         timer.current = setTimeout(() => setResult(null), 2500);
       }
     } catch {
-      setResult({ kind: "error", message: "Salvataggio non riuscito. Controlla la connessione e riprova." });
+      setResult({ kind: "error", message: t("saveFailed") });
     }
   }
 
@@ -47,7 +50,7 @@ export default function ActionForm({
       {children}
       {result?.kind === "ok" && (
         <p className="text-sm font-medium text-green-700 sm:col-span-2" role="status">
-          Salvato
+          {t("saved")}
         </p>
       )}
       {result?.kind === "error" && (

@@ -2,14 +2,17 @@
 
 import { useState } from "react";
 import type { PriceMode, Trip } from "@/lib/types";
+import { useTexts } from "@/components/I18nProvider";
+import { TRIP_FORMS_TEXTS } from "@/components/tripForms.texts";
 
 export default function TripPriceFields({ trip }: { trip: Trip }) {
+  const t = useTexts(TRIP_FORMS_TEXTS);
   const [priceMode, setPriceMode] = useState<PriceMode>(trip.price_mode);
 
   return (
     <div className="rounded-lg bg-slate-50 p-4 sm:col-span-2">
       <label htmlFor="price_mode" className="mb-1 block text-sm font-medium text-slate-700">
-        Come mostrare il prezzo al cliente
+        {t("priceMode")}
       </label>
       <select
         id="price_mode"
@@ -18,15 +21,15 @@ export default function TripPriceFields({ trip }: { trip: Trip }) {
         onChange={(e) => setPriceMode(e.target.value as PriceMode)}
         className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent sm:w-auto"
       >
-        <option value="nessuno">Senza costi (non mostrare nessun prezzo)</option>
-        <option value="lordo">Prezzo lordo (un unico totale)</option>
-        <option value="commissioni">Con commissioni esposte (costo + commissione separati)</option>
+        <option value="nessuno">{t("priceNone")}</option>
+        <option value="lordo">{t("priceGross")}</option>
+        <option value="commissioni">{t("priceCommission")}</option>
       </select>
 
       {priceMode === "lordo" && (
         <div className="mt-3 max-w-xs">
           <label htmlFor="price_amount" className="mb-1 block text-xs font-medium text-slate-600">
-            Prezzo totale (€)
+            {t("priceTotal")}
           </label>
           <input
             id="price_amount"
@@ -44,7 +47,7 @@ export default function TripPriceFields({ trip }: { trip: Trip }) {
         <div className="mt-3 grid max-w-md grid-cols-2 gap-3">
           <div>
             <label htmlFor="price_net" className="mb-1 block text-xs font-medium text-slate-600">
-              Costo netto (€)
+              {t("priceNet")}
             </label>
             <input
               id="price_net"
@@ -58,7 +61,7 @@ export default function TripPriceFields({ trip }: { trip: Trip }) {
           </div>
           <div>
             <label htmlFor="price_commission" className="mb-1 block text-xs font-medium text-slate-600">
-              Tua commissione (€)
+              {t("priceYourCommission")}
             </label>
             <input
               id="price_commission"

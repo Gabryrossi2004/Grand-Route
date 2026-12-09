@@ -7,6 +7,8 @@ import { Camera, ImagePlus, Loader2 } from "lucide-react";
 import { compressImageFile } from "@/lib/compressImage";
 import { normalizeImageFile } from "@/lib/normalizeImage";
 import { uploadCover } from "@/app/dashboard/trips/[id]/actions";
+import { useTexts } from "@/components/I18nProvider";
+import { TRIP_FORMS_TEXTS } from "@/components/tripForms.texts";
 
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 
@@ -23,6 +25,7 @@ export default function CoverPhotoEditor({
   className?: string;
   children: React.ReactNode;
 }) {
+  const t = useTexts(TRIP_FORMS_TEXTS);
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
@@ -79,7 +82,7 @@ export default function CoverPhotoEditor({
         /\.(jpe?g|png|webp|gif|heic|heif|avif)$/i.test(f.name),
     );
     if (!file) {
-      setError("Trascina un'immagine (JPG, PNG o WebP).");
+      setError(t("dropImage"));
       return;
     }
     void upload(file);
@@ -110,7 +113,7 @@ export default function CoverPhotoEditor({
       file = await compressImageFile(file);
       if (file.size > MAX_UPLOAD_BYTES) {
         undo();
-        setError("La foto è troppo grande (massimo 10 MB).");
+        setError(t("photoTooBig"));
         return;
       }
       const formData = new FormData();
@@ -124,7 +127,7 @@ export default function CoverPhotoEditor({
       }
     } catch {
       undo();
-      setError("Caricamento non riuscito. Controlla la connessione e riprova.");
+      setError(t("uploadFailed"));
     } finally {
       setBusy(false);
     }
@@ -170,14 +173,14 @@ export default function CoverPhotoEditor({
         accept="image/*"
         className="hidden"
         onChange={onPick}
-        aria-label="Scegli la foto di copertina"
+        aria-label={t("chooseCover")}
       />
 
       <button
         type="button"
         onClick={() => !busy && inputRef.current?.click()}
-        title="Cambia la foto di copertina (doppio clic o trascina una foto qui)"
-        aria-label="Cambia la foto di copertina"
+        title={t("changeCoverHint")}
+        aria-label={t("changeCover")}
         className="absolute bottom-3 right-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur transition hover:bg-black/65 focus-visible:opacity-100 md:opacity-0 md:group-hover/cover:opacity-100"
       >
         <Camera size={16} />
@@ -187,14 +190,14 @@ export default function CoverPhotoEditor({
         <div className="pointer-events-none absolute inset-2 z-20 flex flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-white bg-gr-primary-dark/70 text-white backdrop-blur-sm">
           <ImagePlus size={26} />
           <p className="text-sm font-semibold">
-            Rilascia per usare questa foto come copertina
+            {t("dropForCover")}
           </p>
         </div>
       )}
 
       {busy && (
         <div className="absolute bottom-3 left-3 z-20 flex items-center gap-2 rounded-full bg-black/55 px-3 py-1.5 text-xs font-medium text-white backdrop-blur">
-          <Loader2 size={14} className="animate-spin" /> Salvo la foto…
+          <Loader2 size={14} className="animate-spin" /> {t("savingPhoto")}
         </div>
       )}
       {error && (
@@ -208,7 +211,7 @@ export default function CoverPhotoEditor({
             className="underline"
             onClick={() => setError(null)}
           >
-            Chiudi
+            {t("close")}
           </button>
         </p>
       )}

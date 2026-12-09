@@ -6,10 +6,13 @@ import { X } from "lucide-react";
 import { clearAiNotes } from "@/app/dashboard/trips/[id]/actions";
 import { ASSISTANT_NAME } from "@/lib/assistant";
 import AssistantIcon from "@/components/AssistantIcon";
+import { useTexts } from "@/components/I18nProvider";
+import { TRIP_FORMS_TEXTS } from "@/components/tripForms.texts";
 
 // Note lasciate dall'AI dopo la generazione dell'itinerario (ipotesi fatte,
 // dubbi, tragitti da verificare). Si leggono e poi si nascondono.
 export default function AiNotes({ tripId, notes }: { tripId: string; notes: string }) {
+  const t = useTexts(TRIP_FORMS_TEXTS);
   const [hidden, setHidden] = useState(false);
   const router = useRouter();
   if (hidden) return null;
@@ -29,13 +32,13 @@ export default function AiNotes({ tripId, notes }: { tripId: string; notes: stri
     <div className="mx-5 mt-5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3">
       <div className="flex items-start justify-between gap-3">
         <p className="flex items-center gap-2 text-sm font-semibold text-amber-900">
-          <AssistantIcon size={20} /> Note di {ASSISTANT_NAME} da verificare
+          <AssistantIcon size={20} /> {t("aiNotesTitle", { name: ASSISTANT_NAME })}
         </p>
         <button
           type="button"
           onClick={dismiss}
-          aria-label="Nascondi le note"
-          title="Ho letto, nascondi"
+          aria-label={t("hideNotes")}
+          title={t("readHide")}
           className="rounded p-1 text-amber-800 transition hover:bg-amber-100"
         >
           <X size={15} />
@@ -47,7 +50,7 @@ export default function AiNotes({ tripId, notes }: { tripId: string; notes: stri
         ))}
       </ul>
       <p className="mt-2 text-xs text-amber-800">
-        Le stime su distanze e tempi sono approssimative: controllale prima di confermare il viaggio al cliente.
+        {t("aiNotesWarning")}
       </p>
     </div>
   );

@@ -5,10 +5,13 @@ import { BookOpen, ChevronDown, ClipboardCheck, Languages, ListPlus, ListTodo, P
 import AssistantIcon from "@/components/AssistantIcon";
 import { ASSISTANT_NAME } from "@/lib/assistant";
 import { triggerZefiroAction, type ZefiroAction } from "@/components/ZefiroFloating";
+import { useTexts } from "@/components/I18nProvider";
+import { TRIP_FORMS_TEXTS } from "@/components/tripForms.texts";
 
 // Le stesse azioni del personaggio, a portata di clic nell'intestazione dell'itinerario
 // (utili anche se Zefiro è nascosto).
 export default function ZefiroTripMenu({ hasContent }: { hasContent: boolean }) {
+  const t = useTexts(TRIP_FORMS_TEXTS);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -50,34 +53,34 @@ export default function ZefiroTripMenu({ hasContent }: { hasContent: boolean }) 
           <button type="button" role="menuitem" className={item} onClick={() => run("trip-generate")}>
             <Wand2 size={16} className="shrink-0" />
             <span>
-              {hasContent ? "Genera altre proposte" : "Genera itinerario"}
-              <span className="block text-[11px] font-normal text-slate-500">Creato con AI</span>
+              {hasContent ? t("generateMore") : t("generate")}
+              <span className="block text-[11px] font-normal text-slate-500">{t("madeWithAi")}</span>
             </span>
           </button>
           <button type="button" role="menuitem" className={item} onClick={() => run("trip-proposals")}>
             <BookOpen size={16} className="shrink-0 text-emerald-700" />
             <span>
-              Consulta proposte
-              <span className="block text-[11px] font-normal text-slate-500">Itinerari pronti, gratis</span>
+              {t("proposals")}
+              <span className="block text-[11px] font-normal text-slate-500">{t("proposalsHint")}</span>
             </span>
           </button>
           <button type="button" role="menuitem" className={item} onClick={() => run("trip-edit")}>
-            <PencilLine size={16} /> Modifica
+            <PencilLine size={16} /> {t("edit")}
           </button>
           <button type="button" role="menuitem" className={item} onClick={() => run("trip-suggest")}>
-            <ListPlus size={16} /> Suggerisci attività
+            <ListPlus size={16} /> {t("suggest")}
           </button>
           <button type="button" role="menuitem" className={item} onClick={() => run("trip-describe")}>
-            <TextCursorInput size={16} /> Completa le descrizioni
+            <TextCursorInput size={16} /> {t("describe")}
           </button>
           <button type="button" role="menuitem" className={item} onClick={() => run("trip-checklist")}>
-            <ListTodo size={16} /> Checklist del viaggio
+            <ListTodo size={16} /> {t("checklist")}
           </button>
           <button type="button" role="menuitem" className={item} onClick={() => run("trip-review")}>
-            <ClipboardCheck size={16} /> Controlla il viaggio
+            <ClipboardCheck size={16} /> {t("review")}
           </button>
           <button type="button" role="menuitem" className={item} onClick={() => run("trip-translate")}>
-            <Languages size={16} /> Traduci il viaggio
+            <Languages size={16} /> {t("translate")}
           </button>
         </div>
       )}
