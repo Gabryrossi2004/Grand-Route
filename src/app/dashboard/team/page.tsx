@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getTeamContext } from "@/lib/team";
 import { ROLE_LABELS, isTeamRole, type TeamRole } from "@/lib/teamRoles";
 import { buildTeamInviteLink } from "@/lib/teamInvite";
-import TeamComingSoon, { ONLY_TITOLARE_TEXT } from "@/components/TeamComingSoon";
+import TeamComingSoon from "@/components/TeamComingSoon";
 import TeamInviteForm from "@/components/team/TeamInviteForm";
 import MemberControls from "@/components/team/MemberControls";
 import RevokeInviteButton from "@/components/team/RevokeInviteButton";
@@ -23,7 +23,7 @@ const dayIt = (iso: string) => new Date(iso).toLocaleDateString("it-IT", { day: 
 export default async function TeamPage() {
   const team = await getTeamContext();
   if (!team) redirect("/professionisti?next=/dashboard/team");
-  if (!team.isTitolare) return <TeamComingSoon title="Riservato al titolare" text={ONLY_TITOLARE_TEXT} />;
+  if (!team.isTitolare) return <TeamComingSoon kind="ownerOnly" />;
 
   const header = (
     <div>

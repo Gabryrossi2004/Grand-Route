@@ -37,10 +37,7 @@ export default async function InterniPage() {
   const people = await getTeamPeople();
   if (team.accountMode !== "azienda" || people.length < 2) {
     return (
-      <TeamComingSoon
-        title="Interni e smistamento"
-        text={team.isTitolare ? "Servono un account aziendale e almeno un collega. Si parte da Account → Team." : "Questa pagina c'è quando l'agenzia lavora con un team."}
-      />
+      <TeamComingSoon kind={team.isTitolare ? "internalOwner" : "internalMember"} />
     );
   }
 

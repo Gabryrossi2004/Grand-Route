@@ -4,9 +4,11 @@ import type { ActivityTemplate, PromptStyle } from "@/lib/types";
 import LibraryTabs from "@/components/LibraryTabs";
 import { seedDefaultPromptStylesIfEmpty } from "./actions";
 import { listAgencyItineraries } from "@/lib/actions/agencyItineraries";
-import { ASSISTANT_NAME } from "@/lib/assistant";
+import { getProTexts } from "@/lib/i18n/server";
+import { LIBRARY_TEXTS } from "@/components/library.texts";
 
 export default async function LibraryPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
+  const { t } = await getProTexts(LIBRARY_TEXTS);
   await seedDefaultPromptStylesIfEmpty();
   const { tab } = await searchParams;
 
@@ -28,12 +30,10 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
   return (
     <div>
       <div className="mb-1 flex items-center justify-between">
-        <h1 className="text-3xl font-medium tracking-tight text-gr-primary">Libreria</h1>
+        <h1 className="text-3xl font-medium tracking-tight text-gr-primary">{t("library")}</h1>
       </div>
       <p className="mb-6 text-sm text-slate-500">
-        I Blocchi sono le attività salvate per riusarle in altri viaggi (apri un&apos;attività e clicca l&apos;icona
-        del segnalibro). Gli Itinerari sono i vostri programmi completi, che compaiono nelle schede paese e nelle proposte
-        di {ASSISTANT_NAME}. Gli Stili sono istruzioni di tono da usare quando chiedi un itinerario a {ASSISTANT_NAME}.
+        {t("libraryHint")}
       </p>
 
       <LibraryTabs

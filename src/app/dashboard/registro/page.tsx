@@ -3,7 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getTeamContext, getTeamPeople } from "@/lib/team";
-import TeamComingSoon, { ONLY_TITOLARE_TEXT } from "@/components/TeamComingSoon";
+import TeamComingSoon from "@/components/TeamComingSoon";
 import AuditList from "@/components/team/AuditList";
 import { ENTITY_FILTERS, type AuditEntity, type AuditEntry } from "@/lib/audit";
 
@@ -23,9 +23,9 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export default async function RegistroPage({ searchParams }: { searchParams: Promise<{ persona?: string; tipo?: string; periodo?: string; pagina?: string }> }) {
   const team = await getTeamContext();
   if (!team) redirect("/professionisti?next=/dashboard/registro");
-  if (!team.isTitolare) return <TeamComingSoon title="Riservato al titolare" text={ONLY_TITOLARE_TEXT} />;
+  if (!team.isTitolare) return <TeamComingSoon kind="ownerOnly" />;
   if (team.accountMode !== "azienda") {
-    return <TeamComingSoon title="Registro delle modifiche" text="Il registro c'è con un account aziendale e almeno un collega. Si parte da Account → Team." />;
+    return <TeamComingSoon kind="auditNeedsTeam" />;
   }
 
   const sp = await searchParams;

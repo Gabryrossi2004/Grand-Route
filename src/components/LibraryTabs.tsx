@@ -6,6 +6,8 @@ import type { AgencyItinerary } from "@/lib/actions/agencyItineraries";
 import LibraryGrid from "@/components/LibraryGrid";
 import PromptStyleGrid from "@/components/PromptStyleGrid";
 import AgencyItineraryList from "@/components/AgencyItineraryList";
+import { useTexts } from "@/components/I18nProvider";
+import { LIBRARY_TEXTS } from "./library.texts";
 
 type Tab = "blocchi" | "itinerari" | "stili";
 
@@ -24,11 +26,12 @@ export default function LibraryTabs({
   trips: { id: string; title: string; destination: string | null }[];
   initialTab?: Tab;
 }) {
+  const t = useTexts(LIBRARY_TEXTS);
   const [tab, setTab] = useState<Tab>(initialTab);
   const tabs: { id: Tab; label: string }[] = [
-    { id: "blocchi", label: "Blocchi" },
-    { id: "itinerari", label: `Itinerari${itineraries.length ? ` (${itineraries.length})` : ""}` },
-    { id: "stili", label: "Stili" },
+    { id: "blocchi", label: t("tabBlocks") },
+    { id: "itinerari", label: `${t("tabItineraries")}${itineraries.length ? ` (${itineraries.length})` : ""}` },
+    { id: "stili", label: t("tabStyles") },
   ];
 
   return (
