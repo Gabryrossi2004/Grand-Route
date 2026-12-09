@@ -7,9 +7,13 @@ import CalendarSync from "@/components/network/CalendarSync";
 import CalendarEvents, { type CalEvent } from "@/components/network/CalendarEvents";
 import type { ReminderPrefs } from "@/lib/actions/agenda";
 import { addDays, fmtMoney } from "@/lib/orders/shared";
+import { makeT } from "@/lib/i18n/texts";
+import type { Lang } from "@/lib/i18n";
+import { SERVICE_TEXTS } from "@/components/network/service.texts";
 import { agendaRange, dayLabel, onDay, waitingForMe, type AgendaRow } from "@/lib/network/agenda";
 
-const WEEKDAYS = ["Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom"];
+// Lunedì 5 gennaio 2026 → nomi brevi dei giorni nella lingua scelta
+const weekdays = (locale: string) => Array.from({ length: 7 }, (_, i) => new Date(Date.UTC(2026, 0, 5 + i, 12)).toLocaleDateString(locale, { weekday: "short", timeZone: "UTC" }));
 
 // Agenda dei servizi (fornitori e agenzie): settimana da scorrere sul telefono, mese a colpo d'occhio.
 export default function AgendaView({
@@ -24,6 +28,8 @@ export default function AgendaView({
   events,
   sellerName,
   share,
+  lang = "it",
+  locale = "it-IT",
 }: {
   me: string;
   today: string;
@@ -36,9 +42,12 @@ export default function AgendaView({
   events: CalEvent[];
   sellerName: string;
   share: { on: boolean; busy: boolean };
+  lang?: Lang;
+  locale?: string;
 }) {
+  const t = makeT(SERVICE_TEXTS, lang);
   const user = { id: me };
-  const { from, to, prev, next, title } = agendaRange(vista, refDate);
+  const { from, to, prev, next, title } = agendaRange(vista, refDate, locale);
   const days: string[] = [];
   for (let d = from; d <= to; d = addDays(d, 1)) days.push(d);
 
@@ -59,8 +68,8 @@ export default function AgendaView({
 
   return (
     <div>
-      <p className="eyebrow">Partner</p>
-      <h1 className="mt-1 text-3xl text-gr-primary">Agenda</h1>
+      <p className="eyebrow">{t("partner")}</p>
+      <h1 className="mt-1 text-3xl text-gr-primary">{t("agenda")}</h1>
 
       {/* Settimana / Mese e spostamento */}
       <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -72,22 +81,22 @@ export default function AgendaView({
               aria-current={vista === k ? "page" : undefined}
               className={`rounded-lg px-4 py-2 text-sm font-semibold capitalize transition ${vista === k ? "bg-gr-primary text-white" : "text-gr-muted-2 hover:bg-gr-cream"}`}
             >
-              {k}
+              {t(`v_${k}`)}
             </Link>
           ))}
         </div>
         <div className="ml-auto flex items-center gap-1.5">
-          <Link href={link({ data: prev })} className={navBtn} aria-label={vista === "mese" ? "Mese precedente" : "Settimana precedente"}><ChevronLeft size={18} /></Link>
-          <Link href={link({ data: today })} className={navBtn}>Oggi</Link>
-          <Link href={link({ data: next })} className={navBtn} aria-label={vista === "mese" ? "Mese successivo" : "Settimana successiva"}><ChevronRight size={18} /></Link>
+          <Link href={link({ data: prev })} className={navBtn} aria-label={vista === "mese" ? t("prevMonth") : t("prevWeek")}><ChevronLeft size={18} /></Link>
+          <Link href={link({ data: today })} className={navBtn}>{t("today")}</Link>
+          <Link href={link({ data: next })} className={navBtn} aria-label={vista === "mese" ? t("nextMonth") : t("nextWeek")}><ChevronRight size={18} /></Link>
         </div>
       </div>
       <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-xl font-semibold capitalize text-gr-primary">{title}</h2>
         <p className="text-sm text-slate-600">
-          {inPeriod.length === 1 ? "1 servizio" : `${inPeriod.length} servizi`}
+          {inPeriod.length === 1 ? t("service1") : t("serviceN", { n: inPeriod.length })}
           {[...totals.entries()].map(([c, n]) => ` · ${fmtMoney(n, c)}`).join("")}
-          {toConfirm > 0 && <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900">{toConfirm} da confermare</span>}
+          {toConfirm > 0 && <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900">{t("toConfirmN", { n: toConfirm })}</span>}
         </p>
       </div>
 
@@ -95,7 +104,7 @@ export default function AgendaView({
 
       {error && (
         <p className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">
-          Per usare l&apos;agenda serve l&apos;aggiornamento del database (migrazione 0069, in Supabase → SQL Editor).
+          {t("needs0069agenda")}
         </p>
       )}
 
@@ -108,11 +117,11 @@ export default function AgendaView({
             return (
               <section key={d} id={`giorno-${d}`} className="scroll-mt-24">
                 <p className={`mb-1.5 flex items-center gap-2 text-sm font-semibold capitalize ${isToday ? "text-gr-primary" : "text-slate-600"}`}>
-                  {dayLabel(d)}
-                  {isToday && <span className="rounded-full bg-gr-primary px-2 py-0.5 text-[11px] font-semibold normal-case text-white">Oggi</span>}
+                  {dayLabel(d, undefined, locale)}
+                  {isToday && <span className="rounded-full bg-gr-primary px-2 py-0.5 text-[11px] font-semibold normal-case text-white">{t("today")}</span>}
                   {items.length > 0 && (
                     <Link href={`/rete/giorno?data=${d}`} className="ml-auto inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-gr-line bg-white px-2.5 text-xs font-semibold normal-case text-gr-primary hover:bg-gr-cream">
-                      <ClipboardList size={14} aria-hidden /> Foglio del giorno
+                      <ClipboardList size={14} aria-hidden /> {t("daySheet")}
                     </Link>
                   )}
                 </p>
@@ -123,13 +132,13 @@ export default function AgendaView({
                         key={e.id}
                         className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold ${e.kind === "nota" ? "bg-sky-100 text-sky-900" : "bg-[repeating-linear-gradient(135deg,#e9e0cb_0,#e9e0cb_5px,#f4efe2_5px,#f4efe2_10px)] text-slate-700"}`}
                       >
-                        {e.kind === "nota" ? "Nota" : "Non disponibile"}{e.title ? ` · ${e.title}` : ""}
+                        {e.kind === "nota" ? t("note") : t("unavailable")}{e.title ? ` · ${e.title}` : ""}
                       </span>
                     ))}
                   </div>
                 )}
                 {items.length === 0 ? (
-                  <p className="rounded-xl border border-dashed border-gr-line px-3 py-2 text-sm text-slate-400">{dayEvents.some((e) => e.kind === "non_disponibile") ? "Giorno libero da servizi" : "Nessun servizio"}</p>
+                  <p className="rounded-xl border border-dashed border-gr-line px-3 py-2 text-sm text-slate-400">{dayEvents.some((e) => e.kind === "non_disponibile") ? t("freeDay") : t("noService")}</p>
                 ) : (
                   <div className="space-y-3">
                     {items.map((r) => (
@@ -144,7 +153,7 @@ export default function AgendaView({
       ) : (
         <div className="mt-4 overflow-hidden rounded-2xl border border-gr-line bg-white">
           <div className="grid grid-cols-7 border-b border-gr-line bg-gr-cream text-center text-xs font-semibold uppercase text-gr-muted-3">
-            {WEEKDAYS.map((w) => (
+            {weekdays(locale).map((w) => (
               <div key={w} className="py-2">{w}</div>
             ))}
           </div>
@@ -167,7 +176,7 @@ export default function AgendaView({
                   </span>
                   {(off || note) && (
                     <span className="mt-0.5 block truncate text-[10px] font-semibold leading-tight text-slate-600 sm:text-[11px]">
-                      {off ? (off.title ? off.title : "Non disp.") : note?.title}
+                      {off ? (off.title ? off.title : t("unavailableShort")) : note?.title}
                     </span>
                   )}
                   {items.length > 0 && (
@@ -187,7 +196,7 @@ export default function AgendaView({
                             {r.title}
                           </span>
                         ))}
-                        {items.length > 3 && <span className="block px-1 text-[11px] text-slate-500">+{items.length - 3} altri</span>}
+                        {items.length > 3 && <span className="block px-1 text-[11px] text-slate-500">{t("moreN", { n: items.length - 3 })}</span>}
                       </span>
                     </>
                   )}
@@ -197,7 +206,7 @@ export default function AgendaView({
           </div>
         </div>
       )}
-      {vista === "mese" && <p className="mt-2 text-xs text-slate-500">Tocca un giorno per vedere i servizi di quella settimana.</p>}
+      {vista === "mese" && <p className="mt-2 text-xs text-slate-500">{t("tapDay")}</p>}
 
       <CalendarSync />
       <CalendarEvents events={events} today={today} share={share} />

@@ -54,7 +54,7 @@ export const mapsLink = (place: string) => `https://www.google.com/maps/search/?
 export const telLink = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
 
 // Intervallo dell'agenda: la settimana (lun–dom) oppure le settimane che coprono il mese
-export function agendaRange(vista: "settimana" | "mese", ref: string) {
+export function agendaRange(vista: "settimana" | "mese", ref: string, locale = "it-IT") {
   let from: string;
   let to: string;
   let prev: string;
@@ -66,7 +66,7 @@ export function agendaRange(vista: "settimana" | "mese", ref: string) {
     prev = addDays(from, -7);
     next = addDays(from, 7);
     const sameMonth = from.slice(0, 7) === to.slice(0, 7);
-    title = `${dayLabel(from, sameMonth ? { day: "numeric" } : { day: "numeric", month: "long" })} – ${dayLabel(to, { day: "numeric", month: "long", year: "numeric" })}`;
+    title = `${dayLabel(from, sameMonth ? { day: "numeric" } : { day: "numeric", month: "long" }, locale)} – ${dayLabel(to, { day: "numeric", month: "long", year: "numeric" }, locale)}`;
   } else {
     const first = `${ref.slice(0, 7)}-01`;
     const lastDay = new Date(Date.UTC(Number(ref.slice(0, 4)), Number(ref.slice(5, 7)), 0)).getUTCDate();
@@ -75,7 +75,7 @@ export function agendaRange(vista: "settimana" | "mese", ref: string) {
     to = addDays(weekStart(last), 6);
     prev = addDays(first, -1).slice(0, 7) + "-01";
     next = addDays(last, 1);
-    title = dayLabel(first, { month: "long", year: "numeric" });
+    title = dayLabel(first, { month: "long", year: "numeric" }, locale);
   }
   return { from, to, prev, next, title };
 }

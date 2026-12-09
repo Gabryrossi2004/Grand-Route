@@ -1,0 +1,75 @@
+import { defineTexts } from "@/lib/i18n/texts";
+
+// Impegni nel calendario e calendario sul telefono
+export const CAL_TEXTS = defineTexts({
+  shareOn: { it: "Ora i tuoi partner vedono la tua disponibilità.", en: "Your partners can now see your availability." },
+  shareOff: { it: "La tua disponibilità non è più visibile.", en: "Your availability is no longer visible." },
+  yourEvents: { it: "I tuoi impegni", en: "Your commitments" },
+  eventsIntro: { it: "Segna i giorni in cui non lavori e le note: restano nel calendario e li vedi solo tu.", en: "Mark the days you're not working and add notes: they stay in your calendar and only you can see them." },
+  close: { it: "Chiudi", en: "Close" },
+  add: { it: "Aggiungi", en: "Add" },
+  showAvail: { it: "Mostra la mia disponibilità ai partner", en: "Show my availability to partners" },
+  shareOnText: {
+    it: "Le agenzie e i professionisti con cui hai una collaborazione attiva vedono, nella tua scheda e quando ti ordinano un servizio, i giorni in cui non sei disponibile. Non vedono motivi, note, clienti né luoghi.",
+    en: "Agencies and professionals you actively collaborate with can see the days you're unavailable, on your profile and when they order a service from you. They don't see reasons, notes, clients or places.",
+  },
+  shareOffText: {
+    it: "Spento: nessuno vede il tuo calendario. Se lo accendi, i partner con cui hai una collaborazione attiva vedono solo i giorni in cui non sei disponibile, così ti chiamano quando sei libero.",
+    en: "Off: nobody can see your calendar. If you turn it on, partners you actively collaborate with only see the days you're unavailable, so they contact you when you're free.",
+  },
+  showBusy: {
+    it: "Mostra anche i giorni in cui ho già dei servizi confermati (solo «già impegnato», senza dettagli)",
+    en: "Also show days when I already have confirmed services (only “already booked”, no details)",
+  },
+  kindGroup: { it: "Tipo di impegno", en: "Type of commitment" },
+  unavailable: { it: "Non disponibile", en: "Unavailable" },
+  unavailableLower: { it: "non disponibile", en: "unavailable" },
+  note: { it: "Nota", en: "Note" },
+  from: { it: "Dal", en: "From" },
+  toIncl: { it: "Al (compreso)", en: "To (inclusive)" },
+  reasonOpt: { it: "Motivo (facoltativo)", en: "Reason (optional)" },
+  phNote: { it: "Es. rinnovo assicurazione", en: "E.g. renew insurance" },
+  phReason: { it: "Es. ferie, altro lavoro, giorno di riposo", en: "E.g. holiday, other work, day off" },
+  saveCal: { it: "Salva nel calendario", en: "Save to calendar" },
+  deleteQ: { it: "Eliminare?", en: "Delete?" },
+  yes: { it: "Sì", en: "Yes" },
+  no: { it: "No", en: "No" },
+  deleteX: { it: "Elimina: {title}", en: "Delete: {title}" },
+  // calendario sul telefono
+  phoneCal: { it: "Calendario sul telefono", en: "Calendar on your phone" },
+  phoneCalIntro: { it: "Vedi i tuoi servizi nel calendario del telefono, sempre aggiornati.", en: "See your services in your phone's calendar, always up to date." },
+  open: { it: "Apri", en: "Open" },
+  preparing: { it: "Preparo il tuo indirizzo…", en: "Preparing your address…" },
+  addOnce: {
+    it: "Aggiungi questo indirizzo al calendario <b>una volta sola</b>: da quel momento i servizi nuovi, spostati o annullati compaiono da soli (di solito entro un'ora; Google può metterci fino a qualche ora).",
+    en: "Add this address to your calendar <b>just once</b>: from then on new, moved or cancelled services appear automatically (usually within an hour; Google can take a few hours).",
+  },
+  addToCal: { it: "Aggiungi al calendario", en: "Add to calendar" },
+  iphoneHelp: {
+    it: "Tocca il tasto e conferma «Iscriviti». Se non succede nulla: Impostazioni → Calendario → Account → Aggiungi account → Altro → Aggiungi calendario con iscrizione, e incolla l'indirizzo qui sotto.",
+    en: "Tap the button and confirm “Subscribe”. If nothing happens: Settings → Calendar → Accounts → Add Account → Other → Add Subscribed Calendar, and paste the address below.",
+  },
+  copyAddr: { it: "Copia l'indirizzo qui sotto.", en: "Copy the address below." },
+  g2: {
+    it: "Apri <b>calendar.google.com</b> dal computer (dal telefono non si può) e accedi con il tuo account Google.",
+    en: "Open <b>calendar.google.com</b> on a computer (it can't be done from a phone) and sign in with your Google account.",
+  },
+  g3: {
+    it: "A sinistra, accanto a «Altri calendari», premi <b>+</b> → <b>Da URL</b>, incolla l'indirizzo e conferma.",
+    en: "On the left, next to “Other calendars”, press <b>+</b> → <b>From URL</b>, paste the address and confirm.",
+  },
+  g4: { it: "Sul telefono, nell'app Calendar, controlla che il calendario «Grand Route» sia spuntato.", en: "On your phone, in the Calendar app, check that the “Grand Route” calendar is ticked." },
+  o2: { it: "In Outlook (web): Aggiungi calendario → <b>Iscriviti dal web</b>.", en: "In Outlook (web): Add calendar → <b>Subscribe from web</b>." },
+  o3: { it: "Incolla l'indirizzo, dai un nome («Grand Route») e conferma.", en: "Paste the address, give it a name (“Grand Route”) and confirm." },
+  secretAddr: { it: "Il tuo indirizzo segreto", en: "Your secret address" },
+  copied: { it: "Copiato", en: "Copied" },
+  copy: { it: "Copia", en: "Copy" },
+  dontShare: { it: "Chi ha questo indirizzo vede i tuoi servizi (clienti, orari, telefoni): non condividerlo.", en: "Anyone with this address can see your services (clients, times, phone numbers): don't share it." },
+  newAddr: { it: "Genera un nuovo indirizzo", en: "Generate a new address" },
+  renewWarn: {
+    it: "Il vecchio indirizzo smetterà di funzionare e dovrai iscrivere di nuovo il calendario. Usalo se pensi che qualcuno l'abbia ricevuto per errore.",
+    en: "The old address will stop working and you'll need to subscribe to the calendar again. Use this if you think someone received it by mistake.",
+  },
+  yesGenerate: { it: "Sì, genera", en: "Yes, generate" },
+  cancel: { it: "Annulla", en: "Cancel" },
+});

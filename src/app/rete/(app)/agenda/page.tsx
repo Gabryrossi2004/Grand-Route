@@ -23,6 +23,7 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
   const today = todayRome();
   const ref = isIsoDate(data) ? data : today;
   const { from, to } = agendaRange(vista, ref);
+  const { lang, locale } = await getProTexts(PARTNER_TEXTS);
   const supabase = await createClient();
   const [{ data: rows, error }, { data: prefs }, { data: drafts }, { data: events }, { data: np }, { data: pf }, { data: sh }] = await Promise.all([
     supabase.rpc("network_agenda", { p_from: from, p_to: to }),
@@ -49,6 +50,8 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
       events={((events ?? []) as CalEvent[])}
       sellerName={sellerName}
       share={{ on: !!shr?.share_availability, busy: !!shr?.share_busy }}
+      lang={lang}
+      locale={locale}
     />
   );
 }
