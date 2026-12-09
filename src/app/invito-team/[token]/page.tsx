@@ -4,10 +4,18 @@ import AuthBrandHeader from "@/components/AuthBrandHeader";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 import { signOut } from "@/lib/actions/auth";
 import { ACCEPT_MESSAGES } from "@/lib/teamInvite";
-import { ROLE_LABELS, isTeamRole } from "@/lib/teamRoles";
+import { isTeamRole, roleLabel } from "@/lib/teamRoles";
+import { I18nProvider } from "@/components/I18nProvider";
+import { TEAM_INVITE_TEXTS } from "@/components/teamInvite.texts";
+import { getProTexts } from "@/lib/i18n/server";
+import { errIn } from "@/lib/i18n/serverErrors";
+import Bold from "@/lib/i18n/Bold";
 import { JoinAsCurrentUser, JoinSignupForm } from "./JoinTeamForms";
 
-export const metadata = { title: "Invito nel team" };
+export async function generateMetadata() {
+  const { t } = await getProTexts(TEAM_INVITE_TEXTS);
+  return { title: t("meta") };
+}
 
 type InviteInfo = { agency: string; email: string; role: string; state: string } | null;
 
@@ -15,10 +23,12 @@ type InviteInfo = { agency: string; email: string; role: string; state: string }
 export default async function TeamInvitePage({ params, searchParams }: { params: Promise<{ token: string }>; searchParams: Promise<{ esito?: string }> }) {
   const { token } = await params;
   const { esito } = await searchParams;
+  const { t, lang } = await getProTexts(TEAM_INVITE_TEXTS);
+  const msg = (key: string) => errIn(ACCEPT_MESSAGES[key], lang);
   const supabase = await createClient();
   const [{ data }, user] = await Promise.all([supabase.rpc("team_invite_info", { p_token: token }), getCachedUser()]);
   const info = (data as InviteInfo) ?? null;
-  const role = info && isTeamRole(info.role) ? ROLE_LABELS[info.role] : null;
+  const role = info && isTeamRole(info.role) ? roleLabel(info.role, lang) : null;
 
   const message = (text: string) => (
     <p className="rounded-xl border border-gr-line bg-gr-cream px-4 py-3 text-sm text-gr-muted-2">{text}</p>
@@ -26,22 +36,22 @@ export default async function TeamInvitePage({ params, searchParams }: { params:
 
   let body: React.ReactNode;
   if (esito && ACCEPT_MESSAGES[esito]) {
-    body = message(ACCEPT_MESSAGES[esito]);
+    body = message(msg(esito));
   } else if (!info) {
-    body = message(ACCEPT_MESSAGES.non_trovato);
+    body = message(msg("non_trovato"));
   } else if (info.state !== "valido") {
-    body = message(ACCEPT_MESSAGES[info.state === "usato" ? "usato" : info.state === "scaduto" ? "scaduto" : "revocato"]);
+    body = message(msg(info.state === "usato" ? "usato" : info.state === "scaduto" ? "scaduto" : "revocato"));
   } else if (user) {
     const sameEmail = (user.email ?? "").toLowerCase() === info.email.toLowerCase();
     body = (
       <div className="flex flex-col gap-3">
         <p className="text-sm text-slate-600">
-          Sei collegato come <strong>{user.email}</strong>.
+          <Bold text={t("signedInAs", { email: user.email ?? "" })} />
         </p>
-        {sameEmail ? <JoinAsCurrentUser token={token} /> : message(ACCEPT_MESSAGES.email)}
+        {sameEmail ? <JoinAsCurrentUser token={token} /> : message(msg("email"))}
         <form action={signOut}>
           <button type="submit" className="text-xs font-medium text-gr-primary hover:underline">
-            Non sei tu? Esci
+            {t("notYou")}
           </button>
         </form>
       </div>
@@ -51,21 +61,23 @@ export default async function TeamInvitePage({ params, searchParams }: { params:
   }
 
   return (
+    <I18nProvider lang={lang}>
     <AuthShell>
       <AuthBrandHeader />
-      <h1 className="mb-1 text-xl font-semibold text-slate-900">{info ? `${info.agency} ti invita nel team` : "Invito nel team"}</h1>
+      <h1 className="mb-1 text-xl font-semibold text-slate-900">{info ? t("invites", { agency: info.agency }) : t("title")}</h1>
       {info && role && (
         <p className="mb-5 text-sm text-slate-500">
-          Ruolo: <strong className="text-gr-primary">{role}</strong>. Vedrai e potrai lavorare su viaggi, clienti, fornitori e pagamenti dell&apos;agenzia.
+          <Bold text={t("role", { role })} />
         </p>
       )}
       {body}
       <p className="mt-6 text-center text-sm text-slate-500">
-        Hai già un account?{" "}
+        {t("haveAccount")}{" "}
         <Link href="/professionisti" className="font-medium text-gr-primary hover:underline">
-          Accedi
+          {t("signIn")}
         </Link>
       </p>
     </AuthShell>
+    </I18nProvider>
   );
 }

@@ -3,16 +3,16 @@
 import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Globe } from "lucide-react";
-import { LANGS, LANGUAGE_SWITCH_ENABLED } from "@/lib/i18n";
+import { LANGS, LANGUAGE_SWITCH_ENABLED, PRO_ENGLISH_ENABLED } from "@/lib/i18n";
 import { setLanguage } from "@/lib/actions/language";
 import { useI18n } from "@/components/I18nProvider";
 
-// Piccolo interruttore IT | EN.
-export default function LanguageSwitch({ className = "" }: { className?: string }) {
+// Piccolo interruttore IT | EN. «pro»: pagine dei professionisti (accesso, registrazione), attivo con l'inglese del gestionale.
+export default function LanguageSwitch({ className = "", pro = false }: { className?: string; pro?: boolean }) {
   const { lang, t } = useI18n();
   const router = useRouter();
   const [pending, startTransition] = useTransition();
-  if (!LANGUAGE_SWITCH_ENABLED) return null;
+  if (!(pro ? PRO_ENGLISH_ENABLED : LANGUAGE_SWITCH_ENABLED)) return null;
 
   return (
     <div

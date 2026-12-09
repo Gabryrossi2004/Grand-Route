@@ -1,6 +1,7 @@
 "use server";
 
 import { serverErr } from "@/lib/i18n/serverErrors";
+import { getProLang } from "@/lib/i18n/server";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { NOT_TITOLARE, getTeamContext, type TeamContext } from "@/lib/team";
@@ -79,7 +80,7 @@ export async function inviteMember(_prev: InviteState, formData: FormData): Prom
   const c = (company as { agency_name?: string | null; full_name?: string | null; email?: string | null } | null) ?? {};
   const m = (me as { full_name?: string | null; email?: string | null } | null) ?? {};
   const agencyName = c.agency_name || c.full_name || "La tua agenzia";
-  const mail = buildTeamInviteEmail({ agencyName, inviterName: m.full_name ?? "", role, link });
+  const mail = buildTeamInviteEmail({ agencyName, inviterName: m.full_name ?? "", role, link, lang: await getProLang() });
   const sent = await sendMail({ to: email, ...mail, replyTo: m.email || c.email || null, fromName: agencyName });
 
   revalidatePath("/dashboard/team");

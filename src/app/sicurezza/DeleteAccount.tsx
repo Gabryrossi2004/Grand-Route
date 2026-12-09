@@ -3,9 +3,15 @@
 import { useState, useTransition } from "react";
 import { Loader2, Trash2 } from "lucide-react";
 import { cancelMyAccountDeletion, deleteMyAccount, type DeletionState } from "@/lib/actions/account";
+import { useI18n, useTexts } from "@/components/I18nProvider";
+import { AUTH_TEXTS } from "@/components/auth.texts";
+import Bold from "@/lib/i18n/Bold";
 
 // «Elimina l'account»: subito per clienti e viaggiatori, su richiesta per i professionisti (ordini e fatture si conservano)
 export default function DeleteAccount({ initial, exitUrl }: { initial: DeletionState; exitUrl: string }) {
+  const t = useTexts(AUTH_TEXTS);
+  const { locale } = useI18n();
+  const word = t("d_confirmWord");
   const [state, setState] = useState(initial);
   const [open, setOpen] = useState(false);
   const [confirm, setConfirm] = useState("");
@@ -18,8 +24,8 @@ export default function DeleteAccount({ initial, exitUrl }: { initial: DeletionS
   if (done === "eliminato")
     return (
       <div className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-900" role="status">
-        Il tuo account è stato eliminato, insieme ai tuoi dati. Grazie di aver usato Grand Route.{" "}
-        <a href={exitUrl} className="font-semibold underline">Torna alla pagina iniziale</a>
+        {t("d_deleted")}{" "}
+        <a href={exitUrl} className="font-semibold underline">{t("d_home")}</a>
       </div>
     );
 
@@ -29,8 +35,9 @@ export default function DeleteAccount({ initial, exitUrl }: { initial: DeletionS
     return (
       <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950">
         <p>
-          <strong>Hai chiesto di eliminare l&apos;account</strong>
-          {state.requested_at ? ` il ${new Date(state.requested_at).toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" })}` : ""}. Lo chiudiamo entro 30 giorni e ti scriviamo quando è fatto.
+          <strong>{t("d_requested")}</strong>
+          {state.requested_at ? t("d_on", { date: new Date(state.requested_at).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" }) }) : ""}
+          {t("d_within")}
         </p>
         {error && <p className="mt-2 text-red-700">{error}</p>}
         <button
@@ -45,7 +52,7 @@ export default function DeleteAccount({ initial, exitUrl }: { initial: DeletionS
           }
           className="mt-3 rounded-full border border-amber-400 bg-white px-4 py-2 text-sm font-semibold text-amber-950 disabled:opacity-60"
         >
-          Annulla la richiesta
+          {t("d_cancelRequest")}
         </button>
       </div>
     );
@@ -54,32 +61,32 @@ export default function DeleteAccount({ initial, exitUrl }: { initial: DeletionS
     <div>
       {!open ? (
         <button type="button" onClick={() => setOpen(true)} className="inline-flex items-center gap-2 rounded-full border border-[#b0413e]/40 px-4 py-2 text-sm font-semibold text-[#b0413e] hover:bg-red-50">
-          <Trash2 size={15} aria-hidden /> Elimina il mio account
+          <Trash2 size={15} aria-hidden /> {t("d_deleteMine")}
         </button>
       ) : (
         <div className="space-y-3 rounded-xl border border-[#b0413e]/30 bg-red-50/40 p-4 text-sm text-slate-700">
           {subito ? (
             <p>
-              Si cancellano <strong>subito e per sempre</strong> il tuo accesso, i tuoi viaggi organizzati da te, il diario, le foto, i documenti che hai caricato e i tuoi messaggi. La tua agenzia conserva i dati del viaggio che ha organizzato per te.
+              <Bold text={t("d_now")} />
             </p>
           ) : (
             <p>
-              Ci arriva la tua richiesta e chiudiamo l&apos;account <strong>entro 30 giorni</strong>: cancelliamo clienti, viaggi, fornitori, documenti e dati personali. Ordini e fatture con i tuoi partner restano a loro, come chiede la legge, con il nome «Account eliminato». Fino ad allora puoi annullare.
+              <Bold text={t("d_request")} />
             </p>
           )}
           <label className="block">
-            <span className="mb-1 block font-medium">Perché te ne vai? (facoltativo)</span>
+            <span className="mb-1 block font-medium">{t("d_why")}</span>
             <textarea value={reason} onChange={(e) => setReason(e.target.value)} rows={2} maxLength={500} className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2" />
           </label>
           <label className="block">
-            <span className="mb-1 block font-medium">Per confermare scrivi <strong>ELIMINA</strong></span>
+            <span className="mb-1 block font-medium"><Bold text={t("d_typeToConfirm", { word })} /></span>
             <input value={confirm} onChange={(e) => setConfirm(e.target.value)} autoCapitalize="characters" className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2" />
           </label>
           {error && <p className="text-red-700">{error}</p>}
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
-              disabled={pending || confirm.trim().toUpperCase() !== "ELIMINA"}
+              disabled={pending || confirm.trim().toUpperCase() !== word}
               onClick={() =>
                 start(async () => {
                   setError(null);
@@ -91,9 +98,9 @@ export default function DeleteAccount({ initial, exitUrl }: { initial: DeletionS
               }
               className="inline-flex items-center gap-2 rounded-full bg-[#b0413e] px-4 py-2 font-semibold text-white disabled:opacity-50"
             >
-              {pending && <Loader2 size={15} className="animate-spin" aria-hidden />} {subito ? "Elimina definitivamente" : "Invia la richiesta"}
+              {pending && <Loader2 size={15} className="animate-spin" aria-hidden />} {subito ? t("d_deleteNow") : t("d_send")}
             </button>
-            <button type="button" onClick={() => setOpen(false)} className="rounded-full px-4 py-2 font-medium text-slate-600 hover:bg-white">Annulla</button>
+            <button type="button" onClick={() => setOpen(false)} className="rounded-full px-4 py-2 font-medium text-slate-600 hover:bg-white">{t("cancel")}</button>
           </div>
         </div>
       )}

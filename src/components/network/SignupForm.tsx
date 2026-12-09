@@ -13,6 +13,7 @@ import { useTexts } from "@/components/I18nProvider";
 import { SIGNUP_TEXTS } from "@/components/network/business.texts";
 import { KINDS_TEXTS } from "@/lib/network/kinds.texts";
 import Bold from "@/lib/i18n/Bold";
+import LanguageSwitch from "@/components/LanguageSwitch";
 
 const ICONS = { briefcase: Briefcase, building: Building2, map: MapPinned, compass: Compass, car: Car, hotel: Hotel, mountain: Mountain, shapes: Shapes, ship: Ship, wine: Wine, palette: Palette, camera: Camera };
 const input = "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-gr-accent focus:ring-2 focus:ring-gr-sand";
@@ -56,6 +57,7 @@ export default function SignupForm({ initialKind, referral, inviteCode, inviteEm
 
   return (
     <AuthShell wide>
+      <div className="-mb-3 -mt-3 flex justify-end"><LanguageSwitch pro /></div>
       <AuthBrandHeader />
       <h1 className="mb-1 text-xl font-semibold text-slate-900">{t("createAccount")}</h1>
       <p className="mb-6 text-sm text-slate-500">{t("forWho")}</p>
