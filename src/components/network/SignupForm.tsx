@@ -9,11 +9,17 @@ import AuthShell from "@/components/AuthShell";
 import BusinessFields from "@/components/network/BusinessFields";
 import { signup } from "@/app/signup/actions";
 import { KIND_GROUPS, KIND_INFO, SELECTABLE_KINDS, isTradeKind, type BusinessKind } from "@/lib/network/kinds";
+import { useTexts } from "@/components/I18nProvider";
+import { SIGNUP_TEXTS } from "@/components/network/business.texts";
+import { KINDS_TEXTS } from "@/lib/network/kinds.texts";
+import Bold from "@/lib/i18n/Bold";
 
 const ICONS = { briefcase: Briefcase, building: Building2, map: MapPinned, compass: Compass, car: Car, hotel: Hotel, mountain: Mountain, shapes: Shapes, ship: Ship, wine: Wine, palette: Palette, camera: Camera };
 const input = "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-gr-accent focus:ring-2 focus:ring-gr-sand";
 
 export default function SignupForm({ initialKind, referral, inviteCode, inviteEmail }: { initialKind?: string; referral?: string | null; inviteCode?: string; inviteEmail?: string }) {
+  const t = useTexts(SIGNUP_TEXTS);
+  const tk = useTexts(KINDS_TEXTS);
   const [state, setState] = useState<Awaited<ReturnType<typeof signup>>>();
   const [pending, start] = useTransition();
   // Invio manuale: con l'azione automatica il modulo si svuota dopo un errore e si perderebbe tutto quello che hai scritto
@@ -33,15 +39,15 @@ export default function SignupForm({ initialKind, referral, inviteCode, inviteEm
       <AuthShell>
         <div className="text-center">
           <AuthBrandHeader />
-          <h1 className="mb-2 text-xl font-semibold text-slate-900">Controlla la tua email</h1>
-          <p className="text-sm text-slate-500">Ti abbiamo mandato un link di conferma. Clicca sul link e poi torna qui per accedere.</p>
+          <h1 className="mb-2 text-xl font-semibold text-slate-900">{t("checkEmail")}</h1>
+          <p className="text-sm text-slate-500">{t("linkSent")}</p>
           {!trade && (
             <p className="mt-3 text-sm text-slate-500">
-              Dopo il primo accesso il tuo profilo viene controllato dal nostro team: appena è verificato compari nell&apos;elenco dei Partner.
+              {t("afterFirst")}
             </p>
           )}
           <Link href="/professionisti" className="mt-6 inline-block text-sm font-medium text-gr-primary hover:underline">
-            Vai al login
+            {t("goLogin")}
           </Link>
         </div>
       </AuthShell>
@@ -51,11 +57,11 @@ export default function SignupForm({ initialKind, referral, inviteCode, inviteEm
   return (
     <AuthShell wide>
       <AuthBrandHeader />
-      <h1 className="mb-1 text-xl font-semibold text-slate-900">Crea il tuo account</h1>
-      <p className="mb-6 text-sm text-slate-500">Per chi lavora nel turismo: agenzie e tour operator, ma anche trasporti, barche, cibo e vino, natura e sport, cultura e artigianato, guide, strutture e altri servizi.</p>
+      <h1 className="mb-1 text-xl font-semibold text-slate-900">{t("createAccount")}</h1>
+      <p className="mb-6 text-sm text-slate-500">{t("forWho")}</p>
       {referral && (
         <p className="-mt-3 mb-6 rounded-xl border border-gr-accent bg-[#fdf6e6] px-4 py-3 text-sm text-gr-primary">
-          <strong>Sei stato invitato da un collega!</strong> Quando il tuo profilo sarà verificato e avrai iniziato a lavorare su Grand Route avrai uno sconto di benvenuto.
+          <Bold text={t("invited")} />
         </p>
       )}
 
@@ -66,11 +72,11 @@ export default function SignupForm({ initialKind, referral, inviteCode, inviteEm
         {inviteCode && <input type="hidden" name="signup_invite" value={inviteCode} />}
 
         <section>
-          <h2 className="mb-3 text-base font-semibold text-slate-900">1. Che attività svolgi?</h2>
+          <h2 className="mb-3 text-base font-semibold text-slate-900">{t("step1")}</h2>
           <div className="flex flex-col gap-4">
-            {KIND_GROUPS.map((g) => (
+            {KIND_GROUPS.map((g, gi) => (
               <div key={g.title}>
-                <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gr-muted">{g.title}</p>
+                <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gr-muted">{tk(gi === 0 ? "group_sell" : "group_services")}</p>
                 <div className="grid gap-2 sm:grid-cols-2">
                   {g.kinds.map((k) => {
                     const Icon = ICONS[KIND_INFO[k].icon];
@@ -88,8 +94,8 @@ export default function SignupForm({ initialKind, referral, inviteCode, inviteEm
                           <Icon size={18} />
                         </span>
                         <span className="min-w-0">
-                          <span className="block text-sm font-semibold text-slate-900">{KIND_INFO[k].label}</span>
-                          <span className="block text-xs text-slate-500">{KIND_INFO[k].short}</span>
+                          <span className="block text-sm font-semibold text-slate-900">{tk(`kind_${k}`)}</span>
+                          <span className="block text-xs text-slate-500">{tk(`short_${k}`)}</span>
                         </span>
                       </button>
                     );
@@ -99,35 +105,35 @@ export default function SignupForm({ initialKind, referral, inviteCode, inviteEm
             ))}
           </div>
           <p className="mt-2 text-xs text-slate-500">
-            {trade ? "Con questo account usi il gestionale e la sezione Partner." : "Con questo account usi la sezione Partner: profilo, elenco, richieste e valutazioni."}
+            {trade ? t("tradeNote") : t("supplierNote")}
           </p>
         </section>
 
         <section>
-          <h2 className="mb-3 text-base font-semibold text-slate-900">2. Il tuo account</h2>
+          <h2 className="mb-3 text-base font-semibold text-slate-900">{t("step2")}</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
-              <label htmlFor="fullName" className="mb-1 block text-sm font-medium text-slate-700">Nome e cognome</label>
+              <label htmlFor="fullName" className="mb-1 block text-sm font-medium text-slate-700">{t("fullName")}</label>
               <input id="fullName" name="fullName" type="text" required className={input} />
             </div>
             <div>
-              <label htmlFor="email" className="mb-1 block text-sm font-medium text-slate-700">Email</label>
+              <label htmlFor="email" className="mb-1 block text-sm font-medium text-slate-700">{t("email")}</label>
               <input id="email" name="email" type="email" required className={`${input} ${inviteEmail ? "bg-slate-50 text-slate-600" : ""}`} defaultValue={inviteEmail} readOnly={!!inviteEmail} />
-              {inviteEmail && <p className="mt-1 text-xs text-slate-500">L&apos;invito è personale: vale solo per questa email.</p>}
+              {inviteEmail && <p className="mt-1 text-xs text-slate-500">{t("personalInvite")}</p>}
             </div>
             <div>
-              <label htmlFor="password" className="mb-1 block text-sm font-medium text-slate-700">Password</label>
+              <label htmlFor="password" className="mb-1 block text-sm font-medium text-slate-700">{t("password")}</label>
               <input id="password" name="password" type="password" required minLength={8} className={input} />
             </div>
           </div>
           {trade && (
             <div className="mt-5">
-              <p className="mb-2 text-sm font-medium text-slate-700">Come lavori?</p>
+              <p className="mb-2 text-sm font-medium text-slate-700">{t("howWork")}</p>
               <div className="grid gap-2 sm:grid-cols-2">
                 {(
                   [
-                    { id: "individuale", Icon: User, label: "Individuale", text: "Lavori da solo: un account, una persona." },
-                    { id: "azienda", Icon: Users, label: "Azienda / team", text: "Puoi invitare i colleghi, ognuno con la sua email e il suo ruolo." },
+                    { id: "individuale", Icon: User, label: t("individual"), text: t("individualText") },
+                    { id: "azienda", Icon: Users, label: t("company"), text: t("companyText") },
                   ] as const
                 ).map(({ id, Icon, label, text }) => (
                   <button
@@ -149,17 +155,17 @@ export default function SignupForm({ initialKind, referral, inviteCode, inviteEm
                   </button>
                 ))}
               </div>
-              <p className="mt-2 text-xs text-slate-500">Puoi passare all&apos;account aziendale anche dopo, dalle Impostazioni.</p>
+              <p className="mt-2 text-xs text-slate-500">{t("switchLater")}</p>
             </div>
           )}
         </section>
 
         <section>
-          <h2 className="mb-3 text-base font-semibold text-slate-900">3. I dati dell&apos;attività</h2>
+          <h2 className="mb-3 text-base font-semibold text-slate-900">{t("step3")}</h2>
           {trade ? (
             <details className="rounded-xl border border-gr-line p-4">
               <summary className="cursor-pointer text-sm font-medium text-gr-primary">
-                Facoltativo adesso: servono per comparire nell&apos;elenco dei Partner (puoi completarli dopo)
+                {t("optionalNow")}
               </summary>
               <div className="mt-5">
                 <BusinessFields key={kind} kind={kind} errors={errors} />
@@ -168,30 +174,28 @@ export default function SignupForm({ initialKind, referral, inviteCode, inviteEm
           ) : (
             <BusinessFields key={kind} kind={kind} errors={errors} />
           )}
-          {trade && Object.keys(errors).length > 0 && <p className="mt-2 text-sm text-red-600">Apri «I dati dell&apos;attività»: ci sono campi da controllare.</p>}
+          {trade && Object.keys(errors).length > 0 && <p className="mt-2 text-sm text-red-600">{t("openDetails")}</p>}
         </section>
 
         <section className="flex flex-col gap-3">
-          <h2 className="text-base font-semibold text-slate-900">4. Consensi</h2>
+          <h2 className="text-base font-semibold text-slate-900">{t("step4")}</h2>
           <label className="flex items-start gap-2 text-xs text-slate-600">
             <input type="checkbox" name="acceptTerms" required className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-gr-primary focus:ring-gr-accent" />
             <span>
-              Ho letto e accetto i{" "}
-              <Link href="/termini" target="_blank" className="font-medium text-gr-primary hover:underline">Termini di Servizio</Link> e l&apos;
-              <Link href="/privacy" target="_blank" className="font-medium text-gr-primary hover:underline">Informativa sulla Privacy</Link>.
+              {t("acceptPre")}
+              <Link href="/termini" target="_blank" className="font-medium text-gr-primary hover:underline">{t("terms")}</Link>{t("and")}
+              <Link href="/privacy" target="_blank" className="font-medium text-gr-primary hover:underline">{t("privacy")}</Link>.
             </span>
           </label>
           <label className="flex items-start gap-2 text-xs text-slate-600">
             <input type="checkbox" name="acceptTruth" className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-gr-primary focus:ring-gr-accent" />
             <span>
-              Dichiaro che i dati dell&apos;attività sono veritieri e che esercito l&apos;attività indicata, con le licenze e le assicurazioni previste dalla legge. So che Grand Route non è parte dei contratti
-              tra i professionisti né delle assicurazioni, e non le verifica. So che il profilo viene controllato prima di comparire
-              nell&apos;elenco, e che le valutazioni nella Rete sono anonime (solo positivo o negativo) e non si danno a chi fa il mio stesso mestiere.
+              {t("truth")}
               {errors.acceptTruth && <span className="ml-1 font-medium text-[#c0392b]">{errors.acceptTruth}</span>}
             </span>
           </label>
           <p className="text-xs text-slate-500">
-            L&apos;accesso alla Rete è gratuito durante la fase di prova. In seguito è previsto un abbonamento di pochi euro al mese: ti avvisiamo prima.
+            {t("freeTrial")}
           </p>
         </section>
 
@@ -202,17 +206,17 @@ export default function SignupForm({ initialKind, referral, inviteCode, inviteEm
           disabled={pending}
           className="rounded-lg bg-gr-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-gr-line transition hover:bg-gr-primary-dark disabled:opacity-60"
         >
-          {pending ? "Creazione account…" : "Registrati"}
+          {pending ? t("creating") : t("register")}
         </button>
       </form>
 
       <p className="mt-6 text-center text-sm text-slate-500">
-        Hai già un account?{" "}
-        <Link href="/professionisti" className="font-medium text-gr-primary hover:underline">Accedi</Link>
+        {t("haveAccount")}{" "}
+        <Link href="/professionisti" className="font-medium text-gr-primary hover:underline">{t("signIn")}</Link>
       </p>
       <p className="mt-2 text-center text-xs text-slate-500">
-        Sei un cliente o un viaggiatore?{" "}
-        <a href={areaHref("client", CLIENT_LOGIN)} className="font-medium hover:underline">Area clienti</a>
+        {t("areYouClient")}{" "}
+        <a href={areaHref("client", CLIENT_LOGIN)} className="font-medium hover:underline">{t("clientArea")}</a>
       </p>
     </AuthShell>
   );

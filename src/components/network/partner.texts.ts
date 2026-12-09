@@ -162,4 +162,7 @@ export const PARTNER_TEXTS = defineTexts({
   },
   yourOwnProfile: { it: "Questo è il tuo profilo.", en: "This is your profile." },
   yourRating: { it: "La tua valutazione", en: "Your rating" },
+  fewRatings: { it: "Poche valutazioni", en: "Few ratings" },
+  noRatings: { it: "Nessuna valutazione", en: "No ratings yet" },
+  inBrief: { it: "In breve", en: "At a glance" },
 });

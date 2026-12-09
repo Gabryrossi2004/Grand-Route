@@ -68,7 +68,7 @@ export default async function NetworkHome({ searchParams }: { searchParams: Prom
             <p className="mt-5 text-sm text-slate-500">{rows.length === 1 ? t("pro1") : t("proN", { n: rows.length })}</p>
             <div className="mt-2 grid gap-3">
               {rows.map((r) => (
-                <ProfileCard key={r.user_id} row={r} />
+                <ProfileCard lang={lang} key={r.user_id} row={r} />
               ))}
             </div>
           </>

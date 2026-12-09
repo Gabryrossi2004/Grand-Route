@@ -4,6 +4,7 @@ import { ArrowLeft, BadgeCheck, FileText, Globe, Languages, Lock, MapPin } from 
 import { createClient } from "@/lib/supabase/server";
 import { getNetworkUser } from "@/lib/team";
 import { countryNameIn } from "@/lib/geo/countryCodes";
+import { kx } from "@/lib/network/kinds.en";
 import { kindLabelIn } from "@/lib/network/kinds.texts";
 import { getProTexts } from "@/lib/i18n/server";
 import { PARTNER_TEXTS } from "@/components/network/partner.texts";
@@ -87,11 +88,11 @@ export default async function NetworkProfilePage({ params }: { params: Promise<{
         <div className="grid gap-6 p-6 sm:grid-cols-[1.4fr_1fr]">
           <div className="space-y-5">
             <p className="whitespace-pre-line text-base leading-relaxed text-slate-700">{row.description}</p>
-            <ProfileFacts kind={row.kind} facts={row.facts} />
+            <ProfileFacts kind={row.kind} facts={row.facts} lang={lang} />
             {row.specialties.length > 0 && (
               <div className="flex flex-wrap gap-2">
                 {row.specialties.map((s) => (
-                  <span key={s} className="rounded-full border border-gr-line px-3 py-1.5 text-xs text-gr-primary">{s}</span>
+                  <span key={s} className="rounded-full border border-gr-line px-3 py-1.5 text-xs text-gr-primary">{kx(s, lang)}</span>
                 ))}
               </div>
             )}
@@ -105,7 +106,7 @@ export default async function NetworkProfilePage({ params }: { params: Promise<{
             </div>
           </div>
           <div className="space-y-4 text-sm text-slate-700">
-            <p className="flex gap-2"><Languages size={16} className="mt-0.5 shrink-0 text-gr-accent-strong" /> {row.languages.join(", ")}</p>
+            <p className="flex gap-2"><Languages size={16} className="mt-0.5 shrink-0 text-gr-accent-strong" /> {row.languages.map((l) => kx(l, lang)).join(", ")}</p>
             {row.website && (
               <p className="flex gap-2">
                 <Globe size={16} className="mt-0.5 shrink-0 text-gr-accent-strong" />
@@ -114,7 +115,7 @@ export default async function NetworkProfilePage({ params }: { params: Promise<{
             )}
             <div>
               <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-slate-500">{t("ratings")}</p>
-              <Rating row={row} big />
+              <Rating row={row} big lang={lang} />
             </div>
           </div>
         </div>

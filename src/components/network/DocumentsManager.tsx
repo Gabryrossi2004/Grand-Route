@@ -83,7 +83,7 @@ export default function DocumentsManager({ userId, today, docs, notReady }: { us
       return setError(r.error);
     }
     if (w) w.location.href = r.url;
-    else window.location.href = r.url;
+    else window.location.assign(r.url);
   }
 
   const sizeLabel = (n: number | null) => (n ? (n > 1_000_000 ? `${(n / 1_000_000).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1000))} KB`) : "");
