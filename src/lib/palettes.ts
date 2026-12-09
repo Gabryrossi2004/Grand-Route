@@ -1,23 +1,42 @@
-// Colori del gestionale delle agenzie (Impostazioni → Colori del gestionale).
+// Colori dell'agenzia (Impostazioni → Colori dell'agenzia), scelti dal titolare per tutto il team.
 // Le classi dell'interfaccia usano colori con un nome (text-gr-primary, bg-gr-cream, border-gr-line…,
-// definiti in globals.css con i valori di sempre). Un tema sostituisce quelle variabili solo dentro
-// il gestionale: le pagine dei clienti, la rete Partner e le pagine pubbliche non cambiano.
+// definiti in globals.css con i valori di sempre). Un tema sostituisce quelle variabili dentro il gestionale;
+// il suo colore principale si salva anche come brand_color del profilo, ed è quello che vedono i clienti
+// (pagina del viaggio, area clienti, PDF). Lo sfondo vale solo per il gestionale.
 // Ogni tema parte da due colori (principale e accento) e da uno sfondo; le sfumature si ricavano da lì
 // e il colore principale viene scurito, se serve, finché i testi restano ben leggibili.
 // Si salva nel profilo dell'agenzia, in ai_preferences: ui_palette e ui_background.
 
-export type PaletteId = "grand-route" | "salvia" | "bordeaux" | "petrolio" | "terracotta" | "oceano" | "agenzia";
+export type PaletteId =
+  | "grand-route"
+  | "notte"
+  | "oceano"
+  | "indaco"
+  | "ardesia"
+  | "petrolio"
+  | "smeraldo"
+  | "salvia"
+  | "oliva"
+  | "terracotta"
+  | "bordeaux"
+  | "prugna";
 export type BackgroundId = "sabbia" | "bianco";
 
 export type PaletteInfo = { id: PaletteId; label: string; primary: string; accent: string };
 
 export const PALETTES: PaletteInfo[] = [
   { id: "grand-route", label: "Grand Route", primary: "#233c5e", accent: "#cda876" },
-  { id: "salvia", label: "Salvia", primary: "#3f6b52", accent: "#cda876" },
-  { id: "bordeaux", label: "Bordeaux", primary: "#7a2e3a", accent: "#d4a96a" },
-  { id: "petrolio", label: "Petrolio", primary: "#2f5d62", accent: "#d9a05b" },
-  { id: "terracotta", label: "Terracotta", primary: "#9a4a2e", accent: "#d8b26e" },
+  { id: "notte", label: "Notte", primary: "#1f2633", accent: "#d9b26f" },
   { id: "oceano", label: "Oceano", primary: "#1f4e79", accent: "#5aa0d8" },
+  { id: "indaco", label: "Indaco", primary: "#3b4a8c", accent: "#d4ac6a" },
+  { id: "ardesia", label: "Ardesia", primary: "#3d4a5c", accent: "#c9a26b" },
+  { id: "petrolio", label: "Petrolio", primary: "#2f5d62", accent: "#d9a05b" },
+  { id: "smeraldo", label: "Smeraldo", primary: "#1f6b5a", accent: "#d6b36a" },
+  { id: "salvia", label: "Salvia", primary: "#3f6b52", accent: "#cda876" },
+  { id: "oliva", label: "Oliva", primary: "#56622e", accent: "#d2a85e" },
+  { id: "terracotta", label: "Terracotta", primary: "#9a4a2e", accent: "#d8b26e" },
+  { id: "bordeaux", label: "Bordeaux", primary: "#7a2e3a", accent: "#d4a96a" },
+  { id: "prugna", label: "Prugna", primary: "#5b3a6b", accent: "#d4a96a" },
 ];
 
 export const BACKGROUNDS: { id: BackgroundId; label: string; hint: string }[] = [
@@ -104,29 +123,23 @@ export type PaletteChoice = { palette: PaletteId; background: BackgroundId };
 
 export function parsePaletteChoice(prefs: unknown): PaletteChoice {
   const p = prefs && typeof prefs === "object" ? (prefs as Record<string, unknown>) : {};
-  const palette = [...PALETTES.map((x) => x.id), "agenzia"].includes(p.ui_palette as string) ? (p.ui_palette as PaletteId) : "grand-route";
+  const palette = PALETTES.some((x) => x.id === p.ui_palette) ? (p.ui_palette as PaletteId) : "grand-route";
   const background: BackgroundId = p.ui_background === "bianco" ? "bianco" : "sabbia";
   return { palette, background };
-}
-
-/** Colore principale del tema (per «il colore della tua agenzia»: quello del profilo). */
-export function basePrimary(choice: PaletteChoice, brandColor?: string | null) {
-  if (choice.palette === "agenzia") return isHex(brandColor) ? brandColor : DEFAULT_TOKENS.primary;
-  return PALETTES.find((p) => p.id === choice.palette)?.primary ?? DEFAULT_TOKENS.primary;
 }
 
 /**
  * Le variabili CSS da applicare al gestionale, oppure null se il tema è quello di sempre.
  * `adjusted` = il colore principale è stato scurito per restare leggibile.
  */
-export function paletteVars(choice: PaletteChoice, brandColor?: string | null): { vars: Record<string, string> | null; adjusted: boolean } {
-  if (choice.palette === "grand-route" && choice.background === "sabbia") return { vars: null, adjusted: false };
+export function paletteVars(choice: PaletteChoice): { vars: Record<string, string> | null; adjusted: boolean; primary: string } {
+  if (choice.palette === "grand-route" && choice.background === "sabbia") return { vars: null, adjusted: false, primary: DEFAULT_TOKENS.primary };
   const info = PALETTES.find((p) => p.id === choice.palette);
   const bg = choice.background === "bianco" ? { ...DEFAULT_TOKENS, ...WHITE_BACKGROUND } : DEFAULT_TOKENS;
 
   const tokens: Record<string, string> = { ...bg };
-  if (choice.palette !== "grand-route") {
-    const wanted = basePrimary(choice, brandColor);
+  if (choice.palette !== "grand-route" && info) {
+    const wanted = info?.primary ?? DEFAULT_TOKENS.primary;
     const accent = info?.accent ?? DEFAULT_TOKENS.accent;
     // testo bianco sui pulsanti e testo colorato sugli sfondi chiari: almeno 4,5:1
     const primary = readable(wanted, ["#ffffff", bg.cream, bg.sand], 4.5);
@@ -146,9 +159,9 @@ export function paletteVars(choice: PaletteChoice, brandColor?: string | null): 
       "accent-soft": lighten(accent, 0.35),
       "accent-pale": lighten(accent, 0.28),
     });
-    return { vars: toVars(tokens), adjusted: primary.toLowerCase() !== wanted.toLowerCase() };
+    return { vars: toVars(tokens), adjusted: primary.toLowerCase() !== wanted.toLowerCase(), primary };
   }
-  return { vars: toVars(tokens), adjusted: false };
+  return { vars: toVars(tokens), adjusted: false, primary: DEFAULT_TOKENS.primary };
 }
 
 function toVars(tokens: Record<string, string>) {

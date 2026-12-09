@@ -4,7 +4,6 @@ import { useActionState } from "react";
 import { updateProfile } from "./actions";
 import type { Profile } from "@/lib/types";
 import PushNotificationToggle from "@/components/PushNotificationToggle";
-import BrandColorField from "./BrandColorField";
 
 // canEditAgency = false per i collaboratori non titolari: i dati dell'agenzia si vedono ma non si cambiano
 export default function SettingsForm({ profile, canEditAgency = true }: { profile: Profile; canEditAgency?: boolean }) {
@@ -47,7 +46,6 @@ export default function SettingsForm({ profile, canEditAgency = true }: { profil
         />
       </div>
 
-      <BrandColorField defaultColor={profile.brand_color ?? "#233c5e"} logoUrl={profile.logo_url} />
       </fieldset>
 
       <div>

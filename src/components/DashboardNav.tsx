@@ -51,7 +51,7 @@ const navItems: NavItem[] = [
     children: [
       { href: "/dashboard/settings", label: "Impostazioni" },
       { href: "/dashboard/settings#funzioni", label: "Funzioni del gestionale", hint: "Scegli cosa usare: agenzia o tour operator" },
-      { href: "/dashboard/settings#colori", label: "Colori del gestionale", hint: "Tema e sfondo per tutto il team" },
+      { href: "/dashboard/settings#colori", label: "Colori dell'agenzia", hint: "Per il team e per le pagine dei clienti" },
       { href: "/dashboard/settings#il-tuo-gestionale", label: "Il tuo gestionale", hint: "Vista compatta, ordine del menu, pagina di partenza" },
       { href: "/dashboard/settings#notifiche", label: "Notifiche", hint: "Sul telefono e sul computer" },
       { href: "/dashboard/team", label: "Team", hint: "Colleghi, ruoli e inviti" },

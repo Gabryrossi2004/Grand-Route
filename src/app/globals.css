@@ -8,7 +8,7 @@
 
 /* Colori di Grand Route con un nome (classi come text-gr-primary, bg-gr-cream, border-gr-line).
    Questi sono i colori di sempre; il gestionale delle agenzie li può sostituire con un tema
-   (Impostazioni → Colori del gestionale, vedi src/lib/palettes.ts), impostando le stesse variabili. */
+   (Impostazioni → Colori dell'agenzia, vedi src/lib/palettes.ts), impostando le stesse variabili. */
 @theme static {
   --color-gr-primary: #233c5e;
   --color-gr-primary-dark: #17283f;

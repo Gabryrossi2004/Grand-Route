@@ -2,11 +2,12 @@
 
 import { useMemo, useState } from "react";
 import { Check } from "lucide-react";
-import { BACKGROUNDS, PALETTES, basePrimary, isHex, paletteVars, type BackgroundId, type PaletteId } from "@/lib/palettes";
+import { BACKGROUNDS, PALETTES, isHex, paletteVars, type BackgroundId, type PaletteId } from "@/lib/palettes";
 import { savePalette } from "./actions";
 
-// Impostazioni → Colori del gestionale: un tema (colore principale + accento) e uno sfondo.
-// L'anteprima qui sotto cambia subito; il gestionale cambia per tutto il team quando si salva.
+// Impostazioni → Colori dell'agenzia: un tema (colore principale + accento) e uno sfondo.
+// L'anteprima qui sotto cambia subito; quando si salva cambiano il gestionale (per tutto il team) e, con il
+// colore principale, le pagine che ricevono i clienti. Lo sfondo vale solo per il gestionale.
 export default function PaletteCard({
   initialPalette,
   initialBackground,
@@ -25,12 +26,10 @@ export default function PaletteCard({
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
 
   const dirty = `${palette}|${background}` !== saved;
-  const preview = useMemo(() => paletteVars({ palette, background }, brandColor), [palette, background, brandColor]);
-  const hasBrand = isHex(brandColor);
-  const options = [
-    ...PALETTES,
-    { id: "agenzia" as const, label: "Come il colore del brand", primary: basePrimary({ palette: "agenzia", background }, brandColor), accent: "#cda876" },
-  ];
+  const preview = useMemo(() => paletteVars({ palette, background }), [palette, background]);
+  // Agenzie che avevano scelto un colore a mano (prima dei temi): i clienti lo vedono finché non si salva un tema
+  const [clientColor, setClientColor] = useState(isHex(brandColor) ? brandColor.toLowerCase() : null);
+  const legacyColor = clientColor && clientColor !== paletteVars({ palette: initialPalette, background: initialBackground }).primary.toLowerCase() ? clientColor : null;
 
   async function save() {
     setSaving(true);
@@ -40,7 +39,8 @@ export default function PaletteCard({
       if ("error" in result) setMessage({ ok: false, text: result.error });
       else {
         setSaved(`${palette}|${background}`);
-        setMessage({ ok: true, text: "Salvato: i nuovi colori valgono per tutto il team." });
+        setClientColor(preview.primary.toLowerCase());
+        setMessage({ ok: true, text: "Salvato: i nuovi colori valgono per tutto il team e per le pagine dei clienti." });
       }
     } catch {
       setMessage({ ok: false, text: "Non è stato possibile salvare. Riprova." });
@@ -51,11 +51,17 @@ export default function PaletteCard({
 
   return (
     <section id="colori" className="mb-6 scroll-mt-24 rounded-xl border border-gr-line bg-white p-6">
-      <h2 className="mb-1 text-lg font-medium text-gr-primary">Colori del gestionale</h2>
+      <h2 className="mb-1 text-lg font-medium text-gr-primary">Colori dell&apos;agenzia</h2>
       <p className="mb-4 text-xs text-slate-500">
-        Scegli i colori che vedete tu e il tuo team nel gestionale. Le pagine che ricevono i clienti restano con il logo e il colore della tua agenzia,
-        come sempre.
+        Il tema colora il gestionale per tutto il team e, con il suo colore principale, anche le pagine che ricevono i tuoi clienti (pagina del
+        viaggio, area clienti, PDF). Lo sfondo vale solo per il gestionale.
       </p>
+      {legacyColor && canEdit && (
+        <p className="mb-4 flex items-center gap-2 rounded-lg bg-gr-cream px-3 py-2 text-xs text-gr-muted-2">
+          <span className="h-4 w-4 shrink-0 rounded-full border border-black/10" style={{ backgroundColor: legacyColor }} aria-hidden />
+          Oggi i tuoi clienti vedono il colore che avevi scelto in passato. Quando salvi un tema, vedranno il colore del tema.
+        </p>
+      )}
 
       {!canEdit && (
         <p className="mb-4 rounded-lg bg-gr-cream px-3 py-2 text-sm text-gr-muted-2">I colori li sceglie un titolare dell&apos;agenzia.</p>
@@ -64,21 +70,18 @@ export default function PaletteCard({
       <fieldset disabled={!canEdit || saving} className="disabled:opacity-80">
         <legend className="mb-2 block text-sm font-medium text-slate-700">Tema</legend>
         <div className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {options.map((p) => {
+          {PALETTES.map((p) => {
             const on = palette === p.id;
-            const unavailable = p.id === "agenzia" && !hasBrand;
             return (
               <button
                 key={p.id}
                 type="button"
                 aria-pressed={on}
-                disabled={unavailable}
-                title={unavailable ? "Scegli prima il «Colore del brand» più sotto in questa pagina" : undefined}
                 onClick={() => {
                   setMessage(null);
                   setPalette(p.id);
                 }}
-                className={`relative flex flex-col items-start gap-1.5 rounded-lg border px-3 py-2.5 text-left text-sm transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                className={`relative flex flex-col items-start gap-1.5 rounded-lg border px-3 py-2.5 text-left text-sm transition ${
                   on ? "border-gr-primary bg-gr-cream ring-1 ring-gr-primary" : "border-gr-line bg-white hover:bg-gr-paper"
                 }`}
               >
@@ -147,11 +150,6 @@ export default function PaletteCard({
           <span className="rounded-lg bg-gr-accent-strong px-3 py-1.5 text-xs font-medium text-white">Chiedi a Zefiro</span>
         </div>
       </div>
-      {palette === "agenzia" && (
-        <p className="mb-2 text-xs text-gr-muted-2">
-          Il gestionale segue il «Colore del brand» scelto più sotto, nei dati dell&apos;agenzia: se lo cambi lì, cambia anche qui.
-        </p>
-      )}
       {preview.adjusted && (
         <p className="mb-4 text-xs text-gr-muted-2">
           Abbiamo scurito un po&apos; il colore principale, così le scritte restano facili da leggere.

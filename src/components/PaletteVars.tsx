@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-// Colori del gestionale scelti dall'agenzia (vedi src/lib/palettes.ts).
+// Colori scelti dall'agenzia (Impostazioni → Colori dell'agenzia, vedi src/lib/palettes.ts).
 // Il layout li mette già sul contenitore del gestionale (niente sfarfallio al caricamento); qui li copiamo
 // anche su <html>, così li prendono pure le finestre che si aprono sopra la pagina (galleria foto,
 // calendario, benvenuto di Zefiro). All'uscita dal gestionale si tolgono.

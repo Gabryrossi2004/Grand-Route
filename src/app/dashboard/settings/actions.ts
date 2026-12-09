@@ -17,7 +17,7 @@ import { ZEFIRO_MODES } from "@/lib/assistant";
 import { NOT_TITOLARE, companyIdOf, getTeamContext } from "@/lib/team";
 import { serializeModules } from "@/lib/modules";
 import { parseMode } from "@/lib/itineraryMode";
-import { parsePaletteChoice } from "@/lib/palettes";
+import { paletteVars, parsePaletteChoice } from "@/lib/palettes";
 import { serializePersonalLayout } from "@/lib/personalLayout";
 
 export async function updateProfile(
@@ -34,7 +34,6 @@ export async function updateProfile(
 
   const kindRaw = String(formData.get("business_kind") ?? "");
   const agencyName = String(formData.get("agency_name") ?? "").trim() || null;
-  const brandColor = String(formData.get("brand_color") ?? "#2563eb");
   const termsAndConditions = String(formData.get("terms_and_conditions") ?? "").trim() || null;
   const uiFontSize = String(formData.get("ui_font_size") ?? "normale");
   const uiFontFamily = String(formData.get("ui_font_family") ?? "predefinito");
@@ -44,7 +43,6 @@ export async function updateProfile(
   const agency: Record<string, unknown> = {
     account_type: "agency",
     agency_name: agencyName,
-    brand_color: brandColor,
     terms_and_conditions: termsAndConditions,
     emergency_phone: emergencyPhone,
   };
@@ -381,7 +379,7 @@ export async function saveModules(off: string[], itinerary: string): Promise<{ o
   return { ok: true };
 }
 
-// Colori del gestionale (tema e sfondo): valgono per tutto il team, li sceglie un titolare
+// Colori dell'agenzia (tema e sfondo): valgono per tutto il team e il colore principale anche per i clienti; li sceglie un titolare
 export async function savePalette(palette: string, background: string): Promise<{ ok: true } | { error: string }> {
   const supabase = await createClient();
   const {
@@ -395,7 +393,11 @@ export async function savePalette(palette: string, background: string): Promise<
   const choice = parsePaletteChoice({ ui_palette: palette, ui_background: background });
   const { data: current } = await supabase.from("profiles").select("ai_preferences").eq("id", companyId).maybeSingle();
   const merged = { ...((current?.ai_preferences as Record<string, string> | null) ?? {}), ui_palette: choice.palette, ui_background: choice.background };
-  const { error } = await supabase.from("profiles").update({ ai_preferences: merged }).eq("id", companyId);
+  // il colore principale del tema è anche quello che vedono i clienti (brand_color: pagina del viaggio, area clienti, PDF)
+  const { error } = await supabase
+    .from("profiles")
+    .update({ ai_preferences: merged, brand_color: paletteVars(choice).primary })
+    .eq("id", companyId);
   if (error) {
     console.error("[savePalette]", error.message);
     return { error: "Non è stato possibile salvare i colori. Riprova tra poco." };

@@ -95,8 +95,8 @@ export default async function DashboardLayout({
   const brandColor = profile?.brand_color || "#233c5e";
   // Funzioni spente dall'agenzia (Impostazioni → Funzioni del gestionale): via dal menu e dal giro guidato
   const moduleHrefs = hiddenModuleHrefs(profile?.ai_preferences);
-  // Colori del gestionale scelti dall'agenzia (Impostazioni → Colori del gestionale); null = quelli di sempre
-  const palette = paletteVars(parsePaletteChoice(profile?.ai_preferences), profile?.brand_color).vars;
+  // Colori scelti dall'agenzia (Impostazioni → Colori dell'agenzia); null = quelli di sempre
+  const palette = paletteVars(parsePaletteChoice(profile?.ai_preferences)).vars;
   // Scelte personali (vista compatta, ordine del menu): dal proprio profilo, come il carattere
   const personal = parsePersonalLayout(isMember ? own?.ai_preferences : profile?.ai_preferences);
 

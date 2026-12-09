@@ -41,14 +41,15 @@ const sections: Section[] = [
       },
       {
         id: "colori",
-        title: "I colori del gestionale",
+        title: "I colori dell'agenzia",
         body: (
           <>
-            Da <strong>Impostazioni → Colori del gestionale</strong> (anche dal menu Account) un titolare sceglie il <strong>tema</strong>
-            (Grand Route, Salvia, Bordeaux, Petrolio, Terracotta, Oceano oppure <strong>come il colore del brand</strong>, cioè lo stesso colore che vedono i clienti: se lo cambi nei dati dell&apos;agenzia, cambia anche il gestionale) e lo
-            <strong> sfondo</strong>: Sabbia, caldo, o Bianco, più essenziale. L&apos;anteprima cambia subito; con <strong>Salva i colori</strong>
-            il gestionale cambia per tutto il team. Se un colore è troppo chiaro per leggere bene le scritte, Grand Route lo scurisce un po&apos;
-            da solo. Le pagine che ricevono i clienti non cambiano: restano con il logo e il colore della tua agenzia.
+            Da <strong>Impostazioni → Colori dell&apos;agenzia</strong> (anche dal menu Account) un titolare sceglie il <strong>tema</strong>:
+            Grand Route, Notte, Oceano, Indaco, Ardesia, Petrolio, Smeraldo, Salvia, Oliva, Terracotta, Bordeaux o Prugna. Il tema colora il
+            gestionale per tutto il team e, con il suo colore principale, anche le pagine che ricevono i clienti (pagina del viaggio, area
+            clienti, PDF). Lo <strong>sfondo</strong> (Sabbia, caldo, o Bianco, più essenziale) vale solo per il gestionale. L&apos;anteprima
+            cambia subito; poi premi <strong>Salva i colori</strong>. Se un colore è troppo chiaro per leggere bene le scritte, Grand Route lo
+            scurisce un po&apos; da solo.
           </>
         ),
       },
@@ -70,8 +71,8 @@ const sections: Section[] = [
         title: "Nome agenzia, colore e logo",
         body: (
           <>
-            Da <strong>Impostazioni</strong> (menu in alto) imposta il nome che vedrà il cliente, un colore del
-            brand e carica il tuo logo. Qui scegli anche se operi come privato o come agenzia.
+            Da <strong>Impostazioni</strong> (menu in alto) imposta il nome che vedrà il cliente e carica il tuo logo; il colore lo scegli
+            con il tema in <strong>Colori dell&apos;agenzia</strong>. Qui scegli anche se operi come privato o come agenzia.
           </>
         ),
       },
