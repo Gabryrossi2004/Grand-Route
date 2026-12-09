@@ -97,24 +97,34 @@ export type OrderPartner = { user_id: string; name: string; kind: string; free_c
 
 export const EXTRA_SILENCE_DAYS = 3;
 
-export const PHASES: Record<OrderPhase, { label: string; tone: string }> = {
-  da_confermare: { label: "Da confermare", tone: "bg-amber-100 text-amber-800" },
-  confermato: { label: "In programma", tone: "bg-sky-100 text-sky-800" },
-  svolto: { label: "Svolto", tone: "bg-emerald-100 text-emerald-800" },
-  penale: { label: "Annullato con penale", tone: "bg-orange-100 text-orange-800" },
-  annullato: { label: "Annullato", tone: "bg-slate-100 text-slate-600" },
-  rifiutato: { label: "Rifiutato", tone: "bg-slate-100 text-slate-600" },
-  fatturato: { label: "In fattura", tone: "bg-violet-100 text-violet-800" },
+// Il nome di ogni fase è nei testi (ORDERS_TEXTS: ph_<fase>), qui solo il colore
+export const PHASES: Record<OrderPhase, { tone: string }> = {
+  da_confermare: { tone: "bg-amber-100 text-amber-800" },
+  confermato: { tone: "bg-sky-100 text-sky-800" },
+  svolto: { tone: "bg-emerald-100 text-emerald-800" },
+  penale: { tone: "bg-orange-100 text-orange-800" },
+  annullato: { tone: "bg-slate-100 text-slate-600" },
+  rifiutato: { tone: "bg-slate-100 text-slate-600" },
+  fatturato: { tone: "bg-violet-100 text-violet-800" },
 };
 
-export const INVOICE_STATUS: Record<InvoiceListRow["status"], { label: string; tone: string }> = {
-  bozza: { label: "Bozza", tone: "bg-slate-100 text-slate-700" },
-  emessa: { label: "Da pagare", tone: "bg-amber-100 text-amber-800" },
-  pagata: { label: "Pagata", tone: "bg-emerald-100 text-emerald-800" },
-  stornata: { label: "Stornata", tone: "bg-slate-100 text-slate-500" },
+// Il nome di ogni stato è nei testi (ORDERS_TEXTS: inv_<stato>)
+export const INVOICE_STATUS: Record<InvoiceListRow["status"], { tone: string }> = {
+  bozza: { tone: "bg-slate-100 text-slate-700" },
+  emessa: { tone: "bg-amber-100 text-amber-800" },
+  pagata: { tone: "bg-emerald-100 text-emerald-800" },
+  stornata: { tone: "bg-slate-100 text-slate-500" },
 };
 
 export const UNITS = ["servizio", "ora", "giorno", "giornata", "notte", "persona", "camera", "km", "pasto", "biglietto"];
+// Le unità si salvano in italiano (vanno in fattura): in inglese si mostrano tradotte
+const UNIT_EN: Record<string, string> = {
+  servizio: "service", ora: "hour", giorno: "day", giornata: "full day", notte: "night", persona: "person",
+  camera: "room", km: "km", pasto: "meal", biglietto: "ticket", gruppo: "group",
+};
+export const unitLabel = (u: string, lang: string) => (lang === "en" ? UNIT_EN[u] ?? u : u);
+export const unitFromLabel = (v: string, lang: string) =>
+  lang === "en" ? Object.keys(UNIT_EN).find((k) => UNIT_EN[k] === v.trim().toLowerCase()) ?? v : v;
 export const CURRENCIES = ["EUR", "USD", "GBP", "CHF", "AED", "MAD", "EGP", "TRY", "JPY", "THB", "ZAR", "INR", "MXN", "PEN", "BRL", "AUD", "CAD"];
 
 // Data di oggi in Italia (come il database)
@@ -141,14 +151,15 @@ export function orderPhase(
   return "da_confermare";
 }
 
-export const fmtDate = (iso: string | null | undefined, opts: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric" }) =>
-  iso ? new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString("it-IT", { ...opts, timeZone: "UTC" }) : "";
+const DATE_OPTS: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric" };
+export const fmtDate = (iso: string | null | undefined, opts: Intl.DateTimeFormatOptions = DATE_OPTS, locale = "it-IT") =>
+  iso ? new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString(locale, { ...opts, timeZone: "UTC" }) : "";
 
-export const fmtDay = (iso: string) => fmtDate(iso, { weekday: "short", day: "numeric", month: "short" });
+export const fmtDay = (iso: string, locale = "it-IT") => fmtDate(iso, { weekday: "short", day: "numeric", month: "short" }, locale);
 
-export function fmtMoney(n: number, currency = "EUR"): string {
+export function fmtMoney(n: number, currency = "EUR", locale = "it-IT"): string {
   try {
-    return new Intl.NumberFormat("it-IT", { style: "currency", currency, minimumFractionDigits: 2 }).format(n);
+    return new Intl.NumberFormat(locale, { style: "currency", currency, minimumFractionDigits: 2 }).format(n);
   } catch {
     return `${n.toFixed(2)} ${currency}`;
   }
@@ -173,16 +184,21 @@ export const extraDeadline = (e: OrderExtra) => {
   return d;
 };
 
-// Perché un ordine svolto non si può ancora fatturare
-export function billableBlock(o: OrderRow): string | null {
+// Perché un ordine svolto non si può ancora fatturare (in inglese se lang è "en")
+export function billableBlock(o: OrderRow, lang = "it", locale = "it-IT"): string | null {
+  const en = lang === "en";
   if (o.phase === "penale") return null;
-  if (o.phase !== "svolto") return "non ancora svolto";
+  if (o.phase !== "svolto") return en ? "not carried out yet" : "non ancora svolto";
   const pending = o.extras.filter((e) => e.state === "proposta");
   const contested = o.extras.filter((e) => e.state === "contestata");
-  if (contested.length) return `${contested.length === 1 ? "una variazione contestata" : `${contested.length} variazioni contestate`}: modificala o toglila`;
+  if (contested.length) {
+    if (en) return contested.length === 1 ? "one variation is disputed: edit or remove it" : `${contested.length} variations are disputed: edit or remove them`;
+    return `${contested.length === 1 ? "una variazione contestata" : `${contested.length} variazioni contestate`}: modificala o toglila`;
+  }
   if (pending.length) {
     const last = pending.map(extraDeadline).sort((a, b) => b.getTime() - a.getTime())[0];
-    return `variazioni in attesa dell'altra parte fino al ${last.toLocaleDateString("it-IT", { day: "numeric", month: "short" })}`;
+    const day = last.toLocaleDateString(locale, { day: "numeric", month: "short" });
+    return en ? `variations awaiting the other party until ${day}` : `variazioni in attesa dell'altra parte fino al ${day}`;
   }
   return null;
 }

@@ -5,11 +5,15 @@ import { checkAvailability } from "@/lib/actions/agenda";
 import { useRouter } from "next/navigation";
 import DateField from "@/components/DateField";
 import { createOrder, updateOrder, type OrderInput } from "@/lib/actions/orders";
-import { CURRENCIES, UNITS, addDays, fmtDate, fmtMoney, todayRome, type OrderPartner } from "@/lib/orders/shared";
-import { kindLabel } from "@/lib/network/kinds";
+import { CURRENCIES, UNITS, addDays, unitFromLabel, unitLabel, fmtDate, fmtMoney, todayRome, type OrderPartner } from "@/lib/orders/shared";
+import { kindLabelIn } from "@/lib/network/kinds.texts";
+import { useI18n } from "@/components/I18nProvider";
+import Bold from "@/lib/i18n/Bold";
 import { NO_ALLERGY_TEXT, isFoodPartner, peopleLimits, peopleWarning, priceModeOf, seasonWarning, suggestedPriceMode, type PriceMode } from "@/lib/orders/context";
 import { parseRequestEmail } from "@/lib/orders/emailParse";
 import { Mail, TriangleAlert, Utensils } from "lucide-react";
+import { useTexts } from "@/components/I18nProvider";
+import { ORDERS_TEXTS } from "./orders.texts";
 
 const input = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent focus:ring-2 focus:ring-gr-sand";
 const label = "mb-1 block text-sm font-medium text-slate-700";
@@ -34,6 +38,8 @@ export default function OrderForm({
   buyerServiceId?: string | null;
   onDone: (id?: string) => void;
 }) {
+  const t = useTexts(ORDERS_TEXTS);
+  const { lang, locale } = useI18n();
   const router = useRouter();
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -88,7 +94,7 @@ export default function OrderForm({
   const [parsedInfo, setParsedInfo] = useState<{ found: string[]; warnings: string[] } | null>(null);
   // Compila l'ordine dal testo di un'email di richiesta (senza AI): riempie solo quello che trova
   const fromEmail = () => {
-    const r = parseRequestEmail(pasted, todayRome());
+    const r = parseRequestEmail(pasted, todayRome(), lang);
     setF((x) => ({
       ...x,
       title: r.title ?? x.title,
@@ -138,8 +144,8 @@ export default function OrderForm({
   }, [f.quantity, f.unit_price]);
   const freeUntil = f.service_date ? addDays(f.service_date, -Math.max(0, Number(f.free_cancel_days) || 0)) : null;
   const past = f.service_date && f.service_date < todayRome();
-  const season = f.service_date ? seasonWarning(supplierFacts, f.service_date, multiDay ? (f.end_date ?? null) : null) : null;
-  const people = peopleWarning(supplierFacts, f.pax ?? "");
+  const season = f.service_date ? seasonWarning(supplierFacts, f.service_date, multiDay ? (f.end_date ?? null) : null, lang) : null;
+  const people = peopleWarning(supplierFacts, f.pax ?? "", lang);
   const limits = peopleLimits(supplierFacts);
   // Il maltempo conta per barche, natura e sport, e per chi l'ha indicato nel profilo: per gli altri resta tra le note
   const weatherMain = supplierKind === "barche" || supplierKind === "natura_sport" || typeof supplierFacts?.weather === "string";
@@ -147,7 +153,7 @@ export default function OrderForm({
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    if (food && !noAllergy && !(f.dietary ?? "").trim()) return setError("Per un servizio con il cibo scrivi le allergie e le intolleranze dei partecipanti, oppure spunta «Nessuna allergia o intolleranza».");
+    if (food && !noAllergy && !(f.dietary ?? "").trim()) return setError(t("needAllergies"));
     const data = { ...f, end_date: multiDay ? f.end_date : "", dietary: noAllergy && !(f.dietary ?? "").trim() ? NO_ALLERGY_TEXT : (f.dietary ?? "") };
     start(async () => {
       const r =
@@ -166,29 +172,29 @@ export default function OrderForm({
         <div className="rounded-xl border border-dashed border-gr-accent-strong bg-gr-paper-2 p-3">
           {!pasteOpen ? (
             <button type="button" onClick={() => setPasteOpen(true)} className="flex items-center gap-2 text-sm font-semibold text-gr-accent-deep">
-              <Mail size={16} /> Hai già l&apos;email della richiesta? Incollala e compilo io i campi
+              <Mail size={16} /> {t("pasteEmailCta")}
             </button>
           ) : (
             <div>
-              <label htmlFor="of-paste" className="mb-1 block text-sm font-medium text-slate-700">Incolla qui il testo dell&apos;email (anche con l&apos;oggetto)</label>
+              <label htmlFor="of-paste" className="mb-1 block text-sm font-medium text-slate-700">{t("pasteHere")}</label>
               <textarea
                 id="of-paste"
                 value={pasted}
                 onChange={(e) => setPasted(e.target.value)}
                 rows={6}
                 className={input}
-                placeholder={"Oggetto: RICHIESTA SERVIZIO - 19 NOVEMBRE - DELUCA X4\n\nSIG.RI DELUCA (4 PAX)\nPICKUP: ROMA FCO APT, VOLO UA 177 ALLE ORE 11:55\nDROP OFF: HOTEL PALAZZO NAVONA\nTARIFFA: 100€ + IVA"}
+                placeholder={t("pastePh")}
               />
               <div className="mt-2 flex gap-2">
-                <button type="button" disabled={pasted.trim().length < 10} onClick={fromEmail} className="rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">Compila i campi</button>
-                <button type="button" onClick={() => setPasteOpen(false)} className="rounded-full px-3 py-2 text-sm text-slate-600">Chiudi</button>
+                <button type="button" disabled={pasted.trim().length < 10} onClick={fromEmail} className="rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">{t("fillFields")}</button>
+                <button type="button" onClick={() => setPasteOpen(false)} className="rounded-full px-3 py-2 text-sm text-slate-600">{t("close")}</button>
               </div>
-              <p className="mt-1 text-xs text-slate-500">Leggo date, orari, persone, percorso (pickup / drop off), tariffa e nome di riferimento. Controlla sempre prima di inviare.</p>
+              <p className="mt-1 text-xs text-slate-500">{t("pasteHint")}</p>
             </div>
           )}
           {parsedInfo && (
             <p className="mt-2 text-xs text-slate-600">
-              {parsedInfo.found.length ? `Trovati: ${parsedInfo.found.join(", ")}.` : "Non ho riconosciuto dati: compila a mano."} {parsedInfo.warnings.join(" ")}
+              {parsedInfo.found.length ? t("foundX", { list: parsedInfo.found.join(", ") }) : t("foundNothing")} {parsedInfo.warnings.join(" ")}
             </p>
           )}
         </div>
@@ -196,21 +202,21 @@ export default function OrderForm({
       {mode === "create" &&
         (fixedCounterpart ? (
           <p className="rounded-xl bg-gr-cream px-4 py-3 text-sm text-slate-700">
-            {role === "buyer" ? "Fornitore" : "Cliente"}: <strong className="text-gr-primary">{fixedCounterpart.name}</strong>
+            {role === "buyer" ? t("supplier") : t("client")}: <strong className="text-gr-primary">{fixedCounterpart.name}</strong>
           </p>
         ) : (
           <div>
-            <label className={label} htmlFor="of-partner">{role === "buyer" ? "A quale fornitore" : "Per quale cliente"} *</label>
+            <label className={label} htmlFor="of-partner">{role === "buyer" ? t("whichSupplier") : t("whichClient")} *</label>
             {partners.length === 0 ? (
               <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">
-                Non hai ancora partner: cerca un professionista nella Rete e proponi una collaborazione. Gli ordini si fanno solo tra partner.
+                {t("noPartners")}
               </p>
             ) : (
               <select id="of-partner" value={counterpart} onChange={(e) => pick(e.target.value)} className={input} required>
-                <option value="">Scegli…</option>
+                <option value="">{t("choose")}</option>
                 {partners.map((p) => (
                   <option key={p.user_id} value={p.user_id}>
-                    {p.name} · {kindLabel(p.kind)}
+                    {p.name} · {kindLabelIn(p.kind, lang)}
                   </option>
                 ))}
               </select>
@@ -219,53 +225,53 @@ export default function OrderForm({
         ))}
 
       <div>
-        <label className={label} htmlFor="of-title">Servizio *</label>
-        <input id="of-title" value={f.title} onChange={(e) => set("title")(e.target.value)} maxLength={200} required placeholder="Es. Transfer aeroporto → hotel, Visita guidata del centro" className={input} />
+        <label className={label} htmlFor="of-title">{t("service")} *</label>
+        <input id="of-title" value={f.title} onChange={(e) => set("title")(e.target.value)} maxLength={200} required placeholder={t("servicePh")} className={input} />
       </div>
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-[1fr_1fr_8rem]">
         <div>
-          <label className={label} htmlFor="of-date">{multiDay ? "Dal" : "Data"} *</label>
+          <label className={label} htmlFor="of-date">{multiDay ? t("from") : t("date")} *</label>
           <DateField id="of-date" name="service_date" value={f.service_date} onChange={set("service_date")} className={input} />
         </div>
         {multiDay ? (
           <div>
-            <label className={label} htmlFor="of-end">Al</label>
+            <label className={label} htmlFor="of-end">{t("to")}</label>
             <DateField id="of-end" name="end_date" value={f.end_date ?? ""} onChange={set("end_date")} className={input} highlightFrom={f.service_date} />
           </div>
         ) : (
           <div className="flex items-end">
-            <button type="button" onClick={() => setMultiDay(true)} className="pb-2 text-sm font-medium text-gr-primary underline">Dura più giorni</button>
+            <button type="button" onClick={() => setMultiDay(true)} className="pb-2 text-sm font-medium text-gr-primary underline">{t("multiDay")}</button>
           </div>
         )}
         <div>
-          <label className={label} htmlFor="of-time">Ora</label>
+          <label className={label} htmlFor="of-time">{t("time")}</label>
           <input id="of-time" type="time" value={f.start_time} onChange={(e) => set("start_time")(e.target.value)} className={input} />
         </div>
       </div>
       {avail?.state === "non_disponibile" && (
         <p className="-mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">
-          Il fornitore ha segnato come <strong>non disponibile</strong> {avail.days === 1 ? "questo giorno" : `${avail.days} giorni di questo periodo`}. Puoi inviare comunque la richiesta, ma conviene sentirlo prima.
+          <Bold text={t("availOff", { when: avail.days === 1 ? t("thisDay") : t("nDaysOfPeriod", { n: avail.days }) })} />
         </p>
       )}
       {avail?.state === "impegnato" && (
-        <p className="-mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">Il fornitore ha già altri servizi confermati in {avail.days === 1 ? "questo giorno" : "questo periodo"}: potrebbe non essere libero.</p>
+        <p className="-mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">{t("availBusy", { when: avail.days === 1 ? t("thisDay") : t("thisPeriod") })}</p>
       )}
-      {avail?.state === "libero" && <p className="-mt-2 text-xs font-medium text-emerald-700">Il fornitore non ha segnalato impedimenti in questa data.</p>}
+      {avail?.state === "libero" && <p className="-mt-2 text-xs font-medium text-emerald-700">{t("availFree")}</p>}
       {season && (
         <p className="-mt-2 flex items-start gap-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900"><TriangleAlert size={16} className="mt-0.5 shrink-0" aria-hidden /> {season}</p>
       )}
       {past && mode === "create" && (
-        <p className="-mt-2 text-xs text-slate-500">Data già passata: il servizio comparirà subito tra quelli svolti, pronto da fatturare.</p>
+        <p className="-mt-2 text-xs text-slate-500">{t("pastDate")}</p>
       )}
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-[1fr_8rem]">
         <div>
-          <label className={label} htmlFor="of-place">Luogo / punto d&apos;incontro</label>
+          <label className={label} htmlFor="of-place">{t("place")}</label>
           <input id="of-place" value={f.place} onChange={(e) => set("place")(e.target.value)} maxLength={200} className={input} />
         </div>
         <div>
-          <label className={label} htmlFor="of-pax">Persone</label>
+          <label className={label} htmlFor="of-pax">{t("people")}</label>
           <input id="of-pax" type="number" min={1} max={9999} value={f.pax} onChange={(e) => setPax(e.target.value)} className={input} />
         </div>
       </div>
@@ -273,17 +279,17 @@ export default function OrderForm({
       {people ? (
         <p className="-mt-2 flex items-start gap-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900"><TriangleAlert size={16} className="mt-0.5 shrink-0" aria-hidden /> {people}</p>
       ) : limits.max != null || limits.min != null ? (
-        <p className="-mt-2 text-xs text-slate-500">Il fornitore indica {limits.min != null ? `da ${limits.min} ` : ""}{limits.max != null ? `fino a ${limits.max} ` : ""}persone.</p>
+        <p className="-mt-2 text-xs text-slate-500">{t("supplierSays", { range: `${limits.min != null ? t("fromN", { n: limits.min }) : ""}${limits.max != null ? t("upToN", { n: limits.max }) : ""}` })}</p>
       ) : null}
 
       {supplierKind === "barche" && mode === "create" && (
         <p className="rounded-xl bg-sky-50 px-4 py-3 text-sm text-sky-950">
-          Per le barche, dopo l&apos;invio compili la <strong>scheda charter</strong> dentro l&apos;ordine: porti e orari, carburante, cosa è incluso, itinerario, caparra e cauzione.
+          <Bold text={t("boatsHint")} />
         </p>
       )}
       {food && (
         <div className="rounded-xl border border-gr-accent-strong bg-[#fff8ea] p-4">
-          <label className={`${label} flex items-center gap-1.5`} htmlFor="of-diet"><Utensils size={15} aria-hidden /> Allergie, intolleranze e diete dei partecipanti *</label>
+          <label className={`${label} flex items-center gap-1.5`} htmlFor="of-diet"><Utensils size={15} aria-hidden /> {t("dietaryRequired")}</label>
           <textarea
             id="of-diet"
             value={noAllergy ? "" : (f.dietary ?? "")}
@@ -291,125 +297,124 @@ export default function OrderForm({
             onChange={(e) => set("dietary")(e.target.value)}
             rows={2}
             maxLength={600}
-            placeholder="Es. una persona celiaca, due vegetariani, allergia alle noci"
+            placeholder={t("dietaryPh")}
             className={`${input} disabled:bg-slate-100`}
           />
           <label className="mt-2 flex min-h-9 items-center gap-2 text-sm text-slate-700">
-            <input type="checkbox" checked={noAllergy} onChange={(e) => setNoAllergy(e.target.checked)} className="h-5 w-5" /> Nessuna allergia o intolleranza
+            <input type="checkbox" checked={noAllergy} onChange={(e) => setNoAllergy(e.target.checked)} className="h-5 w-5" /> {t("noAllergy")}
           </label>
-          <p className="mt-1 text-xs text-slate-600">Il fornitore lo vede subito nel suo foglio del giorno. Se cambia qualcosa, aggiorna qui: lo avvisiamo senza chiedere una nuova conferma.</p>
+          <p className="mt-1 text-xs text-slate-600">{t("dietaryHint")}</p>
         </div>
       )}
 
       <div className="rounded-xl border border-gr-line bg-gr-paper-2 p-4">
         <div className="mb-3">
-          <p className="mb-1.5 text-sm font-medium text-slate-700">Come si calcola il prezzo</p>
-          <div role="radiogroup" aria-label="Come si calcola il prezzo" className="inline-flex rounded-xl border border-gr-line bg-white p-1">
-            {([["persona", "A persona"], ["gruppo", "A gruppo"], ["altro", "Altro (ore, giorni…)"]] as const).map(([m, t]) => (
+          <p className="mb-1.5 text-sm font-medium text-slate-700">{t("priceHow")}</p>
+          <div role="radiogroup" aria-label={t("priceHow")} className="inline-flex rounded-xl border border-gr-line bg-white p-1">
+            {([["persona", t("perPerson")], ["gruppo", t("perGroup")], ["altro", t("otherUnit")]] as const).map(([m, lbl]) => (
               <button key={m} type="button" role="radio" aria-checked={priceMode === m} onClick={() => changeMode(m)} className={`min-h-9 rounded-lg px-3 text-sm font-semibold transition ${priceMode === m ? "bg-gr-primary text-white" : "text-gr-muted-2 hover:bg-gr-cream"}`}>
-                {t}
+                {lbl}
               </button>
             ))}
           </div>
-          {priceMode === "persona" && <p className="mt-1 text-xs text-slate-500">Il totale è il prezzo a persona per il numero di persone ({f.pax || "—"}): cambia le persone e si aggiorna da solo.</p>}
-          {priceMode === "gruppo" && <p className="mt-1 text-xs text-slate-500">Un unico prezzo per tutto il gruppo, qualunque sia il numero di persone.</p>}
+          {priceMode === "persona" && <p className="mt-1 text-xs text-slate-500">{t("perPersonHint", { n: f.pax || "—" })}</p>}
+          {priceMode === "gruppo" && <p className="mt-1 text-xs text-slate-500">{t("perGroupHint")}</p>}
         </div>
         <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-[6rem_1fr_1fr_7rem]">
           <div>
-            <label className={label} htmlFor="of-qty">Quantità</label>
+            <label className={label} htmlFor="of-qty">{t("quantity")}</label>
             <input id="of-qty" inputMode="decimal" value={f.quantity} onChange={(e) => set("quantity")(e.target.value)} readOnly={priceMode !== "altro"} className={`${input} ${priceMode !== "altro" ? "bg-slate-50 text-slate-600" : ""}`} />
           </div>
           <div>
-            <label className={label} htmlFor="of-unit">Unità</label>
-            <input id="of-unit" list="of-units" value={f.unit} onChange={(e) => set("unit")(e.target.value)} maxLength={20} readOnly={priceMode !== "altro"} className={`${input} ${priceMode !== "altro" ? "bg-slate-50 text-slate-600" : ""}`} />
-            <datalist id="of-units">{UNITS.map((u) => <option key={u} value={u} />)}</datalist>
+            <label className={label} htmlFor="of-unit">{t("unit")}</label>
+            <input id="of-unit" list="of-units" value={unitLabel(f.unit, lang)} onChange={(e) => set("unit")(unitFromLabel(e.target.value, lang))} maxLength={20} readOnly={priceMode !== "altro"} className={`${input} ${priceMode !== "altro" ? "bg-slate-50 text-slate-600" : ""}`} />
+            <datalist id="of-units">{UNITS.map((u) => <option key={u} value={unitLabel(u, lang)} />)}</datalist>
           </div>
           <div>
-            <label className={label} htmlFor="of-price">{priceMode === "persona" ? "Prezzo a persona, senza IVA *" : priceMode === "gruppo" ? "Prezzo per il gruppo, senza IVA *" : "Prezzo per unità, senza IVA *"}</label>
+            <label className={label} htmlFor="of-price">{priceMode === "persona" ? t("pricePerson") : priceMode === "gruppo" ? t("priceGroup") : t("priceUnit")}</label>
             <input id="of-price" inputMode="decimal" value={f.unit_price} onChange={(e) => set("unit_price")(e.target.value)} required placeholder="0,00" className={input} />
           </div>
           <div>
-            <label className={label} htmlFor="of-cur">Valuta</label>
+            <label className={label} htmlFor="of-cur">{t("currency")}</label>
             <select id="of-cur" value={f.currency} onChange={(e) => set("currency")(e.target.value)} className={input}>
               {CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
         </div>
         <p className="mt-2 text-sm text-slate-700">
-          Totale concordato: <strong className="text-gr-primary">{amount != null ? fmtMoney(amount, f.currency) : "—"}</strong>{" "}
-          <span className="text-slate-500">+ IVA se dovuta. Extra, attese o spese si aggiungono poi come variazioni.</span>
+          {t("agreedTotal")} <strong className="text-gr-primary">{amount != null ? fmtMoney(amount, f.currency, locale) : "—"}</strong>{" "}
+          <span className="text-slate-500">{t("agreedHint")}</span>
         </p>
       </div>
 
       <div className="rounded-xl border border-gr-line p-4">
-        <p className="text-sm font-medium text-slate-700">Cancellazione</p>
+        <p className="text-sm font-medium text-slate-700">{t("cancellation")}</p>
         <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-slate-700">
-          Gratuita fino a
-          <input aria-label="Giorni prima" type="number" min={0} max={365} value={f.free_cancel_days} onChange={(e) => set("free_cancel_days")(e.target.value)} className="w-20 rounded-lg border border-slate-300 px-2 py-1.5" />
-          giorni prima, poi penale del
-          <input aria-label="Penale in percentuale" type="number" min={0} max={100} value={f.penalty_pct} onChange={(e) => set("penalty_pct")(e.target.value)} className="w-20 rounded-lg border border-slate-300 px-2 py-1.5" />%
+          {t("freeUpTo")}
+          <input aria-label={t("daysBefore")} type="number" min={0} max={365} value={f.free_cancel_days} onChange={(e) => set("free_cancel_days")(e.target.value)} className="w-20 rounded-lg border border-slate-300 px-2 py-1.5" />
+          {t("daysBeforeThen")}
+          <input aria-label={t("penaltyPct")} type="number" min={0} max={100} value={f.penalty_pct} onChange={(e) => set("penalty_pct")(e.target.value)} className="w-20 rounded-lg border border-slate-300 px-2 py-1.5" />%
         </div>
         {freeUntil && (
           <p className="mt-2 text-xs text-slate-500">
-            Si annulla gratis fino al <strong>{fmtDate(freeUntil)}</strong> compreso; dopo, chi ha ordinato paga {f.penalty_pct}%
-            {amount != null ? ` (${fmtMoney(Math.round(amount * Number(f.penalty_pct || 0)) / 100, f.currency)})` : ""}. Il giorno dopo il servizio l&apos;ordine diventa «svolto» da solo.
+            <Bold text={t("freeCancelSummary", { date: fmtDate(freeUntil, undefined, locale), pct: f.penalty_pct, amount: amount != null ? ` (${fmtMoney(Math.round(amount * Number(f.penalty_pct || 0)) / 100, f.currency, locale)})` : "" })} />
           </p>
         )}
       </div>
 
       {weatherMain && (
         <div className="rounded-xl border border-gr-line p-4">
-          <label className={label} htmlFor="of-weather">In caso di maltempo</label>
-          <input id="of-weather" value={f.weather_policy ?? ""} onChange={(e) => set("weather_policy")(e.target.value)} maxLength={200} className={input} placeholder="Es. si rimanda senza penale o si cambia percorso" />
-          <p className="mt-1 text-xs text-slate-500">Fa parte dell&apos;accordo: se lo cambi, l&apos;altra parte deve riconfermare. Il fornitore può avvisare del maltempo già il giorno prima.</p>
+          <label className={label} htmlFor="of-weather">{t("inBadWeather")}</label>
+          <input id="of-weather" value={f.weather_policy ?? ""} onChange={(e) => set("weather_policy")(e.target.value)} maxLength={200} className={input} placeholder={t("weatherPh")} />
+          <p className="mt-1 text-xs text-slate-500">{t("weatherHint")}</p>
         </div>
       )}
 
       {!more ? (
         <button type="button" onClick={() => setMore(true)} className="w-fit text-sm font-medium text-gr-primary underline">
-          Aggiungi riferimento pratica, nome del cliente o note
+          {t("addMore")}
         </button>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
-            <label className={label} htmlFor="of-ref">Riferimento (pratica, gruppo)</label>
-            <input id="of-ref" value={f.reference} onChange={(e) => set("reference")(e.target.value)} maxLength={200} className={input} placeholder="Es. Pratica 2026/045 – Gruppo Rossi" />
+            <label className={label} htmlFor="of-ref">{t("reference")}</label>
+            <input id="of-ref" value={f.reference} onChange={(e) => set("reference")(e.target.value)} maxLength={200} className={input} placeholder={t("referencePh")} />
           </div>
           <div>
-            <label className={label} htmlFor="of-lead">Nome di riferimento</label>
-            <input id="of-lead" value={f.lead_name} onChange={(e) => set("lead_name")(e.target.value)} maxLength={120} className={input} placeholder="Solo se serve (es. capogruppo)" />
+            <label className={label} htmlFor="of-lead">{t("leadName")}</label>
+            <input id="of-lead" value={f.lead_name} onChange={(e) => set("lead_name")(e.target.value)} maxLength={120} className={input} placeholder={t("leadNamePh")} />
           </div>
           {!food && (
             <div className="sm:col-span-2">
-              <label className={label} htmlFor="of-diet2">Allergie, intolleranze e diete (facoltativo)</label>
-              <input id="of-diet2" value={f.dietary ?? ""} onChange={(e) => set("dietary")(e.target.value)} maxLength={600} className={input} placeholder="Solo se serve (es. un partecipante celiaco)" />
+              <label className={label} htmlFor="of-diet2">{t("dietaryOptional")}</label>
+              <input id="of-diet2" value={f.dietary ?? ""} onChange={(e) => set("dietary")(e.target.value)} maxLength={600} className={input} placeholder={t("dietaryOptionalPh")} />
             </div>
           )}
           {!weatherMain && (
             <div className="sm:col-span-2">
-              <label className={label} htmlFor="of-weather2">In caso di maltempo (facoltativo)</label>
-              <input id="of-weather2" value={f.weather_policy ?? ""} onChange={(e) => set("weather_policy")(e.target.value)} maxLength={200} className={input} placeholder="Es. si rimanda senza penale" />
+              <label className={label} htmlFor="of-weather2">{t("weatherOptional")}</label>
+              <input id="of-weather2" value={f.weather_policy ?? ""} onChange={(e) => set("weather_policy")(e.target.value)} maxLength={200} className={input} placeholder={t("weatherOptionalPh")} />
             </div>
           )}
           <div className="sm:col-span-2">
-            <label className={label} htmlFor="of-details">Note per l&apos;altra parte</label>
-            <textarea id="of-details" value={f.details} onChange={(e) => set("details")(e.target.value)} rows={3} maxLength={2000} className={input} placeholder="Orari, esigenze, contatti sul posto…" />
+            <label className={label} htmlFor="of-details">{t("notesForOther")}</label>
+            <textarea id="of-details" value={f.details} onChange={(e) => set("details")(e.target.value)} rows={3} maxLength={2000} className={input} placeholder={t("notesPh")} />
           </div>
         </div>
       )}
 
       {mode === "edit" && (
-        <p className="text-xs text-slate-500">Se cambi data, orario, prezzo o condizioni, l&apos;altra parte dovrà confermare di nuovo. Le sole note no.</p>
+        <p className="text-xs text-slate-500">{t("editReconfirm")}</p>
       )}
       {error && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
       <p className="text-xs text-slate-500">
-        Grand Route registra l&apos;accordo ma non è parte del contratto: il servizio, l&apos;assicurazione e il pagamento riguardano solo le parti.
+        {t("notParty")}
       </p>
       <div className="flex flex-wrap gap-2">
         <button type="submit" disabled={pending || (mode === "create" && !counterpart)} className="rounded-full bg-gr-primary px-6 py-2.5 text-sm font-semibold text-white hover:bg-gr-primary-dark disabled:opacity-50">
-          {pending ? "Salvataggio…" : mode === "edit" ? "Salva le modifiche" : role === "buyer" ? "Invia l'ordine" : "Registra e manda da confermare"}
+          {pending ? t("saving") : mode === "edit" ? t("saveChanges") : role === "buyer" ? t("sendOrder") : t("recordAndSend")}
         </button>
-        <button type="button" onClick={() => onDone()} className="rounded-full px-4 py-2.5 text-sm font-medium text-slate-600">Annulla</button>
+        <button type="button" onClick={() => onDone()} className="rounded-full px-4 py-2.5 text-sm font-medium text-slate-600">{t("cancel")}</button>
       </div>
     </form>
   );

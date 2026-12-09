@@ -58,7 +58,7 @@ function label(text: string, names: string[]): string | null {
   return inline ? cleanLine(inline[1]) : null;
 }
 
-export function parseRequestEmail(raw: string, today: string): ParsedRequest {
+export function parseRequestEmail(raw: string, today: string, lang = "it"): ParsedRequest {
   const out: ParsedRequest = { found: [], warnings: [] };
   // Solo la richiesta: si toglie la parte citata delle risposte («Da: …», «-----Original Message-----»)
   const text = raw.replace(/\r/g, "");
@@ -148,5 +148,18 @@ export function parseRequestEmail(raw: string, today: string): ParsedRequest {
   if (flight) out.found.push(`volo ${flight[1].toUpperCase()} ${flight[2]}`);
   if (!out.service_date) out.warnings.push("Non ho trovato la data: inseriscila tu.");
   if (!out.unit_price) out.warnings.push("Non ho trovato la tariffa: inseriscila tu.");
+  if (lang === "en") {
+    out.found = out.found.map((f) => FOUND_EN[f] ?? f.replace(/^volo /, "flight "));
+    out.warnings = out.warnings.map((w) => WARN_EN[w] ?? w);
+  }
   return out;
 }
+
+const FOUND_EN: Record<string, string> = {
+  data: "date", orario: "time", persone: "people", "nome di riferimento": "lead name", percorso: "route", servizio: "service", tariffa: "rate",
+};
+const WARN_EN: Record<string, string> = {
+  "La tariffa è IVA inclusa: nell'ordine va il prezzo senza IVA, controllalo.": "The rate includes VAT: the order needs the price before VAT, so please check it.",
+  "Non ho trovato la data: inseriscila tu.": "I couldn’t find the date: please enter it.",
+  "Non ho trovato la tariffa: inseriscila tu.": "I couldn’t find the rate: please enter it.",
+};

@@ -3,6 +3,10 @@
 
 export const MONTHS_IT = ["Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno", "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"] as const;
 export const NO_ALLERGY_TEXT = "Nessuna allergia o intolleranza comunicata";
+// Si salva sempre in italiano (è un dato dell'ordine): in inglese si mostra così
+export const NO_ALLERGY_TEXT_EN = "No allergies or intolerances reported";
+export const dietaryLabel = (v: string, lang: string) => (lang === "en" && v === NO_ALLERGY_TEXT ? NO_ALLERGY_TEXT_EN : v);
+const MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 export const RESTAURANT_TYPES = ["Ristorante / trattoria (per gruppi)", "Enoteca / wine bar"];
 
 type Facts = Record<string, unknown> | null | undefined;
@@ -38,13 +42,15 @@ export function monthsOfRange(from: string, to?: string | null): number[] {
 }
 
 // Avviso se il servizio cade fuori dai mesi in cui il fornitore dice di lavorare. Senza mesi indicati, nessun avviso.
-export function seasonWarning(facts: Facts, from: string, to?: string | null): string | null {
+export function seasonWarning(facts: Facts, from: string, to?: string | null, lang = "it"): string | null {
   const raw = facts?.months;
   const months = (Array.isArray(raw) ? raw : []).map((m) => MONTHS_IT.findIndex((x) => x.toLowerCase() === String(m).toLowerCase())).filter((i) => i >= 0);
   if (months.length === 0 || months.length === 12) return null;
   const outside = monthsOfRange(from, to).filter((m) => !months.includes(m));
   if (outside.length === 0) return null;
-  const list = [...months].sort((a, b) => a - b).map((i) => MONTHS_IT[i].toLowerCase()).join(", ");
+  const sorted = [...months].sort((a, b) => a - b);
+  if (lang === "en") return `The supplier says they work in these months: ${sorted.map((i) => MONTHS_EN[i]).join(", ")}. The date you chose is out of season: best to check with them first.`;
+  const list = sorted.map((i) => MONTHS_IT[i].toLowerCase()).join(", ");
   return `Il fornitore indica di lavorare in questi mesi: ${list}. La data scelta è fuori stagione: conviene sentirlo prima.`;
 }
 
@@ -54,10 +60,15 @@ export function peopleLimits(facts: Facts): { min: number | null; max: number | 
   return { min: num(facts?.group_min), max };
 }
 
-export function peopleWarning(facts: Facts, pax: string): string | null {
+export function peopleWarning(facts: Facts, pax: string, lang = "it"): string | null {
   const n = Number(pax);
   if (!Number.isFinite(n) || n < 1) return null;
   const { min, max } = peopleLimits(facts);
+  if (lang === "en") {
+    if (max != null && n > max) return `The supplier says ${max === 1 ? "1 person" : `${max} people`} at most: you entered ${n}.`;
+    if (min != null && n < min) return `The supplier says ${min} people minimum: you entered ${n}.`;
+    return null;
+  }
   if (max != null && n > max) return `Il fornitore indica al massimo ${max} ${max === 1 ? "persona" : "persone"}: ne hai scritte ${n}.`;
   if (min != null && n < min) return `Il fornitore indica un minimo di ${min} persone: ne hai scritte ${n}.`;
   return null;

@@ -9,11 +9,14 @@ import { markReconfirmReceived } from "@/lib/actions/agenda";
 import { PHASES, fmtDate, fmtMoney } from "@/lib/orders/shared";
 import { kindLabel } from "@/lib/network/kinds";
 import ServiceActions from "@/components/network/ServiceActions";
+import { useTexts } from "@/components/I18nProvider";
+import { ORDERS_TEXTS } from "@/components/orders/orders.texts";
 import { mapsLink, needsReconfirm, telLink, waitingForMe, type AgendaRow } from "@/lib/network/agenda";
 
 // Un servizio in Home e in Agenda, pensato per il telefono: orario grande e tasti larghi
 // (conferma, chiama, mappa, messaggi) che si premono bene anche col pollice.
 export default function ServiceCard({ row, me, today, showDate = false }: { row: AgendaRow; me: string; today: string; showDate?: boolean }) {
+  const tOrd = useTexts(ORDERS_TEXTS);
   const router = useRouter();
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -36,7 +39,7 @@ export default function ServiceCard({ row, me, today, showDate = false }: { row:
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${waiting ? "bg-amber-100 text-amber-900" : phase.tone}`}>
-              {waiting ? "Tocca a te confermare" : phase.label}
+              {waiting ? tOrd("yourTurn") : tOrd(`ph_${row.phase}` as const)}
             </span>
             <span className="text-sm font-semibold text-gr-primary">{fmtMoney(row.amount, row.currency)}</span>
             {row.status === "confermato" && row.reconfirmed && (

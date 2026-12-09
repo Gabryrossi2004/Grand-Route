@@ -3,12 +3,15 @@ import { CalendarDays, ChevronLeft, ChevronRight, CloudRain, MapPin, MessageSqua
 import ServiceActions from "@/components/network/ServiceActions";
 import PrintButton from "@/components/network/PrintButton";
 import { addDays, fmtDate, PHASES } from "@/lib/orders/shared";
+import { getProTexts } from "@/lib/i18n/server";
+import { ORDERS_TEXTS } from "@/components/orders/orders.texts";
 import { dayLabel, mapsLink, onDay, telLink, waitingForMe, type AgendaRow } from "@/lib/network/agenda";
 import { kindLabel } from "@/lib/network/kinds";
 
 // Foglio del giorno: tutto quello che serve per una giornata di lavoro in una pagina (orari, punti d'incontro, clienti,
 // telefoni, note), comoda sul telefono e pronta da stampare o salvare in PDF.
-export default function DaySheet({ rows, error, day, today, me, name }: { rows: AgendaRow[]; error: boolean; day: string; today: string; me: string; name: string }) {
+export default async function DaySheet({ rows, error, day, today, me, name }: { rows: AgendaRow[]; error: boolean; day: string; today: string; me: string; name: string }) {
+  const { t: tOrd } = await getProTexts(ORDERS_TEXTS);
   const user = { id: me };
   const items = rows.filter((r) => onDay(r, day));
   const timed = items.filter((r) => r.start_time);
@@ -59,7 +62,7 @@ export default function DaySheet({ rows, error, day, today, me, name }: { rows: 
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${waiting ? "bg-amber-100 text-amber-900" : phase.tone}`}>{waiting ? "Da confermare" : phase.label}</span>
+                      <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${waiting ? "bg-amber-100 text-amber-900" : phase.tone}`}>{waiting ? tOrd("ph_da_confermare") : tOrd(`ph_${r.phase}` as const)}</span>
                       {r.reconfirmed && <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">Riconfermato</span>}
                     </div>
                     <h2 className="mt-1 text-lg font-semibold leading-snug text-slate-900">{r.title}</h2>

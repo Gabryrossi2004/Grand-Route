@@ -1,14 +1,20 @@
+import { getProTexts } from "@/lib/i18n/server";
+import { ORDERS_TEXTS } from "@/components/orders/orders.texts";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import OrdersHome from "@/components/orders/OrdersHome";
 import InvoiceTable from "@/components/orders/InvoiceTable";
 import type { InvoiceListRow } from "@/lib/orders/shared";
 
-export const metadata = { title: "Ordini e fatture dei fornitori" };
+export async function generateMetadata() {
+  const { t } = await getProTexts(ORDERS_TEXTS);
+  return { title: t("pageTitle") };
+}
 
 // Per l'agenzia: ordini ai fornitori della Rete e fatture ricevute, collegati ai viaggi
 export default async function DashboardOrders({ searchParams }: { searchParams: Promise<{ vista?: string }> }) {
   const { vista } = await searchParams;
+  const { t } = await getProTexts(ORDERS_TEXTS);
   const invoices = vista === "fatture";
   let rows: InvoiceListRow[] = [];
   let failed = false;
@@ -23,20 +29,19 @@ export default async function DashboardOrders({ searchParams }: { searchParams: 
   );
   return (
     <div>
-      <h1 className="text-3xl font-medium tracking-tight text-gr-primary">Ordini e fatture dei fornitori</h1>
+      <h1 className="text-3xl font-medium tracking-tight text-gr-primary">{t("pageTitle")}</h1>
       <p className="mt-1 max-w-2xl text-sm text-slate-500">
-        Ordini ai fornitori partner della Rete: il fornitore conferma, il giorno dopo il servizio risulta svolto e la fattura arriva qui già collegata al viaggio.
-        Puoi ordinare anche da un viaggio, in «Servizi e fornitori».
+        {t("pageIntro")} {t("pageIntro2")}
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
-        {tab("/dashboard/ordini", "Ordini", !invoices)}
-        {tab("/dashboard/ordini?vista=fatture", "Fatture ricevute", invoices)}
-        <Link href="/rete/lavori" className="ml-auto self-center text-sm font-medium text-gr-primary underline">Svolgi anche tu servizi per altri? Vai ai tuoi lavori</Link>
+        {tab("/dashboard/ordini", t("tabOrders"), !invoices)}
+        {tab("/dashboard/ordini?vista=fatture", t("tabInvoices"), invoices)}
+        <Link href="/rete/lavori" className="ml-auto self-center text-sm font-medium text-gr-primary underline">{t("goToJobs")}</Link>
       </div>
       <div className="mt-6">
         {invoices ? (
           failed ? (
-            <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">Serve l&apos;aggiornamento del database (migrazione 0065).</p>
+            <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">{t("dbUpdateShort")}</p>
           ) : (
             <InvoiceTable rows={rows} role="buyer" base="/dashboard/ordini/fatture" />
           )

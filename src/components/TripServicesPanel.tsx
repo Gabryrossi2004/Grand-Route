@@ -23,6 +23,7 @@ import {
 } from "@/app/dashboard/trips/[id]/actions";
 import DateField from "@/components/DateField";
 import { useI18n, useTexts } from "@/components/I18nProvider";
+import { ORDERS_TEXTS } from "@/components/orders/orders.texts";
 import { SERVICES_TEXTS } from "./TripServicesPanel.texts";
 
 type ActivityOption = { id: string; label: string };
@@ -585,6 +586,7 @@ export default function TripServicesPanel({
   tripTitle?: string;
 }) {
   const t = useTexts(SERVICES_TEXTS);
+  const tOrd = useTexts(ORDERS_TEXTS);
   const { locale } = useI18n();
   const euro = (v: number) => formatEuro(v, locale);
   const [isOpen, setIsOpen] = useState(false);
@@ -743,7 +745,7 @@ export default function TripServicesPanel({
                                     return (
                                       <p className="mt-2 flex flex-wrap items-center gap-2 text-xs">
                                         <Handshake size={14} className="text-gr-accent-strong" /> {t("networkOrder")}
-                                        <span className={`rounded-full px-2 py-0.5 font-semibold ${ph.tone}`}>{ph.label}</span>
+                                        <span className={`rounded-full px-2 py-0.5 font-semibold ${ph.tone}`}>{tOrd(`ph_${orderPhase(ord)}` as const)}</span>
                                         <Link href="/dashboard/ordini" className="font-medium text-gr-primary underline">{t("openOrders")}</Link>
                                       </p>
                                     );

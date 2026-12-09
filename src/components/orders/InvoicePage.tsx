@@ -8,6 +8,9 @@ import InvoiceView from "@/components/orders/InvoiceView";
 import InvoiceActions from "@/components/orders/InvoiceActions";
 import { computeTotals, type InvoiceDoc } from "@/lib/invoicing/engine";
 import { INVOICE_STATUS, fmtDate, fmtMoney, todayRome } from "@/lib/orders/shared";
+import { getProTexts } from "@/lib/i18n/server";
+import { INVOICES_TEXTS } from "./invoices.texts";
+import { ORDERS_TEXTS } from "./orders.texts";
 
 type Row = {
   id: string; seller_id: string; buyer_id: string; status: "bozza" | "emessa" | "pagata" | "stornata"; number: string | null;
@@ -17,6 +20,8 @@ type Row = {
 
 // Una fattura (o nota di credito): il fornitore la prepara e la emette; il cliente la vede da emessa in poi.
 export default async function InvoicePage({ id, backHref, backLabel }: { id: string; backHref: string; backLabel: string }) {
+  const { t, locale } = await getProTexts(INVOICES_TEXTS);
+  const { t: tOrd } = await getProTexts(ORDERS_TEXTS);
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const user = await getNetworkUser();
   if (!user) redirect("/professionisti");
@@ -42,16 +47,15 @@ export default async function InvoicePage({ id, backHref, backLabel }: { id: str
   }
 
   const st = INVOICE_STATUS[inv.status];
-  const t = computeTotals(inv.doc);
+  const tot = computeTotals(inv.doc);
   const partialCredits = credits.filter((c) => c.status === "emessa" && !c.credit_full).reduce((s, c) => s + Number(c.netto), 0);
-  const residuo = Math.max(0, Math.round((t.netto - partialCredits) * 100) / 100);
+  const residuo = Math.max(0, Math.round((tot.netto - partialCredits) * 100) / 100);
   let bolloCharge = true;
   if (role === "seller" && inv.status === "bozza") {
     const { data: s } = await supabase.from("network_billing_settings").select("bollo_charge").eq("user_id", user.id).maybeSingle();
     bolloCharge = (s as { bollo_charge?: boolean } | null)?.bollo_charge ?? true;
   }
   const overdue = !credit && inv.status === "emessa" && !!inv.due_date && inv.due_date < todayRome();
-  const kindLabel = credit ? "nota di credito" : "fattura";
   return (
     <div>
       <Link href={backHref} className="mb-4 flex w-fit items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-800">
@@ -59,36 +63,36 @@ export default async function InvoicePage({ id, backHref, backLabel }: { id: str
       </Link>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="eyebrow">{role === "seller" ? `${credit ? "Nota di credito" : "Fattura"} a ${inv.doc.buyer?.name ?? "cliente"}` : `${credit ? "Nota di credito" : "Fattura"} da ${inv.doc.seller?.name ?? "fornitore"}`}</p>
-          <h1 className="mt-1 text-3xl text-gr-primary">{inv.status === "bozza" ? `Bozza di ${kindLabel}` : `${credit ? "Nota di credito" : "Fattura"} ${inv.number}`}</h1>
+          <p className="eyebrow">{role === "seller" ? `${credit ? t("creditNote") : t("invoice")} a ${inv.doc.buyer?.name ?? t("clientLower")}` : `${credit ? t("creditNote") : t("invoice")} da ${inv.doc.seller?.name ?? t("supplierLower")}`}</p>
+          <h1 className="mt-1 text-3xl text-gr-primary">{inv.status === "bozza" ? (credit ? t("draftOfCredit") : t("draftOfInvoice")) : `${credit ? t("creditNote") : t("invoice")} ${inv.number}`}</h1>
           {credit && linked && (
             <p className="mt-1 text-sm text-slate-600">
-              {inv.credit_full ? "Storno totale" : "Rettifica parziale"} della fattura{" "}
-              <Link href={`${base}/${linked.id}`} className="font-medium text-gr-primary underline">n. {linked.number}</Link> del {fmtDate(linked.issue_date)}
+              {inv.credit_full ? t("fullCredit") : t("partialCredit")} {t("ofInvoice")}{" "}
+              <Link href={`${base}/${linked.id}`} className="font-medium text-gr-primary underline">{t("nOf", { n: linked.number ?? "" })}</Link> {t("ofDate", { date: fmtDate(linked.issue_date, undefined, locale) })}
             </p>
           )}
         </div>
         <div className="text-right">
           {credit ? (
-            <span className="rounded-full bg-violet-100 px-3 py-1 text-sm font-semibold text-violet-800">{inv.status === "bozza" ? "Bozza" : "Nota di credito emessa"}</span>
+            <span className="rounded-full bg-violet-100 px-3 py-1 text-sm font-semibold text-violet-800">{inv.status === "bozza" ? t("draft") : t("creditIssued")}</span>
           ) : (
-            <span className={`rounded-full px-3 py-1 text-sm font-semibold ${overdue ? "bg-red-100 text-red-800" : st.tone}`}>{overdue ? "Scaduta" : st.label}</span>
+            <span className={`rounded-full px-3 py-1 text-sm font-semibold ${overdue ? "bg-red-100 text-red-800" : st.tone}`}>{overdue ? t("overdue") : tOrd(`inv_${inv.status}` as const)}</span>
           )}
           <p className="mt-1 text-sm text-slate-600">
-            {credit ? "A credito" : "Da pagare"} <strong>{fmtMoney(credit ? t.netto : residuo, inv.currency)}</strong>
-            {!credit && partialCredits > 0 ? <span className="text-slate-400"> (fattura {fmtMoney(t.netto, inv.currency)} − note di credito {fmtMoney(partialCredits, inv.currency)})</span> : null}
-            {!credit && inv.status === "pagata" && inv.paid_at ? ` · pagata il ${fmtDate(inv.paid_at)}` : !credit && inv.due_date ? ` · entro il ${fmtDate(inv.due_date)}` : ""}
+            {credit ? t("inCredit") : t("toPay")} <strong>{fmtMoney(credit ? tot.netto : residuo, inv.currency, locale)}</strong>
+            {!credit && partialCredits > 0 ? <span className="text-slate-400">{t("breakdown", { inv: fmtMoney(tot.netto, inv.currency, locale), cred: fmtMoney(partialCredits, inv.currency, locale) })}</span> : null}
+            {!credit && inv.status === "pagata" && inv.paid_at ? t("paidOn", { date: fmtDate(inv.paid_at, undefined, locale) }) : !credit && inv.due_date ? t("dueBy", { date: fmtDate(inv.due_date, undefined, locale) }) : ""}
           </p>
         </div>
       </div>
       {inv.status === "stornata" && inv.void_note && <p className="mb-4 rounded-xl bg-slate-100 px-4 py-3 text-sm text-slate-700">Stornata: {inv.void_note}</p>}
       {credits.length > 0 && (
         <div className="mb-4 rounded-xl border border-violet-200 bg-violet-50 px-4 py-3 text-sm text-violet-900">
-          <p className="flex items-center gap-2 font-semibold"><FileMinus size={15} /> Note di credito collegate</p>
+          <p className="flex items-center gap-2 font-semibold"><FileMinus size={15} /> {t("linkedCredits")}</p>
           <ul className="mt-1 space-y-0.5">
             {credits.map((c) => (
               <li key={c.id}>
-                <Link href={`${base}/${c.id}`} className="underline">n. {c.number}</Link> del {fmtDate(c.issue_date)} · {fmtMoney(Number(c.netto), inv.currency)} {c.credit_full ? "(storno totale)" : "(parziale)"}
+                <Link href={`${base}/${c.id}`} className="underline">{t("nOf", { n: c.number })}</Link> {t("ofDate", { date: fmtDate(c.issue_date, undefined, locale) })} · {fmtMoney(Number(c.netto), inv.currency, locale)} {c.credit_full ? t("fullParen") : t("partialParen")}
               </li>
             ))}
           </ul>
@@ -96,7 +100,7 @@ export default async function InvoicePage({ id, backHref, backLabel }: { id: str
       )}
       {draftCredits.length > 0 && (
         <p className="mb-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">
-          C&apos;è una nota di credito in bozza per questa fattura: <Link href={`/rete/fatture/${draftCredits[0].id}`} className="font-semibold underline">aprila</Link>.
+          {t("draftCreditExists")} <Link href={`/rete/fatture/${draftCredits[0].id}`} className="font-semibold underline">{t("openIt")}</Link>.
         </p>
       )}
 
@@ -105,8 +109,8 @@ export default async function InvoicePage({ id, backHref, backLabel }: { id: str
           {credit && (
             <p className="mb-4 rounded-xl bg-gr-cream px-4 py-3 text-sm text-slate-700">
               {inv.credit_full
-                ? "Nota di credito totale: le righe sono quelle della fattura. Quando la emetti, la fattura risulta stornata e i servizi tornano tra quelli da fatturare."
-                : "Nota di credito parziale: scrivi nella riga cosa correggi e la differenza (senza IVA). Esempio: «Rettifica prezzo transfer Moore 10/09», 50 €."}
+                ? t("fullCreditHint")
+                : t("partialCreditHint")}
             </p>
           )}
           <InvoiceEditor

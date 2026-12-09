@@ -5,9 +5,12 @@ import { createClient } from "@/lib/supabase/server";
 import { getNetworkUser } from "@/lib/team";
 import OrdersBoard from "@/components/orders/OrdersBoard";
 import type { OrderPartner, OrderRow } from "@/lib/orders/shared";
+import { getProTexts } from "@/lib/i18n/server";
+import { ORDERS_TEXTS } from "./orders.texts";
 
 // Pagina degli ordini, per chi svolge i servizi («lavori») e per chi li compra («ordini»)
 export default async function OrdersHome({ role, base, invoiceBase, switchHref }: { role: "seller" | "buyer"; base: string; invoiceBase: string; switchHref?: { href: string; label: string } }) {
+  const { t } = await getProTexts(ORDERS_TEXTS);
   const user = await getNetworkUser();
   if (!user) redirect(`/professionisti?next=${base}`);
   const supabase = await createClient();
@@ -18,7 +21,7 @@ export default async function OrdersHome({ role, base, invoiceBase, switchHref }
     supabase.from("network_profiles").select("user_id").eq("user_id", user.id).maybeSingle(),
   ]);
   if (error)
-    return <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">Per ordini e fatture serve l&apos;aggiornamento del database (migrazione 0065, in Supabase → SQL Editor).</p>;
+    return <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">{t("dbUpdate")}</p>;
   const orders = (data ?? []) as OrderRow[];
   return (
     <div>
@@ -29,13 +32,13 @@ export default async function OrdersHome({ role, base, invoiceBase, switchHref }
       )}
       {role === "seller" && !profile && (
         <p className="mb-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">
-          Per ricevere ordini e fare fatture completa <Link href="/rete/profilo" className="font-semibold underline">il tuo profilo</Link>.
+          {t("completeProfile")} <Link href="/rete/profilo" className="font-semibold underline">{t("yourProfile")}</Link>.
         </p>
       )}
       {role === "seller" && profile && !settings && (
         <p className="mb-4 flex flex-wrap items-center gap-2 rounded-xl bg-gr-cream px-4 py-3 text-sm text-slate-700">
-          <Settings size={16} className="text-gr-accent-strong" /> Imposta una volta regime fiscale, IVA, IBAN e numerazione: poi ogni fattura si compila da sola.
-          <Link href="/rete/fatture/impostazioni" className="font-semibold text-gr-primary underline">Impostazioni di fatturazione</Link>
+          <Settings size={16} className="text-gr-accent-strong" /> {t("billingOnce")}
+          <Link href="/rete/fatture/impostazioni" className="font-semibold text-gr-primary underline">{t("billingSettings")}</Link>
         </p>
       )}
       <OrdersBoard role={role} orders={orders} me={user.id} partners={(partners ?? []) as OrderPartner[]} invoiceBase={invoiceBase} />

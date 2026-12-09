@@ -15,6 +15,15 @@ export const NATURE: Record<Natura, { label: string; norma: string }> = {
   N4: { label: "Esente art. 10", norma: "Esente art. 10 DPR 633/72" },
 };
 
+const NATURE_EN: Record<Natura, string> = {
+  N1: "Excluded, art. 15 (expenses paid on behalf, stamp duty)",
+  "N2.1": "Not subject, art. 7-ter (services to EU clients)",
+  "N2.2": "Not subject (flat-rate regime)",
+  N4: "Exempt, art. 10",
+};
+// Nome della «natura» per l'interfaccia (in fattura resta il riferimento di legge italiano)
+export const natureLabel = (n: Natura, lang = "it") => (lang === "en" ? NATURE_EN[n] : NATURE[n].label);
+
 export const REGIMES: Record<Regime, string> = {
   RF01: "Ordinario",
   RF19: "Forfettario",
@@ -191,50 +200,51 @@ export function isValidIban(raw: string): boolean {
   return rem === 1;
 }
 
-export type Problem = { level: "errore" | "avviso"; text: string };
+export type Problem = { level: "errore" | "avviso"; text: string; where?: "profile" | "settings" };
 
 // Cosa manca o non torna, in parole semplici. Gli «errori» bloccano l'XML; gli «avvisi» vanno solo letti.
-export function checkInvoice(doc: InvoiceDoc, meta: { number: string | null; issueDate: string | null; currency: string }): Problem[] {
+export function checkInvoice(doc: InvoiceDoc, meta: { number: string | null; issueDate: string | null; currency: string }, lang = "it"): Problem[] {
   const p: Problem[] = [];
+  const say = (it: string, en: string) => (lang === "en" ? en : it);
   const s = doc.seller;
   const b = doc.buyer;
-  if (!meta.number?.trim()) p.push({ level: "errore", text: "Manca il numero della fattura." });
-  if (!meta.issueDate) p.push({ level: "errore", text: "Manca la data della fattura." });
-  if (doc.lines.length === 0) p.push({ level: "errore", text: "La fattura non ha righe." });
+  if (!meta.number?.trim()) p.push({ level: "errore", text: say("Manca il numero della fattura.", "The invoice number is missing.") });
+  if (!meta.issueDate) p.push({ level: "errore", text: say("Manca la data della fattura.", "The invoice date is missing.") });
+  if (doc.lines.length === 0) p.push({ level: "errore", text: say("La fattura non ha righe.", "The invoice has no lines.") });
   doc.lines.forEach((l, i) => {
     const n = i + 1;
-    if (!l.description.trim()) p.push({ level: "errore", text: `Riga ${n}: manca la descrizione.` });
-    if (!(Number(l.quantity) > 0)) p.push({ level: "errore", text: `Riga ${n}: la quantità deve essere maggiore di zero.` });
-    if (l.vat_rate === 0 && !l.natura) p.push({ level: "errore", text: `Riga ${n}: senza IVA serve indicare il motivo (natura).` });
-    if (l.vat_rate > 0 && l.natura) p.push({ level: "errore", text: `Riga ${n}: con l'IVA non si indica la natura.` });
-    if (!(VAT_RATES as readonly number[]).includes(l.vat_rate)) p.push({ level: "errore", text: `Riga ${n}: aliquota IVA non valida.` });
+    if (!l.description.trim()) p.push({ level: "errore", text: say(`Riga ${n}: manca la descrizione.`, `Line ${n}: the description is missing.`) });
+    if (!(Number(l.quantity) > 0)) p.push({ level: "errore", text: say(`Riga ${n}: la quantità deve essere maggiore di zero.`, `Line ${n}: the quantity must be greater than zero.`) });
+    if (l.vat_rate === 0 && !l.natura) p.push({ level: "errore", text: say(`Riga ${n}: senza IVA serve indicare il motivo (natura).`, `Line ${n}: without VAT you need to give the reason (VAT exemption code).`) });
+    if (l.vat_rate > 0 && l.natura) p.push({ level: "errore", text: say(`Riga ${n}: con l'IVA non si indica la natura.`, `Line ${n}: with VAT, no exemption code is needed.`) });
+    if (!(VAT_RATES as readonly number[]).includes(l.vat_rate)) p.push({ level: "errore", text: say(`Riga ${n}: aliquota IVA non valida.`, `Line ${n}: invalid VAT rate.`) });
   });
   const t = computeTotals(doc);
-  if (t.totale <= 0) p.push({ level: "errore", text: "Il totale della fattura deve essere maggiore di zero." });
+  if (t.totale <= 0) p.push({ level: "errore", text: say("Il totale della fattura deve essere maggiore di zero.", "The invoice total must be greater than zero.") });
   if (s.country === "IT") {
-    if (!s.vat || !isValidItalianVat(s.vat)) p.push({ level: "errore", text: "La tua partita IVA non è valida: correggila nel profilo." });
-    if (!s.postal_code || !/^\d{5}$/.test(s.postal_code)) p.push({ level: "errore", text: "Manca il CAP della tua sede (profilo)." });
-    if (!s.province) p.push({ level: "errore", text: "Manca la provincia della tua sede (profilo)." });
-    if (s.person && (!s.first_name?.trim() || !s.last_name?.trim())) p.push({ level: "errore", text: "Per una persona fisica servono nome e cognome (impostazioni di fatturazione)." });
+    if (!s.vat || !isValidItalianVat(s.vat)) p.push({ level: "errore", text: say("La tua partita IVA non è valida: correggila nel profilo.", "Your VAT number isn’t valid: correct it in your profile."), where: "profile" });
+    if (!s.postal_code || !/^\d{5}$/.test(s.postal_code)) p.push({ level: "errore", text: say("Manca il CAP della tua sede (profilo).", "Your office postcode is missing (profile)."), where: "profile" });
+    if (!s.province) p.push({ level: "errore", text: say("Manca la provincia della tua sede (profilo).", "Your office province is missing (profile)."), where: "profile" });
+    if (s.person && (!s.first_name?.trim() || !s.last_name?.trim())) p.push({ level: "errore", text: say("Per una persona fisica servono nome e cognome (impostazioni di fatturazione).", "For an individual, first and last name are needed (billing settings)."), where: "settings" });
   }
-  if (!s.address?.trim() || !s.city?.trim()) p.push({ level: "errore", text: "Manca l'indirizzo della tua sede (profilo)." });
-  if (!b.name?.trim()) p.push({ level: "errore", text: "Manca il nome del cliente." });
-  if (!b.address?.trim() || !b.city?.trim()) p.push({ level: "errore", text: "Manca l'indirizzo del cliente." });
+  if (!s.address?.trim() || !s.city?.trim()) p.push({ level: "errore", text: say("Manca l'indirizzo della tua sede (profilo).", "Your office address is missing (profile)."), where: "profile" });
+  if (!b.name?.trim()) p.push({ level: "errore", text: say("Manca il nome del cliente.", "The client’s name is missing.") });
+  if (!b.address?.trim() || !b.city?.trim()) p.push({ level: "errore", text: say("Manca l'indirizzo del cliente.", "The client’s address is missing.") });
   if (b.country === "IT") {
-    if (!b.vat && !b.tax_code) p.push({ level: "errore", text: "Manca la partita IVA o il codice fiscale del cliente." });
-    if (b.vat && !isValidItalianVat(b.vat)) p.push({ level: "errore", text: "La partita IVA del cliente non sembra corretta." });
-    if (!b.postal_code || !/^\d{5}$/.test(b.postal_code)) p.push({ level: "errore", text: "Manca il CAP del cliente." });
+    if (!b.vat && !b.tax_code) p.push({ level: "errore", text: say("Manca la partita IVA o il codice fiscale del cliente.", "The client’s VAT number or tax code is missing.") });
+    if (b.vat && !isValidItalianVat(b.vat)) p.push({ level: "errore", text: say("La partita IVA del cliente non sembra corretta.", "The client’s VAT number doesn’t look right.") });
+    if (!b.postal_code || !/^\d{5}$/.test(b.postal_code)) p.push({ level: "errore", text: say("Manca il CAP del cliente.", "The client’s postcode is missing.") });
     if (!(b.sdi_code && /^[A-Z0-9]{7}$/.test(b.sdi_code)) && !b.pec)
-      p.push({ level: "avviso", text: "Il cliente non ha codice SDI né PEC: la fattura arriverà nel suo cassetto fiscale (codice 0000000)." });
+      p.push({ level: "avviso", text: say("Il cliente non ha codice SDI né PEC: la fattura arriverà nel suo cassetto fiscale (codice 0000000).", "The client has no SDI code or PEC: the invoice will reach their tax inbox (code 0000000).") });
   }
-  if (meta.currency !== "EUR" && s.country === "IT") p.push({ level: "avviso", text: "Fattura in valuta diversa dall'euro: controlla con il commercialista." });
-  if (doc.regime !== "RF01" && doc.lines.some((l) => l.vat_rate > 0)) p.push({ level: "avviso", text: "Sei in regime forfettario/minimi ma alcune righe hanno l'IVA." });
-  if (doc.regime !== "RF01" && doc.ritenuta.enabled) p.push({ level: "avviso", text: "In regime forfettario di solito non si applica la ritenuta d'acconto." });
+  if (meta.currency !== "EUR" && s.country === "IT") p.push({ level: "avviso", text: say("Fattura in valuta diversa dall'euro: controlla con il commercialista.", "Invoice in a currency other than the euro: check with your accountant.") });
+  if (doc.regime !== "RF01" && doc.lines.some((l) => l.vat_rate > 0)) p.push({ level: "avviso", text: say("Sei in regime forfettario/minimi ma alcune righe hanno l'IVA.", "You’re on the flat-rate/minimum regime but some lines have VAT.") });
+  if (doc.regime !== "RF01" && doc.ritenuta.enabled) p.push({ level: "avviso", text: say("In regime forfettario di solito non si applica la ritenuta d'acconto.", "Withholding tax isn’t usually applied on the flat-rate regime.") });
   const needBollo = bolloRequired(doc.lines);
-  if (needBollo && !doc.bollo) p.push({ level: "avviso", text: "Gli importi senza IVA superano 77,47 €: di solito serve la marca da bollo da 2 €." });
-  if (!needBollo && doc.bollo) p.push({ level: "avviso", text: "Hai messo la marca da bollo, ma gli importi senza IVA non superano 77,47 €." });
-  if (doc.payment.iban && !isValidIban(doc.payment.iban)) p.push({ level: "errore", text: "L'IBAN non è valido (impostazioni di fatturazione)." });
-  if (!doc.payment.iban) p.push({ level: "avviso", text: "Manca l'IBAN: il cliente non saprà dove pagarti." });
+  if (needBollo && !doc.bollo) p.push({ level: "avviso", text: say("Gli importi senza IVA superano 77,47 €: di solito serve la marca da bollo da 2 €.", "Amounts before VAT exceed €77.47: a €2 revenue stamp is usually needed.") });
+  if (!needBollo && doc.bollo) p.push({ level: "avviso", text: say("Hai messo la marca da bollo, ma gli importi senza IVA non superano 77,47 €.", "You added the revenue stamp, but amounts before VAT don’t exceed €77.47.") });
+  if (doc.payment.iban && !isValidIban(doc.payment.iban)) p.push({ level: "errore", text: say("L'IBAN non è valido (impostazioni di fatturazione).", "The IBAN isn’t valid (billing settings)."), where: "settings" });
+  if (!doc.payment.iban) p.push({ level: "avviso", text: say("Manca l'IBAN: il cliente non saprà dove pagarti.", "The IBAN is missing: the client won’t know where to pay you.") });
   return p;
 }
 

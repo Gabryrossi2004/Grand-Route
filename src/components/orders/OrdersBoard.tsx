@@ -8,6 +8,8 @@ import OrderCard from "@/components/orders/OrderCard";
 import OrderForm from "@/components/orders/OrderForm";
 import { createInvoiceDraft } from "@/lib/actions/orders";
 import { billableBlock, fmtDate, fmtMoney, orderTotal, todayRome, waitingForMe, type OrderPartner, type OrderRow } from "@/lib/orders/shared";
+import { useI18n, useTexts } from "@/components/I18nProvider";
+import { ORDERS_TEXTS } from "./orders.texts";
 
 function Section({ title, hint, children, count }: { title: string; hint?: string; children: React.ReactNode; count: number }) {
   if (count === 0) return null;
@@ -24,6 +26,8 @@ function Section({ title, hint, children, count }: { title: string; hint?: strin
 
 // Servizi svolti da fatturare, raggruppati per cliente: si spuntano e si prepara la bozza
 function BillableGroup({ buyer, name, orders }: { buyer: string; name: string; orders: OrderRow[] }) {
+  const t = useTexts(ORDERS_TEXTS);
+  const { locale } = useI18n();
   const router = useRouter();
   const [sel, setSel] = useState<string[]>(orders.map((o) => o.id));
   const [error, setError] = useState<string | null>(null);
@@ -36,7 +40,7 @@ function BillableGroup({ buyer, name, orders }: { buyer: string; name: string; o
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-base font-semibold text-gr-primary">{name}</p>
         <p className="text-sm text-slate-600">
-          Selezionati: <strong>{sel.length}</strong> · {byCurrency.size > 1 ? "valute diverse" : fmtMoney(total, currency)} <span className="text-slate-400">+ IVA se dovuta</span>
+          {t("selected")} <strong>{sel.length}</strong> · {byCurrency.size > 1 ? t("mixedCurrencies") : fmtMoney(total, currency, locale)} <span className="text-slate-400">{t("plusVat")}</span>
         </p>
       </div>
       <ul className="mt-3 divide-y divide-gr-sand">
@@ -47,13 +51,13 @@ function BillableGroup({ buyer, name, orders }: { buyer: string; name: string; o
               checked={sel.includes(o.id)}
               onChange={(e) => setSel((s) => (e.target.checked ? [...s, o.id] : s.filter((x) => x !== o.id)))}
               className="h-4 w-4 rounded border-slate-300"
-              aria-label={`Includi ${o.title}`}
+              aria-label={t("includeX", { title: o.title })}
             />
             <span className="min-w-0 flex-1 truncate text-sm text-slate-800">
-              <span className="text-slate-500">{fmtDate(o.service_date, { day: "numeric", month: "short" })}</span> · {o.phase === "penale" ? `Penale: ${o.title}` : o.title}
-              {o.extras.some((e) => e.state === "accettata") && <span className="text-xs text-slate-500"> (con variazioni)</span>}
+              <span className="text-slate-500">{fmtDate(o.service_date, { day: "numeric", month: "short" }, locale)}</span> · {o.phase === "penale" ? t("penaltyX", { title: o.title }) : o.title}
+              {o.extras.some((e) => e.state === "accettata") && <span className="text-xs text-slate-500">{t("withVariations")}</span>}
             </span>
-            <span className="shrink-0 text-sm font-medium">{fmtMoney(orderTotal(o), o.currency)}</span>
+            <span className="shrink-0 text-sm font-medium">{fmtMoney(orderTotal(o), o.currency, locale)}</span>
           </li>
         ))}
       </ul>
@@ -71,9 +75,9 @@ function BillableGroup({ buyer, name, orders }: { buyer: string; name: string; o
         }
         className="mt-3 inline-flex items-center gap-2 rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
       >
-        <Receipt size={16} /> {pending ? "Preparo la bozza…" : "Prepara la fattura"}
+        <Receipt size={16} /> {pending ? t("preparingDraft") : t("prepareInvoice")}
       </button>
-      {byCurrency.size > 1 && <p className="mt-2 text-xs text-slate-500">Servizi in valute diverse: fai una fattura per valuta.</p>}
+      {byCurrency.size > 1 && <p className="mt-2 text-xs text-slate-500">{t("oneInvoicePerCurrency")}</p>}
     </div>
   );
 }
@@ -91,6 +95,8 @@ export default function OrdersBoard({
   partners: OrderPartner[];
   invoiceBase: string;
 }) {
+  const t = useTexts(ORDERS_TEXTS);
+  const { lang, locale } = useI18n();
   const [creating, setCreating] = useState(false);
   const [showArchive, setShowArchive] = useState(false);
   const today = todayRome();
@@ -106,11 +112,11 @@ export default function OrdersBoard({
     const upcoming = mine
       .filter((o) => !actionIds.has(o.id) && (o.phase === "confermato" || o.phase === "da_confermare"))
       .sort((a, b) => a.service_date.localeCompare(b.service_date) || (a.start_time ?? "").localeCompare(b.start_time ?? ""));
-    const billable = mine.filter((o) => !actionIds.has(o.id) && (o.phase === "svolto" || o.phase === "penale") && !billableBlock(o));
-    const doneWaiting = mine.filter((o) => !actionIds.has(o.id) && (o.phase === "svolto" || o.phase === "penale") && !!billableBlock(o) && o.phase !== "penale");
+    const billable = mine.filter((o) => !actionIds.has(o.id) && (o.phase === "svolto" || o.phase === "penale") && !billableBlock(o, lang, locale));
+    const doneWaiting = mine.filter((o) => !actionIds.has(o.id) && (o.phase === "svolto" || o.phase === "penale") && !!billableBlock(o, lang, locale) && o.phase !== "penale");
     const archive = mine.filter((o) => ["fatturato", "annullato", "rifiutato"].includes(o.phase) && !actionIds.has(o.id));
     return { action, upcoming, billable, doneWaiting, archive, mine };
-  }, [orders, role, me]);
+  }, [orders, role, me, lang, locale]);
 
   const billableByBuyer = useMemo(() => {
     const m = new Map<string, { name: string; orders: OrderRow[] }>();
@@ -133,10 +139,10 @@ export default function OrdersBoard({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="grid w-full min-w-0 flex-1 grid-cols-2 gap-2 sm:grid-cols-4">
           {[
-            ["Da gestire", String(groups.action.length), groups.action.length > 0 ? "text-[#c0392b]" : "text-gr-primary"],
-            ["Nei prossimi 7 giorni", String(thisWeek), "text-gr-primary"],
-            ["In programma", fmtMoney(upcomingTotal), "text-gr-primary"],
-            [role === "seller" ? "Da fatturare" : "Svolti da fatturare", fmtMoney(billableTotal), "text-emerald-700"],
+            [t("toHandle"), String(groups.action.length), groups.action.length > 0 ? "text-[#c0392b]" : "text-gr-primary"],
+            [t("next7Days"), String(thisWeek), "text-gr-primary"],
+            [t("ph_confermato"), fmtMoney(upcomingTotal, undefined, locale), "text-gr-primary"],
+            [role === "seller" ? t("toInvoice") : t("doneToInvoice"), fmtMoney(billableTotal, undefined, locale), "text-emerald-700"],
           ].map(([l, v, c]) => (
             <div key={l} className="rounded-xl border border-gr-line bg-white px-3 py-2">
               <p className={`text-lg font-semibold ${c}`}>{v}</p>
@@ -145,7 +151,7 @@ export default function OrdersBoard({
           ))}
         </div>
         <button type="button" onClick={() => setCreating(true)} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gr-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-gr-primary-dark">
-          <Plus size={16} /> {role === "seller" ? "Registra un servizio" : "Nuovo ordine"}
+          <Plus size={16} /> {role === "seller" ? t("recordService") : t("newOrder")}
         </button>
       </div>
 
@@ -153,36 +159,36 @@ export default function OrdersBoard({
         <div className="mt-8 rounded-2xl border border-dashed border-gr-line bg-white/70 p-8 text-center text-slate-600">
           <FileText className="mx-auto mb-2 text-gr-accent-strong" />
           {role === "seller" ? (
-            <p>Qui arrivano gli ordini dei tuoi clienti (agenzie e tour operator partner). Puoi anche registrare tu un servizio: il cliente lo conferma, e quando è svolto lo trovi pronto da fatturare.</p>
+            <p>{t("emptySeller")}</p>
           ) : (
-            <p>Qui trovi gli ordini ai tuoi fornitori partner. Puoi crearli da qui o dal viaggio (Servizi e fornitori): il fornitore conferma, il giorno dopo il servizio risulta svolto e la fattura ti arriva già collegata.</p>
+            <p>{t("emptyBuyer")}</p>
           )}
         </div>
       )}
 
-      <Section title="Da gestire" hint={role === "seller" ? "Ordini da confermare e variazioni contestate." : "Ordini da confermare e variazioni da accettare o contestare."} count={groups.action.length}>
+      <Section title={t("toHandle")} hint={role === "seller" ? t("handleHintSeller") : t("handleHintBuyer")} count={groups.action.length}>
         {groups.action.map(card)}
       </Section>
 
       {role === "seller" && (
-        <Section title="Pronti da fatturare" hint="Servizi svolti (e penali): scegli quali mettere in fattura. La bozza si compila da sola." count={billableByBuyer.length}>
+        <Section title={t("readyToInvoice")} hint={t("readyHint")} count={billableByBuyer.length}>
           {billableByBuyer.map(([buyer, g]) => (
             <BillableGroup key={buyer} buyer={buyer} name={g.name} orders={g.orders} />
           ))}
         </Section>
       )}
 
-      <Section title="In programma" hint="Il giorno dopo la data, ogni servizio diventa «svolto» da solo." count={groups.upcoming.length}>
+      <Section title={t("ph_confermato")} hint={t("scheduledHint")} count={groups.upcoming.length}>
         {groups.upcoming.map(card)}
       </Section>
 
       {role === "buyer" && (
-        <Section title="Svolti, in attesa di fattura" count={groups.billable.length + groups.doneWaiting.length}>
+        <Section title={t("doneAwaitingInvoice")} count={groups.billable.length + groups.doneWaiting.length}>
           {[...groups.billable, ...groups.doneWaiting].map(card)}
         </Section>
       )}
       {role === "seller" && (
-        <Section title="Svolti, non ancora fatturabili" hint="Hanno variazioni in attesa o contestate." count={groups.doneWaiting.length}>
+        <Section title={t("doneNotBillable")} hint={t("doneNotBillableHint")} count={groups.doneWaiting.length}>
           {groups.doneWaiting.map(card)}
         </Section>
       )}
@@ -190,14 +196,14 @@ export default function OrdersBoard({
       {groups.archive.length > 0 && (
         <div className="mt-8">
           <button type="button" onClick={() => setShowArchive((v) => !v)} className="text-sm font-medium text-gr-primary underline">
-            {showArchive ? "Nascondi" : "Mostra"} fatturati, annullati e rifiutati ({groups.archive.length})
+            {showArchive ? t("hide") : t("show")} {t("archiveN", { n: groups.archive.length })}
           </button>
           {showArchive && <div className="mt-3 grid grid-cols-1 gap-3">{groups.archive.map(card)}</div>}
         </div>
       )}
 
       {creating && (
-        <Modal title={role === "seller" ? "Registra un servizio" : "Nuovo ordine a un fornitore"} onClose={() => setCreating(false)} wide>
+        <Modal title={role === "seller" ? t("recordService") : t("newOrderToSupplier")} onClose={() => setCreating(false)} wide>
           <OrderForm mode="create" role={role} partners={partners} onDone={() => setCreating(false)} />
         </Modal>
       )}
