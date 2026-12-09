@@ -36,9 +36,12 @@ type BriefingClient = {
   date_of_birth?: string | null;
 };
 
-const regionName = new Intl.DisplayNames(["it"], { type: "region" });
+export type BriefingLang = "it" | "en";
+const regionNames = { it: new Intl.DisplayNames(["it"], { type: "region" }), en: new Intl.DisplayNames(["en-GB"], { type: "region" }) };
+const localeOf = (lang: BriefingLang) => (lang === "en" ? "en-GB" : "it-IT");
 const tripCountries = (t: BriefingTrip) => [...new Set([...(t.countries ?? []), ...(t.auto_countries ?? [])])];
-const shortDate = (iso: string) => new Date(`${iso.slice(0, 10)}T12:00:00`).toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
+const shortDate = (iso: string, lang: BriefingLang) =>
+  new Date(`${iso.slice(0, 10)}T12:00:00`).toLocaleDateString(localeOf(lang), { day: "numeric", month: "long", year: "numeric" });
 const addMonths = (iso: string, months: number) => {
   const d = new Date(`${iso.slice(0, 10)}T12:00:00Z`);
   d.setUTCMonth(d.getUTCMonth() + months);
@@ -50,9 +53,11 @@ const dayNumber = (iso: string) => {
   return Math.round(Date.UTC(y, m - 1, d) / 86_400_000);
 };
 
-const euro = (n: number) => n.toLocaleString("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+const euroIn = (lang: BriefingLang) => (n: number) => n.toLocaleString(localeOf(lang), { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 
-const inDays = (n: number) => (n === 0 ? "oggi" : n === 1 ? "domani" : `tra ${n} giorni`);
+// «oggi», «domani», «tra 5 giorni» / "today", "tomorrow", "in 5 days"
+const inDaysIn = (lang: BriefingLang) => (n: number) =>
+  lang === "en" ? (n === 0 ? "today" : n === 1 ? "tomorrow" : `in ${n} days`) : n === 0 ? "oggi" : n === 1 ? "domani" : `tra ${n} giorni`;
 
 export function buildBriefing(input: {
   today: string; // AAAA-MM-GG, in Italia
@@ -61,8 +66,14 @@ export function buildBriefing(input: {
   clients: BriefingClient[];
   // riconferme ai fornitori ancora aperte per i prossimi giorni (scheda operativa)
   reconfirm?: { services: number; suppliers: number; label: string } | null;
+  lang?: BriefingLang;
 }): BriefingItem[] {
   const { today, trips, payments, clients } = input;
+  const lang = input.lang ?? "it";
+  const en = lang === "en";
+  const inDays = inDaysIn(lang);
+  const euro = euroIn(lang);
+  const regionName = regionNames[lang];
   const t0 = dayNumber(today);
   const items: BriefingItem[] = [];
   const tripById = new Map(trips.map((t) => [t.id, t]));
@@ -80,7 +91,9 @@ export function buildBriefing(input: {
       items.push({
         id: `live-${trip.id}`,
         tone: "info",
-        text: `«${trip.title}» è in corso (giorno ${t0 - start + 1} di ${end - start + 1}).`,
+        text: en
+          ? `“${trip.title}” is under way (day ${t0 - start + 1} of ${end - start + 1}).`
+          : `«${trip.title}» è in corso (giorno ${t0 - start + 1} di ${end - start + 1}).`,
         href: link(trip.id),
         score: 50,
       });
@@ -93,7 +106,7 @@ export function buildBriefing(input: {
       items.push({
         id: `dep-${trip.id}`,
         tone: daysToStart <= 2 ? "warn" : "info",
-        text: `«${trip.title}» parte ${inDays(daysToStart)}.`,
+        text: en ? `“${trip.title}” departs ${inDays(daysToStart)}.` : `«${trip.title}» parte ${inDays(daysToStart)}.`,
         href: link(trip.id),
         score: 70 - daysToStart,
       });
@@ -104,7 +117,9 @@ export function buildBriefing(input: {
       items.push({
         id: `prelim-${trip.id}`,
         tone: "warn",
-        text: `«${trip.title}» parte ${inDays(daysToStart)} ma l'itinerario è ancora preliminare.`,
+        text: en
+          ? `“${trip.title}” departs ${inDays(daysToStart)} but the itinerary is still provisional.`
+          : `«${trip.title}» parte ${inDays(daysToStart)} ma l'itinerario è ancora preliminare.`,
         href: link(trip.id),
         score: 80 - daysToStart,
       });
@@ -120,7 +135,9 @@ export function buildBriefing(input: {
       items.push({
         id: `entry-${trip.id}-${code}`,
         tone: daysToStart <= req.days ? "warn" : "info",
-        text: `«${trip.title}» (${regionName.of(code) ?? code}, parte ${inDays(daysToStart)}): ricorda al cliente ${req.doc} — ${req.how}.`,
+        text: en
+          ? `“${trip.title}” (${regionName.of(code) ?? code}, departs ${inDays(daysToStart)}): remind the client they need ${req.docEn} — ${req.howEn} (rules for Italian citizens).`
+          : `«${trip.title}» (${regionName.of(code) ?? code}, parte ${inDays(daysToStart)}): ricorda al cliente ${req.doc} — ${req.how}.`,
         href: link(trip.id),
         score: 75 - Math.min(daysToStart, 60) / 2,
       });
@@ -134,7 +151,9 @@ export function buildBriefing(input: {
         items.push({
           id: `pass-${trip.id}`,
           tone: "alert",
-          text: `Il passaporto di ${client.full_name} scade il ${shortDate(client.passport_expiry)}: per «${trip.title}» di solito serve una validità di almeno 6 mesi dopo il rientro.`,
+          text: en
+            ? `${client.full_name}’s passport expires on ${shortDate(client.passport_expiry, lang)}: “${trip.title}” usually needs at least 6 months’ validity after the return date.`
+            : `Il passaporto di ${client.full_name} scade il ${shortDate(client.passport_expiry, lang)}: per «${trip.title}» di solito serve una validità di almeno 6 mesi dopo il rientro.`,
           href: link(trip.id),
           score: 92 - daysToStart / 10,
         });
@@ -142,7 +161,9 @@ export function buildBriefing(input: {
         items.push({
           id: `pass-missing-${trip.id}`,
           tone: "warn",
-          text: `Per «${trip.title}» serve il passaporto, ma di ${client.full_name} è registrata solo la carta d'identità.`,
+          text: en
+            ? `“${trip.title}” requires a passport, but only an ID card is on file for ${client.full_name}.`
+            : `Per «${trip.title}» serve il passaporto, ma di ${client.full_name} è registrata solo la carta d'identità.`,
           href: link(trip.id),
           score: 85 - daysToStart / 5,
         });
@@ -155,7 +176,9 @@ export function buildBriefing(input: {
         items.push({
           id: `docs-${trip.id}`,
           tone: daysToStart <= 7 ? "alert" : "warn",
-          text: `Mancano i documenti d'identità di ${client.full_name} per «${trip.title}» (parte ${inDays(daysToStart)}).`,
+          text: en
+            ? `ID documents are missing for ${client.full_name} on “${trip.title}” (departs ${inDays(daysToStart)}).`
+            : `Mancano i documenti d'identità di ${client.full_name} per «${trip.title}» (parte ${inDays(daysToStart)}).`,
           href: link(trip.id),
           score: 90 - daysToStart,
         });
@@ -176,9 +199,13 @@ export function buildBriefing(input: {
           id: `sup-${payment.trip_id}-${payment.due_date}-${payment.amount}`,
           tone: delta < 0 ? "alert" : delta <= 2 ? "warn" : "info",
           text:
-            delta < 0
-              ? `Pagamento a un fornitore di ${euro(payment.amount)} per «${trip.title}» scaduto da ${-delta} ${-delta === 1 ? "giorno" : "giorni"}.`
-              : `Pagamento a un fornitore di ${euro(payment.amount)} per «${trip.title}» in scadenza ${inDays(delta)}.`,
+            en
+              ? delta < 0
+                ? `Supplier payment of ${euro(payment.amount)} for “${trip.title}” is ${-delta} ${-delta === 1 ? "day" : "days"} overdue.`
+                : `Supplier payment of ${euro(payment.amount)} for “${trip.title}” is due ${inDays(delta)}.`
+              : delta < 0
+                ? `Pagamento a un fornitore di ${euro(payment.amount)} per «${trip.title}» scaduto da ${-delta} ${-delta === 1 ? "giorno" : "giorni"}.`
+                : `Pagamento a un fornitore di ${euro(payment.amount)} per «${trip.title}» in scadenza ${inDays(delta)}.`,
           href: link(trip.id),
           score: delta < 0 ? 98 : 58 - delta,
         });
@@ -190,7 +217,9 @@ export function buildBriefing(input: {
         area: "contabilita",
           id: `late-${payment.trip_id}-${payment.due_date}-${payment.amount}`,
         tone: "alert",
-        text: `Pagamento di ${euro(payment.amount)} scaduto da ${-delta} ${-delta === 1 ? "giorno" : "giorni"} per «${trip.title}».`,
+        text: en
+          ? `Payment of ${euro(payment.amount)} for “${trip.title}” is ${-delta} ${-delta === 1 ? "day" : "days"} overdue.`
+          : `Pagamento di ${euro(payment.amount)} scaduto da ${-delta} ${-delta === 1 ? "giorno" : "giorni"} per «${trip.title}».`,
         href: link(trip.id),
         score: 100 + Math.min(-delta, 30),
       });
@@ -199,7 +228,9 @@ export function buildBriefing(input: {
         area: "contabilita",
           id: `due-${payment.trip_id}-${payment.due_date}-${payment.amount}`,
         tone: delta <= 2 ? "warn" : "info",
-        text: `Pagamento di ${euro(payment.amount)} per «${trip.title}» in scadenza ${inDays(delta)}.`,
+        text: en
+          ? `Payment of ${euro(payment.amount)} for “${trip.title}” is due ${inDays(delta)}.`
+          : `Pagamento di ${euro(payment.amount)} per «${trip.title}» in scadenza ${inDays(delta)}.`,
         href: link(trip.id),
         score: 60 - delta,
       });
@@ -222,7 +253,9 @@ export function buildBriefing(input: {
     items.push({
       id: `bday-${client.id}`,
       tone: "info",
-      text: `Compleanno di ${client.full_name} ${inDays(delta)}: un messaggio di auguri?`,
+      text: en
+        ? `It’s ${client.full_name}’s birthday ${inDays(delta)}: how about sending your best wishes?`
+        : `Compleanno di ${client.full_name} ${inDays(delta)}: un messaggio di auguri?`,
       href: `/dashboard/clients/${client.id}`,
       score: 40 - delta,
     });
@@ -238,7 +271,9 @@ export function buildBriefing(input: {
     items.push({
       id: `anniv-${trip.id}`,
       tone: "info",
-      text: `Un anno fa ${client.full_name} tornava da «${trip.title}»: buon momento per proporre un nuovo viaggio.`,
+      text: en
+        ? `A year ago ${client.full_name} came back from “${trip.title}”: a good moment to suggest a new trip.`
+        : `Un anno fa ${client.full_name} tornava da «${trip.title}»: buon momento per proporre un nuovo viaggio.`,
       href: `/dashboard/clients/${client.id}`,
       score: 30,
     });
@@ -256,7 +291,11 @@ export function buildBriefing(input: {
     items.push({
       id: "dormant",
       tone: "info",
-      text: `${dormant.length} ${dormant.length === 1 ? "cliente non viaggia" : "clienti non viaggiano"} con te da più di un anno e mezzo: ${dormant
+      text: `${
+        en
+          ? `${dormant.length} ${dormant.length === 1 ? "client hasn’t" : "clients haven’t"} travelled with you for more than eighteen months`
+          : `${dormant.length} ${dormant.length === 1 ? "cliente non viaggia" : "clienti non viaggiano"} con te da più di un anno e mezzo`
+      }: ${dormant
         .slice(0, 3)
         .map(([id]) => clientById.get(id)?.full_name)
         .filter(Boolean)
@@ -271,7 +310,9 @@ export function buildBriefing(input: {
     items.push({
       id: "riconferme",
       tone: "warn",
-      text: `Riconferme di ${r.label}: ${r.services} ${r.services === 1 ? "servizio" : "servizi"} di ${r.suppliers} ${r.suppliers === 1 ? "fornitore" : "fornitori"} ancora da riconfermare.`,
+      text: en
+        ? `Reconfirmations for ${r.label}: ${r.services} ${r.services === 1 ? "service" : "services"} from ${r.suppliers} ${r.suppliers === 1 ? "supplier" : "suppliers"} still to reconfirm.`
+        : `Riconferme di ${r.label}: ${r.services} ${r.services === 1 ? "servizio" : "servizi"} di ${r.suppliers} ${r.suppliers === 1 ? "fornitore" : "fornitori"} ancora da riconfermare.`,
       href: "/dashboard/operativo?riconferme=1",
       score: 95,
     });
@@ -280,7 +321,13 @@ export function buildBriefing(input: {
   return items.sort((a, b) => b.score - a.score);
 }
 
-export function greetingFor(hour: number) {
+export function greetingFor(hour: number, lang: BriefingLang = "it") {
+  if (lang === "en") {
+    if (hour < 6) return "Good night";
+    if (hour < 12) return "Good morning";
+    if (hour < 18) return "Good afternoon";
+    return "Good evening";
+  }
   if (hour < 6) return "Buonanotte";
   if (hour < 13) return "Buongiorno";
   if (hour < 18) return "Buon pomeriggio";
@@ -303,19 +350,25 @@ export type AccountingBriefingData = {
   orders_to_confirm_seller?: number;
 };
 
-const money = (n: number, currency: string) =>
-  Number(n).toLocaleString("it-IT", { style: "currency", currency: currency || "EUR", minimumFractionDigits: 2 });
-const days = (n: number) => `${n} ${n === 1 ? "giorno" : "giorni"}`;
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
-export function buildAccountingBriefing(d: AccountingBriefingData | null | undefined, today: string): BriefingItem[] {
+export function buildAccountingBriefing(d: AccountingBriefingData | null | undefined, today: string, lang: BriefingLang = "it"): BriefingItem[] {
   if (!d) return [];
+  const en = lang === "en";
+  const inDays = inDaysIn(lang);
+  const money = (n: number, currency: string) =>
+    Number(n).toLocaleString(localeOf(lang), { style: "currency", currency: currency || "EUR", minimumFractionDigits: 2 });
+  const days = (n: number) => (en ? `${n} ${n === 1 ? "day" : "days"}` : `${n} ${n === 1 ? "giorno" : "giorni"}`);
+  // «Fattura n. 12 di Rossi da 300 €» / "Invoice no. 12 from Rossi for €300"
+  const invoice = (inv: BriefInvoice) => {
+    const no = inv.number ? (en ? ` no. ${inv.number}` : ` n. ${inv.number}`) : "";
+    return en ? `Invoice${no} from ${inv.counterpart} for ${money(inv.residuo, inv.currency)}` : `Fattura${no} di ${inv.counterpart} da ${money(inv.residuo, inv.currency)}`;
+  };
   const t0 = dayNumber(today);
   const items: BriefingItem[] = [];
   const area = "contabilita" as const;
 
   for (const inv of d.to_pay ?? []) {
-    const n = inv.number ? `n. ${inv.number} ` : "";
     const delta = inv.due_date ? dayNumber(inv.due_date) - t0 : null;
     items.push({
       id: `inv-pay-${inv.id}`,
@@ -323,10 +376,16 @@ export function buildAccountingBriefing(d: AccountingBriefingData | null | undef
       tone: delta == null ? "info" : delta < 0 ? "alert" : delta <= 2 ? "warn" : "info",
       text:
         delta != null && delta < 0
-          ? `Fattura ${n}di ${inv.counterpart} da ${money(inv.residuo, inv.currency)} scaduta da ${days(-delta)}.`
+          ? en
+            ? `${invoice(inv)} is ${days(-delta)} overdue.`
+            : `${invoice(inv)} scaduta da ${days(-delta)}.`
           : delta != null
-            ? `Fattura ${n}di ${inv.counterpart} da ${money(inv.residuo, inv.currency)} da pagare ${inDays(delta)}.`
-            : `Fattura ${n}di ${inv.counterpart} da ${money(inv.residuo, inv.currency)} da pagare.`,
+            ? en
+              ? `${invoice(inv)} is due ${inDays(delta)}.`
+              : `${invoice(inv)} da pagare ${inDays(delta)}.`
+            : en
+              ? `${invoice(inv)} to be paid.`
+              : `${invoice(inv)} da pagare.`,
       href: `/dashboard/ordini/fatture/${inv.id}`,
       score: delta != null && delta < 0 ? 97 + Math.min(-delta, 20) / 10 : 57 - (delta ?? 7),
     });
@@ -338,20 +397,24 @@ export function buildAccountingBriefing(d: AccountingBriefingData | null | undef
       id: "inv-pay-other",
       area,
       tone: "info",
-      text: `${plural(otherPay, "altra fattura ricevuta", "altre fatture ricevute")} da pagare più avanti.`,
+      text: en
+        ? `${plural(otherPay, "more invoice received", "more invoices received")}, to be paid later.`
+        : `${plural(otherPay, "altra fattura ricevuta", "altre fatture ricevute")} da pagare più avanti.`,
       href: "/dashboard/ordini?vista=fatture",
       score: 15,
     });
   }
 
   for (const inv of d.to_collect ?? []) {
-    const n = inv.number ? `n. ${inv.number} ` : "";
+    const n = inv.number ? (en ? `no. ${inv.number} ` : `n. ${inv.number} `) : "";
     const late = inv.due_date ? t0 - dayNumber(inv.due_date) : 0;
     items.push({
       id: `inv-collect-${inv.id}`,
       area,
       tone: late > 15 ? "alert" : "warn",
-      text: `${inv.counterpart} non ha ancora pagato la fattura ${n}(${money(inv.residuo, inv.currency)}), scaduta da ${days(late)}${inv.reminders_sent ? ` · ${plural(inv.reminders_sent, "sollecito inviato", "solleciti inviati")}` : ""}.`,
+      text: en
+        ? `${inv.counterpart} hasn’t paid invoice ${n}(${money(inv.residuo, inv.currency)}) yet: ${days(late)} overdue${inv.reminders_sent ? ` · ${plural(inv.reminders_sent, "reminder sent", "reminders sent")}` : ""}.`
+        : `${inv.counterpart} non ha ancora pagato la fattura ${n}(${money(inv.residuo, inv.currency)}), scaduta da ${days(late)}${inv.reminders_sent ? ` · ${plural(inv.reminders_sent, "sollecito inviato", "solleciti inviati")}` : ""}.`,
       href: `/rete/fatture/${inv.id}`,
       score: 90 + Math.min(late, 30) / 10,
     });
@@ -364,7 +427,9 @@ export function buildAccountingBriefing(d: AccountingBriefingData | null | undef
       id: "billable",
       area,
       tone: "warn",
-      text: `${plural(b, "servizio svolto", "servizi svolti")} da fatturare${c > 1 ? ` a ${c} clienti` : ""}: la fattura si prepara da sola.`,
+      text: en
+        ? `${plural(b, "completed service", "completed services")} to invoice${c > 1 ? ` to ${c} clients` : ""}: the invoice is drafted for you.`
+        : `${plural(b, "servizio svolto", "servizi svolti")} da fatturare${c > 1 ? ` a ${c} clienti` : ""}: la fattura si prepara da sola.`,
       href: "/rete/lavori",
       score: 70,
     });
@@ -374,7 +439,9 @@ export function buildAccountingBriefing(d: AccountingBriefingData | null | undef
       id: "drafts",
       area,
       tone: "info",
-      text: `${plural(d.drafts ?? 0, "fattura in bozza", "fatture in bozza")} da controllare ed emettere.`,
+      text: en
+        ? `${plural(d.drafts ?? 0, "draft invoice", "draft invoices")} to check and issue.`
+        : `${plural(d.drafts ?? 0, "fattura in bozza", "fatture in bozza")} da controllare ed emettere.`,
       href: "/rete/fatture",
       score: 55,
     });
@@ -384,7 +451,9 @@ export function buildAccountingBriefing(d: AccountingBriefingData | null | undef
       id: "extras-decide",
       area,
       tone: "warn",
-      text: `${plural(d.extras_to_decide ?? 0, "variazione di prezzo di un fornitore", "variazioni di prezzo dei fornitori")} da accettare o contestare (dopo 3 giorni valgono come accettate).`,
+      text: en
+        ? `${plural(d.extras_to_decide ?? 0, "price change from a supplier", "price changes from suppliers")} to accept or dispute (after 3 days they count as accepted).`
+        : `${plural(d.extras_to_decide ?? 0, "variazione di prezzo di un fornitore", "variazioni di prezzo dei fornitori")} da accettare o contestare (dopo 3 giorni valgono come accettate).`,
       href: "/dashboard/ordini",
       score: 88,
     });
@@ -394,7 +463,9 @@ export function buildAccountingBriefing(d: AccountingBriefingData | null | undef
       id: "extras-contested",
       area,
       tone: "warn",
-      text: `Un cliente ha contestato ${plural(d.extras_contested ?? 0, "tua variazione di prezzo", "tue variazioni di prezzo")}: rivedile prima di fatturare.`,
+      text: en
+        ? `A client has disputed ${plural(d.extras_contested ?? 0, "of your price changes", "of your price changes")}: review them before invoicing.`
+        : `Un cliente ha contestato ${plural(d.extras_contested ?? 0, "tua variazione di prezzo", "tue variazioni di prezzo")}: rivedile prima di fatturare.`,
       href: "/rete/lavori",
       score: 86,
     });
@@ -405,7 +476,9 @@ export function buildAccountingBriefing(d: AccountingBriefingData | null | undef
       id: "orders-buyer",
       area: "viaggi",
       tone: "warn",
-      text: `${plural(d.orders_to_confirm_buyer ?? 0, "ordine a un fornitore aspetta", "ordini ai fornitori aspettano")} la tua conferma (modifiche o servizi registrati dal fornitore).`,
+      text: en
+        ? `${plural(d.orders_to_confirm_buyer ?? 0, "supplier order is", "supplier orders are")} waiting for your confirmation (changes or services logged by the supplier).`
+        : `${plural(d.orders_to_confirm_buyer ?? 0, "ordine a un fornitore aspetta", "ordini ai fornitori aspettano")} la tua conferma (modifiche o servizi registrati dal fornitore).`,
       href: "/dashboard/ordini",
       score: 84,
     });
@@ -415,7 +488,9 @@ export function buildAccountingBriefing(d: AccountingBriefingData | null | undef
       id: "orders-seller",
       area: "viaggi",
       tone: "warn",
-      text: `${plural(d.orders_to_confirm_seller ?? 0, "richiesta di servizio da un partner aspetta", "richieste di servizio dai partner aspettano")} la tua conferma.`,
+      text: en
+        ? `${plural(d.orders_to_confirm_seller ?? 0, "service request from a partner is", "service requests from partners are")} waiting for your confirmation.`
+        : `${plural(d.orders_to_confirm_seller ?? 0, "richiesta di servizio da un partner aspetta", "richieste di servizio dai partner aspettano")} la tua conferma.`,
       href: "/rete/lavori",
       score: 83,
     });
@@ -427,14 +502,15 @@ export function buildAccountingBriefing(d: AccountingBriefingData | null | undef
 // (hanno preso il posto della vecchia lista «Per iniziare», sostituita dal giro guidato di Zefiro)
 export type SetupData = { logo_url: string | null; terms_and_conditions: string | null; emergency_phone: string | null };
 
-export function buildSetupBriefing(setup: SetupData | null): BriefingItem[] {
+export function buildSetupBriefing(setup: SetupData | null, lang: BriefingLang = "it"): BriefingItem[] {
   if (!setup) return [];
   const items: BriefingItem[] = [];
+  const en = lang === "en";
   if (!setup.logo_url)
-    items.push({ id: "setup-logo", tone: "info", text: "Manca il logo dell'agenzia: senza, i viaggi e le email ai clienti escono anonimi.", href: "/dashboard/settings#logo", score: 12 });
+    items.push({ id: "setup-logo", tone: "info", text: en ? "Your agency logo is missing: without it, trips and client emails go out unbranded." : "Manca il logo dell'agenzia: senza, i viaggi e le email ai clienti escono anonimi.", href: "/dashboard/settings#logo", score: 12 });
   if (!setup.terms_and_conditions?.trim())
-    items.push({ id: "setup-terms", tone: "info", text: "Mancano i Termini e Condizioni: scrivili una volta e li ritrovi in ogni viaggio.", href: "/dashboard/settings#terms_and_conditions", score: 11 });
+    items.push({ id: "setup-terms", tone: "info", text: en ? "Your terms and conditions are missing: write them once and they appear in every trip." : "Mancano i Termini e Condizioni: scrivili una volta e li ritrovi in ogni viaggio.", href: "/dashboard/settings#terms_and_conditions", score: 11 });
   if (!setup.emergency_phone?.trim())
-    items.push({ id: "setup-sos", tone: "info", text: "Manca il numero di emergenza per il tasto SOS dei tuoi clienti in viaggio.", href: "/dashboard/settings#emergency_phone", score: 10 });
+    items.push({ id: "setup-sos", tone: "info", text: en ? "The emergency number for your travelling clients’ SOS button is missing." : "Manca il numero di emergenza per il tasto SOS dei tuoi clienti in viaggio.", href: "/dashboard/settings#emergency_phone", score: 10 });
   return items;
 }

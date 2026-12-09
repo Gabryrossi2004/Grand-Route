@@ -17,9 +17,11 @@ import { isModuleOn } from "@/lib/modules";
 import WelcomeBonusBanner from "@/components/WelcomeBonusBanner";
 import { welcomeBonus } from "@/lib/welcomeBonus";
 import type { RottaSummary } from "@/lib/rotta";
+import { getProTexts } from "@/lib/i18n/server";
+import { HOME_TEXTS } from "./home.texts";
 
-function dateLabel(value: string) {
-  return new Date(value).toLocaleDateString("it-IT", { weekday: "short", day: "numeric", month: "short" });
+function dateLabel(value: string, locale: string) {
+  return new Date(value).toLocaleDateString(locale, { weekday: "short", day: "numeric", month: "short" });
 }
 
 export default async function DashboardHomePage({ searchParams }: { searchParams: Promise<{ iniziare?: string; vista?: string }> }) {
@@ -29,6 +31,7 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
   const companyId = team?.companyId ?? "";
   const isMember = team?.isMember ?? false;
   const sp = await searchParams;
+  const { t, locale, lang } = await getProTexts(HOME_TEXTS);
   // La vecchia lista «Per iniziare» è stata sostituita dal giro guidato: i vecchi collegamenti aprono il giro
   if (sp.iniziare) redirect("/dashboard?giro=1");
 
@@ -133,12 +136,15 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
       label:
         reconfirmDays.length > 1
           ? reconfirmDays
-              .map((d) => new Date(`${d}T12:00:00`).toLocaleDateString("it-IT", { weekday: "long" }))
+              .map((d) => new Date(`${d}T12:00:00`).toLocaleDateString(locale, { weekday: "long" }))
               .join(", ")
-              .replace(/, (?=[^,]*$)/, " e ")
-          : "domani",
+              .replace(/, (?=[^,]*$)/, lang === "en" ? " and " : " e ")
+          : lang === "en"
+            ? "tomorrow"
+            : "domani",
     },
     today: romeToday(),
+    lang,
     trips: focusTrips,
     payments: ((dueIncome as { trip_id: string; amount: number; due_date: string | null; paid_date: string | null; direction: string }[] | null) ?? []).filter((p) => focusIds.has(p.trip_id)),
     clients:
@@ -151,8 +157,8 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
         date_of_birth: string | null;
       }[] | null) ?? [],
   });
-  briefing.push(...buildAccountingBriefing(accounting as AccountingBriefingData | null, romeToday()));
-  briefing.push(...buildSetupBriefing(setup as SetupData | null));
+  briefing.push(...buildAccountingBriefing(accounting as AccountingBriefingData | null, romeToday(), lang));
+  briefing.push(...buildSetupBriefing(setup as SetupData | null, lang));
   const romeHour = Number(new Date().toLocaleString("en-GB", { hour: "2-digit", hour12: false, timeZone: "Europe/Rome" }));
 
   const unreadByTrip = new Map<string, number>();
@@ -194,21 +200,21 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
     .slice(0, 6);
 
   const stats = [
-    { label: "Viaggi pubblicati", value: publishedCount },
-    { label: "Viaggi in bozza", value: draftCount },
-    { label: "Clienti in rubrica", value: clientsCount ?? 0 },
-    { label: "Fatturato stimato", value: formatEuro(estimatedRevenue) },
+    { label: t("statPublished"), value: publishedCount },
+    { label: t("statDrafts"), value: draftCount },
+    { label: t("statClients"), value: clientsCount ?? 0 },
+    { label: t("statRevenue"), value: formatEuro(estimatedRevenue, locale) },
   ];
 
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="eyebrow">Panoramica</p>
-          <h1 className="mt-1 text-3xl font-medium tracking-tight text-gr-primary sm:text-4xl">I tuoi viaggi</h1>
+          <p className="eyebrow">{t("eyebrow")}</p>
+          <h1 className="mt-1 text-3xl font-medium tracking-tight text-gr-primary sm:text-4xl">{t("title")}</h1>
         </div>
         <Link href="/dashboard/statistiche" className="rounded-full border border-gr-line bg-white px-4 py-1.5 text-sm font-medium text-gr-primary hover:bg-gr-cream">
-          Statistiche →
+          {t("stats")}
         </Link>
       </div>
 
@@ -224,15 +230,15 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
             una stima): unico riquadro pieno invece delle schede chiare uguali. */}
         <div className="col-span-2 rounded-2xl bg-gr-primary p-4 shadow-sm shadow-gr-primary/30 sm:p-5 lg:col-span-1">
           <p className="font-[family-name:var(--font-display)] text-2xl font-medium text-white sm:text-3xl">
-            {formatEuro(incassatoReale)}
+            {formatEuro(incassatoReale, locale)}
           </p>
-          <p className="mt-1 text-sm text-[#cbbfa6]">Incassato reale</p>
+          <p className="mt-1 text-sm text-[#cbbfa6]">{t("received")}</p>
         </div>
       </div>
 
       {bonus && <WelcomeBonusBanner bonus={bonus} />}
 
-      <ZefiroBriefing items={briefing} hour={romeHour} view={hasTeam ? briefingView : undefined} />
+      <ZefiroBriefing items={briefing} hour={romeHour} view={hasTeam ? briefingView : undefined} lang={lang} />
 
       {rottaSummary && <RottaCard s={rottaSummary} />}
 
@@ -242,7 +248,7 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
           className="flex items-center gap-3 rounded-2xl border border-gr-line bg-white px-4 py-3 text-sm text-gr-primary shadow-sm transition hover:bg-gr-cream"
         >
           <Users size={20} className="shrink-0 text-gr-accent-strong" aria-hidden />
-          <span><strong>Invita un collega:</strong> −20% per 3 mesi a te e a lui, quando è verificato e inizia a lavorare.</span>
+          <span><strong>{t("inviteStrong")}</strong> {t("inviteText")}</span>
         </Link>
       )}
 
@@ -252,7 +258,7 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
 
       {clientAttention.length > 0 && (
         <section className="rounded-2xl border border-gr-accent bg-gradient-to-b from-[#fdf6e6] to-gr-cream p-5 shadow-sm">
-          <h2 className="mb-3 border-b border-gr-line pb-3 text-xl font-medium text-gr-primary">Dai tuoi clienti</h2>
+          <h2 className="mb-3 border-b border-gr-line pb-3 text-xl font-medium text-gr-primary">{t("fromClients")}</h2>
           <ul className="flex flex-col gap-1">
             {clientAttention.map(({ trip, unread, status }) => (
               <li key={trip.id}>
@@ -264,17 +270,17 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
                   <span className="flex items-center gap-2 text-xs">
                     {unread > 0 && (
                       <span className="rounded-full bg-gr-primary px-2 py-0.5 font-semibold text-white">
-                        {unread} {unread === 1 ? "messaggio" : "messaggi"}
+                        {t(unread === 1 ? "message_one" : "message_other", { n: unread })}
                       </span>
                     )}
                     {status === "changes_requested" && (
                       <span className="rounded-full bg-orange-100 px-2 py-0.5 font-semibold text-orange-800">
-                        Modifiche richieste
+                        {t("changesRequested")}
                       </span>
                     )}
                     {status === "pending" && (
                       <span className="rounded-full bg-amber-100 px-2 py-0.5 font-semibold text-amber-800">
-                        In attesa del cliente
+                        {t("awaitingClient")}
                       </span>
                     )}
                   </span>
@@ -287,9 +293,9 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
 
       <div className="grid gap-6 lg:grid-cols-2">
         <section data-tour="departures" className="rounded-2xl border border-gr-line bg-gradient-to-b from-white to-gr-paper p-5 shadow-sm">
-          <h2 className="mb-3 border-b border-gr-line pb-3 text-xl font-medium text-gr-primary">Prossime partenze</h2>
+          <h2 className="mb-3 border-b border-gr-line pb-3 text-xl font-medium text-gr-primary">{t("nextDepartures")}</h2>
           {upcomingTrips.length === 0 ? (
-            <p className="text-sm text-slate-500">Nessuna partenza nei prossimi giorni.</p>
+            <p className="text-sm text-slate-500">{t("noDepartures")}</p>
           ) : (
             <ul className="flex flex-col gap-1">
               {upcomingTrips.map((trip) => (
@@ -305,7 +311,7 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
                       )}
                     </span>
                     <span className="shrink-0 whitespace-nowrap text-xs font-medium capitalize text-slate-500">
-                      {dateLabel(trip.start_date!)}
+                      {dateLabel(trip.start_date!, locale)}
                     </span>
                   </Link>
                 </li>
@@ -313,14 +319,14 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
             </ul>
           )}
           <a href="#calendario" className="mt-3 inline-block text-xs font-medium text-gr-primary hover:underline">
-            Vai al calendario completo ↓
+            {t("fullCalendar")}
           </a>
         </section>
 
         <section className="rounded-2xl border border-gr-line bg-gradient-to-b from-white to-gr-paper p-5 shadow-sm">
-          <h2 className="mb-3 border-b border-gr-line pb-3 text-xl font-medium text-gr-primary">Promemoria da fare</h2>
+          <h2 className="mb-3 border-b border-gr-line pb-3 text-xl font-medium text-gr-primary">{t("reminders")}</h2>
           {!pendingItems || pendingItems.length === 0 ? (
-            <p className="text-sm text-slate-500">Nessun promemoria aperto.</p>
+            <p className="text-sm text-slate-500">{t("noReminders")}</p>
           ) : (
             <ul className="flex flex-col gap-1">
               {(pendingItems as (TripChecklistItem & { trips: { title: string } | null })[]).map((item) => (
@@ -342,17 +348,17 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
       </div>
 
       <section id="calendario" data-tour="calendar" className="scroll-mt-24">
-        <h2 className="mb-1 text-xl font-medium text-gr-primary">Calendario delle partenze</h2>
-        <p className="mb-4 text-sm text-slate-500">Tutte le partenze (✈) e i rientri (↩) dei tuoi viaggi, mese per mese.</p>
+        <h2 className="mb-1 text-xl font-medium text-gr-primary">{t("calendarTitle")}</h2>
+        <p className="mb-4 text-sm text-slate-500">{t("calendarIntro")}</p>
         <DepartureCalendar trips={allTrips} />
       </section>
 
       {allTrips.length === 0 && (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
           <Plane size={24} className="mx-auto mb-2 text-slate-300" />
-          <p className="text-slate-500">Nessun viaggio ancora. Puoi cominciare da zero oppure incollare il testo di un itinerario che hai già.</p>
+          <p className="text-slate-500">{t("empty")}</p>
           <Link href="/dashboard/trips/new" className="mt-2 inline-block text-sm font-medium text-gr-primary hover:underline">
-            Crea il primo viaggio
+            {t("createFirst")}
           </Link>
         </div>
       )}
