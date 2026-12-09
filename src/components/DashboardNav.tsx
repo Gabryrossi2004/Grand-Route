@@ -49,6 +49,7 @@ const navItems: NavItem[] = [
     account: true,
     children: [
       { href: "/dashboard/settings", label: "Impostazioni" },
+      { href: "/dashboard/settings#funzioni", label: "Funzioni del gestionale", hint: "Scegli cosa usare: agenzia o tour operator" },
       { href: "/dashboard/settings#notifiche", label: "Notifiche", hint: "Sul telefono e sul computer" },
       { href: "/dashboard/team", label: "Team", hint: "Colleghi, ruoli e inviti" },
       { href: "/dashboard/interni", label: "Interni e smistamento", hint: "Reparti, ferie e chi riceve cosa" },
@@ -109,6 +110,7 @@ export default function DashboardNav({
   helpWaiting = 0,
   isAdmin = false,
   team = { isMember: false, isTitolare: true, accountMode: "individuale" },
+  hiddenModuleHrefs = [],
 }: {
   signOut: () => Promise<void> | void;
   unreadMessages?: number;
@@ -118,6 +120,8 @@ export default function DashboardNav({
   helpWaiting?: number;
   isAdmin?: boolean;
   team?: NavTeam;
+  // pagine delle funzioni spente in Impostazioni → Funzioni del gestionale
+  hiddenModuleHrefs?: string[];
 }) {
   // Contatore accanto a una voce (messaggi dei clienti, ordini e fatture dei fornitori da guardare)
   const COUNTS: Record<string, number> = {
@@ -131,6 +135,9 @@ export default function DashboardNav({
   const pathname = usePathname();
   // Gli amministratori hanno una voce in più nel menu Account
   const hidden = hiddenFor(team);
+  // Funzioni spente dall'agenzia: la voce sparisce, ma torna se c'è qualcosa da leggere (es. un ordine o una posta
+  // arrivati lo stesso), così nessun avviso resta senza una porta per aprirlo.
+  for (const href of hiddenModuleHrefs) if (countFor(href) === 0) hidden.add(href);
   const items: NavItem[] = (
     isAdmin
       ? navItems.map((item) =>
@@ -139,7 +146,7 @@ export default function DashboardNav({
       : navItems
   )
     .map((item) => (isGroup(item) ? { ...item, children: item.children.filter((c) => !hidden.has(c.href)) } : item))
-    .filter((item) => !isGroup(item) || item.children.length > 0);
+    .filter((item) => (isGroup(item) ? item.children.length > 0 : !hidden.has(item.href)));
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const groupOpen = openGroup !== null;
   const [mobileOpen, setMobileOpen] = useState(false);

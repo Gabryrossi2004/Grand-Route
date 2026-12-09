@@ -17,6 +17,7 @@ import { adoptSignupDraft } from "@/lib/network/server";
 import { getTeamContext } from "@/lib/team";
 import GuidedTour from "@/components/tour/GuidedTour";
 import { tourStartsAutomatically } from "@/lib/tour";
+import { hiddenModuleHrefs } from "@/lib/modules";
 
 export default async function DashboardLayout({
   children,
@@ -89,6 +90,8 @@ export default async function DashboardLayout({
   if (!isMember) await adoptSignupDraft();
 
   const brandColor = profile?.brand_color || "#233c5e";
+  // Funzioni spente dall'agenzia (Impostazioni → Funzioni del gestionale): via dal menu e dal giro guidato
+  const moduleHrefs = hiddenModuleHrefs(profile?.ai_preferences);
 
   return (
     <ZefiroStyleProvider mode={getAvatarStyle(profile?.ai_preferences)}>
@@ -132,6 +135,7 @@ export default async function DashboardLayout({
             helpWaiting={helpWaiting}
             isAdmin={isAdmin}
             team={{ isMember, isTitolare: team?.isTitolare ?? true, accountMode: team?.accountMode ?? "individuale" }}
+            hiddenModuleHrefs={moduleHrefs}
           />
         </div>
       </HeaderAutoHide>
@@ -139,7 +143,7 @@ export default async function DashboardLayout({
       {isAvatarVisible(profile?.ai_preferences) && <ZefiroFloating />}
       {user && (
         <Suspense fallback={null}>
-          <GuidedTour auto={tourAuto} name={tourName} userId={user.id} titolareAzienda={Boolean(team?.isTitolare && team?.accountMode === "azienda")} />
+          <GuidedTour auto={tourAuto} name={tourName} userId={user.id} titolareAzienda={Boolean(team?.isTitolare && team?.accountMode === "azienda")} hiddenRoutes={moduleHrefs} />
         </Suspense>
       )}
     </div>

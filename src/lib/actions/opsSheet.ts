@@ -6,6 +6,7 @@ import { companyIdOf } from "@/lib/team";
 import { OPS_COLORS, OPS_SOURCE_KEYS, OPS_STATUS_IDS, OPS_TEXT_KEYS, opsRange, type OpsRow, type OpsStatus, type OpsView } from "@/lib/opsSheet";
 import { DAY_BLOCK_TITLE } from "@/lib/itineraryMode";
 import { chunks, loadServices, nightsBetween, sourceFromActivity, syncImportedRows, type ImportActivity, type ImportDay } from "@/lib/opsImport";
+import { isModuleOn } from "@/lib/modules";
 
 type Fail = { ok: false; error: string };
 const NOT_READY = "La scheda operativa non è ancora attiva: serve l'aggiornamento del database (SQL 0046).";
@@ -259,6 +260,8 @@ export async function autoImportOnFinal(tripId: string): Promise<AutoImportResul
       supabase.from("trips").select("start_date, end_date").eq("id", tripId).eq("owner_id", companyId).maybeSingle(),
     ]);
     const prefs = (profile?.ai_preferences as Record<string, string> | null) ?? {};
+    // Operativo spento in Impostazioni → Funzioni del gestionale: niente servizi e nessun suggerimento
+    if (!isModuleOn(prefs, "operativo")) return { status: "off" };
     if (prefs.ops_import !== "on") return { status: "import_off" };
     if (prefs.ops_auto === "off") return { status: "off" };
     const from = (trip as { start_date?: string | null } | null)?.start_date;

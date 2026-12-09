@@ -14,15 +14,17 @@ export default function ItineraryModePicker({
   onChange,
   name,
   id = "itinerary_mode",
+  legend = "Come organizzare l'itinerario",
 }: {
   value: ItineraryMode;
   onChange: (value: ItineraryMode) => void;
   name?: string;
   id?: string;
+  legend?: string;
 }) {
   return (
     <fieldset>
-      <legend className="mb-1 block text-sm font-medium text-slate-700">Come organizzare l&apos;itinerario</legend>
+      <legend className="mb-1 block text-sm font-medium text-slate-700">{legend}</legend>
       <div role="radiogroup" id={id} className="grid gap-2 sm:grid-cols-2">
         {OPTIONS.map(({ value: v, title, text, Icon }) => {
           const on = value === v;

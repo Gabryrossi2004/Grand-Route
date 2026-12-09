@@ -58,18 +58,24 @@ export default function GuidedTour({
   titolareAzienda,
   stepsOverride,
   preview = false,
+  hiddenRoutes = [],
 }: {
   auto: boolean;
   name?: string;
   userId: string;
   titolareAzienda: boolean;
+  hiddenRoutes?: string[];
   stepsOverride?: TourStep[];
   preview?: boolean;
 }) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
-  const steps = useMemo(() => stepsOverride ?? buildTourSteps({ titolareAzienda }, name), [stepsOverride, titolareAzienda, name]);
+  const hiddenKey = hiddenRoutes.join(",");
+  const steps = useMemo(
+    () => stepsOverride ?? buildTourSteps({ titolareAzienda, hiddenRoutes: hiddenKey ? hiddenKey.split(",") : [] }, name),
+    [stepsOverride, titolareAzienda, hiddenKey, name],
+  );
 
   const [active, setActive] = useState(false);
   const [i, setI] = useState(0);

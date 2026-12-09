@@ -24,6 +24,22 @@ const sections: Section[] = [
       "La prima volta, prima di creare viaggi, conviene configurare l'agenzia: queste informazioni vengono riusate automaticamente ovunque.",
     steps: [
       {
+        id: "funzioni",
+        title: "Le funzioni del gestionale: agenzia o tour operator",
+        body: (
+          <>
+            Al primo accesso tutte le funzioni sono accese. Da <strong>Impostazioni → Funzioni del gestionale</strong> (anche dal
+            menu Account) scegli cosa usa la tua attività. La scelta rapida <strong>Agenzia di viaggi</strong> spegne l&apos;Operativo
+            con le riconferme servizio per servizio e fa partire gli itinerari nuovi «per giornata intera»; <strong>Tour operator</strong>{" "}
+            tiene tutto acceso, con gli itinerari «per attività». Poi puoi accendere o spegnere le singole funzioni (Operativo, Rete
+            Partner, rubrica dei fornitori, Atlante, Libreria, Bacheca della Community) e premere <strong>Salva le funzioni</strong>.
+            Una funzione spenta sparisce dal menu, dalla Home e dal giro guidato, ma i dati restano: se apri la pagina da un link
+            (un&apos;email o una notifica) la trovi lo stesso, con un avviso per riaccenderla. La scelta la fa un titolare e vale per
+            tutto il team.
+          </>
+        ),
+      },
+      {
         id: "profilo",
         title: "Nome agenzia, colore e logo",
         body: (

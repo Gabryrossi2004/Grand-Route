@@ -13,6 +13,7 @@ import { getTeamContext, getTeamPeople } from "@/lib/team";
 import type { Trip, TripChecklistItem } from "@/lib/types";
 import { formatEuro, getDisplayPrice } from "@/lib/price";
 import RottaCard from "@/components/RottaCard";
+import { isModuleOn } from "@/lib/modules";
 import WelcomeBonusBanner from "@/components/WelcomeBonusBanner";
 import { welcomeBonus } from "@/lib/welcomeBonus";
 import type { RottaSummary } from "@/lib/rotta";
@@ -31,13 +32,18 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
   // La vecchia lista «Per iniziare» è stata sostituita dal giro guidato: i vecchi collegamenti aprono il giro
   if (sp.iniziare) redirect("/dashboard?giro=1");
 
-  const [{ data: trips }, { count: clientsCount }] = await Promise.all([
+  const [{ data: trips }, { count: clientsCount }, { data: companyPrefs }] = await Promise.all([
     supabase.from("trips").select("*").eq("owner_id", companyId),
     supabase
       .from("clients")
       .select("id", { count: "exact", head: true })
       .eq("owner_id", companyId),
+    supabase.from("profiles").select("ai_preferences").eq("id", companyId).maybeSingle(),
   ]);
+  // Funzioni spente dall'agenzia (Impostazioni → Funzioni del gestionale): il briefing non ne parla
+  const prefs = (companyPrefs as { ai_preferences?: unknown } | null)?.ai_preferences;
+  const opsOn = isModuleOn(prefs, "operativo");
+  const partnerOn = isModuleOn(prefs, "partner");
 
   const allTrips = (trips as Trip[]) || [];
   // Con un team il briefing di Zefiro può guardare solo i viaggi che segui tu («I miei viaggi») oppure tutti.
@@ -95,17 +101,19 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
           .select("id, full_name, id_card_number, passport_number, passport_expiry, date_of_birth")
           .eq("owner_id", companyId)
       : Promise.resolve({ data: [] }),
-    supabase
-      .from("ops_rows")
-      .select("supplier, status")
-      .eq("owner_id", companyId)
-      .in("service_date", reconfirmDays)
-      .neq("supplier", "")
-      .not("status", "in", "(riconfermato,cancellato)")
-      .limit(2000),
+    opsOn
+      ? supabase
+          .from("ops_rows")
+          .select("supplier, status")
+          .eq("owner_id", companyId)
+          .in("service_date", reconfirmDays)
+          .neq("supplier", "")
+          .not("status", "in", "(riconfermato,cancellato)")
+          .limit(2000)
+      : Promise.resolve({ data: [] }),
     // Fatture e ordini tra partner per la colonna «Contabilità» (vuoto se la migrazione 0068 non c'è ancora)
     // (rete Partner: per ora solo del fondatore)
-    isMember ? Promise.resolve({ data: null }) : supabase.rpc("network_accounting_briefing"),
+    isMember || !partnerOn ? Promise.resolve({ data: null }) : supabase.rpc("network_accounting_briefing"),
     supabase.from("profiles").select("full_name, created_at").eq("id", team?.userId ?? "").maybeSingle(),
     // Sconto Rotta (vuoto se la migrazione 0073 non c'è ancora): riguarda il piano, lo vedono i titolari
     team && !team.isTitolare ? Promise.resolve({ data: null }) : supabase.rpc("rotta_summary"),

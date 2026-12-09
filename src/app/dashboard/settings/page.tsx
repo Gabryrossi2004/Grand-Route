@@ -12,6 +12,8 @@ import ZefiroCard from "./ZefiroCard";
 import ZefiroUsageCard from "./ZefiroUsageCard";
 import ClientZefiroCard from "./ClientZefiroCard";
 import OpsSettingsCard from "./OpsSettingsCard";
+import ModulesCard from "./ModulesCard";
+import { defaultItineraryMode, isModuleOn, modulesOff } from "@/lib/modules";
 import AutoMessagesCard from "./AutoMessagesCard";
 import ClientUploadsCard from "./ClientUploadsCard";
 import { parseAiPlan } from "@/lib/aiPricing";
@@ -39,6 +41,8 @@ export default async function SettingsPage() {
         notify_emergencies: (own as Profile).notify_emergencies,
       }
     : company) as Profile | null;
+
+  const kind = (company as { business_kind?: string | null } | null)?.business_kind ?? null;
 
   const { data: isAdmin } = await supabase.rpc("is_platform_admin");
   const usage = await getAiUsageSummary();
@@ -82,6 +86,13 @@ export default async function SettingsPage() {
       </Link>
 
       {titolare && team && <AccountModeCard mode={team.accountMode} />}
+
+      <ModulesCard
+        initialOff={modulesOff((profile as Profile | null)?.ai_preferences)}
+        initialItinerary={defaultItineraryMode((profile as Profile | null)?.ai_preferences)}
+        canEdit={titolare}
+        suggested={kind === "agenzia" ? "agenzia" : kind === "tour_operator" || kind === "dmc" ? "tour_operator" : null}
+      />
 
       {titolare && (
       <Link
@@ -132,10 +143,13 @@ export default async function SettingsPage() {
       <div className="mt-6">
         <AutoMessagesCard initiallyOn={(profile as Profile).ai_preferences?.auto_messages === "on"} />
         <ClientUploadsCard initiallyOn={Boolean((profile as Profile).allow_client_uploads)} />
-        <OpsSettingsCard
-          initiallyOn={(profile as Profile).ai_preferences?.ops_import === "on"}
-          initiallyAuto={(profile as Profile).ai_preferences?.ops_auto !== "off"}
-        />
+        {/* le impostazioni dell'Operativo servono solo se la funzione è accesa */}
+        {isModuleOn((profile as Profile).ai_preferences, "operativo") && (
+          <OpsSettingsCard
+            initiallyOn={(profile as Profile).ai_preferences?.ops_import === "on"}
+            initiallyAuto={(profile as Profile).ai_preferences?.ops_auto !== "off"}
+          />
+        )}
         <AiRulesCard profile={profile as Profile} />
         {usage && <ZefiroUsageCard summary={usage} />}
         <ClientZefiroCard

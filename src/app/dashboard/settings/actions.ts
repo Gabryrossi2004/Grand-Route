@@ -15,6 +15,8 @@ import {
 import { generateRulesSample } from "@/lib/rulesSampleAi";
 import { ZEFIRO_MODES } from "@/lib/assistant";
 import { NOT_TITOLARE, companyIdOf, getTeamContext } from "@/lib/team";
+import { serializeModules } from "@/lib/modules";
+import { parseMode } from "@/lib/itineraryMode";
 
 export async function updateProfile(
   _prevState: { error?: string; success?: boolean } | undefined,
@@ -350,6 +352,30 @@ export async function setOpsImport(enabled: boolean, key: "ops_import" | "ops_au
   }
   revalidatePath("/dashboard/settings");
   revalidatePath("/dashboard/operativo");
+  return { ok: true };
+}
+
+// Funzioni del gestionale: quelle spente spariscono dal menu, dalla Home e dal giro guidato (i dati restano).
+// Insieme: come si organizzano di solito gli itinerari dei viaggi nuovi. Vale per tutta l'agenzia: solo i titolari.
+export async function saveModules(off: string[], itinerary: string): Promise<{ ok: true } | { error: string }> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { error: "Sessione scaduta: accedi di nuovo." };
+  if (!Array.isArray(off) || off.length > 20 || off.some((v) => typeof v !== "string")) return { error: "Scelta non valida." };
+  const companyId = await companyIdOf(user.id);
+  if (!(await getTeamContext())?.isTitolare) return { error: NOT_TITOLARE };
+
+  const { data: current } = await supabase.from("profiles").select("ai_preferences").eq("id", companyId).maybeSingle();
+  const merged = { ...((current?.ai_preferences as Record<string, string> | null) ?? {}), ...serializeModules(off, parseMode(itinerary)) };
+  const { error } = await supabase.from("profiles").update({ ai_preferences: merged }).eq("id", companyId);
+  if (error) {
+    console.error("[saveModules]", error.message);
+    return { error: "Non è stato possibile salvare le funzioni. Riprova tra poco." };
+  }
+  // il menu è nel layout del gestionale: va ridisegnato in tutte le pagine
+  revalidatePath("/dashboard", "layout");
   return { ok: true };
 }
 

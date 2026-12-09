@@ -49,6 +49,7 @@ export default function GenerateWithZefiro({
   trip,
   showButton = true,
   traveler = null,
+  defaultMode,
 }: {
   clients: Client[];
   promptStyles: PromptStyle[];
@@ -57,6 +58,8 @@ export default function GenerateWithZefiro({
   showButton?: boolean;
   // Viaggiatore privato: itinerari AI rimasti questo mese (solo testo, nessun file, nessuno stile)
   traveler?: { left: number; total: number } | null;
+  // modo predefinito dell'agenzia per i viaggi nuovi (Impostazioni → Funzioni del gestionale)
+  defaultMode?: ItineraryMode;
 }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -78,7 +81,7 @@ export default function GenerateWithZefiro({
   const [destination, setDestination] = useState("");
   const [clientId, setClientId] = useState("");
   const [startDate, setStartDate] = useState(trip?.startDate ?? "");
-  const [itineraryMode, setItineraryMode] = useState<ItineraryMode>(trip?.mode ?? "activities");
+  const [itineraryMode, setItineraryMode] = useState<ItineraryMode>(trip?.mode ?? defaultMode ?? "activities");
   const [saving, setSaving] = useState(false);
   const briefRef = useRef<HTMLTextAreaElement>(null);
   const lastForm = useRef<FormData | null>(null);

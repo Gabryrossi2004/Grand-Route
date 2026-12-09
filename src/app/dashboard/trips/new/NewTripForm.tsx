@@ -12,11 +12,20 @@ import DateField from "@/components/DateField";
 import ItineraryModePicker from "@/components/ItineraryModePicker";
 import type { ItineraryMode } from "@/lib/itineraryMode";
 
-export default function NewTripForm({ clients, promptStyles }: { clients: Client[]; promptStyles: PromptStyle[] }) {
+export default function NewTripForm({
+  clients,
+  promptStyles,
+  defaultMode = "activities",
+}: {
+  clients: Client[];
+  promptStyles: PromptStyle[];
+  // come l'agenzia organizza di solito gli itinerari (Impostazioni → Funzioni del gestionale)
+  defaultMode?: ItineraryMode;
+}) {
   const [state, formAction, pending] = useActionState(createTrip, undefined);
   const [priceMode, setPriceMode] = useState<PriceMode>("nessuno");
   const [showExtractor, setShowExtractor] = useState(false);
-  const [itineraryMode, setItineraryMode] = useState<ItineraryMode>("activities");
+  const [itineraryMode, setItineraryMode] = useState<ItineraryMode>(defaultMode);
 
   const titleRef = useRef<HTMLInputElement>(null);
   const destinationRef = useRef<HTMLInputElement>(null);
@@ -56,7 +65,7 @@ export default function NewTripForm({ clients, promptStyles }: { clients: Client
         >
           <Sparkles size={14} /> Parti da una richiesta
         </button>
-        <GenerateWithZefiro clients={clients} promptStyles={promptStyles} />
+        <GenerateWithZefiro clients={clients} promptStyles={promptStyles} defaultMode={defaultMode} />
       </div>
 
       <form action={formAction} className="flex flex-col gap-4 rounded-xl border border-[#e6d7bb] bg-white p-6">

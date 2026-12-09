@@ -43,7 +43,8 @@ export type TourStep = {
   mood?: "idle" | "happy" | "thinking";
 };
 
-export type TourOptions = { titolareAzienda: boolean };
+// hiddenRoutes: pagine delle funzioni spente in Impostazioni → Funzioni del gestionale (le loro tappe si saltano)
+export type TourOptions = { titolareAzienda: boolean; hiddenRoutes?: string[] };
 
 export const agencyTourSteps = (name?: string): TourStep[] => [
   {
@@ -403,5 +404,7 @@ export const agencyTourSteps = (name?: string): TourStep[] => [
 ];
 
 export function buildTourSteps(opts: TourOptions, name?: string): TourStep[] {
-  return agencyTourSteps(name).filter((s) => !s.only || opts.titolareAzienda);
+  const hidden = opts.hiddenRoutes ?? [];
+  const isHidden = (route?: string) => !!route && hidden.some((h) => route === h || route.startsWith(`${h}/`));
+  return agencyTourSteps(name).filter((s) => (!s.only || opts.titolareAzienda) && !isHidden(s.route));
 }
