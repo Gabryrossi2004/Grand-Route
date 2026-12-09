@@ -109,4 +109,57 @@ export const PARTNER_TEXTS = defineTexts({
     it: "Per vedere le statistiche serve l'aggiornamento del database (migrazione 0070, in Supabase → SQL Editor).",
     en: "Statistics need a database update (migration 0070, in Supabase → SQL Editor).",
   },
+
+  // Il mio profilo
+  st_bozza: { it: "Bozza", en: "Draft" },
+  st_bozza_t: { it: "Completa i dati e salva per mandare il profilo in verifica.", en: "Fill in your details and save to send your profile for verification." },
+  st_in_verifica: { it: "In verifica", en: "Being verified" },
+  st_in_verifica_t: { it: "Stiamo controllando i dati. Quando è verificato compari nell'elenco.", en: "We're checking your details. Once verified, you'll appear in the directory." },
+  st_verificato: { it: "Verificato", en: "Verified" },
+  st_verificato_t: { it: "Il tuo profilo è verificato e visibile nell'elenco (se la spunta è attiva).", en: "Your profile is verified and visible in the directory (if the box is ticked)." },
+  st_rifiutato: { it: "Da correggere", en: "Needs changes" },
+  st_rifiutato_t: { it: "Il profilo non è stato accettato. Correggi i dati e salva: lo ricontrolliamo.", en: "Your profile wasn't approved. Correct your details and save: we'll check it again." },
+  st_sospeso: { it: "Sospeso", en: "Suspended" },
+  st_sospeso_t: { it: "Il profilo è sospeso. Scrivici per capire come riattivarlo.", en: "Your profile is suspended. Write to us to find out how to reactivate it." },
+  myProfileTitle: { it: "Il mio profilo", en: "My profile" },
+  security2fa: { it: "Sicurezza e accesso: verifica in due passaggi", en: "Security and sign-in: two-step verification" },
+  privateData: {
+    it: "Partita IVA, indirizzo e recapiti non compaiono nell'elenco: li usiamo per verificarti e per la fattura.",
+    en: "Your VAT number, address and contact details don't appear in the directory: we use them to verify you and for invoicing.",
+  },
+  teamNote: { it: "Nota del team: {note}", en: "Note from our team: {note}" },
+  noProfileYet: {
+    it: "Non hai ancora un profilo Partner: compilalo per comparire nell'elenco dopo la verifica.",
+    en: "You don't have a Partner profile yet: fill it in to appear in the directory once verified.",
+  },
+  needs0064: {
+    it: "Per personalizzare la vetrina (copertina, foto, listini) serve l'aggiornamento del database 0064.",
+    en: "Customising your showcase (cover, photos, price lists) needs database update 0064.",
+  },
+  showcaseLocked: { it: "Copertina, logo, foto e listini", en: "Cover, logo, photos and price lists" },
+  showcaseUnlock: {
+    it: "Si sbloccano appena salvi i dati dell'attività qui sotto: compila il modulo, premi <b>Salva il profilo</b> e questa sezione compare sopra.",
+    en: "These unlock as soon as you save your business details below: fill in the form, press <b>Save profile</b> and this section will appear above.",
+  },
+  businessData: { it: "Dati dell'attività", en: "Business details" },
+
+  // Scheda pubblica
+  backToList: { it: "Torna all'elenco", en: "Back to the directory" },
+  verified: { it: "Verificato", en: "Verified" },
+  countriesServed: { it: "Paesi in cui opera", en: "Countries covered" },
+  ratings: { it: "Valutazioni", en: "Ratings" },
+  photos: { it: "Foto", en: "Photos" },
+  priceLists: { it: "Listini e documenti", en: "Price lists and documents" },
+  partnersOnly: { it: "Visibile solo ai partner", en: "Visible to partners only" },
+  partnersOnlyNote: {
+    it: "Alcuni documenti sono riservati ai partner: per vederli proponi una collaborazione.",
+    en: "Some documents are reserved for partners: propose a collaboration to see them.",
+  },
+  availability: { it: "Disponibilità", en: "Availability" },
+  availabilityNote: {
+    it: "{name} la condivide con i suoi partner. Per essere sicuro, conferma sempre con una richiesta di servizio.",
+    en: "{name} shares it with their partners. To be sure, always confirm with a service request.",
+  },
+  yourOwnProfile: { it: "Questo è il tuo profilo.", en: "This is your profile." },
+  yourRating: { it: "La tua valutazione", en: "Your rating" },
 });

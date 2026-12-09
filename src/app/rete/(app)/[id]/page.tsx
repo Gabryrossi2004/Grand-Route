@@ -3,8 +3,10 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, BadgeCheck, FileText, Globe, Languages, Lock, MapPin } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { getNetworkUser } from "@/lib/team";
-import { nameItOfCode } from "@/lib/geo/countryCodes";
-import { kindLabel } from "@/lib/network/kinds";
+import { countryNameIn } from "@/lib/geo/countryCodes";
+import { kindLabelIn } from "@/lib/network/kinds.texts";
+import { getProTexts } from "@/lib/i18n/server";
+import { PARTNER_TEXTS } from "@/components/network/partner.texts";
 import { Rating, type NetworkRow } from "@/components/network/ProfileCard";
 import { ContactForm, ReviewButtons } from "@/components/network/ContactAndReview";
 import CollaborationBox, { type CollabState } from "@/components/network/CollaborationBox";
@@ -17,6 +19,7 @@ import { FILES_BUCKET, brandOf, mediaUrl } from "@/lib/network/media";
 // Scheda pubblica di un professionista verificato. Nessun recapito: si scrive una richiesta.
 export default async function NetworkProfilePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  const { t, lang } = await getProTexts(PARTNER_TEXTS);
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const user = await getNetworkUser();
   const supabase = await createClient();
@@ -55,7 +58,7 @@ export default async function NetworkProfilePage({ params }: { params: Promise<{
   return (
     <div>
       <Link href="/rete" className="mb-4 flex w-fit items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-800">
-        <ArrowLeft size={14} /> Torna all&apos;elenco
+        <ArrowLeft size={14} /> {t("backToList")}
       </Link>
       <article className="overflow-hidden rounded-3xl border border-gr-line bg-white shadow-sm">
         <div className="relative text-white" style={{ background: `linear-gradient(135deg, ${brand}, color-mix(in srgb, ${brand} 65%, #ffffff))` }}>
@@ -70,13 +73,13 @@ export default async function NetworkProfilePage({ params }: { params: Promise<{
               <img src={logo} alt="" className="h-20 w-20 shrink-0 rounded-2xl border-2 border-white bg-white object-cover shadow-lg" />
             )}
             <div className="min-w-0">
-              <p className="text-sm text-white/80">{kindLabel(row.kind)}</p>
+              <p className="text-sm text-white/80">{kindLabelIn(row.kind, lang)}</p>
               <h1 className="mt-1 flex items-center gap-2 text-3xl text-white">
-                <span className="min-w-0">{row.business_name}</span> <BadgeCheck size={24} className="shrink-0 text-[#f2c14e]" aria-label="Verificato" />
+                <span className="min-w-0">{row.business_name}</span> <BadgeCheck size={24} className="shrink-0 text-[#f2c14e]" aria-label={t("verified")} />
               </h1>
               {row.tagline && <p className="mt-1 text-base italic text-white/90">{row.tagline}</p>}
               <p className="mt-1 flex items-center gap-1.5 text-sm text-white/85">
-                <MapPin size={14} /> {row.city}, {nameItOfCode(row.country)}
+                <MapPin size={14} /> {row.city}, {countryNameIn(row.country, lang)}
               </p>
             </div>
           </div>
@@ -93,10 +96,10 @@ export default async function NetworkProfilePage({ params }: { params: Promise<{
               </div>
             )}
             <div>
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Paesi in cui opera</p>
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">{t("countriesServed")}</p>
               <div className="flex flex-wrap gap-1.5">
                 {row.countries_served.map((c) => (
-                  <span key={c} className="rounded-full bg-gr-cream px-2.5 py-1 text-xs font-medium text-gr-primary">{nameItOfCode(c)}</span>
+                  <span key={c} className="rounded-full bg-gr-cream px-2.5 py-1 text-xs font-medium text-gr-primary">{countryNameIn(c, lang)}</span>
                 ))}
               </div>
             </div>
@@ -110,7 +113,7 @@ export default async function NetworkProfilePage({ params }: { params: Promise<{
               </p>
             )}
             <div>
-              <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-slate-500">Valutazioni</p>
+              <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-slate-500">{t("ratings")}</p>
               <Rating row={row} big />
             </div>
           </div>
@@ -119,13 +122,13 @@ export default async function NetworkProfilePage({ params }: { params: Promise<{
           <div className="space-y-5 border-t border-gr-sand p-6">
             {photos.length > 0 && (
               <div>
-                <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Foto</p>
+                <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">{t("photos")}</p>
                 <NetworkGallery photos={photos} />
               </div>
             )}
             {fileList.length > 0 && (
               <div>
-                <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Listini e documenti</p>
+                <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">{t("priceLists")}</p>
                 <ul className="grid gap-2 sm:grid-cols-2">
                   {fileList.map((f) => {
                     const href = urlByPath.get(f.path);
@@ -134,22 +137,22 @@ export default async function NetworkProfilePage({ params }: { params: Promise<{
                         {href ? (
                           <a href={href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-xl border border-gr-line px-3 py-2.5 text-sm font-medium text-gr-primary hover:border-gr-accent-strong">
                             <FileText size={18} className="shrink-0 text-gr-accent-strong" /> <span className="min-w-0 flex-1 truncate">{f.title}</span>
-                            {f.visibility === "partner" && <span title="Visibile solo ai partner"><Lock size={13} className="shrink-0 text-slate-400" /></span>}
+                            {f.visibility === "partner" && <span title={t("partnersOnly")}><Lock size={13} className="shrink-0 text-slate-400" /></span>}
                           </a>
                         ) : null}
                       </li>
                     );
                   })}
                 </ul>
-                <p className="mt-2 text-xs text-slate-500">Alcuni documenti sono riservati ai partner: per vederli proponi una collaborazione.</p>
+                <p className="mt-2 text-xs text-slate-500">{t("partnersOnlyNote")}</p>
               </div>
             )}
           </div>
         )}
         {availShared?.shared && (
           <div className="border-t border-gr-sand p-6">
-            <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-slate-500">Disponibilità</p>
-            <p className="mb-3 text-sm text-slate-600">{row.business_name} la condivide con i suoi partner. Per essere sicuro, conferma sempre con una richiesta di servizio.</p>
+            <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-slate-500">{t("availability")}</p>
+            <p className="mb-3 text-sm text-slate-600">{t("availabilityNote", { name: row.business_name })}</p>
             <AvailabilityCalendar days={(availRows ?? []) as AvailabilityDay[]} today={todayIso} months={3} withBusy={availShared.with_busy} />
           </div>
         )}
@@ -159,10 +162,10 @@ export default async function NetworkProfilePage({ params }: { params: Promise<{
           </div>
         )}
         <div className="grid gap-6 border-t border-gr-sand bg-gr-paper-2 p-6 sm:grid-cols-2">
-          {user && user.id !== id ? <ContactForm toUser={id} name={row.business_name} /> : <p className="text-sm text-slate-500">Questo è il tuo profilo.</p>}
+          {user && user.id !== id ? <ContactForm toUser={id} name={row.business_name} /> : <p className="text-sm text-slate-500">{t("yourOwnProfile")}</p>}
           {user && user.id !== id && (
             <div>
-              <p className="mb-2 text-sm font-medium text-slate-700">La tua valutazione</p>
+              <p className="mb-2 text-sm font-medium text-slate-700">{t("yourRating")}</p>
               <ReviewButtons reviewed={id} mine={typeof mine === "boolean" ? mine : null} canReview={canReview} />
             </div>
           )}
