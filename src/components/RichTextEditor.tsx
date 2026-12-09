@@ -20,6 +20,8 @@ import {
 } from "lucide-react";
 import { useEffect } from "react";
 import { richTextClassName } from "@/lib/richText";
+import { useTexts } from "@/components/I18nProvider";
+import { EDITOR_BITS_TEXTS } from "./editorBits.texts";
 
 function ToolbarButton({
   onClick,
@@ -56,6 +58,7 @@ export default function RichTextEditor({
   onChange: (html: string) => void;
   placeholder?: string;
 }) {
+  const t = useTexts(EDITOR_BITS_TEXTS);
   const editor = useEditor({
     extensions: [
       StarterKit.configure({ link: { openOnClick: false, autolink: false } }),
@@ -91,7 +94,7 @@ export default function RichTextEditor({
       return;
     }
     const previousUrl = editor.getAttributes("link").href as string | undefined;
-    const url = window.prompt("Inserisci il link (URL):", previousUrl ?? "https://");
+    const url = window.prompt(t("linkPrompt"), previousUrl ?? "https://");
     if (!url) return;
     editor.chain().focus().extendMarkRange("link").setLink({ href: url }).run();
   }
@@ -102,51 +105,51 @@ export default function RichTextEditor({
         <ToolbarButton
           onClick={() => editor.chain().focus().toggleBold().run()}
           active={editor.isActive("bold")}
-          label="Grassetto"
+          label={t("bold")}
         >
           <Bold size={14} />
         </ToolbarButton>
         <ToolbarButton
           onClick={() => editor.chain().focus().toggleItalic().run()}
           active={editor.isActive("italic")}
-          label="Corsivo"
+          label={t("italic")}
         >
           <Italic size={14} />
         </ToolbarButton>
         <ToolbarButton
           onClick={() => editor.chain().focus().toggleBulletList().run()}
           active={editor.isActive("bulletList")}
-          label="Elenco puntato"
+          label={t("bulletList")}
         >
           <List size={14} />
         </ToolbarButton>
         <ToolbarButton
           onClick={() => editor.chain().focus().toggleOrderedList().run()}
           active={editor.isActive("orderedList")}
-          label="Elenco numerato"
+          label={t("numberedList")}
         >
           <ListOrdered size={14} />
         </ToolbarButton>
-        <ToolbarButton onClick={toggleLink} active={editor.isActive("link")} label="Inserisci link">
+        <ToolbarButton onClick={toggleLink} active={editor.isActive("link")} label={t("insertLink")}>
           <LinkIcon size={14} />
         </ToolbarButton>
         <ToolbarButton
           onClick={() => editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()}
-          label="Inserisci tabella"
+          label={t("insertTable")}
         >
           <TableIcon size={14} />
         </ToolbarButton>
         <ToolbarButton
           onClick={() => editor.chain().focus().undo().run()}
           disabled={!editor.can().undo()}
-          label="Annulla"
+          label={t("undo")}
         >
           <Undo size={14} />
         </ToolbarButton>
         <ToolbarButton
           onClick={() => editor.chain().focus().redo().run()}
           disabled={!editor.can().redo()}
-          label="Ripeti"
+          label={t("redo")}
         >
           <Redo size={14} />
         </ToolbarButton>
@@ -155,14 +158,14 @@ export default function RichTextEditor({
       {editor.isActive("table") && (
         <div className="flex flex-wrap gap-0.5 border-b border-gr-line bg-slate-50 p-1">
           <ToolbarTextButton onClick={() => editor.chain().focus().addColumnAfter().run()}>
-            + Colonna
+            {t("addColumn")}
           </ToolbarTextButton>
-          <ToolbarTextButton onClick={() => editor.chain().focus().addRowAfter().run()}>+ Riga</ToolbarTextButton>
+          <ToolbarTextButton onClick={() => editor.chain().focus().addRowAfter().run()}>{t("addRow")}</ToolbarTextButton>
           <ToolbarTextButton onClick={() => editor.chain().focus().deleteColumn().run()}>
-            − Colonna
+            {t("removeColumn")}
           </ToolbarTextButton>
-          <ToolbarTextButton onClick={() => editor.chain().focus().deleteRow().run()}>− Riga</ToolbarTextButton>
-          <ToolbarButton onClick={() => editor.chain().focus().deleteTable().run()} label="Elimina tabella">
+          <ToolbarTextButton onClick={() => editor.chain().focus().deleteRow().run()}>{t("removeRow")}</ToolbarTextButton>
+          <ToolbarButton onClick={() => editor.chain().focus().deleteTable().run()} label={t("deleteTable")}>
             <Trash2 size={14} />
           </ToolbarButton>
         </div>
