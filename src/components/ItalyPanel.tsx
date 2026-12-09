@@ -8,6 +8,8 @@ import { photoSrc } from "@/lib/photoSrc";
 import CountrySuppliers from "@/components/CountrySuppliers";
 import UseItineraryButton from "@/components/UseItineraryButton";
 import AgencyItinerariesSection from "@/components/AgencyItinerariesSection";
+import { useTexts } from "@/components/I18nProvider";
+import { ITALY_TEXTS } from "@/components/atlas.texts";
 import { ITALY_FACT_LABELS, ITALY_ORDER, ITALY_REGIONS, type ItalyPlace } from "@/lib/italyLibrary";
 
 export type ItalyView = { region: string | null; zone: string | null };
@@ -25,6 +27,7 @@ export default function ItalyPanel({
   onNavigate?: (view: ItalyView) => void; // per evidenziare regione e zone sul mappamondo
   onOpenCountrySheet?: () => void;
 }) {
+  const t = useTexts(ITALY_TEXTS);
   const [view, setView] = useState<ItalyView>(start);
   const [photos, setPhotos] = useState<Record<string, SheetPhoto[]>>({});
   const requested = useRef(new Set<string>());
@@ -51,20 +54,20 @@ export default function ItalyPanel({
   }, [view.region, view.zone, photoKey]);
 
   const pics: SheetPhoto[] | "loading" | undefined = view.region ? ((photos[photoKey] as SheetPhoto[] | undefined) ?? "loading") : undefined;
-  const title = zone ? zone.name : region ? region.name : "Italia";
-  const tagline = zone ? zone.tagline : region ? region.tagline : "Le 20 regioni, zona per zona: scegli una cartella.";
+  const title = zone ? zone.name : region ? region.name : t("italy");
+  const tagline = zone ? zone.tagline : region ? region.tagline : t("intro");
 
   return (
-    <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-[#0b1626]/70 backdrop-blur-sm sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label={`Italia: ${title}`}>
-      <button type="button" aria-label="Chiudi" onClick={onClose} className="absolute inset-0 cursor-default print:hidden" />
+    <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-[#0b1626]/70 backdrop-blur-sm sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label={t("aria", { title })}>
+      <button type="button" aria-label={t("close")} onClick={onClose} className="absolute inset-0 cursor-default print:hidden" />
       <div className="italy-sheet-print relative flex max-h-full w-full max-w-5xl flex-col overflow-hidden bg-gr-cream text-gr-primary-ink shadow-2xl sm:max-h-[92vh] sm:rounded-3xl">
         {/* intestazione con il percorso Italia › Regione › Zona */}
         <div className="flex items-start gap-3 border-b border-gr-line bg-gr-primary px-5 py-4 text-white">
           <span className="text-4xl leading-none">🇮🇹</span>
           <div className="min-w-0 flex-1">
-            <nav className="flex flex-wrap items-center gap-1 text-xs font-semibold uppercase tracking-wide text-[#e3c27a]" aria-label="Percorso">
+            <nav className="flex flex-wrap items-center gap-1 text-xs font-semibold uppercase tracking-wide text-[#e3c27a]" aria-label={t("path")}>
               <button type="button" onClick={() => go({ region: null, zone: null })} className="hover:underline">
-                Italia
+                {t("italy")}
               </button>
               {region && (
                 <>
@@ -90,12 +93,12 @@ export default function ItalyPanel({
                 type="button"
                 onClick={() => window.print()}
                 className="flex items-center gap-1.5 rounded-full border border-white/30 px-3 py-1.5 text-xs font-medium hover:bg-white/10"
-                title="Stampa o salva in PDF"
+                title={t("printTitle")}
               >
-                <Printer size={14} /> <span className="hidden sm:inline">Stampa / PDF</span>
+                <Printer size={14} /> <span className="hidden sm:inline">{t("print")}</span>
               </button>
             )}
-            <button type="button" onClick={onClose} aria-label="Chiudi la scheda" className="grid h-9 w-9 place-items-center rounded-full hover:bg-white/10">
+            <button type="button" onClick={onClose} aria-label={t("closeSheet")} className="grid h-9 w-9 place-items-center rounded-full hover:bg-white/10">
               <X size={20} />
             </button>
           </div>
@@ -106,12 +109,11 @@ export default function ItalyPanel({
             /* ── tutte le regioni (cartelle) ── */
             <div className="flex flex-col gap-4 p-5 sm:p-6">
               <p className="max-w-3xl text-sm text-slate-600">
-                Ogni regione ha una scheda tecnica (aeroporti, come arrivare, periodo, UNESCO, prodotti tipici), una descrizione con 4 foto e le sue zone da
-                visitare, ciascuna con luoghi, esperienze, per chi è adatta e quando andarci. Puoi anche toccare una regione sul mappamondo.
+                {t("regionsIntro")}
               </p>
               {onOpenCountrySheet && (
                 <button type="button" onClick={onOpenCountrySheet} className="w-fit text-sm font-semibold text-gr-primary underline print:hidden">
-                  Apri la scheda paese dell&apos;Italia (documenti, fuso, prese…)
+                  {t("openItalySheet")}
                 </button>
               )}
               <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -129,7 +131,7 @@ export default function ItalyPanel({
                         <span className="min-w-0">
                           <span className="block font-semibold text-gr-primary-ink">{r.name}</span>
                           <span className="block text-xs text-slate-500">
-                            {r.zones.length} zone · {r.zones.map((z) => z.name).slice(0, 3).join(", ")}
+                            {t("zonesCount", { n: r.zones.length })} · {r.zones.map((z) => z.name).slice(0, 3).join(", ")}
                             {r.zones.length > 3 ? "…" : ""}
                           </span>
                         </span>
@@ -145,35 +147,35 @@ export default function ItalyPanel({
               <section className="flex flex-col gap-5">
                 {zone ? (
                   <div className="rounded-2xl border border-gr-line bg-white p-4">
-                    <h3 className="mb-2 font-[family-name:var(--font-display)] text-lg font-semibold text-gr-primary">In breve</h3>
+                    <h3 className="mb-2 font-[family-name:var(--font-display)] text-lg font-semibold text-gr-primary">{t("inBrief")}</h3>
                     <dl className="flex flex-col gap-2 text-sm">
-                      <Fact label="Regione" value={region.name} />
-                      <Fact label="Ideale per" value={zone.idealFor} />
-                      <Fact label="Periodo migliore" value={zone.bestPeriod} />
-                      <Fact label="Aeroporti della regione" value={region.facts.aeroporti} />
+                      <Fact label={t("region")} value={region.name} />
+                      <Fact label={t("idealFor")} value={zone.idealFor} />
+                      <Fact label={t("bestPeriod")} value={zone.bestPeriod} />
+                      <Fact label={t("regionAirports")} value={region.facts.aeroporti} />
                     </dl>
                   </div>
                 ) : (
                   <div className="rounded-2xl border border-gr-line bg-white p-4">
-                    <h3 className="mb-2 font-[family-name:var(--font-display)] text-lg font-semibold text-gr-primary">Scheda tecnica</h3>
+                    <h3 className="mb-2 font-[family-name:var(--font-display)] text-lg font-semibold text-gr-primary">{t("facts")}</h3>
                     <dl className="flex flex-col gap-2 text-sm">
                       {ITALY_FACT_LABELS.map((f) => (
-                        <Fact key={f.key} label={f.label} value={region.facts[f.key]} />
+                        <Fact key={f.key} label={t(`fk_${f.key}`)} value={region.facts[f.key]} />
                       ))}
                     </dl>
                   </div>
                 )}
-                <List title={zone ? "Esperienze" : "Attività ed esperienze"} items={zone ? zone.experiences : region.experiences} />
-                {!zone && <List title="Da assaggiare" items={region.food} />}
-                {!zone && <List title="Come muoversi" items={region.gettingAround} />}
-                {!zone && <List title="Consigli pratici" items={region.tips} />}
+                <List title={zone ? t("experiences") : t("activities")} items={zone ? zone.experiences : region.experiences} />
+                {!zone && <List title={t("food")} items={region.food} />}
+                {!zone && <List title={t("gettingAround")} items={region.gettingAround} />}
+                {!zone && <List title={t("tips")} items={region.tips} />}
               </section>
 
               {/* colonna destra: foto, descrizione, zone (sottocartelle) e luoghi */}
               <section className="flex flex-col gap-5">
                 {pics === "loading" ? (
                   <p className="flex items-center gap-2 text-sm text-slate-500">
-                    <Loader2 size={14} className="animate-spin" /> Cerco le foto…
+                    <Loader2 size={14} className="animate-spin" /> {t("loadingPhotos")}
                   </p>
                 ) : pics && pics.length > 0 ? (
                   <div className="grid grid-cols-2 gap-2">
@@ -184,7 +186,7 @@ export default function ItalyPanel({
                         <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-2.5 pb-1.5 pt-6 text-white">
                           <span className="block text-sm font-semibold leading-tight">{p.title}</span>
                           <a href={p.source} target="_blank" rel="noreferrer" className="block truncate text-[10px] text-white/80 hover:underline">
-                            Foto: {p.credit} · {p.license} · Wikimedia Commons
+                            {t("photoCredit", { credit: p.credit, license: p.license })}
                           </a>
                         </figcaption>
                       </figure>
@@ -200,7 +202,7 @@ export default function ItalyPanel({
 
                 {!zone && (
                   <div>
-                    <h3 className="mb-2 font-[family-name:var(--font-display)] text-lg font-semibold text-gr-primary">Zone da visitare</h3>
+                    <h3 className="mb-2 font-[family-name:var(--font-display)] text-lg font-semibold text-gr-primary">{t("zonesToVisit")}</h3>
                     <ul className="grid gap-2 sm:grid-cols-2">
                       {region.zones.map((z) => (
                         <li key={z.id}>
@@ -222,16 +224,16 @@ export default function ItalyPanel({
                   </div>
                 )}
 
-                <Places title={zone ? "Da non perdere" : "Luoghi simbolo"} items={zone ? zone.highlights : region.places} />
+                <Places title={zone ? t("mustSee") : t("landmarks")} items={zone ? zone.highlights : region.places} />
 
                 {!zone && region.itineraries && region.itineraries.length > 0 && (
                   <div>
-                    <h3 className="mb-2 font-[family-name:var(--font-display)] text-lg font-semibold text-gr-primary">Itinerari proposti</h3>
+                    <h3 className="mb-2 font-[family-name:var(--font-display)] text-lg font-semibold text-gr-primary">{t("itineraries")}</h3>
                     <ul className="flex flex-col gap-2">
                       {region.itineraries.map((it) => (
                         <li key={it.title} className="rounded-xl border border-gr-line bg-white px-3.5 py-3 text-sm">
                           <p className="font-semibold text-gr-primary-ink">
-                            {it.title} <span className="font-normal text-gr-accent-text">· {it.days} giorni</span>
+                            {it.title} <span className="font-normal text-gr-accent-text">· {t("days", { n: it.days })}</span>
                           </p>
                           <p className="mt-0.5 text-[13px] text-gr-primary">{it.route}</p>
                           <p className="mt-1 text-slate-600">{it.description}</p>
@@ -248,7 +250,7 @@ export default function ItalyPanel({
 
                 {zone && (
                   <div className="print:hidden">
-                    <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-gr-accent-text">Altre zone di {region.name}</h3>
+                    <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-gr-accent-text">{t("otherZones", { region: region.name })}</h3>
                     <div className="flex flex-wrap gap-2">
                       {region.zones
                         .filter((z) => z.id !== zone.id)
@@ -267,8 +269,7 @@ export default function ItalyPanel({
                 )}
 
                 <p className="text-xs text-slate-500">
-                  Scheda della libreria Grand Route. Orari, aperture e regole di accesso (parchi, spiagge a numero chiuso, ZTL) cambiano: verificali prima di
-                  confermare i servizi.
+                  {t("libraryNote")}
                 </p>
               </section>
             </div>
