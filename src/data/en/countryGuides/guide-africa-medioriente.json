@@ -4163,5 +4163,1043 @@
       "Explain clearly the difference between half board, full board and all-inclusive in the resorts.",
       "Excellent combinations: Dubai, the Seychelles, Réunion, South Africa."
     ]
+  },
+  "SC": {
+    "moreDescription": [
+      "The Seychelles are 115 granite and coral islands with some of the most beautiful beaches in the world. The typical trip combines Mahé, Praslin and La Digue by fast ferry, or an exclusive resort on a private island. The climate is tropical all year; the best months are the transitions between monsoons, April–May and October–November, with calm seas and crystal-clear water. From May to September the south-east trade winds make some beaches choppier and bring seaweed to certain coasts: the right beach must be chosen for the season."
+    ],
+    "morePlaces": [
+      {
+        "name": "Curieuse Island",
+        "description": "Free-roaming giant tortoises and mangroves, near Praslin.",
+        "search": "Curieuse Island"
+      },
+      {
+        "name": "Anse Georgette",
+        "description": "A Praslin beach among the most beautiful in the world, with regulated access.",
+        "search": "Anse Georgette"
+      },
+      {
+        "name": "Outer islands (Desroches, Alphonse)",
+        "description": "Remote coral atolls, for fly fishing, diving and absolute luxury.",
+        "search": "Alphonse Group"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Mahé",
+        "description": "The main island with the small capital Victoria, the Morne Seychellois park, beaches such as Beau Vallon and Anse Intendance, and many resorts.",
+        "highlights": [
+          "Victoria",
+          "Beau Vallon",
+          "Anse Intendance",
+          "Morne Seychellois",
+          "Sainte Anne Marine Park"
+        ],
+        "seasons": "BBBOOBBBBOOB",
+        "seasonNote": "Hot all year; calmer sea in April–May and October–November."
+      },
+      {
+        "name": "Praslin",
+        "description": "The Vallée de Mai with the coco de mer (UNESCO), Anse Lazio and Anse Georgette, and the departure point for Curieuse and La Digue.",
+        "highlights": [
+          "Vallée de Mai",
+          "Anse Lazio",
+          "Anse Georgette",
+          "Curieuse",
+          "Cousin"
+        ],
+        "seasons": "BBBOOBBBBOOB",
+        "seasonNote": "As for Mahé; with the summer trade winds the sheltered northern beaches are better."
+      },
+      {
+        "name": "La Digue",
+        "description": "The island of bicycles and pink granite boulders: Anse Source d'Argent, Grand Anse, Anse Cocos and a very slow pace.",
+        "highlights": [
+          "Anse Source d'Argent",
+          "Grand Anse",
+          "Anse Cocos",
+          "Union Estate"
+        ],
+        "seasons": "BBBOODDDBOOB",
+        "seasonNote": "Anse Source d'Argent is best enjoyed at low tide; from June to August some beaches are rough and have seaweed."
+      },
+      {
+        "name": "Private and outer islands (Denis, Bird, Desroches, Alphonse, North Island)",
+        "description": "Single-resort islands, protected nature, turtles, seabirds, diving and fishing: the height of exclusivity.",
+        "highlights": [
+          "Denis Island",
+          "Bird Island",
+          "Desroches",
+          "Alphonse",
+          "North Island"
+        ],
+        "seasons": "BBBOOBBBBOOB",
+        "seasonNote": "Best sea between the monsoons."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Island hopping",
+        "description": "Mahé, Praslin and La Digue by fast ferry, with 3–4 nights on each island."
+      },
+      {
+        "name": "La Digue by bike",
+        "description": "Cycling between granite beaches and car-free villages."
+      },
+      {
+        "name": "Vallée de Mai",
+        "description": "A walk in the forest of the coco de mer and the black parrot."
+      },
+      {
+        "name": "Snorkelling at Saint-Pierre and Curieuse",
+        "description": "A boat trip with giant tortoises and a Creole lunch."
+      },
+      {
+        "name": "Morne Seychellois trek",
+        "description": "Forest trails up to viewpoints over the ocean."
+      },
+      {
+        "name": "Creole dinner",
+        "description": "Fish curry, octopus in coconut and tropical fruit."
+      },
+      {
+        "name": "Birdwatching on Cousin or Aride",
+        "description": "Nature reserves with seabird colonies."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Three islands",
+        "days": 12,
+        "route": "Mahé (3) → Praslin (4) → La Digue (3)",
+        "description": "The classic combination to get to know the main islands.",
+        "plan": [
+          {
+            "t": "Arrival in Mahé",
+            "a": [
+              "volo|Flight to Mahé||",
+              "alloggio|Hotel on Mahé||Mahé",
+              "attivita|Beau Vallon||Mahé"
+            ]
+          },
+          {
+            "t": "Mahé",
+            "a": [
+              "attivita|Victoria and the market||Mahé",
+              "attivita|Anse Intendance||Mahé"
+            ]
+          },
+          {
+            "t": "Mahé",
+            "a": [
+              "attivita|Morne Seychellois and tea plantation||Mahé"
+            ]
+          },
+          {
+            "t": "Praslin",
+            "a": [
+              "traghetto|Catamaran to Praslin||Praslin",
+              "alloggio|Hotel on Praslin||Praslin",
+              "attivita|Anse Lazio||Praslin"
+            ]
+          },
+          {
+            "t": "Praslin",
+            "a": [
+              "attivita|Vallée de Mai and the coco de mer||Praslin"
+            ]
+          },
+          {
+            "t": "Islands",
+            "a": [
+              "traghetto|Curieuse with the giant tortoises and St Pierre||Curieuse"
+            ]
+          },
+          {
+            "t": "Praslin",
+            "a": [
+              "attivita|Anse Georgette||Praslin"
+            ]
+          },
+          {
+            "t": "La Digue",
+            "a": [
+              "traghetto|Ferry to La Digue||La Digue",
+              "alloggio|Guesthouse on La Digue||La Digue",
+              "attivita|Bike ride to Anse Source d'Argent||La Digue"
+            ]
+          },
+          {
+            "t": "La Digue",
+            "a": [
+              "attivita|Grand Anse and Petite Anse||La Digue"
+            ]
+          },
+          {
+            "t": "La Digue",
+            "a": [
+              "traghetto|Snorkelling at Coco Island||La Digue"
+            ]
+          },
+          {
+            "t": "Mahé",
+            "a": [
+              "traghetto|Return to Mahé||Mahé"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Private island luxury",
+        "days": 10,
+        "route": "Mahé (1) → private island (8)",
+        "description": "For honeymoons and high-spending clients.",
+        "plan": [
+          {
+            "t": "Arrival in Mahé",
+            "a": [
+              "volo|Flight to Mahé||",
+              "alloggio|Hotel on Mahé||Mahé"
+            ]
+          },
+          {
+            "t": "Private island",
+            "a": [
+              "volo|Helicopter or flight to the private island||Seychelles",
+              "alloggio|Villa on a private island||Seychelles"
+            ]
+          },
+          {
+            "t": "Private island",
+            "a": [
+              "attivita|Private beach||Seychelles"
+            ]
+          },
+          {
+            "t": "Private island",
+            "a": [
+              "attivita|Snorkelling and turtles||Seychelles"
+            ]
+          },
+          {
+            "t": "Private island",
+            "a": [
+              "attivita|Spa||Seychelles"
+            ]
+          },
+          {
+            "t": "Private island",
+            "a": [
+              "traghetto|Fishing or diving||Seychelles"
+            ]
+          },
+          {
+            "t": "Private island",
+            "a": [
+              "attivita|Free day||Seychelles"
+            ]
+          },
+          {
+            "t": "Private island",
+            "a": [
+              "ristorante|Romantic dinner||Seychelles"
+            ]
+          },
+          {
+            "t": "Private island",
+            "a": [
+              "attivita|Last day||Seychelles"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight via Mahé||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Mauritius and the Seychelles",
+        "days": 14,
+        "route": "Mauritius (6) → Seychelles (7)",
+        "description": "Two Indian Ocean islands in a single trip.",
+        "plan": [
+          {
+            "t": "Arrival in Mauritius",
+            "a": [
+              "volo|Flight to Mauritius||",
+              "alloggio|Resort in Mauritius||Mauritius"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Relaxation||Mauritius"
+            ]
+          },
+          {
+            "t": "Mauritius",
+            "a": [
+              "traghetto|Île aux Cerfs||Mauritius"
+            ]
+          },
+          {
+            "t": "Mauritius",
+            "a": [
+              "attivita|Chamarel and Black River||Mauritius"
+            ]
+          },
+          {
+            "t": "Mauritius",
+            "a": [
+              "traghetto|Dolphins||Mauritius"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Free day||Mauritius"
+            ]
+          },
+          {
+            "t": "Seychelles",
+            "a": [
+              "volo|Flight to Mahé and catamaran to Praslin||Praslin",
+              "alloggio|Hotel on Praslin||Praslin"
+            ]
+          },
+          {
+            "t": "Praslin",
+            "a": [
+              "attivita|Anse Lazio||Praslin"
+            ]
+          },
+          {
+            "t": "Praslin",
+            "a": [
+              "attivita|Vallée de Mai||Praslin"
+            ]
+          },
+          {
+            "t": "La Digue",
+            "a": [
+              "traghetto|Day trip to La Digue and Anse Source d'Argent||La Digue"
+            ]
+          },
+          {
+            "t": "Praslin",
+            "a": [
+              "traghetto|Curieuse||Praslin"
+            ]
+          },
+          {
+            "t": "Praslin",
+            "a": [
+              "attivita|Free day||Praslin"
+            ]
+          },
+          {
+            "t": "Praslin",
+            "a": [
+              "attivita|Last day||Praslin"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight via Mahé||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "The Seychelles travel authorisation (for a fee) must be applied for online before departure: always remind the client.",
+      "It is an expensive destination: boutique hotels and guesthouses allow for smaller budgets.",
+      "The beauty of the beaches depends on tides and season: tell the client about low-tide times and seaweed.",
+      "Inter-island ferries must be booked; in rough seas the crossing can be uncomfortable.",
+      "There are no direct flights from Italy: you fly with a stop in the Gulf or in Addis Ababa."
+    ]
+  },
+  "CV": {
+    "moreDescription": [
+      "Cape Verde is an Atlantic archipelago about six hours' flight from Italy, with direct flights to Sal and Boa Vista. Sal and Boa Vista are the beach islands, with white beaches, wind and resorts; Santo Antão, São Vicente and Fogo are the islands of trekking, music and wine. The climate is hot and dry all year: from December to March it is windier and the sea cooler (ideal for kitesurfing and windsurfing), while from August to October it is more humid with some rain, but the sea is warmest."
+    ],
+    "morePlaces": [
+      {
+        "name": "Cidade Velha",
+        "description": "The first colonial settlement in the tropics, a UNESCO World Heritage Site, on the island of Santiago.",
+        "search": "Cidade Velha"
+      },
+      {
+        "name": "Viana Desert",
+        "description": "White sand dunes in the interior of Boa Vista.",
+        "search": "Boa Vista (Cape Verde)"
+      },
+      {
+        "name": "Maio Island",
+        "description": "The quietest island, with deserted beaches and a very slow pace.",
+        "search": "Maio (Cape Verde)"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Sal",
+        "description": "The most touristy island: Santa Maria with its long beach, the fishermen's pier, the Pedra de Lume salt pan inside a crater and the Kite Beach kitesurfing spot.",
+        "highlights": [
+          "Santa Maria",
+          "Pedra de Lume",
+          "Buracona",
+          "Shark Bay",
+          "Kite Beach"
+        ],
+        "seasons": "BBBOOOOBDDBB",
+        "seasonNote": "Sun all year; December–March windy with a cooler sea; August–October more humid with a warm sea."
+      },
+      {
+        "name": "Boa Vista",
+        "description": "Vast, wild beaches, the dunes of the Viana desert, turtle nesting in summer and whales in spring; large, quiet resorts.",
+        "highlights": [
+          "Praia de Chaves",
+          "Santa Monica",
+          "Viana Desert",
+          "Turtles",
+          "Sal Rei"
+        ],
+        "seasons": "BBBOOOOBDDBB",
+        "seasonNote": "As for Sal; turtles from July to October, humpback whales from March to May."
+      },
+      {
+        "name": "Santo Antão and São Vicente",
+        "description": "Santo Antão is the trekking island, with green canyons, terraces and perched villages; São Vicente has Mindelo, capital of music (Cesária Évora's morna) and Carnival.",
+        "highlights": [
+          "Paul Valley",
+          "Cova",
+          "Ponta do Sol",
+          "Mindelo",
+          "Monte Verde"
+        ],
+        "seasons": "OOOOOBDDDBOO",
+        "seasonNote": "Ideal for walking from November to June; August–October wetter in the mountains."
+      },
+      {
+        "name": "Fogo and Santiago",
+        "description": "Fogo with its active volcano and the village of Chã das Caldeiras where vines are grown; Santiago with the capital Praia and Cidade Velha, the most African island of the archipelago.",
+        "highlights": [
+          "Pico do Fogo",
+          "Chã das Caldeiras",
+          "Praia",
+          "Cidade Velha",
+          "Tarrafal"
+        ],
+        "seasons": "OOOOOBDDDBOO",
+        "seasonNote": "As for Santo Antão."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Floating at Pedra de Lume",
+        "description": "In the salt pan inside the crater, with water saltier than the Dead Sea."
+      },
+      {
+        "name": "Kitesurfing and windsurfing on Sal",
+        "description": "Schools and rentals at Kite Beach and Santa Maria, best from December to March."
+      },
+      {
+        "name": "Boa Vista turtles",
+        "description": "Night-time nesting watches with licensed guides, from July to October."
+      },
+      {
+        "name": "Trekking on Santo Antão",
+        "description": "Trails from Cova to the Paul Valley or along the coast at Ponta do Sol."
+      },
+      {
+        "name": "Climbing the Fogo volcano",
+        "description": "With a guide from the village of Chã das Caldeiras, with a tasting of the local wine."
+      },
+      {
+        "name": "Live music in Mindelo",
+        "description": "Evenings of morna and coladeira in the town's venues."
+      },
+      {
+        "name": "Lemon sharks at Shark Bay",
+        "description": "Wade in shallow water among small, harmless sharks."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "A week by the sea",
+        "days": 8,
+        "route": "Sal or Boa Vista (7)",
+        "description": "The best-selling formula, with a direct flight and a resort.",
+        "plan": [
+          {
+            "t": "Arrival in Sal",
+            "a": [
+              "volo|Direct flight to Sal or Boa Vista|About 5 hours 30 minutes.|",
+              "alloggio|All-inclusive resort||Sal"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Santa Maria beach||Sal"
+            ]
+          },
+          {
+            "t": "Pedra de Lume salt pans",
+            "a": [
+              "attivita|Floating in the crater salt pans||Sal"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Kitesurfing or a surf lesson||Sal"
+            ]
+          },
+          {
+            "t": "Shark Bay",
+            "a": [
+              "attivita|Lemon sharks in shallow water and Buracona||Sal"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Free day||Sal"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Last day||Sal"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Sea and trekking",
+        "days": 12,
+        "route": "Sal (5) → São Vicente (2) → Santo Antão (4)",
+        "description": "For those who want to combine beach, music and mountains.",
+        "plan": [
+          {
+            "t": "Arrival in Sal",
+            "a": [
+              "volo|Flight to Sal||",
+              "alloggio|Resort on Sal||Sal"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Beach||Sal"
+            ]
+          },
+          {
+            "t": "Sal",
+            "a": [
+              "attivita|Salt pans and Buracona||Sal"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Kitesurfing||Sal"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Free day||Sal"
+            ]
+          },
+          {
+            "t": "São Vicente",
+            "a": [
+              "volo|Flight to São Vicente||São Vicente",
+              "alloggio|Hotel in Mindelo||São Vicente",
+              "attivita|Mindelo and live music||Mindelo"
+            ]
+          },
+          {
+            "t": "São Vicente",
+            "a": [
+              "attivita|Monte Verde and Baía das Gatas||São Vicente"
+            ]
+          },
+          {
+            "t": "Santo Antão",
+            "a": [
+              "traghetto|Ferry to Santo Antão||Santo Antão",
+              "alloggio|Guesthouse in Paul||Santo Antão"
+            ]
+          },
+          {
+            "t": "Santo Antão",
+            "a": [
+              "attivita|Paul Valley trek||Santo Antão"
+            ]
+          },
+          {
+            "t": "Santo Antão",
+            "a": [
+              "attivita|Ponta do Sol–Fontainhas coastal trail||Santo Antão"
+            ]
+          },
+          {
+            "t": "Santo Antão",
+            "a": [
+              "attivita|Cova crater||Santo Antão"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "traghetto|Ferry to Mindelo and return flights||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Cape Verde island hopping",
+        "days": 11,
+        "route": "Santiago (2) → Fogo (2) → São Vicente (2) → Santo Antão (3) → Sal (1)",
+        "description": "Islands that differ from one another: the Fogo volcano, the music of Mindelo and the trails of Santo Antão.",
+        "plan": [
+          {
+            "t": "Arrival in Santiago",
+            "a": [
+              "volo|Flight to Praia||",
+              "alloggio|Hotel in Praia||Santiago"
+            ]
+          },
+          {
+            "t": "Santiago",
+            "a": [
+              "attivita|UNESCO-listed Cidade Velha and Tarrafal||Santiago"
+            ]
+          },
+          {
+            "t": "Fogo",
+            "a": [
+              "volo|Flight to Fogo||Fogo",
+              "alloggio|Guesthouse in Chã das Caldeiras||Fogo"
+            ]
+          },
+          {
+            "t": "Fogo",
+            "a": [
+              "attivita|Climb of Pico do Fogo and crater wine||Fogo"
+            ]
+          },
+          {
+            "t": "São Vicente",
+            "a": [
+              "volo|Flight to São Vicente||São Vicente",
+              "alloggio|Hotel in Mindelo||Mindelo"
+            ]
+          },
+          {
+            "t": "São Vicente",
+            "a": [
+              "attivita|Mindelo and Monte Verde||São Vicente"
+            ]
+          },
+          {
+            "t": "Santo Antão",
+            "a": [
+              "traghetto|Ferry to Santo Antão||Santo Antão",
+              "alloggio|Guesthouse||Santo Antão"
+            ]
+          },
+          {
+            "t": "Santo Antão",
+            "a": [
+              "attivita|Paul Valley||Santo Antão"
+            ]
+          },
+          {
+            "t": "Santo Antão",
+            "a": [
+              "attivita|Ponta do Sol and Fontainhas||Santo Antão"
+            ]
+          },
+          {
+            "t": "Sal",
+            "a": [
+              "volo|Flight to Sal||Sal",
+              "alloggio|Hotel on Sal||Sal"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Before departure, online pre-registration (EASE) and payment of the airport security fee are required: check the procedure.",
+      "Explain that the wind is constant, especially in winter: great for sporty clients, worth flagging to those wanting a flat sea.",
+      "Inter-island connections (flights and ferries) are subject to delays: leave slack before the return flight.",
+      "The euro is accepted almost everywhere, but the local currency is the escudo.",
+      "Ideal for families looking for year-round sun a few hours from Italy."
+    ]
+  },
+  "IL": {
+    "moreDescription": [
+      "Israel combines places sacred to the three monotheistic religions, archaeology, the Negev desert, the Dead Sea and a modern, lively Tel Aviv by the sea. It is a classic destination for pilgrimages and cultural trips. Before suggesting it, it is essential to check the latest security situation, because the regional context can change quickly."
+    ],
+    "morePlaces": [
+      {
+        "name": "Western Wall",
+        "description": "The Wailing Wall, the holiest site in Judaism, with its underground tunnels.",
+        "search": "Western Wall"
+      },
+      {
+        "name": "Yad Vashem",
+        "description": "The Holocaust memorial in Jerusalem.",
+        "search": "Yad Vashem"
+      },
+      {
+        "name": "Ramon Crater",
+        "description": "A great erosion crater in the Negev, with trekking and starry skies.",
+        "search": "Makhtesh Ramon"
+      },
+      {
+        "name": "Acre",
+        "description": "A Crusader and Ottoman city by the sea, a UNESCO World Heritage Site.",
+        "search": "Acre, Israel"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Jerusalem",
+        "description": "The Old City with its Jewish, Christian, Muslim and Armenian quarters, the Holy Sepulchre, the Western Wall, the Temple Mount and the Mount of Olives; the new city with the Israel Museum and Yad Vashem. Bethlehem is very close.",
+        "highlights": [
+          "Holy Sepulchre",
+          "Western Wall",
+          "Via Dolorosa",
+          "Mount of Olives",
+          "Israel Museum",
+          "Mahane Yehuda"
+        ],
+        "seasons": "BBOOOBDDOOOB",
+        "seasonNote": "Spring and autumn are ideal; in winter it can be cold and rainy; hot but dry summers."
+      },
+      {
+        "name": "Tel Aviv and the coast (Jaffa, Caesarea, Haifa, Acre)",
+        "description": "Tel Aviv with its beaches, Bauhaus White City and markets; ancient Jaffa; the Roman ruins of Caesarea, the Bahá'í Gardens in Haifa and the Crusader city of Acre.",
+        "highlights": [
+          "Tel Aviv",
+          "Jaffa",
+          "Caesarea",
+          "Bahá'í Gardens",
+          "Acre"
+        ],
+        "seasons": "BBBOOOOOOOBB",
+        "seasonNote": "Sea from May to October; mild the rest of the year."
+      },
+      {
+        "name": "Galilee (Nazareth, Sea of Galilee)",
+        "description": "The places of Jesus's life: Nazareth, Capernaum, Tabgha, the Mount of Beatitudes and the Sea of Galilee; further north the Golan Heights and vineyards.",
+        "highlights": [
+          "Nazareth",
+          "Capernaum",
+          "Mount of Beatitudes",
+          "Sea of Galilee",
+          "Golan"
+        ],
+        "seasons": "BBOOOBDDOOOB",
+        "seasonNote": "Green and flowering in spring; hot summers."
+      },
+      {
+        "name": "Dead Sea and Judean Desert (Masada, Ein Gedi)",
+        "description": "The fortress of Masada, the oasis of Ein Gedi and the Dead Sea resorts for floating and mud treatments.",
+        "highlights": [
+          "Masada",
+          "Ein Gedi",
+          "Dead Sea",
+          "Qumran"
+        ],
+        "seasons": "OOOODXXXDOOO",
+        "seasonNote": "Ideal from October to April; over 40 °C in summer."
+      },
+      {
+        "name": "Negev and Eilat",
+        "description": "The desert with the Ramon Crater and kibbutzim, down to Eilat on the Red Sea with corals and diving; from here you can visit Petra in Jordan.",
+        "highlights": [
+          "Ramon Crater",
+          "Mitzpe Ramon",
+          "Eilat",
+          "Coral reserve"
+        ],
+        "seasons": "OOOOBDDDBOOO",
+        "seasonNote": "October to May; extreme heat in summer."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Jerusalem with a guide",
+        "description": "A full day in the Old City among the holy places of the three religions."
+      },
+      {
+        "name": "Sunrise at Masada",
+        "description": "Climb on foot along the Snake Path before the sun rises."
+      },
+      {
+        "name": "Floating in the Dead Sea",
+        "description": "With mud and treatments in the resorts of Ein Bokek."
+      },
+      {
+        "name": "Tel Aviv markets and food",
+        "description": "The Carmel Market and one of the liveliest food scenes in the Mediterranean."
+      },
+      {
+        "name": "Boat on the Sea of Galilee",
+        "description": "A trip on a wooden boat, a classic stop on pilgrimages."
+      },
+      {
+        "name": "A night in the Negev desert",
+        "description": "An ecolodge near the Ramon Crater, with stargazing."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "The Holy Land",
+        "days": 8,
+        "route": "Tel Aviv (1) → Galilee (2) → Jerusalem (3) → Dead Sea (1)",
+        "description": "The classic for pilgrimages and cultural trips.",
+        "plan": [
+          {
+            "t": "Arrival in Tel Aviv",
+            "a": [
+              "volo|Flight to Tel Aviv||",
+              "info|Check the Italian Foreign Ministry's advice||",
+              "alloggio|Hotel in Tel Aviv||Tel Aviv",
+              "attivita|Jaffa at sunset||Tel Aviv"
+            ]
+          },
+          {
+            "t": "Galilee",
+            "a": [
+              "transfer|Caesarea and Haifa with the Bahá'í Gardens||Haifa",
+              "alloggio|Hotel in Tiberias||Tiberias"
+            ]
+          },
+          {
+            "t": "Galilee",
+            "a": [
+              "attivita|Nazareth, Capernaum, Tabgha and the Mount of Beatitudes||Galilee"
+            ]
+          },
+          {
+            "t": "Jerusalem",
+            "a": [
+              "transfer|Transfer to Jerusalem along the Jordan||Jerusalem",
+              "alloggio|Hotel in Jerusalem||Jerusalem"
+            ]
+          },
+          {
+            "t": "Jerusalem",
+            "a": [
+              "attivita|Old City, Holy Sepulchre and Western Wall||Jerusalem"
+            ]
+          },
+          {
+            "t": "Jerusalem",
+            "a": [
+              "attivita|Yad Vashem and Bethlehem||Jerusalem"
+            ]
+          },
+          {
+            "t": "Dead Sea",
+            "a": [
+              "attivita|Masada and Ein Gedi||Masada",
+              "alloggio|Dead Sea hotel||Dead Sea",
+              "attivita|A dip in the Dead Sea||Dead Sea"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to Tel Aviv||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Israel and Jordan",
+        "days": 11,
+        "route": "Tel Aviv (1) → Galilee (2) → Jerusalem (3) → Eilat (1) → Petra (2) → Amman (1)",
+        "description": "A combination via the southern border, to be checked according to the situation.",
+        "plan": [
+          {
+            "t": "Arrival in Tel Aviv",
+            "a": [
+              "volo|Flight to Tel Aviv||",
+              "alloggio|Hotel in Tel Aviv||Tel Aviv"
+            ]
+          },
+          {
+            "t": "Galilee",
+            "a": [
+              "transfer|Caesarea and Haifa||Haifa",
+              "alloggio|Hotel in Tiberias||Tiberias"
+            ]
+          },
+          {
+            "t": "Galilee",
+            "a": [
+              "attivita|Nazareth and the Sea of Galilee||Galilee"
+            ]
+          },
+          {
+            "t": "Jerusalem",
+            "a": [
+              "transfer|Transfer to Jerusalem||Jerusalem",
+              "alloggio|Hotel||Jerusalem"
+            ]
+          },
+          {
+            "t": "Jerusalem",
+            "a": [
+              "attivita|Old City||Jerusalem"
+            ]
+          },
+          {
+            "t": "Jerusalem",
+            "a": [
+              "attivita|Bethlehem and Yad Vashem||Jerusalem"
+            ]
+          },
+          {
+            "t": "Eilat",
+            "a": [
+              "transfer|Masada, Dead Sea and the Negev to Eilat||Eilat",
+              "alloggio|Hotel in Eilat||Eilat"
+            ]
+          },
+          {
+            "t": "Petra",
+            "a": [
+              "transfer|Aqaba border crossing and transfer to Petra||Petra",
+              "alloggio|Hotel in Petra||Petra"
+            ]
+          },
+          {
+            "t": "Petra",
+            "a": [
+              "attivita|Siq, Treasury and Monastery||Petra"
+            ]
+          },
+          {
+            "t": "Amman",
+            "a": [
+              "transfer|Transfer to Amman via Madaba and Nebo||Amman",
+              "alloggio|Hotel in Amman||Amman"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight from Amman||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Israel and the Red Sea",
+        "days": 9,
+        "route": "Tel Aviv (2) → Jerusalem (3) → Masada and the Dead Sea (1) → Eilat (2)",
+        "description": "City, history and sea with a coral reef, always checking the Italian Foreign Ministry's advice.",
+        "plan": [
+          {
+            "t": "Arrival in Tel Aviv",
+            "a": [
+              "volo|Flight to Tel Aviv||",
+              "alloggio|Hotel in Tel Aviv||Tel Aviv"
+            ]
+          },
+          {
+            "t": "Tel Aviv",
+            "a": [
+              "attivita|Jaffa, Neve Tzedek and the beach||Tel Aviv"
+            ]
+          },
+          {
+            "t": "Jerusalem",
+            "a": [
+              "transfer|Transfer to Jerusalem||Jerusalem",
+              "alloggio|Hotel||Jerusalem"
+            ]
+          },
+          {
+            "t": "Jerusalem",
+            "a": [
+              "attivita|Old City||Jerusalem"
+            ]
+          },
+          {
+            "t": "Jerusalem",
+            "a": [
+              "attivita|Yad Vashem and Bethlehem||Jerusalem"
+            ]
+          },
+          {
+            "t": "Dead Sea",
+            "a": [
+              "attivita|Masada and Ein Gedi||Masada",
+              "alloggio|Dead Sea hotel||Dead Sea"
+            ]
+          },
+          {
+            "t": "Eilat",
+            "a": [
+              "transfer|The Negev and Makhtesh Ramon to Eilat||Eilat",
+              "alloggio|Hotel in Eilat||Eilat"
+            ]
+          },
+          {
+            "t": "Eilat",
+            "a": [
+              "attivita|Coral reserve and dolphins||Eilat"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight from Eilat or Tel Aviv||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Check the situation on viaggiaresicuri.it before selling and again before departure: the context can change quickly.",
+      "Check whether the electronic travel authorisation (ETA-IL) is required for Italian citizens.",
+      "From Friday evening to Saturday evening (Shabbat) most public transport and many shops stop.",
+      "Covered clothing is required at holy sites.",
+      "Pilgrim groups need licensed guides and advance bookings at the shrines."
+    ]
   }
 }

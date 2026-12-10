@@ -850,5 +850,218 @@
       "The sea may have sea urchins and coral: water shoes are useful",
       "Tips appreciated but not compulsory"
     ]
+  },
+  "SC": {
+    "tagline": "Pink granite, coconut palms and some of the most beautiful beaches in the world.",
+    "description": [
+      "The Seychelles are an archipelago of 115 islands in the Indian Ocean, famous for beaches framed by granite boulders shaped by wind and water.",
+      "Mahé is home to the capital Victoria and the Morne Seychellois park; Praslin holds the Vallée de Mai with the coco de mer, the largest seed in the world.",
+      "La Digue, where people get around by bicycle, has the famous Anse Source d'Argent; private islands and luxury resorts make the Seychelles an ideal honeymoon destination.",
+      "Perfect for luxury honeymoons and 2–3 island combinations over 10–12 days; can be combined with a safari in Kenya or Tanzania."
+    ],
+    "facts": {
+      "capital": "Victoria",
+      "languages": "Seychellois Creole, English and French",
+      "currency": "Seychellois rupee (SCR); euros accepted in many hotels",
+      "timezone": "Three hours ahead of Italy (two hours during Italian summer time)",
+      "flight": "About 10–12 hours with one stop in the Gulf",
+      "bestPeriod": "April–May and October–November, between the monsoons",
+      "climate": "Hot tropical all year; wetter from December to March, windier from June to September",
+      "plugs": "Type G, 240 V: an adapter is needed",
+      "driving": "Drive on the left; narrow, winding roads",
+      "documents": "Passport valid for the whole stay; a travel authorisation must be applied for online before departure. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Anse Source d'Argent",
+        "description": "The granite-boulder beach on La Digue.",
+        "search": "Anse Source d'Argent"
+      },
+      {
+        "name": "Vallée de Mai",
+        "description": "The coco de mer forest on Praslin.",
+        "search": "Vallée de Mai"
+      },
+      {
+        "name": "Anse Lazio",
+        "description": "One of Praslin's most beautiful beaches.",
+        "search": "Anse Lazio"
+      },
+      {
+        "name": "Morne Seychellois",
+        "description": "Mountains and forest trails on Mahé.",
+        "search": "Parco nazionale del Morne Seychellois"
+      },
+      {
+        "name": "Victoria",
+        "description": "The small capital and its market.",
+        "search": "Victoria Seychelles"
+      },
+      {
+        "name": "Curieuse",
+        "description": "The island of the giant tortoises.",
+        "search": "Curieuse"
+      }
+    ],
+    "gettingAround": [
+      "Fast ferries between Mahé, Praslin and La Digue",
+      "Domestic flights on small planes",
+      "Bicycles on La Digue",
+      "Hire car or taxi on Mahé and Praslin"
+    ],
+    "food": [
+      "Fish curry and octopus in coconut milk",
+      "Grilled fish",
+      "Tropical fruit and breadfruit",
+      "Creole cuisine"
+    ],
+    "tips": [
+      "High prices: consider half board",
+      "Currents can be strong out of season",
+      "Sun protection and respect for the reef",
+      "Book inter-island ferries in advance"
+    ]
+  },
+  "CV": {
+    "tagline": "Atlantic islands of sand, wind and morna, just six hours from Italy.",
+    "description": [
+      "Cape Verde is a volcanic archipelago off West Africa, with a hot, dry climate all year and a relaxed atmosphere.",
+      "Sal and Boa Vista are the islands of great white beaches and resorts, ideal for the sea, kitesurfing and turtle watching in summer.",
+      "Santo Antão and São Vicente offer green mountains, spectacular trekking and the cultural life of Mindelo, home of the singer Cesária Évora and of morna.",
+      "Ideal for a week of sea and sun in winter, kitesurfing and families, or for trekking on Santo Antão; a short flight and no significant time difference."
+    ],
+    "facts": {
+      "capital": "Praia",
+      "languages": "Portuguese and Cape Verdean Creole; Italian understood in tourist areas",
+      "currency": "Cape Verdean escudo (CVE); euros accepted in many places",
+      "timezone": "Two hours behind Italy (three hours during Italian summer time)",
+      "flight": "About 5–6 hours with direct flights to Sal or Boa Vista",
+      "bestPeriod": "All year; October–June is the driest and windiest period",
+      "climate": "Dry tropical: constant heat, brief rains between August and October",
+      "plugs": "Type C and F, 220 V: no adapter needed",
+      "driving": "Drive on the right",
+      "documents": "Valid passport; no visa is needed for short stays but online pre-registration and payment of the airport security fee are required. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Santa Maria (Sal)",
+        "description": "The long white beach and the pier.",
+        "search": "Santa Maria Capo Verde"
+      },
+      {
+        "name": "Boa Vista",
+        "description": "Dunes and beaches such as Santa Monica.",
+        "search": "Boa Vista Capo Verde"
+      },
+      {
+        "name": "Pedra de Lume",
+        "description": "The salt pans in an ancient crater.",
+        "search": "Pedra de Lume"
+      },
+      {
+        "name": "Santo Antão",
+        "description": "Green valleys and mountain trails.",
+        "search": "Santo Antão"
+      },
+      {
+        "name": "Mindelo",
+        "description": "The city of music on the island of São Vicente.",
+        "search": "Mindelo"
+      },
+      {
+        "name": "Fogo",
+        "description": "The island of the active volcano.",
+        "search": "Pico do Fogo"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights between the islands",
+      "Ferries between São Vicente and Santo Antão",
+      "Aluguer (shared pick-ups) and taxis",
+      "Quads and jeeps for excursions on Boa Vista"
+    ],
+    "food": [
+      "Cachupa, a maize and bean stew",
+      "Grilled fish and lobster",
+      "Grogue, a sugar cane spirit",
+      "Goat's cheese with papaya jam"
+    ],
+    "tips": [
+      "The wind is constant: great for kitesurfing, less so for those wanting a flat sea",
+      "Turtles nest between July and October: guided visits only",
+      "Carry euros in cash",
+      "Complete the online pre-registration before departure"
+    ]
+  },
+  "IL": {
+    "tagline": "Jerusalem, the Dead Sea and the Negev desert: holy places and thousands of years of history.",
+    "description": [
+      "Israel holds places sacred to three religions: Jerusalem, with the Western Wall, the Church of the Holy Sepulchre and the Temple Mount, is a unique experience.",
+      "Tel Aviv is a modern, lively city on the Mediterranean, with Bauhaus architecture and beaches; to the north lie Galilee and Nazareth, to the south the fortress of Masada and the Dead Sea.",
+      "The security situation can change quickly: before suggesting the trip it is essential to check the latest advice from the Italian Foreign Ministry.",
+      "Suited to Holy Land pilgrimages and 7–8 day cultural trips, often combined with Jordan, only after checking the security situation."
+    ],
+    "facts": {
+      "capital": "Jerusalem (international recognition disputed; many embassies are in Tel Aviv)",
+      "languages": "Hebrew and Arabic; English widely spoken",
+      "currency": "Israeli new shekel (ILS)",
+      "timezone": "One hour ahead of Italy",
+      "flight": "About 3 hours 30 minutes direct to Tel Aviv",
+      "bestPeriod": "March–May and September–November",
+      "climate": "Mediterranean on the coast, desert in the south: hot summers, mild winters with rain",
+      "plugs": "Type H and C, 230 V: an adapter is useful",
+      "driving": "Drive on the right",
+      "documents": "Passport valid for at least 6 months and an electronic travel authorisation (ETA-IL) applied for online. Always check the security situation on viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Jerusalem Old City",
+        "description": "The four quarters and the holy places.",
+        "search": "Città Vecchia di Gerusalemme"
+      },
+      {
+        "name": "Church of the Holy Sepulchre",
+        "description": "The site of Jesus's crucifixion and burial.",
+        "search": "Basilica del Santo Sepolcro"
+      },
+      {
+        "name": "Masada",
+        "description": "Herod's fortress above the Dead Sea.",
+        "search": "Masada"
+      },
+      {
+        "name": "Dead Sea",
+        "description": "Float at the lowest point on Earth.",
+        "search": "Mar Morto"
+      },
+      {
+        "name": "Tel Aviv",
+        "description": "The White City and the beaches.",
+        "search": "Città Bianca di Tel Aviv"
+      },
+      {
+        "name": "Sea of Galilee",
+        "description": "The places of Jesus's life in Galilee.",
+        "search": "Lago di Tiberiade"
+      }
+    ],
+    "gettingAround": [
+      "Hire car or guided tour",
+      "Trains between Tel Aviv, Jerusalem and Haifa",
+      "Frequent buses (reduced during Shabbat)",
+      "Domestic flights to Eilat"
+    ],
+    "food": [
+      "Hummus, falafel and shakshuka",
+      "Israeli salad and mezze",
+      "Challah bread and sesame sweets",
+      "Wines from the Golan Heights"
+    ],
+    "tips": [
+      "From Friday evening to Saturday evening (Shabbat) many services are suspended",
+      "Covered clothing at holy sites",
+      "Thorough security checks at the airport",
+      "Check the latest situation before every booking"
+    ]
   }
 }
