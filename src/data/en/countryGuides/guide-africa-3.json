@@ -1914,5 +1914,1406 @@
       "Malaria prophylaxis recommended.",
       "A stable, welcoming country: an excellent first trip to West Africa."
     ]
+  },
+  "TG": {
+    "moreDescription": [
+      "Togo is a narrow strip between Ghana and Benin: Lomé with its fetish market, Lake Togo and Togoville, the green hills of Kpalimé and the land of the Batammariba (Koutammakou) with its UNESCO-listed castle-houses. Often visited together with Benin. Best time from November to March."
+    ],
+    "areas": [
+      {
+        "name": "South (Lomé, Lake Togo, Kpalimé)",
+        "description": "The capital, Lake Togo and the hills of Kpalimé with waterfalls and butterflies.",
+        "highlights": [
+          "Akodessewa Market",
+          "Lake Togo",
+          "Togoville",
+          "Kpalimé"
+        ],
+        "seasons": "OOOBDDDBBDBO",
+        "seasonNote": "November to March."
+      },
+      {
+        "name": "North (Koutammakou)",
+        "description": "The fortified tata houses of the Batammariba.",
+        "highlights": [
+          "Koutammakou",
+          "Kara"
+        ],
+        "seasons": "OOOBDDDDDBOO",
+        "seasonNote": "November to March; check security near the northern border."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Fetish market",
+        "description": "Lomé's voodoo market."
+      },
+      {
+        "name": "Tata houses",
+        "description": "A visit to Koutammakou."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Togo and Benin",
+        "days": 10,
+        "route": "Lomé (2) → Kpalimé (2) → Koutammakou (2) → Northern Benin (2) → Cotonou (1)",
+        "description": "Voodoo and traditional architecture.",
+        "plan": [
+          {
+            "t": "Arrival in Lomé",
+            "a": [
+              "volo|Flight to Lomé||",
+              "alloggio|Hotel in Lomé||Lomé",
+              "attivita|Grand market||Lomé"
+            ]
+          },
+          {
+            "t": "Lomé",
+            "a": [
+              "attivita|Akodessewa fetish market||Lomé"
+            ]
+          },
+          {
+            "t": "Kpalimé",
+            "a": [
+              "transfer|Transfer to Kpalimé||Kpalimé",
+              "alloggio|Hotel in Kpalimé||Kpalimé",
+              "attivita|Kpimé Falls||Kpalimé"
+            ]
+          },
+          {
+            "t": "Kpalimé",
+            "a": [
+              "attivita|Mont Agou||Kpalimé"
+            ]
+          },
+          {
+            "t": "Koutammakou",
+            "a": [
+              "transfer|Transfer to Koutammakou||Koutammakou",
+              "alloggio|Guesthouse||Koutammakou",
+              "attivita|UNESCO-listed Tamberma houses||Koutammakou"
+            ]
+          },
+          {
+            "t": "Koutammakou",
+            "a": [
+              "attivita|Batammariba villages||Koutammakou"
+            ]
+          },
+          {
+            "t": "Natitingou",
+            "a": [
+              "transfer|Transfer to Natitingou||Natitingou",
+              "alloggio|Hotel||Natitingou",
+              "attivita|Benin border crossing||Natitingou"
+            ]
+          },
+          {
+            "t": "Natitingou",
+            "a": [
+              "attivita|Tata Somba||Natitingou"
+            ]
+          },
+          {
+            "t": "Cotonou",
+            "a": [
+              "volo|Transfer to Cotonou||Cotonou",
+              "alloggio|Hotel in Cotonou||Cotonou"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Short Togo",
+        "days": 5,
+        "route": "Lomé (2) → Kpalimé (2)",
+        "description": "Fetish market, coffee hills and waterfalls.",
+        "plan": [
+          {
+            "t": "Arrival in Lomé",
+            "a": [
+              "volo|Flight to Lomé||",
+              "alloggio|Hotel in Lomé||Lomé",
+              "attivita|Grand market||Lomé"
+            ]
+          },
+          {
+            "t": "Lomé",
+            "a": [
+              "attivita|Fetish market||Lomé"
+            ]
+          },
+          {
+            "t": "Kpalimé",
+            "a": [
+              "transfer|Transfer to Kpalimé||Kpalimé",
+              "alloggio|Hotel||Kpalimé",
+              "attivita|Coffee hills||Kpalimé"
+            ]
+          },
+          {
+            "t": "Kpalimé",
+            "a": [
+              "attivita|Waterfalls||Kpalimé"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Togo, Benin and Ghana",
+        "days": 13,
+        "route": "Accra (2) → Cape Coast (2) → Lomé (1) → Kpalimé (2) → Abomey (1) → Ouidah (2) → Cotonou (1)",
+        "description": "The Gulf of Guinea across three countries overland.",
+        "plan": [
+          {
+            "t": "Arrival in Accra",
+            "a": [
+              "volo|Flight to Accra||",
+              "alloggio|Hotel in Accra||Accra"
+            ]
+          },
+          {
+            "t": "Accra",
+            "a": [
+              "attivita|City||Accra"
+            ]
+          },
+          {
+            "t": "Cape Coast",
+            "a": [
+              "transfer|Transfer to Cape Coast||Cape Coast",
+              "alloggio|Hotel||Cape Coast",
+              "attivita|Castle||Cape Coast"
+            ]
+          },
+          {
+            "t": "Cape Coast",
+            "a": [
+              "attivita|Kakum||Cape Coast"
+            ]
+          },
+          {
+            "t": "Lomé",
+            "a": [
+              "transfer|Transfer to Lomé||Lomé",
+              "alloggio|Hotel in Lomé||Lomé",
+              "attivita|Aflao border crossing||Lomé"
+            ]
+          },
+          {
+            "t": "Kpalimé",
+            "a": [
+              "transfer|Transfer to Kpalimé||Kpalimé",
+              "alloggio|Hotel||Kpalimé",
+              "attivita|Hills||Kpalimé"
+            ]
+          },
+          {
+            "t": "Kpalimé",
+            "a": [
+              "attivita|Waterfalls||Kpalimé"
+            ]
+          },
+          {
+            "t": "Abomey",
+            "a": [
+              "transfer|Transfer to Abomey||Abomey",
+              "alloggio|Hotel in Abomey||Abomey",
+              "attivita|UNESCO-listed royal palaces||Abomey"
+            ]
+          },
+          {
+            "t": "Ouidah",
+            "a": [
+              "transfer|Transfer to Ouidah||Ouidah",
+              "alloggio|Hotel in Ouidah||Ouidah",
+              "attivita|Temple of Pythons||Ouidah"
+            ]
+          },
+          {
+            "t": "Ouidah",
+            "a": [
+              "attivita|Door of No Return||Ouidah"
+            ]
+          },
+          {
+            "t": "Cotonou",
+            "a": [
+              "transfer|Transfer to Cotonou||Cotonou",
+              "alloggio|Hotel||Cotonou",
+              "attivita|Ganvié||Cotonou"
+            ]
+          },
+          {
+            "t": "Cotonou",
+            "a": [
+              "attivita|Ganvié on stilts||Ganvié"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "A visa is required; yellow fever vaccination is mandatory.",
+      "Check viaggiaresicuri.it for the north.",
+      "Malaria prophylaxis."
+    ]
+  },
+  "BJ": {
+    "moreDescription": [
+      "Benin is the cradle of voodoo: Ouidah with the Door of No Return and the 10 January festival, the stilt village of Ganvié, the royal palaces of Abomey, the Tata Somba houses and Pendjari park with lions and elephants. Best time from November to March. The north near the border is advised against: check viaggiaresicuri.it."
+    ],
+    "areas": [
+      {
+        "name": "South (Cotonou, Ouidah, Ganvié, Porto-Novo)",
+        "description": "Ouidah's Slave Route, the Temple of Pythons, Ganvié on Lake Nokoué and Porto-Novo.",
+        "highlights": [
+          "Ouidah",
+          "Door of No Return",
+          "Ganvié",
+          "Porto-Novo"
+        ],
+        "seasons": "OOOBDDDBBDBO",
+        "seasonNote": "November to March; voodoo festival on 10 January."
+      },
+      {
+        "name": "Centre and north (Abomey, Tata Somba, Pendjari)",
+        "description": "The royal palaces of Abomey, the Tata Somba houses and Pendjari park.",
+        "highlights": [
+          "Abomey",
+          "Tata Somba",
+          "Pendjari"
+        ],
+        "seasons": "OOOBDDDDDBOO",
+        "seasonNote": "December to April; check security in the north."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Voodoo festival",
+        "description": "On 10 January in Ouidah, with ceremonies and dances."
+      },
+      {
+        "name": "Pirogue to Ganvié",
+        "description": "The 'Venice of Africa'."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Voodoo Benin",
+        "days": 7,
+        "route": "Cotonou (1) → Ouidah (2) → Ganvié (1) → Abomey (2)",
+        "description": "November to March, ideal in January.",
+        "plan": [
+          {
+            "t": "Arrival in Cotonou",
+            "a": [
+              "volo|Flight to Cotonou||",
+              "alloggio|Hotel in Cotonou||Cotonou",
+              "attivita|Dantokpa market||Cotonou"
+            ]
+          },
+          {
+            "t": "Ouidah",
+            "a": [
+              "transfer|Transfer to Ouidah||Ouidah",
+              "alloggio|Hotel in Ouidah||Ouidah",
+              "attivita|Temple of Pythons and Sacred Forest||Ouidah"
+            ]
+          },
+          {
+            "t": "Ouidah",
+            "a": [
+              "attivita|Slave Route and Door of No Return||Ouidah"
+            ]
+          },
+          {
+            "t": "Ganvié",
+            "a": [
+              "traghetto|Ganvié, the Venice of Africa||Ganvié"
+            ]
+          },
+          {
+            "t": "Abomey",
+            "a": [
+              "transfer|Transfer to Abomey||Abomey",
+              "alloggio|Hotel in Abomey||Abomey",
+              "attivita|Royal palaces||Abomey"
+            ]
+          },
+          {
+            "t": "Abomey",
+            "a": [
+              "attivita|Voodoo ceremony with a guide||Abomey"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Benin and Togo",
+        "days": 10,
+        "route": "Cotonou (1) → Ouidah (1) → Abomey (1) → Natitingou and Tata Somba (2) → Koutammakou (1) → Kpalimé (2) → Lomé (1)",
+        "description": "The classic overland route across two countries: royal palaces, Tata fortress houses and the voodoo festival in January.",
+        "plan": [
+          {
+            "t": "Arrival in Cotonou",
+            "a": [
+              "volo|Flight to Cotonou||",
+              "alloggio|Hotel in Cotonou||Cotonou"
+            ]
+          },
+          {
+            "t": "Ouidah",
+            "a": [
+              "transfer|Transfer to Ouidah||Ouidah",
+              "alloggio|Hotel||Ouidah",
+              "attivita|Temple of Pythons||Ouidah"
+            ]
+          },
+          {
+            "t": "Abomey",
+            "a": [
+              "transfer|Transfer to Abomey||Abomey",
+              "alloggio|Hotel||Abomey",
+              "attivita|Royal palaces||Abomey"
+            ]
+          },
+          {
+            "t": "Natitingou",
+            "a": [
+              "transfer|Transfer to Natitingou||Natitingou",
+              "alloggio|Hotel||Natitingou",
+              "attivita|Tata Somba||Natitingou"
+            ]
+          },
+          {
+            "t": "Natitingou",
+            "a": [
+              "attivita|Somba villages||Natitingou"
+            ]
+          },
+          {
+            "t": "Koutammakou",
+            "a": [
+              "transfer|Transfer to Koutammakou||Koutammakou",
+              "alloggio|Guesthouse||Koutammakou",
+              "attivita|Tamberma houses||Koutammakou"
+            ]
+          },
+          {
+            "t": "Kpalimé",
+            "a": [
+              "transfer|Transfer to Kpalimé||Kpalimé",
+              "alloggio|Hotel||Kpalimé"
+            ]
+          },
+          {
+            "t": "Kpalimé",
+            "a": [
+              "attivita|Coffee hills||Kpalimé"
+            ]
+          },
+          {
+            "t": "Lomé",
+            "a": [
+              "transfer|Transfer to Lomé||Lomé",
+              "alloggio|Hotel in Lomé||Lomé",
+              "attivita|Fetish market||Lomé"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Voodoo festival",
+        "days": 6,
+        "route": "Cotonou (1) → Ouidah (3, festival on 10 January) → Porto-Novo (1)",
+        "description": "A fixed-date departure for the national voodoo festival, with visits to the Temple of Pythons and the Door of No Return.",
+        "plan": [
+          {
+            "t": "Arrival in Cotonou",
+            "a": [
+              "volo|Flight to Cotonou||",
+              "alloggio|Hotel in Cotonou||Cotonou"
+            ]
+          },
+          {
+            "t": "Ouidah",
+            "a": [
+              "transfer|Transfer to Ouidah||Ouidah",
+              "alloggio|Hotel in Ouidah||Ouidah",
+              "attivita|Temple of Pythons||Ouidah"
+            ]
+          },
+          {
+            "t": "Festival",
+            "a": [
+              "attivita|National voodoo festival (10 January)||Ouidah"
+            ]
+          },
+          {
+            "t": "Ouidah",
+            "a": [
+              "attivita|Ceremonies and the Door of No Return||Ouidah"
+            ]
+          },
+          {
+            "t": "Porto-Novo",
+            "a": [
+              "transfer|Transfer to Porto-Novo||Porto-Novo",
+              "alloggio|Hotel in Porto-Novo||Porto-Novo",
+              "attivita|Honmè Museum||Porto-Novo"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "An e-visa is required; yellow fever vaccination is mandatory.",
+      "The north is advised against: check viaggiaresicuri.it.",
+      "Photographs during ceremonies only with permission."
+    ]
+  },
+  "BF": {
+    "areas": [
+      {
+        "name": "Burkina Faso",
+        "description": "Ouagadougou, Bobo-Dioulasso and the painted villages of Tiébélé.",
+        "highlights": [
+          "Tiébélé",
+          "Bobo-Dioulasso",
+          "Loropéni"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel advised against."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "No experiences to offer",
+        "description": "The country is not currently a tourist destination."
+      }
+    ],
+    "itineraries": [],
+    "agentTips": [
+      "Travel advised against: check viaggiaresicuri.it."
+    ]
+  },
+  "NG": {
+    "moreDescription": [
+      "Nigeria is Africa's most populous country: Lagos is a creative megacity (Afrobeats music, art, Nollywood), the Osun-Osogbo Sacred Grove is a UNESCO World Heritage Site and the country has an extremely rich culture. Tourism is mainly business and cultural; many regions are advised against, so always check viaggiaresicuri.it. Best time from November to March."
+    ],
+    "experiences": [
+      {
+        "name": "Contemporary art in Lagos",
+        "description": "Galleries and art markets."
+      },
+      {
+        "name": "Osun Sacred Grove",
+        "description": "Yoruba sculptures and shrines."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Lagos and Osogbo",
+        "days": 5,
+        "route": "Lagos (3) → Osogbo (1)",
+        "description": "A cultural trip with a local operator.",
+        "plan": [
+          {
+            "t": "Arrival in Lagos",
+            "a": [
+              "volo|Flight to Lagos||",
+              "alloggio|Hotel on Victoria Island||Lagos",
+              "attivita|Lekki Conservation Centre||Lagos"
+            ]
+          },
+          {
+            "t": "Lagos",
+            "a": [
+              "attivita|Nike Art Gallery and markets||Lagos"
+            ]
+          },
+          {
+            "t": "Lagos",
+            "a": [
+              "attivita|Tarkwa Bay||Lagos"
+            ]
+          },
+          {
+            "t": "Osogbo",
+            "a": [
+              "transfer|Transfer to Osogbo||Osogbo",
+              "alloggio|Hotel in Osogbo||Osogbo",
+              "attivita|UNESCO-listed Osun Sacred Grove||Osogbo"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Lagos weekend",
+        "days": 3,
+        "route": "Lagos (2), with Lekki and Tarkwa Bay",
+        "description": "Museums, art markets and beaches, for those in the city on business.",
+        "plan": [
+          {
+            "t": "Arrival in Lagos",
+            "a": [
+              "volo|Flight to Lagos||",
+              "alloggio|Hotel on Victoria Island||Lagos",
+              "attivita|Lekki||Lagos"
+            ]
+          },
+          {
+            "t": "Lagos",
+            "a": [
+              "attivita|Nike Art Gallery and Tarkwa Bay||Lagos"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Nigeria and Yoruba culture",
+        "days": 7,
+        "route": "Lagos (2) → Abeokuta (1) → Osogbo (2) → Ibadan (1)",
+        "description": "The Osun Sacred Grove, Olumo Rock and Yoruba art, only with a local operator.",
+        "plan": [
+          {
+            "t": "Arrival in Lagos",
+            "a": [
+              "volo|Flight to Lagos||",
+              "alloggio|Hotel in Lagos||Lagos"
+            ]
+          },
+          {
+            "t": "Lagos",
+            "a": [
+              "attivita|Lekki and Nike Art Gallery||Lagos"
+            ]
+          },
+          {
+            "t": "Abeokuta",
+            "a": [
+              "transfer|Transfer to Abeokuta||Abeokuta",
+              "alloggio|Hotel||Abeokuta",
+              "attivita|Olumo Rock||Abeokuta"
+            ]
+          },
+          {
+            "t": "Osogbo",
+            "a": [
+              "transfer|Transfer to Osogbo||Osogbo",
+              "alloggio|Hotel||Osogbo",
+              "attivita|Osun Sacred Grove||Osogbo"
+            ]
+          },
+          {
+            "t": "Osogbo",
+            "a": [
+              "attivita|Susanne Wenger's art||Osogbo"
+            ]
+          },
+          {
+            "t": "Ibadan",
+            "a": [
+              "transfer|Transfer to Ibadan||Ibadan",
+              "alloggio|Hotel||Ibadan",
+              "attivita|University and market||Ibadan"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "A visa is required; yellow fever vaccination is mandatory.",
+      "Many regions advised against: always check viaggiaresicuri.it.",
+      "Transfers with a driver and a reliable local operator."
+    ],
+    "areas": [
+      {
+        "name": "Lagos",
+        "description": "Victoria Island, the Nike Art Centre, the Lekki Conservation Centre with its canopy walk, and the nightlife.",
+        "highlights": [
+          "Nike Art Centre",
+          "Lekki Conservation Centre",
+          "Victoria Island"
+        ],
+        "seasons": "OOOBDDDBBDBO",
+        "seasonNote": "November to March; check security."
+      },
+      {
+        "name": "South-west (Osogbo, Abeokuta)",
+        "description": "The Osun Sacred Grove and Olumo Rock.",
+        "highlights": [
+          "Osun-Osogbo",
+          "Olumo Rock"
+        ],
+        "seasons": "OOOBDDDBBDBO",
+        "seasonNote": "Osun festival in August."
+      }
+    ]
+  },
+  "CM": {
+    "moreDescription": [
+      "Cameroon is called 'Africa in miniature' for its variety of landscapes: Mount Cameroon, the beaches of Kribi with the Lobé Falls ending in the sea, the sultanate of Foumban and the forests. Some regions (the north and the former English-speaking regions) are advised against: check viaggiaresicuri.it. Best time from November to February."
+    ],
+    "experiences": [
+      {
+        "name": "Lobé Falls",
+        "description": "By pirogue to the waterfall that falls into the sea."
+      },
+      {
+        "name": "Sultanate of Foumban",
+        "description": "Bamoun art and traditions."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Cameroon",
+        "days": 8,
+        "route": "Douala (1) → Kribi (3) → Foumban (2) → Yaoundé (1)",
+        "description": "November to February.",
+        "plan": [
+          {
+            "t": "Arrival in Douala",
+            "a": [
+              "volo|Flight to Douala||",
+              "alloggio|Hotel in Douala||Douala"
+            ]
+          },
+          {
+            "t": "Kribi",
+            "a": [
+              "transfer|Transfer to Kribi||Kribi",
+              "alloggio|Beach hotel||Kribi",
+              "attivita|Lobé Falls on the sea||Kribi"
+            ]
+          },
+          {
+            "t": "Kribi",
+            "a": [
+              "attivita|Bagyeli pygmies||Kribi"
+            ]
+          },
+          {
+            "t": "Kribi",
+            "a": [
+              "attivita|Beach||Kribi"
+            ]
+          },
+          {
+            "t": "Foumban",
+            "a": [
+              "transfer|Transfer to Foumban||Foumban",
+              "alloggio|Hotel||Foumban",
+              "attivita|Palace of the Bamoun sultan||Foumban"
+            ]
+          },
+          {
+            "t": "Foumban",
+            "a": [
+              "attivita|Bronze craftsmen||Foumban"
+            ]
+          },
+          {
+            "t": "Yaoundé",
+            "a": [
+              "transfer|Transfer to Yaoundé||Yaoundé",
+              "alloggio|Hotel in Yaoundé||Yaoundé",
+              "attivita|Mont Fébé||Yaoundé"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Northern Cameroon",
+        "days": 9,
+        "route": "Yaoundé (1) → Ngaoundéré (1) → Garoua (1) → Rhumsiki (3) → Waza (2)",
+        "description": "Volcanic landscapes and villages in the Mandara mountains; always check security in the far north.",
+        "plan": [
+          {
+            "t": "Arrival in Yaoundé",
+            "a": [
+              "volo|Flight to Yaoundé||",
+              "alloggio|Hotel||Yaoundé",
+              "attivita|Check security in the north||Yaoundé"
+            ]
+          },
+          {
+            "t": "Ngaoundéré",
+            "a": [
+              "treno|Night train to Ngaoundéré||Ngaoundéré",
+              "alloggio|Hotel||Ngaoundéré"
+            ]
+          },
+          {
+            "t": "Garoua",
+            "a": [
+              "transfer|Transfer to Garoua||Garoua",
+              "alloggio|Hotel||Garoua",
+              "attivita|Bénoué National Park||Garoua"
+            ]
+          },
+          {
+            "t": "Rhumsiki",
+            "a": [
+              "transfer|Transfer to Rhumsiki||Rhumsiki",
+              "alloggio|Auberge||Rhumsiki",
+              "attivita|Volcanic landscapes||Rhumsiki"
+            ]
+          },
+          {
+            "t": "Rhumsiki",
+            "a": [
+              "attivita|Kapsiki villages||Rhumsiki"
+            ]
+          },
+          {
+            "t": "Rhumsiki",
+            "a": [
+              "attivita|Mandara mountains||Rhumsiki"
+            ]
+          },
+          {
+            "t": "Waza",
+            "a": [
+              "transfer|Transfer to Waza||Waza",
+              "alloggio|Lodge||Waza",
+              "attivita|Safari||Waza"
+            ]
+          },
+          {
+            "t": "Waza",
+            "a": [
+              "attivita|Elephants and giraffes||Waza"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Mount Cameroon and Limbe",
+        "days": 7,
+        "route": "Douala (1) → Limbe (2) → Buea and the Mount Cameroon climb (3)",
+        "description": "Black-sand beaches, a primate centre and trekking on the highest volcano in West Africa.",
+        "plan": [
+          {
+            "t": "Arrival in Douala",
+            "a": [
+              "volo|Flight to Douala||",
+              "alloggio|Hotel||Douala"
+            ]
+          },
+          {
+            "t": "Limbe",
+            "a": [
+              "transfer|Transfer to Limbe||Limbe",
+              "alloggio|Hotel in Limbe||Limbe",
+              "attivita|Black-sand beaches||Limbe"
+            ]
+          },
+          {
+            "t": "Limbe",
+            "a": [
+              "attivita|Wildlife Centre and botanical garden||Limbe"
+            ]
+          },
+          {
+            "t": "Buea",
+            "a": [
+              "transfer|Transfer to Buea||Buea",
+              "alloggio|Mountain hut||Buea",
+              "attivita|Start of the climb||Buea"
+            ]
+          },
+          {
+            "t": "Mount Cameroon",
+            "a": [
+              "attivita|Climbing Mount Cameroon||Mount Cameroon"
+            ]
+          },
+          {
+            "t": "Mount Cameroon",
+            "a": [
+              "attivita|Summit and descent||Buea"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "A visa is required; yellow fever vaccination is mandatory.",
+      "The north and the English-speaking regions are advised against: check viaggiaresicuri.it.",
+      "Malaria prophylaxis."
+    ],
+    "areas": [
+      {
+        "name": "Coast (Kribi, Limbe)",
+        "description": "Beaches, the Lobé Falls on the sea and the Bagyeli pygmies.",
+        "highlights": [
+          "Kribi",
+          "Lobé Falls",
+          "Limbe"
+        ],
+        "seasons": "OOBDDDDDDDBO",
+        "seasonNote": "December to February."
+      },
+      {
+        "name": "West (Foumban)",
+        "description": "The palace of the Bamoun sultan and the crafts.",
+        "highlights": [
+          "Foumban Palace",
+          "Museum of the Bamoun Kings"
+        ],
+        "seasons": "OOBDDDDDDDBO",
+        "seasonNote": "November to February."
+      }
+    ]
+  },
+  "CF": {
+    "areas": [
+      {
+        "name": "Dzanga-Sangha",
+        "description": "Rainforest with gorillas and the Dzanga Bai clearing with its elephants.",
+        "highlights": [
+          "Dzanga Bai",
+          "Lowland gorillas"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel advised against."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "No experiences to offer",
+        "description": "The country is not currently a tourist destination."
+      }
+    ],
+    "itineraries": [],
+    "agentTips": [
+      "Travel advised against: check viaggiaresicuri.it.",
+      "For lowland gorillas, offer the Congo (Odzala) or Gabon instead."
+    ]
+  },
+  "GQ": {
+    "moreDescription": [
+      "Equatorial Guinea is one of the least visited countries in Africa: Bioko Island with the capital Malabo, Pico Basilé, the beaches of Ureka with their sea turtles and Monte Alén park on the mainland. Minimal tourism and complex visas. Best time from December to February."
+    ],
+    "areas": [
+      {
+        "name": "Bioko (Malabo, Ureka)",
+        "description": "The colonial capital, Pico Basilé and the turtle nesting beaches.",
+        "highlights": [
+          "Malabo",
+          "Pico Basilé",
+          "Ureka"
+        ],
+        "seasons": "OOBDDDDDDDBO",
+        "seasonNote": "December to February; turtles from November to February."
+      },
+      {
+        "name": "Mainland (Bata, Monte Alén)",
+        "description": "Rainforests and beaches.",
+        "highlights": [
+          "Monte Alén",
+          "Bata"
+        ],
+        "seasons": "OOBDDDDDDDBO",
+        "seasonNote": "December to February."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Turtles at Ureka",
+        "description": "Night-time nesting on the beaches."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Bioko",
+        "days": 6,
+        "route": "Malabo (2) → Ureka (2) → Pico Basilé (1)",
+        "description": "For niche travellers.",
+        "plan": [
+          {
+            "t": "Arrival in Malabo",
+            "a": [
+              "volo|Flight to Malabo||",
+              "alloggio|Hotel in Malabo||Malabo",
+              "attivita|Cathedral||Malabo"
+            ]
+          },
+          {
+            "t": "Malabo",
+            "a": [
+              "attivita|Colonial city||Malabo"
+            ]
+          },
+          {
+            "t": "Ureka",
+            "a": [
+              "transfer|Transfer to Ureka||Ureka",
+              "alloggio|Research camp||Ureka",
+              "attivita|Turtle beach||Ureka"
+            ]
+          },
+          {
+            "t": "Ureka",
+            "a": [
+              "attivita|Endemic primates||Ureka"
+            ]
+          },
+          {
+            "t": "Pico Basilé",
+            "a": [
+              "transfer|Transfer to Pico Basilé||Pico Basilé",
+              "alloggio|Hotel in Moka||Pico Basilé",
+              "attivita|Summit||Pico Basilé"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Malabo and southern Bioko",
+        "days": 5,
+        "route": "Malabo (2) → Ureka (2)",
+        "description": "Sea turtles from November to February and forests with endemic primates.",
+        "plan": [
+          {
+            "t": "Arrival in Malabo",
+            "a": [
+              "volo|Flight to Malabo||",
+              "alloggio|Hotel in Malabo||Malabo"
+            ]
+          },
+          {
+            "t": "Malabo",
+            "a": [
+              "attivita|City||Malabo"
+            ]
+          },
+          {
+            "t": "Ureka",
+            "a": [
+              "transfer|Transfer to Ureka||Ureka",
+              "alloggio|Camp||Ureka",
+              "attivita|Turtles||Ureka"
+            ]
+          },
+          {
+            "t": "Ureka",
+            "a": [
+              "attivita|Forest||Ureka"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Bata and the mainland coast",
+        "days": 6,
+        "route": "Bata (2) → Monte Alén (2) → Mbini (1)",
+        "description": "Monte Alén park with forest elephants and waterfalls, for travellers with permits and a guide.",
+        "plan": [
+          {
+            "t": "Arrival in Bata",
+            "a": [
+              "volo|Flight to Bata via Malabo||",
+              "alloggio|Hotel in Bata||Bata",
+              "attivita|Seafront||Bata"
+            ]
+          },
+          {
+            "t": "Bata",
+            "a": [
+              "attivita|City||Bata"
+            ]
+          },
+          {
+            "t": "Monte Alén",
+            "a": [
+              "transfer|Transfer to Monte Alén||Monte Alén",
+              "alloggio|Lodge||Monte Alén",
+              "attivita|Forest||Monte Alén"
+            ]
+          },
+          {
+            "t": "Monte Alén",
+            "a": [
+              "attivita|Waterfalls and forest elephants||Monte Alén"
+            ]
+          },
+          {
+            "t": "Mbini",
+            "a": [
+              "transfer|Transfer to Mbini||Mbini",
+              "alloggio|Hotel||Mbini",
+              "attivita|Estuary||Mbini"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "A complex visa to obtain: check well in advance.",
+      "Yellow fever vaccination mandatory; malaria prophylaxis.",
+      "Very high prices and few tourist services."
+    ]
+  },
+  "GA": {
+    "moreDescription": [
+      "Gabon is Africa's last Eden: over 80% forest, national parks such as Loango where elephants, buffalo and hippos walk on the beach (the 'surfing hippos'), Lopé with mandrills and savannahs, and humpback whales along the coast. Niche and expensive tourism. Best time from June to September (dry season, whales); turtles from January to March."
+    ],
+    "areas": [
+      {
+        "name": "Loango",
+        "description": "Beaches with elephants and hippos, lagoons, gorillas and whales offshore.",
+        "highlights": [
+          "Elephants on the beach",
+          "Whales",
+          "Gorillas",
+          "Iguéla Lagoon"
+        ],
+        "seasons": "DBBDDOOOODDB",
+        "seasonNote": "Whales from July to September; turtles from November to February."
+      },
+      {
+        "name": "Lopé and Ivindo",
+        "description": "Savannahs and forests with large troops of mandrills, and waterfalls.",
+        "highlights": [
+          "Mandrills",
+          "Lopé",
+          "Kongou Falls"
+        ],
+        "seasons": "DBBDDOOOODDB",
+        "seasonNote": "Mandrills most visible between June and September."
+      },
+      {
+        "name": "Libreville and the coast",
+        "description": "The capital, Pointe Denis and Lambaréné with Albert Schweitzer's hospital.",
+        "highlights": [
+          "Pointe Denis",
+          "Lambaréné"
+        ],
+        "seasons": "DBBDDOOOODDB",
+        "seasonNote": "June to September."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Safari in Loango",
+        "description": "By 4x4, boat and on foot between beach and forest."
+      },
+      {
+        "name": "Humpback whales",
+        "description": "From July to September along the coast."
+      },
+      {
+        "name": "Lopé mandrills",
+        "description": "Troops of hundreds of individuals."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Wild Gabon",
+        "days": 10,
+        "route": "Libreville (1) → Lopé (3) → Loango (5)",
+        "description": "June to September, with a specialist operator.",
+        "plan": [
+          {
+            "t": "Arrival in Libreville",
+            "a": [
+              "volo|Flight to Libreville||",
+              "alloggio|Hotel in Libreville||Libreville"
+            ]
+          },
+          {
+            "t": "Lopé",
+            "a": [
+              "treno|Transgabonais train to Lopé||Lopé",
+              "alloggio|Lodge||Lopé"
+            ]
+          },
+          {
+            "t": "Lopé",
+            "a": [
+              "attivita|Mandrills and savannah||Lopé"
+            ]
+          },
+          {
+            "t": "Lopé",
+            "a": [
+              "attivita|Forest||Lopé"
+            ]
+          },
+          {
+            "t": "Loango",
+            "a": [
+              "volo|Transfer to Loango||Loango",
+              "alloggio|Lodge in Loango||Loango",
+              "attivita|Lagoon||Loango"
+            ]
+          },
+          {
+            "t": "Loango",
+            "a": [
+              "attivita|Elephants on the beach||Loango"
+            ]
+          },
+          {
+            "t": "Loango",
+            "a": [
+              "traghetto|Hippos and whales (July–September)||Loango"
+            ]
+          },
+          {
+            "t": "Loango",
+            "a": [
+              "attivita|Gorillas under habituation||Loango"
+            ]
+          },
+          {
+            "t": "Loango",
+            "a": [
+              "attivita|Lagoon by boat||Loango"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Gabon sea and forest",
+        "days": 8,
+        "route": "Libreville (1) → Pongara (2) → Akanda (1) → Ivindo (3)",
+        "description": "Leatherback turtles, mangroves and the Kongou Falls in the rainforest.",
+        "plan": [
+          {
+            "t": "Arrival in Libreville",
+            "a": [
+              "volo|Flight to Libreville||",
+              "alloggio|Hotel||Libreville"
+            ]
+          },
+          {
+            "t": "Pongara",
+            "a": [
+              "traghetto|Transfer to Pongara||Pongara",
+              "alloggio|Lodge||Pongara",
+              "attivita|Beach||Pongara"
+            ]
+          },
+          {
+            "t": "Pongara",
+            "a": [
+              "attivita|Leatherback turtles (November–February)||Pongara"
+            ]
+          },
+          {
+            "t": "Akanda",
+            "a": [
+              "transfer|Transfer to Akanda||Akanda",
+              "alloggio|Lodge||Akanda",
+              "attivita|Mangroves||Akanda"
+            ]
+          },
+          {
+            "t": "Ivindo",
+            "a": [
+              "volo|Transfer to Ivindo||Ivindo",
+              "alloggio|Lodge||Ivindo",
+              "attivita|Forest||Ivindo"
+            ]
+          },
+          {
+            "t": "Ivindo",
+            "a": [
+              "attivita|Kongou Falls||Ivindo"
+            ]
+          },
+          {
+            "t": "Ivindo",
+            "a": [
+              "attivita|Forest||Ivindo"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Loango, the surfing hippos",
+        "days": 7,
+        "route": "Libreville (1) → Loango (5)",
+        "description": "Elephants on the beach, gorillas and whales from July to September: the most spectacular park on the African coast.",
+        "plan": [
+          {
+            "t": "Arrival in Libreville",
+            "a": [
+              "volo|Flight to Libreville||",
+              "alloggio|Hotel||Libreville"
+            ]
+          },
+          {
+            "t": "Loango",
+            "a": [
+              "volo|Transfer to Loango||Loango",
+              "alloggio|Lodge in Loango||Loango",
+              "attivita|Lagoon||Loango"
+            ]
+          },
+          {
+            "t": "Loango",
+            "a": [
+              "attivita|Elephants on the beach||Loango"
+            ]
+          },
+          {
+            "t": "Loango",
+            "a": [
+              "traghetto|Whales and dolphins||Loango"
+            ]
+          },
+          {
+            "t": "Loango",
+            "a": [
+              "attivita|Gorillas||Loango"
+            ]
+          },
+          {
+            "t": "Loango",
+            "a": [
+              "attivita|Lagoon||Loango"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "An e-visa is required; yellow fever vaccination is mandatory.",
+      "Complex, expensive logistics: only with specialist operators.",
+      "Malaria prophylaxis."
+    ]
   }
 }

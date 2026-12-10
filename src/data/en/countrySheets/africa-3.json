@@ -542,5 +542,545 @@
       "Heavy traffic in Accra",
       "Friendly, English-speaking people"
     ]
+  },
+  "TG": {
+    "tagline": "Colourful markets, the fortress houses of the Tamberma and green hills.",
+    "description": [
+      "Togo is a narrow strip of land between Ghana and Benin, with Atlantic beaches, green hills and a great variety of cultures.",
+      "Lomé, the capital, is lively, with its grand market and fetish market; Lake Togo and Togoville recall the colonial past.",
+      "In the north, the UNESCO-listed Tamberma region preserves clay fortress houses called takienta.",
+      "Ideal on a combined tour with Benin and Ghana."
+    ],
+    "facts": {
+      "capital": "Lomé",
+      "languages": "French; Ewe and Kabiye",
+      "currency": "West African CFA franc (XOF)",
+      "timezone": "1 hour behind Italy (2 hours during Italian summer time)",
+      "flight": "With one stop to Lomé",
+      "bestPeriod": "November–March",
+      "climate": "Tropical",
+      "plugs": "Type C, 220 V",
+      "driving": "Drive on the right",
+      "documents": "Passport, visa and yellow fever vaccination. Check viaggiaresicuri.it for the northern areas"
+    },
+    "places": [
+      {
+        "name": "Koutammakou",
+        "description": "The fortress houses of the Tamberma.",
+        "search": "Koutammakou"
+      },
+      {
+        "name": "Lomé",
+        "description": "The grand market.",
+        "search": "Lomé"
+      },
+      {
+        "name": "Lake Togo",
+        "description": "Villages by pirogue.",
+        "search": "Lago Togo"
+      },
+      {
+        "name": "Kpalimé",
+        "description": "Hills, waterfalls and coffee.",
+        "search": "Kpalimé"
+      },
+      {
+        "name": "Akodessewa Fetish Market",
+        "description": "The voodoo market.",
+        "search": "Akodessewa"
+      },
+      {
+        "name": "Togoville",
+        "description": "Colonial history on the lake.",
+        "search": "Togoville"
+      }
+    ],
+    "gettingAround": [
+      "Car with driver",
+      "Motorbike taxis (zémidjan)",
+      "Coaches between towns"
+    ],
+    "food": [
+      "Fufu",
+      "Pâte with sauces",
+      "Grilled fish"
+    ],
+    "tips": [
+      "Check the northern areas advised against",
+      "Malaria prophylaxis",
+      "Combine with Benin and Ghana"
+    ]
+  },
+  "BJ": {
+    "tagline": "The cradle of voodoo, stilt villages and the royal palaces of Abomey.",
+    "description": [
+      "Benin is the cradle of voodoo, a religion still very much alive: in Ouidah, a former slave-trade port, the great national voodoo festival is celebrated every January.",
+      "Ganvié, the 'Venice of Africa', is a village built on stilts in Lake Nokoué; the royal palaces of Abomey tell the story of the Kingdom of Dahomey.",
+      "In the north, Pendjari park is one of the best in West Africa for elephants and lions, while the Tata Somba region preserves fortress houses.",
+      "Ideal for 8–10 day cultural trips, often combined with Togo."
+    ],
+    "facts": {
+      "capital": "Porto-Novo (economic centre: Cotonou)",
+      "languages": "French; Fon and Yoruba",
+      "currency": "West African CFA franc (XOF)",
+      "timezone": "Same time as Italy (1 hour behind during Italian summer time)",
+      "flight": "With one stop to Cotonou",
+      "bestPeriod": "November–March; 10 January for the voodoo festival",
+      "climate": "Tropical",
+      "plugs": "Type C and E, 220 V",
+      "driving": "Drive on the right",
+      "documents": "Passport, electronic visa and yellow fever vaccination. Check viaggiaresicuri.it for the northern areas"
+    },
+    "places": [
+      {
+        "name": "Ganvié",
+        "description": "The stilt village.",
+        "search": "Ganvié"
+      },
+      {
+        "name": "Ouidah",
+        "description": "The Door of No Return and the Temple of Pythons.",
+        "search": "Ouidah"
+      },
+      {
+        "name": "Royal Palaces of Abomey",
+        "description": "The Kingdom of Dahomey.",
+        "search": "Palazzi reali di Abomey"
+      },
+      {
+        "name": "Pendjari National Park",
+        "description": "Safari in West Africa.",
+        "search": "Parco nazionale della Pendjari"
+      },
+      {
+        "name": "Tata Somba",
+        "description": "Fortress houses of the north.",
+        "search": "Tata somba"
+      },
+      {
+        "name": "Porto-Novo",
+        "description": "The capital and its museums.",
+        "search": "Porto-Novo"
+      }
+    ],
+    "gettingAround": [
+      "Car with driver",
+      "Pirogues to Ganvié",
+      "Motorbike taxis in town"
+    ],
+    "food": [
+      "Maize pâte with sauces",
+      "Grilled fish",
+      "Akassa"
+    ],
+    "tips": [
+      "Some northern areas advised against",
+      "Malaria prophylaxis",
+      "Ask permission before photographing rituals"
+    ]
+  },
+  "BF": {
+    "tagline": "The Land of Upright People, currently advised against for security reasons.",
+    "description": [
+      "Burkina Faso is known for its cultural creativity: the FESPACO African film festival in Ouagadougou, bronze craftsmanship and traditional masks.",
+      "The painted villages of Tiébélé, the ruins of Loropéni and the Sindou Peaks are its most beautiful places.",
+      "The security situation is very serious and the Italian Foreign Ministry advises against travel throughout the country.",
+      "This sheet is useful as a cultural reference."
+    ],
+    "facts": {
+      "capital": "Ouagadougou",
+      "languages": "French; Mooré and Dioula",
+      "currency": "West African CFA franc (XOF)",
+      "timezone": "1 hour behind Italy (2 hours during Italian summer time)",
+      "flight": "With one stop",
+      "bestPeriod": "Not applicable at present",
+      "climate": "Sahelian",
+      "plugs": "Type C and E, 220 V",
+      "driving": "Drive on the right",
+      "documents": "Travel advised against. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Tiébélé",
+        "description": "The painted houses of the Kassena.",
+        "search": "Tiébélé"
+      },
+      {
+        "name": "Ruins of Loropéni",
+        "description": "UNESCO-listed stone walls.",
+        "search": "Rovine di Loropéni"
+      },
+      {
+        "name": "Sindou Peaks",
+        "description": "Sandstone formations.",
+        "search": "Picchi di Sindou"
+      },
+      {
+        "name": "Ouagadougou",
+        "description": "The film festival.",
+        "search": "Ouagadougou"
+      },
+      {
+        "name": "Bobo-Dioulasso",
+        "description": "The great mud mosque.",
+        "search": "Grande moschea di Bobo-Dioulasso"
+      },
+      {
+        "name": "Karfiguéla Falls",
+        "description": "Waterfalls in the south-west.",
+        "search": "Cascate di Karfiguéla"
+      }
+    ],
+    "gettingAround": [
+      "Do not offer tourist trips at present"
+    ],
+    "food": [
+      "Tô with sauce",
+      "Riz gras",
+      "Dolo, millet beer"
+    ],
+    "tips": [
+      "Travel advised against by the Italian Foreign Ministry",
+      "No tourist proposals",
+      "Follow official advice"
+    ]
+  },
+  "NG": {
+    "tagline": "Lagos, Afrobeat music and traditional kingdoms in the giant of Africa.",
+    "description": [
+      "Nigeria is Africa's most populous country and a cultural giant: Lagos is the capital of Afrobeat music, Nollywood and contemporary art.",
+      "The UNESCO-listed Osun-Osogbo Sacred Grove, the palaces of traditional kingdoms and colourful markets reveal an extremely rich culture.",
+      "Security varies greatly from region to region and many areas are advised against.",
+      "Best suited to targeted business and cultural trips, with experienced local operators."
+    ],
+    "facts": {
+      "capital": "Abuja",
+      "languages": "English; Hausa, Yoruba and Igbo",
+      "currency": "Nigerian naira (NGN)",
+      "timezone": "Same time as Italy (1 hour behind during Italian summer time)",
+      "flight": "About 6 hours 30 minutes, direct or with one stop",
+      "bestPeriod": "November–March",
+      "climate": "Tropical: humid in the south, dry in the north",
+      "plugs": "Type D and G, 230 V",
+      "driving": "Drive on the right; chaotic traffic",
+      "documents": "Passport, visa and yellow fever vaccination. Many areas advised against: check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Osun-Osogbo Sacred Grove",
+        "description": "A sacred Yoruba forest.",
+        "search": "Bosco sacro di Osun-Osogbo"
+      },
+      {
+        "name": "Lagos",
+        "description": "The metropolis and Lekki.",
+        "search": "Lagos"
+      },
+      {
+        "name": "Olumo Rock",
+        "description": "Abeokuta's rock.",
+        "search": "Roccia di Olumo"
+      },
+      {
+        "name": "Erin-Ijesha Falls",
+        "description": "Tiered waterfalls.",
+        "search": "Cascate di Erin-Ijesha"
+      },
+      {
+        "name": "Zuma Rock",
+        "description": "The monolith near Abuja.",
+        "search": "Zuma Rock"
+      },
+      {
+        "name": "Yankari National Park",
+        "description": "Elephants and hot springs.",
+        "search": "Parco nazionale di Yankari"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights",
+      "Car with driver",
+      "Avoid travelling at night"
+    ],
+    "food": [
+      "Jollof rice",
+      "Suya, spicy skewers",
+      "Egusi soup"
+    ],
+    "tips": [
+      "Check the areas advised against",
+      "Malaria prophylaxis",
+      "Travel with local operators"
+    ]
+  },
+  "CM": {
+    "tagline": "Africa in miniature: volcanoes, forests, savannahs and beaches.",
+    "description": [
+      "Cameroon is called 'Africa in miniature' for its variety of landscapes: Mount Cameroon, an active volcano, rainforests, savannahs and black-sand beaches.",
+      "Kribi offers beaches and the Lobé Falls, which plunge into the sea; the traditional kingdoms of the north-west, such as Foumban, preserve palaces and crafts.",
+      "Some regions are advised against for security reasons and the trip must be planned carefully.",
+      "For experienced travellers, with local operators."
+    ],
+    "facts": {
+      "capital": "Yaoundé",
+      "languages": "French and English",
+      "currency": "Central African CFA franc (XAF)",
+      "timezone": "Same time as Italy (1 hour behind during Italian summer time)",
+      "flight": "With one stop to Douala or Yaoundé",
+      "bestPeriod": "November–February",
+      "climate": "Equatorial in the south, dry tropical in the north",
+      "plugs": "Type C and E, 220 V",
+      "driving": "Drive on the right",
+      "documents": "Passport, visa and yellow fever vaccination. Check viaggiaresicuri.it for areas advised against"
+    },
+    "places": [
+      {
+        "name": "Mount Cameroon",
+        "description": "The highest volcano in West Africa.",
+        "search": "Monte Camerun"
+      },
+      {
+        "name": "Lobé Falls",
+        "description": "The waterfall that ends in the sea.",
+        "search": "Cascate della Lobé"
+      },
+      {
+        "name": "Kribi",
+        "description": "Atlantic beaches.",
+        "search": "Kribi"
+      },
+      {
+        "name": "Foumban",
+        "description": "The palace of the Bamoun sultan.",
+        "search": "Foumban"
+      },
+      {
+        "name": "Dja Reserve",
+        "description": "UNESCO-listed rainforest.",
+        "search": "Riserva faunistica del Dja"
+      },
+      {
+        "name": "Limbe",
+        "description": "Black beaches and a botanical garden.",
+        "search": "Limbe"
+      }
+    ],
+    "gettingAround": [
+      "Car with driver",
+      "Domestic flights",
+      "Coaches between cities"
+    ],
+    "food": [
+      "Ndolé, greens with peanuts",
+      "Poulet DG",
+      "Grilled fish"
+    ],
+    "tips": [
+      "Check the areas advised against",
+      "Malaria prophylaxis",
+      "Travel with local operators"
+    ]
+  },
+  "CF": {
+    "tagline": "Rainforests and lowland gorillas, in a country currently advised against.",
+    "description": [
+      "The Central African Republic is home to the Dzanga-Sangha reserve, one of the richest forests in Africa, with lowland gorillas, forest elephants and the BaAka pygmy community.",
+      "The Boali Falls and the Ubangi River complete an extraordinary natural heritage.",
+      "The security situation is very serious and the Italian Foreign Ministry advises against travel.",
+      "This sheet is useful as a reference."
+    ],
+    "facts": {
+      "capital": "Bangui",
+      "languages": "French and Sango",
+      "currency": "Central African CFA franc (XAF)",
+      "timezone": "Same time as Italy (1 hour behind during Italian summer time)",
+      "flight": "With one stop to Bangui",
+      "bestPeriod": "Not applicable at present",
+      "climate": "Tropical",
+      "plugs": "Type C and E, 220 V",
+      "driving": "Drive on the right",
+      "documents": "Travel advised against. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Dzanga-Sangha",
+        "description": "Gorillas and forest elephants.",
+        "search": "Riserva speciale di Dzanga-Sangha"
+      },
+      {
+        "name": "Boali Falls",
+        "description": "Waterfalls near the capital.",
+        "search": "Cascate di Boali"
+      },
+      {
+        "name": "Bangui",
+        "description": "The capital on the Ubangi.",
+        "search": "Bangui"
+      },
+      {
+        "name": "Dzanga Bai",
+        "description": "The elephant clearing.",
+        "search": "Dzanga Bai"
+      },
+      {
+        "name": "Ubangi River",
+        "description": "The great river.",
+        "search": "Ubangi"
+      },
+      {
+        "name": "Manovo-Gounda St Floris",
+        "description": "A UNESCO-listed park.",
+        "search": "Parco nazionale di Manovo-Gounda St. Floris"
+      }
+    ],
+    "gettingAround": [
+      "Do not offer tourist trips at present"
+    ],
+    "food": [
+      "Cassava",
+      "Stews",
+      "River fish"
+    ],
+    "tips": [
+      "Travel advised against by the Italian Foreign Ministry",
+      "No tourist proposals",
+      "Follow official advice"
+    ]
+  },
+  "GQ": {
+    "tagline": "Volcanic islands and forests in Africa's small Spanish-speaking country.",
+    "description": [
+      "Equatorial Guinea is the only Spanish-speaking country in Africa. Bioko Island, with the capital Malabo and volcanic forests, is home to rare primates and beaches where turtles nest.",
+      "The mainland offers rainforests and Monte Alén National Park.",
+      "Tourism is undeveloped and visas involve lengthy procedures.",
+      "For experienced or business travellers."
+    ],
+    "facts": {
+      "capital": "Malabo",
+      "languages": "Spanish and French",
+      "currency": "Central African CFA franc (XAF)",
+      "timezone": "Same time as Italy (1 hour behind during Italian summer time)",
+      "flight": "With one stop (Madrid or other capitals)",
+      "bestPeriod": "December–February",
+      "climate": "Humid equatorial",
+      "plugs": "Type C and E, 220 V",
+      "driving": "Drive on the right",
+      "documents": "Passport, visa and yellow fever vaccination. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Malabo",
+        "description": "The colonial capital on the island.",
+        "search": "Malabo"
+      },
+      {
+        "name": "Pico Basilé",
+        "description": "Bioko's volcano.",
+        "search": "Pico Basilé"
+      },
+      {
+        "name": "Ureka",
+        "description": "Turtle beaches.",
+        "search": "Ureka"
+      },
+      {
+        "name": "Monte Alén",
+        "description": "Rainforest.",
+        "search": "Parco nazionale del Monte Alén"
+      },
+      {
+        "name": "Bata",
+        "description": "The mainland city.",
+        "search": "Bata (Guinea Equatoriale)"
+      },
+      {
+        "name": "Annobón",
+        "description": "The remote island in the Atlantic.",
+        "search": "Annobón"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights between Malabo and Bata",
+      "Car with driver",
+      "Permits for some areas"
+    ],
+    "food": [
+      "Fish and seafood",
+      "Succotash",
+      "Plantains"
+    ],
+    "tips": [
+      "Complex visa",
+      "High prices",
+      "Restrictions on photography"
+    ]
+  },
+  "GA": {
+    "tagline": "Rainforests that reach the sea: elephants on the beaches and gorillas.",
+    "description": [
+      "Gabon is largely covered by rainforest protected in a network of national parks. It is one of the few places where elephants and buffalo stroll along Atlantic beaches.",
+      "Loango park, known as 'Africa's last Eden', offers safaris across forest, lagoons and ocean, with whales and hippos bathing in the sea.",
+      "The UNESCO-listed Lopé park is home to mandrills and gorillas; Libreville is the gateway.",
+      "For nature lovers with a mid-to-high budget, 8–10 days."
+    ],
+    "facts": {
+      "capital": "Libreville",
+      "languages": "French",
+      "currency": "Central African CFA franc (XAF)",
+      "timezone": "Same time as Italy (1 hour behind during Italian summer time)",
+      "flight": "With one stop to Libreville",
+      "bestPeriod": "June–September; July–September for whales",
+      "climate": "Humid equatorial",
+      "plugs": "Type C, 220 V",
+      "driving": "Drive on the right; difficult roads",
+      "documents": "Passport, electronic visa and yellow fever vaccination. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Loango National Park",
+        "description": "Elephants on the beaches.",
+        "search": "Parco nazionale di Loango"
+      },
+      {
+        "name": "Lopé National Park",
+        "description": "Mandrills and savannah.",
+        "search": "Parco nazionale della Lopé"
+      },
+      {
+        "name": "Libreville",
+        "description": "The capital on the estuary.",
+        "search": "Libreville"
+      },
+      {
+        "name": "Pointe Denis",
+        "description": "Beaches near the capital.",
+        "search": "Pointe Denis"
+      },
+      {
+        "name": "Ivindo",
+        "description": "Waterfalls in the forest.",
+        "search": "Parco nazionale dell'Ivindo"
+      },
+      {
+        "name": "Lambaréné",
+        "description": "Albert Schweitzer's hospital.",
+        "search": "Lambaréné"
+      }
+    ],
+    "gettingAround": [
+      "Domestic and charter flights",
+      "Transgabonais railway",
+      "Boats in the lagoons"
+    ],
+    "food": [
+      "Poulet nyembwe",
+      "Smoked fish",
+      "Cassava"
+    ],
+    "tips": [
+      "High prices",
+      "Malaria prophylaxis",
+      "Lodges to be booked well in advance"
+    ]
   }
 }
