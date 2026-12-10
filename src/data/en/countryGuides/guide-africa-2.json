@@ -1893,5 +1893,378 @@
         "seasonNote": "November to March."
       }
     ]
+  },
+  "ML": {
+    "areas": [
+      {
+        "name": "Historic Mali",
+        "description": "Djenné, Timbuktu, Dogon Country and the Niger River.",
+        "highlights": [
+          "Djenné",
+          "Timbuktu",
+          "Bandiagara"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel advised against."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "No experiences to offer",
+        "description": "The country is not currently a tourist destination."
+      }
+    ],
+    "itineraries": [],
+    "agentTips": [
+      "Travel advised against: check viaggiaresicuri.it.",
+      "For Sahelian mud architecture, offer southern Morocco or Mauritania instead (if permitted)."
+    ]
+  },
+  "NE": {
+    "areas": [
+      {
+        "name": "Niger",
+        "description": "Agadez, the Aïr, the Ténéré and the Niger River.",
+        "highlights": [
+          "Agadez",
+          "Ténéré",
+          "Aïr"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel advised against."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "No experiences to offer",
+        "description": "The country is not currently a tourist destination."
+      }
+    ],
+    "itineraries": [],
+    "agentTips": [
+      "Travel advised against: check viaggiaresicuri.it."
+    ]
+  },
+  "TD": {
+    "moreDescription": [
+      "Chad has some of the most spectacular Saharan landscapes in the world, such as the Ennedi massif with its rock arches and rock paintings and the lakes of Ounianga, as well as Zakouma park, revived and rich in wildlife. It can only be visited on expeditions organised by specialist operators, checking the situation on viaggiaresicuri.it, as many areas are advised against. Best time from November to February."
+    ],
+    "experiences": [
+      {
+        "name": "Ennedi expedition",
+        "description": "Several days by 4x4 with camps."
+      },
+      {
+        "name": "Safari in Zakouma",
+        "description": "One of the wildest parks in Africa."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Ennedi",
+        "days": 12,
+        "route": "N'Djamena (1) → Ennedi and Ounianga (10)",
+        "description": "An expedition with a specialist operator.",
+        "plan": [
+          {
+            "t": "Arrival in N'Djamena",
+            "a": [
+              "volo|Flight to N'Djamena||",
+              "info|Expedition with a specialist operator||",
+              "alloggio|Hotel||N'Djamena"
+            ]
+          },
+          {
+            "t": "Towards the Ennedi",
+            "a": [
+              "volo|Charter flight or long track to Fada||Ennedi",
+              "alloggio|Mobile camp||Ennedi"
+            ]
+          },
+          {
+            "t": "Ennedi",
+            "a": [
+              "attivita|Aloba Arch||Ennedi"
+            ]
+          },
+          {
+            "t": "Ennedi",
+            "a": [
+              "attivita|Guelta d'Archei with camels and crocodiles||Ennedi"
+            ]
+          },
+          {
+            "t": "Ennedi",
+            "a": [
+              "attivita|Rock paintings||Ennedi"
+            ]
+          },
+          {
+            "t": "Ennedi",
+            "a": [
+              "attivita|Rock labyrinths||Ennedi"
+            ]
+          },
+          {
+            "t": "Ounianga",
+            "a": [
+              "transfer|Transfer to Ounianga||Ounianga",
+              "alloggio|Camp||Ounianga"
+            ]
+          },
+          {
+            "t": "Ounianga",
+            "a": [
+              "attivita|UNESCO-listed lakes of Ounianga||Ounianga"
+            ]
+          },
+          {
+            "t": "Ounianga",
+            "a": [
+              "attivita|Dunes and coloured lakes||Ounianga"
+            ]
+          },
+          {
+            "t": "Return",
+            "a": [
+              "transfer|Return towards Fada||Fada",
+              "alloggio|Camp||Fada"
+            ]
+          },
+          {
+            "t": "N'Djamena",
+            "a": [
+              "volo|Flight to N'Djamena||N'Djamena",
+              "alloggio|Hotel||N'Djamena"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Zakouma",
+        "days": 7,
+        "route": "N'Djamena (1) → Zakouma (5)",
+        "description": "Africa's great comeback park: large herds of buffalo and elephants, with seasonal lodges.",
+        "plan": [
+          {
+            "t": "Arrival in N'Djamena",
+            "a": [
+              "volo|Flight to N'Djamena||",
+              "alloggio|Hotel||N'Djamena"
+            ]
+          },
+          {
+            "t": "Zakouma",
+            "a": [
+              "volo|Charter flight to Zakouma||Zakouma",
+              "alloggio|Camp Nomade or Tinga||Zakouma"
+            ]
+          },
+          {
+            "t": "Zakouma",
+            "a": [
+              "attivita|Game drive: buffalo and elephants||Zakouma"
+            ]
+          },
+          {
+            "t": "Zakouma",
+            "a": [
+              "attivita|Waterholes at sunset||Zakouma"
+            ]
+          },
+          {
+            "t": "Zakouma",
+            "a": [
+              "attivita|Walking safari||Zakouma"
+            ]
+          },
+          {
+            "t": "Zakouma",
+            "a": [
+              "attivita|Game drive||Zakouma"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Flight to N'Djamena and return||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Lake Chad and Guera",
+        "days": 8,
+        "route": "N'Djamena (2) → Guera (3) → Lake Chad (2)",
+        "description": "An expedition for experienced travellers with a local operator, always checking security.",
+        "plan": [
+          {
+            "t": "Arrival in N'Djamena",
+            "a": [
+              "volo|Flight to N'Djamena||",
+              "info|Always check security||",
+              "alloggio|Hotel||N'Djamena"
+            ]
+          },
+          {
+            "t": "N'Djamena",
+            "a": [
+              "attivita|Market and national museum||N'Djamena"
+            ]
+          },
+          {
+            "t": "Guera",
+            "a": [
+              "transfer|Transfer to Guera||Guera",
+              "alloggio|Camp||Guera"
+            ]
+          },
+          {
+            "t": "Guera",
+            "a": [
+              "attivita|Granite mountains and villages||Guera"
+            ]
+          },
+          {
+            "t": "Guera",
+            "a": [
+              "attivita|Markets||Guera"
+            ]
+          },
+          {
+            "t": "Lake Chad",
+            "a": [
+              "transfer|Transfer to Lake Chad||Lake Chad",
+              "alloggio|Camp||Lake Chad"
+            ]
+          },
+          {
+            "t": "Lake Chad",
+            "a": [
+              "traghetto|Boat among the islands||Lake Chad"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to N'Djamena||",
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Many areas advised against: always check viaggiaresicuri.it.",
+      "Only with specialist operators and permits.",
+      "Yellow fever vaccination is required."
+    ],
+    "areas": [
+      {
+        "name": "Ennedi and Ounianga",
+        "description": "Rock arches, canyons, rock paintings and lakes in the desert.",
+        "highlights": [
+          "Aloba Arch",
+          "Guelta d'Archei",
+          "Lakes of Ounianga"
+        ],
+        "seasons": "OOBDXXXXXDOO",
+        "seasonNote": "November to February; check security."
+      },
+      {
+        "name": "Zakouma",
+        "description": "National park with large herds of buffalo, elephants and lions, managed by African Parks.",
+        "highlights": [
+          "Buffalo",
+          "Elephants",
+          "Camp Nomade"
+        ],
+        "seasons": "BBOOXXXXXXXB",
+        "seasonNote": "Open roughly December to June."
+      }
+    ]
+  },
+  "SD": {
+    "areas": [
+      {
+        "name": "Nubia (Meroë, Jebel Barkal)",
+        "description": "Pyramids and temples of the Black Pharaohs along the Nile.",
+        "highlights": [
+          "Meroë",
+          "Jebel Barkal",
+          "Naqa"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel advised against."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "No experiences to offer",
+        "description": "The country is not currently a tourist destination."
+      }
+    ],
+    "itineraries": [],
+    "agentTips": [
+      "Travel advised against: check viaggiaresicuri.it.",
+      "For Nubia, offer Aswan and Abu Simbel in Egypt instead."
+    ]
+  },
+  "SS": {
+    "areas": [
+      {
+        "name": "South Sudan",
+        "description": "The White Nile, the Sudd and the Mundari cattle camps.",
+        "highlights": [
+          "White Nile",
+          "Sudd",
+          "Mundari"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel advised against."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "No experiences to offer",
+        "description": "The country is not currently a tourist destination."
+      }
+    ],
+    "itineraries": [],
+    "agentTips": [
+      "Travel advised against: check viaggiaresicuri.it."
+    ]
+  },
+  "SO": {
+    "areas": [
+      {
+        "name": "Somalia and Somaliland",
+        "description": "Laas Geel, Hargeisa, Berbera and Mogadishu.",
+        "highlights": [
+          "Laas Geel",
+          "Hargeisa",
+          "Berbera"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel advised against."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "No experiences to offer",
+        "description": "The country is not currently a tourist destination."
+      }
+    ],
+    "itineraries": [],
+    "agentTips": [
+      "Travel advised against: check viaggiaresicuri.it.",
+      "Standard insurance does not cover the country."
+    ]
   }
 }

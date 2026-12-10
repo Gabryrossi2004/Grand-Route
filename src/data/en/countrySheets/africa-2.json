@@ -608,5 +608,403 @@
       "Covering clothing",
       "Cash is essential"
     ]
+  },
+  "ML": {
+    "tagline": "Timbuktu and the mud mosques of the Sahel: a unique heritage, currently inaccessible.",
+    "description": [
+      "Mali holds some of the most legendary places in Africa: Timbuktu with its mosques and manuscripts, the great mud mosque of Djenné and the Bandiagara Escarpment of the Dogon people.",
+      "For centuries the Niger River was the trade route between the Sahara and West Africa, and Malian music is known all over the world.",
+      "The security situation is extremely serious and the Italian Foreign Ministry advises against all travel.",
+      "This sheet is useful as a cultural reference."
+    ],
+    "facts": {
+      "capital": "Bamako",
+      "languages": "French and Bambara",
+      "currency": "West African CFA franc (XOF)",
+      "timezone": "1 hour behind Italy (2 hours during Italian summer time)",
+      "flight": "With one stop to Bamako",
+      "bestPeriod": "Not applicable at present",
+      "climate": "Sahelian and desert",
+      "plugs": "Type C and E, 220 V",
+      "driving": "Drive on the right",
+      "documents": "Travel advised against. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Timbuktu",
+        "description": "The city of 333 saints.",
+        "search": "Timbuctù"
+      },
+      {
+        "name": "Great Mosque of Djenné",
+        "description": "The largest mud building in the world.",
+        "search": "Grande moschea di Djenné"
+      },
+      {
+        "name": "Bandiagara Escarpment",
+        "description": "Dogon villages on the cliff.",
+        "search": "Falesia di Bandiagara"
+      },
+      {
+        "name": "Niger River",
+        "description": "The trade route.",
+        "search": "Niger (fiume)"
+      },
+      {
+        "name": "Tomb of Askia",
+        "description": "The mud pyramid of Gao.",
+        "search": "Tomba degli Askia"
+      },
+      {
+        "name": "Bamako",
+        "description": "The capital on the Niger.",
+        "search": "Bamako"
+      }
+    ],
+    "gettingAround": [
+      "Do not offer tourist trips at present"
+    ],
+    "food": [
+      "Tô, millet porridge",
+      "Riz gras",
+      "Mint tea"
+    ],
+    "tips": [
+      "Travel advised against by the Italian Foreign Ministry",
+      "No tourist proposals",
+      "Follow official advice"
+    ]
+  },
+  "NE": {
+    "tagline": "The Ténéré desert and Agadez: the legendary Sahara, currently advised against.",
+    "description": [
+      "Niger holds the purest Sahara: the Ténéré desert, the Aïr mountains and the city of Agadez with its UNESCO-listed mud minaret.",
+      "West Africa's giraffes live at Kouré, near the capital Niamey on the Niger River.",
+      "The security situation is very serious and the Italian Foreign Ministry advises against travel throughout the country.",
+      "This sheet is useful as a cultural reference."
+    ],
+    "facts": {
+      "capital": "Niamey",
+      "languages": "French; Hausa and Zarma widely spoken",
+      "currency": "West African CFA franc (XOF)",
+      "timezone": "Same time as Italy (1 hour behind during Italian summer time)",
+      "flight": "With one stop to Niamey",
+      "bestPeriod": "Not applicable at present",
+      "climate": "Desert and Sahelian",
+      "plugs": "Type A, B, C, D, E and F, 220 V",
+      "driving": "Drive on the right",
+      "documents": "Travel advised against. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Agadez",
+        "description": "The great mud mosque.",
+        "search": "Agadez"
+      },
+      {
+        "name": "Ténéré Desert",
+        "description": "The desert of deserts.",
+        "search": "Ténéré"
+      },
+      {
+        "name": "Aïr Mountains",
+        "description": "Volcanic massifs in the Sahara.",
+        "search": "Aïr"
+      },
+      {
+        "name": "Kouré giraffes",
+        "description": "The last giraffes of West Africa.",
+        "search": "Kouré"
+      },
+      {
+        "name": "Niger River at Niamey",
+        "description": "Life along the river.",
+        "search": "Niamey"
+      },
+      {
+        "name": "W National Park",
+        "description": "A cross-border savannah park.",
+        "search": "Parco nazionale W"
+      }
+    ],
+    "gettingAround": [
+      "Do not offer tourist trips at present"
+    ],
+    "food": [
+      "Rice with peanut sauces",
+      "Millet",
+      "Tea"
+    ],
+    "tips": [
+      "Travel advised against by the Italian Foreign Ministry",
+      "No tourist proposals",
+      "Follow official advice"
+    ]
+  },
+  "TD": {
+    "tagline": "The Ennedi, Lake Chad and Zakouma park: extreme nature in the heart of the Sahara.",
+    "description": [
+      "Chad is one of the least visited countries in the world, with extraordinary landscapes: the Ennedi massif with its rock arches and rock paintings, and the UNESCO-listed Ounianga lakes in the desert.",
+      "Zakouma park, revived thanks to conservation, is home to large herds of elephants and buffalo.",
+      "Much of the country is advised against for security reasons; trips run only with specialist operators.",
+      "For very experienced travellers; always check the Italian Foreign Ministry's advice."
+    ],
+    "facts": {
+      "capital": "N'Djamena",
+      "languages": "French and Arabic",
+      "currency": "Central African CFA franc (XAF)",
+      "timezone": "Same time as Italy (1 hour behind during Italian summer time)",
+      "flight": "With one stop to N'Djamena",
+      "bestPeriod": "November–February",
+      "climate": "Desert in the north, tropical in the south",
+      "plugs": "Type C, D, E and F, 220 V",
+      "driving": "Drive on the right",
+      "documents": "Passport, visa and yellow fever vaccination. Many areas advised against: check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Ennedi Massif",
+        "description": "Rock arches and rock paintings.",
+        "search": "Ennedi"
+      },
+      {
+        "name": "Lakes of Ounianga",
+        "description": "Coloured lakes in the Sahara.",
+        "search": "Laghi di Ounianga"
+      },
+      {
+        "name": "Zakouma National Park",
+        "description": "Elephants and savannah.",
+        "search": "Parco nazionale di Zakouma"
+      },
+      {
+        "name": "Lake Chad",
+        "description": "The great lake of the Sahel.",
+        "search": "Lago Ciad"
+      },
+      {
+        "name": "Tibesti",
+        "description": "Volcanoes in the desert.",
+        "search": "Tibesti"
+      },
+      {
+        "name": "Aloba Arch",
+        "description": "One of the tallest natural arches.",
+        "search": "Arco di Aloba"
+      }
+    ],
+    "gettingAround": [
+      "Only with specialist operators",
+      "Charter flights",
+      "4x4 with escort where necessary"
+    ],
+    "food": [
+      "Millet boule",
+      "Peanut sauces",
+      "Grilled meat"
+    ],
+    "tips": [
+      "Check the areas advised against",
+      "Permits required",
+      "Insurance with evacuation cover"
+    ]
+  },
+  "SD": {
+    "tagline": "The pyramids of Meroë and the Nubian Nile, in a country now at war.",
+    "description": [
+      "Sudan has more pyramids than Egypt: those of Meroë, in the Nubian desert, are among the most evocative archaeological sites in Africa.",
+      "Jebel Barkal, the sacred mountain of the Black Pharaohs, and the confluence of the White and Blue Nile at Khartoum tell a thousand-year-old story.",
+      "The ongoing conflict makes the country extremely dangerous and the Italian Foreign Ministry advises against all travel.",
+      "This sheet is useful as a cultural reference."
+    ],
+    "facts": {
+      "capital": "Khartoum",
+      "languages": "Arabic and English",
+      "currency": "Sudanese pound (SDG)",
+      "timezone": "1 hour ahead of Italy (same time during Italian summer time)",
+      "flight": "Connections suspended or very limited",
+      "bestPeriod": "Not applicable at present",
+      "climate": "Desert",
+      "plugs": "Type C and D, 230 V",
+      "driving": "Drive on the right",
+      "documents": "Travel advised against. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Pyramids of Meroë",
+        "description": "A royal necropolis in the desert.",
+        "search": "Piramidi di Meroe"
+      },
+      {
+        "name": "Jebel Barkal",
+        "description": "The sacred mountain.",
+        "search": "Jebel Barkal"
+      },
+      {
+        "name": "Confluence of the Nile",
+        "description": "The White Nile and the Blue Nile.",
+        "search": "Al-Mogran"
+      },
+      {
+        "name": "Naqa",
+        "description": "The Lion Temple.",
+        "search": "Naqa"
+      },
+      {
+        "name": "Suakin",
+        "description": "The coral city on the Red Sea.",
+        "search": "Suakin"
+      },
+      {
+        "name": "Old Dongola",
+        "description": "The medieval Nubian capital.",
+        "search": "Dongola Vecchia"
+      }
+    ],
+    "gettingAround": [
+      "Do not offer tourist trips at present"
+    ],
+    "food": [
+      "Ful medames",
+      "Kisra, thin flatbread",
+      "Karkadeh (hibiscus tea)"
+    ],
+    "tips": [
+      "Travel advised against by the Italian Foreign Ministry",
+      "No tourist proposals",
+      "Follow official advice"
+    ]
+  },
+  "SS": {
+    "tagline": "Great migrations and herding peoples in the world's youngest country, currently advised against.",
+    "description": [
+      "South Sudan, independent since 2011, is home to one of the largest antelope migrations in the world and to immense wetlands such as the Sudd along the White Nile.",
+      "Herding peoples such as the Mundari, who live in close contact with their cattle, have drawn photographers from all over the world.",
+      "The security situation is very serious and the Italian Foreign Ministry advises against travel.",
+      "This sheet is useful as a reference."
+    ],
+    "facts": {
+      "capital": "Juba",
+      "languages": "English; Juba Arabic widely spoken",
+      "currency": "South Sudanese pound (SSP)",
+      "timezone": "1 hour ahead of Italy (same time during Italian summer time)",
+      "flight": "With one stop to Juba",
+      "bestPeriod": "Not applicable at present",
+      "climate": "Tropical",
+      "plugs": "Type C and D, 230 V",
+      "driving": "Drive on the right",
+      "documents": "Travel advised against. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Sudd",
+        "description": "One of the largest wetlands in the world.",
+        "search": "Sudd"
+      },
+      {
+        "name": "Boma",
+        "description": "The park of the great migration.",
+        "search": "Parco nazionale di Boma"
+      },
+      {
+        "name": "Juba",
+        "description": "The capital on the White Nile.",
+        "search": "Giuba"
+      },
+      {
+        "name": "White Nile",
+        "description": "The great river.",
+        "search": "Nilo Bianco"
+      },
+      {
+        "name": "Nimule National Park",
+        "description": "Elephants along the Nile.",
+        "search": "Parco nazionale di Nimule"
+      },
+      {
+        "name": "Mundari people",
+        "description": "Herders and great herds of cattle.",
+        "search": "Mundari"
+      }
+    ],
+    "gettingAround": [
+      "Do not offer tourist trips at present"
+    ],
+    "food": [
+      "Kisra",
+      "Meat stews",
+      "River fish"
+    ],
+    "tips": [
+      "Travel advised against by the Italian Foreign Ministry",
+      "No tourist proposals",
+      "Follow official advice"
+    ]
+  },
+  "SO": {
+    "tagline": "Endless Indian Ocean coastline, in a country advised against for travellers for decades.",
+    "description": [
+      "Somalia has the longest coastline in mainland Africa, with Indian Ocean beaches and historic cities such as Mogadishu, once linked to Italy.",
+      "In the north, in the Somaliland region, are the Laas Geel rock paintings, among the best preserved on the continent.",
+      "The security situation is extremely serious and the Italian Foreign Ministry advises against all travel.",
+      "This sheet is useful as a reference."
+    ],
+    "facts": {
+      "capital": "Mogadishu",
+      "languages": "Somali and Arabic; Italian and English understood by some",
+      "currency": "Somali shilling (SOS); dollars widely used",
+      "timezone": "2 hours ahead of Italy (1 hour during Italian summer time)",
+      "flight": "Limited connections",
+      "bestPeriod": "Not applicable at present",
+      "climate": "Arid and hot",
+      "plugs": "Type C, 220 V",
+      "driving": "Drive on the right",
+      "documents": "Travel advised against. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Laas Geel",
+        "description": "Neolithic rock paintings.",
+        "search": "Laas Geel"
+      },
+      {
+        "name": "Mogadishu",
+        "description": "The capital on the ocean.",
+        "search": "Mogadiscio"
+      },
+      {
+        "name": "Berbera",
+        "description": "The historic port of the north.",
+        "search": "Berbera"
+      },
+      {
+        "name": "Hargeisa",
+        "description": "The money-changers' market.",
+        "search": "Hargeisa"
+      },
+      {
+        "name": "Lido Beach",
+        "description": "Mogadishu's beach.",
+        "search": "Spiaggia del Lido (Mogadiscio)"
+      },
+      {
+        "name": "Kismayo",
+        "description": "A coastal city in the south.",
+        "search": "Chisimaio"
+      }
+    ],
+    "gettingAround": [
+      "Do not offer tourist trips at present"
+    ],
+    "food": [
+      "Canjeero, spongy flatbread",
+      "Bariis iskukaris, spiced rice",
+      "Somali pasta"
+    ],
+    "tips": [
+      "Travel advised against by the Italian Foreign Ministry",
+      "No tourist proposals",
+      "Follow official advice"
+    ]
   }
 }
