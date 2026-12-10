@@ -1082,5 +1082,277 @@
       "Malaria prophylaxis",
       "Lodges to be booked well in advance"
     ]
+  },
+  "CG": {
+    "tagline": "Congo Basin forests and lowland gorillas in Odzala park.",
+    "description": [
+      "The Republic of the Congo holds some of the most intact forests in the Congo Basin. Odzala-Kokoua park is famous for western lowland gorillas and clearings frequented by forest elephants.",
+      "Brazzaville, on the Congo River opposite Kinshasa, has a calm atmosphere and interesting architecture.",
+      "Tourism is limited and focuses on high-end forest lodges.",
+      "For nature-loving travellers with a high budget."
+    ],
+    "facts": {
+      "capital": "Brazzaville",
+      "languages": "French; Lingala and Kituba",
+      "currency": "Central African CFA franc (XAF)",
+      "timezone": "Same time as Italy (1 hour behind during Italian summer time)",
+      "flight": "With one stop to Brazzaville",
+      "bestPeriod": "June–September",
+      "climate": "Equatorial",
+      "plugs": "Type C and E, 230 V",
+      "driving": "Drive on the right",
+      "documents": "Passport, visa and yellow fever vaccination. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Odzala-Kokoua",
+        "description": "Lowland gorillas.",
+        "search": "Parco nazionale di Odzala-Kokoua"
+      },
+      {
+        "name": "Brazzaville",
+        "description": "The Basilica of St Anne.",
+        "search": "Basilica di Sant'Anna (Brazzaville)"
+      },
+      {
+        "name": "Congo River",
+        "description": "Rapids and views.",
+        "search": "Congo (fiume)"
+      },
+      {
+        "name": "Pointe-Noire",
+        "description": "The city on the ocean.",
+        "search": "Pointe-Noire"
+      },
+      {
+        "name": "Conkouati-Douli",
+        "description": "A park between forest and sea.",
+        "search": "Parco nazionale di Conkouati-Douli"
+      },
+      {
+        "name": "Nouabalé-Ndoki",
+        "description": "Virgin forest.",
+        "search": "Parco nazionale di Nouabalé-Ndoki"
+      }
+    ],
+    "gettingAround": [
+      "Charter flights to the parks",
+      "Car with driver",
+      "River boats"
+    ],
+    "food": [
+      "Saka-saka, cassava leaves",
+      "River fish",
+      "Moambe"
+    ],
+    "tips": [
+      "Expensive lodges, to be booked well in advance",
+      "Malaria prophylaxis",
+      "Check the situation"
+    ]
+  },
+  "CD": {
+    "tagline": "Mountain gorillas, volcanoes and the great Congo River, in a country with very dangerous areas.",
+    "description": [
+      "The Democratic Republic of the Congo is the second-largest country in Africa, with immense nature: Virunga park with its mountain gorillas and the Nyiragongo volcano, the Congo River and endless forests.",
+      "Kahuzi-Biega park is home to eastern lowland gorillas, and the bonobo lives only here.",
+      "Many regions, especially in the east, are affected by conflict and the Italian Foreign Ministry advises against travel to large parts of the country.",
+      "This sheet is useful as a reference; always check the official advice."
+    ],
+    "facts": {
+      "capital": "Kinshasa",
+      "languages": "French; Lingala, Swahili and other languages",
+      "currency": "Congolese franc (CDF); dollars widely used",
+      "timezone": "In Kinshasa: same time as Italy (1 hour behind during Italian summer time)",
+      "flight": "With one stop to Kinshasa",
+      "bestPeriod": "June–September",
+      "climate": "Equatorial",
+      "plugs": "Type C, D and E, 220 V",
+      "driving": "Drive on the right",
+      "documents": "Passport, visa and yellow fever vaccination. Large areas advised against: check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Virunga National Park",
+        "description": "Mountain gorillas and volcanoes.",
+        "search": "Parco nazionale dei Virunga"
+      },
+      {
+        "name": "Nyiragongo",
+        "description": "The lava lake.",
+        "search": "Nyiragongo"
+      },
+      {
+        "name": "Kahuzi-Biega",
+        "description": "Eastern lowland gorillas.",
+        "search": "Parco nazionale di Kahuzi-Biega"
+      },
+      {
+        "name": "Congo River",
+        "description": "The deepest river in the world.",
+        "search": "Congo (fiume)"
+      },
+      {
+        "name": "Lola ya Bonobo",
+        "description": "The bonobo sanctuary.",
+        "search": "Lola ya Bonobo"
+      },
+      {
+        "name": "Kinshasa",
+        "description": "The metropolis on the river.",
+        "search": "Kinshasa"
+      }
+    ],
+    "gettingAround": [
+      "Only with specialist operators",
+      "Domestic flights",
+      "Very limited infrastructure"
+    ],
+    "food": [
+      "Moambe",
+      "Fufu",
+      "River fish"
+    ],
+    "tips": [
+      "Check the areas advised against",
+      "Malaria prophylaxis",
+      "Insurance with evacuation cover"
+    ]
+  },
+  "ST": {
+    "tagline": "Equatorial islands, cocoa plantations and deserted beaches.",
+    "description": [
+      "São Tomé and Príncipe is a small archipelago in the Gulf of Guinea, one of the most peaceful and least visited countries in Africa. The islands are covered in rainforest and historic cocoa and coffee plantations.",
+      "The roças, old colonial plantations, can be visited or house small hotels; Pico Cão Grande is a spectacular volcanic peak.",
+      "Príncipe, a biosphere reserve, offers deserted beaches and unspoilt nature; turtles nest on the beaches.",
+      "Ideal for travellers seeking peace and nature, 7–10 days."
+    ],
+    "facts": {
+      "capital": "São Tomé",
+      "languages": "Portuguese",
+      "currency": "Dobra (STN); euros accepted",
+      "timezone": "1 hour behind Italy (2 hours during Italian summer time)",
+      "flight": "With a stop in Lisbon",
+      "bestPeriod": "June–September and December–February",
+      "climate": "Humid equatorial",
+      "plugs": "Type C and F, 220 V",
+      "driving": "Drive on the right",
+      "documents": "Valid passport; usually no visa needed for short stays. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Pico Cão Grande",
+        "description": "The volcanic peak in the forest.",
+        "search": "Pico Cão Grande"
+      },
+      {
+        "name": "Príncipe Island",
+        "description": "A biosphere reserve.",
+        "search": "Isola di Príncipe"
+      },
+      {
+        "name": "Roça Agostinho Neto",
+        "description": "A colonial plantation.",
+        "search": "Roça Agostinho Neto"
+      },
+      {
+        "name": "Ilhéu das Rolas",
+        "description": "The islet on the equator.",
+        "search": "Ilhéu das Rolas"
+      },
+      {
+        "name": "Praia Banana",
+        "description": "Príncipe's signature beach.",
+        "search": "Praia Banana"
+      },
+      {
+        "name": "São Tomé City",
+        "description": "The cathedral and the fort.",
+        "search": "São Tomé (città)"
+      }
+    ],
+    "gettingAround": [
+      "Car with driver",
+      "Domestic flights between the two islands",
+      "Boats"
+    ],
+    "food": [
+      "Calulu, fish stew",
+      "São Tomé chocolate",
+      "Tropical fruit"
+    ],
+    "tips": [
+      "Consider malaria prophylaxis",
+      "Slow pace: 'leve leve'",
+      "Cash euros are useful"
+    ]
+  },
+  "AO": {
+    "tagline": "Mighty waterfalls, the Namib Desert and the Atlantic coast.",
+    "description": [
+      "Angola is a large country in southern Africa that is opening up to tourism. The Kalandula Falls are among the largest in Africa.",
+      "The coast offers the Namib Desert reaching all the way to the ocean, the Mussulo peninsula and lunar landscapes such as the Miradouro da Lua.",
+      "Luanda is an expensive, lively capital, while the south with the Serra da Leba has spectacular scenic roads.",
+      "For experienced travellers, often on extended business trips or overland itineraries."
+    ],
+    "facts": {
+      "capital": "Luanda",
+      "languages": "Portuguese",
+      "currency": "Angolan kwanza (AOA)",
+      "timezone": "Same time as Italy (1 hour behind during Italian summer time)",
+      "flight": "With one stop to Luanda",
+      "bestPeriod": "May–October",
+      "climate": "Tropical in the north, arid in the south",
+      "plugs": "Type C, 220 V",
+      "driving": "Drive on the right",
+      "documents": "Passport; Italian citizens usually need no visa for short tourist stays; yellow fever vaccination. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Kalandula Falls",
+        "description": "Among the largest waterfalls in Africa.",
+        "search": "Cascate di Kalandula"
+      },
+      {
+        "name": "Miradouro da Lua",
+        "description": "A lunar landscape on the coast.",
+        "search": "Miradouro da Lua"
+      },
+      {
+        "name": "Serra da Leba",
+        "description": "The hairpin road.",
+        "search": "Serra da Leba"
+      },
+      {
+        "name": "Mussulo Island",
+        "description": "Beaches off Luanda.",
+        "search": "Mussulo"
+      },
+      {
+        "name": "Iona National Park",
+        "description": "The Angolan Namib Desert.",
+        "search": "Parco nazionale di Iona"
+      },
+      {
+        "name": "Fortress of São Miguel",
+        "description": "Luanda's fort.",
+        "search": "Fortezza di São Miguel"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights",
+      "4x4 with driver",
+      "Huge distances"
+    ],
+    "food": [
+      "Muamba de galinha",
+      "Funge",
+      "Grilled fish"
+    ],
+    "tips": [
+      "Luanda is one of the most expensive cities in the world",
+      "Malaria prophylaxis",
+      "Difficult roads inland"
+    ]
   }
 }

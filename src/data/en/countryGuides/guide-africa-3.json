@@ -3315,5 +3315,732 @@
       "Complex, expensive logistics: only with specialist operators.",
       "Malaria prophylaxis."
     ]
+  },
+  "CG": {
+    "moreDescription": [
+      "The Congo (Brazzaville) is home to Odzala-Kokoua park, one of the best places in the world to meet western lowland gorillas from high-end lodges, as well as the great clearings (bais) with forest elephants. A niche, expensive destination; best time from June to September and from December to February."
+    ],
+    "areas": [
+      {
+        "name": "Odzala-Kokoua",
+        "description": "Lowland gorilla trekking, bais with forest elephants and river trips.",
+        "highlights": [
+          "Lowland gorillas",
+          "Forest elephants",
+          "Ngaga and Lango lodges"
+        ],
+        "seasons": "OOBDDOOOOBDO",
+        "seasonNote": "Easier in the dry seasons."
+      },
+      {
+        "name": "Brazzaville and Pointe-Noire",
+        "description": "The capital on the Congo River opposite Kinshasa, and the Atlantic coast.",
+        "highlights": [
+          "Congo River",
+          "Basilica of St Anne",
+          "Pointe-Noire"
+        ],
+        "seasons": "OOBDDOOOOBDO",
+        "seasonNote": "June to September."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Gorillas in Odzala",
+        "description": "Trekking with groups habituated to humans."
+      },
+      {
+        "name": "Congo River",
+        "description": "Sunset by the rapids."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Lowland gorillas",
+        "days": 8,
+        "route": "Brazzaville (1) → Odzala (6)",
+        "description": "With a specialist operator.",
+        "plan": [
+          {
+            "t": "Arrival in Brazzaville",
+            "a": [
+              "volo|Flight to Brazzaville||",
+              "alloggio|Hotel||Brazzaville"
+            ]
+          },
+          {
+            "t": "Odzala",
+            "a": [
+              "volo|Transfer to Odzala||Odzala",
+              "alloggio|Lodge in Odzala||Odzala",
+              "attivita|Forest bai||Odzala"
+            ]
+          },
+          {
+            "t": "Odzala",
+            "a": [
+              "attivita|Lowland gorilla trekking||Odzala"
+            ]
+          },
+          {
+            "t": "Odzala",
+            "a": [
+              "attivita|Bai with forest elephants||Odzala"
+            ]
+          },
+          {
+            "t": "Odzala",
+            "a": [
+              "traghetto|Canoe on the river||Odzala"
+            ]
+          },
+          {
+            "t": "Odzala",
+            "a": [
+              "attivita|Gorillas||Odzala"
+            ]
+          },
+          {
+            "t": "Odzala",
+            "a": [
+              "attivita|Forest||Odzala"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Brazzaville and Kinshasa",
+        "days": 4,
+        "route": "Brazzaville (2) → ferry across the Congo → Kinshasa (1)",
+        "description": "The two closest capitals in the world; only with local contacts and after checking security conditions.",
+        "plan": [
+          {
+            "t": "Arrival in Brazzaville",
+            "a": [
+              "volo|Flight to Brazzaville||",
+              "alloggio|Hotel||Brazzaville",
+              "attivita|Basilica of St Anne||Brazzaville"
+            ]
+          },
+          {
+            "t": "Brazzaville",
+            "a": [
+              "attivita|Congo rapids||Brazzaville"
+            ]
+          },
+          {
+            "t": "Kinshasa",
+            "a": [
+              "traghetto|Transfer to Kinshasa||Kinshasa",
+              "alloggio|Hotel in Kinshasa||Kinshasa",
+              "attivita|Check security||Kinshasa"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Atlantic coast",
+        "days": 6,
+        "route": "Pointe-Noire (3) → Conkouati-Douli (2)",
+        "description": "Beaches, sea turtles and Conkouati park with rehabilitated chimpanzees.",
+        "plan": [
+          {
+            "t": "Arrival in Pointe-Noire",
+            "a": [
+              "volo|Flight to Pointe-Noire||",
+              "alloggio|Seafront hotel||Pointe-Noire"
+            ]
+          },
+          {
+            "t": "Pointe-Noire",
+            "a": [
+              "attivita|Beach||Pointe-Noire"
+            ]
+          },
+          {
+            "t": "Pointe-Noire",
+            "a": [
+              "attivita|Diosso Gorge||Pointe-Noire"
+            ]
+          },
+          {
+            "t": "Conkouati-Douli",
+            "a": [
+              "transfer|Transfer to Conkouati-Douli||Conkouati-Douli",
+              "alloggio|Camp||Conkouati-Douli",
+              "attivita|Lagoon||Conkouati-Douli"
+            ]
+          },
+          {
+            "t": "Conkouati",
+            "a": [
+              "attivita|Rehabilitated chimpanzees||Conkouati"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "A visa is required; yellow fever vaccination is mandatory.",
+      "Charter flights to Odzala: high costs.",
+      "Check viaggiaresicuri.it."
+    ]
+  },
+  "CD": {
+    "areas": [
+      {
+        "name": "East (Virunga, Nyiragongo, Kahuzi-Biega)",
+        "description": "Gorillas and volcanoes, in currently unstable areas.",
+        "highlights": [
+          "Virunga",
+          "Nyiragongo",
+          "Kahuzi-Biega"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel advised against."
+      },
+      {
+        "name": "Kinshasa",
+        "description": "The capital on the Congo River and the Lola ya Bonobo sanctuary.",
+        "highlights": [
+          "Lola ya Bonobo",
+          "Congo River"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Check the situation."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Mountain gorillas",
+        "description": "Offer them in Rwanda or Uganda instead."
+      }
+    ],
+    "itineraries": [],
+    "agentTips": [
+      "Travel advised against: check viaggiaresicuri.it.",
+      "For gorillas, offer Rwanda or Uganda."
+    ]
+  },
+  "ST": {
+    "moreDescription": [
+      "São Tomé and Príncipe is a small archipelago in the Gulf of Guinea, one of the most peaceful destinations in Africa: rainforests, the volcanic peak of Cão Grande, old cocoa plantations (roças), beaches such as Praia Banana and a 'leve leve' (slowly, slowly) pace. Príncipe is a biosphere reserve with high-end eco-lodges. Best time from June to September and from December to February."
+    ],
+    "areas": [
+      {
+        "name": "São Tomé",
+        "description": "The colonial capital, the cocoa roças, Pico Cão Grande and the islet of Rolas on the equator.",
+        "highlights": [
+          "Roça Agostinho Neto",
+          "Pico Cão Grande",
+          "Ilhéu das Rolas",
+          "Chocolate"
+        ],
+        "seasons": "OOBDDOOOOBDO",
+        "seasonNote": "June to September (gravana, the dry season) and December–February."
+      },
+      {
+        "name": "Príncipe",
+        "description": "A wild island with beaches, forest and eco-lodges; turtles and whales.",
+        "highlights": [
+          "Praia Banana",
+          "Bom Bom",
+          "Roça Sundy",
+          "Whales"
+        ],
+        "seasons": "OOBDDOOOOBDO",
+        "seasonNote": "Humpback whales from July to October."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Cocoa tour",
+        "description": "From the roças to artisan chocolate."
+      },
+      {
+        "name": "The equator line",
+        "description": "On Ilhéu das Rolas."
+      },
+      {
+        "name": "Turtles on Príncipe",
+        "description": "From November to February."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "São Tomé and Príncipe",
+        "days": 10,
+        "route": "São Tomé (4) → Príncipe (5)",
+        "description": "Peaceful islands and nature.",
+        "plan": [
+          {
+            "t": "Arrival in São Tomé",
+            "a": [
+              "volo|Flight to São Tomé via Lisbon||",
+              "alloggio|Hotel in São Tomé||São Tomé",
+              "attivita|Colonial town||São Tomé"
+            ]
+          },
+          {
+            "t": "São Tomé",
+            "a": [
+              "attivita|Roça Agostinho Neto and cocoa||São Tomé"
+            ]
+          },
+          {
+            "t": "São Tomé",
+            "a": [
+              "attivita|Pico Cão Grande and São Nicolau waterfall||São Tomé"
+            ]
+          },
+          {
+            "t": "São Tomé",
+            "a": [
+              "attivita|Rolas Island and the equator line||Rolas"
+            ]
+          },
+          {
+            "t": "Príncipe",
+            "a": [
+              "volo|Transfer to Príncipe||Príncipe",
+              "alloggio|Eco-lodge||Príncipe",
+              "attivita|Beaches||Príncipe"
+            ]
+          },
+          {
+            "t": "Príncipe",
+            "a": [
+              "attivita|Banana Beach||Príncipe"
+            ]
+          },
+          {
+            "t": "Príncipe",
+            "a": [
+              "attivita|Roça Sundy||Príncipe"
+            ]
+          },
+          {
+            "t": "Príncipe",
+            "a": [
+              "traghetto|Boat along the coast||Príncipe"
+            ]
+          },
+          {
+            "t": "Príncipe",
+            "a": [
+              "attivita|Turtles (seasonal)||Príncipe"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Príncipe eco-luxury",
+        "days": 8,
+        "route": "São Tomé (1) → Príncipe (6)",
+        "description": "Sustainable lodges in the biosphere reserve, with turtles and pristine beaches.",
+        "plan": [
+          {
+            "t": "Arrival in São Tomé",
+            "a": [
+              "volo|Flight to São Tomé||",
+              "alloggio|Hotel||São Tomé"
+            ]
+          },
+          {
+            "t": "Príncipe",
+            "a": [
+              "volo|Transfer to Príncipe||Príncipe",
+              "alloggio|Luxury eco-lodge||Príncipe",
+              "attivita|Beach||Príncipe"
+            ]
+          },
+          {
+            "t": "Príncipe",
+            "a": [
+              "attivita|Banana Beach||Príncipe"
+            ]
+          },
+          {
+            "t": "Príncipe",
+            "a": [
+              "attivita|Roça Sundy and chocolate||Príncipe"
+            ]
+          },
+          {
+            "t": "Príncipe",
+            "a": [
+              "traghetto|Boat and snorkelling||Príncipe"
+            ]
+          },
+          {
+            "t": "Príncipe",
+            "a": [
+              "attivita|Forest trekking||Príncipe"
+            ]
+          },
+          {
+            "t": "Príncipe",
+            "a": [
+              "attivita|Relaxation||Príncipe"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "São Tomé chocolate",
+        "days": 6,
+        "route": "São Tomé (5)",
+        "description": "Crumbling cocoa plantations, Pico Cão Grande and Banana beach.",
+        "plan": [
+          {
+            "t": "Arrival in São Tomé",
+            "a": [
+              "volo|Flight to São Tomé||",
+              "alloggio|Hotel||São Tomé",
+              "attivita|Town||São Tomé"
+            ]
+          },
+          {
+            "t": "São Tomé",
+            "a": [
+              "attivita|Cocoa roças||São Tomé"
+            ]
+          },
+          {
+            "t": "São Tomé",
+            "a": [
+              "attivita|Claudio Corallo's chocolate workshop||São Tomé"
+            ]
+          },
+          {
+            "t": "São Tomé",
+            "a": [
+              "attivita|Pico Cão Grande||São Tomé"
+            ]
+          },
+          {
+            "t": "São Tomé",
+            "a": [
+              "attivita|Beach||São Tomé"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for short stays (check).",
+      "Flights via Lisbon; the flight to Príncipe is a small plane with limited baggage.",
+      "Malaria prophylaxis recommended."
+    ]
+  },
+  "AO": {
+    "moreDescription": [
+      "Angola is an emerging destination for curious travellers: the Kalandula Falls, among the largest in Africa, the canyons of the Miradouro da Lua, the hairpin road of the Serra da Leba, the Namib Desert in Iona park and the beaches near Luanda. Tourism is in its early days; best time from May to October."
+    ],
+    "areas": [
+      {
+        "name": "Luanda and the coast",
+        "description": "The capital with the Fortress of São Miguel, Mussulo Island and the Miradouro da Lua.",
+        "highlights": [
+          "Fortress of São Miguel",
+          "Mussulo",
+          "Miradouro da Lua"
+        ],
+        "seasons": "DDDDOOOOOODD",
+        "seasonNote": "May to October (cacimbo, cooler)."
+      },
+      {
+        "name": "Interior and south (Kalandula, Serra da Leba, Iona)",
+        "description": "The Kalandula Falls, the Serra da Leba and the Iona desert.",
+        "highlights": [
+          "Kalandula",
+          "Serra da Leba",
+          "Iona National Park",
+          "Tundavala"
+        ],
+        "seasons": "DDDDOOOOOODD",
+        "seasonNote": "May to October; the falls carry the most water from March to May."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Kalandula Falls",
+        "description": "An excursion from Luanda or Malanje."
+      },
+      {
+        "name": "Serra da Leba",
+        "description": "The most photographed road in the country."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Angola",
+        "days": 10,
+        "route": "Luanda (2) → Kalandula (2) → Lubango and Serra da Leba (3) → Namibe and Iona (2)",
+        "description": "May to October, with a local operator.",
+        "plan": [
+          {
+            "t": "Arrival in Luanda",
+            "a": [
+              "volo|Flight to Luanda||",
+              "alloggio|Hotel in Luanda||Luanda",
+              "attivita|Ilha and Marginal||Luanda"
+            ]
+          },
+          {
+            "t": "Luanda",
+            "a": [
+              "attivita|Fortress of São Miguel||Luanda"
+            ]
+          },
+          {
+            "t": "Kalandula",
+            "a": [
+              "transfer|Transfer to Kalandula||Kalandula",
+              "alloggio|Lodge||Kalandula",
+              "attivita|Kalandula Falls||Kalandula"
+            ]
+          },
+          {
+            "t": "Kalandula",
+            "a": [
+              "attivita|Pedras Negras||Kalandula"
+            ]
+          },
+          {
+            "t": "Lubango",
+            "a": [
+              "volo|Transfer to Lubango||Lubango",
+              "alloggio|Hotel in Lubango||Lubango",
+              "attivita|Christ the King||Lubango"
+            ]
+          },
+          {
+            "t": "Lubango",
+            "a": [
+              "attivita|Serra da Leba||Lubango"
+            ]
+          },
+          {
+            "t": "Lubango",
+            "a": [
+              "attivita|Tundavala||Lubango"
+            ]
+          },
+          {
+            "t": "Namibe",
+            "a": [
+              "transfer|Transfer to Namibe||Namibe",
+              "alloggio|Hotel||Namibe",
+              "attivita|Desert||Namibe"
+            ]
+          },
+          {
+            "t": "Iona",
+            "a": [
+              "attivita|Iona park and welwitschia||Iona"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Luanda and the coast",
+        "days": 7,
+        "route": "Luanda (2) → Mussulo (2) → Cabo Ledo (2)",
+        "description": "For those in Luanda on business or on a first visit: the city, the Mussulo lagoon and the surf beaches to the south.",
+        "plan": [
+          {
+            "t": "Arrival in Luanda",
+            "a": [
+              "volo|Flight to Luanda||",
+              "alloggio|Hotel||Luanda"
+            ]
+          },
+          {
+            "t": "Luanda",
+            "a": [
+              "attivita|City||Luanda"
+            ]
+          },
+          {
+            "t": "Mussulo",
+            "a": [
+              "traghetto|Transfer to Mussulo||Mussulo",
+              "alloggio|Resort||Mussulo",
+              "attivita|Lagoon||Mussulo"
+            ]
+          },
+          {
+            "t": "Mussulo",
+            "a": [
+              "attivita|Relaxation||Mussulo"
+            ]
+          },
+          {
+            "t": "Cabo Ledo",
+            "a": [
+              "transfer|Transfer to Cabo Ledo||Cabo Ledo",
+              "alloggio|Lodge||Cabo Ledo",
+              "attivita|Surfing||Cabo Ledo"
+            ]
+          },
+          {
+            "t": "Cabo Ledo",
+            "a": [
+              "attivita|Miradouro da Lua||Cabo Ledo"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Southern Angola by 4x4",
+        "days": 12,
+        "route": "Luanda (1) → Lubango (2) → Serra da Leba and Tundavala → Namibe (2) → Iona and the desert (4) → Lubango (2)",
+        "description": "An expedition for experienced travellers with a local guide: canyons, the Angolan Namib Desert and the Mucubal and Himba peoples.",
+        "plan": [
+          {
+            "t": "Arrival in Luanda",
+            "a": [
+              "volo|Flight to Luanda||",
+              "alloggio|Hotel||Luanda"
+            ]
+          },
+          {
+            "t": "Lubango",
+            "a": [
+              "volo|Transfer to Lubango||Lubango",
+              "alloggio|Hotel||Lubango",
+              "attivita|Christ the King||Lubango"
+            ]
+          },
+          {
+            "t": "Lubango",
+            "a": [
+              "attivita|Tundavala||Lubango"
+            ]
+          },
+          {
+            "t": "Serra da Leba",
+            "a": [
+              "attivita|Serra da Leba||Serra da Leba"
+            ]
+          },
+          {
+            "t": "Namibe",
+            "a": [
+              "transfer|Transfer to Namibe||Namibe",
+              "alloggio|Hotel||Namibe"
+            ]
+          },
+          {
+            "t": "Namibe",
+            "a": [
+              "attivita|Mucubal people||Namibe"
+            ]
+          },
+          {
+            "t": "Iona",
+            "a": [
+              "transfer|Transfer to Iona||Iona",
+              "alloggio|Camp||Iona",
+              "attivita|Desert||Iona"
+            ]
+          },
+          {
+            "t": "Iona",
+            "a": [
+              "attivita|Dunes by the sea||Iona"
+            ]
+          },
+          {
+            "t": "Iona",
+            "a": [
+              "attivita|Himba people||Iona"
+            ]
+          },
+          {
+            "t": "Iona",
+            "a": [
+              "attivita|Welwitschia||Iona"
+            ]
+          },
+          {
+            "t": "Lubango",
+            "a": [
+              "transfer|Transfer to Lubango||Lubango",
+              "alloggio|Hotel||Lubango"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians can enter without a visa for short tourist stays (check the rules).",
+      "Yellow fever vaccination mandatory; malaria prophylaxis.",
+      "Luanda is very expensive."
+    ]
   }
 }
