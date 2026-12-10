@@ -424,5 +424,786 @@
       "In pubs you order and pay at the bar",
       "Remember the ETA: without it you cannot travel"
     ]
+  },
+  "IE": {
+    "tagline": "Ocean cliffs, pubs with live music and a green like no other.",
+    "description": [
+      "Ireland is an island of dramatic landscapes and welcoming people. Dublin combines history and social life, from Trinity College and the Guinness Storehouse to the pubs of Temple Bar.",
+      "The west coast is the most spectacular: the Cliffs of Moher, the Burren, Connemara and the Wild Atlantic Way, a scenic route of over 2,500 kilometres.",
+      "The south offers the Ring of Kerry and colourful villages such as Kinsale; everywhere there are castles, abbeys and a thriving musical tradition.",
+      "Perfect for 7–10 day road trips along the Wild Atlantic Way, weekends in Dublin and study trips; suited to lovers of nature, music and authentic atmospheres."
+    ],
+    "facts": {
+      "capital": "Dublin",
+      "languages": "English and Irish (Gaelic)",
+      "currency": "Euro (EUR)",
+      "timezone": "One hour behind Italy",
+      "flight": "About 2 hours 45 minutes direct to Dublin",
+      "bestPeriod": "May–September",
+      "climate": "Oceanic: cool and changeable, with frequent but rarely heavy rain",
+      "plugs": "Type G, 230 V: an adapter is needed",
+      "driving": "Drive on the left; narrow country roads",
+      "documents": "Identity card valid for travel abroad or passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Cliffs of Moher",
+        "description": "Sheer cliffs over the Atlantic, more than 200 metres high.",
+        "search": "Scogliere di Moher"
+      },
+      {
+        "name": "Dublin",
+        "description": "Trinity College and the Book of Kells.",
+        "search": "Trinity College Dublino"
+      },
+      {
+        "name": "Ring of Kerry",
+        "description": "A scenic loop between lakes, mountains and sea.",
+        "search": "Ring of Kerry"
+      },
+      {
+        "name": "Connemara",
+        "description": "Moorland, lakes and Kylemore Abbey.",
+        "search": "Kylemore Abbey"
+      },
+      {
+        "name": "Rock of Cashel",
+        "description": "Medieval ruins on a hill in Tipperary.",
+        "search": "Rocca di Cashel"
+      },
+      {
+        "name": "Giant's Causeway",
+        "description": "The basalt columns in Northern Ireland.",
+        "search": "Giant's Causeway"
+      }
+    ],
+    "gettingAround": [
+      "A hire car is the best way to explore the west coast",
+      "Trains and buses between Dublin, Cork, Galway and Belfast",
+      "Organised day trips from Dublin",
+      "Ferries to the Aran Islands"
+    ],
+    "food": [
+      "Irish lamb stew",
+      "Smoked salmon and seafood",
+      "Soda bread",
+      "Guinness and Irish whiskey"
+    ],
+    "tips": [
+      "Dress in layers: the weather changes several times a day",
+      "Traditional music in pubs usually starts in the evening",
+      "Book an automatic car if you are not used to driving on the left",
+      "Northern Ireland follows UK rules"
+    ]
+  },
+  "IS": {
+    "tagline": "Glaciers, volcanoes, geysers and the northern lights: Iceland is nature in its purest form.",
+    "description": [
+      "Iceland is a young island in constant transformation, where fire and ice live side by side. The Golden Circle brings together Þingvellir National Park, the Strokkur geyser and Gullfoss waterfall in a single day.",
+      "The south coast offers black beaches, waterfalls such as Seljalandsfoss and Skógafoss, and the Jökulsárlón glacier lagoon, with icebergs drifting towards the sea.",
+      "In summer the sun hardly sets and you can spot whales and puffins; in winter the long nights are perfect for the northern lights.",
+      "Ideal for 8–10 day summer road trips around the island or short winter trips chasing the aurora; a destination for lovers of nature and photography."
+    ],
+    "facts": {
+      "capital": "Reykjavík",
+      "languages": "Icelandic; English spoken by almost everyone",
+      "currency": "Icelandic króna (ISK); cards are accepted everywhere",
+      "timezone": "One hour behind Italy (two hours behind during Italian summer time)",
+      "flight": "About 4 hours direct to Keflavík",
+      "bestPeriod": "June–August for nature and open roads; October–March for the northern lights",
+      "climate": "Subarctic oceanic: cool summers (10–15 °C), windy winters that are milder than expected",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right; F-roads in the mountains only with a 4x4 and in summer",
+      "documents": "Identity card valid for travel abroad or passport (Schengen country). Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Gullfoss",
+        "description": "The golden waterfall of the Golden Circle.",
+        "search": "Gullfoss"
+      },
+      {
+        "name": "Jökulsárlón",
+        "description": "A glacier lagoon with icebergs and seals.",
+        "search": "Jökulsárlón"
+      },
+      {
+        "name": "Seljalandsfoss",
+        "description": "A waterfall you can walk behind.",
+        "search": "Seljalandsfoss"
+      },
+      {
+        "name": "Reynisfjara beach",
+        "description": "Black sand and basalt columns near Vík.",
+        "search": "Reynisfjara"
+      },
+      {
+        "name": "Blue Lagoon",
+        "description": "Geothermal baths among lava fields.",
+        "search": "Laguna Blu Islanda"
+      },
+      {
+        "name": "Kirkjufell",
+        "description": "The most photographed mountain on the Snæfellsnes peninsula.",
+        "search": "Kirkjufell"
+      }
+    ],
+    "gettingAround": [
+      "Hire car for the Ring Road (Route 1) around the island",
+      "Guided excursions from Reykjavík to the Golden Circle and south coast",
+      "Domestic flights to Akureyri and the Westfjords",
+      "In winter, only with experience of driving on snow or on organised tours"
+    ],
+    "food": [
+      "Icelandic lamb",
+      "Ultra-fresh fish and langoustine soup",
+      "Skyr, the creamy dairy product",
+      "Rye bread baked in geothermal ground"
+    ],
+    "tips": [
+      "Always check the weather and roads on vedur.is and umferdin.is",
+      "The cost of living is very high: plan a generous budget",
+      "Never leave marked paths and keep away from the waves on black beaches",
+      "Tap water is excellent"
+    ]
+  },
+  "NO": {
+    "tagline": "Fjords, mountains and the midnight sun: Norway is the nature of the far north.",
+    "description": [
+      "Norway is famous for its fjords, deep inlets of sea between rock walls and waterfalls. The Geirangerfjord and Nærøyfjord are UNESCO World Heritage Sites and can be explored by boat or on a cruise.",
+      "Bergen, with the colourful houses of Bryggen, is the gateway to the fjords; Oslo combines art museums and modern architecture. The Flåm Railway is one of the most spectacular train journeys in the world.",
+      "Beyond the Arctic Circle, the Lofoten Islands and Tromsø offer the midnight sun in summer and the northern lights in winter.",
+      "Perfect for fjord cruises, week-long train and boat tours or winter trips to Lofoten and Tromsø; suited to couples, families and active travellers."
+    ],
+    "facts": {
+      "capital": "Oslo",
+      "languages": "Norwegian; English spoken by almost everyone",
+      "currency": "Norwegian krone (NOK); card payments everywhere",
+      "timezone": "Same time as Italy",
+      "flight": "About 2 hours 45 minutes direct to Oslo; 3 hours to Bergen",
+      "bestPeriod": "June–August for the fjords; December–March for the northern lights",
+      "climate": "Temperate on the coast thanks to the Gulf Stream, cold inland and in the north",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right; many automatic tolls and ferries that are part of the road network",
+      "documents": "Identity card valid for travel abroad or passport (Schengen country). Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Geirangerfjord",
+        "description": "The fjord of the Seven Sisters waterfalls.",
+        "search": "Geirangerfjord"
+      },
+      {
+        "name": "Bergen",
+        "description": "The Hanseatic quarter of Bryggen.",
+        "search": "Bryggen"
+      },
+      {
+        "name": "Lofoten Islands",
+        "description": "Fishing villages beneath sheer mountains.",
+        "search": "Reine Lofoten"
+      },
+      {
+        "name": "Flåm Railway",
+        "description": "The scenic train through mountains and waterfalls.",
+        "search": "Ferrovia di Flåm"
+      },
+      {
+        "name": "Preikestolen",
+        "description": "Pulpit Rock, 600 metres above the Lysefjord.",
+        "search": "Preikestolen"
+      },
+      {
+        "name": "Tromsø",
+        "description": "The Arctic capital of the northern lights.",
+        "search": "Tromsø"
+      }
+    ],
+    "gettingAround": [
+      "Scenic trains on the Oslo–Bergen line and the Flåmsbana",
+      "Boats and the Hurtigruten coastal ship along the coast",
+      "Hire car for the fjords, with many short ferry crossings",
+      "Domestic flights to the north and Lofoten"
+    ],
+    "food": [
+      "Salmon and Arctic cod",
+      "Brunost, the sweet brown cheese",
+      "Fresh prawns in Bergen",
+      "Norwegian waffles"
+    ],
+    "tips": [
+      "The cost of living is very high",
+      "Dress in layers even in summer",
+      "Alcohol is sold only in Vinmonopolet shops",
+      "In the summer months book ferries and fjord accommodation in advance"
+    ]
+  },
+  "FI": {
+    "tagline": "Endless lakes, saunas and the Lapland of Santa Claus and the northern lights.",
+    "description": [
+      "Finland is the land of a thousand lakes and forests, with a special relationship with nature and the sauna, found in almost every home.",
+      "Helsinki is a human-scale capital on the Baltic, with Nordic design, the Suomenlinna fortress and the harbour markets.",
+      "Finnish Lapland is a classic winter destination: Rovaniemi and Santa Claus Village, husky and reindeer safaris, and nights in glass igloos under the northern lights.",
+      "Ideal for 4–5 day trips to Lapland with families and children at Christmas, or summers among the lakes and Helsinki; pairs well with Estonia and Sweden."
+    ],
+    "facts": {
+      "capital": "Helsinki",
+      "languages": "Finnish and Swedish; English widely spoken",
+      "currency": "Euro (EUR)",
+      "timezone": "One hour ahead of Italy",
+      "flight": "About 3 hours direct to Helsinki; direct winter flights to Rovaniemi",
+      "bestPeriod": "December–March for snowy Lapland; June–August for lakes and white nights",
+      "climate": "Cold continental: long, snowy winters (down to −25 °C in Lapland), mild summers",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right; winter tyres mandatory in winter and watch out for reindeer",
+      "documents": "Identity card valid for travel abroad or passport (Schengen country). Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Rovaniemi",
+        "description": "Santa Claus Village on the Arctic Circle.",
+        "search": "Santa Claus Village"
+      },
+      {
+        "name": "Helsinki",
+        "description": "The white cathedral and Senate Square.",
+        "search": "Cattedrale di Helsinki"
+      },
+      {
+        "name": "Suomenlinna",
+        "description": "A UNESCO-listed sea fortress.",
+        "search": "Suomenlinna"
+      },
+      {
+        "name": "Saariselkä",
+        "description": "Northern lights and glass igloos in northern Lapland.",
+        "search": "Saariselkä"
+      },
+      {
+        "name": "Lakeland",
+        "description": "Savonlinna and Olavinlinna Castle.",
+        "search": "Olavinlinna"
+      },
+      {
+        "name": "Nuuksio National Park",
+        "description": "Forests and lakes half an hour from Helsinki.",
+        "search": "Parco nazionale di Nuuksio"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights and night trains between Helsinki and Lapland",
+      "Punctual, comfortable trains between southern cities",
+      "Organised excursions in Lapland by snowmobile, husky and reindeer",
+      "Ferries to Tallinn and Stockholm"
+    ],
+    "food": [
+      "Salmon and lake fish",
+      "Reindeer with mashed potato and lingonberries",
+      "Karelian pies of rye and rice",
+      "Wild berries and berry liqueurs"
+    ],
+    "tips": [
+      "In winter Lapland requires technical clothing (often provided by tours) and snow boots",
+      "The aurora is not guaranteed: it is best to stay at least 3–4 nights",
+      "Sauna is enjoyed without a swimsuit and in silence",
+      "Card payments everywhere"
+    ]
+  },
+  "NL": {
+    "tagline": "Canals, bicycles, tulips and the great masters of painting.",
+    "description": [
+      "The Netherlands is small but full of riches: Amsterdam, with its 17th-century canals, narrow houses and the Van Gogh Museum and Rijksmuseum, is one of the most fascinating cities in Europe.",
+      "In spring the tulip fields and Keukenhof gardens colour the countryside; Kinderdijk and Zaanse Schans show off the windmills that symbolise the country.",
+      "Rotterdam surprises with its contemporary architecture, while The Hague, Delft, Utrecht and Haarlem have compact historic centres, perfect for exploring by bike.",
+      "Perfect for city breaks in Amsterdam, spring trips among the tulips and 5–6 day tours of the art cities; pairs easily with Belgium."
+    ],
+    "facts": {
+      "capital": "Amsterdam (seat of government: The Hague)",
+      "languages": "Dutch; English spoken by almost everyone",
+      "currency": "Euro (EUR)",
+      "timezone": "Same time as Italy",
+      "flight": "About 2 hours direct to Amsterdam",
+      "bestPeriod": "Mid-April–May for the tulips; June–September for the weather",
+      "climate": "Oceanic: mild, windy and often rainy",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right; in cities public transport and bikes are better",
+      "documents": "Identity card valid for travel abroad or passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Amsterdam's canals",
+        "description": "The 17th-century canal ring, a UNESCO World Heritage Site.",
+        "search": "Canali di Amsterdam"
+      },
+      {
+        "name": "Rijksmuseum",
+        "description": "Rembrandt's Night Watch and Vermeer.",
+        "search": "Rijksmuseum"
+      },
+      {
+        "name": "Keukenhof",
+        "description": "The park of millions of tulips in spring.",
+        "search": "Keukenhof"
+      },
+      {
+        "name": "Kinderdijk",
+        "description": "Nineteen windmills along the canals.",
+        "search": "Kinderdijk"
+      },
+      {
+        "name": "Anne Frank House",
+        "description": "The hiding place of the world's most famous diary.",
+        "search": "Casa di Anna Frank"
+      },
+      {
+        "name": "Rotterdam",
+        "description": "Cube houses and the Markthal, cutting-edge architecture.",
+        "search": "Markthal Rotterdam"
+      }
+    ],
+    "gettingAround": [
+      "Frequent trains between all cities (pay with a contactless card)",
+      "Hire bikes: cycle lanes everywhere",
+      "Trams and boats in Amsterdam",
+      "A car is only useful for the countryside; parking is expensive in cities"
+    ],
+    "food": [
+      "Raw herring with onion",
+      "Gouda and Edam cheeses",
+      "Stroopwafels, caramel waffles",
+      "Chips with sauces"
+    ],
+    "tips": [
+      "Book museums and the Anne Frank House online",
+      "Watch out for cycle lanes: bikes have right of way",
+      "Many places do not accept cash",
+      "The weather changes quickly: bring a windproof jacket"
+    ]
+  },
+  "DE": {
+    "tagline": "Lively cities, fairy-tale castles and Christmas markets in the heart of Europe.",
+    "description": [
+      "Germany is a country of very different cities: creative Berlin, full of recent history, elegant Bavarian Munich, Hamburg on its harbour and Cologne with its Gothic cathedral.",
+      "The Romantic Road runs through medieval towns such as Rothenburg ob der Tauber to Neuschwanstein Castle, while the Rhine Valley is a succession of vineyards and castles.",
+      "The Bavarian Alps, the Black Forest and the lakes offer nature in every season; in December the Christmas markets are a classic for group travel.",
+      "Ideal for city breaks in Berlin and Munich, tours of the Romantic Road, Rhine cruises and Christmas markets in December; very popular with groups and families."
+    ],
+    "facts": {
+      "capital": "Berlin",
+      "languages": "German",
+      "currency": "Euro (EUR)",
+      "timezone": "Same time as Italy",
+      "flight": "About 1 hour 45 minutes direct to Berlin or Munich; also reachable by train or car",
+      "bestPeriod": "May–September; late November–December for the Christmas markets",
+      "climate": "Temperate continental: pleasant summers, cold winters",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right; toll-free motorways, low-emission zones in cities requiring a sticker",
+      "documents": "Identity card valid for travel abroad or passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Brandenburg Gate",
+        "description": "The symbol of reunified Berlin.",
+        "search": "Porta di Brandeburgo"
+      },
+      {
+        "name": "Neuschwanstein Castle",
+        "description": "The fairy-tale castle of Ludwig II of Bavaria.",
+        "search": "Castello di Neuschwanstein"
+      },
+      {
+        "name": "Cologne Cathedral",
+        "description": "The great Gothic cathedral on the Rhine.",
+        "search": "Duomo di Colonia"
+      },
+      {
+        "name": "Rothenburg ob der Tauber",
+        "description": "An intact medieval town on the Romantic Road.",
+        "search": "Rothenburg ob der Tauber"
+      },
+      {
+        "name": "Munich",
+        "description": "Marienplatz, beer halls and art museums.",
+        "search": "Marienplatz"
+      },
+      {
+        "name": "Rhine Valley",
+        "description": "Vineyards, castles and the Lorelei rock.",
+        "search": "Valle del Reno"
+      }
+    ],
+    "gettingAround": [
+      "High-speed ICE trains between the main cities",
+      "Hire car for the Romantic Road and the Black Forest",
+      "Excellent public transport in cities",
+      "River cruises on the Rhine and the Danube"
+    ],
+    "food": [
+      "Sausages and sauerkraut, pretzels and beer",
+      "Bavarian pork knuckle",
+      "Berlin currywurst",
+      "Black Forest gateau and strudel"
+    ],
+    "tips": [
+      "Many shops are closed on Sundays",
+      "At the Christmas markets you pay a deposit on the mulled wine mug",
+      "Some places accept cash only",
+      "Train tickets are cheaper when bought in advance"
+    ]
+  },
+  "AT": {
+    "tagline": "Imperial Vienna, Mozart's Salzburg and Alpine lakes among the mountains.",
+    "description": [
+      "Austria combines imperial elegance and Alpine nature. Vienna, with Schönbrunn Palace, the Hofburg, historic coffee houses and classical music, is one of Europe's most refined capitals.",
+      "Salzburg, Mozart's birthplace, is a Baroque jewel at the foot of the Alps; nearby, the Salzkammergut offers lakes and villages such as Hallstatt.",
+      "Innsbruck and the Tyrol are a paradise for skiing in winter and hiking in summer, while the Wachau along the Danube is a land of vineyards and abbeys.",
+      "Perfect for weekends in Vienna, Vienna–Salzburg–Hallstatt tours, ski weeks in the Tyrol and summers in the mountains; close by and easy to reach by car too."
+    ],
+    "facts": {
+      "capital": "Vienna",
+      "languages": "German",
+      "currency": "Euro (EUR)",
+      "timezone": "Same time as Italy",
+      "flight": "About 1 hour 30 minutes direct to Vienna; easily reached by car or train",
+      "bestPeriod": "May–September; December for the Christmas markets and January–March for skiing",
+      "climate": "Continental and Alpine: pleasant summers, cold and snowy winters in the mountains",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right; a vignette (also digital) is required for motorways",
+      "documents": "Identity card valid for travel abroad or passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Schönbrunn Palace",
+        "description": "The Habsburgs' summer residence and its gardens.",
+        "search": "Castello di Schönbrunn"
+      },
+      {
+        "name": "Hallstatt",
+        "description": "The lakeside village among the mountains of the Salzkammergut.",
+        "search": "Hallstatt"
+      },
+      {
+        "name": "Salzburg",
+        "description": "The fortress, the Baroque centre and Mozart's house.",
+        "search": "Fortezza di Hohensalzburg"
+      },
+      {
+        "name": "St Stephen's Cathedral",
+        "description": "The Gothic cathedral in the heart of Vienna.",
+        "search": "Duomo di Santo Stefano Vienna"
+      },
+      {
+        "name": "Innsbruck",
+        "description": "The Golden Roof and the Alps just a cable car ride away.",
+        "search": "Tettuccio d'Oro"
+      },
+      {
+        "name": "Wachau",
+        "description": "Vineyards and Melk Abbey along the Danube.",
+        "search": "Abbazia di Melk"
+      }
+    ],
+    "gettingAround": [
+      "Comfortable, punctual ÖBB trains between Vienna, Salzburg and Innsbruck",
+      "Hire car for the lakes and Alpine valleys",
+      "Trams and metro in Vienna",
+      "Danube boats in the Wachau"
+    ],
+    "food": [
+      "Wiener Schnitzel",
+      "Sachertorte and apple strudel",
+      "Knödel dumplings and Tyrolean cheeses",
+      "Viennese coffee in historic coffee houses"
+    ],
+    "tips": [
+      "Buy the motorway vignette before entering Austria",
+      "Book concerts and the Spanish Riding School in advance",
+      "Hallstatt is very crowded: go in the evening or early morning",
+      "Tip 5–10% at restaurants"
+    ]
+  },
+  "CZ": {
+    "tagline": "Prague of a hundred spires, Bohemian castles and some of the world's best beer.",
+    "description": [
+      "The Czech Republic is the ideal destination for a weekend or a tour of Central Europe. Prague enchants with Charles Bridge, the Castle, Old Town Square and the astronomical clock.",
+      "Beyond the capital lie Český Krumlov, a medieval town on a bend of the Vltava, and the spa towns of Karlovy Vary and Mariánské Lázně.",
+      "Moravia, with its vineyards and the city of Brno, and the castles scattered across the countryside complete a trip rich in history at still affordable prices.",
+      "Ideal for long weekends and group or school trips to Prague, also combined with Vienna and Budapest; prices are still good value."
+    ],
+    "facts": {
+      "capital": "Prague",
+      "languages": "Czech; English and German widely spoken",
+      "currency": "Czech koruna (CZK)",
+      "timezone": "Same time as Italy",
+      "flight": "About 1 hour 40 minutes direct to Prague",
+      "bestPeriod": "May–September; December for the Christmas markets",
+      "climate": "Continental: hot summers, cold winters",
+      "plugs": "Type C and E, 230 V: small Italian plugs work",
+      "driving": "Drive on the right; an electronic vignette is required for motorways",
+      "documents": "Identity card valid for travel abroad or passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Charles Bridge",
+        "description": "The Gothic bridge lined with statues over the Vltava.",
+        "search": "Ponte Carlo"
+      },
+      {
+        "name": "Prague Castle",
+        "description": "The complex with St Vitus Cathedral.",
+        "search": "Castello di Praga"
+      },
+      {
+        "name": "Old Town Square",
+        "description": "The astronomical clock and the Týn Church.",
+        "search": "Orologio astronomico di Praga"
+      },
+      {
+        "name": "Český Krumlov",
+        "description": "A medieval town and castle on the Vltava.",
+        "search": "Český Krumlov"
+      },
+      {
+        "name": "Karlovy Vary",
+        "description": "The spa town of colonnades.",
+        "search": "Karlovy Vary"
+      },
+      {
+        "name": "Kutná Hora",
+        "description": "St Barbara's Cathedral and the Sedlec Ossuary.",
+        "search": "Ossario di Sedlec"
+      }
+    ],
+    "gettingAround": [
+      "Efficient trams and metro in Prague",
+      "Trains and buses to Český Krumlov and Karlovy Vary",
+      "Hire car for the Bohemian countryside",
+      "Organised day trips from Prague"
+    ],
+    "food": [
+      "Goulash with knedlíky (bread dumplings)",
+      "Roast duck with red cabbage",
+      "Trdelník, the rolled pastry",
+      "Pilsner beer"
+    ],
+    "tips": [
+      "Change money only at banks or withdraw cash: avoid exchange booths in the centre",
+      "Prague's centre is easy to explore on foot",
+      "Tip 10% at restaurants",
+      "Visit Charles Bridge at dawn to avoid the crowds"
+    ]
+  },
+  "MT": {
+    "tagline": "Crystal-clear sea, prehistoric temples and the Knights' city an hour from Sicily.",
+    "description": [
+      "Malta is a small archipelago with an immense history: megalithic temples older than the pyramids, fortresses of the Knights of St John and a Baroque capital, Valletta, a UNESCO World Heritage Site.",
+      "Mdina, the silent city, and the Three Cities tell of centuries of sieges and trade; bays such as the Blue Lagoon on Comino offer turquoise sea.",
+      "Gozo, the sister island, is more rural and peaceful. Malta is also a very popular destination for learning English.",
+      "Perfect for sunny weekends even in winter, English study holidays and summer beach stays; very close to Italy."
+    ],
+    "facts": {
+      "capital": "Valletta",
+      "languages": "Maltese and English; Italian is understood by many",
+      "currency": "Euro (EUR)",
+      "timezone": "Same time as Italy",
+      "flight": "About 1 hour 30 minutes direct from many Italian cities; ferry from Pozzallo",
+      "bestPeriod": "May–October for the beach; all year for sightseeing",
+      "climate": "Mediterranean: hot summers, very mild winters",
+      "plugs": "Type G, 230 V: an adapter is needed",
+      "driving": "Drive on the left",
+      "documents": "Identity card valid for travel abroad or passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Valletta",
+        "description": "St John's Co-Cathedral with its Caravaggios.",
+        "search": "Concattedrale di San Giovanni La Valletta"
+      },
+      {
+        "name": "Mdina",
+        "description": "The fortified city of silent streets.",
+        "search": "Mdina"
+      },
+      {
+        "name": "Blue Lagoon, Comino",
+        "description": "Turquoise waters between Malta and Gozo.",
+        "search": "Laguna Blu Comino"
+      },
+      {
+        "name": "Ħaġar Qim",
+        "description": "Megalithic temples by the sea.",
+        "search": "Ħaġar Qim"
+      },
+      {
+        "name": "Gozo",
+        "description": "The Citadel of Victoria and Ramla Bay.",
+        "search": "Cittadella Gozo"
+      },
+      {
+        "name": "Marsaxlokk",
+        "description": "A fishing village with colourful luzzu boats.",
+        "search": "Marsaxlokk"
+      }
+    ],
+    "gettingAround": [
+      "Public buses covering the whole island",
+      "Ferries and boats to Gozo and Comino",
+      "Taxis and ride-hailing apps",
+      "Hire car (driving on the left) for more freedom"
+    ],
+    "food": [
+      "Pastizzi filled with ricotta or peas",
+      "Rabbit stew (fenkata)",
+      "Ftira, Gozo's filled bread",
+      "Fresh fish such as lampuki"
+    ],
+    "tips": [
+      "Summer is very hot: sightseeing in the morning, beach in the afternoon",
+      "The Blue Lagoon is extremely crowded in August",
+      "Distances are short but traffic can be heavy",
+      "Bring an adapter for British-style sockets"
+    ]
+  },
+  "TR": {
+    "tagline": "Between Europe and Asia: bazaars, mosques, balloons over Cappadocia and turquoise coasts.",
+    "description": [
+      "Turkey is a bridge between continents and civilisations. Istanbul, on the Bosphorus, brings together Hagia Sophia, the Blue Mosque, Topkapı Palace and the Grand Bazaar in a unique atmosphere.",
+      "Cappadocia is a lunar landscape of fairy chimneys, underground cities and rock-cut churches, best flown over at dawn in a hot-air balloon. Pamukkale amazes with its white limestone pools.",
+      "The Aegean and Mediterranean coast is home to Ephesus, one of the best-preserved Roman cities, and turquoise bays to discover by gulet.",
+      "Ideal for classic 8–10 day tours of Istanbul–Cappadocia–Pamukkale–Ephesus, city breaks in Istanbul or gulet cruises along the coast; excellent value for money."
+    ],
+    "facts": {
+      "capital": "Ankara",
+      "languages": "Turkish; English widely spoken in tourist areas",
+      "currency": "Turkish lira (TRY)",
+      "timezone": "Two hours ahead of Italy (one hour ahead during Italian summer time)",
+      "flight": "About 2 hours 30 minutes direct to Istanbul",
+      "bestPeriod": "April–June and September–October",
+      "climate": "Mediterranean on the coasts, continental in Anatolia: cold winters in Cappadocia",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right; in Istanbul public transport is better",
+      "documents": "An identity card valid for travel abroad or a passport is usually enough for short tourist stays. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Hagia Sophia",
+        "description": "Basilica, mosque and symbol of Istanbul.",
+        "search": "Santa Sofia Istanbul"
+      },
+      {
+        "name": "Cappadocia",
+        "description": "Fairy chimneys and hot-air balloon flights at dawn.",
+        "search": "Cappadocia"
+      },
+      {
+        "name": "Pamukkale",
+        "description": "The white travertine terraces and Hierapolis.",
+        "search": "Pamukkale"
+      },
+      {
+        "name": "Ephesus",
+        "description": "The Library of Celsus and the Roman city.",
+        "search": "Biblioteca di Celso"
+      },
+      {
+        "name": "Blue Mosque",
+        "description": "Sultan Ahmed's mosque with its blue tiles.",
+        "search": "Moschea Blu"
+      },
+      {
+        "name": "Grand Bazaar",
+        "description": "One of the largest covered markets in the world.",
+        "search": "Gran Bazar di Istanbul"
+      }
+    ],
+    "gettingAround": [
+      "Cheap domestic flights from Istanbul to Cappadocia, Izmir and Antalya",
+      "Comfortable long-distance coaches",
+      "Trams, metro and Bosphorus ferries in Istanbul",
+      "Hire car for the coast"
+    ],
+    "food": [
+      "Kebabs and meze (starters)",
+      "Baklava and Turkish delight",
+      "Turkish tea and coffee",
+      "Pide and lahmacun"
+    ],
+    "tips": [
+      "In mosques cover shoulders and legs; women need a headscarf",
+      "Haggling at the bazaar is part of the experience",
+      "Book the balloon flight in advance (it depends on the weather)",
+      "Tip 5–10% at restaurants"
+    ]
+  },
+  "IT": {
+    "tagline": "Art, landscapes and food without equal: Italy for clients who dream of it.",
+    "description": [
+      "Italy has more UNESCO sites than any other country: Rome, Florence and Venice are among the most visited art cities, but every region has villages, churches and museums of great value.",
+      "The landscape changes with every hour on the road: the Dolomites, the northern lakes, the Tuscan hills, the Amalfi Coast, the Cinque Terre and islands such as Sicily and Sardinia.",
+      "Food and wine are part of the journey: from trattorias to markets, from wineries to masserie, every area has its own specialities.",
+      "Ideal for foreign or Italian clients looking for regional tours, food and wine, art cities and beach or mountain holidays, in every season."
+    ],
+    "facts": {
+      "capital": "Rome",
+      "languages": "Italian",
+      "currency": "Euro (EUR)",
+      "timezone": "Italian time (UTC+1, UTC+2 in summer)",
+      "flight": "Domestic travel: fast trains and flights connect the whole country",
+      "bestPeriod": "April–June and September–October; August for the beach, winter for skiing",
+      "climate": "Mediterranean on the coasts and in the south, continental in the Po Valley, Alpine in the mountains",
+      "plugs": "Type C, F and L, 230 V",
+      "driving": "Drive on the right; restricted traffic zones (ZTL) in historic centres must be respected",
+      "documents": "No special documents for Italian citizens; for foreign clients check the entry requirements"
+    },
+    "places": [
+      {
+        "name": "Colosseum",
+        "description": "The amphitheatre that symbolises ancient Rome.",
+        "search": "Colosseo"
+      },
+      {
+        "name": "Florence",
+        "description": "Brunelleschi's Duomo and the Uffizi.",
+        "search": "Cattedrale di Santa Maria del Fiore"
+      },
+      {
+        "name": "Venice",
+        "description": "St Mark's Square and the canals.",
+        "search": "Piazza San Marco"
+      },
+      {
+        "name": "Amalfi Coast",
+        "description": "Positano, Amalfi and Ravello perched above the sea.",
+        "search": "Positano"
+      },
+      {
+        "name": "Dolomites",
+        "description": "The Tre Cime di Lavaredo and the Alpine passes.",
+        "search": "Tre Cime di Lavaredo"
+      },
+      {
+        "name": "Cinque Terre",
+        "description": "Colourful villages and paths through the vineyards.",
+        "search": "Cinque Terre"
+      }
+    ],
+    "gettingAround": [
+      "High-speed trains between the big cities",
+      "Hire car for countryside, lakes and villages",
+      "Ferries to islands, lakes and coastlines",
+      "Domestic flights to Sicily and Sardinia"
+    ],
+    "food": [
+      "Neapolitan pizza and fresh pasta",
+      "PDO cheeses and cured meats",
+      "Artisan gelato",
+      "Wines from every region"
+    ],
+    "tips": [
+      "Book the Colosseum, Uffizi and Last Supper online",
+      "Watch out for ZTL zones in historic centres",
+      "Many state museums are free on the first Sunday of the month",
+      "In August some businesses in the cities close for holidays"
+    ]
   }
 }

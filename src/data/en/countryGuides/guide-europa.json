@@ -2107,5 +2107,3093 @@
       "The pound is the currency: cards are accepted everywhere, even for small amounts.",
       "Sockets are type G: an adapter is needed."
     ]
+  },
+  "IE": {
+    "moreDescription": [
+      "Ireland is the ideal destination for a 7–10 day fly & drive: Dublin with its pubs and Guinness, the west coast with the Cliffs of Moher, the Burren, Connemara, the Ring of Kerry and the Dingle Peninsula, plus castles. The climate is mild and rainy all year: the best season is May to September, with very long days. It is often combined with Northern Ireland (Belfast and the Giant's Causeway), which is part of the United Kingdom."
+    ],
+    "morePlaces": [
+      {
+        "name": "Dingle Peninsula",
+        "description": "Scenic roads, colourful villages and the Slea Head Drive.",
+        "search": "Slea Head Drive"
+      },
+      {
+        "name": "Kilkenny",
+        "description": "A medieval city with its castle and historic pubs.",
+        "search": "Kilkenny Castle"
+      },
+      {
+        "name": "Aran Islands",
+        "description": "Stony islands with the cliff-top fort of Dún Aonghasa.",
+        "search": "Dún Aonghasa"
+      },
+      {
+        "name": "Glendalough",
+        "description": "A medieval monastery among the lakes of the Wicklow Mountains.",
+        "search": "Glendalough"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Dublin and the east (Wicklow, Boyne)",
+        "description": "Dublin with Trinity College and the Book of Kells, the Guinness Storehouse and Temple Bar; the Wicklow Mountains with Glendalough; the Boyne Valley with Newgrange.",
+        "highlights": [
+          "Trinity College",
+          "Guinness Storehouse",
+          "Temple Bar",
+          "Glendalough",
+          "Newgrange"
+        ],
+        "seasons": "DDBBOOOOBBDB",
+        "seasonNote": "Can be visited all year; St Patrick's Day in March."
+      },
+      {
+        "name": "South-west (Kerry, Cork, Dingle)",
+        "description": "The Ring of Kerry, Killarney National Park, the Dingle Peninsula, Cork and Kinsale, Blarney Castle.",
+        "highlights": [
+          "Ring of Kerry",
+          "Killarney",
+          "Dingle",
+          "Kinsale",
+          "Blarney"
+        ],
+        "seasons": "DDDBOOOOBDDD",
+        "seasonNote": "May to September."
+      },
+      {
+        "name": "West (Galway, Cliffs of Moher, Burren, Connemara)",
+        "description": "The Cliffs of Moher, the karst landscape of the Burren, lively Galway, the Aran Islands and Connemara with Kylemore Abbey.",
+        "highlights": [
+          "Cliffs of Moher",
+          "Burren",
+          "Galway",
+          "Aran Islands",
+          "Kylemore Abbey"
+        ],
+        "seasons": "DDDBOOOOBDDD",
+        "seasonNote": "May to September; wind and rain are common all year."
+      },
+      {
+        "name": "North-west (Donegal, Sligo)",
+        "description": "The wildest coast, with the Slieve League cliffs and the beaches of Donegal.",
+        "highlights": [
+          "Slieve League",
+          "Glenveagh",
+          "Sligo"
+        ],
+        "seasons": "DDDBOOOOBDDD",
+        "seasonNote": "May to September."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Pub music night",
+        "description": "Live traditional music in Dublin, Galway or Doolin."
+      },
+      {
+        "name": "Guinness Storehouse",
+        "description": "The story of the stout, with a pint at the Gravity Bar."
+      },
+      {
+        "name": "Ring of Kerry",
+        "description": "The scenic day drive by car or coach."
+      },
+      {
+        "name": "A night in a castle",
+        "description": "Castle hotels such as Ashford or Dromoland."
+      },
+      {
+        "name": "Whiskey distilleries",
+        "description": "Tours and tastings in Dublin or Midleton."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Ireland",
+        "days": 8,
+        "route": "Dublin (2) → Kilkenny → Cork (1) → Killarney (2) → Cliffs of Moher → Galway (2)",
+        "description": "Fly & drive from May to September.",
+        "plan": [
+          {
+            "t": "Arrival in Dublin",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Dublin||Dublin",
+              "attivita|Temple Bar||Dublin"
+            ]
+          },
+          {
+            "t": "Dublin",
+            "a": [
+              "attivita|Trinity College and the Book of Kells||Dublin",
+              "attivita|Guinness Storehouse||Dublin"
+            ]
+          },
+          {
+            "t": "Kilkenny and Cork",
+            "a": [
+              "attivita|Kilkenny Castle||Kilkenny",
+              "attivita|Rock of Cashel||Cashel",
+              "alloggio|Hotel in Cork||Cork"
+            ]
+          },
+          {
+            "t": "Killarney",
+            "a": [
+              "attivita|Blarney Castle||Blarney",
+              "transfer|Transfer to Killarney||Killarney",
+              "alloggio|Hotel in Killarney||Killarney"
+            ]
+          },
+          {
+            "t": "Ring of Kerry",
+            "a": [
+              "attivita|Ring of Kerry||Kerry"
+            ]
+          },
+          {
+            "t": "Cliffs of Moher and Galway",
+            "a": [
+              "attivita|Cliffs of Moher||Moher",
+              "attivita|The Burren||Burren",
+              "alloggio|Hotel in Galway||Galway"
+            ]
+          },
+          {
+            "t": "Galway",
+            "a": [
+              "attivita|Galway and pub music||Galway"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Dublin||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The two Irelands",
+        "days": 10,
+        "route": "Dublin (2) → Galway (2) → Connemara (1) → Donegal (1) → Giant's Causeway (1) → Belfast (2)",
+        "description": "The Republic and Northern Ireland.",
+        "plan": [
+          {
+            "t": "Arrival in Dublin",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Dublin||Dublin",
+              "attivita|Temple Bar||Dublin"
+            ]
+          },
+          {
+            "t": "Dublin",
+            "a": [
+              "attivita|Trinity College and Guinness||Dublin"
+            ]
+          },
+          {
+            "t": "Galway",
+            "a": [
+              "transfer|Transfer to Galway||Galway",
+              "alloggio|Hotel in Galway||Galway",
+              "attivita|Galway town centre||Galway"
+            ]
+          },
+          {
+            "t": "Aran Islands",
+            "a": [
+              "traghetto|Inis Mór by bike and Dún Aonghasa||Aran"
+            ]
+          },
+          {
+            "t": "Connemara",
+            "a": [
+              "attivita|Kylemore Abbey and Connemara||Connemara",
+              "alloggio|Hotel in Connemara||Connemara"
+            ]
+          },
+          {
+            "t": "Donegal",
+            "a": [
+              "transfer|Transfer to Donegal||Donegal",
+              "alloggio|Hotel in Donegal||Donegal",
+              "attivita|Slieve League cliffs||Donegal"
+            ]
+          },
+          {
+            "t": "Giant's Causeway",
+            "a": [
+              "attivita|Giant's Causeway||Giant's Causeway",
+              "attivita|Dark Hedges||Antrim",
+              "alloggio|Hotel on the Causeway Coast||Antrim"
+            ]
+          },
+          {
+            "t": "Belfast",
+            "a": [
+              "transfer|Transfer to Belfast||Belfast",
+              "alloggio|Hotel in Belfast||Belfast",
+              "attivita|Titanic Belfast||Belfast"
+            ]
+          },
+          {
+            "t": "Belfast",
+            "a": [
+              "attivita|Murals and Black Taxi Tour||Belfast"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Dublin and the east coast",
+        "days": 5,
+        "route": "Dublin (3) → Wicklow and Glendalough (1) → Howth (1)",
+        "description": "Short and car-free: pubs, Trinity College, the valley of the monks and the fishing village of Howth.",
+        "plan": [
+          {
+            "t": "Arrival in Dublin",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Dublin||Dublin",
+              "attivita|Temple Bar and Grafton Street||Dublin"
+            ]
+          },
+          {
+            "t": "Dublin",
+            "a": [
+              "attivita|Trinity College and the Book of Kells||Dublin",
+              "attivita|Guinness Storehouse||Dublin"
+            ]
+          },
+          {
+            "t": "Dublin",
+            "a": [
+              "attivita|Kilmainham Gaol and Phoenix Park||Dublin"
+            ]
+          },
+          {
+            "t": "Wicklow",
+            "a": [
+              "attivita|Wicklow Mountains and Glendalough||Wicklow"
+            ]
+          },
+          {
+            "t": "Howth and departure",
+            "a": [
+              "attivita|Howth, the fishing village||Howth",
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "For Ireland an identity card is enough; to enter Northern Ireland (UK) a passport and the British ETA are required.",
+      "Driving is on the left; country roads are narrow.",
+      "Always recommend a waterproof jacket: the weather changes several times a day.",
+      "Sockets are type G.",
+      "Dublin hotels are expensive: book early, especially for weekends with events."
+    ]
+  },
+  "IS": {
+    "moreDescription": [
+      "Iceland is pure nature: volcanoes, glaciers, waterfalls, geysers, black beaches, glacier lagoons and, in winter, the northern lights. In summer (June–August) days last almost 24 hours and you can drive the whole island on the Ring Road; in winter (October–March) trips usually stay in the south and west, with few hours of daylight and the chance to see the aurora. The interior Highlands are open only from late June to September."
+    ],
+    "morePlaces": [
+      {
+        "name": "Snæfellsnes Peninsula",
+        "description": "Iceland in miniature, with Kirkjufell and the Snæfellsjökull glacier.",
+        "search": "Snæfellsnes"
+      },
+      {
+        "name": "Lake Mývatn",
+        "description": "A volcanic area in the north with craters, fumaroles and hot baths.",
+        "search": "Mývatn"
+      },
+      {
+        "name": "Landmannalaugar",
+        "description": "Colourful rhyolite mountains in the Highlands, accessible in summer.",
+        "search": "Landmannalaugar"
+      },
+      {
+        "name": "Húsavík",
+        "description": "Iceland's whale-watching capital.",
+        "search": "Húsavík"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Reykjavík and the Golden Circle",
+        "description": "The capital with Hallgrímskirkja church and Harpa; the Golden Circle with Þingvellir, the Strokkur geyser and Gullfoss waterfall; the Blue Lagoon and Sky Lagoon.",
+        "highlights": [
+          "Hallgrímskirkja",
+          "Þingvellir",
+          "Geysir",
+          "Gullfoss",
+          "Blue Lagoon"
+        ],
+        "seasons": "BBBBBOOOBBBB",
+        "seasonNote": "Can be visited all year; few hours of daylight in winter, midnight sun in summer."
+      },
+      {
+        "name": "South coast (Vík, Skaftafell, Jökulsárlón)",
+        "description": "The Seljalandsfoss and Skógafoss waterfalls, Reynisfjara black beach, Skaftafell, the Jökulsárlón glacier lagoon and Diamond Beach; ice caves in winter.",
+        "highlights": [
+          "Seljalandsfoss",
+          "Skógafoss",
+          "Reynisfjara",
+          "Skaftafell",
+          "Jökulsárlón",
+          "Ice caves"
+        ],
+        "seasons": "BBBBBOOOOBBB",
+        "seasonNote": "Can be visited all year; ice caves from November to March; aurora from September to April."
+      },
+      {
+        "name": "North (Akureyri, Mývatn, Húsavík)",
+        "description": "Lake Mývatn with craters and hot baths, Goðafoss waterfall, Dettifoss and the whales of Húsavík.",
+        "highlights": [
+          "Mývatn",
+          "Goðafoss",
+          "Dettifoss",
+          "Húsavík",
+          "Akureyri"
+        ],
+        "seasons": "DDDDBOOOBDDD",
+        "seasonNote": "June to August; difficult roads in winter but excellent for the aurora."
+      },
+      {
+        "name": "West and fjords (Snæfellsnes, Westfjords)",
+        "description": "The Snæfellsnes peninsula with Kirkjufell, and the Westfjords, the most remote region, with Dynjandi waterfall.",
+        "highlights": [
+          "Kirkjufell",
+          "Arnarstapi",
+          "Dynjandi",
+          "Westfjords"
+        ],
+        "seasons": "DDDDBOOOBDDD",
+        "seasonNote": "Snæfellsnes all year; Westfjords June to September."
+      },
+      {
+        "name": "Highlands (Landmannalaugar, Þórsmörk)",
+        "description": "The wild interior with colourful mountains and treks such as the Laugavegur, accessible only by 4x4 or special buses.",
+        "highlights": [
+          "Landmannalaugar",
+          "Laugavegur",
+          "Þórsmörk",
+          "Kerlingarfjöll"
+        ],
+        "seasons": "XXXXXDOOBXXX",
+        "seasonNote": "Roads open only from late June to September."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Northern lights hunt",
+        "description": "Night outings from September to April when skies are clear."
+      },
+      {
+        "name": "Ice cave",
+        "description": "A guided visit beneath the Vatnajökull glacier from November to March."
+      },
+      {
+        "name": "Glacier hike",
+        "description": "With crampons and a guide at Sólheimajökull or Skaftafell."
+      },
+      {
+        "name": "Snorkelling at Silfra",
+        "description": "Between tectonic plates in crystal-clear water, wearing a drysuit."
+      },
+      {
+        "name": "Whale watching",
+        "description": "From Húsavík or Reykjavík, best from April to October."
+      },
+      {
+        "name": "Hot baths",
+        "description": "The Blue Lagoon, Sky Lagoon or the natural baths of Mývatn."
+      },
+      {
+        "name": "Ring Road by car",
+        "description": "The full circuit of the island in 8–12 days in summer."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Ring Road",
+        "days": 11,
+        "route": "Reykjavík (1) → Golden Circle → South coast (2) → Jökulsárlón (1) → Eastfjords (1) → Mývatn (2) → Akureyri (1) → Snæfellsnes (1) → Reykjavík",
+        "description": "The full circuit as a fly & drive, from June to September.",
+        "plan": [
+          {
+            "t": "Arrival in Reykjavík",
+            "a": [
+              "volo|Flight from Italy||",
+              "transfer|Car pick-up||Reykjavík",
+              "alloggio|Hotel in Reykjavík||Reykjavík",
+              "attivita|Hallgrímskirkja and Harpa||Reykjavík"
+            ]
+          },
+          {
+            "t": "Golden Circle",
+            "a": [
+              "attivita|Þingvellir, Geysir and Gullfoss||Golden Circle",
+              "alloggio|Hotel on the south coast||South coast"
+            ]
+          },
+          {
+            "t": "South coast",
+            "a": [
+              "attivita|Seljalandsfoss and Skógafoss||South coast",
+              "attivita|Reynisfjara black beach||Vík"
+            ]
+          },
+          {
+            "t": "Jökulsárlón",
+            "a": [
+              "attivita|Glacier lagoon and Diamond Beach||Jökulsárlón",
+              "alloggio|Hotel near the lagoon||Jökulsárlón"
+            ]
+          },
+          {
+            "t": "Eastfjords",
+            "a": [
+              "transfer|Eastfjords||Eastfjords",
+              "alloggio|Hotel in the Austfirðir||Eastfjords"
+            ]
+          },
+          {
+            "t": "Mývatn",
+            "a": [
+              "transfer|Dettifoss and Mývatn||Mývatn",
+              "alloggio|Hotel at Mývatn||Mývatn",
+              "attivita|Mývatn Nature Baths||Mývatn"
+            ]
+          },
+          {
+            "t": "Mývatn",
+            "a": [
+              "attivita|Námaskarð and Hverfjall||Mývatn",
+              "attivita|Goðafoss||Mývatn"
+            ]
+          },
+          {
+            "t": "Akureyri",
+            "a": [
+              "transfer|Transfer to Akureyri||Akureyri",
+              "alloggio|Hotel in Akureyri||Akureyri",
+              "traghetto|Whale watching from Húsavík or Akureyri||Akureyri"
+            ]
+          },
+          {
+            "t": "Snæfellsnes",
+            "a": [
+              "transfer|Transfer to Snæfellsnes||Snæfellsnes",
+              "alloggio|Hotel on Snæfellsnes||Snæfellsnes",
+              "attivita|Kirkjufell||Snæfellsnes"
+            ]
+          },
+          {
+            "t": "Back to Reykjavík",
+            "a": [
+              "attivita|Blue Lagoon||Grindavík",
+              "transfer|Return to Reykjavík||Reykjavík"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Winter and northern lights",
+        "days": 6,
+        "route": "Reykjavík (2) → Golden Circle → South coast (2) → Jökulsárlón (1)",
+        "description": "Aurora, waterfalls and ice caves from November to March.",
+        "plan": [
+          {
+            "t": "Arrival in Reykjavík",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Reykjavík||Reykjavík",
+              "attivita|Reykjavík city centre||Reykjavík"
+            ]
+          },
+          {
+            "t": "Reykjavík",
+            "a": [
+              "attivita|Northern lights hunt||Reykjavík"
+            ]
+          },
+          {
+            "t": "Golden Circle and south coast",
+            "a": [
+              "attivita|Þingvellir, Geysir and Gullfoss||Golden Circle",
+              "alloggio|Country hotel||South coast"
+            ]
+          },
+          {
+            "t": "South coast",
+            "a": [
+              "attivita|Waterfalls and black beach||South coast"
+            ]
+          },
+          {
+            "t": "Jökulsárlón",
+            "a": [
+              "attivita|Guided ice cave tour||Vatnajökull",
+              "alloggio|Hotel near the lagoon||Jökulsárlón"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "attivita|Blue Lagoon on the way to the airport||Grindavík",
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Westfjords",
+        "days": 8,
+        "route": "Reykjavík (1) → Snæfellsnes (2) → Westfjords (4)",
+        "description": "The wildest part of the island, with Dynjandi waterfall and the Látrabjarg cliffs; summer only.",
+        "plan": [
+          {
+            "t": "Arrival in Reykjavík",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Reykjavík||Reykjavík"
+            ]
+          },
+          {
+            "t": "Snæfellsnes",
+            "a": [
+              "transfer|Transfer to Snæfellsnes||Snæfellsnes",
+              "alloggio|Hotel on Snæfellsnes||Snæfellsnes",
+              "attivita|Kirkjufell and Arnarstapi||Snæfellsnes"
+            ]
+          },
+          {
+            "t": "Snæfellsnes",
+            "a": [
+              "attivita|Snæfellsjökull volcano and Djúpalónssandur||Snæfellsnes"
+            ]
+          },
+          {
+            "t": "Westfjords",
+            "a": [
+              "traghetto|Baldur ferry to the Westfjords||Westfjords",
+              "alloggio|Guesthouse in the fjords||Westfjords"
+            ]
+          },
+          {
+            "t": "Látrabjarg",
+            "a": [
+              "attivita|Látrabjarg cliffs with puffins||Látrabjarg"
+            ]
+          },
+          {
+            "t": "Dynjandi",
+            "a": [
+              "attivita|Dynjandi waterfall||Dynjandi",
+              "alloggio|Hotel in Ísafjörður||Ísafjörður"
+            ]
+          },
+          {
+            "t": "Ísafjörður",
+            "a": [
+              "attivita|Kayaking in the fjord||Ísafjörður"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Domestic flight to Reykjavík||",
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians only need an identity card (Iceland is in the Schengen area).",
+      "In winter recommend a 4x4, daily checks of weather and roads (road.is, safetravel.is) or guided tours.",
+      "It is a very expensive destination: plan a high budget for meals and excursions.",
+      "In summer accommodation along the Ring Road is limited: book many months ahead.",
+      "The aurora is never guaranteed: explain to the client that it depends on clear skies and solar activity."
+    ]
+  },
+  "NO": {
+    "moreDescription": [
+      "Norway has two very different selling seasons: summer (June–August) for the fjords, Lofoten, coastal cruises and the midnight sun north of the Arctic Circle; winter (November to March) for the northern lights, dog sledding and whales in Tromsø and the north. The classic trip is 'Norway in a Nutshell' between Oslo, Flåm and Bergen, or a fly & drive through the fjords. It is an expensive destination but very well organised."
+    ],
+    "morePlaces": [
+      {
+        "name": "Ålesund",
+        "description": "An Art Nouveau town by the sea, gateway to the Geirangerfjord.",
+        "search": "Ålesund"
+      },
+      {
+        "name": "Trolltunga",
+        "description": "The 'troll's tongue', a demanding hike high above a lake.",
+        "search": "Trolltunga"
+      },
+      {
+        "name": "North Cape",
+        "description": "The cliff at Europe's northern tip, with the midnight sun.",
+        "search": "North Cape"
+      },
+      {
+        "name": "Atlantic Road",
+        "description": "A scenic road hopping from island to island over the ocean.",
+        "search": "Atlantic Ocean Road"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Oslo",
+        "description": "The capital with the Opera House, the Munch Museum, the Viking ship museum, Vigeland Park and the fjord.",
+        "highlights": [
+          "Opera House",
+          "Munch Museum",
+          "Vigeland Park",
+          "Bygdøy",
+          "Aker Brygge"
+        ],
+        "seasons": "DDDBOOOOBDDB",
+        "seasonNote": "May to September; December for Christmas."
+      },
+      {
+        "name": "Western fjords (Bergen, Flåm, Geiranger, Sognefjord)",
+        "description": "Bergen with the Hanseatic quarter of Bryggen, the Flåm Railway, the Nærøyfjord, the Geirangerfjord, glaciers and viewpoints such as Preikestolen.",
+        "highlights": [
+          "Bryggen",
+          "Flåm Railway",
+          "Nærøyfjord",
+          "Geirangerfjord",
+          "Preikestolen",
+          "Trolltunga"
+        ],
+        "seasons": "DDDBOOOOBDDD",
+        "seasonNote": "May to September; some mountain roads open only in late May–June."
+      },
+      {
+        "name": "Lofoten and Vesterålen",
+        "description": "Mountains plunging into the sea, fishing villages with red rorbuer cabins, white beaches, aurora in winter and midnight sun in summer.",
+        "highlights": [
+          "Reine",
+          "Hamnøy",
+          "Henningsvær",
+          "Haukland beach",
+          "Whales at Andenes"
+        ],
+        "seasons": "BBBDBOOOBBDD",
+        "seasonNote": "Midnight sun June to August; aurora September to March."
+      },
+      {
+        "name": "Arctic north (Tromsø, Alta, North Cape)",
+        "description": "Tromsø, capital of the Arctic, Alta with its ice hotel, the North Cape and Sami culture.",
+        "highlights": [
+          "Tromsø",
+          "Northern lights",
+          "Dog sledding",
+          "North Cape",
+          "Alta ice hotel"
+        ],
+        "seasons": "OOOBDOOOBBOO",
+        "seasonNote": "November to March for the aurora and winter activities (orcas and whales between November and January); June–August for the midnight sun."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Flåm Railway",
+        "description": "One of the most spectacular train journeys in the world."
+      },
+      {
+        "name": "Fjord cruise",
+        "description": "On the Nærøyfjord or Geirangerfjord, including on silent electric boats."
+      },
+      {
+        "name": "Hurtigruten",
+        "description": "The coastal voyage from Bergen to Kirkenes past fjords and villages."
+      },
+      {
+        "name": "Dog sledding",
+        "description": "In the Arctic north, from December to March."
+      },
+      {
+        "name": "Northern lights in Tromsø",
+        "description": "Night outings with guides who chase clear skies."
+      },
+      {
+        "name": "Preikestolen hike",
+        "description": "A 4-hour walk to the rock pulpit above the Lysefjord."
+      },
+      {
+        "name": "A night in a rorbu on Lofoten",
+        "description": "Fishermen's cabins by the sea."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Norway in a Nutshell",
+        "days": 6,
+        "route": "Oslo (2) → Bergen Railway → Flåm (1) → Nærøyfjord cruise → Bergen (2)",
+        "description": "The classic by train and boat, from May to September.",
+        "plan": [
+          {
+            "t": "Arrival in Oslo",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Oslo||Oslo",
+              "attivita|Opera House and Aker Brygge||Oslo"
+            ]
+          },
+          {
+            "t": "Oslo",
+            "a": [
+              "attivita|Munch Museum and Vigeland Park||Oslo"
+            ]
+          },
+          {
+            "t": "Bergen Railway and Flåm",
+            "a": [
+              "treno|Scenic train Oslo–Myrdal||Myrdal",
+              "treno|Flåm Railway||Flåm",
+              "alloggio|Hotel in Flåm||Flåm"
+            ]
+          },
+          {
+            "t": "Nærøyfjord and Bergen",
+            "a": [
+              "crociera|Cruise on the UNESCO-listed Nærøyfjord||Nærøyfjord",
+              "transfer|Bus and train to Bergen||Bergen",
+              "alloggio|Hotel in Bergen||Bergen"
+            ]
+          },
+          {
+            "t": "Bergen",
+            "a": [
+              "attivita|Bryggen and the Fløyen funicular||Bergen"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Fjords fly & drive",
+        "days": 10,
+        "route": "Bergen (2) → Hardangerfjord (1) → Flåm (1) → Sognefjord (1) → Geiranger (2) → Ålesund (1) → Atlantic Road → Trondheim (1)",
+        "description": "By car through the fjords, from June to September.",
+        "plan": [
+          {
+            "t": "Arrival in Bergen",
+            "a": [
+              "volo|Flight from Italy||",
+              "transfer|Car pick-up||Bergen",
+              "alloggio|Hotel in Bergen||Bergen"
+            ]
+          },
+          {
+            "t": "Bergen",
+            "a": [
+              "attivita|Bryggen and Fløyen||Bergen"
+            ]
+          },
+          {
+            "t": "Hardangerfjord",
+            "a": [
+              "transfer|Hardangerfjord scenic road||Hardanger",
+              "attivita|Vøringsfossen waterfall||Hardanger",
+              "alloggio|Fjordside hotel||Hardanger"
+            ]
+          },
+          {
+            "t": "Flåm",
+            "a": [
+              "transfer|Transfer to Flåm||Flåm",
+              "treno|Flåm Railway||Flåm",
+              "alloggio|Hotel in Flåm||Flåm"
+            ]
+          },
+          {
+            "t": "Sognefjord",
+            "a": [
+              "traghetto|Ferry on the Sognefjord||Sognefjord",
+              "attivita|Urnes Stave Church||Urnes",
+              "alloggio|Hotel on the Sognefjord||Sognefjord"
+            ]
+          },
+          {
+            "t": "Geiranger",
+            "a": [
+              "transfer|Drive to Geiranger||Geiranger",
+              "alloggio|Hotel in Geiranger||Geiranger"
+            ]
+          },
+          {
+            "t": "Geiranger",
+            "a": [
+              "crociera|Geirangerfjord cruise||Geiranger",
+              "attivita|Dalsnibba viewpoint||Geiranger"
+            ]
+          },
+          {
+            "t": "Ålesund",
+            "a": [
+              "transfer|Trollstigen and Ålesund||Ålesund",
+              "alloggio|Hotel in Ålesund||Ålesund"
+            ]
+          },
+          {
+            "t": "Atlantic Road",
+            "a": [
+              "transfer|Atlantic Road towards Trondheim||Atlanterhavsveien",
+              "alloggio|Hotel in Trondheim||Trondheim"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Arctic aurora",
+        "days": 6,
+        "route": "Tromsø (5)",
+        "description": "Aurora, sledding, whales and Sami culture from November to March.",
+        "plan": [
+          {
+            "t": "Arrival in Tromsø",
+            "a": [
+              "volo|Flight to Tromsø via Oslo||",
+              "alloggio|Hotel in Tromsø||Tromsø",
+              "attivita|Arctic Cathedral||Tromsø"
+            ]
+          },
+          {
+            "t": "Aurora",
+            "a": [
+              "attivita|Northern lights hunt by minibus||Tromsø"
+            ]
+          },
+          {
+            "t": "Dog sledding",
+            "a": [
+              "attivita|Husky sledding||Tromsø"
+            ]
+          },
+          {
+            "t": "Fjords",
+            "a": [
+              "traghetto|Fjord cruise (whales from November to January)||Tromsø"
+            ]
+          },
+          {
+            "t": "Sami culture",
+            "a": [
+              "attivita|Reindeer and Sami culture||Tromsø"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight via Oslo||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians only need an identity card (Norway is in the Schengen area).",
+      "It is an expensive destination: advise a high budget for meals and alcohol.",
+      "Many mountain roads close in winter: fjord fly & drives run from May to September.",
+      "Toll roads and ferries use automatic systems: check with the car hire company.",
+      "From late November to mid-January the north has the polar night: the sun does not rise, but there is the blue twilight light."
+    ]
+  },
+  "FI": {
+    "moreDescription": [
+      "Finland sells in two seasons: winter in Lapland (December–March) with snow, aurora, reindeer, huskies, Santa Claus Village in Rovaniemi and glass igloos; and summer (June–August) with thousands of lakes, white nights, Helsinki and the archipelago. November and April are transition months, with little snow or snow that is melting."
+    ],
+    "morePlaces": [
+      {
+        "name": "Kakslauttanen glass igloos",
+        "description": "Sleeping under an aurora sky in northern Lapland.",
+        "search": "Kakslauttanen"
+      },
+      {
+        "name": "Levi",
+        "description": "A ski resort and base for winter safaris.",
+        "search": "Levi, Finland"
+      },
+      {
+        "name": "Turku and the archipelago",
+        "description": "The oldest city and thousands of Baltic islands.",
+        "search": "Turku Archipelago"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Lapland (Rovaniemi, Levi, Saariselkä, Inari)",
+        "description": "Santa Claus Village on the Arctic Circle, husky and reindeer safaris, snowmobiles, glass igloos, the aurora and Sami culture in Inari.",
+        "highlights": [
+          "Santa Claus Village",
+          "Huskies",
+          "Reindeer",
+          "Glass igloos",
+          "Northern lights",
+          "Inari"
+        ],
+        "seasons": "OOOBXBBBBBDO",
+        "seasonNote": "December to March for snow and aurora (December for Christmas); June–July midnight sun; September for autumn colours (ruska)."
+      },
+      {
+        "name": "Helsinki",
+        "description": "A design capital with its cathedral, harbour market, public saunas and Suomenlinna fortress; Tallinn is two hours away by ferry.",
+        "highlights": [
+          "Cathedral",
+          "Suomenlinna",
+          "Design District",
+          "Public saunas",
+          "Day trip to Tallinn"
+        ],
+        "seasons": "DDDBOOOOBDDB",
+        "seasonNote": "May to September; December for Christmas."
+      },
+      {
+        "name": "Lakeland (Savonlinna, Kuopio)",
+        "description": "Lakes and forests as far as the eye can see, cottages with saunas, Olavinlinna Castle and the opera festival.",
+        "highlights": [
+          "Savonlinna",
+          "Olavinlinna",
+          "Kuopio",
+          "Koli National Park"
+        ],
+        "seasons": "XXXDBOOOBDXX",
+        "seasonNote": "June to August; the Savonlinna Opera Festival in July."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Husky safari",
+        "description": "Driving your own sled through snowy forests."
+      },
+      {
+        "name": "A night in a glass igloo",
+        "description": "The aurora from your bed, in Saariselkä, Levi or Rovaniemi."
+      },
+      {
+        "name": "Santa Claus Village",
+        "description": "In Rovaniemi: Santa's post office and the Arctic Circle."
+      },
+      {
+        "name": "Sauna and a dip in a frozen lake",
+        "description": "The quintessential Finnish ritual."
+      },
+      {
+        "name": "Snowmobiling and ice fishing",
+        "description": "Typical activities of the Lapland winter."
+      },
+      {
+        "name": "Lakeside cottage",
+        "description": "In summer, with a sauna and a rowing boat."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Christmas in Lapland",
+        "days": 5,
+        "route": "Rovaniemi (4)",
+        "description": "Santa Claus, huskies and reindeer, very popular with families in December.",
+        "plan": [
+          {
+            "t": "Arrival in Rovaniemi",
+            "a": [
+              "volo|Flight to Rovaniemi||",
+              "alloggio|Hotel or glass igloo||Rovaniemi",
+              "attivita|Thermal clothing provided||Rovaniemi"
+            ]
+          },
+          {
+            "t": "Santa Claus Village",
+            "a": [
+              "attivita|Santa Claus Village on the Arctic Circle||Rovaniemi"
+            ]
+          },
+          {
+            "t": "Huskies and reindeer",
+            "a": [
+              "attivita|Husky and reindeer safari||Rovaniemi"
+            ]
+          },
+          {
+            "t": "Aurora",
+            "a": [
+              "attivita|Snowmobiling and aurora hunt||Rovaniemi"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Northern lights in Lapland",
+        "days": 6,
+        "route": "Rovaniemi (2) → Saariselkä or Levi (3)",
+        "description": "From January to March, with glass igloos.",
+        "plan": [
+          {
+            "t": "Arrival in Rovaniemi",
+            "a": [
+              "volo|Flight to Rovaniemi||",
+              "alloggio|Hotel in Rovaniemi||Rovaniemi"
+            ]
+          },
+          {
+            "t": "Rovaniemi",
+            "a": [
+              "attivita|Santa Claus Village and Arktikum museum||Rovaniemi"
+            ]
+          },
+          {
+            "t": "Saariselkä",
+            "a": [
+              "transfer|Transfer to Saariselkä or Levi||Saariselkä",
+              "alloggio|Glass igloo||Saariselkä"
+            ]
+          },
+          {
+            "t": "Saariselkä",
+            "a": [
+              "attivita|Huskies and snowmobile||Saariselkä"
+            ]
+          },
+          {
+            "t": "Saariselkä",
+            "a": [
+              "attivita|Finnish sauna and aurora||Saariselkä"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight from Ivalo or Kittilä||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Helsinki and the lakes",
+        "days": 7,
+        "route": "Helsinki (2) → Savonlinna (2) → Kuopio (2)",
+        "description": "The Finnish summer.",
+        "plan": [
+          {
+            "t": "Arrival in Helsinki",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Helsinki||Helsinki",
+              "attivita|Senate Square and Cathedral||Helsinki"
+            ]
+          },
+          {
+            "t": "Helsinki",
+            "a": [
+              "traghetto|Suomenlinna fortress||Helsinki",
+              "attivita|Löyly public sauna||Helsinki"
+            ]
+          },
+          {
+            "t": "Savonlinna",
+            "a": [
+              "treno|Train to Savonlinna||Savonlinna",
+              "alloggio|Hotel in Savonlinna||Savonlinna",
+              "attivita|Olavinlinna Castle||Savonlinna"
+            ]
+          },
+          {
+            "t": "Lakes",
+            "a": [
+              "traghetto|Boat trip on Lake Saimaa||Saimaa"
+            ]
+          },
+          {
+            "t": "Kuopio",
+            "a": [
+              "traghetto|Boat or transfer to Kuopio||Kuopio",
+              "alloggio|Hotel in Kuopio||Kuopio",
+              "attivita|Puijo Tower||Kuopio"
+            ]
+          },
+          {
+            "t": "Kuopio",
+            "a": [
+              "attivita|Jätkänkämppä smoke sauna||Kuopio"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Flight from Kuopio via Helsinki||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians only need an identity card.",
+      "In December prices in Rovaniemi are very high: book 9–12 months ahead.",
+      "Many winter packages include thermal clothing: check, as temperatures drop below –25 °C.",
+      "There are seasonal direct flights from Italy to Rovaniemi and Kittilä in winter.",
+      "The aurora is not guaranteed: it depends on clear skies and solar activity."
+    ]
+  },
+  "NL": {
+    "moreDescription": [
+      "The Netherlands is ideal for a city break in Amsterdam and a short tour of canals, windmills, tulips and art cities. Tulips bloom from late March to mid-May, and Keukenhof is open only during that period; summer is perfect for cycling; winter is cool and rainy but Amsterdam stays pleasant, with the Light Festival in December."
+    ],
+    "morePlaces": [
+      {
+        "name": "Zaanse Schans",
+        "description": "A village of windmills and green wooden houses.",
+        "search": "Zaanse Schans"
+      },
+      {
+        "name": "Van Gogh Museum",
+        "description": "The largest collection of the painter's work, in Amsterdam.",
+        "search": "Van Gogh Museum"
+      },
+      {
+        "name": "Giethoorn",
+        "description": "The village without roads, only canals and footbridges.",
+        "search": "Giethoorn"
+      },
+      {
+        "name": "Delft",
+        "description": "The city of blue pottery and Vermeer.",
+        "search": "Delft"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Amsterdam",
+        "description": "The UNESCO-listed canals, the Rijksmuseum, the Van Gogh Museum, the Anne Frank House, the Jordaan district and life on two wheels.",
+        "highlights": [
+          "Canals",
+          "Rijksmuseum",
+          "Van Gogh Museum",
+          "Anne Frank House",
+          "Jordaan"
+        ],
+        "seasons": "DDBOOOOOBBDB",
+        "seasonNote": "April to September; December for the lights; King's Day on 27 April."
+      },
+      {
+        "name": "North Holland and countryside (Zaanse Schans, Volendam, Keukenhof)",
+        "description": "Windmills, fishing villages, cheese in Edam and Alkmaar and the tulip fields of Lisse.",
+        "highlights": [
+          "Keukenhof",
+          "Zaanse Schans",
+          "Volendam",
+          "Alkmaar",
+          "Tulip fields"
+        ],
+        "seasons": "XXOOOBBBBDXX",
+        "seasonNote": "Tulips from late March to mid-May; Alkmaar cheese market from April to September."
+      },
+      {
+        "name": "South Holland (Rotterdam, The Hague, Delft, Kinderdijk)",
+        "description": "Rotterdam with its modern architecture, The Hague with the Mauritshuis, Delft and the windmills of Kinderdijk.",
+        "highlights": [
+          "Rotterdam",
+          "Cube houses",
+          "Mauritshuis",
+          "Delft",
+          "Kinderdijk"
+        ],
+        "seasons": "DDBOOOOOBBDD",
+        "seasonNote": "April to September."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Canal cruise",
+        "description": "By tour boat or small private boat, also in the evening."
+      },
+      {
+        "name": "Cycling in the countryside",
+        "description": "Among windmills and tulip fields or along the canals."
+      },
+      {
+        "name": "Keukenhof",
+        "description": "The tulip gardens, open from March to May."
+      },
+      {
+        "name": "Amsterdam's museums",
+        "description": "Rijksmuseum, Van Gogh and the Anne Frank House, all with timed tickets."
+      },
+      {
+        "name": "Alkmaar cheese market",
+        "description": "On Friday mornings from April to September."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Amsterdam",
+        "days": 4,
+        "route": "Amsterdam (3), with an excursion to Zaanse Schans and Volendam",
+        "description": "The classic city break.",
+        "plan": [
+          {
+            "t": "Arrival in Amsterdam",
+            "a": [
+              "volo|Flight from Italy||",
+              "treno|Train from Schiphol||Amsterdam",
+              "alloggio|Canal-side hotel||Amsterdam",
+              "attivita|Canal cruise||Amsterdam"
+            ]
+          },
+          {
+            "t": "Amsterdam",
+            "a": [
+              "attivita|Rijksmuseum and Van Gogh Museum|Timed entry.|Amsterdam",
+              "attivita|Jordaan and the Nine Streets||Amsterdam"
+            ]
+          },
+          {
+            "t": "Zaanse Schans and Volendam",
+            "a": [
+              "attivita|Zaanse Schans windmills||Zaanse Schans",
+              "attivita|Volendam and Marken||Volendam",
+              "attivita|Anne Frank House in the evening||Amsterdam"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Holland in bloom",
+        "days": 6,
+        "route": "Amsterdam (3) → Keukenhof → The Hague and Delft (1) → Rotterdam and Kinderdijk (1)",
+        "description": "From late March to mid-May.",
+        "plan": [
+          {
+            "t": "Arrival in Amsterdam",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Amsterdam||Amsterdam",
+              "attivita|Canal cruise||Amsterdam"
+            ]
+          },
+          {
+            "t": "Amsterdam",
+            "a": [
+              "attivita|Rijksmuseum and Van Gogh||Amsterdam"
+            ]
+          },
+          {
+            "t": "Keukenhof",
+            "a": [
+              "attivita|Keukenhof gardens and tulip fields|From mid-March to mid-May.|Lisse"
+            ]
+          },
+          {
+            "t": "The Hague and Delft",
+            "a": [
+              "attivita|Mauritshuis and Girl with a Pearl Earring||The Hague",
+              "attivita|Delft and its blue pottery||Delft",
+              "alloggio|Hotel in Delft||Delft"
+            ]
+          },
+          {
+            "t": "Rotterdam and Kinderdijk",
+            "a": [
+              "attivita|UNESCO windmills of Kinderdijk||Kinderdijk",
+              "attivita|Rotterdam architecture and the Markthal||Rotterdam",
+              "alloggio|Hotel in Rotterdam||Rotterdam"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Holland by bike",
+        "days": 7,
+        "route": "Amsterdam (2) → Haarlem (1) → Leiden (1) → The Hague (1) → Delft (1)",
+        "description": "Art cities among canals and cycle paths, with luggage transferred from hotel to hotel.",
+        "plan": [
+          {
+            "t": "Arrival in Amsterdam",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Amsterdam||Amsterdam",
+              "attivita|Bike pick-up and canal ride||Amsterdam"
+            ]
+          },
+          {
+            "t": "Amsterdam",
+            "a": [
+              "attivita|Museums and Vondelpark by bike||Amsterdam"
+            ]
+          },
+          {
+            "t": "Haarlem",
+            "a": [
+              "attivita|Cycle to Haarlem through the dunes||Haarlem",
+              "alloggio|Hotel in Haarlem||Haarlem",
+              "attivita|Grote Markt and Frans Hals Museum||Haarlem"
+            ]
+          },
+          {
+            "t": "Leiden",
+            "a": [
+              "attivita|Cycle through the flower fields to Leiden||Leiden",
+              "alloggio|Hotel in Leiden||Leiden"
+            ]
+          },
+          {
+            "t": "The Hague",
+            "a": [
+              "attivita|Ride to The Hague and Scheveningen||The Hague",
+              "alloggio|Hotel in The Hague||The Hague"
+            ]
+          },
+          {
+            "t": "Delft",
+            "a": [
+              "attivita|Ride to Delft||Delft",
+              "alloggio|Hotel in Delft||Delft"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "treno|Train to Schiphol||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians only need an identity card.",
+      "The Anne Frank House can only be booked online, weeks in advance.",
+      "Amsterdam has one of the highest tourist taxes in Europe and expensive hotels.",
+      "Watch out for cycle lanes: tourists on foot often wander into them.",
+      "Pairs well with Belgium (Brussels, Bruges) by train."
+    ]
+  },
+  "DE": {
+    "moreDescription": [
+      "Germany offers cities of art and history (Berlin, Munich, Hamburg, Dresden, Cologne), the Romantic Road with castles and medieval towns, the Rhine and Moselle valleys with their vineyards, the Black Forest and the Bavarian Alps. The best season is May to September; from late November to Christmas the markets are a very successful product; at the end of September comes Munich's Oktoberfest."
+    ],
+    "morePlaces": [
+      {
+        "name": "Black Forest",
+        "description": "Woods, lakes, cuckoo clocks and the spa town of Baden-Baden.",
+        "search": "Black Forest"
+      },
+      {
+        "name": "Dresden",
+        "description": "The 'Florence on the Elbe' with the Frauenkirche and the Zwinger.",
+        "search": "Dresden Frauenkirche"
+      },
+      {
+        "name": "Hamburg",
+        "description": "The port, the Speicherstadt and the Elbphilharmonie.",
+        "search": "Elbphilharmonie"
+      },
+      {
+        "name": "Heidelberg",
+        "description": "A university town with its castle above the Neckar.",
+        "search": "Heidelberg Castle"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Berlin",
+        "description": "The Wall and the East Side Gallery, the Brandenburg Gate, Museum Island, the Reichstag, Checkpoint Charlie and the alternative districts; Potsdam is half an hour away.",
+        "highlights": [
+          "Brandenburg Gate",
+          "Reichstag",
+          "Museum Island",
+          "East Side Gallery",
+          "Potsdam"
+        ],
+        "seasons": "DDBOOOOOOBDO",
+        "seasonNote": "April to October; December for the Christmas markets."
+      },
+      {
+        "name": "Bavaria and the Romantic Road (Munich, Neuschwanstein, Rothenburg)",
+        "description": "Munich with its beer halls and museums, Neuschwanstein Castle, Rothenburg, Nuremberg and the Bavarian Alps with Garmisch and Berchtesgaden.",
+        "highlights": [
+          "Munich",
+          "Neuschwanstein",
+          "Linderhof",
+          "Rothenburg",
+          "Nuremberg",
+          "Königssee"
+        ],
+        "seasons": "BBBBOOOOOBBO",
+        "seasonNote": "May to October; Oktoberfest from late September to early October; Christmas markets in Nuremberg and Munich in December; skiing in winter."
+      },
+      {
+        "name": "Rhine, Moselle and Cologne",
+        "description": "Cologne Cathedral, the Rhine Valley with its castles and the Lorelei, the Moselle Valley with vineyards and Cochem, and Roman Trier.",
+        "highlights": [
+          "Cologne Cathedral",
+          "Lorelei",
+          "Eltz Castle",
+          "Cochem",
+          "Trier"
+        ],
+        "seasons": "DDBOOOOOOBDO",
+        "seasonNote": "May to October; grape harvest in September–October."
+      },
+      {
+        "name": "South-west (Black Forest, Heidelberg, Lake Constance)",
+        "description": "The Black Forest with Freiburg and Baden-Baden, Heidelberg and Lake Constance with the flower island of Mainau.",
+        "highlights": [
+          "Freiburg",
+          "Baden-Baden",
+          "Triberg",
+          "Heidelberg",
+          "Mainau"
+        ],
+        "seasons": "DDBOOOOOOBDB",
+        "seasonNote": "May to October."
+      },
+      {
+        "name": "North and east (Hamburg, Dresden, Leipzig)",
+        "description": "Hamburg with its port, Baroque Dresden, Bach's Leipzig, and Saxony with Saxon Switzerland.",
+        "highlights": [
+          "Hamburg",
+          "Dresden",
+          "Leipzig",
+          "Bastei"
+        ],
+        "seasons": "DDBOOOOOBBDO",
+        "seasonNote": "May to September; Dresden's Christmas market is one of the oldest."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Christmas markets",
+        "description": "Nuremberg, Munich, Dresden, Cologne: from late November to 23 December."
+      },
+      {
+        "name": "Neuschwanstein Castle",
+        "description": "Ludwig II's castle, with timed tickets to be booked."
+      },
+      {
+        "name": "Oktoberfest",
+        "description": "Munich's beer festival, with tables to be reserved well in advance."
+      },
+      {
+        "name": "Rhine or Moselle cruise",
+        "description": "Among castles and vineyards, including multi-day river cruises."
+      },
+      {
+        "name": "Berlin's history",
+        "description": "Guided tour of the Wall, the bunkers and the GDR."
+      },
+      {
+        "name": "Baden-Baden spas",
+        "description": "The historic thermal baths of the Black Forest."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Berlin",
+        "days": 4,
+        "route": "Berlin (3), with Potsdam",
+        "description": "A historical and cultural city break.",
+        "plan": [
+          {
+            "t": "Arrival in Berlin",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Mitte||Berlin",
+              "attivita|Brandenburg Gate and Reichstag (dome by reservation)||Berlin"
+            ]
+          },
+          {
+            "t": "Historic Berlin",
+            "a": [
+              "attivita|Museum Island and the Pergamon||Berlin",
+              "attivita|Holocaust Memorial and Checkpoint Charlie||Berlin"
+            ]
+          },
+          {
+            "t": "Potsdam",
+            "a": [
+              "attivita|Sanssouci and Potsdam||Potsdam",
+              "attivita|East Side Gallery and Kreuzberg in the evening||Berlin"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Romantic Road and Bavaria",
+        "days": 8,
+        "route": "Frankfurt (1) → Würzburg → Rothenburg (1) → Dinkelsbühl → Füssen and Neuschwanstein (2) → Munich (3)",
+        "description": "Fly & drive from May to October.",
+        "plan": [
+          {
+            "t": "Arrival in Frankfurt",
+            "a": [
+              "volo|Flight from Italy||",
+              "transfer|Car pick-up||Frankfurt",
+              "alloggio|Hotel in Frankfurt||Frankfurt",
+              "attivita|Römerberg||Frankfurt"
+            ]
+          },
+          {
+            "t": "Würzburg and Rothenburg",
+            "a": [
+              "attivita|UNESCO-listed Würzburg Residence||Würzburg",
+              "attivita|Rothenburg ob der Tauber||Rothenburg",
+              "alloggio|Hotel in Rothenburg||Rothenburg"
+            ]
+          },
+          {
+            "t": "Dinkelsbühl and Füssen",
+            "a": [
+              "attivita|Dinkelsbühl||Dinkelsbühl",
+              "transfer|Romantic Road to Füssen||Füssen",
+              "alloggio|Hotel in Füssen||Füssen"
+            ]
+          },
+          {
+            "t": "Neuschwanstein",
+            "a": [
+              "attivita|Neuschwanstein and Hohenschwangau castles|Timed tickets.|Schwangau",
+              "attivita|Wieskirche||Wies"
+            ]
+          },
+          {
+            "t": "To Munich",
+            "a": [
+              "attivita|Oberammergau and Linderhof||Oberammergau",
+              "transfer|Transfer to Munich||Munich",
+              "alloggio|Hotel in Munich||Munich"
+            ]
+          },
+          {
+            "t": "Munich",
+            "a": [
+              "attivita|Marienplatz and Viktualienmarkt||Munich",
+              "attivita|Hofbräuhaus beer hall||Munich"
+            ]
+          },
+          {
+            "t": "Munich",
+            "a": [
+              "attivita|Residenz and English Garden||Munich",
+              "attivita|BMW Welt or Nymphenburg||Munich"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Christmas markets",
+        "days": 4,
+        "route": "Nuremberg (2) → Munich (2) or Cologne and Aachen",
+        "description": "A long weekend in December.",
+        "plan": [
+          {
+            "t": "Arrival in Nuremberg",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Nuremberg||Nuremberg",
+              "attivita|Christkindlesmarkt||Nuremberg"
+            ]
+          },
+          {
+            "t": "Nuremberg",
+            "a": [
+              "attivita|Imperial Castle and old town||Nuremberg",
+              "ristorante|Bratwurst and Lebkuchen||Nuremberg"
+            ]
+          },
+          {
+            "t": "Munich",
+            "a": [
+              "treno|Train to Munich||Munich",
+              "alloggio|Hotel in Munich||Munich",
+              "attivita|Marienplatz and Residenz Christmas markets||Munich"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians only need an identity card.",
+      "Many cities have low-emission zones (Umweltzone) that require a car sticker.",
+      "Many places still take cash: advise carrying some.",
+      "Shops are closed on Sundays almost everywhere.",
+      "During Oktoberfest and major trade fairs in Munich, Frankfurt and Berlin hotels are very expensive: check the calendar."
+    ]
+  },
+  "AT": {
+    "moreDescription": [
+      "Austria is close and varied: imperial Vienna with museums, palaces, coffee houses and classical music; Mozart's Salzburg; the Salzkammergut with its lakes and Hallstatt; the Tyrol with Innsbruck and the mountains; and the Wachau Valley with its vineyards. In summer there is hiking, lakes and festivals; in winter skiing in resorts such as St. Anton, Kitzbühel and Ischgl, and Christmas markets in Vienna, Salzburg and Innsbruck."
+    ],
+    "morePlaces": [
+      {
+        "name": "Kitzbühel",
+        "description": "An elegant Tyrolean resort for skiing and golf.",
+        "search": "Kitzbühel"
+      },
+      {
+        "name": "Grossglockner",
+        "description": "The scenic Alpine road up to Austria's highest mountain.",
+        "search": "Grossglockner High Alpine Road"
+      },
+      {
+        "name": "Melk Abbey",
+        "description": "The Baroque monastery on the Danube, gateway to the Wachau.",
+        "search": "Melk Abbey"
+      },
+      {
+        "name": "Zell am See",
+        "description": "Lake and mountains with the Kaprun glacier.",
+        "search": "Zell am See"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Vienna",
+        "description": "Schönbrunn, the Hofburg, the Belvedere with Klimt's Kiss, St Stephen's Cathedral, the Opera, historic coffee houses and the Prater.",
+        "highlights": [
+          "Schönbrunn",
+          "Hofburg",
+          "Belvedere",
+          "St Stephen's",
+          "Opera",
+          "Historic coffee houses"
+        ],
+        "seasons": "BBBOOOOOOBBO",
+        "seasonNote": "Lovely all year; December for the Christmas markets; January–February is ball season."
+      },
+      {
+        "name": "Salzburg and the Salzkammergut",
+        "description": "Salzburg with its fortress and Mozart's birthplace; Hallstatt, St. Wolfgang and the lakes of the Salzkammergut.",
+        "highlights": [
+          "Salzburg Fortress",
+          "Mozart's birthplace",
+          "Hallstatt",
+          "St. Wolfgang",
+          "Salt mines"
+        ],
+        "seasons": "DDBOOOOOOBDO",
+        "seasonNote": "May to October; Salzburg Festival in July–August; December for the Christmas markets."
+      },
+      {
+        "name": "Tyrol (Innsbruck, Kitzbühel, Ötztal)",
+        "description": "Innsbruck among the mountains, ski areas, summer hikes and Alpine lakes.",
+        "highlights": [
+          "Innsbruck",
+          "Kitzbühel",
+          "St. Anton",
+          "Ötztal",
+          "Achensee",
+          "Swarovski Crystal Worlds"
+        ],
+        "seasons": "OOOBDOOOBDBO",
+        "seasonNote": "Skiing from December to April; hiking and lakes from June to September."
+      },
+      {
+        "name": "Danube and Wachau",
+        "description": "Terraced vineyards, Melk Abbey, Dürnstein and Danube cruises.",
+        "highlights": [
+          "Melk",
+          "Dürnstein",
+          "Krems",
+          "Danube cruise"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "Spring for the apricot blossom, autumn for the grape harvest."
+      },
+      {
+        "name": "Carinthia and Styria",
+        "description": "Warm lakes such as the Wörthersee, Graz and the South Styrian wine road.",
+        "highlights": [
+          "Wörthersee",
+          "Graz",
+          "Styrian wine road"
+        ],
+        "seasons": "DDBBOOOOOBDD",
+        "seasonNote": "May to September for the lakes; autumn for wine."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Concert in Vienna",
+        "description": "Music by Mozart and Strauss or an evening at the Opera."
+      },
+      {
+        "name": "Viennese coffee house",
+        "description": "Sachertorte and strudel in historic cafés."
+      },
+      {
+        "name": "Christmas markets",
+        "description": "Vienna, Salzburg and Innsbruck in December."
+      },
+      {
+        "name": "Ski week in the Tyrol",
+        "description": "Large ski areas and après-ski."
+      },
+      {
+        "name": "Danube cruise",
+        "description": "Through the Wachau, between Melk and Krems."
+      },
+      {
+        "name": "Grossglockner High Alpine Road",
+        "description": "By car or motorbike, from May to October."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Vienna",
+        "days": 4,
+        "route": "Vienna (3)",
+        "description": "An imperial city break.",
+        "plan": [
+          {
+            "t": "Arrival in Vienna",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in the centre||Vienna",
+              "attivita|The Ring and St Stephen's Cathedral||Vienna"
+            ]
+          },
+          {
+            "t": "Imperial Vienna",
+            "a": [
+              "attivita|Hofburg and Sisi Museum||Vienna",
+              "attivita|Café Sacher||Vienna",
+              "attivita|State Opera||Vienna"
+            ]
+          },
+          {
+            "t": "Schönbrunn and Belvedere",
+            "a": [
+              "attivita|Schönbrunn Palace||Vienna",
+              "attivita|Belvedere and Klimt's The Kiss||Vienna",
+              "ristorante|Heuriger wine tavern in Grinzing||Vienna"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Classic Austria",
+        "days": 9,
+        "route": "Vienna (3) → Wachau (1) → Salzburg (2) → Hallstatt (1) → Innsbruck (1)",
+        "description": "By train or car, from May to October.",
+        "plan": [
+          {
+            "t": "Arrival in Vienna",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Vienna||Vienna",
+              "attivita|The Ring and St Stephen's||Vienna"
+            ]
+          },
+          {
+            "t": "Vienna",
+            "a": [
+              "attivita|Hofburg and Schönbrunn||Vienna"
+            ]
+          },
+          {
+            "t": "Vienna",
+            "a": [
+              "attivita|Belvedere and the Prater||Vienna"
+            ]
+          },
+          {
+            "t": "Wachau",
+            "a": [
+              "transfer|Transfer to the Wachau||Wachau",
+              "attivita|Melk Abbey and Danube cruise||Wachau",
+              "alloggio|Hotel in the Wachau||Dürnstein"
+            ]
+          },
+          {
+            "t": "Salzburg",
+            "a": [
+              "transfer|Transfer to Salzburg||Salzburg",
+              "alloggio|Hotel in Salzburg||Salzburg",
+              "attivita|Mozart's house and Getreidegasse||Salzburg"
+            ]
+          },
+          {
+            "t": "Salzburg",
+            "a": [
+              "attivita|Hohensalzburg Fortress and Mirabell||Salzburg"
+            ]
+          },
+          {
+            "t": "Hallstatt",
+            "a": [
+              "transfer|Transfer to Hallstatt||Hallstatt",
+              "alloggio|Hotel in Hallstatt||Hallstatt",
+              "attivita|Village and salt mines||Hallstatt"
+            ]
+          },
+          {
+            "t": "Innsbruck",
+            "a": [
+              "transfer|Transfer to Innsbruck||Innsbruck",
+              "alloggio|Hotel in Innsbruck||Innsbruck",
+              "attivita|Golden Roof and Nordkette||Innsbruck"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Christmas markets and Salzburg",
+        "days": 5,
+        "route": "Salzburg (2) → Hallstatt (1) → Vienna (2)",
+        "description": "An Advent trip: Christmas markets, Mozart's Salzburg and snowy Lake Hallstatt; by train or car.",
+        "plan": [
+          {
+            "t": "Arrival in Salzburg",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Salzburg||Salzburg",
+              "attivita|Cathedral Christmas market||Salzburg"
+            ]
+          },
+          {
+            "t": "Salzburg",
+            "a": [
+              "attivita|Fortress and Mirabell||Salzburg",
+              "attivita|Mozart concert||Salzburg"
+            ]
+          },
+          {
+            "t": "Hallstatt",
+            "a": [
+              "transfer|Transfer to Hallstatt||Hallstatt",
+              "alloggio|Hotel in Hallstatt||Hallstatt",
+              "attivita|Lakeside Christmas market||Hallstatt"
+            ]
+          },
+          {
+            "t": "Vienna",
+            "a": [
+              "treno|Train to Vienna||Vienna",
+              "alloggio|Hotel in Vienna||Vienna",
+              "attivita|Rathausplatz and Schönbrunn Christmas markets||Vienna"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "attivita|Historic coffee house and Sachertorte||Vienna",
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians only need an identity card.",
+      "A vignette (also digital) is required on motorways, and some tunnels have separate tolls.",
+      "Hallstatt is overcrowded: advise going early in the morning or staying overnight.",
+      "Winter tyres are mandatory in wintry conditions from November to April.",
+      "Easily reached by car or train (Railjet and Nightjet) from Italy."
+    ]
+  },
+  "CZ": {
+    "moreDescription": [
+      "The Czech Republic is above all Prague, one of Europe's most beautiful capitals, perfect for a long weekend. With a few more days you can visit Český Krumlov, Kutná Hora, the spas of Karlovy Vary and Moravia with its wines and castles. The best season is May to September; December is in high demand for the Christmas markets."
+    ],
+    "morePlaces": [
+      {
+        "name": "Astronomical clock",
+        "description": "The famous medieval clock in Old Town Square.",
+        "search": "Prague Astronomical Clock"
+      },
+      {
+        "name": "Sedlec Ossuary",
+        "description": "The church decorated with human bones in Kutná Hora.",
+        "search": "Sedlec Ossuary"
+      },
+      {
+        "name": "Bohemian Switzerland",
+        "description": "A national park with the Pravčická brána rock arch.",
+        "search": "Pravčická brána"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Prague",
+        "description": "The Castle and St Vitus Cathedral, Charles Bridge, the Old Town with its astronomical clock, the Jewish Quarter, Malá Strana and the beer halls.",
+        "highlights": [
+          "Castle",
+          "Charles Bridge",
+          "Astronomical clock",
+          "Jewish Quarter",
+          "Malá Strana"
+        ],
+        "seasons": "DDBOOOOOOBDO",
+        "seasonNote": "April to October; December for the Christmas markets."
+      },
+      {
+        "name": "Bohemia (Český Krumlov, Karlovy Vary, Kutná Hora)",
+        "description": "The UNESCO-listed town of Český Krumlov, the spa towns of Karlovy Vary and Mariánské Lázně, and Kutná Hora with St Barbara's Cathedral.",
+        "highlights": [
+          "Český Krumlov",
+          "Karlovy Vary",
+          "Kutná Hora",
+          "Karlštejn Castle",
+          "Pilsen"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "May to September."
+      },
+      {
+        "name": "Moravia (Brno, Lednice-Valtice, Olomouc)",
+        "description": "Wines, castles and landscapes of the Lednice-Valtice complex, Brno and Olomouc.",
+        "highlights": [
+          "Lednice",
+          "Valtice",
+          "Brno",
+          "Olomouc"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "May to October; grape harvest in September."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Vltava cruise",
+        "description": "By boat beneath Charles Bridge, dinner optional."
+      },
+      {
+        "name": "Historic beer halls",
+        "description": "A beer tour in Prague or a visit to the Pilsner Urquell brewery in Pilsen."
+      },
+      {
+        "name": "Christmas markets",
+        "description": "In Old Town Square and Wenceslas Square."
+      },
+      {
+        "name": "Church concert",
+        "description": "Classical music in Prague's Baroque churches."
+      },
+      {
+        "name": "Karlovy Vary spa",
+        "description": "Drinking thermal water from traditional cups among the colonnades."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Prague",
+        "days": 4,
+        "route": "Prague (3), with an excursion to Kutná Hora or Karlštejn",
+        "description": "The classic long weekend.",
+        "plan": [
+          {
+            "t": "Arrival in Prague",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in the centre||Prague",
+              "attivita|Old Town Square and astronomical clock||Prague"
+            ]
+          },
+          {
+            "t": "Prague",
+            "a": [
+              "attivita|Prague Castle and St Vitus Cathedral||Prague",
+              "attivita|Charles Bridge and Malá Strana||Prague"
+            ]
+          },
+          {
+            "t": "Kutná Hora",
+            "a": [
+              "attivita|Kutná Hora and Sedlec Ossuary||Kutná Hora",
+              "attivita|Jewish Quarter||Prague"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Bohemia",
+        "days": 7,
+        "route": "Prague (3) → Karlovy Vary (1) → Český Krumlov (2)",
+        "description": "Cities, spas and historic towns.",
+        "plan": [
+          {
+            "t": "Arrival in Prague",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Prague||Prague",
+              "attivita|Old Town||Prague"
+            ]
+          },
+          {
+            "t": "Prague",
+            "a": [
+              "attivita|Castle and Charles Bridge||Prague"
+            ]
+          },
+          {
+            "t": "Prague",
+            "a": [
+              "attivita|Jewish Quarter and Vyšehrad||Prague"
+            ]
+          },
+          {
+            "t": "Karlovy Vary",
+            "a": [
+              "transfer|Transfer to Karlovy Vary||Karlovy Vary",
+              "alloggio|Spa hotel||Karlovy Vary",
+              "attivita|Colonnades and thermal springs||Karlovy Vary"
+            ]
+          },
+          {
+            "t": "Český Krumlov",
+            "a": [
+              "transfer|Transfer to Český Krumlov||Český Krumlov",
+              "alloggio|Hotel in the old town||Český Krumlov",
+              "attivita|Castle and the bends of the Vltava||Český Krumlov"
+            ]
+          },
+          {
+            "t": "Český Krumlov",
+            "a": [
+              "attivita|Rafting or a brewery in České Budějovice||Bohemia"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Prague||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Wine country Moravia",
+        "days": 6,
+        "route": "Prague (2) → Kutná Hora → Brno (1) → Lednice and Valtice (1) → Mikulov (1)",
+        "description": "Castles and wine cellars of Moravia, less touristy than Bohemia and great for the September harvest.",
+        "plan": [
+          {
+            "t": "Arrival in Prague",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Prague||Prague",
+              "attivita|Old Town||Prague"
+            ]
+          },
+          {
+            "t": "Prague",
+            "a": [
+              "attivita|Castle and Charles Bridge||Prague"
+            ]
+          },
+          {
+            "t": "Kutná Hora and Brno",
+            "a": [
+              "attivita|Kutná Hora||Kutná Hora",
+              "transfer|Transfer to Brno||Brno",
+              "alloggio|Hotel in Brno||Brno"
+            ]
+          },
+          {
+            "t": "Lednice and Valtice",
+            "a": [
+              "attivita|UNESCO-listed Lednice–Valtice landscape and wine tasting||Lednice",
+              "alloggio|Hotel in Valtice||Valtice"
+            ]
+          },
+          {
+            "t": "Mikulov",
+            "a": [
+              "attivita|Mikulov and wine cellars||Mikulov",
+              "alloggio|Hotel in Mikulov||Mikulov"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to Vienna airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians only need an identity card; the currency is the Czech koruna.",
+      "Beware of exchange booths with hidden fees: better to pay by card or withdraw from bank ATMs.",
+      "An electronic vignette is required on motorways.",
+      "Prague is very crowded on summer weekends and in December: suggest midweek arrivals.",
+      "Pairs well with Vienna and Budapest in a tour of the capitals."
+    ]
+  },
+  "MT": {
+    "moreDescription": [
+      "Malta is a small archipelago (Malta, Gozo, Comino) an hour's flight from Italy, with 7,000 years of history, the Knights of Malta, fortified cities and crystal-clear sea. It sells all year for sightseeing and English courses, and from June to September for the beach (May and October are good too). Many beaches are rocky; the Blue Lagoon on Comino is the most famous."
+    ],
+    "morePlaces": [
+      {
+        "name": "Three Cities",
+        "description": "Birgu, Senglea and Cospicua, facing Valletta.",
+        "search": "Birgu"
+      },
+      {
+        "name": "Ħal Saflieni Hypogeum",
+        "description": "An underground prehistoric necropolis, with very limited entry.",
+        "search": "Ħal Saflieni Hypogeum"
+      },
+      {
+        "name": "Blue Grotto",
+        "description": "Sea arches and caves in the south of the island.",
+        "search": "Blue Grotto Malta"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Valletta and the Three Cities",
+        "description": "The Baroque capital with St John's Co-Cathedral and its Caravaggio, the Barrakka Gardens, the harbour and the Three Cities.",
+        "highlights": [
+          "St John's Co-Cathedral",
+          "Upper Barrakka",
+          "Grandmaster's Palace",
+          "Birgu"
+        ],
+        "seasons": "BBOOOOBBOOOB",
+        "seasonNote": "Can be visited all year; July–August very hot."
+      },
+      {
+        "name": "Inland and southern Malta (Mdina, Marsaxlokk, temples)",
+        "description": "The silent city of Mdina, the Marsaxlokk fish market, the Blue Grotto, the megalithic temples of Ħaġar Qim and the Hypogeum.",
+        "highlights": [
+          "Mdina",
+          "Rabat",
+          "Marsaxlokk",
+          "Blue Grotto",
+          "Ħaġar Qim",
+          "Hypogeum"
+        ],
+        "seasons": "BBOOOOBBOOOB",
+        "seasonNote": "Can be visited all year."
+      },
+      {
+        "name": "North and beaches (St. Julian's, Sliema, Mellieħa)",
+        "description": "The area of hotels, nightlife and sandy beaches such as Golden Bay and Mellieħa.",
+        "highlights": [
+          "St. Julian's",
+          "Sliema",
+          "Golden Bay",
+          "Mellieħa",
+          "Popeye Village"
+        ],
+        "seasons": "DDDBOOOOOBDD",
+        "seasonNote": "Beach season June to September."
+      },
+      {
+        "name": "Gozo and Comino",
+        "description": "Greener, more rural Gozo with the Citadel of Victoria, Ramla Bay and the dive sites of Dwejra; Comino with the Blue Lagoon.",
+        "highlights": [
+          "Citadel of Victoria",
+          "Ramla Bay",
+          "Dwejra",
+          "Blue Lagoon",
+          "Xwejni salt pans"
+        ],
+        "seasons": "DDDBOOOOOBDD",
+        "seasonNote": "Beach season June to September; the Blue Lagoon is extremely crowded in August."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "The Caravaggio in St John's",
+        "description": "The Beheading of St John the Baptist in the Co-Cathedral."
+      },
+      {
+        "name": "Boat trip to Comino",
+        "description": "The Blue Lagoon and caves, best early in the morning."
+      },
+      {
+        "name": "Diving in Gozo",
+        "description": "Among the best sites in the Mediterranean, with caves and wrecks."
+      },
+      {
+        "name": "Marsaxlokk market",
+        "description": "On Sundays, with the colourful luzzu boats."
+      },
+      {
+        "name": "English courses",
+        "description": "Malta is one of the main destinations for study holidays."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Malta and Gozo",
+        "days": 6,
+        "route": "Valletta or Sliema (4) → Gozo (1–2)",
+        "description": "History and sea, ideal from May to October.",
+        "plan": [
+          {
+            "t": "Arrival in Malta",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Valletta or Sliema||Valletta",
+              "attivita|Barrakka Gardens and Valletta||Valletta"
+            ]
+          },
+          {
+            "t": "Valletta",
+            "a": [
+              "attivita|St John's Co-Cathedral and Caravaggio||Valletta",
+              "attivita|The Three Cities by dghajsa boat||Birgu"
+            ]
+          },
+          {
+            "t": "Mdina",
+            "a": [
+              "attivita|Mdina and Rabat||Mdina",
+              "attivita|Dingli Cliffs||Dingli"
+            ]
+          },
+          {
+            "t": "Blue Grotto",
+            "a": [
+              "traghetto|Blue Grotto and Marsaxlokk||Marsaxlokk"
+            ]
+          },
+          {
+            "t": "Gozo",
+            "a": [
+              "traghetto|Ferry to Gozo||Gozo",
+              "alloggio|Hotel on Gozo||Gozo",
+              "attivita|Citadel of Victoria and Ramla Bay||Gozo"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "traghetto|Ferry to Malta||",
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Malta for families",
+        "days": 7,
+        "route": "Mellieħa (6), with Comino",
+        "description": "Sandy beach, Popeye Village, the Blue Lagoon and short flights from Italy.",
+        "plan": [
+          {
+            "t": "Arrival in Malta",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Mellieħa||Mellieħa",
+              "attivita|Mellieħa Bay||Mellieħa"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Mellieħa beach||Mellieħa"
+            ]
+          },
+          {
+            "t": "Comino",
+            "a": [
+              "traghetto|Blue Lagoon on Comino||Comino"
+            ]
+          },
+          {
+            "t": "Popeye Village",
+            "a": [
+              "attivita|Popeye Village||Mellieħa"
+            ]
+          },
+          {
+            "t": "Valletta",
+            "a": [
+              "attivita|Valletta and the noon gun salute||Valletta"
+            ]
+          },
+          {
+            "t": "Aquarium",
+            "a": [
+              "attivita|National Aquarium and Golden Bay||Malta"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Malta and Sicily",
+        "days": 8,
+        "route": "Catania (2) → Ragusa (1) → Pozzallo → catamaran → Valletta (4)",
+        "description": "A 90-minute catamaran between Pozzallo and Valletta: two Baroque islands in one trip.",
+        "plan": [
+          {
+            "t": "Arrival in Catania",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Catania||Catania",
+              "attivita|Catania city centre||Catania"
+            ]
+          },
+          {
+            "t": "Etna",
+            "a": [
+              "attivita|Excursion on Mount Etna||Etna"
+            ]
+          },
+          {
+            "t": "Ragusa",
+            "a": [
+              "transfer|Transfer to Ragusa||Ragusa",
+              "alloggio|Hotel in Ragusa Ibla||Ragusa",
+              "attivita|Modica and its chocolate||Modica"
+            ]
+          },
+          {
+            "t": "To Malta",
+            "a": [
+              "traghetto|Catamaran from Pozzallo to Valletta|About 90 minutes.|Valletta",
+              "alloggio|Hotel in Valletta||Valletta"
+            ]
+          },
+          {
+            "t": "Valletta",
+            "a": [
+              "attivita|Co-Cathedral and Barrakka||Valletta"
+            ]
+          },
+          {
+            "t": "Mdina",
+            "a": [
+              "attivita|Mdina and Rabat||Mdina"
+            ]
+          },
+          {
+            "t": "Gozo",
+            "a": [
+              "traghetto|Excursion to Gozo||Gozo"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians only need an identity card; the currency is the euro.",
+      "Driving is on the left and sockets are type G (as in the UK).",
+      "The Hypogeum has very limited places: book weeks in advance.",
+      "There is a daily tourist tax.",
+      "Also connected by fast ferry from Pozzallo and Catania."
+    ]
+  },
+  "TR": {
+    "moreDescription": [
+      "Turkey is one of the most complete destinations in the Mediterranean: Istanbul between Europe and Asia, Cappadocia with its balloons, the ruins of Ephesus and Pamukkale, and the Aegean and Mediterranean coast (Bodrum, Fethiye, Antalya) for the beach. The best season for tours is April–June and September–October; for the beach June to September; Istanbul is lovely all year. Value for money is very good."
+    ],
+    "morePlaces": [
+      {
+        "name": "Topkapı Palace",
+        "description": "The sultans' residence with the harem and treasury.",
+        "search": "Topkapı Palace"
+      },
+      {
+        "name": "Ölüdeniz",
+        "description": "The turquoise lagoon near Fethiye, famous for paragliding.",
+        "search": "Ölüdeniz"
+      },
+      {
+        "name": "Antalya",
+        "description": "Old town and harbour, with beaches and resorts on the Mediterranean.",
+        "search": "Kaleiçi"
+      },
+      {
+        "name": "Mount Nemrut",
+        "description": "Colossal heads on the mountain, at sunrise or sunset.",
+        "search": "Mount Nemrut"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Istanbul",
+        "description": "Hagia Sophia, the Blue Mosque, Topkapı, the Basilica Cistern, the Grand Bazaar and the Spice Bazaar, the Bosphorus and the modern districts of Beyoğlu and Karaköy.",
+        "highlights": [
+          "Hagia Sophia",
+          "Blue Mosque",
+          "Topkapı",
+          "Basilica Cistern",
+          "Grand Bazaar",
+          "Bosphorus"
+        ],
+        "seasons": "DDBOOOBBOOBD",
+        "seasonNote": "Spring and autumn are ideal; tulips in April; cold, rainy winters."
+      },
+      {
+        "name": "Cappadocia",
+        "description": "Fairy chimneys, the rock-cut churches of the Göreme Open-Air Museum, underground cities and valleys to explore on foot; hotels carved into the rock.",
+        "highlights": [
+          "Hot-air balloons",
+          "Göreme",
+          "Underground cities",
+          "Love Valley",
+          "Uçhisar"
+        ],
+        "seasons": "DDBOOOOOOOBD",
+        "seasonNote": "April to October; in winter snow and magical landscapes, but balloon flights are often cancelled."
+      },
+      {
+        "name": "Aegean (Ephesus, Pamukkale, Bodrum, Izmir)",
+        "description": "Ephesus with the Library of Celsus, the white terraces of Pamukkale and Hierapolis, the House of the Virgin Mary, Bodrum and the Çeşme peninsula.",
+        "highlights": [
+          "Ephesus",
+          "Pamukkale",
+          "Hierapolis",
+          "Bodrum",
+          "Alaçatı"
+        ],
+        "seasons": "DDBOOOOOOOBD",
+        "seasonNote": "Sightseeing in spring and autumn; beach season June to September."
+      },
+      {
+        "name": "Turquoise Coast (Fethiye, Kaş, Antalya)",
+        "description": "Coves, gulet cruises, Ölüdeniz, the Lycian Way, Kaş with the sunken ruins of Kekova and Antalya with its big resorts.",
+        "highlights": [
+          "Ölüdeniz",
+          "Kaş",
+          "Kekova",
+          "Lycian Way",
+          "Antalya",
+          "Side"
+        ],
+        "seasons": "DDBBOOOOOOBD",
+        "seasonNote": "Beach season May to October; July–August very hot."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Balloon flight in Cappadocia",
+        "description": "At dawn among hundreds of balloons; book ahead, weather permitting."
+      },
+      {
+        "name": "Bosphorus cruise",
+        "description": "Past Ottoman palaces and waterfront villas, between Europe and Asia."
+      },
+      {
+        "name": "Turkish hammam",
+        "description": "A traditional bath in one of Istanbul's historic hammams."
+      },
+      {
+        "name": "Gulet cruise (Blue Voyage)",
+        "description": "A week on a traditional boat along the Lycian coast."
+      },
+      {
+        "name": "Bathing in Pamukkale's terraces",
+        "description": "Walking barefoot in the travertine pools."
+      },
+      {
+        "name": "Whirling dervishes",
+        "description": "The Sufi ceremony in Istanbul or Konya."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Turkey",
+        "days": 9,
+        "route": "Istanbul (3) → Cappadocia (2) → Konya → Pamukkale (1) → Ephesus and Kuşadası (1) → Istanbul (1)",
+        "description": "The best-selling tour, from April to October.",
+        "plan": [
+          {
+            "t": "Arrival in Istanbul",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Sultanahmet||Istanbul",
+              "attivita|Hippodrome and Blue Mosque||Istanbul"
+            ]
+          },
+          {
+            "t": "Istanbul",
+            "a": [
+              "attivita|Hagia Sophia and Topkapı||Istanbul",
+              "attivita|Basilica Cistern||Istanbul"
+            ]
+          },
+          {
+            "t": "Istanbul",
+            "a": [
+              "attivita|Grand Bazaar and Spice Bazaar||Istanbul",
+              "traghetto|Bosphorus cruise||Istanbul"
+            ]
+          },
+          {
+            "t": "Cappadocia",
+            "a": [
+              "volo|Flight to Cappadocia||Cappadocia",
+              "alloggio|Cave hotel in Göreme||Göreme",
+              "attivita|Göreme valleys||Göreme"
+            ]
+          },
+          {
+            "t": "Cappadocia",
+            "a": [
+              "attivita|Balloon flight at dawn||Cappadocia",
+              "attivita|Derinkuyu underground city||Cappadocia"
+            ]
+          },
+          {
+            "t": "Konya and Pamukkale",
+            "a": [
+              "attivita|Mevlana Museum||Konya",
+              "transfer|Transfer to Pamukkale||Pamukkale",
+              "alloggio|Thermal hotel||Pamukkale"
+            ]
+          },
+          {
+            "t": "Pamukkale and Ephesus",
+            "a": [
+              "attivita|Travertine pools and Hierapolis||Pamukkale",
+              "transfer|Transfer to Kuşadası||Kuşadası",
+              "alloggio|Hotel in Kuşadası||Kuşadası"
+            ]
+          },
+          {
+            "t": "Ephesus and Istanbul",
+            "a": [
+              "attivita|Ephesus and the House of the Virgin Mary||Ephesus",
+              "volo|Flight to Istanbul||Istanbul",
+              "alloggio|Hotel in Istanbul||Istanbul"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Istanbul and Cappadocia",
+        "days": 6,
+        "route": "Istanbul (3) → Cappadocia (2)",
+        "description": "A short combination with a domestic flight.",
+        "plan": [
+          {
+            "t": "Arrival in Istanbul",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Sultanahmet||Istanbul",
+              "attivita|Blue Mosque||Istanbul"
+            ]
+          },
+          {
+            "t": "Istanbul",
+            "a": [
+              "attivita|Hagia Sophia, Topkapı and the Cistern||Istanbul"
+            ]
+          },
+          {
+            "t": "Istanbul",
+            "a": [
+              "attivita|Grand Bazaar and Bosphorus cruise||Istanbul"
+            ]
+          },
+          {
+            "t": "Cappadocia",
+            "a": [
+              "volo|Flight to Cappadocia||Cappadocia",
+              "alloggio|Cave hotel||Göreme",
+              "attivita|Göreme Open-Air Museum||Göreme"
+            ]
+          },
+          {
+            "t": "Cappadocia",
+            "a": [
+              "attivita|Balloon flight and valleys by quad or on horseback||Cappadocia"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Flight to Istanbul and return to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Istanbul and the sea",
+        "days": 9,
+        "route": "Istanbul (3) → Bodrum or Fethiye (5)",
+        "description": "City and Turquoise Coast, from June to September.",
+        "plan": [
+          {
+            "t": "Arrival in Istanbul",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Sultanahmet||Istanbul"
+            ]
+          },
+          {
+            "t": "Istanbul",
+            "a": [
+              "attivita|Hagia Sophia and Topkapı||Istanbul"
+            ]
+          },
+          {
+            "t": "Istanbul",
+            "a": [
+              "attivita|Bazaars and the Bosphorus||Istanbul"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "volo|Flight to Bodrum or Dalaman||Bodrum",
+              "alloggio|Seafront resort||Bodrum"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Beach day||Bodrum"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "traghetto|Gulet day trip||Bodrum"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Castle of St Peter and the market||Bodrum"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Free day||Bodrum"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians can also enter with an identity card valid for travel abroad (check the rules in force).",
+      "Balloon flights are often cancelled due to wind: plan two dawns in Cappadocia.",
+      "In mosques wear covered clothing and women should cover their heads; shoes are removed.",
+      "Hagia Sophia and the Blue Mosque are active places of worship: they close during prayers.",
+      "The Turkish lira fluctuates sharply: local prices are often quoted in euros."
+    ]
+  },
+  "IT": {
+    "moreDescription": [
+      "For Italy you will find an in-depth region-by-region guide in the dedicated section of the globe: here is an overview to help with sales. Italy sells all year round: art cities (Rome, Florence, Venice, Milan) in spring and autumn; the sea from June to September (Sardinia, Sicily, Puglia, the Amalfi Coast, the Cinque Terre); the mountains in summer for hiking in the Dolomites and in winter for skiing; countryside and villages (Tuscany, Umbria, the Langhe) are gorgeous in spring and during the grape harvest."
+    ],
+    "areas": [
+      {
+        "name": "Art cities (Rome, Florence, Venice, Milan)",
+        "description": "Rome with the Colosseum, the Vatican Museums and its Baroque squares; Florence with the Uffizi and the Duomo; Venice with St Mark's and the canals; Milan with the Duomo and the Last Supper.",
+        "highlights": [
+          "Colosseum",
+          "Vatican Museums",
+          "Uffizi",
+          "Florence Cathedral",
+          "St Mark's",
+          "Last Supper"
+        ],
+        "seasons": "BBOOOOBDOOBB",
+        "seasonNote": "Spring and autumn are ideal; August hot, with many places closed; Venice Carnival in February."
+      },
+      {
+        "name": "Countryside and villages (Tuscany, Umbria, Langhe)",
+        "description": "Chianti and the Val d'Orcia, Siena and San Gimignano, Assisi and Orvieto, the Langhe with Barolo and truffles.",
+        "highlights": [
+          "Chianti",
+          "Val d'Orcia",
+          "Siena",
+          "San Gimignano",
+          "Assisi",
+          "Langhe"
+        ],
+        "seasons": "DDBOOOOBOODD",
+        "seasonNote": "April to October; grape harvest and truffles in autumn."
+      },
+      {
+        "name": "Southern seas and islands (Amalfi Coast, Puglia, Sicily, Sardinia)",
+        "description": "The Amalfi Coast and Capri, Puglia with Salento and the trulli, Sicily with Taormina, the Valley of the Temples and the Aeolian Islands, Sardinia with the Costa Smeralda and the Gulf of Orosei.",
+        "highlights": [
+          "Amalfi Coast",
+          "Capri",
+          "Salento",
+          "Taormina",
+          "Aeolian Islands",
+          "Costa Smeralda"
+        ],
+        "seasons": "XXDBOOOOOBXX",
+        "seasonNote": "Beach season June to September; May and October good for sightseeing and less crowded."
+      },
+      {
+        "name": "Liguria and the lakes (Cinque Terre, Portofino, Como, Garda)",
+        "description": "The Cinque Terre, Portofino, Lake Como with its villas and Lake Garda.",
+        "highlights": [
+          "Cinque Terre",
+          "Portofino",
+          "Bellagio",
+          "Villa del Balbianello",
+          "Sirmione"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "April to October."
+      },
+      {
+        "name": "Mountains (Dolomites, Alps)",
+        "description": "The UNESCO-listed Dolomites, Cortina, Val Gardena, the Aosta Valley and Mont Blanc: hiking in summer and skiing in winter.",
+        "highlights": [
+          "Tre Cime di Lavaredo",
+          "Seceda",
+          "Cortina",
+          "Lago di Braies",
+          "Mont Blanc"
+        ],
+        "seasons": "OOOBDOOOODBO",
+        "seasonNote": "Skiing from December to March; hiking from June to September; May and November are off-season."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Vatican Museums and Sistine Chapel",
+        "description": "With pre-booked entry or an early-morning tour."
+      },
+      {
+        "name": "Wine tasting in Tuscany or the Langhe",
+        "description": "Wineries, farm-stay lunches and cookery classes."
+      },
+      {
+        "name": "Boat trip on Capri and the Amalfi Coast",
+        "description": "Round the island with the Blue Grotto."
+      },
+      {
+        "name": "Hiking in the Dolomites",
+        "description": "Tre Cime, Seceda and mountain huts, from June to September."
+      },
+      {
+        "name": "Gondola in Venice",
+        "description": "A classic, best at sunset away from the Grand Canal."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Great art cities",
+        "days": 8,
+        "route": "Rome (3) → Florence (2) → Venice (2)",
+        "description": "By high-speed train, the classic for foreign visitors.",
+        "plan": [
+          {
+            "t": "Arrival in Rome",
+            "a": [
+              "treno|Arrival in Rome||Rome",
+              "alloggio|Hotel in the centre||Rome",
+              "attivita|Trevi, Pantheon and Piazza Navona||Rome"
+            ]
+          },
+          {
+            "t": "Ancient Rome",
+            "a": [
+              "attivita|Colosseum and Forums||Rome"
+            ]
+          },
+          {
+            "t": "Vatican",
+            "a": [
+              "attivita|Vatican Museums and St Peter's||Vatican City"
+            ]
+          },
+          {
+            "t": "Florence",
+            "a": [
+              "treno|Frecciarossa to Florence||Florence",
+              "alloggio|Hotel in Florence||Florence",
+              "attivita|Duomo and Ponte Vecchio||Florence"
+            ]
+          },
+          {
+            "t": "Florence",
+            "a": [
+              "attivita|Uffizi and Accademia||Florence"
+            ]
+          },
+          {
+            "t": "Venice",
+            "a": [
+              "treno|Frecciarossa to Venice||Venice",
+              "alloggio|Hotel in Venice||Venice",
+              "attivita|Grand Canal and Rialto||Venice"
+            ]
+          },
+          {
+            "t": "Venice",
+            "a": [
+              "attivita|St Mark's, Doge's Palace and Burano||Venice"
+            ]
+          },
+          {
+            "t": "Return",
+            "a": [
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Tuscany",
+        "days": 7,
+        "route": "Florence (2) → Chianti (2) → Siena and Val d'Orcia (2)",
+        "description": "Art, wine and landscapes by car.",
+        "plan": [
+          {
+            "t": "Arrival in Florence",
+            "a": [
+              "treno|Arrival in Florence||Florence",
+              "alloggio|Hotel in Florence||Florence",
+              "attivita|Duomo and Ponte Vecchio||Florence"
+            ]
+          },
+          {
+            "t": "Florence",
+            "a": [
+              "attivita|Uffizi and Piazzale Michelangelo||Florence"
+            ]
+          },
+          {
+            "t": "Chianti",
+            "a": [
+              "transfer|Chianti wine road||Chianti",
+              "alloggio|Farm stay in Chianti||Chianti",
+              "attivita|Chianti Classico tasting||Chianti"
+            ]
+          },
+          {
+            "t": "Chianti",
+            "a": [
+              "attivita|San Gimignano and Monteriggioni||San Gimignano"
+            ]
+          },
+          {
+            "t": "Siena",
+            "a": [
+              "transfer|Transfer to Siena||Siena",
+              "alloggio|Hotel in the Val d'Orcia||Val d'Orcia",
+              "attivita|Piazza del Campo and Cathedral||Siena"
+            ]
+          },
+          {
+            "t": "Val d'Orcia",
+            "a": [
+              "attivita|Pienza, Montalcino and Bagno Vignoni||Val d'Orcia"
+            ]
+          },
+          {
+            "t": "Return",
+            "a": [
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Baroque and Greek Sicily",
+        "days": 8,
+        "route": "Catania (2) → Syracuse and Ortigia (2) → Noto, Modica and Ragusa (2) → Agrigento (1)",
+        "description": "The south-east of the island among Greek temples, UNESCO Baroque towns and great food; ideal in spring and September.",
+        "plan": [
+          {
+            "t": "Arrival in Catania",
+            "a": [
+              "transfer|Arrival in Catania||Catania",
+              "alloggio|Hotel in Catania||Catania",
+              "attivita|Baroque centre and fish market||Catania"
+            ]
+          },
+          {
+            "t": "Etna",
+            "a": [
+              "attivita|Excursion on Etna and winery visit||Etna"
+            ]
+          },
+          {
+            "t": "Syracuse",
+            "a": [
+              "transfer|Transfer to Syracuse||Syracuse",
+              "alloggio|Hotel in Ortigia||Syracuse",
+              "attivita|Neapolis Archaeological Park||Syracuse"
+            ]
+          },
+          {
+            "t": "Ortigia",
+            "a": [
+              "attivita|Ortigia, Cathedral and Fountain of Arethusa||Syracuse"
+            ]
+          },
+          {
+            "t": "Noto and Modica",
+            "a": [
+              "attivita|Baroque Noto||Noto",
+              "attivita|Modica and its chocolate||Modica",
+              "alloggio|Hotel in Ragusa||Ragusa"
+            ]
+          },
+          {
+            "t": "Ragusa",
+            "a": [
+              "attivita|Ragusa Ibla and Marzamemi||Ragusa"
+            ]
+          },
+          {
+            "t": "Agrigento",
+            "a": [
+              "transfer|Transfer to Agrigento||Agrigento",
+              "alloggio|Hotel in Agrigento||Agrigento",
+              "attivita|Valley of the Temples at sunset||Agrigento"
+            ]
+          },
+          {
+            "t": "Return",
+            "a": [
+              "transfer|Return from Catania or Palermo||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Use the Italy section of the globe for the regions and their areas.",
+      "Museums such as the Uffizi, the Last Supper and the Galleria Borghese must be booked well in advance.",
+      "Venice charges an access fee on peak days for day-trippers.",
+      "In August many businesses in the cities close for holidays, while the coast is full and expensive.",
+      "Many historic centres have ZTL zones: warn clients who hire a car."
+    ]
   }
 }
