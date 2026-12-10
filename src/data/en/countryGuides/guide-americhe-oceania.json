@@ -2359,5 +2359,3501 @@
       "The departure tax is often included in the air fare, but check.",
       "Recommend binoculars, hiking shoes and a light raincoat."
     ]
+  },
+  "PE": {
+    "moreDescription": [
+      "Peru is one of the world's great cultural journeys: Lima with its cuisine, Cusco and the Sacred Valley of the Incas, Machu Picchu, Lake Titicaca, the Colca Canyon and the Amazon. The climate depends on altitude: in the Andes the dry season runs from May to September (clear days and cold nights), while from December to March it rains and in February the Inca Trail closes for maintenance. The coast (Lima, Paracas) is dry all year, with grey skies from May to October. Altitude must be managed with acclimatisation days, starting in the Sacred Valley (2,800 m) before Cusco (3,400 m)."
+    ],
+    "morePlaces": [
+      {
+        "name": "Nazca Lines",
+        "description": "Giant figures in the desert, best seen from the air.",
+        "search": "Nazca Lines"
+      },
+      {
+        "name": "Ballestas Islands and Paracas",
+        "description": "A marine reserve with sea lions, penguins and birds.",
+        "search": "Ballestas Islands"
+      },
+      {
+        "name": "Arequipa",
+        "description": "The white colonial city with the Santa Catalina monastery.",
+        "search": "Santa Catalina Monastery"
+      },
+      {
+        "name": "Puerto Maldonado and Tambopata",
+        "description": "The Peruvian Amazon with lodges in the forest.",
+        "search": "Tambopata National Reserve"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Cusco, the Sacred Valley and Machu Picchu",
+        "description": "The ancient Inca capital with its colonial churches; the Sacred Valley with Pisac, Ollantaytambo, Moray and the Maras salt pans; Machu Picchu, reached by train or on foot along the Inca Trail.",
+        "highlights": [
+          "Machu Picchu",
+          "Cusco",
+          "Sacsayhuamán",
+          "Pisac",
+          "Ollantaytambo",
+          "Moray and Maras",
+          "Rainbow Mountain"
+        ],
+        "seasons": "DDDBOOOOOBBD",
+        "seasonNote": "May to September is the dry season; April and October are excellent and less crowded; January–March rainy, Inca Trail closed in February."
+      },
+      {
+        "name": "Lake Titicaca and Puno",
+        "description": "The highest navigable lake in the world (3,800 m) with the floating islands of the Uros and the communities of Taquile and Amantaní.",
+        "highlights": [
+          "Uros Islands",
+          "Taquile",
+          "Amantaní",
+          "Sillustani"
+        ],
+        "seasons": "DDDBOOOOOBBD",
+        "seasonNote": "As for Cusco; very cold nights in June–August."
+      },
+      {
+        "name": "Arequipa and the Colca Canyon",
+        "description": "The white city at the foot of the volcanoes and the Colca Canyon, where condors can be seen in flight in the morning.",
+        "highlights": [
+          "Santa Catalina",
+          "Plaza de Armas",
+          "Cruz del Cóndor",
+          "Colca terraces"
+        ],
+        "seasons": "DDBOOOOOOOOB",
+        "seasonNote": "April to November; condors are best seen between June and October."
+      },
+      {
+        "name": "Lima and the south coast (Paracas, Huacachina, Nazca)",
+        "description": "Lima, the gastronomic capital of South America; Paracas with the Ballestas Islands; the Huacachina oasis among the dunes; the flight over the Nazca Lines.",
+        "highlights": [
+          "Miraflores and Barranco",
+          "Lima's restaurants",
+          "Ballestas Islands",
+          "Huacachina",
+          "Nazca Lines"
+        ],
+        "seasons": "OOOOBBBBBBBO",
+        "seasonNote": "Dry all year; sun from December to April, grey skies (garúa) from May to November."
+      },
+      {
+        "name": "The Amazon (Tambopata, Manu, Iquitos)",
+        "description": "Rainforest lodges with canoe trips, observation towers and the clay licks where parrots and macaws gather.",
+        "highlights": [
+          "Tambopata",
+          "Macaw clay lick",
+          "Lake Sandoval",
+          "Manu",
+          "Amazon River cruises"
+        ],
+        "seasons": "DDDBOOOOOBDD",
+        "seasonNote": "Drier and with fewer mosquitoes from May to October."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Machu Picchu at dawn",
+        "description": "With a timed ticket and circuit chosen in advance; for the fittest, the climb up Huayna Picchu."
+      },
+      {
+        "name": "Inca Trail",
+        "description": "4 days on foot to the Sun Gate; limited permits, to be booked 5–6 months ahead."
+      },
+      {
+        "name": "Scenic train to Machu Picchu",
+        "description": "Vistadome or the luxury Hiram Bingham from Ollantaytambo or Cusco."
+      },
+      {
+        "name": "Rainbow Mountain",
+        "description": "A day trip from Cusco to over 5,000 metres, for acclimatised travellers."
+      },
+      {
+        "name": "Gourmet dinner in Lima",
+        "description": "In some of the best restaurants in the world, or a ceviche and pisco tour."
+      },
+      {
+        "name": "A night on a Titicaca island",
+        "description": "As guests of a family on Amantaní or in an exclusive lodge."
+      },
+      {
+        "name": "Flight over the Nazca Lines",
+        "description": "A small plane above the desert figures."
+      },
+      {
+        "name": "Condors in the Colca",
+        "description": "In the morning at the Cruz del Cóndor viewpoint."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Peru",
+        "days": 13,
+        "route": "Lima (2) → Arequipa (2) → Colca (1) → Puno and Titicaca (2) → Cusco (2) → Sacred Valley (2) → Machu Picchu (1)",
+        "description": "The grand tour with a gradual ascent in altitude, from April to October.",
+        "plan": [
+          {
+            "t": "Arrival in Lima",
+            "a": [
+              "volo|Flight to Lima||",
+              "transfer|Transfer to Miraflores||Lima",
+              "alloggio|Hotel in Miraflores||Lima"
+            ]
+          },
+          {
+            "t": "Lima",
+            "a": [
+              "attivita|Colonial historic centre and Barranco||Lima",
+              "ristorante|Dinner at one of Lima's restaurants|The gastronomic capital of South America.|Lima"
+            ]
+          },
+          {
+            "t": "Arequipa",
+            "a": [
+              "volo|Flight to Arequipa||Arequipa",
+              "alloggio|Hotel in the centre||Arequipa",
+              "attivita|Santa Catalina Monastery||Arequipa"
+            ]
+          },
+          {
+            "t": "Arequipa",
+            "a": [
+              "attivita|Plaza de Armas and the Juanita mummy museum||Arequipa"
+            ]
+          },
+          {
+            "t": "Colca Canyon",
+            "a": [
+              "transfer|Road through the Salinas y Aguada Blanca reserve||Colca",
+              "alloggio|Lodge in the Colca||Colca",
+              "attivita|Chivay hot springs||Colca"
+            ]
+          },
+          {
+            "t": "To Puno",
+            "a": [
+              "attivita|Cruz del Cóndor at dawn||Colca",
+              "transfer|Transfer to Puno||Puno",
+              "alloggio|Hotel on Lake Titicaca||Puno"
+            ]
+          },
+          {
+            "t": "Lake Titicaca",
+            "a": [
+              "attivita|Floating islands of the Uros and Taquile||Titicaca"
+            ]
+          },
+          {
+            "t": "To Cusco",
+            "a": [
+              "transfer|Scenic bus or Titicaca train to Cusco||Cusco",
+              "alloggio|Hotel in Cusco||Cusco"
+            ]
+          },
+          {
+            "t": "Cusco",
+            "a": [
+              "attivita|Cathedral, Qorikancha and Sacsayhuamán||Cusco"
+            ]
+          },
+          {
+            "t": "Sacred Valley",
+            "a": [
+              "transfer|Pisac and its market||Pisac",
+              "alloggio|Hotel in the Sacred Valley||Sacred Valley"
+            ]
+          },
+          {
+            "t": "Sacred Valley",
+            "a": [
+              "attivita|Moray, the Maras salt pans and Ollantaytambo||Sacred Valley"
+            ]
+          },
+          {
+            "t": "Machu Picchu",
+            "a": [
+              "treno|Train to Aguas Calientes||Aguas Calientes",
+              "attivita|Guided visit of Machu Picchu|Limited-number tickets, to be booked well in advance.|Machu Picchu",
+              "alloggio|Hotel in Aguas Calientes||Aguas Calientes"
+            ]
+          },
+          {
+            "t": "Return",
+            "a": [
+              "treno|Train and transfer to Cusco, flight to Lima and connection to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Essential Peru",
+        "days": 9,
+        "route": "Lima (1) → Sacred Valley (2) → Machu Picchu (1) → Cusco (3) → Lima (1)",
+        "description": "For those short on time: Cusco and Machu Picchu.",
+        "plan": [
+          {
+            "t": "Arrival in Lima",
+            "a": [
+              "volo|Flight to Lima||",
+              "alloggio|Hotel in Miraflores||Lima"
+            ]
+          },
+          {
+            "t": "Sacred Valley",
+            "a": [
+              "volo|Flight to Cusco and transfer to the Sacred Valley|Going down in altitude helps acclimatisation.|Sacred Valley",
+              "attivita|Pisac market||Pisac",
+              "alloggio|Hotel in the Sacred Valley||Sacred Valley"
+            ]
+          },
+          {
+            "t": "Sacred Valley",
+            "a": [
+              "attivita|Moray, Maras and Ollantaytambo||Sacred Valley"
+            ]
+          },
+          {
+            "t": "Machu Picchu",
+            "a": [
+              "treno|Train to Aguas Calientes||Aguas Calientes",
+              "attivita|Visit of Machu Picchu||Machu Picchu",
+              "alloggio|Hotel in Aguas Calientes||Aguas Calientes"
+            ]
+          },
+          {
+            "t": "Cusco",
+            "a": [
+              "attivita|Second visit at dawn (optional)||Machu Picchu",
+              "treno|Train to Cusco||Cusco",
+              "alloggio|Hotel in Cusco||Cusco"
+            ]
+          },
+          {
+            "t": "Cusco",
+            "a": [
+              "attivita|Historic centre, Qorikancha and San Pedro market||Cusco"
+            ]
+          },
+          {
+            "t": "Cusco",
+            "a": [
+              "attivita|Rainbow Mountain or Sacsayhuamán||Cusco"
+            ]
+          },
+          {
+            "t": "Lima",
+            "a": [
+              "volo|Flight to Lima||Lima",
+              "attivita|Barranco and a Peruvian dinner||Lima"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Peru and the Amazon",
+        "days": 14,
+        "route": "Lima (2) → Paracas (1) → Cusco and the Sacred Valley (5) → Machu Picchu (1) → Tambopata (3)",
+        "description": "The Andes, the coast and the forest.",
+        "plan": [
+          {
+            "t": "Arrival in Lima",
+            "a": [
+              "volo|Flight to Lima||",
+              "alloggio|Hotel in Miraflores||Lima"
+            ]
+          },
+          {
+            "t": "Lima",
+            "a": [
+              "attivita|Historic centre and Barranco||Lima"
+            ]
+          },
+          {
+            "t": "Paracas",
+            "a": [
+              "transfer|Transfer to Paracas||Paracas",
+              "attivita|Ballestas Islands|Sea lions and Humboldt penguins.|Paracas",
+              "alloggio|Resort in Paracas||Paracas"
+            ]
+          },
+          {
+            "t": "Cusco",
+            "a": [
+              "volo|Flight to Cusco||Cusco",
+              "alloggio|Hotel in Cusco||Cusco"
+            ]
+          },
+          {
+            "t": "Cusco",
+            "a": [
+              "attivita|Historic centre and Sacsayhuamán||Cusco"
+            ]
+          },
+          {
+            "t": "Sacred Valley",
+            "a": [
+              "attivita|Pisac, Moray and Maras||Sacred Valley"
+            ]
+          },
+          {
+            "t": "Sacred Valley",
+            "a": [
+              "attivita|Ollantaytambo||Sacred Valley"
+            ]
+          },
+          {
+            "t": "Cusco",
+            "a": [
+              "attivita|Free day or Rainbow Mountain||Cusco"
+            ]
+          },
+          {
+            "t": "Machu Picchu",
+            "a": [
+              "treno|Train and visit of Machu Picchu||Machu Picchu",
+              "alloggio|Hotel in Aguas Calientes||Aguas Calientes"
+            ]
+          },
+          {
+            "t": "Tambopata",
+            "a": [
+              "volo|Flight to Puerto Maldonado and boat to the lodge||Tambopata",
+              "alloggio|Lodge in the forest||Tambopata"
+            ]
+          },
+          {
+            "t": "Tambopata",
+            "a": [
+              "attivita|Parrot clay lick and Lake Sandoval||Tambopata"
+            ]
+          },
+          {
+            "t": "Tambopata",
+            "a": [
+              "attivita|Night walk and canopy tower||Tambopata"
+            ]
+          },
+          {
+            "t": "Return",
+            "a": [
+              "volo|Flight to Lima||Lima"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for tourism.",
+      "Machu Picchu entries are limited in number, timed and by circuit: book well in advance together with the trains.",
+      "Always allow for acclimatisation: start in the Sacred Valley and avoid exertion on the first day in Cusco.",
+      "Luggage on the Machu Picchu trains is limited to 5 kg: the rest stays at the hotel.",
+      "Protests and strikes can block roads and trains: check the situation before departure."
+    ]
+  },
+  "AR": {
+    "moreDescription": [
+      "Argentina is huge, from the Andean North to Tierra del Fuego: a typical trip combines Buenos Aires, the Iguazú Falls and Patagonia with its glaciers and Fitz Roy, using domestic flights. The North (Salta, Jujuy) offers colourful canyons and Andean villages; Mendoza wine and mountains; the Valdés Peninsula whales and penguins. The seasons are reversed: Patagonia is visited from October to April (in winter many services close), the North is at its best in the southern spring and autumn, and Buenos Aires all year. Many Argentinians have Italian roots and the welcome is warm."
+    ],
+    "morePlaces": [
+      {
+        "name": "Valdés Peninsula",
+        "description": "Southern right whales, elephant seals, penguins and orcas.",
+        "search": "Península Valdés"
+      },
+      {
+        "name": "Mendoza",
+        "description": "Malbec wineries at the foot of the Andes and Aconcagua.",
+        "search": "Mendoza wine"
+      },
+      {
+        "name": "Bariloche",
+        "description": "The 'Argentine Switzerland' with lakes, woods and chocolate.",
+        "search": "San Carlos de Bariloche"
+      },
+      {
+        "name": "Salinas Grandes",
+        "description": "An expanse of white salt at 3,400 metres in the North.",
+        "search": "Salinas Grandes"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Buenos Aires",
+        "description": "A European and Latin city: San Telmo with its tango, La Boca and the Caminito, Recoleta and its cemetery, Palermo with its parks and restaurants, steaks and milongas.",
+        "highlights": [
+          "San Telmo",
+          "La Boca",
+          "Recoleta",
+          "Palermo",
+          "Teatro Colón",
+          "Tigre Delta"
+        ],
+        "seasons": "BBOOOBBBOOOO",
+        "seasonNote": "Can be visited all year; January is hot and the city empties; spring (October–November) and autumn (March–April) are ideal."
+      },
+      {
+        "name": "Iguazú",
+        "description": "The most spectacular waterfalls in the world, with walkways on the Argentine side to the Devil's Throat and inflatable-boat trips under the falls.",
+        "highlights": [
+          "Devil's Throat",
+          "Upper and lower circuits",
+          "Boat under the falls",
+          "Brazilian side"
+        ],
+        "seasons": "BBOOOOOOOOBB",
+        "seasonNote": "All year; the southern summer is hot and humid with a greater flow of water."
+      },
+      {
+        "name": "Patagonia (El Calafate, El Chaltén, Ushuaia)",
+        "description": "The Perito Moreno Glacier, cruises among the icebergs of Lake Argentino, Fitz Roy treks from El Chaltén and Ushuaia, the southernmost city in the world, with the Beagle Channel.",
+        "highlights": [
+          "Perito Moreno",
+          "Fitz Roy",
+          "Laguna de los Tres",
+          "Beagle Channel",
+          "Tierra del Fuego National Park"
+        ],
+        "seasons": "OOODXXXXDOOO",
+        "seasonNote": "October to April; December–February high season with strong winds; in winter many services are closed (except skiing in Ushuaia)."
+      },
+      {
+        "name": "Valdés Peninsula and the Atlantic coast",
+        "description": "A nature reserve with southern right whales, Magellanic penguins at Punta Tombo, elephant seals and orcas hunting on the beach.",
+        "highlights": [
+          "Whales at Puerto Pirámides",
+          "Punta Tombo",
+          "Elephant seals",
+          "Orcas at Punta Norte"
+        ],
+        "seasons": "BBBXXDOOOOOO",
+        "seasonNote": "Whales from June to December (peaking September–October); penguins from September to April; orcas in March–April."
+      },
+      {
+        "name": "Andean North (Salta, Jujuy, Cafayate)",
+        "description": "Canyons and colourful mountains: the Quebrada de Humahuaca with the Hill of Seven Colours at Purmamarca, the Salinas Grandes, the high-altitude wineries of Cafayate and the colonial villages.",
+        "highlights": [
+          "Purmamarca",
+          "Quebrada de Humahuaca",
+          "Salinas Grandes",
+          "Cafayate",
+          "Hornocal"
+        ],
+        "seasons": "DDBOOOOOOOOD",
+        "seasonNote": "April to November; from December to March summer rains sometimes cut off roads."
+      },
+      {
+        "name": "Mendoza and Bariloche",
+        "description": "Mendoza with its wineries and Aconcagua; Bariloche and the Lake District with woods, lakes and the Ruta de los Siete Lagos.",
+        "highlights": [
+          "Mendoza wineries",
+          "Aconcagua",
+          "Bariloche",
+          "Ruta de los Siete Lagos",
+          "Cerro Catedral"
+        ],
+        "seasons": "OOOOBBBBBOOO",
+        "seasonNote": "Spring, summer and the grape harvest (March) are ideal; skiing at Bariloche in winter."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Mini-trekking on the Perito Moreno",
+        "description": "A walk on the glacier with crampons, finished with whisky on ancient ice."
+      },
+      {
+        "name": "Tango in Buenos Aires",
+        "description": "A dinner show or a lesson in a neighbourhood milonga."
+      },
+      {
+        "name": "Boat under the Iguazú Falls",
+        "description": "The Gran Aventura right under the falls, soaked from head to toe."
+      },
+      {
+        "name": "Trek to the Laguna de los Tres",
+        "description": "The most beautiful walk in Patagonia, at the foot of Fitz Roy."
+      },
+      {
+        "name": "Asado on an estancia",
+        "description": "A day in the countryside with gauchos, horses and barbecued meat."
+      },
+      {
+        "name": "Wine tasting in Mendoza",
+        "description": "A tour of the Malbec wineries by bike or with a driver."
+      },
+      {
+        "name": "End of the World Train",
+        "description": "A short historic train in Tierra del Fuego National Park near Ushuaia."
+      },
+      {
+        "name": "Whales at Puerto Pirámides",
+        "description": "From June to December, boat trips very close to the whales."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Argentina",
+        "days": 12,
+        "route": "Buenos Aires (3) → Iguazú (2) → El Calafate (3) → El Chaltén (2) → Buenos Aires (1)",
+        "description": "City, waterfalls and glaciers with domestic flights, from October to April.",
+        "plan": [
+          {
+            "t": "Arrival in Buenos Aires",
+            "a": [
+              "volo|Flight to Buenos Aires||",
+              "transfer|Transfer to the hotel||Buenos Aires",
+              "alloggio|Hotel in Palermo or Recoleta||Buenos Aires",
+              "attivita|Plaza de Mayo and the Casa Rosada||Buenos Aires"
+            ]
+          },
+          {
+            "t": "Buenos Aires",
+            "a": [
+              "attivita|San Telmo and La Boca||Buenos Aires",
+              "attivita|Dinner with a tango show||Buenos Aires"
+            ]
+          },
+          {
+            "t": "Buenos Aires",
+            "a": [
+              "attivita|Recoleta and Palermo||Buenos Aires"
+            ]
+          },
+          {
+            "t": "Iguazú",
+            "a": [
+              "volo|Transfer to Iguazú||Iguazú",
+              "alloggio|Hotel in the park||Iguazú",
+              "attivita|Devil's Throat||Iguazú"
+            ]
+          },
+          {
+            "t": "Iguazú",
+            "a": [
+              "attivita|Brazilian side of the falls||Iguazú"
+            ]
+          },
+          {
+            "t": "El Calafate",
+            "a": [
+              "volo|Transfer to El Calafate||El Calafate",
+              "alloggio|Hotel in El Calafate||El Calafate",
+              "attivita|Lake Argentino||El Calafate"
+            ]
+          },
+          {
+            "t": "El Calafate",
+            "a": [
+              "attivita|Perito Moreno Glacier and mini-trekking||El Calafate"
+            ]
+          },
+          {
+            "t": "El Calafate",
+            "a": [
+              "traghetto|Cruise to the Upsala and Spegazzini glaciers||El Calafate"
+            ]
+          },
+          {
+            "t": "El Chaltén",
+            "a": [
+              "transfer|Transfer to El Chaltén||El Chaltén",
+              "alloggio|Hotel in El Chaltén||El Chaltén",
+              "attivita|Mirador de los Cóndores||El Chaltén"
+            ]
+          },
+          {
+            "t": "El Chaltén",
+            "a": [
+              "attivita|Trek to the Laguna de los Tres and Fitz Roy||El Chaltén"
+            ]
+          },
+          {
+            "t": "Buenos Aires",
+            "a": [
+              "volo|Transfer to Buenos Aires||Buenos Aires",
+              "alloggio|Hotel||Buenos Aires",
+              "attivita|Puerto Madero||Buenos Aires"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Grand Patagonia",
+        "days": 15,
+        "route": "Buenos Aires (2) → Valdés Peninsula (3) → El Calafate (3) → El Chaltén (3) → Ushuaia (3)",
+        "description": "Wildlife, glaciers and the end of the world, from October to March.",
+        "plan": [
+          {
+            "t": "Arrival in Buenos Aires",
+            "a": [
+              "volo|Flight to Buenos Aires||",
+              "transfer|Transfer to the hotel||Buenos Aires",
+              "alloggio|Hotel||Buenos Aires",
+              "attivita|Plaza de Mayo||Buenos Aires"
+            ]
+          },
+          {
+            "t": "Buenos Aires",
+            "a": [
+              "attivita|San Telmo and tango||Buenos Aires"
+            ]
+          },
+          {
+            "t": "Valdés Peninsula",
+            "a": [
+              "volo|Transfer to the Valdés Peninsula||Valdés Peninsula",
+              "alloggio|Estancia in Puerto Madryn||Valdés Peninsula",
+              "attivita|Puerto Madryn||Valdés Peninsula"
+            ]
+          },
+          {
+            "t": "Valdés Peninsula",
+            "a": [
+              "traghetto|Southern right whales (June–December)||Valdés Peninsula"
+            ]
+          },
+          {
+            "t": "Valdés Peninsula",
+            "a": [
+              "attivita|Punta Tombo penguins||Punta Tombo"
+            ]
+          },
+          {
+            "t": "El Calafate",
+            "a": [
+              "volo|Transfer to El Calafate||El Calafate",
+              "alloggio|Hotel||El Calafate",
+              "attivita|Lake Argentino||El Calafate"
+            ]
+          },
+          {
+            "t": "El Calafate",
+            "a": [
+              "attivita|Perito Moreno||El Calafate"
+            ]
+          },
+          {
+            "t": "El Calafate",
+            "a": [
+              "traghetto|Upsala and Spegazzini glaciers||El Calafate"
+            ]
+          },
+          {
+            "t": "El Chaltén",
+            "a": [
+              "transfer|Transfer to El Chaltén||El Chaltén",
+              "alloggio|Hotel||El Chaltén",
+              "attivita|Fitz Roy||El Chaltén"
+            ]
+          },
+          {
+            "t": "El Chaltén",
+            "a": [
+              "attivita|Laguna de los Tres||El Chaltén"
+            ]
+          },
+          {
+            "t": "El Chaltén",
+            "a": [
+              "attivita|Laguna Torre||El Chaltén"
+            ]
+          },
+          {
+            "t": "Ushuaia",
+            "a": [
+              "volo|Transfer to Ushuaia||Ushuaia",
+              "alloggio|Hotel||Ushuaia",
+              "attivita|The city at the end of the world||Ushuaia"
+            ]
+          },
+          {
+            "t": "Ushuaia",
+            "a": [
+              "traghetto|Beagle Channel and lighthouse||Ushuaia"
+            ]
+          },
+          {
+            "t": "Ushuaia",
+            "a": [
+              "attivita|Tierra del Fuego National Park and train||Ushuaia"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The North and wine",
+        "days": 12,
+        "route": "Buenos Aires (3) → Salta (2) → Purmamarca and Humahuaca (2) → Cafayate (2) → Mendoza (2)",
+        "description": "Colourful canyons and wineries, from April to November.",
+        "plan": [
+          {
+            "t": "Arrival in Buenos Aires",
+            "a": [
+              "volo|Flight to Buenos Aires||",
+              "transfer|Transfer to the hotel||Buenos Aires",
+              "alloggio|Hotel||Buenos Aires",
+              "attivita|Plaza de Mayo||Buenos Aires"
+            ]
+          },
+          {
+            "t": "Buenos Aires",
+            "a": [
+              "attivita|San Telmo and La Boca||Buenos Aires"
+            ]
+          },
+          {
+            "t": "Buenos Aires",
+            "a": [
+              "attivita|Tango||Buenos Aires"
+            ]
+          },
+          {
+            "t": "Salta",
+            "a": [
+              "volo|Transfer to Salta||Salta",
+              "alloggio|Hotel in Salta||Salta",
+              "attivita|Colonial centre||Salta"
+            ]
+          },
+          {
+            "t": "Salta",
+            "a": [
+              "attivita|Museum of High Altitude Archaeology||Salta"
+            ]
+          },
+          {
+            "t": "Purmamarca",
+            "a": [
+              "transfer|By car to Purmamarca||Purmamarca",
+              "alloggio|Hotel||Purmamarca",
+              "attivita|Cerro de los Siete Colores||Purmamarca"
+            ]
+          },
+          {
+            "t": "Humahuaca",
+            "a": [
+              "attivita|Quebrada de Humahuaca and the Serranía del Hornocal||Humahuaca"
+            ]
+          },
+          {
+            "t": "Cafayate",
+            "a": [
+              "transfer|By car to Cafayate||Cafayate",
+              "alloggio|Winery hotel||Cafayate",
+              "attivita|Quebrada de las Conchas||Cafayate"
+            ]
+          },
+          {
+            "t": "Cafayate",
+            "a": [
+              "attivita|Torrontés at a winery||Cafayate"
+            ]
+          },
+          {
+            "t": "Mendoza",
+            "a": [
+              "volo|Transfer to Mendoza||Mendoza",
+              "alloggio|Hotel||Mendoza",
+              "attivita|The city||Mendoza"
+            ]
+          },
+          {
+            "t": "Mendoza",
+            "a": [
+              "attivita|Malbec in the Uco Valley||Mendoza"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for tourism.",
+      "Distances are huge: each region requires a domestic flight, to be scheduled carefully.",
+      "Patagonia is extremely windy and the weather changes quickly: recommend layered clothing.",
+      "The economic situation changes often: tell the client which payment methods are most convenient at the moment (cards or cash).",
+      "It combines very well with Chile (Torres del Paine) and Brazil (the Brazilian side of Iguaçu)."
+    ]
+  },
+  "CL": {
+    "moreDescription": [
+      "Chile is a very long strip between the Andes and the Pacific, with extreme landscapes: the driest desert in the world (Atacama) in the north, Santiago and the wine valleys in the centre, the Lake District and its volcanoes, Patagonia with Torres del Paine in the south and, in the middle of the ocean, Easter Island. The seasons are reversed: Patagonia is at its best from October to April, the Atacama can be visited all year, and Santiago in the southern spring and autumn."
+    ],
+    "morePlaces": [
+      {
+        "name": "Valley of the Moon",
+        "description": "A lunar landscape of salt and clay near San Pedro de Atacama, at sunset.",
+        "search": "Valle de la Luna Chile"
+      },
+      {
+        "name": "Chiloé",
+        "description": "An island of colourful stilt houses and UNESCO-listed wooden churches.",
+        "search": "Chiloé"
+      },
+      {
+        "name": "Carretera Austral",
+        "description": "The wildest road in the country, among glaciers, fjords and lakes.",
+        "search": "Carretera Austral"
+      },
+      {
+        "name": "Colchagua Valley",
+        "description": "Chile's most famous wine valley.",
+        "search": "Colchagua Valley"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Atacama (San Pedro de Atacama)",
+        "description": "Desert, high-altitude lagoons with flamingos, the El Tatio geysers at dawn, the Valley of the Moon, salt flats and some of the purest starry skies on the planet.",
+        "highlights": [
+          "Valley of the Moon",
+          "El Tatio Geysers",
+          "Altiplano lagoons",
+          "Salar de Atacama",
+          "Stargazing"
+        ],
+        "seasons": "BBOOOOOOOOOO",
+        "seasonNote": "Can be visited all year; in January–February rain from the altiplano is possible; cold nights in winter."
+      },
+      {
+        "name": "Santiago, Valparaíso and the wine valleys",
+        "description": "The capital at the foot of the Andes, Valparaíso with its colourful houses on the hills, and the wineries of Casablanca, Maipo and Colchagua.",
+        "highlights": [
+          "Santiago",
+          "Valparaíso",
+          "Viña del Mar",
+          "Casablanca",
+          "Colchagua"
+        ],
+        "seasons": "OOOOBDDDBOOO",
+        "seasonNote": "September to April is ideal; grape harvest in March–April; cool, rainy winters."
+      },
+      {
+        "name": "The Lake District and Chiloé (Pucón, Puerto Varas)",
+        "description": "Snow-capped volcanoes, lakes and forests: Pucón with Villarrica volcano and its hot springs, Puerto Varas with Osorno volcano, and the island of Chiloé.",
+        "highlights": [
+          "Villarrica Volcano",
+          "Pucón hot springs",
+          "Puerto Varas",
+          "Osorno Volcano",
+          "Chiloé"
+        ],
+        "seasons": "OOOBDXXXDBOO",
+        "seasonNote": "November to March; the rest of the year is very rainy."
+      },
+      {
+        "name": "Patagonia (Torres del Paine, Punta Arenas)",
+        "description": "Torres del Paine with its granite towers, turquoise lakes and glaciers; the W Trek; the penguins of Magdalena Island near Punta Arenas.",
+        "highlights": [
+          "Torres del Paine",
+          "W Trek",
+          "Grey Glacier",
+          "Lake Pehoé",
+          "Magdalena Island"
+        ],
+        "seasons": "OOODXXXXDOOO",
+        "seasonNote": "October to April; December–February high season with strong winds; in winter many services are closed."
+      },
+      {
+        "name": "Easter Island (Rapa Nui)",
+        "description": "The island of the moai, in the middle of the Pacific, with its ceremonial platforms, the Rano Raraku quarry and Anakena beach.",
+        "highlights": [
+          "Ahu Tongariki",
+          "Rano Raraku",
+          "Anakena",
+          "Orongo"
+        ],
+        "seasons": "OOOOBBBBBOOO",
+        "seasonNote": "Mild climate all year; the Tapati festival in February."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "W Trek in Torres del Paine",
+        "description": "4–5 days between refuges and lodges to the base of the towers."
+      },
+      {
+        "name": "El Tatio Geysers at dawn",
+        "description": "A night-time departure from San Pedro to see the steam jets at sunrise."
+      },
+      {
+        "name": "Stargazing",
+        "description": "Telescope tours in the Atacama Desert."
+      },
+      {
+        "name": "Sunrise at Ahu Tongariki",
+        "description": "Fifteen moai in a row with the sun rising behind them."
+      },
+      {
+        "name": "Wine tasting",
+        "description": "Wineries in Casablanca or Colchagua, with lunch among the vines."
+      },
+      {
+        "name": "Valparaíso murals",
+        "description": "A walk among funiculars and colourful alleys."
+      },
+      {
+        "name": "Climbing Villarrica",
+        "description": "A guided ascent of an active volcano, coming down on sledges."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Chile",
+        "days": 13,
+        "route": "Santiago (2) → Valparaíso (1) → San Pedro de Atacama (4) → Punta Arenas → Torres del Paine (4) → Santiago (1)",
+        "description": "Desert and Patagonia with domestic flights, from October to April.",
+        "plan": [
+          {
+            "t": "Arrival in Santiago",
+            "a": [
+              "volo|Flight to Santiago||",
+              "transfer|Transfer to the hotel||Santiago",
+              "alloggio|Hotel in Lastarria||Santiago",
+              "attivita|Cerro Santa Lucía||Santiago"
+            ]
+          },
+          {
+            "t": "Santiago",
+            "a": [
+              "attivita|Plaza de Armas and Cerro San Cristóbal||Santiago"
+            ]
+          },
+          {
+            "t": "Valparaíso",
+            "a": [
+              "transfer|Transfer to Valparaíso||Valparaíso",
+              "alloggio|Hotel on the cerro||Valparaíso",
+              "attivita|Murals and funiculars||Valparaíso"
+            ]
+          },
+          {
+            "t": "San Pedro de Atacama",
+            "a": [
+              "volo|Transfer to San Pedro de Atacama||San Pedro de Atacama",
+              "alloggio|Hotel||San Pedro de Atacama",
+              "attivita|Valley of the Moon at sunset||San Pedro de Atacama"
+            ]
+          },
+          {
+            "t": "Atacama",
+            "a": [
+              "attivita|Altiplano lagoons and salt flats||Atacama"
+            ]
+          },
+          {
+            "t": "Atacama",
+            "a": [
+              "attivita|El Tatio Geysers at dawn||Atacama"
+            ]
+          },
+          {
+            "t": "Atacama",
+            "a": [
+              "attivita|Stargazing||Atacama"
+            ]
+          },
+          {
+            "t": "Torres del Paine",
+            "a": [
+              "volo|Transfer to Torres del Paine||Torres del Paine",
+              "alloggio|Lodge in the park||Torres del Paine",
+              "attivita|Flight to Punta Arenas and transfer||Torres del Paine"
+            ]
+          },
+          {
+            "t": "Torres del Paine",
+            "a": [
+              "attivita|Base of the Towers||Torres del Paine"
+            ]
+          },
+          {
+            "t": "Torres del Paine",
+            "a": [
+              "attivita|Grey Glacier||Torres del Paine"
+            ]
+          },
+          {
+            "t": "Torres del Paine",
+            "a": [
+              "attivita|French Valley||Torres del Paine"
+            ]
+          },
+          {
+            "t": "Santiago",
+            "a": [
+              "volo|Transfer to Santiago||Santiago",
+              "alloggio|Hotel||Santiago"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Chile and Easter Island",
+        "days": 11,
+        "route": "Santiago (2) → Atacama (4) → Easter Island (4)",
+        "description": "For those who want the two most iconic places.",
+        "plan": [
+          {
+            "t": "Arrival in Santiago",
+            "a": [
+              "volo|Flight to Santiago||",
+              "transfer|Transfer to the hotel||Santiago",
+              "alloggio|Hotel||Santiago"
+            ]
+          },
+          {
+            "t": "Santiago",
+            "a": [
+              "attivita|The city and Valparaíso||Santiago"
+            ]
+          },
+          {
+            "t": "Atacama",
+            "a": [
+              "volo|Transfer to the Atacama||Atacama",
+              "alloggio|Hotel||Atacama",
+              "attivita|Valley of the Moon||Atacama"
+            ]
+          },
+          {
+            "t": "Atacama",
+            "a": [
+              "attivita|Lagoons||Atacama"
+            ]
+          },
+          {
+            "t": "Atacama",
+            "a": [
+              "attivita|El Tatio Geysers||Atacama"
+            ]
+          },
+          {
+            "t": "Atacama",
+            "a": [
+              "attivita|Stars||Atacama"
+            ]
+          },
+          {
+            "t": "Easter Island",
+            "a": [
+              "volo|Transfer to Easter Island||Easter Island",
+              "alloggio|Hotel in Hanga Roa||Easter Island",
+              "attivita|Moai at sunset||Easter Island"
+            ]
+          },
+          {
+            "t": "Easter Island",
+            "a": [
+              "attivita|Rano Raraku and Tongariki||Easter Island"
+            ]
+          },
+          {
+            "t": "Easter Island",
+            "a": [
+              "attivita|Orongo and Anakena||Easter Island"
+            ]
+          },
+          {
+            "t": "Easter Island",
+            "a": [
+              "attivita|Snorkelling or horse riding||Easter Island"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Flight to Santiago and return to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Chilean and Argentine Patagonia",
+        "days": 13,
+        "route": "Punta Arenas (1) → Torres del Paine (4) → El Calafate (3) → El Chaltén (3) → Buenos Aires (1)",
+        "description": "The best of Patagonia, crossing the border.",
+        "plan": [
+          {
+            "t": "Arrival in Punta Arenas",
+            "a": [
+              "volo|Flight to Punta Arenas via Santiago||",
+              "transfer|Transfer to the hotel||Punta Arenas",
+              "alloggio|Hotel||Punta Arenas",
+              "attivita|Magdalena penguins (seasonal)||Punta Arenas"
+            ]
+          },
+          {
+            "t": "Torres del Paine",
+            "a": [
+              "transfer|Transfer to Torres del Paine||Torres del Paine",
+              "alloggio|Lodge in the park||Torres del Paine",
+              "attivita|Lake Pehoé||Torres del Paine"
+            ]
+          },
+          {
+            "t": "Torres del Paine",
+            "a": [
+              "attivita|Base of the Towers||Torres del Paine"
+            ]
+          },
+          {
+            "t": "Torres del Paine",
+            "a": [
+              "attivita|Grey Glacier||Torres del Paine"
+            ]
+          },
+          {
+            "t": "Torres del Paine",
+            "a": [
+              "attivita|French Valley||Torres del Paine"
+            ]
+          },
+          {
+            "t": "El Calafate",
+            "a": [
+              "transfer|Transfer to El Calafate||El Calafate",
+              "alloggio|Hotel||El Calafate",
+              "attivita|Cerro Castillo border crossing||El Calafate"
+            ]
+          },
+          {
+            "t": "El Calafate",
+            "a": [
+              "attivita|Perito Moreno||El Calafate"
+            ]
+          },
+          {
+            "t": "El Calafate",
+            "a": [
+              "traghetto|Glacier cruise||El Calafate"
+            ]
+          },
+          {
+            "t": "El Chaltén",
+            "a": [
+              "transfer|Transfer to El Chaltén||El Chaltén",
+              "alloggio|Hotel||El Chaltén",
+              "attivita|Fitz Roy||El Chaltén"
+            ]
+          },
+          {
+            "t": "El Chaltén",
+            "a": [
+              "attivita|Laguna de los Tres||El Chaltén"
+            ]
+          },
+          {
+            "t": "El Chaltén",
+            "a": [
+              "attivita|Laguna Torre||El Chaltén"
+            ]
+          },
+          {
+            "t": "Buenos Aires",
+            "a": [
+              "volo|Transfer to Buenos Aires||Buenos Aires",
+              "alloggio|Hotel||Buenos Aires",
+              "attivita|Tango||Buenos Aires"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for tourism.",
+      "In Torres del Paine the W Trek refuges and campsites must be booked many months in advance.",
+      "San Pedro de Atacama is at 2,400 metres and excursions climb above 4,000: recommend a gradual approach.",
+      "Easter Island can only be reached by air from Santiago (about 5 hours); the national park ticket is mandatory, with guided-access rules.",
+      "Fruit, meat and seeds cannot be brought in: customs checks are strict."
+    ]
+  },
+  "BR": {
+    "moreDescription": [
+      "Brazil is almost as big as Europe: a trip is built by choosing 2–4 regions linked by domestic flights. Rio de Janeiro and Iguaçu are the classics; Salvador de Bahia and the Nordeste are the Brazil of beaches, Afro-Brazilian culture and fishing villages; the Amazon and the Pantanal are for nature. The climate varies: Rio and the south are at their best from September to March (hot southern summer), the Nordeste has its dry season from September to February and rain from April to July, and the Pantanal is visited in the dry season from July to October."
+    ],
+    "morePlaces": [
+      {
+        "name": "Paraty and Ilha Grande",
+        "description": "A colonial town and a car-free island on the Costa Verde between Rio and São Paulo.",
+        "search": "Paraty"
+      },
+      {
+        "name": "Fernando de Noronha",
+        "description": "A protected archipelago with Brazil's most beautiful beaches and dolphins.",
+        "search": "Fernando de Noronha"
+      },
+      {
+        "name": "Pantanal",
+        "description": "The largest wetland in the world, with jaguars, caimans and birds.",
+        "search": "Pantanal"
+      },
+      {
+        "name": "Chapada Diamantina",
+        "description": "Plateaus, canyons, waterfalls and caves in inland Bahia.",
+        "search": "Chapada Diamantina"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Rio de Janeiro and the Costa Verde",
+        "description": "Rio with Christ the Redeemer, Sugarloaf Mountain, Copacabana and Ipanema, Santa Teresa and samba; the Costa Verde with Paraty and Ilha Grande.",
+        "highlights": [
+          "Christ the Redeemer",
+          "Sugarloaf Mountain",
+          "Copacabana",
+          "Ipanema",
+          "Paraty",
+          "Ilha Grande"
+        ],
+        "seasons": "OOOBBBBBOOOO",
+        "seasonNote": "Hot and sunny from September to March; Carnival in February; the southern winter is mild, with more cloudy days."
+      },
+      {
+        "name": "Iguaçu",
+        "description": "The falls seen from the Brazilian side, with the panoramic overview and the Parque das Aves; combines with the Argentine side.",
+        "highlights": [
+          "Panoramic walkway",
+          "Devil's Throat",
+          "Parque das Aves",
+          "Helicopter flight"
+        ],
+        "seasons": "BBOOOOOOOOBB",
+        "seasonNote": "All year; more water in the southern summer."
+      },
+      {
+        "name": "Bahia (Salvador, Morro de São Paulo, Boipeba, Chapada Diamantina)",
+        "description": "Salvador with the colonial Pelourinho, capoeira and Afro-Brazilian cuisine; the islands of Morro de São Paulo and Boipeba; the Chapada Diamantina for trekking.",
+        "highlights": [
+          "Pelourinho",
+          "Morro de São Paulo",
+          "Boipeba",
+          "Praia do Forte",
+          "Chapada Diamantina"
+        ],
+        "seasons": "OOOBDDDBOOOO",
+        "seasonNote": "September to March is ideal; April to July is the rainy season."
+      },
+      {
+        "name": "Nordeste (Natal, Pipa, Jericoacoara, Lençóis Maranhenses, Fernando de Noronha)",
+        "description": "The Brazilian beaches Italians buy most: the dunes and lagoons of Lençóis, the village of Jericoacoara, Pipa, Porto de Galinhas and the protected archipelago of Fernando de Noronha.",
+        "highlights": [
+          "Lençóis Maranhenses",
+          "Jericoacoara",
+          "Pipa",
+          "Porto de Galinhas",
+          "Fernando de Noronha",
+          "Maragogi"
+        ],
+        "seasons": "OOBDDDBOOOOO",
+        "seasonNote": "August to January is the dry season; the Lençóis lagoons are full from June to September; rain in March–June."
+      },
+      {
+        "name": "The Amazon (Manaus)",
+        "description": "Forest lodges and river cruises from the Meeting of the Waters of the Rio Negro and the Amazon.",
+        "highlights": [
+          "Meeting of the Waters",
+          "Teatro Amazonas",
+          "Jungle lodges",
+          "Pink river dolphins"
+        ],
+        "seasons": "BBBBBBOOOOBB",
+        "seasonNote": "Can be visited all year: at high water (January–June) you sail among the trees; at low water (July–December) you walk and see the river beaches."
+      },
+      {
+        "name": "Pantanal and Bonito",
+        "description": "The Pantanal, with the best chance in the world to see a jaguar; Bonito with crystal-clear rivers for snorkelling among the fish.",
+        "highlights": [
+          "Jaguars",
+          "Transpantaneira",
+          "Bonito",
+          "Rio da Prata",
+          "Buraco das Araras"
+        ],
+        "seasons": "DDDDBBOOOOBD",
+        "seasonNote": "The dry season from July to October is ideal for wildlife; from December to March areas are flooded."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Christ the Redeemer and Sugarloaf",
+        "description": "The Corcovado train and the Sugarloaf cable car at sunset."
+      },
+      {
+        "name": "Carnival in Rio or Salvador",
+        "description": "Parades at the Sambódromo or the street blocos, in February."
+      },
+      {
+        "name": "Dunes and lagoons of Lençóis",
+        "description": "By 4x4 and on foot among white dunes and freshwater lagoons, between June and September."
+      },
+      {
+        "name": "Jaguar safari",
+        "description": "By boat along the rivers of the northern Pantanal, from July to October."
+      },
+      {
+        "name": "A night in an Amazon lodge",
+        "description": "Canoe trips, piranha fishing and night outings."
+      },
+      {
+        "name": "Snorkelling in Bonito's rivers",
+        "description": "Floating in transparent water among tropical fish."
+      },
+      {
+        "name": "Capoeira and cuisine in Salvador",
+        "description": "Shows, lessons and Bahian moqueca."
+      },
+      {
+        "name": "Buggy ride in Jericoacoara",
+        "description": "Through dunes and lagoons to Pedra Furada."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Rio, Iguaçu and Bahia",
+        "days": 13,
+        "route": "Rio de Janeiro (4) → Iguaçu (2) → Salvador (2) → Morro de São Paulo or Boipeba (4)",
+        "description": "The classic with city, waterfalls and sea, from September to March.",
+        "plan": [
+          {
+            "t": "Arrival in Rio de Janeiro",
+            "a": [
+              "volo|Flight to Rio de Janeiro||",
+              "transfer|Transfer to the hotel||Rio de Janeiro",
+              "alloggio|Hotel in Copacabana or Ipanema||Rio de Janeiro",
+              "attivita|Beach||Rio de Janeiro"
+            ]
+          },
+          {
+            "t": "Rio",
+            "a": [
+              "attivita|Christ the Redeemer and Corcovado||Rio de Janeiro",
+              "attivita|Sugarloaf at sunset||Rio de Janeiro"
+            ]
+          },
+          {
+            "t": "Rio",
+            "a": [
+              "attivita|Santa Teresa, Lapa and the Selarón Steps||Rio de Janeiro"
+            ]
+          },
+          {
+            "t": "Rio",
+            "a": [
+              "attivita|Ipanema and samba in the evening||Rio de Janeiro"
+            ]
+          },
+          {
+            "t": "Iguaçu",
+            "a": [
+              "volo|Transfer to Iguaçu||Iguaçu",
+              "alloggio|Hotel||Iguaçu",
+              "attivita|Brazilian side of the falls||Iguaçu"
+            ]
+          },
+          {
+            "t": "Iguaçu",
+            "a": [
+              "attivita|Argentine side and the Devil's Throat||Iguaçu"
+            ]
+          },
+          {
+            "t": "Salvador",
+            "a": [
+              "volo|Transfer to Salvador||Salvador",
+              "alloggio|Hotel in the Pelourinho||Salvador",
+              "attivita|UNESCO-listed Pelourinho||Salvador"
+            ]
+          },
+          {
+            "t": "Salvador",
+            "a": [
+              "attivita|Capoeira and Bahian cuisine||Salvador"
+            ]
+          },
+          {
+            "t": "Morro de São Paulo",
+            "a": [
+              "traghetto|Transfer to Morro de São Paulo||Morro de São Paulo",
+              "alloggio|Beachfront pousada||Morro de São Paulo",
+              "attivita|Beach||Morro de São Paulo"
+            ]
+          },
+          {
+            "t": "Morro",
+            "a": [
+              "attivita|Boat trip around the island||Morro de São Paulo"
+            ]
+          },
+          {
+            "t": "Morro",
+            "a": [
+              "attivita|Boipeba||Morro de São Paulo"
+            ]
+          },
+          {
+            "t": "Morro",
+            "a": [
+              "attivita|Relaxing||Morro de São Paulo"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The Nordeste of the dunes",
+        "days": 14,
+        "route": "Fortaleza (1) → Jericoacoara (3) → Rota das Emoções → Lençóis Maranhenses (3) → Natal and Pipa (5)",
+        "description": "Beaches and dunes, ideal from July to December.",
+        "plan": [
+          {
+            "t": "Arrival in Fortaleza",
+            "a": [
+              "volo|Flight to Fortaleza||",
+              "transfer|Transfer to the hotel||Fortaleza",
+              "alloggio|Seafront hotel||Fortaleza"
+            ]
+          },
+          {
+            "t": "Jericoacoara",
+            "a": [
+              "transfer|Transfer to Jericoacoara||Jericoacoara",
+              "alloggio|Pousada in Jeri||Jericoacoara",
+              "attivita|Sunset dune||Jericoacoara"
+            ]
+          },
+          {
+            "t": "Jericoacoara",
+            "a": [
+              "attivita|Lagoa do Paraíso||Jericoacoara"
+            ]
+          },
+          {
+            "t": "Jericoacoara",
+            "a": [
+              "attivita|Kitesurfing||Jericoacoara"
+            ]
+          },
+          {
+            "t": "Rota das Emoções",
+            "a": [
+              "transfer|Rota das Emoções by 4x4 and the Parnaíba delta||Parnaíba",
+              "alloggio|Pousada||Parnaíba"
+            ]
+          },
+          {
+            "t": "Lençóis Maranhenses",
+            "a": [
+              "transfer|Transfer to the Lençóis Maranhenses||Lençóis Maranhenses",
+              "alloggio|Pousada in Barreirinhas||Lençóis Maranhenses",
+              "attivita|Lagoons among the dunes (July–September)||Lençóis Maranhenses"
+            ]
+          },
+          {
+            "t": "Lençóis",
+            "a": [
+              "attivita|Lagoa Azul and Lagoa Bonita||Lençóis Maranhenses"
+            ]
+          },
+          {
+            "t": "Lençóis",
+            "a": [
+              "attivita|Atins||Lençóis Maranhenses"
+            ]
+          },
+          {
+            "t": "Natal",
+            "a": [
+              "volo|Transfer to Natal||Natal",
+              "alloggio|Hotel||Natal",
+              "attivita|Genipabu dunes||Natal"
+            ]
+          },
+          {
+            "t": "Pipa",
+            "a": [
+              "transfer|Transfer to Pipa||Pipa",
+              "alloggio|Pousada in Pipa||Pipa",
+              "attivita|Baía dos Golfinhos||Pipa"
+            ]
+          },
+          {
+            "t": "Pipa",
+            "a": [
+              "attivita|Beaches||Pipa"
+            ]
+          },
+          {
+            "t": "Pipa",
+            "a": [
+              "attivita|Relaxing||Pipa"
+            ]
+          },
+          {
+            "t": "Pipa",
+            "a": [
+              "attivita|Last day||Pipa"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Brazilian nature",
+        "days": 11,
+        "route": "Rio (3) → Pantanal (3) → Bonito (2) → Iguaçu (2)",
+        "description": "Wildlife and water, from July to October.",
+        "plan": [
+          {
+            "t": "Arrival in Rio de Janeiro",
+            "a": [
+              "volo|Flight to Rio||",
+              "transfer|Transfer to the hotel||Rio de Janeiro",
+              "alloggio|Hotel in Copacabana||Rio de Janeiro"
+            ]
+          },
+          {
+            "t": "Rio",
+            "a": [
+              "attivita|Christ the Redeemer and Sugarloaf||Rio de Janeiro"
+            ]
+          },
+          {
+            "t": "Rio",
+            "a": [
+              "attivita|Santa Teresa||Rio de Janeiro"
+            ]
+          },
+          {
+            "t": "Pantanal",
+            "a": [
+              "volo|Transfer to the Pantanal||Pantanal",
+              "alloggio|Fazenda in the Pantanal||Pantanal",
+              "attivita|Flight to Cuiabá||Pantanal"
+            ]
+          },
+          {
+            "t": "Pantanal",
+            "a": [
+              "attivita|Jaguars by boat (July–October)||Pantanal"
+            ]
+          },
+          {
+            "t": "Pantanal",
+            "a": [
+              "attivita|Birds and caimans||Pantanal"
+            ]
+          },
+          {
+            "t": "Bonito",
+            "a": [
+              "volo|Transfer to Bonito||Bonito",
+              "alloggio|Pousada||Bonito",
+              "attivita|Blue Lake Cave||Bonito"
+            ]
+          },
+          {
+            "t": "Bonito",
+            "a": [
+              "attivita|Snorkelling in crystal-clear rivers||Bonito"
+            ]
+          },
+          {
+            "t": "Iguaçu",
+            "a": [
+              "volo|Transfer to Iguaçu||Iguaçu",
+              "alloggio|Hotel||Iguaçu",
+              "attivita|The falls||Iguaçu"
+            ]
+          },
+          {
+            "t": "Iguaçu",
+            "a": [
+              "attivita|Argentine side||Iguaçu"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for tourism; check the rules in force before departure.",
+      "For the Amazon and some areas, yellow fever vaccination is recommended: consult a travel medicine centre.",
+      "In the big cities, advise against showing valuables, recommend taxis or ride-hailing apps in the evening and following the hotel's advice.",
+      "Fernando de Noronha has limited access and daily fees: book in advance.",
+      "Carnival pushes prices up sharply and hotels require minimum stays."
+    ]
+  },
+  "CO": {
+    "moreDescription": [
+      "Colombia is one of South America's emerging destinations: colonial Cartagena on the Caribbean, Bogotá with the Gold Museum, reborn Medellín, the coffee region with the wax palms of the Cocora Valley, Tayrona park and the Caribbean islands. Being close to the equator, the climate depends on altitude more than season: the main dry seasons are December–March and July–August, the rainiest April–May and October–November."
+    ],
+    "morePlaces": [
+      {
+        "name": "Rosario Islands",
+        "description": "A coral archipelago an hour by boat from Cartagena.",
+        "search": "Islas del Rosario"
+      },
+      {
+        "name": "Salento",
+        "description": "A colourful village in the coffee region, the base for Cocora.",
+        "search": "Salento, Quindío"
+      },
+      {
+        "name": "Ciudad Perdida",
+        "description": "The Lost City of the Tayrona, reached on a 4–5 day trek.",
+        "search": "Ciudad Perdida"
+      },
+      {
+        "name": "Caño Cristales",
+        "description": "The 'river of five colours', from July to November.",
+        "search": "Caño Cristales"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Cartagena and the Caribbean",
+        "description": "Cartagena with its walled colonial city, the Rosario Islands and Barú; Santa Marta, Tayrona park and the Ciudad Perdida trek; the village of Palomino.",
+        "highlights": [
+          "Walled city",
+          "Getsemaní",
+          "Rosario Islands",
+          "Tayrona National Park",
+          "Ciudad Perdida"
+        ],
+        "seasons": "OOOBDBOBDDDO",
+        "seasonNote": "December to March is ideal; October–November rainier; Tayrona closes for a few weeks a year (usually February and June)."
+      },
+      {
+        "name": "Bogotá",
+        "description": "The capital at 2,600 metres with La Candelaria, the Gold Museum, the Botero Museum, Monserrate and the salt cathedral of Zipaquirá.",
+        "highlights": [
+          "La Candelaria",
+          "Gold Museum",
+          "Botero Museum",
+          "Monserrate",
+          "Zipaquirá",
+          "Villa de Leyva"
+        ],
+        "seasons": "OOBDDBOOBDDO",
+        "seasonNote": "Cool climate all year; drier from December to March and in July–August."
+      },
+      {
+        "name": "Medellín and Antioquia",
+        "description": "The city of eternal spring, with its cable cars, Comuna 13 and murals; Guatapé with El Peñol rock and the lake.",
+        "highlights": [
+          "Comuna 13",
+          "Metrocable",
+          "Plaza Botero",
+          "Guatapé",
+          "El Peñol"
+        ],
+        "seasons": "OOBDDBOOBDDO",
+        "seasonNote": "Mild climate all year."
+      },
+      {
+        "name": "The coffee region (Salento, Cocora, Manizales)",
+        "description": "Coffee fincas, the Cocora Valley with its 60-metre wax palms, colourful villages and hot springs.",
+        "highlights": [
+          "Cocora Valley",
+          "Salento",
+          "Filandia",
+          "Coffee fincas",
+          "Santa Rosa hot springs"
+        ],
+        "seasons": "OOBDDBOOBDDO",
+        "seasonNote": "Drier in December–March and July–August."
+      },
+      {
+        "name": "San Andrés and Providencia",
+        "description": "Caribbean islands far from the coast, with the 'sea of seven colours' and a coral reef.",
+        "highlights": [
+          "San Andrés",
+          "Johnny Cay",
+          "Providencia",
+          "Cangrejo"
+        ],
+        "seasons": "OOOOBBBBDDDB",
+        "seasonNote": "January to April is ideal; October–November rainy."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Comuna 13 tour",
+        "description": "Medellín's reborn neighbourhood of murals, outdoor escalators and hip hop."
+      },
+      {
+        "name": "Trekking in the Cocora Valley",
+        "description": "A walk among wax palms and cloud forest."
+      },
+      {
+        "name": "Coffee tour on a finca",
+        "description": "From plant to cup, with a tasting."
+      },
+      {
+        "name": "Rosario Islands by boat",
+        "description": "Snorkelling and white beaches near Cartagena."
+      },
+      {
+        "name": "Sunset on Cartagena's walls",
+        "description": "Cocktails at Café del Mar and dinner in the old town."
+      },
+      {
+        "name": "Trek to the Ciudad Perdida",
+        "description": "4–5 days in the jungle to the city of the Tayrona."
+      },
+      {
+        "name": "Salsa in Cali",
+        "description": "The world capital of salsa, with lessons and clubs."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Colombia",
+        "days": 13,
+        "route": "Bogotá (2) → Medellín (3) → Coffee region (3) → Cartagena (3) → Rosario Islands (1)",
+        "description": "Cities, coffee and the Caribbean with domestic flights.",
+        "plan": [
+          {
+            "t": "Arrival in Bogotá",
+            "a": [
+              "volo|Flight to Bogotá||",
+              "transfer|Transfer to the hotel||Bogotá",
+              "alloggio|Hotel in La Candelaria||Bogotá",
+              "attivita|La Candelaria||Bogotá"
+            ]
+          },
+          {
+            "t": "Bogotá",
+            "a": [
+              "attivita|Gold Museum and Monserrate||Bogotá"
+            ]
+          },
+          {
+            "t": "Medellín",
+            "a": [
+              "volo|Transfer to Medellín||Medellín",
+              "alloggio|Hotel in El Poblado||Medellín",
+              "attivita|Metrocable||Medellín"
+            ]
+          },
+          {
+            "t": "Medellín",
+            "a": [
+              "attivita|Comuna 13 and its graffiti||Medellín"
+            ]
+          },
+          {
+            "t": "Medellín",
+            "a": [
+              "attivita|Guatapé and the Piedra del Peñol||Guatapé"
+            ]
+          },
+          {
+            "t": "Coffee region",
+            "a": [
+              "volo|Transfer to the coffee region||Coffee region",
+              "alloggio|Coffee hacienda||Coffee region",
+              "attivita|Plantation||Coffee region"
+            ]
+          },
+          {
+            "t": "Coffee region",
+            "a": [
+              "attivita|Cocora Valley and wax palms||Salento"
+            ]
+          },
+          {
+            "t": "Coffee region",
+            "a": [
+              "attivita|Salento and Filandia||Salento"
+            ]
+          },
+          {
+            "t": "Cartagena",
+            "a": [
+              "volo|Transfer to Cartagena||Cartagena",
+              "alloggio|Hotel in the walled city||Cartagena",
+              "attivita|Old town||Cartagena"
+            ]
+          },
+          {
+            "t": "Cartagena",
+            "a": [
+              "attivita|San Felipe Castle and Getsemaní||Cartagena"
+            ]
+          },
+          {
+            "t": "Cartagena",
+            "a": [
+              "attivita|Palenque or the mud volcano||Cartagena"
+            ]
+          },
+          {
+            "t": "Rosario Islands",
+            "a": [
+              "traghetto|Transfer to the Rosario Islands||Rosario Islands",
+              "alloggio|Island hotel||Rosario Islands",
+              "attivita|Snorkelling||Rosario Islands"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Colombian Caribbean",
+        "days": 10,
+        "route": "Cartagena (3) → Santa Marta (1) → Tayrona and Palomino (3) → Rosario Islands (2)",
+        "description": "Sea, jungle and a colonial city.",
+        "plan": [
+          {
+            "t": "Arrival in Cartagena",
+            "a": [
+              "volo|Flight to Cartagena||",
+              "transfer|Transfer to the hotel||Cartagena",
+              "alloggio|Hotel in the walled city||Cartagena",
+              "attivita|Old town||Cartagena"
+            ]
+          },
+          {
+            "t": "Cartagena",
+            "a": [
+              "attivita|San Felipe and Getsemaní||Cartagena"
+            ]
+          },
+          {
+            "t": "Cartagena",
+            "a": [
+              "attivita|Playa Blanca||Cartagena"
+            ]
+          },
+          {
+            "t": "Santa Marta",
+            "a": [
+              "transfer|Transfer to Santa Marta||Santa Marta",
+              "alloggio|Hotel||Santa Marta",
+              "attivita|Town centre||Santa Marta"
+            ]
+          },
+          {
+            "t": "Tayrona",
+            "a": [
+              "transfer|Transfer to Tayrona||Tayrona",
+              "alloggio|Eco-habs in the park||Tayrona",
+              "attivita|Tayrona beaches||Tayrona"
+            ]
+          },
+          {
+            "t": "Tayrona",
+            "a": [
+              "attivita|Cabo San Juan||Tayrona"
+            ]
+          },
+          {
+            "t": "Palomino",
+            "a": [
+              "attivita|River tubing||Palomino"
+            ]
+          },
+          {
+            "t": "Rosario Islands",
+            "a": [
+              "traghetto|Transfer to the Rosario Islands||Rosario Islands",
+              "alloggio|Hotel||Rosario Islands",
+              "attivita|Snorkelling||Rosario Islands"
+            ]
+          },
+          {
+            "t": "Rosario",
+            "a": [
+              "attivita|Relaxing||Rosario Islands"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Colombia and the Amazon",
+        "days": 11,
+        "route": "Bogotá (2) → Leticia and the Amazon (3) → Cartagena (3) → San Andrés (2)",
+        "description": "The country's three souls: Andean capital, Amazon rainforest and Caribbean sea.",
+        "plan": [
+          {
+            "t": "Arrival in Bogotá",
+            "a": [
+              "volo|Flight to Bogotá||",
+              "transfer|Transfer to the hotel||Bogotá",
+              "alloggio|Hotel||Bogotá"
+            ]
+          },
+          {
+            "t": "Bogotá",
+            "a": [
+              "attivita|Gold Museum||Bogotá"
+            ]
+          },
+          {
+            "t": "Leticia",
+            "a": [
+              "volo|Transfer to Leticia||Leticia",
+              "alloggio|Lodge in the forest||Leticia",
+              "attivita|The Amazon||Leticia"
+            ]
+          },
+          {
+            "t": "The Amazon",
+            "a": [
+              "attivita|Pink river dolphins||Amazon"
+            ]
+          },
+          {
+            "t": "The Amazon",
+            "a": [
+              "attivita|Indigenous communities||Amazon"
+            ]
+          },
+          {
+            "t": "Cartagena",
+            "a": [
+              "volo|Transfer to Cartagena||Cartagena",
+              "alloggio|Hotel||Cartagena",
+              "attivita|Old town||Cartagena"
+            ]
+          },
+          {
+            "t": "Cartagena",
+            "a": [
+              "attivita|San Felipe||Cartagena"
+            ]
+          },
+          {
+            "t": "Cartagena",
+            "a": [
+              "attivita|Rosario||Cartagena"
+            ]
+          },
+          {
+            "t": "San Andrés",
+            "a": [
+              "volo|Transfer to San Andrés||San Andrés",
+              "alloggio|Hotel||San Andrés",
+              "attivita|Sea of seven colours||San Andrés"
+            ]
+          },
+          {
+            "t": "San Andrés",
+            "a": [
+              "attivita|Johnny Cay||San Andrés"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa; before arrival the Check-MIG form is filled in online.",
+      "Check the areas advised against on viaggiaresicuri.it: the main tourist destinations are calm, some rural areas are not.",
+      "Bogotá is at 2,600 metres: best to take the first day easy.",
+      "Domestic flights are cheap and save a lot of time compared with overland travel.",
+      "Tayrona park closes for a few weeks a year out of respect for the indigenous communities: check the dates."
+    ]
+  },
+  "AU": {
+    "moreDescription": [
+      "Australia is a continent with very different climates: the tropical north (Cairns, Darwin, Kimberley) has its dry season from May to October and its wet season, with cyclones and jellyfish in the sea, from November to April; the south (Sydney, Melbourne, Tasmania) has temperate seasons reversed compared with ours, with summer from December to February; the Red Centre (Uluru) is scorching in summer and pleasant from April to September. A typical 2–3 week trip combines Sydney, the Red Centre, the Great Barrier Reef and Melbourne with the Great Ocean Road, using domestic flights.",
+      "The best periods for a complete tour are the southern spring (September–November) and autumn (March–May)."
+    ],
+    "morePlaces": [
+      {
+        "name": "Kangaroo Island",
+        "description": "A South Australian island with kangaroos, koalas, sea lions and protected nature.",
+        "search": "Kangaroo Island"
+      },
+      {
+        "name": "Tasmania",
+        "description": "A wild island with Cradle Mountain, Wineglass Bay and the MONA museum.",
+        "search": "Cradle Mountain"
+      },
+      {
+        "name": "Kakadu",
+        "description": "A national park with Aboriginal rock art, crocodiles and waterfalls.",
+        "search": "Kakadu National Park"
+      },
+      {
+        "name": "Ningaloo Reef",
+        "description": "A reef in Western Australia where you swim with whale sharks.",
+        "search": "Ningaloo Reef"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Sydney and New South Wales",
+        "description": "Sydney with the Opera House, the Harbour Bridge, Bondi and Manly; the Blue Mountains; the Hunter Valley wine region.",
+        "highlights": [
+          "Opera House",
+          "Harbour Bridge",
+          "Bondi",
+          "Blue Mountains",
+          "Hunter Valley"
+        ],
+        "seasons": "OOOOBBBBOOOO",
+        "seasonNote": "Can be visited all year; summer from December to February; mild winter."
+      },
+      {
+        "name": "Tropical Queensland and the Great Barrier Reef (Cairns, Port Douglas, Whitsundays)",
+        "description": "The largest coral reef in the world, the Daintree rainforest, and the Whitsundays with Whitehaven Beach.",
+        "highlights": [
+          "Great Barrier Reef",
+          "Daintree",
+          "Port Douglas",
+          "Whitehaven Beach",
+          "Heart Reef"
+        ],
+        "seasons": "DDDBOOOOOOBD",
+        "seasonNote": "May to October is the dry season; November to May hot and humid, with rain and jellyfish (swim in a protective stinger suit)."
+      },
+      {
+        "name": "Red Centre (Uluru, Kata Tjuta, Kings Canyon)",
+        "description": "The red heart of Australia: the sacred monolith of Uluru, the domes of Kata Tjuta, Kings Canyon and Aboriginal culture.",
+        "highlights": [
+          "Uluru",
+          "Kata Tjuta",
+          "Kings Canyon",
+          "Field of Light"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "April to September is ideal (cold winter nights); December–February extreme heat."
+      },
+      {
+        "name": "Victoria (Melbourne, Great Ocean Road)",
+        "description": "Melbourne with its cafés, art and food; the Great Ocean Road with the Twelve Apostles; the penguins of Phillip Island; the Yarra Valley.",
+        "highlights": [
+          "Melbourne",
+          "Twelve Apostles",
+          "Phillip Island",
+          "Grampians",
+          "Yarra Valley"
+        ],
+        "seasons": "OOOBDDDDBOOO",
+        "seasonNote": "October to April; cool and rainy in winter."
+      },
+      {
+        "name": "Western Australia (Perth, Ningaloo, Kimberley)",
+        "description": "Perth and Fremantle, the desert Pinnacles, Ningaloo with its whale sharks, and the Kimberley with wild gorges and waterfalls.",
+        "highlights": [
+          "Fremantle",
+          "Rottnest and quokkas",
+          "Pinnacles",
+          "Ningaloo",
+          "Kimberley"
+        ],
+        "seasons": "BBBOOOOOOOBB",
+        "seasonNote": "Perth is pleasant from September to May; Ningaloo whale sharks from March to July; the Kimberley only from May to September."
+      },
+      {
+        "name": "Tasmania",
+        "description": "The wild island of the south, with national parks, Wineglass Bay, Cradle Mountain, Hobart and MONA.",
+        "highlights": [
+          "Cradle Mountain",
+          "Wineglass Bay",
+          "Hobart",
+          "MONA",
+          "Port Arthur"
+        ],
+        "seasons": "OOOBDDDDDBOO",
+        "seasonNote": "November to March; cold winters."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Snorkelling or diving on the Great Barrier Reef",
+        "description": "A day trip from Cairns or Port Douglas, or with a night on a pontoon or an island."
+      },
+      {
+        "name": "Sunset and sunrise at Uluru",
+        "description": "With the Field of Light and dinner under the stars in the desert."
+      },
+      {
+        "name": "Flight over Heart Reef",
+        "description": "A seaplane over the Whitsundays and Whitehaven Beach."
+      },
+      {
+        "name": "Great Ocean Road",
+        "description": "A road trip with the Twelve Apostles and wild koalas."
+      },
+      {
+        "name": "Climbing the Harbour Bridge",
+        "description": "The BridgeClimb above Sydney Harbour."
+      },
+      {
+        "name": "Phillip Island penguin parade",
+        "description": "Little penguins returning ashore at sunset."
+      },
+      {
+        "name": "Aboriginal experiences",
+        "description": "Walks with Anangu guides at Uluru or in Kakadu."
+      },
+      {
+        "name": "Whale sharks at Ningaloo",
+        "description": "From March to July, swim alongside whale sharks."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Australia",
+        "days": 16,
+        "route": "Sydney (4) → Uluru (3) → Cairns and Port Douglas (4) → Melbourne (2) → Great Ocean Road (2)",
+        "description": "The great icons with domestic flights, ideal in the southern spring or autumn.",
+        "plan": [
+          {
+            "t": "Arrival in Sydney",
+            "a": [
+              "volo|Flight to Sydney with one stopover||",
+              "transfer|Transfer to the hotel||Sydney",
+              "alloggio|Hotel in The Rocks or Circular Quay||Sydney",
+              "attivita|Opera House and Harbour Bridge||Sydney"
+            ]
+          },
+          {
+            "t": "Sydney",
+            "a": [
+              "attivita|Ferry to Manly||Sydney",
+              "attivita|Bondi Beach and the coastal walk to Coogee||Sydney"
+            ]
+          },
+          {
+            "t": "Sydney",
+            "a": [
+              "attivita|Blue Mountains and the Three Sisters||Blue Mountains"
+            ]
+          },
+          {
+            "t": "Sydney",
+            "a": [
+              "attivita|Taronga Zoo and Darling Harbour||Sydney"
+            ]
+          },
+          {
+            "t": "Uluru",
+            "a": [
+              "volo|Transfer to Uluru||Uluru",
+              "alloggio|Resort at Ayers Rock||Uluru",
+              "attivita|Sunset over Uluru||Uluru"
+            ]
+          },
+          {
+            "t": "Uluru",
+            "a": [
+              "attivita|Sunrise and the Uluru base walk||Uluru"
+            ]
+          },
+          {
+            "t": "Uluru",
+            "a": [
+              "attivita|Kata Tjuta and the Field of Light||Uluru"
+            ]
+          },
+          {
+            "t": "Port Douglas",
+            "a": [
+              "volo|Transfer to Port Douglas||Port Douglas",
+              "alloggio|Resort in Port Douglas||Port Douglas",
+              "attivita|Four Mile Beach||Port Douglas"
+            ]
+          },
+          {
+            "t": "Great Barrier Reef",
+            "a": [
+              "traghetto|Great Barrier Reef by catamaran||Great Barrier Reef"
+            ]
+          },
+          {
+            "t": "Daintree",
+            "a": [
+              "attivita|Daintree Rainforest and Cape Tribulation||Daintree"
+            ]
+          },
+          {
+            "t": "Port Douglas",
+            "a": [
+              "attivita|Kuranda Scenic Railway and Skyrail||Kuranda"
+            ]
+          },
+          {
+            "t": "Melbourne",
+            "a": [
+              "volo|Transfer to Melbourne||Melbourne",
+              "alloggio|Hotel||Melbourne",
+              "attivita|Laneways and street art||Melbourne"
+            ]
+          },
+          {
+            "t": "Melbourne",
+            "a": [
+              "attivita|Queen Victoria Market and St Kilda||Melbourne"
+            ]
+          },
+          {
+            "t": "Great Ocean Road",
+            "a": [
+              "transfer|By car along the Great Ocean Road||Great Ocean Road",
+              "alloggio|Hotel in Lorne or Apollo Bay||Great Ocean Road",
+              "attivita|Koalas at Kennett River||Great Ocean Road"
+            ]
+          },
+          {
+            "t": "Great Ocean Road",
+            "a": [
+              "attivita|Twelve Apostles||Great Ocean Road"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Australia and New Zealand",
+        "days": 22,
+        "route": "Sydney (4) → Uluru (2) → Cairns (3) → Auckland → Rotorua → Queenstown (10)",
+        "description": "The ultimate honeymoon in Oceania.",
+        "plan": [
+          {
+            "t": "Arrival in Sydney",
+            "a": [
+              "volo|Flight to Sydney||",
+              "transfer|Transfer to the hotel||Sydney",
+              "alloggio|Hotel||Sydney",
+              "attivita|Opera House||Sydney"
+            ]
+          },
+          {
+            "t": "Sydney",
+            "a": [
+              "attivita|Bondi and Manly||Sydney"
+            ]
+          },
+          {
+            "t": "Sydney",
+            "a": [
+              "attivita|Blue Mountains||Sydney"
+            ]
+          },
+          {
+            "t": "Sydney",
+            "a": [
+              "attivita|Harbour Bridge||Sydney"
+            ]
+          },
+          {
+            "t": "Uluru",
+            "a": [
+              "volo|Transfer to Uluru||Uluru",
+              "alloggio|Resort||Uluru",
+              "attivita|Sunset||Uluru"
+            ]
+          },
+          {
+            "t": "Uluru",
+            "a": [
+              "attivita|Kata Tjuta||Uluru"
+            ]
+          },
+          {
+            "t": "Cairns",
+            "a": [
+              "volo|Transfer to Cairns||Cairns",
+              "alloggio|Hotel||Cairns",
+              "attivita|Esplanade||Cairns"
+            ]
+          },
+          {
+            "t": "Great Barrier Reef",
+            "a": [
+              "traghetto|Great Barrier Reef||Cairns"
+            ]
+          },
+          {
+            "t": "Daintree",
+            "a": [
+              "attivita|Rainforest||Daintree"
+            ]
+          },
+          {
+            "t": "Auckland",
+            "a": [
+              "volo|Transfer to Auckland||Auckland",
+              "alloggio|Hotel||Auckland",
+              "attivita|Sky Tower||Auckland"
+            ]
+          },
+          {
+            "t": "Auckland",
+            "a": [
+              "attivita|Waiheke||Auckland"
+            ]
+          },
+          {
+            "t": "Waitomo and Rotorua",
+            "a": [
+              "attivita|Waitomo Glowworm Caves||Waitomo",
+              "alloggio|Hotel in Rotorua||Rotorua"
+            ]
+          },
+          {
+            "t": "Rotorua",
+            "a": [
+              "attivita|Te Puia and Māori culture||Rotorua"
+            ]
+          },
+          {
+            "t": "Rotorua",
+            "a": [
+              "attivita|Hobbiton||Matamata"
+            ]
+          },
+          {
+            "t": "Queenstown",
+            "a": [
+              "volo|Transfer to Queenstown||Queenstown",
+              "alloggio|Hotel||Queenstown",
+              "attivita|Skyline||Queenstown"
+            ]
+          },
+          {
+            "t": "Queenstown",
+            "a": [
+              "attivita|Jet boat and bungy||Queenstown"
+            ]
+          },
+          {
+            "t": "Milford Sound",
+            "a": [
+              "attivita|Milford Sound cruise||Milford Sound"
+            ]
+          },
+          {
+            "t": "Queenstown",
+            "a": [
+              "attivita|Arrowtown||Queenstown"
+            ]
+          },
+          {
+            "t": "Wanaka",
+            "a": [
+              "attivita|Wanaka and Roys Peak||Wanaka"
+            ]
+          },
+          {
+            "t": "Queenstown",
+            "a": [
+              "attivita|Glenorchy||Queenstown"
+            ]
+          },
+          {
+            "t": "Queenstown",
+            "a": [
+              "attivita|Free day||Queenstown"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Australia on the road",
+        "days": 15,
+        "route": "Sydney (3) → east coast by car → Byron Bay (2) → Brisbane → Fraser Coast (2) → Whitsundays (3) → Cairns (3)",
+        "description": "A fly-drive along the coast, from May to October.",
+        "plan": [
+          {
+            "t": "Arrival in Sydney",
+            "a": [
+              "volo|Flight to Sydney||",
+              "transfer|Transfer to the hotel||Sydney",
+              "alloggio|Hotel||Sydney",
+              "attivita|Opera House||Sydney"
+            ]
+          },
+          {
+            "t": "Sydney",
+            "a": [
+              "attivita|Bondi and Manly||Sydney"
+            ]
+          },
+          {
+            "t": "Sydney",
+            "a": [
+              "attivita|Blue Mountains||Sydney"
+            ]
+          },
+          {
+            "t": "East coast",
+            "a": [
+              "transfer|By car along the New South Wales coast||Port Macquarie",
+              "alloggio|Motel||Port Macquarie"
+            ]
+          },
+          {
+            "t": "Byron Bay",
+            "a": [
+              "transfer|By car to Byron Bay||Byron Bay",
+              "alloggio|Hotel||Byron Bay",
+              "attivita|Cape Byron Lighthouse||Byron Bay"
+            ]
+          },
+          {
+            "t": "Byron Bay",
+            "a": [
+              "attivita|Surfing and beaches||Byron Bay"
+            ]
+          },
+          {
+            "t": "Fraser Coast",
+            "a": [
+              "transfer|By car to the Fraser Coast||Fraser Coast",
+              "alloggio|Resort||Fraser Coast",
+              "attivita|Via Brisbane and Noosa||Fraser Coast"
+            ]
+          },
+          {
+            "t": "K'gari",
+            "a": [
+              "attivita|Fraser Island by 4x4||K'gari"
+            ]
+          },
+          {
+            "t": "Whitsundays",
+            "a": [
+              "volo|Transfer to the Whitsundays||Whitsundays",
+              "alloggio|Resort in Airlie Beach||Whitsundays",
+              "attivita|Seafront||Whitsundays"
+            ]
+          },
+          {
+            "t": "Whitsundays",
+            "a": [
+              "traghetto|Whitehaven Beach and Hill Inlet||Whitsundays"
+            ]
+          },
+          {
+            "t": "Whitsundays",
+            "a": [
+              "attivita|Relaxing||Whitsundays"
+            ]
+          },
+          {
+            "t": "Cairns",
+            "a": [
+              "volo|Transfer to Cairns||Cairns",
+              "alloggio|Hotel||Cairns",
+              "attivita|Esplanade||Cairns"
+            ]
+          },
+          {
+            "t": "Great Barrier Reef",
+            "a": [
+              "traghetto|Great Barrier Reef||Cairns"
+            ]
+          },
+          {
+            "t": "Daintree",
+            "a": [
+              "attivita|Rainforest||Daintree"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "An electronic visa is required before departure (eVisitor for EU citizens), applied for online.",
+      "Distances are huge: domestic flights are needed for a complete trip.",
+      "Drive on the left; in the outback watch out for animals on the road at dusk.",
+      "Customs checks on food, plants and animal products are very strict: everything must be declared.",
+      "The time difference is 8–10 hours: recommend at least 14–16 days and a stopover on the way (Dubai, Singapore, Hong Kong)."
+    ]
+  },
+  "NZ": {
+    "moreDescription": [
+      "New Zealand is the ideal self-drive destination: two islands with mountain landscapes, fjords, volcanoes, lakes, beaches and a living Māori culture. The North Island has Auckland, Rotorua with its geysers and Māori culture, Hobbiton and Tongariro National Park; the South Island has the Southern Alps, the fjords of Milford Sound, Queenstown and the glaciers. The seasons are reversed: the southern summer (December–February) is high season, March–April brings autumn colours and fewer people, and winter (June–August) is for skiing and snowy landscapes."
+    ],
+    "morePlaces": [
+      {
+        "name": "Bay of Islands",
+        "description": "A bay with 144 islands, dolphins and the history of the Treaty of Waitangi.",
+        "search": "Bay of Islands"
+      },
+      {
+        "name": "Abel Tasman",
+        "description": "A coastal park with golden beaches to explore by kayak or on foot.",
+        "search": "Abel Tasman National Park"
+      },
+      {
+        "name": "Kaikōura",
+        "description": "Sperm whales, dolphins and fur seals in front of snow-capped mountains.",
+        "search": "Kaikōura"
+      },
+      {
+        "name": "Tongariro Alpine Crossing",
+        "description": "One of the most beautiful day walks in the world, among craters and emerald lakes.",
+        "search": "Tongariro Alpine Crossing"
+      }
+    ],
+    "areas": [
+      {
+        "name": "North Island (Auckland, Bay of Islands, Coromandel)",
+        "description": "Auckland with its harbour and the islands of the gulf, the Bay of Islands, and the Coromandel Peninsula with Cathedral Cove and Hot Water Beach.",
+        "highlights": [
+          "Auckland",
+          "Waiheke",
+          "Bay of Islands",
+          "Cathedral Cove",
+          "Hot Water Beach"
+        ],
+        "seasons": "OOOBDDDDDBOO",
+        "seasonNote": "November to April; mild but rainy winter."
+      },
+      {
+        "name": "Central North Island (Rotorua, Waitomo, Hobbiton, Tongariro)",
+        "description": "Geysers and boiling mud in Rotorua with Māori evenings, the Waitomo glowworm caves, the Hobbiton film set and Tongariro with its volcanoes.",
+        "highlights": [
+          "Rotorua",
+          "Wai-O-Tapu",
+          "Waitomo Caves",
+          "Hobbiton",
+          "Tongariro",
+          "Lake Taupō"
+        ],
+        "seasons": "OOOBDDDDBBOO",
+        "seasonNote": "Can be visited all year; the Tongariro Crossing is at its best from December to April."
+      },
+      {
+        "name": "Northern South Island (Abel Tasman, Kaikōura, Marlborough)",
+        "description": "The Abel Tasman coastal park, the marine wildlife of Kaikōura and the Sauvignon vineyards of Marlborough.",
+        "highlights": [
+          "Abel Tasman",
+          "Kaikōura",
+          "Marlborough",
+          "Picton"
+        ],
+        "seasons": "OOOBDDDDBBOO",
+        "seasonNote": "November to April; whales at Kaikōura all year."
+      },
+      {
+        "name": "West Coast and glaciers (Punakaiki, Franz Josef, Fox)",
+        "description": "The pancake rocks of Punakaiki, rainforest and the Franz Josef and Fox glaciers descending almost to the sea.",
+        "highlights": [
+          "Punakaiki",
+          "Franz Josef",
+          "Fox Glacier",
+          "Lake Matheson"
+        ],
+        "seasons": "OOOBDDDDBBOO",
+        "seasonNote": "It often rains all year: glacier flights depend on the weather."
+      },
+      {
+        "name": "Southern Alps and Fiordland (Queenstown, Wanaka, Milford Sound, Tekapo)",
+        "description": "Queenstown, the adventure capital, Wanaka, Milford Sound and Doubtful Sound, Lake Tekapo with its starry sky, and Mount Cook.",
+        "highlights": [
+          "Queenstown",
+          "Milford Sound",
+          "Doubtful Sound",
+          "Wanaka",
+          "Lake Tekapo",
+          "Aoraki / Mount Cook"
+        ],
+        "seasons": "OOOODBBBDBOO",
+        "seasonNote": "November to April for trekking and fjords; June to September skiing at Queenstown and Wanaka."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Milford Sound cruise",
+        "description": "Among rock walls, waterfalls and seals, also with a scenic flight from Queenstown."
+      },
+      {
+        "name": "Māori cultural evening in Rotorua",
+        "description": "Haka, songs and the hāngī meal cooked underground."
+      },
+      {
+        "name": "Waitomo glowworm caves",
+        "description": "By boat under a sky of glowworms, or black-water rafting in the caves."
+      },
+      {
+        "name": "Hobbiton film set",
+        "description": "The hobbit village from The Lord of the Rings, with a beer at the Green Dragon."
+      },
+      {
+        "name": "Tongariro Alpine Crossing",
+        "description": "A 19 km walk among craters and emerald lakes."
+      },
+      {
+        "name": "Glacier flight and walk",
+        "description": "A helicopter landing on the Franz Josef or Fox glacier."
+      },
+      {
+        "name": "Bungy and jet boat in Queenstown",
+        "description": "Where bungy jumping was born, with jet boats in the gorges."
+      },
+      {
+        "name": "Starry sky at Lake Tekapo",
+        "description": "In one of the largest dark-sky reserves in the world."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "New Zealand self-drive",
+        "days": 19,
+        "route": "Auckland (2) → Waitomo → Rotorua (2) → Tongariro (1) → Wellington (1) → ferry → Abel Tasman (2) → Punakaiki → Franz Josef (2) → Wanaka (1) → Queenstown (3) → Milford Sound (1) → Tekapo (1) → Christchurch (1)",
+        "description": "The complete tour of both islands by car or campervan, from November to April.",
+        "plan": [
+          {
+            "t": "Arrival in Auckland",
+            "a": [
+              "volo|Flight to Auckland||",
+              "transfer|Transfer to the hotel||Auckland",
+              "alloggio|Hotel||Auckland",
+              "attivita|Sky Tower||Auckland"
+            ]
+          },
+          {
+            "t": "Auckland",
+            "a": [
+              "attivita|Waiheke and vineyards||Auckland"
+            ]
+          },
+          {
+            "t": "Waitomo and Rotorua",
+            "a": [
+              "attivita|Waitomo Glowworm Caves||Waitomo",
+              "transfer|Continue to Rotorua||Rotorua",
+              "alloggio|Hotel in Rotorua||Rotorua"
+            ]
+          },
+          {
+            "t": "Rotorua",
+            "a": [
+              "attivita|Te Puia, geysers and a Māori hāngī evening||Rotorua"
+            ]
+          },
+          {
+            "t": "Tongariro",
+            "a": [
+              "transfer|By car to Tongariro||Tongariro",
+              "alloggio|Lodge||Tongariro",
+              "attivita|Hobbiton along the way||Tongariro"
+            ]
+          },
+          {
+            "t": "Tongariro",
+            "a": [
+              "attivita|Tongariro Alpine Crossing|One of the most beautiful day treks in the world.|Tongariro"
+            ]
+          },
+          {
+            "t": "Wellington",
+            "a": [
+              "transfer|By car to Wellington||Wellington",
+              "alloggio|Hotel||Wellington",
+              "attivita|Te Papa Museum||Wellington"
+            ]
+          },
+          {
+            "t": "Ferry",
+            "a": [
+              "traghetto|Interislander to Picton||Picton",
+              "transfer|Continue to Abel Tasman||Abel Tasman",
+              "alloggio|Lodge||Abel Tasman"
+            ]
+          },
+          {
+            "t": "Abel Tasman",
+            "a": [
+              "traghetto|Kayaking and the coastal track||Abel Tasman"
+            ]
+          },
+          {
+            "t": "Punakaiki",
+            "a": [
+              "transfer|By car to Punakaiki||Punakaiki",
+              "alloggio|Hotel||Punakaiki",
+              "attivita|Pancake Rocks||Punakaiki"
+            ]
+          },
+          {
+            "t": "Franz Josef",
+            "a": [
+              "transfer|By car to Franz Josef||Franz Josef",
+              "alloggio|Hotel||Franz Josef",
+              "attivita|Glacier||Franz Josef"
+            ]
+          },
+          {
+            "t": "Franz Josef",
+            "a": [
+              "attivita|Heli-hike on the glacier||Franz Josef"
+            ]
+          },
+          {
+            "t": "Wanaka",
+            "a": [
+              "transfer|By car to Wanaka||Wanaka",
+              "alloggio|Hotel||Wanaka",
+              "attivita|That Wanaka Tree||Wanaka"
+            ]
+          },
+          {
+            "t": "Queenstown",
+            "a": [
+              "transfer|By car to Queenstown||Queenstown",
+              "alloggio|Hotel||Queenstown",
+              "attivita|Skyline||Queenstown"
+            ]
+          },
+          {
+            "t": "Queenstown",
+            "a": [
+              "attivita|Jet boat||Queenstown"
+            ]
+          },
+          {
+            "t": "Milford Sound",
+            "a": [
+              "attivita|Milford Sound cruise||Milford Sound"
+            ]
+          },
+          {
+            "t": "Tekapo",
+            "a": [
+              "transfer|By car to Tekapo||Tekapo",
+              "alloggio|Hotel||Tekapo",
+              "attivita|Church of the Good Shepherd and stars||Tekapo"
+            ]
+          },
+          {
+            "t": "Christchurch",
+            "a": [
+              "transfer|By car to Christchurch||Christchurch",
+              "alloggio|Hotel||Christchurch",
+              "attivita|City centre||Christchurch"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "South Island",
+        "days": 12,
+        "route": "Christchurch (1) → Kaikōura (1) → Abel Tasman (2) → Franz Josef (2) → Wanaka (1) → Queenstown (3) → Tekapo (1)",
+        "description": "For those who want to focus on the mountains and fjords.",
+        "plan": [
+          {
+            "t": "Arrival in Christchurch",
+            "a": [
+              "volo|Flight to Christchurch||",
+              "transfer|Transfer to the hotel||Christchurch",
+              "alloggio|Hotel||Christchurch"
+            ]
+          },
+          {
+            "t": "Kaikōura",
+            "a": [
+              "transfer|By car to Kaikōura||Kaikōura",
+              "alloggio|Hotel||Kaikōura",
+              "attivita|Whale watching by boat||Kaikōura"
+            ]
+          },
+          {
+            "t": "Abel Tasman",
+            "a": [
+              "transfer|By car to Abel Tasman||Abel Tasman",
+              "alloggio|Lodge||Abel Tasman",
+              "attivita|Beach||Abel Tasman"
+            ]
+          },
+          {
+            "t": "Abel Tasman",
+            "a": [
+              "traghetto|Kayaking||Abel Tasman"
+            ]
+          },
+          {
+            "t": "Franz Josef",
+            "a": [
+              "transfer|By car to Franz Josef||Franz Josef",
+              "alloggio|Hotel||Franz Josef",
+              "attivita|Pancake Rocks along the way||Franz Josef"
+            ]
+          },
+          {
+            "t": "Franz Josef",
+            "a": [
+              "attivita|Glacier||Franz Josef"
+            ]
+          },
+          {
+            "t": "Wanaka",
+            "a": [
+              "transfer|By car to Wanaka||Wanaka",
+              "alloggio|Hotel||Wanaka",
+              "attivita|The lake||Wanaka"
+            ]
+          },
+          {
+            "t": "Queenstown",
+            "a": [
+              "transfer|By car to Queenstown||Queenstown",
+              "alloggio|Hotel||Queenstown",
+              "attivita|Skyline||Queenstown"
+            ]
+          },
+          {
+            "t": "Milford Sound",
+            "a": [
+              "attivita|Milford Sound||Milford Sound"
+            ]
+          },
+          {
+            "t": "Queenstown",
+            "a": [
+              "attivita|Arrowtown||Queenstown"
+            ]
+          },
+          {
+            "t": "Tekapo",
+            "a": [
+              "transfer|By car to Tekapo||Tekapo",
+              "alloggio|Hotel||Tekapo",
+              "attivita|Stars||Tekapo"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "North Island",
+        "days": 10,
+        "route": "Auckland (2) → Bay of Islands (2) → Waitomo → Rotorua (2) → Taupo (1) → Wellington (2)",
+        "description": "Volcanoes, Māori culture and glowing caves, for those with less time or returning to New Zealand.",
+        "plan": [
+          {
+            "t": "Arrival in Auckland",
+            "a": [
+              "volo|Flight to Auckland||",
+              "transfer|Transfer to the hotel||Auckland",
+              "alloggio|Hotel||Auckland",
+              "attivita|Sky Tower||Auckland"
+            ]
+          },
+          {
+            "t": "Auckland",
+            "a": [
+              "attivita|Waiheke||Auckland"
+            ]
+          },
+          {
+            "t": "Bay of Islands",
+            "a": [
+              "transfer|By car to the Bay of Islands||Bay of Islands",
+              "alloggio|Hotel in Paihia||Bay of Islands",
+              "attivita|Waitangi||Bay of Islands"
+            ]
+          },
+          {
+            "t": "Bay of Islands",
+            "a": [
+              "traghetto|Hole in the Rock and dolphins||Bay of Islands"
+            ]
+          },
+          {
+            "t": "Waitomo and Rotorua",
+            "a": [
+              "attivita|Waitomo Caves||Waitomo",
+              "alloggio|Hotel in Rotorua||Rotorua"
+            ]
+          },
+          {
+            "t": "Rotorua",
+            "a": [
+              "attivita|Te Puia and Hobbiton||Rotorua"
+            ]
+          },
+          {
+            "t": "Taupo",
+            "a": [
+              "transfer|By car to Taupo||Taupo",
+              "alloggio|Hotel||Taupo",
+              "attivita|Huka Falls||Taupo"
+            ]
+          },
+          {
+            "t": "Wellington",
+            "a": [
+              "transfer|By car to Wellington||Wellington",
+              "alloggio|Hotel||Wellington",
+              "attivita|Te Papa||Wellington"
+            ]
+          },
+          {
+            "t": "Wellington",
+            "a": [
+              "attivita|Cuba Street and the cable car||Wellington"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Before departure an NZeTA electronic travel authorisation with tourist levy (IVL) is required, applied for online.",
+      "Drive on the left; roads are narrow and winding: journeys take longer than they seem.",
+      "Biosecurity checks on arrival are very strict: declare food, dirty hiking boots and camping equipment.",
+      "Many famous walks (Great Walks, Milford Track) have limited places and are booked months ahead.",
+      "It is often combined with Australia or the Pacific islands (Fiji, Polynesia, Cook Islands)."
+    ]
+  },
+  "PF": {
+    "moreDescription": [
+      "French Polynesia is the dream honeymoon: 118 islands scattered over an area as large as Europe, divided into archipelagos. The Society Islands (Tahiti, Moorea, Bora Bora, Huahine, Raiatea, Taha'a) have green mountains and turquoise lagoons with overwater bungalows; the Tuamotus (Rangiroa, Fakarava, Tikehau) are flat atolls with some of the best diving in the world; the Marquesas are wild and cultural. The dry season from May to October has a cooler, drier climate; from November to April it is hotter and more humid with rain, but it remains a year-round destination."
+    ],
+    "morePlaces": [
+      {
+        "name": "Tikehau",
+        "description": "An atoll with pink-sand beaches and lagoons full of fish.",
+        "search": "Tikehau"
+      },
+      {
+        "name": "Taha'a",
+        "description": "The vanilla island, with its coral garden.",
+        "search": "Taha'a"
+      },
+      {
+        "name": "Marquesas Islands",
+        "description": "Mountains plunging into the ocean, Polynesian culture and Paul Gauguin.",
+        "search": "Marquesas Islands"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Tahiti and Moorea",
+        "description": "Tahiti with Papeete, its market and black-sand beaches; Moorea, 30 minutes away by ferry, with Cook's and Opunohu bays, the Belvedere lookout and snorkelling with rays and reef sharks.",
+        "highlights": [
+          "Papeete",
+          "Teahupo'o",
+          "Cook's Bay",
+          "Moorea Belvedere",
+          "Rays and sharks"
+        ],
+        "seasons": "BBBBOOOOOOBB",
+        "seasonNote": "May to October is the dry season; November to April hot, humid and rainy, with rare cyclones."
+      },
+      {
+        "name": "Bora Bora",
+        "description": "The most famous lagoon in the world around Mount Otemanu, with resorts and overwater bungalows, snorkelling with rays and sharks, and private motu.",
+        "highlights": [
+          "Bora Bora lagoon",
+          "Mount Otemanu",
+          "Matira Beach",
+          "Coral Garden"
+        ],
+        "seasons": "BBBBOOOOOOBB",
+        "seasonNote": "As for Tahiti."
+      },
+      {
+        "name": "Leeward Islands (Huahine, Raiatea, Taha'a)",
+        "description": "More authentic and peaceful islands, with sacred sites (marae), vanilla and lagoons to sail.",
+        "highlights": [
+          "Huahine",
+          "Taputapuātea Marae",
+          "Taha'a",
+          "Coral garden"
+        ],
+        "seasons": "BBBBOOOOOOBB",
+        "seasonNote": "As for Tahiti."
+      },
+      {
+        "name": "Tuamotus (Rangiroa, Fakarava, Tikehau)",
+        "description": "Coral atolls with immense lagoons: Rangiroa and Fakarava are among the best dive sites in the world, with sharks, dolphins and manta rays.",
+        "highlights": [
+          "Rangiroa Blue Lagoon",
+          "Tiputa Pass",
+          "Fakarava South",
+          "Tikehau"
+        ],
+        "seasons": "BBBBOOOOOOOB",
+        "seasonNote": "April to November; in June–July the great gathering of groupers and sharks at Fakarava South."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Overwater bungalow",
+        "description": "A stay over the lagoon with breakfast delivered by canoe."
+      },
+      {
+        "name": "Snorkelling with rays and sharks",
+        "description": "In the shallow lagoons of Moorea and Bora Bora."
+      },
+      {
+        "name": "Diving in the Tuamotu passes",
+        "description": "Currents with hundreds of sharks at Rangiroa and Fakarava."
+      },
+      {
+        "name": "Picnic on a motu",
+        "description": "A Polynesian lunch on a private islet."
+      },
+      {
+        "name": "Sailing or catamaran cruise",
+        "description": "Among Raiatea, Taha'a, Huahine and Bora Bora."
+      },
+      {
+        "name": "Whales at Moorea and Rurutu",
+        "description": "From August to October, trips to see humpback whales."
+      },
+      {
+        "name": "Polynesian dance show",
+        "description": "With a traditional dinner at the resorts or during the Heiva in July."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic honeymoon",
+        "days": 11,
+        "route": "Tahiti (1) → Moorea (3) → Bora Bora (5)",
+        "description": "The best-selling combination, with domestic flights and overwater bungalows.",
+        "plan": [
+          {
+            "t": "Arrival in Tahiti",
+            "a": [
+              "volo|Flight to Papeete via Paris or Los Angeles||",
+              "transfer|Transfer to the hotel||Tahiti",
+              "alloggio|Hotel on Tahiti||Tahiti",
+              "attivita|Flower garland on arrival||Tahiti"
+            ]
+          },
+          {
+            "t": "Moorea",
+            "a": [
+              "traghetto|Transfer to Moorea||Moorea",
+              "alloggio|Overwater bungalow on Moorea||Moorea",
+              "attivita|Lagoon||Moorea"
+            ]
+          },
+          {
+            "t": "Moorea",
+            "a": [
+              "attivita|Snorkelling with rays and blacktip sharks||Moorea"
+            ]
+          },
+          {
+            "t": "Moorea",
+            "a": [
+              "attivita|Belvedere and pineapple plantations||Moorea"
+            ]
+          },
+          {
+            "t": "Bora Bora",
+            "a": [
+              "volo|Transfer to Bora Bora||Bora Bora",
+              "alloggio|Overwater bungalow on Bora Bora||Bora Bora",
+              "attivita|Sunset over Mount Otemanu||Bora Bora"
+            ]
+          },
+          {
+            "t": "Bora Bora",
+            "a": [
+              "traghetto|Lagoon tour with lunch on a motu||Bora Bora"
+            ]
+          },
+          {
+            "t": "Bora Bora",
+            "a": [
+              "attivita|Relaxing in the bungalow||Bora Bora"
+            ]
+          },
+          {
+            "t": "Bora Bora",
+            "a": [
+              "attivita|Couples spa||Bora Bora"
+            ]
+          },
+          {
+            "t": "Bora Bora",
+            "a": [
+              "attivita|Romantic dinner on the beach||Bora Bora"
+            ]
+          },
+          {
+            "t": "Back to Tahiti",
+            "a": [
+              "volo|Flight to Tahiti||Tahiti",
+              "alloggio|Hotel or day use||Tahiti"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Islands and atolls",
+        "days": 14,
+        "route": "Tahiti (1) → Moorea (3) → Huahine (2) → Bora Bora (3) → Rangiroa or Tikehau (3)",
+        "description": "High islands and atolls, with the most authentic Polynesia.",
+        "plan": [
+          {
+            "t": "Arrival in Tahiti",
+            "a": [
+              "volo|Flight to Papeete||",
+              "transfer|Transfer to the hotel||Tahiti",
+              "alloggio|Hotel||Tahiti"
+            ]
+          },
+          {
+            "t": "Moorea",
+            "a": [
+              "traghetto|Transfer to Moorea||Moorea",
+              "alloggio|Bungalow||Moorea",
+              "attivita|Lagoon||Moorea"
+            ]
+          },
+          {
+            "t": "Moorea",
+            "a": [
+              "attivita|Rays and sharks||Moorea"
+            ]
+          },
+          {
+            "t": "Moorea",
+            "a": [
+              "attivita|Belvedere||Moorea"
+            ]
+          },
+          {
+            "t": "Huahine",
+            "a": [
+              "volo|Transfer to Huahine||Huahine",
+              "alloggio|Guesthouse||Huahine",
+              "attivita|The authentic island||Huahine"
+            ]
+          },
+          {
+            "t": "Huahine",
+            "a": [
+              "attivita|Sacred sites and eels||Huahine"
+            ]
+          },
+          {
+            "t": "Bora Bora",
+            "a": [
+              "volo|Transfer to Bora Bora||Bora Bora",
+              "alloggio|Overwater bungalow||Bora Bora",
+              "attivita|Sunset||Bora Bora"
+            ]
+          },
+          {
+            "t": "Bora Bora",
+            "a": [
+              "traghetto|Lagoon||Bora Bora"
+            ]
+          },
+          {
+            "t": "Bora Bora",
+            "a": [
+              "attivita|Relaxing||Bora Bora"
+            ]
+          },
+          {
+            "t": "Rangiroa",
+            "a": [
+              "volo|Transfer to Rangiroa||Rangiroa",
+              "alloggio|Guesthouse on the atoll||Rangiroa",
+              "attivita|Blue Lagoon||Rangiroa"
+            ]
+          },
+          {
+            "t": "Rangiroa",
+            "a": [
+              "attivita|Diving in the Tiputa Pass with dolphins||Rangiroa"
+            ]
+          },
+          {
+            "t": "Rangiroa",
+            "a": [
+              "attivita|Blue Lagoon||Rangiroa"
+            ]
+          },
+          {
+            "t": "Back to Tahiti",
+            "a": [
+              "volo|Flight to Tahiti||Tahiti"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Round the world in the Pacific",
+        "days": 18,
+        "route": "Los Angeles (2) → Polynesia (9) → New Zealand or the Cook Islands (5)",
+        "description": "Combined with a round-the-world ticket.",
+        "plan": [
+          {
+            "t": "Arrival in Los Angeles",
+            "a": [
+              "volo|Flight to Los Angeles||",
+              "transfer|Transfer to the hotel||Los Angeles",
+              "alloggio|Hotel in Santa Monica||Los Angeles",
+              "attivita|The pier||Los Angeles"
+            ]
+          },
+          {
+            "t": "Los Angeles",
+            "a": [
+              "attivita|Hollywood and Griffith||Los Angeles"
+            ]
+          },
+          {
+            "t": "Tahiti",
+            "a": [
+              "volo|Transfer to Tahiti||Tahiti",
+              "alloggio|Hotel||Tahiti",
+              "attivita|Arrival in Polynesia||Tahiti"
+            ]
+          },
+          {
+            "t": "Moorea",
+            "a": [
+              "traghetto|Transfer to Moorea||Moorea",
+              "alloggio|Bungalow||Moorea",
+              "attivita|Lagoon||Moorea"
+            ]
+          },
+          {
+            "t": "Moorea",
+            "a": [
+              "attivita|Snorkelling||Moorea"
+            ]
+          },
+          {
+            "t": "Moorea",
+            "a": [
+              "attivita|Belvedere||Moorea"
+            ]
+          },
+          {
+            "t": "Bora Bora",
+            "a": [
+              "volo|Transfer to Bora Bora||Bora Bora",
+              "alloggio|Overwater bungalow||Bora Bora",
+              "attivita|Sunset||Bora Bora"
+            ]
+          },
+          {
+            "t": "Bora Bora",
+            "a": [
+              "traghetto|Lagoon||Bora Bora"
+            ]
+          },
+          {
+            "t": "Bora Bora",
+            "a": [
+              "attivita|Relaxing||Bora Bora"
+            ]
+          },
+          {
+            "t": "Bora Bora",
+            "a": [
+              "attivita|Spa||Bora Bora"
+            ]
+          },
+          {
+            "t": "Bora Bora",
+            "a": [
+              "attivita|Free day||Bora Bora"
+            ]
+          },
+          {
+            "t": "Rarotonga",
+            "a": [
+              "volo|Transfer to Rarotonga||Rarotonga",
+              "alloggio|Resort||Rarotonga",
+              "attivita|Cook Islands||Rarotonga"
+            ]
+          },
+          {
+            "t": "Rarotonga",
+            "a": [
+              "attivita|Island tour||Rarotonga"
+            ]
+          },
+          {
+            "t": "Aitutaki",
+            "a": [
+              "volo|Transfer to Aitutaki||Aitutaki",
+              "alloggio|Resort||Aitutaki",
+              "attivita|Lagoon||Aitutaki"
+            ]
+          },
+          {
+            "t": "Aitutaki",
+            "a": [
+              "traghetto|One Foot Island||Aitutaki"
+            ]
+          },
+          {
+            "t": "Aitutaki",
+            "a": [
+              "attivita|Relaxing||Aitutaki"
+            ]
+          },
+          {
+            "t": "Aitutaki",
+            "a": [
+              "attivita|Last day||Aitutaki"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight via Auckland||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "EU citizens do not need a visa; flights go via Paris, Los Angeles, Tokyo or Auckland, with long journey times (20–24 hours).",
+      "Air Tahiti domestic flights have tight luggage limits: the multi-island pass is worthwhile.",
+      "It is a very expensive destination on the ground too: resort meals cost a lot, so half board is worthwhile.",
+      "Recommend at least 10–12 days and a combination with the United States or New Zealand to break up the journey.",
+      "Family guesthouses are an excellent alternative to resorts for tighter budgets."
+    ]
   }
 }

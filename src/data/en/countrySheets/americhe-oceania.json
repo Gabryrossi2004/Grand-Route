@@ -424,5 +424,573 @@
       "Mosquito repellent",
       "Distances are short but journeys take a long time"
     ]
+  },
+  "PE": {
+    "tagline": "Machu Picchu, the Andes and the Inca legacy in a country of contrasts.",
+    "description": [
+      "Peru is the land of the Incas. Machu Picchu, the city suspended among the mountains, is one of the wonders of the world; Cusco, the ancient capital, and the Sacred Valley are the ideal starting point.",
+      "Lake Titicaca with the floating islands of the Uros, the Colca Canyon with its soaring condors and Arequipa, the white city, complete the Andean itinerary.",
+      "Lima is the gastronomic capital of South America; the Nazca Lines and the Peruvian Amazon offer unique experiences.",
+      "Perfect for 12–15 day tours through Lima, Cusco, Machu Picchu and Lake Titicaca, possibly with the Amazon; suited to active and curious travellers."
+    ],
+    "facts": {
+      "capital": "Lima",
+      "languages": "Spanish and Quechua",
+      "currency": "Peruvian sol (PEN)",
+      "timezone": "Six hours behind Italy (seven during Italian summer time)",
+      "flight": "About 14–15 hours with one stopover",
+      "bestPeriod": "May–September (dry season in the Andes)",
+      "climate": "Desert on the coast, cold and dry in the Andes during the southern winter, tropical in the Amazon",
+      "plugs": "Type A and C, 220 V: an adapter is useful",
+      "driving": "Drive on the right; domestic flights, trains and drivers are better",
+      "documents": "Passport valid for at least 6 months; a visa is usually not needed for tourism. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Machu Picchu",
+        "description": "The Inca city among the mountains.",
+        "search": "Machu Picchu"
+      },
+      {
+        "name": "Cusco",
+        "description": "The ancient Inca and colonial capital.",
+        "search": "Cusco"
+      },
+      {
+        "name": "Sacred Valley",
+        "description": "Pisac, Ollantaytambo and Moray.",
+        "search": "Valle Sacra degli Inca"
+      },
+      {
+        "name": "Lake Titicaca",
+        "description": "The floating islands of the Uros.",
+        "search": "Lago Titicaca"
+      },
+      {
+        "name": "Colca Canyon",
+        "description": "The flight of the Andean condors.",
+        "search": "Canyon del Colca"
+      },
+      {
+        "name": "Rainbow Mountain",
+        "description": "The colourful slopes of Vinicunca.",
+        "search": "Vinicunca"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights between Lima, Cusco, Arequipa and Juliaca",
+      "Trains to Machu Picchu from Cusco or Ollantaytambo",
+      "Scenic tourist coaches",
+      "Guided treks on the Inca Trail (limited permits)"
+    ],
+    "food": [
+      "Fish ceviche",
+      "Lomo saltado",
+      "Pisco sour",
+      "Andean potatoes and maize in hundreds of varieties"
+    ],
+    "tips": [
+      "Acclimatise slowly to Cusco's altitude",
+      "Book Machu Picchu and Inca Trail entries well in advance",
+      "Dress in layers: big temperature swings",
+      "Drink bottled water"
+    ]
+  },
+  "AR": {
+    "tagline": "Tango in Buenos Aires, Patagonian glaciers and the Iguazú Falls.",
+    "description": [
+      "Argentina is a vast country of extreme landscapes. Buenos Aires, elegant and passionate, is the capital of tango, historic cafés and neighbourhoods such as San Telmo and La Boca.",
+      "Patagonia offers the Perito Moreno Glacier, Fitz Roy at El Chaltén and Tierra del Fuego with Ushuaia, while the Valdés Peninsula is home to whales, penguins and sea lions.",
+      "The Iguazú Falls on the border with Brazil, the vineyards of Mendoza and the north with the colourful mountains of Salta and Jujuy complete the trip.",
+      "Ideal for big 15–20 day trips through Buenos Aires, Patagonia and Iguazú, active honeymoons and lovers of wine and nature."
+    ],
+    "facts": {
+      "capital": "Buenos Aires",
+      "languages": "Spanish",
+      "currency": "Argentine peso (ARS)",
+      "timezone": "Four hours behind Italy (five during Italian summer time)",
+      "flight": "About 13–14 hours direct to Buenos Aires",
+      "bestPeriod": "October–April for Patagonia; all year for Buenos Aires",
+      "climate": "Very varied: subtropical in the north, temperate in Buenos Aires, cold and windy in Patagonia",
+      "plugs": "Type C and I, 220 V: an adapter is useful",
+      "driving": "Drive on the right; huge distances, domestic flights are better",
+      "documents": "Valid passport; a visa is usually not needed for tourism. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Perito Moreno",
+        "description": "The glacier advancing into Lake Argentino.",
+        "search": "Ghiacciaio Perito Moreno"
+      },
+      {
+        "name": "Iguazú Falls",
+        "description": "The Devil's Throat amid forest and mist.",
+        "search": "Cascate dell'Iguazú"
+      },
+      {
+        "name": "Buenos Aires",
+        "description": "La Boca, San Telmo and tango.",
+        "search": "Caminito Buenos Aires"
+      },
+      {
+        "name": "Fitz Roy",
+        "description": "The granite spires of El Chaltén.",
+        "search": "Monte Fitz Roy"
+      },
+      {
+        "name": "Ushuaia",
+        "description": "The city at the end of the world.",
+        "search": "Ushuaia"
+      },
+      {
+        "name": "Quebrada de Humahuaca",
+        "description": "Colourful mountains in the north.",
+        "search": "Quebrada de Humahuaca"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights to Patagonia, Iguazú and Salta",
+      "Hire car in the north and the Lake District",
+      "Comfortable long-distance coaches (cama)",
+      "Organised excursions on the glaciers"
+    ],
+    "food": [
+      "Asado, grilled meat",
+      "Empanadas",
+      "Dulce de leche",
+      "Malbec wine from Mendoza"
+    ],
+    "tips": [
+      "Variable exchange rates: find out the most convenient way to pay",
+      "Patagonia is extremely windy: technical clothing",
+      "Dinner is eaten very late, after 9 pm",
+      "Book domestic flights in advance in high season"
+    ]
+  },
+  "CL": {
+    "tagline": "From the Atacama Desert to the ice of Patagonia, along the Andes.",
+    "description": [
+      "Chile is a very long, narrow country that spans every climate. In the north the Atacama Desert offers high-altitude lagoons, geysers, salt flats and the clearest skies in the world for stargazing.",
+      "Santiago and Valparaíso, with its colourful houses on the hills, are the heart of the country, surrounded by world-famous wine valleys.",
+      "In the south the Lake District and its volcanoes lead to Patagonia, with Torres del Paine National Park, one of the most spectacular trekking destinations; Easter Island guards the mysterious moai.",
+      "Perfect for 15–18 day trips from the Atacama Desert to Patagonia, also with Easter Island; for travellers who love nature and trekking."
+    ],
+    "facts": {
+      "capital": "Santiago de Chile",
+      "languages": "Spanish",
+      "currency": "Chilean peso (CLP)",
+      "timezone": "Four hours behind Italy in winter (five to six hours behind during Italian summer time)",
+      "flight": "About 14–15 hours with one stopover",
+      "bestPeriod": "October–April; Atacama all year",
+      "climate": "Desert in the north, Mediterranean in the centre, cold and rainy in the south",
+      "plugs": "Type C and L, 220 V: Italian plugs usually work",
+      "driving": "Drive on the right; good roads, a 4x4 is useful in the Atacama",
+      "documents": "Valid passport; a visa is usually not needed for tourism. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Torres del Paine",
+        "description": "The granite towers of Patagonia.",
+        "search": "Parco nazionale Torres del Paine"
+      },
+      {
+        "name": "Atacama Desert",
+        "description": "The Valley of the Moon and the lagoons.",
+        "search": "Valle de la Luna Cile"
+      },
+      {
+        "name": "Easter Island",
+        "description": "The moai of Rapa Nui.",
+        "search": "Moai"
+      },
+      {
+        "name": "Valparaíso",
+        "description": "Colourful houses and funiculars on the Pacific.",
+        "search": "Valparaíso"
+      },
+      {
+        "name": "El Tatio Geysers",
+        "description": "Fumaroles at dawn at 4,300 metres.",
+        "search": "El Tatio"
+      },
+      {
+        "name": "Osorno Volcano",
+        "description": "The perfect cone of the Lake District.",
+        "search": "Vulcano Osorno"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights between Santiago, Calama, Puerto Montt and Punta Arenas",
+      "Hire car in the Lake District and the Atacama",
+      "Organised excursions in Patagonia",
+      "Long-distance coaches"
+    ],
+    "food": [
+      "Empanadas and pastel de choclo",
+      "Pacific fish and seafood",
+      "Curanto, cooked in an earth pit on Chiloé",
+      "Chilean wines and pisco sour"
+    ],
+    "tips": [
+      "Acclimatise to the altitude in the Atacama",
+      "Book the Torres del Paine refuges well in advance",
+      "High-factor sun protection: very strong UV rays",
+      "Dress in layers"
+    ]
+  },
+  "BR": {
+    "tagline": "Endless beaches, the Amazon rainforest and the infectious rhythm of samba.",
+    "description": [
+      "Brazil is a country the size of a continent, full of energy. Rio de Janeiro, with Christ the Redeemer, Sugarloaf Mountain and the beaches of Copacabana and Ipanema, is one of the most spectacular cities in the world.",
+      "The Iguaçu Falls, the Pantanal with its wildlife and the Amazon, explored from Manaus, offer unrivalled nature.",
+      "The North-East, with Salvador de Bahia and the beaches of Fernando de Noronha, Jericoacoara and the Lençóis Maranhenses, combines Afro-Brazilian culture and tropical sea.",
+      "Ideal for 12–16 day combinations of Rio, Iguaçu and North-East beaches, honeymoons and Carnival; suited to couples and groups of friends."
+    ],
+    "facts": {
+      "capital": "Brasília",
+      "languages": "Portuguese",
+      "currency": "Brazilian real (BRL)",
+      "timezone": "Rio and São Paulo: four hours behind Italy (five during Italian summer time)",
+      "flight": "About 11–12 hours direct to Rio de Janeiro or São Paulo",
+      "bestPeriod": "Varies by region: September–March for Rio and the south, August–January for the North-East",
+      "climate": "Tropical in most of the country; equatorial in the Amazon, cooler in the south",
+      "plugs": "Type N (often compatible with type C), 127 or 220 V depending on the city: an adapter is useful",
+      "driving": "Drive on the right; domestic flights and transfers are better",
+      "documents": "Valid passport; a visa is usually not needed for tourism. Check viaggiaresicuri.it and the recommended vaccinations"
+    },
+    "places": [
+      {
+        "name": "Christ the Redeemer",
+        "description": "The statue on Corcovado above Rio.",
+        "search": "Cristo Redentore"
+      },
+      {
+        "name": "Sugarloaf Mountain",
+        "description": "The cable car over Guanabara Bay.",
+        "search": "Pan di Zucchero"
+      },
+      {
+        "name": "Iguaçu Falls",
+        "description": "Hundreds of cascades in the forest.",
+        "search": "Cascate dell'Iguazú"
+      },
+      {
+        "name": "Salvador de Bahia",
+        "description": "The Pelourinho and Afro-Brazilian culture.",
+        "search": "Pelourinho"
+      },
+      {
+        "name": "Lençóis Maranhenses",
+        "description": "White dunes and rainwater lagoons.",
+        "search": "Parco nazionale dei Lençóis Maranhenses"
+      },
+      {
+        "name": "The Amazon",
+        "description": "The river and the forest from Manaus.",
+        "search": "Incontro delle acque Manaus"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights are essential for the huge distances",
+      "Taxis and ride-hailing apps in the cities",
+      "Boats and lodges for the Amazon",
+      "Organised transfers to the beach resorts"
+    ],
+    "food": [
+      "Feijoada, black bean stew",
+      "Churrasco, grilled meat",
+      "Bahian fish moqueca",
+      "Caipirinha"
+    ],
+    "tips": [
+      "In the cities, do not show valuables",
+      "For the Amazon, discuss vaccinations and prophylaxis with a doctor",
+      "High-factor sun protection",
+      "Carnival must be booked well in advance"
+    ]
+  },
+  "CO": {
+    "tagline": "The Caribbean, colonial cities, coffee plantations and the most welcoming people.",
+    "description": [
+      "Colombia is one of South America's fastest-growing destinations. Cartagena, with its walled colonial city overlooking the Caribbean, is its most famous jewel.",
+      "Medellín, reborn as an innovative city, and Bogotá, with the Gold Museum and La Candelaria, show the country's modern face.",
+      "The coffee region with the Cocora Valley and its wax palms, Tayrona park on the coast and Caño Cristales, the river of seven colours, complete a surprising trip.",
+      "Perfect for 12–14 day tours through Bogotá, the coffee region, Medellín and Cartagena with a beach extension; for curious travellers looking for an emerging destination."
+    ],
+    "facts": {
+      "capital": "Bogotá",
+      "languages": "Spanish",
+      "currency": "Colombian peso (COP)",
+      "timezone": "Six hours behind Italy (seven during Italian summer time)",
+      "flight": "About 11–13 hours with direct flights or one stopover",
+      "bestPeriod": "December–March and July–August",
+      "climate": "Tropical on the coasts, spring-like on the highlands (Medellín), cool in Bogotá",
+      "plugs": "Type A and B, 110 V: an adapter is needed",
+      "driving": "Drive on the right; domestic flights and drivers are better",
+      "documents": "Valid passport and an online registration form before the flight; a visa is usually not needed for tourism. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Cartagena de Indias",
+        "description": "The walled city on the Caribbean.",
+        "search": "Cartagena de Indias"
+      },
+      {
+        "name": "Cocora Valley",
+        "description": "The tallest wax palms in the world.",
+        "search": "Valle del Cocora"
+      },
+      {
+        "name": "Tayrona National Park",
+        "description": "Beaches and forest on the Caribbean.",
+        "search": "Parco nazionale naturale Tayrona"
+      },
+      {
+        "name": "Medellín",
+        "description": "The city of eternal spring and Comuna 13.",
+        "search": "Medellín"
+      },
+      {
+        "name": "Guatapé",
+        "description": "The colourful town and El Peñol rock.",
+        "search": "Piedra del Peñol"
+      },
+      {
+        "name": "Gold Museum",
+        "description": "Bogotá's pre-Columbian treasures.",
+        "search": "Museo dell'Oro Bogotá"
+      }
+    ],
+    "gettingAround": [
+      "Cheap domestic flights between cities",
+      "Car with driver in the coffee region",
+      "Taxis and ride-hailing apps in the cities",
+      "Boats to the Rosario Islands"
+    ],
+    "food": [
+      "Bandeja paisa",
+      "Arepas",
+      "Ajiaco, Bogotá's soup",
+      "Colombian coffee"
+    ],
+    "tips": [
+      "Find out which areas to avoid and take care in the evening",
+      "Bogotá is at 2,600 metres: allow some acclimatisation",
+      "Dress in layers",
+      "Fill in the entry form before departure"
+    ]
+  },
+  "AU": {
+    "tagline": "The Great Barrier Reef, the red outback and seaside cities: Australia is a continent to explore.",
+    "description": [
+      "Australia is a dream trip deserving at least three weeks. Sydney, with the Opera House and the Harbour Bridge, and Melbourne, the cultural capital, are lively and welcoming cities.",
+      "In the red heart of the continent Uluru, the Aboriginal sacred rock, changes colour at sunset; in the north-east the Great Barrier Reef is the largest coral system in the world.",
+      "The Great Ocean Road, the Daintree rainforest, Kangaroo Island and Tasmania offer unique nature and wildlife: kangaroos, koalas and wombats.",
+      "Ideal for big 18–25 day trips through Sydney, the outback, the reef and the Great Ocean Road, honeymoons and combinations with New Zealand or Fiji."
+    ],
+    "facts": {
+      "capital": "Canberra",
+      "languages": "English",
+      "currency": "Australian dollar (AUD)",
+      "timezone": "Sydney: nine to ten hours ahead of Italy depending on the season (daylight saving runs in opposite hemispheres)",
+      "flight": "About 22–24 hours with one stopover",
+      "bestPeriod": "September–November and March–May; the tropical north from May to October",
+      "climate": "Very varied: tropical in the north, desert inland, temperate in the south with seasons opposite to Italy's",
+      "plugs": "Type I, 230 V: an adapter is needed",
+      "driving": "Drive on the left; huge distances",
+      "documents": "Valid passport and an electronic travel authorisation (eVisitor) applied for online. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Sydney Opera House",
+        "description": "The iconic theatre overlooking the harbour.",
+        "search": "Sydney Opera House"
+      },
+      {
+        "name": "Uluru",
+        "description": "The great red rock sacred to the Aboriginal people.",
+        "search": "Uluru"
+      },
+      {
+        "name": "Great Barrier Reef",
+        "description": "Snorkelling and diving from Cairns.",
+        "search": "Grande barriera corallina"
+      },
+      {
+        "name": "Great Ocean Road",
+        "description": "The coast of the Twelve Apostles.",
+        "search": "Dodici Apostoli"
+      },
+      {
+        "name": "Daintree Rainforest",
+        "description": "The oldest rainforest in the world.",
+        "search": "Foresta pluviale di Daintree"
+      },
+      {
+        "name": "Whitsundays",
+        "description": "Whitehaven Beach and the tropical islands.",
+        "search": "Whitehaven Beach"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights between the cities and the outback",
+      "Hire car or campervan (drive on the left)",
+      "Scenic trains such as the Ghan",
+      "Boat trips to the reef"
+    ],
+    "food": [
+      "Aussie barbecue",
+      "Fish and seafood",
+      "Pavlova and lamingtons",
+      "Barossa Valley wines"
+    ],
+    "tips": [
+      "High-factor sun protection: very strong sun",
+      "In northern waters beware of jellyfish from November to May",
+      "Remember the electronic authorisation before the flight",
+      "Strict checks on food and natural products on entry"
+    ]
+  },
+  "NZ": {
+    "tagline": "Fjords, glaciers, volcanoes and the land of Middle-earth.",
+    "description": [
+      "New Zealand is the ideal destination for nature lovers and road trips. The North Island combines Auckland, the geothermal area of Rotorua with geysers and Māori culture, and the Hobbiton film set.",
+      "The South Island is even more spectacular: Milford Sound with its sheer walls, the Fox and Franz Josef glaciers, Mount Cook and turquoise lakes such as Tekapo.",
+      "Queenstown is the adventure capital, while Abel Tasman park offers golden beaches and coastal trails.",
+      "Perfect for 15–21 day road trips by campervan or car across both islands, for active honeymoons and lovers of nature and adventure."
+    ],
+    "facts": {
+      "capital": "Wellington",
+      "languages": "English and Māori",
+      "currency": "New Zealand dollar (NZD)",
+      "timezone": "Ten to twelve hours ahead of Italy depending on the season",
+      "flight": "About 24–26 hours with one or two stopovers",
+      "bestPeriod": "December–March (southern summer); March–April for autumn",
+      "climate": "Temperate oceanic with seasons opposite to Italy's; colder on the South Island",
+      "plugs": "Type I, 230 V: an adapter is needed",
+      "driving": "Drive on the left; scenic, winding roads",
+      "documents": "Valid passport and an NZeTA electronic travel authorisation (with tourist levy) applied for online. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Milford Sound",
+        "description": "The fjord of waterfalls and rock walls.",
+        "search": "Milford Sound"
+      },
+      {
+        "name": "Hobbiton",
+        "description": "The hobbit village at Matamata.",
+        "search": "Hobbiton"
+      },
+      {
+        "name": "Rotorua",
+        "description": "Geysers, mud pools and Māori culture.",
+        "search": "Rotorua"
+      },
+      {
+        "name": "Lake Tekapo",
+        "description": "The turquoise lake and the Church of the Good Shepherd.",
+        "search": "Lago Tekapo"
+      },
+      {
+        "name": "Aoraki / Mount Cook",
+        "description": "The country's highest peak.",
+        "search": "Aoraki / Mount Cook"
+      },
+      {
+        "name": "Queenstown",
+        "description": "Adventure and views over Lake Wakatipu.",
+        "search": "Queenstown Nuova Zelanda"
+      }
+    ],
+    "gettingAround": [
+      "Hire car or campervan (drive on the left)",
+      "Domestic flights between the two islands",
+      "Ferry between Wellington and Picton",
+      "Scenic trains such as the TranzAlpine"
+    ],
+    "food": [
+      "New Zealand lamb",
+      "Hāngī, Māori earth-oven cooking",
+      "Green-lipped mussels and seafood",
+      "Pavlova and Sauvignon Blanc wines"
+    ],
+    "tips": [
+      "Very strict checks on food and equipment on entry",
+      "The weather changes quickly: layered clothing",
+      "Book cruises and accommodation in advance in summer",
+      "Short distances but slow roads"
+    ]
+  },
+  "PF": {
+    "tagline": "Lagoons of a thousand blues and overwater bungalows: Polynesia is the dream of the Pacific.",
+    "description": [
+      "French Polynesia is a group of archipelagos in the heart of the Pacific. Tahiti is the gateway, with the capital Papeete, its market and black-sand beaches.",
+      "Bora Bora, with its turquoise lagoon dominated by Mount Otemanu, and Moorea, with Cook's and Opunohu bays, are the most famous islands for honeymoons.",
+      "The Tuamotu atolls, such as Rangiroa and Fakarava, are a paradise for diving with sharks and dolphins; the Marquesas offer wild landscapes and ancient culture.",
+      "Ideal for 10–14 day honeymoons combining 2–3 islands, often paired with the United States (California) or Japan during the stopover."
+    ],
+    "facts": {
+      "capital": "Papeete",
+      "languages": "French and Tahitian",
+      "currency": "CFP franc (XPF)",
+      "timezone": "Eleven hours behind Italy (twelve during Italian summer time)",
+      "flight": "About 22–24 hours with one or two stopovers (Paris, Los Angeles or other cities)",
+      "bestPeriod": "May–October (dry season)",
+      "climate": "Tropical: hot all year, rainier and more humid from November to April",
+      "plugs": "Type E (also A and B), 220 V: an adapter is useful",
+      "driving": "Drive on the right; a car is useful only on Tahiti and Moorea",
+      "documents": "Valid identity card or passport (French territory); check the documents required for the stopover countries. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Bora Bora",
+        "description": "The lagoon and Mount Otemanu.",
+        "search": "Bora Bora"
+      },
+      {
+        "name": "Moorea",
+        "description": "Bays, green mountains and lagoons.",
+        "search": "Moorea"
+      },
+      {
+        "name": "Rangiroa",
+        "description": "One of the largest atolls in the world.",
+        "search": "Rangiroa"
+      },
+      {
+        "name": "Fakarava",
+        "description": "Biosphere reserve and diving.",
+        "search": "Fakarava"
+      },
+      {
+        "name": "Tahiti",
+        "description": "Papeete, the market and the waterfalls.",
+        "search": "Tahiti"
+      },
+      {
+        "name": "Huahine",
+        "description": "The authentic island and its archaeological sites.",
+        "search": "Huahine"
+      }
+    ],
+    "gettingAround": [
+      "Air Tahiti domestic flights between the islands (multi-island pass)",
+      "Ferries between Tahiti and Moorea",
+      "Resort boats and transfers",
+      "Cruises among the Society Islands"
+    ],
+    "food": [
+      "Poisson cru, raw fish in coconut milk",
+      "Fish and seafood",
+      "Tropical fruit",
+      "French cuisine in the resorts"
+    ],
+    "tips": [
+      "Very high costs: consider half board",
+      "Limited luggage on domestic flights",
+      "Reef-safe sun protection",
+      "Tipping is not customary"
+    ]
   }
 }
