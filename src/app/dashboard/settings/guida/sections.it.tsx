@@ -29,7 +29,7 @@ export const sections: Section[] = [
         title: "I colori dell'agenzia",
         body: (
           <>
-            Da <strong>Impostazioni → Colori dell&apos;agenzia</strong> (anche dal menu Account) un titolare sceglie il <strong>tema</strong>:
+            Da <strong>Account → Colori e il tuo gestionale</strong> (o da Impostazioni) un titolare sceglie il <strong>tema</strong>:
             Grand Route, Notte, Oceano, Indaco, Ardesia, Petrolio, Smeraldo, Salvia, Oliva, Terracotta, Bordeaux o Prugna. Il tema colora il
             gestionale per tutto il team e, con il suo colore principale, anche le pagine che ricevono i clienti (pagina del viaggio, area
             clienti, PDF). Lo <strong>sfondo</strong> (Sabbia, caldo, o Bianco, più essenziale) vale solo per il gestionale. L&apos;anteprima
@@ -43,7 +43,7 @@ export const sections: Section[] = [
         title: "Il tuo gestionale: vista compatta, menu e pagina di partenza",
         body: (
           <>
-            Da <strong>Impostazioni → Il tuo gestionale</strong> (anche dal menu Account) ognuno sceglie per sé, senza cambiare nulla
+            Da <strong>Account → Colori e il tuo gestionale</strong> (o da Impostazioni) ognuno sceglie per sé, senza cambiare nulla
             per i colleghi: la <strong>vista compatta</strong> (meno spazio vuoto, più righe per schermata: la vedi subito in anteprima),
             l&apos;<strong>ordine del menu</strong> in alto (con le frecce; Account resta in fondo) e la <strong>pagina di partenza</strong>,
             cioè quella che si apre dopo l&apos;accesso (Home, Viaggi, Operativo, Messaggi, Clienti o Posta). Premi

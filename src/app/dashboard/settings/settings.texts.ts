@@ -6,6 +6,8 @@ export const SETTINGS_TEXTS = defineTexts({
   title: { it: "Impostazioni", en: "Settings" },
   guideTitle: { it: "Guida all'uso del gestionale", en: "Guide to using Grand Route" },
   guideHint: { it: "Spiegazione passo per passo con schermate, pensata per chi parte da zero.", en: "Step-by-step explanation with screenshots, written for complete beginners." },
+  colorsAndWorkspaceTitle: { it: "Colori e il tuo gestionale", en: "Colours and your workspace" },
+  colorsAndWorkspaceHint: { it: "Colori dell'agenzia, vista compatta, ordine del menu, lingua", en: "Agency colours, compact view, menu order, language" },
   perksTitle: { it: "Vantaggi per i clienti", en: "Client perks" },
   perksHint: { it: "Programma fedeltà a punti, livelli e offerte riservate a chi viaggia con te.", en: "Points-based loyalty programme, tiers and exclusive offers for people who travel with you." },
   showcaseTitle: { it: "Vetrina per i viaggiatori", en: "Showcase for travellers" },

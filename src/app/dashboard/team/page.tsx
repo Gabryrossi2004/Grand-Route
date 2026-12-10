@@ -13,6 +13,8 @@ import MemberControls from "@/components/team/MemberControls";
 import RevokeInviteButton from "@/components/team/RevokeInviteButton";
 import CopyLinkButton from "@/components/team/CopyLinkButton";
 import AccountModeCard from "@/components/team/AccountModeCard";
+import SectionTabs from "@/components/SectionTabs";
+import { TABS_TEXTS } from "@/components/sectionTabs.texts";
 
 export async function generateMetadata() {
   const { t } = await getProTexts(TEAM_TEXTS);
@@ -30,6 +32,10 @@ export default async function TeamPage() {
   if (!team) redirect("/professionisti?next=/dashboard/team");
   if (!team.isTitolare) return <TeamComingSoon kind="ownerOnly" />;
   const { t, lang, locale } = await getProTexts(TEAM_TEXTS);
+  const { t: tt } = await getProTexts(TABS_TEXTS);
+  const tabs = team.accountMode === "azienda" ? (
+    <SectionTabs label={tt("teamLabel")} current="/dashboard/team" tabs={[{ href: "/dashboard/team", label: tt("team") }, { href: "/dashboard/interni", label: tt("departments") }]} />
+  ) : null;
 
   const header = (
     <div>
@@ -75,6 +81,8 @@ export default async function TeamPage() {
   const nameOf = (id: string) => byId.get(id)?.full_name || byId.get(id)?.email || t("colleague");
 
   return (
+    <>
+    {tabs}
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
       {header}
 
@@ -115,14 +123,6 @@ export default async function TeamPage() {
         {members.length === 0 && <p className="mt-2 text-sm text-slate-500">{t("noColleagues")}</p>}
       </section>
 
-      <Link href="/dashboard/interni" className="flex items-center justify-between gap-3 rounded-2xl border border-gr-line bg-gr-cream/60 px-5 py-4 text-sm transition hover:border-gr-accent-strong">
-        <span>
-          <strong className="block text-base font-medium text-gr-primary">{t("interniTitle")}</strong>
-          <span className="text-slate-600">{t("interniLink")}</span>
-        </span>
-        <span aria-hidden className="text-gr-primary">→</span>
-      </Link>
-
       <Link href="/dashboard/registro" className="flex items-center justify-between gap-3 rounded-2xl border border-gr-line bg-gr-cream/60 px-5 py-4 text-sm transition hover:border-gr-accent-strong">
         <span>
           <strong className="block text-base font-medium text-gr-primary">{t("auditTitle")}</strong>
@@ -158,5 +158,6 @@ export default async function TeamPage() {
         </section>
       )}
     </div>
+    </>
   );
 }

@@ -8,7 +8,8 @@ import { useTexts } from "@/components/I18nProvider";
 import { NAV_TEXTS, type NavTextKey } from "./DashboardNav.texts";
 
 // label e hint sono chiavi dei testi (DashboardNav.texts.ts); id = chiave per l'ordine personale del menu
-type NavLink = { href: string; label: string; hint?: string; id?: string };
+// also = altre pagine che appartengono alla stessa voce (schede nella stessa pagina): la voce resta evidenziata
+type NavLink = { href: string; label: string; hint?: string; id?: string; also?: string[] };
 type NavGroup = { label: string; children: NavLink[]; account?: boolean; id?: string };
 type NavItem = NavLink | NavGroup;
 
@@ -57,13 +58,11 @@ const navItems: NavItem[] = [
     children: [
       { href: "/dashboard/settings", label: "settings" },
       { href: "/dashboard/settings#funzioni", label: "features", hint: "featuresHint" },
-      { href: "/dashboard/settings#colori", label: "colours", hint: "coloursHint" },
-      { href: "/dashboard/settings#il-tuo-gestionale", label: "yourWorkspace", hint: "yourWorkspaceHint" },
+      { href: "/dashboard/settings/personalizza", label: "lookAndFeel", hint: "lookAndFeelHint" },
       { href: "/dashboard/settings#notifiche", label: "notifications", hint: "notificationsHint" },
-      { href: "/dashboard/team", label: "team", hint: "teamHint" },
-      { href: "/dashboard/interni", label: "internal", hint: "internalHint" },
+      { href: "/dashboard/team", label: "team", hint: "teamHint", also: ["/dashboard/interni"] },
       { href: "/dashboard/registro", label: "changeLog", hint: "changeLogHint" },
-      { href: "/dashboard/sconto", label: "routeDiscount", hint: "routeDiscountHint" },
+      { href: "/dashboard/sconto", label: "routeDiscount", hint: "routeDiscountHint", also: ["/dashboard/invita"] },
       { href: "/dashboard/settings/guida", label: "guide" },
       { href: "/sicurezza", label: "security", hint: "securityHint" },
       { href: "/dashboard/domande", label: "questions", hint: "questionsHint" },
@@ -89,8 +88,8 @@ export type NavTeam = { isMember: boolean; isTitolare: boolean; accountMode: "in
 // (dentro la pagina l'invito dei colleghi lo vede solo chi ha aperto l'account).
 function hiddenFor(team: NavTeam): Set<string> {
   const hidden = new Set<string>();
-  if (!(team.isTitolare && team.accountMode === "azienda")) hidden.add("/dashboard/team");
-  if (team.accountMode !== "azienda") hidden.add("/dashboard/interni");
+  // «Team e reparti»: schede Team (titolari) e Reparti e smistamento (tutti), solo con un account aziendale
+  if (team.accountMode !== "azienda") hidden.add("/dashboard/team");
   if (!(team.isTitolare && team.accountMode === "azienda")) hidden.add("/dashboard/registro");
   if (!team.isTitolare) hidden.add("/dashboard/sconto");
   return hidden;
@@ -100,6 +99,7 @@ function hiddenFor(team: NavTeam): Set<string> {
 function isActive(pathname: string, href: string) {
   return href === "/dashboard" ? pathname === "/dashboard" : pathname.startsWith(href);
 }
+const linkActive = (pathname: string, c: NavLink) => isActive(pathname, c.href) || Boolean(c.also?.some((p) => pathname.startsWith(p)));
 
 const linkBase = "whitespace-nowrap border-b-2 px-3 py-1.5 font-medium transition";
 const linkOn = "border-gr-accent text-gr-primary";
@@ -157,6 +157,8 @@ export default function DashboardNav({
       : navItems
   )
     .map((item) => (isGroup(item) ? { ...item, children: item.children.filter((c) => !hidden.has(c.href)) } : item))
+    // chi non è titolare vede solo la scheda «Reparti e smistamento»: la voce porta direttamente lì
+    .map((item) => (isGroup(item) && !team.isTitolare ? { ...item, children: item.children.map((c) => (c.href === "/dashboard/team" ? { ...c, href: "/dashboard/interni" } : c)) } : item))
     .filter((item) => (isGroup(item) ? item.children.length > 0 : !hidden.has(item.href)))
     .map((item, i) => ({ item, i, rank: rankOf(item, i, menuOrder) }))
     .sort((a, b) => a.rank - b.rank || a.i - b.i)
@@ -166,7 +168,7 @@ export default function DashboardNav({
   const [mobileOpen, setMobileOpen] = useState(false);
   // Telefono: una sola sezione aperta alla volta (a tendina); all'apertura del menù si apre quella della pagina in cui sei
   const [mobileGroup, setMobileGroup] = useState<string | null>(null);
-  const activeGroupLabel = (items.find((it) => isGroup(it) && it.children.some((c) => isActive(pathname, c.href))) as NavGroup | undefined)?.label ?? null;
+  const activeGroupLabel = (items.find((it) => isGroup(it) && it.children.some((c) => linkActive(pathname, c))) as NavGroup | undefined)?.label ?? null;
   const wrapRef = useRef<HTMLDivElement>(null);
 
   // Chiude i menù quando si cambia pagina (durante il disegno, senza un giro in più)
@@ -206,7 +208,7 @@ export default function DashboardNav({
       <nav className="hidden items-center gap-1 xl:flex" aria-label={t("mainMenu")}>
         {items.map((item) => {
           if (isGroup(item)) {
-            const active = item.children.some((c) => isActive(pathname, c.href));
+            const active = item.children.some((c) => linkActive(pathname, c));
             const open = openGroup === item.label;
             return (
               <div key={item.label} className={`relative ${item.account ? "ml-2 border-l border-gr-line pl-2" : ""}`}>
@@ -228,7 +230,7 @@ export default function DashboardNav({
                     className={`absolute ${item.account ? "right-0" : "left-0"} top-full z-30 mt-2 min-w-44 max-w-80 overflow-hidden rounded-2xl border border-gr-line bg-gr-cream p-1.5 shadow-lg`}
                   >
                     {item.children.map((child) => {
-                      const childActive = isActive(pathname, child.href);
+                      const childActive = linkActive(pathname, child);
                       return (
                         <Link
                           key={child.href}
@@ -293,7 +295,7 @@ export default function DashboardNav({
           {items.map((item) => {
             if (isGroup(item)) {
               const open = mobileGroup === item.label;
-              const groupActive = item.children.some((c) => isActive(pathname, c.href));
+              const groupActive = item.children.some((c) => linkActive(pathname, c));
               const total = item.children.reduce((sum, c) => sum + countFor(c.href), 0);
               return (
                 <div key={item.label} className="mt-0.5">
@@ -311,7 +313,7 @@ export default function DashboardNav({
                   {open && (
                     <div className="pb-1">
                       {item.children.map((child) => {
-                        const active = isActive(pathname, child.href);
+                        const active = linkActive(pathname, child);
                         return (
                           <Link
                             key={child.href}

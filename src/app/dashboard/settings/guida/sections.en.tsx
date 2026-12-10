@@ -28,7 +28,7 @@ export const sections: Section[] = [
         title: "Agency colours",
         body: (
           <>
-            In <strong>Settings → Agency colours</strong> (also from the Account menu) an owner chooses the <strong>theme</strong>:
+            In <strong>Account → Colours and your workspace</strong> (or from Settings) an owner chooses the <strong>theme</strong>:
             Grand Route, Night, Ocean, Indigo, Slate, Teal, Emerald, Sage, Olive, Terracotta, Burgundy or Plum. The theme colours the
             software for the whole team and, with its main colour, the pages your clients see too (trip page, client area, PDFs).
             The <strong>background</strong> (Sand, warm, or White, more minimal) only applies to the software. The preview changes
@@ -42,7 +42,7 @@ export const sections: Section[] = [
         title: "Your workspace: compact view, menu and start page",
         body: (
           <>
-            In <strong>Settings → Your workspace</strong> (also from the Account menu) everyone chooses for themselves, without
+            In <strong>Account → Colours and your workspace</strong> (or from Settings) everyone chooses for themselves, without
             changing anything for colleagues: the <strong>compact view</strong> (less white space, more rows per screen: you see it
             straight away in the preview), the <strong>order of the menu</strong> at the top (with the arrows; Account stays at the
             end) and the <strong>start page</strong>, the one that opens after you sign in (Home, Trips, Operations, Messages,

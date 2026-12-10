@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Archive, BookOpen, ChevronRight, Gift, Users } from "lucide-react";
+import { Archive, BookOpen, ChevronRight, Gift, Palette, Users } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { getTeamContext } from "@/lib/team";
 import AccountModeCard from "@/components/team/AccountModeCard";
@@ -13,11 +13,6 @@ import ZefiroUsageCard from "./ZefiroUsageCard";
 import ClientZefiroCard from "./ClientZefiroCard";
 import OpsSettingsCard from "./OpsSettingsCard";
 import ModulesCard from "./ModulesCard";
-import PaletteCard from "./PaletteCard";
-import PersonalLayoutCard from "./PersonalLayoutCard";
-import { parsePersonalLayout } from "@/lib/personalLayout";
-import { getProLang } from "@/lib/i18n/server";
-import { parsePaletteChoice } from "@/lib/palettes";
 import { defaultItineraryMode, isModuleOn, modulesOff } from "@/lib/modules";
 import AutoMessagesCard from "./AutoMessagesCard";
 import ClientUploadsCard from "./ClientUploadsCard";
@@ -33,7 +28,6 @@ export default async function SettingsPage() {
   const supabase = await createClient();
   const team = await getTeamContext();
   const titolare = team?.isTitolare ?? true;
-  const lang = await getProLang();
 
   // Profilo dell'agenzia (per un collaboratore: quello dell'agenzia in cui lavora) e il proprio, per le preferenze personali
   const [{ data: company }, { data: own }] = await Promise.all([
@@ -94,6 +88,22 @@ export default async function SettingsPage() {
         <ChevronRight size={16} className="shrink-0 text-slate-500" />
       </Link>
 
+      <Link
+        href="/dashboard/settings/personalizza"
+        className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-gr-line bg-white px-5 py-4 transition hover:shadow-sm"
+      >
+        <span className="flex items-center gap-3">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gr-primary text-white">
+            <Palette size={16} />
+          </span>
+          <span>
+            <span className="block text-sm font-semibold text-slate-900">{t("colorsAndWorkspaceTitle")}</span>
+            <span className="block text-xs text-slate-500">{t("colorsAndWorkspaceHint")}</span>
+          </span>
+        </span>
+        <ChevronRight size={16} className="shrink-0 text-slate-500" />
+      </Link>
+
       {titolare && team && <AccountModeCard mode={team.accountMode} />}
 
       <ModulesCard
@@ -102,19 +112,6 @@ export default async function SettingsPage() {
         canEdit={titolare}
         suggested={kind === "agenzia" ? "agenzia" : kind === "tour_operator" || kind === "dmc" ? "tour_operator" : null}
       />
-
-      <PaletteCard
-        initialPalette={parsePaletteChoice((profile as Profile | null)?.ai_preferences).palette}
-        initialBackground={parsePaletteChoice((profile as Profile | null)?.ai_preferences).background}
-        brandColor={(profile as Profile | null)?.brand_color ?? null}
-        canEdit={titolare}
-      />
-
-      {(() => {
-        // scelte personali: dal proprio profilo (per chi ha creato l'agenzia è lo stesso dell'agenzia)
-        const mine = parsePersonalLayout(((own ?? company) as Profile | null)?.ai_preferences);
-        return <PersonalLayoutCard initialDensity={mine.density} initialMenu={mine.menu} initialStart={mine.start} initialLang={lang} />;
-      })()}
 
       {titolare && (
       <Link

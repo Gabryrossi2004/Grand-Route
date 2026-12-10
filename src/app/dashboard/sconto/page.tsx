@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Users, XCircle } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Clock, XCircle } from "lucide-react";
 import { redirect } from "next/navigation";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 import RottaProgress from "@/components/RottaProgress";
@@ -8,6 +8,8 @@ import type { RottaRow, RottaSummary } from "@/lib/rotta";
 import { getTeamContext } from "@/lib/team";
 import { getProTexts } from "@/lib/i18n/server";
 import { ROTTA_TEXTS } from "@/lib/rotta.texts";
+import SectionTabs from "@/components/SectionTabs";
+import { TABS_TEXTS } from "@/components/sectionTabs.texts";
 
 export async function generateMetadata() {
   const { t } = await getProTexts(ROTTA_TEXTS);
@@ -20,6 +22,7 @@ export default async function RottaPage() {
   if (!user) redirect("/professionisti?next=/dashboard/sconto");
   const supabase = await createClient();
   const { t, locale } = await getProTexts(ROTTA_TEXTS);
+  const { t: tt } = await getProTexts(TABS_TEXTS);
   const day = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
   const [{ data: summary, error }, { data: list }, team] = await Promise.all([
     supabase.rpc("rotta_summary"),
@@ -34,6 +37,11 @@ export default async function RottaPage() {
   const others = rows.filter((r) => !r.counted && r.state !== "in_attesa");
 
   return (
+    <>
+    {/* «Invita un collega» lo vede solo chi ha aperto l'account */}
+    {!team?.isMember && (
+      <SectionTabs label={tt("discountLabel")} current="/dashboard/sconto" tabs={[{ href: "/dashboard/sconto", label: tt("discount") }, { href: "/dashboard/invita", label: tt("invite") }]} />
+    )}
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
       <div>
         <Link href="/dashboard" className="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-gr-primary">
@@ -45,18 +53,6 @@ export default async function RottaPage() {
           {t("intro")}
         </p>
       </div>
-
-      {/* L'invito dei colleghi (codice personale) resta di chi ha aperto l'account */}
-      {!team?.isMember && (
-        <Link
-          href="/dashboard/invita"
-          className="flex items-center gap-3 rounded-2xl border border-gr-line bg-white px-4 py-3 text-sm text-gr-primary shadow-sm transition hover:bg-gr-cream"
-        >
-          <Users size={20} className="shrink-0 text-gr-accent-strong" aria-hidden />
-          <span className="flex-1"><strong>{t("inviteStrong")}</strong> {t("inviteText")}</span>
-          <ArrowRight size={16} className="shrink-0" aria-hidden />
-        </Link>
-      )}
 
       {!s || error ? (
         <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">
@@ -156,5 +152,6 @@ export default async function RottaPage() {
         </>
       )}
     </div>
+    </>
   );
 }

@@ -9,6 +9,8 @@ import { TEAM_TEXTS } from "@/components/team/team.texts";
 import TeamComingSoon from "@/components/TeamComingSoon";
 import InternoCard, { type InternoData } from "@/components/team/InternoCard";
 import RoutingCard from "@/components/team/RoutingCard";
+import SectionTabs from "@/components/SectionTabs";
+import { TABS_TEXTS } from "@/components/sectionTabs.texts";
 import type { RoutingInput } from "@/app/dashboard/interni/actions";
 
 export async function generateMetadata() {
@@ -47,6 +49,7 @@ export default async function InterniPage() {
   }
 
   const { t, lang } = await getProTexts(TEAM_TEXTS);
+  const { t: tt } = await getProTexts(TABS_TEXTS);
   const supabase = await createClient();
   const [{ data: internoRows, error }, { data: routingRow }, { data: emails }] = await Promise.all([
     supabase.from("team_interni").select("user_id, job_title, department, extension, partner_visible, away_from, away_until, substitute_id").eq("company_id", team.companyId),
@@ -91,12 +94,18 @@ export default async function InterniPage() {
   };
 
   return (
+    <>
+    {team.isTitolare && (
+      <SectionTabs label={tt("teamLabel")} current="/dashboard/interni" tabs={[{ href: "/dashboard/team", label: tt("team") }, { href: "/dashboard/interni", label: tt("departments") }]} />
+    )}
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
       <div>
-        <Link href={team.isTitolare ? "/dashboard/team" : "/dashboard"} className="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-gr-primary">
-          <ArrowLeft size={15} aria-hidden /> {team.isTitolare ? t("team") : t("home")}
-        </Link>
-        <p className="eyebrow mt-3">{t("companyAccount")}</p>
+        {!team.isTitolare && (
+          <Link href="/dashboard" className="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-gr-primary">
+            <ArrowLeft size={15} aria-hidden /> {t("home")}
+          </Link>
+        )}
+        <p className={team.isTitolare ? "eyebrow" : "eyebrow mt-3"}>{t("companyAccount")}</p>
         <h1 className="mt-1 text-3xl font-medium tracking-tight text-gr-primary sm:text-4xl">{t("interniTitle")}</h1>
         <p className="mt-2 text-sm text-slate-600">
           {t("interniIntro")}
@@ -116,5 +125,6 @@ export default async function InterniPage() {
         ))}
       </ul>
     </div>
+    </>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import DocumentVisibilityToggle from "@/components/DocumentVisibilityToggle";
-import { useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { memo, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import Image from "next/image";
 import {
   DndContext,
@@ -98,13 +98,31 @@ type UndoToast = {
 
 // Le attività si trascinano con un solo sistema (mouse, dito e tastiera):
 // sopra un giorno dell'elenco a sinistra → si sposta in quel giorno; sopra un'altra attività → si riordina.
+// "dock:" = la barra dei giorni che compare in basso durante il trascinamento (sempre a portata, anche con la pagina scorsa)
 const DAY_DROP = "day:";
+const DOCK_DROP = "dock:";
+const isDayDrop = (id: unknown) => String(id).startsWith(DAY_DROP) || String(id).startsWith(DOCK_DROP);
+const dayIdOfDrop = (id: unknown) => String(id).replace(/^(day|dock):/, "");
 const collision: CollisionDetection = (args) => {
-  const days = args.droppableContainers.filter((c) => String(c.id).startsWith(DAY_DROP));
+  const days = args.droppableContainers.filter((c) => isDayDrop(c.id));
   const overDay = pointerWithin({ ...args, droppableContainers: days });
   if (overDay.length) return overDay;
-  return closestCenter({ ...args, droppableContainers: args.droppableContainers.filter((c) => !String(c.id).startsWith(DAY_DROP)) });
+  return closestCenter({ ...args, droppableContainers: args.droppableContainers.filter((c) => !isDayDrop(c.id)) });
 };
+
+function DockChip({ id, label, active }: { id: string; label: string; active: boolean }) {
+  const { setNodeRef, isOver } = useDroppable({ id: `${DOCK_DROP}${id}` });
+  return (
+    <div
+      ref={setNodeRef}
+      className={`shrink-0 whitespace-nowrap rounded-lg border-2 px-3 py-2 text-sm font-medium transition-colors ${
+        isOver ? "border-sky-500 bg-sky-100 text-sky-900" : active ? "border-slate-300 bg-slate-100 text-slate-500" : "border-slate-200 bg-white text-slate-700"
+      }`}
+    >
+      {label}
+    </div>
+  );
+}
 
 type MoveNote = { key: number; title: string; day: string; state: "moving" | "done" | "error"; message?: string };
 
@@ -279,11 +297,11 @@ export default function ItineraryEditor({
   function handleActivityDragEnd(event: DragEndEvent) {
     setActiveActivityId(null);
     const overId = event.over ? String(event.over.id) : "";
-    if (!overId.startsWith(DAY_DROP)) return; // riordino dentro il giorno: lo gestisce il pannello del giorno
+    if (!isDayDrop(overId)) return; // riordino dentro il giorno: lo gestisce il pannello del giorno
     const activityId = String(event.active.id);
     const from = dayOfActivity(activityId);
     const activity = from?.activities.find((a) => a.id === activityId);
-    if (from && activity) void moveToDay(activity, from.id, overId.slice(DAY_DROP.length));
+    if (from && activity) void moveToDay(activity, from.id, dayIdOfDrop(overId));
   }
 
   function handleDropDay(targetDayId: string) {
@@ -362,6 +380,19 @@ export default function ItineraryEditor({
         ) : (
           <p className="text-sm text-slate-500">{t("addFirstDay")}</p>
         )}
+      </div>
+
+      {/* Barra dei giorni: sempre montata (così è già misurata all'inizio del trascinamento) ma visibile solo mentre si trascina */}
+      <div
+        aria-hidden={!activeActivityId}
+        className={`fixed inset-x-0 bottom-3 z-40 flex justify-center px-3 transition-opacity ${activeActivityId ? "opacity-100" : "pointer-events-none opacity-0"}`}
+      >
+        <div className="flex max-w-full items-center gap-2 overflow-x-auto rounded-xl bg-slate-900/90 p-2 shadow-xl">
+          <span className="shrink-0 px-1 text-xs font-medium text-slate-300">{t("dropHere")}</span>
+          {visibleDays.map((d, i) => (
+            <DockChip key={d.id} id={d.id} label={dayLabel(d, i, false, t, locale)} active={d.id === sourceDayId} />
+          ))}
+        </div>
       </div>
 
       {/* La scheda che segue il dito o il mouse: leggera, così il trascinamento resta fluido */}
@@ -657,7 +688,7 @@ function DayPanel({
   useDndMonitor({ onDragEnd: handleDragEnd });
   function handleDragEnd(event: DragEndEvent) {
     const { active, over } = event;
-    if (!over || active.id === over.id || String(over.id).startsWith(DAY_DROP)) return;
+    if (!over || active.id === over.id || isDayDrop(over.id)) return;
 
     const oldIndex = orderIds.indexOf(String(active.id));
     const newIndex = orderIds.indexOf(String(over.id));
@@ -817,25 +848,7 @@ function DayPanel({
   );
 }
 
-function SortableActivityRow({
-  activity,
-  index,
-  total,
-  tripId,
-  dayId,
-  dayDate,
-  templates,
-  documents,
-  hasTimeClash,
-  isEditing,
-  isExpanded,
-  onToggleExpand,
-  onEdit,
-  onCancelEdit,
-  onDelete,
-  moveTargets,
-  onMoveToDay,
-}: {
+type RowProps = {
   activity: ActivityWithPhotos;
   index: number;
   total: number;
@@ -853,9 +866,13 @@ function SortableActivityRow({
   onDelete: () => void;
   moveTargets: { id: string; label: string }[];
   onMoveToDay: (targetDayId: string) => void;
-}) {
+};
+
+// Il guscio: è l'unico pezzo che si ridisegna a ogni movimento del trascinamento (posizione e ombra).
+// Il contenuto pesante (testo, foto, documenti) sta in ActivityRowBody, che non si ridisegna se non cambia nulla.
+function SortableActivityRow(props: RowProps) {
+  const { activity, isEditing, onEdit, onCancelEdit, tripId, dayDate, templates, documents } = props;
   const t = useTexts(ITINERARY_TEXTS);
-  const { lang } = useI18n();
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: activity.id,
     disabled: isEditing,
@@ -868,31 +885,24 @@ function SortableActivityRow({
   };
   // Tastiera solo dalla maniglia (Invio sul titolo deve aprire/chiudere la scheda, non trascinarla)
   const { onKeyDown: dragKeyDown, ...pointerListeners } = listeners ?? {};
-  // Il testo ripulito si calcola una volta sola, non a ogni movimento del trascinamento
-  const descriptionHtml = useMemo(() => (activity.description ? sanitizeHtml(toSafeHtml(activity.description)) : ""), [activity.description]);
-
-  const editModal = isEditing && (
-    <Modal title={fill(t("editTitle"), { title: activity.title })} onClose={onCancelEdit} wide>
-      <ActivityForm
-        action={updateActivity.bind(null, tripId, activity.id)}
-        templates={templates}
-        initialActivity={activity}
-        onCancel={onCancelEdit}
-        tripId={tripId}
-        photos={activity.activity_photos}
-        documents={documents}
-        dayDate={dayDate}
-      />
-    </Modal>
-  );
-
   const meta = activityTypes[activity.activity_type];
-  const Icon = meta.icon;
-  const detailEntries = visibleDetailEntries(activity.details);
 
   return (
     <>
-      {editModal}
+      {isEditing && (
+        <Modal title={fill(t("editTitle"), { title: activity.title })} onClose={onCancelEdit} wide>
+          <ActivityForm
+            action={updateActivity.bind(null, tripId, activity.id)}
+            templates={templates}
+            initialActivity={activity}
+            onCancel={onCancelEdit}
+            tripId={tripId}
+            photos={activity.activity_photos}
+            documents={documents}
+            dayDate={dayDate}
+          />
+        </Modal>
+      )}
       <li
         ref={setNodeRef}
         onDoubleClick={onEdit}
@@ -900,6 +910,46 @@ function SortableActivityRow({
         style={{ ...style, borderLeftColor: meta.color }}
         className="group overflow-hidden rounded-xl border-l-[5px] bg-white shadow-sm transition-shadow hover:shadow-md"
       >
+        <ActivityRowBody {...props} attributes={attributes} pointerListeners={pointerListeners} dragKeyDown={dragKeyDown} />
+      </li>
+    </>
+  );
+}
+
+type RowBodyProps = RowProps & {
+  attributes: ReturnType<typeof useSortable>["attributes"];
+  pointerListeners: Record<string, unknown>;
+  dragKeyDown: unknown;
+};
+
+const ActivityRowBody = memo(function ActivityRowBody({
+  activity,
+  index,
+  total,
+  tripId,
+  dayId,
+  documents,
+  hasTimeClash,
+  isExpanded,
+  onToggleExpand,
+  onEdit,
+  onDelete,
+  moveTargets,
+  onMoveToDay,
+  attributes,
+  pointerListeners,
+  dragKeyDown,
+}: RowBodyProps) {
+  const t = useTexts(ITINERARY_TEXTS);
+  const { lang } = useI18n();
+  // Il testo ripulito si calcola una volta sola, non a ogni movimento del trascinamento
+  const descriptionHtml = useMemo(() => (activity.description ? sanitizeHtml(toSafeHtml(activity.description)) : ""), [activity.description]);
+  const meta = activityTypes[activity.activity_type];
+  const Icon = meta.icon;
+  const detailEntries = visibleDetailEntries(activity.details);
+
+  return (
+    <>
       {/* Si trascina dalla barra colorata: col mouse basta spostarsi, col dito si tiene premuto un attimo */}
       <div style={{ backgroundColor: meta.bg }} className="flex select-none items-center gap-1 px-1" {...pointerListeners}>
         <button
@@ -1113,11 +1163,9 @@ function SortableActivityRow({
           </div>
         </div>
       )}
-      </li>
     </>
   );
-}
-
+});
 
 // Data di partenza dell'itinerario: scegliendola, tutte le altre date si calcolano da sole.
 function StartDateControl({ tripId, firstDate, hasDays }: { tripId: string; firstDate: string | null; hasDays: boolean }) {
