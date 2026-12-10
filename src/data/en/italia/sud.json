@@ -1,0 +1,1913 @@
+{
+  "abruzzo": {
+    "name": "Abruzzo",
+    "tagline": "National parks, high villages and the Trabocchi Coast.",
+    "description": [
+      "Abruzzo is the green region of Europe: a third of its territory is protected by national and regional parks, home to Marsican bears, wolves and chamois. With mountains rising above 2,900 metres and the sea less than an hour away, it offers surprising variety.",
+      "Must-sees: Campo Imperatore and the Gran Sasso, Abruzzo National Park with Pescasseroli, the villages of Santo Stefano di Sessanio, Scanno and Rocca Calascio, L'Aquila, Sulmona with its sugared almonds, and the Trabocchi Coast with its fishing machines on stilts.",
+      "The most authentic experiences: lunch on a trabocco, trekking with wildlife spotting, arrosticini at a mountain refuge, stays in 'scattered hotels' in the villages, skiing in Roccaraso, and the cycle path along the old coastal railway.",
+      "Ideal for nature lovers, families, hikers and curious travellers. Recommended length: 4-6 days; it pairs with Rome (L'Aquila is 1h15 away), the Marche or Puglia.",
+      "Abruzzo is the green region of Europe: three national parks with Marsican bears, wolves and chamois, villages such as Santo Stefano di Sessanio and Scanno, the Trabocchi Coast with cycle paths by the sea, and skiing in Roccaraso. It sells to families, nature lovers, cyclists and groups looking for affordable prices, and it is less than two hours from Rome."
+    ],
+    "facts": {
+      "capoluogo": "L'Aquila",
+      "aeroporti": "Abruzzo Airport, Pescara (PSR); Rome Fiumicino is about 2 hours away",
+      "comeArrivare": "A24 and A25 motorways from Rome, A14 along the Adriatic; trains on the Adriatic line",
+      "periodo": "May-October for nature and the sea; December-March for skiing",
+      "clima": "Mediterranean on the coast, harsh and snowy in the mountains",
+      "unesco": "Ancient beech forests of Abruzzo National Park (part of the European beech forests site)",
+      "prodotti": "Montepulciano d'Abruzzo, Trebbiano, arrosticini, L'Aquila saffron, Sulmona sugared almonds, Farindola pecorino"
+    },
+    "places": [
+      {
+        "name": "Campo Imperatore",
+        "description": "Plateau known as the 'little Tibet' beneath the Gran Sasso.",
+        "search": "Campo Imperatore"
+      },
+      {
+        "name": "Rocca Calascio",
+        "description": "Medieval fortress at 1,460 metres, a film set.",
+        "search": "Rocca Calascio"
+      },
+      {
+        "name": "Santo Stefano di Sessanio",
+        "description": "Medieval village turned into a scattered hotel.",
+        "search": "Santo Stefano di Sessanio"
+      },
+      {
+        "name": "Trabocchi Coast",
+        "description": "Ancient fishing machines on stilts.",
+        "search": "Costa dei Trabocchi"
+      },
+      {
+        "name": "Scanno",
+        "description": "Village with a heart-shaped lake.",
+        "search": "Scanno"
+      },
+      {
+        "name": "Abruzzo National Park",
+        "description": "UNESCO beech forests, bears and wolves.",
+        "search": "Parco nazionale d'Abruzzo, Lazio e Molise"
+      }
+    ],
+    "experiences": [
+      "Seafood lunch on a trabocco",
+      "Dawn photo safari in the National Park",
+      "Arrosticini at Campo Imperatore",
+      "Trabocchi cycle path by bike",
+      "A night in the scattered hotel of Santo Stefano di Sessanio"
+    ],
+    "food": [
+      "Mutton arrosticini skewers",
+      "Spaghetti alla chitarra and timballo",
+      "Vasto-style brodetto fish soup",
+      "Sulmona sugared almonds and parrozzo cake"
+    ],
+    "gettingAround": [
+      "A car is essential for the mountains and villages",
+      "Trains along the Adriatic coast",
+      "Coastal cycle path on the former railway"
+    ],
+    "tips": [
+      "In winter mountain roads are snowy: carry chains",
+      "Trabocco restaurants must be booked in advance in summer",
+      "Many villages have few services: plan your meals"
+    ],
+    "zones": [
+      {
+        "id": "gran-sasso",
+        "name": "Gran Sasso and L'Aquila",
+        "lat": 42.4,
+        "lon": 13.6,
+        "tagline": "Italy's little Tibet, fortresses and high villages.",
+        "description": [
+          "The Gran Sasso is the highest peak in the Apennines, with the Calderone glacier. Campo Imperatore, a vast plateau, offers landscapes like the Asian steppe. Around it are villages such as Santo Stefano di Sessanio, Castel del Monte and Rocca Calascio.",
+          "L'Aquila, reborn after the earthquake, has the Basilica of Collemaggio and the Fountain of the 99 Spouts. It is an excellent base for exploring the mountains."
+        ],
+        "highlights": [
+          {
+            "name": "Campo Imperatore",
+            "description": "Plateau and cable car.",
+            "search": "Campo Imperatore"
+          },
+          {
+            "name": "Rocca Calascio",
+            "description": "Fortress overlooking the valley.",
+            "search": "Rocca Calascio"
+          },
+          {
+            "name": "Basilica of Collemaggio",
+            "description": "White and pink façade in L'Aquila.",
+            "search": "Basilica di Santa Maria di Collemaggio"
+          },
+          {
+            "name": "Santo Stefano di Sessanio",
+            "description": "Scattered hotel in the village.",
+            "search": "Santo Stefano di Sessanio"
+          }
+        ],
+        "experiences": [
+          "Open-air arrosticini",
+          "Trek to the Corno Grande",
+          "Sunset at Rocca Calascio"
+        ],
+        "idealFor": "Nature, photography, couples; 2-3 days",
+        "bestPeriod": "June-October"
+      },
+      {
+        "id": "parco-abruzzo",
+        "name": "Abruzzo National Park and Sulmona",
+        "lat": 41.85,
+        "lon": 13.8,
+        "tagline": "Bears, UNESCO beech forests and the village of Scanno.",
+        "description": [
+          "The National Park of Abruzzo, Lazio and Molise is one of the oldest in Italy: Pescasseroli, Civitella Alfedena and Opi are gateways to centuries-old beech forests where the Marsican bear lives.",
+          "Sulmona, city of Ovid and sugared almonds, and Scanno with its heart-shaped lake complete an authentic area, ideal for hikes and slow stays."
+        ],
+        "highlights": [
+          {
+            "name": "Pescasseroli",
+            "description": "The park's main centre.",
+            "search": "Pescasseroli"
+          },
+          {
+            "name": "Lake Scanno",
+            "description": "Heart-shaped lake.",
+            "search": "Lago di Scanno"
+          },
+          {
+            "name": "Sulmona",
+            "description": "City of sugared almonds.",
+            "search": "Sulmona"
+          },
+          {
+            "name": "Val Fondillo",
+            "description": "Valley of beech woods and trails.",
+            "search": "Val Fondillo"
+          }
+        ],
+        "experiences": [
+          "Guided hike to spot bears",
+          "Sugared almond workshop",
+          "Photos on Scanno's heart-view trail"
+        ],
+        "idealFor": "Families, hikers; 2-3 days",
+        "bestPeriod": "May-October"
+      },
+      {
+        "id": "costa-trabocchi",
+        "name": "Trabocchi Coast",
+        "lat": 42.25,
+        "lon": 14.5,
+        "tagline": "Fishing machines over the sea, coves and a coastal cycle path.",
+        "description": [
+          "Between Ortona and Vasto the coast is dotted with trabocchi, ancient fishing platforms on stilts now turned into restaurants. Pebble coves, nature reserves such as Punta Aderci and the cycle path on the old railway make it unique.",
+          "Villages such as San Vito Chietino, Fossacesia with the Abbey of San Giovanni in Venere, and Vasto, with its viewpoint over the gulf, complete the area."
+        ],
+        "highlights": [
+          {
+            "name": "Trabocco Turchino",
+            "description": "The trabocco celebrated by D'Annunzio.",
+            "search": "Trabocco"
+          },
+          {
+            "name": "Punta Aderci",
+            "description": "Nature reserve and beaches.",
+            "search": "Riserva naturale di Punta Aderci"
+          },
+          {
+            "name": "Abbey of San Giovanni in Venere",
+            "description": "Seaside abbey in Fossacesia.",
+            "search": "Abbazia di San Giovanni in Venere"
+          },
+          {
+            "name": "Vasto",
+            "description": "Town with a viewpoint over the Adriatic.",
+            "search": "Vasto"
+          }
+        ],
+        "experiences": [
+          "Dinner on a trabocco",
+          "Cycling the Via Verde",
+          "Vasto-style brodetto"
+        ],
+        "idealFor": "Couples, families, cycling holidays; 2-4 days",
+        "bestPeriod": "May-September"
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Parks and villages",
+        "days": 6,
+        "route": "L'Aquila (1) → Campo Imperatore and Santo Stefano (1) → Abruzzo Park, Pescasseroli (2) → Scanno (1)",
+        "description": "The Gran Sasso, medieval villages and the park of the bears, ideal from May to October.",
+        "plan": [
+          {
+            "t": "L'Aquila",
+            "a": [
+              "transfer|Arrival in L'Aquila|About 1 hour 30 minutes from Rome.|L'Aquila",
+              "alloggio|Hotel in L'Aquila||L'Aquila",
+              "attivita|Basilica of Collemaggio and the Fountain of the 99 Spouts||L'Aquila"
+            ]
+          },
+          {
+            "t": "Gran Sasso",
+            "a": [
+              "attivita|Campo Imperatore, the 'little Tibet'||Campo Imperatore",
+              "attivita|Rocca Calascio, the castle above the clouds||Calascio",
+              "alloggio|Scattered hotel in Santo Stefano di Sessanio||Santo Stefano di Sessanio"
+            ]
+          },
+          {
+            "t": "Abruzzo Park",
+            "a": [
+              "transfer|Transfer to Pescasseroli||Pescasseroli",
+              "alloggio|Hotel in Pescasseroli||Pescasseroli",
+              "attivita|Visitor centre and wildlife area||Pescasseroli"
+            ]
+          },
+          {
+            "t": "Abruzzo Park",
+            "a": [
+              "attivita|Guided hike in search of bears and deer|Chamois in Val di Rose.|Abruzzo Park"
+            ]
+          },
+          {
+            "t": "Scanno",
+            "a": [
+              "transfer|Transfer to Scanno||Scanno",
+              "attivita|Heart-shaped lake and the village of Scanno||Scanno",
+              "alloggio|Hotel in Scanno||Scanno"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Trabocchi Coast by bike",
+        "days": 4,
+        "route": "Ortona (1) → San Vito and Fossacesia (2) → Vasto (1)",
+        "description": "Cycle path on the old railway line among trabocchi, coves and seafood dinners.",
+        "plan": [
+          {
+            "t": "Ortona",
+            "a": [
+              "transfer|Arrival in Ortona||Ortona",
+              "alloggio|Hotel in Ortona||Ortona",
+              "attivita|Aragonese Castle and harbour||Ortona"
+            ]
+          },
+          {
+            "t": "Cycling the Via Verde",
+            "a": [
+              "attivita|Ortona–San Vito cycle path|On the old railway line above the sea.|San Vito",
+              "ristorante|Dinner on a trabocco|The ancient fishing machines on stilts.|San Vito",
+              "alloggio|Hotel in San Vito or Fossacesia||San Vito"
+            ]
+          },
+          {
+            "t": "Fossacesia and Punta Aderci",
+            "a": [
+              "attivita|Abbey of San Giovanni in Venere||Fossacesia",
+              "attivita|Punta Aderci reserve by bike||Vasto"
+            ]
+          },
+          {
+            "t": "Vasto and departure",
+            "a": [
+              "attivita|Vasto and its viewpoint over the gulf||Vasto",
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Ski week in Roccaraso",
+        "days": 6,
+        "route": "Roccaraso (5)",
+        "description": "The largest ski area in central-southern Italy, easy to reach from Rome and Naples.",
+        "plan": [
+          {
+            "t": "Arrival in Roccaraso",
+            "a": [
+              "transfer|Arrival in Roccaraso|About 2 and a half hours from Rome or Naples.|Roccaraso",
+              "alloggio|Hotel near the lifts||Roccaraso",
+              "info|Skirama ski pass and equipment hire||Roccaraso"
+            ]
+          },
+          {
+            "t": "Skiing",
+            "a": [
+              "attivita|Day on the Aremogna slopes||Roccaraso"
+            ]
+          },
+          {
+            "t": "Skiing",
+            "a": [
+              "attivita|Pizzalto and Monte Pratello||Roccaraso"
+            ]
+          },
+          {
+            "t": "A break",
+            "a": [
+              "attivita|Morning skiing and afternoon in Pescocostanzo|One of the most beautiful villages in Italy.|Pescocostanzo"
+            ]
+          },
+          {
+            "t": "Skiing",
+            "a": [
+              "attivita|Last day on the slopes||Roccaraso"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "molise": {
+    "name": "Molise",
+    "tagline": "Italy's best-kept secret: drove roads, villages and unspoilt traditions.",
+    "description": [
+      "Molise is one of Italy's least known regions and precisely for this reason a discovery: a land of hills, mountains and a short stretch of coast, crossed by the tratturi, the drove roads of transhumance, now recognised by UNESCO as intangible heritage.",
+      "Must-sees: the Samnite archaeological site of Pietrabbondante, the Roman town of Saepinum, Agnone with the world's oldest Pontifical Bell Foundry, Termoli with its old village by the sea, Campobasso and Isernia, the village of Frosolone and the Mainarde mountains.",
+      "The experiences are genuine: a visit to a bell foundry, caciocavallo and stracciata cheese dairies, trekking along stretches of the tratturi, rituals such as the Ndocciata of Agnone in December, and the sea and seafood cooking in Termoli.",
+      "Ideal for curious travellers, lovers of history and tradition, and those seeking places off the beaten track. Recommended length: 2-3 days; it pairs with Abruzzo, Puglia (Gargano) or Campania.",
+      "Molise is the destination to suggest to clients seeking an unknown, authentic Italy: villages such as Agnone with its bell foundry, Pietrabbondante with its Samnite theatre, Roman Saepinum, the Termoli coast and transhumance along the drove roads. Excellent for cultural groups, curious travellers and roots tourism for those with Molisan ancestors."
+    ],
+    "facts": {
+      "capoluogo": "Campobasso",
+      "aeroporti": "No airport: Pescara (about 1h30 from Termoli), Naples and Bari",
+      "comeArrivare": "A14 along the coast (Termoli); main roads inland; limited regional trains",
+      "periodo": "May-October; December for the Ndocciata of Agnone",
+      "clima": "Mediterranean on the coast, continental and cold inland",
+      "unesco": "Transhumance (intangible heritage)",
+      "prodotti": "Agnone caciocavallo, stracciata, Tintilia del Molise, extra virgin olive oil, liver sausage"
+    },
+    "places": [
+      {
+        "name": "Saepinum",
+        "description": "Roman town with walls and gates in the countryside.",
+        "search": "Saepinum"
+      },
+      {
+        "name": "Pietrabbondante",
+        "description": "Samnite sanctuary with a theatre in the mountains.",
+        "search": "Pietrabbondante"
+      },
+      {
+        "name": "Agnone",
+        "description": "Bell foundry and caciocavallo cheese.",
+        "search": "Agnone"
+      },
+      {
+        "name": "Termoli",
+        "description": "Old village overlooking the Adriatic with its Swabian castle.",
+        "search": "Termoli"
+      }
+    ],
+    "experiences": [
+      "Visit to the Marinelli Foundry in Agnone",
+      "Trekking along the tratturi",
+      "Ndocciata of Agnone (8 and 24 December)",
+      "Brodetto in Termoli"
+    ],
+    "food": [
+      "Cavatelli and fusilli with ragù",
+      "Caciocavallo and stracciata",
+      "Termoli-style brodetto",
+      "Tintilia, the native wine"
+    ],
+    "gettingAround": [
+      "A car is essential",
+      "Limited public transport inland"
+    ],
+    "tips": [
+      "Tourist services are basic: book ahead",
+      "An excellent starting point for the Tremiti Islands from Termoli"
+    ],
+    "zones": [
+      {
+        "id": "molise-interno",
+        "name": "Upper Molise and Samnite sites",
+        "lat": 41.7,
+        "lon": 14.35,
+        "tagline": "Bells, caciocavallo and Samnite theatres in the mountains.",
+        "description": [
+          "Upper Molise is a land of mountains and traditions: Agnone with the Pontifical Marinelli Foundry, which has been casting bells for a thousand years, and its caciocavallo dairies. A few kilometres away is the Samnite sanctuary of Pietrabbondante.",
+          "Further south, Saepinum preserves an intact Roman town in the countryside, crossed by a drove road. Frosolone is famous for its knife-making craft."
+        ],
+        "highlights": [
+          {
+            "name": "Pietrabbondante",
+            "description": "Samnite theatre.",
+            "search": "Pietrabbondante"
+          },
+          {
+            "name": "Saepinum",
+            "description": "Roman town.",
+            "search": "Saepinum"
+          },
+          {
+            "name": "Agnone",
+            "description": "Bell foundry.",
+            "search": "Agnone"
+          },
+          {
+            "name": "Frosolone",
+            "description": "Village of knives.",
+            "search": "Frosolone"
+          }
+        ],
+        "experiences": [
+          "Bell foundry",
+          "Caciocavallo dairy",
+          "Trekking on the drove road"
+        ],
+        "idealFor": "Culture, curious travellers; 2 days",
+        "bestPeriod": "May-October"
+      },
+      {
+        "id": "termoli-costa",
+        "name": "Termoli and the Molise coast",
+        "lat": 42.0,
+        "lon": 14.99,
+        "tagline": "Seaside village and gateway to the Tremiti Islands.",
+        "description": [
+          "Termoli has a small old village on a promontory, with the Swabian castle, the Romanesque cathedral and the narrowest alley in Italy. Its trabucchi and sandy beaches make it a quiet summer destination.",
+          "From the harbour, ferries leave for the Tremiti Islands, an archipelago of clear waters in the Gargano Park."
+        ],
+        "highlights": [
+          {
+            "name": "Swabian Castle of Termoli",
+            "description": "The town's symbol.",
+            "search": "Castello Svevo (Termoli)"
+          },
+          {
+            "name": "Termoli old village",
+            "description": "Lanes by the sea.",
+            "search": "Termoli"
+          },
+          {
+            "name": "Tremiti Islands",
+            "description": "Archipelago reachable from Termoli.",
+            "search": "Isole Tremiti"
+          }
+        ],
+        "experiences": [
+          "Trip to the Tremiti",
+          "Termoli-style brodetto",
+          "Sunset over the old village"
+        ],
+        "idealFor": "Beach, families; 2-3 days",
+        "bestPeriod": "June-September"
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Molise in brief",
+        "days": 3,
+        "route": "Campobasso (1) → Saepinum → Termoli (1)",
+        "description": "An intact Roman town in the countryside and the old village of Termoli by the sea.",
+        "plan": [
+          {
+            "t": "Campobasso",
+            "a": [
+              "transfer|Arrival in Campobasso||Campobasso",
+              "alloggio|Hotel in Campobasso||Campobasso",
+              "attivita|Monforte Castle and the old town||Campobasso"
+            ]
+          },
+          {
+            "t": "Saepinum and Termoli",
+            "a": [
+              "attivita|Saepinum archaeological site|An intact Roman town in the middle of the fields.|Sepino",
+              "transfer|Transfer to Termoli||Termoli",
+              "alloggio|Hotel in Termoli||Termoli",
+              "attivita|Old village and Swabian castle||Termoli"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "attivita|Morning at the beach in Termoli||Termoli",
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Samnite Molise",
+        "days": 4,
+        "route": "Isernia (1) → Pietrabbondante → Agnone (2) → Castel San Vincenzo (1)",
+        "description": "A Samnite theatre, pontifical bells and the lake beneath the Mainarde.",
+        "plan": [
+          {
+            "t": "Isernia",
+            "a": [
+              "transfer|Arrival in Isernia||Isernia",
+              "alloggio|Hotel in Isernia||Isernia",
+              "attivita|Palaeolithic Museum||Isernia"
+            ]
+          },
+          {
+            "t": "Pietrabbondante and Agnone",
+            "a": [
+              "attivita|Samnite theatre of Pietrabbondante||Pietrabbondante",
+              "transfer|Transfer to Agnone||Agnone",
+              "alloggio|Hotel in Agnone||Agnone"
+            ]
+          },
+          {
+            "t": "Agnone",
+            "a": [
+              "attivita|Pontifical Marinelli Foundry and bell museum||Agnone",
+              "ristorante|Agnone caciocavallo and sugared almonds||Agnone"
+            ]
+          },
+          {
+            "t": "Castel San Vincenzo and departure",
+            "a": [
+              "attivita|Lake Castel San Vincenzo and the Abbey of San Vincenzo al Volturno||Castel San Vincenzo",
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Molise and Abruzzo",
+        "days": 6,
+        "route": "Termoli (2) → Agnone (1) → Scanno (1) → Sulmona (2)",
+        "description": "Sea, mountains and Sulmona's sugared almonds in a two-region tour.",
+        "plan": [
+          {
+            "t": "Termoli",
+            "a": [
+              "transfer|Arrival in Termoli||Termoli",
+              "alloggio|Hotel in Termoli||Termoli",
+              "attivita|Old village and trabucchi||Termoli"
+            ]
+          },
+          {
+            "t": "Termoli and the Tremiti Islands",
+            "a": [
+              "traghetto|Excursion to the Tremiti Islands||Tremiti"
+            ]
+          },
+          {
+            "t": "Agnone",
+            "a": [
+              "transfer|Transfer to Agnone||Agnone",
+              "alloggio|Hotel in Agnone||Agnone",
+              "attivita|Bell foundry||Agnone"
+            ]
+          },
+          {
+            "t": "Scanno",
+            "a": [
+              "transfer|Transfer to Scanno||Scanno",
+              "alloggio|Hotel in Scanno||Scanno",
+              "attivita|Lake Scanno and the village||Scanno"
+            ]
+          },
+          {
+            "t": "Sulmona",
+            "a": [
+              "transfer|Transfer to Sulmona||Sulmona",
+              "alloggio|Hotel in Sulmona||Sulmona",
+              "attivita|Sulmona sugared almonds and the medieval aqueduct||Sulmona"
+            ]
+          },
+          {
+            "t": "Sulmona and departure",
+            "a": [
+              "attivita|Hermitage of Celestine V and the Abbey of Santo Spirito||Sulmona",
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "campania": {
+    "name": "Campania",
+    "tagline": "Naples, Pompeii, the Amalfi Coast and Capri: the South at its most spectacular.",
+    "description": [
+      "Campania brings together some of the world's most famous destinations: Naples with its UNESCO historic centre and pizza, the excavations of Pompeii and Herculaneum, Vesuvius, the Amalfi Coast, the Sorrento Peninsula, Capri, Ischia and Procida, the Royal Palace of Caserta and the Cilento with Paestum.",
+      "Must-sees: the Archaeological Museum and the Veiled Christ in Naples, Spaccanapoli and underground Naples, Pompeii and Herculaneum, Positano, Amalfi and Ravello, the Faraglioni and the Blue Grotto on Capri, the temples of Paestum, the Royal Palace of Caserta and the Ischia spas.",
+      "The most requested experiences: boat trips along the Coast and around Capri, the climb to the crater of Vesuvius, a pizza class in Naples, limoncello and ceramics in Vietri, concerts at Villa Rufolo, buffalo mozzarella at a dairy, trekking on the Path of the Gods.",
+      "Ideal for honeymoons, couples, families, cultural groups and cruise passengers. Recommended length: 6-9 days between Naples, the Coast and the islands; it pairs with Rome (1h10 by train) or with Puglia and Basilicata.",
+      "Campania is one of the best-selling regions: Naples with its UNESCO historic centre and pizza, Pompeii and Herculaneum, the Amalfi Coast with Positano, Amalfi and Ravello, Sorrento, Capri, Ischia and Procida, the Royal Palace of Caserta and the Cilento with Paestum. It works for cultural tours, honeymoons, spa stays on Ischia and family beach holidays; on the Amalfi Coast it is best to travel by boat or with a driver, avoiding the car in summer."
+    ],
+    "facts": {
+      "capoluogo": "Naples",
+      "aeroporti": "Naples Capodichino (NAP), Salerno Costa d'Amalfi (QSR)",
+      "comeArrivare": "High-speed rail Rome–Naples in 1h10, Milan–Naples about 4h30; A1 and A3 motorways; ports of Naples and Salerno",
+      "periodo": "April-June and September-October; July-August are crowded on the Coast and the islands",
+      "clima": "Mediterranean: hot, sunny summers and mild winters",
+      "unesco": "Historic centre of Naples, archaeological areas of Pompeii, Herculaneum and Torre Annunziata, the Amalfi Coast, Royal Palace of Caserta, the Cilento with Paestum, Velia and the Certosa di Padula, Santa Sofia in Benevento",
+      "prodotti": "Neapolitan pizza, Mozzarella di Bufala Campana PDO, Amalfi and Sorrento lemons, San Marzano tomatoes, Taurasi, Fiano, Greco di Tufo"
+    },
+    "places": [
+      {
+        "name": "Pompeii",
+        "description": "The Roman city buried by the eruption of AD 79.",
+        "search": "Pompei (sito archeologico)"
+      },
+      {
+        "name": "Positano",
+        "description": "Cascading houses on the Amalfi Coast.",
+        "search": "Positano"
+      },
+      {
+        "name": "Faraglioni of Capri",
+        "description": "Three rock towers in the sea off Capri.",
+        "search": "Faraglioni di Capri"
+      },
+      {
+        "name": "Veiled Christ",
+        "description": "Sammartino's masterpiece in the Sansevero Chapel.",
+        "search": "Cristo velato"
+      },
+      {
+        "name": "Royal Palace of Caserta",
+        "description": "The Italian Versailles with its park of cascades.",
+        "search": "Reggia di Caserta"
+      },
+      {
+        "name": "Temples of Paestum",
+        "description": "Doric temples among the best preserved in the world.",
+        "search": "Paestum"
+      }
+    ],
+    "experiences": [
+      "Private boat along the Amalfi Coast",
+      "Climb to the crater of Vesuvius",
+      "Pizza class with a Neapolitan pizzaiolo",
+      "Path of the Gods from Agerola to Positano",
+      "Visit to a buffalo dairy on the Paestum plain"
+    ],
+    "food": [
+      "Margherita and fried pizza, genovese and Neapolitan ragù",
+      "Spaghetti with clams and scialatielli with seafood",
+      "Buffalo mozzarella and caprese salad",
+      "Sfogliatella, babà, pastiera and limoncello"
+    ],
+    "gettingAround": [
+      "Naples: metro (Toledo station is among the most beautiful in Europe), funiculars and taxis",
+      "Circumvesuviana railway for Pompeii, Herculaneum and Sorrento; ferries and hydrofoils for the islands",
+      "On the Amalfi Coast in summer boats and private drivers are best: heavy traffic on the SS163"
+    ],
+    "tips": [
+      "On the Amalfi Coast in high season odd/even number-plate restrictions apply: use public transport or private drivers",
+      "Pompeii needs at least half a day: comfortable shoes, water and a hat",
+      "The Blue Grotto opens only when the sea is calm: check on the day"
+    ],
+    "zones": [
+      {
+        "id": "napoli",
+        "name": "Naples and the Phlegraean Fields",
+        "lat": 40.85,
+        "lon": 14.25,
+        "tagline": "Italy's liveliest city, between Baroque treasures and pizza.",
+        "description": [
+          "Naples is pure energy: Spaccanapoli and the UNESCO historic centre, the Sansevero Chapel with the Veiled Christ, the Archaeological Museum with finds from Pompeii, underground Naples, the seafront and Castel dell'Ovo, the Chiaia district and the Vomero with Castel Sant'Elmo.",
+          "To the west, the Phlegraean Fields are a fascinating volcanic area: the Solfatara, the Flavian Amphitheatre of Pozzuoli, the underwater park of Baia, and Cuma with the Sibyl's cave."
+        ],
+        "highlights": [
+          {
+            "name": "Spaccanapoli",
+            "description": "The street that cuts through the ancient centre.",
+            "search": "Spaccanapoli"
+          },
+          {
+            "name": "National Archaeological Museum",
+            "description": "Mosaics and statues from Pompeii.",
+            "search": "Museo archeologico nazionale di Napoli"
+          },
+          {
+            "name": "Underground Naples",
+            "description": "Greco-Roman tunnels beneath the city.",
+            "search": "Napoli sotterranea"
+          },
+          {
+            "name": "Underwater Park of Baia",
+            "description": "Roman villas under water.",
+            "search": "Parco sommerso di Baia"
+          }
+        ],
+        "experiences": [
+          "Pizza tour in the historic centre",
+          "Snorkelling or glass-bottom boat at Baia",
+          "Coffee and sfogliatella at the Gambrinus"
+        ],
+        "idealFor": "Cultural travellers, foodies, city breaks; 2-3 days",
+        "bestPeriod": "All year round"
+      },
+      {
+        "id": "costiera-amalfitana",
+        "name": "Amalfi Coast",
+        "lat": 40.63,
+        "lon": 14.6,
+        "tagline": "Positano, Amalfi, Ravello: the most beautiful coast in the world.",
+        "description": [
+          "The Amalfi Coast is a succession of villages clinging to the rock above the sea: Positano with its colourful houses, Amalfi with its Arab-Norman cathedral, Ravello with the gardens of Villa Rufolo and Villa Cimbrone, Atrani, Praiano, and Furore with its fjord.",
+          "Terraced lemon groves, Vietri ceramics, legendary hotels and the Path of the Gods make the Coast the favourite destination for honeymoons and international clients."
+        ],
+        "highlights": [
+          {
+            "name": "Positano",
+            "description": "Cascading houses and the main beach.",
+            "search": "Positano"
+          },
+          {
+            "name": "Amalfi Cathedral",
+            "description": "Cathedral with its grand staircase and the Cloister of Paradise.",
+            "search": "Duomo di Amalfi"
+          },
+          {
+            "name": "Villa Cimbrone",
+            "description": "The Terrace of Infinity in Ravello.",
+            "search": "Villa Cimbrone"
+          },
+          {
+            "name": "Fjord of Furore",
+            "description": "Inlet with a bridge over the sea.",
+            "search": "Fiordo di Furore"
+          },
+          {
+            "name": "Path of the Gods",
+            "description": "Panoramic trek above Positano.",
+            "search": "Sentiero degli Dei"
+          }
+        ],
+        "experiences": [
+          "Private boat with swimming stops",
+          "Concert at the Ravello Festival",
+          "Lemon grove and limoncello in Minori"
+        ],
+        "idealFor": "Honeymoons, couples, high-spending clients; 3-5 days",
+        "bestPeriod": "May-October"
+      },
+      {
+        "id": "capri-sorrento",
+        "name": "Capri and the Sorrento Peninsula",
+        "lat": 40.6,
+        "lon": 14.3,
+        "tagline": "The Mediterranean's most glamorous island and the terrace of Sorrento.",
+        "description": [
+          "Capri is legend: the Piazzetta, the Faraglioni, the Blue Grotto, the Gardens of Augustus and Via Krupp, and Anacapri with Villa San Michele and the Monte Solaro chairlift.",
+          "Sorrento, overlooking the gulf from its tufa terrace, is a convenient base for Capri, Pompeii and the Coast. The peninsula hides coves such as the Bay of Ieranto and villages such as Massa Lubrense."
+        ],
+        "highlights": [
+          {
+            "name": "Blue Grotto",
+            "description": "Sea cave with a blue light.",
+            "search": "Grotta Azzurra"
+          },
+          {
+            "name": "Faraglioni",
+            "description": "The three rocks that symbolise Capri.",
+            "search": "Faraglioni di Capri"
+          },
+          {
+            "name": "Monte Solaro",
+            "description": "Chairlift to the island's highest point.",
+            "search": "Monte Solaro"
+          },
+          {
+            "name": "Sorrento",
+            "description": "Old town and Marina Grande.",
+            "search": "Sorrento"
+          }
+        ],
+        "experiences": [
+          "Tour of the island by gozzo boat",
+          "Made-to-measure sandals on Capri",
+          "Cooking class in a Sorrento lemon grove"
+        ],
+        "idealFor": "Couples, honeymoons, families in Sorrento; 2-4 days",
+        "bestPeriod": "April-October"
+      },
+      {
+        "id": "pompei-vesuvio",
+        "name": "Pompeii, Herculaneum and Vesuvius",
+        "lat": 40.78,
+        "lon": 14.45,
+        "tagline": "The buried cities and the volcano that destroyed them.",
+        "description": [
+          "Pompeii is the largest archaeological site of the Roman world: streets, frescoed houses, baths and the forum, frozen by the eruption of AD 79. Herculaneum, smaller, preserves two-storey buildings and even carbonised wood.",
+          "Vesuvius can be climbed on foot in about 30-40 minutes from the car park to the crater, with views over the gulf. Oplontis, with the Villa of Poppaea, completes the visit."
+        ],
+        "highlights": [
+          {
+            "name": "Pompeii excavations",
+            "description": "The most famous Roman city.",
+            "search": "Pompei (sito archeologico)"
+          },
+          {
+            "name": "Herculaneum excavations",
+            "description": "City buried by volcanic mud.",
+            "search": "Ercolano (sito archeologico)"
+          },
+          {
+            "name": "Crater of Vesuvius",
+            "description": "Path up to the rim of the volcano.",
+            "search": "Vesuvio"
+          },
+          {
+            "name": "Villa of Poppaea",
+            "description": "Roman villa at Oplontis.",
+            "search": "Villa di Poppea"
+          }
+        ],
+        "experiences": [
+          "Guided tour of Pompeii with an archaeologist",
+          "Lunch at a Vesuvius winery with Lacryma Christi",
+          "Herculaneum early in the morning"
+        ],
+        "idealFor": "Cultural travellers, families, groups; 1-2 days",
+        "bestPeriod": "All year round (very hot in summer)"
+      },
+      {
+        "id": "ischia-procida",
+        "name": "Ischia and Procida",
+        "lat": 40.73,
+        "lon": 13.9,
+        "tagline": "The green island of spas and the colourful island of fishermen.",
+        "description": [
+          "Ischia is the island of wellbeing: thermal parks such as Poseidon and Negombo, the Aragonese Castle on an islet, La Mortella gardens, and Sant'Angelo with its fumaroles on the beach.",
+          "Procida, small and authentic, has the village of Marina Corricella with its pastel houses and was Italian Capital of Culture in 2022."
+        ],
+        "highlights": [
+          {
+            "name": "Aragonese Castle",
+            "description": "Fortress on the sea at Ischia Ponte.",
+            "search": "Castello Aragonese (Ischia)"
+          },
+          {
+            "name": "La Mortella Gardens",
+            "description": "William Walton's subtropical gardens.",
+            "search": "Giardini La Mortella"
+          },
+          {
+            "name": "Sant'Angelo",
+            "description": "Car-free village and Maronti beach.",
+            "search": "Sant'Angelo (Ischia)"
+          },
+          {
+            "name": "Marina Corricella",
+            "description": "Procida's fishing village.",
+            "search": "Marina di Corricella"
+          }
+        ],
+        "experiences": [
+          "A day at a thermal park",
+          "Boat trip around the island",
+          "Ischia-style rabbit"
+        ],
+        "idealFor": "Wellness, couples, families, German-speaking clients; 4-7 days",
+        "bestPeriod": "April-October"
+      },
+      {
+        "id": "cilento",
+        "name": "Cilento and Paestum",
+        "lat": 40.3,
+        "lon": 15.1,
+        "tagline": "Greek temples, buffaloes and some of Italy's cleanest sea.",
+        "description": [
+          "Paestum preserves three extraordinary Doric temples and a museum with the Tomb of the Diver. The surrounding plain produces the finest buffalo mozzarella.",
+          "The Cilento is a UNESCO national park with seaside villages such as Castellabate, Acciaroli, Palinuro and Marina di Camerota, sea caves, the Certosa di Padula and a slow pace of life, the cradle of the Mediterranean diet."
+        ],
+        "highlights": [
+          {
+            "name": "Temples of Paestum",
+            "description": "Temples of Neptune, Hera and Athena.",
+            "search": "Paestum"
+          },
+          {
+            "name": "Castellabate",
+            "description": "The village of the film 'Benvenuti al Sud'.",
+            "search": "Castellabate"
+          },
+          {
+            "name": "Capo Palinuro",
+            "description": "Sea caves and beaches.",
+            "search": "Capo Palinuro"
+          },
+          {
+            "name": "Certosa di Padula",
+            "description": "One of the largest charterhouses in Europe.",
+            "search": "Certosa di Padula"
+          }
+        ],
+        "experiences": [
+          "Buffalo dairy with tasting",
+          "Boat to the Palinuro caves",
+          "Visit to the temples at sunset"
+        ],
+        "idealFor": "Families, beach, culture; 3-6 days",
+        "bestPeriod": "May-October"
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Naples, Pompeii and the Amalfi Coast",
+        "days": 8,
+        "route": "Naples (2) → Pompeii → Sorrento (2) → Positano and Amalfi (3)",
+        "description": "The classic: city, archaeology and the world's most famous coast, with a day on Capri from Sorrento.",
+        "plan": [
+          {
+            "t": "Arrival in Naples",
+            "a": [
+              "treno|Arrival at Napoli Centrale or Capodichino||Naples",
+              "alloggio|Seafront or historic centre hotel||Naples",
+              "attivita|Spaccanapoli and San Gregorio Armeno||Naples",
+              "ristorante|Neapolitan pizza||Naples"
+            ]
+          },
+          {
+            "t": "Naples",
+            "a": [
+              "attivita|Sansevero Chapel and the Veiled Christ||Naples",
+              "attivita|Underground Naples||Naples",
+              "attivita|Piazza del Plebiscito and the Castel dell'Ovo seafront||Naples"
+            ]
+          },
+          {
+            "t": "Pompeii and Sorrento",
+            "a": [
+              "attivita|Guided tour of the Pompeii excavations||Pompeii",
+              "transfer|Transfer to Sorrento||Sorrento",
+              "alloggio|Hotel in Sorrento||Sorrento"
+            ]
+          },
+          {
+            "t": "Capri",
+            "a": [
+              "traghetto|Hydrofoil to Capri||Capri",
+              "attivita|Blue Grotto and boat trip around the island||Capri",
+              "attivita|Anacapri and the Monte Solaro chairlift||Anacapri"
+            ]
+          },
+          {
+            "t": "Positano",
+            "a": [
+              "transfer|Transfer to Positano or Amalfi|Best with a driver or by ferry.|Positano",
+              "alloggio|Hotel on the Coast||Positano",
+              "attivita|Positano and the main beach||Positano"
+            ]
+          },
+          {
+            "t": "Amalfi and Ravello",
+            "a": [
+              "attivita|Amalfi Cathedral||Amalfi",
+              "attivita|Ravello: Villa Rufolo and Villa Cimbrone||Ravello"
+            ]
+          },
+          {
+            "t": "Path of the Gods",
+            "a": [
+              "attivita|Path of the Gods from Bomerano to Nocelle|The coast's most panoramic trek.|Agerola",
+              "ristorante|Seafood dinner with limoncello||Positano"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return journey via Naples||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Islands of the gulf",
+        "days": 7,
+        "route": "Ischia (3) → Procida (1) → Capri (2)",
+        "description": "The spas and gardens of Ischia, the colours of Procida and the luxury of Capri, linked by hydrofoil.",
+        "plan": [
+          {
+            "t": "Ischia",
+            "a": [
+              "traghetto|Hydrofoil from Naples to Ischia||Ischia",
+              "alloggio|Spa hotel on Ischia||Ischia",
+              "attivita|Aragonese Castle||Ischia"
+            ]
+          },
+          {
+            "t": "Ischia spas",
+            "a": [
+              "attivita|Negombo or Poseidon thermal park||Ischia"
+            ]
+          },
+          {
+            "t": "Ischia",
+            "a": [
+              "attivita|La Mortella Gardens and Sant'Angelo||Ischia"
+            ]
+          },
+          {
+            "t": "Procida",
+            "a": [
+              "traghetto|Ferry to Procida||Procida",
+              "alloggio|Hotel on Procida||Procida",
+              "attivita|Marina Corricella and Terra Murata||Procida"
+            ]
+          },
+          {
+            "t": "Capri",
+            "a": [
+              "traghetto|Hydrofoil to Capri||Capri",
+              "alloggio|Hotel on Capri||Capri",
+              "attivita|Piazzetta, Gardens of Augustus and Via Krupp||Capri"
+            ]
+          },
+          {
+            "t": "Capri",
+            "a": [
+              "attivita|Blue Grotto and boat trip round the Faraglioni||Capri"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "traghetto|Hydrofoil to Naples and return journey||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Cilento and Paestum",
+        "days": 7,
+        "route": "Paestum (2) → Castellabate (2) → Palinuro (2)",
+        "description": "Greek temples, buffalo mozzarella and the clear sea of the Cilento, at more affordable prices than the Amalfi Coast.",
+        "plan": [
+          {
+            "t": "Paestum",
+            "a": [
+              "transfer|Arrival in Paestum||Paestum",
+              "alloggio|Hotel or farm stay in Paestum||Paestum",
+              "attivita|Greek temples of Paestum and museum||Paestum"
+            ]
+          },
+          {
+            "t": "Paestum",
+            "a": [
+              "attivita|Buffalo mozzarella dairy||Paestum",
+              "attivita|Paestum beach||Paestum"
+            ]
+          },
+          {
+            "t": "Castellabate",
+            "a": [
+              "transfer|Transfer to Castellabate||Castellabate",
+              "alloggio|Hotel in Santa Maria di Castellabate||Castellabate",
+              "attivita|Castellabate village||Castellabate"
+            ]
+          },
+          {
+            "t": "The Cilento coast",
+            "a": [
+              "attivita|Punta Licosa and Agropoli||Castellabate"
+            ]
+          },
+          {
+            "t": "Palinuro",
+            "a": [
+              "transfer|Transfer to Palinuro||Palinuro",
+              "alloggio|Hotel in Palinuro||Palinuro",
+              "traghetto|Blue Grotto and Buondormire beach by boat||Palinuro"
+            ]
+          },
+          {
+            "t": "Palinuro",
+            "a": [
+              "attivita|Baia degli Infreschi or Marina di Camerota||Palinuro"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "puglia": {
+    "name": "Puglia",
+    "tagline": "Trulli, masserie, Baroque towns and two seas: the heel of Italy is the destination of the moment.",
+    "description": [
+      "Puglia offers over 800 kilometres of coastline on the Adriatic and the Ionian, countryside of ancient olive trees, fortified masserie farmhouses turned into resorts, Baroque cities and white villages. It has become a favourite destination for international clients and for weddings.",
+      "Must-sees: the trulli of Alberobello, the Itria Valley with Locorotondo, Cisternino and Ostuni, Polignano a Mare, old Bari and the Basilica of St Nicholas, Baroque Lecce, Otranto and the Salento, Castel del Monte, the Gargano with Vieste and the Tremiti Islands, and Matera just next door.",
+      "The most requested experiences: masseria stays with farmhouse cooking, orecchiette lessons with the ladies of old Bari, Primitivo and Negroamaro tastings, boat trips to the caves of Polignano and the Gargano, bike tours among the olive trees, and the Notte della Taranta in August.",
+      "Ideal for couples, families, groups of friends, weddings and international clients. Recommended length: 7-10 days with two bases (Itria Valley and Salento); it pairs with Basilicata (Matera) or Campania.",
+      "Puglia has been one of the most requested destinations for years: masserie and trulli in the Itria Valley, Alberobello and Ostuni, Lecce's Baroque, the Salento with the beaches of Otranto and Gallipoli, the Gargano and the Tremiti, with Bari and Matera (in Basilicata) close by. It sells for summer beach holidays, weddings and events in masserie, groups and food and wine tours; in August prices are high and beaches crowded, while May, June and September are ideal."
+    ],
+    "facts": {
+      "capoluogo": "Bari",
+      "aeroporti": "Bari Karol Wojtyła (BRI), Brindisi Salento (BDS)",
+      "comeArrivare": "Trains from Rome (about 4 hours to Bari) and from Milan along the Adriatic; A14 motorway; ports of Bari and Brindisi",
+      "periodo": "May-June and September-October; July-August are hot and crowded",
+      "clima": "Mediterranean: hot, breezy summers and mild winters",
+      "unesco": "Trulli of Alberobello, Castel del Monte, Monte Sant'Angelo (Longobards), Foresta Umbra (ancient beech forests)",
+      "prodotti": "Extra virgin olive oil, Andria burrata, orecchiette, Altamura bread, Primitivo di Manduria, Negroamaro, Lecce pasticciotto"
+    },
+    "places": [
+      {
+        "name": "Alberobello",
+        "description": "The town of trulli, a UNESCO World Heritage Site.",
+        "search": "Alberobello"
+      },
+      {
+        "name": "Polignano a Mare",
+        "description": "Clifftop village with the Lama Monachile beach.",
+        "search": "Polignano a Mare"
+      },
+      {
+        "name": "Lecce",
+        "description": "The 'Florence of the Baroque', in golden Lecce stone.",
+        "search": "Lecce"
+      },
+      {
+        "name": "Ostuni",
+        "description": "The white city among the olive trees.",
+        "search": "Ostuni"
+      },
+      {
+        "name": "Castel del Monte",
+        "description": "Frederick II's octagonal castle.",
+        "search": "Castel del Monte"
+      },
+      {
+        "name": "Otranto",
+        "description": "Seaside town with the cathedral mosaic.",
+        "search": "Otranto"
+      }
+    ],
+    "experiences": [
+      "Masseria stay with a cooking class",
+      "Handmade orecchiette in old Bari",
+      "Boat trip to the caves of Polignano or the Gargano",
+      "Primitivo tasting in Manduria",
+      "Bike tour among the ancient olive trees of the Piana"
+    ],
+    "food": [
+      "Orecchiette with turnip tops and Bari-style tiella",
+      "Burrata, stracciatella and Bari focaccia",
+      "Raw seafood and octopus",
+      "Lecce pasticciotto and iced coffee with almond milk"
+    ],
+    "gettingAround": [
+      "A car is almost essential for masserie and beaches",
+      "Regional trains and the Ferrovie Sud Est link Bari, the Itria Valley and the Salento",
+      "Boats and ferries to the Tremiti from Vieste, Termoli and Manfredonia"
+    ],
+    "tips": [
+      "In August prices rise sharply and beaches are crowded: June and September are better",
+      "The best masserie must be booked well in advance for weddings and events",
+      "In the Salento the wind decides which sea to choose: Adriatic or Ionian depending on the tramontana or scirocco"
+    ],
+    "zones": [
+      {
+        "id": "valle-d-itria",
+        "name": "Itria Valley",
+        "lat": 40.75,
+        "lon": 17.35,
+        "tagline": "Trulli, masserie and white villages among the olive trees.",
+        "description": [
+          "The Itria Valley is the heart of trulli country: Alberobello with its UNESCO districts, Locorotondo with its circular white centre, Cisternino with its butcher-grill shops, and Baroque Martina Franca.",
+          "Ostuni, the white city, overlooks the plain of thousand-year-old olive trees towards the sea. Masserie and trulli turned into resorts make the area a perfect base."
+        ],
+        "highlights": [
+          {
+            "name": "Alberobello",
+            "description": "The Monti and Aia Piccola districts.",
+            "search": "Alberobello"
+          },
+          {
+            "name": "Locorotondo",
+            "description": "White village with a circular plan.",
+            "search": "Locorotondo"
+          },
+          {
+            "name": "Ostuni",
+            "description": "The white city.",
+            "search": "Ostuni"
+          },
+          {
+            "name": "Martina Franca",
+            "description": "Baroque town and the Itria Valley Festival.",
+            "search": "Martina Franca"
+          }
+        ],
+        "experiences": [
+          "A night in a trullo",
+          "Dinner at a fornello butcher-grill in Cisternino",
+          "Cycling among the ancient olive trees"
+        ],
+        "idealFor": "Couples, families, weddings; 3-5 days",
+        "bestPeriod": "April-October"
+      },
+      {
+        "id": "bari-polignano",
+        "name": "Bari, Polignano and Monopoli",
+        "lat": 41.0,
+        "lon": 17.1,
+        "tagline": "The city of St Nicholas and the clifftop villages.",
+        "description": [
+          "Old Bari is a maze of alleys with the Basilica of St Nicholas, the Swabian castle and the ladies making orecchiette outside their homes. The seafront promenade is among the longest in Italy.",
+          "To the south, Polignano a Mare stands on a cliff above sea caves, with the famous Lama Monachile; Monopoli has an old harbour and sandy coves."
+        ],
+        "highlights": [
+          {
+            "name": "Basilica of St Nicholas",
+            "description": "Apulian Romanesque and a destination for Orthodox pilgrims.",
+            "search": "Basilica di San Nicola"
+          },
+          {
+            "name": "Lama Monachile",
+            "description": "Beach between Polignano's cliffs.",
+            "search": "Lama Monachile"
+          },
+          {
+            "name": "Monopoli",
+            "description": "Old harbour and walls by the sea.",
+            "search": "Monopoli"
+          },
+          {
+            "name": "Swabian Castle of Bari",
+            "description": "Norman-Swabian fortress.",
+            "search": "Castello Svevo (Bari)"
+          }
+        ],
+        "experiences": [
+          "Orecchiette in old Bari",
+          "Boat trip into Polignano's caves",
+          "Street food: panzerotti and sgagliozze"
+        ],
+        "idealFor": "City breaks, couples, groups; 2-3 days",
+        "bestPeriod": "May-October"
+      },
+      {
+        "id": "salento",
+        "name": "Salento",
+        "lat": 40.15,
+        "lon": 18.2,
+        "tagline": "Baroque Lecce, Caribbean-like sea and the pizzica dance.",
+        "description": [
+          "The Salento is the tip of the heel: Lecce with its Baroque churches in golden stone, Otranto with its cathedral and mosaic, Gallipoli with its old town on an island, and Santa Maria di Leuca where the two seas meet.",
+          "The coasts alternate cliffs and caves on the Adriatic (Grotta della Poesia, Porto Badisco) with white sandy beaches on the Ionian (Punta Prosciutto, Pescoluse, the 'Maldives of the Salento')."
+        ],
+        "highlights": [
+          {
+            "name": "Basilica of Santa Croce",
+            "description": "Masterpiece of Lecce Baroque.",
+            "search": "Basilica di Santa Croce (Lecce)"
+          },
+          {
+            "name": "Grotta della Poesia",
+            "description": "Natural pool at Roca Vecchia.",
+            "search": "Grotta della Poesia"
+          },
+          {
+            "name": "Gallipoli",
+            "description": "Old town on an island.",
+            "search": "Gallipoli"
+          },
+          {
+            "name": "Santa Maria di Leuca",
+            "description": "Italy's finis terrae.",
+            "search": "Santa Maria di Leuca"
+          },
+          {
+            "name": "Otranto",
+            "description": "Town and cathedral with its mosaic.",
+            "search": "Otranto"
+          }
+        ],
+        "experiences": [
+          "Boat trip to the Leuca caves",
+          "Notte della Taranta (August)",
+          "Baroque tour of Lecce"
+        ],
+        "idealFor": "Beach, groups of friends, families; 4-7 days",
+        "bestPeriod": "June-September"
+      },
+      {
+        "id": "gargano",
+        "name": "Gargano and the Tremiti Islands",
+        "lat": 41.85,
+        "lon": 16.0,
+        "tagline": "The spur of Italy: forest, white cliffs and sanctuaries.",
+        "description": [
+          "The Gargano is a mountainous promontory covered by the Foresta Umbra, with seaside villages such as Vieste, Peschici and Rodi Garganico, white limestone cliffs and sea caves such as the Grotta Campana. Monte Sant'Angelo and San Giovanni Rotondo are pilgrimage destinations.",
+          "Offshore, the Tremiti Islands offer some of the clearest waters in the Adriatic, perfect for snorkelling and boat trips."
+        ],
+        "highlights": [
+          {
+            "name": "Vieste",
+            "description": "Village and the Pizzomunno sea stack.",
+            "search": "Vieste"
+          },
+          {
+            "name": "Tremiti Islands",
+            "description": "Archipelago of San Domino and San Nicola.",
+            "search": "Isole Tremiti"
+          },
+          {
+            "name": "Sanctuary of St Michael",
+            "description": "UNESCO cave sanctuary in Monte Sant'Angelo.",
+            "search": "Santuario di San Michele Arcangelo (Monte Sant'Angelo)"
+          },
+          {
+            "name": "Foresta Umbra",
+            "description": "Ancient beech forest at the heart of the park.",
+            "search": "Foresta Umbra"
+          }
+        ],
+        "experiences": [
+          "Sea caves by boat from Vieste",
+          "Snorkelling at the Tremiti",
+          "Pilgrimage to San Giovanni Rotondo"
+        ],
+        "idealFor": "Families, beach, pilgrims; 3-6 days",
+        "bestPeriod": "June-September"
+      },
+      {
+        "id": "murgia-castel-del-monte",
+        "name": "Murgia and Castel del Monte",
+        "lat": 41.08,
+        "lon": 16.27,
+        "tagline": "Frederick II's castle, cathedrals by the sea and burrata.",
+        "description": [
+          "Castel del Monte, Frederick II's mysterious octagonal castle, dominates the Murgia plateau. Andria is the home of burrata, while Altamura has its PDO bread and the Altamura Man.",
+          "On the coast, Trani has a Romanesque cathedral overlooking the harbour, among the most beautiful in Italy; Barletta and Molfetta complete a little-travelled route."
+        ],
+        "highlights": [
+          {
+            "name": "Castel del Monte",
+            "description": "UNESCO octagonal castle.",
+            "search": "Castel del Monte"
+          },
+          {
+            "name": "Trani Cathedral",
+            "description": "Romanesque by the sea.",
+            "search": "Cattedrale di Trani"
+          },
+          {
+            "name": "Altamura",
+            "description": "City of bread.",
+            "search": "Altamura"
+          },
+          {
+            "name": "Alta Murgia Park",
+            "description": "Karst plateau and masserie.",
+            "search": "Parco nazionale dell'Alta Murgia"
+          }
+        ],
+        "experiences": [
+          "Burrata dairy in Andria",
+          "Historic bakery in Altamura",
+          "Sunset in Trani"
+        ],
+        "idealFor": "Cultural travellers, food; 1-2 days",
+        "bestPeriod": "All year round"
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Itria Valley and Salento",
+        "days": 8,
+        "route": "Bari (1) → Alberobello and Ostuni (3) → Lecce (2) → Otranto (2)",
+        "description": "Trulli, white towns, Baroque and the sea: the most complete tour, with a hire car.",
+        "plan": [
+          {
+            "t": "Bari",
+            "a": [
+              "transfer|Arrival in Bari and car pick-up||Bari",
+              "alloggio|Hotel in Bari||Bari",
+              "attivita|Old Bari, Basilica of St Nicholas and handmade orecchiette||Bari"
+            ]
+          },
+          {
+            "t": "Polignano and Alberobello",
+            "a": [
+              "attivita|Polignano a Mare||Polignano",
+              "transfer|Transfer to the Itria Valley||Itria Valley",
+              "alloggio|Masseria or trullo||Itria Valley",
+              "attivita|UNESCO trulli of Alberobello||Alberobello"
+            ]
+          },
+          {
+            "t": "Itria Valley",
+            "a": [
+              "attivita|Locorotondo and Cisternino|Grills ready in the butcher's shops.|Cisternino",
+              "attivita|Baroque Martina Franca||Martina Franca"
+            ]
+          },
+          {
+            "t": "Ostuni",
+            "a": [
+              "attivita|Ostuni, the white city||Ostuni",
+              "attivita|Ancient olive groves and an oil mill||Ostuni"
+            ]
+          },
+          {
+            "t": "Lecce",
+            "a": [
+              "transfer|Transfer to Lecce||Lecce",
+              "alloggio|Hotel in the centre||Lecce",
+              "attivita|Santa Croce and Piazza del Duomo|Lecce Baroque.|Lecce"
+            ]
+          },
+          {
+            "t": "Lecce",
+            "a": [
+              "attivita|Papier-mâché workshop and pasticciotto||Lecce",
+              "attivita|Sea at Torre dell'Orso||Salento"
+            ]
+          },
+          {
+            "t": "Otranto",
+            "a": [
+              "transfer|Transfer to Otranto||Otranto",
+              "alloggio|Hotel in Otranto||Otranto",
+              "attivita|Cathedral with its mosaic and the castle||Otranto"
+            ]
+          },
+          {
+            "t": "Salento",
+            "a": [
+              "attivita|Grotta della Poesia and Santa Maria di Leuca||Salento",
+              "transfer|Departure from Brindisi or Bari||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Puglia and Matera",
+        "days": 5,
+        "route": "Bari (1) → Matera (2) → Alberobello (1) → Polignano (1)",
+        "description": "The Sassi of Matera, trulli and the seaside town of Polignano.",
+        "plan": [
+          {
+            "t": "Bari",
+            "a": [
+              "transfer|Arrival in Bari||Bari",
+              "alloggio|Hotel in Bari||Bari",
+              "attivita|Old Bari and the seafront||Bari"
+            ]
+          },
+          {
+            "t": "Matera",
+            "a": [
+              "transfer|Transfer to Matera|About 1 hour.|Matera",
+              "alloggio|Hotel in the Sassi||Matera",
+              "attivita|Sassi of Matera and rock churches||Matera"
+            ]
+          },
+          {
+            "t": "Matera",
+            "a": [
+              "attivita|Cave house and the Murgia Materana||Matera",
+              "attivita|Matera by night||Matera"
+            ]
+          },
+          {
+            "t": "Alberobello",
+            "a": [
+              "transfer|Transfer to Alberobello||Alberobello",
+              "alloggio|Trullo in Alberobello||Alberobello",
+              "attivita|Rione Monti and the Trullo Sovrano||Alberobello"
+            ]
+          },
+          {
+            "t": "Polignano and departure",
+            "a": [
+              "attivita|Polignano a Mare and Lama Monachile||Polignano",
+              "transfer|Departure from Bari||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Gargano and the Tremiti",
+        "days": 7,
+        "route": "Vieste (4) → Tremiti Islands (1) → Monte Sant'Angelo (1)",
+        "description": "The sea stacks and beaches of the Gargano, a trip to the Tremiti and the UNESCO Sanctuary of St Michael.",
+        "plan": [
+          {
+            "t": "Vieste",
+            "a": [
+              "transfer|Arrival in Vieste||Vieste",
+              "alloggio|Hotel in Vieste||Vieste",
+              "attivita|Old town and Pizzomunno||Vieste"
+            ]
+          },
+          {
+            "t": "Sea caves",
+            "a": [
+              "traghetto|Sea caves by boat as far as Baia delle Zagare||Vieste"
+            ]
+          },
+          {
+            "t": "Foresta Umbra",
+            "a": [
+              "attivita|Foresta Umbra and Peschici||Gargano"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Vignanotica beach||Gargano"
+            ]
+          },
+          {
+            "t": "Tremiti",
+            "a": [
+              "traghetto|Ferry to the Tremiti Islands||Tremiti",
+              "alloggio|Hotel on San Domino||Tremiti",
+              "attivita|Abbey of San Nicola and snorkelling||Tremiti"
+            ]
+          },
+          {
+            "t": "Monte Sant'Angelo",
+            "a": [
+              "traghetto|Return to the mainland||Gargano",
+              "attivita|UNESCO Sanctuary of St Michael||Monte Sant'Angelo",
+              "alloggio|Hotel in Monte Sant'Angelo||Monte Sant'Angelo"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "basilicata": {
+    "name": "Basilicata",
+    "tagline": "Matera and its Sassi, the Lucanian Dolomites and two seas.",
+    "description": [
+      "Basilicata is a wild and surprising region: Matera, with its UNESCO Sassi carved into the rock, is one of the oldest and most evocative cities in the world. Around it lie mountains, badlands, perched villages and two coasts: the sandy Ionian and Maratea's Tyrrhenian.",
+      "Must-sees: the Sassi and rock churches of Matera, the Murgia Materana, the Lucanian Dolomites with Castelmezzano and Pietrapertosa, the Flight of the Angel, the ghost town of Craco, Maratea with its Christ the Redeemer, the Pollino Park, and Metaponto with the Tavole Palatine.",
+      "The most powerful experiences: sleeping in a cave hotel in the Sassi, the Flight of the Angel hanging from a cable between two villages, trekking in the Pollino among the Bosnian pines, Aglianico del Vulture tastings, bread and crispy peperoni cruschi.",
+      "Ideal for couples, curious travellers, photography and adventure lovers. Recommended length: 3-5 days; it pairs naturally with Puglia (Matera is an hour from Bari) and with Calabria or the Cilento.",
+      "Basilicata is the revelation region: Matera with its UNESCO Sassi, the Lucanian Dolomites with the Flight of the Angel, the village of Craco, the sea of Maratea on the Tyrrhenian and the Ionian coast of Metaponto. It appeals to couples, photography and film lovers and groups; it combines easily with Puglia, less than an hour from Bari."
+    ],
+    "facts": {
+      "capoluogo": "Potenza",
+      "aeroporti": "No airport with scheduled flights: Bari (Matera is about 1 hour away), Naples for the Tyrrhenian side",
+      "comeArrivare": "By car from Bari and Naples; Ferrovie Appulo Lucane railway Bari–Matera; A2 motorway for Maratea and the Pollino",
+      "periodo": "April-June and September-October; summer for the beach",
+      "clima": "Mediterranean on the coasts, continental inland with cold winters",
+      "unesco": "The Sassi and the Park of the Rock Churches of Matera; ancient beech forests of the Pollino",
+      "prodotti": "Aglianico del Vulture, PGI Matera bread, peperoni cruschi, Moliterno canestrato cheese, lucanica sausage"
+    },
+    "places": [
+      {
+        "name": "Sassi of Matera",
+        "description": "City carved into the rock, inhabited for millennia.",
+        "search": "Sassi di Matera"
+      },
+      {
+        "name": "Castelmezzano",
+        "description": "Village set among the spires of the Lucanian Dolomites.",
+        "search": "Castelmezzano"
+      },
+      {
+        "name": "Craco",
+        "description": "Ghost town on a clay hill.",
+        "search": "Craco"
+      },
+      {
+        "name": "Maratea",
+        "description": "The pearl of the Tyrrhenian, with Christ the Redeemer.",
+        "search": "Maratea"
+      },
+      {
+        "name": "Pollino National Park",
+        "description": "Italy's largest park, with its Bosnian pines.",
+        "search": "Parco nazionale del Pollino"
+      }
+    ],
+    "experiences": [
+      "A night in a cave hotel in the Sassi",
+      "Flight of the Angel between Pietrapertosa and Castelmezzano",
+      "Visit to the rock churches of the Murgia",
+      "Rafting on the Lao on the Calabrian border",
+      "Aglianico tasting on Mount Vulture"
+    ],
+    "food": [
+      "Peperoni cruschi and salt cod",
+      "Orecchiette and strascinati with breadcrumbs",
+      "Matera bread and crapiata soup",
+      "Aglianico del Vulture"
+    ],
+    "gettingAround": [
+      "A car is essential",
+      "Matera is explored on foot (lots of steps)",
+      "Public transport is rare inland"
+    ],
+    "tips": [
+      "In the Sassi wear comfortable shoes and watch out for slippery steps",
+      "The Flight of the Angel runs in spring and summer and must be booked",
+      "Matera is in high demand: book cave hotels well ahead"
+    ],
+    "zones": [
+      {
+        "id": "matera",
+        "name": "Matera and the Murgia",
+        "lat": 40.67,
+        "lon": 16.6,
+        "tagline": "The city of the Sassi, film set and capital of culture.",
+        "description": [
+          "Matera is a unique place: the Sasso Caveoso and Sasso Barisano, houses and churches carved into the rock, light up in the evening like a nativity scene. The Palombaro Lungo, the Casa Grotta and the rock churches tell a story thousands of years old.",
+          "Opposite the city, the Murgia Materana Park offers trails among rock churches and a viewpoint over the Sassi. Matera was European Capital of Culture in 2019."
+        ],
+        "highlights": [
+          {
+            "name": "Sasso Caveoso",
+            "description": "The most evocative cave district.",
+            "search": "Sasso Caveoso"
+          },
+          {
+            "name": "Palombaro Lungo",
+            "description": "Giant underground cistern.",
+            "search": "Palombaro Lungo"
+          },
+          {
+            "name": "Murgia Timone viewpoint",
+            "description": "View of the Sassi from the park.",
+            "search": "Murgia Timone"
+          },
+          {
+            "name": "Church of Santa Maria de Idris",
+            "description": "Rock church on the crag.",
+            "search": "Santa Maria de Idris"
+          }
+        ],
+        "experiences": [
+          "A night in a cave hotel",
+          "Night-time visit to the Sassi",
+          "Matera bread workshop"
+        ],
+        "idealFor": "Couples, photographers, cultural travellers; 2 days",
+        "bestPeriod": "All year round"
+      },
+      {
+        "id": "dolomiti-lucane",
+        "name": "Lucanian Dolomites and Craco",
+        "lat": 40.55,
+        "lon": 16.05,
+        "tagline": "Villages among the spires and a ghost town.",
+        "description": [
+          "Castelmezzano and Pietrapertosa are villages set among sandstone spires: the Flight of the Angel links them with a steel cable 400 metres high. An unforgettable adventure.",
+          "Towards the Ionian, Craco is an abandoned village on a clay hill that can be visited with a guide, the set of many films. The badlands of Aliano tell the story of Carlo Levi's land."
+        ],
+        "highlights": [
+          {
+            "name": "Flight of the Angel",
+            "description": "Zipline between two villages.",
+            "search": "Volo dell'Angelo"
+          },
+          {
+            "name": "Pietrapertosa",
+            "description": "The highest village in Basilicata.",
+            "search": "Pietrapertosa"
+          },
+          {
+            "name": "Craco",
+            "description": "Ghost town.",
+            "search": "Craco"
+          },
+          {
+            "name": "Aliano badlands",
+            "description": "Lunar clay landscape.",
+            "search": "Aliano"
+          }
+        ],
+        "experiences": [
+          "Flight of the Angel",
+          "Path of the Seven Stones",
+          "Guided visit to Craco"
+        ],
+        "idealFor": "Adventure, groups of friends, families with teenagers; 1-2 days",
+        "bestPeriod": "April-October"
+      },
+      {
+        "id": "maratea-pollino",
+        "name": "Maratea and the Pollino",
+        "lat": 39.99,
+        "lon": 15.9,
+        "tagline": "The Lucanian Tyrrhenian and Italy's largest park.",
+        "description": [
+          "Maratea is Basilicata's only stretch of Tyrrhenian coast: cliffs, coves, an elegant village and Christ the Redeemer overlooking the Gulf of Policastro.",
+          "The Pollino Park, straddling Calabria, offers peaks, Bosnian pines, gorges such as the Raganello and Arbëreshë villages of Albanian origin."
+        ],
+        "highlights": [
+          {
+            "name": "Christ the Redeemer of Maratea",
+            "description": "Statue on Monte San Biagio.",
+            "search": "Cristo Redentore (Maratea)"
+          },
+          {
+            "name": "Spiaggia Nera, Maratea",
+            "description": "Dark sand beach.",
+            "search": "Maratea"
+          },
+          {
+            "name": "Serra di Crispo",
+            "description": "The 'garden of the gods' of Bosnian pines.",
+            "search": "Serra di Crispo"
+          },
+          {
+            "name": "Raganello Gorge",
+            "description": "Canyon for hiking and canyoning.",
+            "search": "Gole del Raganello"
+          }
+        ],
+        "experiences": [
+          "Boat trip along the Maratea coast",
+          "Trekking among the Bosnian pines",
+          "Rafting in the Lao gorges"
+        ],
+        "idealFor": "Nature, beach, adventure; 3-4 days",
+        "bestPeriod": "May-September"
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Matera and the Lucanian Dolomites",
+        "days": 4,
+        "route": "Matera (2) → Castelmezzano and Pietrapertosa (1) → Craco (1)",
+        "description": "The Sassi and rock churches, the Flight of the Angel between two villages and the ghost town of Craco.",
+        "plan": [
+          {
+            "t": "Matera",
+            "a": [
+              "transfer|Arrival in Matera||Matera",
+              "alloggio|Hotel in the Sassi||Matera",
+              "attivita|Sasso Caveoso and Sasso Barisano||Matera"
+            ]
+          },
+          {
+            "t": "Matera",
+            "a": [
+              "attivita|Rock churches and the Murgia viewpoint||Matera",
+              "ristorante|Matera bread and crapiata||Matera"
+            ]
+          },
+          {
+            "t": "Lucanian Dolomites",
+            "a": [
+              "transfer|Transfer to Castelmezzano||Castelmezzano",
+              "attivita|Flight of the Angel between Castelmezzano and Pietrapertosa||Castelmezzano",
+              "alloggio|Hotel in the village||Pietrapertosa"
+            ]
+          },
+          {
+            "t": "Craco and departure",
+            "a": [
+              "attivita|Craco, the ghost town||Craco",
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Maratea and the Pollino",
+        "days": 7,
+        "route": "Maratea (4) → Pollino (2)",
+        "description": "The region's finest sea with Christ the Redeemer, then the Bosnian pines of the Pollino.",
+        "plan": [
+          {
+            "t": "Maratea",
+            "a": [
+              "transfer|Arrival in Maratea||Maratea",
+              "alloggio|Seafront hotel||Maratea",
+              "attivita|Christ the Redeemer and the village||Maratea"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "traghetto|Caves and coves by boat||Maratea"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Spiaggia Nera and Cala Jannita||Maratea"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Free day at the beach||Maratea"
+            ]
+          },
+          {
+            "t": "Pollino",
+            "a": [
+              "transfer|Transfer to the Pollino Park||Pollino",
+              "alloggio|Farm stay in the Pollino||Pollino",
+              "attivita|Arbëreshë villages of San Paolo Albanese||Pollino"
+            ]
+          },
+          {
+            "t": "Pollino",
+            "a": [
+              "attivita|Hike to the Bosnian pines of Serra di Crispo||Pollino"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Basilicata coast to coast",
+        "days": 8,
+        "route": "Metaponto (2) → Matera (2) → Venosa and Vulture (1) → Maratea (2)",
+        "description": "Magna Graecia, the Sassi, Aglianico wine and the Tyrrhenian.",
+        "plan": [
+          {
+            "t": "Metaponto",
+            "a": [
+              "transfer|Arrival in Metaponto||Metaponto",
+              "alloggio|Seafront hotel||Metaponto",
+              "attivita|Tavole Palatine and the archaeological park||Metaponto"
+            ]
+          },
+          {
+            "t": "Ionian coast",
+            "a": [
+              "attivita|Beach and Policoro||Metaponto"
+            ]
+          },
+          {
+            "t": "Matera",
+            "a": [
+              "transfer|Transfer to Matera||Matera",
+              "alloggio|Hotel in the Sassi||Matera",
+              "attivita|Sassi of Matera||Matera"
+            ]
+          },
+          {
+            "t": "Matera",
+            "a": [
+              "attivita|Rock churches and the Murgia||Matera"
+            ]
+          },
+          {
+            "t": "Vulture",
+            "a": [
+              "transfer|Transfer to Venosa||Venosa",
+              "attivita|Venosa and the Incompiuta abbey||Venosa",
+              "attivita|Aglianico del Vulture tasting and the Monticchio lakes||Vulture",
+              "alloggio|Hotel in the Vulture area||Vulture"
+            ]
+          },
+          {
+            "t": "Maratea",
+            "a": [
+              "transfer|Transfer to Maratea||Maratea",
+              "alloggio|Hotel in Maratea||Maratea",
+              "attivita|Christ the Redeemer||Maratea"
+            ]
+          },
+          {
+            "t": "Maratea",
+            "a": [
+              "attivita|The sea at Maratea||Maratea"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
