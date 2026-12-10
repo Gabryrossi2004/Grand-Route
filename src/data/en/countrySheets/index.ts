@@ -9,7 +9,8 @@ import f_asia from "./asia.json";
 import f_europa_2 from "./europa-2.json";
 import f_europa_3 from "./europa-3.json";
 import f_europa from "./europa.json";
+import f_medioriente_asiacentrale from "./medioriente-asiacentrale.json";
 
-const FILES: Record<string, unknown>[] = [f_africa_medioriente, f_americhe_2, f_americhe_oceania, f_asia_2, f_asia, f_europa_2, f_europa_3, f_europa];
+const FILES: Record<string, unknown>[] = [f_africa_medioriente, f_americhe_2, f_americhe_oceania, f_asia_2, f_asia, f_europa_2, f_europa_3, f_europa, f_medioriente_asiacentrale];
 
 export const SHEETS_EN = Object.assign({}, ...FILES) as Record<string, CountrySheetContent>;

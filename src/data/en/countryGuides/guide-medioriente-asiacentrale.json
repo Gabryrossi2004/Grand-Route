@@ -1,0 +1,1689 @@
+{
+  "GE": {
+    "moreDescription": [
+      "Georgia has become one of the most popular destinations in recent years: legendary hospitality, a very rich cuisine, the oldest wine in the world (in qvevri amphorae), medieval churches on spectacular mountains and Tbilisi, a lively and affordable capital. The classic tour combines Tbilisi, Mtskheta, the Georgian Military Road to Kazbegi, the Kakheti wine region and, for those with more time, Svaneti and the cave city of Vardzia. The best period is May to October; September–October for the grape harvest."
+    ],
+    "morePlaces": [
+      {
+        "name": "Ushguli",
+        "description": "A village of medieval towers, among the highest in Europe, in Svaneti.",
+        "search": "Ushguli"
+      },
+      {
+        "name": "Batumi",
+        "description": "The modern seaside city on the Black Sea.",
+        "search": "Batumi"
+      },
+      {
+        "name": "Kutaisi and caves",
+        "description": "Gelati Monastery and Prometheus Cave.",
+        "search": "Gelati Monastery"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Tbilisi and Mtskheta",
+        "description": "The old town with its sulphur baths, Narikala Fortress, the Bridge of Peace and the art districts; Mtskheta, the UNESCO-listed ancient capital with Jvari Monastery.",
+        "highlights": [
+          "Old town",
+          "Sulphur baths",
+          "Narikala",
+          "Fabrika",
+          "Mtskheta",
+          "Jvari"
+        ],
+        "seasons": "DDBOOOBBOOBD",
+        "seasonNote": "Spring and autumn are ideal; July–August hot."
+      },
+      {
+        "name": "Greater Caucasus (Kazbegi, Svaneti)",
+        "description": "The Georgian Military Road to Stepantsminda and Gergeti Church beneath Kazbek; Svaneti with Mestia, Ushguli and the medieval towers.",
+        "highlights": [
+          "Gergeti",
+          "Kazbek",
+          "Ananuri",
+          "Mestia",
+          "Ushguli"
+        ],
+        "seasons": "XXDDBOOOODXX",
+        "seasonNote": "From June to September; Ushguli and some passes can be closed in winter."
+      },
+      {
+        "name": "Kakheti (Sighnaghi, Telavi)",
+        "description": "The land of wine: cellars with qvevri amphorae, Sighnaghi the 'city of love', monasteries and the Alazani Valley.",
+        "highlights": [
+          "Sighnaghi",
+          "Telavi",
+          "Wine cellars",
+          "Bodbe Monastery",
+          "Alaverdi"
+        ],
+        "seasons": "DDBOOOOOOOBD",
+        "seasonNote": "Grape harvest from mid September to October (Rtveli)."
+      },
+      {
+        "name": "The West and the coast (Kutaisi, Vardzia, Batumi)",
+        "description": "Kutaisi with Gelati and the caves, the cave city of Vardzia, the Borjomi spa and Batumi on the Black Sea.",
+        "highlights": [
+          "Gelati",
+          "Prometheus Cave",
+          "Vardzia",
+          "Borjomi",
+          "Batumi"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "Beach season in Batumi from June to September."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Georgian supra",
+        "description": "A feast with a tamada (toastmaster), polyphonic singing, khachapuri and khinkali."
+      },
+      {
+        "name": "Grape harvest in Kakheti",
+        "description": "Grape pressing and a tasting of qvevri wines."
+      },
+      {
+        "name": "Hike to Gergeti",
+        "description": "The climb to the Trinity Church beneath Kazbek."
+      },
+      {
+        "name": "Tbilisi sulphur baths",
+        "description": "Private rooms with thermal water and a massage."
+      },
+      {
+        "name": "Towers of Svaneti",
+        "description": "A 3–4 day trek from Mestia to Ushguli."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Georgia",
+        "days": 9,
+        "route": "Tbilisi (3) → Mtskheta → Kazbegi (2) → Kakheti (2) → Tbilisi (1)",
+        "description": "The best-selling tour, from May to October.",
+        "plan": [
+          {
+            "t": "Arrival in Tbilisi",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in the old town||Tbilisi",
+              "attivita|Tbilisi by night from the Bridge of Peace||Tbilisi"
+            ]
+          },
+          {
+            "t": "Tbilisi",
+            "a": [
+              "attivita|Narikala Fortress by cable car and the sulphur baths||Tbilisi",
+              "attivita|Sameba Cathedral and Rustaveli Avenue||Tbilisi"
+            ]
+          },
+          {
+            "t": "Tbilisi",
+            "a": [
+              "attivita|Dezerter Bazaar and dinner with khachapuri and khinkali||Tbilisi"
+            ]
+          },
+          {
+            "t": "Kazbegi",
+            "a": [
+              "attivita|UNESCO-listed Mtskheta and Jvari||Mtskheta",
+              "transfer|Georgian Military Road via Ananuri||Kazbegi",
+              "alloggio|Hotel in Stepantsminda||Kazbegi"
+            ]
+          },
+          {
+            "t": "Kazbegi",
+            "a": [
+              "attivita|Gergeti Trinity Church beneath Kazbek||Kazbegi"
+            ]
+          },
+          {
+            "t": "Kakheti",
+            "a": [
+              "transfer|Transfer to Kakheti||Kakheti",
+              "alloggio|Chateau among the vineyards||Kakheti",
+              "attivita|Qvevri amphora wine||Kakheti"
+            ]
+          },
+          {
+            "t": "Kakheti",
+            "a": [
+              "attivita|Sighnaghi and Bodbe Monastery||Sighnaghi"
+            ]
+          },
+          {
+            "t": "Tbilisi",
+            "a": [
+              "transfer|Return to Tbilisi via David Gareja (optional)||Tbilisi",
+              "alloggio|Hotel in Tbilisi||Tbilisi"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Complete Georgia",
+        "days": 14,
+        "route": "Tbilisi (3) → Kazbegi (2) → Kakheti (2) → Borjomi and Vardzia (2) → Kutaisi (1) → Svaneti (3)",
+        "description": "With the mountains of Svaneti, from June to September.",
+        "plan": [
+          {
+            "t": "Arrival in Tbilisi",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Tbilisi||Tbilisi"
+            ]
+          },
+          {
+            "t": "Tbilisi",
+            "a": [
+              "attivita|Narikala and the sulphur baths||Tbilisi"
+            ]
+          },
+          {
+            "t": "Tbilisi",
+            "a": [
+              "attivita|Mtskheta||Mtskheta"
+            ]
+          },
+          {
+            "t": "Kazbegi",
+            "a": [
+              "transfer|Georgian Military Road||Kazbegi",
+              "alloggio|Hotel in Kazbegi||Kazbegi"
+            ]
+          },
+          {
+            "t": "Kazbegi",
+            "a": [
+              "attivita|Gergeti and the Truso Valley||Kazbegi"
+            ]
+          },
+          {
+            "t": "Kakheti",
+            "a": [
+              "transfer|Transfer to Kakheti||Kakheti",
+              "alloggio|Chateau||Kakheti",
+              "attivita|Qvevri wine cellars||Kakheti"
+            ]
+          },
+          {
+            "t": "Kakheti",
+            "a": [
+              "attivita|Sighnaghi||Sighnaghi"
+            ]
+          },
+          {
+            "t": "Borjomi",
+            "a": [
+              "transfer|Transfer to Borjomi||Borjomi",
+              "alloggio|Hotel in Borjomi||Borjomi",
+              "attivita|Mineral water park||Borjomi"
+            ]
+          },
+          {
+            "t": "Vardzia",
+            "a": [
+              "attivita|Vardzia cave city||Vardzia"
+            ]
+          },
+          {
+            "t": "Kutaisi",
+            "a": [
+              "transfer|Transfer to Kutaisi||Kutaisi",
+              "alloggio|Hotel in Kutaisi||Kutaisi",
+              "attivita|Gelati and Bagrati||Kutaisi"
+            ]
+          },
+          {
+            "t": "Svaneti",
+            "a": [
+              "transfer|Transfer to Mestia||Mestia",
+              "alloggio|Hotel in Mestia||Mestia"
+            ]
+          },
+          {
+            "t": "Svaneti",
+            "a": [
+              "attivita|Svan towers and the museum||Mestia"
+            ]
+          },
+          {
+            "t": "Svaneti",
+            "a": [
+              "attivita|UNESCO-listed village of Ushguli||Ushguli"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return via Kutaisi||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Georgia and Armenia",
+        "days": 12,
+        "route": "Tbilisi (3) → Kazbegi (1) → Kakheti (2) → Yerevan (3) → Sevan and Dilijan (2)",
+        "description": "The Christian Caucasus in a single trip.",
+        "plan": [
+          {
+            "t": "Arrival in Tbilisi",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Tbilisi||Tbilisi"
+            ]
+          },
+          {
+            "t": "Tbilisi",
+            "a": [
+              "attivita|Old town and Narikala||Tbilisi"
+            ]
+          },
+          {
+            "t": "Tbilisi",
+            "a": [
+              "attivita|Mtskheta||Mtskheta"
+            ]
+          },
+          {
+            "t": "Kazbegi",
+            "a": [
+              "transfer|Georgian Military Road||Kazbegi",
+              "alloggio|Hotel in Kazbegi||Kazbegi",
+              "attivita|Gergeti||Kazbegi"
+            ]
+          },
+          {
+            "t": "Kakheti",
+            "a": [
+              "transfer|Transfer to Kakheti||Kakheti",
+              "alloggio|Chateau||Kakheti"
+            ]
+          },
+          {
+            "t": "Kakheti",
+            "a": [
+              "attivita|Sighnaghi and wine cellars||Kakheti"
+            ]
+          },
+          {
+            "t": "Yerevan",
+            "a": [
+              "transfer|Sadakhlo border crossing and the monasteries of Haghpat and Sanahin||Armenia",
+              "alloggio|Hotel in Yerevan||Yerevan"
+            ]
+          },
+          {
+            "t": "Yerevan",
+            "a": [
+              "attivita|Cascade and Matenadaran||Yerevan"
+            ]
+          },
+          {
+            "t": "Yerevan",
+            "a": [
+              "attivita|Garni, Geghard and Khor Virap||Yerevan"
+            ]
+          },
+          {
+            "t": "Sevan",
+            "a": [
+              "transfer|Transfer to Lake Sevan||Sevan",
+              "alloggio|Hotel in Dilijan||Dilijan",
+              "attivita|Sevanavank||Sevan"
+            ]
+          },
+          {
+            "t": "Dilijan",
+            "a": [
+              "attivita|Haghartsin and Goshavank||Dilijan"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Yerevan||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for long tourist stays; a passport is required.",
+      "The areas of Abkhazia and South Ossetia are advised against: check viaggiaresicuri.it.",
+      "Mountain roads are slow: a private driver is better.",
+      "Very affordable prices; direct flights to Tbilisi and Kutaisi are frequent."
+    ]
+  },
+  "AM": {
+    "moreDescription": [
+      "Armenia was the first Christian nation in history: medieval monasteries in spectacular mountain landscapes, Mount Ararat always on the horizon, Lake Sevan, brandy and a welcoming, safe capital, Yerevan. It is visited in 6–8 days with a driver, often together with Georgia. The best periods are spring (May–June) and autumn (September–October)."
+    ],
+    "morePlaces": [
+      {
+        "name": "Dilijan",
+        "description": "'Armenian Switzerland', with forests and monasteries such as Haghartsin.",
+        "search": "Haghartsin Monastery"
+      },
+      {
+        "name": "Noravank",
+        "description": "A monastery in a red-rock canyon.",
+        "search": "Noravank"
+      },
+      {
+        "name": "Etchmiadzin",
+        "description": "The seat of the Armenian Apostolic Church.",
+        "search": "Etchmiadzin Cathedral"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Yerevan and surroundings",
+        "description": "The pink capital, the Cascade, the Matenadaran with its manuscripts, the genocide memorial, the Vernissage market; Etchmiadzin, Garni and Geghard, and Khor Virap facing Ararat.",
+        "highlights": [
+          "Cascade",
+          "Matenadaran",
+          "Tsitsernakaberd",
+          "Garni",
+          "Geghard",
+          "Khor Virap"
+        ],
+        "seasons": "DDBOOOBBOOBD",
+        "seasonNote": "Spring and autumn are ideal; hot, dry summer."
+      },
+      {
+        "name": "The North (Sevan, Dilijan, Lori)",
+        "description": "Lake Sevan with the monastery on its peninsula, the forests of Dilijan and the UNESCO-listed monasteries of Haghpat and Sanahin.",
+        "highlights": [
+          "Sevanavank",
+          "Dilijan",
+          "Haghartsin",
+          "Haghpat",
+          "Sanahin"
+        ],
+        "seasons": "DDDBOOOOOBDD",
+        "seasonNote": "From May to October."
+      },
+      {
+        "name": "The South (Noravank, Tatev)",
+        "description": "The Noravank canyon, the wineries of Areni and Tatev monastery, reached by the longest cable car in the world.",
+        "highlights": [
+          "Noravank",
+          "Areni",
+          "Tatev",
+          "Wings of Tatev",
+          "Karahunj"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "From May to October."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Tatev cable car",
+        "description": "5.7 km over the gorge to the monastery."
+      },
+      {
+        "name": "Singing in Geghard monastery",
+        "description": "Extraordinary acoustics in the halls carved into the rock."
+      },
+      {
+        "name": "Lavash and brandy",
+        "description": "Making the traditional bread and a visit to the Ararat distillery."
+      },
+      {
+        "name": "Dawn at Khor Virap",
+        "description": "The monastery with Ararat in the background."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Armenia",
+        "days": 7,
+        "route": "Yerevan (3) → Garni and Geghard → Sevan and Dilijan (1) → Noravank → Tatev (1) → Yerevan (1)",
+        "description": "Monasteries and mountains with a driver.",
+        "plan": [
+          {
+            "t": "Arrival in Yerevan",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Yerevan||Yerevan",
+              "attivita|Republic Square and the singing fountains||Yerevan"
+            ]
+          },
+          {
+            "t": "Yerevan",
+            "a": [
+              "attivita|Cascade, Matenadaran and the Genocide Memorial||Yerevan"
+            ]
+          },
+          {
+            "t": "Garni and Geghard",
+            "a": [
+              "attivita|Garni Temple and Geghard Monastery||Garni",
+              "attivita|Lavash and Armenian brandy||Yerevan"
+            ]
+          },
+          {
+            "t": "Sevan and Dilijan",
+            "a": [
+              "attivita|Sevanavank on the lake||Sevan",
+              "alloggio|Hotel in Dilijan||Dilijan",
+              "attivita|Haghartsin||Dilijan"
+            ]
+          },
+          {
+            "t": "Noravank and Tatev",
+            "a": [
+              "attivita|Noravank among the red rocks||Noravank",
+              "attivita|Tatev cable car||Tatev",
+              "alloggio|Hotel in Goris||Goris"
+            ]
+          },
+          {
+            "t": "Yerevan",
+            "a": [
+              "transfer|Return to Yerevan via Khor Virap and Ararat||Yerevan",
+              "alloggio|Hotel in Yerevan||Yerevan"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Armenia and Georgia",
+        "days": 11,
+        "route": "Tbilisi (3) → Kakheti (1) → Dilijan (1) → Sevan → Yerevan (3) → Garni and Geghard → Khor Virap (1)",
+        "description": "The Christian Caucasus in a single trip, with an overland border crossing: monasteries, wine and food.",
+        "plan": [
+          {
+            "t": "Arrival in Tbilisi",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Tbilisi||Tbilisi"
+            ]
+          },
+          {
+            "t": "Tbilisi",
+            "a": [
+              "attivita|Old town and Narikala||Tbilisi"
+            ]
+          },
+          {
+            "t": "Tbilisi",
+            "a": [
+              "attivita|Mtskheta||Mtskheta"
+            ]
+          },
+          {
+            "t": "Kakheti",
+            "a": [
+              "transfer|Transfer to Kakheti||Kakheti",
+              "alloggio|Chateau||Kakheti",
+              "attivita|Wine cellars and Sighnaghi||Kakheti"
+            ]
+          },
+          {
+            "t": "Dilijan",
+            "a": [
+              "transfer|Border crossing and transfer to Dilijan||Dilijan",
+              "alloggio|Hotel in Dilijan||Dilijan"
+            ]
+          },
+          {
+            "t": "Sevan and Yerevan",
+            "a": [
+              "attivita|Sevanavank||Sevan",
+              "alloggio|Hotel in Yerevan||Yerevan"
+            ]
+          },
+          {
+            "t": "Yerevan",
+            "a": [
+              "attivita|Cascade and Matenadaran||Yerevan"
+            ]
+          },
+          {
+            "t": "Yerevan",
+            "a": [
+              "attivita|Etchmiadzin and Zvartnots||Etchmiadzin"
+            ]
+          },
+          {
+            "t": "Garni and Geghard",
+            "a": [
+              "attivita|Garni and Geghard||Garni"
+            ]
+          },
+          {
+            "t": "Khor Virap",
+            "a": [
+              "attivita|Khor Virap beneath Ararat and an Areni winery||Khor Virap",
+              "alloggio|Hotel in the area||Areni"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Yerevan||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Southern Armenia",
+        "days": 9,
+        "route": "Yerevan (2) → Khor Virap → Areni (1) → Jermuk (1) → Tatev and Goris (2) → Selim → Sevan (1) → Yerevan (1)",
+        "description": "For those who want more nature: canyons, the Tatev cable car, the wineries of Areni and caravanserais on the Silk Road.",
+        "plan": [
+          {
+            "t": "Arrival in Yerevan",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Yerevan||Yerevan"
+            ]
+          },
+          {
+            "t": "Yerevan",
+            "a": [
+              "attivita|Cascade and Matenadaran||Yerevan"
+            ]
+          },
+          {
+            "t": "Areni",
+            "a": [
+              "attivita|Khor Virap||Khor Virap",
+              "attivita|Areni cave and wineries||Areni",
+              "alloggio|Guesthouse in Areni||Areni"
+            ]
+          },
+          {
+            "t": "Jermuk",
+            "a": [
+              "transfer|Transfer to Jermuk||Jermuk",
+              "alloggio|Spa hotel||Jermuk",
+              "attivita|Waterfall and thermal baths||Jermuk"
+            ]
+          },
+          {
+            "t": "Tatev",
+            "a": [
+              "transfer|Transfer to Tatev||Tatev",
+              "attivita|Wings of Tatev cable car||Tatev",
+              "alloggio|Hotel in Goris||Goris"
+            ]
+          },
+          {
+            "t": "Goris",
+            "a": [
+              "attivita|Khndzoresk cave village||Goris"
+            ]
+          },
+          {
+            "t": "Sevan",
+            "a": [
+              "transfer|Selim caravanserai and Lake Sevan||Sevan",
+              "alloggio|Lakeside hotel||Sevan"
+            ]
+          },
+          {
+            "t": "Yerevan",
+            "a": [
+              "transfer|Return to Yerevan||Yerevan",
+              "alloggio|Hotel||Yerevan"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for short tourist stays; a passport is required.",
+      "The borders with Azerbaijan and Turkey are closed: combine with Georgia.",
+      "Check viaggiaresicuri.it for border areas.",
+      "Excellent value for money."
+    ]
+  },
+  "AZ": {
+    "moreDescription": [
+      "Azerbaijan combines the modernity of Baku, with the Flame Towers and Zaha Hadid's Heydar Aliyev Center, with the UNESCO-listed old town, the petroglyphs of Gobustan, the mud volcanoes, the 'burning mountain' and Caucasus villages such as Sheki. The best period is April–June and September–October."
+    ],
+    "areas": [
+      {
+        "name": "Baku and Absheron",
+        "description": "The walled old town with the Maiden Tower and the Palace of the Shirvanshahs, the seafront, the modern architecture, the Ateshgah fire temple and Yanar Dag.",
+        "highlights": [
+          "Icheri Sheher",
+          "Maiden Tower",
+          "Flame Towers",
+          "Heydar Aliyev Center",
+          "Ateshgah",
+          "Yanar Dag"
+        ],
+        "seasons": "DDBOOOBBOOBD",
+        "seasonNote": "Spring and autumn are ideal; Baku is windy all year."
+      },
+      {
+        "name": "Gobustan",
+        "description": "UNESCO-listed prehistoric petroglyphs and mud volcanoes.",
+        "highlights": [
+          "Petroglyphs",
+          "Mud volcanoes"
+        ],
+        "seasons": "DDBOOBDDOOBD",
+        "seasonNote": "Spring and autumn."
+      },
+      {
+        "name": "The North (Sheki, Lahij, Quba)",
+        "description": "Sheki with the Khan's Palace and caravanserais, the mountain villages of Lahij and Khinalug.",
+        "highlights": [
+          "Khan's Palace",
+          "Caravanserai",
+          "Lahij",
+          "Khinalug"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "From May to October."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "The Flame Towers lit up",
+        "description": "From the park on Baku's hills in the evening."
+      },
+      {
+        "name": "A night in a caravanserai",
+        "description": "In Sheki, in an ancient Silk Road staging post."
+      },
+      {
+        "name": "Mud volcanoes",
+        "description": "An off-road excursion near Gobustan."
+      },
+      {
+        "name": "Sheki tea and sweets",
+        "description": "Sheki halva with tea from the samovar."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Azerbaijan",
+        "days": 6,
+        "route": "Baku (3) → Gobustan → Shamakhi → Sheki (2)",
+        "description": "City and Caucasus, in spring and autumn.",
+        "plan": [
+          {
+            "t": "Arrival in Baku",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Baku||Baku",
+              "attivita|Flame Towers and the seafront||Baku"
+            ]
+          },
+          {
+            "t": "Baku",
+            "a": [
+              "attivita|Old town, Palace of the Shirvanshahs and Maiden Tower||Baku"
+            ]
+          },
+          {
+            "t": "Baku",
+            "a": [
+              "attivita|Heydar Aliyev Center and Yanar Dag||Baku"
+            ]
+          },
+          {
+            "t": "Gobustan and Sheki",
+            "a": [
+              "attivita|Gobustan petroglyphs and mud volcanoes||Gobustan",
+              "attivita|Shamakhi Mosque||Shamakhi",
+              "alloggio|Caravanserai in Sheki||Sheki"
+            ]
+          },
+          {
+            "t": "Sheki",
+            "a": [
+              "attivita|Khan's Palace and the Albanian church of Kish||Sheki"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Baku||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Baku and Gabala",
+        "days": 6,
+        "route": "Baku (3) → Gabala (2) → Baku",
+        "description": "The capital with its UNESCO-listed old town and the Flame Towers, then the Caucasus mountains at Gabala with cable cars and resorts.",
+        "plan": [
+          {
+            "t": "Arrival in Baku",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Baku||Baku",
+              "attivita|Seafront||Baku"
+            ]
+          },
+          {
+            "t": "Baku",
+            "a": [
+              "attivita|Old town||Baku"
+            ]
+          },
+          {
+            "t": "Baku",
+            "a": [
+              "attivita|Heydar Aliyev and Yanar Dag||Baku"
+            ]
+          },
+          {
+            "t": "Gabala",
+            "a": [
+              "transfer|Transfer to Gabala||Gabala",
+              "alloggio|Resort in Gabala||Gabala",
+              "attivita|Tufandag cable car||Gabala"
+            ]
+          },
+          {
+            "t": "Gabala",
+            "a": [
+              "attivita|Lake Nohur and waterfalls||Gabala"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Baku||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Georgia and Azerbaijan",
+        "days": 12,
+        "route": "Baku (3) → Sheki (2) → Lagodekhi border → Kakheti (2) → Tbilisi (3) → Kazbegi (1)",
+        "description": "Two very different countries with an overland crossing: the Khan's Palace in Sheki, wine in Kakheti and the Georgian Caucasus.",
+        "plan": [
+          {
+            "t": "Arrival in Baku",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Baku||Baku"
+            ]
+          },
+          {
+            "t": "Baku",
+            "a": [
+              "attivita|Old town||Baku"
+            ]
+          },
+          {
+            "t": "Baku",
+            "a": [
+              "attivita|Gobustan||Gobustan"
+            ]
+          },
+          {
+            "t": "Sheki",
+            "a": [
+              "transfer|Transfer to Sheki||Sheki",
+              "alloggio|Caravanserai||Sheki"
+            ]
+          },
+          {
+            "t": "Sheki",
+            "a": [
+              "attivita|Khan's Palace||Sheki"
+            ]
+          },
+          {
+            "t": "Kakheti",
+            "a": [
+              "transfer|Lagodekhi border and Kakheti||Kakheti",
+              "alloggio|Chateau||Kakheti"
+            ]
+          },
+          {
+            "t": "Kakheti",
+            "a": [
+              "attivita|Sighnaghi and wine cellars||Kakheti"
+            ]
+          },
+          {
+            "t": "Tbilisi",
+            "a": [
+              "transfer|Transfer to Tbilisi||Tbilisi",
+              "alloggio|Hotel in Tbilisi||Tbilisi"
+            ]
+          },
+          {
+            "t": "Tbilisi",
+            "a": [
+              "attivita|Old town and Narikala||Tbilisi"
+            ]
+          },
+          {
+            "t": "Tbilisi",
+            "a": [
+              "attivita|Mtskheta||Mtskheta"
+            ]
+          },
+          {
+            "t": "Kazbegi",
+            "a": [
+              "transfer|Georgian Military Road||Kazbegi",
+              "alloggio|Hotel in Kazbegi||Kazbegi",
+              "attivita|Gergeti||Kazbegi"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Tbilisi||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "An electronic visa (ASAN) is required, to be applied for online.",
+      "Anyone who has visited Nagorno-Karabakh without Azerbaijani authorisation may be refused entry: check.",
+      "The border with Armenia is closed.",
+      "Always check viaggiaresicuri.it."
+    ]
+  },
+  "QA": {
+    "moreDescription": [
+      "Qatar is a short luxury and culture destination: Doha with the Museum of Islamic Art, the desert-rose-shaped National Museum, Souq Waqif and the artificial islands, plus the southern desert with the inland sea of Khor Al Adaid. It is often a stopover on Qatar Airways routes to Asia, the Indian Ocean and Africa. Best time from November to March."
+    ],
+    "areas": [
+      {
+        "name": "Doha",
+        "description": "Corniche, museums, Souq Waqif, Katara, The Pearl and Msheireb.",
+        "highlights": [
+          "Museum of Islamic Art",
+          "National Museum",
+          "Souq Waqif",
+          "Katara",
+          "The Pearl"
+        ],
+        "seasons": "OOOBDXXXDBOO",
+        "seasonNote": "November to March; scorching summer."
+      },
+      {
+        "name": "Desert and north",
+        "description": "The dunes and inland sea of Khor Al Adaid, the Al Thakira mangroves and the UNESCO-listed Al Zubarah fort.",
+        "highlights": [
+          "Khor Al Adaid",
+          "Mangroves",
+          "Al Zubarah"
+        ],
+        "seasons": "OOOBDXXXDBOO",
+        "seasonNote": "November to March."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Desert safari to Khor Al Adaid",
+        "description": "Dune bashing all the way to the inland sea."
+      },
+      {
+        "name": "Souq Waqif in the evening",
+        "description": "Spices, falcons and traditional restaurants."
+      },
+      {
+        "name": "Kayaking in the mangroves",
+        "description": "At Al Thakira."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Doha stopover",
+        "days": 3,
+        "route": "Doha (2–3)",
+        "description": "Combined with Qatar Airways flights to Asia and the Indian Ocean.",
+        "plan": [
+          {
+            "t": "Arrival in Doha",
+            "a": [
+              "volo|Flight with Qatar Airways||",
+              "alloggio|Hotel in Doha||Doha",
+              "attivita|Souq Waqif in the evening||Doha"
+            ]
+          },
+          {
+            "t": "Doha",
+            "a": [
+              "attivita|Museum of Islamic Art and Corniche||Doha",
+              "attivita|National Museum of Qatar||Doha"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "attivita|The Pearl or desert safari||Doha",
+              "volo|Onward flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Doha and the Maldives",
+        "days": 10,
+        "route": "Doha (2) → Maldives (7)",
+        "description": "A Qatar Airways stopover turned into a mini holiday: museums, souk and desert.",
+        "plan": [
+          {
+            "t": "Arrival in Doha",
+            "a": [
+              "volo|Flight to Doha||",
+              "alloggio|Hotel in Doha||Doha",
+              "attivita|Souq Waqif||Doha"
+            ]
+          },
+          {
+            "t": "Doha",
+            "a": [
+              "attivita|Museum of Islamic Art and desert safari||Doha"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "volo|Flight to Malé and seaplane||Maldives",
+              "alloggio|Resort in the Maldives||Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "attivita|Snorkelling||Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "attivita|Relaxation||Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "traghetto|Manta ray excursion||Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "attivita|Spa||Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "attivita|Free day||Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "ristorante|Dinner on the beach||Maldives"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight via Doha||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Qatar and the desert",
+        "days": 5,
+        "route": "Doha (3) → Khor Al Adaid (1)",
+        "description": "The Museum of Islamic Art and the National Museum, then a night in the desert where the dunes meet the sea.",
+        "plan": [
+          {
+            "t": "Arrival in Doha",
+            "a": [
+              "volo|Flight to Doha||",
+              "alloggio|Hotel in Doha||Doha",
+              "attivita|Corniche||Doha"
+            ]
+          },
+          {
+            "t": "Doha",
+            "a": [
+              "attivita|Museum of Islamic Art and National Museum||Doha"
+            ]
+          },
+          {
+            "t": "Doha",
+            "a": [
+              "attivita|Katara and The Pearl||Doha"
+            ]
+          },
+          {
+            "t": "Khor Al Adaid",
+            "a": [
+              "transfer|4x4 safari through the dunes||Khor Al Adaid",
+              "alloggio|Desert camp||Khor Al Adaid",
+              "attivita|Inland sea at sunset||Khor Al Adaid"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Doha||",
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians receive a free permit on arrival for short stays.",
+      "Cover up in public places; alcohol only in licensed hotels.",
+      "The weekend is Friday and Saturday.",
+      "Qatar Airways often offers stopover packages with discounted hotels."
+    ]
+  },
+  "SA": {
+    "moreDescription": [
+      "Saudi Arabia has opened to tourism only in the last few years: AlUla with the Nabataean tombs of Hegra and its sandstone canyons, historic Diriyah in Riyadh, old Jeddah in Al-Balad, the Red Sea with new luxury resorts, and the desert. It is a destination for curious, high-spending travellers. The best time is from November to March."
+    ],
+    "areas": [
+      {
+        "name": "AlUla",
+        "description": "Hegra, the 'sister of Petra', Elephant Rock, the old town, Maraya (the mirrored building) and canyon resorts.",
+        "highlights": [
+          "Hegra",
+          "Elephant Rock",
+          "Old town",
+          "Maraya",
+          "Jabal Ikmah"
+        ],
+        "seasons": "OOOBDXXXDBOO",
+        "seasonNote": "October to March; cultural festivals in winter."
+      },
+      {
+        "name": "Riyadh",
+        "description": "The capital, with UNESCO-listed Diriyah, the Kingdom Centre and the Edge of the World in the desert.",
+        "highlights": [
+          "Diriyah",
+          "Masmak",
+          "Kingdom Centre",
+          "Edge of the World"
+        ],
+        "seasons": "OOOBDXXXDBOO",
+        "seasonNote": "November to March."
+      },
+      {
+        "name": "Jeddah and the Red Sea",
+        "description": "Al-Balad with its coral-stone houses, the seafront and the Red Sea coral reefs with new resorts.",
+        "highlights": [
+          "Al-Balad",
+          "Corniche",
+          "King Fahd's Fountain",
+          "Coral reefs"
+        ],
+        "seasons": "OOOBDDDDDBOO",
+        "seasonNote": "November to April; hot, humid summer."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Tombs of Hegra",
+        "description": "Over 100 Nabataean tombs carved into the rock."
+      },
+      {
+        "name": "Edge of the World",
+        "description": "Sunset hike on the Tuwaiq escarpment."
+      },
+      {
+        "name": "Snorkelling in the Red Sea",
+        "description": "Untouched, uncrowded reefs."
+      },
+      {
+        "name": "Night in the AlUla desert",
+        "description": "Luxury camps under the stars."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Saudi Arabia",
+        "days": 8,
+        "route": "Riyadh (2) → AlUla (3) → Jeddah (2)",
+        "description": "November to March, with domestic flights.",
+        "plan": [
+          {
+            "t": "Arrival in Riyadh",
+            "a": [
+              "volo|Flight to Riyadh||",
+              "info|Electronic tourist visa||",
+              "alloggio|Hotel in Riyadh||Riyadh"
+            ]
+          },
+          {
+            "t": "Riyadh",
+            "a": [
+              "attivita|UNESCO-listed Diriyah and Masmak Fort||Riyadh",
+              "attivita|Kingdom Centre Sky Bridge||Riyadh"
+            ]
+          },
+          {
+            "t": "AlUla",
+            "a": [
+              "volo|Flight to AlUla||AlUla",
+              "alloggio|Desert resort||AlUla",
+              "attivita|AlUla old town||AlUla"
+            ]
+          },
+          {
+            "t": "Hegra",
+            "a": [
+              "attivita|Hegra, UNESCO Nabataean tombs||AlUla"
+            ]
+          },
+          {
+            "t": "AlUla",
+            "a": [
+              "attivita|Elephant Rock and Maraya||AlUla"
+            ]
+          },
+          {
+            "t": "Jeddah",
+            "a": [
+              "volo|Flight to Jeddah||Jeddah",
+              "alloggio|Hotel in Jeddah||Jeddah",
+              "attivita|Al-Balad, the historic city||Jeddah"
+            ]
+          },
+          {
+            "t": "Jeddah",
+            "a": [
+              "attivita|Corniche and King Fahd's Fountain||Jeddah"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Saudi Red Sea",
+        "days": 7,
+        "route": "Jeddah (2) → Red Sea Global (4)",
+        "description": "Luxury resorts on Red Sea islands with untouched coral reef.",
+        "plan": [
+          {
+            "t": "Arrival in Jeddah",
+            "a": [
+              "volo|Flight to Jeddah||",
+              "alloggio|Hotel in Jeddah||Jeddah"
+            ]
+          },
+          {
+            "t": "Jeddah",
+            "a": [
+              "attivita|Al-Balad and Corniche||Jeddah"
+            ]
+          },
+          {
+            "t": "Red Sea",
+            "a": [
+              "volo|Flight or seaplane to the Red Sea Global resort||Red Sea",
+              "alloggio|Luxury island resort||Red Sea"
+            ]
+          },
+          {
+            "t": "Red Sea",
+            "a": [
+              "attivita|Snorkelling on the reef||Red Sea"
+            ]
+          },
+          {
+            "t": "Red Sea",
+            "a": [
+              "attivita|Spa and relaxation||Red Sea"
+            ]
+          },
+          {
+            "t": "Red Sea",
+            "a": [
+              "traghetto|Diving or island-hopping cruise||Red Sea"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Southern Arabia",
+        "days": 8,
+        "route": "Riyadh (2) → Abha (3) → Najran (2)",
+        "description": "Mountain villages of Asir and the mud architecture of Najran.",
+        "plan": [
+          {
+            "t": "Arrival in Riyadh",
+            "a": [
+              "volo|Flight to Riyadh||",
+              "alloggio|Hotel in Riyadh||Riyadh"
+            ]
+          },
+          {
+            "t": "Riyadh",
+            "a": [
+              "attivita|Diriyah||Riyadh"
+            ]
+          },
+          {
+            "t": "Abha",
+            "a": [
+              "volo|Flight to Abha||Abha",
+              "alloggio|Hotel in Abha||Abha",
+              "attivita|Asir mountains by cable car||Abha"
+            ]
+          },
+          {
+            "t": "Abha",
+            "a": [
+              "attivita|Rijal Almaa village||Abha"
+            ]
+          },
+          {
+            "t": "Abha",
+            "a": [
+              "attivita|Tuesday market and mountains||Abha"
+            ]
+          },
+          {
+            "t": "Najran",
+            "a": [
+              "transfer|Transfer to Najran||Najran",
+              "alloggio|Hotel in Najran||Najran",
+              "attivita|Fort and mud houses||Najran"
+            ]
+          },
+          {
+            "t": "Najran",
+            "a": [
+              "attivita|Al-Ukhdood site||Najran"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight via Riyadh||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "An electronic tourist visa is required, applied for online.",
+      "Mecca and Medina are open to Muslims only.",
+      "Modest dress in public; alcohol is banned.",
+      "Check viaggiaresicuri.it for the border areas with Yemen."
+    ]
+  },
+  "BH": {
+    "moreDescription": [
+      "Bahrain is a small archipelago in the Gulf, with the history of the Dilmun civilisation and pearl diving, the UNESCO-listed Qal'at al-Bahrain fort, Al Fateh Mosque, the town of Muharraq and the Sakhir Formula 1 circuit. It can be seen in 2–3 days or as a stopover. Best time from November to March."
+    ],
+    "areas": [
+      {
+        "name": "Manama and Muharraq",
+        "description": "Bahrain Fort, Al Fateh Mosque, the Bab al-Bahrain souk, the Pearling Path in Muharraq and the national museum.",
+        "highlights": [
+          "Qal'at al-Bahrain",
+          "Al Fateh",
+          "Bab al-Bahrain",
+          "Pearling Path",
+          "National museum"
+        ],
+        "seasons": "OOOBDXXXDBOO",
+        "seasonNote": "November to March; Grand Prix in late winter or spring."
+      },
+      {
+        "name": "South and desert",
+        "description": "The Sakhir circuit, the Tree of Life in the desert, and the beaches.",
+        "highlights": [
+          "Sakhir Circuit",
+          "Tree of Life",
+          "Hawar Islands"
+        ],
+        "seasons": "OOOBDXXXDBOO",
+        "seasonNote": "November to March."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Bahrain Grand Prix",
+        "description": "Tickets and hotel packages for Formula 1."
+      },
+      {
+        "name": "Pearling Path",
+        "description": "The UNESCO-listed pearl merchants' houses in Muharraq."
+      },
+      {
+        "name": "Pearl diving",
+        "description": "Licensed oyster-diving experiences."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Short Bahrain",
+        "days": 3,
+        "route": "Manama (2)",
+        "description": "A stopover or combined with a sporting event.",
+        "plan": [
+          {
+            "t": "Arrival in Manama",
+            "a": [
+              "volo|Flight to Bahrain||",
+              "alloggio|Hotel in Manama||Manama",
+              "attivita|Bab al-Bahrain and souk||Manama"
+            ]
+          },
+          {
+            "t": "Manama",
+            "a": [
+              "attivita|UNESCO-listed Qal'at al-Bahrain and Al-Fateh Mosque||Manama",
+              "attivita|National museum||Manama"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Bahrain and Formula 1",
+        "days": 4,
+        "route": "Manama (3), with the Sakhir circuit",
+        "description": "A package for the March Grand Prix or a weekend: Qal'at fort, souk, Al-Fateh Mosque and hotel beaches.",
+        "plan": [
+          {
+            "t": "Arrival in Manama",
+            "a": [
+              "volo|Flight to Bahrain||",
+              "alloggio|Hotel in Manama||Manama",
+              "attivita|Souk||Manama"
+            ]
+          },
+          {
+            "t": "Practice",
+            "a": [
+              "attivita|Free practice at the Sakhir circuit||Sakhir"
+            ]
+          },
+          {
+            "t": "Race",
+            "a": [
+              "attivita|Bahrain Grand Prix||Sakhir"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Bahrain and Arabia",
+        "days": 8,
+        "route": "Manama (2) → King Fahd Causeway → Dammam and Al-Ahsa (2) → Riyadh (3)",
+        "description": "An overland combination with Saudi Arabia: the UNESCO-listed Al-Ahsa oasis and the Saudi capital.",
+        "plan": [
+          {
+            "t": "Arrival in Manama",
+            "a": [
+              "volo|Flight to Bahrain||",
+              "alloggio|Hotel in Manama||Manama"
+            ]
+          },
+          {
+            "t": "Manama",
+            "a": [
+              "attivita|Qal'at al-Bahrain and Al-Fateh||Manama"
+            ]
+          },
+          {
+            "t": "Al-Ahsa",
+            "a": [
+              "transfer|King Fahd Causeway into Saudi Arabia||Al-Ahsa",
+              "alloggio|Hotel in Al-Ahsa||Al-Ahsa",
+              "attivita|UNESCO-listed Al-Ahsa oasis||Al-Ahsa"
+            ]
+          },
+          {
+            "t": "Al-Ahsa",
+            "a": [
+              "attivita|Al-Qarah mountain||Al-Ahsa"
+            ]
+          },
+          {
+            "t": "Riyadh",
+            "a": [
+              "treno|Train to Riyadh||Riyadh",
+              "alloggio|Hotel in Riyadh||Riyadh"
+            ]
+          },
+          {
+            "t": "Riyadh",
+            "a": [
+              "attivita|Diriyah||Riyadh"
+            ]
+          },
+          {
+            "t": "Riyadh",
+            "a": [
+              "attivita|Edge of the World||Riyadh"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Electronic visa or visa on arrival: check the current procedure.",
+      "The weekend is Friday and Saturday.",
+      "Cover up inside Al Fateh Mosque."
+    ]
+  },
+  "KW": {
+    "moreDescription": [
+      "Kuwait sees few tourists: a couple of days cover the Kuwait Towers, the Grand Mosque, the Al-Mubarakiya souk, the museums and Failaka Island. It mainly appeals to business or transit travellers. Best time from November to March; in summer the heat exceeds 50 °C."
+    ],
+    "areas": [
+      {
+        "name": "Kuwait City",
+        "description": "The Kuwait Towers, the Grand Mosque, the Al-Mubarakiya souk, the Sheikh Jaber cultural centre and the Tareq Rajab museum.",
+        "highlights": [
+          "Kuwait Towers",
+          "Grand Mosque",
+          "Souq Al-Mubarakiya",
+          "Sheikh Jaber Cultural Centre"
+        ],
+        "seasons": "OOOBDXXXDBOO",
+        "seasonNote": "November to March."
+      },
+      {
+        "name": "Failaka and the coast",
+        "description": "The island with Hellenistic remains and the scars of the 1990 invasion.",
+        "highlights": [
+          "Failaka Island",
+          "Beaches"
+        ],
+        "seasons": "OOOBDXXXDBOO",
+        "seasonNote": "November to March."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Souq Al-Mubarakiya",
+        "description": "The country's oldest market."
+      },
+      {
+        "name": "Trip to Failaka",
+        "description": "By ferry for ancient and modern history."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Short Kuwait",
+        "days": 3,
+        "route": "Kuwait City (2)",
+        "description": "For business or transit trips.",
+        "plan": [
+          {
+            "t": "Arrival in Kuwait City",
+            "a": [
+              "volo|Flight to Kuwait City||",
+              "alloggio|Hotel in Kuwait City||Kuwait City",
+              "attivita|Kuwait Towers||Kuwait City"
+            ]
+          },
+          {
+            "t": "Kuwait City",
+            "a": [
+              "attivita|Grand Mosque and Souq Al-Mubarakiya||Kuwait City",
+              "attivita|Sheikh Abdullah Al-Salem Museum||Kuwait City"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Kuwait and Bahrain",
+        "days": 6,
+        "route": "Kuwait City (2) → Manama (3)",
+        "description": "Two little-visited Gulf states: museums, souks and modern architecture.",
+        "plan": [
+          {
+            "t": "Arrival in Kuwait City",
+            "a": [
+              "volo|Flight to Kuwait City||",
+              "alloggio|Hotel||Kuwait City",
+              "attivita|Kuwait Towers||Kuwait City"
+            ]
+          },
+          {
+            "t": "Kuwait City",
+            "a": [
+              "attivita|Grand Mosque and souk||Kuwait City"
+            ]
+          },
+          {
+            "t": "Bahrain",
+            "a": [
+              "volo|Flight to Manama||Manama",
+              "alloggio|Hotel in Manama||Manama"
+            ]
+          },
+          {
+            "t": "Bahrain",
+            "a": [
+              "attivita|Qal'at al-Bahrain||Manama"
+            ]
+          },
+          {
+            "t": "Bahrain",
+            "a": [
+              "attivita|Tree of Life and Al-Fateh||Bahrain"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Kuwait stopover",
+        "days": 2,
+        "route": "Kuwait City (1)",
+        "description": "A short stop with Kuwait Airways: Kuwait Towers, Grand Mosque and Souq Al-Mubarakiya.",
+        "plan": [
+          {
+            "t": "Arrival in Kuwait City",
+            "a": [
+              "volo|Flight to Kuwait City||",
+              "alloggio|Hotel||Kuwait City",
+              "attivita|Kuwait Towers and souk||Kuwait City"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "attivita|Grand Mosque||Kuwait City",
+              "volo|Onward flight||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "An electronic visa or visa on arrival is required: check the procedure.",
+      "Alcohol is banned.",
+      "The weekend is Friday and Saturday."
+    ]
+  }
+}

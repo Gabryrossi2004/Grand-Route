@@ -1,0 +1,478 @@
+{
+  "GE": {
+    "tagline": "Caucasus mountains, ancient monasteries and the cradle of wine.",
+    "description": [
+      "Georgia has become one of the most popular destinations in recent years: a small country between Europe and Asia with towering mountains, medieval churches and legendary hospitality.",
+      "Tbilisi combines sulphur baths, wooden balconies and creative venues; Mtskheta preserves UNESCO-listed churches, and the Georgian Military Road leads to Gergeti Trinity Church beneath Mount Kazbek.",
+      "The Kakheti region is considered the cradle of wine, with winemaking in clay amphorae; Svaneti offers villages with defensive towers among snowy peaks.",
+      "Ideal for 7–10 day tours combining culture, nature and food, also with Armenia."
+    ],
+    "facts": {
+      "capital": "Tbilisi",
+      "languages": "Georgian; Russian and English widely spoken",
+      "currency": "Georgian lari (GEL)",
+      "timezone": "3 hours ahead of Italy (2 during Italian summer time)",
+      "flight": "About 4 hours direct to Tbilisi or Kutaisi",
+      "bestPeriod": "May–October; September–October for the grape harvest",
+      "climate": "Subtropical on the coast, continental inland, alpine in the mountains",
+      "plugs": "Type C and F, 220 V: no adapter needed",
+      "driving": "Drive on the right; lively local driving, a driver is better",
+      "documents": "Valid passport; no visa is needed for tourist stays. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Tbilisi",
+        "description": "The old town and Narikala Fortress.",
+        "search": "Narikala"
+      },
+      {
+        "name": "Gergeti Trinity Church",
+        "description": "The church at the foot of Mount Kazbek.",
+        "search": "Chiesa della Trinità di Gergeti"
+      },
+      {
+        "name": "Mtskheta",
+        "description": "Svetitskhoveli Cathedral and Jvari Monastery.",
+        "search": "Monastero di Jvari"
+      },
+      {
+        "name": "Svaneti",
+        "description": "The towers of Mestia and Ushguli.",
+        "search": "Ushguli"
+      },
+      {
+        "name": "Sighnaghi",
+        "description": "The city of love in the wine region.",
+        "search": "Sighnaghi"
+      },
+      {
+        "name": "Vardzia",
+        "description": "The cave monastery carved into the mountain.",
+        "search": "Vardzia"
+      }
+    ],
+    "gettingAround": [
+      "Car with driver for mountain areas",
+      "Marshrutkas (minibuses) between cities",
+      "Trains between Tbilisi and Batumi"
+    ],
+    "food": [
+      "Khachapuri, cheese bread",
+      "Khinkali, filled dumplings",
+      "Amphora wine and the supra tradition"
+    ],
+    "tips": [
+      "Toasts at the table are a ritual",
+      "Mountain roads closed in winter",
+      "Affordable prices"
+    ]
+  },
+  "AM": {
+    "tagline": "Monasteries among the mountains, Mount Ararat and one of the oldest Christian cultures.",
+    "description": [
+      "Armenia was the first country to adopt Christianity as its state religion, and its landscape is dotted with stone monasteries in spectacular settings.",
+      "Yerevan, the pink capital, is dominated by Mount Ararat and offers museums such as the Matenadaran of ancient manuscripts and the Cascade.",
+      "Geghard, carved into the rock, the Hellenistic temple of Garni, Khor Virap monastery facing Ararat and Lake Sevan are classic stops.",
+      "Perfect for 6–8 day cultural tours, often combined with Georgia."
+    ],
+    "facts": {
+      "capital": "Yerevan",
+      "languages": "Armenian; Russian widely spoken",
+      "currency": "Armenian dram (AMD)",
+      "timezone": "3 hours ahead of Italy (2 during Italian summer time)",
+      "flight": "About 4 hours 30 minutes, direct or with one stopover",
+      "bestPeriod": "May–June and September–October",
+      "climate": "High-altitude continental: hot, dry summers, cold winters",
+      "plugs": "Type C and F, 220 V: no adapter needed",
+      "driving": "Drive on the right; a driver is better",
+      "documents": "Valid passport; a visa is usually not needed for tourist stays. Check viaggiaresicuri.it for border areas"
+    },
+    "places": [
+      {
+        "name": "Khor Virap",
+        "description": "The monastery facing Ararat.",
+        "search": "Khor Virap"
+      },
+      {
+        "name": "Geghard Monastery",
+        "description": "Churches carved into the rock.",
+        "search": "Monastero di Geghard"
+      },
+      {
+        "name": "Garni Temple",
+        "description": "The Greco-Roman temple above the gorge.",
+        "search": "Tempio di Garni"
+      },
+      {
+        "name": "Lake Sevan",
+        "description": "The great mountain lake.",
+        "search": "Lago Sevan"
+      },
+      {
+        "name": "Tatev",
+        "description": "The monastery and the longest cable car.",
+        "search": "Monastero di Tatev"
+      },
+      {
+        "name": "Yerevan",
+        "description": "The Cascade and Republic Square.",
+        "search": "Cascade (Erevan)"
+      }
+    ],
+    "gettingAround": [
+      "Car with driver or tours",
+      "Minibuses between towns",
+      "Cheap taxis in Yerevan"
+    ],
+    "food": [
+      "Khorovats, grilled meat",
+      "Lavash, UNESCO-listed bread",
+      "Armenian brandy"
+    ],
+    "tips": [
+      "Avoid the border areas with Azerbaijan",
+      "Great hospitality",
+      "Affordable prices"
+    ]
+  },
+  "AZ": {
+    "tagline": "Baku between oil and futurism, eternal fire and the Caucasian Silk Road.",
+    "description": [
+      "Azerbaijan looks out over the Caspian Sea and combines the ancient and the ultra-modern. Baku has a UNESCO-listed walled old town alongside the skyscrapers of the Flame Towers and Zaha Hadid's Heydar Aliyev Center.",
+      "In the surroundings, the rock carvings of Gobustan, the mud volcanoes and the burning hill of Yanar Dag tell of a land of fire.",
+      "Sheki, at the foot of the Caucasus, with its khans' palace and a caravanserai, recalls the passage of the Silk Road.",
+      "Ideal for 4–5 day city breaks or Caucasus tours with Georgia."
+    ],
+    "facts": {
+      "capital": "Baku",
+      "languages": "Azerbaijani; Russian widely spoken",
+      "currency": "Azerbaijani manat (AZN)",
+      "timezone": "3 hours ahead of Italy (2 during Italian summer time)",
+      "flight": "About 4 hours 30 minutes, direct or with one stopover",
+      "bestPeriod": "April–June and September–October",
+      "climate": "Semi-arid and windy in Baku; cooler in the mountains",
+      "plugs": "Type C and F, 220 V: no adapter needed",
+      "driving": "Drive on the right",
+      "documents": "Passport with an electronic visa to be applied for online. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Baku Old City",
+        "description": "Walls, the Palace of the Shirvanshahs and the Maiden Tower.",
+        "search": "Torre della Vergine (Baku)"
+      },
+      {
+        "name": "Flame Towers",
+        "description": "The flame-shaped skyscrapers.",
+        "search": "Flame Towers"
+      },
+      {
+        "name": "Heydar Aliyev Center",
+        "description": "Zaha Hadid's sinuous masterpiece.",
+        "search": "Centro Heydar Aliyev"
+      },
+      {
+        "name": "Gobustan",
+        "description": "Rock carvings and mud volcanoes.",
+        "search": "Gobustan"
+      },
+      {
+        "name": "Sheki",
+        "description": "The khans' palace.",
+        "search": "Palazzo dei khan di Shaki"
+      },
+      {
+        "name": "Yanar Dag",
+        "description": "The hill that has burned for centuries.",
+        "search": "Yanar Dag"
+      }
+    ],
+    "gettingAround": [
+      "Metro and taxis in Baku",
+      "Car with driver for excursions",
+      "Night trains to Tbilisi"
+    ],
+    "food": [
+      "Azerbaijani plov",
+      "Dolma",
+      "Tea with jams"
+    ],
+    "tips": [
+      "Entry with stamps or visas linked to Nagorno-Karabakh is not possible without checks",
+      "Strong winds in Baku",
+      "Sober clothing in mosques"
+    ]
+  },
+  "QA": {
+    "tagline": "Signature museums, desert and luxury on the Gulf.",
+    "description": [
+      "Qatar is a small peninsula in the Persian Gulf that has invested heavily in culture and tourism. Doha brings together I. M. Pei's Museum of Islamic Art, the desert-rose-shaped National Museum and the Corniche.",
+      "Souq Waqif recreates the atmosphere of a traditional market with spices, falcons and coffee, while The Pearl and Lusail show the country's modern face.",
+      "In the desert, the inland sea of Khor Al Adaid, where the dunes meet the sea, is reached on 4x4 excursions.",
+      "Ideal for a 2–3 day stopover on a flight to Asia or Oceania, or for a short, relaxing winter break."
+    ],
+    "facts": {
+      "capital": "Doha",
+      "languages": "Arabic; English widely spoken",
+      "currency": "Qatari riyal (QAR)",
+      "timezone": "2 hours ahead of Italy (1 hour during Italian summer time)",
+      "flight": "About 5 hours 30 minutes direct to Doha",
+      "bestPeriod": "November–March",
+      "climate": "Desert: scorching, humid summers and mild winters",
+      "plugs": "Type G (also D), 240 V: an adapter is needed",
+      "driving": "Drive on the right",
+      "documents": "Passport valid for at least 6 months; Italian citizens usually enter without a visa for short stays. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Museum of Islamic Art",
+        "description": "I. M. Pei's museum on the sea.",
+        "search": "Museo d'Arte Islamica (Doha)"
+      },
+      {
+        "name": "National Museum of Qatar",
+        "description": "Jean Nouvel's desert rose.",
+        "search": "Museo nazionale del Qatar"
+      },
+      {
+        "name": "Souq Waqif",
+        "description": "Doha's traditional market.",
+        "search": "Souq Waqif"
+      },
+      {
+        "name": "Khor Al Adaid",
+        "description": "The inland sea among the dunes.",
+        "search": "Khor Al Adaid"
+      },
+      {
+        "name": "The Pearl",
+        "description": "The artificial island with a marina.",
+        "search": "The Pearl-Qatar"
+      },
+      {
+        "name": "Doha Corniche",
+        "description": "The seafront with skyline views.",
+        "search": "Corniche di Doha"
+      }
+    ],
+    "gettingAround": [
+      "Modern metro and taxis",
+      "Organised desert excursions",
+      "Hire car"
+    ],
+    "food": [
+      "Machboos, spiced rice with meat",
+      "Arabic mezze",
+      "Karak, spiced tea with milk"
+    ],
+    "tips": [
+      "Cover up in public places",
+      "Alcohol only in licensed hotels",
+      "During Ramadan, don't eat in public during the day"
+    ]
+  },
+  "SA": {
+    "tagline": "Red deserts, Nabataean cities and the Red Sea: a country opening up to tourism.",
+    "description": [
+      "Saudi Arabia opened to international tourism only recently and offers places that were almost unknown until now. AlUla, with the Nabataean tombs of Hegra and its desert rock formations, is the most spectacular destination.",
+      "Riyadh combines the historic district of Diriyah, cradle of the Saudi dynasty, with skyscrapers and major museums; Jeddah, on the Red Sea, preserves the historic centre of Al-Balad with its wooden-balconied houses.",
+      "The Saudi Red Sea, with untouched coral reefs, and the Asir mountains are developing fast with luxury resorts.",
+      "Suited to curious travellers and the upper end of the market, 6–8 days; Mecca and Medina are open to Muslims only."
+    ],
+    "facts": {
+      "capital": "Riyadh",
+      "languages": "Arabic; English widely spoken",
+      "currency": "Saudi riyal (SAR)",
+      "timezone": "2 hours ahead of Italy (1 hour during Italian summer time)",
+      "flight": "About 5–6 hours direct to Riyadh or Jeddah",
+      "bestPeriod": "November–March",
+      "climate": "Desert: scorching summers, mild winters, cold nights in the desert",
+      "plugs": "Type G (also A and B), 230 V: an adapter is needed",
+      "driving": "Drive on the right; long distances",
+      "documents": "Passport with an electronic tourist visa, applied for online. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Hegra (AlUla)",
+        "description": "Nabataean tombs carved into the rock.",
+        "search": "Mada'in Salih"
+      },
+      {
+        "name": "Elephant Rock",
+        "description": "AlUla's elephant-shaped rock.",
+        "search": "Jabal AlFil"
+      },
+      {
+        "name": "Diriyah",
+        "description": "The At-Turaif district in Riyadh.",
+        "search": "Diriyah"
+      },
+      {
+        "name": "Al-Balad",
+        "description": "Jeddah's historic centre.",
+        "search": "Al-Balad (Gedda)"
+      },
+      {
+        "name": "Edge of the World",
+        "description": "Desert cliffs near Riyadh.",
+        "search": "Jebel Fihrayn"
+      },
+      {
+        "name": "Kingdom Centre",
+        "description": "Riyadh's landmark skyscraper.",
+        "search": "Kingdom Centre"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights between Riyadh, Jeddah and AlUla",
+      "High-speed trains between Jeddah and Medina",
+      "Car with driver"
+    ],
+    "food": [
+      "Kabsa, spiced rice with meat",
+      "Dates and Arabic coffee",
+      "Mutabbaq, stuffed pancake"
+    ],
+    "tips": [
+      "Modest, covering clothing",
+      "Alcohol is banned",
+      "Entry to Mecca and Medina reserved for Muslims"
+    ]
+  },
+  "BH": {
+    "tagline": "Pearls, ancient forts and Formula 1 in a small Gulf kingdom.",
+    "description": [
+      "Bahrain is an archipelago in the Persian Gulf linked to Saudi Arabia by a long causeway. Manama combines modern skyscrapers with the old souk.",
+      "Bahrain Fort, Qal'at al-Bahrain, a UNESCO World Heritage Site, tells the story of the Dilmun civilisation; Muharraq's Pearling Path recalls the age-old work of the pearl divers.",
+      "The Sakhir Formula 1 circuit, the great Al Fateh Mosque and the resort beaches round off a stay.",
+      "Ideal for a short stay or a sporting event, also as an extension of a trip around the Gulf."
+    ],
+    "facts": {
+      "capital": "Manama",
+      "languages": "Arabic; English widely spoken",
+      "currency": "Bahraini dinar (BHD)",
+      "timezone": "2 hours ahead of Italy (1 hour during Italian summer time)",
+      "flight": "About 6 hours with one stop in the Gulf",
+      "bestPeriod": "November–March",
+      "climate": "Desert: very hot, humid summers",
+      "plugs": "Type G, 230 V: an adapter is needed",
+      "driving": "Drive on the right",
+      "documents": "Passport with a visa (on arrival or electronic). Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Qal'at al-Bahrain",
+        "description": "The fort and the Dilmun site.",
+        "search": "Qal'at al-Bahrain"
+      },
+      {
+        "name": "Al Fateh Mosque",
+        "description": "One of the largest mosques in the world.",
+        "search": "Moschea Al Fateh"
+      },
+      {
+        "name": "Muharraq",
+        "description": "The Pearling Path.",
+        "search": "Muharraq"
+      },
+      {
+        "name": "Sakhir Circuit",
+        "description": "The Bahrain Grand Prix.",
+        "search": "Circuito internazionale del Bahrein"
+      },
+      {
+        "name": "Bab al-Bahrain",
+        "description": "The gateway to Manama's souk.",
+        "search": "Bab al-Bahrain"
+      },
+      {
+        "name": "Tree of Life",
+        "description": "The lone tree in the desert.",
+        "search": "Albero della vita (Bahrein)"
+      }
+    ],
+    "gettingAround": [
+      "Taxis and hire cars",
+      "Organised excursions",
+      "Short distances"
+    ],
+    "food": [
+      "Machboos",
+      "Bahraini halwa",
+      "Gulf fish"
+    ],
+    "tips": [
+      "Modest dress outside the resorts",
+      "Weekend is Friday–Saturday",
+      "Extreme heat in summer"
+    ]
+  },
+  "KW": {
+    "tagline": "Iconic towers, museums and Gulf culture away from mass tourism.",
+    "description": [
+      "Kuwait is a small Gulf country with little tourism, but interesting for business travellers or anyone wanting to get to know the local culture.",
+      "The Kuwait Towers are the capital's symbol, while the Grand Mosque, Souq Al-Mubarakiya and the Sheikh Jaber cultural centre tell the city's story.",
+      "Failaka Island preserves Hellenistic ruins, and the seafront offers beaches and walks.",
+      "Suited to short stays or extensions of business trips."
+    ],
+    "facts": {
+      "capital": "Kuwait City",
+      "languages": "Arabic; English widely spoken",
+      "currency": "Kuwaiti dinar (KWD)",
+      "timezone": "2 hours ahead of Italy (1 hour during Italian summer time)",
+      "flight": "About 5 hours 30 minutes, direct or with one stop",
+      "bestPeriod": "November–March",
+      "climate": "Desert, with extremely hot summers",
+      "plugs": "Type G (also C), 240 V: an adapter is needed",
+      "driving": "Drive on the right",
+      "documents": "Passport with an electronic visa or visa on arrival. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Kuwait Towers",
+        "description": "The spherical towers on the sea.",
+        "search": "Kuwait Towers"
+      },
+      {
+        "name": "Grand Mosque of Kuwait",
+        "description": "The country's main mosque.",
+        "search": "Grande moschea del Kuwait"
+      },
+      {
+        "name": "Souq Al-Mubarakiya",
+        "description": "The traditional market.",
+        "search": "Souq Al-Mubarakiya"
+      },
+      {
+        "name": "Failaka Island",
+        "description": "Greek ruins and recent history.",
+        "search": "Failaka"
+      },
+      {
+        "name": "Sheikh Jaber Cultural Centre",
+        "description": "Theatres and modern architecture.",
+        "search": "Sheikh Jaber Al-Ahmad Cultural Centre"
+      },
+      {
+        "name": "Liberation Tower",
+        "description": "The telecommunications tower.",
+        "search": "Liberation Tower"
+      }
+    ],
+    "gettingAround": [
+      "Taxis and cars",
+      "Ferries to Failaka",
+      "Short distances in the city"
+    ],
+    "food": [
+      "Machboos",
+      "Fish such as zubaidi",
+      "Date sweets"
+    ],
+    "tips": [
+      "Alcohol is banned",
+      "Modest dress",
+      "Extreme heat from May to September"
+    ]
+  }
+}
