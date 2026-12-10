@@ -324,11 +324,13 @@ export default function ZefiroFloating() {
       {menuOpen && !helpMode && (
         <div
           role="menu"
-          className={`absolute w-72 max-w-[calc(100vw-24px)] rounded-2xl border border-gr-line bg-white p-2 shadow-xl ${
+          // il menu non esce mai dallo schermo: se è più alto dello spazio libero, scorre al suo interno
+          style={{ maxHeight: Math.max(220, menuBelow ? window.innerHeight - pos.y - size - MARGIN * 2 : pos.y - MARGIN * 2) }}
+          className={`absolute w-72 max-w-[calc(100vw-24px)] overflow-y-auto overscroll-contain rounded-2xl border border-gr-line bg-white p-2 shadow-xl ${
             menuBelow ? "top-full mt-2" : "bottom-full mb-2"
           } ${menuRight ? "right-0" : "left-0"}`}
         >
-          <div className="px-1 pb-2 pt-1">
+          <div className="sticky -top-2 z-10 -mx-2 -mt-2 mb-1 rounded-t-2xl bg-white px-3 pb-2 pt-3">
             <ZefiroCommandBar
               pathname={pathname}
               inputRef={commandInput}
