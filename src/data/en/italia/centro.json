@@ -1,0 +1,1727 @@
+{
+  "toscana": {
+    "name": "Tuscany",
+    "tagline": "The Renaissance, cypress-lined hills and great wines: the world's best-loved Italian region.",
+    "description": [
+      "Tuscany is the quintessential Italian landscape: hills drawn by cypresses and vineyards, stone medieval villages, art cities that shaped the history of Europe. Florence, Siena, Pisa, Lucca and San Gimignano sit alongside countryside where time seems to slow down.",
+      "Must-sees: the Uffizi, the Duomo and the David in Florence, Piazza del Campo in Siena, the Leaning Tower of Pisa, the towers of San Gimignano, the Val d'Orcia with Pienza and Montalcino, the Chianti between Greve and Radda, Montepulciano and Cortona, the walls of Lucca, the Maremma with Saturnia, and the Island of Elba.",
+      "The most requested experiences: Brunello, Chianti Classico and Nobile tastings at wineries, farm lunches, cooking classes in a villa, rides on a vintage Vespa or Fiat 500 among the cypresses, natural hot springs, the Palio of Siena and medieval jousts, stays in farmhouses or in villages turned into 'scattered hotels'.",
+      "Ideal for couples, families, groups, weddings and honeymoons, wine tourists and art lovers. Recommended length: 6-10 days, combining Florence, a countryside base and a beach or spa area; it pairs with Umbria, the Cinque Terre or Rome.",
+      "Tuscany is the Italian region most requested by foreign visitors and one of the best loved by Italians: Florence with the Uffizi, Siena, Pisa, Lucca, San Gimignano, the Chianti and the Val d'Orcia, the Maremma and the Island of Elba. It works for art tours, farmhouse or villa-with-pool stays, weddings, group trips and wine tourism; for the Uffizi, the Accademia and winery dinners, it is best to book everything before departure."
+    ],
+    "facts": {
+      "capoluogo": "Florence",
+      "aeroporti": "Florence Peretola (FLR), Pisa Galilei (PSA); Bologna and Rome for intercontinental flights",
+      "comeArrivare": "High-speed rail: Florence is 1h30 from Rome and 1h55 from Milan; A1 and A11 motorways, Florence-Siena expressway",
+      "periodo": "April-June and September-October (grape harvest); July-August are hot but ideal for the coast",
+      "clima": "Mediterranean on the coast, more continental inland: hot summers, cool winters",
+      "unesco": "Historic centres of Florence, Siena, San Gimignano and Pienza, Pisa's Piazza del Duomo, the Val d'Orcia, Medici villas and gardens, Montecatini Terme (Great Spa Towns of Europe)",
+      "prodotti": "Brunello di Montalcino, Chianti Classico, Nobile di Montepulciano, Bolgheri; extra virgin olive oil, Pienza pecorino, finocchiona, Florentine steak"
+    },
+    "places": [
+      {
+        "name": "Uffizi Gallery",
+        "description": "Botticelli, Leonardo, Michelangelo and Caravaggio in one of the world's most important museums.",
+        "search": "Galleria degli Uffizi"
+      },
+      {
+        "name": "Piazza del Campo",
+        "description": "Siena's shell-shaped square, stage of the Palio.",
+        "search": "Piazza del Campo"
+      },
+      {
+        "name": "San Gimignano",
+        "description": "The 'Manhattan of the Middle Ages' with its towers.",
+        "search": "San Gimignano"
+      },
+      {
+        "name": "Pienza",
+        "description": "Ideal Renaissance town overlooking the Val d'Orcia.",
+        "search": "Pienza"
+      },
+      {
+        "name": "Leaning Tower of Pisa",
+        "description": "The leaning bell tower in the Field of Miracles.",
+        "search": "Torre di Pisa"
+      },
+      {
+        "name": "Walls of Lucca",
+        "description": "Renaissance ramparts you can walk or cycle along.",
+        "search": "Mura di Lucca"
+      }
+    ],
+    "experiences": [
+      "Brunello tasting with lunch at a Montalcino winery",
+      "Tuscan cooking class in a Chianti villa",
+      "Vintage Vespa or Fiat 500 tour among the cypresses",
+      "Bathing in the thermal waterfalls of Saturnia or at Bagno Vignoni",
+      "Private visit to the Uffizi and the Vasari Corridor"
+    ],
+    "food": [
+      "Florentine steak, ribollita and pappa al pomodoro",
+      "Pici all'aglione and pappardelle with wild boar",
+      "Pienza pecorino, finocchiona and chicken liver crostini",
+      "Cantucci and Vin Santo, Siena's panforte and ricciarelli"
+    ],
+    "gettingAround": [
+      "Frequent trains between Florence, Pisa, Lucca, Arezzo and Siena (the bus is more convenient for Siena)",
+      "For the Chianti, the Val d'Orcia and the villages you need a car or a driver: public transport is rare",
+      "Florence and Siena have limited traffic zones (ZTL): do not drive in without a permit"
+    ],
+    "tips": [
+      "The Uffizi and the Accademia must be booked well in advance in high season",
+      "The Palio of Siena is run on 2 July and 16 August: hotels are booked months ahead",
+      "ZTL zones are monitored by cameras: fines reach you abroad via the car hire company"
+    ],
+    "zones": [
+      {
+        "id": "firenze",
+        "name": "Florence and surroundings",
+        "lat": 43.77,
+        "lon": 11.25,
+        "tagline": "The cradle of the Renaissance and the hills of Fiesole.",
+        "description": [
+          "Florence is an open-air museum: the Duomo with Brunelleschi's dome, the Baptistery, Palazzo Vecchio, the Uffizi, the David at the Accademia, the Ponte Vecchio and Palazzo Pitti with the Boboli Gardens. The Oltrarno keeps its artisan workshops and a more authentic atmosphere.",
+          "On the surrounding hills, Fiesole offers the finest view of the city, while the UNESCO Medici villas and the villages of the Mugello are a short drive away. Florence is also a capital of fashion and leather goods."
+        ],
+        "highlights": [
+          {
+            "name": "Brunelleschi's Dome",
+            "description": "A 463-step climb to the top.",
+            "search": "Cupola del Brunelleschi"
+          },
+          {
+            "name": "Accademia Gallery",
+            "description": "Michelangelo's David.",
+            "search": "Galleria dell'Accademia (Firenze)"
+          },
+          {
+            "name": "Ponte Vecchio",
+            "description": "The goldsmiths' bridge over the Arno.",
+            "search": "Ponte Vecchio"
+          },
+          {
+            "name": "Piazzale Michelangelo",
+            "description": "Viewpoint over the city at sunset.",
+            "search": "Piazzale Michelangelo"
+          },
+          {
+            "name": "Fiesole",
+            "description": "Roman theatre and views over Florence.",
+            "search": "Fiesole"
+          }
+        ],
+        "experiences": [
+          "Private visit to the Uffizi",
+          "Artisan workshop in the Oltrarno",
+          "Dinner overlooking the Duomo"
+        ],
+        "idealFor": "Art, couples, groups, study trips; 3-4 days",
+        "bestPeriod": "March-June, September-November"
+      },
+      {
+        "id": "chianti",
+        "name": "Chianti",
+        "lat": 43.53,
+        "lon": 11.33,
+        "tagline": "Vineyards, castles and the Black Rooster between Florence and Siena.",
+        "description": [
+          "Chianti Classico is the wine heart of Tuscany: hills covered in vineyards and olive groves, woods, castles and Romanesque parish churches. Greve with its arcaded square, Panzano, Castellina, Radda and Gaiole are the main villages, linked by the scenic Chiantigiana road (SR222).",
+          "The area is perfect for villa or farmhouse stays, tastings at historic estates such as Badia a Coltibuono or Brolio Castle, and for cycling or walking routes among the vines."
+        ],
+        "highlights": [
+          {
+            "name": "Greve in Chianti",
+            "description": "Arcaded square and historic butcher's shops.",
+            "search": "Greve in Chianti"
+          },
+          {
+            "name": "Brolio Castle",
+            "description": "The Ricasoli castle, birthplace of the Chianti formula.",
+            "search": "Castello di Brolio"
+          },
+          {
+            "name": "Radda in Chianti",
+            "description": "Medieval village on the ridge.",
+            "search": "Radda in Chianti"
+          },
+          {
+            "name": "Badia a Passignano",
+            "description": "Abbey among the vineyards.",
+            "search": "Badia a Passignano"
+          },
+          {
+            "name": "Castellina in Chianti",
+            "description": "Village with the vaulted Via delle Volte.",
+            "search": "Castellina in Chianti"
+          }
+        ],
+        "experiences": [
+          "Tasting at a wine castle",
+          "Cooking class in a villa",
+          "Vespa or e-bike tour among the vines",
+          "Lunch at the Panzano butcher's"
+        ],
+        "idealFor": "Couples, honeymoons, families in villas, wine tourists; 3-5 days",
+        "bestPeriod": "April-October; grape harvest in September"
+      },
+      {
+        "id": "val-d-orcia",
+        "name": "Val d'Orcia",
+        "lat": 43.06,
+        "lon": 11.6,
+        "tagline": "The UNESCO landscape of cypresses, Pienza and Brunello.",
+        "description": [
+          "The Val d'Orcia is the picture-postcard Tuscan landscape: rolling hills, rows of cypresses, isolated farmhouses. Pienza, Pope Pius II's ideal town, Montalcino with its Brunello, San Quirico d'Orcia with the Horti Leonini, Castiglione and Rocca d'Orcia are the main stops.",
+          "Hot springs are part of the experience: Bagno Vignoni has a pool of thermal water instead of a main square, Bagni San Filippo has white limestone cascades. Monte Amiata and the Abbey of Sant'Antimo are close by."
+        ],
+        "highlights": [
+          {
+            "name": "Pienza",
+            "description": "Renaissance town and capital of pecorino.",
+            "search": "Pienza"
+          },
+          {
+            "name": "Montalcino",
+            "description": "Fortress and Brunello wineries.",
+            "search": "Montalcino"
+          },
+          {
+            "name": "Bagno Vignoni",
+            "description": "Square of thermal water.",
+            "search": "Bagno Vignoni"
+          },
+          {
+            "name": "Chapel of the Madonna di Vitaleta",
+            "description": "Little church among cypresses, icon of the valley.",
+            "search": "Cappella della Madonna di Vitaleta"
+          },
+          {
+            "name": "Abbey of Sant'Antimo",
+            "description": "Romanesque abbey among the olive trees.",
+            "search": "Abbazia di Sant'Antimo"
+          }
+        ],
+        "experiences": [
+          "Brunello tasting",
+          "Hot-air balloon at dawn over the hills",
+          "Free thermal bathing at Bagni San Filippo",
+          "Photography at the San Quirico cypresses"
+        ],
+        "idealFor": "Couples, photographers, wine tourists; 2-4 days",
+        "bestPeriod": "April-June (green wheat), September-October"
+      },
+      {
+        "id": "siena-crete",
+        "name": "Siena, Crete Senesi and San Gimignano",
+        "lat": 43.32,
+        "lon": 11.33,
+        "tagline": "The city of the Palio, the clay hills and the medieval towers.",
+        "description": [
+          "Siena is a Gothic jewel: Piazza del Campo, the Palazzo Pubblico with the Torre del Mangia, the cathedral with its inlaid floor and the Piccolomini Library. Twice a year the Palio sets the city alight.",
+          "To the south-east the Crete Senesi offer lunar clay landscapes and the Abbey of Monte Oliveto Maggiore; to the north-west lie San Gimignano with its towers and Vernaccia wine, and Monteriggioni with its intact ring of walls."
+        ],
+        "highlights": [
+          {
+            "name": "Siena Cathedral",
+            "description": "Inlaid marble floor and the Piccolomini Library.",
+            "search": "Duomo di Siena"
+          },
+          {
+            "name": "San Gimignano",
+            "description": "Medieval towers and Vernaccia.",
+            "search": "San Gimignano"
+          },
+          {
+            "name": "Monteriggioni",
+            "description": "Walled village mentioned by Dante.",
+            "search": "Monteriggioni"
+          },
+          {
+            "name": "Abbey of Monte Oliveto Maggiore",
+            "description": "Abbey with a frescoed cloister.",
+            "search": "Abbazia di Monte Oliveto Maggiore"
+          }
+        ],
+        "experiences": [
+          "Visit to a contrada and the Palio",
+          "Vernaccia tasting in San Gimignano",
+          "Sunset over the Crete"
+        ],
+        "idealFor": "Culture, couples, groups; 2-3 days",
+        "bestPeriod": "April-October; Palio on 2 July and 16 August"
+      },
+      {
+        "id": "montepulciano-cortona",
+        "name": "Montepulciano, Cortona and the Valdichiana",
+        "lat": 43.15,
+        "lon": 11.85,
+        "tagline": "Nobile wine, Etruscan villages and the valley of Chianina cattle.",
+        "description": [
+          "Montepulciano is a Renaissance town on a ridge, with cellars carved into the tufa where Vino Nobile ages. Nearby are the Temple of San Biagio and the Chianciano spa.",
+          "Cortona, made famous by 'Under the Tuscan Sun', dominates the Valdichiana with Etruscan walls and lively squares. Arezzo, with Piero della Francesca's frescoes and its Antiques Fair, completes the area."
+        ],
+        "highlights": [
+          {
+            "name": "Montepulciano",
+            "description": "Piazza Grande and historic wine cellars.",
+            "search": "Montepulciano"
+          },
+          {
+            "name": "Temple of San Biagio",
+            "description": "Renaissance church among the cypresses.",
+            "search": "Tempio di San Biagio"
+          },
+          {
+            "name": "Cortona",
+            "description": "Etruscan town above the Valdichiana.",
+            "search": "Cortona"
+          },
+          {
+            "name": "Basilica of San Francesco, Arezzo",
+            "description": "Piero della Francesca's Legend of the True Cross.",
+            "search": "Leggenda della Vera Croce"
+          }
+        ],
+        "experiences": [
+          "Montepulciano's underground cellars",
+          "Chianina steak",
+          "Arezzo Antiques Fair (first weekend of the month)"
+        ],
+        "idealFor": "Couples, groups, those combining Tuscany and Umbria; 2-3 days",
+        "bestPeriod": "April-October"
+      },
+      {
+        "id": "pisa-lucca-versilia",
+        "name": "Pisa, Lucca and Versilia",
+        "lat": 43.85,
+        "lon": 10.4,
+        "tagline": "The Leaning Tower, the walls of Lucca and the beaches of Versilia.",
+        "description": [
+          "Pisa is much more than its Tower: the UNESCO Field of Miracles with the cathedral and Baptistery, the Arno embankments and Piazza dei Cavalieri. Lucca, enclosed by tree-lined Renaissance walls, is one of Italy's most liveable cities and Puccini's birthplace.",
+          "Versilia — Forte dei Marmi, Pietrasanta, Viareggio — is Tuscany's elegant riviera, with historic beach clubs and the Apuan Alps behind, where you can visit the Carrara marble quarries."
+        ],
+        "highlights": [
+          {
+            "name": "Piazza dei Miracoli",
+            "description": "Pisa's Tower, Cathedral and Baptistery.",
+            "search": "Piazza dei Miracoli"
+          },
+          {
+            "name": "Walls of Lucca",
+            "description": "Tree-lined walk along the ramparts.",
+            "search": "Mura di Lucca"
+          },
+          {
+            "name": "Forte dei Marmi",
+            "description": "Exclusive beach resort.",
+            "search": "Forte dei Marmi"
+          },
+          {
+            "name": "Carrara marble quarries",
+            "description": "Jeep tour of Michelangelo's quarries.",
+            "search": "Marmo di Carrara"
+          }
+        ],
+        "experiences": [
+          "Cycling on Lucca's walls",
+          "Jeep tour of the marble quarries",
+          "A day at a historic beach club in Forte dei Marmi"
+        ],
+        "idealFor": "Families, couples, beach and culture; 3-5 days",
+        "bestPeriod": "May-September for the beach; all year round for the cities"
+      },
+      {
+        "id": "maremma-costa",
+        "name": "Maremma, Bolgheri and the Island of Elba",
+        "lat": 42.75,
+        "lon": 11.0,
+        "tagline": "Saturnia hot springs, tufa villages, Super Tuscans and the sea.",
+        "description": [
+          "The Maremma is wild Tuscany: the Uccellina Park, the butteri cowboys on horseback, the beaches of Castiglione della Pescaia and the Argentario, the free thermal waterfalls of Saturnia. Inland are the tufa villages — Pitigliano, Sorano, Sovana — and the Tarot Garden.",
+          "Further north, Bolgheri with its cypress avenue is the home of the Super Tuscans. From Piombino you reach the Island of Elba, with coves, trails and Napoleon's residences."
+        ],
+        "highlights": [
+          {
+            "name": "Cascate del Mulino, Saturnia",
+            "description": "Natural open-air thermal pools.",
+            "search": "Cascate del Mulino"
+          },
+          {
+            "name": "Pitigliano",
+            "description": "Village suspended on the tufa.",
+            "search": "Pitigliano"
+          },
+          {
+            "name": "Bolgheri cypress avenue",
+            "description": "The avenue celebrated by the poet Carducci.",
+            "search": "Bolgheri"
+          },
+          {
+            "name": "Island of Elba",
+            "description": "Beaches, trails and Napoleonic history.",
+            "search": "Isola d'Elba"
+          },
+          {
+            "name": "Monte Argentario",
+            "description": "Promontory with Porto Ercole and Porto Santo Stefano.",
+            "search": "Monte Argentario"
+          }
+        ],
+        "experiences": [
+          "Dawn bathe at Saturnia",
+          "Super Tuscan tasting in Bolgheri",
+          "Horse ride with the butteri",
+          "Boat trip around Elba"
+        ],
+        "idealFor": "Families, couples, beach and nature; 4-7 days",
+        "bestPeriod": "May-October; spas all year round"
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Florence and the hills",
+        "days": 6,
+        "route": "Florence (3) → Chianti (1) → Siena (1) → San Gimignano (1)",
+        "description": "Renaissance art, wine and medieval villages: the region's best-selling tour, easy with a hire car from the second day.",
+        "plan": [
+          {
+            "t": "Arrival in Florence",
+            "a": [
+              "treno|Arrival at Firenze Santa Maria Novella||Florence",
+              "alloggio|Hotel in the historic centre||Florence",
+              "attivita|Duomo, Baptistery and Giotto's Bell Tower|With the climb up Brunelleschi's dome by reservation.|Florence",
+              "ristorante|Florentine steak||Florence"
+            ]
+          },
+          {
+            "t": "Florence: Uffizi and Oltrarno",
+            "a": [
+              "attivita|Uffizi Gallery|Botticelli, Leonardo, Michelangelo: timed ticket.|Florence",
+              "attivita|Ponte Vecchio and Palazzo Pitti with the Boboli Gardens||Florence",
+              "attivita|Piazzale Michelangelo at sunset||Florence"
+            ]
+          },
+          {
+            "t": "Florence: the David and markets",
+            "a": [
+              "attivita|Accademia Gallery and the David||Florence",
+              "attivita|Mercato Centrale and San Lorenzo||Florence",
+              "attivita|Leather or marbled paper workshop||Florence"
+            ]
+          },
+          {
+            "t": "Chianti",
+            "a": [
+              "transfer|Car pick-up and the Chianti road||Chianti",
+              "attivita|Greve and Panzano in Chianti||Greve",
+              "attivita|Chianti Classico tasting at a farm estate||Chianti",
+              "alloggio|Farm stay in the Chianti||Chianti"
+            ]
+          },
+          {
+            "t": "Siena",
+            "a": [
+              "transfer|Transfer to Siena||Siena",
+              "attivita|Piazza del Campo, the cathedral and Torre del Mangia||Siena",
+              "alloggio|Hotel in Siena||Siena"
+            ]
+          },
+          {
+            "t": "San Gimignano and departure",
+            "a": [
+              "attivita|San Gimignano and its towers|With Vernaccia and award-winning gelato.|San Gimignano",
+              "attivita|Monteriggioni||Monteriggioni",
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Val d'Orcia and hot springs",
+        "days": 5,
+        "route": "Pienza (2) → Montalcino (1) → Bagno Vignoni or Saturnia (2)",
+        "description": "Postcard cypresses and hills, Brunello and thermal baths, ideal for couples.",
+        "plan": [
+          {
+            "t": "Arrival in Pienza",
+            "a": [
+              "transfer|Arrival in the Val d'Orcia|By car from Florence or Rome (about 2 hours).|Pienza",
+              "alloggio|Farm stay or country hotel in the Val d'Orcia||Pienza",
+              "attivita|Pienza, the ideal Renaissance town|With Pienza pecorino.|Pienza"
+            ]
+          },
+          {
+            "t": "Val d'Orcia",
+            "a": [
+              "attivita|San Quirico cypresses and the Madonna di Vitaleta chapel|Tuscany's most famous postcards.|San Quirico",
+              "attivita|Montepulciano and the Nobile wineries||Montepulciano"
+            ]
+          },
+          {
+            "t": "Montalcino",
+            "a": [
+              "transfer|Transfer to Montalcino||Montalcino",
+              "attivita|Brunello tasting at a winery||Montalcino",
+              "attivita|Abbey of Sant'Antimo|The monks' Gregorian chant.|Castelnuovo dell'Abate",
+              "alloggio|Hotel in Montalcino||Montalcino"
+            ]
+          },
+          {
+            "t": "Hot springs",
+            "a": [
+              "transfer|Transfer to Bagno Vignoni or Saturnia||Saturnia",
+              "alloggio|Spa hotel||Saturnia",
+              "attivita|Cascate del Mulino at Saturnia or the Bagno Vignoni pool||Saturnia"
+            ]
+          },
+          {
+            "t": "Spa and departure",
+            "a": [
+              "attivita|Morning at the spa and lunch in the Maremma||Saturnia",
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Tuscan coast",
+        "days": 8,
+        "route": "Maremma (3) → Island of Elba (4)",
+        "description": "The beaches of the Argentario and the Maremma, then Elba with its clear sea and trails.",
+        "plan": [
+          {
+            "t": "Arrival in the Maremma",
+            "a": [
+              "transfer|Arrival in the Maremma||Maremma",
+              "alloggio|Farm stay or hotel near the sea||Maremma",
+              "attivita|Castiglione della Pescaia||Castiglione della Pescaia"
+            ]
+          },
+          {
+            "t": "Maremma Park",
+            "a": [
+              "attivita|Maremma Nature Park|Trails to Cala di Forno, butteri and horses.|Alberese"
+            ]
+          },
+          {
+            "t": "Argentario",
+            "a": [
+              "attivita|Monte Argentario, Porto Santo Stefano and Feniglia beach||Argentario",
+              "attivita|Pitigliano, the tufa town (optional)||Pitigliano"
+            ]
+          },
+          {
+            "t": "Island of Elba",
+            "a": [
+              "traghetto|Ferry from Piombino to Portoferraio|About 1 hour.|Elba",
+              "alloggio|Hotel on Elba||Elba",
+              "attivita|Portoferraio and Napoleon's house||Portoferraio"
+            ]
+          },
+          {
+            "t": "Elba: beaches",
+            "a": [
+              "attivita|Fetovaia and Cavoli beaches||Elba"
+            ]
+          },
+          {
+            "t": "Elba: by boat",
+            "a": [
+              "traghetto|Boat trip around the island and snorkelling||Elba"
+            ]
+          },
+          {
+            "t": "Elba: Monte Capanne",
+            "a": [
+              "attivita|Monte Capanne cable car and Marciana||Elba",
+              "ristorante|Cacciucco fish stew and Elba wines||Elba"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "traghetto|Ferry to Piombino and return journey||"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "umbria": {
+    "name": "Umbria",
+    "tagline": "The green heart of Italy: stone villages, spirituality and black truffles.",
+    "description": [
+      "Umbria is the only region of peninsular Italy with no coastline, a succession of hills, woods and perched medieval villages. Assisi, Perugia, Spoleto, Orvieto, Gubbio and Todi are compact art cities, perfect for unhurried visits.",
+      "Must-sees: the Basilica of St Francis in Assisi with Giotto's frescoes, Orvieto Cathedral and St Patrick's Well, Perugia with the Rocca Paolina, medieval Gubbio, Spoleto and the Ponte delle Torri, the Marmore Falls, Lake Trasimeno and Castelluccio di Norcia with its flowering lentil fields.",
+      "The most popular experiences: spiritual routes in the footsteps of St Francis, Sagrantino tastings in Montefalco, black truffle hunting in Norcia, the Umbria Jazz festival in Perugia, rafting and canyoning in the Valnerina, stays in villages and farmhouses.",
+      "Ideal for couples, pilgrimages, slow travel and food and wine trips. Recommended length: 3-5 days; it pairs perfectly with Tuscany (Cortona, Montepulciano) and Rome (Orvieto is an hour away).",
+      "Umbria sells as a quieter Tuscany: stone villages, Franciscan spirituality, truffles and Sagrantino wineries, often at lower prices. Assisi, Perugia, Spoleto, Orvieto, Gubbio and Todi can be visited at leisure in a week, ideal for couples, parish groups, walking pilgrimages and families with children; Castelluccio in bloom and Umbria Jazz are the two big summer draws."
+    ],
+    "facts": {
+      "capoluogo": "Perugia",
+      "aeroporti": "Perugia San Francesco d'Assisi (PEG); Rome Fiumicino and Florence are about 2 hours away",
+      "comeArrivare": "Trains from Rome and Florence (Orvieto is on the main line); E45 road and A1 motorway for Orvieto",
+      "periodo": "April-June (Castelluccio in bloom from late June to July); September-November for truffles and the grape harvest",
+      "clima": "Continental: cold winters, hot summers but breezy in the hills",
+      "unesco": "Assisi (Basilica of St Francis and Franciscan sites), Spoleto (Longobards)",
+      "prodotti": "Norcia black truffle, Sagrantino di Montefalco, Orvieto Classico, Umbria PDO olive oil, Norcia cured meats, Castelluccio lentils"
+    },
+    "places": [
+      {
+        "name": "Basilica of St Francis",
+        "description": "Gothic masterpiece with frescoes by Giotto and Cimabue.",
+        "search": "Basilica di San Francesco (Assisi)"
+      },
+      {
+        "name": "Orvieto Cathedral",
+        "description": "Golden façade and the San Brizio Chapel frescoed by Signorelli.",
+        "search": "Duomo di Orvieto"
+      },
+      {
+        "name": "Gubbio",
+        "description": "Medieval town of grey stone with the Palazzo dei Consoli.",
+        "search": "Gubbio"
+      },
+      {
+        "name": "Marmore Falls",
+        "description": "Roman man-made waterfall, among the highest in Europe.",
+        "search": "Cascata delle Marmore"
+      },
+      {
+        "name": "Castelluccio di Norcia",
+        "description": "Plateau that bursts into colour in early summer.",
+        "search": "Castelluccio"
+      },
+      {
+        "name": "Lake Trasimeno",
+        "description": "Lake with islands and villages such as Castiglione del Lago.",
+        "search": "Lago Trasimeno"
+      }
+    ],
+    "experiences": [
+      "The Way of St Francis between Assisi and the Franciscan sanctuaries",
+      "Sagrantino tasting in Montefalco",
+      "Black truffle hunting with lunch in Norcia",
+      "Umbria Jazz in Perugia in July",
+      "Rafting on the Corno river in the Valnerina"
+    ],
+    "food": [
+      "Strangozzi with black truffle and umbricelli pasta",
+      "Porchetta and Norcia cured meats",
+      "Castelluccio lentils and legume soups",
+      "Torta al testo flatbread and Baci Perugina chocolates"
+    ],
+    "gettingAround": [
+      "Trains and buses link the main towns, but services are infrequent",
+      "A car is recommended for villages, wineries and the Valnerina",
+      "Orvieto and Perugia have funiculars or a minimetro up to the centre"
+    ],
+    "tips": [
+      "In Assisi the Basilica requires appropriate dress (shoulders and legs covered)",
+      "Many villages are uphill with parking outside the walls: wear comfortable shoes",
+      "Castelluccio blooms between late June and mid-July: very crowded at weekends"
+    ],
+    "zones": [
+      {
+        "id": "assisi-perugia",
+        "name": "Assisi, Perugia and Spello",
+        "lat": 43.07,
+        "lon": 12.6,
+        "tagline": "The city of St Francis and the Etruscan regional capital.",
+        "description": [
+          "Assisi is one of the most visited spiritual places in the world: the Basilica of St Francis, Santa Chiara, and the Eremo delle Carceri hermitage on Monte Subasio. Its pink-stone streets offer glimpses over the Umbrian valley.",
+          "Perugia, a university town and chocolate capital, has the Fontana Maggiore and the underground Rocca Paolina. Spello, covered in flowers for the Infiorata festival, and Bevagna complete the area."
+        ],
+        "highlights": [
+          {
+            "name": "Basilica of St Francis",
+            "description": "Frescoes by Giotto and Cimabue.",
+            "search": "Basilica di San Francesco (Assisi)"
+          },
+          {
+            "name": "Eremo delle Carceri",
+            "description": "Hermitage in the woods of Monte Subasio.",
+            "search": "Eremo delle Carceri"
+          },
+          {
+            "name": "Fontana Maggiore",
+            "description": "Perugia's medieval heart.",
+            "search": "Fontana Maggiore"
+          },
+          {
+            "name": "Spello",
+            "description": "Village of flowers and the Infiorate.",
+            "search": "Spello"
+          }
+        ],
+        "experiences": [
+          "Guided spiritual visit to Assisi",
+          "Perugina House of Chocolate",
+          "Spello Infiorata (Corpus Christi)"
+        ],
+        "idealFor": "Pilgrims, groups, couples; 2-3 days",
+        "bestPeriod": "April-October"
+      },
+      {
+        "id": "orvieto-todi",
+        "name": "Orvieto and Todi",
+        "lat": 42.72,
+        "lon": 12.2,
+        "tagline": "Towns on the tufa, cathedrals and white wines.",
+        "description": [
+          "Orvieto stands on a tufa cliff: the cathedral with its mosaic façade, St Patrick's Well and underground Orvieto, a maze of Etruscan caves. It is an hour from Rome, ideal even as a day trip.",
+          "Todi, on a hill above the Tiber, has one of the most beautiful medieval squares in Italy. Between the two towns lie Orvieto Classico wineries and Lake Corbara."
+        ],
+        "highlights": [
+          {
+            "name": "Orvieto Cathedral",
+            "description": "Mosaic façade and the San Brizio Chapel.",
+            "search": "Duomo di Orvieto"
+          },
+          {
+            "name": "St Patrick's Well",
+            "description": "Renaissance well with a double-helix staircase.",
+            "search": "Pozzo di San Patrizio"
+          },
+          {
+            "name": "Underground Orvieto",
+            "description": "Etruscan caves and tunnels.",
+            "search": "Orvieto underground"
+          },
+          {
+            "name": "Todi",
+            "description": "Piazza del Popolo and the Temple of the Consolazione.",
+            "search": "Todi"
+          }
+        ],
+        "experiences": [
+          "Underground Orvieto tour",
+          "Orvieto Classico tasting",
+          "Sunset at Civita di Bagnoregio (in Lazio, very close)"
+        ],
+        "idealFor": "Couples, groups from Rome, cultural travellers; 1-2 days",
+        "bestPeriod": "All year round"
+      },
+      {
+        "id": "montefalco-spoleto",
+        "name": "Montefalco, Spoleto and the Sagrantino valley",
+        "lat": 42.85,
+        "lon": 12.65,
+        "tagline": "Italy's most tannic wine and the Festival of the Two Worlds.",
+        "description": [
+          "Montefalco, the 'balcony of Umbria', overlooks a valley of vineyards where Sagrantino is made. Bevagna and Trevi, the village of olive groves, complete a route of art and flavours.",
+          "Spoleto, home of the Festival of the Two Worlds, offers the Rocca Albornoziana, the Ponte delle Torri and a cathedral with frescoes by Filippo Lippi. Nearby are the Clitunno Springs."
+        ],
+        "highlights": [
+          {
+            "name": "Montefalco",
+            "description": "Home of Sagrantino.",
+            "search": "Montefalco"
+          },
+          {
+            "name": "Ponte delle Torri",
+            "description": "Spoleto's medieval bridge-aqueduct.",
+            "search": "Ponte delle Torri"
+          },
+          {
+            "name": "Clitunno Springs",
+            "description": "Spring-fed pool celebrated by poets.",
+            "search": "Fonti del Clitunno"
+          },
+          {
+            "name": "Bevagna",
+            "description": "Medieval village of ancient crafts.",
+            "search": "Bevagna"
+          }
+        ],
+        "experiences": [
+          "Sagrantino tasting",
+          "Olive mill in Trevi in autumn",
+          "Festival of the Two Worlds (June-July)"
+        ],
+        "idealFor": "Wine tourists, couples; 2 days",
+        "bestPeriod": "April-November"
+      },
+      {
+        "id": "valnerina-norcia",
+        "name": "Valnerina, Norcia and Castelluccio",
+        "lat": 42.79,
+        "lon": 13.1,
+        "tagline": "The Sibillini Mountains, truffles and Italy's most famous flowering.",
+        "description": [
+          "The Valnerina is a green valley carved by the Nera river, with Romanesque abbeys and stone villages. Norcia, birthplace of St Benedict and of the norcineria tradition of cured meats, is the centre of the black truffle.",
+          "Above, the Castelluccio plateau in the Monti Sibillini National Park bursts into colour in early summer. To the south lie the Marmore Falls and rafting and canyoning activities."
+        ],
+        "highlights": [
+          {
+            "name": "Pian Grande di Castelluccio",
+            "description": "The lentils in bloom.",
+            "search": "Piano Grande di Castelluccio"
+          },
+          {
+            "name": "Norcia",
+            "description": "Town of St Benedict and truffles.",
+            "search": "Norcia"
+          },
+          {
+            "name": "Marmore Falls",
+            "description": "Spectacular waterfall with set opening times.",
+            "search": "Cascata delle Marmore"
+          },
+          {
+            "name": "Abbey of San Pietro in Valle",
+            "description": "Longobard abbey in the valley.",
+            "search": "Abbazia di San Pietro in Valle"
+          }
+        ],
+        "experiences": [
+          "Black truffle hunting",
+          "Rafting on the Corno",
+          "Paragliding over Castelluccio"
+        ],
+        "idealFor": "Nature, sport, food; 2-3 days",
+        "bestPeriod": "June-July for the flowering; November for truffles"
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Umbria",
+        "days": 7,
+        "route": "Assisi (2) → Perugia (1) → Gubbio (1) → Spoleto (1) → Orvieto (1)",
+        "description": "The region's most beautiful towns at a relaxed pace; it can also be done by train with a few transfers.",
+        "plan": [
+          {
+            "t": "Arrival in Assisi",
+            "a": [
+              "transfer|Arrival in Assisi||Assisi",
+              "alloggio|Hotel in the historic centre||Assisi",
+              "attivita|Basilica of St Francis and Giotto's frescoes|Shoulders and legs must be covered.|Assisi"
+            ]
+          },
+          {
+            "t": "Assisi",
+            "a": [
+              "attivita|Santa Chiara, Rocca Maggiore and the Eremo delle Carceri||Assisi",
+              "attivita|Spello and its flower carpets||Spello"
+            ]
+          },
+          {
+            "t": "Perugia",
+            "a": [
+              "transfer|Transfer to Perugia||Perugia",
+              "alloggio|Hotel in the centre||Perugia",
+              "attivita|Corso Vannucci, the National Gallery and the Rocca Paolina||Perugia",
+              "attivita|Perugina House of Chocolate||Perugia"
+            ]
+          },
+          {
+            "t": "Gubbio",
+            "a": [
+              "transfer|Transfer to Gubbio||Gubbio",
+              "alloggio|Hotel in Gubbio||Gubbio",
+              "attivita|Palazzo dei Consoli and the Monte Ingino cable car||Gubbio"
+            ]
+          },
+          {
+            "t": "Spoleto and Montefalco",
+            "a": [
+              "transfer|Transfer to Spoleto||Spoleto",
+              "attivita|Ponte delle Torri and the cathedral||Spoleto",
+              "attivita|Sagrantino tasting in Montefalco||Montefalco",
+              "alloggio|Hotel in Spoleto||Spoleto"
+            ]
+          },
+          {
+            "t": "Orvieto",
+            "a": [
+              "transfer|Transfer to Orvieto||Orvieto",
+              "attivita|Orvieto Cathedral, St Patrick's Well and underground Orvieto||Orvieto",
+              "alloggio|Hotel in Orvieto||Orvieto"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "treno|Train from Orvieto to Rome or Florence||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Short Way of St Francis",
+        "days": 5,
+        "route": "Assisi (1) → Spello → Foligno → Trevi (1) → Spoleto (2)",
+        "description": "Easy walking stages among olive groves and villages, with luggage transfer.",
+        "plan": [
+          {
+            "t": "Assisi",
+            "a": [
+              "transfer|Arrival in Assisi||Assisi",
+              "alloggio|Hotel in Assisi||Assisi",
+              "attivita|Basilica of St Francis and the pilgrim's credential||Assisi"
+            ]
+          },
+          {
+            "t": "Assisi to Trevi on foot",
+            "a": [
+              "attivita|Walking stage Assisi–Spello–Foligno|About 18 km among olive groves; luggage transferred.|Spello",
+              "attivita|Trevi among the olive trees||Trevi",
+              "alloggio|Hotel in Trevi||Trevi"
+            ]
+          },
+          {
+            "t": "Towards Spoleto",
+            "a": [
+              "attivita|Walking stage Trevi–Clitunno Springs–Spoleto|With the UNESCO Longobard temple.|Clitunno",
+              "alloggio|Hotel in Spoleto||Spoleto"
+            ]
+          },
+          {
+            "t": "Spoleto",
+            "a": [
+              "attivita|Ponte delle Torri and Monteluco|The sacred wood of the first hermits.|Spoleto"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Truffles and the Valnerina",
+        "days": 4,
+        "route": "Norcia (2) → Castelluccio → Marmore Falls (1)",
+        "description": "Cured meats, black truffles, the flowering plateau and Europe's highest man-made waterfall.",
+        "plan": [
+          {
+            "t": "Arrival in Norcia",
+            "a": [
+              "transfer|Arrival in Norcia||Norcia",
+              "alloggio|Farm stay in Norcia||Norcia",
+              "attivita|Norcia and its cured-meat shops|Ham, salami and lentils.|Norcia"
+            ]
+          },
+          {
+            "t": "Truffles and Castelluccio",
+            "a": [
+              "attivita|Black truffle hunting with lunch||Norcia",
+              "attivita|Piano Grande di Castelluccio|In bloom between late June and July.|Castelluccio"
+            ]
+          },
+          {
+            "t": "Valnerina and Marmore",
+            "a": [
+              "attivita|Rafting on the Corno river or Valnerina villages||Valnerina",
+              "attivita|Marmore Falls|Check the times when the water is released.|Terni",
+              "alloggio|Hotel near the falls||Marmore"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "marche": {
+    "name": "Marche",
+    "tagline": "The Conero Riviera, hill villages and the ideal city of Urbino.",
+    "description": [
+      "The Marche is a 'plural' region: clear sea on the Conero Riviera, hills dotted with more than 200 villages, the Sibillini Mountains and Renaissance art cities. Still largely off the mass-tourism track, it offers authenticity and excellent value for money.",
+      "Must-sees: the Ducal Palace of Urbino with the National Gallery of the Marche, the Due Sorelle bay on the Conero, Loreto with the Holy House, the Frasassi Caves, Ascoli Piceno with Piazza del Popolo, Leopardi's Recanati, Gradara and the Sferisterio in Macerata.",
+      "The most requested experiences: a boat trip to the Conero beaches reachable only by sea, a visit to the Frasassi Caves, Verdicchio tasting, olive all'ascolana in a trattoria, open-air opera at the Sferisterio, trekking in the Sibillini.",
+      "Ideal for families, couples and travellers looking for authentic destinations. Recommended length: 4-6 days; it pairs with Umbria, Emilia-Romagna (Rimini-Urbino 1 hour) or Abruzzo.",
+      "The Marche is the 'plural region': the sea of the Conero Riviera and San Benedetto, hills with villages such as Urbino, Recanati and Corinaldo, the Sibillini mountains and the Frasassi caves. It offers excellent value and sells to families (Blue Flag beaches), couples and lovers of art and food; Ancona airport and the Adriatic motorway make it easy to reach."
+    ],
+    "facts": {
+      "capoluogo": "Ancona",
+      "aeroporti": "Ancona Falconara (AOI); Bologna and Pescara as alternatives",
+      "comeArrivare": "Adriatic railway Bologna–Ancona (about 2 hours); A14 motorway; ferries from Ancona to Croatia and Greece",
+      "periodo": "May-September for the beach; April-June and September-October for towns and hills",
+      "clima": "Mediterranean on the coast, cooler and more continental inland and in the mountains",
+      "unesco": "Historic centre of Urbino",
+      "prodotti": "Verdicchio dei Castelli di Jesi, Rosso Conero, olive all'ascolana, ciauscolo salami, vincisgrassi, Acqualagna truffles"
+    },
+    "places": [
+      {
+        "name": "Ducal Palace of Urbino",
+        "description": "Federico da Montefeltro's palace, a symbol of the Renaissance.",
+        "search": "Palazzo Ducale di Urbino"
+      },
+      {
+        "name": "Due Sorelle beach",
+        "description": "Conero beach reachable only by boat.",
+        "search": "Spiaggia delle Due Sorelle"
+      },
+      {
+        "name": "Frasassi Caves",
+        "description": "One of the most spectacular karst systems in Europe.",
+        "search": "Grotte di Frasassi"
+      },
+      {
+        "name": "Sanctuary of Loreto",
+        "description": "Basilica housing the Holy House.",
+        "search": "Santuario della Santa Casa di Loreto"
+      },
+      {
+        "name": "Ascoli Piceno",
+        "description": "Travertine city with one of Italy's most beautiful squares.",
+        "search": "Piazza del Popolo (Ascoli Piceno)"
+      },
+      {
+        "name": "Gradara",
+        "description": "Village with the castle of Paolo and Francesca.",
+        "search": "Gradara"
+      }
+    ],
+    "experiences": [
+      "Boat trip among the Conero bays",
+      "Guided tour of the Frasassi Caves",
+      "Verdicchio tasting in the Castelli di Jesi",
+      "Opera at the Sferisterio in Macerata in summer",
+      "Driving tour of the 'most beautiful villages in Italy'"
+    ],
+    "food": [
+      "Olive all'ascolana and mixed fry",
+      "Vincisgrassi, the Marche lasagne",
+      "Ancona-style brodetto fish soup and wild Conero mussels",
+      "Ciauscolo and pit-aged fossa cheese"
+    ],
+    "gettingAround": [
+      "Trains along the Adriatic coast; slower connections inland",
+      "A car is essential for villages, hills and the Sibillini",
+      "Shuttles and boats to the Conero beaches in summer"
+    ],
+    "tips": [
+      "The finest Conero beaches have limited access: arrive early or by boat",
+      "Frasassi can only be visited on a guided tour at set times",
+      "Excellent value for money at farm stays and restaurants"
+    ],
+    "zones": [
+      {
+        "id": "conero",
+        "name": "Conero Riviera",
+        "lat": 43.53,
+        "lon": 13.6,
+        "tagline": "White cliffs, crystal-clear sea and villages on the promontory.",
+        "description": [
+          "Monte Conero plunges into the Adriatic with white cliffs and pebble bays: Portonovo with its Romanesque church, Sirolo and Numana, villages with terraces over the sea. The Due Sorelle beach can only be reached by boat.",
+          "Behind, the Conero Park offers panoramic trails and Rosso Conero vineyards. Loreto, with the Holy House, is a few kilometres away."
+        ],
+        "highlights": [
+          {
+            "name": "Sirolo",
+            "description": "Village with a viewpoint over the sea.",
+            "search": "Sirolo"
+          },
+          {
+            "name": "Portonovo",
+            "description": "Bay with a Romanesque church and a tower.",
+            "search": "Portonovo"
+          },
+          {
+            "name": "Due Sorelle",
+            "description": "Beach reachable by sea.",
+            "search": "Spiaggia delle Due Sorelle"
+          },
+          {
+            "name": "Loreto",
+            "description": "Sanctuary of the Holy House.",
+            "search": "Loreto"
+          }
+        ],
+        "experiences": [
+          "Boat to the Due Sorelle",
+          "Wild mussels in Portonovo",
+          "Trekking on Monte Conero"
+        ],
+        "idealFor": "Families, couples, beach; 3-5 days",
+        "bestPeriod": "June-September"
+      },
+      {
+        "id": "urbino-montefeltro",
+        "name": "Urbino and Montefeltro",
+        "lat": 43.72,
+        "lon": 12.64,
+        "tagline": "The ideal Renaissance city and Piero della Francesca's landscapes.",
+        "description": [
+          "Urbino, a UNESCO World Heritage Site, is the city of Raphael and Federico da Montefeltro: the Ducal Palace holds masterpieces such as Piero della Francesca's Flagellation. The city is lively thanks to its university.",
+          "The surrounding Montefeltro offers fortresses and landscapes that appear in the backgrounds of Renaissance paintings, Acqualagna with its white truffles and the Furlo Gorge."
+        ],
+        "highlights": [
+          {
+            "name": "Ducal Palace",
+            "description": "National Gallery of the Marche.",
+            "search": "Palazzo Ducale di Urbino"
+          },
+          {
+            "name": "Raphael's birthplace",
+            "description": "The painter's house in Urbino.",
+            "search": "Casa natale di Raffaello"
+          },
+          {
+            "name": "Furlo Gorge",
+            "description": "Canyon with a Roman tunnel.",
+            "search": "Gola del Furlo"
+          },
+          {
+            "name": "Gradara",
+            "description": "Medieval fortress.",
+            "search": "Gradara"
+          }
+        ],
+        "experiences": [
+          "Guided tour of the Ducal Palace",
+          "Acqualagna truffle fair (October-November)",
+          "Route of Piero's 'balconies'"
+        ],
+        "idealFor": "Culture, couples; 1-2 days",
+        "bestPeriod": "April-November"
+      },
+      {
+        "id": "frasassi-jesi",
+        "name": "Frasassi and the Castelli di Jesi",
+        "lat": 43.45,
+        "lon": 13.0,
+        "tagline": "Spectacular caves and Verdicchio hills.",
+        "description": [
+          "The Frasassi Caves are one of the most beautiful karst systems in Europe: the Abisso Ancona chamber could hold Milan Cathedral. Nearby is Valadier's little temple set into the rock.",
+          "The hills of the Castelli di Jesi are Verdicchio country: fortified villages such as Staffolo, Cupramontana and Morro d'Alba, and Jesi with its Pergolesi theatre."
+        ],
+        "highlights": [
+          {
+            "name": "Frasassi Caves",
+            "description": "Guided tour among giant stalactites.",
+            "search": "Grotte di Frasassi"
+          },
+          {
+            "name": "Valadier Temple",
+            "description": "Neoclassical temple inside a cave.",
+            "search": "Tempio del Valadier"
+          },
+          {
+            "name": "Jesi",
+            "description": "City of Frederick II and Verdicchio.",
+            "search": "Jesi"
+          },
+          {
+            "name": "Fabriano",
+            "description": "Paper-making town with its Paper Museum.",
+            "search": "Fabriano"
+          }
+        ],
+        "experiences": [
+          "Caving route at Frasassi",
+          "Verdicchio tasting",
+          "Paper-making workshop in Fabriano"
+        ],
+        "idealFor": "Families, school groups, wine tourists; 1-2 days",
+        "bestPeriod": "All year round"
+      },
+      {
+        "id": "ascoli-sibillini",
+        "name": "Ascoli Piceno and the Sibillini Mountains",
+        "lat": 42.86,
+        "lon": 13.4,
+        "tagline": "Travertine city and mountains of legend.",
+        "description": [
+          "Ascoli Piceno is an elegant travertine city, with Piazza del Popolo and the Caffè Meletti, birthplace of olive all'ascolana. In August the Quintana pageant brings the Middle Ages back to life.",
+          "The Sibillini Mountains, a national park between the Marche and Umbria, offer Lake Pilato, the Infernaccio Gorge and villages such as Montemonaco. On the coast are San Benedetto del Tronto and Grottammare."
+        ],
+        "highlights": [
+          {
+            "name": "Piazza del Popolo, Ascoli",
+            "description": "A travertine drawing room.",
+            "search": "Piazza del Popolo (Ascoli Piceno)"
+          },
+          {
+            "name": "Infernaccio Gorge",
+            "description": "Canyon in the Sibillini.",
+            "search": "Gola dell'Infernaccio"
+          },
+          {
+            "name": "Lake Pilato",
+            "description": "Glacial lake beneath Monte Vettore.",
+            "search": "Lago di Pilato"
+          },
+          {
+            "name": "Grottammare",
+            "description": "Old village by the sea.",
+            "search": "Grottammare"
+          }
+        ],
+        "experiences": [
+          "Olive all'ascolana cooking class",
+          "Trek to Lake Pilato",
+          "Ascoli's Quintana (August)"
+        ],
+        "idealFor": "Nature, food, families; 2-3 days",
+        "bestPeriod": "May-October"
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Conero and villages",
+        "days": 7,
+        "route": "Sirolo or Numana (4) → Loreto and Recanati (1) → Frasassi Caves (1)",
+        "description": "The white bays of the Conero, the Sanctuary of Loreto, Leopardi and Italy's most spectacular caves.",
+        "plan": [
+          {
+            "t": "Arrival on the Conero",
+            "a": [
+              "transfer|Arrival in Sirolo or Numana|20 minutes from Ancona airport.|Sirolo",
+              "alloggio|Hotel or residence on the Conero||Sirolo",
+              "attivita|Sirolo's piazzetta and viewpoint||Sirolo"
+            ]
+          },
+          {
+            "t": "Due Sorelle beach",
+            "a": [
+              "traghetto|Boat to the Due Sorelle beach|Reachable only by sea.|Conero"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|San Michele and Sassi Neri beaches||Sirolo"
+            ]
+          },
+          {
+            "t": "Portonovo",
+            "a": [
+              "attivita|Portonovo bay and Romanesque church||Portonovo",
+              "ristorante|Wild mussels||Portonovo"
+            ]
+          },
+          {
+            "t": "Loreto and Recanati",
+            "a": [
+              "attivita|Sanctuary of the Holy House of Loreto||Loreto",
+              "attivita|Recanati and Leopardi's house||Recanati",
+              "alloggio|Hotel in Recanati||Recanati"
+            ]
+          },
+          {
+            "t": "Frasassi",
+            "a": [
+              "attivita|Frasassi Caves|Guided tour of about 75 minutes.|Genga",
+              "attivita|Valadier Temple||Genga",
+              "alloggio|Hotel in the Fabriano area||Fabriano"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Urbino and Montefeltro",
+        "days": 4,
+        "route": "Urbino (2) → Gradara (1) → Pesaro (1)",
+        "description": "Federico da Montefeltro's Ducal Palace, the castle of Paolo and Francesca and Rossini's city.",
+        "plan": [
+          {
+            "t": "Urbino",
+            "a": [
+              "transfer|Arrival in Urbino||Urbino",
+              "alloggio|Hotel in the historic centre||Urbino",
+              "attivita|Ducal Palace and National Gallery of the Marche||Urbino"
+            ]
+          },
+          {
+            "t": "Urbino and Montefeltro",
+            "a": [
+              "attivita|Raphael's birthplace||Urbino",
+              "attivita|San Leo and its fortress|The village loved by Dante.|San Leo"
+            ]
+          },
+          {
+            "t": "Gradara",
+            "a": [
+              "transfer|Transfer to Gradara||Gradara",
+              "alloggio|Hotel in Gradara||Gradara",
+              "attivita|Gradara Fortress, the castle of Paolo and Francesca||Gradara"
+            ]
+          },
+          {
+            "t": "Pesaro and departure",
+            "a": [
+              "attivita|Pesaro, Rossini's city|Seafront and Pomodoro's Sphere.|Pesaro",
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Sibillini and Piceno",
+        "days": 6,
+        "route": "Ascoli Piceno (2) → Sibillini (2) → San Benedetto (1)",
+        "description": "Piazza del Popolo and olive all'ascolana, trekking in the Sibillini and a final stop by the sea.",
+        "plan": [
+          {
+            "t": "Ascoli Piceno",
+            "a": [
+              "transfer|Arrival in Ascoli Piceno||Ascoli Piceno",
+              "alloggio|Hotel in the centre||Ascoli Piceno",
+              "attivita|Piazza del Popolo and Caffè Meletti||Ascoli Piceno",
+              "ristorante|Olive all'ascolana||Ascoli Piceno"
+            ]
+          },
+          {
+            "t": "Ascoli",
+            "a": [
+              "attivita|Travertine centre and the district of towers||Ascoli Piceno",
+              "attivita|Offida and its bobbin lace||Offida"
+            ]
+          },
+          {
+            "t": "Sibillini",
+            "a": [
+              "transfer|Transfer to the Sibillini Mountains||Sibillini",
+              "alloggio|Farm stay in the Sibillini||Sibillini",
+              "attivita|Infernaccio Gorge|Trail between rock walls.|Montefortino"
+            ]
+          },
+          {
+            "t": "Sibillini",
+            "a": [
+              "attivita|Lake Pilato or a hike up Monte Vettore||Sibillini"
+            ]
+          },
+          {
+            "t": "San Benedetto",
+            "a": [
+              "transfer|Transfer to San Benedetto del Tronto||San Benedetto",
+              "attivita|Palm-lined seafront and brodetto||San Benedetto",
+              "alloggio|Seafront hotel||San Benedetto"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "lazio": {
+    "name": "Lazio",
+    "tagline": "Eternal Rome and a surrounding region waiting to be discovered.",
+    "description": [
+      "Lazio is Rome, the city with the greatest artistic heritage in the world, but much more besides: the villas of Tivoli, the Etruscan necropolises, the volcanic lakes of the Castelli Romani, villages such as Civita di Bagnoregio, the Pontine Islands and the Circeo coast.",
+      "Must-sees: the Colosseum, the Roman Forum and the Palatine, the Pantheon, the Vatican Museums and the Sistine Chapel, St Peter's, the Trevi Fountain, the Borghese Gallery and Trastevere; outside the city, Villa d'Este and Hadrian's Villa in Tivoli, Ostia Antica, Civita di Bagnoregio, Ponza and Sperlonga.",
+      "The most requested experiences: private visits to the Vatican before opening time, the Colosseum underground, carbonara and cacio e pepe classes, Vespa or golf-cart tours, trips to the Castelli Romani with fraschette taverns and wine, beach days in Sperlonga or boat trips around Ponza.",
+      "Ideal for everyone: couples, families, groups, pilgrims, study trips. Recommended length: 3-5 days in Rome plus 1-3 in the surroundings; it pairs with Tuscany, Umbria or Campania (Naples is 1h10 by train).",
+      "Lazio is not just Rome: besides the capital with the Vatican, the Colosseum and districts such as Trastevere, the region offers Tivoli with Villa d'Este and Hadrian's Villa, the Castelli Romani, the Tuscia with Viterbo and Civita di Bagnoregio, the coast of Sperlonga and Gaeta and the Pontine Islands. For Rome it is best to sell timed tickets for the Vatican Museums and the Colosseum and to choose central hotels; day trips add value to stays of 4-5 nights."
+    ],
+    "facts": {
+      "capoluogo": "Rome",
+      "aeroporti": "Rome Fiumicino (FCO), Rome Ciampino (CIA)",
+      "comeArrivare": "High-speed rail hub (Milan 3 hours, Naples 1h10, Florence 1h30); A1 motorway and the GRA ring road",
+      "periodo": "March-June and September-November; July-August are very hot",
+      "clima": "Mediterranean: hot, dry summers and mild winters",
+      "unesco": "Historic centre of Rome and Vatican City, Hadrian's Villa and Villa d'Este in Tivoli, Etruscan necropolises of Cerveteri and Tarquinia, Via Appia Antica",
+      "prodotti": "Pecorino Romano, Roman-style artichokes, Ariccia porchetta, Frascati, Cesanese"
+    },
+    "places": [
+      {
+        "name": "Colosseum",
+        "description": "The largest amphitheatre of the Roman world, with its arena and underground.",
+        "search": "Colosseo"
+      },
+      {
+        "name": "Vatican Museums",
+        "description": "The Sistine Chapel, the Raphael Rooms and the papal collections.",
+        "search": "Musei Vaticani"
+      },
+      {
+        "name": "Pantheon",
+        "description": "The best-preserved Roman temple, with its dome open to the sky.",
+        "search": "Pantheon (Roma)"
+      },
+      {
+        "name": "Villa d'Este",
+        "description": "Renaissance gardens with hundreds of fountains in Tivoli.",
+        "search": "Villa d'Este"
+      },
+      {
+        "name": "Civita di Bagnoregio",
+        "description": "The 'dying town', a village on a spur of tufa.",
+        "search": "Civita di Bagnoregio"
+      },
+      {
+        "name": "Sperlonga",
+        "description": "White village perched above the sea, with the Villa of Tiberius.",
+        "search": "Sperlonga"
+      }
+    ],
+    "experiences": [
+      "Early entry to the Vatican Museums ahead of the crowds",
+      "Visit to the Colosseum underground and arena",
+      "Roman cooking class with handmade pasta",
+      "Vespa or golf-cart tour at sunset",
+      "Trip to the Castelli Romani with lunch in a fraschetta"
+    ],
+    "food": [
+      "Carbonara, cacio e pepe, amatriciana and gricia",
+      "Jewish-style and Roman-style artichokes",
+      "Supplì, pizza by the slice and maritozzo with cream",
+      "Ariccia porchetta and Castelli wine"
+    ],
+    "gettingAround": [
+      "Limited but useful metro; buses, trams and taxis; many central sights are within walking distance",
+      "Regional trains to Tivoli, Ostia, Orvieto and the Castelli",
+      "Ferries from Anzio, Terracina and Formia to the Pontine Islands"
+    ],
+    "tips": [
+      "Book the Vatican, the Colosseum and the Borghese Gallery (compulsory) online",
+      "In the basilicas shoulders and knees must be covered",
+      "Watch out for pickpockets on bus 64 and in crowded places"
+    ],
+    "zones": [
+      {
+        "id": "roma",
+        "name": "Rome",
+        "lat": 41.9,
+        "lon": 12.49,
+        "tagline": "The Eternal City: three thousand years of history in every street.",
+        "description": [
+          "Rome is a museum spread across a city: ancient Rome with the Colosseum, the Forums and the Palatine; Baroque Rome with Piazza Navona, the Trevi Fountain and the Spanish Steps; Christian Rome with St Peter's and the great basilicas. Trastevere and Monti are the liveliest districts in the evening.",
+          "Alongside the great classics are lesser-known gems: the Borghese Gallery, the Coppedè quarter, the Aventine with the Knights of Malta keyhole, and the Via Appia Antica with its catacombs, best explored by bike."
+        ],
+        "highlights": [
+          {
+            "name": "Colosseum and Roman Forum",
+            "description": "The heart of ancient Rome.",
+            "search": "Foro Romano"
+          },
+          {
+            "name": "St Peter's Basilica",
+            "description": "Michelangelo's dome and the Pietà.",
+            "search": "Basilica di San Pietro"
+          },
+          {
+            "name": "Trevi Fountain",
+            "description": "The world's most famous Baroque fountain.",
+            "search": "Fontana di Trevi"
+          },
+          {
+            "name": "Borghese Gallery",
+            "description": "Bernini and Caravaggio in a villa.",
+            "search": "Galleria Borghese"
+          },
+          {
+            "name": "Via Appia Antica",
+            "description": "Roman road with catacombs, now UNESCO-listed.",
+            "search": "Via Appia Antica"
+          }
+        ],
+        "experiences": [
+          "Exclusive opening of the Vatican",
+          "Food tour in Trastevere",
+          "Cycling on the Appia Antica"
+        ],
+        "idealFor": "Everyone; 3-5 days",
+        "bestPeriod": "March-June, September-November"
+      },
+      {
+        "id": "tivoli-castelli",
+        "name": "Tivoli and the Castelli Romani",
+        "lat": 41.8,
+        "lon": 12.7,
+        "tagline": "Imperial and Renaissance villas, volcanic lakes and wine.",
+        "description": [
+          "Tivoli holds two UNESCO sites: Hadrian's Villa, the Emperor Hadrian's residence, and Villa d'Este with its fountain gardens. It is a perfect day trip from Rome.",
+          "The Castelli Romani are villages on the Alban Hills: Castel Gandolfo on Lake Albano, Frascati with its Tusculan villas, Ariccia with its porchetta, Nemi with its wild strawberries. Fraschette taverns and Frascati wine do the rest."
+        ],
+        "highlights": [
+          {
+            "name": "Hadrian's Villa",
+            "description": "Imperial residence with the Canopus.",
+            "search": "Villa Adriana"
+          },
+          {
+            "name": "Villa d'Este",
+            "description": "Garden of fountains.",
+            "search": "Villa d'Este"
+          },
+          {
+            "name": "Castel Gandolfo",
+            "description": "Papal palace on Lake Albano.",
+            "search": "Castel Gandolfo"
+          },
+          {
+            "name": "Nemi",
+            "description": "Lakeside village of wild strawberries.",
+            "search": "Nemi"
+          }
+        ],
+        "experiences": [
+          "Lunch in a fraschetta in Ariccia",
+          "Papal gardens of Castel Gandolfo",
+          "Frascati tasting"
+        ],
+        "idealFor": "Day trips from Rome, groups, families; 1-2 days",
+        "bestPeriod": "April-October"
+      },
+      {
+        "id": "tuscia",
+        "name": "Tuscia and Lake Bolsena",
+        "lat": 42.5,
+        "lon": 12.0,
+        "tagline": "Etruscans, tufa villages and Europe's largest volcanic lake.",
+        "description": [
+          "The Tuscia, in northern Lazio, is Etruscan land: the UNESCO necropolises of Tarquinia and Cerveteri with their painted tombs, Tuscania, and Viterbo with the Papal Palace. Civita di Bagnoregio, suspended on a tufa crag, is among the most photographed villages in Italy.",
+          "Lake Bolsena, of volcanic origin, has villages such as Capodimonte and Marta; nearby are the Park of the Monsters in Bomarzo, Villa Lante and the free hot springs of Viterbo."
+        ],
+        "highlights": [
+          {
+            "name": "Civita di Bagnoregio",
+            "description": "Village reachable only by a footbridge.",
+            "search": "Civita di Bagnoregio"
+          },
+          {
+            "name": "Tarquinia Necropolis",
+            "description": "Painted Etruscan tombs.",
+            "search": "Necropoli dei Monterozzi"
+          },
+          {
+            "name": "Park of the Monsters",
+            "description": "The Sacred Wood of Bomarzo.",
+            "search": "Parco dei Mostri"
+          },
+          {
+            "name": "Lake Bolsena",
+            "description": "Volcanic lake with islands.",
+            "search": "Lago di Bolsena"
+          }
+        ],
+        "experiences": [
+          "Civita at sunset",
+          "Free Bullicame hot springs",
+          "Boat to Bisentina island"
+        ],
+        "idealFor": "Couples, cultural travellers, those combining Lazio and Tuscany; 2-3 days",
+        "bestPeriod": "April-October"
+      },
+      {
+        "id": "riviera-di-ulisse",
+        "name": "Riviera di Ulisse and the Pontine Islands",
+        "lat": 41.15,
+        "lon": 13.2,
+        "tagline": "Sperlonga, Gaeta, Circeo and the sea of Ponza.",
+        "description": [
+          "Lazio's southern coast is a surprise: the Circeo Park with dunes and coastal lakes, Terracina with the Temple of Jupiter, Sperlonga, a white village perched above the sea, and Gaeta with the Montagna Spaccata.",
+          "From Terracina, Formia and Anzio ferries leave for Ponza and Ventotene, volcanic islands with coves, caves and clear waters, perfect by boat."
+        ],
+        "highlights": [
+          {
+            "name": "Sperlonga",
+            "description": "White village and beaches.",
+            "search": "Sperlonga"
+          },
+          {
+            "name": "Ponza",
+            "description": "Island of coves and Chiaia di Luna.",
+            "search": "Ponza"
+          },
+          {
+            "name": "Montagna Spaccata",
+            "description": "Sanctuary in the split rock at Gaeta.",
+            "search": "Montagna Spaccata"
+          },
+          {
+            "name": "Circeo National Park",
+            "description": "Promontory, dunes and lakes.",
+            "search": "Parco nazionale del Circeo"
+          }
+        ],
+        "experiences": [
+          "Tour of Ponza by traditional gozzo boat",
+          "Tiella of Gaeta",
+          "Trek to Circe's Peak"
+        ],
+        "idealFor": "Beach, couples, groups of friends; 3-5 days",
+        "bestPeriod": "June-September"
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Rome",
+        "days": 5,
+        "route": "Rome (4)",
+        "description": "The Colosseum and Forums, the Vatican, the Pantheon and Trastevere, with skip-the-line tickets booked.",
+        "plan": [
+          {
+            "t": "Arrival in Rome",
+            "a": [
+              "treno|Arrival at Roma Termini or Fiumicino||Rome",
+              "alloggio|Hotel in the centre|Monti, Pantheon or Trastevere areas.|Rome",
+              "attivita|Trevi Fountain, the Pantheon and Piazza Navona||Rome",
+              "ristorante|Cacio e pepe and carbonara||Rome"
+            ]
+          },
+          {
+            "t": "Ancient Rome",
+            "a": [
+              "attivita|Colosseum, Roman Forum and Palatine|Timed ticket, best with a guide.|Rome",
+              "attivita|Capitoline Hill and the Mouth of Truth||Rome"
+            ]
+          },
+          {
+            "t": "The Vatican",
+            "a": [
+              "attivita|Vatican Museums and Sistine Chapel|Timed skip-the-line ticket.|Vatican City",
+              "attivita|St Peter's Basilica and dome||Vatican City",
+              "attivita|Castel Sant'Angelo at sunset||Rome"
+            ]
+          },
+          {
+            "t": "Trastevere and Villa Borghese",
+            "a": [
+              "attivita|Borghese Gallery|Bernini and Caravaggio: booking compulsory.|Rome",
+              "attivita|Trastevere and the Janiculum||Rome"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport or station||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Rome and surroundings",
+        "days": 7,
+        "route": "Rome (3) → Tivoli (1) → Castelli Romani (1) → Civita di Bagnoregio (1)",
+        "description": "Renaissance and imperial villas, Castelli wine and the suspended village of the Tuscia.",
+        "plan": [
+          {
+            "t": "Arrival in Rome",
+            "a": [
+              "treno|Arrival in Rome||Rome",
+              "alloggio|Hotel in the centre||Rome",
+              "attivita|Historic centre: Trevi, Pantheon, Navona||Rome"
+            ]
+          },
+          {
+            "t": "Ancient Rome",
+            "a": [
+              "attivita|Colosseum, Forums and Palatine||Rome"
+            ]
+          },
+          {
+            "t": "The Vatican",
+            "a": [
+              "attivita|Vatican Museums and St Peter's||Vatican City"
+            ]
+          },
+          {
+            "t": "Tivoli",
+            "a": [
+              "transfer|Transfer to Tivoli|40 minutes.|Tivoli",
+              "attivita|Villa d'Este and its fountains||Tivoli",
+              "attivita|Hadrian's Villa|The emperor's UNESCO villa.|Tivoli",
+              "alloggio|Hotel in Tivoli||Tivoli"
+            ]
+          },
+          {
+            "t": "Castelli Romani",
+            "a": [
+              "attivita|Frascati and wine tasting||Frascati",
+              "attivita|Lake Nemi and Castel Gandolfo||Castelli Romani",
+              "ristorante|Ariccia porchetta in a fraschetta||Ariccia",
+              "alloggio|Hotel in the Castelli||Castelli Romani"
+            ]
+          },
+          {
+            "t": "Civita di Bagnoregio",
+            "a": [
+              "transfer|Transfer to the Tuscia||Tuscia",
+              "attivita|Civita di Bagnoregio, the dying town||Civita di Bagnoregio",
+              "alloggio|Hotel in the Tuscia||Viterbo"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "attivita|Viterbo and the medieval San Pellegrino quarter||Viterbo",
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Riviera di Ulisse and Ponza",
+        "days": 7,
+        "route": "Sperlonga (2) → Gaeta (1) → Ponza (3)",
+        "description": "Beaches and white villages of southern Lazio, then the island of Ponza by boat.",
+        "plan": [
+          {
+            "t": "Sperlonga",
+            "a": [
+              "transfer|Arrival in Sperlonga||Sperlonga",
+              "alloggio|Seafront hotel||Sperlonga",
+              "attivita|Sperlonga's white village and beach||Sperlonga"
+            ]
+          },
+          {
+            "t": "Sperlonga",
+            "a": [
+              "attivita|Grotto of Tiberius and the archaeological museum||Sperlonga",
+              "attivita|Sea and sunset on the beach||Sperlonga"
+            ]
+          },
+          {
+            "t": "Gaeta",
+            "a": [
+              "transfer|Transfer to Gaeta||Gaeta",
+              "alloggio|Hotel in Gaeta||Gaeta",
+              "attivita|Montagna Spaccata and the medieval quarter||Gaeta",
+              "ristorante|Tiella of Gaeta||Gaeta"
+            ]
+          },
+          {
+            "t": "Ponza",
+            "a": [
+              "traghetto|Hydrofoil from Formia or Terracina to Ponza||Ponza",
+              "alloggio|Hotel in Ponza||Ponza",
+              "attivita|The harbour and Chiaia di Luna||Ponza"
+            ]
+          },
+          {
+            "t": "Ponza",
+            "a": [
+              "traghetto|Boat trip around the island|Sea stacks, Pilate's Grottoes and Cala Feola.|Ponza"
+            ]
+          },
+          {
+            "t": "Palmarola",
+            "a": [
+              "traghetto|Excursion to Palmarola||Palmarola"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "traghetto|Hydrofoil and return journey||"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
