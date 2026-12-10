@@ -1909,5 +1909,427 @@
         ]
       }
     ]
+  },
+  "calabria": {
+    "name": "Calabria",
+    "tagline": "Crystal-clear sea, Tropea and wild mountains: the most authentic South.",
+    "description": [
+      "Calabria is a peninsula between the Tyrrhenian and the Ionian, with 800 kilometres of coastline and mountains that almost reach the sea: the Sila, Aspromonte and Pollino. The beaches of the Coast of the Gods, the old town of Tropea perched above the sea and Scilla are among the best-loved images of the South.",
+      "Must-sees: Tropea and Capo Vaticano, Pizzo with the little Piedigrotta church, Scilla and Chianalea, the Riace Bronzes at the Reggio Calabria Museum, Gerace, the Sila and its lakes, Le Castella, Stilo with its Byzantine Cattolica and the Riviera dei Cedri.",
+      "The best experiences: a boat trip along the Coast of the Gods, a Pizzo tartufo ice cream at a café on the viewpoint, swordfish fishing in Scilla, trekking in the Sila and Aspromonte, tastings of 'nduja and Tropea red onion, and Reggio's seafront with views of Etna.",
+      "Ideal for families, couples and those looking for sea and affordable prices. Recommended length: 5-8 days; it pairs with Sicily (ferry from Villa San Giovanni) or with Basilicata.",
+      "Calabria sells on its sea and its nature: the Coast of the Gods with Tropea and Capo Vaticano, Scilla and the Costa Viola, the Ionian coast with Le Castella, the Sila, Aspromonte and Pollino parks, and the Riace Bronzes in Reggio. It is ideal for families and couples in summer, with excellent value for money; there are direct flights to Lamezia and Reggio, and the Aeolian Islands are a short hop from Tropea."
+    ],
+    "facts": {
+      "capoluogo": "Catanzaro",
+      "aeroporti": "Lamezia Terme (SUF), Reggio Calabria (REG), Crotone (CRV)",
+      "comeArrivare": "Trains from Rome and Naples along the Tyrrhenian (Rome–Lamezia about 4 hours); A2 motorway",
+      "periodo": "June-September for the beach; May and October are quieter",
+      "clima": "Hot Mediterranean on the coasts, cool and snowy in the Sila and Aspromonte",
+      "unesco": "Ancient beech forests of the Pollino; no cultural sites yet, but several candidates",
+      "prodotti": "Spilinga 'nduja, Tropea red onion, bergamot, liquorice, chilli peppers, Cirò, Pizzo tartufo ice cream"
+    },
+    "places": [
+      {
+        "name": "Tropea",
+        "description": "Old town perched above the sea and Santa Maria dell'Isola.",
+        "search": "Tropea"
+      },
+      {
+        "name": "Scilla",
+        "description": "Chianalea fishing quarter and Ruffo Castle.",
+        "search": "Scilla"
+      },
+      {
+        "name": "Riace Bronzes",
+        "description": "Greek statues at the Archaeological Museum of Reggio Calabria.",
+        "search": "Bronzi di Riace"
+      },
+      {
+        "name": "Pizzo",
+        "description": "Piedigrotta church carved into the tufa and tartufo ice cream.",
+        "search": "Pizzo"
+      },
+      {
+        "name": "Le Castella",
+        "description": "Aragonese castle on the Ionian Sea.",
+        "search": "Le Castella"
+      },
+      {
+        "name": "Gerace",
+        "description": "Medieval village with a Norman cathedral.",
+        "search": "Gerace"
+      }
+    ],
+    "experiences": [
+      "Boat trip from Tropea to Capo Vaticano",
+      "Pizzo tartufo ice cream on the viewpoint",
+      "Trip out on the swordfish boats with their walkways in Scilla",
+      "Trekking in the Sila among the Giants of the Sila",
+      "'Nduja workshop in Spilinga"
+    ],
+    "food": [
+      "'Nduja, soppressata and Tropea onion",
+      "Swordfish alla ghiotta and anchovies",
+      "Fileja and maccheroni al ferretto",
+      "Pizzo tartufo and Rossano liquorice"
+    ],
+    "gettingAround": [
+      "A car is recommended; coastal roads are scenic but slow",
+      "Regional trains along the Tyrrhenian",
+      "Ferries to Sicily and, in summer, to the Aeolian Islands from Tropea"
+    ],
+    "tips": [
+      "In August beaches are crowded: June and September are better",
+      "The Aeolian Islands can be reached on a day trip from Tropea",
+      "Excellent, reasonably priced seafood restaurants"
+    ],
+    "zones": [
+      {
+        "id": "costa-degli-dei",
+        "name": "Coast of the Gods",
+        "lat": 38.68,
+        "lon": 15.9,
+        "tagline": "Tropea, Capo Vaticano and Calabria's most beautiful sea.",
+        "description": [
+          "Between Pizzo and Nicotera, the Coast of the Gods alternates cliffs and white sandy beaches on turquoise water. Tropea, with its old town perched above the sea and the sanctuary of Santa Maria dell'Isola, is the queen.",
+          "Capo Vaticano has bays such as Grotticelle, among the most beautiful in Italy; Pizzo is famous for the Piedigrotta church and its tartufo ice cream."
+        ],
+        "highlights": [
+          {
+            "name": "Tropea",
+            "description": "The viewpoint and Santa Maria dell'Isola.",
+            "search": "Tropea"
+          },
+          {
+            "name": "Grotticelle beach",
+            "description": "Bay at Capo Vaticano.",
+            "search": "Capo Vaticano"
+          },
+          {
+            "name": "Piedigrotta church",
+            "description": "Church carved into the tufa at Pizzo.",
+            "search": "Chiesa di Piedigrotta"
+          },
+          {
+            "name": "Briatico",
+            "description": "Coves and a tower by the sea.",
+            "search": "Briatico"
+          }
+        ],
+        "experiences": [
+          "Sunset boat trip",
+          "Trip to the Aeolian Islands from Tropea",
+          "Dinner with red onion and 'nduja"
+        ],
+        "idealFor": "Families, couples, beach; 4-7 days",
+        "bestPeriod": "June-September"
+      },
+      {
+        "id": "reggio-scilla",
+        "name": "Reggio Calabria and the Costa Viola",
+        "lat": 38.2,
+        "lon": 15.7,
+        "tagline": "The Riace Bronzes, Scilla and the Strait of Messina.",
+        "description": [
+          "Reggio Calabria has the Lungomare Falcomatà, called 'the most beautiful kilometre in Italy', with views of Sicily and Etna. The National Archaeological Museum houses the Riace Bronzes.",
+          "The Costa Viola, to the north, takes its name from the colours of the sea at sunset: Scilla with the Chianalea fishing quarter, Bagnara and Palmi."
+        ],
+        "highlights": [
+          {
+            "name": "Reggio Archaeological Museum",
+            "description": "The Riace Bronzes.",
+            "search": "Museo archeologico nazionale di Reggio Calabria"
+          },
+          {
+            "name": "Chianalea",
+            "description": "Scilla's fishing quarter.",
+            "search": "Chianalea"
+          },
+          {
+            "name": "Lungomare Falcomatà",
+            "description": "Promenade on the Strait.",
+            "search": "Lungomare Falcomatà"
+          },
+          {
+            "name": "Ruffo Castle",
+            "description": "Castle on the rock of Scilla.",
+            "search": "Castello Ruffo di Scilla"
+          }
+        ],
+        "experiences": [
+          "Swordfish in Scilla",
+          "Sunset over the Strait",
+          "Excursion into the Aspromonte"
+        ],
+        "idealFor": "Culture and sea, a stop on the way to Sicily; 2-3 days",
+        "bestPeriod": "May-October"
+      },
+      {
+        "id": "sila",
+        "name": "The Sila and Cosenza",
+        "lat": 39.3,
+        "lon": 16.5,
+        "tagline": "Italy's great forest, lakes and a lively old town.",
+        "description": [
+          "The Sila is a plateau of Calabrian pine forests, lakes such as Arvo and Cecita, villages such as Camigliatello and the Giants of the Sila reserve with centuries-old trees. In winter you ski; in summer you walk and go canoeing.",
+          "Cosenza has an old town with its cathedral and Swabian castle and an open-air museum along Corso Mazzini. Further north is Rossano with the Codex Purpureus and its liquorice."
+        ],
+        "highlights": [
+          {
+            "name": "Giants of the Sila",
+            "description": "Centuries-old pines over 40 metres tall.",
+            "search": "Giganti della Sila"
+          },
+          {
+            "name": "Lake Arvo",
+            "description": "Mountain lake at Lorica.",
+            "search": "Lago Arvo"
+          },
+          {
+            "name": "Camigliatello Silano",
+            "description": "Mountain resort.",
+            "search": "Camigliatello Silano"
+          },
+          {
+            "name": "Rossano",
+            "description": "The Codex Purpureus and the liquorice museum.",
+            "search": "Rossano"
+          }
+        ],
+        "experiences": [
+          "Trekking in the forest",
+          "Amarelli Liquorice Museum",
+          "Sila mushrooms and cheeses"
+        ],
+        "idealFor": "Nature, families, groups; 2-3 days",
+        "bestPeriod": "May-October; winter for skiing"
+      },
+      {
+        "id": "ionio-calabrese",
+        "name": "Ionian coast: Le Castella, Gerace and Stilo",
+        "lat": 38.9,
+        "lon": 16.9,
+        "tagline": "Castles by the sea, Byzantine villages and Magna Graecia.",
+        "description": [
+          "On the Ionian coast you find Le Castella, with its Aragonese fortress on the water, Capo Colonna with the only surviving column of the Temple of Hera, and Crotone, an ancient Greek colony.",
+          "Inland, Gerace is a medieval village with a large Norman cathedral and Stilo preserves the Byzantine Cattolica; along the coast are Soverato and wide beaches."
+        ],
+        "highlights": [
+          {
+            "name": "Le Castella",
+            "description": "Castle by the sea.",
+            "search": "Le Castella"
+          },
+          {
+            "name": "Gerace",
+            "description": "Village and cathedral.",
+            "search": "Gerace"
+          },
+          {
+            "name": "Cattolica of Stilo",
+            "description": "Little Byzantine church.",
+            "search": "Cattolica di Stilo"
+          },
+          {
+            "name": "Capo Colonna",
+            "description": "Archaeological park.",
+            "search": "Capo Colonna"
+          }
+        ],
+        "experiences": [
+          "Tour of the Byzantine villages",
+          "Snorkelling in the Capo Rizzuto marine reserve",
+          "Cirò tasting"
+        ],
+        "idealFor": "Culture and a quiet sea; 2-4 days",
+        "bestPeriod": "May-October"
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Coast of the Gods",
+        "days": 8,
+        "route": "Tropea (5) → Pizzo (1) → Capo Vaticano (1)",
+        "description": "White beaches, Pizzo's tartufo ice cream and the coves of Capo Vaticano; boat trips to the Aeolian Islands.",
+        "plan": [
+          {
+            "t": "Tropea",
+            "a": [
+              "transfer|Arrival in Lamezia and transfer to Tropea||Tropea",
+              "alloggio|Hotel in Tropea||Tropea",
+              "attivita|Santa Maria dell'Isola and the old town||Tropea"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Tropea beach||Tropea"
+            ]
+          },
+          {
+            "t": "Aeolian Islands",
+            "a": [
+              "traghetto|Excursion to the Aeolian Islands: Stromboli and Panarea||Aeolian Islands"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Zambrone and Briatico beaches||Coast of the Gods"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Free day and Tropea red onion||Tropea"
+            ]
+          },
+          {
+            "t": "Pizzo",
+            "a": [
+              "transfer|Transfer to Pizzo||Pizzo",
+              "alloggio|Hotel in Pizzo||Pizzo",
+              "attivita|Piedigrotta church and Pizzo tartufo||Pizzo"
+            ]
+          },
+          {
+            "t": "Capo Vaticano",
+            "a": [
+              "transfer|Transfer to Capo Vaticano||Capo Vaticano",
+              "alloggio|Hotel in Capo Vaticano||Capo Vaticano",
+              "attivita|Grotticelle and sunset at the lighthouse||Capo Vaticano"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Departure from Lamezia||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Calabria between two seas",
+        "days": 8,
+        "route": "Lamezia → Scilla (2) → Reggio and the Bronzes (1) → Gerace (1) → Le Castella (2)",
+        "description": "Tyrrhenian and Ionian, perched villages and the Aragonese castle on the sea.",
+        "plan": [
+          {
+            "t": "Scilla",
+            "a": [
+              "transfer|Arrival in Lamezia and transfer to Scilla||Scilla",
+              "alloggio|Hotel in Chianalea||Scilla",
+              "attivita|Chianalea, the fishing quarter||Scilla"
+            ]
+          },
+          {
+            "t": "Costa Viola",
+            "a": [
+              "attivita|Ruffo Castle and the Costa Viola by boat||Scilla",
+              "ristorante|Swordfish sandwich||Scilla"
+            ]
+          },
+          {
+            "t": "Reggio Calabria",
+            "a": [
+              "transfer|Transfer to Reggio||Reggio Calabria",
+              "alloggio|Seafront hotel||Reggio Calabria",
+              "attivita|Riace Bronzes at the National Museum||Reggio Calabria"
+            ]
+          },
+          {
+            "t": "Gerace",
+            "a": [
+              "transfer|Transfer to the Ionian coast||Gerace",
+              "alloggio|Hotel in Gerace or Locri||Gerace",
+              "attivita|Gerace and the Norman cathedral||Gerace"
+            ]
+          },
+          {
+            "t": "Le Castella",
+            "a": [
+              "transfer|Transfer to Le Castella||Le Castella",
+              "alloggio|Hotel in Isola di Capo Rizzuto||Le Castella",
+              "attivita|Aragonese castle on the sea||Le Castella"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Capo Rizzuto marine reserve by glass-bottom boat||Capo Rizzuto"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Free day||Le Castella"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Departure from Crotone or Lamezia||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The Sila and the sea",
+        "days": 7,
+        "route": "Camigliatello (2) → Lake Arvo (1) → Le Castella or Soverato (3)",
+        "description": "The Sila forests with mushrooms and cheeses, then the Ionian Sea.",
+        "plan": [
+          {
+            "t": "Camigliatello",
+            "a": [
+              "transfer|Arrival in the Sila||Camigliatello",
+              "alloggio|Hotel in Camigliatello||Camigliatello",
+              "attivita|Giants of the Sila|Centuries-old Calabrian pines.|Croce di Magara"
+            ]
+          },
+          {
+            "t": "Sila",
+            "a": [
+              "attivita|Excursion in the Sila National Park and caciocavallo||Sila"
+            ]
+          },
+          {
+            "t": "Lake Arvo",
+            "a": [
+              "transfer|Transfer to Lorica||Lorica",
+              "alloggio|Hotel on Lake Arvo||Lorica",
+              "attivita|Lake Arvo by canoe or bike||Lorica"
+            ]
+          },
+          {
+            "t": "Ionian Sea",
+            "a": [
+              "transfer|Transfer to Le Castella or Soverato||Soverato",
+              "alloggio|Seafront hotel||Soverato",
+              "attivita|Beach||Soverato"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Day at the beach||Soverato"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Excursion to Le Castella or Squillace||Ionian coast"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

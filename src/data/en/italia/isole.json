@@ -1,0 +1,1009 @@
+{
+  "sicilia": {
+    "name": "Sicily",
+    "tagline": "Greek temples, Baroque towns, Etna and volcanic islands: a continent in miniature.",
+    "description": [
+      "Sicily is the largest island in the Mediterranean and a synthesis of civilisations: Greeks, Romans, Arabs, Normans and Spaniards left temples, golden cathedrals and Baroque cities. Etna, Europe's highest active volcano, dominates the east coast, while the smaller islands offer an extraordinary sea.",
+      "Must-sees: Arab-Norman Palermo with Monreale and Cefalù, the Valley of the Temples in Agrigento, Syracuse and Ortigia, Taormina with its Ancient Theatre, the Baroque of the Val di Noto (Noto, Modica, Ragusa Ibla), the Villa Romana del Casale, Etna, the Aeolian and Egadi Islands, the Scala dei Turchi, Erice and the Trapani salt pans.",
+      "The most requested experiences: a guided excursion up Etna to the summit craters, street food in Palermo, a boat trip to the Aeolian Islands with Stromboli by night, tastings of Nero d'Avola, Etna Rosso and Marsala, granita and brioche for breakfast, cannoli in Piana degli Albanesi.",
+      "Ideal for everyone: couples, families, cultural groups, food and wine and the beach. Recommended length: 7-12 days with a round tour or two bases (eastern and western Sicily); it pairs with Calabria or Malta.",
+      "Sicily is one of Italy's most complete destinations: Arab-Norman Palermo, Monreale and Cefalù, Agrigento's Valley of the Temples, the Baroque of Noto, Modica and Ragusa, Syracuse and Ortigia, Taormina and Etna, the Egadi and Aeolian Islands and its street food. It sells all year round: spring and autumn for tours, summer for the beach and the islands; with two main airports (Palermo and Catania) an open-jaw tour, arriving at one and leaving from the other, works best."
+    ],
+    "facts": {
+      "capoluogo": "Palermo",
+      "aeroporti": "Catania Fontanarossa (CTA), Palermo Falcone Borsellino (PMO), Trapani Birgi (TPS), Comiso (CIY)",
+      "comeArrivare": "Flights from all over Italy; ferries from Naples, Civitavecchia, Genoa and Salerno; crossing of the Strait of Messina from Villa San Giovanni",
+      "periodo": "April-June and September-October; summer for the islands; winter is mild for the art cities",
+      "clima": "Mediterranean: hot, dry summers, mild winters on the coast, snow on Etna",
+      "unesco": "Valley of the Temples, Villa Romana del Casale, Aeolian Islands, Baroque towns of the Val di Noto, Syracuse and Pantalica, Etna, Arab-Norman Palermo and the cathedrals of Cefalù and Monreale",
+      "prodotti": "Arancine, cannoli, cassata, granita; Bronte pistachios, blood oranges, Pantelleria capers, Nero d'Avola, Etna DOC, Marsala, Passito di Pantelleria"
+    },
+    "places": [
+      {
+        "name": "Valley of the Temples",
+        "description": "Among the best-preserved Greek temples in the world, in Agrigento.",
+        "search": "Valle dei Templi"
+      },
+      {
+        "name": "Ancient Theatre of Taormina",
+        "description": "Greco-Roman theatre with views of Etna and the sea.",
+        "search": "Teatro antico di Taormina"
+      },
+      {
+        "name": "Ortigia",
+        "description": "The ancient heart of Syracuse, on an island.",
+        "search": "Ortigia"
+      },
+      {
+        "name": "Monreale Cathedral",
+        "description": "Golden Arab-Norman mosaics above Palermo.",
+        "search": "Duomo di Monreale"
+      },
+      {
+        "name": "Etna",
+        "description": "Europe's highest active volcano.",
+        "search": "Etna"
+      },
+      {
+        "name": "Noto",
+        "description": "The capital of Sicilian Baroque.",
+        "search": "Noto"
+      }
+    ],
+    "experiences": [
+      "Etna excursion with a volcanologist guide and a winery tasting",
+      "Street food tour of Palermo's markets",
+      "Boat trip to the Aeolian Islands with Stromboli by night",
+      "Sunset at the Valley of the Temples",
+      "Sicilian cooking class with lunch at a masseria"
+    ],
+    "food": [
+      "Arancine, panelle and sfincione",
+      "Pasta alla Norma and pasta with sardines",
+      "Caponata, swordfish rolls and Trapani couscous",
+      "Cannoli, cassata, granita with brioche"
+    ],
+    "gettingAround": [
+      "A hire car is the most flexible way to tour",
+      "Trains and buses link the main cities, but journeys are long",
+      "Hydrofoils from Milazzo to the Aeolian Islands and from Trapani to the Egadi"
+    ],
+    "tips": [
+      "In August it is very hot inland: visit archaeological sites in the morning",
+      "On Etna, above 2,900 metres you may only climb with an authorised guide",
+      "Drive carefully in Palermo and Catania; in the centres it is better to get around on foot"
+    ],
+    "zones": [
+      {
+        "id": "palermo-cefalu",
+        "name": "Palermo, Monreale and Cefalù",
+        "lat": 38.1,
+        "lon": 13.6,
+        "tagline": "The Arab-Norman capital, its markets and the seaside village.",
+        "description": [
+          "Palermo is a layered city: the UNESCO Arab-Norman Palatine Chapel and Cathedral, the Quattro Canti, the Ballarò, Vucciria and Capo markets, the Norman Palace and the Teatro Massimo. Above the city stands Monreale Cathedral with its golden mosaics.",
+          "An hour away, Cefalù is a fishing village with a Norman cathedral and a long beach; nearby are the Zingaro reserve, Mondello and Bagheria with its Baroque villas."
+        ],
+        "highlights": [
+          {
+            "name": "Palatine Chapel",
+            "description": "Mosaics and an Arab ceiling.",
+            "search": "Cappella Palatina"
+          },
+          {
+            "name": "Ballarò market",
+            "description": "The liveliest historic market.",
+            "search": "Ballarò"
+          },
+          {
+            "name": "Monreale Cathedral",
+            "description": "Golden mosaics and cloister.",
+            "search": "Duomo di Monreale"
+          },
+          {
+            "name": "Cefalù",
+            "description": "Norman cathedral and beach.",
+            "search": "Cefalù"
+          },
+          {
+            "name": "Zingaro Reserve",
+            "description": "Coves and coastal paths.",
+            "search": "Riserva naturale orientata dello Zingaro"
+          }
+        ],
+        "experiences": [
+          "Street food tour",
+          "Opera at the Teatro Massimo",
+          "Trekking in the Zingaro"
+        ],
+        "idealFor": "Cultural travellers, foodies, couples; 3-4 days",
+        "bestPeriod": "All year round"
+      },
+      {
+        "id": "taormina-etna",
+        "name": "Taormina and Etna",
+        "lat": 37.85,
+        "lon": 15.15,
+        "tagline": "Sicily's most famous terrace over the sea and the volcano.",
+        "description": [
+          "Taormina is the island's most elegant resort: the Ancient Theatre with Etna in the background, Corso Umberto and Isola Bella below the town. Castelmola, above, offers an even wider view.",
+          "Etna can be visited by jeep, on foot or by cable car up to 2,500 metres, with guides for the summit craters. Its slopes are one of the most interesting wine areas in Italy."
+        ],
+        "highlights": [
+          {
+            "name": "Ancient Theatre of Taormina",
+            "description": "Theatre with views of Etna.",
+            "search": "Teatro antico di Taormina"
+          },
+          {
+            "name": "Isola Bella",
+            "description": "Nature reserve and beach.",
+            "search": "Isola Bella (Taormina)"
+          },
+          {
+            "name": "Silvestri Craters",
+            "description": "Extinct craters, easy to visit.",
+            "search": "Crateri Silvestri"
+          },
+          {
+            "name": "Alcantara Gorges",
+            "description": "Basalt canyon.",
+            "search": "Gole dell'Alcantara"
+          }
+        ],
+        "experiences": [
+          "Jeep tour on Etna",
+          "Etna Rosso tasting",
+          "Trekking in the Alcantara Gorges"
+        ],
+        "idealFor": "Couples, honeymoons, families; 3-4 days",
+        "bestPeriod": "April-October"
+      },
+      {
+        "id": "siracusa-val-di-noto",
+        "name": "Syracuse and the Val di Noto",
+        "lat": 36.9,
+        "lon": 14.9,
+        "tagline": "Ortigia and the towns of Sicilian Baroque.",
+        "description": [
+          "Syracuse was the most powerful city of Magna Graecia: the Neapolis Park with the Greek Theatre and the Ear of Dionysius, and Ortigia, the island old town with its cathedral built on a Greek temple and the Fountain of Arethusa.",
+          "The Val di Noto, rebuilt in Baroque style after the 1693 earthquake, includes Noto, Modica with its chocolate, Ragusa Ibla and Scicli, all UNESCO-listed. Nearby are the Vendicari reserve and Marzamemi."
+        ],
+        "highlights": [
+          {
+            "name": "Ortigia",
+            "description": "Cathedral and the Fountain of Arethusa.",
+            "search": "Ortigia"
+          },
+          {
+            "name": "Greek Theatre of Syracuse",
+            "description": "Classical plays in summer.",
+            "search": "Teatro greco di Siracusa"
+          },
+          {
+            "name": "Noto",
+            "description": "Cathedral and Palazzo Nicolaci.",
+            "search": "Noto"
+          },
+          {
+            "name": "Ragusa Ibla",
+            "description": "Baroque and stairways.",
+            "search": "Ragusa Ibla"
+          },
+          {
+            "name": "Vendicari Reserve",
+            "description": "Beaches and flamingos.",
+            "search": "Riserva naturale orientata Oasi Faunistica di Vendicari"
+          }
+        ],
+        "experiences": [
+          "Modica chocolate workshop",
+          "Boat trip around Ortigia",
+          "Greek tragedies at the Syracuse Theatre"
+        ],
+        "idealFor": "Cultural travellers, couples, beach; 3-5 days",
+        "bestPeriod": "April-October"
+      },
+      {
+        "id": "agrigento-sud",
+        "name": "Agrigento and central Sicily",
+        "lat": 37.3,
+        "lon": 13.6,
+        "tagline": "The Valley of the Temples, the Scala dei Turchi and the mosaics of Piazza Armerina.",
+        "description": [
+          "Agrigento's Valley of the Temples is one of the most important archaeological sites in the Mediterranean, with the almost intact Temple of Concordia. A few kilometres away is the Scala dei Turchi, a white marl cliff above the sea.",
+          "Inland, the Villa Romana del Casale at Piazza Armerina preserves extraordinary mosaics, including the 'bikini girls'. Caltagirone is the city of ceramics with its decorated stairway."
+        ],
+        "highlights": [
+          {
+            "name": "Temple of Concordia",
+            "description": "Intact Doric temple.",
+            "search": "Tempio della Concordia"
+          },
+          {
+            "name": "Scala dei Turchi",
+            "description": "White cliff.",
+            "search": "Scala dei Turchi"
+          },
+          {
+            "name": "Villa Romana del Casale",
+            "description": "UNESCO Roman mosaics.",
+            "search": "Villa romana del Casale"
+          },
+          {
+            "name": "Caltagirone Stairway",
+            "description": "142 ceramic-tiled steps.",
+            "search": "Scalinata di Santa Maria del Monte"
+          }
+        ],
+        "experiences": [
+          "Valley of the Temples at sunset",
+          "Ceramics workshop in Caltagirone",
+          "Tasting at a central Sicilian estate"
+        ],
+        "idealFor": "Cultural travellers, groups, families; 2-3 days",
+        "bestPeriod": "March-June, September-November"
+      },
+      {
+        "id": "trapani-egadi",
+        "name": "Trapani, Erice and the Egadi Islands",
+        "lat": 37.95,
+        "lon": 12.5,
+        "tagline": "Salt pans, medieval villages and the sea of Favignana.",
+        "description": [
+          "Western Sicily offers the Trapani and Marsala salt pans with their windmills, Erice, a medieval village on the mountain with its pastry shops, the temple of Segesta and San Vito Lo Capo with its Caribbean-like beach and the Cous Cous Fest.",
+          "The Egadi Islands — Favignana, Levanzo and Marettimo — have clear waters, tufa quarries and coves such as Cala Rossa, perfect by bike or by boat."
+        ],
+        "highlights": [
+          {
+            "name": "Erice",
+            "description": "Medieval village on the mountain.",
+            "search": "Erice"
+          },
+          {
+            "name": "Trapani salt pans",
+            "description": "Windmills and sunsets.",
+            "search": "Saline di Trapani e Paceco"
+          },
+          {
+            "name": "Cala Rossa",
+            "description": "Favignana's most famous bay.",
+            "search": "Favignana"
+          },
+          {
+            "name": "Temple of Segesta",
+            "description": "Doric temple in the countryside.",
+            "search": "Segesta"
+          },
+          {
+            "name": "San Vito Lo Capo",
+            "description": "White beach and Monte Monaco.",
+            "search": "San Vito Lo Capo"
+          }
+        ],
+        "experiences": [
+          "Cycling on Favignana",
+          "Marsala tasting in a historic winery",
+          "Sunset at the salt pans"
+        ],
+        "idealFor": "Beach, couples, groups of friends; 3-5 days",
+        "bestPeriod": "May-October"
+      },
+      {
+        "id": "eolie",
+        "name": "Aeolian Islands",
+        "lat": 38.55,
+        "lon": 14.9,
+        "tagline": "Seven UNESCO volcanic islands.",
+        "description": [
+          "Lipari, Vulcano, Salina, Panarea, Stromboli, Filicudi and Alicudi are seven very different islands: the thermal mud of Vulcano, the capers and Malvasia of Salina, the glamour of Panarea and Stromboli's eruptions visible at night.",
+          "The islands are reached by hydrofoil from Milazzo and explored by boat, with stops in black-sand bays and clear waters."
+        ],
+        "highlights": [
+          {
+            "name": "Stromboli",
+            "description": "Active volcano and the Sciara del Fuoco.",
+            "search": "Stromboli"
+          },
+          {
+            "name": "Salina",
+            "description": "The green island of capers and Malvasia.",
+            "search": "Salina (isola)"
+          },
+          {
+            "name": "Panarea",
+            "description": "The most glamorous island.",
+            "search": "Panarea"
+          },
+          {
+            "name": "Vulcano",
+            "description": "Thermal mud and crater.",
+            "search": "Vulcano (isola)"
+          }
+        ],
+        "experiences": [
+          "Night boat trip facing the Sciara del Fuoco",
+          "Malvasia tasting on Salina",
+          "Trek to the crater of Vulcano"
+        ],
+        "idealFor": "Couples, honeymoons, groups of friends; 4-7 days",
+        "bestPeriod": "June-September"
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Sicily",
+        "days": 9,
+        "route": "Palermo (2) → Monreale and Cefalù → Agrigento (1) → Ragusa and Noto (2) → Syracuse (1) → Taormina (2)",
+        "description": "The essential island tour, from Palermo to Catania, by car or on an escorted tour.",
+        "plan": [
+          {
+            "t": "Palermo",
+            "a": [
+              "transfer|Arrival in Palermo||Palermo",
+              "alloggio|Hotel in the centre||Palermo",
+              "attivita|Quattro Canti, Fontana Pretoria and the Cathedral||Palermo",
+              "ristorante|Street food: arancine and panelle||Palermo"
+            ]
+          },
+          {
+            "t": "Palermo",
+            "a": [
+              "attivita|Norman Palace and Palatine Chapel||Palermo",
+              "attivita|Ballarò market and Teatro Massimo||Palermo"
+            ]
+          },
+          {
+            "t": "Monreale, Cefalù and Agrigento",
+            "a": [
+              "attivita|Monreale Cathedral|Golden Arab-Norman mosaics.|Monreale",
+              "attivita|Cefalù and its cathedral by the sea||Cefalù",
+              "transfer|Transfer to Agrigento||Agrigento",
+              "alloggio|Hotel near the Valley of the Temples||Agrigento"
+            ]
+          },
+          {
+            "t": "Valley of the Temples and Ragusa",
+            "a": [
+              "attivita|Valley of the Temples in the morning||Agrigento",
+              "attivita|Scala dei Turchi||Realmonte",
+              "transfer|Transfer to Ragusa||Ragusa",
+              "alloggio|Hotel in Ragusa Ibla||Ragusa"
+            ]
+          },
+          {
+            "t": "Baroque of the Val di Noto",
+            "a": [
+              "attivita|Ragusa Ibla and Modica with its chocolate||Modica",
+              "attivita|Noto at sunset||Noto"
+            ]
+          },
+          {
+            "t": "Syracuse",
+            "a": [
+              "transfer|Transfer to Syracuse||Syracuse",
+              "alloggio|Hotel in Ortigia||Syracuse",
+              "attivita|Neapolis Park and the Ear of Dionysius||Syracuse",
+              "attivita|Ortigia and the cathedral||Syracuse"
+            ]
+          },
+          {
+            "t": "Taormina",
+            "a": [
+              "transfer|Transfer to Taormina||Taormina",
+              "alloggio|Hotel in Taormina||Taormina",
+              "attivita|Ancient Theatre and Corso Umberto||Taormina"
+            ]
+          },
+          {
+            "t": "Etna",
+            "a": [
+              "attivita|Excursion on Etna||Etna",
+              "attivita|Isola Bella||Taormina"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Departure from Catania||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Etna, Taormina and the Aeolian Islands",
+        "days": 8,
+        "route": "Catania (1) → Taormina (2) → Etna → Milazzo → Lipari and Vulcano (2) → Salina (2)",
+        "description": "Europe's highest volcano and the Aeolian archipelago with Stromboli by boat.",
+        "plan": [
+          {
+            "t": "Catania",
+            "a": [
+              "transfer|Arrival in Catania||Catania",
+              "alloggio|Hotel in the centre||Catania",
+              "attivita|Piazza Duomo and the fish market||Catania"
+            ]
+          },
+          {
+            "t": "Taormina",
+            "a": [
+              "transfer|Transfer to Taormina||Taormina",
+              "alloggio|Hotel in Taormina||Taormina",
+              "attivita|Ancient Theatre||Taormina"
+            ]
+          },
+          {
+            "t": "Taormina and Isola Bella",
+            "a": [
+              "attivita|Isola Bella and Castelmola||Taormina"
+            ]
+          },
+          {
+            "t": "Etna and Milazzo",
+            "a": [
+              "attivita|Silvestri Craters and the Etna cable car||Etna",
+              "transfer|Transfer to Milazzo||Milazzo",
+              "traghetto|Hydrofoil to Lipari||Lipari",
+              "alloggio|Hotel in Lipari||Lipari"
+            ]
+          },
+          {
+            "t": "Lipari and Vulcano",
+            "a": [
+              "traghetto|Vulcano: mud baths and crater||Vulcano",
+              "attivita|Lipari castle and museum||Lipari"
+            ]
+          },
+          {
+            "t": "Salina",
+            "a": [
+              "traghetto|Hydrofoil to Salina||Salina",
+              "alloggio|Hotel on Salina||Salina",
+              "attivita|Pollara and Malvasia||Salina"
+            ]
+          },
+          {
+            "t": "Stromboli",
+            "a": [
+              "traghetto|Evening excursion to Stromboli and the Sciara del Fuoco||Stromboli"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "traghetto|Hydrofoil to Milazzo and departure from Catania||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Western Sicily and the Egadi",
+        "days": 7,
+        "route": "Palermo (2) → Trapani and Erice (1) → Marsala salt pans → Favignana (3)",
+        "description": "Palermo's markets, salt pans at sunset and the turquoise waters of Favignana.",
+        "plan": [
+          {
+            "t": "Palermo",
+            "a": [
+              "transfer|Arrival in Palermo||Palermo",
+              "alloggio|Hotel in the centre||Palermo",
+              "attivita|Old town and street food||Palermo"
+            ]
+          },
+          {
+            "t": "Palermo",
+            "a": [
+              "attivita|Palatine Chapel and Monreale||Palermo"
+            ]
+          },
+          {
+            "t": "Erice and Trapani",
+            "a": [
+              "transfer|Transfer to Trapani||Trapani",
+              "attivita|Erice and its genovesi pastries||Erice",
+              "alloggio|Hotel in Trapani||Trapani"
+            ]
+          },
+          {
+            "t": "Salt pans and Favignana",
+            "a": [
+              "attivita|Marsala salt pans at sunset and Mozia||Marsala",
+              "traghetto|Hydrofoil to Favignana||Favignana",
+              "alloggio|Hotel on Favignana||Favignana"
+            ]
+          },
+          {
+            "t": "Favignana",
+            "a": [
+              "attivita|Cala Rossa and Bue Marino by bike||Favignana"
+            ]
+          },
+          {
+            "t": "Levanzo and Marettimo",
+            "a": [
+              "traghetto|Boat trip to Levanzo and Marettimo||Egadi"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "traghetto|Hydrofoil to Trapani and return journey||"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sardegna": {
+    "name": "Sardinia",
+    "tagline": "Italy's most beautiful sea, nuraghi and an ancient, wild interior.",
+    "description": [
+      "Sardinia is world-famous for its beaches: turquoise water, white sand and coves among the granite. But the island is also a world of its own, with over 7,000 nuraghi, pastoral traditions, its own language and wild inland landscapes such as the Supramonte.",
+      "Must-sees: the Costa Smeralda and the La Maddalena Archipelago, the Gulf of Orosei with Cala Goloritzé and Cala Luna, Catalan Alghero with Capo Caccia and Neptune's Grotto, Cagliari and the Poetto beach, Villasimius, the Su Nuraxi nuraghe at Barumini (UNESCO), Bosa, Stintino with La Pelosa, Chia and Tuerredda.",
+      "The most requested experiences: boat trips among the islands of La Maddalena and in the Gulf of Orosei, trekking to the Gorropu Gorge, lunch with shepherds in the Barbagia, Cannonau and Vermentino tastings, snorkelling and diving, and festivals and traditional celebrations such as the Cavalcata Sarda.",
+      "Ideal for families, couples, high-spending clients on the Costa Smeralda and outdoor sports lovers. Recommended length: 7-14 days, with one or two bases; it is easy to reach by plane or by ferry with your car.",
+      "Sardinia sells above all on its sea, among the most beautiful in the Mediterranean: the Costa Smeralda and La Maddalena in the north-east, the coast of Villasimius and Chia in the south, the Gulf of Orosei and Cala Goloritzé in the east, Alghero and Stintino in the north-west. The interior, with its UNESCO nuraghi, the Barbagia and pastoral cooking, completes the trip; car ferries and flights to Olbia, Cagliari and Alghero must be secured early for July and August."
+    ],
+    "facts": {
+      "capoluogo": "Cagliari",
+      "aeroporti": "Cagliari Elmas (CAG), Olbia Costa Smeralda (OLB), Alghero Fertilia (AHO)",
+      "comeArrivare": "Flights from all over Italy and Europe; ferries from Genoa, Livorno, Civitavecchia, Piombino and Naples to Olbia, Golfo Aranci, Porto Torres and Cagliari",
+      "periodo": "June and September are ideal; July-August is high season; spring and autumn for trekking",
+      "clima": "Mediterranean with many sunny days; the mistral wind is frequent in the north",
+      "unesco": "Su Nuraxi di Barumini",
+      "prodotti": "Pecorino sardo and fiore sardo, pane carasau, Cabras bottarga, Cannonau, Vermentino di Gallura, mirto, seadas"
+    },
+    "places": [
+      {
+        "name": "La Maddalena Archipelago",
+        "description": "Pink granite islands and Caribbean-like waters.",
+        "search": "Arcipelago di La Maddalena"
+      },
+      {
+        "name": "Cala Goloritzé",
+        "description": "Bay with a limestone spire, reachable on foot or by boat.",
+        "search": "Cala Goloritzé"
+      },
+      {
+        "name": "Su Nuraxi di Barumini",
+        "description": "The most important nuraghe complex, UNESCO-listed.",
+        "search": "Su Nuraxi"
+      },
+      {
+        "name": "Neptune's Grotto",
+        "description": "Sea cave at Capo Caccia near Alghero.",
+        "search": "Grotta di Nettuno"
+      },
+      {
+        "name": "La Pelosa beach",
+        "description": "Limited-access beach in Stintino.",
+        "search": "Spiaggia della Pelosa"
+      },
+      {
+        "name": "Bosa",
+        "description": "Colourful village on the Temo river.",
+        "search": "Bosa"
+      }
+    ],
+    "experiences": [
+      "RIB or sailing boat in the La Maddalena Archipelago",
+      "Trekking to the Gorropu Gorge or Cala Goloritzé",
+      "Lunch with the shepherds in the Barbagia",
+      "Neptune's Grotto via the Cabirol stairway",
+      "Cannonau and Vermentino tasting"
+    ],
+    "food": [
+      "Culurgiones, malloreddus and fregola with clams",
+      "Roast suckling pig and pecorino",
+      "Cabras bottarga and pane carasau",
+      "Seadas with honey and mirto"
+    ],
+    "gettingAround": [
+      "A car (your own or hired) is essential: long distances and little public transport",
+      "Boats and RIBs for beaches reachable only from the sea",
+      "Ferries to La Maddalena from Palau, and to Carloforte from Portovesme"
+    ],
+    "tips": [
+      "Some beaches (La Pelosa, Cala Goloritzé, Spiaggia Rosa) have limited access or special rules: book ahead",
+      "Taking away sand and shells is forbidden: heavy fines",
+      "The mistral can make the sea rough: choose the coast that is sheltered that day"
+    ],
+    "zones": [
+      {
+        "id": "costa-smeralda-maddalena",
+        "name": "Costa Smeralda and La Maddalena",
+        "lat": 41.15,
+        "lon": 9.5,
+        "tagline": "The luxury of Porto Cervo and the Mediterranean's most beautiful islands.",
+        "description": [
+          "The Costa Smeralda, created in the 1960s, is synonymous with luxury: Porto Cervo, Porto Rotondo, and beaches such as Capriccioli, Liscia Ruja and the Principe. Yachts, iconic hotels and nightlife attract international clients.",
+          "Opposite, the La Maddalena Archipelago is a national park of pink granite islands: Budelli with the Spiaggia Rosa (visible only from a distance), Spargi, and Caprera with Garibaldi's house. San Teodoro and Palau complete the area."
+        ],
+        "highlights": [
+          {
+            "name": "Porto Cervo",
+            "description": "Harbour and piazzetta of the Costa Smeralda.",
+            "search": "Porto Cervo"
+          },
+          {
+            "name": "Spiaggia del Principe",
+            "description": "White sand bay.",
+            "search": "Spiaggia del Principe"
+          },
+          {
+            "name": "Spargi Island",
+            "description": "Cala Corsara and crystal-clear waters.",
+            "search": "Spargi"
+          },
+          {
+            "name": "Caprera",
+            "description": "Garibaldi's island.",
+            "search": "Caprera"
+          }
+        ],
+        "experiences": [
+          "Private boat in the archipelago",
+          "Aperitivo in Porto Cervo",
+          "Snorkelling at Cala Corsara"
+        ],
+        "idealFor": "High-spending clients, couples, families; 5-7 days",
+        "bestPeriod": "June-September"
+      },
+      {
+        "id": "golfo-di-orosei",
+        "name": "Gulf of Orosei and the Barbagia",
+        "lat": 40.15,
+        "lon": 9.6,
+        "tagline": "Coves beneath the cliffs, wild gorges and the Sardinia of the shepherds.",
+        "description": [
+          "The Gulf of Orosei has some of Italy's most spectacular beaches: Cala Luna, Cala Mariolu and Cala Goloritzé, reachable by boat from Cala Gonone or on foot via demanding treks.",
+          "Inland, the Supramonte with the Gorropu Gorge, the nuraghic village of Tiscali and the villages of the Barbagia — Orgosolo with its murals, Mamoiada with its masks — tell the story of the most ancient Sardinia."
+        ],
+        "highlights": [
+          {
+            "name": "Cala Luna",
+            "description": "Beach between caves and oleanders.",
+            "search": "Cala Luna"
+          },
+          {
+            "name": "Cala Mariolu",
+            "description": "White pebbles and turquoise sea.",
+            "search": "Cala Mariolu"
+          },
+          {
+            "name": "Gorropu Gorge",
+            "description": "One of the deepest canyons in Europe.",
+            "search": "Gola di Gorropu"
+          },
+          {
+            "name": "Orgosolo",
+            "description": "The village of murals.",
+            "search": "Orgosolo"
+          }
+        ],
+        "experiences": [
+          "Boat from Cala Gonone to the coves",
+          "Guided trek to Gorropu",
+          "Lunch with the shepherds"
+        ],
+        "idealFor": "Active travellers, couples, adventurous families; 4-6 days",
+        "bestPeriod": "May-October"
+      },
+      {
+        "id": "alghero-nord-ovest",
+        "name": "Alghero and the North-West",
+        "lat": 40.6,
+        "lon": 8.3,
+        "tagline": "The Catalan city, Capo Caccia and La Pelosa.",
+        "description": [
+          "Alghero keeps a Catalan soul, with ramparts on the sea, narrow lanes and excellent lobster restaurants. Capo Caccia is home to Neptune's Grotto, reachable by boat or down the 654 steps of the Escala del Cabirol.",
+          "Further north are Stintino and La Pelosa beach, and Asinara with its white donkeys; to the south, Bosa with its colourful houses on the river and the wild coast towards Oristano."
+        ],
+        "highlights": [
+          {
+            "name": "Alghero ramparts",
+            "description": "Seafront promenade.",
+            "search": "Alghero"
+          },
+          {
+            "name": "Neptune's Grotto",
+            "description": "Sea cave at Capo Caccia.",
+            "search": "Grotta di Nettuno"
+          },
+          {
+            "name": "La Pelosa beach",
+            "description": "Caribbean-like water with limited access.",
+            "search": "Spiaggia della Pelosa"
+          },
+          {
+            "name": "Asinara Island",
+            "description": "National park with white donkeys.",
+            "search": "Asinara"
+          },
+          {
+            "name": "Bosa",
+            "description": "Colourful village on the Temo river.",
+            "search": "Bosa"
+          }
+        ],
+        "experiences": [
+          "Sunset on the ramparts",
+          "Excursion to Asinara",
+          "Catalan-style lobster"
+        ],
+        "idealFor": "Families, couples, groups; 4-6 days",
+        "bestPeriod": "May-October"
+      },
+      {
+        "id": "cagliari-sud",
+        "name": "Cagliari and southern Sardinia",
+        "lat": 39.1,
+        "lon": 9.1,
+        "tagline": "The capital by the sea, Villasimius and the dunes of Chia.",
+        "description": [
+          "Cagliari is a lively city with the Castello quarter on the hill, the Bastion of Saint Remy, the Poetto beach and the Molentargius lagoon with its flamingos. The Archaeological Museum houses the Giants of Mont'e Prama.",
+          "To the east are Villasimius and Costa Rei, to the south-west Chia and Tuerredda with dunes and turquoise waters. Inland is the Su Nuraxi nuraghe at Barumini; to the west, San Pietro island with Carloforte."
+        ],
+        "highlights": [
+          {
+            "name": "Castello quarter",
+            "description": "Cagliari's historic heart.",
+            "search": "Castello (Cagliari)"
+          },
+          {
+            "name": "Tuerredda beach",
+            "description": "Turquoise bay near Chia.",
+            "search": "Tuerredda"
+          },
+          {
+            "name": "Villasimius",
+            "description": "Beaches and a marine protected area.",
+            "search": "Villasimius"
+          },
+          {
+            "name": "Su Nuraxi di Barumini",
+            "description": "UNESCO nuraghic village.",
+            "search": "Su Nuraxi"
+          },
+          {
+            "name": "Carloforte",
+            "description": "Ligurian village on San Pietro island.",
+            "search": "Carloforte"
+          }
+        ],
+        "experiences": [
+          "Flamingos at Molentargius",
+          "Guided visit to Barumini",
+          "Carloforte tuna"
+        ],
+        "idealFor": "Families, couples, city breaks; 4-7 days",
+        "bestPeriod": "May-October"
+      },
+      {
+        "id": "oristano-sinis",
+        "name": "Oristano and the Sinis Peninsula",
+        "lat": 39.95,
+        "lon": 8.45,
+        "tagline": "Quartz beaches, flamingos and the Giants of Mont'e Prama.",
+        "description": [
+          "The west coast around Oristano is less known but beautiful: the Sinis Peninsula with the quartz-grain beaches of Is Arutas and Mari Ermi, and the archaeological area of Tharros overlooking the sea.",
+          "Cabras is the home of bottarga and of the museum with the Giants of Mont'e Prama; the lagoons are home to flamingos. In February Oristano celebrates the Sartiglia, a spectacular equestrian joust."
+        ],
+        "highlights": [
+          {
+            "name": "Is Arutas",
+            "description": "Beach of quartz grains.",
+            "search": "Is Arutas"
+          },
+          {
+            "name": "Tharros",
+            "description": "Phoenician-Punic city by the sea.",
+            "search": "Tharros"
+          },
+          {
+            "name": "Cabras Museum",
+            "description": "The Giants of Mont'e Prama.",
+            "search": "Giganti di Mont'e Prama"
+          },
+          {
+            "name": "Sartiglia",
+            "description": "Oristano's equestrian joust.",
+            "search": "Sartiglia"
+          }
+        ],
+        "experiences": [
+          "Cabras bottarga",
+          "Sunset at Tharros",
+          "Kitesurfing and windsurfing"
+        ],
+        "idealFor": "Couples, active travellers, cultural travellers; 2-4 days",
+        "bestPeriod": "May-October; February for the Sartiglia"
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Northern Sardinia and La Maddalena",
+        "days": 8,
+        "route": "Olbia (1) → Costa Smeralda (3) → La Maddalena (2) → Santa Teresa (1)",
+        "description": "The beaches of the Costa Smeralda and a day by boat in the archipelago, with Corsica just a ferry away.",
+        "plan": [
+          {
+            "t": "Olbia",
+            "a": [
+              "transfer|Arrival in Olbia||Olbia",
+              "alloggio|Hotel in Olbia||Olbia",
+              "attivita|Olbia town centre and San Simplicio||Olbia"
+            ]
+          },
+          {
+            "t": "Costa Smeralda",
+            "a": [
+              "transfer|Transfer to the Costa Smeralda||Costa Smeralda",
+              "alloggio|Hotel on the Costa Smeralda||Costa Smeralda",
+              "attivita|Spiaggia del Principe||Costa Smeralda"
+            ]
+          },
+          {
+            "t": "Costa Smeralda",
+            "a": [
+              "attivita|Porto Cervo and Capriccioli||Costa Smeralda"
+            ]
+          },
+          {
+            "t": "San Pantaleo",
+            "a": [
+              "attivita|San Pantaleo and Cala di Volpe||Costa Smeralda"
+            ]
+          },
+          {
+            "t": "La Maddalena",
+            "a": [
+              "traghetto|Ferry to La Maddalena||La Maddalena",
+              "alloggio|Hotel in La Maddalena||La Maddalena",
+              "attivita|Caprera and Garibaldi's house||Caprera"
+            ]
+          },
+          {
+            "t": "Archipelago",
+            "a": [
+              "traghetto|Boat trip: Budelli, Spargi and the Santa Maria pools||La Maddalena"
+            ]
+          },
+          {
+            "t": "Santa Teresa",
+            "a": [
+              "transfer|Transfer to Santa Teresa Gallura||Santa Teresa",
+              "alloggio|Hotel in Santa Teresa||Santa Teresa",
+              "attivita|Capo Testa and the Valle della Luna||Santa Teresa"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Departure from Olbia||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Gulf of Orosei and the Barbagia",
+        "days": 7,
+        "route": "Cala Gonone (4) → Orgosolo and Barbagia (1) → Su Gorropu (1)",
+        "description": "Coves reachable by boat, the murals of Orgosolo, dinners with shepherds and the Gorropu canyon.",
+        "plan": [
+          {
+            "t": "Cala Gonone",
+            "a": [
+              "transfer|Arrival in Olbia and transfer to Cala Gonone||Cala Gonone",
+              "alloggio|Hotel in Cala Gonone||Cala Gonone",
+              "attivita|Seafront and aquarium||Cala Gonone"
+            ]
+          },
+          {
+            "t": "The gulf by boat",
+            "a": [
+              "traghetto|Cala Luna, Cala Mariolu and the Bue Marino Grotto||Gulf of Orosei"
+            ]
+          },
+          {
+            "t": "Cala Goloritzé",
+            "a": [
+              "attivita|Trek to Cala Goloritzé|Limited-access site.|Baunei"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Cala Fuili and Cala Cartoe||Cala Gonone"
+            ]
+          },
+          {
+            "t": "Barbagia",
+            "a": [
+              "transfer|Transfer to the Barbagia||Barbagia",
+              "attivita|Orgosolo murals and lunch with the shepherds||Orgosolo",
+              "alloggio|Farm stay in the Barbagia||Oliena"
+            ]
+          },
+          {
+            "t": "Su Gorropu",
+            "a": [
+              "attivita|Su Gorropu Gorge||Urzulei",
+              "attivita|Nuraghic village of Tiscali||Dorgali",
+              "alloggio|Hotel in Dorgali||Dorgali"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Departure from Olbia||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Southern Sardinia",
+        "days": 8,
+        "route": "Cagliari (2) → Villasimius or Chia (4) → Su Nuraxi di Barumini (1)",
+        "description": "The capital with the Poetto, the Caribbean-like beaches of the south and the UNESCO nuraghe.",
+        "plan": [
+          {
+            "t": "Cagliari",
+            "a": [
+              "transfer|Arrival in Cagliari||Cagliari",
+              "alloggio|Hotel in the Castello quarter||Cagliari",
+              "attivita|Bastion of Saint Remy and the Castello||Cagliari"
+            ]
+          },
+          {
+            "t": "Cagliari",
+            "a": [
+              "attivita|Poetto and the Sella del Diavolo||Cagliari",
+              "attivita|Flamingos at Molentargius||Cagliari"
+            ]
+          },
+          {
+            "t": "Villasimius or Chia",
+            "a": [
+              "transfer|Transfer to the coast||Chia",
+              "alloggio|Seaside resort||Chia",
+              "attivita|Su Giudeu beach||Chia"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Tuerredda and Nora||Chia"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Free day||Chia"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Excursion to Villasimius or Porto Pino||Southern Sardinia"
+            ]
+          },
+          {
+            "t": "Barumini",
+            "a": [
+              "transfer|Transfer to Barumini||Barumini",
+              "attivita|UNESCO Su Nuraxi di Barumini||Barumini",
+              "alloggio|Farm stay in the Marmilla||Barumini"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Departure from Cagliari||"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
