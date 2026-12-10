@@ -1,0 +1,2260 @@
+{
+  "MA": {
+    "moreDescription": [
+      "Morocco works for many kinds of client: a long weekend in Marrakech, the imperial cities tour, a night in the desert with camels, trekking in the Atlas, surfing and the sea on the Atlantic. The weather needs to be considered by area: the inland cities and the desert are ideal in spring and autumn, while in summer temperatures often exceed 40 °C in Marrakech and the Sahara; the Atlantic coast (Essaouira, Agadir) stays breezy and pleasant all year round. In winter the days are sunny but desert nights are cold."
+    ],
+    "morePlaces": [
+      {
+        "name": "Essaouira",
+        "description": "A fortified town on the Atlantic, windy and artistic, with its fishing harbour.",
+        "search": "Essaouira"
+      },
+      {
+        "name": "Jardin Majorelle",
+        "description": "Yves Saint Laurent's blue garden in Marrakech, with the designer's museum.",
+        "search": "Jardin Majorelle"
+      },
+      {
+        "name": "Dadès and Todra Gorges",
+        "description": "Spectacular canyons on the road of the kasbahs towards the desert.",
+        "search": "Todgha Gorge"
+      },
+      {
+        "name": "Volubilis",
+        "description": "A Roman city with mosaics still in place, near Meknes.",
+        "search": "Volubilis"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Imperial cities (Marrakech, Fez, Meknes, Rabat)",
+        "description": "The most famous medinas in the Arab world: Marrakech with Jemaa el-Fna square, the souks and the riads; Fez with its medieval medina and tanneries; Meknes and Volubilis; Rabat, an elegant capital on the ocean.",
+        "highlights": [
+          "Jemaa el-Fna",
+          "Fez Medina",
+          "Chouara Tannery",
+          "Meknes",
+          "Volubilis",
+          "Rabat"
+        ],
+        "seasons": "BBOOOBDDOOOB",
+        "seasonNote": "Spring and autumn are ideal; winter is sunny but cool; July–August very hot in Marrakech and Fez."
+      },
+      {
+        "name": "Desert and southern valleys (Merzouga, Zagora, Ouarzazate, Dadès)",
+        "description": "The road of a thousand kasbahs to the Erg Chebbi dunes: Aït Ben Haddou, Ouarzazate with its film studios, the Dadès and Todra Gorges, and a night in a tented camp among the dunes.",
+        "highlights": [
+          "Erg Chebbi",
+          "Aït Ben Haddou",
+          "Ouarzazate",
+          "Todra Gorge",
+          "Draa Valley"
+        ],
+        "seasons": "BBOOBXXXBOOB",
+        "seasonNote": "Ideal weather from October to April (cold nights in winter); extreme heat from June to August."
+      },
+      {
+        "name": "High Atlas (Imlil, Toubkal, Ourika)",
+        "description": "Berber villages an hour from Marrakech, trekking for all levels and the ascent of Toubkal, the highest peak in North Africa.",
+        "highlights": [
+          "Imlil",
+          "Toubkal",
+          "Ourika Valley",
+          "Ouzoud Falls"
+        ],
+        "seasons": "DDBOOOBBOOBD",
+        "seasonNote": "Spring and autumn are ideal; cooler than the plains in summer; snow at altitude in winter."
+      },
+      {
+        "name": "Atlantic coast (Essaouira, Agadir, Taghazout)",
+        "description": "Sea, surf and wind: Essaouira with its white and blue medina, Taghazout for surfing, Agadir with resorts along the seafront.",
+        "highlights": [
+          "Essaouira",
+          "Taghazout",
+          "Agadir",
+          "Legzira"
+        ],
+        "seasons": "BBBBOOOOOOBB",
+        "seasonNote": "Pleasant all year; in summer it is the coolest part of the country, and windy."
+      },
+      {
+        "name": "North (Chefchaouen, Tangier, Tetouan)",
+        "description": "The blue town of Chefchaouen in the Rif mountains, Tangier on the Strait of Gibraltar, Andalusian Tetouan.",
+        "highlights": [
+          "Chefchaouen",
+          "Tangier",
+          "Tetouan",
+          "Asilah"
+        ],
+        "seasons": "DDBOOOOBOOBD",
+        "seasonNote": "April to October; wetter and cooler in winter."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "A night in a riad",
+        "description": "Sleep in a traditional house with a courtyard and roof terrace in the medina of Marrakech or Fez."
+      },
+      {
+        "name": "A night in the desert with camels",
+        "description": "A camel ride among the Erg Chebbi dunes at sunset and a night in a tented camp, luxury options included."
+      },
+      {
+        "name": "Hammam and spa",
+        "description": "The traditional steam bath with scrub, in riads or historic hammams."
+      },
+      {
+        "name": "Moroccan cooking class",
+        "description": "Tagine, couscous and pastilla, with shopping in the souk."
+      },
+      {
+        "name": "Sunrise hot-air balloon in Marrakech",
+        "description": "A flight over Berber villages with the Atlas in the background."
+      },
+      {
+        "name": "Guided tour of the Fez medina",
+        "description": "With a licensed guide among the tanneries, madrasas and craft workshops."
+      },
+      {
+        "name": "Trekking among Berber villages",
+        "description": "From Imlil, with lunch in a local home; for the sporty, a two-day ascent of Toubkal."
+      },
+      {
+        "name": "Surfing in Taghazout",
+        "description": "Schools for all levels and surf camps on the Atlantic."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Long weekend in Marrakech",
+        "days": 4,
+        "route": "Marrakech (3), with an excursion to the Atlas or Essaouira",
+        "description": "The best-selling formula: riad, souks, hammam and a day out of town.",
+        "plan": [
+          {
+            "t": "Arrival in Marrakech",
+            "a": [
+              "volo|Flight to Marrakech|About 3 hours, low-cost options too.|",
+              "transfer|Transfer to the riad||Marrakech",
+              "alloggio|Riad in the medina||Marrakech",
+              "attivita|Jemaa el-Fna Square at sunset||Marrakech"
+            ]
+          },
+          {
+            "t": "Marrakech",
+            "a": [
+              "attivita|Jardin Majorelle and YSL Museum||Marrakech",
+              "attivita|Bahia Palace and Ben Youssef Madrasa||Marrakech",
+              "attivita|Traditional hammam||Marrakech"
+            ]
+          },
+          {
+            "t": "Atlas or Essaouira",
+            "a": [
+              "attivita|Ourika Valley and Berber villages, or Essaouira by the sea||Atlas"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||Marrakech",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Imperial cities and the desert",
+        "days": 10,
+        "route": "Casablanca (1) → Rabat → Chefchaouen (1) → Fez (2) → Merzouga (1 in the desert) → Dadès (1) → Ouarzazate (1) → Marrakech (2)",
+        "description": "The grand tour of Morocco by car with driver, from October to May.",
+        "plan": [
+          {
+            "t": "Arrival in Casablanca",
+            "a": [
+              "volo|Flight to Casablanca||",
+              "attivita|Hassan II Mosque||Casablanca",
+              "alloggio|Hotel in Casablanca||Casablanca"
+            ]
+          },
+          {
+            "t": "Rabat and Chefchaouen",
+            "a": [
+              "attivita|Rabat: Kasbah of the Udayas and Hassan Tower||Rabat",
+              "transfer|Transfer to Chefchaouen||Chefchaouen",
+              "alloggio|Riad in the blue town||Chefchaouen"
+            ]
+          },
+          {
+            "t": "To Fez",
+            "a": [
+              "attivita|Walk through the blue town||Chefchaouen",
+              "transfer|Transfer to Fez via Volubilis||Fez",
+              "alloggio|Riad in the medina||Fez"
+            ]
+          },
+          {
+            "t": "Fez",
+            "a": [
+              "attivita|Fez el-Bali medina with a guide|Chouara Tannery and Bou Inania Madrasa.|Fez"
+            ]
+          },
+          {
+            "t": "To the desert",
+            "a": [
+              "transfer|Across the Middle Atlas and the cedar forest||Merzouga",
+              "attivita|Camels at sunset among the Erg Chebbi dunes||Merzouga",
+              "alloggio|Tented camp in the desert||Merzouga"
+            ]
+          },
+          {
+            "t": "Todra and Dadès Gorges",
+            "a": [
+              "attivita|Sunrise over the dunes||Merzouga",
+              "attivita|Todra Gorge||Todra",
+              "alloggio|Hotel in the Dadès Valley||Dadès"
+            ]
+          },
+          {
+            "t": "Ouarzazate",
+            "a": [
+              "attivita|Valley of Roses and kasbahs||Dadès",
+              "attivita|Ksar of Aït Ben Haddou||Ouarzazate",
+              "alloggio|Hotel in Ouarzazate||Ouarzazate"
+            ]
+          },
+          {
+            "t": "To Marrakech",
+            "a": [
+              "transfer|Tizi n'Tichka Pass||Marrakech",
+              "alloggio|Riad in Marrakech||Marrakech",
+              "attivita|Jemaa el-Fna in the evening||Marrakech"
+            ]
+          },
+          {
+            "t": "Marrakech",
+            "a": [
+              "attivita|Majorelle, Bahia and the souks||Marrakech"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||Marrakech",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Marrakech, desert and sea",
+        "days": 8,
+        "route": "Marrakech (3) → Zagora or Merzouga desert (2) → Essaouira (2)",
+        "description": "Ideal for couples: city, dunes and ocean in one week.",
+        "plan": [
+          {
+            "t": "Arrival in Marrakech",
+            "a": [
+              "volo|Flight to Marrakech||",
+              "alloggio|Riad in the medina||Marrakech",
+              "attivita|Jemaa el-Fna||Marrakech"
+            ]
+          },
+          {
+            "t": "Marrakech",
+            "a": [
+              "attivita|Majorelle, Bahia and the souks||Marrakech"
+            ]
+          },
+          {
+            "t": "Marrakech",
+            "a": [
+              "attivita|Hammam and the Palmeraie||Marrakech"
+            ]
+          },
+          {
+            "t": "To the desert",
+            "a": [
+              "transfer|Tizi n'Tichka and Aït Ben Haddou||Ouarzazate",
+              "attivita|Camels at sunset||Zagora",
+              "alloggio|Desert camp||Zagora"
+            ]
+          },
+          {
+            "t": "Desert",
+            "a": [
+              "attivita|Sunrise over the dunes and return towards Marrakech||Zagora",
+              "alloggio|Riad in Marrakech||Marrakech"
+            ]
+          },
+          {
+            "t": "Essaouira",
+            "a": [
+              "transfer|Transfer to Essaouira||Essaouira",
+              "alloggio|Seafront riad||Essaouira",
+              "attivita|Medina and fishing harbour||Essaouira"
+            ]
+          },
+          {
+            "t": "Essaouira",
+            "a": [
+              "attivita|Beach, kitesurfing or argan cooperatives||Essaouira"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to Marrakech airport||Marrakech",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter visa-free with a passport for short tourist stays.",
+      "During Ramadan opening hours and services change and many restaurants close during the day: check the dates.",
+      "Riads in the medina often cannot be reached by car: luggage is carried by hand or on carts, which should be explained to the client.",
+      "Recommend licensed guides in the medinas and haggling with a smile in the souks.",
+      "Clothing: shoulders and knees covered outside the resorts, especially for women."
+    ]
+  },
+  "EG": {
+    "moreDescription": [
+      "Egypt sells in two main formats, often combined: the archaeological tour (Cairo, Giza and the Nile cruise between Luxor and Aswan, with Abu Simbel) and the Red Sea beach holiday (Sharm el-Sheikh, Hurghada, Marsa Alam), ideal for diving. Sightseeing is best from October to April: between May and September Upper Egypt often exceeds 40 °C. The sea, on the other hand, sells all year, with cooler water and wind in winter. The new Grand Egyptian Museum at Giza is now an essential stop."
+    ],
+    "morePlaces": [
+      {
+        "name": "Luxor Temple",
+        "description": "The temple on the Nile, lit up in the evening, linked to Karnak by the Avenue of Sphinxes.",
+        "search": "Luxor Temple"
+      },
+      {
+        "name": "Philae Temple",
+        "description": "The temple of Isis on an island near Aswan, reached by boat.",
+        "search": "Philae"
+      },
+      {
+        "name": "Islamic and Coptic Cairo",
+        "description": "The Ibn Tulun Mosque, the Citadel, the Hanging Church and the Khan el-Khalili bazaar.",
+        "search": "Khan el-Khalili"
+      },
+      {
+        "name": "Marsa Alam",
+        "description": "The southern Red Sea, with intact reefs, dolphins and dugongs.",
+        "search": "Marsa Alam"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Cairo and Giza",
+        "description": "The pyramids and the Sphinx, the Grand Egyptian Museum with Tutankhamun's treasure, Islamic and Coptic Cairo and the bazaars. Saqqara and Dahshur, with the earliest pyramids, are a short distance away.",
+        "highlights": [
+          "Pyramids of Giza",
+          "Grand Egyptian Museum",
+          "Saqqara",
+          "Khan el-Khalili",
+          "Citadel"
+        ],
+        "seasons": "OOOBDDDDDOOO",
+        "seasonNote": "Ideal weather from October to April; in spring the sandy khamsin wind can blow; hot in summer but still possible to visit."
+      },
+      {
+        "name": "Luxor",
+        "description": "Ancient Thebes: the temples of Karnak and Luxor on the east bank, the Valley of the Kings, the Temple of Hatshepsut and the Colossi of Memnon on the west bank. Many cruises start or end here.",
+        "highlights": [
+          "Karnak",
+          "Valley of the Kings",
+          "Temple of Hatshepsut",
+          "Valley of the Queens",
+          "Sunrise hot-air balloon"
+        ],
+        "seasons": "OOOBDXXXDOOO",
+        "seasonNote": "Ideal from October to April; extreme heat from June to August, visits only at dawn."
+      },
+      {
+        "name": "Nile cruise, Aswan and Abu Simbel",
+        "description": "Sailing between Luxor and Aswan with stops at Edfu and Kom Ombo; Aswan with Philae Temple, Nubian villages and feluccas; Abu Simbel, the colossal temples of Ramesses II near the Sudanese border.",
+        "highlights": [
+          "Edfu",
+          "Kom Ombo",
+          "Philae",
+          "Nubian village",
+          "Abu Simbel"
+        ],
+        "seasons": "OOOBDXXXDOOO",
+        "seasonNote": "As for Luxor; on 22 February and 22 October the sun lights up the sanctuary at Abu Simbel."
+      },
+      {
+        "name": "Red Sea (Sharm el-Sheikh, Hurghada, Marsa Alam)",
+        "description": "Some of the most beautiful coral reefs in the world: Ras Mohammed and Tiran at Sharm, the Giftun Islands at Hurghada, dolphins and dugongs at Marsa Alam. A wide range of all-inclusive resorts.",
+        "highlights": [
+          "Ras Mohammed",
+          "Tiran Island",
+          "Giftun Islands",
+          "Abu Dabbab",
+          "Satayah Reef"
+        ],
+        "seasons": "BBOOOOOOOOOB",
+        "seasonNote": "Sells all year: in winter water around 22 °C and wind, in summer hot but breezy."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Pyramids and the Grand Egyptian Museum",
+        "description": "A full day at Giza, with the museum displaying Tutankhamun's entire funerary treasure."
+      },
+      {
+        "name": "Nile cruise",
+        "description": "3–4 nights between Luxor and Aswan on a cruise ship, or on a sailing dahabiya for a more exclusive experience."
+      },
+      {
+        "name": "Sunrise hot-air balloon in Luxor",
+        "description": "A flight over the west bank, the Valley of the Kings and the Temple of Hatshepsut."
+      },
+      {
+        "name": "Abu Simbel at dawn",
+        "description": "An excursion from Aswan by plane or by coach very early in the morning."
+      },
+      {
+        "name": "Felucca at sunset in Aswan",
+        "description": "Sailing among the islands with a visit to a Nubian village."
+      },
+      {
+        "name": "Snorkelling at Ras Mohammed",
+        "description": "The most famous marine park in the Red Sea, by boat from Sharm."
+      },
+      {
+        "name": "Dugongs and turtles at Marsa Alam",
+        "description": "In Abu Dabbab bay, with a good chance of an encounter."
+      },
+      {
+        "name": "Sound and light show",
+        "description": "At the pyramids of Giza or at Karnak, in the evening."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Egypt",
+        "days": 8,
+        "route": "Cairo (2) → Luxor–Aswan cruise (4) with Abu Simbel → Cairo (1)",
+        "description": "Pyramids, museum and cruise: the best-selling package, from October to April.",
+        "plan": [
+          {
+            "t": "Arrival in Cairo",
+            "a": [
+              "volo|Flight to Cairo|About 3 hours 30 minutes.|",
+              "transfer|Transfer to the hotel||Cairo",
+              "alloggio|Hotel in Giza or the centre||Cairo"
+            ]
+          },
+          {
+            "t": "Pyramids and the Grand Egyptian Museum",
+            "a": [
+              "attivita|Pyramids of Giza and the Sphinx||Giza",
+              "attivita|Grand Egyptian Museum|Tutankhamun's treasure in the new museum.|Giza"
+            ]
+          },
+          {
+            "t": "Flight to Luxor and embarkation",
+            "a": [
+              "volo|Flight to Luxor||Luxor",
+              "crociera|Board the cruise ship|Full board on board.|Luxor",
+              "attivita|Karnak and Luxor temples||Luxor"
+            ]
+          },
+          {
+            "t": "Valley of the Kings",
+            "a": [
+              "attivita|Valley of the Kings, Temple of Hatshepsut and Colossi of Memnon||Luxor",
+              "crociera|Sail towards Edfu||Nile"
+            ]
+          },
+          {
+            "t": "Edfu and Kom Ombo",
+            "a": [
+              "attivita|Temple of Horus at Edfu||Edfu",
+              "attivita|Kom Ombo Temple||Kom Ombo"
+            ]
+          },
+          {
+            "t": "Aswan",
+            "a": [
+              "attivita|Abu Simbel at dawn|Optional excursion by bus or plane.|Abu Simbel",
+              "attivita|Felucca at sunset and Philae Temple||Aswan"
+            ]
+          },
+          {
+            "t": "Back to Cairo",
+            "a": [
+              "volo|Flight to Cairo||Cairo",
+              "attivita|Khan el-Khalili and Islamic Cairo||Cairo",
+              "alloggio|Hotel in Cairo||Cairo"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||Cairo",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The Nile and the Red Sea",
+        "days": 12,
+        "route": "Cairo (2) → Nile cruise (4) → Hurghada or Marsa Alam (5)",
+        "description": "Archaeology and sea, with an overland transfer from Luxor to the Red Sea.",
+        "plan": [
+          {
+            "t": "Arrival in Cairo",
+            "a": [
+              "volo|Flight to Cairo||",
+              "transfer|Transfer to the hotel||Cairo",
+              "alloggio|Hotel in Cairo||Cairo"
+            ]
+          },
+          {
+            "t": "Pyramids and museum",
+            "a": [
+              "attivita|Pyramids of Giza and the Sphinx||Giza",
+              "attivita|Grand Egyptian Museum||Giza"
+            ]
+          },
+          {
+            "t": "Luxor",
+            "a": [
+              "volo|Flight to Luxor and embarkation||Luxor",
+              "attivita|Karnak and Luxor temples||Luxor"
+            ]
+          },
+          {
+            "t": "Valley of the Kings",
+            "a": [
+              "attivita|Valley of the Kings and Temple of Hatshepsut||Luxor"
+            ]
+          },
+          {
+            "t": "Edfu and Kom Ombo",
+            "a": [
+              "attivita|Edfu and Kom Ombo temples||Nile"
+            ]
+          },
+          {
+            "t": "Aswan",
+            "a": [
+              "attivita|Philae and felucca||Aswan"
+            ]
+          },
+          {
+            "t": "From the Nile to the Red Sea",
+            "a": [
+              "transfer|Transfer to Marsa Alam or Hurghada|About 4 hours from Aswan or Luxor.|Marsa Alam",
+              "alloggio|Red Sea resort||Marsa Alam"
+            ]
+          },
+          {
+            "t": "Red Sea",
+            "a": [
+              "attivita|Snorkelling on the resort's reef||Marsa Alam"
+            ]
+          },
+          {
+            "t": "Red Sea",
+            "a": [
+              "attivita|Excursion with dolphins or turtles at Abu Dabbab||Marsa Alam"
+            ]
+          },
+          {
+            "t": "Red Sea",
+            "a": [
+              "attivita|Relaxing on the beach||Marsa Alam"
+            ]
+          },
+          {
+            "t": "Red Sea",
+            "a": [
+              "attivita|Free day or diving||Marsa Alam"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||Marsa Alam",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "A week in Sharm",
+        "days": 8,
+        "route": "Sharm el-Sheikh (7), with an excursion to Ras Mohammed",
+        "description": "Sea and diving with direct flights from Italy.",
+        "plan": [
+          {
+            "t": "Arrival in Sharm",
+            "a": [
+              "volo|Direct flight to Sharm el-Sheikh|About 4 hours.|",
+              "transfer|Transfer to the resort||Sharm",
+              "alloggio|Resort with coral reef|Nabq or Sharks Bay area.|Sharm"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Snorkelling on the resort's reef||Sharm"
+            ]
+          },
+          {
+            "t": "Ras Mohammed",
+            "a": [
+              "traghetto|Boat excursion to Ras Mohammed|The most famous marine park in the Red Sea.|Ras Mohammed"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Relaxation and spa||Sharm"
+            ]
+          },
+          {
+            "t": "Tiran",
+            "a": [
+              "traghetto|Excursion to Tiran Island||Tiran"
+            ]
+          },
+          {
+            "t": "Desert",
+            "a": [
+              "attivita|Quad biking or Bedouin dinner in the desert|Alternatively St Catherine's Monastery and Mount Sinai.|Sinai"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Free day and Naama Bay in the evening||Sharm"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||Sharm",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "The visa is obtained online or on arrival; for short stays in Sharm there is a free stamp valid only for Sinai: check the rules.",
+      "In the Valley of the Kings the basic ticket does not include all the tombs: Tutankhamun and Seti I are paid separately.",
+      "Tipping (baksheesh) is part of the culture: prepare the client and give the usual amounts for guides and staff.",
+      "The quality of Nile cruise ships varies greatly: choose reliable categories and check the reviews.",
+      "Between May and September, tours in Upper Egypt should be arranged with visits at dawn."
+    ]
+  },
+  "TN": {
+    "moreDescription": [
+      "Tunisia is very close to Italy and has a varied offer: beach holidays with resorts and thalassotherapy in Hammamet, Sousse, Monastir and Djerba; some of the finest Roman archaeology in the Mediterranean; the southern desert with oases, Berber villages and Star Wars sets. Beach holidays sell from June to September (May and October are also good); the desert from October to April, when the heat is bearable."
+    ],
+    "morePlaces": [
+      {
+        "name": "Dougga",
+        "description": "The best-preserved Roman city in North Africa, in the hills.",
+        "search": "Dougga"
+      },
+      {
+        "name": "Kairouan",
+        "description": "A holy city with the Great Mosque and traditional carpets.",
+        "search": "Great Mosque of Kairouan"
+      },
+      {
+        "name": "Chebika and Tamerza mountain oases",
+        "description": "Gorges, waterfalls and abandoned villages near Tozeur.",
+        "search": "Chebika"
+      },
+      {
+        "name": "Ksar Ghilane",
+        "description": "An oasis with a hot spring at the edge of the Grand Erg Oriental.",
+        "search": "Ksar Ghilane"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Tunis, Carthage and Sidi Bou Saïd",
+        "description": "The Tunis medina, the Bardo Museum with its Roman mosaics, the ruins of Carthage and the white and blue seaside village of Sidi Bou Saïd.",
+        "highlights": [
+          "Tunis Medina",
+          "Bardo Museum",
+          "Carthage",
+          "Sidi Bou Saïd"
+        ],
+        "seasons": "BBOOOOBBOOBB",
+        "seasonNote": "Can be visited all year; hot summers tempered by the sea."
+      },
+      {
+        "name": "Coast (Hammamet, Sousse, Monastir, Mahdia)",
+        "description": "Long beaches, resorts and hotels with thalassotherapy, golf, and seaside medinas such as Sousse and Mahdia.",
+        "highlights": [
+          "Hammamet",
+          "Port El Kantaoui",
+          "Sousse",
+          "Monastir",
+          "Mahdia"
+        ],
+        "seasons": "DDDBOOOOOBDD",
+        "seasonNote": "Sea from June to September; May and October good; ideal for thalassotherapy in winter."
+      },
+      {
+        "name": "Djerba",
+        "description": "The island of white sands, with resorts, the Houmt Souk market, the El Ghriba synagogue and the street-art village of Djerbahood.",
+        "highlights": [
+          "Houmt Souk",
+          "El Ghriba",
+          "Djerbahood",
+          "Ras Rmel lagoon"
+        ],
+        "seasons": "DDBOOOOOOOBD",
+        "seasonNote": "Milder than the north: sea from May to October."
+      },
+      {
+        "name": "South and desert (Tozeur, Douz, Matmata, Tataouine)",
+        "description": "The oases of Tozeur and Nefta, the Chott el-Jerid salt lake, the troglodyte houses of Matmata, the ksour of Tataouine and the dunes of Douz, gateway to the Sahara.",
+        "highlights": [
+          "Tozeur",
+          "Chott el-Jerid",
+          "Douz",
+          "Matmata",
+          "Ksar Ouled Soltane",
+          "Star Wars sets"
+        ],
+        "seasons": "BBOOBXXXDOOB",
+        "seasonNote": "Ideal from October to April; extreme heat in summer."
+      },
+      {
+        "name": "Archaeological interior (El Jem, Dougga, Kairouan)",
+        "description": "The Colosseum of El Jem, the Roman city of Dougga and the holy city of Kairouan: the country's most important sights.",
+        "highlights": [
+          "El Jem",
+          "Dougga",
+          "Kairouan",
+          "Sbeitla"
+        ],
+        "seasons": "BBOOOBDDOOOB",
+        "seasonNote": "Spring and autumn are ideal; in summer visit in the morning."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Thalassotherapy",
+        "description": "Some of the best centres in the Mediterranean in Hammamet, Djerba and Monastir, at affordable prices."
+      },
+      {
+        "name": "4x4 through the mountain oases",
+        "description": "Chebika, Tamerza and Mides among canyons and palm groves."
+      },
+      {
+        "name": "A night in the Sahara",
+        "description": "A tented camp at Ksar Ghilane or among the dunes of Douz, with a camel ride."
+      },
+      {
+        "name": "Star Wars sets",
+        "description": "Mos Espa near Tozeur and the troglodyte hotel in Matmata."
+      },
+      {
+        "name": "El Jem Amphitheatre",
+        "description": "The third-largest Roman amphitheatre in the world, with classical music concerts in summer."
+      },
+      {
+        "name": "Douz Sahara Festival",
+        "description": "In December, with camel races and nomadic culture."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Sea and thalasso",
+        "days": 8,
+        "route": "Hammamet or Djerba (7)",
+        "description": "The best-selling formula, with direct flights and ferries from Italy.",
+        "plan": [
+          {
+            "t": "Arrival in Tunisia",
+            "a": [
+              "volo|Flight to Enfidha or Djerba|About 1 hour 30 minutes.|",
+              "transfer|Transfer to the hotel||Hammamet",
+              "alloggio|Resort with thalassotherapy centre||Hammamet"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Beach and pool||Hammamet"
+            ]
+          },
+          {
+            "t": "Thalasso",
+            "a": [
+              "attivita|Thalassotherapy circuit and hammam||Hammamet"
+            ]
+          },
+          {
+            "t": "Medina",
+            "a": [
+              "attivita|Hammamet medina and Yasmine Hammamet||Hammamet"
+            ]
+          },
+          {
+            "t": "Excursion",
+            "a": [
+              "attivita|Kairouan and El Jem in a day||El Jem"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Free day||Hammamet"
+            ]
+          },
+          {
+            "t": "Sidi Bou Saïd",
+            "a": [
+              "attivita|Sidi Bou Saïd and Carthage||Sidi Bou Saïd"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Grand tour of the south",
+        "days": 8,
+        "route": "Tunis (1) → El Jem → Matmata (1) → Douz (1) → Tozeur (2) → Kairouan (1) → Hammamet (1)",
+        "description": "Archaeology, oases and desert by car with driver, from October to April.",
+        "plan": [
+          {
+            "t": "Arrival in Tunis",
+            "a": [
+              "volo|Flight to Tunis||",
+              "alloggio|Hotel in Tunis||Tunis",
+              "attivita|Bardo Museum||Tunis"
+            ]
+          },
+          {
+            "t": "El Jem and Matmata",
+            "a": [
+              "attivita|El Jem Amphitheatre||El Jem",
+              "transfer|Transfer to Matmata||Matmata",
+              "alloggio|Troglodyte hotel||Matmata",
+              "attivita|Berber houses carved into the rock||Matmata"
+            ]
+          },
+          {
+            "t": "Douz",
+            "a": [
+              "transfer|Transfer to Douz, gateway to the Sahara||Douz",
+              "alloggio|Hotel or desert camp||Douz",
+              "attivita|Camels among the dunes at sunset||Douz"
+            ]
+          },
+          {
+            "t": "Chott el-Jerid and Tozeur",
+            "a": [
+              "transfer|Across the Chott el-Jerid salt lake||Tozeur",
+              "alloggio|Hotel in Tozeur||Tozeur",
+              "attivita|Brick medina and palm grove||Tozeur"
+            ]
+          },
+          {
+            "t": "Mountain oases",
+            "a": [
+              "attivita|Chebika, Tamerza and Mides oases by 4x4|Star Wars and The English Patient film sets.|Tozeur"
+            ]
+          },
+          {
+            "t": "Kairouan",
+            "a": [
+              "transfer|Transfer to Kairouan||Kairouan",
+              "alloggio|Hotel in Kairouan||Kairouan",
+              "attivita|Great Mosque and Aghlabid Basins||Kairouan"
+            ]
+          },
+          {
+            "t": "Hammamet",
+            "a": [
+              "transfer|Transfer to Hammamet||Hammamet",
+              "alloggio|Seafront hotel||Hammamet"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Tunis and Carthage",
+        "days": 5,
+        "route": "Tunis (2) → Carthage and Sidi Bou Saïd (1) → Bizerte (1)",
+        "description": "The medina, the Bardo Museum and the white and blue villages by the sea.",
+        "plan": [
+          {
+            "t": "Arrival in Tunis",
+            "a": [
+              "volo|Flight to Tunis||",
+              "alloggio|Hotel in Tunis or Gammarth||Tunis",
+              "attivita|Tunis medina and souks||Tunis"
+            ]
+          },
+          {
+            "t": "Tunis",
+            "a": [
+              "attivita|Bardo Museum and Zitouna Mosque||Tunis"
+            ]
+          },
+          {
+            "t": "Carthage and Sidi Bou Saïd",
+            "a": [
+              "attivita|Antonine Baths and Punic ports||Carthage",
+              "attivita|White and blue Sidi Bou Saïd||Sidi Bou Saïd",
+              "alloggio|Hotel in Sidi Bou Saïd||Sidi Bou Saïd"
+            ]
+          },
+          {
+            "t": "Bizerte",
+            "a": [
+              "transfer|Transfer to Bizerte||Bizerte",
+              "alloggio|Hotel in Bizerte||Bizerte",
+              "attivita|Old port and Kasbah||Bizerte"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter visa-free for short tourist stays.",
+      "An excellent destination also with your own car via the ferry from Genoa, Civitavecchia, Palermo or Salerno.",
+      "Border areas with Libya and Algeria call for caution: always check viaggiaresicuri.it.",
+      "During Ramadan the pace of life changes: check dates and service hours.",
+      "In winter the sea is too cold for swimming, but Tunisia works very well for thalassotherapy and the desert."
+    ]
+  },
+  "JO": {
+    "moreDescription": [
+      "Jordan is a small and very varied country, perfect for a 7–8 day tour by car with driver: Amman, the desert castles, Roman Jerash, Mount Nebo and Madaba, Petra, the red desert of Wadi Rum, the Dead Sea and the Red Sea at Aqaba. The best weather is in spring and autumn; in summer the heat is intense, especially at the Dead Sea, while in winter Amman and Petra can be cold and rainy."
+    ],
+    "morePlaces": [
+      {
+        "name": "Madaba",
+        "description": "The city of mosaics, with the Byzantine map of the Holy Land.",
+        "search": "Madaba Map"
+      },
+      {
+        "name": "Little Petra",
+        "description": "Siq al-Barid, the quiet and charming 'little Petra'.",
+        "search": "Little Petra"
+      },
+      {
+        "name": "Aqaba",
+        "description": "The Red Sea city with corals and snorkelling.",
+        "search": "Aqaba"
+      },
+      {
+        "name": "Bethany Beyond the Jordan",
+        "description": "The site of Jesus's baptism, a UNESCO World Heritage Site.",
+        "search": "Al-Maghtas"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Amman and the north (Jerash, Ajloun, Umm Qais)",
+        "description": "The capital with its Citadel and Roman theatre; Jerash, one of the best-preserved Roman cities in the world; Ajloun Castle and Umm Qais with views over the Sea of Galilee.",
+        "highlights": [
+          "Amman Citadel",
+          "Roman theatre",
+          "Jerash",
+          "Ajloun Castle",
+          "Umm Qais"
+        ],
+        "seasons": "BBOOOBDDOOOB",
+        "seasonNote": "Spring and autumn are ideal; cold and sometimes rainy winters; hot summers."
+      },
+      {
+        "name": "King's Highway (Madaba, Mount Nebo, Kerak)",
+        "description": "The ancient road crossing Jordan from north to south: the mosaics of Madaba, Mount Nebo where Moses saw the Promised Land, and the Crusader castle of Kerak.",
+        "highlights": [
+          "Madaba",
+          "Mount Nebo",
+          "Kerak",
+          "Wadi Mujib",
+          "Shobak"
+        ],
+        "seasons": "BBOOOBDDOOOB",
+        "seasonNote": "As for Amman."
+      },
+      {
+        "name": "Petra",
+        "description": "The Nabataean city carved into pink rock: the Siq, the Treasury, the Street of Facades, the Royal Tombs and the climb to the Monastery. It deserves at least two days.",
+        "highlights": [
+          "Siq",
+          "The Treasury",
+          "Royal Tombs",
+          "Monastery",
+          "Petra by Night",
+          "Little Petra"
+        ],
+        "seasons": "BBOOOBDDOOBB",
+        "seasonNote": "Spring and autumn are perfect; in summer visit at dawn; cool days in winter."
+      },
+      {
+        "name": "Wadi Rum",
+        "description": "Lawrence of Arabia's desert of red sand and granite mountains, with jeep excursions and nights in Bedouin camps or bubble tents.",
+        "highlights": [
+          "Jeep among the dunes",
+          "Burdah rock bridge",
+          "Bedouin camps",
+          "Bubble tents"
+        ],
+        "seasons": "BBOOOBDDOOOB",
+        "seasonNote": "Cold nights in winter, hot days in summer."
+      },
+      {
+        "name": "Dead Sea",
+        "description": "The lowest point on earth: float in the extremely salty water and enjoy mud treatments in the spa hotels on the shore.",
+        "highlights": [
+          "Floating",
+          "Mud treatments",
+          "Spa resorts",
+          "Wadi Mujib"
+        ],
+        "seasons": "OOOODXXXDOOO",
+        "seasonNote": "In winter it is the warmest place in the country; in summer it exceeds 40 °C."
+      },
+      {
+        "name": "Aqaba and the Red Sea",
+        "description": "Snorkelling and diving on the corals of the Gulf of Aqaba, resorts and wrecks: pairs with Wadi Rum to end the trip.",
+        "highlights": [
+          "Aqaba Marine Park",
+          "Tala Bay",
+          "Sunken wrecks"
+        ],
+        "seasons": "BBOOOBBBOOOB",
+        "seasonNote": "Good sea almost all year, hot in summer."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Petra by Night",
+        "description": "The Siq and the Treasury lit by hundreds of candles, a few evenings a week."
+      },
+      {
+        "name": "Climb to Petra's Monastery",
+        "description": "About 800 steps to the largest monument in the city."
+      },
+      {
+        "name": "Jeep and a night in Wadi Rum",
+        "description": "A tour among canyons and dunes with a Bedouin dinner and starry sky."
+      },
+      {
+        "name": "Floating in the Dead Sea",
+        "description": "With mud and treatments in the resorts on the shore."
+      },
+      {
+        "name": "Jordan Trail",
+        "description": "Sections on foot of the trail that crosses the country, such as the trek from Dana to Petra."
+      },
+      {
+        "name": "Snorkelling in Aqaba",
+        "description": "Corals a few metres from the beach."
+      },
+      {
+        "name": "Jordanian cuisine",
+        "description": "A lesson preparing mansaf, maqluba and mezze with a family."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Jordan",
+        "days": 8,
+        "route": "Amman (2) → King's Highway → Petra (2) → Wadi Rum (1) → Dead Sea (2)",
+        "description": "The best-selling tour by car with driver, in spring and autumn.",
+        "plan": [
+          {
+            "t": "Arrival in Amman",
+            "a": [
+              "volo|Flight from Italy||",
+              "info|Jordan Pass: visa and entry fees included||",
+              "alloggio|Hotel in Amman||Amman"
+            ]
+          },
+          {
+            "t": "Amman and Jerash",
+            "a": [
+              "attivita|Citadel and Roman theatre||Amman",
+              "attivita|Jerash, the Pompeii of the East||Jerash"
+            ]
+          },
+          {
+            "t": "King's Highway",
+            "a": [
+              "attivita|Madaba and the mosaic map||Madaba",
+              "attivita|Mount Nebo||Nebo",
+              "attivita|Kerak Castle||Kerak",
+              "alloggio|Hotel in Petra||Petra"
+            ]
+          },
+          {
+            "t": "Petra",
+            "a": [
+              "attivita|Siq, Treasury, Street of Facades and Monastery|A full day; comfortable shoes.|Petra",
+              "attivita|Petra by Night (Mon, Wed, Thu)||Petra"
+            ]
+          },
+          {
+            "t": "Wadi Rum",
+            "a": [
+              "attivita|Little Petra at Siq al-Barid||Beidha",
+              "transfer|Transfer to Wadi Rum||Wadi Rum",
+              "attivita|Jeep among the red dunes and sunset||Wadi Rum",
+              "alloggio|Tented camp with Bedouin dinner||Wadi Rum"
+            ]
+          },
+          {
+            "t": "Dead Sea",
+            "a": [
+              "transfer|Transfer to the Dead Sea||Dead Sea",
+              "alloggio|Dead Sea resort||Dead Sea",
+              "attivita|Floating and mud treatments||Dead Sea"
+            ]
+          },
+          {
+            "t": "Dead Sea",
+            "a": [
+              "attivita|Bethany, site of the Baptism||Bethany",
+              "attivita|Spa||Dead Sea"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Jordan and the sea",
+        "days": 10,
+        "route": "Amman (2) → Petra (2) → Wadi Rum (1) → Aqaba (4)",
+        "description": "Ending on the Red Sea with snorkelling and relaxation.",
+        "plan": [
+          {
+            "t": "Arrival in Amman",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Amman||Amman"
+            ]
+          },
+          {
+            "t": "Amman and Jerash",
+            "a": [
+              "attivita|Citadel and Jerash||Amman"
+            ]
+          },
+          {
+            "t": "Petra",
+            "a": [
+              "transfer|King's Highway with Madaba and Nebo||Petra",
+              "alloggio|Hotel in Petra||Petra"
+            ]
+          },
+          {
+            "t": "Petra",
+            "a": [
+              "attivita|Siq, Treasury and Monastery||Petra"
+            ]
+          },
+          {
+            "t": "Wadi Rum",
+            "a": [
+              "attivita|Jeep in Wadi Rum||Wadi Rum",
+              "alloggio|Tented camp||Wadi Rum"
+            ]
+          },
+          {
+            "t": "Aqaba",
+            "a": [
+              "transfer|Transfer to Aqaba||Aqaba",
+              "alloggio|Red Sea resort||Aqaba"
+            ]
+          },
+          {
+            "t": "Aqaba",
+            "a": [
+              "attivita|Snorkelling at the Japanese Garden||Aqaba"
+            ]
+          },
+          {
+            "t": "Aqaba",
+            "a": [
+              "traghetto|Glass-bottom boat and wrecks||Aqaba"
+            ]
+          },
+          {
+            "t": "Aqaba",
+            "a": [
+              "attivita|Free day||Aqaba"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Trekking to Petra",
+        "days": 7,
+        "route": "Amman (1) → Dana (2) → trek towards Petra (2) → Wadi Rum (1)",
+        "description": "The finest stretch of the Jordan Trail: from the Dana reserve you enter Petra by the back door.",
+        "plan": [
+          {
+            "t": "Arrival in Amman",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Amman||Amman"
+            ]
+          },
+          {
+            "t": "Dana",
+            "a": [
+              "transfer|Transfer to the Dana reserve||Dana",
+              "alloggio|Feynan Ecolodge or Dana Guest House||Dana",
+              "attivita|Ottoman village of Dana||Dana"
+            ]
+          },
+          {
+            "t": "Dana",
+            "a": [
+              "attivita|Wadi Dana down to Feynan||Dana"
+            ]
+          },
+          {
+            "t": "Trek towards Petra",
+            "a": [
+              "attivita|Jordan Trail stage towards Little Petra||Jordan Trail",
+              "alloggio|Desert camp||Jordan Trail"
+            ]
+          },
+          {
+            "t": "Petra",
+            "a": [
+              "attivita|Enter Petra via the Monastery||Petra",
+              "alloggio|Hotel in Petra||Petra"
+            ]
+          },
+          {
+            "t": "Wadi Rum",
+            "a": [
+              "transfer|Transfer to Wadi Rum||Wadi Rum",
+              "alloggio|Camp||Wadi Rum",
+              "attivita|Jebel Burdah||Wadi Rum"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to Aqaba or Amman||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "The Jordan Pass includes the visa and the main entry fees (Petra too) if you stay at least three nights: it is almost always worth it.",
+      "Petra needs at least two days so as not to rush; the client will walk a lot.",
+      "Before selling, check the regional situation on viaggiaresicuri.it.",
+      "During Ramadan some services slow down; covered clothing at religious sites.",
+      "Combines well with Egypt (by air) and the Red Sea."
+    ]
+  },
+  "AE": {
+    "morePlaces": [
+      {
+        "name": "Museum of the Future",
+        "description": "The oval museum covered in calligraphy, in Dubai.",
+        "search": "Museum of the Future"
+      },
+      {
+        "name": "Yas Island",
+        "description": "Ferrari World, Warner Bros. World and the Formula 1 circuit in Abu Dhabi.",
+        "search": "Yas Island"
+      },
+      {
+        "name": "Jebel Jais",
+        "description": "The country's highest mountain in Ras Al Khaimah, with the world's longest zipline.",
+        "search": "Jebel Jais"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Dubai",
+        "description": "The city of records: the Burj Khalifa, the Dubai Mall with its aquarium, the Palm, the Marina, the gold and spice souks on the Creek, the Museum of the Future and the desert half an hour away.",
+        "highlights": [
+          "Burj Khalifa",
+          "Dubai Mall",
+          "Palm Jumeirah",
+          "Old Dubai and the Creek",
+          "Museum of the Future",
+          "Desert safari"
+        ],
+        "seasons": "OOOBDXXXDBOO",
+        "seasonNote": "Ideal from November to March; from June to September over 40 °C, life moves indoors."
+      },
+      {
+        "name": "Abu Dhabi",
+        "description": "The more cultural capital: the Sheikh Zayed Grand Mosque, the Louvre Abu Dhabi, Qasr Al Watan and the Yas Island parks for families.",
+        "highlights": [
+          "Sheikh Zayed Mosque",
+          "Louvre Abu Dhabi",
+          "Qasr Al Watan",
+          "Yas Island",
+          "Saadiyat"
+        ],
+        "seasons": "OOOBDXXXDBOO",
+        "seasonNote": "As for Dubai."
+      },
+      {
+        "name": "Northern Emirates and the east coast (Ras Al Khaimah, Fujairah)",
+        "description": "Mountains, quieter beaches and better-value resorts: Ras Al Khaimah with Jebel Jais, Fujairah on the Gulf of Oman for snorkelling and diving.",
+        "highlights": [
+          "Jebel Jais",
+          "Ras Al Khaimah beaches",
+          "Fujairah",
+          "Snoopy Island"
+        ],
+        "seasons": "OOOBDXXXDBOO",
+        "seasonNote": "As for the rest of the country; a few degrees cooler in the mountains."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Burj Khalifa at sunset",
+        "description": "A trip up to the observation deck with a timed sunset ticket."
+      },
+      {
+        "name": "Desert safari",
+        "description": "Off-roading over the dunes, a Bedouin camp with dinner and shows; also in exclusive or vintage-car versions."
+      },
+      {
+        "name": "Sheikh Zayed Mosque",
+        "description": "A visit, also at sunset, to Abu Dhabi's white mosque."
+      },
+      {
+        "name": "Abra on the Creek",
+        "description": "The traditional little boat between the gold and spice souks."
+      },
+      {
+        "name": "Theme parks",
+        "description": "Ferrari World, Warner Bros. World, IMG Worlds and the water parks: ideal for families."
+      },
+      {
+        "name": "Dhow dinner cruise",
+        "description": "On Dubai Marina or the Creek."
+      },
+      {
+        "name": "Jebel Jais zipline",
+        "description": "A flight over the mountains of Ras Al Khaimah."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Dubai and Abu Dhabi",
+        "days": 6,
+        "route": "Dubai (4) → Abu Dhabi (1–2)",
+        "description": "City, desert and culture, also ideal for families from November to March.",
+        "plan": [
+          {
+            "t": "Arrival in Dubai",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Downtown or Dubai Marina||Dubai",
+              "attivita|Dubai Mall and the dancing fountains||Dubai"
+            ]
+          },
+          {
+            "t": "Modern Dubai",
+            "a": [
+              "attivita|Burj Khalifa with a timed ticket||Dubai",
+              "attivita|Dubai Marina and The Palm||Dubai"
+            ]
+          },
+          {
+            "t": "Historic Dubai",
+            "a": [
+              "traghetto|Dubai Creek by abra||Dubai",
+              "attivita|Gold and spice souks and the Al Fahidi district||Dubai",
+              "attivita|Museum of the Future||Dubai"
+            ]
+          },
+          {
+            "t": "Desert",
+            "a": [
+              "attivita|Morning on the beach at Jumeirah||Dubai",
+              "attivita|Desert safari with dinner and show||Dubai"
+            ]
+          },
+          {
+            "t": "Abu Dhabi",
+            "a": [
+              "transfer|Transfer to Abu Dhabi||Abu Dhabi",
+              "alloggio|Hotel in Abu Dhabi||Abu Dhabi",
+              "attivita|Sheikh Zayed Grand Mosque||Abu Dhabi",
+              "attivita|Louvre Abu Dhabi||Abu Dhabi"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "attivita|Ferrari World or Qasr Al Watan||Abu Dhabi",
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Stopover",
+        "days": 3,
+        "route": "Dubai (2–3) on the way to the Maldives, the Indian Ocean or Asia",
+        "description": "A very popular formula with the Gulf airlines' flights.",
+        "plan": [
+          {
+            "t": "Arrival in Dubai",
+            "a": [
+              "volo|Flight to Dubai||",
+              "alloggio|Hotel in Downtown||Dubai",
+              "attivita|Dubai Mall and fountains||Dubai"
+            ]
+          },
+          {
+            "t": "Dubai",
+            "a": [
+              "attivita|Burj Khalifa||Dubai",
+              "attivita|Desert safari||Dubai"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "attivita|Souks and Creek||Dubai",
+              "volo|Onward flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Dubai with the Maldives",
+        "days": 11,
+        "route": "Dubai (3) → Maldives (7)",
+        "description": "The best-selling combination for honeymoons: city and desert on the way out, then a week in a resort with just one change of plane.",
+        "plan": [
+          {
+            "t": "Arrival in Dubai",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Dubai||Dubai",
+              "attivita|Dubai Mall fountains||Dubai"
+            ]
+          },
+          {
+            "t": "Dubai",
+            "a": [
+              "attivita|Burj Khalifa and the Marina||Dubai"
+            ]
+          },
+          {
+            "t": "Dubai",
+            "a": [
+              "attivita|Desert safari||Dubai"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "volo|Flight to Malé and seaplane||Maldives",
+              "alloggio|Overwater villa||Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "attivita|Snorkelling||Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "attivita|Couples' spa||Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "traghetto|Manta ray excursion||Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "attivita|Free day||Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "ristorante|Dinner on the beach||Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "attivita|Last day||Maldives"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight via Dubai||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians receive a free visa on arrival for short stays.",
+      "Hotels charge a nightly tourist tax (Tourism Dirham), usually not included.",
+      "During Ramadan there is no eating or drinking in public during the day and some venues change their hours.",
+      "Covered clothing in mosques and traditional public places; anything goes on the beach and by the pool.",
+      "In summer hotel prices drop sharply: great deals for those who accept the heat and stay indoors."
+    ],
+    "moreDescription": [
+      "The Emirates sell mainly from October to April, when temperatures are pleasant and outdoor life is genuinely possible: from June to September the heat often exceeds 40 degrees and the trip revolves around hotels, malls and indoor attractions, with much lower hotel prices. Dubai is perfect for a first taste or as a stopover on the route to the Maldives, the Indian Ocean and Asia; Abu Dhabi is quieter and more cultural, with the Grand Mosque and the Louvre, and Ras al-Khaimah offers beach resorts at lower prices.",
+      "It is worth guiding the client on the hotel area: Downtown and Dubai Marina for those who want the city, Palm Jumeirah and Jumeirah Beach for the sea, Deira for those looking for the souks and a lower budget. The desert safari with dinner, the trip up the Burj Khalifa (to be booked with a time slot) and a day in Abu Dhabi are the most requested excursions. During Ramadan restaurants are more discreet during the day but the trip remains possible; Friday is the weekly holiday."
+    ]
+  },
+  "OM": {
+    "moreDescription": [
+      "Oman is authentic Arabia: forts, mud-brick villages among the palms, mountains and canyons, dune desert, beaches and turtles, with discreet hospitality and tourism that is still uncrowded. It is best explored by 4x4, self-drive included. The best period is October to April; in summer the heat is extreme, except in Dhofar (Salalah), where from June to September the khareef monsoon turns everything green and cool."
+    ],
+    "morePlaces": [
+      {
+        "name": "Jebel Akhdar",
+        "description": "The 'green mountain' at 2,000 metres, with rose terraces and villages perched on the edge.",
+        "search": "Jebel Akhdar"
+      },
+      {
+        "name": "Ras al-Jinz",
+        "description": "The reserve where green turtles lay their eggs every night.",
+        "search": "Ras al Jinz"
+      },
+      {
+        "name": "Salalah",
+        "description": "The capital of Dhofar, land of frankincense, beaches and the summer monsoon.",
+        "search": "Salalah"
+      },
+      {
+        "name": "Mutrah Souk",
+        "description": "Muscat's traditional market on the seafront.",
+        "search": "Mutrah Souq"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Muscat",
+        "description": "An elegant, orderly capital: the Sultan Qaboos Grand Mosque, the Mutrah souk, the Royal Opera House, beaches and boat trips with dolphins.",
+        "highlights": [
+          "Grand Mosque",
+          "Mutrah Souk",
+          "Royal Opera House",
+          "Dolphins by boat",
+          "Daymaniyat Islands"
+        ],
+        "seasons": "OOOBDXXXDBOO",
+        "seasonNote": "Ideal from October to April; hot and humid in summer."
+      },
+      {
+        "name": "Mountains and interior (Nizwa, Jebel Akhdar, Jebel Shams)",
+        "description": "Nizwa Fort and the Friday market, Bahla and Jabrin, the villages of Misfat al Abriyeen, the 'Grand Canyon of Arabia' at Jebel Shams and the terraces of Jebel Akhdar.",
+        "highlights": [
+          "Nizwa Fort",
+          "Jebel Shams",
+          "Jebel Akhdar",
+          "Misfat al Abriyeen",
+          "Bahla"
+        ],
+        "seasons": "BOOOOBBBOOOB",
+        "seasonNote": "Cool at altitude even in summer; cold nights in winter."
+      },
+      {
+        "name": "Desert and east coast (Wahiba Sands, Sur, Ras al-Jinz)",
+        "description": "The Wahiba dunes with desert camps, Wadi Shab and Wadi Bani Khalid with natural pools, Sur with its dhow yards and the turtles of Ras al-Jinz.",
+        "highlights": [
+          "Wahiba Sands",
+          "Wadi Shab",
+          "Wadi Bani Khalid",
+          "Sur",
+          "Ras al-Jinz"
+        ],
+        "seasons": "OOOBDXXXDBOO",
+        "seasonNote": "October to April; turtles all year, peaking from June to September."
+      },
+      {
+        "name": "Musandam",
+        "description": "An exclave in the north, separated from the rest of the country: fjords of mountains plunging into the sea, dhow cruises with dolphins and snorkelling.",
+        "highlights": [
+          "Khasab",
+          "Fjords by dhow",
+          "Telegraph Island"
+        ],
+        "seasons": "OOOBDXXXDBOO",
+        "seasonNote": "October to April; can also be reached from Dubai."
+      },
+      {
+        "name": "Dhofar (Salalah)",
+        "description": "The tropical south: beaches, coconut plantations, the UNESCO-listed frankincense sites and, in summer, the khareef that covers mountains and waterfalls in green.",
+        "highlights": [
+          "Salalah",
+          "Al Baleed",
+          "Wadi Darbat",
+          "Al Mughsayl beach"
+        ],
+        "seasons": "OOOBBBOODBOO",
+        "seasonNote": "Beach and sun from October to April; khareef in July and August, loved by Gulf tourists."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "A swim in Wadi Shab",
+        "description": "Trekking between the canyon walls and swimming to the cave with its waterfall."
+      },
+      {
+        "name": "A night in the Wahiba desert",
+        "description": "A camp among the dunes, dune bashing and sunset."
+      },
+      {
+        "name": "Turtles at Ras al-Jinz",
+        "description": "An evening or dawn visit to watch the turtles laying eggs."
+      },
+      {
+        "name": "Jebel Shams Balcony Walk",
+        "description": "A trail along the canyon rim to an abandoned village."
+      },
+      {
+        "name": "Nizwa Friday market",
+        "description": "Goat auction and traditional market early in the morning."
+      },
+      {
+        "name": "Dhow in the Musandam fjords",
+        "description": "A day on a boat with dolphins and snorkelling."
+      },
+      {
+        "name": "Snorkelling at the Daymaniyat Islands",
+        "description": "A marine reserve with turtles and corals, near Muscat."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Oman",
+        "days": 9,
+        "route": "Muscat (2) → Nizwa and Jebel Akhdar (2) → Wahiba Sands (1) → Sur and Ras al-Jinz (1) → Muscat (2)",
+        "description": "Forts, mountains, desert and sea by 4x4 with driver or self-drive.",
+        "plan": [
+          {
+            "t": "Arrival in Muscat",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Muscat||Muscat",
+              "attivita|Mutrah Corniche||Muscat"
+            ]
+          },
+          {
+            "t": "Muscat",
+            "a": [
+              "attivita|Sultan Qaboos Grand Mosque||Muscat",
+              "attivita|Royal Opera House and Mutrah souk||Muscat"
+            ]
+          },
+          {
+            "t": "Nizwa",
+            "a": [
+              "transfer|Transfer to Nizwa||Nizwa",
+              "alloggio|Hotel in Nizwa||Nizwa",
+              "attivita|Nizwa Fort and souk||Nizwa"
+            ]
+          },
+          {
+            "t": "Jebel Akhdar",
+            "a": [
+              "attivita|Terraced villages of Jebel Akhdar||Jebel Akhdar",
+              "attivita|Bahla Fort and Jabrin Castle||Bahla"
+            ]
+          },
+          {
+            "t": "Wahiba Sands",
+            "a": [
+              "transfer|Wadi Bani Khalid and Wahiba Sands||Wahiba",
+              "alloggio|Desert camp||Wahiba",
+              "attivita|Dunes at sunset||Wahiba"
+            ]
+          },
+          {
+            "t": "Ras al-Jinz",
+            "a": [
+              "transfer|Transfer to Sur||Sur",
+              "attivita|Sur dhow yard||Sur",
+              "alloggio|Turtle reserve||Ras al-Jinz",
+              "attivita|Turtles nesting at night||Ras al-Jinz"
+            ]
+          },
+          {
+            "t": "To Muscat",
+            "a": [
+              "attivita|Wadi Shab and Bimmah Sinkhole||Wadi Shab",
+              "alloggio|Hotel in Muscat||Muscat"
+            ]
+          },
+          {
+            "t": "Muscat",
+            "a": [
+              "traghetto|Dolphins by boat||Muscat"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Dubai and Oman",
+        "days": 10,
+        "route": "Dubai (3) → Musandam (1) → Muscat (2) → Nizwa (2) → Wahiba (1)",
+        "description": "A combination of the modern and traditional Arabia.",
+        "plan": [
+          {
+            "t": "Arrival in Dubai",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Dubai||Dubai"
+            ]
+          },
+          {
+            "t": "Dubai",
+            "a": [
+              "attivita|Burj Khalifa and the Creek||Dubai"
+            ]
+          },
+          {
+            "t": "Dubai",
+            "a": [
+              "attivita|Desert safari||Dubai"
+            ]
+          },
+          {
+            "t": "Musandam",
+            "a": [
+              "transfer|Transfer to Khasab||Musandam",
+              "traghetto|Dhow cruise in the fjords with dolphins||Musandam",
+              "alloggio|Hotel in Khasab||Musandam"
+            ]
+          },
+          {
+            "t": "Muscat",
+            "a": [
+              "volo|Flight to Muscat||Muscat",
+              "alloggio|Hotel in Muscat||Muscat",
+              "attivita|Mutrah souk||Muscat"
+            ]
+          },
+          {
+            "t": "Muscat",
+            "a": [
+              "attivita|Grand Mosque and Opera House||Muscat"
+            ]
+          },
+          {
+            "t": "Nizwa",
+            "a": [
+              "transfer|Transfer to Nizwa||Nizwa",
+              "alloggio|Hotel in Nizwa||Nizwa",
+              "attivita|Fort||Nizwa"
+            ]
+          },
+          {
+            "t": "Nizwa",
+            "a": [
+              "attivita|Jebel Akhdar||Jebel Akhdar"
+            ]
+          },
+          {
+            "t": "Wahiba",
+            "a": [
+              "transfer|Wahiba Sands||Wahiba",
+              "alloggio|Desert camp||Wahiba"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Muscat||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Oman sea and desert",
+        "days": 9,
+        "route": "Muscat (2) → Wahiba Sands (1) → Ras al-Jinz (1) → Salalah (4)",
+        "description": "A tour of the north with an extension to Salalah, green and rainy in summer during the khareef.",
+        "plan": [
+          {
+            "t": "Arrival in Muscat",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Muscat||Muscat"
+            ]
+          },
+          {
+            "t": "Muscat",
+            "a": [
+              "attivita|Grand Mosque and Mutrah||Muscat"
+            ]
+          },
+          {
+            "t": "Wahiba",
+            "a": [
+              "transfer|Wadi Bani Khalid and Wahiba||Wahiba",
+              "alloggio|Desert camp||Wahiba"
+            ]
+          },
+          {
+            "t": "Ras al-Jinz",
+            "a": [
+              "transfer|Sur and the turtle reserve||Ras al-Jinz",
+              "alloggio|Reserve hotel||Ras al-Jinz"
+            ]
+          },
+          {
+            "t": "Salalah",
+            "a": [
+              "volo|Flight to Salalah||Salalah",
+              "alloggio|Seafront resort||Salalah"
+            ]
+          },
+          {
+            "t": "Salalah",
+            "a": [
+              "attivita|Wadi Darbat and Mughsail (green during the summer khareef)||Salalah"
+            ]
+          },
+          {
+            "t": "Salalah",
+            "a": [
+              "attivita|Sumhuram frankincense site||Salalah"
+            ]
+          },
+          {
+            "t": "Salalah",
+            "a": [
+              "attivita|Beach||Salalah"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Check the entry rules currently in force for Italians (visa exemption for short stays or e-visa).",
+      "Self-drive is safe and enjoyable, but a 4x4 is needed for the mountains and desert.",
+      "Covered clothing outside hotels and beaches; in the Grand Mosque women must cover their heads.",
+      "The Omani weekend is Friday and Saturday.",
+      "An excellent alternative for those who have already been to Dubai and are looking for nature and tradition."
+    ]
+  },
+  "KE": {
+    "moreDescription": [
+      "Kenya is the home of the safari: for an agent it is important to understand the calendar of the great wildebeest migration, which reaches the Masai Mara from July to October, and the rainy seasons (long rains in April–May, short rains in November). Very popular with the Italian market is the safari + beach combination in Watamu or Malindi, with many Italian-run resorts. For safaris, the choice is between the national reserve (more accessible) and the neighbouring private conservancies, more exclusive, with fewer vehicles and activities such as walking and night safaris."
+    ],
+    "morePlaces": [
+      {
+        "name": "Ol Pejeta",
+        "description": "A conservancy in Laikipia with white and black rhinos and chimpanzees.",
+        "search": "Ol Pejeta Conservancy"
+      },
+      {
+        "name": "Samburu",
+        "description": "An arid reserve in the north with unique species such as Grévy's zebra and the reticulated giraffe.",
+        "search": "Samburu National Reserve"
+      },
+      {
+        "name": "Diani Beach",
+        "description": "A white beach south of Mombasa, with coral reef and water sports.",
+        "search": "Diani Beach"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Masai Mara and conservancies",
+        "description": "Africa's most famous reserve: savannah with lions, cheetahs, elephants and, from July to October, the migration with its Mara River crossings. The neighbouring conservancies offer exclusive safaris.",
+        "highlights": [
+          "Mara River crossings",
+          "Big cats",
+          "Hot-air balloon",
+          "Olare Motorogi and Naboisho conservancies"
+        ],
+        "seasons": "OOBXDBOOOODB",
+        "seasonNote": "July–October for the migration; January–February dry and excellent; April–May long rains, some camps close."
+      },
+      {
+        "name": "Amboseli and Tsavo",
+        "description": "Amboseli with large herds of elephants in front of Kilimanjaro; Tsavo East and West, the country's largest parks, easy to combine with the coast.",
+        "highlights": [
+          "Elephants and Kilimanjaro",
+          "Tsavo East",
+          "Tsavo West",
+          "Mzima Springs"
+        ],
+        "seasons": "OOBXDOOOOODB",
+        "seasonNote": "Dry season from June to October and January–February; Kilimanjaro is most visible in the morning."
+      },
+      {
+        "name": "Laikipia and Samburu",
+        "description": "Northern Kenya: private conservancies with rhinos, walking and horseback safaris, and Samburu with arid landscapes and rare animals.",
+        "highlights": [
+          "Ol Pejeta",
+          "Lewa",
+          "Samburu",
+          "Mount Kenya"
+        ],
+        "seasons": "OOBXDBOOOODB",
+        "seasonNote": "As for the Mara; less crowded in high season."
+      },
+      {
+        "name": "Coast (Watamu, Malindi, Diani, Lamu)",
+        "description": "White beaches and coral reef: Watamu and Malindi with many Italian resorts, Diani south of Mombasa, and the Lamu archipelago with its UNESCO-listed Swahili town.",
+        "highlights": [
+          "Watamu Marine Park",
+          "Malindi",
+          "Diani",
+          "Lamu",
+          "Sardinia 2 sandbank"
+        ],
+        "seasons": "OOOBXXBBOOBO",
+        "seasonNote": "December to March and July to October; April–June long rains and some hotels closed."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Photo safari by 4x4",
+        "description": "Dawn and sunset drives with expert rangers; off-road and night drives in the conservancies too."
+      },
+      {
+        "name": "Hot-air balloon over the Masai Mara",
+        "description": "A dawn flight with breakfast in the savannah."
+      },
+      {
+        "name": "Mara River crossings",
+        "description": "From July to October, waiting on the banks to watch thousands of wildebeest cross among the crocodiles."
+      },
+      {
+        "name": "Walking safari",
+        "description": "With an armed guide in the conservancies of Laikipia and the Mara."
+      },
+      {
+        "name": "Elephant orphanage in Nairobi",
+        "description": "A visit to the David Sheldrick Wildlife Trust and the Giraffe Centre."
+      },
+      {
+        "name": "Maasai village",
+        "description": "A visit with a Maasai family, best arranged through the conservancies so the community benefits directly."
+      },
+      {
+        "name": "Snorkelling in Watamu",
+        "description": "A marine park with turtles and reef close to shore."
+      },
+      {
+        "name": "Dhow in Lamu",
+        "description": "A sunset sail among islands and mangroves."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Safari and beach",
+        "days": 12,
+        "route": "Nairobi (1) → Masai Mara (3) → flight to the coast → Watamu or Malindi (7)",
+        "description": "The formula Italians love most, perfect from July to October and at Christmas.",
+        "plan": [
+          {
+            "t": "Arrival in Nairobi",
+            "a": [
+              "volo|Flight to Nairobi|With one stop, about 10 hours.|",
+              "transfer|Transfer to the hotel||Nairobi",
+              "alloggio|Hotel in Nairobi||Nairobi"
+            ]
+          },
+          {
+            "t": "To the Masai Mara",
+            "a": [
+              "volo|Flight to the Masai Mara or transfer by jeep||Masai Mara",
+              "alloggio|Tented camp in the Mara||Masai Mara",
+              "attivita|First afternoon game drive||Masai Mara"
+            ]
+          },
+          {
+            "t": "Masai Mara",
+            "a": [
+              "attivita|Full-day game drive|The Big Five and, from July to October, the great migration.|Masai Mara"
+            ]
+          },
+          {
+            "t": "Masai Mara",
+            "a": [
+              "attivita|Sunrise hot-air balloon (optional) and Maasai village||Masai Mara"
+            ]
+          },
+          {
+            "t": "From the Mara to the sea",
+            "a": [
+              "volo|Flight to Malindi or Watamu via Nairobi||Watamu",
+              "alloggio|Resort in Watamu or Malindi||Watamu"
+            ]
+          },
+          {
+            "t": "Watamu",
+            "a": [
+              "attivita|Relaxing in the marine park||Watamu"
+            ]
+          },
+          {
+            "t": "Watamu",
+            "a": [
+              "traghetto|Boat to the Sardinia 2 sandbank and Mida Creek||Watamu"
+            ]
+          },
+          {
+            "t": "Watamu",
+            "a": [
+              "attivita|Gede Ruins and Arabuko forest||Watamu"
+            ]
+          },
+          {
+            "t": "Watamu",
+            "a": [
+              "attivita|Free day||Watamu"
+            ]
+          },
+          {
+            "t": "Watamu",
+            "a": [
+              "attivita|Optional excursion to Tsavo or deep-sea fishing||Watamu"
+            ]
+          },
+          {
+            "t": "Watamu",
+            "a": [
+              "attivita|Last day at the beach||Watamu"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||Malindi",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Grand safari",
+        "days": 10,
+        "route": "Nairobi (1) → Samburu (2) → Ol Pejeta (2) → Lake Nakuru (1) → Masai Mara (3)",
+        "description": "For those who want only nature, with domestic flights or by 4x4.",
+        "plan": [
+          {
+            "t": "Arrival in Nairobi",
+            "a": [
+              "volo|Flight to Nairobi||",
+              "alloggio|Hotel in Nairobi||Nairobi"
+            ]
+          },
+          {
+            "t": "Samburu",
+            "a": [
+              "transfer|Transfer to the north|About 6 hours, or by plane.|Samburu",
+              "alloggio|Lodge in Samburu||Samburu",
+              "attivita|Afternoon game drive|The «Samburu Special Five».|Samburu"
+            ]
+          },
+          {
+            "t": "Samburu",
+            "a": [
+              "attivita|Full-day game drive||Samburu"
+            ]
+          },
+          {
+            "t": "Ol Pejeta",
+            "a": [
+              "transfer|Transfer to Ol Pejeta||Ol Pejeta",
+              "alloggio|Camp in Ol Pejeta||Ol Pejeta",
+              "attivita|Northern white rhinos and chimpanzees||Ol Pejeta"
+            ]
+          },
+          {
+            "t": "Ol Pejeta",
+            "a": [
+              "attivita|Game drive and night safari||Ol Pejeta"
+            ]
+          },
+          {
+            "t": "Lake Nakuru",
+            "a": [
+              "transfer|Transfer to Lake Nakuru||Nakuru",
+              "attivita|Flamingos and rhinos||Nakuru",
+              "alloggio|Lodge in Nakuru||Nakuru"
+            ]
+          },
+          {
+            "t": "Masai Mara",
+            "a": [
+              "transfer|Transfer to the Masai Mara||Masai Mara",
+              "alloggio|Tented camp||Masai Mara"
+            ]
+          },
+          {
+            "t": "Masai Mara",
+            "a": [
+              "attivita|Full-day game drive||Masai Mara"
+            ]
+          },
+          {
+            "t": "Masai Mara",
+            "a": [
+              "attivita|Hot-air balloon and Maasai village||Masai Mara"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Flight to Nairobi and connection to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Beach and Tsavo",
+        "days": 9,
+        "route": "Watamu or Malindi (6) → Tsavo East (2)",
+        "description": "A beach stay with a short overland safari, ideal for families.",
+        "plan": [
+          {
+            "t": "Arrival in Malindi",
+            "a": [
+              "volo|Flight to Mombasa or Malindi||",
+              "transfer|Transfer to the resort||Watamu",
+              "alloggio|Seafront resort||Watamu"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Relaxing on the beach||Watamu"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "traghetto|Boat to the Sardinia 2 sandbank||Watamu"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Gede and Mida Creek||Watamu"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Free day||Watamu"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Last day at the beach||Watamu"
+            ]
+          },
+          {
+            "t": "Tsavo East",
+            "a": [
+              "transfer|Jeep transfer to Tsavo|About 3 hours.|Tsavo",
+              "alloggio|Lodge in Tsavo||Tsavo",
+              "attivita|Red elephants and Lugard Falls||Tsavo"
+            ]
+          },
+          {
+            "t": "Tsavo East",
+            "a": [
+              "attivita|Dawn game drive and return to the coast||Tsavo"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Kenya's Electronic Travel Authorisation (eTA) must be obtained online before departure.",
+      "Luggage on small domestic planes is limited (often 15 kg in soft bags): always tell the client.",
+      "Recommend a visit to the doctor for antimalarial prophylaxis and vaccinations (yellow fever in some areas).",
+      "July–October and Christmas are peak season: the best camps in the Mara sell out months in advance.",
+      "Explain to the client the difference between the national reserve and private conservancies: price, crowds and activities differ greatly."
+    ]
+  }
+}

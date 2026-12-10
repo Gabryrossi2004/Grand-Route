@@ -1,0 +1,499 @@
+{
+  "MA": {
+    "tagline": "Labyrinthine medinas, golden dunes and Berber mountains three hours' flight from Italy.",
+    "description": [
+      "Morocco is a land of contrasts within easy reach for a short trip: the imperial cities of Marrakech, Fez, Meknes and Rabat hold UNESCO-listed medinas, palaces and gardens.",
+      "To the south, the Atlas opens the way to the valleys of the kasbahs and the Sahara at Merzouga, where you sleep in tented camps among the dunes after a camel ride.",
+      "On the Atlantic coast Essaouira offers wind, fresh fish and a slower pace; in the north Chefchaouen surprises with its blue houses in the Rif mountains.",
+      "Perfect for weekends in Marrakech, 7–8 day tours of the imperial cities and the desert, group and photography trips; close by and also suitable for first-time visitors to Africa."
+    ],
+    "facts": {
+      "capital": "Rabat",
+      "languages": "Arabic and Berber (Amazigh); French widely spoken",
+      "currency": "Moroccan dirham (MAD)",
+      "timezone": "One hour behind Italy (two hours behind during Italian summer time; varies during Ramadan)",
+      "flight": "About 3 hours direct to Marrakech, Fez or Casablanca",
+      "bestPeriod": "March–May and September–November: mild weather in the cities and the desert",
+      "climate": "Mediterranean in the north, arid towards the Sahara (cold nights in the desert), cold with snow in the Atlas in winter",
+      "plugs": "Type C and E, 220 V: usually no adapter needed",
+      "driving": "Drive on the right; main roads are good, take care when driving at night",
+      "documents": "Passport valid for at least 6 more months; a visa is usually not required for short tourist stays. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Jemaa el-Fna Square",
+        "description": "The heart of Marrakech, with storytellers, stalls and souks.",
+        "search": "Piazza Jemaa el-Fna Marrakech"
+      },
+      {
+        "name": "Fez Medina",
+        "description": "The largest medieval medina in the world and the tanneries.",
+        "search": "Fès el Bali"
+      },
+      {
+        "name": "Chefchaouen",
+        "description": "The blue village in the Rif mountains.",
+        "search": "Chefchaouen"
+      },
+      {
+        "name": "Merzouga",
+        "description": "The Erg Chebbi dunes and a night in the desert.",
+        "search": "Erg Chebbi"
+      },
+      {
+        "name": "Aït Ben Haddou",
+        "description": "The mud-brick ksar, set of many films.",
+        "search": "Aït Ben Haddou"
+      },
+      {
+        "name": "Hassan II Mosque",
+        "description": "The great mosque on the ocean in Casablanca.",
+        "search": "Moschea Hassan II"
+      }
+    ],
+    "gettingAround": [
+      "Al Boraq high-speed train between Tangier, Rabat and Casablanca",
+      "CTM and Supratours buses for long distances",
+      "Car with driver for the desert and the Atlas",
+      "Petit taxis in town: agree the fare or ask for the meter"
+    ],
+    "food": [
+      "Slow-cooked meat or vegetable tagine",
+      "Friday couscous",
+      "Mint tea, a symbol of hospitality",
+      "Sweet and savoury pastilla"
+    ],
+    "tips": [
+      "Haggling in the souks is part of the experience",
+      "Clothing covering shoulders and knees at religious sites",
+      "During Ramadan opening hours and services change",
+      "Mosques are generally closed to non-Muslims (except Hassan II)"
+    ]
+  },
+  "EG": {
+    "tagline": "Pyramids, Nile temples and coral reefs: Egypt is a journey through time.",
+    "description": [
+      "Egypt holds some of humanity's most famous wonders. In Cairo and Giza you can visit the pyramids, the Sphinx and the Grand Egyptian Museum with the treasures of Tutankhamun.",
+      "A Nile cruise between Luxor and Aswan is the classic way to discover Karnak, the Valley of the Kings, Edfu and Kom Ombo; further south, Abu Simbel leaves you speechless.",
+      "On the Red Sea, Sharm el-Sheikh, Hurghada and Marsa Alam offer some of the most beautiful coral reefs in the world, perfect for snorkelling and diving.",
+      "Ideal for 7–8 day cultural tours with a Nile cruise, Red Sea beach stays all year round and combinations of the two; suitable for families, couples and groups."
+    ],
+    "facts": {
+      "capital": "Cairo",
+      "languages": "Arabic; English widely spoken in tourism",
+      "currency": "Egyptian pound (EGP)",
+      "timezone": "One hour ahead of Italy for most of the year",
+      "flight": "About 3 hours 30 minutes direct to Cairo; direct flights to Sharm el-Sheikh, Hurghada and Marsa Alam",
+      "bestPeriod": "October–April for sightseeing; the Red Sea is pleasant almost all year",
+      "climate": "Desert: very hot summers (over 40 °C in Aswan), mild winter days and cool nights",
+      "plugs": "Type C and F, 220 V: no adapter needed",
+      "driving": "Drive on the right; chaotic traffic, a driver or organised tours are better",
+      "documents": "Passport (or in some cases an identity card with passport photos) with a tourist visa available on arrival or online; for Sharm el-Sheikh a Sinai stamp may be enough. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Pyramids of Giza",
+        "description": "Khufu, Khafre, Menkaure and the Sphinx.",
+        "search": "Piramidi di Giza"
+      },
+      {
+        "name": "Karnak Temple",
+        "description": "The great temple complex of Luxor.",
+        "search": "Tempio di Karnak"
+      },
+      {
+        "name": "Valley of the Kings",
+        "description": "The tombs of the New Kingdom pharaohs.",
+        "search": "Valle dei Re"
+      },
+      {
+        "name": "Abu Simbel",
+        "description": "The temples of Ramesses II carved into the rock.",
+        "search": "Abu Simbel"
+      },
+      {
+        "name": "Grand Egyptian Museum",
+        "description": "The new museum with Tutankhamun's treasures.",
+        "search": "Grand Egyptian Museum"
+      },
+      {
+        "name": "Ras Mohammed",
+        "description": "A marine park with corals and tropical fish near Sharm.",
+        "search": "Parco nazionale di Ras Mohammed"
+      }
+    ],
+    "gettingAround": [
+      "Nile cruises between Luxor and Aswan (3–4 nights)",
+      "Domestic flights between Cairo, Luxor, Aswan and Abu Simbel",
+      "Night trains between Cairo and Luxor/Aswan",
+      "Private transfers with driver and guide"
+    ],
+    "food": [
+      "Koshari, a popular dish of rice, pasta and lentils",
+      "Ful medames and falafel (ta'meya)",
+      "Mezze with hummus and baba ganoush",
+      "Mint tea and karkadé"
+    ],
+    "tips": [
+      "Drink only bottled water",
+      "Tipping (baksheesh) is customary for many services",
+      "Covered clothing in mosques and religious places",
+      "In summer visit the sites at dawn"
+    ]
+  },
+  "TN": {
+    "tagline": "White and blue medinas, Roman sites and the Sahara an hour's flight from Italy.",
+    "description": [
+      "Tunisia is the closest part of North Africa to Italy: a few minutes from Tunis lie the ruins of Carthage and the white and blue village of Sidi Bou Saïd.",
+      "The country has some of the finest Roman sites outside Italy, such as the amphitheatre of El Jem and Dougga, and the Bardo Museum with an extraordinary collection of mosaics.",
+      "In the south the Sahara offers oases, salt lakes and Star Wars sets, while Djerba and Hammamet are beach destinations with hotels and sandy beaches.",
+      "Perfect for affordable beach holidays in Djerba and Hammamet, cultural weekends in Tunis and Carthage or desert tours; very close to Italy, also by ferry."
+    ],
+    "facts": {
+      "capital": "Tunis",
+      "languages": "Arabic; French widely spoken, Italian understood by many",
+      "currency": "Tunisian dinar (TND); cannot be taken out of the country",
+      "timezone": "Same time as Italy in winter, one hour behind during Italian summer time",
+      "flight": "About 1 hour 15 minutes direct to Tunis; ferries from Genoa, Civitavecchia, Naples, Palermo",
+      "bestPeriod": "April–June and September–October; October–March for the desert",
+      "climate": "Mediterranean in the north, desert in the south",
+      "plugs": "Type C and E, 230 V: no adapter needed",
+      "driving": "Drive on the right",
+      "documents": "Passport; for organised trips an identity card is accepted in some cases. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Sidi Bou Saïd",
+        "description": "The white and blue village overlooking the Gulf of Tunis.",
+        "search": "Sidi Bou Saïd"
+      },
+      {
+        "name": "El Jem Amphitheatre",
+        "description": "One of the largest Roman amphitheatres in the world.",
+        "search": "Anfiteatro di El Jem"
+      },
+      {
+        "name": "Carthage",
+        "description": "The ruins of the Punic and Roman city.",
+        "search": "Cartagine"
+      },
+      {
+        "name": "Bardo Museum",
+        "description": "The largest collection of Roman mosaics.",
+        "search": "Museo nazionale del Bardo"
+      },
+      {
+        "name": "Djerba",
+        "description": "An island of beaches, villages and the El Ghriba synagogue.",
+        "search": "Djerba"
+      },
+      {
+        "name": "Chott el-Jerid",
+        "description": "The great salt lake on the way to the desert oases.",
+        "search": "Chott el-Jerid"
+      }
+    ],
+    "gettingAround": [
+      "Car with driver or organised tours for the south",
+      "Louage (shared taxis) between towns",
+      "Trains between Tunis, Sousse and Sfax",
+      "Domestic flights to Djerba and Tozeur"
+    ],
+    "food": [
+      "Fish or lamb couscous",
+      "Brik with egg and tuna",
+      "Harissa and méchouia salad",
+      "Honey pastries and pine-nut tea"
+    ],
+    "tips": [
+      "The dinar cannot be taken out of the country: change only what you need",
+      "Haggle in the souks",
+      "Modest clothing outside beach areas",
+      "Desert nights are cold even in spring"
+    ]
+  },
+  "JO": {
+    "tagline": "Petra, Wadi Rum and the Dead Sea: Jordan is archaeology and desert.",
+    "description": [
+      "Jordan is a small but extraordinary country. Petra, the Nabataean city carved into pink rock, is one of the New Seven Wonders of the World and deserves at least a full day.",
+      "The Wadi Rum desert, with its sandstone mountains, is explored by jeep and experienced at night in Bedouin camps under a starry sky.",
+      "The Dead Sea, the lowest point on Earth, lets you float effortlessly; in the north Jerash preserves one of the most complete Roman cities in the Middle East.",
+      "Ideal for 6–8 day tours with Petra, Wadi Rum and the Dead Sea, also combined with the Red Sea at Aqaba; suitable for groups, couples and cultural travellers."
+    ],
+    "facts": {
+      "capital": "Amman",
+      "languages": "Arabic; English widely spoken",
+      "currency": "Jordanian dinar (JOD)",
+      "timezone": "Two hours ahead of Italy (one hour during Italian summer time)",
+      "flight": "About 3 hours 30 minutes direct to Amman; flights to Aqaba at certain times of year",
+      "bestPeriod": "March–May and September–November",
+      "climate": "Mediterranean on the plateaus, desert in the south: very hot summers, cold winters in Amman and Petra",
+      "plugs": "Mixed sockets (C, D, F, G), 230 V: a universal adapter is useful",
+      "driving": "Drive on the right; good roads, a car is a valid option",
+      "documents": "Passport valid for at least 6 months and a visa; the Jordan Pass includes the visa and entry to the main sites. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Petra",
+        "description": "The Siq and the Treasury carved into the rock.",
+        "search": "Petra Al-Khazneh"
+      },
+      {
+        "name": "Wadi Rum",
+        "description": "Lawrence of Arabia's red desert.",
+        "search": "Wadi Rum"
+      },
+      {
+        "name": "Dead Sea",
+        "description": "Float in the saltiest waters in the world.",
+        "search": "Mar Morto"
+      },
+      {
+        "name": "Jerash",
+        "description": "A Roman city with colonnades and theatres.",
+        "search": "Jerash"
+      },
+      {
+        "name": "Mount Nebo",
+        "description": "Where Moses saw the Promised Land.",
+        "search": "Monte Nebo"
+      },
+      {
+        "name": "Petra Monastery",
+        "description": "Ad Deir, reached by 800 steps.",
+        "search": "Ad Deir Petra"
+      }
+    ],
+    "gettingAround": [
+      "Car with driver or hire car along the King's Highway and the Desert Highway",
+      "JETT buses between Amman, Petra and Aqaba",
+      "4x4 jeeps with Bedouin guides in Wadi Rum",
+      "Taxis and ride-hailing apps in Amman"
+    ],
+    "food": [
+      "Mansaf, lamb with yoghurt and rice",
+      "Mezze with hummus, falafel and moutabal",
+      "Zarb, meat cooked under the sand in Wadi Rum",
+      "Knafeh, a cheese pastry"
+    ],
+    "tips": [
+      "Buy the Jordan Pass before departure",
+      "Petra calls for comfortable shoes and plenty of water",
+      "Covered clothing outside the resorts",
+      "Desert nights are cold"
+    ]
+  },
+  "AE": {
+    "tagline": "Record-breaking skyscrapers, desert and warm sea: the Emirates are luxury within a flight's reach.",
+    "description": [
+      "The United Arab Emirates are a modern and safe destination. Dubai amazes with the Burj Khalifa, the tallest building in the world, shopping malls, beaches and the historic Al Fahidi district.",
+      "Abu Dhabi, the capital, is home to the great white-marble Sheikh Zayed Mosque and the Louvre Abu Dhabi, while Yas Island is the realm of theme parks.",
+      "The desert is half an hour from the cities: jeep safaris on the dunes, dinner in Bedouin camps and nights under the stars complete the trip.",
+      "Perfect for winter sun stays, shopping, families with children and stopovers on the way to Asia and Oceania; 4–6 days between Dubai and Abu Dhabi."
+    ],
+    "facts": {
+      "capital": "Abu Dhabi",
+      "languages": "Arabic; English spoken everywhere",
+      "currency": "UAE dirham (AED)",
+      "timezone": "Three hours ahead of Italy (two hours during Italian summer time)",
+      "flight": "About 6 hours direct to Dubai or Abu Dhabi",
+      "bestPeriod": "November–March; from June to September the heat is extreme",
+      "climate": "Desert: pleasant winters (25 °C), very hot and humid summers (over 40 °C)",
+      "plugs": "Type G (also C and D), 230 V: an adapter is needed",
+      "driving": "Drive on the right; excellent roads, cheap taxis",
+      "documents": "Passport valid for at least 6 months; Italian citizens are usually issued a free tourist visa on arrival. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Burj Khalifa",
+        "description": "The tallest building in the world, with an observation deck.",
+        "search": "Burj Khalifa"
+      },
+      {
+        "name": "Sheikh Zayed Mosque",
+        "description": "Abu Dhabi's great white mosque.",
+        "search": "Moschea dello sceicco Zayed"
+      },
+      {
+        "name": "Louvre Abu Dhabi",
+        "description": "The museum under Jean Nouvel's dome of light.",
+        "search": "Louvre Abu Dhabi"
+      },
+      {
+        "name": "Al Fahidi",
+        "description": "Dubai's historic district and the Creek.",
+        "search": "Al Fahidi"
+      },
+      {
+        "name": "Palm Jumeirah",
+        "description": "The palm-shaped artificial island.",
+        "search": "Palm Jumeirah"
+      },
+      {
+        "name": "Dubai desert",
+        "description": "Dune safaris and Bedouin camps.",
+        "search": "Riserva del deserto di Dubai"
+      }
+    ],
+    "gettingAround": [
+      "Modern metro and cheap taxis in Dubai",
+      "Transfer or car between Dubai and Abu Dhabi (about 1 hour 30 minutes)",
+      "Organised desert excursions",
+      "Abras, the traditional little boats on the Creek"
+    ],
+    "food": [
+      "Lebanese and Middle Eastern cuisine: mezze, shawarma, hummus",
+      "Dates and Arabic coffee",
+      "Luqaimat, honey dumplings",
+      "International restaurants at every level"
+    ],
+    "tips": [
+      "Covered clothing in traditional public places and in mosques",
+      "Public displays of affection and drinking alcohol in the street are forbidden",
+      "During Ramadan do not eat in public during the day",
+      "Indoor spaces are heavily air-conditioned: bring a light jumper"
+    ]
+  },
+  "OM": {
+    "tagline": "Arabian fjords, red sand deserts and ancient forts: Oman is authentic Arabia.",
+    "description": [
+      "Oman is the most authentic destination on the Arabian Peninsula: respected traditions, grand landscapes and a warm welcome.",
+      "Muscat, the capital, combines the Sultan Qaboos Grand Mosque, the Mutrah souk and a corniche overlooking the sea. Inland, Nizwa and its forts tell centuries of history.",
+      "The Wahiba Sands desert, wadis with natural pools such as Wadi Shab, the Musandam peninsula with its fjords and green Dhofar during the monsoon complete a varied trip.",
+      "Ideal for 7–10 day 4x4 tours through desert, mountains and wadis, or for winter beach stays; for travellers looking for authentic, peaceful Arabia."
+    ],
+    "facts": {
+      "capital": "Muscat",
+      "languages": "Arabic; English widely spoken",
+      "currency": "Omani rial (OMR)",
+      "timezone": "Three hours ahead of Italy (two hours during Italian summer time)",
+      "flight": "About 6 hours 30 minutes with seasonal direct flights or one stop in the Gulf",
+      "bestPeriod": "October–April; July–August for Dhofar's green monsoon",
+      "climate": "Desert: mild winters, very hot summers; cooler in the mountains",
+      "plugs": "Type G, 240 V: an adapter is needed",
+      "driving": "Drive on the right; excellent roads, 4x4 for the desert and mountain tracks",
+      "documents": "Passport valid for at least 6 months; Italian citizens usually do not need a visa for short stays. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Sultan Qaboos Grand Mosque",
+        "description": "Monumental marble, carpets and chandeliers in Muscat.",
+        "search": "Grande moschea del sultano Qabus"
+      },
+      {
+        "name": "Wadi Shab",
+        "description": "A canyon with emerald pools and a cave.",
+        "search": "Wadi Shab"
+      },
+      {
+        "name": "Wahiba Sands",
+        "description": "Red dunes and a night in a tented camp.",
+        "search": "Wahiba Sands"
+      },
+      {
+        "name": "Nizwa Fort",
+        "description": "The great tower and the Friday market.",
+        "search": "Forte di Nizwa"
+      },
+      {
+        "name": "Jebel Shams",
+        "description": "The Grand Canyon of Arabia.",
+        "search": "Jebel Shams"
+      },
+      {
+        "name": "Musandam",
+        "description": "Fjords and dolphins aboard a traditional dhow.",
+        "search": "Penisola di Musandam"
+      }
+    ],
+    "gettingAround": [
+      "Hire car or 4x4 with driver: distances are long",
+      "Domestic flights to Salalah and Khasab",
+      "Dhow excursions along the coast",
+      "Taxis in Muscat (agree the price)"
+    ],
+    "food": [
+      "Shuwa, marinated lamb cooked underground",
+      "Majboos and spiced rice with fish or meat",
+      "Omani halwa and dates",
+      "Arabic coffee with cardamom (kahwa)"
+    ],
+    "tips": [
+      "Covered clothing outside the resorts, for men too",
+      "Visitors may enter the Grand Mosque in the morning only",
+      "Bring swimwear and water shoes for the wadis",
+      "Always ask permission before photographing people"
+    ]
+  },
+  "KE": {
+    "tagline": "Safaris among lions and elephants and white beaches on the Indian Ocean.",
+    "description": [
+      "Kenya is the cradle of the safari. The Masai Mara, an extension of the Serengeti, hosts the great migration of wildebeest and zebra between July and October, and all of the Big Five.",
+      "Amboseli offers views of elephants with Kilimanjaro in the background, while Tsavo, Samburu and Lake Nakuru complete an itinerary rich in wildlife and varied landscapes.",
+      "After the safari, the coast at Malindi, Watamu and Diani offers white beaches, coral reef and a relaxed atmosphere with a strong Italian presence.",
+      "Perfect for a first 5–7 day African safari combined with a week by the sea in Malindi or Watamu; suitable for families, couples and honeymoons."
+    ],
+    "facts": {
+      "capital": "Nairobi",
+      "languages": "Swahili and English",
+      "currency": "Kenyan shilling (KES)",
+      "timezone": "Two hours ahead of Italy (one hour during Italian summer time)",
+      "flight": "About 8 hours with seasonal direct flights to Mombasa/Malindi, otherwise one stop to Nairobi",
+      "bestPeriod": "July–October for the migration; January–February hot and dry",
+      "climate": "Tropical on the coast, temperate in the highlands; long rains in April–May",
+      "plugs": "Type G, 240 V: an adapter is needed",
+      "driving": "Drive on the left; in the parks only with a guide and 4x4",
+      "documents": "Passport valid for at least 6 months and an Electronic Travel Authorisation (eTA) applied for online. Check viaggiaresicuri.it and the recommended vaccinations"
+    },
+    "places": [
+      {
+        "name": "Masai Mara",
+        "description": "The reserve of the great migration and the Big Five.",
+        "search": "Riserva nazionale Masai Mara"
+      },
+      {
+        "name": "Amboseli",
+        "description": "Elephants with Kilimanjaro in the background.",
+        "search": "Parco nazionale di Amboseli"
+      },
+      {
+        "name": "Tsavo",
+        "description": "Kenya's largest park and its red elephants.",
+        "search": "Parco nazionale dello Tsavo Est"
+      },
+      {
+        "name": "Lake Nakuru",
+        "description": "Rhinos and birds in the Rift Valley.",
+        "search": "Lago Nakuru"
+      },
+      {
+        "name": "Watamu",
+        "description": "White beaches and a marine park.",
+        "search": "Watamu"
+      },
+      {
+        "name": "Lamu",
+        "description": "A UNESCO-listed Swahili island.",
+        "search": "Lamu"
+      }
+    ],
+    "gettingAround": [
+      "Safari by 4x4 with driver-guide",
+      "Domestic flights on small planes to the park airstrips",
+      "Organised transfers on the coast",
+      "Madaraka Express train between Nairobi and Mombasa"
+    ],
+    "food": [
+      "Nyama choma, grilled meat",
+      "Ugali and sukuma wiki",
+      "Fish and Swahili cuisine on the coast",
+      "Kenyan tea and coffee"
+    ],
+    "tips": [
+      "Antimalarial prophylaxis and vaccinations to be discussed with a doctor",
+      "Neutral-coloured clothing for the safari; avoid dark blue (it attracts tsetse flies)",
+      "Soft, light luggage on domestic flights (often 15 kg)",
+      "Tips for guides and lodge staff are customary"
+    ]
+  }
+}
