@@ -10,7 +10,7 @@ import { createClient } from "@/lib/supabase/server";
 async function requireAdmin() {
   const supabase = await createClient();
   const { data: isAdmin } = await supabase.rpc("is_platform_admin");
-  if (!isAdmin) return { supabase, error: "Non hai i permessi per modificare le regole di base." as const };
+  if (!isAdmin) return { supabase, error: await serverErr("Non hai i permessi per modificare le regole di base.") };
   return { supabase, error: null };
 }
 

@@ -2,7 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
-import { BUSINESS_KINDS, KIND_INFO, kindLabel } from "@/lib/network/kinds";
+import { BUSINESS_KINDS } from "@/lib/network/kinds";
+import { kindLabelIn } from "@/lib/network/kinds.texts";
+import { getProTexts } from "@/lib/i18n/server";
+import { ADMIN_TEXTS } from "../admin.texts";
 import ConfirmButton from "@/components/ConfirmButton";
 import { resetUserMfa, setUserSuspended } from "@/lib/actions/admin";
 
@@ -12,36 +15,37 @@ type U = {
 };
 
 const input = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent";
-const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString("it-IT", { day: "numeric", month: "short", year: "numeric" }) : "mai");
 
 export default async function AdminUsers({ searchParams }: { searchParams: Promise<{ q?: string; tipo?: string }> }) {
   const { q = "", tipo = "" } = await searchParams;
   const supabase = await createClient();
   const { data: isAdmin } = await supabase.rpc("is_platform_admin");
   if (!isAdmin) notFound();
+  const { t, lang, locale } = await getProTexts(ADMIN_TEXTS);
+  const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" }) : t("never"));
   const { data, error } = await supabase.rpc("admin_users", { p_query: q.trim() || null, p_kind: tipo || null, p_limit: 100, p_offset: 0 });
   const rows = (data ?? []) as U[];
-  const label = (k: string) => (k === "cliente" ? "Cliente di un'agenzia" : k === "viaggiatore" ? "Viaggiatore privato" : kindLabel(k));
+  const label = (k: string) => (k === "cliente" ? t("uClient") : k === "viaggiatore" ? t("uTraveller") : kindLabelIn(k, lang));
 
   return (
     <div>
       <Link href="/dashboard/admin" className="mb-4 flex w-fit items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-800">
-        <ArrowLeft size={14} /> Amministrazione
+        <ArrowLeft size={14} /> {t("back")}
       </Link>
-      <h1 className="mb-4 text-3xl font-medium text-gr-primary">Utenti</h1>
+      <h1 className="mb-4 text-3xl font-medium text-gr-primary">{t("uTitle")}</h1>
       <form className="mb-5 grid gap-2 sm:grid-cols-[1.5fr_1fr_auto]">
-        <input name="q" defaultValue={q} placeholder="Nome, email o agenzia" className={input} />
-        <select name="tipo" defaultValue={tipo} className={input} aria-label="Tipo">
-          <option value="">Tutti</option>
+        <input name="q" defaultValue={q} placeholder={t("uSearchPh")} className={input} />
+        <select name="tipo" defaultValue={tipo} className={input} aria-label={t("uType")}>
+          <option value="">{t("uAll")}</option>
           {BUSINESS_KINDS.map((k) => (
-            <option key={k} value={k}>{KIND_INFO[k].label}</option>
+            <option key={k} value={k}>{kindLabelIn(k, lang)}</option>
           ))}
-          <option value="cliente">Clienti delle agenzie</option>
-          <option value="viaggiatore">Viaggiatori privati</option>
+          <option value="cliente">{t("uClients")}</option>
+          <option value="viaggiatore">{t("uTravellers")}</option>
         </select>
-        <button className="rounded-lg bg-gr-primary px-4 py-2 text-sm font-semibold text-white">Cerca</button>
+        <button className="rounded-lg bg-gr-primary px-4 py-2 text-sm font-semibold text-white">{t("uSearch")}</button>
       </form>
-      {error && <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">Serve l&apos;aggiornamento del database 0062.</p>}
+      {error && <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">{t("needDb", { n: "0062" })}</p>}
       <div className="grid gap-3">
         {rows.map((u) => (
           <article key={u.id} className={`rounded-2xl border bg-white p-4 shadow-sm ${u.suspended_at ? "border-[#b0413e]/50" : "border-gr-line"}`}>
@@ -49,17 +53,17 @@ export default async function AdminUsers({ searchParams }: { searchParams: Promi
               <div className="min-w-0">
                 <p className="truncate text-base font-semibold text-gr-primary">
                   {u.agency_name || u.full_name || u.email}
-                  {u.is_admin && <span className="ml-2 rounded-full bg-gr-primary px-2 py-0.5 text-xs font-medium text-white">Amministratore</span>}
-                  {u.email.endsWith("@demo.grandroute.invalid") && <span className="ml-2 rounded-full bg-gr-accent-strong px-2 py-0.5 text-xs font-medium text-white">Prova</span>}
-                  {u.suspended_at && <span className="ml-2 rounded-full bg-[#b0413e] px-2 py-0.5 text-xs font-medium text-white">Sospeso</span>}
-                  {u.mfa_on && <span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800">2 passaggi</span>}
+                  {u.is_admin && <span className="ml-2 rounded-full bg-gr-primary px-2 py-0.5 text-xs font-medium text-white">{t("uAdmin")}</span>}
+                  {u.email.endsWith("@demo.grandroute.invalid") && <span className="ml-2 rounded-full bg-gr-accent-strong px-2 py-0.5 text-xs font-medium text-white">{t("uTest")}</span>}
+                  {u.suspended_at && <span className="ml-2 rounded-full bg-[#b0413e] px-2 py-0.5 text-xs font-medium text-white">{t("aSuspended")}</span>}
+                  {u.mfa_on && <span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800">{t("aTwoStep")}</span>}
                 </p>
                 <p className="truncate text-sm text-slate-600">{u.email}</p>
               </div>
               <p className="text-right text-xs text-slate-500">
                 {label(u.kind)}
                 <br />
-                Iscritto il {fmt(u.created_at)} · ultimo accesso {fmt(u.last_sign_in_at)}
+                {t("uJoinedLast", { date: fmt(u.created_at), last: fmt(u.last_sign_in_at) })}
               </p>
             </div>
             {!u.is_admin && (
@@ -67,14 +71,14 @@ export default async function AdminUsers({ searchParams }: { searchParams: Promi
                 <input type="hidden" name="user_id" value={u.id} />
                 {u.suspended_at ? (
                   <>
-                    <p className="flex-1 text-sm text-slate-600">Motivo: {u.suspended_reason ?? "—"}</p>
+                    <p className="flex-1 text-sm text-slate-600">{t("uReason", { r: u.suspended_reason ?? "—" })}</p>
                     <input type="hidden" name="reason" value="" />
-                    <button className="rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white">Riattiva</button>
+                    <button className="rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white">{t("uReactivate")}</button>
                   </>
                 ) : (
                   <>
-                    <input name="reason" placeholder="Motivo della sospensione" required maxLength={300} className={`${input} min-w-[220px] flex-1`} />
-                    <button className="rounded-full bg-[#b0413e] px-4 py-2 text-sm font-semibold text-white">Sospendi</button>
+                    <input name="reason" placeholder={t("uReasonPh")} required maxLength={300} className={`${input} min-w-[220px] flex-1`} />
+                    <button className="rounded-full bg-[#b0413e] px-4 py-2 text-sm font-semibold text-white">{t("nSuspend")}</button>
                   </>
                 )}
               </form>
@@ -82,14 +86,14 @@ export default async function AdminUsers({ searchParams }: { searchParams: Promi
             {!u.is_admin && u.mfa_on && (
               <form action={resetUserMfa} className="mt-2 flex flex-wrap items-center gap-2">
                 <input type="hidden" name="user_id" value={u.id} />
-                <ConfirmButton message="Togliere la verifica in due passaggi a questo account? Verrà disconnesso e dovrà impostarla di nuovo al prossimo accesso." className="rounded-full border border-gr-accent px-4 py-1.5 text-sm font-semibold text-gr-primary hover:bg-gr-cream">
-                  Ha perso il telefono: togli la verifica
+                <ConfirmButton message={t("uResetConfirm")} className="rounded-full border border-gr-accent px-4 py-1.5 text-sm font-semibold text-gr-primary hover:bg-gr-cream">
+                  {t("uReset")}
                 </ConfirmButton>
               </form>
             )}
           </article>
         ))}
-        {!error && rows.length === 0 && <p className="text-slate-500">Nessun utente trovato.</p>}
+        {!error && rows.length === 0 && <p className="text-slate-500">{t("uNone")}</p>}
       </div>
     </div>
   );

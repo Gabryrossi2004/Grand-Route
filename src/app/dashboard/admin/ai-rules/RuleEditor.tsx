@@ -4,6 +4,8 @@ import { useState } from "react";
 import ActionForm from "@/components/ActionForm";
 import { addRule, resetRule, saveRule } from "./actions";
 import { ASSISTANT_NAME } from "@/lib/assistant";
+import { useTexts } from "@/components/I18nProvider";
+import { ADMIN_TEXTS } from "../admin.texts";
 
 export type EditableRule = {
   key: string;
@@ -18,6 +20,7 @@ export type EditableRule = {
 const inputClass = "w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent";
 
 export default function RuleEditor({ rules }: { rules: EditableRule[] }) {
+  const t = useTexts(ADMIN_TEXTS);
   const [resetting, setResetting] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [version, setVersion] = useState(0);
@@ -41,19 +44,19 @@ export default function RuleEditor({ rules }: { rules: EditableRule[] }) {
         >
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-              {rule.isDefault ? (rule.customized ? "Regola di base (modificata)" : "Regola di base (predefinita)") : "Regola aggiunta da te"}
+              {rule.isDefault ? (rule.customized ? t("gBaseEdited") : t("gBaseDefault")) : t("gAdded")}
             </p>
             <label className="flex items-center gap-2 text-sm text-slate-700">
               <input type="checkbox" name="enabled" defaultChecked={rule.enabled} />
-              Attiva
+              {t("gActive")}
             </label>
           </div>
           <label htmlFor={`title_${rule.key}`} className="mb-1 block text-sm font-medium text-slate-700">
-            Titolo
+            {t("gRuleTitle")}
           </label>
           <input id={`title_${rule.key}`} name="title" defaultValue={rule.title} className={`${inputClass} mb-3`} />
           <label htmlFor={`body_${rule.key}`} className="mb-1 block text-sm font-medium text-slate-700">
-            Testo (quello che {ASSISTANT_NAME} legge)
+            {t("gRuleBody", { name: ASSISTANT_NAME })}
           </label>
           <textarea id={`body_${rule.key}`} name="body" rows={5} defaultValue={rule.body} className={inputClass} />
           <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -61,7 +64,7 @@ export default function RuleEditor({ rules }: { rules: EditableRule[] }) {
               type="submit"
               className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark"
             >
-              Salva
+              {t("gSave")}
             </button>
             {rule.customized && (
               <button
@@ -70,7 +73,7 @@ export default function RuleEditor({ rules }: { rules: EditableRule[] }) {
                 disabled={resetting === rule.key}
                 className="rounded-md px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-50 disabled:opacity-60"
               >
-                {rule.isDefault ? "Ripristina il testo predefinito" : "Elimina la regola"}
+                {rule.isDefault ? t("gRestore") : t("gDelete")}
               </button>
             )}
           </div>
@@ -84,19 +87,19 @@ export default function RuleEditor({ rules }: { rules: EditableRule[] }) {
       )}
 
       <ActionForm action={addRule} className="rounded-xl border border-dashed border-slate-300 bg-white p-5">
-        <p className="mb-3 text-sm font-medium text-slate-800">Aggiungi una nuova regola di base</p>
-        <input name="title" placeholder="Titolo (es. Meteo)" className={`${inputClass} mb-3`} />
+        <p className="mb-3 text-sm font-medium text-slate-800">{t("gNew")}</p>
+        <input name="title" placeholder={t("gNewTitlePh")} className={`${inputClass} mb-3`} />
         <textarea
           name="body"
           rows={3}
-          placeholder="Testo della regola, scritto come lo scriveresti a un collaboratore."
+          placeholder={t("gNewBodyPh")}
           className={inputClass}
         />
         <button
           type="submit"
           className="mt-3 rounded-md border border-slate-300 px-4 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
         >
-          Aggiungi
+          {t("gAdd")}
         </button>
       </ActionForm>
     </div>

@@ -3,7 +3,10 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { adminAnswerHelp, adminCloseHelp, adminDeleteFaq } from "@/lib/actions/help";
-import { agencyTourSteps } from "@/lib/tour";
+import { localizedTourSteps } from "@/lib/tour";
+import { getProTexts } from "@/lib/i18n/server";
+import { ADMIN_TEXTS } from "../admin.texts";
+import type { TFn } from "@/lib/i18n/texts";
 
 type Q = {
   id: string;
@@ -24,53 +27,62 @@ type Q = {
 type Faq = { id: string; question: string; answer: string; uses: number };
 
 const TABS = [
-  ["attesa", "Da rispondere"],
-  ["idee", "Idee"],
-  ["zefiro", "Risposte di Zefiro"],
-  ["team", "Risposte del team"],
-  ["faq", "Cosa sa Zefiro"],
+  ["attesa", "qTabWaiting"],
+  ["idee", "qTabIdeas"],
+  ["zefiro", "qTabZefiro"],
+  ["team", "qTabTeam"],
+  ["faq", "qTabFaq"],
 ] as const;
+type T = TFn<typeof ADMIN_TEXTS>;
 
 // I nomi delle pagine, per leggere le statistiche: gli id dei viaggi e dei clienti diventano «:id»
-const PAGE_NAMES: [RegExp, string][] = [
-  [/^\/dashboard\/trips\/new/, "Nuovo viaggio"],
-  [/^\/dashboard\/trips\/[^/]+/, "Scheda del viaggio"],
-  [/^\/dashboard\/trips/, "Viaggi"],
-  [/^\/dashboard\/clients\/new/, "Nuovo cliente"],
-  [/^\/dashboard\/clients\/[^/]+/, "Scheda del cliente"],
-  [/^\/dashboard\/clients/, "Clienti"],
-  [/^\/dashboard\/operativo/, "Operativo"],
-  [/^\/dashboard\/suppliers/, "Fornitori"],
-  [/^\/dashboard\/ordini/, "Ordini e fatture"],
-  [/^\/dashboard\/posta/, "Posta"],
-  [/^\/dashboard\/messages/, "Messaggi dei clienti"],
-  [/^\/dashboard\/mappamondo/, "Atlante"],
-  [/^\/dashboard\/library/, "Libreria"],
-  [/^\/dashboard\/community/, "Community"],
-  [/^\/dashboard\/team|^\/dashboard\/interni|^\/dashboard\/registro/, "Team"],
-  [/^\/dashboard\/settings/, "Impostazioni"],
-  [/^\/dashboard\/?$/, "Home"],
+const PAGE_NAMES: [RegExp, Parameters<T>[0]][] = [
+  [/^\/dashboard\/trips\/new/, "pgNewTrip"],
+  [/^\/dashboard\/trips\/[^/]+/, "pgTrip"],
+  [/^\/dashboard\/trips/, "pgTrips"],
+  [/^\/dashboard\/clients\/new/, "pgNewClient"],
+  [/^\/dashboard\/clients\/[^/]+/, "pgClient"],
+  [/^\/dashboard\/clients/, "pgClients"],
+  [/^\/dashboard\/operativo/, "pgOps"],
+  [/^\/dashboard\/suppliers/, "pgSuppliers"],
+  [/^\/dashboard\/ordini/, "pgOrders"],
+  [/^\/dashboard\/posta/, "pgMail"],
+  [/^\/dashboard\/messages/, "pgMessages"],
+  [/^\/dashboard\/mappamondo/, "pgAtlas"],
+  [/^\/dashboard\/library/, "pgLibrary"],
+  [/^\/dashboard\/community/, "pgCommunity"],
+  [/^\/dashboard\/team|^\/dashboard\/interni|^\/dashboard\/registro/, "pgTeam"],
+  [/^\/dashboard\/settings/, "pgSettings"],
+  [/^\/dashboard\/?$/, "pgHome"],
 ];
-const pageName = (p: string | null) => (p ? (PAGE_NAMES.find(([re]) => re.test(p))?.[1] ?? p) : "—");
-const stepTitles = Object.fromEntries(agencyTourSteps().map((s) => [s.id, s.title]));
-function where(q: Q): string {
-  if (q.context?.startsWith("giro: ")) {
-    const id = q.context.slice(6);
-    return id === "fine" ? "Giro guidato · fine" : `Giro guidato · ${stepTitles[id] ?? id}`;
-  }
-  return pageName(q.page);
+function whereFn(t: T, lang: "it" | "en") {
+  const stepTitles = Object.fromEntries(localizedTourSteps(undefined, lang).map((s) => [s.id, s.title]));
+  const pageName = (p: string | null) => {
+    if (!p) return "—";
+    const key = PAGE_NAMES.find(([re]) => re.test(p))?.[1];
+    return key ? t(key) : p;
+  };
+  return (q: Q): string => {
+    if (q.context?.startsWith("giro: ")) {
+      const id = q.context.slice(6);
+      return id === "fine" ? t("qTourEnd") : `${t("qTour")} · ${stepTitles[id] ?? id}`;
+    }
+    return pageName(q.page);
+  };
 }
 // fuori dal componente: il calcolo dell'ora non fa parte del disegno della pagina
 function daysAgo(days: number): string {
   return new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
 }
-const date = (iso: string) => new Date(iso).toLocaleString("it-IT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
 
 export default async function AdminHelp({ searchParams }: { searchParams: Promise<{ s?: string }> }) {
   const { s = "attesa" } = await searchParams;
   const supabase = await createClient();
   const { data: isAdmin } = await supabase.rpc("is_platform_admin");
   if (!isAdmin) notFound();
+  const { t, lang, locale } = await getProTexts(ADMIN_TEXTS);
+  const where = whereFn(t, lang);
+  const date = (iso: string) => new Date(iso).toLocaleString(locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
 
   const since = daysAgo(90);
   const [{ data, error }, { data: faqData }] = await Promise.all([
@@ -107,22 +119,22 @@ export default async function AdminHelp({ searchParams }: { searchParams: Promis
   return (
     <div>
       <Link href="/dashboard/admin" className="mb-4 flex w-fit items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-800">
-        <ArrowLeft size={14} /> Amministrazione
+        <ArrowLeft size={14} /> {t("back")}
       </Link>
-      <h1 className="mb-1 text-3xl font-medium text-gr-primary">Domande e idee degli utenti</h1>
+      <h1 className="mb-1 text-3xl font-medium text-gr-primary">{t("qTitle")}</h1>
       <p className="mb-6 text-base text-slate-600">
-        Quello che chiedono a Zefiro mentre usano il sito. Quando rispondi puoi «insegnare» la risposta a Zefiro: la prossima volta risponde lui, gratis.
+        {t("qIntro")}
       </p>
 
       {error ? (
-        <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">Serve l&apos;aggiornamento del database 0081 (Supabase → SQL Editor).</p>
+        <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">{t("needDb", { n: "0081" })}</p>
       ) : (
         <>
           <section className="mb-8 grid gap-4 lg:grid-cols-[2fr_1fr]">
             <div className="rounded-2xl border border-gr-line bg-white p-5">
-              <h2 className="mb-3 text-lg font-medium text-gr-primary">Dove nascono i dubbi (ultimi 90 giorni)</h2>
+              <h2 className="mb-3 text-lg font-medium text-gr-primary">{t("qWhere")}</h2>
               {places.length === 0 ? (
-                <p className="text-sm text-slate-500">Ancora nessuna domanda.</p>
+                <p className="text-sm text-slate-500">{t("qNoneYet")}</p>
               ) : (
                 <ul className="space-y-2">
                   {places.map(([name, n]) => (
@@ -140,10 +152,10 @@ export default async function AdminHelp({ searchParams }: { searchParams: Promis
               )}
             </div>
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-1">
-              <Stat value={questions.length} label="Domande in 90 giorni" />
-              <Stat value={byZefiro} label="Risolte da Zefiro" />
-              <Stat value={voted.length ? `${Math.round((useful / voted.length) * 100)}%` : "—"} label={`Risposte di Zefiro utili (${voted.length} voti)`} />
-              <Stat value={cost.toLocaleString("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: 2 })} label="Costo AI delle risposte" />
+              <Stat value={questions.length} label={t("qStatCount")} />
+              <Stat value={byZefiro} label={t("qStatSolved")} />
+              <Stat value={voted.length ? `${Math.round((useful / voted.length) * 100)}%` : "—"} label={t("qStatUseful", { n: voted.length })} />
+              <Stat value={cost.toLocaleString(locale, { style: "currency", currency: "EUR", maximumFractionDigits: 2 })} label={t("qStatCost")} />
             </div>
           </section>
 
@@ -154,7 +166,7 @@ export default async function AdminHelp({ searchParams }: { searchParams: Promis
                 href={`/dashboard/admin/domande?s=${k}`}
                 className={`rounded-full border px-4 py-1.5 text-sm font-medium ${s === k ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line bg-white text-gr-primary"}`}
               >
-                {l}
+                {t(l)}
                 {k === "attesa" && count.attesa > 0 ? ` (${count.attesa})` : ""}
                 {k === "idee" && count.idee > 0 ? ` (${count.idee})` : ""}
               </Link>
@@ -163,7 +175,7 @@ export default async function AdminHelp({ searchParams }: { searchParams: Promis
 
           {s === "faq" ? (
             faqs.length === 0 ? (
-              <p className="text-slate-500">Zefiro non ha ancora risposte insegnate dal team: quando rispondi a una domanda, spunta «Insegnala a Zefiro».</p>
+              <p className="text-slate-500">{t("qFaqEmpty")}</p>
             ) : (
               <div className="grid gap-3">
                 {faqs.map((f) => (
@@ -171,10 +183,10 @@ export default async function AdminHelp({ searchParams }: { searchParams: Promis
                     <p className="font-medium text-gr-primary">{f.question}</p>
                     <p className="mt-1 whitespace-pre-line text-sm text-slate-700">{f.answer}</p>
                     <div className="mt-2 flex items-center justify-between gap-3 text-xs text-slate-500">
-                      <span>Usata {f.uses} {f.uses === 1 ? "volta" : "volte"}</span>
+                      <span>{f.uses === 1 ? t("qUsedOnce") : t("qUsedN", { n: f.uses })}</span>
                       <form action={adminDeleteFaq}>
                         <input type="hidden" name="id" value={f.id} />
-                        <button className="font-semibold text-[#b0413e] underline">Togli</button>
+                        <button className="font-semibold text-[#b0413e] underline">{t("qRemove")}</button>
                       </form>
                     </div>
                   </article>
@@ -182,55 +194,55 @@ export default async function AdminHelp({ searchParams }: { searchParams: Promis
               </div>
             )
           ) : list.length === 0 ? (
-            <p className="text-slate-500">Niente in questa lista.</p>
+            <p className="text-slate-500">{t("qEmptyList")}</p>
           ) : (
             <div className="grid gap-3">
               {list.map((q) => (
                 <article key={q.id} className="rounded-2xl border border-gr-line bg-white p-4 shadow-sm">
                   <p className="text-xs text-slate-500">
-                    <strong className="text-gr-primary">{q.asker_name || "Utente"}</strong> · {where(q)} · {date(q.created_at)}
-                    {q.kind === "idea" && <span className="ml-1 rounded-full bg-gr-sand px-2 py-0.5 font-semibold text-gr-muted">idea</span>}
+                    <strong className="text-gr-primary">{q.asker_name || t("qUser")}</strong> · {where(q)} · {date(q.created_at)}
+                    {q.kind === "idea" && <span className="ml-1 rounded-full bg-gr-sand px-2 py-0.5 font-semibold text-gr-muted">{t("qIdea")}</span>}
                   </p>
                   <p className="mt-2 whitespace-pre-line text-[15px] text-slate-900">{q.question}</p>
                   {q.zefiro_answer && (
                     <div className="mt-2 rounded-xl bg-gr-cream p-3 text-sm text-slate-700">
                       <p className="mb-0.5 text-xs font-semibold text-gr-muted">
-                        Zefiro ({q.zefiro_source === "faq" ? "risposta del team" : "AI"})
-                        {q.helpful === true && " · utile"}
-                        {q.helpful === false && " · non è bastata"}
-                        {q.status === "in_attesa" && q.helpful === null && " · non era sicuro"}
+                        {q.zefiro_source === "faq" ? t("qZefiroFaq") : t("qZefiroAi")}
+                        {q.helpful === true && t("qHelpful")}
+                        {q.helpful === false && t("qNotEnough")}
+                        {q.status === "in_attesa" && q.helpful === null && t("qUnsure")}
                       </p>
                       <p className="whitespace-pre-line">{q.zefiro_answer}</p>
                     </div>
                   )}
                   {q.admin_answer && (
                     <div className="mt-2 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900">
-                      <p className="mb-0.5 text-xs font-semibold">Risposta del team · {q.answered_at ? date(q.answered_at) : ""}</p>
+                      <p className="mb-0.5 text-xs font-semibold">{t("qTeamAnswer")} · {q.answered_at ? date(q.answered_at) : ""}</p>
                       <p className="whitespace-pre-line">{q.admin_answer}</p>
                     </div>
                   )}
                   {q.status !== "chiusa" && (
                     <details className="mt-3" open={q.status === "in_attesa"}>
-                      <summary className="cursor-pointer text-sm font-semibold text-gr-primary">{q.admin_answer ? "Rispondi di nuovo" : q.kind === "idea" ? "Rispondi o ringrazia" : "Rispondi"}</summary>
+                      <summary className="cursor-pointer text-sm font-semibold text-gr-primary">{q.admin_answer ? t("qAnswerAgain") : q.kind === "idea" ? t("qAnswerIdea") : t("qAnswer")}</summary>
                       <form action={adminAnswerHelp} className="mt-2 grid gap-2">
                         <input type="hidden" name="id" value={q.id} />
-                        <textarea name="answer" required rows={4} maxLength={3000} defaultValue={q.admin_answer ?? ""} placeholder="Scrivi la risposta: arriva per email, notifica e in «Le mie domande»." className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent" />
+                        <textarea name="answer" required rows={4} maxLength={3000} defaultValue={q.admin_answer ?? ""} placeholder={t("qAnswerPh")} className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent" />
                         {q.kind === "domanda" && (
                           <div className="rounded-xl border border-gr-line p-3">
                             <label className="flex items-center gap-2 text-sm text-slate-700">
-                              <input type="checkbox" name="teach" defaultChecked className="h-4 w-4 accent-gr-primary" /> Insegnala a Zefiro (la userà per tutti)
+                              <input type="checkbox" name="teach" defaultChecked className="h-4 w-4 accent-gr-primary" /> {t("qTeach")}
                             </label>
-                            <input name="faq_question" defaultValue={q.question.slice(0, 300)} maxLength={300} aria-label="Domanda come la ricorderà Zefiro" className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:border-gr-accent" />
-                            <p className="mt-1 text-xs text-slate-500">Scrivi la domanda in modo generico, senza nomi di clienti o dati personali.</p>
+                            <input name="faq_question" defaultValue={q.question.slice(0, 300)} maxLength={300} aria-label={t("qFaqAria")} className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:border-gr-accent" />
+                            <p className="mt-1 text-xs text-slate-500">{t("qFaqHint")}</p>
                           </div>
                         )}
                         <div className="flex flex-wrap gap-2">
-                          <button className="rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white">Invia la risposta</button>
+                          <button className="rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white">{t("qSend")}</button>
                         </div>
                       </form>
                       <form action={adminCloseHelp} className="mt-2">
                         <input type="hidden" name="id" value={q.id} />
-                        <button className="text-xs font-semibold text-slate-500 underline">Archivia senza rispondere</button>
+                        <button className="text-xs font-semibold text-slate-500 underline">{t("qArchive")}</button>
                       </form>
                     </details>
                   )}
