@@ -566,5 +566,502 @@
       "Remove shoes in temples",
       "Allow plenty of time for car journeys"
     ]
+  },
+  "NP": {
+    "tagline": "The highest peaks in the world, temples and spirituality between the Himalaya and the valleys.",
+    "description": [
+      "Nepal is the land of the Himalaya: eight of the fourteen mountains over 8,000 metres, including Everest, are here. The Annapurna and Everest Base Camp treks are legendary destinations.",
+      "The Kathmandu Valley is home to royal cities such as Bhaktapur and Patan, Boudhanath Stupa and Pashupatinath Temple, all UNESCO World Heritage Sites.",
+      "Pokhara, on Phewa Lake, is the starting point for treks; Chitwan National Park offers jungle safaris with rhinos and elephants.",
+      "Perfect for 7–10 day cultural tours of the Kathmandu Valley and Pokhara or for Himalayan treks, often combined with Bhutan or India."
+    ],
+    "facts": {
+      "capital": "Kathmandu",
+      "languages": "Nepali; English widely spoken in tourism",
+      "currency": "Nepalese rupee (NPR)",
+      "timezone": "Four hours 45 minutes ahead of Italy (three hours 45 during Italian summer time)",
+      "flight": "About 12–15 hours with one stopover",
+      "bestPeriod": "October–November and March–April",
+      "climate": "From subtropical in the plains to cold in the high mountains; monsoon from June to September",
+      "plugs": "Type C, D and M, 230 V: a universal adapter is useful",
+      "driving": "Drive on the left; difficult mountain roads, always with a driver",
+      "documents": "Passport valid for at least 6 months and a visa (on arrival or online); permits are required for treks. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Boudhanath Stupa",
+        "description": "One of the largest Buddhist stupas in the world.",
+        "search": "Boudhanath"
+      },
+      {
+        "name": "Bhaktapur",
+        "description": "The royal city of wooden temples.",
+        "search": "Bhaktapur"
+      },
+      {
+        "name": "Pokhara",
+        "description": "Phewa Lake with Annapurna in the background.",
+        "search": "Lago Phewa"
+      },
+      {
+        "name": "Everest",
+        "description": "The roof of the world and the base camp trek.",
+        "search": "Monte Everest"
+      },
+      {
+        "name": "Chitwan National Park",
+        "description": "Rhinos and jungle.",
+        "search": "Parco nazionale di Chitwan"
+      },
+      {
+        "name": "Pashupatinath",
+        "description": "The great Hindu temple on the Bagmati River.",
+        "search": "Pashupatinath"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights on small planes (subject to weather)",
+      "Car with driver or tourist coaches",
+      "Treks with guides and porters",
+      "Taxis in Kathmandu"
+    ],
+    "food": [
+      "Dal bhat, rice and lentils",
+      "Momo, steamed dumplings",
+      "Thukpa, noodle soup",
+      "Masala tea"
+    ],
+    "tips": [
+      "For high-altitude treks take acclimatisation into account",
+      "Walk around stupas clockwise",
+      "Allow spare days for mountain flights",
+      "Insurance covering high-altitude rescue"
+    ]
+  },
+  "CN": {
+    "tagline": "The Great Wall, imperial cities and painterly landscapes in an immense country.",
+    "description": [
+      "China is a millennia-old civilisation best discovered on wide-ranging trips. Beijing is home to the Forbidden City, the Temple of Heaven and the nearby Great Wall.",
+      "Xi'an is the city of the Terracotta Army, while Shanghai shows the country's modern face between the Bund and the skyscrapers of Pudong.",
+      "The Li River between Guilin and Yangshuo, the mountains of Zhangjiajie, the gardens of Suzhou and the pandas of Chengdu complete spectacular itineraries.",
+      "Ideal for a first 12–15 day trip through Beijing, Xi'an, Guilin and Shanghai, for curious travellers and cultural groups."
+    ],
+    "facts": {
+      "capital": "Beijing",
+      "languages": "Mandarin Chinese; English not widely spoken outside the big hotels",
+      "currency": "Renminbi, yuan (CNY)",
+      "timezone": "Seven hours ahead of Italy (six during Italian summer time)",
+      "flight": "About 10–11 hours direct to Beijing or Shanghai",
+      "bestPeriod": "April–May and September–October",
+      "climate": "Very varied: cold, dry winters in the north, hot, humid summers in the south",
+      "plugs": "Type A, C and I, 220 V: a universal adapter is useful",
+      "driving": "Driving with an Italian licence is not possible: get around with a driver or public transport",
+      "documents": "Passport valid for at least 6 months; a visa exemption for short stays is in force for Italian citizens (check that it is still valid). Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Great Wall",
+        "description": "Restored sections such as Mutianyu near Beijing.",
+        "search": "Grande Muraglia cinese Mutianyu"
+      },
+      {
+        "name": "Forbidden City",
+        "description": "The imperial palace in the heart of Beijing.",
+        "search": "Città Proibita"
+      },
+      {
+        "name": "Terracotta Army",
+        "description": "Thousands of life-size warriors in Xi'an.",
+        "search": "Esercito di terracotta"
+      },
+      {
+        "name": "The Bund",
+        "description": "Shanghai's riverfront with the Pudong skyline.",
+        "search": "Bund Shanghai"
+      },
+      {
+        "name": "Li River",
+        "description": "Karst peaks between Guilin and Yangshuo.",
+        "search": "Fiume Li"
+      },
+      {
+        "name": "Zhangjiajie",
+        "description": "The pillar mountains of the film Avatar.",
+        "search": "Parco forestale nazionale di Zhangjiajie"
+      }
+    ],
+    "gettingAround": [
+      "High-speed trains between almost all cities",
+      "Domestic flights for long distances",
+      "Efficient metros in the cities",
+      "A local guide is recommended because of the language barrier"
+    ],
+    "food": [
+      "Peking duck",
+      "Dumplings (jiaozi) and xiaolongbao",
+      "Sichuan hot pot",
+      "Cantonese dim sum"
+    ],
+    "tips": [
+      "Install payment and translation apps before departure",
+      "Many Western services (Google, WhatsApp) do not work without a VPN",
+      "Carry the hotel's name written in Chinese",
+      "Avoid the national holiday periods (early October, Chinese New Year)"
+    ]
+  },
+  "KR": {
+    "tagline": "Royal palaces, technology, K-pop and a cuisine that wins everyone over.",
+    "description": [
+      "South Korea is a modern, safe and fast-growing destination. Seoul combines the palaces of the Joseon dynasty, such as Gyeongbokgung, with lively districts such as Myeongdong, Hongdae and Gangnam.",
+      "Gyeongju, the ancient capital of the Silla kingdom, is an open-air museum of royal tombs and temples; Busan offers beaches, the fish market and colourful hillside villages.",
+      "The volcanic island of Jeju, with its craters, waterfalls and haenyeo women divers, completes the trip with nature.",
+      "Perfect for 10–12 day trips through Seoul, Gyeongju, Busan and Jeju, very popular with young people and lovers of pop culture and food."
+    ],
+    "facts": {
+      "capital": "Seoul",
+      "languages": "Korean; English widely spoken among young people",
+      "currency": "South Korean won (KRW)",
+      "timezone": "Eight hours ahead of Italy (seven during Italian summer time)",
+      "flight": "About 12–13 hours direct to Seoul or with one stopover",
+      "bestPeriod": "April–June and September–November",
+      "climate": "Continental: hot, humid summers with the monsoon in July, cold, dry winters",
+      "plugs": "Type C and F, 220 V: no adapter needed",
+      "driving": "Drive on the right; an International Driving Permit is required",
+      "documents": "Valid passport; no visa is needed for short tourist stays, but the K-ETA electronic authorisation may be required. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Gyeongbokgung",
+        "description": "Seoul's great royal palace.",
+        "search": "Gyeongbokgung"
+      },
+      {
+        "name": "Bukchon Hanok Village",
+        "description": "Traditional houses between the palaces.",
+        "search": "Bukchon Hanok Village"
+      },
+      {
+        "name": "Gyeongju",
+        "description": "Bulguksa Temple and the royal tombs.",
+        "search": "Bulguksa"
+      },
+      {
+        "name": "Busan",
+        "description": "The colourful Gamcheon village and Haeundae beach.",
+        "search": "Gamcheon Culture Village"
+      },
+      {
+        "name": "Jeju Island",
+        "description": "The Seongsan Ilchulbong crater.",
+        "search": "Seongsan Ilchulbong"
+      },
+      {
+        "name": "Demilitarised Zone",
+        "description": "The DMZ on the border with the North.",
+        "search": "Zona demilitarizzata coreana"
+      }
+    ],
+    "gettingAround": [
+      "KTX high-speed trains between Seoul, Gyeongju and Busan",
+      "Extensive metro in Seoul with the T-money card",
+      "Domestic flights to Jeju",
+      "Cheap taxis and local apps"
+    ],
+    "food": [
+      "Korean barbecue",
+      "Kimchi and bibimbap",
+      "Tteokbokki and street food",
+      "Fried chicken with beer"
+    ],
+    "tips": [
+      "Download local apps for maps and transport (Google Maps works poorly)",
+      "Tipping is not customary",
+      "Many traditional lodgings have futons on the floor",
+      "In spring the cherry blossom season is in high demand"
+    ]
+  },
+  "PH": {
+    "tagline": "Over 7,000 islands of white beaches, lagoons and terraced rice fields.",
+    "description": [
+      "The Philippines are a tropical archipelago with some of the most beautiful beaches and seabeds in Asia. Palawan, with El Nido and Coron, offers lagoons between rock walls and crystal-clear sea.",
+      "Bohol amazes with the Chocolate Hills and the tiny tarsiers, while Siargao is the surfing capital and Boracay has the famous White Beach.",
+      "In northern Luzon the rice terraces of Banaue and Batad are a UNESCO World Heritage Site; the friendliness of Filipinos and the widespread use of English make the trip easy.",
+      "Ideal for 12–15 day island-hopping trips between Palawan, Bohol and Boracay, for sea lovers and young travellers."
+    ],
+    "facts": {
+      "capital": "Manila",
+      "languages": "Filipino and English",
+      "currency": "Philippine peso (PHP)",
+      "timezone": "Seven hours ahead of Italy (six during Italian summer time)",
+      "flight": "About 15–17 hours with one stopover to Manila or Cebu",
+      "bestPeriod": "December–May (dry season)",
+      "climate": "Tropical: rainy and typhoon season from June to November",
+      "plugs": "Type A, B and C, 220 V: an adapter is useful",
+      "driving": "Drive on the right; a driver and organised transfers are better",
+      "documents": "Passport valid for at least 6 months and a return ticket; a visa is usually not needed for short tourist stays; online arrival registration. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "El Nido",
+        "description": "Palawan's lagoons and islands.",
+        "search": "El Nido"
+      },
+      {
+        "name": "Coron",
+        "description": "Lakes, wrecks and Kayangan Lake.",
+        "search": "Kayangan Lake"
+      },
+      {
+        "name": "Chocolate Hills",
+        "description": "Bohol's cone-shaped hills.",
+        "search": "Chocolate Hills"
+      },
+      {
+        "name": "Banaue Rice Terraces",
+        "description": "Millennia-old rice terraces.",
+        "search": "Terrazze di riso di Banaue"
+      },
+      {
+        "name": "Boracay",
+        "description": "White Beach and its sunsets.",
+        "search": "Boracay"
+      },
+      {
+        "name": "Puerto Princesa Underground River",
+        "description": "Boating through a UNESCO-listed cave.",
+        "search": "Fiume sotterraneo di Puerto Princesa"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights between Manila, Cebu and the islands",
+      "Ferries and bangkas (local boats) between the islands",
+      "Tricycles and jeepneys for short journeys",
+      "Organised island hopping in El Nido and Coron"
+    ],
+    "food": [
+      "Chicken or pork adobo",
+      "Lechon, roast suckling pig",
+      "Sinigang, sour soup",
+      "Halo-halo, a dessert of shaved ice and fruit"
+    ],
+    "tips": [
+      "Allow margins for flights and ferries in case of bad weather",
+      "Carry cash on the smaller islands",
+      "Sun protection and reef shoes",
+      "Environmental fees payable locally in some areas"
+    ]
+  },
+  "SG": {
+    "tagline": "A futuristic garden city, crossroads of cultures and a food paradise.",
+    "description": [
+      "Singapore is a modern, clean and safe city-state, perfect as a stopover or a short break. Marina Bay with Marina Bay Sands and Gardens by the Bay are its most spectacular face.",
+      "Districts such as Chinatown, Little India and Kampong Glam reveal the city's different souls, while Sentosa offers beaches, theme parks and resorts.",
+      "Food is an experience in itself: in the hawker centres you eat excellent dishes at modest prices, some of them awarded a Michelin star.",
+      "Perfect for 2–3 day stopovers on the way to Bali, Australia or Thailand, for families and lovers of food and architecture."
+    ],
+    "facts": {
+      "capital": "Singapore",
+      "languages": "English, Mandarin, Malay and Tamil",
+      "currency": "Singapore dollar (SGD)",
+      "timezone": "Seven hours ahead of Italy (six during Italian summer time)",
+      "flight": "About 12 hours direct from Milan or Rome",
+      "bestPeriod": "All year; February–April slightly drier",
+      "climate": "Equatorial: hot and humid all year with frequent downpours",
+      "plugs": "Type G, 230 V: an adapter is needed",
+      "driving": "Drive on the left; excellent public transport",
+      "documents": "Passport valid for at least 6 months; no visa is needed for short stays, but the SG Arrival Card must be completed online. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Gardens by the Bay",
+        "description": "The Supertrees and the giant conservatories.",
+        "search": "Gardens by the Bay"
+      },
+      {
+        "name": "Marina Bay Sands",
+        "description": "The hotel with the panoramic pool.",
+        "search": "Marina Bay Sands"
+      },
+      {
+        "name": "Chinatown",
+        "description": "Temples and markets in the heart of the city.",
+        "search": "Chinatown Singapore"
+      },
+      {
+        "name": "Little India",
+        "description": "Colours, spices and Hindu temples.",
+        "search": "Little India Singapore"
+      },
+      {
+        "name": "Sentosa",
+        "description": "The island of fun and beaches.",
+        "search": "Sentosa"
+      },
+      {
+        "name": "Botanic Gardens",
+        "description": "A UNESCO World Heritage Site with the orchid garden.",
+        "search": "Giardino botanico di Singapore"
+      }
+    ],
+    "gettingAround": [
+      "MRT metro (pay with a contactless card)",
+      "Taxis and ride-hailing apps",
+      "An extensive bus network",
+      "Everything is reachable in under an hour"
+    ],
+    "food": [
+      "Chilli crab",
+      "Hainanese chicken rice",
+      "Laksa, coconut noodle soup",
+      "Satay in the hawker centres"
+    ],
+    "tips": [
+      "Strict rules: chewing gum in public is banned, fines for littering",
+      "Interiors are heavily air-conditioned",
+      "Excellent as a stop before Bali, Thailand or Australia",
+      "Tipping is not necessary"
+    ]
+  },
+  "MY": {
+    "tagline": "Futuristic towers, ancient rainforests and tropical islands.",
+    "description": [
+      "Malaysia combines modernity and nature. Kuala Lumpur is dominated by the Petronas Towers and preserves colonial districts, markets and the sacred Batu Caves.",
+      "Penang, with George Town a UNESCO World Heritage Site, and Malacca tell of centuries of trade between China, India and Europe, with one of the best cuisines in Asia.",
+      "Malaysian Borneo, with Sabah and Sarawak, offers orangutans, Mount Kinabalu and rainforests; islands such as Langkawi, Perhentian and Tioman are perfect for the beach.",
+      "Ideal for 10–14 day combinations of Kuala Lumpur, Penang and Borneo with a beach extension, or as a stopover with Singapore."
+    ],
+    "facts": {
+      "capital": "Kuala Lumpur",
+      "languages": "Malay; English very widely spoken",
+      "currency": "Malaysian ringgit (MYR)",
+      "timezone": "Seven hours ahead of Italy (six during Italian summer time)",
+      "flight": "About 13–14 hours with one stopover",
+      "bestPeriod": "March–October for the west coast and Borneo; the east coast is closed by the monsoon from November to February",
+      "climate": "Equatorial: hot and humid all year, alternating monsoons on the two coasts",
+      "plugs": "Type G, 240 V: an adapter is needed",
+      "driving": "Drive on the left; good roads",
+      "documents": "Passport valid for at least 6 months; no visa is needed for short stays, but the digital arrival card must be completed online. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Petronas Towers",
+        "description": "Kuala Lumpur's twin towers.",
+        "search": "Petronas Towers"
+      },
+      {
+        "name": "Batu Caves",
+        "description": "The Hindu shrine in the caves.",
+        "search": "Batu Caves"
+      },
+      {
+        "name": "George Town",
+        "description": "Murals, clan houses and street food in Penang.",
+        "search": "George Town Penang"
+      },
+      {
+        "name": "Malacca",
+        "description": "The historic trading city.",
+        "search": "Malacca"
+      },
+      {
+        "name": "Mount Kinabalu",
+        "description": "The summit of Borneo.",
+        "search": "Monte Kinabalu"
+      },
+      {
+        "name": "Langkawi",
+        "description": "Beaches and the suspension bridge in the forest.",
+        "search": "Langkawi Sky Bridge"
+      }
+    ],
+    "gettingAround": [
+      "Cheap domestic flights, including to Borneo",
+      "Fast trains on the peninsula",
+      "Ride-hailing apps in the cities",
+      "Boats to the islands"
+    ],
+    "food": [
+      "Nasi lemak",
+      "Penang laksa",
+      "Satay and roti canai",
+      "Nyonya cuisine from Malacca"
+    ],
+    "tips": [
+      "Modest clothing in mosques",
+      "Alcohol is expensive and not available everywhere",
+      "The humid climate makes light, breathable clothes useful",
+      "Choose the coast according to the monsoon"
+    ]
+  },
+  "UZ": {
+    "tagline": "The cities of the Silk Road: turquoise domes, madrasas and caravanserais.",
+    "description": [
+      "Uzbekistan is the heart of the Silk Road and one of the most fascinating cultural destinations in Central Asia.",
+      "Samarkand, with the Registan and its turquoise-domed madrasas, Bukhara, a holy city of a thousand monuments, and Khiva, enclosed in its mud-brick walls, seem to come straight out of the Arabian Nights.",
+      "Tashkent, the modern capital, combines a metro decorated like a palace with great markets; Uzbek hospitality makes the trip even more enjoyable.",
+      "Perfect for 7–9 day cultural tours of Tashkent, Samarkand, Bukhara and Khiva, for groups and travellers passionate about history and architecture."
+    ],
+    "facts": {
+      "capital": "Tashkent",
+      "languages": "Uzbek; Russian widely spoken, English growing in tourism",
+      "currency": "Uzbek som (UZS)",
+      "timezone": "Four hours ahead of Italy (three during Italian summer time)",
+      "flight": "About 6 hours with seasonal direct flights or one stopover",
+      "bestPeriod": "April–May and September–October",
+      "climate": "Continental desert: very hot summers, cold winters",
+      "plugs": "Type C and F, 220 V: no adapter needed",
+      "driving": "Drive on the right; a driver or trains are better",
+      "documents": "Passport valid for at least 3 months beyond departure; Italian citizens usually do not need a visa for short stays. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Registan",
+        "description": "Samarkand's square of three madrasas.",
+        "search": "Registan"
+      },
+      {
+        "name": "Bukhara",
+        "description": "The Poi Kalon complex and its minaret.",
+        "search": "Poi Kalon"
+      },
+      {
+        "name": "Khiva",
+        "description": "The fortress city of Itchan Kala.",
+        "search": "Itchan Kala"
+      },
+      {
+        "name": "Shah-i-Zinda",
+        "description": "The necropolis of blue majolica tiles.",
+        "search": "Shah-i-Zinda"
+      },
+      {
+        "name": "Tashkent Metro",
+        "description": "Stations decorated like palaces.",
+        "search": "Metropolitana di Tashkent"
+      },
+      {
+        "name": "Gur-e-Amir Mausoleum",
+        "description": "The tomb of Tamerlane.",
+        "search": "Gur-e Amir"
+      }
+    ],
+    "gettingAround": [
+      "Afrosiyob high-speed trains between Tashkent, Samarkand and Bukhara",
+      "Domestic flights to Urgench (Khiva)",
+      "Car with driver for the desert stretches",
+      "Taxis and apps in the cities"
+    ],
+    "food": [
+      "Plov, rice with meat and carrots",
+      "Samsa and shashlik",
+      "«Non» bread baked in the tandir oven",
+      "Green tea served everywhere"
+    ],
+    "tips": [
+      "Bring cash in euros or dollars: easy to exchange at banks",
+      "Modest clothing at religious sites",
+      "Book high-speed trains in advance",
+      "In summer temperatures exceed 40 degrees"
+    ]
   }
 }

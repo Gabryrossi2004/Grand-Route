@@ -3313,5 +3313,2613 @@
       "Cars with drivers and local guides are the norm and cost little: they are part of the value of the trip.",
       "Excellent combinations: Nepal, Sri Lanka, the Maldives, Bhutan."
     ]
+  },
+  "NP": {
+    "morePlaces": [
+      {
+        "name": "Annapurna Base Camp",
+        "description": "A 7–10 day trek to the Annapurna Sanctuary, through Gurung villages and rhododendron forests.",
+        "search": "Annapurna Sanctuary"
+      },
+      {
+        "name": "Lumbini",
+        "description": "The birthplace of the Buddha, with monasteries from all over the world.",
+        "search": "Lumbini"
+      },
+      {
+        "name": "Patan",
+        "description": "The art city of the Kathmandu Valley, with its Durbar Square and metal workshops.",
+        "search": "Patan Durbar Square"
+      }
+    ],
+    "bestPeriod": "October–November (clear skies, ideal for treks and mountains) and March–April (rhododendrons in bloom); from June to September monsoon with clouds and rain",
+    "areas": [
+      {
+        "name": "Kathmandu Valley (Kathmandu, Patan, Bhaktapur)",
+        "description": "Seven UNESCO sites within a few kilometres: the Durbar Squares, the great stupas of Boudhanath and Swayambhunath, the Hindu temple of Pashupatinath. Bhaktapur is the best-preserved medieval city.",
+        "highlights": [
+          "Boudhanath",
+          "Swayambhunath",
+          "Pashupatinath",
+          "Bhaktapur",
+          "Patan"
+        ],
+        "seasons": "BBOOBDDDBOOB",
+        "seasonNote": "Can be visited all year, but October–November and March–April are the finest months; monsoon in summer."
+      },
+      {
+        "name": "Pokhara and Annapurna",
+        "description": "Pokhara on Phewa Lake, with the mountains reflected in it; this is where the Annapurna treks start, from the easy Poon Hill (4–5 days) to Base Camp.",
+        "highlights": [
+          "Phewa Lake",
+          "Sarangkot at dawn",
+          "Poon Hill",
+          "Annapurna Base Camp",
+          "Paragliding"
+        ],
+        "seasons": "BBOOBDXXBOOB",
+        "seasonNote": "October–November for the clearest skies; spring with the rhododendrons; in summer the mountains are hidden by clouds."
+      },
+      {
+        "name": "Everest region (Khumbu)",
+        "description": "The most famous trek in the world, from the flight to Lukla to Everest Base Camp (12–14 days), among Sherpa villages and monasteries. Alternatively, the scenic flight from Kathmandu.",
+        "highlights": [
+          "Lukla",
+          "Namche Bazaar",
+          "Tengboche Monastery",
+          "Kala Patthar",
+          "Everest scenic flight"
+        ],
+        "seasons": "BBOOBXXXBOOB",
+        "seasonNote": "Spring and autumn; in winter intense cold at altitude, in summer monsoon and Lukla flights often cancelled."
+      },
+      {
+        "name": "Terai plains (Chitwan, Bardia, Lumbini)",
+        "description": "Jungle and grassland with rhinos, elephants, crocodiles and, with luck, the tiger. Lumbini is the birthplace of the Buddha.",
+        "highlights": [
+          "Chitwan National Park",
+          "Bardia National Park",
+          "Lumbini"
+        ],
+        "seasons": "OOOBBDXXDOOO",
+        "seasonNote": "From October to March a pleasant climate; April–May hot but excellent for seeing wildlife; in summer many lodges close."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Everest scenic flight",
+        "description": "An hour's flight at dawn from Kathmandu to see Everest and the great peaks up close."
+      },
+      {
+        "name": "Poon Hill trek",
+        "description": "4–5 days, accessible to fit walkers, with sunrise over the peaks of Annapurna and Dhaulagiri."
+      },
+      {
+        "name": "Everest Base Camp",
+        "description": "A 12–14 day trek for experienced hikers, with acclimatisation days."
+      },
+      {
+        "name": "Safari in Chitwan",
+        "description": "Jeep, canoe and jungle walks in search of the Indian rhino."
+      },
+      {
+        "name": "Paragliding in Pokhara",
+        "description": "A tandem flight over Phewa Lake with the mountains in the background."
+      },
+      {
+        "name": "Dashain and Tihar festivals",
+        "description": "In October–November the most important festivals, with lamps, kites and family rituals."
+      },
+      {
+        "name": "Rafting on the Trishuli",
+        "description": "A half- or full-day raft descent on the route between Kathmandu and Pokhara."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Nepal",
+        "days": 10,
+        "route": "Kathmandu (3) → Chitwan (2) → Pokhara (3) → Kathmandu (2)",
+        "description": "The temples of the valley, the jungle and the mountains, without demanding treks.",
+        "plan": [
+          {
+            "t": "Arrival in Kathmandu",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Thamel||Kathmandu",
+              "info|Visa on arrival or online||"
+            ]
+          },
+          {
+            "t": "Kathmandu",
+            "a": [
+              "attivita|Durbar Square and Swayambhunath||Kathmandu"
+            ]
+          },
+          {
+            "t": "Kathmandu",
+            "a": [
+              "attivita|Pashupatinath and Boudhanath||Kathmandu",
+              "attivita|Bhaktapur||Bhaktapur"
+            ]
+          },
+          {
+            "t": "Chitwan",
+            "a": [
+              "transfer|Transfer to Chitwan||Chitwan",
+              "alloggio|Lodge in the park||Chitwan",
+              "attivita|Tharu village||Chitwan"
+            ]
+          },
+          {
+            "t": "Chitwan",
+            "a": [
+              "attivita|Jeep safari: rhinos and, with luck, the tiger||Chitwan"
+            ]
+          },
+          {
+            "t": "Pokhara",
+            "a": [
+              "transfer|Transfer to Pokhara||Pokhara",
+              "alloggio|Hotel on Phewa Lake||Pokhara"
+            ]
+          },
+          {
+            "t": "Pokhara",
+            "a": [
+              "attivita|Sunrise over Annapurna from Sarangkot||Pokhara",
+              "traghetto|Boat on Phewa Lake||Pokhara"
+            ]
+          },
+          {
+            "t": "Pokhara",
+            "a": [
+              "attivita|World Peace Pagoda or paragliding||Pokhara"
+            ]
+          },
+          {
+            "t": "Kathmandu",
+            "a": [
+              "volo|Flight to Kathmandu||Kathmandu",
+              "alloggio|Hotel in Kathmandu||Kathmandu",
+              "attivita|Patan||Patan"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Poon Hill trek",
+        "days": 12,
+        "route": "Kathmandu (2) → Pokhara (1) → Poon Hill trek (5) → Pokhara (2) → Kathmandu (2)",
+        "description": "The most suitable trek for those walking in the Himalaya for the first time.",
+        "plan": [
+          {
+            "t": "Arrival in Kathmandu",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Kathmandu||Kathmandu"
+            ]
+          },
+          {
+            "t": "Kathmandu",
+            "a": [
+              "attivita|Durbar Square, Swayambhunath and Boudhanath||Kathmandu"
+            ]
+          },
+          {
+            "t": "Pokhara",
+            "a": [
+              "volo|Flight to Pokhara||Pokhara",
+              "alloggio|Hotel in Pokhara||Pokhara"
+            ]
+          },
+          {
+            "t": "Trek day 1",
+            "a": [
+              "transfer|Transfer to Nayapul||Nayapul",
+              "attivita|Walk to Tikhedhunga||Annapurna",
+              "alloggio|Mountain lodge||Tikhedhunga"
+            ]
+          },
+          {
+            "t": "Trek day 2",
+            "a": [
+              "attivita|Climb to Ghorepani|About 6 hours.|Ghorepani",
+              "alloggio|Lodge||Ghorepani"
+            ]
+          },
+          {
+            "t": "Trek day 3",
+            "a": [
+              "attivita|Sunrise on Poon Hill and walk to Tadapani||Poon Hill",
+              "alloggio|Lodge||Tadapani"
+            ]
+          },
+          {
+            "t": "Trek day 4",
+            "a": [
+              "attivita|Descent to Ghandruk, a Gurung village||Ghandruk",
+              "alloggio|Lodge||Ghandruk"
+            ]
+          },
+          {
+            "t": "Trek day 5",
+            "a": [
+              "attivita|Return to Pokhara||Pokhara",
+              "alloggio|Hotel in Pokhara||Pokhara"
+            ]
+          },
+          {
+            "t": "Pokhara",
+            "a": [
+              "attivita|Phewa Lake and relaxation||Pokhara"
+            ]
+          },
+          {
+            "t": "Kathmandu",
+            "a": [
+              "volo|Flight to Kathmandu||Kathmandu",
+              "alloggio|Hotel in Kathmandu||Kathmandu"
+            ]
+          },
+          {
+            "t": "Kathmandu",
+            "a": [
+              "attivita|Bhaktapur||Bhaktapur"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Everest Base Camp",
+        "days": 17,
+        "route": "Kathmandu (2) → Lukla → EBC trek (12) → Kathmandu (2), with spare days",
+        "description": "For experienced hikers, with local guides and porters.",
+        "plan": [
+          {
+            "t": "Arrival in Kathmandu",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Kathmandu||Kathmandu",
+              "info|Insurance with high-altitude cover is compulsory||"
+            ]
+          },
+          {
+            "t": "Kathmandu",
+            "a": [
+              "attivita|Briefing and sightseeing||Kathmandu"
+            ]
+          },
+          {
+            "t": "Lukla",
+            "a": [
+              "volo|Flight to Lukla and walk to Phakding||Phakding",
+              "alloggio|Lodge||Phakding"
+            ]
+          },
+          {
+            "t": "Namche",
+            "a": [
+              "attivita|Climb to Namche Bazaar||Namche",
+              "alloggio|Lodge||Namche"
+            ]
+          },
+          {
+            "t": "Acclimatisation",
+            "a": [
+              "attivita|Acclimatisation day with the Everest View Hotel||Namche"
+            ]
+          },
+          {
+            "t": "Tengboche",
+            "a": [
+              "attivita|Walk to Tengboche Monastery||Tengboche",
+              "alloggio|Lodge||Tengboche"
+            ]
+          },
+          {
+            "t": "Dingboche",
+            "a": [
+              "attivita|Walk to Dingboche||Dingboche",
+              "alloggio|Lodge||Dingboche"
+            ]
+          },
+          {
+            "t": "Acclimatisation",
+            "a": [
+              "attivita|Climb to Nangkartshang||Dingboche"
+            ]
+          },
+          {
+            "t": "Lobuche",
+            "a": [
+              "attivita|Walk to Lobuche||Lobuche",
+              "alloggio|Lodge||Lobuche"
+            ]
+          },
+          {
+            "t": "Base Camp",
+            "a": [
+              "attivita|Gorak Shep and Everest Base Camp||Everest",
+              "alloggio|Lodge in Gorak Shep||Gorak Shep"
+            ]
+          },
+          {
+            "t": "Kala Patthar",
+            "a": [
+              "attivita|Sunrise on Kala Patthar and descent to Pheriche||Kala Patthar",
+              "alloggio|Lodge||Pheriche"
+            ]
+          },
+          {
+            "t": "Descent",
+            "a": [
+              "attivita|Descent to Namche||Namche",
+              "alloggio|Lodge||Namche"
+            ]
+          },
+          {
+            "t": "Descent",
+            "a": [
+              "attivita|Descent to Lukla||Lukla",
+              "alloggio|Lodge||Lukla"
+            ]
+          },
+          {
+            "t": "Kathmandu",
+            "a": [
+              "volo|Flight to Kathmandu||Kathmandu",
+              "alloggio|Hotel in Kathmandu||Kathmandu"
+            ]
+          },
+          {
+            "t": "Spare day",
+            "a": [
+              "info|Spare day in case of bad weather at Lukla||"
+            ]
+          },
+          {
+            "t": "Kathmandu",
+            "a": [
+              "attivita|Free day||Kathmandu"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "The visa is obtained on arrival in Kathmandu or online; treks require park permits and registration.",
+      "For treks always offer insurance covering helicopter rescue at high altitude.",
+      "Flights to Lukla are often delayed by the weather: plan one or two spare days before the return.",
+      "Explain altitude sickness and the importance of acclimatisation days.",
+      "Recommended combinations: India, Bhutan and Tibet."
+    ],
+    "moreDescription": [
+      "Nepal sells in two seasons: October–November, with clear skies after the monsoon and the Dashain and Tihar festivals, and March–April, with the rhododendrons in bloom. From June to September the monsoon makes treks and mountain flights difficult. Kathmandu and its valley, with Patan and Bhaktapur, deserve at least three days; Pokhara is the base for the Annapurna treks and for views of the Himalaya, while Chitwan National Park adds a jeep or walking safari with rhinos and, with a great deal of luck, the tiger.",
+      "For the client it is important to distinguish between easy treks of a few days (Poon Hill, Ghandruk), suitable for those who walk regularly, and demanding treks such as Everest Base Camp or the Annapurna Circuit, which require acclimatisation and insurance with high-altitude cover. The Everest scenic flight from Kathmandu is an alternative for those who do not walk. The visa is issued on arrival, but it is best prepared online."
+    ]
+  },
+  "CN": {
+    "moreDescription": [
+      "China is huge and varied: for first-timers the Beijing–Xi'an–Shanghai 'triangle' is the one to sell, often with Guilin, linked by modern, fast high-speed trains. The best seasons are spring (April–May) and autumn (September–October, avoiding the first week of October); summer is hot and rainy in the centre and south, winter cold and dry in the north. For an agent it is important to prepare the client for Chinese digital life: payments by app, many Western services blocked, bookings made with a passport."
+    ],
+    "morePlaces": [
+      {
+        "name": "Yangshuo",
+        "description": "Landscapes of karst pinnacles on the Li River, to be discovered by bamboo raft and by bike.",
+        "search": "Yangshuo"
+      },
+      {
+        "name": "Chengdu",
+        "description": "The city of giant pandas and spicy Sichuan cuisine.",
+        "search": "Chengdu Research Base of Giant Panda Breeding"
+      },
+      {
+        "name": "Lijiang",
+        "description": "The ancient Naxi town in Yunnan, at the foot of Jade Dragon Snow Mountain.",
+        "search": "Lijiang"
+      },
+      {
+        "name": "Suzhou",
+        "description": "Classical gardens and canals, half an hour by train from Shanghai.",
+        "search": "Suzhou"
+      }
+    ],
+    "bestPeriod": "April–May and September–October (avoiding Golden Week, 1–7 October); hot, rainy summer, cold winter in the north; Yunnan pleasant almost all year",
+    "areas": [
+      {
+        "name": "Beijing and the Great Wall",
+        "description": "The Forbidden City, Tiananmen Square, the Temple of Heaven, the Summer Palace, the hutongs and the Great Wall at the Mutianyu or Jinshanling sections, less crowded than Badaling.",
+        "highlights": [
+          "Forbidden City",
+          "Temple of Heaven",
+          "Summer Palace",
+          "Hutongs",
+          "Mutianyu Great Wall"
+        ],
+        "seasons": "DDBOOBDDOOBD",
+        "seasonNote": "Spring and autumn are ideal; hot, humid summer; cold, dry winter, with possible smoggy days."
+      },
+      {
+        "name": "Xi'an",
+        "description": "The ancient capital at the start of the Silk Road: the Terracotta Army, the city walls that can be cycled, the Muslim Quarter with its street food.",
+        "highlights": [
+          "Terracotta Army",
+          "Xi'an City Wall",
+          "Muslim Quarter",
+          "Giant Wild Goose Pagoda"
+        ],
+        "seasons": "DDBOOBDDOOBD",
+        "seasonNote": "As for Beijing; 4–5 hours by high-speed train from the capital."
+      },
+      {
+        "name": "Shanghai and surroundings (Suzhou, Hangzhou, water towns)",
+        "description": "The Bund and Pudong, the French Concession and Yu Garden; a short distance away are the gardens of Suzhou, Hangzhou's West Lake and water towns such as Wuzhen and Zhujiajiao.",
+        "highlights": [
+          "The Bund",
+          "Pudong",
+          "Yu Garden",
+          "Suzhou",
+          "Hangzhou",
+          "Wuzhen"
+        ],
+        "seasons": "DDBOODDDOOOD",
+        "seasonNote": "Spring and autumn; June is the rainy season, July–August hot and sultry."
+      },
+      {
+        "name": "Guilin and Yangshuo",
+        "description": "The landscape of Chinese paintings: a Li River cruise among karst pinnacles, the Longji rice terraces, cycling between villages.",
+        "highlights": [
+          "Li River cruise",
+          "Yangshuo",
+          "Longji Rice Terraces",
+          "Yulong River"
+        ],
+        "seasons": "DDBBDDBBOOOD",
+        "seasonNote": "From September to November the weather is dry and clear; May–June very rainy."
+      },
+      {
+        "name": "The South-West (Sichuan and Yunnan)",
+        "description": "Chengdu with its pandas and spicy cuisine, Jiuzhaigou with its colourful lakes, the Yunnan of ethnic minorities with Kunming, Dali, Lijiang and Shangri-La.",
+        "highlights": [
+          "Chengdu pandas",
+          "Leshan",
+          "Jiuzhaigou",
+          "Lijiang",
+          "Dali",
+          "Shangri-La"
+        ],
+        "seasons": "OOOOBDDDBOOO",
+        "seasonNote": "Yunnan is mild all year with summer rain; Jiuzhaigou is splendid in October."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Walking the Great Wall",
+        "description": "At Mutianyu or Jinshanling, quieter and more scenic, by cable car or on foot."
+      },
+      {
+        "name": "Peking duck in Beijing",
+        "description": "Dinner at the historic restaurant or in a contemporary venue where it is carved at the table."
+      },
+      {
+        "name": "High-speed train",
+        "description": "Up to 350 km/h between Beijing, Xi'an, Shanghai and Guilin: comfortable and punctual."
+      },
+      {
+        "name": "Li River cruise",
+        "description": "From Guilin to Yangshuo among pinnacles and villages, returning by bamboo raft."
+      },
+      {
+        "name": "Chengdu pandas",
+        "description": "A visit to the research base early in the morning, when the pandas are most active."
+      },
+      {
+        "name": "The Bund by night",
+        "description": "A walk or cruise on the Huangpu River with the illuminated skyline."
+      },
+      {
+        "name": "Tai chi and tea in a park",
+        "description": "A dawn lesson with the retirees who exercise in the parks, followed by a tea tasting."
+      },
+      {
+        "name": "Yangtze cruise",
+        "description": "Three or four days through the Three Gorges, from Chongqing to Yichang."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic China",
+        "days": 13,
+        "route": "Beijing (4) → Xi'an (2) → Guilin and Yangshuo (3) → Shanghai (3)",
+        "description": "The best-selling triangle with the Li River landscape, all by high-speed train.",
+        "plan": [
+          {
+            "t": "Arrival in Beijing",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Beijing||Beijing",
+              "info|Visa or exemption to be checked||"
+            ]
+          },
+          {
+            "t": "Beijing",
+            "a": [
+              "attivita|Tiananmen Square and the Forbidden City||Beijing",
+              "attivita|Hutongs by rickshaw||Beijing"
+            ]
+          },
+          {
+            "t": "Great Wall",
+            "a": [
+              "attivita|Great Wall at Mutianyu||Mutianyu",
+              "ristorante|Peking duck||Beijing"
+            ]
+          },
+          {
+            "t": "Beijing",
+            "a": [
+              "attivita|Temple of Heaven and Summer Palace||Beijing"
+            ]
+          },
+          {
+            "t": "Xi'an",
+            "a": [
+              "treno|High-speed train to Xi'an||Xi'an",
+              "alloggio|Hotel in Xi'an||Xi'an",
+              "attivita|City walls by bike and the Muslim Quarter||Xi'an"
+            ]
+          },
+          {
+            "t": "Xi'an",
+            "a": [
+              "attivita|Terracotta Army||Xi'an"
+            ]
+          },
+          {
+            "t": "Guilin",
+            "a": [
+              "volo|Flight to Guilin||Guilin",
+              "alloggio|Hotel in Yangshuo||Yangshuo"
+            ]
+          },
+          {
+            "t": "Li River",
+            "a": [
+              "crociera|Li River cruise to Yangshuo||Li",
+              "attivita|Cycling among the rice fields||Yangshuo"
+            ]
+          },
+          {
+            "t": "Longji",
+            "a": [
+              "attivita|Longji rice terraces||Longji"
+            ]
+          },
+          {
+            "t": "Shanghai",
+            "a": [
+              "volo|Flight to Shanghai||Shanghai",
+              "alloggio|Hotel in Shanghai||Shanghai",
+              "attivita|The Bund in the evening||Shanghai"
+            ]
+          },
+          {
+            "t": "Shanghai",
+            "a": [
+              "attivita|Yu Garden and Shanghai Museum||Shanghai"
+            ]
+          },
+          {
+            "t": "Shanghai",
+            "a": [
+              "attivita|Zhujiajiao, a water town||Shanghai"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "China and Yunnan",
+        "days": 16,
+        "route": "Beijing (4) → Xi'an (2) → Kunming (1) → Dali (2) → Lijiang (3) → Shanghai (3)",
+        "description": "For those who want to add the cultures of the ethnic minorities and the mountains of the south-west.",
+        "plan": [
+          {
+            "t": "Arrival in Beijing",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Beijing||Beijing"
+            ]
+          },
+          {
+            "t": "Beijing",
+            "a": [
+              "attivita|Forbidden City and Tiananmen||Beijing"
+            ]
+          },
+          {
+            "t": "Beijing",
+            "a": [
+              "attivita|Great Wall||Mutianyu"
+            ]
+          },
+          {
+            "t": "Beijing",
+            "a": [
+              "attivita|Temple of Heaven and Summer Palace||Beijing"
+            ]
+          },
+          {
+            "t": "Xi'an",
+            "a": [
+              "treno|High-speed train to Xi'an||Xi'an",
+              "alloggio|Hotel in Xi'an||Xi'an"
+            ]
+          },
+          {
+            "t": "Xi'an",
+            "a": [
+              "attivita|Terracotta Army||Xi'an"
+            ]
+          },
+          {
+            "t": "Kunming",
+            "a": [
+              "volo|Flight to Kunming||Kunming",
+              "alloggio|Hotel in Kunming||Kunming",
+              "attivita|Stone Forest||Kunming"
+            ]
+          },
+          {
+            "t": "Dali",
+            "a": [
+              "treno|Train to Dali||Dali",
+              "alloggio|Hotel in the old town||Dali",
+              "attivita|Three Pagodas||Dali"
+            ]
+          },
+          {
+            "t": "Dali",
+            "a": [
+              "attivita|Erhai Lake and Bai villages||Dali"
+            ]
+          },
+          {
+            "t": "Lijiang",
+            "a": [
+              "treno|Train to Lijiang||Lijiang",
+              "alloggio|Hotel in the old town||Lijiang",
+              "attivita|UNESCO-listed old town||Lijiang"
+            ]
+          },
+          {
+            "t": "Lijiang",
+            "a": [
+              "attivita|Jade Dragon Snow Mountain||Lijiang"
+            ]
+          },
+          {
+            "t": "Lijiang",
+            "a": [
+              "attivita|Tiger Leaping Gorge||Lijiang"
+            ]
+          },
+          {
+            "t": "Shanghai",
+            "a": [
+              "volo|Flight to Shanghai||Shanghai",
+              "alloggio|Hotel in Shanghai||Shanghai"
+            ]
+          },
+          {
+            "t": "Shanghai",
+            "a": [
+              "attivita|The Bund and Yu Garden||Shanghai"
+            ]
+          },
+          {
+            "t": "Shanghai",
+            "a": [
+              "attivita|French Concession||Shanghai"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "China by high-speed train",
+        "days": 11,
+        "route": "Beijing (3) → Xi'an (2) → Chengdu (2) → Shanghai (3)",
+        "description": "All by high-speed train: the Great Wall, the terracotta warriors, pandas and the Bund.",
+        "plan": [
+          {
+            "t": "Arrival in Beijing",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Beijing||Beijing"
+            ]
+          },
+          {
+            "t": "Beijing",
+            "a": [
+              "attivita|Forbidden City and hutongs||Beijing"
+            ]
+          },
+          {
+            "t": "Beijing",
+            "a": [
+              "attivita|Great Wall and Temple of Heaven||Beijing"
+            ]
+          },
+          {
+            "t": "Xi'an",
+            "a": [
+              "treno|High-speed train to Xi'an|4 and a half hours.|Xi'an",
+              "alloggio|Hotel in Xi'an||Xi'an",
+              "attivita|Muslim Quarter||Xi'an"
+            ]
+          },
+          {
+            "t": "Xi'an",
+            "a": [
+              "attivita|Terracotta Army||Xi'an"
+            ]
+          },
+          {
+            "t": "Chengdu",
+            "a": [
+              "treno|High-speed train to Chengdu||Chengdu",
+              "alloggio|Hotel in Chengdu||Chengdu",
+              "attivita|Sichuan hot pot||Chengdu"
+            ]
+          },
+          {
+            "t": "Chengdu",
+            "a": [
+              "attivita|Giant Panda Base||Chengdu"
+            ]
+          },
+          {
+            "t": "Shanghai",
+            "a": [
+              "volo|Flight to Shanghai||Shanghai",
+              "alloggio|Hotel in Shanghai||Shanghai"
+            ]
+          },
+          {
+            "t": "Shanghai",
+            "a": [
+              "attivita|The Bund and Yu Garden||Shanghai"
+            ]
+          },
+          {
+            "t": "Shanghai",
+            "a": [
+              "attivita|Suzhou or Hangzhou by train||Suzhou"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Check the current entry rules for Italians (visa exemption for short stays or tourist visa): they change often.",
+      "Google, WhatsApp and many Western sites do not work without a VPN or international roaming: recommend a roaming eSIM.",
+      "Payments: in China people pay with Alipay or WeChat Pay, which now also accept foreign cards; keep some cash too.",
+      "Avoid Golden Week (1–7 October) and Chinese New Year: mass travel, crowds and high prices.",
+      "Trains, museums and sites are booked with a passport number: the clients' exact details are needed in advance.",
+      "The Forbidden City is closed on Mondays and has capped entry: it must be booked."
+    ]
+  },
+  "KR": {
+    "morePlaces": [
+      {
+        "name": "Changdeokgung",
+        "description": "A royal palace with the Secret Garden, a UNESCO World Heritage Site.",
+        "search": "Changdeokgung"
+      },
+      {
+        "name": "Seoraksan National Park",
+        "description": "Granite mountains, temples and spectacular autumn foliage in October.",
+        "search": "Seoraksan"
+      },
+      {
+        "name": "Gamcheon Culture Village",
+        "description": "The colourful village on the hills of Busan.",
+        "search": "Gamcheon Culture Village"
+      }
+    ],
+    "bestPeriod": "April–June (cherry blossom in early April) and September–November (autumn foliage in October); July–August hot and humid with the monsoon; cold, dry winter, excellent for skiing",
+    "areas": [
+      {
+        "name": "Seoul and surroundings",
+        "description": "Royal palaces, Bukchon village, markets such as Gwangjang and Namdaemun, fashionable districts such as Gangnam and Hongdae, and a day trip to the demilitarised zone on the border with North Korea.",
+        "highlights": [
+          "Gyeongbokgung",
+          "Changdeokgung",
+          "Bukchon",
+          "Gwangjang",
+          "N Seoul Tower",
+          "DMZ"
+        ],
+        "seasons": "BBBOOBDDOOOB",
+        "seasonNote": "Spring and autumn are ideal; hot, rainy summer; very cold but clear winter."
+      },
+      {
+        "name": "The South-East (Gyeongju, Andong, Busan)",
+        "description": "Gyeongju is an open-air museum of the Silla dynasty with royal tombs and Bulguksa Temple; Andong preserves a traditional village; Busan is the seaside city with fish markets and coastal temples.",
+        "highlights": [
+          "Bulguksa",
+          "Gyeongju",
+          "Hahoe Village",
+          "Jagalchi Market",
+          "Haedong Yonggungsa",
+          "Gamcheon"
+        ],
+        "seasons": "BBBOOBDDOOOB",
+        "seasonNote": "A slightly milder climate than Seoul; risk of typhoons in summer."
+      },
+      {
+        "name": "Jeju Island",
+        "description": "A volcanic island with Mount Hallasan, lava tubes, waterfalls, the haenyeo free-diving women and beaches. A favourite honeymoon destination for Koreans.",
+        "highlights": [
+          "Hallasan",
+          "Seongsan Ilchulbong",
+          "Manjanggul",
+          "Jeongbang Waterfall"
+        ],
+        "seasons": "BBBOOBDDBOBB",
+        "seasonNote": "Spring and autumn; typhoons possible between August and September."
+      },
+      {
+        "name": "Gangwon (mountains and skiing)",
+        "description": "Seoraksan with the finest autumn foliage in the country, the ski resorts of PyeongChang and the east coast.",
+        "highlights": [
+          "Seoraksan",
+          "PyeongChang",
+          "Gangneung"
+        ],
+        "seasons": "OOBBOBDDBOBO",
+        "seasonNote": "Winter for skiing; mid October for the foliage."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Palaces in hanbok",
+        "description": "Renting the traditional dress gives free entry to Seoul's palaces: guaranteed photos."
+      },
+      {
+        "name": "Temple stay",
+        "description": "A night in a Buddhist monastery with meditation, a monks' meal and a dawn ceremony."
+      },
+      {
+        "name": "Demilitarised Zone (DMZ)",
+        "description": "An organised excursion to the border with North Korea, with tunnels and observation points."
+      },
+      {
+        "name": "Korean barbecue and markets",
+        "description": "A barbecue dinner and street food at Gwangjang Market."
+      },
+      {
+        "name": "Jjimjilbang",
+        "description": "Korean public saunas, with hot baths and relaxation rooms: a very local experience."
+      },
+      {
+        "name": "K-pop and K-drama tour",
+        "description": "For younger travellers: the districts of the music agencies and TV series locations."
+      },
+      {
+        "name": "Excursion to Seoraksan",
+        "description": "Cable car and trails among granite cliffs and temples, at its best in October."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Korea",
+        "days": 11,
+        "route": "Seoul (4) → Gyeongju (2) → Busan (2) → Jeju (2)",
+        "description": "Palaces, ancient history, the sea and a volcanic island, with the KTX high-speed train and a domestic flight.",
+        "plan": [
+          {
+            "t": "Arrival in Seoul",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Myeongdong||Seoul",
+              "info|K-ETA to be checked||"
+            ]
+          },
+          {
+            "t": "Seoul",
+            "a": [
+              "attivita|Gyeongbokgung Palace in hanbok||Seoul",
+              "attivita|Bukchon Hanok Village||Seoul"
+            ]
+          },
+          {
+            "t": "Seoul",
+            "a": [
+              "attivita|N Seoul Tower and Myeongdong||Seoul",
+              "attivita|Gangnam and K-pop||Seoul"
+            ]
+          },
+          {
+            "t": "Seoul",
+            "a": [
+              "attivita|DMZ day trip||DMZ"
+            ]
+          },
+          {
+            "t": "Gyeongju",
+            "a": [
+              "treno|KTX train to Gyeongju||Gyeongju",
+              "alloggio|Hanok in Gyeongju||Gyeongju",
+              "attivita|Royal tombs and Cheomseongdae||Gyeongju"
+            ]
+          },
+          {
+            "t": "Gyeongju",
+            "a": [
+              "attivita|Bulguksa Temple and Seokguram Grotto||Gyeongju"
+            ]
+          },
+          {
+            "t": "Busan",
+            "a": [
+              "treno|Train to Busan||Busan",
+              "alloggio|Hotel in Haeundae||Busan",
+              "attivita|Gamcheon Culture Village||Busan"
+            ]
+          },
+          {
+            "t": "Busan",
+            "a": [
+              "attivita|Jagalchi Fish Market and Haedong Yonggungsa||Busan"
+            ]
+          },
+          {
+            "t": "Jeju",
+            "a": [
+              "volo|Flight to Jeju||Jeju",
+              "alloggio|Hotel in Jeju||Jeju",
+              "attivita|Seongsan Ilchulbong||Jeju"
+            ]
+          },
+          {
+            "t": "Jeju",
+            "a": [
+              "attivita|Manjanggul Cave and the haenyeo||Jeju"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Flight to Italy via Seoul||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Korea and Japan",
+        "days": 15,
+        "route": "Seoul (4) → Busan (2) → Fukuoka or Osaka → Kyoto (4) → Tokyo (4)",
+        "description": "A growing combination, with a ferry or short flight between Busan and Japan.",
+        "plan": [
+          {
+            "t": "Arrival in Seoul",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Seoul||Seoul"
+            ]
+          },
+          {
+            "t": "Seoul",
+            "a": [
+              "attivita|Gyeongbokgung and Bukchon||Seoul"
+            ]
+          },
+          {
+            "t": "Seoul",
+            "a": [
+              "attivita|Myeongdong and Gangnam||Seoul"
+            ]
+          },
+          {
+            "t": "Seoul",
+            "a": [
+              "attivita|DMZ||DMZ"
+            ]
+          },
+          {
+            "t": "Busan",
+            "a": [
+              "treno|KTX to Busan||Busan",
+              "alloggio|Hotel in Busan||Busan",
+              "attivita|Gamcheon||Busan"
+            ]
+          },
+          {
+            "t": "Busan",
+            "a": [
+              "attivita|Jagalchi and Haeundae||Busan"
+            ]
+          },
+          {
+            "t": "To Japan",
+            "a": [
+              "traghetto|Ferry or flight to Fukuoka and shinkansen to Kyoto||Kyoto",
+              "alloggio|Hotel in Kyoto||Kyoto"
+            ]
+          },
+          {
+            "t": "Kyoto",
+            "a": [
+              "attivita|Fushimi Inari and Kiyomizu-dera||Kyoto"
+            ]
+          },
+          {
+            "t": "Kyoto",
+            "a": [
+              "attivita|Arashiyama and Kinkaku-ji||Kyoto"
+            ]
+          },
+          {
+            "t": "Kyoto",
+            "a": [
+              "attivita|Nara||Nara"
+            ]
+          },
+          {
+            "t": "Tokyo",
+            "a": [
+              "treno|Shinkansen to Tokyo||Tokyo",
+              "alloggio|Hotel in Tokyo||Tokyo"
+            ]
+          },
+          {
+            "t": "Tokyo",
+            "a": [
+              "attivita|Asakusa and Shibuya||Tokyo"
+            ]
+          },
+          {
+            "t": "Tokyo",
+            "a": [
+              "attivita|Meiji Shrine and teamLab||Tokyo"
+            ]
+          },
+          {
+            "t": "Tokyo",
+            "a": [
+              "attivita|Kamakura or Nikko||Tokyo"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Seoul and the DMZ",
+        "days": 6,
+        "route": "Seoul (4) → DMZ day trip → Suwon (1)",
+        "description": "Palaces, modern districts and the demilitarised zone, perfect for a short trip or combined with Japan.",
+        "plan": [
+          {
+            "t": "Arrival in Seoul",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Seoul||Seoul",
+              "attivita|Myeongdong and street food||Seoul"
+            ]
+          },
+          {
+            "t": "Seoul",
+            "a": [
+              "attivita|Gyeongbokgung and Bukchon||Seoul"
+            ]
+          },
+          {
+            "t": "Seoul",
+            "a": [
+              "attivita|N Seoul Tower and Insadong||Seoul"
+            ]
+          },
+          {
+            "t": "DMZ",
+            "a": [
+              "attivita|DMZ, tunnels and observatory||DMZ"
+            ]
+          },
+          {
+            "t": "Suwon",
+            "a": [
+              "transfer|Transfer to Suwon||Suwon",
+              "alloggio|Hotel in Suwon||Suwon",
+              "attivita|UNESCO-listed Hwaseong Fortress||Suwon"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Check whether Italians need the K-ETA electronic authorisation for the travel dates: the requirement has been suspended and reintroduced several times.",
+      "Google Maps works poorly in Korea: recommend the local apps Naver Map or KakaoMap.",
+      "The Chuseok (September–October) and Seollal (January–February) holidays move millions of people: full trains and some shops closed.",
+      "The T-money card is used for the metro, buses and taxis: it can be bought at the airport or in convenience stores.",
+      "A destination growing among young people thanks to K-pop: also great to offer to families with teenagers."
+    ],
+    "moreDescription": [
+      "South Korea is a fast-growing destination, driven by music, TV series and food: it is very popular with young people and couples, but it also works for families, as it is safe, clean and has excellent transport. The best seasons are spring, with the cherry blossom between late March and April, and autumn, with the foliage of October and November; summer is hot and humid, winter cold but dry and also suitable for skiing.",
+      "Seoul deserves four days among the Joseon palaces, Bukchon village, the markets and the modern districts of Gangnam and Hongdae. The KTX high-speed train reaches Busan, a city of sea and seafood, in just over two hours, passing through Gyeongju, the ancient capital with royal tombs and UNESCO-listed temples; Jeju is reached by a short flight. Entry requires the K-ETA online before departure, unless exemptions are in force: always check this in good time."
+    ]
+  },
+  "PH": {
+    "morePlaces": [
+      {
+        "name": "Siargao",
+        "description": "The surfing island with lagoons, palms and a relaxed atmosphere.",
+        "search": "Siargao"
+      },
+      {
+        "name": "Moalboal",
+        "description": "Sardine shoals and turtles a few metres from the shore in Cebu.",
+        "search": "Moalboal"
+      },
+      {
+        "name": "Kalanggaman or Malapascua Islands",
+        "description": "White-sand islands; Malapascua is famous for thresher sharks.",
+        "search": "Malapascua"
+      }
+    ],
+    "bestPeriod": "December–May (dry season, best sea conditions); June–November rainy season with typhoons possible, especially between August and November",
+    "areas": [
+      {
+        "name": "Palawan (El Nido, Coron, Puerto Princesa)",
+        "description": "The lagoons and sea stacks of El Nido, the lakes and wrecks of Coron, the underground river of Puerto Princesa: the most spectacular region in the country, ideal for island hopping and honeymoons.",
+        "highlights": [
+          "El Nido lagoons",
+          "Kayangan Lake",
+          "Coron wrecks",
+          "Underground River",
+          "Port Barton"
+        ],
+        "seasons": "OOOOBDDXXDBO",
+        "seasonNote": "Calm seas from November to May; between July and October rain and typhoons can stop the boats."
+      },
+      {
+        "name": "Visayas (Cebu, Bohol, Siquijor)",
+        "description": "Bohol with the Chocolate Hills and tarsiers, Cebu with the sardines of Moalboal, the thresher sharks of Malapascua and waterfalls, Siquijor with quiet beaches and legends of magic.",
+        "highlights": [
+          "Chocolate Hills",
+          "Bohol tarsiers",
+          "Moalboal",
+          "Malapascua",
+          "Kawasan Falls",
+          "Siquijor"
+        ],
+        "seasons": "OOOOOBDDDDDB",
+        "seasonNote": "Ideal from December to June; typhoons possible between September and November."
+      },
+      {
+        "name": "Boracay",
+        "description": "The island of White Beach, with very fine sand, sailing-boat sunsets and nightlife; since 2018 it has been better regulated and cleaner.",
+        "highlights": [
+          "White Beach",
+          "Puka Beach",
+          "Paraw at sunset"
+        ],
+        "seasons": "OOOOOBDDDDBO",
+        "seasonNote": "From November to May the sea at White Beach is calm; with the summer monsoon swimming moves to the east side."
+      },
+      {
+        "name": "Northern Luzon (Banaue and Batad)",
+        "description": "The rice terraces carved by the Ifugao, among the most impressive in the world, with treks between villages.",
+        "highlights": [
+          "Banaue Rice Terraces",
+          "Batad",
+          "Sagada"
+        ],
+        "seasons": "BOOOBDDDDBBB",
+        "seasonNote": "Dry weather from February to May; green rice terraces in April–May; rain from June to October."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Island hopping in El Nido",
+        "description": "Boat tours among lagoons, beaches and caves, choosing between routes A, B, C or D or a private boat."
+      },
+      {
+        "name": "Diving the Coron wrecks",
+        "description": "Japanese Second World War ships, some also accessible by snorkelling."
+      },
+      {
+        "name": "Chocolate Hills and tarsiers in Bohol",
+        "description": "A day among the hills and the world's smallest primates, with a cruise on the Loboc River."
+      },
+      {
+        "name": "Sardine run at Moalboal",
+        "description": "Millions of sardines and turtles a few metres from the beach."
+      },
+      {
+        "name": "Thresher sharks at Malapascua",
+        "description": "A dawn dive, unique in the world."
+      },
+      {
+        "name": "Whale sharks",
+        "description": "Best at Donsol (February–May) in a natural way; those at Oslob are fed by humans and increasingly controversial."
+      },
+      {
+        "name": "Surfing in Siargao",
+        "description": "Famous waves such as Cloud 9, at their best between September and November."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Palawan and Bohol",
+        "days": 14,
+        "route": "Manila (1) → El Nido (4) → Coron (3) → Bohol (3) → Cebu and Moalboal (2)",
+        "description": "The most complete tour of islands and nature, from December to May.",
+        "plan": [
+          {
+            "t": "Arrival in Manila",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Makati||Manila",
+              "info|eTravel form before the flight||"
+            ]
+          },
+          {
+            "t": "El Nido",
+            "a": [
+              "volo|Flight to El Nido||El Nido",
+              "alloggio|Resort in El Nido||El Nido"
+            ]
+          },
+          {
+            "t": "El Nido",
+            "a": [
+              "traghetto|Tour A: lagoons and Seven Commando Beach||El Nido"
+            ]
+          },
+          {
+            "t": "El Nido",
+            "a": [
+              "traghetto|Tour C: Hidden Beach and Matinloc||El Nido"
+            ]
+          },
+          {
+            "t": "El Nido",
+            "a": [
+              "attivita|Nacpan Beach||El Nido"
+            ]
+          },
+          {
+            "t": "Coron",
+            "a": [
+              "traghetto|Ferry to Coron||Coron",
+              "alloggio|Hotel in Coron||Coron"
+            ]
+          },
+          {
+            "t": "Coron",
+            "a": [
+              "traghetto|Kayangan Lake and Twin Lagoon||Coron"
+            ]
+          },
+          {
+            "t": "Coron",
+            "a": [
+              "attivita|Japanese wrecks or Maquinit hot springs||Coron"
+            ]
+          },
+          {
+            "t": "Bohol",
+            "a": [
+              "volo|Flight to Bohol via Cebu||Bohol",
+              "alloggio|Resort in Panglao||Bohol"
+            ]
+          },
+          {
+            "t": "Bohol",
+            "a": [
+              "attivita|Chocolate Hills and tarsiers||Bohol"
+            ]
+          },
+          {
+            "t": "Bohol",
+            "a": [
+              "traghetto|Balicasag Island with turtles||Bohol"
+            ]
+          },
+          {
+            "t": "Cebu",
+            "a": [
+              "traghetto|Ferry to Cebu and transfer to Moalboal||Moalboal",
+              "alloggio|Hotel in Moalboal||Moalboal"
+            ]
+          },
+          {
+            "t": "Moalboal",
+            "a": [
+              "attivita|Sardine run and Kawasan Falls||Moalboal"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Honeymoon in Palawan",
+        "days": 11,
+        "route": "Manila (1) → El Nido at a private-island resort (6) → Coron (3)",
+        "description": "Lagoons, resorts on the water and private boats.",
+        "plan": [
+          {
+            "t": "Arrival in Manila",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Manila||Manila"
+            ]
+          },
+          {
+            "t": "El Nido",
+            "a": [
+              "volo|Flight to El Nido and boat to the private island||El Nido",
+              "alloggio|Private-island resort||El Nido"
+            ]
+          },
+          {
+            "t": "El Nido",
+            "a": [
+              "attivita|Relaxation and spa||El Nido"
+            ]
+          },
+          {
+            "t": "El Nido",
+            "a": [
+              "traghetto|Lagoons by kayak||El Nido"
+            ]
+          },
+          {
+            "t": "El Nido",
+            "a": [
+              "attivita|Snorkelling on the reef||El Nido"
+            ]
+          },
+          {
+            "t": "El Nido",
+            "a": [
+              "ristorante|Romantic dinner on the beach||El Nido"
+            ]
+          },
+          {
+            "t": "El Nido",
+            "a": [
+              "attivita|Free day||El Nido"
+            ]
+          },
+          {
+            "t": "Coron",
+            "a": [
+              "traghetto|Ferry to Coron||Coron",
+              "alloggio|Resort in Coron||Coron"
+            ]
+          },
+          {
+            "t": "Coron",
+            "a": [
+              "traghetto|Kayangan Lake||Coron"
+            ]
+          },
+          {
+            "t": "Coron",
+            "a": [
+              "attivita|Malcapuya Island||Coron"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Siargao and Bohol",
+        "days": 10,
+        "route": "Manila (1) → Bohol (3) → Siargao (5)",
+        "description": "Chocolate hills, tarsiers and the island of surf and lagoons.",
+        "plan": [
+          {
+            "t": "Arrival in Manila",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Manila||Manila"
+            ]
+          },
+          {
+            "t": "Bohol",
+            "a": [
+              "volo|Flight to Bohol||Bohol",
+              "alloggio|Resort in Panglao||Bohol"
+            ]
+          },
+          {
+            "t": "Bohol",
+            "a": [
+              "attivita|Chocolate Hills and tarsiers||Bohol"
+            ]
+          },
+          {
+            "t": "Bohol",
+            "a": [
+              "traghetto|Balicasag||Bohol"
+            ]
+          },
+          {
+            "t": "Siargao",
+            "a": [
+              "volo|Flight to Siargao||Siargao",
+              "alloggio|Resort in General Luna||Siargao"
+            ]
+          },
+          {
+            "t": "Siargao",
+            "a": [
+              "attivita|Surf lesson at Cloud 9||Siargao"
+            ]
+          },
+          {
+            "t": "Siargao",
+            "a": [
+              "traghetto|Island hopping: Naked, Daku and Guyam||Siargao"
+            ]
+          },
+          {
+            "t": "Siargao",
+            "a": [
+              "attivita|Magpupungko Rock Pools||Siargao"
+            ]
+          },
+          {
+            "t": "Siargao",
+            "a": [
+              "traghetto|Sugba Lagoon||Siargao"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Online eTravel registration is required within 72 hours of arrival: always remind the client.",
+      "Travel between islands is almost always by domestic flight or boat: allow margins and a night in Manila if connections are tight.",
+      "Between August and November typhoons can cancel flights and boats: offer insurance and flexibility.",
+      "Holy Week and Christmas are periods of heavy domestic travel.",
+      "Excellent for divers: check their level and certifications to offer the right sites."
+    ],
+    "moreDescription": [
+      "The Philippines are an archipelago of over seven thousand islands and sell mainly on the sea: El Nido and Coron in Palawan, Bohol with the Chocolate Hills and tarsiers, Siargao for surfing and Cebu for diving and whale sharks. The dry season runs from December to May; from June to November there is rain and possible typhoons, more frequent in the north and centre, while the south and Mindanao are less affected.",
+      "The key point for the agent is getting around: many routes require a domestic flight plus a transfer by boat or van, so it is best to limit the islands to two or three for a two-week trip and spend a night in Manila or Cebu on the arrival and departure days. Private-island hotels in Palawan are ideal for honeymoons. Entry requires completing the eTravel form online in the days before the flight."
+    ]
+  },
+  "SG": {
+    "morePlaces": [
+      {
+        "name": "Jewel Changi",
+        "description": "The tallest indoor waterfall in the world inside the airport, which can also be visited in transit.",
+        "search": "Jewel Changi Airport"
+      },
+      {
+        "name": "Kampong Glam",
+        "description": "The Malay and Arab quarter with the Sultan Mosque and colourful Haji Lane.",
+        "search": "Kampong Glam"
+      },
+      {
+        "name": "Mandai (zoo and Night Safari)",
+        "description": "One of the most beautiful zoos in the world and the night safari.",
+        "search": "Night Safari Singapore"
+      }
+    ],
+    "bestPeriod": "All year (constant heat and humidity); February–April slightly drier, November–January rainier with the north-east monsoon",
+    "areas": [
+      {
+        "name": "Marina Bay and the centre",
+        "description": "The most famous skyline: Marina Bay Sands, Gardens by the Bay with the Supertrees and domes, the Merlion, the colonial district with the Raffles Hotel and the National Gallery.",
+        "highlights": [
+          "Gardens by the Bay",
+          "Marina Bay Sands",
+          "Merlion",
+          "Raffles Hotel",
+          "National Gallery"
+        ],
+        "seasons": "BOOOBBBBBBDD",
+        "seasonNote": "Hot all year; short, frequent rain, a little heavier from November to January."
+      },
+      {
+        "name": "Historic districts (Chinatown, Little India, Kampong Glam)",
+        "description": "Temples, mosques, shops and hawker centres: the city's multicultural face, to be explored on foot.",
+        "highlights": [
+          "Buddha Tooth Relic Temple",
+          "Little India",
+          "Sultan Mosque",
+          "Haji Lane",
+          "Maxwell Food Centre"
+        ],
+        "seasons": "BOOOBBBBBBDD",
+        "seasonNote": "As for the rest of the city."
+      },
+      {
+        "name": "Sentosa and nature",
+        "description": "Sentosa with Universal Studios, the aquarium and the beaches; Mandai with the zoo and Night Safari; the UNESCO-listed Botanic Gardens.",
+        "highlights": [
+          "Universal Studios",
+          "S.E.A. Aquarium",
+          "Night Safari",
+          "Botanic Gardens"
+        ],
+        "seasons": "BOOOBBBBBBDD",
+        "seasonNote": "Ideal for families in any season."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Supertree light show",
+        "description": "Every evening, free, at Gardens by the Bay."
+      },
+      {
+        "name": "Dinner in the hawker centres",
+        "description": "Chicken rice, laksa, satay for a few euros: some stalls have a Michelin star."
+      },
+      {
+        "name": "Night Safari",
+        "description": "A night safari by tram among free-roaming animals."
+      },
+      {
+        "name": "Singapore Sling at the Raffles",
+        "description": "The cocktail born in the hotel's historic bar."
+      },
+      {
+        "name": "Universal Studios on Sentosa",
+        "description": "An amusement park perfect for families."
+      },
+      {
+        "name": "River cruise",
+        "description": "A traditional boat along the Singapore River in the evening."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Stopover",
+        "days": 3,
+        "route": "Singapore (2–3 nights)",
+        "description": "The perfect break on trips to Australia, Bali or Oceania.",
+        "plan": [
+          {
+            "t": "Arrival in Singapore",
+            "a": [
+              "volo|Flight to Singapore||",
+              "alloggio|Hotel in Marina Bay||Singapore",
+              "info|SG Arrival Card within the 3 days before||Singapore",
+              "attivita|Gardens by the Bay and the evening show||Singapore"
+            ]
+          },
+          {
+            "t": "Singapore",
+            "a": [
+              "attivita|Chinatown, Little India and hawker centres||Singapore",
+              "attivita|Marina Bay Sands SkyPark||Singapore"
+            ]
+          },
+          {
+            "t": "Singapore",
+            "a": [
+              "attivita|Jewel Changi before the flight||Singapore",
+              "volo|Onward flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Singapore and Malaysia",
+        "days": 10,
+        "route": "Singapore (3) → Malacca (1) → Kuala Lumpur (2) → Langkawi or Penang (4)",
+        "description": "City, history and sea with short transfers.",
+        "plan": [
+          {
+            "t": "Arrival in Singapore",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Singapore||Singapore",
+              "attivita|Gardens by the Bay||Singapore"
+            ]
+          },
+          {
+            "t": "Singapore",
+            "a": [
+              "attivita|Chinatown and Little India||Singapore"
+            ]
+          },
+          {
+            "t": "Singapore",
+            "a": [
+              "attivita|Sentosa or the Night Safari||Singapore"
+            ]
+          },
+          {
+            "t": "Malacca",
+            "a": [
+              "transfer|Transfer to Malacca||Malacca",
+              "alloggio|Hotel in Malacca||Malacca",
+              "attivita|UNESCO-listed colonial town and Jonker Street||Malacca"
+            ]
+          },
+          {
+            "t": "Kuala Lumpur",
+            "a": [
+              "transfer|Transfer to Kuala Lumpur||Kuala Lumpur",
+              "alloggio|Hotel in Kuala Lumpur||Kuala Lumpur",
+              "attivita|Petronas Towers||Kuala Lumpur"
+            ]
+          },
+          {
+            "t": "Kuala Lumpur",
+            "a": [
+              "attivita|Batu Caves and Chinatown||Kuala Lumpur"
+            ]
+          },
+          {
+            "t": "Islands",
+            "a": [
+              "volo|Flight to Langkawi or Penang||Langkawi",
+              "alloggio|Resort in Langkawi||Langkawi"
+            ]
+          },
+          {
+            "t": "Langkawi",
+            "a": [
+              "attivita|Sky Bridge and cable car||Langkawi"
+            ]
+          },
+          {
+            "t": "Langkawi",
+            "a": [
+              "traghetto|Kilim mangroves||Langkawi"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Singapore and Bali",
+        "days": 11,
+        "route": "Singapore (3) → Bali (8)",
+        "description": "A classic combination for honeymoons.",
+        "plan": [
+          {
+            "t": "Arrival in Singapore",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Singapore||Singapore",
+              "attivita|Gardens by the Bay||Singapore"
+            ]
+          },
+          {
+            "t": "Singapore",
+            "a": [
+              "attivita|Chinatown, Little India and Marina Bay||Singapore"
+            ]
+          },
+          {
+            "t": "Singapore",
+            "a": [
+              "attivita|Sentosa||Singapore"
+            ]
+          },
+          {
+            "t": "Bali",
+            "a": [
+              "volo|Flight to Bali||Bali",
+              "alloggio|Hotel in Ubud||Ubud"
+            ]
+          },
+          {
+            "t": "Ubud",
+            "a": [
+              "attivita|Rice fields and the Monkey Forest||Ubud"
+            ]
+          },
+          {
+            "t": "Ubud",
+            "a": [
+              "attivita|Water temples||Ubud"
+            ]
+          },
+          {
+            "t": "Bali beach",
+            "a": [
+              "transfer|Transfer to the coast||Bali",
+              "alloggio|Resort in Seminyak or Nusa Dua||Bali"
+            ]
+          },
+          {
+            "t": "Bali beach",
+            "a": [
+              "attivita|Beach||Bali"
+            ]
+          },
+          {
+            "t": "Bali beach",
+            "a": [
+              "attivita|Uluwatu and Kecak||Bali"
+            ]
+          },
+          {
+            "t": "Bali beach",
+            "a": [
+              "traghetto|Nusa Penida||Bali"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "The SG Arrival Card must be completed online before arrival.",
+      "It is an expensive city for hotels: for mid-range budgets offer 2–3 nights as a stopover.",
+      "Strict rules: fines for chewing gum, smoking outside designated areas and littering.",
+      "On the Formula 1 Grand Prix weekend (September–October) hotel prices rise sharply.",
+      "Jewel Changi can be visited without passing through immigration: useful on long transits."
+    ],
+    "moreDescription": [
+      "Singapore is the easiest stop in South-East Asia: clean, safe, efficient and with an airport that is an attraction in itself. It sells as a two- or three-night stopover on the route to Bali, Australia, Malaysia or the Maldives, or as a family city thanks to the zoo, Gardens by the Bay, Sentosa and Universal Studios. The climate is hot and humid all year, with short, frequent downpours.",
+      "When choosing a hotel, area and budget matter: Marina Bay for views and design rooms, Orchard Road for shopping, Chinatown and Kampong Glam for atmosphere and more affordable prices. Hawker centre food, with dishes for a few euros, is one of the reasons for the trip. Entry requires completing the SG Arrival Card online in the three days before arrival."
+    ]
+  },
+  "MY": {
+    "morePlaces": [
+      {
+        "name": "Cameron Highlands",
+        "description": "Cool hills with tea plantations, strawberries and trails through the cloud forest.",
+        "search": "Cameron Highlands"
+      },
+      {
+        "name": "Perhentian Islands",
+        "description": "Clear waters and snorkelling with turtles and reef sharks on the east coast.",
+        "search": "Perhentian Islands"
+      },
+      {
+        "name": "Sepilok",
+        "description": "The orangutan rehabilitation centre in Sabah, Borneo.",
+        "search": "Sepilok Orangutan Rehabilitation Centre"
+      },
+      {
+        "name": "Kinabatangan River",
+        "description": "Cruises to see proboscis monkeys, orangutans and Bornean pygmy elephants.",
+        "search": "Kinabatangan River"
+      }
+    ],
+    "bestPeriod": "December–April for the west coast (Penang, Langkawi); March–October for the east coast (Perhentian, Redang, Tioman, closed from November to February) and Borneo; Kuala Lumpur all year",
+    "areas": [
+      {
+        "name": "Kuala Lumpur and Malacca",
+        "description": "The capital with the Petronas Towers, the Batu Caves and the markets; Malacca, a UNESCO-listed colonial city with Portuguese, Dutch and Peranakan heritage.",
+        "highlights": [
+          "Petronas Towers",
+          "Batu Caves",
+          "KL Chinatown",
+          "Malacca"
+        ],
+        "seasons": "BBOOBBBBBDDB",
+        "seasonNote": "Hot all year with downpours; more rain between October and November."
+      },
+      {
+        "name": "West coast (Penang, Langkawi)",
+        "description": "George Town in Penang, the street food capital with murals and colonial houses; Langkawi with beaches, mangroves, a cable car and resorts in the forest.",
+        "highlights": [
+          "George Town",
+          "Penang Hill",
+          "Langkawi Sky Bridge",
+          "Kilim mangroves",
+          "Pantai Cenang"
+        ],
+        "seasons": "OOOOBDDDDDBO",
+        "seasonNote": "From December to April the sea is at its best; from May to October more rain."
+      },
+      {
+        "name": "East coast and islands (Perhentian, Redang, Tioman)",
+        "description": "Islands with white sand and crystal-clear water, snorkelling and diving: from the simplicity of the Perhentians to the resorts of Redang.",
+        "highlights": [
+          "Perhentian",
+          "Redang",
+          "Tioman",
+          "Lang Tengah"
+        ],
+        "seasons": "XXBOOOOOOBXX",
+        "seasonNote": "Open from March to October; from November to February the north-east monsoon closes many properties."
+      },
+      {
+        "name": "Malaysian Borneo (Sabah and Sarawak)",
+        "description": "Pure nature: orangutans at Sepilok, cruises on the Kinabatangan, Mount Kinabalu, diving at Sipadan, the Mulu caves and the longhouses of Sarawak.",
+        "highlights": [
+          "Sepilok",
+          "Kinabatangan",
+          "Mount Kinabalu",
+          "Sipadan",
+          "Mulu",
+          "Kota Kinabalu"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "From March to October a drier climate; more rain from November to February."
+      },
+      {
+        "name": "Cameron Highlands",
+        "description": "Tea hills at 1,500 metres, a cool climate, trails and farms: a pleasant break on the road between KL and Penang.",
+        "highlights": [
+          "BOH plantations",
+          "Mossy Forest",
+          "Brinchang"
+        ],
+        "seasons": "BBBBBBBBBDDB",
+        "seasonNote": "Cool all year; more rain between October and November."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Petronas Towers Skybridge",
+        "description": "The bridge between the twin towers and the view from the top floor."
+      },
+      {
+        "name": "Street food in George Town",
+        "description": "Char kway teow, laksa and cendol at Penang's historic stalls."
+      },
+      {
+        "name": "Orangutans at Sepilok",
+        "description": "Feeding time for the orphaned orangutans and the nearby sun bear centre."
+      },
+      {
+        "name": "Kinabatangan cruise",
+        "description": "At dawn and sunset among monkeys, birds and crocodiles."
+      },
+      {
+        "name": "Snorkelling in the Perhentians",
+        "description": "Turtles and reef sharks straight from the beach."
+      },
+      {
+        "name": "Climbing Kinabalu",
+        "description": "A two-day trek up to 4,095 metres, with permits to be booked."
+      },
+      {
+        "name": "Langkawi mangroves",
+        "description": "A boat trip through the mangroves of the UNESCO Geopark, with eagles and caves."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Malaysia",
+        "days": 15,
+        "route": "Kuala Lumpur (3) → Malacca (1) → Cameron Highlands (2) → Penang (3) → Langkawi (5)",
+        "description": "Cities, colonial towns, tea hills and the west-coast sea, from December to April.",
+        "plan": [
+          {
+            "t": "Arrival in Kuala Lumpur",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in KLCC||Kuala Lumpur",
+              "info|MDAC to be completed online||"
+            ]
+          },
+          {
+            "t": "Kuala Lumpur",
+            "a": [
+              "attivita|Petronas Towers and KL Tower||Kuala Lumpur",
+              "attivita|Batu Caves||Kuala Lumpur"
+            ]
+          },
+          {
+            "t": "Kuala Lumpur",
+            "a": [
+              "attivita|Chinatown, Merdeka Square and Jalan Alor||Kuala Lumpur"
+            ]
+          },
+          {
+            "t": "Malacca",
+            "a": [
+              "transfer|Transfer to Malacca||Malacca",
+              "alloggio|Hotel in Malacca||Malacca",
+              "attivita|Jonker Street and the Stadthuys||Malacca"
+            ]
+          },
+          {
+            "t": "Cameron Highlands",
+            "a": [
+              "transfer|Transfer to the Cameron Highlands||Cameron Highlands",
+              "alloggio|Colonial hotel||Cameron Highlands",
+              "attivita|BOH tea plantations||Cameron Highlands"
+            ]
+          },
+          {
+            "t": "Cameron Highlands",
+            "a": [
+              "attivita|Mossy Forest and strawberry farms||Cameron Highlands"
+            ]
+          },
+          {
+            "t": "Penang",
+            "a": [
+              "transfer|Transfer to Penang||Penang",
+              "alloggio|Hotel in George Town||Penang",
+              "attivita|George Town street art||Penang"
+            ]
+          },
+          {
+            "t": "Penang",
+            "a": [
+              "attivita|Kek Lok Si and Penang Hill||Penang"
+            ]
+          },
+          {
+            "t": "Penang",
+            "a": [
+              "ristorante|Street food tour||Penang"
+            ]
+          },
+          {
+            "t": "Langkawi",
+            "a": [
+              "volo|Flight to Langkawi||Langkawi",
+              "alloggio|Resort in Langkawi||Langkawi"
+            ]
+          },
+          {
+            "t": "Langkawi",
+            "a": [
+              "attivita|Sky Bridge||Langkawi"
+            ]
+          },
+          {
+            "t": "Langkawi",
+            "a": [
+              "traghetto|Kilim mangroves||Langkawi"
+            ]
+          },
+          {
+            "t": "Langkawi",
+            "a": [
+              "attivita|Tanjung Rhu beach||Langkawi"
+            ]
+          },
+          {
+            "t": "Langkawi",
+            "a": [
+              "attivita|Free day||Langkawi"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Summer between Borneo and the islands",
+        "days": 13,
+        "route": "Kuala Lumpur (2) → Sepilok (2) → Kinabatangan (2) → Kota Kinabalu (1) → Perhentian or Redang (5)",
+        "description": "Nature and sea in the right season, from May to September.",
+        "plan": [
+          {
+            "t": "Arrival in Kuala Lumpur",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Kuala Lumpur||Kuala Lumpur"
+            ]
+          },
+          {
+            "t": "Kuala Lumpur",
+            "a": [
+              "attivita|Petronas and Batu Caves||Kuala Lumpur"
+            ]
+          },
+          {
+            "t": "Sepilok",
+            "a": [
+              "volo|Flight to Sandakan||Sepilok",
+              "alloggio|Lodge in Sepilok||Sepilok",
+              "attivita|Orangutan rehabilitation centre||Sepilok"
+            ]
+          },
+          {
+            "t": "Sepilok",
+            "a": [
+              "attivita|Sun bears and canopy walk||Sepilok"
+            ]
+          },
+          {
+            "t": "Kinabatangan",
+            "a": [
+              "transfer|Transfer to the Kinabatangan River||Kinabatangan",
+              "alloggio|Riverside lodge||Kinabatangan",
+              "traghetto|Sunset cruise: proboscis monkeys and pygmy elephants||Kinabatangan"
+            ]
+          },
+          {
+            "t": "Kinabatangan",
+            "a": [
+              "traghetto|Dawn cruise||Kinabatangan"
+            ]
+          },
+          {
+            "t": "Kota Kinabalu",
+            "a": [
+              "volo|Flight to Kota Kinabalu||Kota Kinabalu",
+              "alloggio|Hotel in Kota Kinabalu||Kota Kinabalu",
+              "attivita|Night market||Kota Kinabalu"
+            ]
+          },
+          {
+            "t": "Islands",
+            "a": [
+              "volo|Flight to Kuala Terengganu and boat to Redang or Perhentian||Perhentian",
+              "alloggio|Island resort||Perhentian"
+            ]
+          },
+          {
+            "t": "Islands",
+            "a": [
+              "attivita|Snorkelling with turtles||Perhentian"
+            ]
+          },
+          {
+            "t": "Islands",
+            "a": [
+              "attivita|Relaxation||Perhentian"
+            ]
+          },
+          {
+            "t": "Islands",
+            "a": [
+              "attivita|Diving or beaches||Perhentian"
+            ]
+          },
+          {
+            "t": "Islands",
+            "a": [
+              "attivita|Free day||Perhentian"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Malaysian Borneo",
+        "days": 10,
+        "route": "Kuching (3) → Bako (1) → Kota Kinabalu (2) → Kinabalu (2) → Sepilok (1)",
+        "description": "Orangutans, proboscis monkeys and Mount Kinabalu, with colonial towns and local food.",
+        "plan": [
+          {
+            "t": "Arrival in Kuching",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Kuching||Kuching",
+              "attivita|Waterfront||Kuching"
+            ]
+          },
+          {
+            "t": "Kuching",
+            "a": [
+              "attivita|Semenggoh and orangutans||Kuching"
+            ]
+          },
+          {
+            "t": "Kuching",
+            "a": [
+              "attivita|Sarawak Cultural Village||Kuching"
+            ]
+          },
+          {
+            "t": "Bako",
+            "a": [
+              "traghetto|Boat to Bako National Park||Bako",
+              "alloggio|Lodge in the park||Bako",
+              "attivita|Proboscis monkeys and trails||Bako"
+            ]
+          },
+          {
+            "t": "Kota Kinabalu",
+            "a": [
+              "volo|Flight to Kota Kinabalu||Kota Kinabalu",
+              "alloggio|Hotel in Kota Kinabalu||Kota Kinabalu"
+            ]
+          },
+          {
+            "t": "Kota Kinabalu",
+            "a": [
+              "traghetto|Tunku Abdul Rahman islands||Kota Kinabalu"
+            ]
+          },
+          {
+            "t": "Kinabalu",
+            "a": [
+              "transfer|Transfer to Kinabalu Park||Kinabalu",
+              "alloggio|Lodge in the park||Kinabalu"
+            ]
+          },
+          {
+            "t": "Kinabalu",
+            "a": [
+              "attivita|Trails and Poring hot springs||Kinabalu"
+            ]
+          },
+          {
+            "t": "Sepilok",
+            "a": [
+              "transfer|Transfer to Sepilok||Sepilok",
+              "alloggio|Lodge in Sepilok||Sepilok",
+              "attivita|Orangutans||Sepilok"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "The Malaysia Digital Arrival Card (MDAC) must be completed online before arrival.",
+      "Do not sell the east coast between November and February: many islands are closed.",
+      "Daily permits for Sipadan are limited: they must be booked well in advance through the diving resorts.",
+      "During Ramadan some restaurants close during the day in the more conservative areas.",
+      "An excellent combination with Singapore, southern Thailand and Indonesia."
+    ],
+    "moreDescription": [
+      "Malaysia offers modern cities, colonial heritage, rainforests and tropical islands in a single country, at lower prices than Singapore and with a cuisine that blends Malay, Chinese and Indian traditions. The climate needs careful study: the west coast (Langkawi, Penang) is at its best from December to April, while the east-coast islands (Perhentian, Redang, Tioman) are visited from March to October, and in winter many resorts close for the monsoon.",
+      "Kuala Lumpur deserves two or three days, Malacca and George Town in Penang are UNESCO World Heritage Sites and the Cameron Highlands offer tea plantations and cool air. Malaysian Borneo (Sabah and Sarawak) is the choice for orangutans, proboscis monkeys, cruises on the Kinabatangan River and Mount Kinabalu, and is excellent in summer. Entry requires online MDAC registration in the days before arrival."
+    ]
+  },
+  "UZ": {
+    "morePlaces": [
+      {
+        "name": "Lake Aydarkul yurt camp",
+        "description": "A night in a yurt in the Kyzylkum Desert, with camels and starry skies.",
+        "search": "Aydar Lake"
+      },
+      {
+        "name": "Fergana Valley",
+        "description": "Rishtan ceramics, Margilan silk and some of the most authentic markets in Central Asia.",
+        "search": "Fergana Valley"
+      },
+      {
+        "name": "Shakhrisabz",
+        "description": "Tamerlane's birthplace with the ruins of the Ak-Saray palace.",
+        "search": "Shahrisabz"
+      }
+    ],
+    "bestPeriod": "April–May and September–October; July–August very hot (over 40 °C in Bukhara and Khiva); cold winter",
+    "areas": [
+      {
+        "name": "Samarkand",
+        "description": "The pearl of the Silk Road: the Registan with its three madrasas, the avenue of mausoleums of Shah-i-Zinda, Tamerlane's tomb, Ulugh Beg's observatory and the Konigil paper mill.",
+        "highlights": [
+          "Registan",
+          "Shah-i-Zinda",
+          "Gur-e-Amir",
+          "Bibi-Khanym",
+          "Konigil"
+        ],
+        "seasons": "DDBOOBXXOOBD",
+        "seasonNote": "Spring and autumn are ideal; very hot summer; cold but visitable winter."
+      },
+      {
+        "name": "Bukhara",
+        "description": "A holy city with over a hundred monuments: Lyab-i Hauz square, the Kalon minaret, the Ark fortress, the domed bazaars and the madrasas where suzani embroidery is worked.",
+        "highlights": [
+          "Poi Kalon",
+          "Lyab-i Hauz",
+          "Ark Fortress",
+          "Chor Minor",
+          "Domed bazaars"
+        ],
+        "seasons": "DDBOOBXXOOBD",
+        "seasonNote": "As for Samarkand, even hotter in July–August."
+      },
+      {
+        "name": "Khiva (Khorezm)",
+        "description": "An intact museum city within mud walls (Itchan Kala), uniquely beautiful at sunset; nearby you can visit the desert fortresses of Karakalpakstan.",
+        "highlights": [
+          "Itchan Kala",
+          "Kalta Minor",
+          "Khorezm fortresses"
+        ],
+        "seasons": "DDBOODXXOODD",
+        "seasonNote": "Scorching summer and harsh winter: spring and autumn are better."
+      },
+      {
+        "name": "Tashkent and the Fergana Valley",
+        "description": "The modern capital with its decorated metro stations and Chorsu Bazaar; the Fergana Valley for traditional crafts.",
+        "highlights": [
+          "Tashkent Metro",
+          "Chorsu Bazaar",
+          "Rishtan",
+          "Margilan"
+        ],
+        "seasons": "DDBOOBDDOOBD",
+        "seasonNote": "Spring and autumn are ideal."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "The Registan illuminated",
+        "description": "Samarkand's square in the evening, with lights on the madrasas."
+      },
+      {
+        "name": "Afrosiyob high-speed train",
+        "description": "It links Tashkent, Samarkand and Bukhara in a few hours; seats must be booked early."
+      },
+      {
+        "name": "A night in a yurt in the desert",
+        "description": "A camp near Lake Aydarkul, with dinner, music and camels."
+      },
+      {
+        "name": "Plov in a family home",
+        "description": "The national dish cooked and eaten together with an Uzbek family."
+      },
+      {
+        "name": "Craft workshops",
+        "description": "Ceramics in Rishtan, silk in Margilan, mulberry paper in Konigil, suzani embroidery in Bukhara."
+      },
+      {
+        "name": "Navruz",
+        "description": "The Persian New Year on 21 March, with celebrations and traditional dishes."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Uzbekistan",
+        "days": 9,
+        "route": "Tashkent (1) → Khiva (2) → Bukhara (3) → Samarkand (2)",
+        "description": "The three Silk Road cities, with a domestic flight to Urgench and the high-speed train.",
+        "plan": [
+          {
+            "t": "Arrival in Tashkent",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Tashkent||Tashkent",
+              "attivita|Metro and Chorsu Bazaar||Tashkent"
+            ]
+          },
+          {
+            "t": "Khiva",
+            "a": [
+              "volo|Flight to Urgench and transfer to Khiva||Khiva",
+              "alloggio|Hotel in Itchan Kala||Khiva",
+              "attivita|Itchan Kala at sunset||Khiva"
+            ]
+          },
+          {
+            "t": "Khiva",
+            "a": [
+              "attivita|Khiva's madrasas and minarets||Khiva"
+            ]
+          },
+          {
+            "t": "Bukhara",
+            "a": [
+              "transfer|Across the Kyzylkum Desert to Bukhara||Bukhara",
+              "alloggio|Hotel in Bukhara||Bukhara"
+            ]
+          },
+          {
+            "t": "Bukhara",
+            "a": [
+              "attivita|Poi Kalon and the Ark||Bukhara"
+            ]
+          },
+          {
+            "t": "Bukhara",
+            "a": [
+              "attivita|Lyab-i Hauz and the Samanid Mausoleum||Bukhara"
+            ]
+          },
+          {
+            "t": "Samarkand",
+            "a": [
+              "treno|Afrosiyob train to Samarkand||Samarkand",
+              "alloggio|Hotel in Samarkand||Samarkand",
+              "attivita|Registan||Samarkand"
+            ]
+          },
+          {
+            "t": "Samarkand",
+            "a": [
+              "attivita|Shah-i-Zinda and Gur-e-Amir||Samarkand"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "treno|Train to Tashkent||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The complete Silk Road",
+        "days": 13,
+        "route": "Tashkent (2) → Fergana (2) → Samarkand (3) → Aydarkul yurt (1) → Bukhara (2) → Khiva (2)",
+        "description": "For those who want crafts, desert and a slower pace.",
+        "plan": [
+          {
+            "t": "Arrival in Tashkent",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Tashkent||Tashkent"
+            ]
+          },
+          {
+            "t": "Tashkent",
+            "a": [
+              "attivita|Chorsu Bazaar and the Hazrati Imam complex||Tashkent"
+            ]
+          },
+          {
+            "t": "Fergana",
+            "a": [
+              "treno|Train to the Fergana Valley||Fergana",
+              "alloggio|Hotel in Fergana||Fergana",
+              "attivita|Margilan silk workshops||Margilan"
+            ]
+          },
+          {
+            "t": "Fergana",
+            "a": [
+              "attivita|Rishtan ceramics||Rishtan"
+            ]
+          },
+          {
+            "t": "Samarkand",
+            "a": [
+              "treno|Train to Samarkand||Samarkand",
+              "alloggio|Hotel in Samarkand||Samarkand",
+              "attivita|Registan||Samarkand"
+            ]
+          },
+          {
+            "t": "Samarkand",
+            "a": [
+              "attivita|Shah-i-Zinda and Bibi-Khanym||Samarkand"
+            ]
+          },
+          {
+            "t": "Samarkand",
+            "a": [
+              "attivita|Silk paper mill and Shakhrisabz||Samarkand"
+            ]
+          },
+          {
+            "t": "Aydarkul",
+            "a": [
+              "transfer|Transfer to Lake Aydarkul||Aydarkul",
+              "alloggio|Yurt camp||Aydarkul",
+              "attivita|Camels and dinner with songs||Aydarkul"
+            ]
+          },
+          {
+            "t": "Bukhara",
+            "a": [
+              "transfer|Transfer to Bukhara||Bukhara",
+              "alloggio|Hotel in Bukhara||Bukhara"
+            ]
+          },
+          {
+            "t": "Bukhara",
+            "a": [
+              "attivita|Poi Kalon, the Ark and Lyab-i Hauz||Bukhara"
+            ]
+          },
+          {
+            "t": "Khiva",
+            "a": [
+              "transfer|Transfer to Khiva||Khiva",
+              "alloggio|Hotel in Khiva||Khiva"
+            ]
+          },
+          {
+            "t": "Khiva",
+            "a": [
+              "attivita|Itchan Kala||Khiva"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Flight from Urgench to Tashkent and return home||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Uzbekistan and Kazakhstan",
+        "days": 11,
+        "route": "Almaty (3) → Tashkent (1) → Samarkand (3) → Bukhara (2) → Khiva (1)",
+        "description": "Kazakh mountains and Silk Road cities, with the Afrosiyob high-speed train.",
+        "plan": [
+          {
+            "t": "Arrival in Almaty",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Almaty||Almaty"
+            ]
+          },
+          {
+            "t": "Almaty",
+            "a": [
+              "attivita|Kok Tobe and the Green Bazaar||Almaty"
+            ]
+          },
+          {
+            "t": "Almaty",
+            "a": [
+              "attivita|Charyn Canyon and Kolsai Lakes||Almaty"
+            ]
+          },
+          {
+            "t": "Tashkent",
+            "a": [
+              "volo|Flight to Tashkent||Tashkent",
+              "alloggio|Hotel in Tashkent||Tashkent",
+              "attivita|Metro and Chorsu||Tashkent"
+            ]
+          },
+          {
+            "t": "Samarkand",
+            "a": [
+              "treno|Train to Samarkand||Samarkand",
+              "alloggio|Hotel in Samarkand||Samarkand",
+              "attivita|Registan||Samarkand"
+            ]
+          },
+          {
+            "t": "Samarkand",
+            "a": [
+              "attivita|Shah-i-Zinda||Samarkand"
+            ]
+          },
+          {
+            "t": "Samarkand",
+            "a": [
+              "attivita|Gur-e-Amir and Ulugh Beg Observatory||Samarkand"
+            ]
+          },
+          {
+            "t": "Bukhara",
+            "a": [
+              "treno|Train to Bukhara||Bukhara",
+              "alloggio|Hotel in Bukhara||Bukhara"
+            ]
+          },
+          {
+            "t": "Bukhara",
+            "a": [
+              "attivita|Old town||Bukhara"
+            ]
+          },
+          {
+            "t": "Khiva",
+            "a": [
+              "transfer|Transfer to Khiva||Khiva",
+              "alloggio|Hotel in Khiva||Khiva",
+              "attivita|Itchan Kala||Khiva"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Flight from Urgench and return to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for short stays: always check the current length.",
+      "Hotels register guests with the authorities: keep the registration slips.",
+      "Seats on the Afrosiyob train sell out: book as soon as the trip is confirmed.",
+      "Covered clothing is required in active mosques and madrasas.",
+      "It combines well with Kazakhstan, Kyrgyzstan and Turkmenistan for a Silk Road tour."
+    ],
+    "moreDescription": [
+      "Uzbekistan is the heart of the Silk Road: Samarkand, Bukhara and Khiva preserve mosques, madrasas and mausoleums with blue tilework among the most beautiful in Asia. Italians can enter without a visa for short stays, and the country is safe and welcoming. The best seasons are April–May and September–October; summer is very hot, especially in Khiva and Bukhara.",
+      "Travel is by the Afrosiyob high-speed train between Tashkent, Samarkand and Bukhara, comfortable and punctual but to be booked in advance, while Khiva is reached by domestic flight to Urgench or a long transfer across the desert. A night in a yurt near Lake Aydarkul and dinner in an Uzbek home enrich the tour; the country combines well with Kazakhstan, Kyrgyzstan or Turkmenistan."
+    ]
   }
 }
