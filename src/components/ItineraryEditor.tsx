@@ -1,19 +1,27 @@
 "use client";
 
 import DocumentVisibilityToggle from "@/components/DocumentVisibilityToggle";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import Image from "next/image";
 import {
   DndContext,
-  PointerSensor,
+  DragOverlay,
+  KeyboardSensor,
+  MouseSensor,
+  TouchSensor,
   closestCenter,
+  pointerWithin,
+  useDndMonitor,
+  useDroppable,
   useSensor,
   useSensors,
+  type CollisionDetection,
   type DragEndEvent,
 } from "@dnd-kit/core";
 import {
   SortableContext,
   arrayMove,
+  sortableKeyboardCoordinates,
   useSortable,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
@@ -88,6 +96,18 @@ type UndoToast = {
   message?: string;
 };
 
+// Le attività si trascinano con un solo sistema (mouse, dito e tastiera):
+// sopra un giorno dell'elenco a sinistra → si sposta in quel giorno; sopra un'altra attività → si riordina.
+const DAY_DROP = "day:";
+const collision: CollisionDetection = (args) => {
+  const days = args.droppableContainers.filter((c) => String(c.id).startsWith(DAY_DROP));
+  const overDay = pointerWithin({ ...args, droppableContainers: days });
+  if (overDay.length) return overDay;
+  return closestCenter({ ...args, droppableContainers: args.droppableContainers.filter((c) => !String(c.id).startsWith(DAY_DROP)) });
+};
+
+type MoveNote = { key: number; title: string; day: string; state: "moving" | "done" | "error"; message?: string };
+
 function dayLabel(
   day: DayWithActivities,
   index: number,
@@ -122,7 +142,16 @@ export default function ItineraryEditor({
   const todayStr = new Date().toISOString().slice(0, 10);
   const [draggedDayId, setDraggedDayId] = useState<string | null>(null);
   const [dragOverDayId, setDragOverDayId] = useState<string | null>(null);
-  const [draggedActivity, setDraggedActivity] = useState<{ id: string; sourceDayId: string } | null>(null);
+  const [activeActivityId, setActiveActivityId] = useState<string | null>(null);
+  // Attività appena spostate: spariscono subito dal giorno di partenza, finché il server non manda l'itinerario aggiornato
+  const [movedFrom, setMovedFrom] = useState<{ days: DayWithActivities[]; map: Map<string, string> }>({ days, map: new Map() });
+  const [moveNote, setMoveNote] = useState<MoveNote | null>(null);
+  const moveSeq = useRef(0);
+  const sensors = useSensors(
+    useSensor(MouseSensor, { activationConstraint: { distance: 5 } }),
+    useSensor(TouchSensor, { activationConstraint: { delay: 200, tolerance: 8 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+  );
 
   // Eliminazioni (giorni e attività): avvengono SUBITO sul server e il «Annulla» le ripristina.
   // Lo stato vive qui, a livello di itinerario, così non si perde cambiando giorno.
@@ -217,15 +246,47 @@ export default function ItineraryEditor({
   const visibleDays = days.filter((day) => !hiddenDayIds.has(day.id));
   const selectedDay = visibleDays.find((day) => day.id === selectedDayId) ?? visibleDays[0] ?? null;
 
-  function handleDropDay(targetDayId: string) {
-    if (draggedActivity) {
-      if (draggedActivity.sourceDayId !== targetDayId) {
-        moveActivityToDay(tripId, draggedActivity.id, targetDayId);
-      }
-      setDraggedActivity(null);
-      setDragOverDayId(null);
-      return;
+  // nascoste perché appena spostate (valgono solo finché l'itinerario del server è quello di prima)
+  const movedAway = movedFrom.days === days ? movedFrom.map : new Map<string, string>();
+  const dayOfActivity = (activityId: string) => days.find((d) => d.activities.some((a) => a.id === activityId));
+  const activeActivity = activeActivityId ? dayOfActivity(activeActivityId)?.activities.find((a) => a.id === activeActivityId) ?? null : null;
+  const sourceDayId = activeActivityId ? dayOfActivity(activeActivityId)?.id ?? null : null;
+
+  async function moveToDay(activity: ActivityWithPhotos, fromDayId: string, targetDayId: string) {
+    if (fromDayId === targetDayId) return;
+    const index = visibleDays.findIndex((d) => d.id === targetDayId);
+    const target = visibleDays[index];
+    if (!target) return;
+    const key = ++moveSeq.current;
+    const label = dayLabel(target, index, false, t, locale);
+    setMovedFrom((prev) => ({ days, map: new Map(prev.days === days ? prev.map : []).set(activity.id, fromDayId) }));
+    setMoveNote({ key, title: activity.title, day: label, state: "moving" });
+    try {
+      const result = await moveActivityToDay(tripId, activity.id, targetDayId);
+      if ("error" in result) throw new Error(result.error);
+      setMoveNote((n) => (n?.key === key ? { ...n, state: "done" } : n));
+    } catch (error) {
+      setMovedFrom((prev) => {
+        const map = new Map(prev.map);
+        map.delete(activity.id);
+        return { days: prev.days, map };
+      });
+      setMoveNote((n) => (n?.key === key ? { ...n, state: "error", message: (error as Error).message || t("connLostReload") } : n));
     }
+    setTimeout(() => setMoveNote((n) => (n?.key === key ? null : n)), 5000);
+  }
+
+  function handleActivityDragEnd(event: DragEndEvent) {
+    setActiveActivityId(null);
+    const overId = event.over ? String(event.over.id) : "";
+    if (!overId.startsWith(DAY_DROP)) return; // riordino dentro il giorno: lo gestisce il pannello del giorno
+    const activityId = String(event.active.id);
+    const from = dayOfActivity(activityId);
+    const activity = from?.activities.find((a) => a.id === activityId);
+    if (from && activity) void moveToDay(activity, from.id, overId.slice(DAY_DROP.length));
+  }
+
+  function handleDropDay(targetDayId: string) {
     if (draggedDayId && draggedDayId !== targetDayId) {
       swapDayContent(tripId, draggedDayId, targetDayId);
     }
@@ -234,6 +295,13 @@ export default function ItineraryEditor({
   }
 
   return (
+    <DndContext
+      sensors={sensors}
+      collisionDetection={collision}
+      onDragStart={(e) => setActiveActivityId(String(e.active.id))}
+      onDragEnd={handleActivityDragEnd}
+      onDragCancel={() => setActiveActivityId(null)}
+    >
     <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
       <aside className="grid shrink-0 grid-cols-2 gap-2 sm:sticky sm:top-20 sm:max-h-[calc(100vh-6rem)] sm:w-56 sm:self-start sm:flex sm:flex-col sm:overflow-y-auto">
         <div className="col-span-2 flex flex-col gap-3 rounded-lg border border-dashed border-slate-300 bg-white p-3">
@@ -257,18 +325,14 @@ export default function ItineraryEditor({
             isActive={day.id === selectedDay?.id}
             isToday={day.day_date === todayStr}
             isDragOver={dragOverDayId === day.id}
+            activityDragFrom={activeActivityId ? sourceDayId : null}
             onSelect={() => setSelectedDayId(day.id)}
             onDragStart={() => setDraggedDayId(day.id)}
             onDragEnter={() => {
-              if (draggedActivity) {
-                if (draggedActivity.sourceDayId !== day.id) setDragOverDayId(day.id);
-                return;
-              }
               if (draggedDayId && draggedDayId !== day.id) setDragOverDayId(day.id);
             }}
             onDragEnd={() => {
               setDraggedDayId(null);
-              setDraggedActivity(null);
               setDragOverDayId(null);
             }}
             onDrop={() => handleDropDay(day.id)}
@@ -285,9 +349,10 @@ export default function ItineraryEditor({
             templates={templates}
             documentsByActivity={documentsByActivity}
             mode={mode}
-            onActivityDragStart={(activityId) => setDraggedActivity({ id: activityId, sourceDayId: selectedDay.id })}
-            onActivityDragEnd={() => setDraggedActivity(null)}
             hiddenActivityIds={hiddenActivityIds}
+            movedAway={movedAway}
+            moveTargets={visibleDays.map((d, i) => ({ id: d.id, label: dayLabel(d, i, false, t, locale) }))}
+            onMoveToDay={(activity, targetDayId) => void moveToDay(activity, selectedDay.id, targetDayId)}
             onDeleteActivity={(activity) => removeItem("activity", activity.id, activity.title)}
             onDeleteDay={() => {
               const index = visibleDays.findIndex((d) => d.id === selectedDay.id);
@@ -298,6 +363,19 @@ export default function ItineraryEditor({
           <p className="text-sm text-slate-500">{t("addFirstDay")}</p>
         )}
       </div>
+
+      {/* La scheda che segue il dito o il mouse: leggera, così il trascinamento resta fluido */}
+      <DragOverlay dropAnimation={null}>
+        {activeActivity ? <ActivityDragPreview activity={activeActivity} /> : null}
+      </DragOverlay>
+
+      {moveNote && (
+        <div className="fixed bottom-4 left-1/2 z-50 w-[min(92vw,26rem)] -translate-x-1/2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm text-white shadow-lg" aria-live="polite">
+          {moveNote.state === "error"
+            ? moveNote.message
+            : fill(t(moveNote.state === "moving" ? "moving" : "movedTo"), { title: moveNote.title, day: moveNote.day })}
+        </div>
+      )}
 
       {toasts.length > 0 && (
         <div className="fixed bottom-4 left-1/2 z-50 flex w-[min(92vw,26rem)] -translate-x-1/2 flex-col gap-2" aria-live="polite">
@@ -320,6 +398,23 @@ export default function ItineraryEditor({
         </div>
       )}
     </div>
+    </DndContext>
+  );
+}
+
+function ActivityDragPreview({ activity }: { activity: ActivityWithPhotos }) {
+  const meta = activityTypes[activity.activity_type];
+  const Icon = meta.icon;
+  return (
+    <div style={{ borderLeftColor: meta.color, backgroundColor: meta.bg }} className="flex max-w-sm cursor-grabbing items-center gap-2 rounded-xl border-l-[5px] px-2 py-1.5 shadow-xl ring-1 ring-black/5">
+      <span style={{ backgroundColor: meta.color }} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white">
+        <Icon size={15} strokeWidth={1.75} />
+      </span>
+      <span className="truncate font-medium text-slate-900">
+        {activity.start_time && <span className="mr-1.5 text-sm text-slate-500">{activity.start_time.slice(0, 5)}</span>}
+        {activity.title}
+      </span>
+    </div>
   );
 }
 
@@ -330,6 +425,7 @@ function DaySidebarItem({
   isActive,
   isToday,
   isDragOver,
+  activityDragFrom,
   onSelect,
   onDragStart,
   onDragEnter,
@@ -342,6 +438,8 @@ function DaySidebarItem({
   isActive: boolean;
   isToday: boolean;
   isDragOver: boolean;
+  // giorno di partenza dell'attività che si sta trascinando (null se non se ne trascina nessuna)
+  activityDragFrom: string | null;
   onSelect: () => void;
   onDragStart: () => void;
   onDragEnter: () => void;
@@ -366,9 +464,12 @@ function DaySidebarItem({
   }
 
   const types = Array.from(new Set(day.activities.map((a) => a.activity_type)));
+  const { setNodeRef, isOver } = useDroppable({ id: `${DAY_DROP}${day.id}` });
+  const canReceive = activityDragFrom !== null && activityDragFrom !== day.id;
 
   return (
     <div
+      ref={setNodeRef}
       role="button"
       tabIndex={0}
       draggable
@@ -387,8 +488,10 @@ function DaySidebarItem({
       }}
       title={t("dragSwapDay")}
       className={`cursor-grab rounded-lg border px-3 py-2 text-left transition active:cursor-grabbing ${
-        isDragOver
+        isDragOver || (canReceive && isOver)
           ? "border-gr-accent bg-gr-sand ring-2 ring-gr-accent-soft"
+          : canReceive
+            ? "border-dashed border-gr-accent bg-white"
           : isActive
             ? "border-[#d3b589] bg-gr-cream"
             : "border-gr-line bg-white hover:bg-slate-50"
@@ -399,6 +502,7 @@ function DaySidebarItem({
           <GripVertical size={12} className="text-slate-300" />
           {fill(t("dayN"), { n: index + 1 })}
         </p>
+        {canReceive && isOver && <span className="text-[10px] font-semibold text-gr-primary">{t("dropHere")}</span>}
         {isToday && (
           <span className="rounded-full bg-gr-primary px-2 py-0.5 text-[10px] font-semibold text-white">
             {t("today")}
@@ -454,9 +558,10 @@ function DayPanel({
   documentsByActivity,
   mode,
   hiddenActivityIds,
+  movedAway,
+  moveTargets,
+  onMoveToDay,
   onDeleteActivity,
-  onActivityDragStart,
-  onActivityDragEnd,
   onDeleteDay,
 }: {
   day: DayWithActivities;
@@ -465,9 +570,10 @@ function DayPanel({
   documentsByActivity: Record<string, ActivityDocument[]>;
   mode: "activities" | "days";
   hiddenActivityIds: Set<string>;
+  movedAway: Map<string, string>;
+  moveTargets: { id: string; label: string }[];
+  onMoveToDay: (activity: ActivityWithPhotos, targetDayId: string) => void;
   onDeleteActivity: (activity: ActivityWithPhotos) => void;
-  onActivityDragStart: (activityId: string) => void;
-  onActivityDragEnd: () => void;
   onDeleteDay: () => void;
 }) {
   const t = useTexts(ITINERARY_TEXTS);
@@ -522,7 +628,7 @@ function DayPanel({
 
   const activityById = new Map(sortedActivities.map((activity) => [activity.id, activity]));
   const orderedActivities = orderIds
-    .filter((id) => !hiddenActivityIds.has(id))
+    .filter((id) => !hiddenActivityIds.has(id) && movedAway.get(id) !== day.id)
     .map((id) => activityById.get(id))
     .filter((activity): activity is ActivityWithPhotos => Boolean(activity));
 
@@ -534,8 +640,6 @@ function DayPanel({
     const key = activity.start_time.slice(0, 5);
     startTimeCounts.set(key, (startTimeCounts.get(key) ?? 0) + 1);
   }
-
-  const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
 
   function toggleCollapsed(activityId: string) {
     setCollapsedIds((prev) => {
@@ -549,9 +653,11 @@ function DayPanel({
     });
   }
 
+  // Riordino dentro il giorno (lo spostamento su un altro giorno lo gestisce l'itinerario)
+  useDndMonitor({ onDragEnd: handleDragEnd });
   function handleDragEnd(event: DragEndEvent) {
     const { active, over } = event;
-    if (!over || active.id === over.id) return;
+    if (!over || active.id === over.id || String(over.id).startsWith(DAY_DROP)) return;
 
     const oldIndex = orderIds.indexOf(String(active.id));
     const newIndex = orderIds.indexOf(String(over.id));
@@ -667,7 +773,6 @@ function DayPanel({
       {mode === "days" ? (
         <DayBlockEditor tripId={tripId} dayId={day.id} initialHtml={sortedActivities[0]?.description ?? ""} />
       ) : (
-      <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
         <SortableContext items={orderIds} strategy={verticalListSortingStrategy}>
           <ul className="mb-2 flex flex-col gap-3">
             {orderedActivities.map((activity, index) => (
@@ -688,13 +793,12 @@ function DayPanel({
                 onEdit={() => setEditingActivityId(activity.id)}
                 onCancelEdit={() => setEditingActivityId(null)}
                 onDelete={() => onDeleteActivity(activity)}
-                onDragStart={() => onActivityDragStart(activity.id)}
-                onDragEnd={onActivityDragEnd}
+                moveTargets={moveTargets.filter((d) => d.id !== day.id)}
+                onMoveToDay={(targetDayId) => onMoveToDay(activity, targetDayId)}
               />
             ))}
           </ul>
         </SortableContext>
-      </DndContext>
       )}
       {mode === "activities" && orderedActivities.length === 0 && <p className="mb-2 text-sm text-slate-500">{t("noActivities")}</p>}
 
@@ -729,8 +833,8 @@ function SortableActivityRow({
   onEdit,
   onCancelEdit,
   onDelete,
-  onDragStart,
-  onDragEnd,
+  moveTargets,
+  onMoveToDay,
 }: {
   activity: ActivityWithPhotos;
   index: number;
@@ -747,8 +851,8 @@ function SortableActivityRow({
   onEdit: () => void;
   onCancelEdit: () => void;
   onDelete: () => void;
-  onDragStart: () => void;
-  onDragEnd: () => void;
+  moveTargets: { id: string; label: string }[];
+  onMoveToDay: (targetDayId: string) => void;
 }) {
   const t = useTexts(ITINERARY_TEXTS);
   const { lang } = useI18n();
@@ -760,8 +864,12 @@ function SortableActivityRow({
   const style = {
     transform: CSS.Transform.toString(transform),
     transition,
-    opacity: isDragging ? 0.5 : 1,
+    opacity: isDragging ? 0.4 : 1,
   };
+  // Tastiera solo dalla maniglia (Invio sul titolo deve aprire/chiudere la scheda, non trascinarla)
+  const { onKeyDown: dragKeyDown, ...pointerListeners } = listeners ?? {};
+  // Il testo ripulito si calcola una volta sola, non a ogni movimento del trascinamento
+  const descriptionHtml = useMemo(() => (activity.description ? sanitizeHtml(toSafeHtml(activity.description)) : ""), [activity.description]);
 
   const editModal = isEditing && (
     <Modal title={fill(t("editTitle"), { title: activity.title })} onClose={onCancelEdit} wide>
@@ -787,20 +895,17 @@ function SortableActivityRow({
       {editModal}
       <li
         ref={setNodeRef}
-        draggable
-        onDragStart={onDragStart}
-        onDragEnd={onDragEnd}
         onDoubleClick={onEdit}
         title={t("dragMoveActivity")}
         style={{ ...style, borderLeftColor: meta.color }}
-        className="group overflow-hidden rounded-xl border-l-[5px] bg-white shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md"
+        className="group overflow-hidden rounded-xl border-l-[5px] bg-white shadow-sm transition-shadow hover:shadow-md"
       >
-      <div style={{ backgroundColor: meta.bg }} className="flex items-center gap-1 px-1">
+      {/* Si trascina dalla barra colorata: col mouse basta spostarsi, col dito si tiene premuto un attimo */}
+      <div style={{ backgroundColor: meta.bg }} className="flex select-none items-center gap-1 px-1" {...pointerListeners}>
         <button
           type="button"
-          draggable={false}
           {...attributes}
-          {...listeners}
+          onKeyDown={dragKeyDown as React.KeyboardEventHandler<HTMLButtonElement> | undefined}
           aria-label={t("dragReorder")}
           className="shrink-0 cursor-grab touch-none p-2 text-slate-400 opacity-60 sm:p-1 sm:text-slate-300 sm:opacity-0 transition-opacity hover:text-slate-500 focus:opacity-100 group-hover:opacity-100 active:cursor-grabbing"
         >
@@ -851,7 +956,7 @@ function SortableActivityRow({
               {activity.description && (
                 <div
                   className={richTextClassName + " mt-1"}
-                  dangerouslySetInnerHTML={{ __html: sanitizeHtml(toSafeHtml(activity.description)) }}
+                  dangerouslySetInnerHTML={{ __html: descriptionHtml }}
                 />
               )}
               {detailEntries.length > 0 && (
@@ -904,6 +1009,22 @@ function SortableActivityRow({
                 </button>
               </div>
               <div className="flex gap-1">
+                {moveTargets.length > 0 && (
+                  <select
+                    value=""
+                    onChange={(e) => e.target.value && onMoveToDay(e.target.value)}
+                    aria-label={t("moveToDay")}
+                    title={t("moveToDay")}
+                    className="max-w-[9rem] rounded-md border border-slate-300 bg-white px-2 text-sm text-slate-600 sm:py-1 sm:text-xs"
+                  >
+                    <option value="">{t("moveToDayShort")}</option>
+                    {moveTargets.map((d) => (
+                      <option key={d.id} value={d.id}>
+                        {d.label}
+                      </option>
+                    ))}
+                  </select>
+                )}
                 <form action={moveActivity.bind(null, tripId, dayId, activity.id, "up")}>
                   <button
                     type="submit"

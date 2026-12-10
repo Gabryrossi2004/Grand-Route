@@ -516,8 +516,12 @@ export async function swapDayContent(tripId: string, dayAId: string, dayBId: str
   revalidatePath(`/dashboard/trips/${tripId}`);
 }
 
-export async function moveActivityToDay(tripId: string, activityId: string, targetDayId: string) {
+export async function moveActivityToDay(tripId: string, activityId: string, targetDayId: string): Promise<{ ok: true } | { error: string }> {
   const supabase = await createClient();
+
+  // Il giorno di arrivo deve essere dello stesso viaggio
+  const { data: target } = await supabase.from("trip_days").select("id").eq("id", targetDayId).eq("trip_id", tripId).maybeSingle();
+  if (!target) return { error: await serverErr("Giorno non trovato.") };
 
   const { data: lastActivity } = await supabase
     .from("activities")
@@ -529,12 +533,15 @@ export async function moveActivityToDay(tripId: string, activityId: string, targ
 
   const nextOrder = lastActivity ? lastActivity.activity_order + 1 : 0;
 
-  await supabase
+  const { data: moved, error } = await supabase
     .from("activities")
     .update({ trip_day_id: targetDayId, activity_order: nextOrder })
-    .eq("id", activityId);
+    .eq("id", activityId)
+    .select("id");
+  if (error || !moved?.length) return { error: await serverErr("Non sono riuscito a spostare l'attività. Riprova.") };
 
   revalidatePath(`/dashboard/trips/${tripId}`);
+  return { ok: true };
 }
 
 function parseDetails(formData: FormData): Record<string, string> {
