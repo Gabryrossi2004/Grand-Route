@@ -18,7 +18,7 @@ export const PAGES: { key: PageKey; href: string; aliases: string[] }[] = [
   { key: "ops", href: "/dashboard/operativo", aliases: ["operativo", "operazioni", "operations", "ops"] },
   { key: "messages", href: "/dashboard/messages", aliases: ["messaggi", "messaggi clienti", "messages", "client messages"] },
   { key: "mail", href: "/dashboard/posta", aliases: ["posta", "posta partner", "mail partner", "partner mail", "inbox", "mailbox"] },
-  { key: "clients", href: "/dashboard/clients", aliases: ["clienti", "anagrafica clienti", "rubrica clienti", "clients", "customers"] },
+  { key: "clients", href: "/dashboard/clients", aliases: ["clienti", "anagrafica", "anagrafiche", "rubrica", "anagrafica clienti", "rubrica clienti", "clients", "customers"] },
   { key: "newClient", href: "/dashboard/clients/new", aliases: ["nuovo cliente", "aggiungi cliente", "crea cliente", "new client", "add client", "add a client"] },
   { key: "suppliers", href: "/dashboard/suppliers", aliases: ["fornitori", "anagrafica fornitori", "rubrica fornitori", "suppliers"] },
   { key: "orders", href: "/dashboard/ordini", aliases: ["ordini", "orders"] },
@@ -47,7 +47,7 @@ export type EntityHint = "client" | "supplier" | "trip" | null;
 export type Intent =
   | { kind: "page"; key: PageKey; href: string }
   | { kind: "trip"; tripQuery: string; day: DayRef | null }
-  | { kind: "contact"; field: ContactField | null; who: string; hint: EntityHint }
+  | { kind: "contact"; field: ContactField | "all" | null; who: string; hint: EntityHint }
   | { kind: "search"; query: string; hint: EntityHint; go: boolean }
   | { kind: "empty" };
 
@@ -81,6 +81,10 @@ const HINT_WORDS: Record<string, EntityHint> = {
   fornitore: "supplier", fornitori: "supplier", supplier: "supplier", suppliers: "supplier",
   viaggio: "trip", viaggi: "trip", trip: "trip", trips: "trip", itinerario: "trip", itinerary: "trip", tour: "trip",
 };
+// «dammi l'anagrafica di…», «scheda di…», «dati di…»: tutti i dati della persona
+const CARD_WORDS = new Set(
+  "anagrafica anagrafiche scheda schede dati dato profilo contatto contatti rubrica informazioni info dettagli dettaglio card profile details detail contact record file".split(" "),
+);
 const DAY_WORDS = new Set(["giorno", "giornata", "day"]);
 
 const FIELD_WORDS: Record<string, ContactField> = {
@@ -201,6 +205,14 @@ export function parseCommand(text: string): Intent {
     if (who) return { kind: "contact", field, who, hint };
   }
 
+  // 2b) «l'anagrafica di Mario Rossi»: tutta la scheda della persona
+  if (tokens.some((t) => CARD_WORDS.has(t))) {
+    let hint: EntityHint = null;
+    for (const t of tokens) if (HINT_WORDS[t] === "client" || HINT_WORDS[t] === "supplier") hint = HINT_WORDS[t];
+    const who = tokens.filter((t) => !CARD_WORDS.has(t) && !FILLER.has(t) && !TITLES.has(t) && !HINT_WORDS[t]).join(" ");
+    if (who) return { kind: "contact", field: "all", who, hint };
+  }
+
   // 3) una pagina del gestionale
   const bare = tokens.filter((t) => !FILLER.has(t) || PAGE_FILLER.has(t));
   const page = matchPage(bare) ?? matchPage(tokens.filter((t) => !FILLER.has(t)));
@@ -239,6 +251,9 @@ function tokenScore(q: string, h: string): number {
   if (q.length >= 8 && editDistance(q, h, 2) <= 2) return 0.6;
   return 0;
 }
+
+/** Per i risultati «forse intendi»: almeno la metà delle parole cercate trovate. */
+export const APPROX_MIN = 0.5;
 
 /** 0 = non c'entra; 1 = tutte le parole cercate trovate. Con parole mancanti non è mai un 1 pieno. */
 export function matchScore(query: string, haystack: string): { score: number; full: boolean } {

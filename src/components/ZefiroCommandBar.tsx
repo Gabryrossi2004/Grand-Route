@@ -206,11 +206,12 @@ export default function ZefiroCommandBar({
         {pending && <p className="px-1 text-sm text-slate-500">{t("looking")}</p>}
         {opening !== null && !pending && <p className="px-1 text-sm text-slate-500">{opening ? fill(t("openingNamed"), { label: opening }) : t("opening")}</p>}
 
+        {result?.kind === "people" && result.approx && <p className="px-1 text-xs font-medium text-slate-500">{t("maybe")}</p>}
         {result?.kind === "people" && result.people.map((person) => <PersonResult key={`${person.type}-${person.id}`} person={person} onGo={go} />)}
 
         {result?.kind === "choices" && (
           <div>
-            <p className="px-1 pb-1 text-xs font-medium text-slate-500">{result.day ? fill(t("pickOneDay"), { n: result.day }) : t("results")}</p>
+            <p className="px-1 pb-1 text-xs font-medium text-slate-500">{result.approx ? t("maybe") : result.day ? fill(t("pickOneDay"), { n: result.day }) : t("results")}</p>
             {result.items.map((choice) => <ChoiceRow key={choice.href} choice={choice} onGo={go} />)}
           </div>
         )}

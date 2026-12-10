@@ -16,6 +16,7 @@ export const ZCMD_TEXTS = defineTexts({
   dayN: { it: "Giorno {n}", en: "Day {n}" },
   pickOne: { it: "Quale intendi?", en: "Which one do you mean?" },
   pickOneDay: { it: "Quale viaggio? Ti porto al giorno {n}.", en: "Which trip? I’ll take you to day {n}." },
+  maybe: { it: "Nessun risultato esatto. Forse cercavi:", en: "No exact match. Did you mean:" },
   results: { it: "Ho trovato:", en: "Found:" },
   noTrip: { it: "Non trovo quel viaggio. Controlla il nome, oppure scrivi il nome del cliente.", en: "I can’t find that trip. Check the name, or try the client’s name." },
   noTripHere: { it: "Dimmi di quale viaggio: ad esempio «giorno 3 del Giappone».", en: "Tell me which trip, for example “day 3 of Japan”." },

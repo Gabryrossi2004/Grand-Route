@@ -2,7 +2,7 @@
 
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 import { companyIdOf } from "@/lib/team";
-import { matchScore, parseCommand, type ContactField, type EntityHint } from "@/lib/zefiroCommand";
+import { APPROX_MIN, matchScore, parseCommand, type ContactField, type EntityHint } from "@/lib/zefiroCommand";
 
 // La barra di Zefiro, lato dati: cerca nelle anagrafiche e nei viaggi dell'agenzia.
 // NESSUNA intelligenza artificiale: solo letture del database (con i permessi dell'utente), quindi costo AI zero.
@@ -17,21 +17,23 @@ export type PersonCard = {
 export type Choice = { type: "trip" | "client" | "supplier"; label: string; href: string; sub?: string; date?: string | null };
 export type CommandResult =
   | { kind: "go"; href: string; label: string; day?: number }
-  | { kind: "people"; field: ContactField | null; people: PersonCard[] }
-  | { kind: "choices"; items: Choice[]; day?: number }
+  | { kind: "people"; field: ContactField | "all" | null; people: PersonCard[]; approx?: boolean }
+  | { kind: "choices"; items: Choice[]; day?: number; approx?: boolean }
   | { kind: "none"; reason: "noTrip" | "noPerson" | "noMatch" | "dayOutOfRange" | "signedOut" | "error"; days?: number };
 
 type TripRow = { id: string; title: string; destination: string | null; start_date: string | null; client_id: string | null };
 
 const MAX_ITEMS = 6;
 
-function rank<T>(rows: T[], query: string, haystack: (row: T) => string): { row: T; score: number }[] {
+// Prima i risultati completi (tutte le parole trovate); se non ce ne sono, quelli «quasi» (metà delle parole)
+function rank<T>(rows: T[], query: string, haystack: (row: T) => string, approx = false): { row: T; score: number }[] {
   return rows
     .map((row) => ({ row, ...matchScore(query, haystack(row)) }))
-    .filter((r) => r.full)
+    .filter((r) => (approx ? !r.full && r.score >= APPROX_MIN : r.full))
     .sort((a, b) => b.score - a.score)
     .map(({ row, score }) => ({ row, score }));
 }
+const ALL_FIELDS: ContactField[] = ["phone", "email", "address", "birth", "fiscal", "passport", "idcard", "notes"];
 
 async function loadTrips(supabase: Awaited<ReturnType<typeof createClient>>, companyId: string) {
   const [{ data: trips }, { data: clients }] = await Promise.all([
@@ -93,64 +95,78 @@ export async function runZefiroCommand(text: string, currentTripId: string | nul
       return { kind: "choices", items, day: "n" in intent.day! ? intent.day.n : undefined };
     }
 
-    // ——— Un dato di una persona ———
+    // ——— Un dato (o tutta l'anagrafica) di una persona ———
     if (intent.kind === "contact") {
-      const wanted: ContactField[] = intent.field ? [intent.field] : ["phone", "email"];
-      const people: { score: number; card: PersonCard }[] = [];
-      if (intent.hint !== "supplier") {
-        const { data } = await supabase
-          .from("clients")
-          .select("id, full_name, phone, email, residence_address, date_of_birth, fiscal_code, passport_number, id_card_number, notes")
-          .eq("owner_id", companyId)
-          .limit(5000);
-        for (const { row, score } of rank((data as Record<string, string | null>[]) ?? [], intent.who, (c) => c.full_name ?? "")) {
+      const wanted: ContactField[] = intent.field === "all" ? ALL_FIELDS : intent.field ? [intent.field] : ["phone", "email"];
+      const [{ data: clientRows }, { data: supplierRows }] = await Promise.all([
+        intent.hint !== "supplier"
+          ? supabase
+              .from("clients")
+              .select("id, full_name, phone, email, residence_address, date_of_birth, fiscal_code, passport_number, id_card_number, notes")
+              .eq("owner_id", companyId)
+              .limit(5000)
+          : Promise.resolve({ data: [] }),
+        intent.hint !== "client" ? supabase.from("suppliers").select("id, full_name, phone, email, notes").eq("owner_id", companyId).limit(3000) : Promise.resolve({ data: [] }),
+      ]);
+      const collect = (approx: boolean) => {
+        const people: { score: number; card: PersonCard }[] = [];
+        for (const { row, score } of rank((clientRows as Record<string, string | null>[]) ?? [], intent.who, (c) => c.full_name ?? "", approx)) {
           const all: Record<ContactField, string | null> = {
             phone: row.phone, email: row.email, address: row.residence_address, birth: row.date_of_birth,
             fiscal: row.fiscal_code, passport: row.passport_number, idcard: row.id_card_number, notes: row.notes,
           };
-          people.push({ score, card: { id: row.id as string, type: "client", name: row.full_name as string, href: `/dashboard/clients/${row.id}`, values: Object.fromEntries(wanted.map((f) => [f, all[f]])) } });
+          // tutta l'anagrafica: si mostrano i dati presenti (telefono ed email sempre)
+          const fields = wanted.filter((f) => intent.field !== "all" || all[f] || f === "phone" || f === "email");
+          people.push({ score, card: { id: row.id as string, type: "client", name: row.full_name as string, href: `/dashboard/clients/${row.id}`, values: Object.fromEntries(fields.map((f) => [f, all[f]])) } });
         }
-      }
-      if (intent.hint !== "client") {
-        const { data } = await supabase.from("suppliers").select("id, full_name, phone, email, notes").eq("owner_id", companyId).limit(3000);
-        for (const { row, score } of rank((data as Record<string, string | null>[]) ?? [], intent.who, (s) => s.full_name ?? "")) {
+        for (const { row, score } of rank((supplierRows as Record<string, string | null>[]) ?? [], intent.who, (s) => s.full_name ?? "", approx)) {
           const all: Partial<Record<ContactField, string | null>> = { phone: row.phone, email: row.email, notes: row.notes };
-          people.push({ score, card: { id: row.id as string, type: "supplier", name: row.full_name as string, href: "/dashboard/suppliers", values: Object.fromEntries(wanted.map((f) => [f, all[f] ?? null])) } });
+          const fields = wanted.filter((f) => intent.field !== "all" || all[f] || f === "phone" || f === "email");
+          people.push({ score, card: { id: row.id as string, type: "supplier", name: row.full_name as string, href: "/dashboard/suppliers", values: Object.fromEntries(fields.map((f) => [f, all[f] ?? null])) } });
         }
+        return people.sort((a, b) => b.score - a.score);
+      };
+      let people = collect(false);
+      let approx = false;
+      if (!people.length) {
+        people = collect(true);
+        approx = people.length > 0;
       }
-      people.sort((a, b) => b.score - a.score);
       if (!people.length) return { kind: "none", reason: "noPerson" };
-      return { kind: "people", field: intent.field, people: people.slice(0, 4).map((p) => p.card) };
+      return { kind: "people", field: intent.field, people: people.slice(0, 4).map((p) => p.card), approx };
     }
 
     // ——— Ricerca per nome ———
     if (intent.kind === "search") {
       const hint: EntityHint = intent.hint;
-      const found: { score: number; item: Choice }[] = [];
-      if (hint !== "client" && hint !== "supplier") {
-        const { trips } = await loadTrips(supabase, companyId);
-        for (const { row, score } of rank(trips, intent.query, (t) => `${t.title} ${t.destination ?? ""} ${t.clientName}`)) {
+      const tripData = hint !== "client" && hint !== "supplier" ? (await loadTrips(supabase, companyId)).trips : [];
+      const [{ data: clientRows }, { data: supplierRows }] = await Promise.all([
+        hint !== "trip" && hint !== "supplier" ? supabase.from("clients").select("id, full_name, phone, email").eq("owner_id", companyId).limit(5000) : Promise.resolve({ data: [] }),
+        hint !== "trip" && hint !== "client" ? supabase.from("suppliers").select("id, full_name, phone, email").eq("owner_id", companyId).limit(3000) : Promise.resolve({ data: [] }),
+      ]);
+      const collect = (approx: boolean) => {
+        const found: { score: number; item: Choice }[] = [];
+        for (const { row, score } of rank(tripData, intent.query, (t) => `${t.title} ${t.destination ?? ""} ${t.clientName}`, approx)) {
           found.push({ score, item: { type: "trip", label: row.title, href: `/dashboard/trips/${row.id}`, sub: row.clientName || row.destination || undefined, date: row.start_date } });
         }
-      }
-      if (hint !== "trip" && hint !== "supplier") {
-        const { data } = await supabase.from("clients").select("id, full_name, phone, email").eq("owner_id", companyId).limit(5000);
-        for (const { row, score } of rank((data as Record<string, string | null>[]) ?? [], intent.query, (c) => c.full_name ?? "")) {
+        for (const { row, score } of rank((clientRows as Record<string, string | null>[]) ?? [], intent.query, (c) => c.full_name ?? "", approx)) {
           found.push({ score, item: { type: "client", label: row.full_name as string, href: `/dashboard/clients/${row.id}`, sub: row.phone || row.email || undefined } });
         }
-      }
-      if (hint !== "trip" && hint !== "client") {
-        const { data } = await supabase.from("suppliers").select("id, full_name, phone, email").eq("owner_id", companyId).limit(3000);
-        for (const { row, score } of rank((data as Record<string, string | null>[]) ?? [], intent.query, (s) => s.full_name ?? "")) {
+        for (const { row, score } of rank((supplierRows as Record<string, string | null>[]) ?? [], intent.query, (s) => s.full_name ?? "", approx)) {
           found.push({ score, item: { type: "supplier", label: row.full_name as string, href: "/dashboard/suppliers", sub: row.phone || row.email || undefined } });
         }
+        return found.sort((a, b) => b.score - a.score).slice(0, MAX_ITEMS).map((f) => f.item);
+      };
+      let items = collect(false);
+      let approx = false;
+      if (!items.length) {
+        items = collect(true);
+        approx = items.length > 0;
       }
-      found.sort((a, b) => b.score - a.score);
-      const items = found.slice(0, MAX_ITEMS).map((f) => f.item);
       if (!items.length) return { kind: "none", reason: "noMatch" };
       // un solo risultato e un «vai a…» esplicito: ci si porta subito
-      if (items.length === 1 && intent.go) return { kind: "go", href: items[0].href, label: items[0].label };
-      return { kind: "choices", items };
+      if (items.length === 1 && intent.go && !approx) return { kind: "go", href: items[0].href, label: items[0].label };
+      return { kind: "choices", items, approx };
     }
 
     return { kind: "none", reason: "noMatch" };
