@@ -4,6 +4,7 @@ import { serverErr } from "@/lib/i18n/serverErrors";
 import { revalidatePath } from "next/cache";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 import { companyIdOf } from "@/lib/team";
+import { getProLang } from "@/lib/i18n/server";
 
 // L'archivio di Zefiro, lato agenzia: domande frequenti, risposte salvate e contatore.
 
@@ -123,11 +124,14 @@ export async function askMappamondo(question: string): Promise<{ answer?: string
     supabase.from("agency_faqs").select("question, answer").eq("owner_id", companyId).limit(200),
     supabase.from("zefiro_memory").select("question, answer").eq("owner_id", companyId).limit(500),
   ]);
-  const found = answerAgencyQuestion(text, { faqs: faqs.data ?? [], memory: memory.data ?? [] });
+  const lang = await getProLang();
+  const found = answerAgencyQuestion(text, { faqs: faqs.data ?? [], memory: memory.data ?? [] }, lang);
   if (!found) {
     return {
       error:
-        "Non ho trovato una risposta sicura nell'archivio. Prova a nominare il paese o la zona e l'argomento (periodo, documenti, moneta, fuso, prese, cucina, cosa vedere, cosa fare, itinerari, consigli), oppure apri la scheda del paese.",
+        lang === "en"
+          ? "I couldn’t find a reliable answer in the archive. Try naming the country or area and the topic (best time, documents, currency, time difference, plugs, food, what to see, things to do, itineraries, tips), or open the country sheet."
+          : "Non ho trovato una risposta sicura nell'archivio. Prova a nominare il paese o la zona e l'argomento (periodo, documenti, moneta, fuso, prese, cucina, cosa vedere, cosa fare, itinerari, consigli), oppure apri la scheda del paese.",
     };
   }
   await supabase.from("ai_usage").insert({ user_id: user.id, kind: "free:mappamondo" });

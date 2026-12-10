@@ -16,6 +16,7 @@ import { findCountryPhotos, type SheetPhoto } from "@/lib/countryPhotos";
 import { nameItOfCode } from "@/lib/geo/countryCodes";
 import { LIBRARY_UPDATED_AT, librarySheet } from "@/lib/countrySheetLibrary";
 import { companyIdOf } from "@/lib/team";
+import { getProLang } from "@/lib/i18n/server";
 
 // fromLibrary: è la scheda Grand Route; libraryAvailable: l'agenzia ha la sua versione ma può tornare a quella Grand Route
 export type CountrySheet = { code: string; content: CountrySheetContent; photos: SheetPhoto[]; updatedAt: string; fromLibrary?: boolean; libraryAvailable?: boolean };
@@ -55,7 +56,7 @@ export async function getCountrySheet(code: string): Promise<Result> {
     .maybeSingle();
   // senza una scheda personalizzata dell'agenzia: quella della libreria Grand Route, se c'è
   const fromLibrary = async (): Promise<Result> => {
-    const lib = librarySheet(code);
+    const lib = librarySheet(code, await getProLang());
     if (!lib) return { ok: true, sheet: null };
     let photos = lib.photos;
     // foto mancanti nella libreria: si cercano ora (le risposte di Wikipedia restano in cache per una settimana)

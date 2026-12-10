@@ -8,9 +8,9 @@ import { photoSrc } from "@/lib/photoSrc";
 import CountrySuppliers from "@/components/CountrySuppliers";
 import UseItineraryButton from "@/components/UseItineraryButton";
 import AgencyItinerariesSection from "@/components/AgencyItinerariesSection";
-import { useTexts } from "@/components/I18nProvider";
+import { useI18n, useTexts } from "@/components/I18nProvider";
 import { ITALY_TEXTS } from "@/components/atlas.texts";
-import { ITALY_FACT_LABELS, ITALY_ORDER, ITALY_REGIONS, type ItalyPlace } from "@/lib/italyLibrary";
+import { ITALY_FACT_LABELS, ITALY_ORDER, ITALY_REGIONS, type ItalyPlace, type ItalyRegion } from "@/lib/italyLibrary";
 
 export type ItalyView = { region: string | null; zone: string | null };
 
@@ -28,10 +28,17 @@ export default function ItalyPanel({
   onOpenCountrySheet?: () => void;
 }) {
   const t = useTexts(ITALY_TEXTS);
+  const { lang } = useI18n();
+  // in inglese i testi delle regioni arrivano da un file a parte, caricato solo quando serve
+  const [regionsEn, setRegionsEn] = useState<Record<string, ItalyRegion> | null>(null);
+  useEffect(() => {
+    if (lang === "en") void import("@/lib/italyLibraryEn").then((m) => setRegionsEn(m.ITALY_REGIONS_IN_EN));
+  }, [lang]);
+  const REGIONS = lang === "en" && regionsEn ? regionsEn : ITALY_REGIONS;
   const [view, setView] = useState<ItalyView>(start);
   const [photos, setPhotos] = useState<Record<string, SheetPhoto[]>>({});
   const requested = useRef(new Set<string>());
-  const region = view.region ? ITALY_REGIONS[view.region] : null;
+  const region = view.region ? REGIONS[view.region] : null;
   const zone = region && view.zone ? region.zones.find((z) => z.id === view.zone) ?? null : null;
   const photoKey = view.region ? `${view.region}/${view.zone ?? ""}` : "";
 
@@ -118,7 +125,7 @@ export default function ItalyPanel({
               )}
               <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                 {ITALY_ORDER.map((code) => {
-                  const r = ITALY_REGIONS[code];
+                  const r = REGIONS[code];
                   return (
                     <li key={code}>
                       <button

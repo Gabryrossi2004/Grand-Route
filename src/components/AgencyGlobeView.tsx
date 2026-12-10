@@ -55,11 +55,11 @@ export default function AgencyGlobeView({ trips, pending }: { trips: AgencyTrip[
   const regionChanged = useCallback((code: string | null) => {
     setRegion(code);
     if (!code) return setZoneMarks(NO_ZONES);
-    import("@/lib/italyLibrary").then((m) => {
-      const r = m.ITALY_REGIONS[code];
+    (lang === "en" ? import("@/lib/italyLibraryEn").then((m) => m.ITALY_REGIONS_IN_EN) : import("@/lib/italyLibrary").then((m) => m.ITALY_REGIONS)).then((regions) => {
+      const r = regions[code];
       setZoneMarks(r ? r.zones.map((z) => ({ id: z.id, name: z.name, lat: z.lat, lon: z.lon })) : NO_ZONES);
     });
-  }, []);
+  }, [lang]);
   const openZone = useCallback((id: string) => setItaly((cur) => ({ region: cur?.region ?? region, zone: id })), [region, setItaly]);
 
   const filtered = useMemo(

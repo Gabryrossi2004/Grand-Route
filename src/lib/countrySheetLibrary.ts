@@ -14,6 +14,8 @@ import caraibi from "@/data/countrySheets/caraibi.json";
 import oceania2 from "@/data/countrySheets/oceania-2.json";
 import photos from "@/data/countrySheets/photos.json";
 import { COUNTRY_GUIDES } from "@/data/countryGuides";
+import { SHEETS_EN } from "@/data/en/countrySheets";
+import { COUNTRY_GUIDES_EN } from "@/data/en/countryGuides";
 import type { CountrySheetContent } from "@/lib/countrySheetAi";
 import type { SheetPhoto } from "@/lib/countryPhotos";
 
@@ -26,11 +28,14 @@ const PHOTOS = photos as unknown as Record<string, SheetPhoto[]>;
 
 // La guida approfondita (zone e periodi, cosa fare, itinerari, consigli per l'agente, paragrafi e luoghi in più)
 // si aggiunge alla scheda base del paese.
-export function librarySheet(code: string): { content: CountrySheetContent; photos: SheetPhoto[] } | null {
-  const base = SHEETS[code];
-  if (!base) return null;
-  const g = COUNTRY_GUIDES[code];
-  if (!g) return { content: base, photos: PHOTOS[code] ?? [] };
+// lang "en": la versione inglese (src/data/en), se c'è; altrimenti quella italiana.
+export function librarySheet(code: string, lang: "it" | "en" = "it"): { content: CountrySheetContent; photos: SheetPhoto[] } | null {
+  if (!SHEETS[code]) return null;
+  const en = lang === "en" && !!SHEETS_EN[code];
+  const base = en ? SHEETS_EN[code] : SHEETS[code];
+  const g = en && COUNTRY_GUIDES_EN[code] ? COUNTRY_GUIDES_EN[code] : COUNTRY_GUIDES[code];
+  const photos = en ? photosIn(code) : (PHOTOS[code] ?? []);
+  if (!g) return { content: base, photos };
   const content: CountrySheetContent = {
     ...base,
     description: [...base.description, ...(g.moreDescription ?? [])],
@@ -41,7 +46,18 @@ export function librarySheet(code: string): { content: CountrySheetContent; phot
     itineraries: g.itineraries,
     agentTips: g.agentTips,
   };
-  return { content, photos: PHOTOS[code] ?? [] };
+  return { content, photos };
+}
+
+// Le didascalie delle foto sono i nomi dei luoghi: in inglese si usa il nome tradotto del luogo corrispondente
+function photosIn(code: string): SheetPhoto[] {
+  const list = PHOTOS[code] ?? [];
+  const names = new Map<string, string>();
+  const pair = (it: { name: string }[] | undefined, en: { name: string }[] | undefined) =>
+    (it ?? []).forEach((p, i) => en?.[i]?.name && names.set(p.name, en[i].name));
+  pair(SHEETS[code]?.places, SHEETS_EN[code]?.places);
+  pair(COUNTRY_GUIDES[code]?.morePlaces, COUNTRY_GUIDES_EN[code]?.morePlaces);
+  return list.map((p) => (names.has(p.title) ? { ...p, title: names.get(p.title)! } : p));
 }
 
 export const LIBRARY_CODES = Object.keys(SHEETS);

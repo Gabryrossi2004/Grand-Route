@@ -5,7 +5,8 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 import { GeneratedItinerarySchema, type GeneratedItinerary } from "@/lib/itineraryAi";
-import { countryOptions } from "@/lib/geo/countryCodes";
+import { countryOptionsIn } from "@/lib/geo/countryCodes";
+import { getProLang } from "@/lib/i18n/server";
 import { companyIdOf } from "@/lib/team";
 
 // Itinerari scritti dall'agenzia e salvati in Libreria per un paese o una regione italiana.
@@ -32,14 +33,16 @@ const COLUMNS = "id, kind, place_key, place_label, title, route, description, da
 
 // Paesi e regioni italiane tra cui scegliere (le regioni prima, poi i paesi in ordine alfabetico)
 export async function destinationOptions(): Promise<DestinationOption[]> {
-  const { ITALY_REGIONS, ITALY_ORDER } = await import("@/lib/italyLibrary");
+  const lang = await getProLang();
+  const { ITALY_ORDER } = await import("@/lib/italyLibrary");
+  const ITALY_REGIONS = lang === "en" ? (await import("@/lib/italyLibraryEn")).ITALY_REGIONS_IN_EN : (await import("@/lib/italyLibrary")).ITALY_REGIONS;
   const regions = (ITALY_ORDER as string[])
     .filter((id) => ITALY_REGIONS[id])
     .map((id) => ({ kind: "italy" as const, key: id, label: ITALY_REGIONS[id].name }));
-  const countries = countryOptions()
+  const countries = countryOptionsIn(lang)
     .filter((c) => c.code !== "IT")
     .map((c) => ({ kind: "country" as const, key: c.code, label: c.name }))
-    .sort((a, b) => a.label.localeCompare(b.label, "it"));
+    .sort((a, b) => a.label.localeCompare(b.label, lang));
   return [...regions, ...countries];
 }
 

@@ -15,6 +15,7 @@ import { generateProposalItinerary, planTripFromBrief } from "@/lib/tripBriefAi"
 import { addDaysIso, insertGeneratedItinerary } from "@/lib/itineraryInsert";
 import { parseMode, type ItineraryMode } from "@/lib/itineraryMode";
 import { companyIdOf } from "@/lib/team";
+import { getProLang } from "@/lib/i18n/server";
 
 export type PlanConcept = { name: string; route: string; summary: string };
 export type PlanOk = {
@@ -411,7 +412,7 @@ export async function findLibraryProposals(text: string): Promise<{
   const user = await getCachedUser();
   if (!user || typeof text !== "string") return null;
   const { matchLibrary } = await import("@/lib/libraryProposals");
-  const m = matchLibrary(text.slice(0, 4000));
+  const m = matchLibrary(text.slice(0, 4000), await getProLang());
   if (!m || m.proposals.length === 0) return null;
   return {
     label: m.label,
@@ -430,12 +431,13 @@ export async function consultProposals(input: { kind: "country" | "italy"; key: 
   const user = await getCachedUser();
   if (!user) return null;
   const { matchLibrary, libraryProposalsFor } = await import("@/lib/libraryProposals");
+  const lang = await getProLang();
   let kind: "country" | "italy";
   let key: string;
   let label: string;
   if ("text" in input) {
     if (typeof input.text !== "string") return null;
-    const m = matchLibrary(input.text.slice(0, 400));
+    const m = matchLibrary(input.text.slice(0, 400), lang);
     if (!m) return null;
     ({ kind, key, label } = m);
   } else {
@@ -452,7 +454,7 @@ export async function consultProposals(input: { kind: "country" | "italy"; key: 
   const agency = own.ok
     ? own.items.map((it) => ({ name: it.title, route: it.route ?? "", summary: it.description ?? "", itinerary: it.program, agency: true }))
     : [];
-  const library = libraryProposalsFor(kind, key).map((p) => ({ name: p.title, route: p.route, summary: p.description, itinerary: p.itinerary, agency: false }));
+  const library = libraryProposalsFor(kind, key, lang).map((p) => ({ name: p.title, route: p.route, summary: p.description, itinerary: p.itinerary, agency: false }));
   return { label, kind, key, proposals: [...agency, ...library] };
 }
 
@@ -477,7 +479,7 @@ export async function createTripFromLibraryItinerary(input: z.input<typeof Libra
   if (!user) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const { kind, key, label, itinerary } = parsed.data;
   const { expandLibraryItinerary } = await import("@/lib/libraryProposals");
-  const generated = expandLibraryItinerary(kind, key, itinerary);
+  const generated = expandLibraryItinerary(kind, key, itinerary, await getProLang());
   return createTripFromProposals({
     title: `${label} · ${itinerary.title}`.slice(0, 200),
     destination: label,

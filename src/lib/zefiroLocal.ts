@@ -187,16 +187,17 @@ export function answerFromTrip(
 // ── Il paese (libreria Grand Route) ─────────────────────────────────────────
 type CountryIntent = { id: string; topic: Exclude<ZefiroTopicId, "viaggio" | "servizi">; test: RegExp };
 const COUNTRY_INTENTS: CountryIntent[] = [
-  { id: "documenti", topic: "paese", test: /\b(document|passaport|visto|visti|carta d'identita|carta di identita|esta|eta|e-visa|evisa|ingresso nel paese|serve il visto)/ },
-  { id: "moneta", topic: "paese", test: /\b(moneta|valuta|soldi|contanti|cambio|cambiare i soldi|bancomat|carta di credito|carte di credito|si paga con)/ },
-  { id: "fuso", topic: "paese", test: /\b(fuso|differenza (di )?or|che ora e|ora locale|orario locale|quante ore)/ },
-  { id: "prese", topic: "paese", test: /\b(prese|presa|spina|adattator|corrente|voltaggio|caricabatter)/ },
-  { id: "mance", topic: "paese", test: /\b(mance|mancia)\b/ },
-  { id: "lingua", topic: "paese", test: /\b(che lingua|lingua si parla|lingue|parlano|si parla inglese)/ },
-  { id: "clima", topic: "paese", test: /\b(clima|che tempo|temperatur|pioggia|piove|stagione|periodo migliore|quando conviene|quando andare)/ },
-  { id: "cucina", topic: "consigli", test: /\b(cosa si mangia|cosa mangiare|cucina|piatti|piatto tipico|cibo|specialita|da assaggiare)/ },
-  { id: "vedere", topic: "consigli", test: /\b(cosa (c'e da )?vedere|da visitare|da non perdere|posti (piu )?belli|luoghi da)/ },
-  { id: "trasporti", topic: "trasporti", test: /\b(come (ci si )?(muov|spost)|spostarsi|mezzi|trasporti|taxi|metro|metropolitana|noleggi|guidare|si guida)/ },
+  // parole italiane e inglesi (il Mappamondo si usa anche in inglese)
+  { id: "documenti", topic: "paese", test: /\b(document|passaport|visto|visti|carta d'identita|carta di identita|esta|eta|e-visa|evisa|ingresso nel paese|serve il visto|passport|visa|visas|entry requirement|id card)/ },
+  { id: "moneta", topic: "paese", test: /\b(moneta|valuta|soldi|contanti|cambio|cambiare i soldi|bancomat|carta di credito|carte di credito|si paga con|currency|money|cash|atm|cards?\b|exchange rate)/ },
+  { id: "fuso", topic: "paese", test: /\b(fuso|differenza (di )?or|che ora e|ora locale|orario locale|quante ore|time difference|time zone|timezone|local time|what time)/ },
+  { id: "prese", topic: "paese", test: /\b(prese|presa|spina|adattator|corrente|voltaggio|caricabatter|plugs?\b|sockets?\b|adapter|adaptor|voltage)/ },
+  { id: "mance", topic: "paese", test: /\b(mance|mancia|tips?|tipping)\b/ },
+  { id: "lingua", topic: "paese", test: /\b(che lingua|lingua si parla|lingue|parlano|si parla inglese|what language|languages?\b|spoken|speak english)/ },
+  { id: "clima", topic: "paese", test: /\b(clima|che tempo|temperatur|pioggia|piove|stagione|periodo migliore|quando conviene|quando andare|climate|weather|rain|rainy|season|best time|when to go|when should)/ },
+  { id: "cucina", topic: "consigli", test: /\b(cosa si mangia|cosa mangiare|cucina|piatti|piatto tipico|cibo|specialita|da assaggiare|food|cuisine|dishes|what to eat|local dish)/ },
+  { id: "vedere", topic: "consigli", test: /\b(cosa (c'e da )?vedere|da visitare|da non perdere|posti (piu )?belli|luoghi da|what to see|must see|sights|places to visit|highlights)/ },
+  { id: "trasporti", topic: "trasporti", test: /\b(come (ci si )?(muov|spost)|spostarsi|mezzi|trasporti|taxi|metro|metropolitana|noleggi|guidare|si guida|getting around|get around|transport|car hire|rent a car|driving|trains?\b|buses)/ },
 ];
 
 function countryIntent(q: string): CountryIntent | null {
@@ -205,39 +206,44 @@ function countryIntent(q: string): CountryIntent | null {
 }
 
 const regionName = new Intl.DisplayNames(["it"], { type: "region" });
+const regionNameEn = new Intl.DisplayNames(["en-GB"], { type: "region" });
 
-function countryPart(code: string, intent: string): string | null {
-  const sheet = librarySheet(code)?.content;
+function countryPart(code: string, intent: string, lang: "it" | "en"): string | null {
+  const sheet = librarySheet(code, lang)?.content;
   if (!sheet) return null;
+  const en = lang === "en";
   const f = sheet.facts;
   switch (intent) {
     case "documenti":
-      return `${f.documents} Prima della partenza conviene sempre verificare gli aggiornamenti su viaggiaresicuri.it.`;
+      return en
+        ? `${f.documents} Before departure, always check the latest official travel advice.`
+        : `${f.documents} Prima della partenza conviene sempre verificare gli aggiornamenti su viaggiaresicuri.it.`;
     case "moneta":
-      return [f.currency, ...sheet.tips.filter((t) => /contant|carta|bancomat|cambi|moneta|valuta/i.test(t)).slice(0, 2)].join(" ");
+      return [f.currency, ...sheet.tips.filter((t) => /contant|carta|bancomat|cambi|moneta|valuta|cash|card|atm|exchange|currenc/i.test(t)).slice(0, 2)].join(" ");
     case "fuso":
       return f.timezone;
     case "prese":
       return f.plugs;
     case "mance": {
-      const tip = sheet.tips.find((t) => /manc/i.test(t)) ?? sheet.agentTips?.find((t) => /manc/i.test(t));
+      const re = /manc|\btip/i;
+      const tip = sheet.tips.find((t) => re.test(t)) ?? sheet.agentTips?.find((t) => re.test(t));
       return tip ?? null;
     }
     case "lingua":
       return f.languages;
     case "clima":
-      return `${f.climate} Periodo migliore: ${f.bestPeriod}.`;
+      return en ? `${f.climate} Best time to go: ${f.bestPeriod}.` : `${f.climate} Periodo migliore: ${f.bestPeriod}.`;
     case "cucina":
-      return sheet.food.length ? `Da assaggiare:\n${sheet.food.slice(0, 6).map((x) => `• ${x}`).join("\n")}` : null;
+      return sheet.food.length ? `${en ? "Must-try food" : "Da assaggiare"}:\n${sheet.food.slice(0, 6).map((x) => `• ${x}`).join("\n")}` : null;
     case "vedere":
-      return sheet.places.length ? `Da non perdere:\n${sheet.places.slice(0, 6).map((p) => `• ${p.name}: ${p.description}`).join("\n")}` : null;
+      return sheet.places.length ? `${en ? "Not to be missed" : "Da non perdere"}:\n${sheet.places.slice(0, 6).map((p) => `• ${p.name}: ${p.description}`).join("\n")}` : null;
     case "trasporti":
       return sheet.gettingAround.length ? sheet.gettingAround.slice(0, 4).map((x) => `• ${x}`).join("\n") : null;
   }
   return null;
 }
 
-export function answerFromCountries(question: string, codes: string[], topics?: ZefiroTopicId[]): string | null {
+export function answerFromCountries(question: string, codes: string[], topics?: ZefiroTopicId[], lang: "it" | "en" = "it"): string | null {
   const q = normalize(question);
   if (q.length > 160 || codes.length === 0) return null;
   const intent = countryIntent(q);
@@ -245,11 +251,11 @@ export function answerFromCountries(question: string, codes: string[], topics?: 
   if (topics && !topics.includes(intent.topic)) return null;
   const parts = codes
     .slice(0, 3)
-    .map((c) => ({ c, text: countryPart(c, intent.id) }))
+    .map((c) => ({ c, text: countryPart(c, intent.id, lang) }))
     .filter((p): p is { c: string; text: string } => !!p.text);
   if (parts.length === 0) return null;
   if (parts.length === 1) return parts[0].text;
-  return parts.map((p) => `${regionName.of(p.c) ?? p.c}: ${p.text}`).join("\n\n");
+  return parts.map((p) => `${(lang === "en" ? regionNameEn : regionName).of(p.c) ?? p.c}: ${p.text}`).join("\n\n");
 }
 
 // ── Domande frequenti dell'agenzia e risposte già date ──────────────────────

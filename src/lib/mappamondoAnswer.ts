@@ -42,7 +42,8 @@ function index() {
     add(enNames.of(code), { code });
   }
   for (const code of LIBRARY_CODES) {
-    for (const area of librarySheet(code)?.content.areas ?? []) {
+    // zone con i nomi italiani e inglesi; la risposta usa poi la scheda nella lingua di chi chiede
+    for (const area of [...(librarySheet(code)?.content.areas ?? []), ...(librarySheet(code, "en")?.content.areas ?? [])]) {
       // "Isole Andamane (Phuket, Krabi)": il nome principale e quelli tra parentesi
       const main = area.name.split("(")[0];
       const inside = (area.name.match(/\(([^)]+)\)/)?.[1] ?? "").split(/,| e /);
@@ -61,56 +62,68 @@ export function findPlace(question: string): Hit | null {
   return null;
 }
 
-const monthsList = (seasons: string, level: string) =>
-  [...seasons].map((c, i) => (c.toUpperCase() === level ? MONTHS_LONG[i] : null)).filter(Boolean).join(", ");
+const MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const monthsList = (seasons: string, level: string, lang: "it" | "en") =>
+  [...seasons].map((c, i) => (c.toUpperCase() === level ? (lang === "en" ? MONTHS_EN : MONTHS_LONG)[i] : null)).filter(Boolean).join(", ");
+
+// Le frasi delle risposte, in italiano e in inglese
+const W = {
+  it: { great: "Mesi ottimi", avoid: "Sconsigliati", best: "periodo migliore", itins: "itinerari consigliati", days: "giorni", todo: "cosa fare", tips: "consigli per l'agente" },
+  en: { great: "Best months", avoid: "Not recommended", best: "best time to go", itins: "suggested itineraries", days: "days", todo: "things to do", tips: "tips for the agent" },
+};
 
 export type MappamondoAnswer = { answer: string; source: "faq" | "paese" | "memoria"; country?: string };
 
-export function answerAgencyQuestion(question: string, extra: { faqs: FaqItem[]; memory: FaqItem[] }): MappamondoAnswer | null {
+export function answerAgencyQuestion(question: string, extra: { faqs: FaqItem[]; memory: FaqItem[] }, lang: "it" | "en" = "it"): MappamondoAnswer | null {
+  const w = W[lang];
   const faq = bestMatch(question, extra.faqs, 0.6);
   if (faq) return { answer: faq.answer, source: "faq" };
 
   const place = findPlace(question);
   const q = normalize(question);
   if (place) {
-    const sheet = librarySheet(place.code)?.content;
-    const name = itNames.of(place.code) ?? place.code;
+    const sheet = librarySheet(place.code, lang)?.content;
+    const name = (lang === "en" ? enNames : itNames).of(place.code) ?? place.code;
     // Periodo per una zona precisa: dalla tabella «Quando andare»
-    if (sheet && /\b(quando|periodo|stagione|mesi|clima|monsoni?|piogge)\b/.test(q)) {
-      const area = sheet.areas?.find((a) => a.name === place.area) ?? null;
+    if (sheet && /\b(quando|periodo|stagione|mesi|clima|monsoni?|piogge|when|season|months|climate|monsoons?|rains?|weather|best time)\b/.test(q)) {
+      // la zona trovata può avere il nome nell'altra lingua: si cerca per posizione
+      const idxIt = librarySheet(place.code)?.content.areas?.findIndex((a) => a.name === place.area) ?? -1;
+      const idxEn = librarySheet(place.code, "en")?.content.areas?.findIndex((a) => a.name === place.area) ?? -1;
+      const at = idxIt >= 0 ? idxIt : idxEn;
+      const area = place.area && at >= 0 ? (sheet.areas?.[at] ?? null) : null;
       if (area) {
-        const best = monthsList(area.seasons, "O");
-        const bad = monthsList(area.seasons, "X");
+        const best = monthsList(area.seasons, "O", lang);
+        const bad = monthsList(area.seasons, "X", lang);
         return {
-          answer: `${area.name} (${name}): ${area.seasonNote}${best ? `\nMesi ottimi: ${best}.` : ""}${bad ? `\nSconsigliati: ${bad}.` : ""}`,
+          answer: `${area.name} (${name}): ${area.seasonNote}${best ? `\n${w.great}: ${best}.` : ""}${bad ? `\n${w.avoid}: ${bad}.` : ""}`,
           source: "paese",
           country: place.code,
         };
       }
       if (sheet.areas?.length) {
         const lines = sheet.areas.map((a) => `• ${a.name}: ${a.seasonNote}`);
-        return { answer: `${name} — periodo migliore: ${sheet.facts.bestPeriod}.\n${lines.join("\n")}`, source: "paese", country: place.code };
+        return { answer: `${name} — ${w.best}: ${sheet.facts.bestPeriod}.\n${lines.join("\n")}`, source: "paese", country: place.code };
       }
     }
     // Documenti: per l'agenzia anche i consigli riservati
-    if (sheet && /\b(document|passaport|visto|visti|esta|eta|ingresso|vaccin)/.test(q)) {
-      const tips = (sheet.agentTips ?? []).filter((t) => /visto|eta|esta|passaport|document|ingresso|vaccin|febbre gialla|autorizzazion/i.test(t));
+    if (sheet && /\b(document|passaport|visto|visti|esta|eta|ingresso|vaccin|passport|visa|entry)/.test(q)) {
+      const tips = (sheet.agentTips ?? []).filter((t) => /visto|eta|esta|passaport|document|ingresso|vaccin|febbre gialla|autorizzazion|visa|passport|entry|yellow fever|authoris/i.test(t));
       return { answer: `${name}: ${sheet.facts.documents}${tips.length ? `\n${tips.map((t) => `• ${t}`).join("\n")}` : ""}`, source: "paese", country: place.code };
     }
-    if (sheet && /\b(itinerari|itinerario|quanti giorni|tour|giro)\b/.test(q) && sheet.itineraries?.length) {
+    if (sheet && /\b(itinerari|itinerario|quanti giorni|tour|giro|itinerary|itineraries|how many days|route)\b/.test(q) && sheet.itineraries?.length) {
       return {
-        answer: `${name} — itinerari consigliati:\n${sheet.itineraries.map((i) => `• ${i.title} (${i.days} giorni): ${i.route}`).join("\n")}`,
+        answer: `${name} — ${w.itins}:\n${sheet.itineraries.map((i) => `• ${i.title} (${i.days} ${w.days}): ${i.route}`).join("\n")}`,
         source: "paese",
         country: place.code,
       };
     }
-    if (sheet && /\b(cosa fare|esperienz|attivita)\b/.test(q) && sheet.experiences?.length) {
-      return { answer: `${name} — cosa fare:\n${sheet.experiences.slice(0, 8).map((e) => `• ${e.name}: ${e.description}`).join("\n")}`, source: "paese", country: place.code };
+    if (sheet && /\b(cosa fare|esperienz|attivita|things to do|what to do|experiences?|activities)\b/.test(q) && sheet.experiences?.length) {
+      return { answer: `${name} — ${w.todo}:\n${sheet.experiences.slice(0, 8).map((e) => `• ${e.name}: ${e.description}`).join("\n")}`, source: "paese", country: place.code };
     }
-    if (sheet && /\b(consigli|attenzione|errori|cosa sapere)\b/.test(q) && sheet.agentTips?.length) {
-      return { answer: `${name} — consigli per l'agente:\n${sheet.agentTips.map((t) => `• ${t}`).join("\n")}`, source: "paese", country: place.code };
+    if (sheet && /\b(consigli|attenzione|errori|cosa sapere|tips|advice|mistakes|what to know)\b/.test(q) && sheet.agentTips?.length) {
+      return { answer: `${name} — ${w.tips}:\n${sheet.agentTips.map((t) => `• ${t}`).join("\n")}`, source: "paese", country: place.code };
     }
-    const general = answerFromCountries(question, [place.code]);
+    const general = answerFromCountries(question, [place.code], undefined, lang);
     if (general) return { answer: `${name}: ${general}`, source: "paese", country: place.code };
   }
 

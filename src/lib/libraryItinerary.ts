@@ -52,6 +52,54 @@ export function parseRoute(route: string): Stop[] {
     });
 }
 
+// Le frasi del programma creato in automatico, in italiano e in inglese
+const PHRASES = {
+  it: {
+    flightTo: (p: string) => `Volo per ${p}`,
+    flightToDesc: "Volo dall'Italia (da definire), con arrivo in giornata.",
+    toHotel: "Transfer in hotel",
+    stay: (p: string) => `Sistemazione a ${p}`,
+    stayDesc: "Hotel da scegliere in base al budget del cliente.",
+    arrival: (p: string) => `Arrivo a ${p}`,
+    fromTo: (a: string, b: string) => `Da ${a} a ${b}`,
+    stop: (p: string) => `Sosta: ${p}`,
+    freeDay: (p: string) => `${p}: giornata libera`,
+    freeTime: (p: string) => `Tempo libero a ${p}`,
+    freeTimeDesc: "Giornata per rilassarsi o per un'escursione facoltativa da proporre al cliente.",
+    and: " e ",
+    back: "Rientro",
+    departure: "Partenza",
+    backFrom: (p: string) => `Rientro da ${p}`,
+    toAirport: "Transfer in aeroporto",
+    flightHome: "Volo di rientro in Italia",
+    notePlan: "Programma dalla libreria Grand Route: verifica orari, trasferimenti e disponibilità prima di confermarlo al cliente.",
+    noteAuto: "Programma creato dalla libreria Grand Route senza AI: completa orari, hotel e trasferimenti, o chiedi a Zefiro «Completa le descrizioni».",
+  },
+  en: {
+    flightTo: (p: string) => `Flight to ${p}`,
+    flightToDesc: "Outbound flight (to be arranged), arriving the same day.",
+    toHotel: "Transfer to the hotel",
+    stay: (p: string) => `Accommodation in ${p}`,
+    stayDesc: "Hotel to be chosen to suit the client’s budget.",
+    arrival: (p: string) => `Arrival in ${p}`,
+    fromTo: (a: string, b: string) => `From ${a} to ${b}`,
+    stop: (p: string) => `Stop: ${p}`,
+    freeDay: (p: string) => `${p}: free day`,
+    freeTime: (p: string) => `Free time in ${p}`,
+    freeTimeDesc: "A day to relax, or for an optional excursion to suggest to the client.",
+    and: " and ",
+    back: "Return",
+    departure: "Departure",
+    backFrom: (p: string) => `Return from ${p}`,
+    toAirport: "Transfer to the airport",
+    flightHome: "Return flight home",
+    notePlan: "Programme from the Grand Route library: check times, transfers and availability before confirming it to the client.",
+    noteAuto: "Programme created from the Grand Route library without AI: fill in times, hotels and transfers, or ask Zefiro to “Complete the descriptions”.",
+  },
+};
+// «Tokyo e Kyoto», «Tokyo and Kyoto»: la prima tappa nominata
+const FIRST_NAME = / e | o | and | or |,/;
+
 function firstSentence(text: string) {
   const s = text.split(/(?<=[.!?])\s+/)[0] ?? text;
   return s.length > 220 ? `${s.slice(0, 217)}…` : s;
@@ -59,16 +107,16 @@ function firstSentence(text: string) {
 
 function transportFor(text: string): ActivityType {
   const t = norm(text);
-  if (/volo|aereo/.test(t)) return "volo";
-  if (/crociera/.test(t)) return "crociera";
-  if (/traghetto|barca|catamarano|aliscafo|battello/.test(t)) return "traghetto";
-  if (/treno|shinkansen|bernina|glacier/.test(t)) return "treno";
+  if (/volo|aereo|flight|plane/.test(t)) return "volo";
+  if (/crociera|cruise/.test(t)) return "crociera";
+  if (/traghetto|barca|catamarano|aliscafo|battello|ferry|boat|catamaran|hydrofoil/.test(t)) return "traghetto";
+  if (/treno|shinkansen|bernina|glacier|train/.test(t)) return "treno";
   return "transfer";
 }
 
 // Cose da fare in una tappa: luoghi e punti forti delle zone che la nominano, poi le esperienze
 function poolFor(stop: string, src: PlaceSource): Highlight[] {
-  const key = norm(stop.split(/ e | o |,/)[0].trim());
+  const key = norm(stop.split(FIRST_NAME)[0].trim());
   if (key.length < 3) return [];
   const out: Highlight[] = [];
   const seen = new Set<string>();
@@ -102,7 +150,7 @@ function poolFor(stop: string, src: PlaceSource): Highlight[] {
   return out;
 }
 
-function fromPlan(it: LibraryItinerary): GeneratedItinerary {
+function fromPlan(it: LibraryItinerary, lang: "it" | "en"): GeneratedItinerary {
   return {
     days: (it.plan ?? []).map((d, i) => ({
       day_index: i,
@@ -113,13 +161,14 @@ function fromPlan(it: LibraryItinerary): GeneratedItinerary {
         return act(t, title ?? "", description || null, location || null);
       }),
     })),
-    agent_notes: ["Programma dalla libreria Grand Route: verifica orari, trasferimenti e disponibilità prima di confermarlo al cliente."],
+    agent_notes: [PHRASES[lang].notePlan],
     questions: [],
   };
 }
 
-export function expandItinerary(it: LibraryItinerary, src: PlaceSource): GeneratedItinerary {
-  if (it.plan && it.plan.length) return fromPlan(it);
+export function expandItinerary(it: LibraryItinerary, src: PlaceSource, lang: "it" | "en" = "it"): GeneratedItinerary {
+  if (it.plan && it.plan.length) return fromPlan(it, lang);
+  const P = PHRASES[lang];
 
   const stops = parseRoute(it.route);
   let stays = stops.filter((s) => s.nights !== null && s.nights > 0);
@@ -139,7 +188,7 @@ export function expandItinerary(it: LibraryItinerary, src: PlaceSource): Generat
 
   stays.forEach((stay, si) => {
     // niente luoghi che sono a loro volta un'altra tappa del viaggio (es. Hakone tra le visite di Tokyo)
-    const otherStops = stops.filter((o) => o !== stay).map((o) => norm(o.name.split(/ e | o |,/)[0].trim())).filter((k) => k.length >= 3);
+    const otherStops = stops.filter((o) => o !== stay).map((o) => norm(o.name.split(FIRST_NAME)[0].trim())).filter((k) => k.length >= 3);
     const pool = poolFor(stay.name, src).filter((h) => !used.has(norm(h.name)) && !otherStops.some((k) => norm(h.name).includes(k)));
     const noteActs = stay.note ? [act("attivita", stay.note.charAt(0).toUpperCase() + stay.note.slice(1), null, stay.name)] : [];
     const visits = [...noteActs, ...pool.map((h) => act("attivita", h.name, h.description || null, stay.name))];
@@ -154,24 +203,24 @@ export function expandItinerary(it: LibraryItinerary, src: PlaceSource): Generat
     // giorno di arrivo nella tappa
     if (si === 0) {
       const a: Act[] = [];
-      if (!src.domestic) a.push(act("volo", `Volo per ${stay.name}`, "Volo dall'Italia (da definire), con arrivo in giornata.", null));
-      a.push(act("transfer", "Transfer in hotel", null, stay.name));
-      a.push(act("alloggio", `Sistemazione a ${stay.name}`, "Hotel da scegliere in base al budget del cliente.", stay.name));
+      if (!src.domestic) a.push(act("volo", P.flightTo(stay.name), P.flightToDesc, null));
+      a.push(act("transfer", P.toHotel, null, stay.name));
+      a.push(act("alloggio", P.stay(stay.name), P.stayDesc, stay.name));
       if ((stay.nights ?? 1) <= 1) a.push(...take(1));
-      push(`Arrivo a ${stay.name}`, a);
+      push(P.arrival(stay.name), a);
     } else {
       const prev = stays[si - 1];
       const passages = passagesBefore(stay);
       const how = transportFor(`${passages.map((p) => p.name).join(" ")} ${stay.name}`);
-      const a: Act[] = [act(how, `Da ${prev.name} a ${stay.name}`, null, null)];
+      const a: Act[] = [act(how, P.fromTo(prev.name, stay.name), null, null)];
       for (const p of passages) {
         const pp = poolFor(p.name, src)[0];
-        a.push(act("attivita", `Sosta: ${p.name}`, pp?.description || null, p.name));
+        a.push(act("attivita", P.stop(p.name), pp?.description || null, p.name));
       }
-      a.push(act("alloggio", `Sistemazione a ${stay.name}`, "Hotel da scegliere in base al budget del cliente.", stay.name));
+      a.push(act("alloggio", P.stay(stay.name), P.stayDesc, stay.name));
       // tappa di una sola notte: la visita si fa il giorno dell'arrivo
       if ((stay.nights ?? 1) <= 1) a.push(...take(2));
-      push(`Da ${prev.name} a ${stay.name}`, a);
+      push(P.fromTo(prev.name, stay.name), a);
     }
 
     // giorni pieni nella tappa
@@ -179,11 +228,9 @@ export function expandItinerary(it: LibraryItinerary, src: PlaceSource): Generat
     for (let k = 0; k < full; k++) {
       const today = take(2);
       if (today.length === 0) {
-        push(`${stay.name}: giornata libera`, [
-          act("attivita", `Tempo libero a ${stay.name}`, "Giornata per rilassarsi o per un'escursione facoltativa da proporre al cliente.", stay.name),
-        ]);
+        push(P.freeDay(stay.name), [act("attivita", P.freeTime(stay.name), P.freeTimeDesc, stay.name)]);
       } else {
-        push(`${stay.name}: ${today.map((x) => x.title).join(" e ")}`.slice(0, 120), today);
+        push(`${stay.name}: ${today.map((x) => x.title).join(P.and)}`.slice(0, 120), today);
       }
     }
   });
@@ -191,17 +238,15 @@ export function expandItinerary(it: LibraryItinerary, src: PlaceSource): Generat
   // rientro
   const last = stays[stays.length - 1];
   push(
-    src.domestic ? "Rientro" : "Partenza",
+    src.domestic ? P.back : P.departure,
     src.domestic
-      ? [act("transfer", `Rientro da ${last.name}`, null, last.name)]
-      : [act("transfer", "Transfer in aeroporto", null, last.name), act("volo", "Volo di rientro in Italia", null, null)],
+      ? [act("transfer", P.backFrom(last.name), null, last.name)]
+      : [act("transfer", P.toAirport, null, last.name), act("volo", P.flightHome, null, null)],
   );
 
   return {
     days,
-    agent_notes: [
-      "Programma creato dalla libreria Grand Route senza AI: completa orari, hotel e trasferimenti, o chiedi a Zefiro «Completa le descrizioni».",
-    ],
+    agent_notes: [P.noteAuto],
     questions: [],
   };
 }
