@@ -676,5 +676,821 @@
       "Calm, clear sea",
       "A very safe country"
     ]
+  },
+  "TC": {
+    "tagline": "Grace Bay and turquoise lagoons: among the most beautiful beaches in the world.",
+    "description": [
+      "The Turks and Caicos Islands are a British territory with unreal turquoise waters and beaches of very fine sand.",
+      "Grace Bay, on Providenciales, is regularly named among the most beautiful beaches on the planet, with luxury resorts and calm sea.",
+      "The barrier reef, uninhabited islands reached by boat and humpback whale watching in winter complete the stay.",
+      "Ideal for honeymoons and luxury beach stays, 7 days."
+    ],
+    "facts": {
+      "capital": "Cockburn Town",
+      "languages": "English",
+      "currency": "US dollar (USD)",
+      "timezone": "6 hours behind Italy",
+      "flight": "With one stop in the United States or London",
+      "bestPeriod": "December–April",
+      "climate": "Tropical; hurricane season from June to November",
+      "plugs": "Type A and B, 120 V: an adapter is needed",
+      "driving": "Drive on the left",
+      "documents": "Valid passport; an ESTA is required for a stopover in the United States. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Grace Bay",
+        "description": "One of the most beautiful beaches in the world.",
+        "search": "Grace Bay"
+      },
+      {
+        "name": "Chalk Sound",
+        "description": "The turquoise lagoon.",
+        "search": "Chalk Sound National Park"
+      },
+      {
+        "name": "Grand Turk",
+        "description": "The colonial capital.",
+        "search": "Grand Turk"
+      },
+      {
+        "name": "Iguana Island",
+        "description": "The iguanas of Little Water Cay.",
+        "search": "Little Water Cay"
+      },
+      {
+        "name": "Long Bay",
+        "description": "Kitesurfing and shallow sea.",
+        "search": "Long Bay Beach"
+      },
+      {
+        "name": "Providenciales reef",
+        "description": "Snorkelling at Coral Gardens.",
+        "search": "Providenciales"
+      }
+    ],
+    "gettingAround": [
+      "Hire car",
+      "Boats and excursions",
+      "Domestic flights between the islands"
+    ],
+    "food": [
+      "Conch fritters",
+      "Lobster",
+      "Grilled fish"
+    ],
+    "tips": [
+      "Very high prices",
+      "Calm, safe sea",
+      "Reef-safe sun protection"
+    ]
+  },
+  "VG": {
+    "tagline": "Sailing, sheltered bays and the giant boulders of The Baths.",
+    "description": [
+      "The British Virgin Islands are one of the world's favourite sailing destinations, with dozens of islands close together and sheltered bays.",
+      "The Baths, on Virgin Gorda, is a maze of granite boulders and natural pools; Jost Van Dyke is famous for its beach bars.",
+      "Tortola, Anegada with its flat beaches and lobsters, and the private islands offer different atmospheres.",
+      "Ideal for 7-day sailing or catamaran cruises."
+    ],
+    "facts": {
+      "capital": "Road Town",
+      "languages": "English",
+      "currency": "US dollar (USD)",
+      "timezone": "5 hours behind Italy (6 hours during Italian summer time)",
+      "flight": "With stops (United States, Antigua or Puerto Rico)",
+      "bestPeriod": "December–April",
+      "climate": "Tropical; hurricane season from June to November",
+      "plugs": "Type A and B, 110 V: an adapter is needed",
+      "driving": "Drive on the left",
+      "documents": "Valid passport; an ESTA is required for a stopover in the United States. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "The Baths",
+        "description": "Granite boulders and natural pools.",
+        "search": "The Baths"
+      },
+      {
+        "name": "Jost Van Dyke",
+        "description": "White Bay and the beach bars.",
+        "search": "Jost Van Dyke"
+      },
+      {
+        "name": "Anegada",
+        "description": "The flat coral island.",
+        "search": "Anegada"
+      },
+      {
+        "name": "Cane Garden Bay",
+        "description": "Tortola's beach.",
+        "search": "Cane Garden Bay"
+      },
+      {
+        "name": "The Indians",
+        "description": "Snorkelling among the sea stacks.",
+        "search": "The Indians (Isole Vergini Britanniche)"
+      },
+      {
+        "name": "Virgin Gorda",
+        "description": "Beaches and resorts.",
+        "search": "Virgin Gorda"
+      }
+    ],
+    "gettingAround": [
+      "Chartered sailing boat or catamaran",
+      "Ferries between the islands",
+      "Taxis"
+    ],
+    "food": [
+      "Anegada lobster",
+      "Roti",
+      "Painkiller, the local cocktail"
+    ],
+    "tips": [
+      "Ideal with a skipper",
+      "High prices",
+      "Bear the hurricane season in mind"
+    ]
+  },
+  "VI": {
+    "tagline": "Caribbean beaches and marine parks on the American islands.",
+    "description": [
+      "The US Virgin Islands, a United States territory, include St. Thomas, St. John and St. Croix.",
+      "Two thirds of St. John is national park, with beaches such as Trunk Bay and its underwater snorkelling trail.",
+      "St. Thomas offers Magens Bay and duty-free shopping in Charlotte Amalie, while St. Croix has a quieter atmosphere and diving at Buck Island.",
+      "Ideal for 7-day beach holidays or as a cruise stop."
+    ],
+    "facts": {
+      "capital": "Charlotte Amalie",
+      "languages": "English",
+      "currency": "US dollar (USD)",
+      "timezone": "5 hours behind Italy (6 hours during Italian summer time)",
+      "flight": "With one stop in the United States",
+      "bestPeriod": "December–April",
+      "climate": "Tropical; hurricane season from June to November",
+      "plugs": "Type A and B, 110 V: an adapter is needed",
+      "driving": "Drive on the left",
+      "documents": "As for the United States: e-passport and ESTA. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Trunk Bay",
+        "description": "The underwater trail.",
+        "search": "Trunk Bay"
+      },
+      {
+        "name": "Magens Bay",
+        "description": "St. Thomas's beach.",
+        "search": "Magens Bay"
+      },
+      {
+        "name": "Virgin Islands National Park",
+        "description": "Protected nature on St. John.",
+        "search": "Parco nazionale delle Isole Vergini"
+      },
+      {
+        "name": "Buck Island",
+        "description": "St. Croix's marine reserve.",
+        "search": "Buck Island Reef National Monument"
+      },
+      {
+        "name": "Charlotte Amalie",
+        "description": "The harbour and shopping.",
+        "search": "Charlotte Amalie"
+      },
+      {
+        "name": "Christiansted",
+        "description": "St. Croix's Danish town centre.",
+        "search": "Christiansted"
+      }
+    ],
+    "gettingAround": [
+      "Hire car (driving on the left)",
+      "Ferries between the islands",
+      "Shared taxis"
+    ],
+    "food": [
+      "Johnny cake",
+      "Fish and conch",
+      "Cruzan rum"
+    ],
+    "tips": [
+      "An ESTA and passport are required, as for the USA",
+      "High prices",
+      "St. John is very unspoilt"
+    ]
+  },
+  "AG": {
+    "tagline": "A beach for every day of the year and Nelson's naval history.",
+    "description": [
+      "Antigua and Barbuda claims to have 365 beaches, one for every day of the year, with calm waters and resorts of every kind.",
+      "Nelson's Dockyard, a Georgian naval dockyard and UNESCO World Heritage Site, and Shirley Heights with its view and Sunday party are the most famous attractions.",
+      "Barbuda, the sister island, offers almost deserted pink beaches and a frigatebird colony.",
+      "Ideal for honeymoons and beach holidays of 7–10 days, and for sailing enthusiasts."
+    ],
+    "facts": {
+      "capital": "St. John's",
+      "languages": "English",
+      "currency": "East Caribbean dollar (XCD); US dollars accepted",
+      "timezone": "5 hours behind Italy (6 hours during Italian summer time)",
+      "flight": "With a stop in London or seasonal flights",
+      "bestPeriod": "December–April",
+      "climate": "Dry tropical; hurricane season from June to November",
+      "plugs": "Type A and B, 230 V: an adapter is needed",
+      "driving": "Drive on the left",
+      "documents": "Valid passport; usually no visa needed for tourism. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Nelson's Dockyard",
+        "description": "The Georgian naval dockyard.",
+        "search": "Nelson's Dockyard"
+      },
+      {
+        "name": "Shirley Heights",
+        "description": "A view over English Harbour.",
+        "search": "Shirley Heights"
+      },
+      {
+        "name": "Barbuda",
+        "description": "Pink beaches and frigatebirds.",
+        "search": "Barbuda"
+      },
+      {
+        "name": "Half Moon Bay",
+        "description": "A crescent-shaped beach.",
+        "search": "Half Moon Bay (Antigua)"
+      },
+      {
+        "name": "Dickenson Bay",
+        "description": "Beach and resorts.",
+        "search": "Dickenson Bay"
+      },
+      {
+        "name": "Devil's Bridge",
+        "description": "The natural arch over the ocean.",
+        "search": "Devil's Bridge (Antigua)"
+      }
+    ],
+    "gettingAround": [
+      "Taxis and hire cars",
+      "Ferries or flights to Barbuda",
+      "Boats and excursions"
+    ],
+    "food": [
+      "Fungie and pepperpot",
+      "Lobster",
+      "Antigua black pineapple"
+    ],
+    "tips": [
+      "Sailing Week in April",
+      "High prices",
+      "Service charge often included"
+    ]
+  },
+  "LC": {
+    "tagline": "The Pitons, tropical forests and resorts overlooking the sea.",
+    "description": [
+      "Saint Lucia is a lush volcanic island, a symbol of the romantic Caribbean. The Pitons, two twin peaks plunging into the sea, are a UNESCO World Heritage Site.",
+      "The drive-in volcano of Sulphur Springs with its mud baths, the rainforest and Toraille Waterfall offer nature and wellbeing.",
+      "Marigot Bay, Rodney Bay and the resorts of Soufrière complete a stay that is ideal for couples.",
+      "Perfect for honeymoons of 7–10 days."
+    ],
+    "facts": {
+      "capital": "Castries",
+      "languages": "English; French Creole",
+      "currency": "East Caribbean dollar (XCD)",
+      "timezone": "5 hours behind Italy (6 hours during Italian summer time)",
+      "flight": "With a stop in London",
+      "bestPeriod": "December–April",
+      "climate": "Tropical",
+      "plugs": "Type G, 240 V: an adapter is needed",
+      "driving": "Drive on the left",
+      "documents": "Valid passport; usually no visa needed for tourism. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Pitons",
+        "description": "The twin peaks by the sea.",
+        "search": "Pitons"
+      },
+      {
+        "name": "Sulphur Springs",
+        "description": "The volcano and mud baths.",
+        "search": "Sulphur Springs (Saint Lucia)"
+      },
+      {
+        "name": "Marigot Bay",
+        "description": "The island's most beautiful bay.",
+        "search": "Marigot Bay"
+      },
+      {
+        "name": "Pigeon Island",
+        "description": "The park with the fort.",
+        "search": "Pigeon Island"
+      },
+      {
+        "name": "Soufrière",
+        "description": "The old French capital.",
+        "search": "Soufrière (Saint Lucia)"
+      },
+      {
+        "name": "Anse Chastanet",
+        "description": "Snorkelling beneath the Pitons.",
+        "search": "Anse Chastanet"
+      }
+    ],
+    "gettingAround": [
+      "Taxis and car with driver",
+      "Water taxis along the coast",
+      "Winding roads"
+    ],
+    "food": [
+      "Green fig and saltfish",
+      "Callaloo",
+      "Local rum"
+    ],
+    "tips": [
+      "The international airport is far from the north",
+      "Ideal for couples",
+      "Slow roads"
+    ]
+  },
+  "GD": {
+    "tagline": "The spice island, Grand Anse and the underwater sculpture park.",
+    "description": [
+      "Grenada is called the spice island for the nutmeg, cinnamon and cocoa grown on its hills.",
+      "Grand Anse is one of the most beautiful beaches in the Caribbean, while the underwater sculpture park in Moliniere Bay is a unique experience for snorkelling and diving.",
+      "St. George's, with its horseshoe-shaped harbour, the waterfalls in the forest and the islands of Carriacou and Petite Martinique complete the trip.",
+      "Ideal for authentic beach stays of 7–10 days."
+    ],
+    "facts": {
+      "capital": "St. George's",
+      "languages": "English",
+      "currency": "East Caribbean dollar (XCD)",
+      "timezone": "5 hours behind Italy (6 hours during Italian summer time)",
+      "flight": "With a stop in London",
+      "bestPeriod": "January–May",
+      "climate": "Tropical, on the edge of the hurricane belt",
+      "plugs": "Type G, 230 V: an adapter is needed",
+      "driving": "Drive on the left",
+      "documents": "Valid passport; usually no visa needed for tourism. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Grand Anse",
+        "description": "Two miles of white sand.",
+        "search": "Grand Anse Beach"
+      },
+      {
+        "name": "Underwater Sculpture Park",
+        "description": "Art beneath the waves.",
+        "search": "Grenada Underwater Sculpture Park"
+      },
+      {
+        "name": "St. George's",
+        "description": "The horseshoe-shaped harbour.",
+        "search": "St. George's (Grenada)"
+      },
+      {
+        "name": "Carriacou",
+        "description": "The quiet island.",
+        "search": "Carriacou"
+      },
+      {
+        "name": "Annandale Falls",
+        "description": "Waterfalls in the forest.",
+        "search": "Annandale Falls"
+      },
+      {
+        "name": "Belmont Estate",
+        "description": "A cocoa and spice plantation.",
+        "search": "Belmont Estate"
+      }
+    ],
+    "gettingAround": [
+      "Taxis and minibuses",
+      "Ferries to Carriacou",
+      "Hire car"
+    ],
+    "food": [
+      "Oil down, the national dish",
+      "Grenada chocolate",
+      "Local spices"
+    ],
+    "tips": [
+      "Great value for money for the Caribbean",
+      "Authentic atmosphere",
+      "Narrow roads"
+    ]
+  },
+  "DM": {
+    "tagline": "The nature island of the Caribbean: forests, hot springs and whales.",
+    "description": [
+      "Dominica is not an island of white beaches but a natural paradise: rainforests, waterfalls, hot springs and a boiling lake.",
+      "Morne Trois Pitons National Park, a UNESCO World Heritage Site, is home to the Boiling Lake and the Emerald Pool; the Waitukubuli is the first long-distance trail in the Caribbean.",
+      "It is one of the few places in the world where sperm whales live close to the coast all year round.",
+      "Ideal for active travellers and nature lovers, 7 days."
+    ],
+    "facts": {
+      "capital": "Roseau",
+      "languages": "English; French Creole",
+      "currency": "East Caribbean dollar (XCD)",
+      "timezone": "5 hours behind Italy (6 hours during Italian summer time)",
+      "flight": "With stops via Antigua, Guadeloupe or Barbados",
+      "bestPeriod": "January–May",
+      "climate": "Rainy tropical",
+      "plugs": "Type D and G, 230 V: an adapter is needed",
+      "driving": "Drive on the left",
+      "documents": "Valid passport; usually no visa needed for tourism. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Boiling Lake",
+        "description": "The lake that boils.",
+        "search": "Boiling Lake"
+      },
+      {
+        "name": "Morne Trois Pitons",
+        "description": "A UNESCO-listed national park.",
+        "search": "Parco nazionale di Morne Trois Pitons"
+      },
+      {
+        "name": "Emerald Pool",
+        "description": "Waterfall and natural pool.",
+        "search": "Emerald Pool"
+      },
+      {
+        "name": "Champagne Reef",
+        "description": "Snorkelling among volcanic bubbles.",
+        "search": "Champagne Reef"
+      },
+      {
+        "name": "Trafalgar Falls",
+        "description": "Twin waterfalls.",
+        "search": "Trafalgar Falls"
+      },
+      {
+        "name": "Scotts Head",
+        "description": "Where the Atlantic and the Caribbean meet.",
+        "search": "Scotts Head"
+      }
+    ],
+    "gettingAround": [
+      "Hire car or car with driver",
+      "Guided excursions",
+      "Mountain roads"
+    ],
+    "food": [
+      "Callaloo",
+      "Fish and tropical fruit",
+      "Bush rum"
+    ],
+    "tips": [
+      "Hiking boots are essential",
+      "Few sandy beaches",
+      "Sperm whale watching all year round"
+    ]
+  },
+  "KN": {
+    "tagline": "Colonial fortresses, plantations and two peaceful islands.",
+    "description": [
+      "Saint Kitts and Nevis is a state of two volcanic islands with a relaxed atmosphere and a long colonial history.",
+      "Brimstone Hill Fortress, a UNESCO World Heritage Site, dominates the coast; the scenic train along the old sugar railway offers views over the island.",
+      "Nevis, reached by ferry, is even quieter, with hotels set in old plantations and Pinney's Beach.",
+      "Ideal for 7-day relaxing stays."
+    ],
+    "facts": {
+      "capital": "Basseterre",
+      "languages": "English",
+      "currency": "East Caribbean dollar (XCD)",
+      "timezone": "5 hours behind Italy (6 hours during Italian summer time)",
+      "flight": "With one stop in the United States or via Antigua",
+      "bestPeriod": "December–April",
+      "climate": "Tropical",
+      "plugs": "Type A, B, D and G, 230 V: a universal adapter is useful",
+      "driving": "Drive on the left",
+      "documents": "Valid passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Brimstone Hill",
+        "description": "The UNESCO-listed fortress.",
+        "search": "Fortezza di Brimstone Hill"
+      },
+      {
+        "name": "Nevis",
+        "description": "The sister island.",
+        "search": "Nevis"
+      },
+      {
+        "name": "St. Kitts Scenic Railway",
+        "description": "The sugar train.",
+        "search": "St. Kitts Scenic Railway"
+      },
+      {
+        "name": "Basseterre",
+        "description": "The Circus and Independence Square.",
+        "search": "Basseterre"
+      },
+      {
+        "name": "Pinney's Beach",
+        "description": "Nevis's beach.",
+        "search": "Pinney's Beach"
+      },
+      {
+        "name": "Cockleshell Bay",
+        "description": "Views of Nevis.",
+        "search": "Cockleshell Bay"
+      }
+    ],
+    "gettingAround": [
+      "Taxis and hire cars",
+      "Ferry between the islands",
+      "Scenic train"
+    ],
+    "food": [
+      "Stewed saltfish",
+      "Goat water",
+      "Local rum"
+    ],
+    "tips": [
+      "Peaceful atmosphere",
+      "Medium to high prices",
+      "Green monkeys are a common sight"
+    ]
+  },
+  "VC": {
+    "tagline": "The Grenadines: dream islands, sailing and the Tobago Cays lagoon.",
+    "description": [
+      "Saint Vincent and the Grenadines comprises a large volcanic island and a chain of small islands considered among the most beautiful in the Caribbean.",
+      "The Tobago Cays, a marine park of islets and lagoon, are perfect for swimming with turtles; Bequia, Mustique and Union Island are chic, peaceful destinations.",
+      "Saint Vincent offers La Soufrière volcano, historic botanical gardens and waterfalls in the forest.",
+      "Ideal for catamaran cruises and exclusive stays of 7–10 days."
+    ],
+    "facts": {
+      "capital": "Kingstown",
+      "languages": "English",
+      "currency": "East Caribbean dollar (XCD)",
+      "timezone": "5 hours behind Italy (6 hours during Italian summer time)",
+      "flight": "With stops via Barbados or Saint Lucia",
+      "bestPeriod": "December–May",
+      "climate": "Tropical",
+      "plugs": "Type G, 230 V: an adapter is needed",
+      "driving": "Drive on the left",
+      "documents": "Valid passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Tobago Cays",
+        "description": "Lagoon and turtles.",
+        "search": "Tobago Cays"
+      },
+      {
+        "name": "Bequia",
+        "description": "The sailors' island.",
+        "search": "Bequia"
+      },
+      {
+        "name": "Mustique",
+        "description": "The exclusive island.",
+        "search": "Mustique"
+      },
+      {
+        "name": "La Soufrière",
+        "description": "Saint Vincent's volcano.",
+        "search": "La Soufrière (Saint Vincent)"
+      },
+      {
+        "name": "Union Island",
+        "description": "Kitesurfing and the Grenadines' port.",
+        "search": "Union Island"
+      },
+      {
+        "name": "Kingstown Botanical Gardens",
+        "description": "One of the oldest in the Americas.",
+        "search": "Giardino botanico di Saint Vincent"
+      }
+    ],
+    "gettingAround": [
+      "Sailing boat or catamaran",
+      "Ferries and domestic flights",
+      "Water taxis"
+    ],
+    "food": [
+      "Fish and lobster",
+      "Breadfruit",
+      "Local rum"
+    ],
+    "tips": [
+      "Ideal by boat",
+      "Connections involve stops",
+      "High prices on Mustique"
+    ]
+  },
+  "BL": {
+    "tagline": "The chicest island of the French Caribbean.",
+    "description": [
+      "Saint-Barthélemy, known as St. Barth, is a small French island in the Caribbean, synonymous with understated luxury, exclusive villas and yachts.",
+      "The beaches of Saline, Gouverneur and Colombier are among the most beautiful and peaceful, while Gustavia has boutiques and refined restaurants.",
+      "The atmosphere is French, elegant and safe, with top-class cuisine.",
+      "Ideal for honeymoons and luxury stays, often combined with Saint-Martin."
+    ],
+    "facts": {
+      "capital": "Gustavia",
+      "languages": "French",
+      "currency": "Euro (EUR)",
+      "timezone": "5 hours behind Italy (6 hours during Italian summer time)",
+      "flight": "Via Saint-Martin or Guadeloupe on small aircraft",
+      "bestPeriod": "December–April",
+      "climate": "Tropical",
+      "plugs": "Type C and E, 220 V",
+      "driving": "Drive on the right",
+      "documents": "Valid identity card or passport (French territory); check the documents needed for stopover countries. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Gustavia",
+        "description": "The harbour and boutiques.",
+        "search": "Gustavia"
+      },
+      {
+        "name": "Saline Beach",
+        "description": "A wild beach.",
+        "search": "Saint-Barthélemy"
+      },
+      {
+        "name": "Anse de Colombier",
+        "description": "Reached on foot or by boat.",
+        "search": "Anse de Colombier"
+      },
+      {
+        "name": "Gouverneur",
+        "description": "A beach among the hills.",
+        "search": "Anse du Gouverneur"
+      },
+      {
+        "name": "Saint-Jean",
+        "description": "The beach near the airport.",
+        "search": "Saint-Jean (Saint-Barthélemy)"
+      },
+      {
+        "name": "St. Barth airport",
+        "description": "A spectacular landing.",
+        "search": "Aeroporto di Saint-Barthélemy"
+      }
+    ],
+    "gettingAround": [
+      "Hire car",
+      "Boats",
+      "Taxis"
+    ],
+    "food": [
+      "French and Creole cuisine",
+      "Fish and lobster",
+      "French wines"
+    ],
+    "tips": [
+      "Prices among the highest in the Caribbean",
+      "Book well in advance for Christmas and New Year",
+      "An adrenaline-filled landing"
+    ]
+  },
+  "SX": {
+    "tagline": "One island, two nations: beaches, shopping and planes over the beach.",
+    "description": [
+      "Saint-Martin/Sint Maarten is an island divided between France and the Netherlands, with two different souls and an open border.",
+      "Maho Beach is world-famous for the planes landing a few metres above the bathers; Orient Bay and the French coast offer beaches and gastronomy.",
+      "Philipsburg is a cruise port with duty-free shops, while Grand Case is the gastronomic capital of the Caribbean.",
+      "Ideal for 7-day beach holidays or as a base for St. Barth and Anguilla."
+    ],
+    "facts": {
+      "capital": "Philipsburg (Dutch side); Marigot (French side)",
+      "languages": "Dutch, French and English",
+      "currency": "Caribbean guilder on the Dutch side, euro on the French side; dollars accepted",
+      "timezone": "5 hours behind Italy (6 hours during Italian summer time)",
+      "flight": "With one stop or flights via Paris",
+      "bestPeriod": "December–April",
+      "climate": "Tropical; hurricane season from June to November",
+      "plugs": "Type A, B, C and F (110/220 V): an adapter is useful",
+      "driving": "Drive on the right",
+      "documents": "Passport; check the documents needed for stopover countries. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Maho Beach",
+        "description": "Planes over the beach.",
+        "search": "Maho Beach"
+      },
+      {
+        "name": "Orient Bay",
+        "description": "The French beach.",
+        "search": "Orient Bay"
+      },
+      {
+        "name": "Grand Case",
+        "description": "The gastronomic capital.",
+        "search": "Grand Case"
+      },
+      {
+        "name": "Philipsburg",
+        "description": "The harbour and Front Street.",
+        "search": "Philipsburg"
+      },
+      {
+        "name": "Pinel Island",
+        "description": "An islet and snorkelling.",
+        "search": "Île Pinel"
+      },
+      {
+        "name": "Marigot",
+        "description": "The market and the fort.",
+        "search": "Marigot (Saint-Martin)"
+      }
+    ],
+    "gettingAround": [
+      "Hire car",
+      "Taxis",
+      "Ferries to Anguilla and St. Barth"
+    ],
+    "food": [
+      "Grand Case lolos (barbecue stands)",
+      "French cuisine",
+      "Guavaberry liqueur"
+    ],
+    "tips": [
+      "Two currencies and two plug types",
+      "Crowded on cruise-ship days",
+      "A great base for the nearby islands"
+    ]
+  },
+  "AI": {
+    "tagline": "Dazzling white-sand beaches and quiet luxury.",
+    "description": [
+      "Anguilla is a small, flat British coral island in the Caribbean, surrounded by more than thirty beaches of dazzling white sand.",
+      "Shoal Bay and Meads Bay are among the most beautiful beaches in the Caribbean; the island is known for exclusive resorts and excellent food.",
+      "The atmosphere is quiet and discreet, far from the cruise ships.",
+      "Ideal for honeymoons and luxury stays, often via Saint-Martin."
+    ],
+    "facts": {
+      "capital": "The Valley",
+      "languages": "English",
+      "currency": "East Caribbean dollar (XCD); US dollars accepted",
+      "timezone": "5 hours behind Italy (6 hours during Italian summer time)",
+      "flight": "Via Saint-Martin by ferry or small aircraft",
+      "bestPeriod": "December–April",
+      "climate": "Dry tropical",
+      "plugs": "Type A and B, 110 V: an adapter is needed",
+      "driving": "Drive on the left",
+      "documents": "Valid passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Shoal Bay",
+        "description": "One of the most beautiful beaches in the Caribbean.",
+        "search": "Shoal Bay East"
+      },
+      {
+        "name": "Meads Bay",
+        "description": "Resorts and sunsets.",
+        "search": "Meads Bay"
+      },
+      {
+        "name": "Rendezvous Bay",
+        "description": "Views of Saint-Martin.",
+        "search": "Rendezvous Bay (Anguilla)"
+      },
+      {
+        "name": "Sandy Island",
+        "description": "A sandy islet.",
+        "search": "Sandy Island (Anguilla)"
+      },
+      {
+        "name": "Little Bay",
+        "description": "A cove among the cliffs.",
+        "search": "Anguilla"
+      },
+      {
+        "name": "Prickly Pear Cays",
+        "description": "Snorkelling and picnics.",
+        "search": "Prickly Pear Cays"
+      }
+    ],
+    "gettingAround": [
+      "Hire car",
+      "Taxis",
+      "Boats to the islets"
+    ],
+    "food": [
+      "Lobster and fish",
+      "Gourmet cuisine",
+      "Rum punch"
+    ],
+    "tips": [
+      "Very high prices",
+      "A discreet atmosphere",
+      "Ferry from Saint-Martin"
+    ]
   }
 }

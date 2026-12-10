@@ -2405,5 +2405,3000 @@
       "An expensive destination.",
       "Very safe and suitable for families."
     ]
+  },
+  "TC": {
+    "moreDescription": [
+      "The Turks and Caicos are low-lying islands with one of the most beautiful beaches in the world, Grace Bay on Providenciales, turquoise lagoons such as Chalk Sound, and coral reefs. Luxury and tranquillity. Best season from December to April; humpback whales from January to March."
+    ],
+    "areas": [
+      {
+        "name": "Providenciales",
+        "description": "Grace Bay, Chalk Sound, Long Bay for kitesurfing, and the reef.",
+        "highlights": [
+          "Grace Bay",
+          "Chalk Sound",
+          "Long Bay",
+          "Smith's Reef"
+        ],
+        "seasons": "OOOOOBBBDDBO",
+        "seasonNote": "December to April."
+      },
+      {
+        "name": "Grand Turk and the smaller islands",
+        "description": "The historic capital, whales and the iguana islands.",
+        "highlights": [
+          "Grand Turk",
+          "Whales",
+          "Iguana Island"
+        ],
+        "seasons": "OOOOOBBBDDBO",
+        "seasonNote": "Whales from January to March."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Snorkelling at Grace Bay",
+        "description": "A reef close to the shore."
+      },
+      {
+        "name": "Whales at Grand Turk",
+        "description": "From January to March."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Turks and Caicos",
+        "days": 8,
+        "route": "Providenciales (8)",
+        "description": "December to April.",
+        "plan": [
+          {
+            "t": "Arrival in Providenciales",
+            "a": [
+              "volo|Flight to Providenciales via Miami or London||",
+              "transfer|Hotel transfer||Providenciales",
+              "alloggio|Resort on Grace Bay||Providenciales",
+              "attivita|Grace Bay||Providenciales"
+            ]
+          },
+          {
+            "t": "Providenciales",
+            "a": [
+              "traghetto|Little Water Cay iguanas and snorkelling||Providenciales"
+            ]
+          },
+          {
+            "t": "Providenciales",
+            "a": [
+              "attivita|Smith's Reef||Providenciales"
+            ]
+          },
+          {
+            "t": "Providenciales",
+            "a": [
+              "attivita|Chalk Sound by kayak||Providenciales"
+            ]
+          },
+          {
+            "t": "Providenciales",
+            "a": [
+              "attivita|Long Bay Beach||Providenciales"
+            ]
+          },
+          {
+            "t": "Providenciales",
+            "a": [
+              "attivita|Thursday Fish Fry||Providenciales"
+            ]
+          },
+          {
+            "t": "Providenciales",
+            "a": [
+              "attivita|Relaxation||Providenciales"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Turks and Caicos for families",
+        "days": 8,
+        "route": "Grace Bay (8)",
+        "description": "Shallow, crystal-clear water, resorts with kids' clubs and snorkelling at Smith's Reef.",
+        "plan": [
+          {
+            "t": "Arrival in Providenciales",
+            "a": [
+              "volo|Flight to Providenciales||",
+              "transfer|Hotel transfer||Providenciales",
+              "alloggio|Family resort||Providenciales",
+              "attivita|Grace Bay||Providenciales"
+            ]
+          },
+          {
+            "t": "Providenciales",
+            "a": [
+              "attivita|Beach||Providenciales"
+            ]
+          },
+          {
+            "t": "Providenciales",
+            "a": [
+              "traghetto|Iguanas||Providenciales"
+            ]
+          },
+          {
+            "t": "Providenciales",
+            "a": [
+              "attivita|Chalk Sound||Providenciales"
+            ]
+          },
+          {
+            "t": "Providenciales",
+            "a": [
+              "attivita|Snorkelling||Providenciales"
+            ]
+          },
+          {
+            "t": "Providenciales",
+            "a": [
+              "attivita|Relaxation||Providenciales"
+            ]
+          },
+          {
+            "t": "Providenciales",
+            "a": [
+              "attivita|Last day||Providenciales"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Remote islands",
+        "days": 10,
+        "route": "Providenciales (4) → Middle Caicos (2) → Grand Turk (3)",
+        "description": "Caves, empty beaches and humpback whales from January to April.",
+        "plan": [
+          {
+            "t": "Arrival in Providenciales",
+            "a": [
+              "volo|Flight to Providenciales||",
+              "transfer|Hotel transfer||Providenciales",
+              "alloggio|Resort||Providenciales",
+              "attivita|Grace Bay||Providenciales"
+            ]
+          },
+          {
+            "t": "Providenciales",
+            "a": [
+              "traghetto|Iguanas||Providenciales"
+            ]
+          },
+          {
+            "t": "Providenciales",
+            "a": [
+              "attivita|Chalk Sound||Providenciales"
+            ]
+          },
+          {
+            "t": "Providenciales",
+            "a": [
+              "attivita|Relaxation||Providenciales"
+            ]
+          },
+          {
+            "t": "Middle Caicos",
+            "a": [
+              "traghetto|Transfer to Middle Caicos||Middle Caicos",
+              "alloggio|Lodge||Middle Caicos",
+              "attivita|Mudjin Harbour||Middle Caicos"
+            ]
+          },
+          {
+            "t": "Middle Caicos",
+            "a": [
+              "attivita|Conch Bar Caves||Middle Caicos"
+            ]
+          },
+          {
+            "t": "Grand Turk",
+            "a": [
+              "volo|Transfer to Grand Turk||Grand Turk",
+              "alloggio|Hotel||Grand Turk",
+              "attivita|Cockburn Town||Grand Turk"
+            ]
+          },
+          {
+            "t": "Grand Turk",
+            "a": [
+              "attivita|Humpback whales (January–April)||Grand Turk"
+            ]
+          },
+          {
+            "t": "Grand Turk",
+            "a": [
+              "attivita|Relaxation||Grand Turk"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "A British territory; flights via the United States (ESTA) or London.",
+      "A very expensive destination.",
+      "Hurricane insurance from June to November."
+    ]
+  },
+  "VG": {
+    "moreDescription": [
+      "The British Virgin Islands are the sailing capital of the Caribbean: dozens of islands close together, sheltered bays and constant trade winds, ideal for a catamaran charter. Don't miss The Baths on Virgin Gorda and the beach bars of Jost Van Dyke. Best season from December to April."
+    ],
+    "areas": [
+      {
+        "name": "Tortola and Jost Van Dyke",
+        "description": "Charter bases, Cane Garden Bay and the Soggy Dollar Bar.",
+        "highlights": [
+          "Cane Garden Bay",
+          "White Bay",
+          "Soggy Dollar Bar"
+        ],
+        "seasons": "OOOOOBBBDDBO",
+        "seasonNote": "December to April."
+      },
+      {
+        "name": "Virgin Gorda and Anegada",
+        "description": "The Baths with its granite boulders, and flat Anegada with lobsters and deserted beaches.",
+        "highlights": [
+          "The Baths",
+          "Devil's Bay",
+          "Anegada"
+        ],
+        "seasons": "OOOOOBBBDDBO",
+        "seasonNote": "December to April."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Catamaran cruise",
+        "description": "A week with or without a skipper."
+      },
+      {
+        "name": "The Baths",
+        "description": "A trail among boulders and natural pools."
+      },
+      {
+        "name": "Snorkelling at The Indians",
+        "description": "Rocky pinnacles full of fish."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Sailing in the BVI",
+        "days": 9,
+        "route": "Tortola → 7-night cruise among the islands",
+        "description": "December to April.",
+        "plan": [
+          {
+            "t": "Arrival in Tortola",
+            "a": [
+              "volo|Flight to Tortola via Antigua or Puerto Rico||",
+              "transfer|Hotel transfer||Tortola",
+              "alloggio|Boarding the catamaran||Tortola",
+              "attivita|Road Town||Tortola"
+            ]
+          },
+          {
+            "t": "Norman Island",
+            "a": [
+              "traghetto|Norman Island caves||Norman Island"
+            ]
+          },
+          {
+            "t": "Virgin Gorda",
+            "a": [
+              "traghetto|The Baths||Virgin Gorda"
+            ]
+          },
+          {
+            "t": "Anegada",
+            "a": [
+              "traghetto|Anegada and lobsters||Anegada"
+            ]
+          },
+          {
+            "t": "Jost Van Dyke",
+            "a": [
+              "traghetto|White Bay and the Soggy Dollar Bar||Jost Van Dyke"
+            ]
+          },
+          {
+            "t": "Cooper Island",
+            "a": [
+              "traghetto|Cooper Island||Cooper Island"
+            ]
+          },
+          {
+            "t": "Peter Island",
+            "a": [
+              "traghetto|Peter Island||Peter Island"
+            ]
+          },
+          {
+            "t": "Tortola",
+            "a": [
+              "traghetto|Disembarkation||Tortola"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Virgin Gorda",
+        "days": 8,
+        "route": "Tortola (1) → Virgin Gorda (6)",
+        "description": "The Baths, granite boulders on the beach, and charming resorts.",
+        "plan": [
+          {
+            "t": "Arrival in Tortola",
+            "a": [
+              "volo|Flight to Tortola||",
+              "transfer|Hotel transfer||Tortola",
+              "alloggio|Hotel||Tortola"
+            ]
+          },
+          {
+            "t": "Virgin Gorda",
+            "a": [
+              "traghetto|Transfer to Virgin Gorda||Virgin Gorda",
+              "alloggio|Resort on Virgin Gorda||Virgin Gorda",
+              "attivita|Beach||Virgin Gorda"
+            ]
+          },
+          {
+            "t": "Virgin Gorda",
+            "a": [
+              "attivita|The Baths and Devil's Bay||Virgin Gorda"
+            ]
+          },
+          {
+            "t": "Virgin Gorda",
+            "a": [
+              "attivita|Gorda Peak||Virgin Gorda"
+            ]
+          },
+          {
+            "t": "Virgin Gorda",
+            "a": [
+              "traghetto|Anegada||Virgin Gorda"
+            ]
+          },
+          {
+            "t": "Virgin Gorda",
+            "a": [
+              "attivita|Savannah Bay||Virgin Gorda"
+            ]
+          },
+          {
+            "t": "Virgin Gorda",
+            "a": [
+              "attivita|Relaxation||Virgin Gorda"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "BVI and USVI",
+        "days": 10,
+        "route": "St. Thomas (2) → St. John (3) → Tortola (1) → Jost Van Dyke (3)",
+        "description": "Neighbouring islands linked by ferries, with beach bars and snorkelling.",
+        "plan": [
+          {
+            "t": "Arrival in St. Thomas",
+            "a": [
+              "volo|Flight to St. Thomas via Miami||",
+              "transfer|Hotel transfer||St. Thomas",
+              "alloggio|Hotel||St. Thomas",
+              "attivita|Charlotte Amalie||St. Thomas"
+            ]
+          },
+          {
+            "t": "St. Thomas",
+            "a": [
+              "attivita|Magens Bay||St. Thomas"
+            ]
+          },
+          {
+            "t": "St. John",
+            "a": [
+              "traghetto|Transfer to St. John||St. John",
+              "alloggio|Hotel||St. John",
+              "attivita|Trunk Bay||St. John"
+            ]
+          },
+          {
+            "t": "St. John",
+            "a": [
+              "attivita|National Park trails||St. John"
+            ]
+          },
+          {
+            "t": "St. John",
+            "a": [
+              "attivita|Maho Bay and turtles||St. John"
+            ]
+          },
+          {
+            "t": "Tortola",
+            "a": [
+              "traghetto|Transfer to Tortola||Tortola",
+              "alloggio|Hotel||Tortola",
+              "attivita|Cane Garden Bay||Tortola"
+            ]
+          },
+          {
+            "t": "Jost Van Dyke",
+            "a": [
+              "traghetto|Transfer to Jost Van Dyke||Jost Van Dyke",
+              "alloggio|Guesthouse||Jost Van Dyke",
+              "attivita|White Bay||Jost Van Dyke"
+            ]
+          },
+          {
+            "t": "Jost Van Dyke",
+            "a": [
+              "attivita|Bubbly Pool||Jost Van Dyke"
+            ]
+          },
+          {
+            "t": "Jost Van Dyke",
+            "a": [
+              "attivita|Relaxation||Jost Van Dyke"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "A British territory; reached via Puerto Rico, Antigua or St. Thomas.",
+      "A bareboat charter requires a sailing licence or a sailing CV.",
+      "Hurricane insurance from June to November."
+    ]
+  },
+  "VI": {
+    "moreDescription": [
+      "The US Virgin Islands (St. Thomas, St. John, St. Croix) are US territory: St. John is largely national park with beaches such as Trunk Bay; St. Thomas has Charlotte Amalie and Magens Bay; St. Croix has a Danish atmosphere and Buck Island. Best season from December to April."
+    ],
+    "areas": [
+      {
+        "name": "St. Thomas and St. John",
+        "description": "Duty-free shopping, Magens Bay and St. John's national park with Trunk Bay.",
+        "highlights": [
+          "Magens Bay",
+          "Trunk Bay",
+          "Charlotte Amalie",
+          "Cinnamon Bay"
+        ],
+        "seasons": "OOOOOBBBDDBO",
+        "seasonNote": "December to April."
+      },
+      {
+        "name": "St. Croix",
+        "description": "Christiansted and Buck Island with its underwater trail.",
+        "highlights": [
+          "Christiansted",
+          "Buck Island",
+          "Frederiksted"
+        ],
+        "seasons": "OOOOOBBBDDBO",
+        "seasonNote": "December to April."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Trunk Bay underwater trail",
+        "description": "Snorkelling with underwater signs."
+      },
+      {
+        "name": "Buck Island",
+        "description": "A national monument with a coral reef."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Virgin Islands",
+        "days": 9,
+        "route": "St. Thomas (2) → St. John (4) → BVI by ferry (2)",
+        "description": "December to April.",
+        "plan": [
+          {
+            "t": "Arrival in St. Thomas",
+            "a": [
+              "volo|Flight to St. Thomas||",
+              "transfer|Hotel transfer||St. Thomas",
+              "alloggio|Hotel||St. Thomas",
+              "attivita|Charlotte Amalie||St. Thomas"
+            ]
+          },
+          {
+            "t": "St. Thomas",
+            "a": [
+              "attivita|Magens Bay||St. Thomas"
+            ]
+          },
+          {
+            "t": "St. John",
+            "a": [
+              "traghetto|Transfer to St. John||St. John",
+              "alloggio|Hotel||St. John",
+              "attivita|Trunk Bay||St. John"
+            ]
+          },
+          {
+            "t": "St. John",
+            "a": [
+              "attivita|Trunk Bay underwater trail||St. John"
+            ]
+          },
+          {
+            "t": "St. John",
+            "a": [
+              "attivita|Maho Bay||St. John"
+            ]
+          },
+          {
+            "t": "St. John",
+            "a": [
+              "attivita|Relaxation||St. John"
+            ]
+          },
+          {
+            "t": "Jost Van Dyke",
+            "a": [
+              "traghetto|Transfer to Jost Van Dyke||Jost Van Dyke",
+              "alloggio|Guesthouse in the BVI||Jost Van Dyke",
+              "attivita|White Bay||Jost Van Dyke"
+            ]
+          },
+          {
+            "t": "Jost Van Dyke",
+            "a": [
+              "attivita|Relaxation||Jost Van Dyke"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "St. Croix",
+        "days": 8,
+        "route": "Christiansted (7)",
+        "description": "The quietest of the US Virgin Islands, with Buck Island and Cruzan rum.",
+        "plan": [
+          {
+            "t": "Arrival in St. Croix",
+            "a": [
+              "volo|Flight to St. Croix||",
+              "transfer|Hotel transfer||St. Croix",
+              "alloggio|Hotel in Christiansted||St. Croix",
+              "attivita|Danish town||St. Croix"
+            ]
+          },
+          {
+            "t": "St. Croix",
+            "a": [
+              "traghetto|Buck Island Reef||St. Croix"
+            ]
+          },
+          {
+            "t": "St. Croix",
+            "a": [
+              "attivita|Frederiksted||St. Croix"
+            ]
+          },
+          {
+            "t": "St. Croix",
+            "a": [
+              "attivita|Cruzan rum||St. Croix"
+            ]
+          },
+          {
+            "t": "St. Croix",
+            "a": [
+              "attivita|Point Udall||St. Croix"
+            ]
+          },
+          {
+            "t": "St. Croix",
+            "a": [
+              "attivita|Bioluminescence||St. Croix"
+            ]
+          },
+          {
+            "t": "St. Croix",
+            "a": [
+              "attivita|Relaxation||St. Croix"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Sailing the Virgin Islands",
+        "days": 9,
+        "route": "St. Thomas (1) → catamaran (7)",
+        "description": "A week on a boat between the USVI and BVI, the easiest sailing area in the Caribbean.",
+        "plan": [
+          {
+            "t": "Arrival in St. Thomas",
+            "a": [
+              "volo|Flight to St. Thomas||",
+              "transfer|Hotel transfer||St. Thomas",
+              "alloggio|Boarding the catamaran||St. Thomas"
+            ]
+          },
+          {
+            "t": "St. John",
+            "a": [
+              "traghetto|St. John||St. John"
+            ]
+          },
+          {
+            "t": "Jost Van Dyke",
+            "a": [
+              "traghetto|Jost Van Dyke||Jost Van Dyke"
+            ]
+          },
+          {
+            "t": "Tortola",
+            "a": [
+              "traghetto|Cane Garden Bay||Tortola"
+            ]
+          },
+          {
+            "t": "Virgin Gorda",
+            "a": [
+              "traghetto|The Baths||Virgin Gorda"
+            ]
+          },
+          {
+            "t": "Norman Island",
+            "a": [
+              "traghetto|Norman Island||Norman Island"
+            ]
+          },
+          {
+            "t": "St. John",
+            "a": [
+              "traghetto|Maho Bay||St. John"
+            ]
+          },
+          {
+            "t": "St. Thomas",
+            "a": [
+              "traghetto|Disembarkation||St. Thomas"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "US entry rules apply: an ESTA is required.",
+      "The US dollar is used and driving is on the left.",
+      "Hurricane insurance from June to November."
+    ]
+  },
+  "AG": {
+    "moreDescription": [
+      "Antigua claims to have 365 beaches, one for every day of the year; together with Barbuda, its wild twin island, it offers luxury resorts, historic Nelson's Dockyard and the view from Shirley Heights. Famous for sailing (Antigua Sailing Week in April–May). Best season from December to April."
+    ],
+    "areas": [
+      {
+        "name": "Antigua",
+        "description": "Beaches such as Half Moon Bay and Dickenson Bay, Nelson's Dockyard and Shirley Heights.",
+        "highlights": [
+          "Nelson's Dockyard",
+          "Shirley Heights",
+          "Half Moon Bay",
+          "Devil's Bridge"
+        ],
+        "seasons": "OOOOOBBBDDBO",
+        "seasonNote": "December to April."
+      },
+      {
+        "name": "Barbuda",
+        "description": "Deserted pink beaches and the frigatebird colony.",
+        "highlights": [
+          "Pink beach",
+          "Frigatebird sanctuary"
+        ],
+        "seasons": "OOOOOBBBDDBO",
+        "seasonNote": "December to April."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Sunday at Shirley Heights",
+        "description": "Sunset with a steel band."
+      },
+      {
+        "name": "Trip to Barbuda",
+        "description": "Frigatebirds and pink beaches."
+      },
+      {
+        "name": "Antigua Sailing Week",
+        "description": "Regattas at the end of April."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Antigua",
+        "days": 8,
+        "route": "Resort on Antigua (7) → day trip to Barbuda",
+        "description": "December to April.",
+        "plan": [
+          {
+            "t": "Arrival in Antigua",
+            "a": [
+              "volo|Flight to Antigua||",
+              "transfer|Hotel transfer||Antigua",
+              "alloggio|Resort||Antigua",
+              "attivita|One of the 365 beaches||Antigua"
+            ]
+          },
+          {
+            "t": "Antigua",
+            "a": [
+              "attivita|Nelson's Dockyard and Shirley Heights at sunset||Antigua"
+            ]
+          },
+          {
+            "t": "Antigua",
+            "a": [
+              "traghetto|Round-the-island catamaran trip||Antigua"
+            ]
+          },
+          {
+            "t": "Antigua",
+            "a": [
+              "attivita|Half Moon Bay||Antigua"
+            ]
+          },
+          {
+            "t": "Antigua",
+            "a": [
+              "attivita|Stingray City||Antigua"
+            ]
+          },
+          {
+            "t": "Antigua",
+            "a": [
+              "attivita|Relaxation||Antigua"
+            ]
+          },
+          {
+            "t": "Barbuda",
+            "a": [
+              "traghetto|Day trip to Barbuda: Pink Beach and frigatebirds||Barbuda"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Antigua and Barbuda",
+        "days": 10,
+        "route": "Antigua (6) → Barbuda (3)",
+        "description": "A resort on Antigua's 365 beaches and a few nights in the absolute peace of Barbuda, with its frigatebird colony and pink beach.",
+        "plan": [
+          {
+            "t": "Arrival in Antigua",
+            "a": [
+              "volo|Flight to Antigua||",
+              "transfer|Hotel transfer||Antigua",
+              "alloggio|Resort||Antigua",
+              "attivita|Beach||Antigua"
+            ]
+          },
+          {
+            "t": "Antigua",
+            "a": [
+              "attivita|Nelson's Dockyard||Antigua"
+            ]
+          },
+          {
+            "t": "Antigua",
+            "a": [
+              "traghetto|Catamaran||Antigua"
+            ]
+          },
+          {
+            "t": "Antigua",
+            "a": [
+              "attivita|Half Moon Bay||Antigua"
+            ]
+          },
+          {
+            "t": "Antigua",
+            "a": [
+              "attivita|Relaxation||Antigua"
+            ]
+          },
+          {
+            "t": "Antigua",
+            "a": [
+              "attivita|Shirley Heights||Antigua"
+            ]
+          },
+          {
+            "t": "Barbuda",
+            "a": [
+              "traghetto|Transfer to Barbuda||Barbuda",
+              "alloggio|Lodge on Barbuda||Barbuda",
+              "attivita|Pink Sand Beach||Barbuda"
+            ]
+          },
+          {
+            "t": "Barbuda",
+            "a": [
+              "attivita|Frigatebird colony||Barbuda"
+            ]
+          },
+          {
+            "t": "Barbuda",
+            "a": [
+              "attivita|Relaxation||Barbuda"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Sailing from English Harbour",
+        "days": 9,
+        "route": "Antigua, Nelson's Dockyard (1) → catamaran cruise (7)",
+        "description": "A week on a skippered boat among Antigua's bays, setting off from Nelson's historic dockyard; perfect for groups of friends.",
+        "plan": [
+          {
+            "t": "Arrival in Antigua",
+            "a": [
+              "volo|Flight to Antigua||",
+              "transfer|Hotel transfer||Antigua",
+              "alloggio|Hotel in English Harbour||Antigua",
+              "attivita|Nelson's Dockyard||Antigua"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|Embarkation and Green Island||Antigua"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|Barbuda||Barbuda"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|Barbuda||Barbuda"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|Jolly Harbour||Antigua"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|Deep Bay||Antigua"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|Falmouth||Antigua"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|Disembarkation||Antigua"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa.",
+      "Flights via London.",
+      "Hurricane insurance from June to November."
+    ]
+  },
+  "LC": {
+    "moreDescription": [
+      "Saint Lucia is one of the most spectacular islands in the Caribbean thanks to the Pitons, two volcanic peaks by the sea: romantic resorts, the 'drive-in volcano' of Sulphur Springs with its mud, the rainforest and bays such as Marigot and Anse Chastanet. Very popular for honeymoons. Best season from December to April."
+    ],
+    "areas": [
+      {
+        "name": "Soufrière and the Pitons",
+        "description": "Resorts with views of the Pitons, Sulphur Springs, waterfalls and cocoa plantations.",
+        "highlights": [
+          "Pitons",
+          "Sulphur Springs",
+          "Anse Chastanet",
+          "Toraille Waterfall"
+        ],
+        "seasons": "OOOOOBBBDDBO",
+        "seasonNote": "December to April."
+      },
+      {
+        "name": "North (Rodney Bay, Pigeon Island)",
+        "description": "Beaches, Gros Islet nightlife and Pigeon Island park.",
+        "highlights": [
+          "Rodney Bay",
+          "Pigeon Island",
+          "Gros Islet Friday"
+        ],
+        "seasons": "OOOOOBBBDDBO",
+        "seasonNote": "December to April."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Mud bath at Sulphur Springs",
+        "description": "In the 'drive-in' volcano."
+      },
+      {
+        "name": "Trekking on Gros Piton",
+        "description": "A guided climb."
+      },
+      {
+        "name": "Cocoa and chocolate",
+        "description": "Soufrière's historic plantations."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Saint Lucia honeymoon",
+        "days": 10,
+        "route": "Soufrière (5) → Rodney Bay (4)",
+        "description": "December to April.",
+        "plan": [
+          {
+            "t": "Arrival in Soufrière",
+            "a": [
+              "volo|Flight to Saint Lucia||",
+              "transfer|Hotel transfer||Soufrière",
+              "alloggio|Resort with views of the Pitons||Soufrière",
+              "attivita|Pitons||Soufrière"
+            ]
+          },
+          {
+            "t": "Soufrière",
+            "a": [
+              "attivita|Sulphur Springs and mud baths||Soufrière"
+            ]
+          },
+          {
+            "t": "Soufrière",
+            "a": [
+              "traghetto|Catamaran beneath the Pitons||Soufrière"
+            ]
+          },
+          {
+            "t": "Soufrière",
+            "a": [
+              "attivita|Diamond Falls and romantic dinner||Soufrière"
+            ]
+          },
+          {
+            "t": "Soufrière",
+            "a": [
+              "attivita|Couples spa||Soufrière"
+            ]
+          },
+          {
+            "t": "Rodney Bay",
+            "a": [
+              "transfer|Transfer to Rodney Bay||Rodney Bay",
+              "alloggio|Resort in Rodney Bay||Rodney Bay",
+              "attivita|Beach||Rodney Bay"
+            ]
+          },
+          {
+            "t": "Rodney Bay",
+            "a": [
+              "attivita|Pigeon Island||Rodney Bay"
+            ]
+          },
+          {
+            "t": "Rodney Bay",
+            "a": [
+              "attivita|Gros Islet Friday Night||Rodney Bay"
+            ]
+          },
+          {
+            "t": "Rodney Bay",
+            "a": [
+              "attivita|Relaxation||Rodney Bay"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Saint Lucia adventure",
+        "days": 8,
+        "route": "Soufrière (7)",
+        "description": "Climbing Gros Piton, the drive-in volcano, mud baths and diving at Anse Chastanet.",
+        "plan": [
+          {
+            "t": "Arrival in Soufrière",
+            "a": [
+              "volo|Flight to Saint Lucia||",
+              "transfer|Hotel transfer||Soufrière",
+              "alloggio|Hotel||Soufrière",
+              "attivita|Pitons||Soufrière"
+            ]
+          },
+          {
+            "t": "Soufrière",
+            "a": [
+              "attivita|Gros Piton trek||Soufrière"
+            ]
+          },
+          {
+            "t": "Soufrière",
+            "a": [
+              "attivita|Zip line in the forest||Soufrière"
+            ]
+          },
+          {
+            "t": "Soufrière",
+            "a": [
+              "attivita|Sulphur Springs||Soufrière"
+            ]
+          },
+          {
+            "t": "Soufrière",
+            "a": [
+              "traghetto|Snorkelling||Soufrière"
+            ]
+          },
+          {
+            "t": "Soufrière",
+            "a": [
+              "attivita|Kayaking||Soufrière"
+            ]
+          },
+          {
+            "t": "Soufrière",
+            "a": [
+              "attivita|Relaxation||Soufrière"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Saint Lucia and Martinique",
+        "days": 11,
+        "route": "Martinique (4) → ferry → Saint Lucia (6)",
+        "description": "The French and English Antilles in a single trip, linked by a fast ferry.",
+        "plan": [
+          {
+            "t": "Arrival in Martinique",
+            "a": [
+              "volo|Flight to Fort-de-France via Paris||",
+              "transfer|Hotel transfer||Martinique",
+              "alloggio|Hotel in Les Trois-Îlets||Martinique",
+              "attivita|Beach||Martinique"
+            ]
+          },
+          {
+            "t": "Martinique",
+            "a": [
+              "attivita|Saint-Pierre and Mont Pelée||Martinique"
+            ]
+          },
+          {
+            "t": "Martinique",
+            "a": [
+              "attivita|Rhum agricole distilleries||Martinique"
+            ]
+          },
+          {
+            "t": "Martinique",
+            "a": [
+              "attivita|Les Salines||Martinique"
+            ]
+          },
+          {
+            "t": "Saint Lucia",
+            "a": [
+              "traghetto|Transfer to Saint Lucia||Saint Lucia",
+              "alloggio|Resort in Soufrière||Saint Lucia",
+              "attivita|Pitons||Saint Lucia"
+            ]
+          },
+          {
+            "t": "Saint Lucia",
+            "a": [
+              "attivita|Sulphur Springs||Saint Lucia"
+            ]
+          },
+          {
+            "t": "Saint Lucia",
+            "a": [
+              "traghetto|Catamaran||Saint Lucia"
+            ]
+          },
+          {
+            "t": "Saint Lucia",
+            "a": [
+              "attivita|Diamond Falls||Saint Lucia"
+            ]
+          },
+          {
+            "t": "Saint Lucia",
+            "a": [
+              "attivita|Relaxation||Saint Lucia"
+            ]
+          },
+          {
+            "t": "Saint Lucia",
+            "a": [
+              "attivita|Last day||Saint Lucia"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa.",
+      "The international airport is in the south, over an hour from the northern resorts: plan transfers carefully.",
+      "Winding roads: a driver is best."
+    ]
+  },
+  "GD": {
+    "moreDescription": [
+      "Grenada is the 'spice island': nutmeg, cocoa, waterfalls in the forest, Grand Anse beach and the world's first underwater sculpture park. The Grenadine islands of Carriacou and Petite Martinique are small and authentic. Best season from January to May."
+    ],
+    "areas": [
+      {
+        "name": "Grenada",
+        "description": "St. George's with its horseshoe-shaped harbour, Grand Anse, the spice and cocoa plantations and the waterfalls.",
+        "highlights": [
+          "St. George's",
+          "Grand Anse",
+          "Underwater Sculpture Park",
+          "Belmont Estate",
+          "Annandale Falls"
+        ],
+        "seasons": "OOOOOBDDDDBB",
+        "seasonNote": "January to May; further south, rarely hit by hurricanes but not immune."
+      },
+      {
+        "name": "Carriacou",
+        "description": "A quiet island with Sandy Island and a tradition of wooden boat building.",
+        "highlights": [
+          "Sandy Island",
+          "Paradise Beach"
+        ],
+        "seasons": "OOOOOBDDDDBB",
+        "seasonNote": "January to May."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Snorkelling among the underwater sculptures",
+        "description": "In Molinere Bay."
+      },
+      {
+        "name": "Spice and chocolate tour",
+        "description": "Belmont Estate and the bean-to-bar chocolate factories."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Grenada and Carriacou",
+        "days": 10,
+        "route": "Grenada (6) → Carriacou (3)",
+        "description": "January to May.",
+        "plan": [
+          {
+            "t": "Arrival in Grenada",
+            "a": [
+              "volo|Flight to Grenada||",
+              "transfer|Hotel transfer||Grenada",
+              "alloggio|Hotel on Grand Anse||Grenada",
+              "attivita|Beach||Grenada"
+            ]
+          },
+          {
+            "t": "Grenada",
+            "a": [
+              "attivita|St. George's and the fort||Grenada"
+            ]
+          },
+          {
+            "t": "Grenada",
+            "a": [
+              "attivita|Spice and chocolate plantation||Grenada"
+            ]
+          },
+          {
+            "t": "Grenada",
+            "a": [
+              "attivita|Grand Etang and waterfalls||Grenada"
+            ]
+          },
+          {
+            "t": "Grenada",
+            "a": [
+              "traghetto|Underwater sculpture park||Grenada"
+            ]
+          },
+          {
+            "t": "Grenada",
+            "a": [
+              "attivita|Relaxation||Grenada"
+            ]
+          },
+          {
+            "t": "Carriacou",
+            "a": [
+              "traghetto|Transfer to Carriacou||Carriacou",
+              "alloggio|Guesthouse||Carriacou",
+              "attivita|Paradise Beach||Carriacou"
+            ]
+          },
+          {
+            "t": "Carriacou",
+            "a": [
+              "attivita|Sandy Island||Carriacou"
+            ]
+          },
+          {
+            "t": "Carriacou",
+            "a": [
+              "attivita|Relaxation||Carriacou"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Grenada spices and diving",
+        "days": 8,
+        "route": "Grand Anse (7)",
+        "description": "The underwater sculpture park, waterfalls and nutmeg plantations; Grand Anse beach is right on the doorstep.",
+        "plan": [
+          {
+            "t": "Arrival in Grenada",
+            "a": [
+              "volo|Flight to Grenada||",
+              "transfer|Hotel transfer||Grenada",
+              "alloggio|Hotel on Grand Anse||Grenada",
+              "attivita|Beach||Grenada"
+            ]
+          },
+          {
+            "t": "Grenada",
+            "a": [
+              "attivita|St. George's||Grenada"
+            ]
+          },
+          {
+            "t": "Grenada",
+            "a": [
+              "traghetto|Sculpture park||Grenada"
+            ]
+          },
+          {
+            "t": "Grenada",
+            "a": [
+              "attivita|Bianca C wreck||Grenada"
+            ]
+          },
+          {
+            "t": "Grenada",
+            "a": [
+              "attivita|Spices and chocolate||Grenada"
+            ]
+          },
+          {
+            "t": "Grenada",
+            "a": [
+              "attivita|Grand Etang||Grenada"
+            ]
+          },
+          {
+            "t": "Grenada",
+            "a": [
+              "attivita|Relaxation||Grenada"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The Grenadines by boat",
+        "days": 10,
+        "route": "Grenada (2) → catamaran to the Tobago Cays (7)",
+        "description": "A week-long cruise north through Carriacou, Union and the Tobago Cays.",
+        "plan": [
+          {
+            "t": "Arrival in Grenada",
+            "a": [
+              "volo|Flight to Grenada||",
+              "transfer|Hotel transfer||Grenada",
+              "alloggio|Hotel||Grenada",
+              "attivita|Grand Anse||Grenada"
+            ]
+          },
+          {
+            "t": "Grenada",
+            "a": [
+              "attivita|St. George's||Grenada"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|Embarkation and Carriacou||Carriacou"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|Union Island||Union Island"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|Tobago Cays and turtles||Tobago Cays"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|Mayreau||Mayreau"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|Bequia||Bequia"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|Mustique||Mustique"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|Disembarkation||Union Island"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa.",
+      "Flights via London or nearby islands.",
+      "Great for travellers looking for the authentic Caribbean."
+    ]
+  },
+  "DM": {
+    "moreDescription": [
+      "Dominica is the nature island of the Caribbean: rainforest, volcanoes, waterfalls, hot springs, the Boiling Lake and sperm whales resident offshore all year round. Few white-sand beaches but excellent diving and trekking. Best season from January to May."
+    ],
+    "areas": [
+      {
+        "name": "Morne Trois Pitons",
+        "description": "A UNESCO-listed park with the Boiling Lake, the Emerald Pool and Trafalgar Falls.",
+        "highlights": [
+          "Boiling Lake",
+          "Emerald Pool",
+          "Trafalgar Falls",
+          "Titou Gorge"
+        ],
+        "seasons": "OOOOOBDDDDBB",
+        "seasonNote": "January to May."
+      },
+      {
+        "name": "South-west coast",
+        "description": "Champagne Reef with its volcanic bubbles and Scotts Head; sperm whales offshore.",
+        "highlights": [
+          "Champagne Reef",
+          "Scotts Head",
+          "Sperm whales"
+        ],
+        "seasons": "OOOOOBDDDDBB",
+        "seasonNote": "Sperm whales all year round, best from November to March."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Trek to the Boiling Lake",
+        "description": "A full day in the forest and the Valley of Desolation."
+      },
+      {
+        "name": "Swimming with sperm whales",
+        "description": "With special permits."
+      },
+      {
+        "name": "Snorkelling at Champagne Reef",
+        "description": "Among bubbles of volcanic gas."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Nature in Dominica",
+        "days": 8,
+        "route": "Roseau (3) → the north and Portsmouth (4)",
+        "description": "January to May.",
+        "plan": [
+          {
+            "t": "Arrival in Roseau",
+            "a": [
+              "volo|Flight to Dominica via Antigua or Barbados||",
+              "transfer|Hotel transfer||Roseau",
+              "alloggio|Eco-lodge near Roseau||Roseau",
+              "attivita|Roseau||Roseau"
+            ]
+          },
+          {
+            "t": "Roseau",
+            "a": [
+              "attivita|Trafalgar Falls and hot springs||Roseau"
+            ]
+          },
+          {
+            "t": "Roseau",
+            "a": [
+              "attivita|Trek to the Boiling Lake||Roseau"
+            ]
+          },
+          {
+            "t": "Portsmouth",
+            "a": [
+              "transfer|Transfer to Portsmouth||Portsmouth",
+              "alloggio|Lodge||Portsmouth",
+              "attivita|North coast||Portsmouth"
+            ]
+          },
+          {
+            "t": "Portsmouth",
+            "a": [
+              "traghetto|Indian River by boat||Portsmouth"
+            ]
+          },
+          {
+            "t": "Portsmouth",
+            "a": [
+              "attivita|Kalinago Territory||Portsmouth"
+            ]
+          },
+          {
+            "t": "Portsmouth",
+            "a": [
+              "attivita|Relaxation||Portsmouth"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Dominica and Guadeloupe",
+        "days": 11,
+        "route": "Guadeloupe (4) → ferry → Dominica (6)",
+        "description": "A sea-linked combination with the French Antilles: beaches in Guadeloupe, waterfalls and hot springs in Dominica.",
+        "plan": [
+          {
+            "t": "Arrival in Guadeloupe",
+            "a": [
+              "volo|Flight to Pointe-à-Pitre via Paris||",
+              "transfer|Hotel transfer||Guadeloupe",
+              "alloggio|Hotel in Sainte-Anne||Guadeloupe",
+              "attivita|Beach||Guadeloupe"
+            ]
+          },
+          {
+            "t": "Guadeloupe",
+            "a": [
+              "attivita|Basse-Terre and the Carbet Falls||Guadeloupe"
+            ]
+          },
+          {
+            "t": "Guadeloupe",
+            "a": [
+              "attivita|Cousteau Reserve||Guadeloupe"
+            ]
+          },
+          {
+            "t": "Guadeloupe",
+            "a": [
+              "attivita|Relaxation||Guadeloupe"
+            ]
+          },
+          {
+            "t": "Dominica",
+            "a": [
+              "traghetto|Transfer to Dominica||Dominica",
+              "alloggio|Eco-lodge||Dominica",
+              "attivita|Roseau||Dominica"
+            ]
+          },
+          {
+            "t": "Dominica",
+            "a": [
+              "attivita|Trafalgar Falls||Dominica"
+            ]
+          },
+          {
+            "t": "Dominica",
+            "a": [
+              "attivita|Boiling Lake||Dominica"
+            ]
+          },
+          {
+            "t": "Dominica",
+            "a": [
+              "attivita|Champagne Reef||Dominica"
+            ]
+          },
+          {
+            "t": "Dominica",
+            "a": [
+              "attivita|Indian River||Dominica"
+            ]
+          },
+          {
+            "t": "Dominica",
+            "a": [
+              "attivita|Relaxation||Dominica"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Whales and diving",
+        "days": 8,
+        "route": "Roseau and Soufrière (7)",
+        "description": "Sperm whales resident all year off Roseau and diving at Champagne Reef among volcanic bubbles.",
+        "plan": [
+          {
+            "t": "Arrival in Roseau",
+            "a": [
+              "volo|Flight to Dominica||",
+              "transfer|Hotel transfer||Roseau",
+              "alloggio|Dive resort||Roseau",
+              "attivita|Roseau||Roseau"
+            ]
+          },
+          {
+            "t": "Roseau",
+            "a": [
+              "traghetto|Sperm whales||Roseau"
+            ]
+          },
+          {
+            "t": "Roseau",
+            "a": [
+              "attivita|Champagne Reef||Roseau"
+            ]
+          },
+          {
+            "t": "Roseau",
+            "a": [
+              "attivita|Diving at Scotts Head||Roseau"
+            ]
+          },
+          {
+            "t": "Roseau",
+            "a": [
+              "traghetto|Sperm whales||Roseau"
+            ]
+          },
+          {
+            "t": "Roseau",
+            "a": [
+              "attivita|Trafalgar Falls||Roseau"
+            ]
+          },
+          {
+            "t": "Roseau",
+            "a": [
+              "attivita|Relaxation||Roseau"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa.",
+      "Flights via Antigua, Barbados or Guadeloupe.",
+      "Eco-lodges rather than resorts."
+    ]
+  },
+  "KN": {
+    "moreDescription": [
+      "Saint Kitts and Nevis are twin islands: St. Kitts with UNESCO-listed Brimstone Hill Fortress, the scenic plantation railway and resorts; quiet Nevis with historic plantation inns and Pinney's Beach. Best season from December to April."
+    ],
+    "areas": [
+      {
+        "name": "St. Kitts",
+        "description": "Basseterre, Brimstone Hill, the scenic railway and the southern beaches.",
+        "highlights": [
+          "Brimstone Hill",
+          "Scenic Railway",
+          "Cockleshell Bay"
+        ],
+        "seasons": "OOOOOBBBDDBO",
+        "seasonNote": "December to April."
+      },
+      {
+        "name": "Nevis",
+        "description": "Plantation inns, Nevis Peak and Pinney's Beach.",
+        "highlights": [
+          "Pinney's Beach",
+          "Nevis Peak",
+          "Plantation inns"
+        ],
+        "seasons": "OOOOOBBBDDBO",
+        "seasonNote": "December to April."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "St. Kitts Scenic Railway",
+        "description": "A tour of the island on the sugar cane train."
+      },
+      {
+        "name": "A night in a Nevis plantation inn",
+        "description": "Historic hotels in the plantations."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Two islands",
+        "days": 9,
+        "route": "St. Kitts (4) → Nevis (4)",
+        "description": "December to April.",
+        "plan": [
+          {
+            "t": "Arrival in St. Kitts",
+            "a": [
+              "volo|Flight to St. Kitts via Antigua||",
+              "transfer|Hotel transfer||St. Kitts",
+              "alloggio|Hotel||St. Kitts",
+              "attivita|Basseterre||St. Kitts"
+            ]
+          },
+          {
+            "t": "St. Kitts",
+            "a": [
+              "attivita|UNESCO-listed Brimstone Hill||St. Kitts"
+            ]
+          },
+          {
+            "t": "St. Kitts",
+            "a": [
+              "attivita|St. Kitts scenic train||St. Kitts"
+            ]
+          },
+          {
+            "t": "St. Kitts",
+            "a": [
+              "attivita|Cockleshell Bay||St. Kitts"
+            ]
+          },
+          {
+            "t": "Nevis",
+            "a": [
+              "traghetto|Transfer to Nevis||Nevis",
+              "alloggio|Plantation inn||Nevis",
+              "attivita|Pinney's Beach||Nevis"
+            ]
+          },
+          {
+            "t": "Nevis",
+            "a": [
+              "attivita|Charlestown and Alexander Hamilton||Nevis"
+            ]
+          },
+          {
+            "t": "Nevis",
+            "a": [
+              "attivita|Nevis Peak||Nevis"
+            ]
+          },
+          {
+            "t": "Nevis",
+            "a": [
+              "attivita|Relaxation||Nevis"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "St. Kitts and Antigua",
+        "days": 10,
+        "route": "St. Kitts (4) → Antigua (5)",
+        "description": "Brimstone Hill Fortress, the scenic plantation railway and the beaches of Antigua.",
+        "plan": [
+          {
+            "t": "Arrival in St. Kitts",
+            "a": [
+              "volo|Flight to St. Kitts||",
+              "transfer|Hotel transfer||St. Kitts",
+              "alloggio|Hotel||St. Kitts",
+              "attivita|Basseterre||St. Kitts"
+            ]
+          },
+          {
+            "t": "St. Kitts",
+            "a": [
+              "attivita|Brimstone Hill||St. Kitts"
+            ]
+          },
+          {
+            "t": "St. Kitts",
+            "a": [
+              "attivita|Scenic train||St. Kitts"
+            ]
+          },
+          {
+            "t": "St. Kitts",
+            "a": [
+              "attivita|Beach||St. Kitts"
+            ]
+          },
+          {
+            "t": "Antigua",
+            "a": [
+              "volo|Transfer to Antigua||Antigua",
+              "alloggio|Resort||Antigua",
+              "attivita|Beach||Antigua"
+            ]
+          },
+          {
+            "t": "Antigua",
+            "a": [
+              "attivita|Nelson's Dockyard||Antigua"
+            ]
+          },
+          {
+            "t": "Antigua",
+            "a": [
+              "traghetto|Catamaran||Antigua"
+            ]
+          },
+          {
+            "t": "Antigua",
+            "a": [
+              "attivita|Half Moon Bay||Antigua"
+            ]
+          },
+          {
+            "t": "Antigua",
+            "a": [
+              "attivita|Relaxation||Antigua"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Nevis villa stay",
+        "days": 8,
+        "route": "Nevis (7)",
+        "description": "Plantations turned into charming hotels and a peaceful atmosphere, 10 minutes by boat from St. Kitts.",
+        "plan": [
+          {
+            "t": "Arrival in Nevis",
+            "a": [
+              "volo|Flight to St. Kitts and ferry||",
+              "transfer|Hotel transfer||Nevis",
+              "alloggio|Villa on Nevis||Nevis",
+              "attivita|Pinney's Beach||Nevis"
+            ]
+          },
+          {
+            "t": "Nevis",
+            "a": [
+              "attivita|Charlestown||Nevis"
+            ]
+          },
+          {
+            "t": "Nevis",
+            "a": [
+              "attivita|Bath hot springs||Nevis"
+            ]
+          },
+          {
+            "t": "Nevis",
+            "a": [
+              "attivita|Nevis Peak||Nevis"
+            ]
+          },
+          {
+            "t": "Nevis",
+            "a": [
+              "traghetto|Snorkelling||Nevis"
+            ]
+          },
+          {
+            "t": "Nevis",
+            "a": [
+              "attivita|Relaxation||Nevis"
+            ]
+          },
+          {
+            "t": "Nevis",
+            "a": [
+              "attivita|Relaxation||Nevis"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa.",
+      "Frequent ferries between the two islands.",
+      "Hurricane insurance from June to November."
+    ]
+  },
+  "VC": {
+    "moreDescription": [
+      "Saint Vincent and the Grenadines is an archipelago made for sailing: the Tobago Cays with their turtles, Bequia with its seafaring tradition, exclusive Mustique, Union Island and La Soufrière volcano on the main island. Best season from December to May."
+    ],
+    "areas": [
+      {
+        "name": "The Grenadines (Bequia, Mustique, Tobago Cays, Union)",
+        "description": "Islands for sailing, snorkelling with turtles and understated luxury.",
+        "highlights": [
+          "Tobago Cays",
+          "Bequia",
+          "Mustique",
+          "Union Island",
+          "Petit St. Vincent"
+        ],
+        "seasons": "OOOOOBBBDDBO",
+        "seasonNote": "December to May."
+      },
+      {
+        "name": "Saint Vincent",
+        "description": "La Soufrière volcano, the oldest botanical garden in the Americas and the waterfalls.",
+        "highlights": [
+          "La Soufrière",
+          "Botanical gardens",
+          "Dark View Falls"
+        ],
+        "seasons": "OOOOOBDDDDBO",
+        "seasonNote": "January to May."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Turtles in the Tobago Cays",
+        "description": "Snorkelling in the marine park."
+      },
+      {
+        "name": "Catamaran cruise",
+        "description": "A week among the Grenadines."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Sailing the Grenadines",
+        "days": 9,
+        "route": "St. Vincent → 7-night cruise (Bequia, Mustique, Tobago Cays, Union)",
+        "description": "December to May.",
+        "plan": [
+          {
+            "t": "Arrival in St. Vincent",
+            "a": [
+              "volo|Flight to St. Vincent via Barbados||",
+              "transfer|Hotel transfer||St. Vincent",
+              "alloggio|Boarding the catamaran||St. Vincent",
+              "attivita|Blue Lagoon||St. Vincent"
+            ]
+          },
+          {
+            "t": "Bequia",
+            "a": [
+              "traghetto|Bequia||Bequia"
+            ]
+          },
+          {
+            "t": "Mustique",
+            "a": [
+              "traghetto|Mustique||Mustique"
+            ]
+          },
+          {
+            "t": "Canouan",
+            "a": [
+              "traghetto|Canouan||Canouan"
+            ]
+          },
+          {
+            "t": "Tobago Cays",
+            "a": [
+              "traghetto|Tobago Cays with turtles||Tobago Cays"
+            ]
+          },
+          {
+            "t": "Mayreau",
+            "a": [
+              "traghetto|Salt Whistle Bay||Mayreau"
+            ]
+          },
+          {
+            "t": "Union",
+            "a": [
+              "traghetto|Union Island||Union Island"
+            ]
+          },
+          {
+            "t": "St. Vincent",
+            "a": [
+              "traghetto|Disembarkation||St. Vincent"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "St. Vincent and Bequia",
+        "days": 9,
+        "route": "St. Vincent (3) → Bequia (5)",
+        "description": "La Soufrière, waterfalls and the most authentic island in the Grenadines.",
+        "plan": [
+          {
+            "t": "Arrival in St. Vincent",
+            "a": [
+              "volo|Flight to St. Vincent via Barbados||",
+              "transfer|Hotel transfer||St. Vincent",
+              "alloggio|Hotel||St. Vincent",
+              "attivita|Kingstown||St. Vincent"
+            ]
+          },
+          {
+            "t": "St. Vincent",
+            "a": [
+              "attivita|La Soufrière volcano||St. Vincent"
+            ]
+          },
+          {
+            "t": "St. Vincent",
+            "a": [
+              "attivita|Dark View Falls||St. Vincent"
+            ]
+          },
+          {
+            "t": "Bequia",
+            "a": [
+              "traghetto|Transfer to Bequia||Bequia",
+              "alloggio|Hotel||Bequia",
+              "attivita|Princess Margaret Beach||Bequia"
+            ]
+          },
+          {
+            "t": "Bequia",
+            "a": [
+              "traghetto|Tobago Cays||Bequia"
+            ]
+          },
+          {
+            "t": "Bequia",
+            "a": [
+              "attivita|Lower Bay||Bequia"
+            ]
+          },
+          {
+            "t": "Bequia",
+            "a": [
+              "attivita|Day trip to Mustique||Bequia"
+            ]
+          },
+          {
+            "t": "Bequia",
+            "a": [
+              "attivita|Relaxation||Bequia"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Mustique and the Grenadines",
+        "days": 9,
+        "route": "Barbados (1) → Mustique (4) → Canouan (3)",
+        "description": "The luxury of the Grenadines, with short flights from Barbados.",
+        "plan": [
+          {
+            "t": "Arrival in Barbados",
+            "a": [
+              "volo|Flight to Barbados||",
+              "transfer|Hotel transfer||Barbados",
+              "alloggio|Hotel||Barbados"
+            ]
+          },
+          {
+            "t": "Mustique",
+            "a": [
+              "volo|Transfer to Mustique||Mustique",
+              "alloggio|Villa or Cotton House||Mustique",
+              "attivita|Macaroni Beach||Mustique"
+            ]
+          },
+          {
+            "t": "Mustique",
+            "a": [
+              "attivita|Basil's Bar||Mustique"
+            ]
+          },
+          {
+            "t": "Mustique",
+            "a": [
+              "traghetto|Snorkelling||Mustique"
+            ]
+          },
+          {
+            "t": "Mustique",
+            "a": [
+              "attivita|Relaxation||Mustique"
+            ]
+          },
+          {
+            "t": "Canouan",
+            "a": [
+              "volo|Transfer to Canouan||Canouan",
+              "alloggio|Resort||Canouan",
+              "attivita|Beach||Canouan"
+            ]
+          },
+          {
+            "t": "Canouan",
+            "a": [
+              "traghetto|Tobago Cays||Canouan"
+            ]
+          },
+          {
+            "t": "Canouan",
+            "a": [
+              "attivita|Relaxation||Canouan"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa.",
+      "Connections via Barbados or St. Lucia.",
+      "Mustique is private: very expensive accommodation."
+    ]
+  },
+  "BL": {
+    "moreDescription": [
+      "Saint-Barthélemy (St. Barth) is the most exclusive Caribbean island: the French village of Gustavia with its yachts and boutiques, beaches such as Saline and Gouverneur, refined restaurants and luxury villas. It is reached by small aircraft (the landing is famous) or by ferry from St. Martin. Best season from December to April; New Year is the peak."
+    ],
+    "areas": [
+      {
+        "name": "Gustavia and the beaches",
+        "description": "The harbour with yachts and boutiques, and the beaches of Saline, Gouverneur, Colombier and Saint-Jean.",
+        "highlights": [
+          "Gustavia",
+          "Saline",
+          "Gouverneur",
+          "Colombier",
+          "Saint-Jean"
+        ],
+        "seasons": "OOOOOBBBXDBO",
+        "seasonNote": "December to April; many hotels close in September–October."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Colombier beach",
+        "description": "Reached on foot or by boat."
+      },
+      {
+        "name": "New Year in Gustavia",
+        "description": "Yachts and parties, at sky-high prices."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "St. Barth and St. Martin",
+        "days": 9,
+        "route": "St. Martin (2) → St. Barth (6)",
+        "description": "December to April.",
+        "plan": [
+          {
+            "t": "Arrival in St. Martin",
+            "a": [
+              "volo|Flight to St. Martin via Paris||",
+              "transfer|Hotel transfer||St. Martin",
+              "alloggio|Hotel||St. Martin",
+              "attivita|Maho Beach||St. Martin"
+            ]
+          },
+          {
+            "t": "St. Martin",
+            "a": [
+              "attivita|Marigot and Orient Bay||St. Martin"
+            ]
+          },
+          {
+            "t": "St. Barth",
+            "a": [
+              "volo|Transfer to St. Barth||St. Barth",
+              "alloggio|Hotel on St. Barth||St. Barth",
+              "attivita|Gustavia||St. Barth"
+            ]
+          },
+          {
+            "t": "St. Barth",
+            "a": [
+              "attivita|Saline||St. Barth"
+            ]
+          },
+          {
+            "t": "St. Barth",
+            "a": [
+              "attivita|Shell Beach||St. Barth"
+            ]
+          },
+          {
+            "t": "St. Barth",
+            "a": [
+              "traghetto|Catamaran||St. Barth"
+            ]
+          },
+          {
+            "t": "St. Barth",
+            "a": [
+              "attivita|Colombier||St. Barth"
+            ]
+          },
+          {
+            "t": "St. Barth",
+            "a": [
+              "attivita|Relaxation||St. Barth"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "St. Barth by boat",
+        "days": 9,
+        "route": "St. Martin (1) → St. Barth (3) → catamaran cruise (4)",
+        "description": "Luxury and sailing: a few nights in Gustavia, then on a boat between Saint Martin, Anguilla and the most sheltered bays.",
+        "plan": [
+          {
+            "t": "Arrival in St. Martin",
+            "a": [
+              "volo|Flight to St. Martin||",
+              "transfer|Hotel transfer||St. Martin",
+              "alloggio|Hotel||St. Martin"
+            ]
+          },
+          {
+            "t": "St. Barth",
+            "a": [
+              "traghetto|Transfer to St. Barth||St. Barth",
+              "alloggio|Hotel||St. Barth",
+              "attivita|Gustavia||St. Barth"
+            ]
+          },
+          {
+            "t": "St. Barth",
+            "a": [
+              "attivita|Saline||St. Barth"
+            ]
+          },
+          {
+            "t": "St. Barth",
+            "a": [
+              "attivita|Relaxation||St. Barth"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|Embarkation and Colombier||St. Barth"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|Tintamarre||Tintamarre"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|Anguilla||Anguilla"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|Disembarkation||St. Martin"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "A week on St. Barth",
+        "days": 8,
+        "route": "St. Barth (7)",
+        "description": "A villa or boutique hotel on St-Jean or Flamands, with a hire car to explore the 14 beaches; arrival on a short flight from St. Martin.",
+        "plan": [
+          {
+            "t": "Arrival in St. Barth",
+            "a": [
+              "volo|Flight to St. Martin and domestic flight||",
+              "transfer|Hotel transfer||St. Barth",
+              "alloggio|Hotel||St. Barth",
+              "attivita|Gustavia||St. Barth"
+            ]
+          },
+          {
+            "t": "St. Barth",
+            "a": [
+              "attivita|Saline||St. Barth"
+            ]
+          },
+          {
+            "t": "St. Barth",
+            "a": [
+              "attivita|Shell Beach||St. Barth"
+            ]
+          },
+          {
+            "t": "St. Barth",
+            "a": [
+              "attivita|Colombier||St. Barth"
+            ]
+          },
+          {
+            "t": "St. Barth",
+            "a": [
+              "traghetto|Catamaran||St. Barth"
+            ]
+          },
+          {
+            "t": "St. Barth",
+            "a": [
+              "attivita|Gouverneur||St. Barth"
+            ]
+          },
+          {
+            "t": "St. Barth",
+            "a": [
+              "attivita|Relaxation||St. Barth"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "French territory: EU rules apply; a passport is needed when transiting through non-EU countries (for example the United States).",
+      "The euro is used.",
+      "For Christmas and New Year, minimum stays apply and bookings are made a year in advance."
+    ]
+  },
+  "SX": {
+    "moreDescription": [
+      "Saint Martin / Sint Maarten is an island divided between France (north) and the Netherlands (south): Maho Beach with planes landing over the beach, Orient Bay, the gastronomy of Grand Case and the shopping of Philipsburg. It is also the gateway to St. Barth and Anguilla. Best season from December to April."
+    ],
+    "areas": [
+      {
+        "name": "Dutch side (Sint Maarten)",
+        "description": "Maho Beach, Philipsburg and the casinos.",
+        "highlights": [
+          "Maho Beach",
+          "Philipsburg",
+          "Simpson Bay"
+        ],
+        "seasons": "OOOOOBBBDDBO",
+        "seasonNote": "December to April."
+      },
+      {
+        "name": "French side (Saint-Martin)",
+        "description": "Orient Bay, Grand Case and the islet of Pinel.",
+        "highlights": [
+          "Orient Bay",
+          "Grand Case",
+          "Pinel Island",
+          "Marigot"
+        ],
+        "seasons": "OOOOOBBBDDBO",
+        "seasonNote": "December to April."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Planes at Maho Beach",
+        "description": "Landings a few metres from the beach."
+      },
+      {
+        "name": "Dinner in Grand Case",
+        "description": "The gastronomic capital of the Caribbean."
+      },
+      {
+        "name": "Trips to St. Barth and Anguilla",
+        "description": "Day trips by ferry."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "St. Martin and nearby islands",
+        "days": 10,
+        "route": "St. Martin (6) → St. Barth or Anguilla (3)",
+        "description": "December to April.",
+        "plan": [
+          {
+            "t": "Arrival in St. Martin",
+            "a": [
+              "volo|Flight to St. Martin||",
+              "transfer|Hotel transfer||St. Martin",
+              "alloggio|Hotel in Orient Bay||St. Martin",
+              "attivita|Beach||St. Martin"
+            ]
+          },
+          {
+            "t": "St. Martin",
+            "a": [
+              "attivita|Maho Beach and low-flying planes||St. Martin"
+            ]
+          },
+          {
+            "t": "St. Martin",
+            "a": [
+              "attivita|Marigot and Grand Case||St. Martin"
+            ]
+          },
+          {
+            "t": "St. Martin",
+            "a": [
+              "attivita|Pinel Island||St. Martin"
+            ]
+          },
+          {
+            "t": "St. Martin",
+            "a": [
+              "attivita|Philipsburg||St. Martin"
+            ]
+          },
+          {
+            "t": "St. Martin",
+            "a": [
+              "attivita|Relaxation||St. Martin"
+            ]
+          },
+          {
+            "t": "Anguilla",
+            "a": [
+              "traghetto|Transfer to Anguilla||Anguilla",
+              "alloggio|Hotel||Anguilla",
+              "attivita|Shoal Bay||Anguilla"
+            ]
+          },
+          {
+            "t": "Anguilla",
+            "a": [
+              "attivita|Meads Bay||Anguilla"
+            ]
+          },
+          {
+            "t": "Anguilla",
+            "a": [
+              "attivita|Relaxation||Anguilla"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Sint Maarten for families",
+        "days": 8,
+        "route": "Simpson Bay (7)",
+        "description": "Two cultures on one island, planes skimming Maho Beach and French beaches at Orient Bay.",
+        "plan": [
+          {
+            "t": "Arrival in Sint Maarten",
+            "a": [
+              "volo|Flight to Sint Maarten||",
+              "transfer|Hotel transfer||Sint Maarten",
+              "alloggio|Resort in Simpson Bay||Sint Maarten",
+              "attivita|Beach||Sint Maarten"
+            ]
+          },
+          {
+            "t": "Sint Maarten",
+            "a": [
+              "attivita|Maho Beach||Sint Maarten"
+            ]
+          },
+          {
+            "t": "Sint Maarten",
+            "a": [
+              "attivita|Pinel Island||Sint Maarten"
+            ]
+          },
+          {
+            "t": "Sint Maarten",
+            "a": [
+              "attivita|Loterie Farm||Sint Maarten"
+            ]
+          },
+          {
+            "t": "Sint Maarten",
+            "a": [
+              "traghetto|Catamaran||Sint Maarten"
+            ]
+          },
+          {
+            "t": "Sint Maarten",
+            "a": [
+              "attivita|Philipsburg||Sint Maarten"
+            ]
+          },
+          {
+            "t": "Sint Maarten",
+            "a": [
+              "attivita|Relaxation||Sint Maarten"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Caribbean cruise",
+        "days": 9,
+        "route": "Sint Maarten (2) → 7-night cruise",
+        "description": "Home port for many Eastern Caribbean cruises: two nights before departure.",
+        "plan": [
+          {
+            "t": "Arrival in Sint Maarten",
+            "a": [
+              "volo|Flight to Sint Maarten||",
+              "transfer|Hotel transfer||Sint Maarten",
+              "alloggio|Hotel||Sint Maarten",
+              "attivita|Maho Beach||Sint Maarten"
+            ]
+          },
+          {
+            "t": "Embarkation",
+            "a": [
+              "traghetto|Boarding the cruise ship||Philipsburg"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|Antigua||Antigua"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|Dominica||Dominica"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|Barbados||Barbados"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|Saint Lucia||Saint Lucia"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|St. Kitts||St. Kitts"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|Disembarkation||Philipsburg"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Two sides with different rules: the French side uses the euro and EU rules, the Dutch side the guilder and US dollar.",
+      "Direct flights from Paris and Amsterdam.",
+      "Hurricane insurance from June to November."
+    ]
+  },
+  "AI": {
+    "moreDescription": [
+      "Anguilla is a flat, quiet island with some of the most beautiful beaches in the Caribbean (Shoal Bay, Meads Bay, Rendezvous Bay), luxury resorts, excellent restaurants and no crowds. It is reached by ferry from St. Martin. Best season from December to April."
+    ],
+    "areas": [
+      {
+        "name": "Anguilla",
+        "description": "Dazzling white beaches, islets such as Sandy Island and Prickly Pear, and music venues on the beach.",
+        "highlights": [
+          "Shoal Bay",
+          "Meads Bay",
+          "Rendezvous Bay",
+          "Sandy Island",
+          "Prickly Pear Cays"
+        ],
+        "seasons": "OOOOOBBBXDBO",
+        "seasonNote": "December to April; many hotels close in September–October."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Trip to Prickly Pear Cays",
+        "description": "Snorkelling and lunch on the beach."
+      },
+      {
+        "name": "Live music on the beach",
+        "description": "The historic bars of Sandy Ground."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Anguilla",
+        "days": 8,
+        "route": "St. Martin → ferry → Anguilla (7)",
+        "description": "December to April.",
+        "plan": [
+          {
+            "t": "Arrival in Anguilla",
+            "a": [
+              "volo|Flight to St. Martin and ferry||",
+              "transfer|Hotel transfer||Anguilla",
+              "alloggio|Hotel||Anguilla",
+              "attivita|Shoal Bay||Anguilla"
+            ]
+          },
+          {
+            "t": "Anguilla",
+            "a": [
+              "attivita|Meads Bay||Anguilla"
+            ]
+          },
+          {
+            "t": "Anguilla",
+            "a": [
+              "traghetto|Prickly Pear Cays||Anguilla"
+            ]
+          },
+          {
+            "t": "Anguilla",
+            "a": [
+              "attivita|Rendezvous Bay||Anguilla"
+            ]
+          },
+          {
+            "t": "Anguilla",
+            "a": [
+              "attivita|Little Bay||Anguilla"
+            ]
+          },
+          {
+            "t": "Anguilla",
+            "a": [
+              "attivita|Sandy Ground in the evening||Anguilla"
+            ]
+          },
+          {
+            "t": "Anguilla",
+            "a": [
+              "attivita|Relaxation||Anguilla"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Anguilla and St. Barth",
+        "days": 10,
+        "route": "St. Martin (1) → Anguilla (5) → St. Barth (3)",
+        "description": "Two exclusive islands in one trip: white beaches and gourmet restaurants on Anguilla, French glamour on St. Barth.",
+        "plan": [
+          {
+            "t": "Arrival in St. Martin",
+            "a": [
+              "volo|Flight to St. Martin||",
+              "transfer|Hotel transfer||St. Martin",
+              "alloggio|Hotel||St. Martin"
+            ]
+          },
+          {
+            "t": "Anguilla",
+            "a": [
+              "traghetto|Transfer to Anguilla||Anguilla",
+              "alloggio|Hotel||Anguilla",
+              "attivita|Shoal Bay||Anguilla"
+            ]
+          },
+          {
+            "t": "Anguilla",
+            "a": [
+              "attivita|Meads Bay||Anguilla"
+            ]
+          },
+          {
+            "t": "Anguilla",
+            "a": [
+              "traghetto|Prickly Pear||Anguilla"
+            ]
+          },
+          {
+            "t": "Anguilla",
+            "a": [
+              "attivita|Relaxation||Anguilla"
+            ]
+          },
+          {
+            "t": "Anguilla",
+            "a": [
+              "attivita|Little Bay||Anguilla"
+            ]
+          },
+          {
+            "t": "St. Barth",
+            "a": [
+              "volo|Transfer to St. Barth||St. Barth",
+              "alloggio|Hotel||St. Barth",
+              "attivita|Gustavia||St. Barth"
+            ]
+          },
+          {
+            "t": "St. Barth",
+            "a": [
+              "attivita|Saline||St. Barth"
+            ]
+          },
+          {
+            "t": "St. Barth",
+            "a": [
+              "attivita|Shell Beach||St. Barth"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Anguilla and Miami",
+        "days": 11,
+        "route": "Miami (3) → Anguilla (7)",
+        "description": "A convenient flight via Miami with a few days in the city, then a week by the sea between Shoal Bay and Meads Bay.",
+        "plan": [
+          {
+            "t": "Arrival in Miami",
+            "a": [
+              "volo|Flight to Miami||",
+              "transfer|Hotel transfer||Miami",
+              "alloggio|Hotel in South Beach||Miami",
+              "attivita|Ocean Drive||Miami"
+            ]
+          },
+          {
+            "t": "Miami",
+            "a": [
+              "attivita|Wynwood||Miami"
+            ]
+          },
+          {
+            "t": "Miami",
+            "a": [
+              "attivita|Everglades||Miami"
+            ]
+          },
+          {
+            "t": "Anguilla",
+            "a": [
+              "volo|Transfer to Anguilla||Anguilla",
+              "alloggio|Hotel||Anguilla",
+              "attivita|Shoal Bay||Anguilla"
+            ]
+          },
+          {
+            "t": "Anguilla",
+            "a": [
+              "attivita|Meads Bay||Anguilla"
+            ]
+          },
+          {
+            "t": "Anguilla",
+            "a": [
+              "traghetto|Prickly Pear||Anguilla"
+            ]
+          },
+          {
+            "t": "Anguilla",
+            "a": [
+              "attivita|Rendezvous Bay||Anguilla"
+            ]
+          },
+          {
+            "t": "Anguilla",
+            "a": [
+              "attivita|Little Bay||Anguilla"
+            ]
+          },
+          {
+            "t": "Anguilla",
+            "a": [
+              "attivita|Relaxation||Anguilla"
+            ]
+          },
+          {
+            "t": "Anguilla",
+            "a": [
+              "attivita|Last day||Anguilla"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "A British territory; Italians enter without a visa.",
+      "Ferry from St. Martin (20 minutes).",
+      "An expensive, peaceful destination, suited to couples."
+    ]
   }
 }
