@@ -1,0 +1,1678 @@
+{
+  "trentino-alto-adige": {
+    "name": "Trentino-South Tyrol",
+    "tagline": "The UNESCO Dolomites, Alpine lakes and first-class hospitality.",
+    "description": [
+      "Trentino-South Tyrol is the region of the Dolomites, pale rock mountains that glow pink at sunset (the enrosadira). Two autonomous provinces with different souls: Italian Trentino, with northern Lake Garda and Renaissance Trento, and bilingual Alto Adige-Südtirol, with Bolzano, Merano and Tyrolean farmsteads.",
+      "Must-sees: the Tre Cime di Lavaredo, the Alpe di Siusi, Lake Braies, Val Gardena and Val di Funes, Merano with its promenades and the gardens of Trauttmansdorff Castle, the Bolzano Archaeological Museum with Ötzi, Trento with Buonconsiglio Castle, Riva del Garda and Arco.",
+      "It is one of Europe's best destinations for skiing (Dolomiti Superski, the largest ski area in the world), hiking, mountain biking and wellness: South Tyrolean spa hotels are an international benchmark. In winter the Christmas markets of Bolzano, Merano and Bressanone draw visitors from all over Europe.",
+      "Ideal for families, active travellers, couples seeking wellness and Northern European clients. Recommended length: 4-7 days; it pairs with Verona, Lake Garda or Venice (2h30).",
+      "Trentino and South Tyrol are Italy's best-selling mountains: the UNESCO Dolomites, skiing in the Dolomiti Superski, lakes such as Garda, Braies and Carezza, Christmas markets in Bolzano, Merano and Trento, and a range of wellness hotels among the best in Europe. They sell all year round to families, couples and trekking enthusiasts; peak periods (August, Christmas, February) sell out many months in advance."
+    ],
+    "facts": {
+      "capoluogo": "Trento (region); Bolzano and Trento are the capitals of the two autonomous provinces",
+      "aeroporti": "Bolzano (BZO, few flights); Verona Villafranca (VRN), Venice (VCE), Innsbruck and Munich are more convenient",
+      "comeArrivare": "Brenner corridor: A22 motorway and direct trains from Verona, Bologna and Munich",
+      "periodo": "December-April for skiing and markets; June-September for hiking; October for autumn colours and Törggelen",
+      "clima": "Alpine; Merano and the Adige Valley are mild and sunny, with palm trees and vineyards",
+      "unesco": "The Dolomites; prehistoric pile-dwelling sites (Ledro, Fiavé)",
+      "prodotti": "Alto Adige PGI speck, Val di Non apples, Trentodoc, Gewürztraminer, Lagrein, Teroldego, alpine pasture cheeses"
+    },
+    "places": [
+      {
+        "name": "Tre Cime di Lavaredo",
+        "description": "The three most famous rock towers in the Dolomites, with an easy hiking loop.",
+        "search": "Tre Cime di Lavaredo"
+      },
+      {
+        "name": "Alpe di Siusi",
+        "description": "Europe's largest high-altitude pasture, at the foot of the Sciliar.",
+        "search": "Alpe di Siusi"
+      },
+      {
+        "name": "Lake Braies",
+        "description": "Emerald lake with wooden boats, among the most photographed in the Alps.",
+        "search": "Lago di Braies"
+      },
+      {
+        "name": "Merano",
+        "description": "Spa town with promenades along the Passirio and the Trauttmansdorff gardens.",
+        "search": "Merano"
+      },
+      {
+        "name": "Val di Funes",
+        "description": "Valley with the little church of Santa Maddalena facing the Odle peaks.",
+        "search": "Val di Funes"
+      },
+      {
+        "name": "Buonconsiglio Castle",
+        "description": "Residence of the prince-bishops of Trento, with the Cycle of the Months.",
+        "search": "Castello del Buonconsiglio"
+      }
+    ],
+    "experiences": [
+      "Skiing the Sellaronda, the four-pass circuit around the Sella massif",
+      "Stay in a spa hotel with panoramic pools",
+      "Hut-to-hut trekking on the Dolomites' Alte Vie",
+      "Christmas markets of Bolzano, Merano and Bressanone",
+      "Autumn Törggelen: chestnuts, new wine and Tyrolean dishes in the farmsteads"
+    ],
+    "food": [
+      "Canederli dumplings, spätzle and apple strudel",
+      "Alto Adige speck and alpine pasture cheeses",
+      "Polenta with mushrooms and Trentino carne salada",
+      "Mountain wines: Trentodoc, Gewürztraminer, Lagrein"
+    ],
+    "gettingAround": [
+      "Excellent public transport: regional trains and buses, often included in hotel guest cards",
+      "A car is useful for the Dolomite passes (some are closed or have limited access in summer)",
+      "Lifts also open in summer for hikers"
+    ],
+    "tips": [
+      "Lake Braies and the Tre Cime have regulated access in high season: book parking or shuttles",
+      "Many hotels require minimum stays of 7 nights in August and at Christmas",
+      "Local guest cards often include free transport and museums"
+    ],
+    "zones": [
+      {
+        "id": "val-gardena-alpe-di-siusi",
+        "name": "Val Gardena and Alpe di Siusi",
+        "lat": 46.56,
+        "lon": 11.68,
+        "tagline": "The Ladin heart of the Dolomites, between the Sella, Sassolungo and Sciliar.",
+        "description": [
+          "Ortisei, Santa Cristina and Selva are the resorts of Val Gardena, famous for woodcarving and for skiing on the Sellaronda. Above the valley lies the Alpe di Siusi, a vast high-altitude pasture with views of the Sassolungo and Sciliar.",
+          "In summer it is a paradise for easy hikes, e-bikes and family walks; in winter for skiing, sledging and cross-country skiing. Ladin culture, with its own language and traditions, gives it a unique atmosphere."
+        ],
+        "highlights": [
+          {
+            "name": "Alpe di Siusi",
+            "description": "High pasture with mountain huts and views of the Dolomites.",
+            "search": "Alpe di Siusi"
+          },
+          {
+            "name": "Seceda",
+            "description": "Knife-edge ridge overlooking the Odle.",
+            "search": "Seceda"
+          },
+          {
+            "name": "Ortisei",
+            "description": "Village of master woodcarvers.",
+            "search": "Ortisei"
+          },
+          {
+            "name": "Gardena Pass",
+            "description": "Dolomite pass between the Sella and Cir groups.",
+            "search": "Passo Gardena"
+          }
+        ],
+        "experiences": [
+          "Guided Sellaronda",
+          "Hike to the Seceda at dawn",
+          "Dinner in a mountain hut on the Alpe"
+        ],
+        "idealFor": "Families, skiers, hikers; 5-7 days",
+        "bestPeriod": "December-March; June-September"
+      },
+      {
+        "id": "dolomiti-orientali",
+        "name": "Upper Puster Valley and Tre Cime",
+        "lat": 46.7,
+        "lon": 12.25,
+        "tagline": "Lake Braies, the Tre Cime and South Tyrol's most spectacular valleys.",
+        "description": [
+          "The upper Val Pusteria includes San Candido, Sesto and Dobbiaco, gateways to the Tre Cime di Lavaredo and the Sesto Dolomites. Lake Braies, with its emerald water, is one of the most iconic places in the Alps.",
+          "The area offers hikes for everyone, a long cycle path to Lienz in Austria and, in winter, skiing on Monte Elmo and Croda Rossa, plus cross-country skiing and snowy walks."
+        ],
+        "highlights": [
+          {
+            "name": "Lake Braies",
+            "description": "Alpine lake with rowing boats.",
+            "search": "Lago di Braies"
+          },
+          {
+            "name": "Tre Cime di Lavaredo",
+            "description": "Loop around the three rock towers.",
+            "search": "Tre Cime di Lavaredo"
+          },
+          {
+            "name": "Lake Dobbiaco",
+            "description": "Quiet lake at the entrance to the Landro Valley.",
+            "search": "Lago di Dobbiaco"
+          },
+          {
+            "name": "San Candido",
+            "description": "Village with a Romanesque collegiate church.",
+            "search": "San Candido"
+          }
+        ],
+        "experiences": [
+          "San Candido–Lienz cycle path with return by train",
+          "Tre Cime loop with lunch at the Locatelli hut",
+          "Snowshoeing in the Val Fiscalina"
+        ],
+        "idealFor": "Hikers, photographers, families; 3-5 days",
+        "bestPeriod": "June-September; January-March"
+      },
+      {
+        "id": "merano-bolzano",
+        "name": "Merano, Bolzano and the Wine Road",
+        "lat": 46.6,
+        "lon": 11.2,
+        "tagline": "Central European towns, castles and vineyards in the mildest valley of the Alps.",
+        "description": [
+          "Bolzano is South Tyrol's capital, with its arcades, the Piazza delle Erbe market and the Archaeological Museum that keeps Ötzi. Merano is an elegant spa town, with promenades along the Passirio and the gardens of Trauttmansdorff Castle.",
+          "Between the two towns and further south runs the Wine Road: Appiano, Caldaro with its lake, and Termeno, home of Gewürztraminer. Castles, wineries and farmsteads make the area ideal for food, wine and wellness stays."
+        ],
+        "highlights": [
+          {
+            "name": "Trauttmansdorff Castle Gardens",
+            "description": "Panoramic botanical gardens in Merano.",
+            "search": "Giardini di Castel Trauttmansdorff"
+          },
+          {
+            "name": "South Tyrol Archaeological Museum",
+            "description": "The mummy of Ötzi, the Iceman.",
+            "search": "Museo archeologico dell'Alto Adige"
+          },
+          {
+            "name": "Terme Merano",
+            "description": "Modern spa with indoor and outdoor pools.",
+            "search": "Terme Merano"
+          },
+          {
+            "name": "Lake Caldaro",
+            "description": "Lake among the vineyards of the Wine Road.",
+            "search": "Lago di Caldaro"
+          }
+        ],
+        "experiences": [
+          "Gewürztraminer tasting in Termeno",
+          "Christmas markets in Bolzano and Merano",
+          "A day at Terme Merano"
+        ],
+        "idealFor": "Couples, wellness, food and wine; 3-4 days",
+        "bestPeriod": "March-November; December for the markets"
+      },
+      {
+        "id": "trento-garda-trentino",
+        "name": "Trento and Garda Trentino",
+        "lat": 45.95,
+        "lon": 10.95,
+        "tagline": "City of the Council, Riva del Garda and outdoor sports.",
+        "description": [
+          "Trento is a compact Renaissance city, with Piazza Duomo, Buonconsiglio Castle and Renzo Piano's MUSE. Trentodoc sparkling wines are produced in the surrounding area, and the apple orchards of Val di Non open up nearby.",
+          "To the south, the northern tip of Lake Garda — Riva, Arco, Torbole — is a paradise for windsurfing, sailing, climbing and mountain biking, with a Mediterranean climate at the foot of the mountains."
+        ],
+        "highlights": [
+          {
+            "name": "Buonconsiglio Castle",
+            "description": "Residence of the prince-bishops, with the Cycle of the Months.",
+            "search": "Castello del Buonconsiglio"
+          },
+          {
+            "name": "MUSE",
+            "description": "Science museum designed by Renzo Piano.",
+            "search": "MUSE Trento"
+          },
+          {
+            "name": "Riva del Garda",
+            "description": "Lakeside town at the foot of the Rocchetta.",
+            "search": "Riva del Garda"
+          },
+          {
+            "name": "Lake Tovel",
+            "description": "Alpine lake in the Adamello-Brenta Park.",
+            "search": "Lago di Tovel"
+          }
+        ],
+        "experiences": [
+          "Trentodoc tasting at a winery",
+          "Windsurfing or sailing in Torbole",
+          "Via ferrata or climbing in Arco"
+        ],
+        "idealFor": "Active travellers, families, school and cultural groups; 2-4 days",
+        "bestPeriod": "April-October"
+      },
+      {
+        "id": "dolomiti-di-brenta",
+        "name": "Madonna di Campiglio and the Brenta Dolomites",
+        "lat": 46.23,
+        "lon": 10.83,
+        "tagline": "Alpine elegance and the westernmost Dolomite group.",
+        "description": [
+          "Madonna di Campiglio is one of Italy's most elegant ski resorts, linked to the memory of the Habsburgs. The Brenta Dolomites, with the Campanile Basso, offer spectacular rocky scenery.",
+          "In summer the Adamello-Brenta Nature Park offers lakes, waterfalls (Vallesinella, Nardis) and trails for everyone, while Val di Sole is known for rafting and mountain biking."
+        ],
+        "highlights": [
+          {
+            "name": "Madonna di Campiglio",
+            "description": "Ski resort with a lively social scene.",
+            "search": "Madonna di Campiglio"
+          },
+          {
+            "name": "Nardis Waterfalls",
+            "description": "Waterfalls in Val Genova.",
+            "search": "Cascate Nardis"
+          },
+          {
+            "name": "Lake Molveno",
+            "description": "Alpine lake between the Brenta and the Paganella.",
+            "search": "Lago di Molveno"
+          },
+          {
+            "name": "Campanile Basso",
+            "description": "Spire that symbolises Dolomite mountaineering.",
+            "search": "Campanile Basso"
+          }
+        ],
+        "experiences": [
+          "Skiing and après-ski in Campiglio",
+          "Rafting in Val di Sole",
+          "Hike to the Brenta mountain huts"
+        ],
+        "idealFor": "Skiers, families, high-spending clients; 4-7 days",
+        "bestPeriod": "December-March; July-September"
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Dolomites by car",
+        "days": 7,
+        "route": "Bolzano (1) → Val di Funes (1) → Val Gardena (2) → Cortina (1) → Lake Braies (1)",
+        "description": "The finest Dolomite passes, the Tre Cime and picture-postcard lakes; ideal from June to September.",
+        "plan": [
+          {
+            "t": "Arrival in Bolzano",
+            "a": [
+              "transfer|Arrival in Bolzano|By train or by car along the A22.|Bolzano",
+              "alloggio|Hotel in the centre||Bolzano",
+              "attivita|Ötzi Museum and Piazza Walther|The Iceman and the Tyrolean town centre.|Bolzano"
+            ]
+          },
+          {
+            "t": "Val di Funes",
+            "a": [
+              "transfer|Transfer to Val di Funes||Val di Funes",
+              "attivita|Church of San Giovanni in Ranui and the Odle|One of the Dolomites' postcard views.|Val di Funes",
+              "alloggio|Farmstead or hotel in the valley||Val di Funes"
+            ]
+          },
+          {
+            "t": "Val Gardena",
+            "a": [
+              "transfer|Transfer to Val Gardena||Val Gardena",
+              "alloggio|Hotel in Ortisei or Selva||Val Gardena",
+              "attivita|Alpe di Siusi|Europe's largest high pasture, by cable car.|Alpe di Siusi"
+            ]
+          },
+          {
+            "t": "Seceda and the Sella",
+            "a": [
+              "attivita|Seceda cable car|The most photographed ridges in the Dolomites.|Ortisei",
+              "attivita|Sella passes tour by car|Gardena, Campolongo, Pordoi and Sella passes.|Sella"
+            ]
+          },
+          {
+            "t": "Cortina",
+            "a": [
+              "transfer|Transfer to Cortina via the Falzarego Pass||Cortina",
+              "alloggio|Hotel in Cortina||Cortina",
+              "attivita|Cinque Torri and Lagazuoi|Open-air museums of the Great War.|Cortina"
+            ]
+          },
+          {
+            "t": "Tre Cime and Braies",
+            "a": [
+              "attivita|Tre Cime di Lavaredo|Loop walk from the Auronzo hut (toll road).|Tre Cime",
+              "attivita|Lake Braies|Regulated access in summer: book parking or a shuttle.|Braies",
+              "alloggio|Hotel in the Puster Valley||Braies"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Christmas markets",
+        "days": 4,
+        "route": "Trento (1) → Bolzano (1) → Merano (1)",
+        "description": "The most famous markets in the Alps, with the Merano spa; from late November to Epiphany.",
+        "plan": [
+          {
+            "t": "Trento",
+            "a": [
+              "transfer|Arrival in Trento||Trento",
+              "alloggio|Hotel in the centre||Trento",
+              "attivita|Piazza Fiera market and the cathedral|Wooden stalls, mulled wine and strudel.|Trento",
+              "attivita|Buonconsiglio Castle||Trento"
+            ]
+          },
+          {
+            "t": "Bolzano",
+            "a": [
+              "treno|Train to Bolzano||Bolzano",
+              "alloggio|Hotel in Bolzano||Bolzano",
+              "attivita|Piazza Walther market|Italy's most famous Christmas market.|Bolzano",
+              "attivita|Renon and the Renon train|Snowy landscape above the city.|Renon"
+            ]
+          },
+          {
+            "t": "Merano",
+            "a": [
+              "treno|Train to Merano||Merano",
+              "alloggio|Hotel with spa in Merano||Merano",
+              "attivita|Market along the Passirio and Merano spa||Merano"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "attivita|Bressanone or Vipiteno market on the way back||Bressanone",
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Trentino's Lake Garda and the Brenta",
+        "days": 6,
+        "route": "Riva del Garda (3) → Madonna di Campiglio (2)",
+        "description": "Sports on the lake, Arco castle and then the Brenta Dolomites for trekking and relaxing at altitude.",
+        "plan": [
+          {
+            "t": "Arrival in Riva del Garda",
+            "a": [
+              "transfer|Arrival in Riva del Garda||Riva del Garda",
+              "alloggio|Lakeside hotel||Riva del Garda",
+              "attivita|Old town and Torre Apponale||Riva del Garda"
+            ]
+          },
+          {
+            "t": "Sports on the lake",
+            "a": [
+              "attivita|Windsurfing, sailing or SUP|The Ora wind makes northern Garda perfect for water sports.|Torbole",
+              "attivita|Varone Waterfall||Riva del Garda"
+            ]
+          },
+          {
+            "t": "Arco and surroundings",
+            "a": [
+              "attivita|Arco Castle and climbing|World capital of climbing.|Arco",
+              "attivita|Lake Tenno and the village of Canale||Tenno"
+            ]
+          },
+          {
+            "t": "Madonna di Campiglio",
+            "a": [
+              "transfer|Transfer to Madonna di Campiglio||Madonna di Campiglio",
+              "alloggio|Hotel in Campiglio||Madonna di Campiglio",
+              "attivita|Lake Nambino and a stroll through the village||Madonna di Campiglio"
+            ]
+          },
+          {
+            "t": "Brenta Dolomites",
+            "a": [
+              "attivita|Grostè gondola and Brenta Dolomites trails|In winter, skiing in the Skiarea Campiglio.|Brenta",
+              "attivita|Vallesinella Waterfalls||Brenta"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "veneto": {
+    "name": "Veneto",
+    "tagline": "Venice, Verona, Palladian villas, Prosecco hills and the Dolomites: Italy's most visited region.",
+    "description": [
+      "Veneto packs extraordinary variety into a small area: Venice and its lagoon, romantic Verona with its Arena, the art cities of Padua and Vicenza, the Palladian villas along the Brenta, the eastern shore of Lake Garda, the Dolomites of Cortina and the UNESCO Prosecco hills.",
+      "Must-sees: St Mark's Square and the Grand Canal, the islands of Murano, Burano and Torcello, the Arena and Juliet's House in Verona, Giotto's Scrovegni Chapel in Padua, the Teatro Olimpico and La Rotonda in Vicenza, Bassano del Grappa, Asolo and Cortina d'Ampezzo.",
+      "Experiences range from a gondola ride to opera at the Arena in summer, from the Art and Film Biennale to Amarone tastings in Valpolicella and Prosecco in Valdobbiadene, all the way to river cruises on the Brenta and skiing in Cortina.",
+      "Ideal for cultural trips, couples, groups and international clients. Recommended length: 3 days in Venice plus 2-4 on the mainland; it pairs with Lombardy, Friuli or Emilia-Romagna.",
+      "Veneto is Italy's leading tourist region: Venice and its lagoon with Murano and Burano, Verona with the Arena and its opera season, Padua and Palladian Vicenza, the UNESCO Prosecco hills, the Veneto shore of Lake Garda, the Dolomites of Cortina and the beaches of Jesolo and Caorle. It suits short city breaks, week-long cultural tours and family beach holidays; in Venice remember the access fee on the days it applies, and prefer hotels in the historic centre to experience the city in the evening."
+    ],
+    "facts": {
+      "capoluogo": "Venice",
+      "aeroporti": "Venice Marco Polo (VCE), Treviso Canova (TSF), Verona Villafranca (VRN)",
+      "comeArrivare": "High-speed rail Milan–Venice 2h25, Rome–Venice about 4h; A4 and A13 motorways",
+      "periodo": "April-June and September-October; Carnival in February; the Dolomites in winter and summer",
+      "clima": "Humid continental on the plain, acqua alta flooding in Venice mainly between October and December; Alpine in Cortina",
+      "unesco": "Venice and its lagoon, Verona, Vicenza and the Palladian villas, Padua's botanical garden and 14th-century fresco cycles, the Prosecco Hills, the Dolomites, Venetian defence works",
+      "prodotti": "Amarone and Valpolicella, Prosecco Superiore, Soave; Asiago cheese, Treviso radicchio, salt cod, tiramisu"
+    },
+    "places": [
+      {
+        "name": "St Mark's Square",
+        "description": "Basilica, Doge's Palace and bell tower: the heart of Venice.",
+        "search": "Piazza San Marco"
+      },
+      {
+        "name": "Burano",
+        "description": "Island of colourful houses and lace.",
+        "search": "Burano"
+      },
+      {
+        "name": "Verona Arena",
+        "description": "Roman amphitheatre where opera is staged in summer.",
+        "search": "Arena di Verona"
+      },
+      {
+        "name": "Scrovegni Chapel",
+        "description": "Giotto's fresco cycle in Padua.",
+        "search": "Cappella degli Scrovegni"
+      },
+      {
+        "name": "Villa La Rotonda",
+        "description": "Palladio's masterpiece on the outskirts of Vicenza.",
+        "search": "Villa La Rotonda"
+      },
+      {
+        "name": "Cortina d'Ampezzo",
+        "description": "The 'queen of the Dolomites', an Olympic venue.",
+        "search": "Cortina d'Ampezzo"
+      }
+    ],
+    "experiences": [
+      "Gondola ride or private boat through the smaller canals",
+      "Opera at the Verona Arena in summer",
+      "Amarone tasting in Valpolicella",
+      "Burchiello cruise along the Riviera del Brenta",
+      "Bacaro tour with cicchetti and a glass of wine in Venice"
+    ],
+    "food": [
+      "Sarde in saor, creamed salt cod and cuttlefish-ink risotto",
+      "Bigoli in salsa and Amarone risotto",
+      "Treviso radicchio and Asiago cheese",
+      "Tiramisu and Spritz, both born in Veneto"
+    ],
+    "gettingAround": [
+      "In Venice, vaporetto water buses and water taxis; you walk a lot, with bridges and steps",
+      "Frequent regional trains between Venice, Padua, Vicenza and Verona",
+      "A car is useful for the villas, the Prosecco hills and the Dolomites"
+    ],
+    "tips": [
+      "Venice charges an access fee on its busiest days: check the calendar",
+      "Book the Scrovegni Chapel and the Doge's Palace in advance",
+      "Avoid driving to Venice: parking at Piazzale Roma or Tronchetto is very expensive"
+    ],
+    "zones": [
+      {
+        "id": "venezia-laguna",
+        "name": "Venice and the lagoon",
+        "lat": 45.44,
+        "lon": 12.33,
+        "tagline": "The city on the water and the islands of Murano, Burano and Torcello.",
+        "description": [
+          "Venice needs no introduction: St Mark's, the Grand Canal, the Rialto Bridge, the Accademia Galleries, the Peggy Guggenheim Collection and quieter sestieri such as Cannaregio and Castello. Every corner is a stage set, especially at dawn and in the evening.",
+          "The lagoon completes the experience: Murano with its glass furnaces, Burano with its colourful houses, Torcello with its Byzantine basilica, and the Lido for the beach and the Film Festival."
+        ],
+        "highlights": [
+          {
+            "name": "Doge's Palace",
+            "description": "Seat of the Doges, with the Bridge of Sighs.",
+            "search": "Palazzo Ducale (Venezia)"
+          },
+          {
+            "name": "Grand Canal",
+            "description": "The watery 'avenue' lined with noble palaces.",
+            "search": "Canal Grande"
+          },
+          {
+            "name": "Murano",
+            "description": "Furnaces and blown glass.",
+            "search": "Murano"
+          },
+          {
+            "name": "Torcello",
+            "description": "Quiet island with the basilica of Santa Maria Assunta.",
+            "search": "Torcello"
+          }
+        ],
+        "experiences": [
+          "Gondola at sunset",
+          "Visit to a Murano glass furnace",
+          "Secret Itineraries tour of the Doge's Palace"
+        ],
+        "idealFor": "Couples, honeymoons, cultural travellers; 2-4 days",
+        "bestPeriod": "March-June, September-November; Carnival in February"
+      },
+      {
+        "id": "verona-valpolicella",
+        "name": "Verona and Valpolicella",
+        "lat": 45.44,
+        "lon": 10.99,
+        "tagline": "Juliet's city, the Arena and the Amarone wineries.",
+        "description": [
+          "Verona is a romantic, liveable city: the Arena, Piazza delle Erbe, Juliet's House, Castelvecchio and the Scaliger bridge, the Basilica of San Zeno. In summer the opera festival at the Arena is a unique experience.",
+          "To the north, Valpolicella is the land of Amarone, Ripasso and Recioto, with Venetian villas and historic wineries. To the east lie the Soave hills and to the west the Veneto shore of Lake Garda with Bardolino, Garda and Malcesine."
+        ],
+        "highlights": [
+          {
+            "name": "Verona Arena",
+            "description": "Roman amphitheatre and opera stage.",
+            "search": "Arena di Verona"
+          },
+          {
+            "name": "Piazza delle Erbe",
+            "description": "The liveliest square in the city.",
+            "search": "Piazza delle Erbe (Verona)"
+          },
+          {
+            "name": "Malcesine",
+            "description": "Lake Garda village with a cable car up Monte Baldo.",
+            "search": "Malcesine"
+          },
+          {
+            "name": "Villa della Torre",
+            "description": "Renaissance villa and winery in Valpolicella.",
+            "search": "Villa della Torre Fumane"
+          }
+        ],
+        "experiences": [
+          "Opera at the Arena",
+          "Amarone tasting",
+          "Monte Baldo cable car"
+        ],
+        "idealFor": "Couples, music and wine lovers; 2-3 days",
+        "bestPeriod": "April-October (opera June-September)"
+      },
+      {
+        "id": "padova-vicenza-brenta",
+        "name": "Padua, Vicenza and the Riviera del Brenta",
+        "lat": 45.45,
+        "lon": 11.7,
+        "tagline": "Giotto, Palladio and the Venetian villas along the river.",
+        "description": [
+          "Padua is home to Giotto's Scrovegni Chapel, the Basilica of St Anthony, the world's oldest botanical garden and Prato della Valle. Vicenza is Palladio's city: the Teatro Olimpico, the Basilica Palladiana and, just outside, Villa La Rotonda.",
+          "Along the Brenta between Venice and Padua stand the villas of the Venetian nobility, such as Villa Pisani in Stra and La Malcontenta, which can also be visited by boat."
+        ],
+        "highlights": [
+          {
+            "name": "Scrovegni Chapel",
+            "description": "Giotto's frescoes, timed entry.",
+            "search": "Cappella degli Scrovegni"
+          },
+          {
+            "name": "Teatro Olimpico",
+            "description": "Palladio's first modern indoor theatre.",
+            "search": "Teatro Olimpico"
+          },
+          {
+            "name": "Villa Pisani",
+            "description": "Monumental villa with a maze in Stra.",
+            "search": "Villa Pisani (Stra)"
+          },
+          {
+            "name": "Basilica of St Anthony",
+            "description": "Pilgrimage destination in Padua.",
+            "search": "Basilica di Sant'Antonio di Padova"
+          }
+        ],
+        "experiences": [
+          "Burchiello cruise",
+          "Tour of the Palladian villas",
+          "Spritz in Padua's Piazza dei Signori"
+        ],
+        "idealFor": "Cultural trips, groups and schools; 2-3 days",
+        "bestPeriod": "Spring and autumn"
+      },
+      {
+        "id": "colline-prosecco",
+        "name": "Prosecco Hills and the foothills",
+        "lat": 45.88,
+        "lon": 12.1,
+        "tagline": "UNESCO vineyards, Asolo, Bassano and the Prosecco Road.",
+        "description": [
+          "Between Conegliano and Valdobbiadene the steep hills form a landscape of 'ciglioni' terraces recognised by UNESCO, home of Prosecco Superiore DOCG. Osterias, wineries and Cartizze make the area ideal for wine tours.",
+          "Along the foothills you find Asolo, the 'city of a hundred horizons', Bassano del Grappa with the Alpini Bridge and its grappa, Possagno with Canova's plaster cast gallery, and Villa Barbaro in Maser with frescoes by Veronese."
+        ],
+        "highlights": [
+          {
+            "name": "Valdobbiadene",
+            "description": "Capital of Prosecco Superiore.",
+            "search": "Valdobbiadene"
+          },
+          {
+            "name": "Asolo",
+            "description": "Elegant hill town.",
+            "search": "Asolo"
+          },
+          {
+            "name": "Alpini Bridge",
+            "description": "Covered bridge in Bassano del Grappa.",
+            "search": "Ponte Vecchio (Bassano del Grappa)"
+          },
+          {
+            "name": "Villa Barbaro",
+            "description": "Palladian villa frescoed by Veronese.",
+            "search": "Villa Barbaro"
+          }
+        ],
+        "experiences": [
+          "Cartizze tasting",
+          "E-bike tour among the ciglioni",
+          "Grappa distillery in Bassano"
+        ],
+        "idealFor": "Wine tourism, couples, small groups; 2-3 days",
+        "bestPeriod": "April-October"
+      },
+      {
+        "id": "cortina-dolomiti-venete",
+        "name": "Cortina and the Veneto Dolomites",
+        "lat": 46.54,
+        "lon": 12.14,
+        "tagline": "The queen of the Dolomites, 2026 Olympic venue.",
+        "description": [
+          "Cortina d'Ampezzo is Italy's most fashionable Alpine resort, surrounded by the Tofane, Cristallo and Cinque Torri. World-class skiing, boutiques on Corso Italia and gourmet mountain huts make it a prestige destination.",
+          "In summer the Great War trails, Lake Sorapis and the Cinque Torri attract hikers; Val di Zoldo, the Agordino and Lake Misurina are also close by."
+        ],
+        "highlights": [
+          {
+            "name": "Cinque Torri",
+            "description": "Open-air museum of the Great War.",
+            "search": "Cinque Torri"
+          },
+          {
+            "name": "Lake Sorapis",
+            "description": "Turquoise lake reached on foot.",
+            "search": "Lago di Sorapis"
+          },
+          {
+            "name": "Tofana di Mezzo",
+            "description": "Cable car up to over 3,000 metres.",
+            "search": "Tofana di Mezzo"
+          },
+          {
+            "name": "Lake Misurina",
+            "description": "Alpine lake facing the Tre Cime.",
+            "search": "Lago di Misurina"
+          }
+        ],
+        "experiences": [
+          "Skiing on the Olympic slopes",
+          "Lunch at a gourmet mountain hut",
+          "Great War trek"
+        ],
+        "idealFor": "High-spending clients, skiers, hikers; 4-7 days",
+        "bestPeriod": "December-March; July-September"
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Venice and the lagoon",
+        "days": 4,
+        "route": "Venice (3), with Murano, Burano and Torcello",
+        "description": "St Mark's Square, the Doge's Palace, a gondola and the lagoon islands; best in spring or autumn.",
+        "plan": [
+          {
+            "t": "Arrival in Venice",
+            "a": [
+              "treno|Arrival at Venezia Santa Lucia||Venice",
+              "traghetto|Vaporetto along the Grand Canal||Venice",
+              "alloggio|Hotel in the historic centre|To experience Venice in the evening too.|Venice",
+              "info|Access fee|Check the days it applies and the exemption for those staying overnight in the city.|"
+            ]
+          },
+          {
+            "t": "St Mark's",
+            "a": [
+              "attivita|St Mark's Basilica and the Doge's Palace|With the Bridge of Sighs; timed entry.|Venice",
+              "attivita|Bell tower and Rialto||Venice",
+              "attivita|Gondola ride||Venice"
+            ]
+          },
+          {
+            "t": "Lagoon islands",
+            "a": [
+              "traghetto|Vaporetto to the islands||Lagoon",
+              "attivita|Murano and the glass furnaces||Murano",
+              "attivita|Burano, colourful houses and lace||Burano",
+              "attivita|Torcello and the Byzantine basilica||Torcello"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "attivita|Dorsoduro: Accademia Galleries or Peggy Guggenheim||Venice",
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Veneto art cities",
+        "days": 8,
+        "route": "Venice (2) → Padua (1) → Vicenza (1) → Verona (2) → Lake Garda (1)",
+        "description": "Giotto in the Scrovegni Chapel, Palladio in Vicenza, the Arena and Lake Garda: an easy tour by train.",
+        "plan": [
+          {
+            "t": "Arrival in Venice",
+            "a": [
+              "treno|Arrival in Venice||Venice",
+              "alloggio|Hotel in the historic centre||Venice",
+              "attivita|Grand Canal by vaporetto and Rialto||Venice"
+            ]
+          },
+          {
+            "t": "Venice",
+            "a": [
+              "attivita|St Mark's, the Doge's Palace and Burano in the afternoon||Venice"
+            ]
+          },
+          {
+            "t": "Padua",
+            "a": [
+              "treno|Train to Padua|30 minutes.|Padua",
+              "alloggio|Hotel in Padua||Padua",
+              "attivita|Scrovegni Chapel|Giotto's frescoes: booking required.|Padua",
+              "attivita|Basilica of St Anthony and Prato della Valle||Padua"
+            ]
+          },
+          {
+            "t": "Vicenza",
+            "a": [
+              "treno|Train to Vicenza||Vicenza",
+              "alloggio|Hotel in Vicenza||Vicenza",
+              "attivita|Teatro Olimpico and Basilica Palladiana|Palladio's city, UNESCO-listed.|Vicenza",
+              "attivita|Villa La Rotonda||Vicenza"
+            ]
+          },
+          {
+            "t": "Verona",
+            "a": [
+              "treno|Train to Verona||Verona",
+              "alloggio|Hotel in the centre||Verona",
+              "attivita|Arena, Juliet's House and Piazza delle Erbe||Verona"
+            ]
+          },
+          {
+            "t": "Verona and Valpolicella",
+            "a": [
+              "attivita|Castelvecchio and Ponte Pietra||Verona",
+              "attivita|Amarone tasting in Valpolicella||Valpolicella",
+              "attivita|Opera at the Arena (summer)||Verona"
+            ]
+          },
+          {
+            "t": "Lake Garda",
+            "a": [
+              "transfer|Transfer to Sirmione||Sirmione",
+              "alloggio|Lakeside hotel||Lake Garda",
+              "attivita|Sirmione and the Grottoes of Catullus||Sirmione"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Prosecco and the Dolomites",
+        "days": 6,
+        "route": "Treviso (1) → Valdobbiadene and Conegliano (2) → Cortina (2)",
+        "description": "The UNESCO Prosecco hills with tastings, then the queen of the Dolomites.",
+        "plan": [
+          {
+            "t": "Treviso",
+            "a": [
+              "transfer|Arrival in Treviso||Treviso",
+              "alloggio|Hotel in the centre||Treviso",
+              "attivita|Treviso's canals and the Pescheria||Treviso",
+              "ristorante|Tiramisu in its home town||Treviso"
+            ]
+          },
+          {
+            "t": "Prosecco Hills",
+            "a": [
+              "transfer|Transfer to Valdobbiadene||Valdobbiadene",
+              "alloggio|Farm stay in the hills||Valdobbiadene",
+              "attivita|Prosecco Superiore DOCG tasting|Including Cartizze, the most prized cru.|Valdobbiadene"
+            ]
+          },
+          {
+            "t": "Conegliano and Asolo",
+            "a": [
+              "attivita|Prosecco Road by e-bike||Conegliano",
+              "attivita|Asolo, the city of a hundred horizons||Asolo"
+            ]
+          },
+          {
+            "t": "Cortina",
+            "a": [
+              "transfer|Transfer to Cortina d'Ampezzo||Cortina",
+              "alloggio|Hotel in Cortina||Cortina",
+              "attivita|Corso Italia and the Tofane by cable car||Cortina"
+            ]
+          },
+          {
+            "t": "Dolomites",
+            "a": [
+              "attivita|Tre Cime di Lavaredo or Cinque Torri|In winter, skiing in the Dolomiti Superski.|Cortina"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "friuli-venezia-giulia": {
+    "name": "Friuli Venezia Giulia",
+    "tagline": "Central European Trieste, Roman Aquileia and the white wines of the Collio.",
+    "description": [
+      "Friuli Venezia Giulia is a borderland where Latin, Slavic and Germanic cultures meet. Trieste, with Piazza Unità facing the sea and its literary cafés, has a unique Habsburg atmosphere; Udine is elegant and Venetian; Aquileia and Cividale tell the story of Rome and the Longobards.",
+      "Must-sees: Piazza Unità d'Italia and Miramare Castle in Trieste, the basilica of Aquileia with its mosaics, Cividale del Friuli with the Longobard Temple, star-shaped Palmanova, Grado and its lagoon, the Collio hills and the Friulian Dolomites.",
+      "The most popular experiences revolve around food and wine: tastings of white wines from the Collio and the Colli Orientali, San Daniele ham, the osmize of the Karst. The beaches of Lignano and Grado alternate with uncrowded mountains such as the Tarvisio area.",
+      "Ideal for curious travellers, wine tourists and those looking for lesser-known destinations. Recommended length: 3-5 days; it pairs perfectly with Venice, Slovenia or Istria.",
+      "Friuli Venezia Giulia is the region to suggest to clients looking for an authentic, uncrowded Italy: Central European Trieste with its historic cafés and Miramare Castle, Roman Aquileia, Longobard Cividale, Udine, the Collio hills with some of Italy's best white wines, the Julian Alps and the beaches of Lignano and Grado. It combines beautifully with Slovenia and Croatia for a border tour."
+    ],
+    "facts": {
+      "capoluogo": "Trieste",
+      "aeroporti": "Trieste Ronchi dei Legionari (TRS); Venice Marco Polo is about 1h15 away",
+      "comeArrivare": "Trains from Venice (Trieste in about 2h); A4 and A23 motorways",
+      "periodo": "April-October; September-October for the grape harvest; winter for skiing in the Tarvisio area",
+      "clima": "Mediterranean on the coast (with the bora wind in Trieste), continental on the plain, Alpine in the north",
+      "unesco": "Aquileia, Cividale (Longobards), Palmanova, Friulian Dolomites, pile-dwelling sites",
+      "prodotti": "San Daniele ham, Montasio cheese, frico; Collio wines (Friulano, Ribolla Gialla), Picolit, Terrano"
+    },
+    "places": [
+      {
+        "name": "Piazza Unità d'Italia",
+        "description": "Trieste's great square opening onto the sea.",
+        "search": "Piazza Unità d'Italia"
+      },
+      {
+        "name": "Miramare Castle",
+        "description": "Maximilian of Habsburg's white castle on the gulf.",
+        "search": "Castello di Miramare"
+      },
+      {
+        "name": "Basilica of Aquileia",
+        "description": "The largest early Christian mosaic floor in the West.",
+        "search": "Basilica di Aquileia"
+      },
+      {
+        "name": "Cividale del Friuli",
+        "description": "Longobard Temple and the Devil's Bridge over the Natisone.",
+        "search": "Cividale del Friuli"
+      },
+      {
+        "name": "Palmanova",
+        "description": "Nine-pointed star-shaped fortress town.",
+        "search": "Palmanova"
+      },
+      {
+        "name": "Grado",
+        "description": "The 'island of the sun', with an old town and a lagoon.",
+        "search": "Grado (Italia)"
+      }
+    ],
+    "experiences": [
+      "Trieste's literary cafés in the footsteps of Joyce and Svevo",
+      "White wine tasting in the Collio",
+      "Visit to a San Daniele ham producer",
+      "Osmize of the Karst, the farmers' pop-up taverns",
+      "Boat trip in the Grado and Marano lagoon"
+    ],
+    "food": [
+      "Frico with polenta and Carnic cjarsons",
+      "San Daniele ham and Montasio cheese",
+      "Triestine jota and buffet cuisine",
+      "Gubana and presnitz pastries"
+    ],
+    "gettingAround": [
+      "Regional trains between Trieste, Udine, Gorizia and Venice",
+      "A car is recommended for the Collio, the Karst and the mountains",
+      "Summer boats Trieste–Muggia and towards Grado"
+    ],
+    "tips": [
+      "In Trieste the bora wind can exceed 100 km/h: check the forecast in winter",
+      "The osmize open in rotation: look for one marked by a leafy branch",
+      "A day trip to Slovenia or to Piran in Istria is easy"
+    ],
+    "zones": [
+      {
+        "id": "trieste-carso",
+        "name": "Trieste and the Karst",
+        "lat": 45.65,
+        "lon": 13.78,
+        "tagline": "The Habsburg city by the sea and the plateau of the osmize.",
+        "description": [
+          "Trieste is a city suspended between Italy and Central Europe: Piazza Unità, the Canal Grande, the Molo Audace and historic cafés such as San Marco and Tommaseo. Miramare Castle and the Victory Lighthouse dominate the gulf.",
+          "Behind the city stretches the Karst, a plateau of stone and woods with the Grotta Gigante, the panoramic Strada Napoleonica and the osmize, where you taste wine and cured meats from the producers."
+        ],
+        "highlights": [
+          {
+            "name": "Miramare Castle",
+            "description": "Castle and park by the sea.",
+            "search": "Castello di Miramare"
+          },
+          {
+            "name": "Grotta Gigante",
+            "description": "One of the largest show caves in the world.",
+            "search": "Grotta Gigante"
+          },
+          {
+            "name": "Strada Napoleonica",
+            "description": "Panoramic walk above the gulf.",
+            "search": "Strada Napoleonica"
+          },
+          {
+            "name": "Caffè San Marco",
+            "description": "Literary café and bookshop.",
+            "search": "Caffè San Marco"
+          }
+        ],
+        "experiences": [
+          "Literary café tour",
+          "Lunch at an osmiza",
+          "Barcolana regatta in October"
+        ],
+        "idealFor": "Cultural city breaks, couples; 2-3 days",
+        "bestPeriod": "April-October"
+      },
+      {
+        "id": "collio-udine-cividale",
+        "name": "Udine, Cividale and the Collio",
+        "lat": 46.05,
+        "lon": 13.4,
+        "tagline": "Art cities, the Longobards and great white wines.",
+        "description": [
+          "Udine has Venetian-style squares such as Piazza Libertà and frescoes by Tiepolo. Cividale del Friuli, founded by Julius Caesar, preserves the UNESCO Longobard Temple and the Devil's Bridge over the Natisone.",
+          "The Collio and the Colli Orientali are vine-covered hills on the Slovenian border, famous for Friulano, Ribolla Gialla and skin-contact wines. To the south, Palmanova amazes with its star-shaped plan."
+        ],
+        "highlights": [
+          {
+            "name": "Longobard Temple",
+            "description": "Early medieval masterpiece in Cividale.",
+            "search": "Tempietto longobardo"
+          },
+          {
+            "name": "Piazza Libertà",
+            "description": "Udine's Venetian square.",
+            "search": "Piazza della Libertà (Udine)"
+          },
+          {
+            "name": "Palmanova",
+            "description": "Star-shaped fortress town.",
+            "search": "Palmanova"
+          },
+          {
+            "name": "Collio",
+            "description": "White wine hills.",
+            "search": "Collio"
+          }
+        ],
+        "experiences": [
+          "Ribolla Gialla tasting",
+          "Bike tour in the Collio",
+          "Lunch with frico and Montasio"
+        ],
+        "idealFor": "Wine tourists, cultural trips; 2-3 days",
+        "bestPeriod": "April-June, September-October"
+      },
+      {
+        "id": "aquileia-grado-lignano",
+        "name": "Aquileia, Grado and Lignano",
+        "lat": 45.7,
+        "lon": 13.3,
+        "tagline": "Roman mosaics, lagoon and beaches.",
+        "description": [
+          "Aquileia was one of the most important cities of the Roman Empire: the patriarchal basilica preserves a 760-square-metre mosaic floor. A few kilometres away, Grado is an island with a Venetian old town and gently sloping beaches.",
+          "The Grado and Marano lagoon is a world of fishermen's huts (casoni) and nature reserves. Lignano Sabbiadoro is the region's largest family beach resort."
+        ],
+        "highlights": [
+          {
+            "name": "Basilica of Aquileia",
+            "description": "Early Christian mosaics.",
+            "search": "Basilica di Aquileia"
+          },
+          {
+            "name": "Grado",
+            "description": "Old town and beaches.",
+            "search": "Grado (Italia)"
+          },
+          {
+            "name": "Marano Lagoon",
+            "description": "Casoni huts and nature reserves.",
+            "search": "Laguna di Marano"
+          },
+          {
+            "name": "Lignano Sabbiadoro",
+            "description": "Family-friendly beaches.",
+            "search": "Lignano Sabbiadoro"
+          }
+        ],
+        "experiences": [
+          "Boat trip among the lagoon casoni",
+          "Guided tour of the Aquileia excavations",
+          "Alpe Adria cycle path down to Grado"
+        ],
+        "idealFor": "Families, culture and beach; 2-4 days",
+        "bestPeriod": "May-September"
+      },
+      {
+        "id": "montagna-friulana",
+        "name": "Carnia, Tarvisio and the Friulian Dolomites",
+        "lat": 46.45,
+        "lon": 13.0,
+        "tagline": "Authentic mountains, lakes and uncrowded slopes.",
+        "description": [
+          "The Tarvisio area, on the border with Austria and Slovenia, offers the Fusine Lakes, Monte Lussari with its sanctuary and skiing, and the Alpe Adria cycle path. Carnia is a land of stone villages, traditions and mountain cooking.",
+          "The Friulian Dolomites, a UNESCO site, are the wildest and least visited: perfect for those seeking silence, wildlife and quiet trails."
+        ],
+        "highlights": [
+          {
+            "name": "Fusine Lakes",
+            "description": "Alpine lakes beneath Mount Mangart.",
+            "search": "Laghi di Fusine"
+          },
+          {
+            "name": "Monte Lussari",
+            "description": "Sanctuary and ski slopes above Tarvisio.",
+            "search": "Monte Lussari"
+          },
+          {
+            "name": "Sauris",
+            "description": "Carnic village famous for its smoked ham.",
+            "search": "Sauris"
+          },
+          {
+            "name": "Campanile di Val Montanaia",
+            "description": "Spire that symbolises the Friulian Dolomites.",
+            "search": "Campanile di Val Montanaia"
+          }
+        ],
+        "experiences": [
+          "Alpe Adria cycle path",
+          "Skiing on the Lussari",
+          "Sauris ham tasting"
+        ],
+        "idealFor": "Nature, families, active travellers; 3-5 days",
+        "bestPeriod": "June-September; December-March"
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Trieste and the Karst",
+        "days": 5,
+        "route": "Trieste (3) → Miramare and Grotta Gigante (1)",
+        "description": "Literary cafés, Piazza Unità by the sea, Miramare Castle and the Karst with its osmize and caves.",
+        "plan": [
+          {
+            "t": "Arrival in Trieste",
+            "a": [
+              "treno|Arrival in Trieste||Trieste",
+              "alloggio|Hotel in the centre||Trieste",
+              "attivita|Piazza Unità d'Italia and Molo Audace|Europe's largest square facing the sea.|Trieste",
+              "attivita|Historic Caffè San Marco or Tommaseo||Trieste"
+            ]
+          },
+          {
+            "t": "Central European Trieste",
+            "a": [
+              "attivita|San Giusto hill and the Roman theatre||Trieste",
+              "attivita|Borgo Teresiano and the Canal Grande||Trieste",
+              "attivita|Opicina tram and the Strada Napoleonica|Panoramic path above the gulf.|Opicina"
+            ]
+          },
+          {
+            "t": "The Karst",
+            "a": [
+              "attivita|Osmize of the Karst|Farm produce, Terrano and Vitovska wines.|Karst",
+              "attivita|Rilke Trail in Duino||Duino"
+            ]
+          },
+          {
+            "t": "Miramare and Grotta Gigante",
+            "a": [
+              "attivita|Miramare Castle|Maximilian of Habsburg's residence by the sea.|Miramare",
+              "attivita|Grotta Gigante|One of the largest show caves in the world.|Sgonico",
+              "alloggio|Hotel in Trieste||Trieste"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Friuli of art and wine",
+        "days": 7,
+        "route": "Udine (2) → Cividale (1) → Collio (1) → Aquileia and Grado (2)",
+        "description": "Longobards, UNESCO early Christian mosaics, Collio wineries and the Grado lagoon.",
+        "plan": [
+          {
+            "t": "Arrival in Udine",
+            "a": [
+              "transfer|Arrival in Udine||Udine",
+              "alloggio|Hotel in the centre||Udine",
+              "attivita|Piazza della Libertà and the Castle||Udine",
+              "ristorante|Tajut at an osteria|A glass of Friulian wine with frico.|Udine"
+            ]
+          },
+          {
+            "t": "Udine and Palmanova",
+            "a": [
+              "attivita|Tiepolo Galleries||Udine",
+              "attivita|Palmanova, the UNESCO star city||Palmanova"
+            ]
+          },
+          {
+            "t": "Cividale",
+            "a": [
+              "transfer|Transfer to Cividale del Friuli||Cividale",
+              "alloggio|Hotel in Cividale||Cividale",
+              "attivita|Longobard Temple and the Devil's Bridge|UNESCO World Heritage.|Cividale"
+            ]
+          },
+          {
+            "t": "Collio",
+            "a": [
+              "transfer|Collio Wine Road||Collio",
+              "attivita|Ribolla and Friulano tasting||Collio",
+              "alloggio|Farm stay in the Collio||Collio"
+            ]
+          },
+          {
+            "t": "Aquileia and Grado",
+            "a": [
+              "transfer|Transfer to Aquileia||Aquileia",
+              "attivita|Basilica of Aquileia and its early Christian mosaics||Aquileia",
+              "alloggio|Hotel in Grado||Grado"
+            ]
+          },
+          {
+            "t": "Grado lagoon",
+            "a": [
+              "attivita|Boat trip in the lagoon and Barbana island||Grado",
+              "attivita|Grado old town and beach||Grado"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Trieste, Ljubljana and Istria",
+        "days": 7,
+        "route": "Trieste (2) → Ljubljana (2) → Bled (1) → Piran (1)",
+        "description": "A border tour across three cultures, easy by car or with a private transfer.",
+        "plan": [
+          {
+            "t": "Arrival in Trieste",
+            "a": [
+              "transfer|Arrival in Trieste||Trieste",
+              "alloggio|Hotel in the centre||Trieste",
+              "attivita|Piazza Unità and historic cafés||Trieste"
+            ]
+          },
+          {
+            "t": "Trieste",
+            "a": [
+              "attivita|San Giusto and Miramare Castle||Trieste"
+            ]
+          },
+          {
+            "t": "Ljubljana",
+            "a": [
+              "transfer|Transfer to Ljubljana|About 1 hour 15 minutes.|Ljubljana",
+              "alloggio|Hotel in the centre||Ljubljana",
+              "attivita|Old town, Triple Bridge and castle||Ljubljana"
+            ]
+          },
+          {
+            "t": "Ljubljana",
+            "a": [
+              "attivita|Central market and the Metelkova district||Ljubljana",
+              "attivita|Postojna Cave (optional)||Postojna"
+            ]
+          },
+          {
+            "t": "Bled",
+            "a": [
+              "transfer|Transfer to Bled||Bled",
+              "alloggio|Lakeside hotel||Bled",
+              "attivita|Bled Island by pletna boat and the castle|With the famous cream cake.|Bled",
+              "attivita|Vintgar Gorge||Bled"
+            ]
+          },
+          {
+            "t": "Piran",
+            "a": [
+              "transfer|Transfer to Piran||Piran",
+              "alloggio|Hotel in Piran||Piran",
+              "attivita|Tartini Square and the Venetian walls||Piran"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return journey via Trieste||"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "emilia-romagna": {
+    "name": "Emilia-Romagna",
+    "tagline": "Italy's Food Valley, art cities and Europe's most welcoming Riviera.",
+    "description": [
+      "Emilia-Romagna is the land of Parmigiano Reggiano, Parma ham, Balsamic Vinegar of Modena and fresh pasta. Bologna, with its UNESCO porticoes and thousand-year-old university, is the heart of a region where you eat superbly everywhere.",
+      "Must-sees: the Two Towers and Piazza Maggiore in Bologna, Modena's cathedral and Ghirlandina tower, Parma with the Teatro Regio and the Baptistery, the Byzantine mosaics of Ravenna, Renaissance Ferrara and the Po Delta, the villages of San Leo and Dozza, and the Riviera from Rimini to Cesenatico.",
+      "The most requested experiences are about food: dawn visits to Parmigiano dairies, balsamic vinegar lofts, ham producers, pasta-making classes. The Motor Valley — Ferrari in Maranello, Lamborghini, Ducati — attracts enthusiasts from all over the world; the Riviera offers beaches, theme parks and nightlife.",
+      "Ideal for foodies, families, motor enthusiasts, group trips and incentives. Recommended length: 4-6 days; it pairs with Florence (37 minutes by train from Bologna), Venice or the Marche.",
+      "Emilia-Romagna is the region of food and the Riviera: Bologna, Modena and Parma for tortellini, Parmigiano, balsamic vinegar and ham, the Motor Valley with Ferrari, Lamborghini and Ducati, Ravenna with its UNESCO mosaics and Renaissance Ferrara, then the Romagna Riviera from Rimini to Cesenatico, the queen of family tourism. It is perfect for food tours, groups, school trips and weekends by train thanks to high-speed rail."
+    ],
+    "facts": {
+      "capoluogo": "Bologna",
+      "aeroporti": "Bologna Marconi (BLQ), Rimini Fellini (RMI), Parma (PMF, limited flights)",
+      "comeArrivare": "Bologna is a high-speed rail hub (Milan 1h, Florence 37 min, Rome 2h20); A1 and A14 motorways",
+      "periodo": "April-June and September-October for the cities and food; June-August for the Riviera",
+      "clima": "Continental: hot, humid summers and foggy winters; mild on the coast",
+      "unesco": "Ravenna (early Christian monuments), Ferrara and the Po Delta, Modena (Cathedral, Ghirlandina, Piazza Grande), the Porticoes of Bologna, evaporite karst and caves",
+      "prodotti": "Parmigiano Reggiano, Parma ham, Traditional Balsamic Vinegar, mortadella, culatello; Lambrusco, Sangiovese di Romagna"
+    },
+    "places": [
+      {
+        "name": "Piazza Maggiore and the Two Towers",
+        "description": "Bologna's medieval centre beneath the porticoes.",
+        "search": "Piazza Maggiore"
+      },
+      {
+        "name": "Basilica of San Vitale",
+        "description": "Byzantine mosaics of Justinian and Theodora in Ravenna.",
+        "search": "Basilica di San Vitale"
+      },
+      {
+        "name": "Modena Cathedral",
+        "description": "Romanesque masterpiece with the Ghirlandina tower.",
+        "search": "Duomo di Modena"
+      },
+      {
+        "name": "Este Castle, Ferrara",
+        "description": "Moated fortress at the heart of the Renaissance city.",
+        "search": "Castello Estense"
+      },
+      {
+        "name": "Ferrari Museum, Maranello",
+        "description": "The legend of the Prancing Horse.",
+        "search": "Museo Ferrari"
+      },
+      {
+        "name": "San Leo",
+        "description": "Fortress on a crag, among Italy's most beautiful villages.",
+        "search": "San Leo"
+      }
+    ],
+    "experiences": [
+      "Visit to a Parmigiano Reggiano dairy with tasting",
+      "Pasta and tortellini class with a Bolognese sfoglina",
+      "Traditional balsamic vinegar loft in Modena",
+      "Track experience or museum visit at Ferrari, Lamborghini or Ducati",
+      "Cycling in the Po Delta at sunset"
+    ],
+    "food": [
+      "Tortellini in broth, tagliatelle with ragù and green lasagne",
+      "Culatello, mortadella and 30-month Parmigiano",
+      "Romagna piadina and passatelli",
+      "Zuppa inglese and rice cake"
+    ],
+    "gettingAround": [
+      "Fast and regional trains link all the cities along the Via Emilia",
+      "A car is useful for dairies, vinegar lofts, hills and villages",
+      "Bologna and Ferrara are best explored on foot or by bike"
+    ],
+    "tips": [
+      "Dairies work early in the morning: the best visits are at 8-9 am",
+      "Many traditional restaurants close on Sunday evening or Monday",
+      "On the Riviera August is extremely crowded: June and September are better"
+    ],
+    "zones": [
+      {
+        "id": "bologna",
+        "name": "Bologna and its hills",
+        "lat": 44.49,
+        "lon": 11.34,
+        "tagline": "The learned, the fat, the red: porticoes, towers and tortellini.",
+        "description": [
+          "Bologna has one of the largest medieval old towns in Europe, with almost 40 kilometres of UNESCO porticoes, Piazza Maggiore, the Basilica of San Petronio and the Two Towers. The Archiginnasio recalls the oldest university in the Western world.",
+          "The city is a gastronomic capital: the Quadrilatero with its historic shops, osterias and trattorias. On the hills, the world's longest portico climbs to the Sanctuary of San Luca."
+        ],
+        "highlights": [
+          {
+            "name": "Two Towers",
+            "description": "Asinelli and Garisenda, the city's symbol.",
+            "search": "Due Torri (Bologna)"
+          },
+          {
+            "name": "Sanctuary of San Luca",
+            "description": "Reached along the world's longest portico.",
+            "search": "Santuario della Madonna di San Luca"
+          },
+          {
+            "name": "Archiginnasio",
+            "description": "Former university building with the Anatomical Theatre.",
+            "search": "Archiginnasio di Bologna"
+          },
+          {
+            "name": "Quadrilatero",
+            "description": "Medieval market of food shops.",
+            "search": "Quadrilatero (Bologna)"
+          }
+        ],
+        "experiences": [
+          "Food tour in the Quadrilatero",
+          "Tortellini class",
+          "Walk up to San Luca under the portico"
+        ],
+        "idealFor": "Food-focused city breaks, groups, incentives; 2-3 days",
+        "bestPeriod": "All year round"
+      },
+      {
+        "id": "parma-modena",
+        "name": "Parma, Modena and the Food Valley",
+        "lat": 44.7,
+        "lon": 10.6,
+        "tagline": "Parmigiano, ham, balsamic vinegar and engines.",
+        "description": [
+          "Parma is ducal elegance: the cathedral with Correggio's dome, the Baptistery, the Teatro Farnese and Verdi's Teatro Regio. Around it are cheese dairies, the ham producers of Langhirano and the culatello of the Bassa.",
+          "Modena combines its UNESCO cathedral, Traditional Balsamic Vinegar and the Motor Valley: Maranello and the Ferrari Museum are just a few kilometres away."
+        ],
+        "highlights": [
+          {
+            "name": "Parma Cathedral",
+            "description": "Dome frescoed by Correggio.",
+            "search": "Duomo di Parma"
+          },
+          {
+            "name": "Teatro Farnese",
+            "description": "Baroque wooden theatre in the Palazzo della Pilotta.",
+            "search": "Teatro Farnese"
+          },
+          {
+            "name": "Enzo Ferrari Museum",
+            "description": "Museum dedicated to Enzo Ferrari in Modena.",
+            "search": "Museo Enzo Ferrari"
+          },
+          {
+            "name": "Reggia di Colorno",
+            "description": "The 'little Versailles' of the Dukes of Parma.",
+            "search": "Reggia di Colorno"
+          }
+        ],
+        "experiences": [
+          "Cheese dairy at dawn",
+          "Balsamic vinegar loft with tasting",
+          "Ferrari test drive in Maranello"
+        ],
+        "idealFor": "Foodies, motor enthusiasts, groups; 2-3 days",
+        "bestPeriod": "All year round"
+      },
+      {
+        "id": "ravenna-ferrara-delta",
+        "name": "Ravenna, Ferrara and the Po Delta",
+        "lat": 44.6,
+        "lon": 12.0,
+        "tagline": "Byzantine mosaics, the Renaissance city and a wild delta.",
+        "description": [
+          "Ravenna was capital of the Western Roman Empire: eight UNESCO monuments with golden mosaics, from San Vitale to the Mausoleum of Galla Placidia and Sant'Apollinare in Classe. Dante is also buried here.",
+          "Ferrara is the city of the Este family, with the Castle, the Palazzo dei Diamanti and walls you can ride round by bike. The Po Delta, with Pomposa Abbey and Comacchio, is a paradise for birdwatching and eels."
+        ],
+        "highlights": [
+          {
+            "name": "Mausoleum of Galla Placidia",
+            "description": "The starry sky of mosaics.",
+            "search": "Mausoleo di Galla Placidia"
+          },
+          {
+            "name": "Palazzo dei Diamanti",
+            "description": "Façade of diamond-cut marble blocks, used for exhibitions.",
+            "search": "Palazzo dei Diamanti"
+          },
+          {
+            "name": "Comacchio",
+            "description": "The 'little Venice' of canals.",
+            "search": "Comacchio"
+          },
+          {
+            "name": "Pomposa Abbey",
+            "description": "Romanesque abbey in the Delta.",
+            "search": "Abbazia di Pomposa"
+          }
+        ],
+        "experiences": [
+          "Ravenna mosaic trail",
+          "Ferrara's walls by bike",
+          "Boat trip in the Comacchio lagoons"
+        ],
+        "idealFor": "Culture, nature, cycling holidays; 2-3 days",
+        "bestPeriod": "April-October"
+      },
+      {
+        "id": "riviera-romagnola",
+        "name": "Romagna Riviera and hinterland",
+        "lat": 44.06,
+        "lon": 12.57,
+        "tagline": "Well-equipped beaches, entertainment and hilltop villages.",
+        "description": [
+          "From Cervia to Cattolica, the Romagna Riviera is the queen of beach tourism: Rimini with its Roman centre and the memory of Fellini, Riccione and its nightlife, Cesenatico with its harbour designed by Leonardo. Theme parks such as Mirabilandia and Aquafan are perfect for families.",
+          "The hinterland surprises with medieval villages such as San Leo, Santarcangelo, Gradara and Verucchio, and the Republic of San Marino 25 minutes from the coast."
+        ],
+        "highlights": [
+          {
+            "name": "Rimini",
+            "description": "Tiberius Bridge, the Malatesta Temple and beaches.",
+            "search": "Rimini"
+          },
+          {
+            "name": "Cesenatico",
+            "description": "Canal harbour with historic boats.",
+            "search": "Cesenatico"
+          },
+          {
+            "name": "San Marino",
+            "description": "The republic on Monte Titano.",
+            "search": "San Marino"
+          },
+          {
+            "name": "Gradara Fortress",
+            "description": "Castle of Paolo and Francesca.",
+            "search": "Castello di Gradara"
+          }
+        ],
+        "experiences": [
+          "Piadina at a historic kiosk",
+          "A day at Mirabilandia",
+          "Tour of the Malatesta villages"
+        ],
+        "idealFor": "Families, young people, groups; 4-7 days",
+        "bestPeriod": "June-September"
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Food Valley",
+        "days": 6,
+        "route": "Bologna (2) → Modena (1) → Parma (2)",
+        "description": "Markets, Parmigiano dairies, balsamic vinegar lofts and ham producers, with a fresh pasta cooking class.",
+        "plan": [
+          {
+            "t": "Arrival in Bologna",
+            "a": [
+              "treno|Arrival at Bologna Centrale||Bologna",
+              "alloggio|Hotel in the centre||Bologna",
+              "attivita|Piazza Maggiore, San Petronio and the Two Towers||Bologna",
+              "ristorante|Tagliatelle with ragù and tortellini||Bologna"
+            ]
+          },
+          {
+            "t": "Bologna",
+            "a": [
+              "attivita|Mercato di Mezzo and the Quadrilatero|Cured meats, cheeses and fresh pasta.|Bologna",
+              "attivita|Pasta class with a sfoglina||Bologna",
+              "attivita|UNESCO porticoes of San Luca||Bologna"
+            ]
+          },
+          {
+            "t": "Modena",
+            "a": [
+              "treno|Train to Modena|20 minutes.|Modena",
+              "alloggio|Hotel in Modena||Modena",
+              "attivita|Traditional balsamic vinegar loft||Modena",
+              "attivita|UNESCO cathedral and Ghirlandina||Modena"
+            ]
+          },
+          {
+            "t": "Parma",
+            "a": [
+              "treno|Train to Parma||Parma",
+              "alloggio|Hotel in Parma||Parma",
+              "attivita|Parmigiano Reggiano dairy in the morning|Watch a wheel being made.|Parma",
+              "attivita|Cathedral, Baptistery and Teatro Farnese||Parma"
+            ]
+          },
+          {
+            "t": "Langhirano",
+            "a": [
+              "attivita|Ham producer in Langhirano|Visit and Parma ham tasting.|Langhirano",
+              "attivita|Torrechiara Castle||Torrechiara"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "treno|Return by train||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Mosaics and Renaissance",
+        "days": 5,
+        "route": "Bologna (1) → Ferrara (1) → Ravenna (2)",
+        "description": "Bologna's towers, the Este Castle and Ravenna's Byzantine mosaics.",
+        "plan": [
+          {
+            "t": "Bologna",
+            "a": [
+              "treno|Arrival in Bologna||Bologna",
+              "alloggio|Hotel in the centre||Bologna",
+              "attivita|Old town and porticoes||Bologna"
+            ]
+          },
+          {
+            "t": "Ferrara",
+            "a": [
+              "treno|Train to Ferrara|30 minutes.|Ferrara",
+              "alloggio|Hotel in Ferrara||Ferrara",
+              "attivita|Este Castle and Palazzo dei Diamanti||Ferrara",
+              "attivita|The walls by bike|The city of bicycles.|Ferrara"
+            ]
+          },
+          {
+            "t": "Ravenna",
+            "a": [
+              "treno|Train to Ravenna||Ravenna",
+              "alloggio|Hotel in Ravenna||Ravenna",
+              "attivita|San Vitale and the Mausoleum of Galla Placidia|The UNESCO Byzantine mosaics.|Ravenna"
+            ]
+          },
+          {
+            "t": "Ravenna",
+            "a": [
+              "attivita|Sant'Apollinare Nuovo and in Classe||Ravenna",
+              "attivita|Dante's Tomb||Ravenna"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Riviera and Motor Valley",
+        "days": 7,
+        "route": "Rimini or Riccione (5) → Maranello and Modena (1)",
+        "description": "A family beach holiday with theme parks and a day among Ferraris and Lamborghinis.",
+        "plan": [
+          {
+            "t": "Arrival on the Riviera",
+            "a": [
+              "transfer|Arrival in Rimini or Riccione||Rimini",
+              "alloggio|Family hotel near the beach|Many with an affiliated beach and entertainment.|Rimini"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Equipped beach||Rimini"
+            ]
+          },
+          {
+            "t": "Theme park",
+            "a": [
+              "attivita|Mirabilandia, Aquafan or Oltremare||Riviera"
+            ]
+          },
+          {
+            "t": "Historic Rimini",
+            "a": [
+              "attivita|Tiberius Bridge, Arch of Augustus and Borgo San Giuliano||Rimini",
+              "attivita|San Marino in the evening||San Marino"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Beach day and Italia in Miniatura||Riviera"
+            ]
+          },
+          {
+            "t": "Motor Valley",
+            "a": [
+              "transfer|Transfer towards Modena||Maranello",
+              "attivita|Ferrari Museum in Maranello||Maranello",
+              "attivita|Lamborghini Museum or Enzo Ferrari Museum||Modena",
+              "alloggio|Hotel in Modena||Modena"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
