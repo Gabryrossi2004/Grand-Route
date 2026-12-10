@@ -1,0 +1,614 @@
+{
+  "AD": {
+    "tagline": "Pyrenean mountains, skiing and shopping in a small principality between France and Spain.",
+    "description": [
+      "Andorra is a small, entirely mountainous state in the Pyrenees, between France and Spain. It is famous for the ski resorts of Grandvalira and Vallnord and for shopping exempt from many taxes.",
+      "In summer the valleys are ideal for trekking, mountain biking and alpine lakes, while small Romanesque stone churches tell of a rural past.",
+      "The Caldea spa in Andorra la Vella is one of the largest in Europe and perfect after a day on the snow.",
+      "Ideal for ski holidays, mountain weekends or as a stop on a trip between Barcelona and the south of France."
+    ],
+    "facts": {
+      "capital": "Andorra la Vella",
+      "languages": "Catalan; Spanish and French widely spoken",
+      "currency": "Euro (EUR)",
+      "timezone": "Same time as Italy",
+      "flight": "No airport: arrive by car or bus from Barcelona (about 3 hours) or Toulouse",
+      "bestPeriod": "December–March for skiing; June–September for trekking",
+      "climate": "Alpine: snowy winters, cool summers",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right; snow chains or winter tyres in winter",
+      "documents": "Passport or identity card valid for travel abroad; Andorra is not part of Schengen, so you cross a border. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Grandvalira",
+        "description": "The largest ski area in the Pyrenees.",
+        "search": "Grandvalira"
+      },
+      {
+        "name": "Caldea",
+        "description": "The large spa complex.",
+        "search": "Caldea"
+      },
+      {
+        "name": "Madriu Valley",
+        "description": "A UNESCO-listed glacial valley.",
+        "search": "Valle del Madriu-Perafita-Claror"
+      },
+      {
+        "name": "Andorra la Vella",
+        "description": "The old town and shopping.",
+        "search": "Andorra la Vella"
+      },
+      {
+        "name": "Sant Joan de Caselles Church",
+        "description": "A small Romanesque church in the mountains.",
+        "search": "Sant Joan de Caselles"
+      },
+      {
+        "name": "Lake Engolasters",
+        "description": "An alpine lake among the woods.",
+        "search": "Lago di Engolasters"
+      }
+    ],
+    "gettingAround": [
+      "Car or bus from Barcelona and Toulouse",
+      "Local buses between the parishes",
+      "Ski lifts"
+    ],
+    "food": [
+      "Trinxat, cabbage and potatoes",
+      "Escudella, a mountain stew",
+      "Pyrenean cheeses and cured meats"
+    ],
+    "tips": [
+      "Limits on duty-free purchases when re-entering the EU",
+      "Snowy roads in winter",
+      "Heavy traffic at weekends"
+    ]
+  },
+  "LI": {
+    "tagline": "An alpine principality between Switzerland and Austria, with castles and art.",
+    "description": [
+      "Liechtenstein is one of the smallest countries in the world, nestled between Switzerland and Austria in the Rhine valley, with mountains, vineyards and tidy villages.",
+      "Vaduz, the capital, is overlooked by the princely family's castle and is home to the Kunstmuseum and the princes' art collection.",
+      "Alpine trails and the winter resort of Malbun offer outdoor activities in every season.",
+      "It can be visited in a day during a trip to Switzerland or Austria, or with a quiet weekend in the mountains."
+    ],
+    "facts": {
+      "capital": "Vaduz",
+      "languages": "German",
+      "currency": "Swiss franc (CHF)",
+      "timezone": "Same time as Italy",
+      "flight": "Nearest airport: Zurich (about 1 hour 30 minutes by car)",
+      "bestPeriod": "May–October; winter for skiing in Malbun",
+      "climate": "Alpine and continental",
+      "plugs": "Type J and C, 230 V: an adapter is useful",
+      "driving": "Drive on the right",
+      "documents": "Identity card valid for travel abroad or passport (Schengen country). Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Vaduz Castle",
+        "description": "The princes' residence on the hill.",
+        "search": "Castello di Vaduz"
+      },
+      {
+        "name": "Kunstmuseum",
+        "description": "Vaduz's modern art museum.",
+        "search": "Kunstmuseum Liechtenstein"
+      },
+      {
+        "name": "Malbun",
+        "description": "An alpine village and ski slopes.",
+        "search": "Malbun"
+      },
+      {
+        "name": "Gutenberg Castle",
+        "description": "The medieval castle in Balzers.",
+        "search": "Castello di Gutenberg"
+      },
+      {
+        "name": "Vaduz vineyards",
+        "description": "The Prince's wine cellars.",
+        "search": "Vaduz"
+      },
+      {
+        "name": "Three Sisters trail",
+        "description": "A panoramic ridge over the Alps.",
+        "search": "Drei Schwestern"
+      }
+    ],
+    "gettingAround": [
+      "Efficient buses",
+      "Car from Switzerland or Austria",
+      "Well-marked trails"
+    ],
+    "food": [
+      "Käsknöpfle, cheese dumplings",
+      "Local wines",
+      "Alpine apple cake"
+    ],
+    "tips": [
+      "Can be seen in a few hours",
+      "Swiss prices",
+      "Souvenir passport stamp at the tourist office"
+    ]
+  },
+  "SM": {
+    "tagline": "The oldest republic in the world, with three towers on Mount Titano.",
+    "description": [
+      "San Marino is a small state surrounded by Emilia-Romagna and the Marche, perched on Mount Titano. Its three medieval towers dominate a view that stretches all the way to the sea.",
+      "The UNESCO-listed historic centre is made up of lanes, walls, the Palazzo Pubblico with its changing of the guard and small museums.",
+      "It is a popular day trip from Rimini and the Riviera, also appreciated for shopping.",
+      "Ideal for a day, for groups and school trips or as a cultural stop during a beach holiday in Romagna."
+    ],
+    "facts": {
+      "capital": "City of San Marino",
+      "languages": "Italian",
+      "currency": "Euro (EUR)",
+      "timezone": "Same time as Italy",
+      "flight": "Rimini airport is about 25 km away",
+      "bestPeriod": "April–October",
+      "climate": "Temperate, cool at altitude",
+      "plugs": "Type C, F and L, 230 V",
+      "driving": "Drive on the right; pedestrianised historic centre",
+      "documents": "No border checks when arriving from Italy; still bring an identity document"
+    },
+    "places": [
+      {
+        "name": "Guaita Tower",
+        "description": "The first of the three towers.",
+        "search": "Guaita"
+      },
+      {
+        "name": "Cesta Tower",
+        "description": "On the highest peak of Mount Titano.",
+        "search": "Cesta (San Marino)"
+      },
+      {
+        "name": "Palazzo Pubblico",
+        "description": "The changing of the guard.",
+        "search": "Palazzo Pubblico (San Marino)"
+      },
+      {
+        "name": "Basilica of San Marino",
+        "description": "The relics of the founding saint.",
+        "search": "Basilica di San Marino"
+      },
+      {
+        "name": "Titano cable car",
+        "description": "From Borgo Maggiore to the historic centre.",
+        "search": "Funivia di San Marino"
+      },
+      {
+        "name": "State Museum",
+        "description": "History and art of the republic.",
+        "search": "Museo di Stato di San Marino"
+      }
+    ],
+    "gettingAround": [
+      "Bus from Rimini",
+      "Cable car from Borgo Maggiore",
+      "On foot in the historic centre"
+    ],
+    "food": [
+      "Torta Tre Monti, the three-towers wafer cake",
+      "Piadina from Romagna",
+      "Local wines such as Sangiovese"
+    ],
+    "tips": [
+      "Comfortable shoes: steep climbs",
+      "Crowded on summer weekends",
+      "Tourist passport stamp at the information office"
+    ]
+  },
+  "ME": {
+    "tagline": "Adriatic fjords, wild mountains and Venetian villages in a small country.",
+    "description": [
+      "Montenegro packs spectacular sea and mountains into just a few kilometres. The Bay of Kotor, a fjord in the Mediterranean, shelters Kotor and Perast, towns with a Venetian character.",
+      "The coast offers Budva with its old town, the islet of Sveti Stefan and sheltered beaches; Lake Skadar is a natural paradise.",
+      "Inland, Durmitor National Park with the Tara Canyon and Ostrog Monastery, set into the rock, are places of great impact.",
+      "Ideal for a 5–7 day tour, Adriatic cruises and combinations with Dubrovnik and Albania."
+    ],
+    "facts": {
+      "capital": "Podgorica",
+      "languages": "Montenegrin; English and Italian understood in tourism",
+      "currency": "Euro (EUR)",
+      "timezone": "Same time as Italy",
+      "flight": "About 1 hour 30 minutes to Podgorica or Tivat; ferries from Bari to Bar",
+      "bestPeriod": "May–June and September",
+      "climate": "Mediterranean on the coast, alpine inland",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right; narrow mountain roads",
+      "documents": "Identity card valid for travel abroad or passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Kotor",
+        "description": "The walled town on the Bay.",
+        "search": "Cattaro"
+      },
+      {
+        "name": "Perast",
+        "description": "A Venetian village and the islet of Our Lady of the Rocks.",
+        "search": "Perasto"
+      },
+      {
+        "name": "Sveti Stefan",
+        "description": "The hotel islet linked to the coast.",
+        "search": "Sveti Stefan"
+      },
+      {
+        "name": "Budva",
+        "description": "The old town and the beaches.",
+        "search": "Budua"
+      },
+      {
+        "name": "Ostrog Monastery",
+        "description": "The monastery carved into the rock.",
+        "search": "Monastero di Ostrog"
+      },
+      {
+        "name": "Durmitor National Park",
+        "description": "The Tara Canyon and glacial lakes.",
+        "search": "Parco nazionale del Durmitor"
+      }
+    ],
+    "gettingAround": [
+      "Hire car for the coast and mountains",
+      "Buses between coastal towns",
+      "Boats in the Bay of Kotor"
+    ],
+    "food": [
+      "Fish and seafood",
+      "Njeguški pršut, mountain-cured ham",
+      "Wines such as Vranac"
+    ],
+    "tips": [
+      "In August the coast is very crowded",
+      "Kotor is a cruise port: visit early",
+      "Car insurance: check the green card"
+    ]
+  },
+  "AL": {
+    "tagline": "The Ionian Riviera, Ottoman towns and wild mountains an hour from Italy.",
+    "description": [
+      "Albania is one of the Mediterranean's emerging destinations. The Ionian Riviera, from Vlorë to Sarandë, offers beaches and crystal-clear water such as at Ksamil, with prices still affordable.",
+      "The UNESCO-listed museum towns of Berat and Gjirokastër preserve Ottoman stone houses, while Butrint is an archaeological site set in nature.",
+      "Tirana is lively and colourful, and the Albanian Alps with Theth and Valbona are among the most spectacular trekking areas in the Balkans.",
+      "Ideal for beach holidays, 7-day cultural tours or road trips with the ferry from Apulia."
+    ],
+    "facts": {
+      "capital": "Tirana",
+      "languages": "Albanian; Italian widely spoken",
+      "currency": "Albanian lek (ALL); euros often accepted",
+      "timezone": "Same time as Italy",
+      "flight": "About 1 hour 20 minutes to Tirana; ferries from Bari and Brindisi to Durrës and Vlorë",
+      "bestPeriod": "May–June and September–October",
+      "climate": "Mediterranean on the coast, continental and mountain inland",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right; roads improved but local driving is lively",
+      "documents": "Identity card valid for travel abroad or passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Ksamil",
+        "description": "Beaches and islets opposite Corfu.",
+        "search": "Ksamil"
+      },
+      {
+        "name": "Berat",
+        "description": "The city of a thousand windows.",
+        "search": "Berat"
+      },
+      {
+        "name": "Gjirokastër",
+        "description": "Stone houses and a castle.",
+        "search": "Argirocastro"
+      },
+      {
+        "name": "Butrint",
+        "description": "Greek and Roman ruins in the lagoon.",
+        "search": "Butrinto"
+      },
+      {
+        "name": "Theth",
+        "description": "A village in the Albanian Alps.",
+        "search": "Theth"
+      },
+      {
+        "name": "Blue Eye",
+        "description": "The turquoise spring.",
+        "search": "Syri i Kaltër"
+      }
+    ],
+    "gettingAround": [
+      "Hire car or car with driver",
+      "Minibuses and buses between towns",
+      "Ferries from Italy"
+    ],
+    "food": [
+      "Byrek, filled pastry",
+      "Tavë kosi, lamb baked with yoghurt",
+      "Fish on the coast"
+    ],
+    "tips": [
+      "Many people speak Italian",
+      "In August Ksamil is extremely crowded",
+      "Cash is useful in rural areas"
+    ]
+  },
+  "BA": {
+    "tagline": "Sarajevo and Mostar: a crossroads of cultures between East and West.",
+    "description": [
+      "Bosnia and Herzegovina is a country where mosques, Orthodox churches, cathedrals and synagogues stand a few steps apart. Sarajevo, with the Baščaršija bazaar, tells the story of centuries of European history.",
+      "Mostar, with the Stari Most rebuilt after the war, is one of the most photographed places in the Balkans; diving from the bridge is an ancient tradition.",
+      "The Kravica waterfalls, the Ottoman village of Počitelj, the Jajce waterfall and the shrine of Medjugorje complete the trip.",
+      "Ideal for cultural tours and pilgrimages, also combined with Croatia, over 4–6 days."
+    ],
+    "facts": {
+      "capital": "Sarajevo",
+      "languages": "Bosnian, Croatian and Serbian",
+      "currency": "Convertible mark (BAM); euros often accepted",
+      "timezone": "Same time as Italy",
+      "flight": "About 1 hour 30 minutes to Sarajevo; by car from Split or Dubrovnik",
+      "bestPeriod": "May–September",
+      "climate": "Continental inland, Mediterranean in Herzegovina",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right; slow mountain roads",
+      "documents": "Identity card valid for travel abroad or passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Stari Most",
+        "description": "Mostar's Old Bridge.",
+        "search": "Stari Most"
+      },
+      {
+        "name": "Baščaršija",
+        "description": "Sarajevo's bazaar.",
+        "search": "Baščaršija"
+      },
+      {
+        "name": "Kravica Waterfalls",
+        "description": "Semicircular falls and pools.",
+        "search": "Cascate di Kravica"
+      },
+      {
+        "name": "Počitelj",
+        "description": "A fortified Ottoman village.",
+        "search": "Počitelj"
+      },
+      {
+        "name": "Jajce",
+        "description": "The waterfall in the town centre.",
+        "search": "Jajce"
+      },
+      {
+        "name": "Medjugorje",
+        "description": "A Marian pilgrimage site.",
+        "search": "Medjugorje"
+      }
+    ],
+    "gettingAround": [
+      "Car or organised coach",
+      "Scenic Sarajevo–Mostar train",
+      "Buses between towns"
+    ],
+    "food": [
+      "Ćevapi, grilled meat rolls",
+      "Burek",
+      "Bosnian coffee"
+    ],
+    "tips": [
+      "Do not leave marked paths in rural areas (unexploded ordnance)",
+      "Cash is useful",
+      "Covered clothing in mosques"
+    ]
+  },
+  "RS": {
+    "tagline": "Lively Belgrade, Orthodox monasteries and the Danube through the Iron Gates.",
+    "description": [
+      "Serbia surprises with its energy and hospitality. Belgrade, at the confluence of the Sava and the Danube, combines Kalemegdan Fortress, the great Church of Saint Sava and a famous nightlife.",
+      "Novi Sad, with Petrovaradin Fortress, is elegant and young; northern Vojvodina offers countryside, vineyards and the monasteries of Fruška Gora.",
+      "The south holds medieval monasteries such as Studenica, while the Danube crosses the spectacular gorges of the Iron Gates.",
+      "Ideal for city breaks in Belgrade or 6–8 day Balkan tours at affordable prices."
+    ],
+    "facts": {
+      "capital": "Belgrade",
+      "languages": "Serbian (Cyrillic and Latin scripts)",
+      "currency": "Serbian dinar (RSD)",
+      "timezone": "Same time as Italy",
+      "flight": "About 1 hour 40 minutes to Belgrade",
+      "bestPeriod": "May–September",
+      "climate": "Continental: hot summers, cold winters",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right; toll motorways",
+      "documents": "Passport or identity card valid for travel abroad; the country is not in the EU. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Kalemegdan Fortress",
+        "description": "The fortress at the confluence of the rivers.",
+        "search": "Fortezza di Belgrado"
+      },
+      {
+        "name": "Church of Saint Sava",
+        "description": "One of the largest Orthodox churches.",
+        "search": "Tempio di San Sava"
+      },
+      {
+        "name": "Novi Sad",
+        "description": "Petrovaradin Fortress.",
+        "search": "Fortezza di Petrovaradin"
+      },
+      {
+        "name": "Studenica Monastery",
+        "description": "UNESCO-listed medieval frescoes.",
+        "search": "Monastero di Studenica"
+      },
+      {
+        "name": "Iron Gates",
+        "description": "The gorges of the Danube.",
+        "search": "Porte di Ferro"
+      },
+      {
+        "name": "Skadarlija",
+        "description": "Belgrade's bohemian street.",
+        "search": "Skadarlija"
+      }
+    ],
+    "gettingAround": [
+      "High-speed Belgrade–Novi Sad train",
+      "Coaches between cities",
+      "Car for the monasteries and the Danube"
+    ],
+    "food": [
+      "Pljeskavica, the Balkan burger",
+      "Ajvar, red pepper relish",
+      "Rakija"
+    ],
+    "tips": [
+      "Entry from Kosovo: check the border rules",
+      "Affordable prices",
+      "Change money at authorised bureaux"
+    ]
+  },
+  "MK": {
+    "tagline": "Lake Ohrid, Byzantine monasteries and green mountains in the heart of the Balkans.",
+    "description": [
+      "North Macedonia is a small Balkan nation with a surprising heritage. Lake Ohrid, one of the oldest in Europe, is surrounded by frescoed churches and monasteries.",
+      "The UNESCO-listed town of Ohrid, with the Church of St John at Kaneo overlooking the water, is the jewel of the country.",
+      "Skopje combines the old Ottoman bazaar with recent statues and buildings; Matka Canyon, St Naum Monastery and the mountain villages complete the trip.",
+      "Ideal on a tour with Albania and northern Greece, over 4–6 days, at very affordable prices."
+    ],
+    "facts": {
+      "capital": "Skopje",
+      "languages": "Macedonian and Albanian",
+      "currency": "Macedonian denar (MKD)",
+      "timezone": "Same time as Italy",
+      "flight": "About 1 hour 45 minutes to Skopje or Ohrid",
+      "bestPeriod": "May–September",
+      "climate": "Continental with Mediterranean influences",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right",
+      "documents": "Identity card valid for travel abroad or passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Lake Ohrid",
+        "description": "The ancient, crystal-clear lake.",
+        "search": "Lago di Ocrida"
+      },
+      {
+        "name": "St John at Kaneo",
+        "description": "The church on the lakeside headland.",
+        "search": "Chiesa di San Giovanni a Kaneo"
+      },
+      {
+        "name": "Matka Canyon",
+        "description": "A lake and caves near Skopje.",
+        "search": "Canyon di Matka"
+      },
+      {
+        "name": "Skopje Old Bazaar",
+        "description": "The Ottoman quarter.",
+        "search": "Vecchio bazar di Skopje"
+      },
+      {
+        "name": "St Naum Monastery",
+        "description": "The monastery at the springs of the lake.",
+        "search": "Monastero di San Naum"
+      },
+      {
+        "name": "Samuel's Fortress",
+        "description": "The walls overlooking Ohrid.",
+        "search": "Fortezza di Samuele"
+      }
+    ],
+    "gettingAround": [
+      "Buses between Skopje and Ohrid",
+      "Hire car",
+      "Boats on the lake"
+    ],
+    "food": [
+      "Tavče gravče, baked beans",
+      "Ohrid trout",
+      "Ajvar and Vranec wines"
+    ],
+    "tips": [
+      "Very low prices",
+      "Cash is useful",
+      "In summer Ohrid is lively and bustling"
+    ]
+  },
+  "XK": {
+    "tagline": "Medieval monasteries and Ottoman towns in one of Europe's youngest states.",
+    "description": [
+      "Kosovo is a young country with an ancient history. Prizren, with its stone bridge, fortress and mosques, is the most charming town.",
+      "The UNESCO-listed Serbian Orthodox monasteries of Visoki Dečani and the Patriarchate of Peć hold extraordinary frescoes.",
+      "Pristina, the capital, is lively and young; the Rugova mountains offer hikes and a spectacular via ferrata.",
+      "Suited to curious travellers, on a Balkan tour with Albania, North Macedonia and Montenegro."
+    ],
+    "facts": {
+      "capital": "Pristina",
+      "languages": "Albanian and Serbian",
+      "currency": "Euro (EUR)",
+      "timezone": "Same time as Italy",
+      "flight": "About 1 hour 45 minutes to Pristina",
+      "bestPeriod": "May–September",
+      "climate": "Continental",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right; check that the car insurance is valid",
+      "documents": "Identity card valid for travel abroad or passport; be careful about entering Serbia afterwards. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Prizren",
+        "description": "The stone bridge and the Sinan Pasha Mosque.",
+        "search": "Prizren"
+      },
+      {
+        "name": "Visoki Dečani Monastery",
+        "description": "14th-century frescoes.",
+        "search": "Monastero di Visoki Dečani"
+      },
+      {
+        "name": "Patriarchate of Peć",
+        "description": "A complex of medieval churches.",
+        "search": "Patriarcato di Peć"
+      },
+      {
+        "name": "Rugova Gorge",
+        "description": "Mountains and via ferrata.",
+        "search": "Gola di Rugova"
+      },
+      {
+        "name": "Pristina",
+        "description": "The National Library and the Newborn monument.",
+        "search": "Biblioteca nazionale del Kosovo"
+      },
+      {
+        "name": "Mirusha Waterfalls",
+        "description": "A series of pools and waterfalls.",
+        "search": "Cascate di Mirusha"
+      }
+    ],
+    "gettingAround": [
+      "Buses between towns",
+      "Car with driver",
+      "Cheap taxis"
+    ],
+    "food": [
+      "Flija, layered pastry",
+      "Tavë Prizreni",
+      "Macchiato coffee, very popular"
+    ],
+    "tips": [
+      "Check viaggiaresicuri.it guidance for the northern areas",
+      "Low prices",
+      "Warm hospitality"
+    ]
+  }
+}

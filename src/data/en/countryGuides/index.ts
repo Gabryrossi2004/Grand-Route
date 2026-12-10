@@ -2,8 +2,9 @@
 // Un paese che manca qui usa la guida italiana.
 import type { CountryGuide } from "@/data/countryGuides";
 import f_guide_europa_2 from "./guide-europa-2.json";
+import f_guide_europa_3 from "./guide-europa-3.json";
 import f_guide_europa from "./guide-europa.json";
 
-const FILES: Record<string, unknown>[] = [f_guide_europa_2, f_guide_europa];
+const FILES: Record<string, unknown>[] = [f_guide_europa_2, f_guide_europa_3, f_guide_europa];
 
 export const COUNTRY_GUIDES_EN = Object.assign({}, ...FILES) as Record<string, CountryGuide>;

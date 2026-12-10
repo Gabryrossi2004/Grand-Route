@@ -2,8 +2,9 @@
 // in src/data/countrySheets. Un paese che manca qui si mostra nella versione italiana.
 import type { CountrySheetContent } from "@/lib/countrySheetAi";
 import f_europa_2 from "./europa-2.json";
+import f_europa_3 from "./europa-3.json";
 import f_europa from "./europa.json";
 
-const FILES: Record<string, unknown>[] = [f_europa_2, f_europa];
+const FILES: Record<string, unknown>[] = [f_europa_2, f_europa_3, f_europa];
 
 export const SHEETS_EN = Object.assign({}, ...FILES) as Record<string, CountrySheetContent>;

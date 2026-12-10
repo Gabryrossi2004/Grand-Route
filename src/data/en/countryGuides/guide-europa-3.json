@@ -1,0 +1,2125 @@
+{
+  "AD": {
+    "moreDescription": [
+      "Andorra is a small principality in the Pyrenees between France and Spain, known for skiing (Grandvalira and Pal Arinsal), VAT-free shopping and the Caldea spa. In summer it becomes a destination for trekking and mountain biking among lakes and valleys. It has no airport: it is reached from Barcelona or Toulouse in about 3 hours."
+    ],
+    "areas": [
+      {
+        "name": "Ski areas (Grandvalira, Pal Arinsal, Ordino)",
+        "description": "One of the largest ski areas in the Pyrenees, with slopes for all levels and ski schools.",
+        "highlights": [
+          "Grandvalira",
+          "Pas de la Casa",
+          "Soldeu",
+          "Pal Arinsal",
+          "Ordino Arcalís"
+        ],
+        "seasons": "OOOBXBOOBXDO",
+        "seasonNote": "Skiing from December to April; trekking from June to September."
+      },
+      {
+        "name": "Andorra la Vella and Escaldes",
+        "description": "The capital with its shopping, the Casa de la Vall and the Caldea spa.",
+        "highlights": [
+          "Caldea",
+          "Casa de la Vall",
+          "Shopping"
+        ],
+        "seasons": "BBBBBOOOBBBO",
+        "seasonNote": "All year round."
+      },
+      {
+        "name": "Valleys and nature (Madriu, Sorteny)",
+        "description": "The UNESCO-listed Madriu-Perafita-Claror Valley, lakes and mountain huts.",
+        "highlights": [
+          "Madriu Valley",
+          "Sorteny Park",
+          "Lake Engolasters",
+          "Romanesque churches"
+        ],
+        "seasons": "XXXXDOOOODXX",
+        "seasonNote": "June to September."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Ski week in Grandvalira",
+        "description": "Packages with hotel and ski pass."
+      },
+      {
+        "name": "Caldea spa",
+        "description": "Thermal pools in a glass building."
+      },
+      {
+        "name": "Trekking in the Madriu Valley",
+        "description": "Trails and shepherds' huts."
+      },
+      {
+        "name": "Shopping",
+        "description": "Perfume, electronics and spirits at reduced prices (within duty-free allowances)."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Skiing in Andorra",
+        "days": 7,
+        "route": "Barcelona → Soldeu or Pas de la Casa (6)",
+        "description": "A ski week with transfer from Barcelona.",
+        "plan": [
+          {
+            "t": "Arrival in Barcelona and Andorra",
+            "a": [
+              "volo|Flight from Italy||",
+              "transfer|Transfer to Andorra|About 3 hours from Barcelona.|Andorra",
+              "alloggio|Hotel in Soldeu or Pas de la Casa||Andorra"
+            ]
+          },
+          {
+            "t": "Skiing",
+            "a": [
+              "info|Grandvalira ski pass and equipment hire||Andorra",
+              "attivita|A day on the Grandvalira slopes|The largest ski area in the Pyrenees.|Grandvalira"
+            ]
+          },
+          {
+            "t": "Skiing",
+            "a": [
+              "attivita|Skiing and après-ski in Soldeu||Soldeu"
+            ]
+          },
+          {
+            "t": "Skiing",
+            "a": [
+              "attivita|Ski across to Pas de la Casa||Pas de la Casa"
+            ]
+          },
+          {
+            "t": "Relaxing break",
+            "a": [
+              "attivita|Caldea spa in Andorra la Vella and tax-free shopping||Andorra la Vella"
+            ]
+          },
+          {
+            "t": "Skiing",
+            "a": [
+              "attivita|Last day on the slopes||Grandvalira"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to Barcelona||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Barcelona and the Pyrenees",
+        "days": 6,
+        "route": "Barcelona (3) → Andorra (2)",
+        "description": "City and mountains in summer.",
+        "plan": [
+          {
+            "t": "Arrival in Barcelona",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in the Eixample||Barcelona",
+              "attivita|La Rambla, La Boqueria and the Gothic Quarter||Barcelona"
+            ]
+          },
+          {
+            "t": "Gaudí",
+            "a": [
+              "attivita|Sagrada Família|Timed ticket.|Barcelona",
+              "attivita|Casa Batlló and La Pedrera||Barcelona"
+            ]
+          },
+          {
+            "t": "Barcelona",
+            "a": [
+              "attivita|Park Güell and Montjuïc||Barcelona",
+              "ristorante|Tapas in El Born||Barcelona"
+            ]
+          },
+          {
+            "t": "Andorra",
+            "a": [
+              "transfer|Transfer to Andorra||Andorra",
+              "alloggio|Hotel in Andorra la Vella||Andorra",
+              "attivita|Caldea spa||Andorra la Vella"
+            ]
+          },
+          {
+            "t": "Pyrenees",
+            "a": [
+              "attivita|UNESCO-listed Madriu Valley or Lake Engolasters||Andorra"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Barcelona||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Summer in the mountains",
+        "days": 6,
+        "route": "Barcelona (1) → Andorra la Vella (4) → Barcelona",
+        "description": "Easy trekking among high-altitude lakes, the Caldea spa and tax-free shopping; ideal for families from June to September.",
+        "plan": [
+          {
+            "t": "Arrival in Barcelona",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Barcelona||Barcelona",
+              "attivita|Sagrada Família and the Gothic Quarter||Barcelona"
+            ]
+          },
+          {
+            "t": "Andorra",
+            "a": [
+              "transfer|Transfer to Andorra||Andorra",
+              "alloggio|Hotel in Andorra la Vella||Andorra",
+              "attivita|Town centre and Romanesque churches||Andorra la Vella"
+            ]
+          },
+          {
+            "t": "Tristaina Lakes",
+            "a": [
+              "attivita|Excursion to the Tristaina Lakes||Ordino"
+            ]
+          },
+          {
+            "t": "Mountain biking and Naturland",
+            "a": [
+              "attivita|Vallnord bike park or Naturland for families||Andorra"
+            ]
+          },
+          {
+            "t": "Spa and shopping",
+            "a": [
+              "attivita|Caldea and tax-free shopping||Andorra la Vella"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Barcelona||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Andorra is in neither the Schengen area nor the EU: a document valid for travel abroad is required and duty-free allowances are limited.",
+      "The euro is used.",
+      "There are no airports or trains: plan transfers from Barcelona or Toulouse.",
+      "EU data roaming is often not included: let the client know."
+    ]
+  },
+  "LI": {
+    "moreDescription": [
+      "Liechtenstein is a tiny principality between Switzerland and Austria that can be seen in a day or two: the capital Vaduz with the Prince's castle (not open to visitors), art museums, vineyards and alpine trails; in winter, the small ski resort of Malbun. It is often combined with a tour of Switzerland or the Vorarlberg."
+    ],
+    "areas": [
+      {
+        "name": "Vaduz and the Rhine valley",
+        "description": "The castle on the hill, the Kunstmuseum, the national museum, the Prince's vineyards and the villages of the valley.",
+        "highlights": [
+          "Vaduz Castle",
+          "Kunstmuseum",
+          "Prince's Wine Cellar",
+          "Gutenberg Castle"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "April to October."
+      },
+      {
+        "name": "Mountains (Malbun, Triesenberg)",
+        "description": "Family skiing in winter and panoramic trails in summer, such as the Three Sisters route.",
+        "highlights": [
+          "Malbun",
+          "Three Sisters",
+          "Triesenberg"
+        ],
+        "seasons": "OOOBDOOOODDO",
+        "seasonNote": "Skiing from December to March; trekking from June to September."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Passport stamp",
+        "description": "A souvenir stamp at the Vaduz tourist office."
+      },
+      {
+        "name": "Tasting at the Prince's Wine Cellar",
+        "description": "Wines from the family vineyards."
+      },
+      {
+        "name": "Three Sisters trail",
+        "description": "A panoramic ridge between Liechtenstein and Austria."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Eastern Switzerland and Liechtenstein",
+        "days": 4,
+        "route": "Zurich (1) → St. Gallen → Vaduz (1) → Appenzell (1)",
+        "description": "A long weekend by car or train.",
+        "plan": [
+          {
+            "t": "Arrival in Zurich",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Zurich||Zurich",
+              "attivita|Old town and lake||Zurich"
+            ]
+          },
+          {
+            "t": "St. Gallen and Vaduz",
+            "a": [
+              "attivita|UNESCO-listed Abbey Library of St. Gallen||St. Gallen",
+              "transfer|Transfer to Vaduz||Vaduz",
+              "alloggio|Hotel in Vaduz||Vaduz",
+              "attivita|Castle and Kunstmuseum||Vaduz"
+            ]
+          },
+          {
+            "t": "Appenzell",
+            "a": [
+              "attivita|Appenzell village and Ebenalp with the Aescher mountain inn||Appenzell",
+              "alloggio|Hotel in Appenzell||Appenzell"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Vaduz and Lake Constance",
+        "days": 4,
+        "route": "Vaduz (1) → Bregenz (1) → Lindau and Konstanz (1)",
+        "description": "Three countries in a few days around Lake Constance, easy by car from northern Italy.",
+        "plan": [
+          {
+            "t": "Vaduz",
+            "a": [
+              "transfer|Arrival in Vaduz by car||Vaduz",
+              "alloggio|Hotel in Vaduz||Vaduz",
+              "attivita|Town centre and the Prince's wine cellar||Vaduz"
+            ]
+          },
+          {
+            "t": "Bregenz",
+            "a": [
+              "transfer|Transfer to Bregenz||Bregenz",
+              "alloggio|Hotel in Bregenz||Bregenz",
+              "attivita|Lake stage and Pfänder cable car||Bregenz"
+            ]
+          },
+          {
+            "t": "Lindau and Konstanz",
+            "a": [
+              "attivita|Lindau island||Lindau",
+              "traghetto|Lake boat to Konstanz and Mainau Island||Konstanz",
+              "alloggio|Hotel in Konstanz||Konstanz"
+            ]
+          },
+          {
+            "t": "Return",
+            "a": [
+              "transfer|Return by car||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Liechtenstein trekking",
+        "days": 3,
+        "route": "Vaduz (1) → Malbun (1)",
+        "description": "The panoramic Drei Schwestern trail and the small mountain resort of Malbun.",
+        "plan": [
+          {
+            "t": "Vaduz",
+            "a": [
+              "transfer|Arrival in Vaduz||Vaduz",
+              "alloggio|Hotel in Vaduz||Vaduz",
+              "attivita|Castle and vineyards||Vaduz"
+            ]
+          },
+          {
+            "t": "Malbun",
+            "a": [
+              "transfer|Transfer to Malbun||Malbun",
+              "alloggio|Hotel in Malbun||Malbun",
+              "attivita|Drei Schwestern trail||Malbun"
+            ]
+          },
+          {
+            "t": "Return",
+            "a": [
+              "transfer|Return||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Entry from Switzerland is free (Schengen area); the Swiss franc is used.",
+      "There is no airport: the nearest is Zurich.",
+      "Vaduz Castle is a private residence: it can only be seen from outside."
+    ]
+  },
+  "SM": {
+    "moreDescription": [
+      "San Marino is the oldest republic in the world, on Mount Titano a few kilometres from Rimini. The UNESCO-listed historic centre with its three towers, the Palazzo Pubblico and the viewpoints can be seen in half a day or a day; it pairs perfectly with a stay on the Romagna Riviera, Montefeltro and San Leo. The best period is April to October; in December there is the Christmas village."
+    ],
+    "areas": [
+      {
+        "name": "City of San Marino",
+        "description": "The Guaita, Cesta and Montale towers, the Palazzo Pubblico with its changing of the guard, the Basilica and the museums.",
+        "highlights": [
+          "Guaita Tower",
+          "Cesta Tower",
+          "Palazzo Pubblico",
+          "Basilica",
+          "Witches' Pass"
+        ],
+        "seasons": "DDBOOOOOOBDO",
+        "seasonNote": "April to October; December for the Christmas of Wonders."
+      },
+      {
+        "name": "Borgo Maggiore and the castelli",
+        "description": "The cable car from Borgo Maggiore and the small castelli (municipalities) of the territory.",
+        "highlights": [
+          "Cable car",
+          "Borgo Maggiore",
+          "The castelli"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "April to October."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Walk between the three towers",
+        "description": "The Witches' Pass, with views over Romagna to the sea."
+      },
+      {
+        "name": "Changing of the guard",
+        "description": "In front of the Palazzo Pubblico in summer."
+      },
+      {
+        "name": "Medieval Days",
+        "description": "A historical re-enactment at the end of July."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Riviera and Montefeltro",
+        "days": 4,
+        "route": "Rimini (2) → San Marino (1) → San Leo and Urbino (1)",
+        "description": "Sea, history and villages.",
+        "plan": [
+          {
+            "t": "Rimini",
+            "a": [
+              "transfer|Arrival in Rimini||Rimini",
+              "alloggio|Seafront hotel||Rimini",
+              "attivita|Tiberius Bridge and Borgo San Giuliano||Rimini"
+            ]
+          },
+          {
+            "t": "Rimini",
+            "a": [
+              "attivita|Beach and Fellini Museum||Rimini"
+            ]
+          },
+          {
+            "t": "San Marino",
+            "a": [
+              "transfer|Transfer to San Marino||San Marino",
+              "alloggio|Hotel in the historic centre||San Marino",
+              "attivita|Three Towers and Palazzo Pubblico||San Marino"
+            ]
+          },
+          {
+            "t": "San Leo and Urbino",
+            "a": [
+              "attivita|San Leo Fortress||San Leo",
+              "attivita|Ducal Palace of Urbino||Urbino",
+              "transfer|Return||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "San Marino and Romagna",
+        "days": 3,
+        "route": "San Marino (2)",
+        "description": "The three towers, the historic centre and the museums, 30 minutes from Rimini.",
+        "plan": [
+          {
+            "t": "San Marino",
+            "a": [
+              "transfer|Arrival in San Marino||San Marino",
+              "alloggio|Hotel in the historic centre||San Marino",
+              "attivita|Three Towers and walkways||San Marino"
+            ]
+          },
+          {
+            "t": "San Marino",
+            "a": [
+              "attivita|State Museum and Basilica||San Marino",
+              "ristorante|Torta Tre Monti||San Marino"
+            ]
+          },
+          {
+            "t": "Return",
+            "a": [
+              "attivita|Cable car to Borgo Maggiore||San Marino",
+              "transfer|Return||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The Marche and San Marino",
+        "days": 6,
+        "route": "San Marino (1) → Urbino (2) → Gradara (1) → Rimini (1)",
+        "description": "Renaissance towns and castles between Romagna and Montefeltro.",
+        "plan": [
+          {
+            "t": "San Marino",
+            "a": [
+              "transfer|Arrival in San Marino||San Marino",
+              "alloggio|Hotel in San Marino||San Marino",
+              "attivita|Three Towers||San Marino"
+            ]
+          },
+          {
+            "t": "Urbino",
+            "a": [
+              "transfer|Transfer to Urbino||Urbino",
+              "alloggio|Hotel in Urbino||Urbino",
+              "attivita|Ducal Palace||Urbino"
+            ]
+          },
+          {
+            "t": "Urbino",
+            "a": [
+              "attivita|Raphael's House and San Leo||Urbino"
+            ]
+          },
+          {
+            "t": "Gradara",
+            "a": [
+              "transfer|Transfer to Gradara||Gradara",
+              "alloggio|Hotel in Gradara||Gradara",
+              "attivita|Fortress of Paolo and Francesca||Gradara"
+            ]
+          },
+          {
+            "t": "Rimini",
+            "a": [
+              "transfer|Transfer to Rimini||Rimini",
+              "alloggio|Hotel in Rimini||Rimini",
+              "attivita|Historic centre and sea||Rimini"
+            ]
+          },
+          {
+            "t": "Return",
+            "a": [
+              "transfer|Return||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "There are no border checks; the euro is used.",
+      "In summer and at weekends the centre is very crowded: it is best to arrive in the morning.",
+      "It can be reached by bus from Rimini (about 45 minutes)."
+    ]
+  },
+  "ME": {
+    "moreDescription": [
+      "Montenegro is small but varied: the Bay of Kotor with its Venetian towns, the coast with Budva and Sveti Stefan, Lake Skadar, Ostrog Monastery set into the rock and the Durmitor mountains with the Tara Canyon. The sea is at its best from June to September (June and September are the most pleasant); the mountains from June to September. It combines well with Dubrovnik and Albania."
+    ],
+    "morePlaces": [
+      {
+        "name": "Lake Skadar",
+        "description": "The largest lake in the Balkans, with water lilies, pelicans and island monasteries.",
+        "search": "Skadar Lake"
+      },
+      {
+        "name": "Tara Canyon",
+        "description": "The deepest canyon in Europe, for rafting and the Đurđevića Bridge.",
+        "search": "Tara River Canyon"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Bay of Kotor (Kotor, Perast)",
+        "description": "The Mediterranean's fjord, with walled Kotor, Perast and the island of Our Lady of the Rocks.",
+        "highlights": [
+          "Kotor",
+          "Walls and fortress",
+          "Perast",
+          "Our Lady of the Rocks",
+          "Herceg Novi"
+        ],
+        "seasons": "DDBOOOBBOOBD",
+        "seasonNote": "April to October; July–August crowded with cruise passengers."
+      },
+      {
+        "name": "Coast (Budva, Sveti Stefan, Ulcinj)",
+        "description": "Beaches, Budva's old town, the hotel island of Sveti Stefan and the long beaches of Ulcinj.",
+        "highlights": [
+          "Budva",
+          "Sveti Stefan",
+          "Petrovac",
+          "Ulcinj"
+        ],
+        "seasons": "XXDBOOOOOBXX",
+        "seasonNote": "Sea from June to September."
+      },
+      {
+        "name": "Inland (Cetinje, Lovćen, Skadar, Ostrog)",
+        "description": "The old capital Cetinje, the Njegoš Mausoleum on Lovćen, Lake Skadar and Ostrog Monastery.",
+        "highlights": [
+          "Cetinje",
+          "Lovćen",
+          "Lake Skadar",
+          "Ostrog"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "April to October."
+      },
+      {
+        "name": "Mountains (Durmitor, Tara, Biogradska Gora)",
+        "description": "Durmitor National Park with the Black Lake, rafting on the Tara and the virgin forest of Biogradska Gora.",
+        "highlights": [
+          "Žabljak",
+          "Black Lake",
+          "Rafting on the Tara",
+          "Đurđevića Bridge"
+        ],
+        "seasons": "BBDDBOOOODDB",
+        "seasonNote": "June to September; winter for skiing in Žabljak and Kolašin."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Climb to Kotor Fortress",
+        "description": "1,350 steps for the view over the bay; best in the morning."
+      },
+      {
+        "name": "Boat trip in the Bay of Kotor",
+        "description": "To Perast and the Blue Cave."
+      },
+      {
+        "name": "Rafting on the Tara",
+        "description": "From May to September."
+      },
+      {
+        "name": "Boat trip on Lake Skadar",
+        "description": "Among water lilies and fishing villages."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Montenegro",
+        "days": 8,
+        "route": "Kotor (2) → Budva (2) → Lake Skadar (1) → Durmitor (2)",
+        "description": "Sea and mountains by car, from May to September.",
+        "plan": [
+          {
+            "t": "Arrival in Kotor",
+            "a": [
+              "volo|Flight to Podgorica or Tivat||",
+              "alloggio|Hotel in Kotor||Kotor",
+              "attivita|Kotor old town||Kotor"
+            ]
+          },
+          {
+            "t": "Bay of Kotor",
+            "a": [
+              "attivita|Climb to St John's Fortress||Kotor",
+              "traghetto|Perast and Our Lady of the Rocks by boat||Perast"
+            ]
+          },
+          {
+            "t": "Budva",
+            "a": [
+              "transfer|Transfer to Budva||Budva",
+              "alloggio|Hotel in Budva||Budva",
+              "attivita|Old town and beaches||Budva"
+            ]
+          },
+          {
+            "t": "Budva",
+            "a": [
+              "attivita|Sveti Stefan from the viewpoint and beach||Budva"
+            ]
+          },
+          {
+            "t": "Lake Skadar",
+            "a": [
+              "transfer|Transfer to Lake Skadar||Skadar",
+              "traghetto|Boat among the water lilies and villages||Virpazar",
+              "alloggio|Guesthouse on the lake||Virpazar"
+            ]
+          },
+          {
+            "t": "Durmitor",
+            "a": [
+              "transfer|Tara Canyon and Đurđevića Bridge||Tara",
+              "alloggio|Hotel in Žabljak||Žabljak"
+            ]
+          },
+          {
+            "t": "Durmitor",
+            "a": [
+              "attivita|Black Lake and rafting on the Tara||Durmitor"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Dubrovnik and Montenegro",
+        "days": 7,
+        "route": "Dubrovnik (2) → Kotor (2) → Budva (2)",
+        "description": "Combined with Croatia.",
+        "plan": [
+          {
+            "t": "Arrival in Dubrovnik",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Dubrovnik||Dubrovnik",
+              "attivita|Stradun||Dubrovnik"
+            ]
+          },
+          {
+            "t": "Dubrovnik",
+            "a": [
+              "attivita|City walls and Srđ cable car||Dubrovnik"
+            ]
+          },
+          {
+            "t": "Kotor",
+            "a": [
+              "transfer|Transfer to Kotor|Debeli Brijeg border crossing.|Kotor",
+              "alloggio|Hotel in Kotor||Kotor",
+              "attivita|Old town||Kotor"
+            ]
+          },
+          {
+            "t": "Bay of Kotor",
+            "a": [
+              "traghetto|Perast and the islet||Perast"
+            ]
+          },
+          {
+            "t": "Budva",
+            "a": [
+              "transfer|Transfer to Budva||Budva",
+              "alloggio|Hotel in Budva||Budva",
+              "attivita|Old town and beach||Budva"
+            ]
+          },
+          {
+            "t": "Budva",
+            "a": [
+              "attivita|Sveti Stefan||Budva"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Montenegro by the sea",
+        "days": 8,
+        "route": "Budva (4) → Sveti Stefan (1) → Ulcinj (2)",
+        "description": "Beaches and walled towns along the coast, with boat trips in the Bay of Kotor.",
+        "plan": [
+          {
+            "t": "Arrival in Budva",
+            "a": [
+              "volo|Flight to Tivat||",
+              "alloggio|Hotel in Budva||Budva",
+              "attivita|Old town||Budva"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Mogren beach||Budva"
+            ]
+          },
+          {
+            "t": "Bay of Kotor",
+            "a": [
+              "traghetto|Excursion to Kotor and Perast||Kotor"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Jaz beach||Budva"
+            ]
+          },
+          {
+            "t": "Sveti Stefan",
+            "a": [
+              "transfer|Transfer to Sveti Stefan||Sveti Stefan",
+              "alloggio|Hotel in Sveti Stefan||Sveti Stefan",
+              "attivita|Pink beach and Miločer||Sveti Stefan"
+            ]
+          },
+          {
+            "t": "Ulcinj",
+            "a": [
+              "transfer|Transfer to Ulcinj||Ulcinj",
+              "alloggio|Hotel in Ulcinj||Ulcinj",
+              "attivita|Old town||Ulcinj"
+            ]
+          },
+          {
+            "t": "Ulcinj",
+            "a": [
+              "attivita|Velika Plaža and Ada Bojana island||Ulcinj"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to Podgorica airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians only need an identity card; the euro is used even though the country is not in the EU.",
+      "EU roaming is not included: let the client know.",
+      "For car hire, check the green card and permission to cross borders.",
+      "Ferry connections from Bari to Bar."
+    ]
+  },
+  "AL": {
+    "moreDescription": [
+      "Albania is one of the Mediterranean's emerging destinations: the Albanian Riviera with turquoise beaches (Ksamil, Dhërmi, Himarë), UNESCO-listed Ottoman towns such as Berat and Gjirokastër, the site of Butrint, the Albanian Alps with Theth and Valbona and a lively capital in Tirana. Very affordable prices and close to Italy. The sea is at its best from June to September; tours in spring and autumn."
+    ],
+    "morePlaces": [
+      {
+        "name": "Valbona",
+        "description": "An alpine valley linked to Theth by a famous trail.",
+        "search": "Valbona"
+      },
+      {
+        "name": "Lake Koman",
+        "description": "A ferry through the gorges of a fjord-like lake.",
+        "search": "Lake Koman"
+      },
+      {
+        "name": "Tirana",
+        "description": "A colourful capital with Bunk'Art and Skanderbeg Square.",
+        "search": "Skanderbeg Square"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Albanian Riviera (Vlorë, Himarë, Dhërmi, Ksamil, Sarandë)",
+        "description": "White pebble beaches and turquoise sea along the Ionian coast, with the Llogara Pass.",
+        "highlights": [
+          "Ksamil",
+          "Dhërmi",
+          "Himarë",
+          "Sarandë",
+          "Llogara Pass",
+          "Gjipe"
+        ],
+        "seasons": "XXDBOOOOOBXX",
+        "seasonNote": "Sea from June to September; August crowded."
+      },
+      {
+        "name": "Historic south (Butrint, Gjirokastër, Blue Eye)",
+        "description": "The site of Butrint, the stone town of Gjirokastër and the Blue Eye spring.",
+        "highlights": [
+          "Butrint",
+          "Gjirokastër",
+          "Blue Eye"
+        ],
+        "seasons": "DDBOOOBBOOBD",
+        "seasonNote": "Spring and autumn are ideal."
+      },
+      {
+        "name": "Centre (Tirana, Berat, Krujë)",
+        "description": "Tirana, Berat 'the city of a thousand windows', Krujë with Skanderbeg's castle, and Durrës.",
+        "highlights": [
+          "Tirana",
+          "Bunk'Art",
+          "Berat",
+          "Krujë",
+          "Durrës"
+        ],
+        "seasons": "DDBOOOBBOOBD",
+        "seasonNote": "Spring and autumn are ideal; summer is hot."
+      },
+      {
+        "name": "Albanian Alps (Theth, Valbona, Koman)",
+        "description": "Wild mountains with villages, waterfalls, the Lake Koman ferry and the Theth–Valbona trek.",
+        "highlights": [
+          "Theth",
+          "Valbona",
+          "Lake Koman",
+          "Blue Eye of Theth"
+        ],
+        "seasons": "XXXXDOOOODXX",
+        "seasonNote": "June to September; in winter roads are often closed."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Ksamil beaches",
+        "description": "Islets you can reach by swimming or by pedalo."
+      },
+      {
+        "name": "Lake Koman ferry",
+        "description": "Between rock walls, towards Valbona."
+      },
+      {
+        "name": "Theth–Valbona trek",
+        "description": "A day's walk through the Albanian Alps."
+      },
+      {
+        "name": "Bunkers and history in Tirana",
+        "description": "Bunk'Art and the history of the regime."
+      },
+      {
+        "name": "Albanian cuisine",
+        "description": "Very low prices and fresh fish on the coast."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Albania",
+        "days": 9,
+        "route": "Tirana (1) → Krujë → Berat (1) → Gjirokastër (1) → Butrint and Ksamil (2) → Himarë (2) → Vlorë (1)",
+        "description": "A road trip, in spring and September.",
+        "plan": [
+          {
+            "t": "Arrival in Tirana",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Tirana||Tirana",
+              "attivita|Skanderbeg Square, Bunk'Art and Blloku||Tirana"
+            ]
+          },
+          {
+            "t": "Krujë and Berat",
+            "a": [
+              "attivita|Krujë castle and bazaar||Krujë",
+              "transfer|Transfer to Berat||Berat",
+              "alloggio|Hotel in the Mangalem quarter||Berat",
+              "attivita|The city of a thousand windows||Berat"
+            ]
+          },
+          {
+            "t": "Gjirokastër",
+            "a": [
+              "transfer|Transfer to Gjirokastër||Gjirokastër",
+              "alloggio|Hotel in the old town||Gjirokastër",
+              "attivita|Castle and Skenduli House||Gjirokastër"
+            ]
+          },
+          {
+            "t": "Butrint and Ksamil",
+            "a": [
+              "attivita|Blue Eye||Muzinë",
+              "attivita|Butrint archaeological park||Butrint",
+              "alloggio|Hotel in Ksamil||Ksamil"
+            ]
+          },
+          {
+            "t": "Ksamil",
+            "a": [
+              "attivita|Ksamil islands and beaches||Ksamil"
+            ]
+          },
+          {
+            "t": "Himarë",
+            "a": [
+              "transfer|Along the Riviera to Himarë||Himarë",
+              "alloggio|Hotel in Himarë||Himarë",
+              "attivita|Porto Palermo and Ali Pasha's castle||Himarë"
+            ]
+          },
+          {
+            "t": "Riviera",
+            "a": [
+              "attivita|Gjipe beach||Dhërmi"
+            ]
+          },
+          {
+            "t": "Vlorë",
+            "a": [
+              "transfer|Llogara Pass towards Vlorë||Vlorë",
+              "alloggio|Hotel in Vlorë||Vlorë",
+              "attivita|Seafront promenade||Vlorë"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Albanian Riviera",
+        "days": 8,
+        "route": "Sarandë or Ksamil (4) → Himarë or Dhërmi (3)",
+        "description": "Sea from June to September.",
+        "plan": [
+          {
+            "t": "Arrival in Sarandë",
+            "a": [
+              "volo|Flight to Corfu or Tirana and transfer||",
+              "alloggio|Hotel in Ksamil or Sarandë||Ksamil",
+              "attivita|Sarandë seafront||Sarandë"
+            ]
+          },
+          {
+            "t": "Ksamil",
+            "a": [
+              "attivita|Ksamil islands by boat||Ksamil"
+            ]
+          },
+          {
+            "t": "Butrint",
+            "a": [
+              "attivita|Butrint park and Blue Eye||Butrint"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Ksamil beaches||Ksamil"
+            ]
+          },
+          {
+            "t": "Himarë",
+            "a": [
+              "transfer|Transfer to Himarë or Dhërmi||Himarë",
+              "alloggio|Hotel in Dhërmi||Dhërmi",
+              "attivita|Beach||Dhërmi"
+            ]
+          },
+          {
+            "t": "Gjipe",
+            "a": [
+              "attivita|Gjipe beach and canyon||Dhërmi"
+            ]
+          },
+          {
+            "t": "Porto Palermo",
+            "a": [
+              "attivita|Porto Palermo Castle||Himarë"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Northern Albania",
+        "days": 7,
+        "route": "Tirana (1) → Shkodër (1) → Lake Koman by ferry → Valbona (2) → Theth (2) → Tirana",
+        "description": "The Albanian Alps, with mountain villages and the ferry on Lake Koman: trekking from June to September, 4x4 vehicles needed for Theth.",
+        "plan": [
+          {
+            "t": "Arrival in Tirana",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Tirana||Tirana",
+              "attivita|Central Tirana||Tirana"
+            ]
+          },
+          {
+            "t": "Shkodër",
+            "a": [
+              "transfer|Transfer to Shkodër||Shkodër",
+              "alloggio|Hotel in Shkodër||Shkodër",
+              "attivita|Rozafa Castle||Shkodër"
+            ]
+          },
+          {
+            "t": "Lake Koman",
+            "a": [
+              "traghetto|Lake Koman ferry|One of the most beautiful boat journeys in Europe.|Koman",
+              "transfer|Transfer to Valbona||Valbona",
+              "alloggio|Guesthouse in Valbona||Valbona"
+            ]
+          },
+          {
+            "t": "Valbona",
+            "a": [
+              "attivita|Hike in the Valbona Valley||Valbona"
+            ]
+          },
+          {
+            "t": "Theth",
+            "a": [
+              "attivita|Valbona–Theth trek|About 7 hours with a guide and luggage carried by mule.|Theth",
+              "alloggio|Guesthouse in Theth||Theth"
+            ]
+          },
+          {
+            "t": "Theth",
+            "a": [
+              "attivita|Blue Eye of Theth and the lock-in tower||Theth"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Tirana by 4x4||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians only need an identity card valid for travel abroad; currency: the lek (euros often accepted).",
+      "EU roaming is not included.",
+      "Mountain roads are slow and city driving is chaotic: consider a private driver.",
+      "Ferries from Bari, Brindisi and Ancona to Durrës and Vlorë; Sarandë is connected to Corfu.",
+      "In August the Riviera is full of Italian tourists and prices rise."
+    ]
+  },
+  "BA": {
+    "moreDescription": [
+      "Bosnia and Herzegovina is a crossroads of cultures: Sarajevo with its Ottoman bazaar, churches, synagogues and 20th-century history; Mostar with its Old Bridge; the Kravica waterfalls; Medjugorje, a pilgrimage destination; Jajce and the Pliva lakes. It is affordable and very welcoming. The best period is May to September; in winter there is skiing on Sarajevo's Olympic mountains."
+    ],
+    "morePlaces": [
+      {
+        "name": "Blagaj",
+        "description": "The dervish monastery at the source of the Buna river.",
+        "search": "Blagaj Tekija"
+      },
+      {
+        "name": "Tunnel of Hope",
+        "description": "The tunnel under the airport that saved Sarajevo during the siege.",
+        "search": "Sarajevo Tunnel"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Sarajevo",
+        "description": "The Ottoman Baščaršija, the Gazi Husrev-beg Mosque, the Latin Bridge, the Tunnel of Hope and the Olympic mountains.",
+        "highlights": [
+          "Baščaršija",
+          "Gazi Husrev-beg",
+          "Latin Bridge",
+          "Tunnel of Hope",
+          "Trebević"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "April to October; skiing from December to March."
+      },
+      {
+        "name": "Herzegovina (Mostar, Blagaj, Kravica, Počitelj)",
+        "description": "Mostar with the Stari Most and its divers, the Blagaj monastery, the village of Počitelj and the Kravica waterfalls.",
+        "highlights": [
+          "Stari Most",
+          "Blagaj",
+          "Počitelj",
+          "Kravica Waterfalls"
+        ],
+        "seasons": "DDBOOOBBOOBD",
+        "seasonNote": "Spring and autumn are ideal; July–August very hot; swimming at Kravica in summer."
+      },
+      {
+        "name": "Medjugorje",
+        "description": "A Marian shrine that draws pilgrims from all over the world.",
+        "highlights": [
+          "St James's Church",
+          "Apparition Hill",
+          "Križevac"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "Pilgrimages from March to October; anniversary on 25 June."
+      },
+      {
+        "name": "Central Bosnia (Jajce, Travnik)",
+        "description": "The waterfall in the centre of Jajce, the Pliva watermills and the Ottoman town of Travnik.",
+        "highlights": [
+          "Jajce Waterfall",
+          "Pliva watermills",
+          "Travnik"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "May to October."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Mostar divers",
+        "description": "The leap from the Old Bridge, in summer."
+      },
+      {
+        "name": "Bosnian coffee",
+        "description": "Served in a džezva, in the Baščaršija."
+      },
+      {
+        "name": "Sarajevo history tour",
+        "description": "From the 1914 assassination to the siege of the 1990s."
+      },
+      {
+        "name": "A swim at Kravica",
+        "description": "Turquoise waterfalls in a natural basin."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Bosnia and Herzegovina",
+        "days": 6,
+        "route": "Sarajevo (2) → Jajce (1) → Mostar (2) → Blagaj and Kravica",
+        "description": "From May to October, also combined with Dubrovnik.",
+        "plan": [
+          {
+            "t": "Arrival in Sarajevo",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Baščaršija||Sarajevo",
+              "attivita|Baščaršija and ćevapi||Sarajevo"
+            ]
+          },
+          {
+            "t": "Sarajevo",
+            "a": [
+              "attivita|Tunnel of Hope and Latin Bridge||Sarajevo"
+            ]
+          },
+          {
+            "t": "Jajce",
+            "a": [
+              "transfer|Transfer to Jajce||Jajce",
+              "alloggio|Hotel in Jajce||Jajce",
+              "attivita|Waterfall and Pliva watermills||Jajce"
+            ]
+          },
+          {
+            "t": "Mostar",
+            "a": [
+              "transfer|Transfer to Mostar||Mostar",
+              "alloggio|Hotel in the old town||Mostar",
+              "attivita|Stari Most and divers||Mostar"
+            ]
+          },
+          {
+            "t": "Blagaj and Kravica",
+            "a": [
+              "attivita|Blagaj Tekke||Blagaj",
+              "attivita|Kravica Waterfalls||Kravica"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return via Sarajevo or Dubrovnik||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Pilgrimage",
+        "days": 4,
+        "route": "Split or Dubrovnik → Medjugorje (3)",
+        "description": "A guided religious trip.",
+        "plan": [
+          {
+            "t": "Arrival and Medjugorje",
+            "a": [
+              "volo|Flight to Split or Dubrovnik||",
+              "transfer|Transfer to Medjugorje||Medjugorje",
+              "alloggio|Guesthouse in Medjugorje||Medjugorje"
+            ]
+          },
+          {
+            "t": "Medjugorje",
+            "a": [
+              "attivita|Apparition Hill (Podbrdo)||Medjugorje",
+              "attivita|International Mass at St James's Church||Medjugorje"
+            ]
+          },
+          {
+            "t": "Medjugorje",
+            "a": [
+              "attivita|Mount Križevac and the Way of the Cross||Medjugorje",
+              "attivita|Mostar in the afternoon (optional)||Mostar"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The Balkans by car",
+        "days": 10,
+        "route": "Dubrovnik (1) → Mostar (2) → Sarajevo (2) → Višegrad (1) → Kotor (2) → Dubrovnik (1)",
+        "description": "A grand road trip through Croatia, Bosnia and Montenegro: Ottoman bridges, recent history and the Bay of Kotor.",
+        "plan": [
+          {
+            "t": "Arrival in Dubrovnik",
+            "a": [
+              "volo|Flight from Italy||",
+              "transfer|Car pick-up||Dubrovnik",
+              "alloggio|Hotel in Dubrovnik||Dubrovnik",
+              "attivita|City walls||Dubrovnik"
+            ]
+          },
+          {
+            "t": "Mostar",
+            "a": [
+              "transfer|Transfer to Mostar via Kravica||Mostar",
+              "alloggio|Hotel in Mostar||Mostar",
+              "attivita|Stari Most||Mostar"
+            ]
+          },
+          {
+            "t": "Mostar",
+            "a": [
+              "attivita|Blagaj and Počitelj||Herzegovina"
+            ]
+          },
+          {
+            "t": "Sarajevo",
+            "a": [
+              "transfer|Transfer to Sarajevo||Sarajevo",
+              "alloggio|Hotel in Sarajevo||Sarajevo",
+              "attivita|Baščaršija||Sarajevo"
+            ]
+          },
+          {
+            "t": "Sarajevo",
+            "a": [
+              "attivita|Tunnel of Hope and recent history||Sarajevo"
+            ]
+          },
+          {
+            "t": "Višegrad",
+            "a": [
+              "transfer|Transfer to Višegrad||Višegrad",
+              "alloggio|Hotel in Višegrad||Višegrad",
+              "attivita|UNESCO-listed bridge on the Drina||Višegrad"
+            ]
+          },
+          {
+            "t": "Kotor",
+            "a": [
+              "transfer|Transfer to Kotor||Kotor",
+              "alloggio|Hotel in Kotor||Kotor"
+            ]
+          },
+          {
+            "t": "Kotor",
+            "a": [
+              "attivita|Old town and Perast||Kotor"
+            ]
+          },
+          {
+            "t": "Dubrovnik",
+            "a": [
+              "transfer|Return to Dubrovnik||Dubrovnik",
+              "alloggio|Hotel in Dubrovnik||Dubrovnik"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians only need an identity card; the currency is the convertible mark (euros often accepted).",
+      "EU roaming is not included.",
+      "Do not leave marked paths in rural areas: minefields still await clearance.",
+      "Combines well with Croatia and Montenegro."
+    ]
+  },
+  "RS": {
+    "moreDescription": [
+      "Serbia is an affordable and lively destination: Belgrade with Kalemegdan Fortress at the confluence of the Sava and the Danube and a famous nightlife; Novi Sad and Petrovaradin Fortress; UNESCO-listed medieval monasteries; the Danube gorges at the Iron Gates; parks such as Tara and Zlatibor. The best period is May to September; in July the EXIT festival takes place in Novi Sad."
+    ],
+    "morePlaces": [
+      {
+        "name": "Drina River House",
+        "description": "The little house on a rock in the middle of the river, in Tara National Park.",
+        "search": "House on the Drina"
+      },
+      {
+        "name": "Zlatibor",
+        "description": "A green mountain with villages and the Šargan Eight railway.",
+        "search": "Šargan Eight"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Belgrade",
+        "description": "Kalemegdan, the Church of Saint Sava, Skadarlija with its traditional restaurants, Zemun and the floating clubs (splavovi) on the river.",
+        "highlights": [
+          "Kalemegdan",
+          "Saint Sava",
+          "Skadarlija",
+          "Zemun",
+          "Splavovi"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "April to October."
+      },
+      {
+        "name": "Vojvodina (Novi Sad, Fruška Gora)",
+        "description": "Novi Sad with its fortress, and the monasteries and wineries of Fruška Gora.",
+        "highlights": [
+          "Petrovaradin",
+          "Novi Sad",
+          "Fruška Gora",
+          "Sremski Karlovci"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "May to September; EXIT festival in July."
+      },
+      {
+        "name": "Danube and the east (Iron Gates, Golubac)",
+        "description": "Golubac Fortress, the site of Lepenski Vir and the gorges of the Iron Gates.",
+        "highlights": [
+          "Golubac",
+          "Iron Gates",
+          "Lepenski Vir"
+        ],
+        "seasons": "DDDBOOOOOBDD",
+        "seasonNote": "May to September."
+      },
+      {
+        "name": "West and south (Tara, Zlatibor, monasteries)",
+        "description": "Mountain parks, the Šargan railway and the monasteries of Studenica and Žiča.",
+        "highlights": [
+          "Tara National Park",
+          "Zlatibor",
+          "Šargan Eight",
+          "Studenica"
+        ],
+        "seasons": "BBDBOOOOOBDB",
+        "seasonNote": "May to September; winter skiing at Kopaonik."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Sunset at Kalemegdan",
+        "description": "Over the confluence of the Sava and the Danube."
+      },
+      {
+        "name": "Dinner in Skadarlija",
+        "description": "Traditional music and grilled meats."
+      },
+      {
+        "name": "Nightlife on the splavovi",
+        "description": "Belgrade's floating venues."
+      },
+      {
+        "name": "Iron Gates cruise",
+        "description": "Through the gorges of the Danube."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Serbia",
+        "days": 8,
+        "route": "Belgrade (3) → Novi Sad (1) → Danube and Golubac (1) → Zlatibor (2)",
+        "description": "From May to September.",
+        "plan": [
+          {
+            "t": "Arrival in Belgrade",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Belgrade||Belgrade",
+              "attivita|Kalemegdan||Belgrade"
+            ]
+          },
+          {
+            "t": "Belgrade",
+            "a": [
+              "attivita|Church of Saint Sava and Nikola Tesla Museum||Belgrade"
+            ]
+          },
+          {
+            "t": "Belgrade",
+            "a": [
+              "attivita|Skadarlija and boats on the Danube||Belgrade"
+            ]
+          },
+          {
+            "t": "Novi Sad",
+            "a": [
+              "transfer|Transfer to Novi Sad||Novi Sad",
+              "alloggio|Hotel in Novi Sad||Novi Sad",
+              "attivita|Petrovaradin Fortress and Fruška Gora monasteries||Novi Sad"
+            ]
+          },
+          {
+            "t": "Danube",
+            "a": [
+              "transfer|Along the Danube to Golubac||Golubac",
+              "attivita|Golubac Fortress and the Iron Gates||Golubac",
+              "alloggio|Hotel on the Danube||Golubac"
+            ]
+          },
+          {
+            "t": "Zlatibor",
+            "a": [
+              "transfer|Transfer to Zlatibor||Zlatibor",
+              "alloggio|Hotel in Zlatibor||Zlatibor",
+              "attivita|Sirogojno ethno village||Zlatibor"
+            ]
+          },
+          {
+            "t": "Zlatibor",
+            "a": [
+              "treno|Šargan Eight steam train||Mokra Gora"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Belgrade weekend",
+        "days": 4,
+        "route": "Belgrade (3)",
+        "description": "Kalemegdan Fortress, the bohemian Skadarlija quarter and nightlife on the river boats.",
+        "plan": [
+          {
+            "t": "Arrival in Belgrade",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Belgrade||Belgrade",
+              "attivita|Knez Mihailova and Kalemegdan at sunset||Belgrade"
+            ]
+          },
+          {
+            "t": "Belgrade",
+            "a": [
+              "attivita|Church of Saint Sava and Nikola Tesla Museum||Belgrade",
+              "ristorante|Dinner in Skadarlija||Belgrade"
+            ]
+          },
+          {
+            "t": "Belgrade",
+            "a": [
+              "attivita|Zemun and nightlife on the splavovi||Belgrade"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Serbia's monasteries",
+        "days": 8,
+        "route": "Belgrade (2) → Studenica (1) → Kopaonik (2) → Niš (1)",
+        "description": "UNESCO-listed medieval monasteries and mountains, ending in Constantine's city.",
+        "plan": [
+          {
+            "t": "Arrival in Belgrade",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Belgrade||Belgrade",
+              "attivita|Kalemegdan||Belgrade"
+            ]
+          },
+          {
+            "t": "Belgrade",
+            "a": [
+              "attivita|Saint Sava and Nikola Tesla Museum||Belgrade"
+            ]
+          },
+          {
+            "t": "Studenica",
+            "a": [
+              "transfer|Transfer with a stop at Žiča||Studenica",
+              "attivita|UNESCO-listed Studenica Monastery||Studenica",
+              "alloggio|Hotel near the monastery||Studenica"
+            ]
+          },
+          {
+            "t": "Kopaonik",
+            "a": [
+              "transfer|Transfer to Kopaonik||Kopaonik",
+              "alloggio|Hotel in Kopaonik||Kopaonik",
+              "attivita|Hiking or skiing||Kopaonik"
+            ]
+          },
+          {
+            "t": "Kopaonik",
+            "a": [
+              "attivita|UNESCO-listed Sopoćani Monastery||Novi Pazar"
+            ]
+          },
+          {
+            "t": "Niš",
+            "a": [
+              "transfer|Transfer to Niš||Niš",
+              "alloggio|Hotel in Niš||Niš",
+              "attivita|Fortress and Skull Tower||Niš"
+            ]
+          },
+          {
+            "t": "Niš",
+            "a": [
+              "attivita|Mediana, Constantine's villa||Niš"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians can enter with an identity card valid for travel abroad (check); the currency is the dinar.",
+      "EU roaming is not included.",
+      "There are special rules for entering Kosovo from Serbia and vice versa: check viaggiaresicuri.it.",
+      "Very affordable prices."
+    ]
+  },
+  "MK": {
+    "moreDescription": [
+      "North Macedonia is a small, mountainous country with a jewel: Lake Ohrid, one of the oldest in Europe, with its UNESCO-listed town full of Byzantine churches. Skopje has an old Ottoman bazaar and a renovated centre full of statues; Matka Canyon is nearby. The best period is May to September; you can swim in the lake in summer."
+    ],
+    "morePlaces": [
+      {
+        "name": "Lake Prespa",
+        "description": "A lake shared by three countries, with islands and monasteries.",
+        "search": "Lake Prespa"
+      },
+      {
+        "name": "Bitola",
+        "description": "An elegant town with the ruins of Heraclea Lyncestis.",
+        "search": "Heraclea Lyncestis"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Ohrid and the lake",
+        "description": "The old town with St John at Kaneo, Samuel's Fortress, the ancient theatre and St Naum Monastery with its springs.",
+        "highlights": [
+          "St John at Kaneo",
+          "Samuel's Fortress",
+          "St Naum",
+          "Bay of Bones"
+        ],
+        "seasons": "DDDBOOOOOBDD",
+        "seasonNote": "May to September; swimming in the lake in July–August."
+      },
+      {
+        "name": "Skopje and Matka",
+        "description": "The old bazaar, the fortress, the Mother Teresa Memorial House and Matka Canyon half an hour away.",
+        "highlights": [
+          "Old Bazaar",
+          "Stone Bridge",
+          "Mother Teresa Memorial House",
+          "Matka Canyon"
+        ],
+        "seasons": "DDBOOOBBOOBD",
+        "seasonNote": "Spring and autumn are ideal; summer is very hot."
+      },
+      {
+        "name": "South (Bitola, Prespa, Tikveš)",
+        "description": "Bitola, Lake Prespa and the wineries of the Tikveš region.",
+        "highlights": [
+          "Bitola",
+          "Heraclea",
+          "Prespa",
+          "Tikveš wineries"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "Grape harvest in September."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Boat trip on Lake Ohrid",
+        "description": "To St Naum and its springs."
+      },
+      {
+        "name": "Kayaking in Matka Canyon",
+        "description": "As far as the caves."
+      },
+      {
+        "name": "Tikveš wine",
+        "description": "Tastings in the wineries."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "North Macedonia and Albania",
+        "days": 8,
+        "route": "Skopje (2) → Ohrid (3) → Berat (1) → Tirana (1)",
+        "description": "Lakes and historic towns of the Balkans.",
+        "plan": [
+          {
+            "t": "Arrival in Skopje",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Skopje||Skopje",
+              "attivita|Old bazaar and fortress||Skopje"
+            ]
+          },
+          {
+            "t": "Skopje",
+            "a": [
+              "attivita|Matka Canyon by kayak||Matka"
+            ]
+          },
+          {
+            "t": "Ohrid",
+            "a": [
+              "transfer|Transfer to Ohrid||Ohrid",
+              "alloggio|Lakeside hotel||Ohrid",
+              "attivita|St John at Kaneo and Samuel's Fortress||Ohrid"
+            ]
+          },
+          {
+            "t": "Ohrid",
+            "a": [
+              "attivita|St Naum and the springs by boat||Ohrid"
+            ]
+          },
+          {
+            "t": "Ohrid",
+            "a": [
+              "attivita|Bay of Bones and lakeside villages||Ohrid"
+            ]
+          },
+          {
+            "t": "Berat",
+            "a": [
+              "transfer|Transfer to Berat in Albania||Berat",
+              "alloggio|Hotel in Berat||Berat",
+              "attivita|The city of a thousand windows||Berat"
+            ]
+          },
+          {
+            "t": "Tirana",
+            "a": [
+              "transfer|Transfer to Tirana||Tirana",
+              "alloggio|Hotel in Tirana||Tirana",
+              "attivita|Central Tirana||Tirana"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Lake Ohrid",
+        "days": 5,
+        "route": "Ohrid (4), with St Naum",
+        "description": "Byzantine churches on Europe's oldest lake and St Naum Monastery with its springs.",
+        "plan": [
+          {
+            "t": "Arrival in Ohrid",
+            "a": [
+              "volo|Flight to Ohrid or Skopje||",
+              "alloggio|Lakeside hotel||Ohrid",
+              "attivita|Old town||Ohrid"
+            ]
+          },
+          {
+            "t": "Ohrid",
+            "a": [
+              "attivita|St John at Kaneo and Samuel's Fortress||Ohrid"
+            ]
+          },
+          {
+            "t": "St Naum",
+            "a": [
+              "traghetto|Boat to St Naum and the springs of the Black Drin||St Naum"
+            ]
+          },
+          {
+            "t": "Ohrid",
+            "a": [
+              "attivita|Ohrid pearl workshop and beach||Ohrid"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Classic North Macedonia",
+        "days": 7,
+        "route": "Skopje (2) → Matka (1) → Bitola and Heraclea (1) → Ohrid (3)",
+        "description": "The capital, a canyon and ancient towns, ending on Lake Ohrid.",
+        "plan": [
+          {
+            "t": "Arrival in Skopje",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Skopje||Skopje",
+              "attivita|Macedonia Square||Skopje"
+            ]
+          },
+          {
+            "t": "Skopje",
+            "a": [
+              "attivita|Old bazaar and Mother Teresa Memorial House||Skopje"
+            ]
+          },
+          {
+            "t": "Matka",
+            "a": [
+              "attivita|Matka Canyon||Matka",
+              "alloggio|Hotel in Skopje||Skopje"
+            ]
+          },
+          {
+            "t": "Bitola",
+            "a": [
+              "transfer|Transfer to Bitola||Bitola",
+              "alloggio|Hotel in Bitola||Bitola",
+              "attivita|Heraclea Lyncestis and Širok Sokak||Bitola"
+            ]
+          },
+          {
+            "t": "Ohrid",
+            "a": [
+              "transfer|Transfer to Ohrid||Ohrid",
+              "alloggio|Hotel in Ohrid||Ohrid",
+              "attivita|Old town||Ohrid"
+            ]
+          },
+          {
+            "t": "Ohrid",
+            "a": [
+              "attivita|St Naum||Ohrid"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians can enter with an identity card valid for travel abroad (check); currency: the denar.",
+      "EU roaming is not included.",
+      "Ohrid has an airport with flights from Italy in summer."
+    ]
+  },
+  "XK": {
+    "moreDescription": [
+      "Kosovo is a small, little-visited Balkan country, with UNESCO-listed Serbian Orthodox monasteries (Dečani, Peć, Gračanica), the Ottoman town of Prizren and mountains such as the Rugova Gorge. It should be suggested to curious travellers, always checking the security situation and the border rules with Serbia."
+    ],
+    "areas": [
+      {
+        "name": "Prizren",
+        "description": "The country's most beautiful town, with the stone bridge, mosques, fortress and the documentary film festival in August.",
+        "highlights": [
+          "Stone bridge",
+          "Sinan Pasha Mosque",
+          "Fortress",
+          "Dokufest"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "May to September."
+      },
+      {
+        "name": "West (Peć, Dečani, Rugova)",
+        "description": "The UNESCO-listed monasteries of Visoki Dečani and the Patriarchate of Peć, and the Rugova Gorge for hiking and via ferrata.",
+        "highlights": [
+          "Visoki Dečani",
+          "Patriarchate of Peć",
+          "Rugova Gorge"
+        ],
+        "seasons": "DDDBOOOOOBDD",
+        "seasonNote": "May to October."
+      },
+      {
+        "name": "Pristina and the centre",
+        "description": "The young capital with the Newborn monument, the National Library and Gračanica Monastery.",
+        "highlights": [
+          "Newborn",
+          "National Library",
+          "Gračanica",
+          "Mirusha Waterfalls"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "May to September."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Visoki Dečani Monastery",
+        "description": "Among the finest medieval frescoes in the Balkans (bring ID)."
+      },
+      {
+        "name": "Via ferrata in Rugova",
+        "description": "On the walls of the gorge."
+      },
+      {
+        "name": "Macchiato in Pristina",
+        "description": "The local coffee culture."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Western Balkans",
+        "days": 9,
+        "route": "Tirana (2) → Prizren (2) → Peć (1) → Pristina (1) → Skopje (2)",
+        "description": "A tour through Albania, Kosovo and North Macedonia.",
+        "plan": [
+          {
+            "t": "Arrival in Tirana",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Tirana||Tirana",
+              "attivita|Central Tirana||Tirana"
+            ]
+          },
+          {
+            "t": "Tirana",
+            "a": [
+              "attivita|Bunk'Art and Mount Dajti||Tirana"
+            ]
+          },
+          {
+            "t": "Prizren",
+            "a": [
+              "transfer|Transfer to Prizren||Prizren",
+              "alloggio|Hotel in Prizren||Prizren",
+              "attivita|Fortress and Ottoman bridge||Prizren"
+            ]
+          },
+          {
+            "t": "Prizren",
+            "a": [
+              "attivita|Sinan Pasha Mosque and League of Prizren||Prizren"
+            ]
+          },
+          {
+            "t": "Peć",
+            "a": [
+              "transfer|Transfer to Peć||Peć",
+              "alloggio|Hotel in Peć||Peć",
+              "attivita|UNESCO-listed Patriarchate of Peć||Peć"
+            ]
+          },
+          {
+            "t": "Pristina",
+            "a": [
+              "transfer|Transfer to Pristina via Dečani||Pristina",
+              "alloggio|Hotel in Pristina||Pristina",
+              "attivita|Newborn monument||Pristina"
+            ]
+          },
+          {
+            "t": "Skopje",
+            "a": [
+              "transfer|Transfer to Skopje||Skopje",
+              "alloggio|Hotel in Skopje||Skopje",
+              "attivita|Old bazaar||Skopje"
+            ]
+          },
+          {
+            "t": "Skopje",
+            "a": [
+              "attivita|Matka Canyon||Matka"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Short Kosovo break",
+        "days": 4,
+        "route": "Pristina (2) → Prizren (1)",
+        "description": "A lively capital, Gračanica Monastery and the Ottoman town of Prizren.",
+        "plan": [
+          {
+            "t": "Arrival in Pristina",
+            "a": [
+              "volo|Flight to Pristina||",
+              "alloggio|Hotel in Pristina||Pristina",
+              "attivita|Centre and National Library||Pristina"
+            ]
+          },
+          {
+            "t": "Pristina",
+            "a": [
+              "attivita|Gračanica Monastery||Gračanica"
+            ]
+          },
+          {
+            "t": "Prizren",
+            "a": [
+              "transfer|Transfer to Prizren||Prizren",
+              "alloggio|Hotel in Prizren||Prizren",
+              "attivita|Fortress and Ottoman centre||Prizren"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Pristina||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Monasteries and mountains",
+        "days": 7,
+        "route": "Pristina (2) → Peć and monastery (1) → Rugova (2) → Prizren (1)",
+        "description": "UNESCO-listed Serbian Orthodox monasteries and the Rugova Gorge for trekking and via ferrata.",
+        "plan": [
+          {
+            "t": "Arrival in Pristina",
+            "a": [
+              "volo|Flight to Pristina||",
+              "alloggio|Hotel in Pristina||Pristina"
+            ]
+          },
+          {
+            "t": "Pristina",
+            "a": [
+              "attivita|Gračanica and the Bear Sanctuary||Pristina"
+            ]
+          },
+          {
+            "t": "Peć",
+            "a": [
+              "transfer|Transfer to Peć||Peć",
+              "attivita|UNESCO-listed Visoki Dečani Monastery||Dečani",
+              "alloggio|Hotel in Peć||Peć"
+            ]
+          },
+          {
+            "t": "Rugova",
+            "a": [
+              "attivita|Rugova Gorge and via ferrata||Rugova",
+              "alloggio|Guesthouse in Rugova||Rugova"
+            ]
+          },
+          {
+            "t": "Rugova",
+            "a": [
+              "attivita|Trek to the lakes||Rugova"
+            ]
+          },
+          {
+            "t": "Prizren",
+            "a": [
+              "transfer|Transfer to Prizren||Prizren",
+              "alloggio|Hotel in Prizren||Prizren",
+              "attivita|Historic centre||Prizren"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Pristina||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Always check the situation on viaggiaresicuri.it before suggesting the trip.",
+      "The euro is used; EU roaming is not included.",
+      "Travellers entering Kosovo from Albania or North Macedonia may have problems leaving towards Serbia: check the rules.",
+      "Serbian monasteries may ask for ID at the entrance and require covered clothing."
+    ]
+  }
+}
