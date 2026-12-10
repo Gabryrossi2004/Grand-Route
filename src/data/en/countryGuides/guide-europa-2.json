@@ -1,0 +1,2409 @@
+{
+  "CH": {
+    "moreDescription": [
+      "Switzerland means mountains, lakes and perfectly organised scenic trains. In summer (June–September) the scenic trains (Glacier Express, Bernina Express), high-altitude excursions (Jungfraujoch, Gornergrat, Pilatus) and the lakes are the main sellers; in winter, skiing in Zermatt, St. Moritz, Verbier and Davos, plus the Christmas markets. The Swiss Travel Pass includes trains, boats, buses and many museums: for a tour it is almost always worthwhile. It is an expensive destination."
+    ],
+    "morePlaces": [
+      {
+        "name": "Bernina Express",
+        "description": "The UNESCO-listed red train from Tirano to St. Moritz.",
+        "search": "Bernina Express"
+      },
+      {
+        "name": "St. Moritz and the Engadine",
+        "description": "Alpine lakes, skiing and luxury in Graubünden.",
+        "search": "St. Moritz"
+      },
+      {
+        "name": "Lavaux",
+        "description": "UNESCO-listed terraced vineyards on Lake Geneva.",
+        "search": "Lavaux"
+      },
+      {
+        "name": "Bern",
+        "description": "The medieval capital with its arcades and clock tower.",
+        "search": "Zytglogge"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Bernese Oberland (Interlaken, Grindelwald, Lauterbrunnen, Jungfrau)",
+        "description": "The heart of the Swiss Alps: the Jungfraujoch at 3,454 m, Lauterbrunnen's valley of 72 waterfalls, Grindelwald, Mürren, the Schilthorn and lakes Thun and Brienz.",
+        "highlights": [
+          "Jungfraujoch",
+          "Lauterbrunnen",
+          "Grindelwald",
+          "Mürren",
+          "Schilthorn",
+          "Lake Brienz"
+        ],
+        "seasons": "OOOBDOOOOBDO",
+        "seasonNote": "Excursions from June to September; skiing from December to March; May and November are off-season."
+      },
+      {
+        "name": "Valais (Zermatt, Matterhorn, Saas-Fee)",
+        "description": "Car-free Zermatt at the foot of the Matterhorn, the Gornergrat railway, the Matterhorn Glacier Paradise and the glaciers.",
+        "highlights": [
+          "Matterhorn",
+          "Gornergrat",
+          "Glacier Paradise",
+          "Saas-Fee",
+          "Aletsch Glacier"
+        ],
+        "seasons": "OOOBDOOOOBDO",
+        "seasonNote": "Glacier skiing almost all year; hiking from June to September."
+      },
+      {
+        "name": "Central Switzerland (Lucerne, Pilatus, Rigi)",
+        "description": "Lucerne with its wooden bridge and Lake Lucerne, and mounts Pilatus, Rigi and Titlis.",
+        "highlights": [
+          "Lucerne",
+          "Kapellbrücke",
+          "Pilatus",
+          "Rigi",
+          "Titlis"
+        ],
+        "seasons": "BBBOOOOOOOBO",
+        "seasonNote": "Lovely all year; some ascents (Pilatus from Alpnachstad) operate only from May to November."
+      },
+      {
+        "name": "Graubünden (St. Moritz, Engadine, Davos)",
+        "description": "The Bernina railway, St. Moritz, the Engadine lakes and villages with painted houses.",
+        "highlights": [
+          "St. Moritz",
+          "Bernina Express",
+          "Guarda",
+          "Davos",
+          "Swiss National Park"
+        ],
+        "seasons": "OOOBDOOOOBDO",
+        "seasonNote": "Skiing from December to April; summer from June to September."
+      },
+      {
+        "name": "Cities and lakes (Zurich, Geneva, Lausanne, Montreux, Lugano)",
+        "description": "Zurich, Geneva with the Jet d'Eau, Montreux and Chillon Castle, the Lavaux vineyards and Lugano in Ticino.",
+        "highlights": [
+          "Zurich",
+          "Geneva",
+          "Chillon",
+          "Lavaux",
+          "Lugano"
+        ],
+        "seasons": "BBBOOOOOOOBO",
+        "seasonNote": "Can be visited all year; Montreux Jazz Festival in July; Christmas markets in December."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Glacier Express",
+        "description": "8 hours on a scenic train from Zermatt to St. Moritz."
+      },
+      {
+        "name": "Bernina Express",
+        "description": "From Tirano to St. Moritz, convenient for starting from Italy."
+      },
+      {
+        "name": "Jungfraujoch",
+        "description": "The 'Top of Europe' with its Ice Palace and the Aletsch Glacier."
+      },
+      {
+        "name": "Lake boat trips",
+        "description": "Paddle steamers on lakes Lucerne, Geneva or Thun."
+      },
+      {
+        "name": "Skiing in Zermatt or St. Moritz",
+        "description": "Huge ski areas, some linked to Italy (Cervinia)."
+      },
+      {
+        "name": "Chocolate and cheese",
+        "description": "Gruyères, fondue and chocolate factories."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Switzerland by train",
+        "days": 9,
+        "route": "Zurich (1) → Lucerne (2) → Interlaken (2) → Zermatt (2) → Glacier Express → St. Moritz (1)",
+        "description": "The grand tour with the Swiss Travel Pass, from June to September.",
+        "plan": [
+          {
+            "t": "Arrival in Zurich",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Zurich||Zurich",
+              "attivita|Old town and Lake Zurich||Zurich",
+              "info|Swiss Travel Pass|Trains, boats and many museums included.|"
+            ]
+          },
+          {
+            "t": "Lucerne",
+            "a": [
+              "treno|Train to Lucerne||Lucerne",
+              "alloggio|Lakeside hotel||Lucerne",
+              "attivita|Chapel Bridge and Lion Monument||Lucerne"
+            ]
+          },
+          {
+            "t": "Mount Pilatus",
+            "a": [
+              "attivita|Mount Pilatus on the world's steepest cog railway||Pilatus",
+              "traghetto|Boat trip on Lake Lucerne||Lucerne"
+            ]
+          },
+          {
+            "t": "Interlaken",
+            "a": [
+              "treno|Luzern–Interlaken Express scenic train||Interlaken",
+              "alloggio|Hotel in Interlaken||Interlaken",
+              "attivita|Lake Brienz and Harder Kulm||Interlaken"
+            ]
+          },
+          {
+            "t": "Jungfraujoch",
+            "a": [
+              "treno|Jungfraujoch, the Top of Europe|Mountain railway up to 3,454 metres.|Jungfrau",
+              "attivita|Lauterbrunnen and its waterfalls||Lauterbrunnen"
+            ]
+          },
+          {
+            "t": "Zermatt",
+            "a": [
+              "treno|Train to Zermatt||Zermatt",
+              "alloggio|Hotel in Zermatt||Zermatt",
+              "attivita|Car-free village and Matterhorn views||Zermatt"
+            ]
+          },
+          {
+            "t": "Gornergrat",
+            "a": [
+              "treno|Gornergrat and glaciers||Zermatt"
+            ]
+          },
+          {
+            "t": "Glacier Express",
+            "a": [
+              "treno|Glacier Express Zermatt–St. Moritz|8-hour scenic journey, seats must be reserved.|Glacier Express",
+              "alloggio|Hotel in St. Moritz||St. Moritz"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "treno|Bernina Express to Tirano and return to Italy||Tirano"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Bernina and the Engadine",
+        "days": 3,
+        "route": "Tirano → Bernina Express → St. Moritz (2)",
+        "description": "A long weekend from Italy, also in winter.",
+        "plan": [
+          {
+            "t": "Tirano and the Bernina Express",
+            "a": [
+              "treno|Bernina Express Tirano–St. Moritz|Brusio spiral viaduct and the Bernina glaciers.|Tirano",
+              "alloggio|Hotel in St. Moritz||St. Moritz"
+            ]
+          },
+          {
+            "t": "Engadine",
+            "a": [
+              "attivita|Lake St. Moritz and Pontresina||St. Moritz",
+              "attivita|Muottas Muragl||Engadine"
+            ]
+          },
+          {
+            "t": "Return",
+            "a": [
+              "treno|Train to Tirano||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Geneva and Lake Geneva",
+        "days": 5,
+        "route": "Geneva (2) → Lausanne and Lavaux (1) → Montreux (2)",
+        "description": "Terraced vineyards, Chillon Castle and the jazz festival in July; great by train too.",
+        "plan": [
+          {
+            "t": "Arrival in Geneva",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Geneva||Geneva",
+              "attivita|Jet d'Eau and old town||Geneva"
+            ]
+          },
+          {
+            "t": "Geneva",
+            "a": [
+              "attivita|Palais des Nations and CERN||Geneva"
+            ]
+          },
+          {
+            "t": "Lausanne and Lavaux",
+            "a": [
+              "treno|Train to Lausanne||Lausanne",
+              "attivita|Cathedral and Olympic Museum||Lausanne",
+              "attivita|UNESCO-listed Lavaux terraced vineyards||Lavaux",
+              "alloggio|Hotel in Lausanne||Lausanne"
+            ]
+          },
+          {
+            "t": "Montreux",
+            "a": [
+              "traghetto|Lake boat to Montreux||Montreux",
+              "alloggio|Hotel in Montreux||Montreux",
+              "attivita|Chillon Castle||Montreux"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "attivita|Rochers-de-Naye or Gruyères||Montreux",
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Switzerland in winter",
+        "days": 8,
+        "route": "Zurich (1) → St. Moritz (3) → Zermatt (3)",
+        "description": "Two glamorous resorts linked by the Glacier Express: skiing, spas and the Matterhorn.",
+        "plan": [
+          {
+            "t": "Arrival in Zurich",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Zurich||Zurich"
+            ]
+          },
+          {
+            "t": "St. Moritz",
+            "a": [
+              "treno|Train to St. Moritz||St. Moritz",
+              "alloggio|Hotel in St. Moritz||St. Moritz",
+              "attivita|Frozen lake||St. Moritz"
+            ]
+          },
+          {
+            "t": "St. Moritz",
+            "a": [
+              "attivita|Skiing at Corviglia||St. Moritz"
+            ]
+          },
+          {
+            "t": "St. Moritz",
+            "a": [
+              "attivita|Diavolezza or sledging at Muottas Muragl||Engadine"
+            ]
+          },
+          {
+            "t": "Zermatt",
+            "a": [
+              "treno|Glacier Express to Zermatt||Zermatt",
+              "alloggio|Hotel in Zermatt||Zermatt"
+            ]
+          },
+          {
+            "t": "Zermatt",
+            "a": [
+              "attivita|Skiing on the Matterhorn Glacier Paradise||Zermatt"
+            ]
+          },
+          {
+            "t": "Zermatt",
+            "a": [
+              "attivita|Ski over to Cervinia||Zermatt"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians only need an identity card; Switzerland is in Schengen but not the EU (Swiss francs, roaming often not included).",
+      "An annual vignette is required for motorways.",
+      "The Swiss Travel Pass is almost always worthwhile for tours; mountain ascents are discounted but not always included.",
+      "Seats on the scenic trains must be reserved in advance, for a supplement.",
+      "Prices are very high: warn the client about restaurants and local transport."
+    ]
+  },
+  "BE": {
+    "moreDescription": [
+      "Belgium is perfect for a short train tour of art cities very close together: Brussels with the Grand-Place, Bruges with its canals, Ghent, and Antwerp with Rubens and diamonds. It is the land of chocolate, Trappist beer and fries. The best season is April to September; in December the Christmas markets of Brussels and Bruges are in high demand."
+    ],
+    "morePlaces": [
+      {
+        "name": "Magritte Museum",
+        "description": "The largest collection of the Surrealist painter's work, in Brussels.",
+        "search": "Magritte Museum"
+      },
+      {
+        "name": "Leuven",
+        "description": "A university town with a Gothic town hall.",
+        "search": "Leuven Town Hall"
+      },
+      {
+        "name": "Ypres",
+        "description": "The battlefields and memorials of the First World War.",
+        "search": "Menin Gate"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Brussels",
+        "description": "The Grand-Place, the Manneken Pis, the Royal Museums, the Atomium, the European Quarter and comic strips.",
+        "highlights": [
+          "Grand-Place",
+          "Manneken Pis",
+          "Atomium",
+          "Royal Museums",
+          "Galeries Saint-Hubert"
+        ],
+        "seasons": "DDBOOOOOBBDO",
+        "seasonNote": "April to September; in August of even years the Flower Carpet on the Grand-Place; December for the Christmas markets."
+      },
+      {
+        "name": "Flanders (Bruges, Ghent, Antwerp)",
+        "description": "Medieval Bruges with its canals, Ghent with the Mystic Lamb, Antwerp with its cathedral, Rubens and fashion.",
+        "highlights": [
+          "Bruges",
+          "Ghent",
+          "Mystic Lamb",
+          "Antwerp",
+          "Rubens House"
+        ],
+        "seasons": "DDBOOOOOBBDO",
+        "seasonNote": "April to September; December for the Christmas markets."
+      },
+      {
+        "name": "Wallonia and the Ardennes (Dinant, Namur, Durbuy)",
+        "description": "Wooded valleys, castles, the citadel of Namur, Dinant on the Meuse and tiny Durbuy.",
+        "highlights": [
+          "Dinant",
+          "Namur",
+          "Durbuy",
+          "Caves of Han"
+        ],
+        "seasons": "DDDBOOOOBBDD",
+        "seasonNote": "May to September."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Boat trip on Bruges' canals",
+        "description": "The most beautiful way to see the city."
+      },
+      {
+        "name": "Trappist beer tasting",
+        "description": "In Brussels bars or at the abbeys."
+      },
+      {
+        "name": "Chocolate workshop",
+        "description": "A class with a master chocolatier."
+      },
+      {
+        "name": "Christmas markets",
+        "description": "Brussels and Bruges in December."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Belgium by train",
+        "days": 6,
+        "route": "Brussels (2) → Bruges (1) → Ghent (1) → Antwerp (1)",
+        "description": "Neighbouring art cities linked by frequent trains.",
+        "plan": [
+          {
+            "t": "Arrival in Brussels",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Brussels||Brussels",
+              "attivita|Grand-Place and Manneken Pis||Brussels"
+            ]
+          },
+          {
+            "t": "Brussels",
+            "a": [
+              "attivita|Atomium and Magritte Museum||Brussels",
+              "ristorante|Moules-frites and beer||Brussels"
+            ]
+          },
+          {
+            "t": "Bruges",
+            "a": [
+              "treno|Train to Bruges||Bruges",
+              "alloggio|Hotel in Bruges||Bruges",
+              "attivita|Canals and the Markt||Bruges"
+            ]
+          },
+          {
+            "t": "Ghent",
+            "a": [
+              "treno|Train to Ghent||Ghent",
+              "alloggio|Hotel in Ghent||Ghent",
+              "attivita|Ghent Altarpiece (Mystic Lamb)||Ghent"
+            ]
+          },
+          {
+            "t": "Antwerp",
+            "a": [
+              "treno|Train to Antwerp||Antwerp",
+              "alloggio|Hotel in Antwerp||Antwerp",
+              "attivita|Rubens House and Central Station||Antwerp"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Belgium and Holland",
+        "days": 9,
+        "route": "Brussels (2) → Bruges (1) → Ghent (1) → Antwerp (1) → Amsterdam (3)",
+        "description": "Two countries by train.",
+        "plan": [
+          {
+            "t": "Arrival in Brussels",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Brussels||Brussels",
+              "attivita|Grand-Place||Brussels"
+            ]
+          },
+          {
+            "t": "Brussels",
+            "a": [
+              "attivita|Atomium and Magritte||Brussels"
+            ]
+          },
+          {
+            "t": "Bruges",
+            "a": [
+              "treno|Train to Bruges||Bruges",
+              "alloggio|Hotel in Bruges||Bruges",
+              "attivita|Canal boat trip||Bruges"
+            ]
+          },
+          {
+            "t": "Ghent",
+            "a": [
+              "treno|Train to Ghent||Ghent",
+              "alloggio|Hotel in Ghent||Ghent",
+              "attivita|Castle of the Counts||Ghent"
+            ]
+          },
+          {
+            "t": "Antwerp",
+            "a": [
+              "treno|Train to Antwerp||Antwerp",
+              "alloggio|Hotel in Antwerp||Antwerp",
+              "attivita|Diamond Quarter||Antwerp"
+            ]
+          },
+          {
+            "t": "Amsterdam",
+            "a": [
+              "treno|Train to Amsterdam||Amsterdam",
+              "alloggio|Hotel in Amsterdam||Amsterdam",
+              "attivita|Canal cruise||Amsterdam"
+            ]
+          },
+          {
+            "t": "Amsterdam",
+            "a": [
+              "attivita|Rijksmuseum and Van Gogh||Amsterdam"
+            ]
+          },
+          {
+            "t": "Amsterdam",
+            "a": [
+              "attivita|Zaanse Schans and Volendam||Amsterdam"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Flanders: art and beer",
+        "days": 6,
+        "route": "Brussels (1) → Bruges (2) → Ghent (1) → Antwerp (1)",
+        "description": "Flemish Primitives museums, Trappist breweries and chocolate; also great as a Christmas market trip.",
+        "plan": [
+          {
+            "t": "Arrival in Brussels",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Brussels||Brussels",
+              "attivita|Grand-Place and Delirium Café||Brussels"
+            ]
+          },
+          {
+            "t": "Bruges",
+            "a": [
+              "treno|Train to Bruges||Bruges",
+              "alloggio|Hotel in Bruges||Bruges",
+              "attivita|De Halve Maan brewery||Bruges"
+            ]
+          },
+          {
+            "t": "Bruges",
+            "a": [
+              "attivita|Groeninge Museum and chocolate||Bruges",
+              "attivita|Westvleteren Trappist abbey or Damme by bike||Flanders"
+            ]
+          },
+          {
+            "t": "Ghent",
+            "a": [
+              "treno|Train to Ghent||Ghent",
+              "alloggio|Hotel in Ghent||Ghent",
+              "attivita|Graslei and Korenlei||Ghent"
+            ]
+          },
+          {
+            "t": "Antwerp",
+            "a": [
+              "treno|Train to Antwerp||Antwerp",
+              "alloggio|Hotel in Antwerp||Antwerp",
+              "attivita|Rubens House and Cathedral||Antwerp"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians only need an identity card.",
+      "Trains between the cities are frequent and fast: no car needed.",
+      "Bruges is extremely crowded on summer weekends: better to stay overnight and explore it in the evening.",
+      "Brussels has a low-emission zone for cars."
+    ]
+  },
+  "DK": {
+    "moreDescription": [
+      "Denmark is above all Copenhagen, a capital of design, bicycles and fine dining, perfect for a city break; with a few more days you can visit the castles of Zealand, Aarhus, Legoland for families and Skagen in the far north. The best season is May to September; in December Tivoli Gardens turns into a Christmas market."
+    ],
+    "morePlaces": [
+      {
+        "name": "Legoland Billund",
+        "description": "The original Lego park and the Lego House.",
+        "search": "Legoland Billund"
+      },
+      {
+        "name": "Aarhus",
+        "description": "A young city with the ARoS museum and its rainbow.",
+        "search": "ARoS Aarhus"
+      },
+      {
+        "name": "Louisiana Museum",
+        "description": "A modern art museum by the sea north of Copenhagen.",
+        "search": "Louisiana Museum of Modern Art"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Copenhagen",
+        "description": "Nyhavn, Tivoli Gardens, Rosenborg Castle, Christiansborg, Christiania, the Little Mermaid and Michelin-starred restaurants.",
+        "highlights": [
+          "Nyhavn",
+          "Tivoli",
+          "Rosenborg",
+          "Christiania",
+          "Little Mermaid"
+        ],
+        "seasons": "DDDBOOOOBDDO",
+        "seasonNote": "May to September; December for Christmas at Tivoli."
+      },
+      {
+        "name": "North Zealand",
+        "description": "Kronborg Castle (Hamlet's), Frederiksborg, the Louisiana Museum and the Danish Riviera.",
+        "highlights": [
+          "Kronborg",
+          "Frederiksborg",
+          "Louisiana",
+          "Roskilde"
+        ],
+        "seasons": "DDDBOOOOBDDD",
+        "seasonNote": "May to September."
+      },
+      {
+        "name": "Jutland (Aarhus, Billund, Skagen)",
+        "description": "Aarhus, Legoland, and the dunes and light of Skagen where two seas meet.",
+        "highlights": [
+          "Aarhus",
+          "Legoland",
+          "Skagen",
+          "Ribe"
+        ],
+        "seasons": "XXXBOOOOBDXX",
+        "seasonNote": "May to September; Legoland closed in winter."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Copenhagen by bike",
+        "description": "The most local way to get around the city."
+      },
+      {
+        "name": "Canal boat tour",
+        "description": "Departing from Nyhavn."
+      },
+      {
+        "name": "New Nordic dinner",
+        "description": "In the restaurants that made Copenhagen famous."
+      },
+      {
+        "name": "Legoland",
+        "description": "For families, from April to October."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Copenhagen",
+        "days": 4,
+        "route": "Copenhagen (3), with the castles of Zealand",
+        "description": "City break from May to September.",
+        "plan": [
+          {
+            "t": "Arrival in Copenhagen",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Copenhagen||Copenhagen",
+              "attivita|Nyhavn and Strøget||Copenhagen"
+            ]
+          },
+          {
+            "t": "Copenhagen",
+            "a": [
+              "attivita|Rosenborg, Amalienborg and the Little Mermaid||Copenhagen",
+              "attivita|Tivoli Gardens||Copenhagen"
+            ]
+          },
+          {
+            "t": "Castles of Zealand",
+            "a": [
+              "attivita|Kronborg Castle in Helsingør||Helsingør",
+              "attivita|Frederiksborg Castle||Hillerød"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "attivita|Christiania and Torvehallerne||Copenhagen",
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Scandinavian capitals",
+        "days": 9,
+        "route": "Copenhagen (3) → Stockholm (3) → Oslo (2)",
+        "description": "By train or overnight ferry.",
+        "plan": [
+          {
+            "t": "Arrival in Copenhagen",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Copenhagen||Copenhagen",
+              "attivita|Nyhavn||Copenhagen"
+            ]
+          },
+          {
+            "t": "Copenhagen",
+            "a": [
+              "attivita|Tivoli and the Little Mermaid||Copenhagen"
+            ]
+          },
+          {
+            "t": "Copenhagen",
+            "a": [
+              "attivita|Kronborg and Louisiana Museum||Zealand"
+            ]
+          },
+          {
+            "t": "Stockholm",
+            "a": [
+              "treno|Train or flight to Stockholm||Stockholm",
+              "alloggio|Hotel in Gamla Stan||Stockholm",
+              "attivita|Gamla Stan||Stockholm"
+            ]
+          },
+          {
+            "t": "Stockholm",
+            "a": [
+              "attivita|Vasa Museum and Skansen||Stockholm"
+            ]
+          },
+          {
+            "t": "Stockholm",
+            "a": [
+              "traghetto|Stockholm archipelago||Stockholm"
+            ]
+          },
+          {
+            "t": "Oslo",
+            "a": [
+              "volo|Flight to Oslo||Oslo",
+              "alloggio|Hotel in Oslo||Oslo",
+              "attivita|Opera House and Aker Brygge||Oslo"
+            ]
+          },
+          {
+            "t": "Oslo",
+            "a": [
+              "attivita|Munch Museum and Vigeland Park||Oslo"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Denmark for families",
+        "days": 6,
+        "route": "Copenhagen (3) → Billund and Legoland (2)",
+        "description": "Tivoli, Nyhavn and the home of Lego: a summer classic for children, with easy trains between stops.",
+        "plan": [
+          {
+            "t": "Arrival in Copenhagen",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Copenhagen||Copenhagen",
+              "attivita|Nyhavn by boat||Copenhagen"
+            ]
+          },
+          {
+            "t": "Copenhagen",
+            "a": [
+              "attivita|Tivoli Gardens||Copenhagen"
+            ]
+          },
+          {
+            "t": "Copenhagen",
+            "a": [
+              "attivita|Den Blå Planet aquarium and the Little Mermaid||Copenhagen"
+            ]
+          },
+          {
+            "t": "Billund",
+            "a": [
+              "treno|Train to Billund||Billund",
+              "alloggio|Legoland hotel||Billund",
+              "attivita|Legoland||Billund"
+            ]
+          },
+          {
+            "t": "Billund",
+            "a": [
+              "attivita|Lego House||Billund"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians only need an identity card; the currency is the Danish krone.",
+      "Almost everywhere is card-only.",
+      "High prices: budget for restaurants.",
+      "Copenhagen pairs well with Malmö in Sweden, 35 minutes away by train."
+    ]
+  },
+  "SE": {
+    "moreDescription": [
+      "Sweden offers Stockholm, one of Europe's most beautiful capitals, built on 14 islands; the archipelago with thousands of islets; Gothenburg and the west coast; the medieval island of Gotland; and, in the north, Lapland with the Icehotel and the aurora. Summer (June–August) has very long days and the Midsommar festival; winter from December to March is for Lapland."
+    ],
+    "morePlaces": [
+      {
+        "name": "Skansen",
+        "description": "The open-air museum of Swedish life in Stockholm.",
+        "search": "Skansen"
+      },
+      {
+        "name": "Bohuslän coast",
+        "description": "Fishing villages and granite rocks north of Gothenburg.",
+        "search": "Bohuslän"
+      },
+      {
+        "name": "Kiruna",
+        "description": "The northernmost mining town, a base for Lapland.",
+        "search": "Kiruna"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Stockholm and the archipelago",
+        "description": "Gamla Stan, the Vasa Museum, ABBA The Museum, the City Hall, Djurgården and the archipelago islands reachable by boat.",
+        "highlights": [
+          "Gamla Stan",
+          "Vasa Museum",
+          "Djurgården",
+          "Fotografiska",
+          "Archipelago"
+        ],
+        "seasons": "DDDBOOOOBDDO",
+        "seasonNote": "May to September; December for the Christmas markets."
+      },
+      {
+        "name": "South and west (Gothenburg, Malmö, Bohuslän)",
+        "description": "Gothenburg with its canals and Liseberg park, Malmö, the Bohuslän coast and the castles of Skåne.",
+        "highlights": [
+          "Gothenburg",
+          "Liseberg",
+          "Bohuslän",
+          "Malmö"
+        ],
+        "seasons": "DDDBOOOOBDDD",
+        "seasonNote": "May to September."
+      },
+      {
+        "name": "Gotland",
+        "description": "The island of Visby, a UNESCO-listed walled Hanseatic town, with beaches and sea stacks.",
+        "highlights": [
+          "Visby",
+          "Fårö",
+          "Sea stacks"
+        ],
+        "seasons": "XXXDBOOOBDXX",
+        "seasonNote": "June to August."
+      },
+      {
+        "name": "Swedish Lapland (Kiruna, Jukkasjärvi, Abisko)",
+        "description": "The Icehotel, Abisko's aurora observatory, huskies, reindeer and Sami culture; in summer the midnight sun and the Kungsleden trail.",
+        "highlights": [
+          "Icehotel",
+          "Abisko",
+          "Huskies",
+          "Kungsleden"
+        ],
+        "seasons": "OOOBXBOOBDBO",
+        "seasonNote": "December to March for aurora and snow; June–August for the midnight sun and hiking."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Vasa Museum",
+        "description": "The 17th-century galleon recovered almost intact."
+      },
+      {
+        "name": "Archipelago boat trip",
+        "description": "A day among the islands as far as Vaxholm or Sandhamn."
+      },
+      {
+        "name": "A night at the Icehotel",
+        "description": "Ice rooms sculpted anew every winter."
+      },
+      {
+        "name": "Aurora in Abisko",
+        "description": "A night chairlift ride up to the Aurora Sky Station."
+      },
+      {
+        "name": "Midsommar",
+        "description": "The midsummer festival at the end of June."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Stockholm",
+        "days": 4,
+        "route": "Stockholm (3), with the archipelago",
+        "description": "City break from May to September.",
+        "plan": [
+          {
+            "t": "Arrival in Stockholm",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Gamla Stan||Stockholm",
+              "attivita|Gamla Stan||Stockholm"
+            ]
+          },
+          {
+            "t": "Stockholm",
+            "a": [
+              "attivita|Vasa Museum, Skansen and ABBA The Museum||Stockholm"
+            ]
+          },
+          {
+            "t": "Archipelago",
+            "a": [
+              "traghetto|Archipelago and Vaxholm||Vaxholm",
+              "attivita|Fika and Södermalm||Stockholm"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "attivita|City Hall and the metro art||Stockholm",
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Winter Lapland",
+        "days": 6,
+        "route": "Kiruna (1) → Jukkasjärvi and Icehotel (2) → Abisko (2)",
+        "description": "From December to March.",
+        "plan": [
+          {
+            "t": "Arrival in Kiruna",
+            "a": [
+              "volo|Flight to Kiruna via Stockholm||",
+              "alloggio|Hotel in Kiruna||Kiruna"
+            ]
+          },
+          {
+            "t": "Icehotel",
+            "a": [
+              "transfer|Transfer to Jukkasjärvi||Jukkasjärvi",
+              "alloggio|Night at the Icehotel||Jukkasjärvi",
+              "attivita|Icehotel and Icebar||Jukkasjärvi"
+            ]
+          },
+          {
+            "t": "Jukkasjärvi",
+            "a": [
+              "attivita|Huskies or reindeer with the Sami||Jukkasjärvi"
+            ]
+          },
+          {
+            "t": "Abisko",
+            "a": [
+              "transfer|Transfer to Abisko||Abisko",
+              "alloggio|Lodge in Abisko||Abisko",
+              "attivita|Aurora Sky Station||Abisko"
+            ]
+          },
+          {
+            "t": "Abisko",
+            "a": [
+              "attivita|Snowshoeing in the national park||Abisko"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight from Kiruna||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Sweden in summer",
+        "days": 8,
+        "route": "Stockholm (3) → Dalarna (2) → Gothenburg (2)",
+        "description": "The archipelago, the lakes of Dalarna and the west coast with summer swimming.",
+        "plan": [
+          {
+            "t": "Arrival in Stockholm",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Stockholm||Stockholm",
+              "attivita|Gamla Stan||Stockholm"
+            ]
+          },
+          {
+            "t": "Stockholm",
+            "a": [
+              "attivita|Vasa and Skansen||Stockholm"
+            ]
+          },
+          {
+            "t": "Stockholm",
+            "a": [
+              "traghetto|The archipelago||Stockholm"
+            ]
+          },
+          {
+            "t": "Dalarna",
+            "a": [
+              "treno|Train to Dalarna||Dalarna",
+              "alloggio|Hotel on Lake Siljan||Dalarna",
+              "attivita|Dala horses and Midsommar||Dalarna"
+            ]
+          },
+          {
+            "t": "Dalarna",
+            "a": [
+              "attivita|Canoeing on Lake Siljan||Dalarna"
+            ]
+          },
+          {
+            "t": "Gothenburg",
+            "a": [
+              "treno|Train to Gothenburg||Gothenburg",
+              "alloggio|Hotel in Gothenburg||Gothenburg",
+              "attivita|Haga and Liseberg||Gothenburg"
+            ]
+          },
+          {
+            "t": "Gothenburg",
+            "a": [
+              "traghetto|Gothenburg archipelago and seafood||Gothenburg"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians only need an identity card; the currency is the Swedish krona.",
+      "Almost everything is paid by card, even small amounts.",
+      "Systembolaget is the only shop selling alcohol: limited opening hours.",
+      "The Icehotel has limited availability: book early."
+    ]
+  },
+  "PL": {
+    "moreDescription": [
+      "Poland is affordable and steeped in history: Kraków with its medieval centre and Jewish quarter, a visit to Auschwitz-Birkenau, the Wieliczka salt mine, rebuilt Warsaw, Gdańsk on the Baltic, Wrocław and the Tatra Mountains at Zakopane. The best season is May to September; December for the Christmas markets; in winter, skiing at Zakopane."
+    ],
+    "morePlaces": [
+      {
+        "name": "Wrocław",
+        "description": "A city on the Oder with its market square and hundreds of bronze dwarfs.",
+        "search": "Wrocław Market Square"
+      },
+      {
+        "name": "Malbork Castle",
+        "description": "The world's largest brick castle, built by the Teutonic Knights.",
+        "search": "Malbork Castle"
+      },
+      {
+        "name": "Kazimierz",
+        "description": "Kraków's Jewish quarter, now lively and full of bars.",
+        "search": "Kazimierz"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Kraków and Lesser Poland",
+        "description": "The Market Square, Wawel Castle, Kazimierz, Auschwitz-Birkenau, Wieliczka and Zakopane in the Tatras.",
+        "highlights": [
+          "Rynek",
+          "Wawel",
+          "Kazimierz",
+          "Auschwitz-Birkenau",
+          "Wieliczka",
+          "Zakopane"
+        ],
+        "seasons": "BDBOOOOOOBDO",
+        "seasonNote": "May to September; December for the Christmas markets; skiing at Zakopane from December to March."
+      },
+      {
+        "name": "Warsaw and central Poland",
+        "description": "The rebuilt old town, the Palace of Culture, the Warsaw Rising Museum, Łazienki Park and Chopin's birthplace.",
+        "highlights": [
+          "Old Town",
+          "POLIN Museum",
+          "Warsaw Rising Museum",
+          "Łazienki",
+          "Żelazowa Wola"
+        ],
+        "seasons": "DDBOOOOOBBDB",
+        "seasonNote": "May to September."
+      },
+      {
+        "name": "North and the Baltic (Gdańsk, Sopot, Malbork)",
+        "description": "Hanseatic Gdańsk, Sopot with the longest wooden pier in Europe, Malbork Castle and the dunes of Łeba.",
+        "highlights": [
+          "Gdańsk",
+          "Sopot",
+          "Malbork",
+          "Łeba dunes"
+        ],
+        "seasons": "XXDBOOOOBDXX",
+        "seasonNote": "May to September; beach season July to August."
+      },
+      {
+        "name": "West (Wrocław, Poznań)",
+        "description": "Wrocław with its islands on the Oder and Poznań with the town hall goats.",
+        "highlights": [
+          "Wrocław",
+          "Ostrów Tumski",
+          "Poznań"
+        ],
+        "seasons": "DDBOOOOOBBDO",
+        "seasonNote": "April to October."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Auschwitz-Birkenau",
+        "description": "A compulsory guided visit with timed tickets."
+      },
+      {
+        "name": "Wieliczka Salt Mine",
+        "description": "Underground chapels and lakes carved out of salt."
+      },
+      {
+        "name": "Polish cuisine",
+        "description": "Pierogi, soups and vodka in the bars of Kazimierz."
+      },
+      {
+        "name": "Chopin concert",
+        "description": "Open-air concerts in Łazienki Park on summer Sundays."
+      },
+      {
+        "name": "Kasprowy Wierch cable car",
+        "description": "Up into the Tatra Mountains from Zakopane."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Kraków",
+        "days": 4,
+        "route": "Kraków (3), with Auschwitz and Wieliczka",
+        "description": "The best-selling long weekend.",
+        "plan": [
+          {
+            "t": "Arrival in Kraków",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in the centre||Kraków",
+              "attivita|Market Square and St Mary's Basilica||Kraków"
+            ]
+          },
+          {
+            "t": "Auschwitz",
+            "a": [
+              "attivita|Guided visit to Auschwitz-Birkenau|Booking required.|Oświęcim",
+              "attivita|Kazimierz, the Jewish quarter||Kraków"
+            ]
+          },
+          {
+            "t": "Wieliczka and Wawel",
+            "a": [
+              "attivita|Wieliczka Salt Mine||Wieliczka",
+              "attivita|Wawel Castle||Kraków"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Classic Poland",
+        "days": 9,
+        "route": "Warsaw (2) → Gdańsk (2) → Wrocław (1) → Kraków (3)",
+        "description": "By train, from May to September.",
+        "plan": [
+          {
+            "t": "Arrival in Warsaw",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Warsaw||Warsaw",
+              "attivita|Old Town||Warsaw"
+            ]
+          },
+          {
+            "t": "Warsaw",
+            "a": [
+              "attivita|Warsaw Rising Museum and Łazienki||Warsaw"
+            ]
+          },
+          {
+            "t": "Gdańsk",
+            "a": [
+              "treno|Train to Gdańsk||Gdańsk",
+              "alloggio|Hotel in Gdańsk||Gdańsk",
+              "attivita|Long Street and Neptune's Fountain||Gdańsk"
+            ]
+          },
+          {
+            "t": "Gdańsk",
+            "a": [
+              "attivita|Malbork Castle||Malbork"
+            ]
+          },
+          {
+            "t": "Wrocław",
+            "a": [
+              "volo|Flight or train to Wrocław||Wrocław",
+              "alloggio|Hotel in Wrocław||Wrocław",
+              "attivita|Market Square and the dwarfs||Wrocław"
+            ]
+          },
+          {
+            "t": "Kraków",
+            "a": [
+              "treno|Train to Kraków||Kraków",
+              "alloggio|Hotel in Kraków||Kraków",
+              "attivita|Rynek and Kazimierz||Kraków"
+            ]
+          },
+          {
+            "t": "Kraków",
+            "a": [
+              "attivita|Auschwitz-Birkenau||Oświęcim"
+            ]
+          },
+          {
+            "t": "Kraków",
+            "a": [
+              "attivita|Wieliczka and Wawel||Kraków"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Gdańsk and the Baltic",
+        "days": 5,
+        "route": "Gdańsk (3) → Malbork (1) → Sopot (1)",
+        "description": "A Hanseatic city, the castle of the Teutonic Knights and the beaches of Sopot.",
+        "plan": [
+          {
+            "t": "Arrival in Gdańsk",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Gdańsk||Gdańsk",
+              "attivita|Long Street||Gdańsk"
+            ]
+          },
+          {
+            "t": "Gdańsk",
+            "a": [
+              "attivita|Museum of the Second World War and the Solidarity shipyard||Gdańsk"
+            ]
+          },
+          {
+            "t": "Gdańsk",
+            "a": [
+              "attivita|Westerplatte and Baltic amber||Gdańsk"
+            ]
+          },
+          {
+            "t": "Malbork",
+            "a": [
+              "attivita|Castle of the Teutonic Knights||Malbork",
+              "alloggio|Hotel in Malbork||Malbork"
+            ]
+          },
+          {
+            "t": "Sopot and departure",
+            "a": [
+              "attivita|Sopot Pier||Sopot",
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians only need an identity card; the currency is the złoty.",
+      "Auschwitz must be booked well in advance, especially tours in Italian.",
+      "Prices are good value compared with Western Europe.",
+      "Fast trains link the big cities."
+    ]
+  },
+  "HU": {
+    "moreDescription": [
+      "Hungary is above all Budapest, with the Danube, the Parliament, Buda Castle and the historic thermal baths, perfect for a long weekend. Outside the city are the Danube Bend (Szentendre, Visegrád, Esztergom), Lake Balaton, the Tokaj wine region and the puszta. The best season is April to October; December for the Christmas markets; the baths can be enjoyed all year."
+    ],
+    "morePlaces": [
+      {
+        "name": "Gellért Baths",
+        "description": "Art Nouveau baths with indoor pools and mosaics.",
+        "search": "Gellért Thermal Bath"
+      },
+      {
+        "name": "Ruin bars",
+        "description": "Bars in abandoned buildings in the Jewish quarter.",
+        "search": "Szimpla Kert"
+      },
+      {
+        "name": "Tokaj",
+        "description": "The region of Hungary's most famous sweet wine.",
+        "search": "Tokaj wine region"
+      },
+      {
+        "name": "Eger",
+        "description": "A Baroque town with its castle and the Valley of the Beautiful Women.",
+        "search": "Eger"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Budapest",
+        "description": "The Parliament, the Castle and Fishermen's Bastion, St Stephen's Basilica, the Jewish quarter with its ruin bars, the Central Market Hall and the Széchenyi and Gellért baths.",
+        "highlights": [
+          "Parliament",
+          "Fishermen's Bastion",
+          "Széchenyi",
+          "Gellért",
+          "Ruin bars",
+          "Central Market Hall"
+        ],
+        "seasons": "BBBOOOOOOBBO",
+        "seasonNote": "Lovely all year; December for the Christmas markets; the baths in winter too."
+      },
+      {
+        "name": "Danube Bend",
+        "description": "Artists' Szentendre, the fortress of Visegrád and the basilica of Esztergom.",
+        "highlights": [
+          "Szentendre",
+          "Visegrád",
+          "Esztergom"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "April to October."
+      },
+      {
+        "name": "Lake Balaton",
+        "description": "The 'Hungarian sea' with beaches, vineyards and the Tihany peninsula.",
+        "highlights": [
+          "Tihany",
+          "Keszthely",
+          "Hévíz",
+          "Badacsony"
+        ],
+        "seasons": "XXDBOOOOBDXX",
+        "seasonNote": "June to August for the lake; Hévíz thermal lake all year."
+      },
+      {
+        "name": "East (Eger, Tokaj, Hortobágy)",
+        "description": "Wines and traditions: Eger, Tokaj and the Hortobágy puszta with its horsemen.",
+        "highlights": [
+          "Eger",
+          "Tokaj",
+          "Hortobágy"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "May to October; grape harvest in September–October."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Széchenyi Baths",
+        "description": "Outdoor pools even in winter, with music nights."
+      },
+      {
+        "name": "Evening Danube cruise",
+        "description": "With the illuminated Parliament."
+      },
+      {
+        "name": "Ruin bars",
+        "description": "A night in the alternative bars of the seventh district."
+      },
+      {
+        "name": "Horse show on the puszta",
+        "description": "At Bugac or Hortobágy."
+      },
+      {
+        "name": "Tokaji tasting",
+        "description": "In cellars carved into the rock."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Budapest",
+        "days": 4,
+        "route": "Budapest (3), with the Danube Bend",
+        "description": "A long weekend with thermal baths.",
+        "plan": [
+          {
+            "t": "Arrival in Budapest",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Budapest||Budapest",
+              "traghetto|Evening Danube cruise||Budapest"
+            ]
+          },
+          {
+            "t": "Budapest",
+            "a": [
+              "attivita|Parliament and St Stephen's Basilica||Budapest",
+              "attivita|Széchenyi Baths||Budapest"
+            ]
+          },
+          {
+            "t": "Danube Bend",
+            "a": [
+              "attivita|Szentendre, Visegrád and Esztergom||Danube Bend"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "attivita|Buda Castle and Fishermen's Bastion||Budapest",
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Danube capitals",
+        "days": 8,
+        "route": "Vienna (3) → Bratislava (1) → Budapest (3)",
+        "description": "By train or river cruise.",
+        "plan": [
+          {
+            "t": "Arrival in Vienna",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Vienna||Vienna",
+              "attivita|The Ring and St Stephen's||Vienna"
+            ]
+          },
+          {
+            "t": "Vienna",
+            "a": [
+              "attivita|Hofburg and Schönbrunn||Vienna"
+            ]
+          },
+          {
+            "t": "Vienna",
+            "a": [
+              "attivita|Belvedere and coffee houses||Vienna"
+            ]
+          },
+          {
+            "t": "Bratislava",
+            "a": [
+              "traghetto|Danube boat to Bratislava||Bratislava",
+              "alloggio|Hotel in Bratislava||Bratislava",
+              "attivita|Castle and old town||Bratislava"
+            ]
+          },
+          {
+            "t": "Budapest",
+            "a": [
+              "treno|Train to Budapest||Budapest",
+              "alloggio|Hotel in Budapest||Budapest",
+              "traghetto|The Danube by night||Budapest"
+            ]
+          },
+          {
+            "t": "Budapest",
+            "a": [
+              "attivita|Parliament and Széchenyi Baths||Budapest"
+            ]
+          },
+          {
+            "t": "Budapest",
+            "a": [
+              "attivita|Buda Castle||Budapest"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Balaton and Budapest",
+        "days": 7,
+        "route": "Budapest (3) → Balaton (3)",
+        "description": "Budapest's baths and Lake Balaton with Tihany and Hévíz, the thermal lake.",
+        "plan": [
+          {
+            "t": "Arrival in Budapest",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Budapest||Budapest"
+            ]
+          },
+          {
+            "t": "Budapest",
+            "a": [
+              "attivita|Parliament and Basilica||Budapest"
+            ]
+          },
+          {
+            "t": "Budapest",
+            "a": [
+              "attivita|Buda Castle and thermal baths||Budapest"
+            ]
+          },
+          {
+            "t": "Balaton",
+            "a": [
+              "transfer|Transfer to Lake Balaton||Balaton",
+              "alloggio|Lakeside hotel||Balaton",
+              "attivita|Tihany and its abbey||Tihany"
+            ]
+          },
+          {
+            "t": "Balaton",
+            "a": [
+              "attivita|Hévíz thermal lake||Hévíz"
+            ]
+          },
+          {
+            "t": "Balaton",
+            "a": [
+              "attivita|Badacsony vineyards||Badacsony"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians only need an identity card; the currency is the Hungarian forint.",
+      "An electronic vignette is required for motorways.",
+      "Many baths require a swimming cap or flip-flops: advise bringing them.",
+      "Beware of unofficial taxis: better to use apps or pre-booked taxis."
+    ]
+  },
+  "RO": {
+    "moreDescription": [
+      "Romania is a discovery: Transylvania with its Saxon towns, fortified churches and castles (Bran, linked to the Dracula legend, and Peleș), the painted monasteries of Bucovina, Maramureș with its wooden churches, the Danube Delta and Bucharest. The best period is May to September; in winter, skiing in the Carpathians and Christmas markets in Sibiu and Brașov."
+    ],
+    "morePlaces": [
+      {
+        "name": "Sibiu",
+        "description": "A Saxon town with houses that have 'eyes' on their roofs.",
+        "search": "Sibiu"
+      },
+      {
+        "name": "Transfăgărășan",
+        "description": "One of the most spectacular mountain roads in the world.",
+        "search": "Transfăgărășan"
+      },
+      {
+        "name": "Merry Cemetery of Săpânța",
+        "description": "Crosses painted with scenes from life, in Maramureș.",
+        "search": "Merry Cemetery"
+      },
+      {
+        "name": "Salina Turda",
+        "description": "A salt mine turned into an underground park.",
+        "search": "Salina Turda"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Transylvania (Brașov, Sighișoara, Sibiu, Bran)",
+        "description": "Brașov and the Black Church, the medieval citadel of Sighișoara, Sibiu, the castles of Bran and Peleș, Saxon fortified churches such as Biertan and the Transfăgărășan road.",
+        "highlights": [
+          "Brașov",
+          "Sighișoara",
+          "Sibiu",
+          "Bran Castle",
+          "Peleș",
+          "Biertan",
+          "Transfăgărășan"
+        ],
+        "seasons": "DDBOOOOOOBDB",
+        "seasonNote": "May to October; the Transfăgărășan is open only from July to October; Christmas markets in December."
+      },
+      {
+        "name": "Bucovina and Maramureș",
+        "description": "The monasteries with UNESCO-listed exterior frescoes (Voroneț, Sucevița, Moldovița), the wooden churches and rural life of Maramureș.",
+        "highlights": [
+          "Voroneț",
+          "Sucevița",
+          "Moldovița",
+          "Wooden churches",
+          "Săpânța",
+          "Mocănița"
+        ],
+        "seasons": "DDDBOOOOOBDD",
+        "seasonNote": "May to September."
+      },
+      {
+        "name": "Bucharest",
+        "description": "The capital with the Palace of the Parliament, the old town and the Village Museum.",
+        "highlights": [
+          "Palace of the Parliament",
+          "Old town",
+          "Village Museum",
+          "Athenaeum"
+        ],
+        "seasons": "DDBOOOBBOOBD",
+        "seasonNote": "Spring and autumn are ideal; July–August hot."
+      },
+      {
+        "name": "Danube Delta",
+        "description": "Europe's largest wetland, with pelicans, fishing villages and boat trips through the channels.",
+        "highlights": [
+          "Tulcea",
+          "Sulina",
+          "Pelicans",
+          "Channels by boat"
+        ],
+        "seasons": "XXXBOOOOODXX",
+        "seasonNote": "May to September; bird migration in May–June."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Bran Castle",
+        "description": "'Dracula's castle', best early in the morning."
+      },
+      {
+        "name": "Painted monasteries",
+        "description": "A tour of Bucovina with the famous Voroneț blue."
+      },
+      {
+        "name": "Mocănița steam train",
+        "description": "In the Vaser Valley, in Maramureș."
+      },
+      {
+        "name": "Boat trip in the Delta",
+        "description": "Among pelicans and water lilies."
+      },
+      {
+        "name": "Transfăgărășan road",
+        "description": "By car up to Lake Bâlea, from July to October."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Transylvania and Bucovina",
+        "days": 9,
+        "route": "Bucharest (1) → Sinaia (1) → Brașov (2) → Sighișoara (1) → Bucovina (2) → Cluj (1) → Bucharest",
+        "description": "The classic tour, from May to October.",
+        "plan": [
+          {
+            "t": "Arrival in Bucharest",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Bucharest||Bucharest",
+              "attivita|Palace of the Parliament and old town||Bucharest"
+            ]
+          },
+          {
+            "t": "Sinaia",
+            "a": [
+              "transfer|Transfer to Sinaia||Sinaia",
+              "alloggio|Hotel in Sinaia||Sinaia",
+              "attivita|Peleș Castle||Sinaia"
+            ]
+          },
+          {
+            "t": "Brașov",
+            "a": [
+              "attivita|Bran Castle||Bran",
+              "alloggio|Hotel in Brașov||Brașov",
+              "attivita|Black Church||Brașov"
+            ]
+          },
+          {
+            "t": "Brașov",
+            "a": [
+              "attivita|Fortified churches of Prejmer and Harman||Brașov"
+            ]
+          },
+          {
+            "t": "Sighișoara",
+            "a": [
+              "transfer|Transfer to Sighișoara||Sighișoara",
+              "alloggio|Hotel in the citadel||Sighișoara",
+              "attivita|Medieval citadel||Sighișoara"
+            ]
+          },
+          {
+            "t": "Bucovina",
+            "a": [
+              "transfer|Through the Bicaz Gorges||Bucovina",
+              "alloggio|Guesthouse in Bucovina||Bucovina"
+            ]
+          },
+          {
+            "t": "Bucovina",
+            "a": [
+              "attivita|Painted monasteries of Voroneț and Sucevița||Bucovina"
+            ]
+          },
+          {
+            "t": "Cluj",
+            "a": [
+              "transfer|Transfer to Cluj||Cluj",
+              "alloggio|Hotel in Cluj||Cluj",
+              "attivita|Turda Salt Mine||Turda"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Short Transylvania",
+        "days": 6,
+        "route": "Bucharest (1) → Brașov (2) → Sighișoara (1) → Sibiu (1)",
+        "description": "Historic towns and castles.",
+        "plan": [
+          {
+            "t": "Arrival in Bucharest",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Bucharest||Bucharest"
+            ]
+          },
+          {
+            "t": "Brașov",
+            "a": [
+              "attivita|Peleș Castle||Sinaia",
+              "alloggio|Hotel in Brașov||Brașov",
+              "attivita|Brașov town centre||Brașov"
+            ]
+          },
+          {
+            "t": "Brașov",
+            "a": [
+              "attivita|Bran Castle||Bran"
+            ]
+          },
+          {
+            "t": "Sighișoara",
+            "a": [
+              "attivita|Sighișoara citadel||Sighișoara",
+              "alloggio|Hotel in Sighișoara||Sighișoara"
+            ]
+          },
+          {
+            "t": "Sibiu",
+            "a": [
+              "attivita|Sibiu's Large Square||Sibiu",
+              "alloggio|Hotel in Sibiu||Sibiu"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Danube Delta",
+        "days": 6,
+        "route": "Bucharest (1) → Tulcea (1) → Danube Delta (3)",
+        "description": "Europe's largest delta by boat, among pelicans and fishing villages.",
+        "plan": [
+          {
+            "t": "Arrival in Bucharest",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Bucharest||Bucharest",
+              "attivita|Old town||Bucharest"
+            ]
+          },
+          {
+            "t": "Tulcea",
+            "a": [
+              "transfer|Transfer to Tulcea||Tulcea",
+              "alloggio|Hotel in Tulcea||Tulcea",
+              "attivita|Delta Museum||Tulcea"
+            ]
+          },
+          {
+            "t": "Delta",
+            "a": [
+              "traghetto|Boat trip in the Danube Delta||Delta",
+              "alloggio|Lodge in the Delta||Delta"
+            ]
+          },
+          {
+            "t": "Delta",
+            "a": [
+              "attivita|Pelicans and channels by canoe||Delta"
+            ]
+          },
+          {
+            "t": "Delta",
+            "a": [
+              "attivita|Fishing villages and fish cuisine||Delta"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Bucharest||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians only need an identity card; the currency is the leu.",
+      "Mountain roads are slow: allow plenty of time.",
+      "A vignette (rovinietă) is required for national roads.",
+      "There is a large Romanian community in Italy: expect requests for flights to smaller cities too."
+    ]
+  },
+  "BG": {
+    "moreDescription": [
+      "Bulgaria is affordable and little known: Orthodox monasteries such as Rila, ancient cities such as Plovdiv and Veliko Tarnovo, the Valley of the Roses, the Black Sea coast (Nessebar, Sozopol) and skiing in Bansko and Borovets. The beach sells from June to September; sightseeing from May to October; skiing from December to March."
+    ],
+    "morePlaces": [
+      {
+        "name": "Seven Rila Lakes",
+        "description": "High-altitude glacial lakes with a beautiful hike.",
+        "search": "Seven Rila Lakes"
+      },
+      {
+        "name": "Sozopol",
+        "description": "An ancient town on the Black Sea with wooden houses.",
+        "search": "Sozopol"
+      },
+      {
+        "name": "Bansko",
+        "description": "A ski resort at the foot of the Pirin Mountains.",
+        "search": "Bansko"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Sofia and Rila",
+        "description": "The capital with the Alexander Nevsky Cathedral, Boyana Church, Rila Monastery and the Seven Lakes.",
+        "highlights": [
+          "Alexander Nevsky",
+          "Boyana",
+          "Rila Monastery",
+          "Seven Rila Lakes"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "May to October; the Rila lakes from July to September."
+      },
+      {
+        "name": "Centre (Plovdiv, Valley of the Roses, Veliko Tarnovo)",
+        "description": "Plovdiv with its Roman theatre and old town, the Valley of the Roses with the Thracian tombs of Kazanlak, and Veliko Tarnovo with the Tsarevets fortress.",
+        "highlights": [
+          "Plovdiv",
+          "Kazanlak",
+          "Valley of the Roses",
+          "Veliko Tarnovo",
+          "Koprivshtitsa"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "Rose harvest late May–early June."
+      },
+      {
+        "name": "Black Sea (Nessebar, Sozopol, Varna)",
+        "description": "Ancient towns and beaches, with resorts such as Sunny Beach and Golden Sands.",
+        "highlights": [
+          "Nessebar",
+          "Sozopol",
+          "Varna",
+          "Balchik"
+        ],
+        "seasons": "XXXXBOOOBXXX",
+        "seasonNote": "June to September."
+      },
+      {
+        "name": "Mountains (Bansko, Borovets, Pamporovo)",
+        "description": "The cheapest skiing in Europe and hiking in summer.",
+        "highlights": [
+          "Bansko",
+          "Borovets",
+          "Pamporovo",
+          "Pirin"
+        ],
+        "seasons": "OOOBDBOOBDDO",
+        "seasonNote": "Skiing from December to March; hiking from June to September."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Rila Monastery",
+        "description": "The country's most important Orthodox monastery."
+      },
+      {
+        "name": "Rose Festival in Kazanlak",
+        "description": "In early June, with the harvest at dawn."
+      },
+      {
+        "name": "Skiing in Bansko",
+        "description": "Ski weeks at modest prices."
+      },
+      {
+        "name": "Plovdiv old town",
+        "description": "Colourful houses of the Bulgarian National Revival and Roman ruins."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Bulgaria",
+        "days": 8,
+        "route": "Sofia (2) → Rila (1) → Plovdiv (2) → Kazanlak (1) → Veliko Tarnovo (1) → Sofia",
+        "description": "Monasteries and ancient cities, from May to October.",
+        "plan": [
+          {
+            "t": "Arrival in Sofia",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Sofia||Sofia",
+              "attivita|Alexander Nevsky Cathedral||Sofia"
+            ]
+          },
+          {
+            "t": "Sofia",
+            "a": [
+              "attivita|Boyana Church||Sofia"
+            ]
+          },
+          {
+            "t": "Rila",
+            "a": [
+              "attivita|Rila Monastery||Rila",
+              "alloggio|Hotel in Rila||Rila"
+            ]
+          },
+          {
+            "t": "Plovdiv",
+            "a": [
+              "transfer|Transfer to Plovdiv||Plovdiv",
+              "alloggio|Hotel in Plovdiv||Plovdiv",
+              "attivita|Roman theatre and old town||Plovdiv"
+            ]
+          },
+          {
+            "t": "Plovdiv",
+            "a": [
+              "attivita|Bachkovo Monastery||Plovdiv"
+            ]
+          },
+          {
+            "t": "Kazanlak",
+            "a": [
+              "attivita|Valley of the Roses and Thracian tomb||Kazanlak",
+              "alloggio|Hotel in Kazanlak||Kazanlak"
+            ]
+          },
+          {
+            "t": "Veliko Tarnovo",
+            "a": [
+              "attivita|Tsarevets fortress||Veliko Tarnovo",
+              "alloggio|Hotel in Veliko Tarnovo||Veliko Tarnovo"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Sofia||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Black Sea",
+        "days": 8,
+        "route": "Varna (1) → Nessebar or Sozopol (6)",
+        "description": "Beach and ancient towns, July–August.",
+        "plan": [
+          {
+            "t": "Arrival in Varna",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Varna||Varna"
+            ]
+          },
+          {
+            "t": "Nessebar",
+            "a": [
+              "transfer|Transfer to Nessebar or Sozopol||Nessebar",
+              "alloggio|Seafront hotel||Nessebar",
+              "attivita|UNESCO-listed old town||Nessebar"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Beach day||Nessebar"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Sozopol||Sozopol"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Free day||Nessebar"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Beach day||Nessebar"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Last day at the beach||Nessebar"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Skiing in Bansko and Sofia",
+        "days": 7,
+        "route": "Sofia (1) → Bansko (5) → Sofia",
+        "description": "Europe's cheapest ski resort, with an old town and hot springs; low-cost flights to Sofia.",
+        "plan": [
+          {
+            "t": "Arrival in Sofia",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Sofia||Sofia",
+              "attivita|Sofia city centre||Sofia"
+            ]
+          },
+          {
+            "t": "Bansko",
+            "a": [
+              "transfer|Transfer to Bansko||Bansko",
+              "alloggio|Hotel in Bansko||Bansko"
+            ]
+          },
+          {
+            "t": "Skiing",
+            "a": [
+              "attivita|Skiing on the Pirin slopes||Bansko"
+            ]
+          },
+          {
+            "t": "Skiing",
+            "a": [
+              "attivita|Skiing||Bansko"
+            ]
+          },
+          {
+            "t": "Skiing",
+            "a": [
+              "attivita|Skiing and spa||Bansko"
+            ]
+          },
+          {
+            "t": "Skiing",
+            "a": [
+              "attivita|Last day of skiing||Bansko"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Sofia||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians only need an identity card; check which currency is in use (euro changeover).",
+      "The alphabet is Cyrillic: recommend offline maps.",
+      "In Bulgaria shaking the head means 'yes' and nodding means 'no'.",
+      "Very good prices for skiing and beach holidays."
+    ]
+  },
+  "SI": {
+    "moreDescription": [
+      "Slovenia is small, green and very close to Italy: in a few days you go from the Julian Alps with lakes Bled and Bohinj to the Postojna and Škocjan caves, and from Ljubljana to the Venetian coast of Piran. It is ideal for a long weekend or a road trip. The best season is May to September; in December Ljubljana and Bled have Christmas markets; in winter there is skiing at Kranjska Gora."
+    ],
+    "morePlaces": [
+      {
+        "name": "Škocjan Caves",
+        "description": "A UNESCO-listed underground canyon with a suspension bridge.",
+        "search": "Škocjan Caves"
+      },
+      {
+        "name": "Predjama Castle",
+        "description": "The castle built into a cave.",
+        "search": "Predjama Castle"
+      },
+      {
+        "name": "Vršič Pass",
+        "description": "A scenic road through the Julian Alps.",
+        "search": "Vršič Pass"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Julian Alps (Bled, Bohinj, Triglav, Soča)",
+        "description": "Lake Bled with its island and church, Lake Bohinj, Triglav National Park, the Vršič Pass and the Soča Valley with its emerald river.",
+        "highlights": [
+          "Lake Bled",
+          "Bohinj",
+          "Vintgar",
+          "Vršič",
+          "Soča Valley",
+          "Kobarid"
+        ],
+        "seasons": "BDDBOOOOOBDB",
+        "seasonNote": "May to October; Vršič open from May to November; skiing at Kranjska Gora in winter."
+      },
+      {
+        "name": "Ljubljana",
+        "description": "A green capital with its castle, Plečnik's bridges and the market.",
+        "highlights": [
+          "Castle",
+          "Triple Bridge",
+          "Central Market",
+          "Metelkova"
+        ],
+        "seasons": "DDBOOOOOOBDO",
+        "seasonNote": "April to October; December for the Christmas markets."
+      },
+      {
+        "name": "Karst and coast (Postojna, Škocjan, Piran)",
+        "description": "The Postojna and Škocjan caves, Predjama Castle, the Lipizzaner stud at Lipica and the Venetian town of Piran.",
+        "highlights": [
+          "Postojna Cave",
+          "Škocjan",
+          "Predjama",
+          "Lipica",
+          "Piran"
+        ],
+        "seasons": "BBBOOOOOOBBB",
+        "seasonNote": "Caves open all year; beach season June to September."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Pletna boat on Lake Bled",
+        "description": "The traditional boat to the island and its wishing bell."
+      },
+      {
+        "name": "Train ride in Postojna Cave",
+        "description": "Europe's most famous underground route."
+      },
+      {
+        "name": "Rafting on the Soča",
+        "description": "In the emerald waters of Bovec."
+      },
+      {
+        "name": "Bled cream cake",
+        "description": "Kremšnita at the historic lakeside patisserie."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Slovenia in 5 days",
+        "days": 5,
+        "route": "Ljubljana (2) → Bled and Bohinj (2) → Postojna → Piran (1)",
+        "description": "Road trip from May to October.",
+        "plan": [
+          {
+            "t": "Arrival in Ljubljana",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Ljubljana||Ljubljana",
+              "attivita|Old town and Triple Bridge||Ljubljana"
+            ]
+          },
+          {
+            "t": "Ljubljana",
+            "a": [
+              "attivita|Castle and market||Ljubljana"
+            ]
+          },
+          {
+            "t": "Bled",
+            "a": [
+              "transfer|Transfer to Bled||Bled",
+              "alloggio|Hotel in Bled||Bled",
+              "attivita|Bled Island by pletna boat||Bled"
+            ]
+          },
+          {
+            "t": "Bohinj and Postojna",
+            "a": [
+              "attivita|Lake Bohinj||Bohinj",
+              "attivita|Postojna Cave||Postojna",
+              "alloggio|Hotel in Piran||Piran"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "attivita|Piran||Piran",
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Slovenia and Istria",
+        "days": 7,
+        "route": "Ljubljana (2) → Bled (2) → Postojna → Piran (1) → Rovinj (1)",
+        "description": "Mountains, caves and sea, easy by car from Friuli.",
+        "plan": [
+          {
+            "t": "Arrival in Ljubljana",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Ljubljana||Ljubljana"
+            ]
+          },
+          {
+            "t": "Ljubljana",
+            "a": [
+              "attivita|Centre and castle||Ljubljana"
+            ]
+          },
+          {
+            "t": "Bled",
+            "a": [
+              "transfer|Transfer to Bled||Bled",
+              "alloggio|Hotel in Bled||Bled",
+              "attivita|Lake Bled||Bled"
+            ]
+          },
+          {
+            "t": "Bled",
+            "a": [
+              "attivita|Vintgar Gorge and Bohinj||Bled"
+            ]
+          },
+          {
+            "t": "Postojna and Piran",
+            "a": [
+              "attivita|Postojna Cave and Predjama Castle||Postojna",
+              "alloggio|Hotel in Piran||Piran"
+            ]
+          },
+          {
+            "t": "Rovinj",
+            "a": [
+              "transfer|Transfer to Rovinj||Rovinj",
+              "alloggio|Hotel in Rovinj||Rovinj",
+              "attivita|Old town||Rovinj"
+            ]
+          },
+          {
+            "t": "Return",
+            "a": [
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Soča Valley",
+        "days": 4,
+        "route": "Bovec (2) → Kobarid (1)",
+        "description": "Rafting, kayaking and hiking on Europe's greenest river, just across the Italian border.",
+        "plan": [
+          {
+            "t": "Bovec",
+            "a": [
+              "transfer|Arrival in Bovec||Bovec",
+              "alloggio|Hotel in Bovec||Bovec",
+              "attivita|Rafting on the Soča||Bovec"
+            ]
+          },
+          {
+            "t": "Bovec",
+            "a": [
+              "attivita|Hike to Boka waterfall or kayaking||Bovec"
+            ]
+          },
+          {
+            "t": "Kobarid",
+            "a": [
+              "attivita|First World War museum and Kozjak waterfall||Kobarid",
+              "alloggio|Hotel in Kobarid||Kobarid"
+            ]
+          },
+          {
+            "t": "Return",
+            "a": [
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians only need an identity card; the euro is used.",
+      "An electronic vignette is required for motorways.",
+      "Very easy by car from Friuli: ideal for weekends and bank holidays.",
+      "Bled is crowded in August: June and September are better."
+    ]
+  }
+}

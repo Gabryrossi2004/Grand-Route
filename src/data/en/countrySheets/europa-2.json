@@ -1,0 +1,614 @@
+{
+  "CH": {
+    "tagline": "Alpine peaks, crystal-clear lakes and scenic trains in a country of precision and beauty.",
+    "description": [
+      "Switzerland is the quintessence of the Alps: iconic mountains such as the Matterhorn, the Eiger and the Jungfrau, glaciers and wooden villages overlooking lush green valleys.",
+      "The cities are elegant and human-scale: Lucerne with its wooden bridge on the lake, international Zurich and Geneva, Bern with its UNESCO-listed medieval centre, and Lugano and Locarno with a Mediterranean feel.",
+      "The journey itself is an experience: the Glacier Express, the Bernina Express and the GoldenPass cross spectacular landscapes, while cable cars and cog railways take you up high effortlessly.",
+      "Ideal for families, couples and nature lovers, for hiking in summer and skiing in winter; 5–7 days are enough for a first tour, and it pairs easily with northern Italy."
+    ],
+    "facts": {
+      "capital": "Bern",
+      "languages": "German, French, Italian and Romansh",
+      "currency": "Swiss franc (CHF); euros are accepted in many places with change given in francs",
+      "timezone": "Same time as Italy",
+      "flight": "About 1 hour's flight to Zurich or Geneva; excellent train connections from Italy",
+      "bestPeriod": "June–September for mountains and lakes; December–March for skiing",
+      "climate": "Alpine and continental: mild summers, cold and snowy winters at altitude",
+      "plugs": "Type J (and C), 230 V: small Italian plugs fit, others need an adapter",
+      "driving": "Drive on the right; an annual vignette is required for motorways",
+      "documents": "Identity card valid for travel abroad or passport (Schengen country). Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Matterhorn and Zermatt",
+        "description": "The iconic mountain and the car-free village.",
+        "search": "Cervino"
+      },
+      {
+        "name": "Lucerne",
+        "description": "The Chapel Bridge on Lake Lucerne.",
+        "search": "Kapellbrücke"
+      },
+      {
+        "name": "Jungfraujoch",
+        "description": "The highest railway station in Europe.",
+        "search": "Jungfraujoch"
+      },
+      {
+        "name": "Lauterbrunnen",
+        "description": "The valley of 72 waterfalls.",
+        "search": "Lauterbrunnen"
+      },
+      {
+        "name": "Geneva",
+        "description": "The Jet d'Eau and Lake Geneva.",
+        "search": "Jet d'eau Ginevra"
+      },
+      {
+        "name": "Chillon Castle",
+        "description": "The castle on the water near Montreux.",
+        "search": "Castello di Chillon"
+      }
+    ],
+    "gettingAround": [
+      "Extremely punctual trains; the Swiss Travel Pass includes trains, boats and museums",
+      "Scenic trains such as the Glacier Express and Bernina Express",
+      "Lake boats and mountain cable cars"
+    ],
+    "food": [
+      "Fondue and raclette",
+      "Potato rösti",
+      "Chocolate and cheeses such as Gruyère and Emmental"
+    ],
+    "tips": [
+      "High costs: consider transport passes",
+      "Reserve seats on the scenic trains",
+      "In the mountains the weather changes quickly"
+    ]
+  },
+  "BE": {
+    "tagline": "Flemish art cities, chocolate, abbey beers and the heart of Europe.",
+    "description": [
+      "Belgium is small but packed with beauty: Brussels combines the Grand-Place, one of the most beautiful squares in the world, the European institutions and comic-strip murals.",
+      "Bruges, with its canals and medieval houses, is a living postcard; Ghent and Antwerp offer Flemish masterpieces, from Van Eyck to Rubens, and a lively cultural scene.",
+      "Food is part of the journey: artisan chocolatiers, waffles, fries and hundreds of beers, some still brewed by Trappist monks.",
+      "Perfect for a long weekend or a 4–5 day tour, it pairs well with the Netherlands and Luxembourg and is easy to reach by plane or train."
+    ],
+    "facts": {
+      "capital": "Brussels",
+      "languages": "Dutch (Flemish), French and German",
+      "currency": "Euro (EUR)",
+      "timezone": "Same time as Italy",
+      "flight": "About 1 hour 50 minutes to Brussels or Charleroi",
+      "bestPeriod": "April–September; December for the Christmas markets",
+      "climate": "Oceanic: mild and rainy all year",
+      "plugs": "Type C and E, 230 V: small Italian plugs work",
+      "driving": "Drive on the right; in cities trains and trams are better",
+      "documents": "Identity card valid for travel abroad or passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Grand-Place, Brussels",
+        "description": "The gilded square of the guilds.",
+        "search": "Grand-Place"
+      },
+      {
+        "name": "Bruges",
+        "description": "Canals, the béguinage and the belfry.",
+        "search": "Bruges"
+      },
+      {
+        "name": "Ghent",
+        "description": "The Ghent Altarpiece and the Castle of the Counts.",
+        "search": "Gand"
+      },
+      {
+        "name": "Antwerp",
+        "description": "The cathedral and the Rubens House.",
+        "search": "Cattedrale di Nostra Signora Anversa"
+      },
+      {
+        "name": "Atomium",
+        "description": "The symbol of Expo 1958.",
+        "search": "Atomium"
+      },
+      {
+        "name": "Dinant",
+        "description": "The little town on the Meuse in the Ardennes.",
+        "search": "Dinant"
+      }
+    ],
+    "gettingAround": [
+      "Frequent trains between all cities in under an hour",
+      "Trams and metro in Brussels and Antwerp",
+      "A car is only useful for the Ardennes"
+    ],
+    "food": [
+      "Moules-frites (mussels and fries)",
+      "Brussels and Liège waffles",
+      "Chocolate and Trappist beers"
+    ],
+    "tips": [
+      "Service is included in the bill",
+      "Many museums close on Mondays",
+      "Bring an umbrella"
+    ]
+  },
+  "DK": {
+    "tagline": "Design, fairy-tale castles and the happiness of Scandinavian hygge.",
+    "description": [
+      "Denmark is the gateway to Scandinavia: Copenhagen is a modern, liveable capital, with the colourful harbour of Nyhavn, Tivoli Gardens and a world-class food scene.",
+      "Nearby you can visit castles such as Kronborg, Hamlet's castle, and Frederiksborg, as well as the Louisiana Museum of Modern Art overlooking the sea.",
+      "Jutland offers dunes, lighthouses and the tip of Skagen where two seas meet, while Aarhus and Odense, Andersen's city, complete the trip.",
+      "Ideal for a 3–4 day city break or a Scandinavian tour with Sweden and Norway; the bicycle is the most Danish way to discover it."
+    ],
+    "facts": {
+      "capital": "Copenhagen",
+      "languages": "Danish; English spoken by almost everyone",
+      "currency": "Danish krone (DKK); cards accepted everywhere",
+      "timezone": "Same time as Italy",
+      "flight": "About 2 hours 15 minutes to Copenhagen",
+      "bestPeriod": "May–September",
+      "climate": "Temperate oceanic: cool summers, grey and windy winters",
+      "plugs": "Type C, E and K, 230 V: small Italian plugs work",
+      "driving": "Drive on the right; toll bridges towards Sweden",
+      "documents": "Identity card valid for travel abroad or passport (Schengen country). Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Nyhavn",
+        "description": "Copenhagen's harbour of colourful houses.",
+        "search": "Nyhavn"
+      },
+      {
+        "name": "Tivoli Gardens",
+        "description": "The historic amusement park in the heart of the city.",
+        "search": "Giardini di Tivoli"
+      },
+      {
+        "name": "Kronborg Castle",
+        "description": "Hamlet's castle in Helsingør.",
+        "search": "Castello di Kronborg"
+      },
+      {
+        "name": "Frederiksborg Castle",
+        "description": "The Renaissance palace on the lake.",
+        "search": "Castello di Frederiksborg"
+      },
+      {
+        "name": "Skagen",
+        "description": "The tip where two seas meet.",
+        "search": "Skagen"
+      },
+      {
+        "name": "The Little Mermaid",
+        "description": "Copenhagen's most famous statue.",
+        "search": "La Sirenetta Copenaghen"
+      }
+    ],
+    "gettingAround": [
+      "Bikes everywhere in the city",
+      "Trains and driverless metro in Copenhagen",
+      "Train or car over the Øresund Bridge to Malmö"
+    ],
+    "food": [
+      "Smørrebrød, open sandwiches",
+      "Pickled herring",
+      "Danish pastries and New Nordic cuisine"
+    ],
+    "tips": [
+      "High costs",
+      "Watch out for cycle lanes",
+      "Book the best-known restaurants well ahead"
+    ]
+  },
+  "SE": {
+    "tagline": "Islands, forests and design cities: Sweden between Nordic elegance and wild nature.",
+    "description": [
+      "Sweden combines refined cities and vast nature. Stockholm, built on 14 islands, enchants with its old town of Gamla Stan, the Vasa ship museum and an archipelago of thousands of islets.",
+      "Gothenburg on the west coast and southern Sweden with its castles and beaches are perfect for summer; the lakes and forests of the centre invite canoeing and cabin life.",
+      "Swedish Lapland, with Abisko and Kiruna, is one of the best areas for the northern lights and home to the famous Icehotel in Jukkasjärvi.",
+      "Suited to couples and families, 5–7 days for the cities and surroundings; it combines with Denmark, Norway or Finland in a Scandinavian tour."
+    ],
+    "facts": {
+      "capital": "Stockholm",
+      "languages": "Swedish; English spoken by almost everyone",
+      "currency": "Swedish krona (SEK); almost everything is paid by card",
+      "timezone": "Same time as Italy",
+      "flight": "About 2 hours 45 minutes to Stockholm",
+      "bestPeriod": "June–August; December–March for Lapland",
+      "climate": "Temperate in the south, subarctic in the north with long, dark winters",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right; watch out for wildlife",
+      "documents": "Identity card valid for travel abroad or passport (Schengen country). Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Gamla Stan",
+        "description": "Stockholm's old town.",
+        "search": "Gamla stan"
+      },
+      {
+        "name": "Vasa Museum",
+        "description": "The 17th-century galleon recovered from the sea.",
+        "search": "Vasa (nave)"
+      },
+      {
+        "name": "Stockholm archipelago",
+        "description": "Thousands of islands to explore by boat.",
+        "search": "Arcipelago di Stoccolma"
+      },
+      {
+        "name": "Icehotel",
+        "description": "The ice hotel in Jukkasjärvi.",
+        "search": "Icehotel"
+      },
+      {
+        "name": "Abisko",
+        "description": "The national park of the northern lights.",
+        "search": "Parco nazionale di Abisko"
+      },
+      {
+        "name": "Visby",
+        "description": "The walled Hanseatic town on the island of Gotland.",
+        "search": "Visby"
+      }
+    ],
+    "gettingAround": [
+      "Comfortable trains between cities and a night train to Lapland",
+      "Boats in the archipelago",
+      "Domestic flights to the north"
+    ],
+    "food": [
+      "Meatballs with lingonberry sauce",
+      "Salmon and herring",
+      "Fika: coffee and cinnamon kanelbulle"
+    ],
+    "tips": [
+      "Cash is almost useless: carry a card",
+      "Alcohol is sold in Systembolaget shops",
+      "In winter the north has few hours of daylight"
+    ]
+  },
+  "PL": {
+    "tagline": "Reborn cities, European history and mountains: Poland surprises with its beauty and hospitality.",
+    "description": [
+      "Poland is one of the most popular destinations in Central Europe. Kraków, with its Market Square, Wawel Castle and the Jewish quarter of Kazimierz, is a city that wins you over.",
+      "Warsaw, rebuilt after the war, shows a UNESCO-listed old town alongside modern districts; Gdańsk on the Baltic has Hanseatic charm.",
+      "Places of remembrance such as Auschwitz-Birkenau, the Wieliczka salt mine and the Tatra Mountains at Zakopane complete an intense and varied trip.",
+      "Excellent for group and school trips, city breaks and 5–7 day cultural tours at still affordable prices."
+    ],
+    "facts": {
+      "capital": "Warsaw",
+      "languages": "Polish; English widely spoken among young people",
+      "currency": "Polish złoty (PLN)",
+      "timezone": "Same time as Italy",
+      "flight": "About 2 hours to Kraków or Warsaw",
+      "bestPeriod": "May–September; December for the Christmas markets",
+      "climate": "Continental: hot summers, cold and snowy winters",
+      "plugs": "Type C and E, 230 V: small Italian plugs work",
+      "driving": "Drive on the right; some motorways are tolled",
+      "documents": "Identity card valid for travel abroad or passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Kraków",
+        "description": "The Market Square and Wawel.",
+        "search": "Piazza del Mercato Cracovia"
+      },
+      {
+        "name": "Auschwitz-Birkenau",
+        "description": "The memorial of the extermination camp.",
+        "search": "Campo di concentramento di Auschwitz"
+      },
+      {
+        "name": "Wieliczka Salt Mine",
+        "description": "Chapels carved out of salt.",
+        "search": "Miniera di sale di Wieliczka"
+      },
+      {
+        "name": "Gdańsk",
+        "description": "The Hanseatic city on the Baltic.",
+        "search": "Danzica"
+      },
+      {
+        "name": "Warsaw Old Town",
+        "description": "The rebuilt old town.",
+        "search": "Città vecchia di Varsavia"
+      },
+      {
+        "name": "Zakopane",
+        "description": "The Tatra Mountains and wooden architecture.",
+        "search": "Zakopane"
+      }
+    ],
+    "gettingAround": [
+      "Fast trains between Warsaw, Kraków and Gdańsk",
+      "Trams in the cities",
+      "Car or coach for the mountains and countryside"
+    ],
+    "food": [
+      "Pierogi, filled dumplings",
+      "Żurek soup",
+      "Kiełbasa and vodka"
+    ],
+    "tips": [
+      "Book Auschwitz visits in advance",
+      "Prices are still good value",
+      "Many places accept cards"
+    ]
+  },
+  "HU": {
+    "tagline": "Budapest on the Danube, historic thermal baths and the great Hungarian plain.",
+    "description": [
+      "Hungary is above all Budapest, one of Europe's most spectacular capitals: Buda with its castle and the Fishermen's Bastion, Pest with the neo-Gothic Parliament and elegant boulevards.",
+      "The city is famous for its thermal baths, such as Széchenyi and Gellért, for the ruin bars in the courtyards of the Jewish quarter and for evening cruises on the illuminated Danube.",
+      "Outside the city, the Danube Bend with Szentendre and Esztergom, Lake Balaton and the wine regions of Tokaj and Eger make for pleasant excursions.",
+      "Perfect for a 3–4 day weekend or a tour with Vienna and Prague; suited to couples, groups of friends and school trips."
+    ],
+    "facts": {
+      "capital": "Budapest",
+      "languages": "Hungarian; English and German widely spoken",
+      "currency": "Hungarian forint (HUF)",
+      "timezone": "Same time as Italy",
+      "flight": "About 1 hour 30 minutes to Budapest",
+      "bestPeriod": "April–October; December for the Christmas markets",
+      "climate": "Continental: hot summers, cold winters",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right; electronic vignette for motorways",
+      "documents": "Identity card valid for travel abroad or passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Hungarian Parliament",
+        "description": "The neo-Gothic building on the Danube.",
+        "search": "Palazzo del Parlamento Budapest"
+      },
+      {
+        "name": "Fishermen's Bastion",
+        "description": "The viewpoint on Castle Hill.",
+        "search": "Bastione dei Pescatori"
+      },
+      {
+        "name": "Széchenyi Baths",
+        "description": "The large outdoor pools in the park.",
+        "search": "Bagno termale Széchenyi"
+      },
+      {
+        "name": "Chain Bridge",
+        "description": "The first bridge between Buda and Pest.",
+        "search": "Ponte delle Catene"
+      },
+      {
+        "name": "Lake Balaton",
+        "description": "The largest lake in Central Europe.",
+        "search": "Lago Balaton"
+      },
+      {
+        "name": "Szentendre",
+        "description": "The artists' village on the Danube Bend.",
+        "search": "Szentendre"
+      }
+    ],
+    "gettingAround": [
+      "Metro, trams and boats in Budapest",
+      "Trains to Vienna and Lake Balaton",
+      "Organised excursions to the Danube Bend"
+    ],
+    "food": [
+      "Goulash",
+      "Lángos, fried bread",
+      "Cakes such as Dobos torte and Tokaji wines"
+    ],
+    "tips": [
+      "Bring a swimsuit for the baths",
+      "Tip 10% if not included",
+      "Pay in forints for better rates"
+    ]
+  },
+  "RO": {
+    "tagline": "Transylvanian castles, painted monasteries and medieval towns.",
+    "description": [
+      "Romania is an underrated destination rich in history and nature. Transylvania is its heart: Saxon towns such as Sighișoara and Brașov, fortified churches and Bran Castle, linked to the Dracula legend.",
+      "Peleș Castle in the Carpathians is one of the most sumptuous royal residences in Europe, while Bucovina is home to monasteries with UNESCO-listed exterior frescoes.",
+      "The Danube Delta is a paradise for birdwatching and Maramureș preserves wooden churches and rural traditions; Bucharest offers architecture and nightlife.",
+      "Ideal for 7–8 day cultural tours, including for groups; it pairs well with Bulgaria and prices are very good value."
+    ],
+    "facts": {
+      "capital": "Bucharest",
+      "languages": "Romanian; Italian understood by many",
+      "currency": "Romanian leu (RON)",
+      "timezone": "One hour ahead of Italy",
+      "flight": "About 2 hours to Bucharest; flights also to Cluj, Sibiu and Iași",
+      "bestPeriod": "May–September",
+      "climate": "Continental: hot summers, cold and snowy winters in the mountains",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right; a road vignette is required",
+      "documents": "Identity card valid for travel abroad or passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Bran Castle",
+        "description": "The castle of the Dracula legend.",
+        "search": "Castello di Bran"
+      },
+      {
+        "name": "Peleș Castle",
+        "description": "The royal residence in the Carpathians.",
+        "search": "Castello di Peleș"
+      },
+      {
+        "name": "Sighișoara",
+        "description": "The inhabited medieval citadel.",
+        "search": "Sighișoara"
+      },
+      {
+        "name": "Brașov",
+        "description": "The Black Church and Council Square.",
+        "search": "Brașov"
+      },
+      {
+        "name": "Bucovina monasteries",
+        "description": "Exterior frescoes such as those at Voroneț.",
+        "search": "Monastero di Voroneț"
+      },
+      {
+        "name": "Danube Delta",
+        "description": "Channels and migratory birds.",
+        "search": "Delta del Danubio"
+      }
+    ],
+    "gettingAround": [
+      "Car or coach with driver for Transylvania",
+      "Slow but cheap trains",
+      "Boats in the Danube Delta"
+    ],
+    "food": [
+      "Sarmale, stuffed cabbage rolls",
+      "Mici, grilled meatballs",
+      "Mămăligă (polenta) and papanași"
+    ],
+    "tips": [
+      "Mountain roads are slow",
+      "Prices are good value",
+      "Beware of unlicensed taxis in Bucharest"
+    ]
+  },
+  "BG": {
+    "tagline": "Mountain monasteries, roses, the Black Sea and thousands of years of history.",
+    "description": [
+      "Bulgaria is an ancient country, a crossroads of Thracians, Romans, Byzantines and Ottomans. Sofia combines the Alexander Nevsky Cathedral, Roman ruins and a lively cultural life.",
+      "Rila Monastery, hidden among the mountains, is one of the most evocative places in the Balkans; Plovdiv, one of Europe's oldest cities, has a Roman theatre and a 19th-century quarter.",
+      "The Valley of the Roses, the Thracian tombs of Kazanlak and Veliko Tarnovo tell the country's story, while the Black Sea offers beaches and the ancient town of Nessebar.",
+      "Excellent for cultural tours and beach stays at modest prices, 6–8 days; pairs with Romania or northern Greece."
+    ],
+    "facts": {
+      "capital": "Sofia",
+      "languages": "Bulgarian (Cyrillic alphabet); English among young people",
+      "currency": "Bulgarian lev (BGN); the switch to the euro is planned, please check",
+      "timezone": "One hour ahead of Italy",
+      "flight": "About 2 hours to Sofia or Varna",
+      "bestPeriod": "May–September; late May–early June for the rose harvest",
+      "climate": "Continental inland, milder on the Black Sea",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right; an electronic vignette is required",
+      "documents": "Identity card valid for travel abroad or passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Rila Monastery",
+        "description": "The country's most important monastery.",
+        "search": "Monastero di Rila"
+      },
+      {
+        "name": "Alexander Nevsky Cathedral",
+        "description": "Sofia's golden domes.",
+        "search": "Cattedrale di Aleksandr Nevskij (Sofia)"
+      },
+      {
+        "name": "Plovdiv",
+        "description": "The Roman theatre and the old town.",
+        "search": "Plovdiv"
+      },
+      {
+        "name": "Veliko Tarnovo",
+        "description": "The Tsarevets fortress.",
+        "search": "Veliko Tărnovo"
+      },
+      {
+        "name": "Nessebar",
+        "description": "The ancient town on the Black Sea.",
+        "search": "Nesebăr"
+      },
+      {
+        "name": "Thracian Tomb of Kazanlak",
+        "description": "Frescoes from the 4th century BC.",
+        "search": "Tomba trace di Kazanlak"
+      }
+    ],
+    "gettingAround": [
+      "Car with driver or coach",
+      "Buses between cities",
+      "Flights and coaches to the Black Sea"
+    ],
+    "food": [
+      "Shopska salad",
+      "Banitsa, cheese pastry",
+      "Bulgarian yoghurt and rakia"
+    ],
+    "tips": [
+      "Nodding means «no» and shaking the head means «yes»",
+      "Cyrillic alphabet: translation apps are useful",
+      "Low prices"
+    ]
+  },
+  "SI": {
+    "tagline": "Lake Bled, spectacular caves and green Ljubljana, right next to Italy.",
+    "description": [
+      "Slovenia is small, green and very close: in a few hours you go from the Julian Alps to the Adriatic, through forests, turquoise rivers and well-kept villages.",
+      "Lake Bled with its islet and church is one of the most famous images in Europe; nearby Lake Bohinj and the Soča Valley are a paradise for outdoor sports.",
+      "The Postojna and Škocjan caves amaze with their size, while Ljubljana is a romantic, liveable capital with its river and castle.",
+      "Ideal for weekends and 3–5 day tours, including by car, for families and nature lovers; pairs with Croatian Istria or Friuli."
+    ],
+    "facts": {
+      "capital": "Ljubljana",
+      "languages": "Slovenian; Italian spoken on the coast, English widely spoken",
+      "currency": "Euro (EUR)",
+      "timezone": "Same time as Italy",
+      "flight": "Reachable by car from Trieste in under an hour; flights to Ljubljana",
+      "bestPeriod": "May–September",
+      "climate": "Alpine and continental inland, Mediterranean on the coast",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right; electronic vignette mandatory on motorways",
+      "documents": "Identity card valid for travel abroad or passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Lake Bled",
+        "description": "The islet with its church and the castle on the cliff.",
+        "search": "Lago di Bled"
+      },
+      {
+        "name": "Postojna Cave",
+        "description": "Kilometres of caves explored by little train.",
+        "search": "Grotte di Postumia"
+      },
+      {
+        "name": "Ljubljana",
+        "description": "The Triple Bridge and the castle.",
+        "search": "Lubiana"
+      },
+      {
+        "name": "Lake Bohinj",
+        "description": "The Alpine lake in Triglav National Park.",
+        "search": "Lago di Bohinj"
+      },
+      {
+        "name": "Soča Valley",
+        "description": "An emerald river and outdoor sports.",
+        "search": "Soča"
+      },
+      {
+        "name": "Piran",
+        "description": "A Venetian town by the sea.",
+        "search": "Pirano"
+      }
+    ],
+    "gettingAround": [
+      "Car, the most convenient option",
+      "Trains and buses between towns",
+      "Bikes in Ljubljana and around the lakes"
+    ],
+    "food": [
+      "Kranjska klobasa (sausage)",
+      "Potica, rolled cake",
+      "Bled cream cake"
+    ],
+    "tips": [
+      "Buy the vignette online before entering",
+      "Bled is crowded in summer: go early",
+      "Many outdoor activities need booking"
+    ]
+  }
+}
