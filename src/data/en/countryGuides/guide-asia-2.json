@@ -1,0 +1,2669 @@
+{
+  "LA": {
+    "moreDescription": [
+      "Laos is the most peaceful country in South-East Asia: Luang Prabang, a UNESCO city of temples and monks, the Mekong to be travelled by slow boat, the turquoise Kuang Si waterfalls, the karst landscapes of Vang Vieng and the 4,000 Islands in the south. It combines perfectly with Thailand, Vietnam and Cambodia. The dry season runs from November to March; from May to October it rains, but the landscapes are lush green and the waterfalls full."
+    ],
+    "morePlaces": [
+      {
+        "name": "Mount Phousi",
+        "description": "Luang Prabang's hill for sunset over the Mekong.",
+        "search": "Mount Phousi"
+      },
+      {
+        "name": "Wat Phou",
+        "description": "A UNESCO-listed Khmer temple near Champasak.",
+        "search": "Wat Phou"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Luang Prabang and the north",
+        "description": "Golden temples such as Wat Xieng Thong, the monks' alms-giving at dawn, the night market, the Kuang Si waterfalls and the Pak Ou caves on the Mekong; further north, Nong Khiaw.",
+        "highlights": [
+          "Wat Xieng Thong",
+          "Monks' alms-giving",
+          "Kuang Si",
+          "Pak Ou",
+          "Nong Khiaw"
+        ],
+        "seasons": "OOBDDDDDDBOO",
+        "seasonNote": "Ideal from November to February; March–April smoke from agricultural burning; May–October rain."
+      },
+      {
+        "name": "Vang Vieng and Vientiane",
+        "description": "Vang Vieng with karst mountains, blue lagoons, kayaking and hot-air balloons; Vientiane, a relaxed capital with That Luang.",
+        "highlights": [
+          "Vang Vieng",
+          "Blue Lagoon",
+          "Hot-air balloon",
+          "That Luang",
+          "Buddha Park"
+        ],
+        "seasons": "OOBDDDDDDBOO",
+        "seasonNote": "From November to February."
+      },
+      {
+        "name": "The South (Pakse, Bolaven, 4,000 Islands)",
+        "description": "The Bolaven coffee plateau, the temple of Wat Phou and the 4,000 Islands on the Mekong with freshwater dolphins.",
+        "highlights": [
+          "Bolaven Plateau",
+          "Wat Phou",
+          "Don Det",
+          "Khone Phapheng Falls"
+        ],
+        "seasons": "OOBDDDDDDBOO",
+        "seasonNote": "From November to February."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Monks' alms-giving at dawn",
+        "description": "Tak Bat in Luang Prabang, to be watched respectfully and in silence."
+      },
+      {
+        "name": "Slow boat on the Mekong",
+        "description": "Two days between Huay Xai and Luang Prabang."
+      },
+      {
+        "name": "Kuang Si Falls",
+        "description": "A swim in the turquoise pools."
+      },
+      {
+        "name": "Hot-air balloon in Vang Vieng",
+        "description": "Over the karst mountains."
+      },
+      {
+        "name": "Lao cookery class",
+        "description": "Laap, sticky rice and the market."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Laos",
+        "days": 8,
+        "route": "Luang Prabang (4) → by train → Vang Vieng (2) → Vientiane (1)",
+        "description": "From November to March, with the Laos–China high-speed train.",
+        "plan": [
+          {
+            "t": "Arrival in Luang Prabang",
+            "a": [
+              "volo|Flight to Luang Prabang via Bangkok||",
+              "alloggio|Hotel on the peninsula||Luang Prabang",
+              "attivita|Night market||Luang Prabang"
+            ]
+          },
+          {
+            "t": "Luang Prabang",
+            "a": [
+              "attivita|Monks' alms-giving at dawn||Luang Prabang",
+              "attivita|Wat Xieng Thong and the Royal Palace||Luang Prabang",
+              "attivita|Sunset from Mount Phousi||Luang Prabang"
+            ]
+          },
+          {
+            "t": "Kuang Si",
+            "a": [
+              "attivita|Kuang Si Falls and the bear centre||Luang Prabang"
+            ]
+          },
+          {
+            "t": "Mekong",
+            "a": [
+              "traghetto|Boat on the Mekong to the Pak Ou caves||Pak Ou",
+              "attivita|Lao cookery class||Luang Prabang"
+            ]
+          },
+          {
+            "t": "Vang Vieng",
+            "a": [
+              "treno|Laos–China high-speed train to Vang Vieng||Vang Vieng",
+              "alloggio|Riverside resort||Vang Vieng",
+              "attivita|Sunset over the karsts||Vang Vieng"
+            ]
+          },
+          {
+            "t": "Vang Vieng",
+            "a": [
+              "attivita|Kayaking, caves and the Blue Lagoon||Vang Vieng"
+            ]
+          },
+          {
+            "t": "Vientiane",
+            "a": [
+              "treno|Train to Vientiane||Vientiane",
+              "alloggio|Hotel in Vientiane||Vientiane",
+              "attivita|Pha That Luang and Patuxai||Vientiane"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Indochina",
+        "days": 15,
+        "route": "Hanoi (2) → Halong Bay (1) → Luang Prabang (3) → Siem Reap (3) → Phnom Penh (2) → Saigon (2)",
+        "description": "Vietnam, Laos and Cambodia in a single trip.",
+        "plan": [
+          {
+            "t": "Arrival in Hanoi",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in the Old Quarter||Hanoi"
+            ]
+          },
+          {
+            "t": "Hanoi",
+            "a": [
+              "attivita|City tour and water puppets||Hanoi"
+            ]
+          },
+          {
+            "t": "Halong",
+            "a": [
+              "crociera|Overnight cruise in Halong Bay||Halong"
+            ]
+          },
+          {
+            "t": "Luang Prabang",
+            "a": [
+              "volo|Flight to Luang Prabang||Luang Prabang",
+              "alloggio|Hotel in Luang Prabang||Luang Prabang",
+              "attivita|Phousi at sunset||Luang Prabang"
+            ]
+          },
+          {
+            "t": "Luang Prabang",
+            "a": [
+              "attivita|Monks' alms-giving and temples||Luang Prabang"
+            ]
+          },
+          {
+            "t": "Luang Prabang",
+            "a": [
+              "attivita|Kuang Si Falls||Luang Prabang"
+            ]
+          },
+          {
+            "t": "Siem Reap",
+            "a": [
+              "volo|Flight to Siem Reap||Siem Reap",
+              "alloggio|Hotel in Siem Reap||Siem Reap"
+            ]
+          },
+          {
+            "t": "Angkor",
+            "a": [
+              "attivita|Angkor Wat at dawn and Bayon||Angkor"
+            ]
+          },
+          {
+            "t": "Angkor",
+            "a": [
+              "attivita|Ta Prohm and Banteay Srei||Angkor"
+            ]
+          },
+          {
+            "t": "Phnom Penh",
+            "a": [
+              "volo|Flight to Phnom Penh||Phnom Penh",
+              "alloggio|Hotel in Phnom Penh||Phnom Penh",
+              "attivita|Royal Palace||Phnom Penh"
+            ]
+          },
+          {
+            "t": "Phnom Penh",
+            "a": [
+              "attivita|Tuol Sleng and the Killing Fields||Phnom Penh"
+            ]
+          },
+          {
+            "t": "Saigon",
+            "a": [
+              "volo|Flight to Ho Chi Minh City||Ho Chi Minh City",
+              "alloggio|Hotel in District 1||Ho Chi Minh City"
+            ]
+          },
+          {
+            "t": "Saigon",
+            "a": [
+              "attivita|Cu Chi Tunnels||Ho Chi Minh City"
+            ]
+          },
+          {
+            "t": "Mekong",
+            "a": [
+              "attivita|Day trip to the Mekong Delta||Mekong"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Southern Laos",
+        "days": 8,
+        "route": "Pakse (1) → Bolaven Plateau (2) → Wat Phou (1) → 4000 Islands (3)",
+        "description": "Waterfalls, coffee plantations, a UNESCO-listed Khmer temple and slow life on the Mekong.",
+        "plan": [
+          {
+            "t": "Arrival in Pakse",
+            "a": [
+              "volo|Flight to Pakse via Bangkok or Vientiane||",
+              "alloggio|Hotel in Pakse||Pakse",
+              "attivita|Riverside||Pakse"
+            ]
+          },
+          {
+            "t": "Bolaven",
+            "a": [
+              "transfer|Bolaven Plateau||Bolaven",
+              "alloggio|Lodge among the coffee plantations||Bolaven",
+              "attivita|Tad Fane waterfall||Bolaven"
+            ]
+          },
+          {
+            "t": "Bolaven",
+            "a": [
+              "attivita|Coffee plantations and villages||Bolaven"
+            ]
+          },
+          {
+            "t": "Wat Phou",
+            "a": [
+              "attivita|UNESCO-listed Khmer temple of Wat Phou||Champasak",
+              "alloggio|Guesthouse in Champasak||Champasak"
+            ]
+          },
+          {
+            "t": "4000 Islands",
+            "a": [
+              "transfer|Transfer to Don Det||4000 Islands",
+              "alloggio|Bungalow on the Mekong||Don Khon"
+            ]
+          },
+          {
+            "t": "4000 Islands",
+            "a": [
+              "attivita|Khone Phapheng and Li Phi waterfalls||4000 Islands"
+            ]
+          },
+          {
+            "t": "4000 Islands",
+            "a": [
+              "traghetto|Irrawaddy dolphins by boat||4000 Islands"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Pakse||",
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "A visa is required, obtainable online or on arrival.",
+      "The high-speed train between Vientiane, Vang Vieng and Luang Prabang has limited seats: book early.",
+      "Covered clothing in temples; do not touch monks.",
+      "Limited healthcare facilities: insurance with repatriation is essential."
+    ]
+  },
+  "MM": {
+    "areas": [
+      {
+        "name": "Yangon and the south",
+        "description": "Shwedagon Pagoda, the colonial centre and the Golden Rock of Kyaiktiyo.",
+        "highlights": [
+          "Shwedagon",
+          "Colonial centre",
+          "Golden Rock"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel currently advised against; climatically the best period is November–February."
+      },
+      {
+        "name": "Bagan and Mandalay",
+        "description": "The plain of temples, hot-air balloons at dawn, Mandalay and the U Bein Bridge.",
+        "highlights": [
+          "Bagan",
+          "Hot-air balloon",
+          "Mandalay",
+          "U Bein Bridge"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel currently advised against."
+      },
+      {
+        "name": "Inle Lake",
+        "description": "Stilt villages, floating gardens and fishermen.",
+        "highlights": [
+          "Fishermen",
+          "Floating gardens",
+          "Indein"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel currently advised against."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Temples of Bagan",
+        "description": "To be offered only when the situation allows."
+      }
+    ],
+    "itineraries": [],
+    "agentTips": [
+      "Travel advised against by the Italian Foreign Ministry: always check viaggiaresicuri.it.",
+      "Standard insurance policies may exclude the country.",
+      "For Buddhist Asia offer Laos, Cambodia or Sri Lanka as an alternative."
+    ]
+  },
+  "BT": {
+    "moreDescription": [
+      "Bhutan is the Himalayan kingdom of 'Gross National Happiness': fortress-monasteries (dzongs), prayer flags, green valleys and a Buddhist culture that is still alive. Tourism is regulated: you travel with a local guide and driver and pay a daily sustainable development fee. The best periods are spring (March–May, with the rhododendrons in bloom) and autumn (September–November, clear skies and the great tshechu festivals)."
+    ],
+    "areas": [
+      {
+        "name": "Paro",
+        "description": "The gateway valley with the airport, Rinpung Dzong and the climb to the Tiger's Nest monastery (Taktsang).",
+        "highlights": [
+          "Tiger's Nest",
+          "Rinpung Dzong",
+          "Kyichu Lhakhang",
+          "National Museum"
+        ],
+        "seasons": "BBOOOBDDOOOB",
+        "seasonNote": "Spring and autumn are ideal; monsoon summer; cold but clear winter."
+      },
+      {
+        "name": "Thimphu and Dochula Pass",
+        "description": "The capital without traffic lights, the Buddha Dordenma, Tashichho Dzong and the pass with its 108 chortens and views of the Himalaya.",
+        "highlights": [
+          "Buddha Dordenma",
+          "Tashichho Dzong",
+          "Weekend market",
+          "Dochula Pass"
+        ],
+        "seasons": "BBOOOBDDOOOB",
+        "seasonNote": "As for Paro; Thimphu festival in late September–October."
+      },
+      {
+        "name": "Punakha and Phobjikha",
+        "description": "The most beautiful dzong in the country at the confluence of two rivers, the suspension bridge and the glacial valley of Phobjikha with its black-necked cranes.",
+        "highlights": [
+          "Punakha Dzong",
+          "Suspension bridge",
+          "Chimi Lhakhang",
+          "Phobjikha",
+          "Black-necked cranes"
+        ],
+        "seasons": "OOOOBDDDOOOO",
+        "seasonNote": "Milder; the cranes are at Phobjikha from November to February."
+      },
+      {
+        "name": "Bumthang",
+        "description": "The spiritual heart of Bhutan, with ancient temples, villages and festivals.",
+        "highlights": [
+          "Jakar Dzong",
+          "Jambay Lhakhang",
+          "Kurjey Lhakhang"
+        ],
+        "seasons": "DDBOOBDDOOBD",
+        "seasonNote": "Spring and autumn."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Climbing to the Tiger's Nest",
+        "description": "About 5 hours there and back to the monastery on the cliff face."
+      },
+      {
+        "name": "Tshechu festival",
+        "description": "Masked dances in the dzongs, with dates following the lunar calendar."
+      },
+      {
+        "name": "Hot stone bath",
+        "description": "The traditional bath at a farmhouse."
+      },
+      {
+        "name": "Archery",
+        "description": "The national sport, with competitions in the villages."
+      },
+      {
+        "name": "Himalayan trekking",
+        "description": "From the 5-day Druk Path to the Snowman Trek for experts."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Bhutan",
+        "days": 7,
+        "route": "Paro (2) → Thimphu (2) → Punakha (2) → Paro",
+        "description": "The tour of the western valleys with the Tiger's Nest.",
+        "plan": [
+          {
+            "t": "Arrival in Paro",
+            "a": [
+              "volo|Flight to Paro via Delhi or Kathmandu|A spectacular landing among the mountains.|",
+              "info|Daily sustainable development fee and compulsory guide||",
+              "alloggio|Hotel in Paro||Paro",
+              "attivita|Rinpung Dzong||Paro"
+            ]
+          },
+          {
+            "t": "Tiger's Nest",
+            "a": [
+              "attivita|Hike to Taktsang monastery|About 5 hours there and back.|Paro"
+            ]
+          },
+          {
+            "t": "Thimphu",
+            "a": [
+              "transfer|Transfer to Thimphu||Thimphu",
+              "alloggio|Hotel in Thimphu||Thimphu",
+              "attivita|Buddha Dordenma and Tashichho Dzong||Thimphu"
+            ]
+          },
+          {
+            "t": "Thimphu",
+            "a": [
+              "attivita|Weekend market and the school of traditional arts||Thimphu"
+            ]
+          },
+          {
+            "t": "Punakha",
+            "a": [
+              "transfer|Dochula Pass with its 108 stupas||Dochula",
+              "alloggio|Hotel in Punakha||Punakha",
+              "attivita|Punakha Dzong||Punakha"
+            ]
+          },
+          {
+            "t": "Punakha",
+            "a": [
+              "attivita|Chimi Lhakhang and the suspension bridge||Punakha"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Paro||",
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Nepal and Bhutan",
+        "days": 11,
+        "route": "Kathmandu (3) → Paro (2) → Thimphu (2) → Punakha (2)",
+        "description": "The Buddhist Himalaya in two countries.",
+        "plan": [
+          {
+            "t": "Arrival in Kathmandu",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Kathmandu||Kathmandu"
+            ]
+          },
+          {
+            "t": "Kathmandu",
+            "a": [
+              "attivita|Durbar Square and Swayambhunath||Kathmandu"
+            ]
+          },
+          {
+            "t": "Kathmandu",
+            "a": [
+              "attivita|Boudhanath, Pashupatinath and Bhaktapur||Kathmandu"
+            ]
+          },
+          {
+            "t": "Paro",
+            "a": [
+              "volo|Flight to Paro with views of Everest||Paro",
+              "alloggio|Hotel in Paro||Paro",
+              "attivita|Rinpung Dzong||Paro"
+            ]
+          },
+          {
+            "t": "Paro",
+            "a": [
+              "attivita|Tiger's Nest||Paro"
+            ]
+          },
+          {
+            "t": "Thimphu",
+            "a": [
+              "transfer|Transfer to Thimphu||Thimphu",
+              "alloggio|Hotel in Thimphu||Thimphu",
+              "attivita|Buddha Dordenma||Thimphu"
+            ]
+          },
+          {
+            "t": "Thimphu",
+            "a": [
+              "attivita|Tashichho Dzong and the market||Thimphu"
+            ]
+          },
+          {
+            "t": "Punakha",
+            "a": [
+              "transfer|Dochula Pass||Punakha",
+              "alloggio|Hotel in Punakha||Punakha",
+              "attivita|Punakha Dzong||Punakha"
+            ]
+          },
+          {
+            "t": "Punakha",
+            "a": [
+              "attivita|Chimi Lhakhang||Punakha"
+            ]
+          },
+          {
+            "t": "Return to Paro",
+            "a": [
+              "transfer|Return to Paro||Paro",
+              "alloggio|Hotel in Paro||Paro"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight via Kathmandu or Delhi||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Bhutan and trekking",
+        "days": 10,
+        "route": "Paro (2) → Thimphu (2) → Punakha (2) → Phobjikha Valley (2) → Paro, Tiger's Nest (1)",
+        "description": "More time for the monasteries and the valley of the black-necked cranes; remember the daily sustainable development fee.",
+        "plan": [
+          {
+            "t": "Arrival in Paro",
+            "a": [
+              "volo|Flight to Paro||",
+              "alloggio|Hotel in Paro||Paro",
+              "attivita|Rinpung Dzong||Paro"
+            ]
+          },
+          {
+            "t": "Paro",
+            "a": [
+              "attivita|National Museum and Kyichu Lhakhang||Paro"
+            ]
+          },
+          {
+            "t": "Thimphu",
+            "a": [
+              "transfer|Transfer to Thimphu||Thimphu",
+              "alloggio|Hotel in Thimphu||Thimphu",
+              "attivita|Buddha Dordenma||Thimphu"
+            ]
+          },
+          {
+            "t": "Thimphu",
+            "a": [
+              "attivita|Hike to Cheri monastery||Thimphu"
+            ]
+          },
+          {
+            "t": "Punakha",
+            "a": [
+              "transfer|Dochula Pass||Punakha",
+              "alloggio|Hotel in Punakha||Punakha",
+              "attivita|Punakha Dzong||Punakha"
+            ]
+          },
+          {
+            "t": "Punakha",
+            "a": [
+              "attivita|Khamsum Yulley Namgyal Chorten||Punakha"
+            ]
+          },
+          {
+            "t": "Phobjikha",
+            "a": [
+              "transfer|Transfer to the Phobjikha Valley||Phobjikha",
+              "alloggio|Lodge in Phobjikha||Phobjikha",
+              "attivita|Gangtey Monastery||Phobjikha"
+            ]
+          },
+          {
+            "t": "Phobjikha",
+            "a": [
+              "attivita|Gangtey Nature Trail and black-necked cranes (winter)||Phobjikha"
+            ]
+          },
+          {
+            "t": "Paro",
+            "a": [
+              "transfer|Return to Paro||Paro",
+              "alloggio|Hotel in Paro||Paro"
+            ]
+          },
+          {
+            "t": "Tiger's Nest",
+            "a": [
+              "attivita|Tiger's Nest||Paro",
+              "volo|Return flight the following day||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "The visa can only be obtained through an authorised local operator, who arranges the guide and transport.",
+      "The daily Sustainable Development Fee is high and weighs heavily on the price: state it clearly.",
+      "Limited flights (Drukair and Bhutan Airlines) from Kathmandu, Delhi, Bangkok and Singapore: book early, especially during festivals.",
+      "Covered clothing in the dzongs."
+    ]
+  },
+  "MN": {
+    "moreDescription": [
+      "Mongolia is the country of endless space and nomadic life: steppes, the Gobi Desert with its singing dunes and dinosaur fossils, Lake Khövsgöl, the ancient capital of Karakorum and the culture of horses and gers (yurts). The season is short, from June to September; in July comes the Naadam festival with wrestling, archery and horse racing. In winter it is extremely cold, but there are niche trips such as the eagle festival."
+    ],
+    "areas": [
+      {
+        "name": "Ulaanbaatar and Terelj",
+        "description": "The capital with Gandan Monastery and the National Museum; Gorkhi-Terelj National Park and the equestrian statue of Genghis Khan.",
+        "highlights": [
+          "Gandan Monastery",
+          "Sükhbaatar Square",
+          "Terelj",
+          "Genghis Khan Statue"
+        ],
+        "seasons": "XXXDBOOOODXX",
+        "seasonNote": "From June to September; Naadam on 11–13 July."
+      },
+      {
+        "name": "Gobi",
+        "description": "The Khongoryn Els dunes, the Flaming Cliffs with their fossils, the Yolyn Am gorge.",
+        "highlights": [
+          "Khongoryn Els",
+          "Flaming Cliffs",
+          "Yolyn Am",
+          "Tsagaan Suvarga"
+        ],
+        "seasons": "XXXDBOOOODXX",
+        "seasonNote": "From May to September."
+      },
+      {
+        "name": "Central Mongolia (Karakorum, Orkhon)",
+        "description": "Erdene Zuu monastery on the site of the ancient capital, the UNESCO-listed Orkhon Valley and hot springs.",
+        "highlights": [
+          "Erdene Zuu",
+          "Orkhon Valley",
+          "Orkhon Waterfall",
+          "Tsenkher Hot Springs"
+        ],
+        "seasons": "XXXDBOOOODXX",
+        "seasonNote": "From June to September."
+      },
+      {
+        "name": "The North (Khövsgöl) and the West (Altai)",
+        "description": "Lake Khövsgöl with its reindeer herders; the Altai with the Kazakh eagle hunters.",
+        "highlights": [
+          "Lake Khövsgöl",
+          "Reindeer herders",
+          "Altai",
+          "Eagle festival"
+        ],
+        "seasons": "XXXXDOOOOBXX",
+        "seasonNote": "From June to September; eagle festival in early October."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "A night in a ger",
+        "description": "Tented camps or staying with nomadic families."
+      },
+      {
+        "name": "Naadam festival",
+        "description": "In July, Mongolia's 'three manly games'."
+      },
+      {
+        "name": "Riding on the steppe",
+        "description": "Excursions of a few hours or several days."
+      },
+      {
+        "name": "Gobi dunes by camel",
+        "description": "With two-humped Bactrian camels."
+      },
+      {
+        "name": "Eagle festival",
+        "description": "In the Altai in October."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Mongolia",
+        "days": 12,
+        "route": "Ulaanbaatar (2) → Gobi (4) → Karakorum and Orkhon (3) → Terelj (1) → Ulaanbaatar (1)",
+        "description": "By off-road vehicle with a driver and ger camps, from June to September.",
+        "plan": [
+          {
+            "t": "Arrival in Ulaanbaatar",
+            "a": [
+              "volo|Flight to Ulaanbaatar||",
+              "alloggio|Hotel in Ulaanbaatar||Ulaanbaatar",
+              "attivita|Sükhbaatar Square||Ulaanbaatar"
+            ]
+          },
+          {
+            "t": "Ulaanbaatar",
+            "a": [
+              "attivita|Gandan Monastery and the National Museum||Ulaanbaatar"
+            ]
+          },
+          {
+            "t": "Gobi",
+            "a": [
+              "volo|Flight to Dalanzadgad||Gobi",
+              "alloggio|Ger camp||Gobi",
+              "attivita|Yolyn Am valley||Gobi"
+            ]
+          },
+          {
+            "t": "Gobi",
+            "a": [
+              "attivita|Khongoryn Els dunes by camel||Gobi"
+            ]
+          },
+          {
+            "t": "Gobi",
+            "a": [
+              "attivita|Bayanzag Flaming Cliffs and fossils||Gobi"
+            ]
+          },
+          {
+            "t": "Gobi",
+            "a": [
+              "attivita|Nomadic family||Gobi"
+            ]
+          },
+          {
+            "t": "Karakorum",
+            "a": [
+              "transfer|Transfer to the Orkhon Valley||Orkhon",
+              "alloggio|Ger camp||Orkhon"
+            ]
+          },
+          {
+            "t": "Karakorum",
+            "a": [
+              "attivita|Erdene Zuu Monastery||Karakorum"
+            ]
+          },
+          {
+            "t": "Orkhon",
+            "a": [
+              "attivita|Orkhon Waterfall and horses||Orkhon"
+            ]
+          },
+          {
+            "t": "Terelj",
+            "a": [
+              "transfer|Transfer to Terelj||Terelj",
+              "alloggio|Ger camp||Terelj",
+              "attivita|Genghis Khan Statue||Terelj"
+            ]
+          },
+          {
+            "t": "Ulaanbaatar",
+            "a": [
+              "transfer|Return to Ulaanbaatar||Ulaanbaatar",
+              "alloggio|Hotel||Ulaanbaatar",
+              "attivita|Throat-singing show||Ulaanbaatar"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Naadam",
+        "days": 9,
+        "route": "Ulaanbaatar (3, festival) → Terelj (1) → Karakorum (2)",
+        "description": "A trip timed for the July festival.",
+        "plan": [
+          {
+            "t": "Arrival in Ulaanbaatar",
+            "a": [
+              "volo|Flight to Ulaanbaatar||",
+              "alloggio|Hotel in Ulaanbaatar||Ulaanbaatar"
+            ]
+          },
+          {
+            "t": "Naadam",
+            "a": [
+              "attivita|Naadam opening ceremony at the National Stadium|Tickets to be booked.|Ulaanbaatar"
+            ]
+          },
+          {
+            "t": "Naadam",
+            "a": [
+              "attivita|Wrestling, archery and horse racing||Ulaanbaatar"
+            ]
+          },
+          {
+            "t": "Naadam",
+            "a": [
+              "attivita|Gandan and the museum||Ulaanbaatar"
+            ]
+          },
+          {
+            "t": "Terelj",
+            "a": [
+              "transfer|Transfer to Terelj||Terelj",
+              "alloggio|Ger camp||Terelj"
+            ]
+          },
+          {
+            "t": "Karakorum",
+            "a": [
+              "transfer|Transfer to Karakorum||Karakorum",
+              "alloggio|Ger camp||Karakorum"
+            ]
+          },
+          {
+            "t": "Karakorum",
+            "a": [
+              "attivita|Erdene Zuu||Karakorum"
+            ]
+          },
+          {
+            "t": "Ulaanbaatar",
+            "a": [
+              "transfer|Return to Ulaanbaatar||Ulaanbaatar",
+              "alloggio|Hotel||Ulaanbaatar"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Northern Mongolia",
+        "days": 10,
+        "route": "Ulaanbaatar (2) → Lake Khövsgöl (5) → Erdenet (1) → Ulaanbaatar (1)",
+        "description": "The purest lake in Asia, Tsaatan reindeer and ger camps; summer only.",
+        "plan": [
+          {
+            "t": "Arrival in Ulaanbaatar",
+            "a": [
+              "volo|Flight to Ulaanbaatar||",
+              "alloggio|Hotel in Ulaanbaatar||Ulaanbaatar"
+            ]
+          },
+          {
+            "t": "Ulaanbaatar",
+            "a": [
+              "attivita|Gandan and the museum||Ulaanbaatar"
+            ]
+          },
+          {
+            "t": "Khövsgöl",
+            "a": [
+              "volo|Flight to Mörön and transfer to the lake||Khövsgöl",
+              "alloggio|Lakeside ger camp||Khövsgöl"
+            ]
+          },
+          {
+            "t": "Khövsgöl",
+            "a": [
+              "attivita|Riding along the lake||Khövsgöl"
+            ]
+          },
+          {
+            "t": "Khövsgöl",
+            "a": [
+              "attivita|Visit to the Tsaatan reindeer herders||Khövsgöl"
+            ]
+          },
+          {
+            "t": "Khövsgöl",
+            "a": [
+              "attivita|Kayaking on the lake||Khövsgöl"
+            ]
+          },
+          {
+            "t": "Khövsgöl",
+            "a": [
+              "attivita|Hiking and fishing||Khövsgöl"
+            ]
+          },
+          {
+            "t": "Erdenet",
+            "a": [
+              "transfer|Transfer to Erdenet via Amarbayasgalant Monastery||Erdenet",
+              "alloggio|Hotel in Erdenet||Erdenet"
+            ]
+          },
+          {
+            "t": "Ulaanbaatar",
+            "a": [
+              "transfer|Return to Ulaanbaatar||Ulaanbaatar",
+              "alloggio|Hotel||Ulaanbaatar"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for short tourist stays (check the rules in force).",
+      "Distances are huge and the roads often unpaved: tours by off-road vehicle with a driver.",
+      "Basic comfort in the ger camps: this must be explained clearly.",
+      "During Naadam flights and hotels in Ulaanbaatar sell out quickly."
+    ]
+  },
+  "TW": {
+    "moreDescription": [
+      "Taiwan is one of Asia's surprises: modern Taipei with night markets and exceptional food, the marble gorge of Taroko, Sun Moon Lake, the mountains of Alishan with tea and forests, temples and villages such as Jiufen. High-speed trains make getting around easy. The best period is October to April; from June to September it is hot and there is a risk of typhoons."
+    ],
+    "areas": [
+      {
+        "name": "Taipei and the north (Jiufen, Yehliu, Beitou)",
+        "description": "Taipei 101, the National Palace Museum, the night markets, the Beitou hot springs, Jiufen with its teahouses and the Yehliu Geopark.",
+        "highlights": [
+          "Taipei 101",
+          "National Palace Museum",
+          "Night markets",
+          "Jiufen",
+          "Shifen",
+          "Beitou"
+        ],
+        "seasons": "BBOOOBDDDOOB",
+        "seasonNote": "From October to April; hot summer, typhoons between July and September."
+      },
+      {
+        "name": "East coast (Taroko, Hualien)",
+        "description": "Taroko Gorge with marble walls, trails and the ocean coast.",
+        "highlights": [
+          "Taroko Gorge",
+          "Qingshui Cliffs",
+          "Hualien"
+        ],
+        "seasons": "BBOOOBDDDOOB",
+        "seasonNote": "From October to April; check which trails are open after earthquakes."
+      },
+      {
+        "name": "The Centre (Sun Moon Lake, Alishan)",
+        "description": "Sun Moon Lake with temples and bikes, the forests and tea plantations of Alishan with sunrise over the sea of clouds.",
+        "highlights": [
+          "Sun Moon Lake",
+          "Alishan",
+          "Forest railway",
+          "Tea plantations"
+        ],
+        "seasons": "BBOOOBDDBOOB",
+        "seasonNote": "Spring for the cherry blossom at Alishan; clear autumn."
+      },
+      {
+        "name": "The South (Tainan, Kaohsiung, Kenting)",
+        "description": "Tainan, the ancient capital with temples and food, the port city of Kaohsiung and the beaches of Kenting.",
+        "highlights": [
+          "Tainan",
+          "Kaohsiung",
+          "Pier-2",
+          "Kenting"
+        ],
+        "seasons": "OOOOBBDDDBOO",
+        "seasonNote": "Warmer: excellent in winter too."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Night markets",
+        "description": "Shilin, Raohe and the markets of Tainan."
+      },
+      {
+        "name": "Lanterns at Shifen",
+        "description": "Release a lantern over the tracks of the old railway."
+      },
+      {
+        "name": "Lantern Festival",
+        "description": "In February, with the Pingxi festival."
+      },
+      {
+        "name": "Tea ceremony",
+        "description": "High-mountain oolong at Jiufen or Alishan."
+      },
+      {
+        "name": "Hiking at Taroko",
+        "description": "Trails along the marble gorge."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Taiwan",
+        "days": 10,
+        "route": "Taipei (3) → Hualien and Taroko (2) → Sun Moon Lake (1) → Alishan (1) → Tainan (2)",
+        "description": "By high-speed train and car, from October to April.",
+        "plan": [
+          {
+            "t": "Arrival in Taipei",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Taipei||Taipei",
+              "attivita|Shilin Night Market||Taipei"
+            ]
+          },
+          {
+            "t": "Taipei",
+            "a": [
+              "attivita|Taipei 101 and the National Palace Museum||Taipei"
+            ]
+          },
+          {
+            "t": "Jiufen and Shifen",
+            "a": [
+              "attivita|Jiufen, Shifen and lanterns||Jiufen"
+            ]
+          },
+          {
+            "t": "Hualien",
+            "a": [
+              "treno|Train to Hualien||Hualien",
+              "alloggio|Hotel in Hualien||Hualien",
+              "attivita|Taroko Gorge||Taroko"
+            ]
+          },
+          {
+            "t": "Taroko",
+            "a": [
+              "attivita|Taroko trails and Qingshui Cliffs||Taroko"
+            ]
+          },
+          {
+            "t": "Sun Moon Lake",
+            "a": [
+              "transfer|Transfer to Sun Moon Lake||Sun Moon Lake",
+              "alloggio|Lakeside hotel||Sun Moon Lake",
+              "attivita|Boat and cycle path||Sun Moon Lake"
+            ]
+          },
+          {
+            "t": "Alishan",
+            "a": [
+              "transfer|Transfer to Alishan||Alishan",
+              "alloggio|Hotel in Alishan||Alishan",
+              "attivita|Cedar forest and oolong tea||Alishan"
+            ]
+          },
+          {
+            "t": "Tainan",
+            "a": [
+              "attivita|Sunrise over the sea of clouds||Alishan",
+              "transfer|Transfer to Tainan||Tainan",
+              "alloggio|Hotel in Tainan||Tainan"
+            ]
+          },
+          {
+            "t": "Tainan",
+            "a": [
+              "attivita|Tainan's temples and street food||Tainan"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "treno|High-speed train to Taoyuan||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Taipei and surroundings",
+        "days": 5,
+        "route": "Taipei (4), with Jiufen and Shifen",
+        "description": "A long stopover or city break.",
+        "plan": [
+          {
+            "t": "Arrival in Taipei",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Taipei||Taipei",
+              "attivita|Raohe Night Market||Taipei"
+            ]
+          },
+          {
+            "t": "Taipei",
+            "a": [
+              "attivita|Taipei 101 and the Chiang Kai-shek Memorial||Taipei"
+            ]
+          },
+          {
+            "t": "Taipei",
+            "a": [
+              "attivita|National Palace Museum and Beitou||Taipei"
+            ]
+          },
+          {
+            "t": "Jiufen and Shifen",
+            "a": [
+              "attivita|Jiufen, lanterns at Shifen and waterfalls||Jiufen"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Southern Taiwan and the islands",
+        "days": 8,
+        "route": "Kaohsiung (2) → Kenting (2) → Penghu (2) → Tainan (1)",
+        "description": "Temples, tropical beaches and a basalt archipelago, with the high-speed train from Taipei.",
+        "plan": [
+          {
+            "t": "Arrival in Kaohsiung",
+            "a": [
+              "volo|Flight to Taipei and high-speed train to Kaohsiung||",
+              "alloggio|Hotel in Kaohsiung||Kaohsiung"
+            ]
+          },
+          {
+            "t": "Kaohsiung",
+            "a": [
+              "attivita|Dragon and Tiger Pagodas and Pier-2||Kaohsiung"
+            ]
+          },
+          {
+            "t": "Kenting",
+            "a": [
+              "transfer|Transfer to Kenting||Kenting",
+              "alloggio|Resort in Kenting||Kenting",
+              "attivita|Beaches and Eluanbi Lighthouse||Kenting"
+            ]
+          },
+          {
+            "t": "Kenting",
+            "a": [
+              "attivita|Kenting National Park||Kenting"
+            ]
+          },
+          {
+            "t": "Penghu",
+            "a": [
+              "volo|Flight to Penghu||Penghu",
+              "alloggio|Hotel in Magong||Penghu",
+              "attivita|Basalt columns||Penghu"
+            ]
+          },
+          {
+            "t": "Penghu",
+            "a": [
+              "traghetto|Southern islands and the Twin Hearts stone weir||Penghu"
+            ]
+          },
+          {
+            "t": "Tainan",
+            "a": [
+              "volo|Flight to Tainan||Tainan",
+              "alloggio|Hotel in Tainan||Tainan",
+              "attivita|Temples and street food||Tainan"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for short tourist stays.",
+      "The EasyCard is valid for the metro, buses, local trains and shops.",
+      "Between July and September there is a risk of typhoons: recommend insurance with weather cover.",
+      "Sockets are like American ones: an adapter is needed."
+    ]
+  },
+  "HK": {
+    "moreDescription": [
+      "Hong Kong is a vertical metropolis on the sea, with skyscrapers, temples, markets, extraordinary Cantonese cuisine and, surprisingly, green islands and trails. It is often a stopover on the way to Asia or Oceania, combined with Macau. The best period is October to December, with dry, clear weather; from June to September it is hot and humid with possible typhoons."
+    ],
+    "areas": [
+      {
+        "name": "Hong Kong Island",
+        "description": "Central and its skyscrapers, Victoria Peak by tram, the districts of Sheung Wan and Soho, Stanley and Repulse Bay.",
+        "highlights": [
+          "Victoria Peak",
+          "Peak Tram",
+          "Man Mo Temple",
+          "Soho",
+          "Stanley"
+        ],
+        "seasons": "BBBBDDDDBOOO",
+        "seasonNote": "Ideal from October to December; hot, humid summer with typhoons."
+      },
+      {
+        "name": "Kowloon",
+        "description": "Tsim Sha Tsui with its skyline views, the waterfront and the light show, the markets of Mong Kok and the Temple Street Night Market.",
+        "highlights": [
+          "Avenue of Stars",
+          "Symphony of Lights",
+          "Mong Kok",
+          "Temple Street",
+          "M+"
+        ],
+        "seasons": "BBBBDDDDBOOO",
+        "seasonNote": "As for the island."
+      },
+      {
+        "name": "Lantau and the islands",
+        "description": "The Tian Tan Buddha with the Ngong Ping cable car, the fishing village of Tai O, Disneyland and the islands of Lamma and Cheung Chau.",
+        "highlights": [
+          "Tian Tan Buddha",
+          "Ngong Ping 360",
+          "Tai O",
+          "Disneyland",
+          "Lamma"
+        ],
+        "seasons": "BBBBDDDDBOOO",
+        "seasonNote": "As for the island."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Star Ferry",
+        "description": "The historic harbour crossing."
+      },
+      {
+        "name": "Dim sum",
+        "description": "Breakfast or lunch in a Cantonese teahouse."
+      },
+      {
+        "name": "Dragon's Back hike",
+        "description": "A scenic trail on the island."
+      },
+      {
+        "name": "Excursion to Macau",
+        "description": "A day trip by bridge or ferry."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Stopover",
+        "days": 4,
+        "route": "Hong Kong (3), with Lantau",
+        "description": "On the way to Asia, Australia or New Zealand.",
+        "plan": [
+          {
+            "t": "Arrival in Hong Kong",
+            "a": [
+              "volo|Flight to Hong Kong||",
+              "alloggio|Hotel in Tsim Sha Tsui||Hong Kong",
+              "attivita|Star Ferry and Symphony of Lights||Hong Kong"
+            ]
+          },
+          {
+            "t": "Hong Kong",
+            "a": [
+              "attivita|Victoria Peak by tram||Hong Kong",
+              "attivita|Central and the Mong Kok markets||Hong Kong"
+            ]
+          },
+          {
+            "t": "Lantau",
+            "a": [
+              "attivita|Ngong Ping cable car and the Big Buddha||Lantau",
+              "attivita|Tai O fishing village||Lantau"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Onward or return flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Hong Kong and Macau",
+        "days": 5,
+        "route": "Hong Kong (3) → Macau (1)",
+        "description": "Two cities on a short trip.",
+        "plan": [
+          {
+            "t": "Arrival in Hong Kong",
+            "a": [
+              "volo|Flight to Hong Kong||",
+              "alloggio|Hotel in Hong Kong||Hong Kong",
+              "attivita|Star Ferry||Hong Kong"
+            ]
+          },
+          {
+            "t": "Hong Kong",
+            "a": [
+              "attivita|Victoria Peak and Central||Hong Kong"
+            ]
+          },
+          {
+            "t": "Hong Kong",
+            "a": [
+              "attivita|Lantau and the Big Buddha||Lantau"
+            ]
+          },
+          {
+            "t": "Macau",
+            "a": [
+              "traghetto|Ferry or bridge to Macau||Macau",
+              "alloggio|Hotel in Macau||Macau",
+              "attivita|Ruins of St Paul's and Senado Square||Macau"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight from Hong Kong||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Hong Kong and southern China",
+        "days": 8,
+        "route": "Hong Kong (3) → Guilin and Yangshuo (3) → Shenzhen (1)",
+        "description": "High-speed train to the karst mountains of Yangshuo: the easiest way to combine Hong Kong and China.",
+        "plan": [
+          {
+            "t": "Arrival in Hong Kong",
+            "a": [
+              "volo|Flight to Hong Kong||",
+              "alloggio|Hotel in Hong Kong||Hong Kong"
+            ]
+          },
+          {
+            "t": "Hong Kong",
+            "a": [
+              "attivita|Victoria Peak and Star Ferry||Hong Kong"
+            ]
+          },
+          {
+            "t": "Hong Kong",
+            "a": [
+              "attivita|Lantau||Hong Kong"
+            ]
+          },
+          {
+            "t": "Guilin",
+            "a": [
+              "treno|High-speed train to Guilin||Guilin",
+              "alloggio|Hotel in Yangshuo||Yangshuo"
+            ]
+          },
+          {
+            "t": "Li",
+            "a": [
+              "crociera|Li River cruise||Li"
+            ]
+          },
+          {
+            "t": "Yangshuo",
+            "a": [
+              "attivita|Cycling among the rice fields and bamboo rafting||Yangshuo"
+            ]
+          },
+          {
+            "t": "Shenzhen",
+            "a": [
+              "treno|Train to Shenzhen||Shenzhen",
+              "alloggio|Hotel in Shenzhen||Shenzhen"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight from Hong Kong||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for short stays; a passport is required.",
+      "The Octopus card is used for transport and small purchases.",
+      "Entering mainland China requires a separate visa (or check the exemptions in force).",
+      "Typhoons from July to September: they can halt flights and ferries."
+    ]
+  },
+  "MO": {
+    "moreDescription": [
+      "Macau combines a UNESCO-listed Portuguese historic centre, with churches and squares paved in calçada, with the great casinos and resorts of Cotai. It can be visited in 1–2 days, often from Hong Kong thanks to the bridge. The best period is October–December."
+    ],
+    "areas": [
+      {
+        "name": "Historic centre",
+        "description": "The Ruins of St Paul's, Senado Square, A-Ma Temple, Monte Fort and the lanes with their Portuguese custard tarts.",
+        "highlights": [
+          "Ruins of St Paul's",
+          "Senado Square",
+          "A-Ma Temple",
+          "Monte Fort"
+        ],
+        "seasons": "BBBBDDDDBOOO",
+        "seasonNote": "From October to December; hot summer with typhoons."
+      },
+      {
+        "name": "Cotai and Coloane",
+        "description": "Monumental resorts and casinos, shows and the quieter village of Coloane.",
+        "highlights": [
+          "Cotai Strip",
+          "Macau Tower",
+          "Coloane Village"
+        ],
+        "seasons": "BBBBDDDDBOOO",
+        "seasonNote": "As for the centre."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Pastéis de nata",
+        "description": "Lord Stow's Portuguese custard tarts in Coloane."
+      },
+      {
+        "name": "Macanese cuisine",
+        "description": "A Portuguese–Cantonese fusion, part of the gastronomic heritage."
+      },
+      {
+        "name": "Macau Grand Prix",
+        "description": "In November, on the street circuit."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Macau from Hong Kong",
+        "days": 2,
+        "route": "Macau (1)",
+        "description": "A day trip or a night at a resort.",
+        "plan": [
+          {
+            "t": "Macau",
+            "a": [
+              "traghetto|Ferry from Hong Kong||Macau",
+              "alloggio|Hotel in Macau||Macau",
+              "attivita|UNESCO-listed historic centre and the Ruins of St Paul's||Macau"
+            ]
+          },
+          {
+            "t": "Return",
+            "a": [
+              "attivita|Taipa and pastéis de nata||Macau",
+              "traghetto|Return to Hong Kong||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Macau and Hong Kong",
+        "days": 5,
+        "route": "Hong Kong (3) → Macau (1)",
+        "description": "Sea bridge or ferry: the Portuguese historic centre, casinos and Macanese cuisine.",
+        "plan": [
+          {
+            "t": "Arrival in Hong Kong",
+            "a": [
+              "volo|Flight to Hong Kong||",
+              "alloggio|Hotel in Hong Kong||Hong Kong"
+            ]
+          },
+          {
+            "t": "Hong Kong",
+            "a": [
+              "attivita|Victoria Peak and Star Ferry||Hong Kong"
+            ]
+          },
+          {
+            "t": "Hong Kong",
+            "a": [
+              "attivita|Lantau||Hong Kong"
+            ]
+          },
+          {
+            "t": "Macau",
+            "a": [
+              "traghetto|Ferry to Macau||Macau",
+              "alloggio|Hotel in Macau||Macau",
+              "attivita|Historic centre and Cotai||Macau"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight from Hong Kong||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Gourmet Macau",
+        "days": 3,
+        "route": "Macau (2)",
+        "description": "The city with the most Michelin-starred restaurants per inhabitant: custard tarts, Portuguese cuisine and Cotai.",
+        "plan": [
+          {
+            "t": "Arrival in Macau",
+            "a": [
+              "traghetto|Arrival in Macau||Macau",
+              "alloggio|Hotel in Macau||Macau",
+              "ristorante|Macanese dinner||Macau"
+            ]
+          },
+          {
+            "t": "Macau",
+            "a": [
+              "attivita|Senado Square and the Ruins of St Paul's||Macau",
+              "ristorante|Michelin-starred restaurant in Cotai||Macau"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "attivita|Taipa and its pastry shops||Macau",
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for short stays.",
+      "The pataca is used, but the Hong Kong dollar is accepted.",
+      "Free casino shuttles link the border crossings and ferries."
+    ]
+  },
+  "BN": {
+    "moreDescription": [
+      "Brunei is a small sultanate on the island of Borneo, wealthy and peaceful: golden mosques, the water village of Kampong Ayer and the pristine rainforest of Ulu Temburong. It can be visited in 2–3 days, often combined with Malaysian Borneo (Sabah and Sarawak). The climate is equatorial; February–April are the least rainy months."
+    ],
+    "areas": [
+      {
+        "name": "Bandar Seri Begawan",
+        "description": "The Omar Ali Saifuddien Mosque, the Jame' Asr Mosque, Kampong Ayer and the Royal Regalia Museum.",
+        "highlights": [
+          "Omar Ali Saifuddien Mosque",
+          "Jame' Asr Hassanil Bolkiah",
+          "Kampong Ayer",
+          "Royal Regalia Museum"
+        ],
+        "seasons": "BOOOBBBBBBDD",
+        "seasonNote": "Can be visited all year; rainier between November and January."
+      },
+      {
+        "name": "Ulu Temburong",
+        "description": "Primary rainforest with a canopy walkway among the treetops, reached by longboat.",
+        "highlights": [
+          "Canopy walk",
+          "Longboats",
+          "Proboscis monkeys"
+        ],
+        "seasons": "BOOOBBBBBBDD",
+        "seasonNote": "As for the capital."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Kampong Ayer by water taxi",
+        "description": "The largest stilt village in the world."
+      },
+      {
+        "name": "Canopy walk at Temburong",
+        "description": "At dawn above the forest."
+      },
+      {
+        "name": "Proboscis monkeys at sunset",
+        "description": "A boat trip through the mangroves to see the proboscis monkeys."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Brunei and Borneo",
+        "days": 10,
+        "route": "Bandar Seri Begawan (2) → Temburong (1) → Kota Kinabalu and Sabah (6)",
+        "description": "Combined with Malaysian Borneo.",
+        "plan": [
+          {
+            "t": "Arrival in Bandar Seri Begawan",
+            "a": [
+              "volo|Flight with Royal Brunei||",
+              "alloggio|Hotel in Bandar Seri Begawan||Bandar Seri Begawan",
+              "attivita|Omar Ali Saifuddien Mosque||Bandar Seri Begawan"
+            ]
+          },
+          {
+            "t": "Bandar Seri Begawan",
+            "a": [
+              "traghetto|Kampong Ayer and proboscis monkeys by boat||Bandar Seri Begawan"
+            ]
+          },
+          {
+            "t": "Temburong",
+            "a": [
+              "traghetto|Boat to Temburong||Temburong",
+              "alloggio|Forest lodge||Temburong",
+              "attivita|Ulu Temburong canopy walkway||Temburong"
+            ]
+          },
+          {
+            "t": "Kota Kinabalu",
+            "a": [
+              "volo|Flight to Kota Kinabalu||Kota Kinabalu",
+              "alloggio|Hotel in Kota Kinabalu||Kota Kinabalu"
+            ]
+          },
+          {
+            "t": "Kota Kinabalu",
+            "a": [
+              "traghetto|Tunku Abdul Rahman Park islands||Kota Kinabalu"
+            ]
+          },
+          {
+            "t": "Kinabalu",
+            "a": [
+              "attivita|Kinabalu Park||Kinabalu"
+            ]
+          },
+          {
+            "t": "Sepilok",
+            "a": [
+              "volo|Flight to Sandakan||Sepilok",
+              "alloggio|Lodge in Sepilok||Sepilok",
+              "attivita|Orangutans||Sepilok"
+            ]
+          },
+          {
+            "t": "Kinabatangan",
+            "a": [
+              "traghetto|Kinabatangan cruise||Kinabatangan",
+              "alloggio|Riverside lodge||Kinabatangan"
+            ]
+          },
+          {
+            "t": "Kinabatangan",
+            "a": [
+              "traghetto|Dawn cruise||Kinabatangan"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Brunei stopover",
+        "days": 3,
+        "route": "Bandar Seri Begawan (2)",
+        "description": "A stop on the route to Australia or Asia with Royal Brunei: golden mosques, the water village of Kampong Ayer and the Ulu Temburong forest.",
+        "plan": [
+          {
+            "t": "Arrival in Bandar Seri Begawan",
+            "a": [
+              "volo|Flight with Royal Brunei||",
+              "alloggio|Hotel in the city||Bandar Seri Begawan",
+              "attivita|Omar Ali Saifuddien Mosque at sunset||Bandar Seri Begawan"
+            ]
+          },
+          {
+            "t": "Bandar Seri Begawan",
+            "a": [
+              "traghetto|Kampong Ayer by boat||Bandar Seri Begawan",
+              "attivita|Jame' Asr Hassanil Bolkiah Mosque and the night market||Bandar Seri Begawan"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Onward flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Brunei and Sarawak",
+        "days": 9,
+        "route": "Kuching (3) → Bako (1) → Miri and Mulu (2) → Bandar Seri Begawan (2)",
+        "description": "Borneo from west to east: the orangutans of Semenggoh, the UNESCO-listed Mulu caves and the sultanate.",
+        "plan": [
+          {
+            "t": "Arrival in Kuching",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Kuching||Kuching"
+            ]
+          },
+          {
+            "t": "Kuching",
+            "a": [
+              "attivita|Semenggoh and orangutans||Kuching"
+            ]
+          },
+          {
+            "t": "Kuching",
+            "a": [
+              "attivita|Sarawak Cultural Village||Kuching"
+            ]
+          },
+          {
+            "t": "Bako",
+            "a": [
+              "traghetto|Bako National Park||Bako",
+              "alloggio|Lodge||Bako"
+            ]
+          },
+          {
+            "t": "Mulu",
+            "a": [
+              "volo|Flight to Mulu||Mulu",
+              "alloggio|Lodge in Mulu||Mulu",
+              "attivita|Deer Cave and the bat exodus||Mulu"
+            ]
+          },
+          {
+            "t": "Mulu",
+            "a": [
+              "attivita|Clearwater Cave and canopy walk||Mulu"
+            ]
+          },
+          {
+            "t": "Brunei",
+            "a": [
+              "volo|Flight to Miri and transfer to Brunei||Bandar Seri Begawan",
+              "alloggio|Hotel||Bandar Seri Begawan"
+            ]
+          },
+          {
+            "t": "Brunei",
+            "a": [
+              "attivita|Mosques and Kampong Ayer||Bandar Seri Begawan"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for short stays.",
+      "The sale of alcohol is banned; strict Islamic law.",
+      "On Fridays many businesses close at midday for prayers."
+    ]
+  },
+  "TL": {
+    "moreDescription": [
+      "Timor-Leste is one of the youngest and least visited countries in Asia: pristine coral reefs (Atauro Island has one of the highest marine biodiversities in the world), mountains with coffee plantations, traditional villages and migrating whales. Tourism is in its infancy, with simple accommodation. The dry season runs from May to November."
+    ],
+    "areas": [
+      {
+        "name": "Dili and Atauro",
+        "description": "The capital with Cristo Rei and the seafront; Atauro Island for snorkelling and diving.",
+        "highlights": [
+          "Cristo Rei",
+          "Atauro",
+          "Coral reefs"
+        ],
+        "seasons": "DDDDBOOOOOOD",
+        "seasonNote": "From May to November; whales between October and November."
+      },
+      {
+        "name": "Mountains and the east (Ramelau, Maubisse, Jaco)",
+        "description": "Mount Ramelau at sunrise, the coffee plantations of Maubisse and the sacred island of Jaco.",
+        "highlights": [
+          "Mount Ramelau",
+          "Maubisse",
+          "Jaco Island",
+          "Baucau"
+        ],
+        "seasons": "DDDDBOOOOODD",
+        "seasonNote": "From May to October; roads difficult in the rains."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Diving at Atauro",
+        "description": "Corals and fish in very little-visited waters."
+      },
+      {
+        "name": "Sunrise on Ramelau",
+        "description": "From the highest peak in the country."
+      },
+      {
+        "name": "Whales and dolphins",
+        "description": "During the migration between October and November."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Timor-Leste",
+        "days": 8,
+        "route": "Dili (2) → Atauro (2) → Maubisse and Ramelau (2) → Dili (1)",
+        "description": "For adventurous travellers, from May to November.",
+        "plan": [
+          {
+            "t": "Arrival in Dili",
+            "a": [
+              "volo|Flight to Dili via Bali or Darwin||",
+              "alloggio|Hotel in Dili||Dili",
+              "attivita|Cristo Rei at sunset||Dili"
+            ]
+          },
+          {
+            "t": "Dili",
+            "a": [
+              "attivita|Resistance Museum and the market||Dili"
+            ]
+          },
+          {
+            "t": "Atauro",
+            "a": [
+              "traghetto|Boat to Atauro||Atauro",
+              "alloggio|Eco-lodge||Atauro",
+              "attivita|Snorkelling on the reef||Atauro"
+            ]
+          },
+          {
+            "t": "Atauro",
+            "a": [
+              "attivita|Atauro's villages and carvings||Atauro"
+            ]
+          },
+          {
+            "t": "Maubisse",
+            "a": [
+              "transfer|Transfer to Maubisse||Maubisse",
+              "alloggio|Pousada de Maubisse||Maubisse",
+              "attivita|Coffee plantations||Maubisse"
+            ]
+          },
+          {
+            "t": "Ramelau",
+            "a": [
+              "attivita|Sunrise on Mount Ramelau||Ramelau"
+            ]
+          },
+          {
+            "t": "Dili",
+            "a": [
+              "transfer|Return to Dili||Dili",
+              "alloggio|Hotel in Dili||Dili"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Diving at Atauro",
+        "days": 6,
+        "route": "Dili (1) → Atauro (4)",
+        "description": "One of the most species-rich reefs in the world, an hour by boat from Dili.",
+        "plan": [
+          {
+            "t": "Arrival in Dili",
+            "a": [
+              "volo|Flight to Dili||",
+              "alloggio|Hotel in Dili||Dili"
+            ]
+          },
+          {
+            "t": "Atauro",
+            "a": [
+              "traghetto|Boat to Atauro||Atauro",
+              "alloggio|Eco-lodge||Atauro"
+            ]
+          },
+          {
+            "t": "Atauro",
+            "a": [
+              "attivita|Diving on the coral walls||Atauro"
+            ]
+          },
+          {
+            "t": "Atauro",
+            "a": [
+              "attivita|Diving||Atauro"
+            ]
+          },
+          {
+            "t": "Atauro",
+            "a": [
+              "attivita|Snorkelling and villages||Atauro"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "traghetto|Return to Dili and flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Bali and Timor-Leste",
+        "days": 11,
+        "route": "Bali (5) → Dili (2) → Atauro (3)",
+        "description": "An extension for curious travellers after Bali, with a direct flight.",
+        "plan": [
+          {
+            "t": "Arrival in Bali",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Ubud||Ubud"
+            ]
+          },
+          {
+            "t": "Ubud",
+            "a": [
+              "attivita|Rice fields and the Monkey Forest||Ubud"
+            ]
+          },
+          {
+            "t": "Ubud",
+            "a": [
+              "attivita|Water temples||Ubud"
+            ]
+          },
+          {
+            "t": "Bali",
+            "a": [
+              "attivita|Uluwatu||Bali"
+            ]
+          },
+          {
+            "t": "Bali",
+            "a": [
+              "attivita|Beach||Bali"
+            ]
+          },
+          {
+            "t": "Dili",
+            "a": [
+              "volo|Flight to Dili||Dili",
+              "alloggio|Hotel in Dili||Dili",
+              "attivita|Cristo Rei||Dili"
+            ]
+          },
+          {
+            "t": "Dili",
+            "a": [
+              "attivita|Resistance Museum||Dili"
+            ]
+          },
+          {
+            "t": "Atauro",
+            "a": [
+              "traghetto|Boat to Atauro||Atauro",
+              "alloggio|Eco-lodge||Atauro"
+            ]
+          },
+          {
+            "t": "Atauro",
+            "a": [
+              "attivita|Snorkelling||Atauro"
+            ]
+          },
+          {
+            "t": "Atauro",
+            "a": [
+              "attivita|Diving||Atauro"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Flight from Dili via Bali||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Visa on arrival or online: check the rules in force.",
+      "The US dollar is used.",
+      "Very limited healthcare facilities: insurance with evacuation is essential.",
+      "Access is via Bali, Darwin or Singapore."
+    ]
+  },
+  "PK": {
+    "moreDescription": [
+      "Pakistan has some of the most spectacular mountains on the planet: the Karakoram with K2, the Hunza Valley, the Karakoram Highway and Attabad Lake; and historic cities such as Lahore with the Badshahi Mosque and its fort. The north is visited from April to October (cherry blossom in April and autumn colours in October), the plains from October to March. Some areas are advised against: always check viaggiaresicuri.it."
+    ],
+    "areas": [
+      {
+        "name": "The North (Hunza, Gilgit, Skardu)",
+        "description": "The Hunza Valley with the Baltit and Altit forts, Attabad Lake, the Khunjerab Pass on the Chinese border, Skardu and the Karakoram base camps.",
+        "highlights": [
+          "Hunza",
+          "Baltit Fort",
+          "Attabad Lake",
+          "Khunjerab Pass",
+          "Skardu",
+          "Deosai"
+        ],
+        "seasons": "XXDOOOOOOODX",
+        "seasonNote": "From April to October; in winter many roads are closed; check safety."
+      },
+      {
+        "name": "Lahore and Punjab",
+        "description": "The Badshahi Mosque, Lahore Fort, the old city, the ceremony at the Wagah border.",
+        "highlights": [
+          "Badshahi",
+          "Lahore Fort",
+          "Wazir Khan Mosque",
+          "Wagah"
+        ],
+        "seasons": "OOOBDXXXDOOO",
+        "seasonNote": "From October to March; scorching summer."
+      },
+      {
+        "name": "Islamabad",
+        "description": "The green capital with the Faisal Mosque and the Margalla Hills.",
+        "highlights": [
+          "Faisal Mosque",
+          "Margalla",
+          "Taxila"
+        ],
+        "seasons": "OOOBDDDDBOOO",
+        "seasonNote": "From October to April."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Karakoram Highway",
+        "description": "The road through the highest mountains in the world."
+      },
+      {
+        "name": "K2 Base Camp trek",
+        "description": "For experienced hikers, in July–August."
+      },
+      {
+        "name": "Wagah ceremony",
+        "description": "The closing of the border with India at sunset."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Northern Pakistan",
+        "days": 12,
+        "route": "Islamabad (1) → Gilgit (1) → Hunza (4) → Khunjerab → Skardu (3) → Islamabad (1)",
+        "description": "From April to October, with a local operator.",
+        "plan": [
+          {
+            "t": "Arrival in Islamabad",
+            "a": [
+              "volo|Flight from Italy||",
+              "info|Electronic visa and a check of the safety advice||",
+              "alloggio|Hotel in Islamabad||Islamabad"
+            ]
+          },
+          {
+            "t": "Gilgit",
+            "a": [
+              "volo|Flight to Gilgit (weather permitting)||Gilgit",
+              "alloggio|Hotel in Gilgit||Gilgit"
+            ]
+          },
+          {
+            "t": "Hunza",
+            "a": [
+              "transfer|Karakoram Highway to Karimabad||Hunza",
+              "alloggio|Hotel in Karimabad||Hunza",
+              "attivita|Baltit and Altit forts||Hunza"
+            ]
+          },
+          {
+            "t": "Hunza",
+            "a": [
+              "attivita|Eagle's Nest at sunset||Hunza"
+            ]
+          },
+          {
+            "t": "Hunza",
+            "a": [
+              "attivita|Attabad Lake and the Passu suspension bridges||Hunza"
+            ]
+          },
+          {
+            "t": "Khunjerab",
+            "a": [
+              "attivita|Khunjerab Pass on the border with China||Khunjerab"
+            ]
+          },
+          {
+            "t": "Skardu",
+            "a": [
+              "transfer|Transfer to Skardu||Skardu",
+              "alloggio|Hotel in Skardu||Skardu"
+            ]
+          },
+          {
+            "t": "Skardu",
+            "a": [
+              "attivita|Shangrila lakes and the cold desert||Skardu"
+            ]
+          },
+          {
+            "t": "Skardu",
+            "a": [
+              "attivita|Deosai or Shigar Fort||Skardu"
+            ]
+          },
+          {
+            "t": "Islamabad",
+            "a": [
+              "volo|Flight to Islamabad||Islamabad",
+              "alloggio|Hotel in Islamabad||Islamabad",
+              "attivita|Faisal Mosque||Islamabad"
+            ]
+          },
+          {
+            "t": "Islamabad",
+            "a": [
+              "attivita|Margalla Hills||Islamabad"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Lahore and Islamabad",
+        "days": 6,
+        "route": "Lahore (3) → Islamabad (2)",
+        "description": "The Mughals, the Wagah changing of the guard and the green capital, after checking the safety advice.",
+        "plan": [
+          {
+            "t": "Arrival in Lahore",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Lahore||Lahore"
+            ]
+          },
+          {
+            "t": "Lahore",
+            "a": [
+              "attivita|Lahore Fort and Badshahi Mosque||Lahore"
+            ]
+          },
+          {
+            "t": "Lahore",
+            "a": [
+              "attivita|Wazir Khan Mosque and the Wagah Border||Lahore"
+            ]
+          },
+          {
+            "t": "Islamabad",
+            "a": [
+              "transfer|Transfer to Islamabad||Islamabad",
+              "alloggio|Hotel in Islamabad||Islamabad",
+              "attivita|Faisal Mosque||Islamabad"
+            ]
+          },
+          {
+            "t": "Islamabad",
+            "a": [
+              "attivita|Taxila||Taxila"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Karakoram Highway",
+        "days": 14,
+        "route": "Islamabad (1) → Chilas (1) → Gilgit (1) → Hunza (4) → Passu (2) → Skardu (3) → Islamabad (1)",
+        "description": "The most spectacular road in Asia among the giants of the Karakoram; from May to October.",
+        "plan": [
+          {
+            "t": "Arrival in Islamabad",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Islamabad||Islamabad"
+            ]
+          },
+          {
+            "t": "Chilas",
+            "a": [
+              "transfer|Along the Karakoram Highway to Chilas||Chilas",
+              "alloggio|Hotel in Chilas||Chilas"
+            ]
+          },
+          {
+            "t": "Gilgit",
+            "a": [
+              "attivita|Petroglyphs and views of Nanga Parbat||Chilas",
+              "alloggio|Hotel in Gilgit||Gilgit"
+            ]
+          },
+          {
+            "t": "Hunza",
+            "a": [
+              "transfer|Transfer to Karimabad||Hunza",
+              "alloggio|Hotel in Karimabad||Hunza"
+            ]
+          },
+          {
+            "t": "Hunza",
+            "a": [
+              "attivita|Baltit and Altit forts||Hunza"
+            ]
+          },
+          {
+            "t": "Hunza",
+            "a": [
+              "attivita|Eagle's Nest||Hunza"
+            ]
+          },
+          {
+            "t": "Hunza",
+            "a": [
+              "attivita|Nagar Valley and glaciers||Hunza"
+            ]
+          },
+          {
+            "t": "Passu",
+            "a": [
+              "transfer|Transfer to Passu||Passu",
+              "alloggio|Hotel in Passu||Passu",
+              "attivita|Suspension bridges and the Passu Cones||Passu"
+            ]
+          },
+          {
+            "t": "Passu",
+            "a": [
+              "attivita|Khunjerab Pass||Khunjerab"
+            ]
+          },
+          {
+            "t": "Skardu",
+            "a": [
+              "transfer|Transfer to Skardu||Skardu",
+              "alloggio|Hotel in Skardu||Skardu"
+            ]
+          },
+          {
+            "t": "Skardu",
+            "a": [
+              "attivita|Shangrila lakes||Skardu"
+            ]
+          },
+          {
+            "t": "Skardu",
+            "a": [
+              "attivita|Shigar Fort||Skardu"
+            ]
+          },
+          {
+            "t": "Islamabad",
+            "a": [
+              "volo|Flight to Islamabad||Islamabad",
+              "alloggio|Hotel||Islamabad"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "An e-visa is required, applied for online.",
+      "Several areas are advised against: always check viaggiaresicuri.it.",
+      "Domestic flights to Gilgit and Skardu depend on the weather: allow many spare days.",
+      "Covered clothing for men and women."
+    ]
+  },
+  "BD": {
+    "moreDescription": [
+      "Bangladesh is little touristed but authentic: the Sundarbans mangrove forest with the Bengal tiger, the tea plantations of Sreemangal, the Buddhist sites and the mosques of Bagerhat, the frenetic river life of Dhaka. The best period is November to February; from June to September strong monsoons and cyclones."
+    ],
+    "areas": [
+      {
+        "name": "Dhaka",
+        "description": "Sadarghat port, Lalbagh Fort, Old Dhaka and the Pink Palace.",
+        "highlights": [
+          "Sadarghat",
+          "Lalbagh Fort",
+          "Ahsan Manzil",
+          "Old Dhaka"
+        ],
+        "seasons": "OOBDDXXXDBOO",
+        "seasonNote": "From November to February."
+      },
+      {
+        "name": "Sundarbans and Bagerhat",
+        "description": "Cruises in the UNESCO-listed mangroves and the mosque city of Bagerhat.",
+        "highlights": [
+          "Sundarbans",
+          "Bengal tiger",
+          "Sixty Dome Mosque"
+        ],
+        "seasons": "OOBDDXXXDBOO",
+        "seasonNote": "From November to February."
+      },
+      {
+        "name": "Sylhet and Sreemangal",
+        "description": "Tea plantations, forests and Ratargul lake.",
+        "highlights": [
+          "Sreemangal",
+          "Tea plantations",
+          "Ratargul"
+        ],
+        "seasons": "OOBDDDDDDBOO",
+        "seasonNote": "From November to February; Ratargul is beautiful flooded in summer."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Sundarbans cruise",
+        "description": "2–3 days by boat among the mangroves."
+      },
+      {
+        "name": "Seven-layer tea",
+        "description": "The speciality of Sreemangal."
+      },
+      {
+        "name": "Boat at Sadarghat",
+        "description": "The most chaotic river port in the world."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Bangladesh",
+        "days": 9,
+        "route": "Dhaka (2) → Sundarbans (3) → Bagerhat (1) → Sreemangal (2)",
+        "description": "From November to February.",
+        "plan": [
+          {
+            "t": "Arrival in Dhaka",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Dhaka||Dhaka"
+            ]
+          },
+          {
+            "t": "Dhaka",
+            "a": [
+              "attivita|Old Dhaka by rickshaw and Lalbagh Fort||Dhaka"
+            ]
+          },
+          {
+            "t": "Sundarbans",
+            "a": [
+              "transfer|Transfer to Khulna and boarding||Sundarbans",
+              "alloggio|Boat in the Sundarbans||Sundarbans"
+            ]
+          },
+          {
+            "t": "Sundarbans",
+            "a": [
+              "attivita|Mangroves and the Bengal tiger with a guide||Sundarbans"
+            ]
+          },
+          {
+            "t": "Sundarbans",
+            "a": [
+              "attivita|Canals by boat||Sundarbans"
+            ]
+          },
+          {
+            "t": "Bagerhat",
+            "a": [
+              "attivita|UNESCO-listed Sixty Dome Mosque||Bagerhat",
+              "alloggio|Hotel in Khulna||Khulna"
+            ]
+          },
+          {
+            "t": "Sreemangal",
+            "a": [
+              "transfer|Transfer to Sreemangal||Sreemangal",
+              "alloggio|Lodge among the tea gardens||Sreemangal",
+              "attivita|Seven-layer tea||Sreemangal"
+            ]
+          },
+          {
+            "t": "Sreemangal",
+            "a": [
+              "attivita|Lawachara National Park and gibbons||Sreemangal"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Dhaka and Chittagong",
+        "days": 8,
+        "route": "Dhaka (2) → Chittagong (1) → Bandarban (2) → Cox's Bazar (2)",
+        "description": "For experienced travellers: the tribal hills of Bandarban and the longest beach in the world at Cox's Bazar.",
+        "plan": [
+          {
+            "t": "Arrival in Dhaka",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Dhaka||Dhaka"
+            ]
+          },
+          {
+            "t": "Dhaka",
+            "a": [
+              "attivita|Old Dhaka and the Buriganga River||Dhaka"
+            ]
+          },
+          {
+            "t": "Chittagong",
+            "a": [
+              "volo|Flight to Chittagong||Chittagong",
+              "alloggio|Hotel in Chittagong||Chittagong",
+              "attivita|Port and shipyards||Chittagong"
+            ]
+          },
+          {
+            "t": "Bandarban",
+            "a": [
+              "transfer|Transfer to Bandarban||Bandarban",
+              "alloggio|Hillside resort||Bandarban",
+              "attivita|Golden Temple||Bandarban"
+            ]
+          },
+          {
+            "t": "Bandarban",
+            "a": [
+              "attivita|Tribal villages and Nilgiri||Bandarban"
+            ]
+          },
+          {
+            "t": "Cox's Bazar",
+            "a": [
+              "transfer|Transfer to Cox's Bazar||Cox's Bazar",
+              "alloggio|Seafront hotel||Cox's Bazar",
+              "attivita|The longest beach in the world||Cox's Bazar"
+            ]
+          },
+          {
+            "t": "Cox's Bazar",
+            "a": [
+              "attivita|Himchari and Inani Beach||Cox's Bazar"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Flight to Dhaka||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Heritage of Bangladesh",
+        "days": 7,
+        "route": "Dhaka (2) → Bogra and Mahasthangarh (1) → Paharpur (1) → Puthia and Rajshahi (2)",
+        "description": "Little-known Buddhist monasteries and terracotta temples: for archaeology lovers, from November to February.",
+        "plan": [
+          {
+            "t": "Arrival in Dhaka",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Dhaka||Dhaka"
+            ]
+          },
+          {
+            "t": "Dhaka",
+            "a": [
+              "attivita|Old Dhaka and Ahsan Manzil||Dhaka"
+            ]
+          },
+          {
+            "t": "Bogra",
+            "a": [
+              "transfer|Transfer to Bogra||Bogra",
+              "alloggio|Hotel in Bogra||Bogra",
+              "attivita|Mahasthangarh||Bogra"
+            ]
+          },
+          {
+            "t": "Paharpur",
+            "a": [
+              "attivita|UNESCO-listed Buddhist monastery of Paharpur||Paharpur",
+              "alloggio|Hotel in the area||Paharpur"
+            ]
+          },
+          {
+            "t": "Rajshahi",
+            "a": [
+              "transfer|Transfer to Rajshahi||Rajshahi",
+              "alloggio|Hotel in Rajshahi||Rajshahi",
+              "attivita|Terracotta temples of Puthia||Puthia"
+            ]
+          },
+          {
+            "t": "Rajshahi",
+            "a": [
+              "attivita|Varendra Museum and the Padma River||Rajshahi"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Flight to Dhaka||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "A visa is required (online or on arrival): check the procedure.",
+      "Check viaggiaresicuri.it for demonstrations and border areas.",
+      "Simple accommodation outside Dhaka.",
+      "Covered clothing."
+    ]
+  },
+  "KP": {
+    "areas": [
+      {
+        "name": "Pyongyang",
+        "description": "Monuments, the metro, the Juche Tower and Kim Il-sung Square, visitable only with a guide.",
+        "highlights": [
+          "Kim Il-sung Square",
+          "Juche Tower",
+          "Metro"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel advised against."
+      },
+      {
+        "name": "The border and the south (Panmunjom, Kaesong)",
+        "description": "The demilitarised zone and the ancient capital of Kaesong.",
+        "highlights": [
+          "Panmunjom",
+          "Kaesong"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel advised against."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "No recommended experiences",
+        "description": "The country is not currently a destination to offer."
+      }
+    ],
+    "itineraries": [],
+    "agentTips": [
+      "Travel advised against: check viaggiaresicuri.it.",
+      "Italy has no embassy offering full consular assistance on site.",
+      "The Korean border can be seen from the southern side (the DMZ from South Korea)."
+    ]
+  }
+}

@@ -1,0 +1,814 @@
+{
+  "LA": {
+    "tagline": "Golden temples on the Mekong, turquoise waterfalls and the slow rhythm of South-East Asia.",
+    "description": [
+      "Laos is the most peaceful country in Indochina, crossed by the Mekong and covered in mountains and forests. Luang Prabang, a UNESCO World Heritage Site, enchants with its temples, colonial houses and the monks' procession at dawn.",
+      "The Kuang Si waterfalls, with their turquoise pools, the Plain of Jars and the Pak Ou caves with thousands of Buddha statues are unmissable stops.",
+      "Vang Vieng is surrounded by karst mountains and lagoons, while in the south the 4,000 Islands of the Mekong offer a very slow life among hammocks and freshwater dolphins.",
+      "Ideal combined with Thailand, Vietnam and Cambodia on a grand tour of Indochina; 5–8 days in the country."
+    ],
+    "facts": {
+      "capital": "Vientiane",
+      "languages": "Lao; French and English in tourism",
+      "currency": "Lao kip (LAK); dollars and baht accepted in some places",
+      "timezone": "6 hours ahead of Italy (5 during Italian summer time)",
+      "flight": "About 14–16 hours with one or two stopovers",
+      "bestPeriod": "November–March",
+      "climate": "Tropical monsoon: dry from November to April, rainy from May to October",
+      "plugs": "Type A, B, C, E and F, 230 V: a universal adapter is useful",
+      "driving": "Drive on the right; a driver and trains are better",
+      "documents": "Passport valid for at least 6 months and a visa (electronic or on arrival). Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Luang Prabang",
+        "description": "Temples and the monks' procession at dawn.",
+        "search": "Luang Prabang"
+      },
+      {
+        "name": "Kuang Si Falls",
+        "description": "Turquoise natural pools.",
+        "search": "Cascate di Kuang Si"
+      },
+      {
+        "name": "Vang Vieng",
+        "description": "Karst mountains and lagoons.",
+        "search": "Vang Vieng"
+      },
+      {
+        "name": "Plain of Jars",
+        "description": "Ancient stone jars.",
+        "search": "Piana delle Giare"
+      },
+      {
+        "name": "Pak Ou Caves",
+        "description": "Thousands of Buddha statues.",
+        "search": "Grotte di Pak Ou"
+      },
+      {
+        "name": "4,000 Islands",
+        "description": "Mekong islands in the south.",
+        "search": "Si Phan Don"
+      }
+    ],
+    "gettingAround": [
+      "Vientiane–Vang Vieng–Luang Prabang high-speed train",
+      "Slow boats on the Mekong",
+      "Domestic flights and car with driver"
+    ],
+    "food": [
+      "Laap, meat salad",
+      "Sticky rice",
+      "Khao piak sen, noodle soup"
+    ],
+    "tips": [
+      "Modest clothing in temples",
+      "Do not touch people's heads",
+      "Unexploded ordnance in rural areas: stay on the paths"
+    ]
+  },
+  "MM": {
+    "tagline": "Golden pagodas and the temples of Bagan: a wonderful country, now in a difficult situation.",
+    "description": [
+      "Myanmar is home to some of the most evocative landscapes in Asia: the plain of Bagan with thousands of temples and pagodas, Yangon's golden Shwedagon and Inle Lake with its fishermen who row with one leg.",
+      "Mandalay, the last royal capital, and the Golden Rock balanced on a precipice are sacred places for Burmese Buddhism.",
+      "Since 2021 the country has been going through a serious political and security crisis, and the Italian Foreign Ministry advises against travel.",
+      "A useful sheet as a cultural reference: always check the official advice before offering the trip."
+    ],
+    "facts": {
+      "capital": "Naypyidaw",
+      "languages": "Burmese",
+      "currency": "Burmese kyat (MMK)",
+      "timezone": "5 and a half hours ahead of Italy (4 and a half during Italian summer time)",
+      "flight": "With one stopover to Yangon (reduced connections)",
+      "bestPeriod": "November–February",
+      "climate": "Tropical monsoon",
+      "plugs": "Type C, D, F and G, 230 V: a universal adapter is useful",
+      "driving": "Drive on the right",
+      "documents": "Travel advised against because of the security situation. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Bagan",
+        "description": "Thousands of temples on the plain.",
+        "search": "Bagan"
+      },
+      {
+        "name": "Shwedagon Pagoda",
+        "description": "Yangon's great golden pagoda.",
+        "search": "Pagoda Shwedagon"
+      },
+      {
+        "name": "Inle Lake",
+        "description": "Stilt villages and floating gardens.",
+        "search": "Lago Inle"
+      },
+      {
+        "name": "Golden Rock",
+        "description": "The Kyaiktiyo pagoda.",
+        "search": "Pagoda Kyaiktiyo"
+      },
+      {
+        "name": "Mandalay",
+        "description": "The royal palace and the hill.",
+        "search": "Mandalay"
+      },
+      {
+        "name": "U Bein Bridge",
+        "description": "The longest teak bridge in the world.",
+        "search": "Ponte U Bein"
+      }
+    ],
+    "gettingAround": [
+      "Travel currently advised against"
+    ],
+    "food": [
+      "Mohinga, fish soup",
+      "Tea leaf salad",
+      "Burmese curries"
+    ],
+    "tips": [
+      "Follow the Italian Foreign Ministry's advice",
+      "No tourist offers while travel is advised against",
+      "Check insurance cover"
+    ]
+  },
+  "BT": {
+    "tagline": "The kingdom of happiness: cliffside monasteries, Himalayan valleys and sustainable tourism.",
+    "description": [
+      "Bhutan is a small Himalayan kingdom that measures its development by «Gross National Happiness». Tourism is deliberately limited and high quality.",
+      "The Tiger's Nest monastery, clinging to a rock face above the Paro valley, is the country's iconic image.",
+      "The dzongs, great fortress-monasteries, the religious festivals with masked dances, the valleys of Punakha and Bumthang and the passes hung with prayer flags make the trip unique.",
+      "Ideal for travellers seeking spirituality and unspoilt nature, 6–10 days with a compulsory guide, often combined with Nepal."
+    ],
+    "facts": {
+      "capital": "Thimphu",
+      "languages": "Dzongkha; English very widely spoken",
+      "currency": "Ngultrum (BTN), pegged to the Indian rupee",
+      "timezone": "5 hours ahead of Italy (4 during Italian summer time)",
+      "flight": "With stopovers via Delhi, Kathmandu or Bangkok to Paro",
+      "bestPeriod": "March–May and September–November",
+      "climate": "Subtropical in the low valleys, alpine at high altitude",
+      "plugs": "Type C, D and G, 230 V: a universal adapter is useful",
+      "driving": "Drive on the left; travel with a driver and guide",
+      "documents": "Passport and a visa obtainable through an authorised operator; a daily sustainable development fee is charged. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Tiger's Nest",
+        "description": "Taktsang monastery on the rock.",
+        "search": "Taktsang"
+      },
+      {
+        "name": "Punakha Dzong",
+        "description": "The fortress at the confluence of two rivers.",
+        "search": "Punakha Dzong"
+      },
+      {
+        "name": "Thimphu",
+        "description": "The capital and the great Buddha Dordenma.",
+        "search": "Buddha Dordenma"
+      },
+      {
+        "name": "Dochula Pass",
+        "description": "108 stupas with views of the Himalaya.",
+        "search": "Passo Dochula"
+      },
+      {
+        "name": "Bumthang Valley",
+        "description": "The spiritual heart of the country.",
+        "search": "Bumthang"
+      },
+      {
+        "name": "Phobjikha Valley",
+        "description": "The black-necked cranes.",
+        "search": "Valle di Phobjikha"
+      }
+    ],
+    "gettingAround": [
+      "Car with driver and compulsory guide",
+      "Druk Air and Bhutan Airlines flights",
+      "Organised treks"
+    ],
+    "food": [
+      "Ema datshi, chillies with cheese",
+      "Red rice",
+      "Momo and butter tea"
+    ],
+    "tips": [
+      "Book through an authorised operator",
+      "Respect sacred places",
+      "Spectacular flights, but subject to the weather"
+    ]
+  },
+  "MN": {
+    "tagline": "Boundless steppe, the Gobi Desert and nomadic life in the gers.",
+    "description": [
+      "Mongolia is one of the least populated countries in the world: endless grasslands, mountains, lakes and the Gobi Desert, where nomadic life continues almost unchanged.",
+      "Sleeping in gers, the traditional tents, sharing milk tea with herding families and riding across the steppe are unique experiences.",
+      "The Gobi offers singing dunes and the dinosaur Flaming Cliffs, while Lake Khövsgöl and the Orkhon Valley with the ancient capital of Karakorum show another Mongolia.",
+      "Ideal for adventurous travellers, 10–14 days in summer, especially during the Naadam festival in July."
+    ],
+    "facts": {
+      "capital": "Ulaanbaatar",
+      "languages": "Mongolian; Russian and English not widely spoken",
+      "currency": "Mongolian tögrög (MNT)",
+      "timezone": "In Ulaanbaatar: 7 hours ahead of Italy (6 during Italian summer time)",
+      "flight": "With one stopover (Istanbul, Seoul or Beijing) to Ulaanbaatar",
+      "bestPeriod": "June–September; July for Naadam",
+      "climate": "Extreme continental: freezing winters, mild summers",
+      "plugs": "Type C and E, 220 V",
+      "driving": "Drive on the right; dirt tracks, only with a driver",
+      "documents": "Valid passport; Italian citizens usually do not need a visa for short stays. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Gobi Desert",
+        "description": "The Khongoryn Els dunes.",
+        "search": "Khongoryn Els"
+      },
+      {
+        "name": "Lake Khövsgöl",
+        "description": "The blue lake of the north.",
+        "search": "Lago Khövsgöl"
+      },
+      {
+        "name": "Karakorum",
+        "description": "The ancient capital and Erdene Zuu monastery.",
+        "search": "Erdene Zuu"
+      },
+      {
+        "name": "Gorkhi-Terelj National Park",
+        "description": "Turtle Rock.",
+        "search": "Parco nazionale di Gorkhi-Terelj"
+      },
+      {
+        "name": "Flaming Cliffs",
+        "description": "The red cliffs of the dinosaurs.",
+        "search": "Bayanzag"
+      },
+      {
+        "name": "Genghis Khan Statue",
+        "description": "The giant equestrian statue.",
+        "search": "Statua equestre di Gengis Khan"
+      }
+    ],
+    "gettingAround": [
+      "Off-road vehicle with driver and guide",
+      "Domestic flights",
+      "Horses and camels"
+    ],
+    "food": [
+      "Buuz, steamed dumplings",
+      "Khorkhog, meat cooked with hot stones",
+      "Salty milk tea"
+    ],
+    "tips": [
+      "Basic facilities outside the capital",
+      "Long journeys on dirt tracks",
+      "Book well in advance for Naadam"
+    ]
+  },
+  "TW": {
+    "tagline": "Temples, night markets and green mountains on an efficient, welcoming island.",
+    "description": [
+      "Taiwan is a modern, safe island with a strong cultural identity. Taipei combines the Taipei 101 skyscraper, the National Palace Museum with Chinese imperial treasures and bustling temples.",
+      "The night markets are an institution: street food, bubble tea and a lively atmosphere every evening.",
+      "Taroko Gorge with its marble walls, Sun Moon Lake, the mountains of Alishan and the villages of Jiufen and Shifen complete a varied trip.",
+      "Ideal for 7–10 days, also as a stop on a trip to Japan or Hong Kong."
+    ],
+    "facts": {
+      "capital": "Taipei",
+      "languages": "Mandarin Chinese; Taiwanese widely spoken",
+      "currency": "New Taiwan dollar (TWD)",
+      "timezone": "7 hours ahead of Italy (6 during Italian summer time)",
+      "flight": "About 13–15 hours with one stopover",
+      "bestPeriod": "October–April",
+      "climate": "Subtropical: hot, humid summers with typhoons, mild winters",
+      "plugs": "Type A and B, 110 V: an adapter is needed",
+      "driving": "Drive on the right; an International Driving Permit is required",
+      "documents": "Valid passport; a visa is usually not needed for tourist stays of up to 90 days. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Taipei 101",
+        "description": "The island's iconic skyscraper.",
+        "search": "Taipei 101"
+      },
+      {
+        "name": "Taroko Gorge",
+        "description": "Marble walls and trails.",
+        "search": "Parco nazionale di Taroko"
+      },
+      {
+        "name": "Sun Moon Lake",
+        "description": "The lake among the mountains.",
+        "search": "Lago del Sole e della Luna"
+      },
+      {
+        "name": "Jiufen",
+        "description": "The hillside village of lanterns.",
+        "search": "Jiufen"
+      },
+      {
+        "name": "National Palace Museum",
+        "description": "Chinese imperial treasures.",
+        "search": "Museo del Palazzo Nazionale"
+      },
+      {
+        "name": "Alishan",
+        "description": "Forests and sunrise over the sea of clouds.",
+        "search": "Alishan"
+      }
+    ],
+    "gettingAround": [
+      "High-speed train on the west coast",
+      "Efficient metro in Taipei",
+      "Trains and buses to the mountains"
+    ],
+    "food": [
+      "Beef noodle soup",
+      "Xiaolongbao",
+      "Bubble tea"
+    ],
+    "tips": [
+      "EasyCard for transport",
+      "Typhoon season from July to September",
+      "Very safe"
+    ]
+  },
+  "HK": {
+    "tagline": "Skyscrapers on the harbour, temples and dim sum: the energy of Hong Kong.",
+    "description": [
+      "Hong Kong is a vertical metropolis overlooking one of the most spectacular harbours in the world, where East and West mix.",
+      "Victoria Peak offers views of the skyline, the Star Ferry crosses the harbour as it has for over a century and the markets of Kowloon are an explosion of colour.",
+      "Lantau's Big Buddha, the beaches and trails of the islands and districts such as Central and Sheung Wan reveal a greener, more varied city than you might imagine.",
+      "Ideal for a 3–4 day stopover on the way to Asia or Oceania, or combined with Macau."
+    ],
+    "facts": {
+      "capital": "Hong Kong (Special Administrative Region of China)",
+      "languages": "Cantonese and English; Mandarin widely spoken",
+      "currency": "Hong Kong dollar (HKD)",
+      "timezone": "7 hours ahead of Italy (6 during Italian summer time)",
+      "flight": "About 12 hours direct",
+      "bestPeriod": "October–December",
+      "climate": "Subtropical: hot, humid summers with typhoons, mild winters",
+      "plugs": "Type G, 220 V: an adapter is needed",
+      "driving": "Drive on the left; excellent public transport",
+      "documents": "Passport valid for at least 1 month beyond the stay; no visa is needed for short stays. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Victoria Peak",
+        "description": "The view of the skyline.",
+        "search": "Victoria Peak"
+      },
+      {
+        "name": "Star Ferry",
+        "description": "The historic harbour ferry.",
+        "search": "Star Ferry"
+      },
+      {
+        "name": "Tian Tan Buddha",
+        "description": "Lantau's Big Buddha.",
+        "search": "Tian Tan Buddha"
+      },
+      {
+        "name": "Man Mo Temple",
+        "description": "Incense coils in the heart of the city.",
+        "search": "Tempio di Man Mo"
+      },
+      {
+        "name": "Mong Kok markets",
+        "description": "The Ladies' Market and the flower market.",
+        "search": "Mong Kok"
+      },
+      {
+        "name": "Avenue of Stars",
+        "description": "The Tsim Sha Tsui waterfront.",
+        "search": "Avenue of Stars (Hong Kong)"
+      }
+    ],
+    "gettingAround": [
+      "MTR metro with the Octopus card",
+      "Trams and ferries",
+      "Funicular to the Peak"
+    ],
+    "food": [
+      "Dim sum",
+      "Roast duck and pork",
+      "Egg tarts"
+    ],
+    "tips": [
+      "Octopus card for everything",
+      "Very high humidity in summer",
+      "Book the best-known restaurants"
+    ]
+  },
+  "MO": {
+    "tagline": "Portuguese façades, Chinese temples and glittering casinos.",
+    "description": [
+      "Macau, a former Portuguese colony, is a surprising fusion of Europe and China. The historic centre, a UNESCO World Heritage Site, preserves the façade of St Paul's church, cobbled squares and temples.",
+      "The Cotai Strip with its great casino resorts recalls Las Vegas, while the villages of Coloane and Taipa keep a peaceful atmosphere.",
+      "Macanese cuisine, born from the meeting of Portuguese and Chinese flavours, is one of the reasons to visit.",
+      "Ideal for one or two nights combined with Hong Kong, linked by the long sea bridge."
+    ],
+    "facts": {
+      "capital": "Macau (Special Administrative Region of China)",
+      "languages": "Cantonese and Portuguese; English in tourism",
+      "currency": "Macanese pataca (MOP); Hong Kong dollars accepted",
+      "timezone": "7 hours ahead of Italy (6 during Italian summer time)",
+      "flight": "Via Hong Kong (bridge or ferry) or flights with a stopover",
+      "bestPeriod": "October–December",
+      "climate": "Humid subtropical",
+      "plugs": "Type G (also D), 220 V: an adapter is needed",
+      "driving": "Drive on the left",
+      "documents": "Passport; no visa is needed for short stays. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Ruins of St Paul's",
+        "description": "Macau's iconic façade.",
+        "search": "Rovine della chiesa di San Paolo (Macao)"
+      },
+      {
+        "name": "Senado Square",
+        "description": "The Portuguese-style square.",
+        "search": "Largo do Senado"
+      },
+      {
+        "name": "A-Ma Temple",
+        "description": "The temple dedicated to the goddess of the sea.",
+        "search": "Tempio di A-Ma"
+      },
+      {
+        "name": "Cotai Strip",
+        "description": "Casinos and resorts.",
+        "search": "Cotai"
+      },
+      {
+        "name": "Macau Tower",
+        "description": "Viewpoint and bungee jumping.",
+        "search": "Macau Tower"
+      },
+      {
+        "name": "Coloane Village",
+        "description": "A peaceful atmosphere and a small chapel.",
+        "search": "Coloane"
+      }
+    ],
+    "gettingAround": [
+      "Free casino shuttles",
+      "Buses and taxis",
+      "Bridge and ferries to Hong Kong"
+    ],
+    "food": [
+      "Macanese pastéis de nata",
+      "African chicken",
+      "Minchi"
+    ],
+    "tips": [
+      "Combine with Hong Kong",
+      "Free shuttles between hotels and the border",
+      "Very crowded at weekends"
+    ]
+  },
+  "BN": {
+    "tagline": "Golden mosques and rainforest in the small sultanate of Borneo.",
+    "description": [
+      "Brunei is a small, wealthy sultanate on the island of Borneo, quiet and orderly. The capital, Bandar Seri Begawan, is famous for the Omar Ali Saifuddien Mosque and the golden-domed Jame' Asr Hassanil Bolkiah Mosque.",
+      "The stilt village of Kampong Ayer, one of the largest in the world, is visited by boat.",
+      "Ulu Temburong National Park offers primary rainforest, canopy walkways among the trees and proboscis monkeys.",
+      "Ideal as a 2–3 day extension to a trip to Malaysia or Borneo."
+    ],
+    "facts": {
+      "capital": "Bandar Seri Begawan",
+      "languages": "Malay; English widely spoken",
+      "currency": "Brunei dollar (BND), at par with the Singapore dollar",
+      "timezone": "7 hours ahead of Italy (6 during Italian summer time)",
+      "flight": "With one stopover (Singapore, Kuala Lumpur or Dubai)",
+      "bestPeriod": "February–April",
+      "climate": "Equatorial: hot and humid all year",
+      "plugs": "Type G, 240 V: an adapter is needed",
+      "driving": "Drive on the left",
+      "documents": "Passport valid for at least 6 months; a visa is usually not needed for short stays. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Omar Ali Saifuddien Mosque",
+        "description": "The mosque on the lagoon.",
+        "search": "Moschea Omar Ali Saifuddien"
+      },
+      {
+        "name": "Kampong Ayer",
+        "description": "The water village.",
+        "search": "Kampong Ayer"
+      },
+      {
+        "name": "Ulu Temburong",
+        "description": "Primary rainforest.",
+        "search": "Parco nazionale Ulu Temburong"
+      },
+      {
+        "name": "Jame' Asr Hassanil Bolkiah Mosque",
+        "description": "29 golden domes.",
+        "search": "Moschea Jame' Asr Hassanil Bolkiah"
+      },
+      {
+        "name": "Istana Nurul Iman",
+        "description": "The sultan's palace.",
+        "search": "Istana Nurul Iman"
+      },
+      {
+        "name": "Royal Regalia Museum",
+        "description": "The treasures of the monarchy.",
+        "search": "Royal Regalia Museum"
+      }
+    ],
+    "gettingAround": [
+      "Taxis and cars",
+      "Water taxis in the water village",
+      "Organised excursions to Temburong"
+    ],
+    "food": [
+      "Ambuyat, a sago dish",
+      "Nasi katok",
+      "Satay"
+    ],
+    "tips": [
+      "Alcohol is not sold",
+      "Modest clothing",
+      "Reduced opening hours during Ramadan"
+    ]
+  },
+  "TL": {
+    "tagline": "Pristine coral reefs and remote mountains in the young state of Timor-Leste.",
+    "description": [
+      "Timor-Leste is one of the youngest states in the world, independent since 2002, and barely touched by tourism. The waters around Atauro Island are among the richest in marine biodiversity on the planet.",
+      "Dili, the capital, has a seafront with the Cristo Rei statue; inland, mountains and traditional villages offer treks and authentic encounters.",
+      "Whale and dolphin sightings during the migrations attract divers and nature lovers.",
+      "For experienced travellers and divers, often combined with Indonesia."
+    ],
+    "facts": {
+      "capital": "Dili",
+      "languages": "Tetum and Portuguese; Indonesian widely spoken",
+      "currency": "US dollar (USD)",
+      "timezone": "8 hours ahead of Italy (7 during Italian summer time)",
+      "flight": "With stopovers via Bali or Darwin",
+      "bestPeriod": "May–November",
+      "climate": "Tropical with a dry season from May to November",
+      "plugs": "Type C, E, F and I, 220 V: a universal adapter is useful",
+      "driving": "Drive on the left; difficult roads",
+      "documents": "Passport and a visa on arrival at some entry points. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Atauro Island",
+        "description": "Snorkelling and diving.",
+        "search": "Atauro"
+      },
+      {
+        "name": "Cristo Rei, Dili",
+        "description": "The statue on the headland.",
+        "search": "Cristo Rei di Dili"
+      },
+      {
+        "name": "Mount Ramelau",
+        "description": "The highest peak on the island.",
+        "search": "Monte Ramelau"
+      },
+      {
+        "name": "Jaco",
+        "description": "A sacred island with white beaches.",
+        "search": "Jaco (isola)"
+      },
+      {
+        "name": "Maubisse",
+        "description": "A mountain village and coffee.",
+        "search": "Maubisse"
+      },
+      {
+        "name": "Baucau",
+        "description": "A colonial town and natural pools.",
+        "search": "Baucau"
+      }
+    ],
+    "gettingAround": [
+      "Off-road vehicle with driver",
+      "Ferries to Atauro",
+      "Microlets (minibuses) in Dili"
+    ],
+    "food": [
+      "Ikan sabuko, grilled fish",
+      "Batar daan, corn and beans",
+      "Timorese coffee"
+    ],
+    "tips": [
+      "Basic infrastructure",
+      "Cash in dollars",
+      "Health insurance with evacuation"
+    ]
+  },
+  "PK": {
+    "tagline": "The highest mountains in the world, the Karakoram Highway and Mughal cities.",
+    "description": [
+      "Pakistan is home to some of the most spectacular mountains on the planet: K2, Nanga Parbat and the valleys of Hunza and Skardu are paradises for trekking and mountaineering.",
+      "The Karakoram Highway, one of the highest roads in the world, runs past villages, glaciers and turquoise lakes such as Attabad.",
+      "Lahore, with its fort and the Badshahi Mosque, is the city of the Mughals; the ruins of Mohenjo-daro and Taxila tell of ancient civilisations.",
+      "For experienced travellers and mountain lovers; safety varies greatly by region and must always be checked."
+    ],
+    "facts": {
+      "capital": "Islamabad",
+      "languages": "Urdu and English",
+      "currency": "Pakistani rupee (PKR)",
+      "timezone": "4 hours ahead of Italy (3 during Italian summer time)",
+      "flight": "About 7 hours, direct or with one stopover",
+      "bestPeriod": "April–October for the north; October–March for the plains",
+      "climate": "Very varied: scorching heat in the plains in summer, alpine in the north",
+      "plugs": "Type C and D, 230 V: an adapter is useful",
+      "driving": "Drive on the left; only with a driver",
+      "documents": "Passport with an electronic visa. Many areas are advised against: check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Hunza Valley",
+        "description": "Villages among 7,000-metre peaks.",
+        "search": "Valle di Hunza"
+      },
+      {
+        "name": "Badshahi Mosque",
+        "description": "Lahore's great Mughal mosque.",
+        "search": "Moschea Badshahi"
+      },
+      {
+        "name": "Lahore Fort",
+        "description": "The palace of mirrors.",
+        "search": "Forte di Lahore"
+      },
+      {
+        "name": "Attabad Lake",
+        "description": "The turquoise lake on the Karakoram Highway.",
+        "search": "Lago Attabad"
+      },
+      {
+        "name": "K2",
+        "description": "The second-highest mountain in the world.",
+        "search": "K2"
+      },
+      {
+        "name": "Mohenjo-daro",
+        "description": "The city of the Indus Valley civilisation.",
+        "search": "Mohenjo-daro"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights to Gilgit and Skardu (subject to weather)",
+      "Off-road vehicle with driver",
+      "Organised tours"
+    ],
+    "food": [
+      "Biryani",
+      "Karahi",
+      "Chai and sweets"
+    ],
+    "tips": [
+      "Check which areas are advised against",
+      "Modest clothing",
+      "Travel with reliable local operators"
+    ]
+  },
+  "BD": {
+    "tagline": "Endless rivers, the Sundarbans forest and terracotta temples.",
+    "description": [
+      "Bangladesh is a country of rivers and deltas, densely populated and little touristed, where the welcome of the people is the first surprise.",
+      "The Sundarbans, the largest mangrove forest in the world, are home to the Bengal tiger and are explored by boat.",
+      "Dhaka is chaotic and lively, with its old port on the Buriganga; the Buddhist sites of Paharpur, the terracotta temples and the tea plantations of Sreemangal complete the trip.",
+      "For curious travellers in search of authenticity; safety must be checked before departure."
+    ],
+    "facts": {
+      "capital": "Dhaka",
+      "languages": "Bengali; English widely spoken",
+      "currency": "Bangladeshi taka (BDT)",
+      "timezone": "5 hours ahead of Italy (4 during Italian summer time)",
+      "flight": "With one stopover to Dhaka",
+      "bestPeriod": "November–February",
+      "climate": "Tropical monsoon with heavy rain from June to September",
+      "plugs": "Type C, D and G, 220 V: a universal adapter is useful",
+      "driving": "Drive on the left; chaotic traffic",
+      "documents": "Passport and a visa (on arrival or electronic). Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Sundarbans",
+        "description": "Mangroves and Bengal tigers.",
+        "search": "Sundarbans"
+      },
+      {
+        "name": "Lalbagh Fort",
+        "description": "Dhaka's Mughal fort.",
+        "search": "Forte di Lalbagh"
+      },
+      {
+        "name": "Paharpur",
+        "description": "The UNESCO-listed Buddhist monastery.",
+        "search": "Paharpur"
+      },
+      {
+        "name": "Sreemangal",
+        "description": "The tea capital.",
+        "search": "Sreemangal"
+      },
+      {
+        "name": "Cox's Bazar",
+        "description": "One of the longest beaches in the world.",
+        "search": "Cox's Bazar"
+      },
+      {
+        "name": "Mosque City of Bagerhat",
+        "description": "15th-century mosques.",
+        "search": "Bagerhat"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights",
+      "River boats and ferries",
+      "Car with driver"
+    ],
+    "food": [
+      "Fish curry",
+      "Biryani",
+      "Milk sweets such as rasgulla"
+    ],
+    "tips": [
+      "Check the security situation",
+      "Modest clothing",
+      "Very slow traffic in Dhaka"
+    ]
+  },
+  "KP": {
+    "tagline": "The most closed country in the world: organised trips only, and strongly advised against.",
+    "description": [
+      "North Korea is one of the most isolated states on the planet. The rare tourist trips take place exclusively in organised groups with government guides.",
+      "Pyongyang shows monumental landmarks, the Kumsusan mausoleum and a very deep metro; the demilitarised zone at Panmunjom can be seen from the northern side.",
+      "The Italian Foreign Ministry advises against travel, and conditions can change without notice.",
+      "A sheet useful only as a reference."
+    ],
+    "facts": {
+      "capital": "Pyongyang",
+      "languages": "Korean",
+      "currency": "North Korean won (KPW); tourists pay in foreign currency",
+      "timezone": "8 hours ahead of Italy (7 during Italian summer time)",
+      "flight": "Only via Beijing or Vladivostok, when permitted",
+      "bestPeriod": "Not applicable",
+      "climate": "Continental: very cold winters",
+      "plugs": "Type A, C and F, 220 V",
+      "driving": "Not permitted for tourists",
+      "documents": "Travel advised against. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Kim Il-sung Square",
+        "description": "The parade square.",
+        "search": "Piazza Kim Il-sung"
+      },
+      {
+        "name": "Juche Tower",
+        "description": "The monument on the Taedong River.",
+        "search": "Torre Juche"
+      },
+      {
+        "name": "Pyongyang Metro",
+        "description": "Monumental stations.",
+        "search": "Metropolitana di Pyongyang"
+      },
+      {
+        "name": "Panmunjom",
+        "description": "The demilitarised zone.",
+        "search": "Panmunjeom"
+      },
+      {
+        "name": "Mount Paektu",
+        "description": "The sacred volcano.",
+        "search": "Paektu"
+      },
+      {
+        "name": "Kaesong",
+        "description": "The ancient capital.",
+        "search": "Kaesong"
+      }
+    ],
+    "gettingAround": [
+      "Only organised tours with guides"
+    ],
+    "food": [
+      "Naengmyeon, cold noodles",
+      "Kimchi",
+      "Bulgogi"
+    ],
+    "tips": [
+      "Travel advised against by the Italian Foreign Ministry",
+      "Strict rules on photos and behaviour",
+      "No Italian representation on site"
+    ]
+  }
+}
