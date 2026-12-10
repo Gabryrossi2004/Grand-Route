@@ -1,0 +1,428 @@
+{
+  "ES": {
+    "tagline": "Art cities, tapas and beaches: Spain blends culture and outdoor living just two hours' flight away.",
+    "description": [
+      "Spain is one of Italians' favourite destinations: close, welcoming and varied. Madrid and Barcelona offer world-class museums, modernist architecture and nightlife that starts late and ends at dawn.",
+      "Andalusia is the romantic heart of the country: Seville, Granada and Córdoba tell the story of eight centuries of Moorish presence through palaces, flower-filled patios and flamenco. Further north, the Basque Country and Galicia surprise with green landscapes and some of the best food in Europe.",
+      "The Balearic and Canary Islands complete the picture with clear sea all year round: the Canaries, out in the Atlantic, enjoy spring-like weather even in winter.",
+      "Perfect for long city weekends, 7–8 day tours of Andalusia or beach holidays in the Balearics and Canaries; it pairs easily with Portugal and appeals to couples, families and groups of friends."
+    ],
+    "facts": {
+      "capital": "Madrid",
+      "languages": "Spanish (Castilian); Catalan, Basque and Galician in their respective regions",
+      "currency": "Euro (EUR)",
+      "timezone": "Same time as Italy (Canary Islands: one hour behind)",
+      "flight": "About 2 hours direct to Madrid or Barcelona; 4 hours to the Canaries",
+      "bestPeriod": "April–June and September–October: mild weather and less heat in the south",
+      "climate": "Mediterranean on the coasts, continental inland (very hot summers in Madrid and Andalusia), Atlantic and rainy in the north",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right; excellent motorways, many toll-free",
+      "documents": "Identity card valid for travel abroad or passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Sagrada Família",
+        "description": "Gaudí's unfinished masterpiece, the symbol of Barcelona.",
+        "search": "Sagrada Família Barcellona"
+      },
+      {
+        "name": "Alhambra, Granada",
+        "description": "Nasrid palaces and gardens overlooking the Sierra Nevada.",
+        "search": "Alhambra Granada"
+      },
+      {
+        "name": "Seville",
+        "description": "The cathedral, the Real Alcázar and Plaza de España.",
+        "search": "Plaza de España Siviglia"
+      },
+      {
+        "name": "Prado Museum",
+        "description": "Velázquez, Goya and El Greco in Madrid's most important museum.",
+        "search": "Museo del Prado"
+      },
+      {
+        "name": "Mezquita, Córdoba",
+        "description": "The great mosque with its forest of red and white arches.",
+        "search": "Mezquita di Cordova"
+      },
+      {
+        "name": "Tenerife and Mount Teide",
+        "description": "Spain's highest volcano in a lunar national park.",
+        "search": "Teide"
+      }
+    ],
+    "gettingAround": [
+      "High-speed trains (AVE) between Madrid, Barcelona, Seville, Málaga and Valencia",
+      "Cheap domestic flights to the Balearics and Canaries",
+      "A hire car is ideal for Andalusia and the north of the country",
+      "Efficient metro systems in Madrid and Barcelona"
+    ],
+    "food": [
+      "Tapas and pintxos enjoyed at the bar with a glass of wine",
+      "Valencian paella, originally made with meat and vegetables",
+      "Jamón ibérico and Manchego cheese",
+      "Churros with hot chocolate"
+    ],
+    "tips": [
+      "Lunch is after 2 pm and dinner after 9 pm",
+      "Book the Alhambra and Sagrada Família well in advance",
+      "In summer inland Andalusia often exceeds 40 degrees",
+      "Tipping is optional; people usually round up the bill"
+    ]
+  },
+  "PT": {
+    "tagline": "Ocean, azulejos and golden light: Portugal is Europe at its most authentic and relaxed.",
+    "description": [
+      "Portugal wins people over with its gentle, melancholic atmosphere. Lisbon is best explored on foot and by tram, among hills, viewpoints and historic districts such as the Alfama, where you can hear fado.",
+      "Porto, overlooking the Douro, is the city of port wine cellars and iron bridges; heading upriver you pass through a valley of terraced vineyards that is a UNESCO World Heritage Site.",
+      "In the south, the Algarve offers golden cliffs and coves, while the islands of Madeira and the Azores are green paradises for nature lovers and walkers.",
+      "Ideal for 3–4 day city breaks in Lisbon or Porto, 8–10 day road trips from north to south, or nature stays in Madeira and the Azores; excellent value for money."
+    ],
+    "facts": {
+      "capital": "Lisbon",
+      "languages": "Portuguese; English widely spoken in tourist areas",
+      "currency": "Euro (EUR)",
+      "timezone": "One hour behind Italy (Azores: two hours behind)",
+      "flight": "About 3 hours direct to Lisbon or Porto",
+      "bestPeriod": "April–June and September–October; summer is ideal for the Algarve",
+      "climate": "Mediterranean with Atlantic influence: warm, breezy summers, mild winters that are rainy in the north",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right; some motorways have electronic tolls to activate with the hire car",
+      "documents": "Identity card valid for travel abroad or passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Lisbon",
+        "description": "Alfama, Baixa and tram 28 across the capital's hills.",
+        "search": "Alfama Lisbona"
+      },
+      {
+        "name": "Belém Tower",
+        "description": "Symbol of the great age of discovery on the Tagus.",
+        "search": "Torre di Belém"
+      },
+      {
+        "name": "Porto",
+        "description": "The Ribeira, the Dom Luís I bridge and the port wine cellars.",
+        "search": "Ribeira Porto"
+      },
+      {
+        "name": "Sintra",
+        "description": "Romantic palaces and castles hidden in the woods.",
+        "search": "Palazzo Nazionale di Pena"
+      },
+      {
+        "name": "Douro Valley",
+        "description": "Terraced vineyards and quintas along the river.",
+        "search": "Valle del Douro"
+      },
+      {
+        "name": "Algarve",
+        "description": "Cliffs, sea caves and beaches such as Ponta da Piedade.",
+        "search": "Ponta da Piedade"
+      }
+    ],
+    "gettingAround": [
+      "Alfa Pendular trains between Lisbon, Coimbra and Porto",
+      "Hire car for the Douro, Alentejo and Algarve",
+      "Trams, funiculars and metro in Lisbon",
+      "Domestic flights to Madeira and the Azores"
+    ],
+    "food": [
+      "Bacalhau, salt cod prepared in hundreds of ways",
+      "Pastéis de nata, the custard tarts of Belém",
+      "Grilled sardines at the June festivals",
+      "Francesinha, Porto's hearty sandwich"
+    ],
+    "tips": [
+      "Comfortable shoes: Lisbon and Porto are hilly and cobbled",
+      "The couvert (bread, olives) brought to the table is charged if eaten",
+      "The ocean is cold even in summer",
+      "For Sintra, set off early to avoid the crowds"
+    ]
+  },
+  "FR": {
+    "tagline": "Paris, châteaux, Provence and the Alps: France is a mosaic of elegance and flavour.",
+    "description": [
+      "France is the most visited country in the world, and with good reason: Paris alone is worth the trip, with museums such as the Louvre and the Orsay, boulevards, bistros and the Eiffel Tower lit up at night.",
+      "Beyond the capital lie very different worlds: the Loire châteaux, the D-Day beaches of Normandy, Mont-Saint-Michel and the stone villages of Provence among lavender and markets.",
+      "The Côte d'Azur combines sea and glamour, Alsace has fairy-tale villages, and wine regions such as Burgundy and Bordeaux are an invitation to fine dining.",
+      "It suits every format: a weekend in Paris, a tour of the Loire châteaux and Normandy, summer in Provence and on the Côte d'Azur; from Italy it can also be reached by train or by car."
+    ],
+    "facts": {
+      "capital": "Paris",
+      "languages": "French",
+      "currency": "Euro (EUR)",
+      "timezone": "Same time as Italy",
+      "flight": "About 1 hour 45 minutes direct to Paris; many destinations can also be reached by train or by car",
+      "bestPeriod": "May–June and September; July for the lavender in Provence",
+      "climate": "Oceanic in the west, continental inland, Mediterranean on the south coast",
+      "plugs": "Type C and E, 230 V: small Italian plugs work, others need an adapter",
+      "driving": "Drive on the right; toll motorways, and low-traffic zones in cities requiring a Crit'Air sticker",
+      "documents": "Identity card valid for travel abroad or passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Eiffel Tower",
+        "description": "The symbol of Paris, with views over the whole city.",
+        "search": "Torre Eiffel"
+      },
+      {
+        "name": "Louvre Museum",
+        "description": "The Mona Lisa and thousands of masterpieces beneath the glass pyramid.",
+        "search": "Museo del Louvre"
+      },
+      {
+        "name": "Mont-Saint-Michel",
+        "description": "The abbey on a tidal islet.",
+        "search": "Mont-Saint-Michel"
+      },
+      {
+        "name": "Loire châteaux",
+        "description": "Chambord, Chenonceau and the residences of the French Renaissance.",
+        "search": "Castello di Chenonceau"
+      },
+      {
+        "name": "Provence",
+        "description": "Lavender fields, Gordes and the markets of Avignon.",
+        "search": "Gordes"
+      },
+      {
+        "name": "Palace of Versailles",
+        "description": "The Hall of Mirrors and the Sun King's gardens.",
+        "search": "Reggia di Versailles"
+      }
+    ],
+    "gettingAround": [
+      "Fast TGV trains from Paris to the whole country",
+      "Metro and RER in Paris, also handy for Versailles",
+      "Hire car for Provence, the Loire and Normandy",
+      "Direct trains from Italy to Paris, Nice and Lyon"
+    ],
+    "food": [
+      "Freshly baked croissants and baguettes",
+      "Regional cheeses and wines, from Burgundy to Bordeaux",
+      "Marseille bouillabaisse and Provençal ratatouille",
+      "Breton crêpes and macarons"
+    ],
+    "tips": [
+      "Book the Louvre, Eiffel Tower and Versailles online",
+      "Saying «bonjour» when entering shops is a basic courtesy",
+      "Service is included in the bill: tipping is optional",
+      "Watch out for pickpockets on the Paris metro"
+    ]
+  },
+  "GR": {
+    "tagline": "White and blue islands, legendary ruins and simple, sunny cuisine.",
+    "description": [
+      "Greece means summer: over 200 inhabited islands, each with its own character. The Cyclades offer white villages and crystal-clear sea, from Santorini to Milos; the Ionian Islands are green and close to Italy.",
+      "Athens is home to the Acropolis and a lively centre of tavernas and rooftop terraces. On the mainland you can visit Delphi, Olympia, Mycenae and the hanging monasteries of the Meteora.",
+      "Crete, the largest island, combines Minoan sites such as Knossos, gorges to hike and famous beaches such as Balos and Elafonissi.",
+      "Ideal for one- or two-week beach holidays combining several islands, honeymoons in Santorini and cultural tours of Athens, Delphi and the Meteora; perfect for families and groups of friends."
+    ],
+    "facts": {
+      "capital": "Athens",
+      "languages": "Greek; English widely spoken in tourism",
+      "currency": "Euro (EUR)",
+      "timezone": "One hour ahead of Italy",
+      "flight": "About 2 hours direct to Athens; direct summer flights to many islands",
+      "bestPeriod": "Late May–June and September: warm sea and fewer crowds",
+      "climate": "Mediterranean: hot, dry summers with the meltemi wind in the Cyclades, mild winters",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right; narrow roads on the islands, where scooters and quads are handy",
+      "documents": "Identity card valid for travel abroad or passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Acropolis of Athens",
+        "description": "The Parthenon and the Acropolis Museum.",
+        "search": "Acropoli di Atene"
+      },
+      {
+        "name": "Santorini",
+        "description": "Oia and sunsets over the volcanic caldera.",
+        "search": "Oia Santorini"
+      },
+      {
+        "name": "Meteora",
+        "description": "Monasteries built on top of rock pinnacles.",
+        "search": "Meteore"
+      },
+      {
+        "name": "Mykonos",
+        "description": "Windmills, Little Venice and lively beaches.",
+        "search": "Mykonos"
+      },
+      {
+        "name": "Knossos",
+        "description": "The Minoan palace of the Minotaur myth on Crete.",
+        "search": "Cnosso"
+      },
+      {
+        "name": "Delphi",
+        "description": "The sanctuary of Apollo on the slopes of Mount Parnassus.",
+        "search": "Delfi"
+      }
+    ],
+    "gettingAround": [
+      "Ferries and hydrofoils between the islands: book ahead in August",
+      "Domestic flights from Athens to Crete, Rhodes, Santorini and other islands",
+      "Hire car for the mainland and the larger islands",
+      "Ferries from Italy (Ancona, Bari, Brindisi) to Patras and Igoumenitsa"
+    ],
+    "food": [
+      "Greek salad with feta and olive oil",
+      "Souvlaki and gyros",
+      "Moussaka and grilled fish in a taverna",
+      "Greek yoghurt with honey"
+    ],
+    "tips": [
+      "In August ferries and accommodation must be booked well in advance",
+      "The meltemi wind can cancel fast ferry crossings",
+      "Visit archaeological sites early in the morning",
+      "Covered clothing is required in monasteries"
+    ]
+  },
+  "HR": {
+    "tagline": "A thousand islands, Roman and Venetian towns and some of the clearest sea in the Mediterranean.",
+    "description": [
+      "Croatia is the neighbour that surprises: the Dalmatian coast alternates historic towns with an archipelago of over a thousand islands with crystal-clear water.",
+      "Dubrovnik, enclosed by its walls, is the pearl of the Adriatic; Split grew up inside the palace of Emperor Diocletian, and Zadar has a sea organ that plays with the waves.",
+      "Inland, the Plitvice Lakes form emerald waterfalls, while Istria recalls Italy with its hilltop villages, truffles and olive oil.",
+      "Perfect for beach holidays, gulet cruises among the islands and 7–8 day tours along the Dalmatian coast; very close, it can also be reached by ferry or by car."
+    ],
+    "facts": {
+      "capital": "Zagreb",
+      "languages": "Croatian; Italian spoken in Istria and widely understood on the coast",
+      "currency": "Euro (EUR)",
+      "timezone": "Same time as Italy",
+      "flight": "About 1 hour direct to Split or Dubrovnik; ferries from Ancona, Bari and Pescara",
+      "bestPeriod": "June and September: warm sea and fewer crowds",
+      "climate": "Mediterranean on the coast, continental inland",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right; well-maintained toll motorways",
+      "documents": "Identity card valid for travel abroad or passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Dubrovnik",
+        "description": "The walls and the Stradun of the old town.",
+        "search": "Dubrovnik"
+      },
+      {
+        "name": "Plitvice Lakes",
+        "description": "Sixteen lakes linked by waterfalls in the forest.",
+        "search": "Laghi di Plitvice"
+      },
+      {
+        "name": "Split",
+        "description": "Diocletian's Palace, a city within a city.",
+        "search": "Palazzo di Diocleziano"
+      },
+      {
+        "name": "Hvar Island",
+        "description": "Lavender, little harbours and nightlife.",
+        "search": "Hvar"
+      },
+      {
+        "name": "Rovinj",
+        "description": "The Istrian town of colourful houses by the sea.",
+        "search": "Rovigno"
+      },
+      {
+        "name": "Krka National Park",
+        "description": "Waterfalls and boardwalks near Šibenik.",
+        "search": "Parco nazionale del Cherca"
+      }
+    ],
+    "gettingAround": [
+      "Jadrolinija ferries and catamarans between the islands",
+      "Hire car for the coast and inland",
+      "Frequent buses between coastal towns",
+      "Hire boats and gulets for island tours"
+    ],
+    "food": [
+      "Grilled fish and seafood",
+      "Peka: meat or octopus cooked under an iron bell",
+      "Istrian truffles and prosciutto",
+      "Local wines such as Plavac Mali"
+    ],
+    "tips": [
+      "Many beaches are pebbly: water shoes are useful",
+      "In high season Dubrovnik and Plitvice are very crowded",
+      "Cards are accepted almost everywhere",
+      "Book car ferries in July and August"
+    ]
+  },
+  "GB": {
+    "tagline": "London, castles and green countryside: the United Kingdom between tradition and modernity.",
+    "description": [
+      "London is a world capital: free museums such as the British Museum and the National Gallery, markets, West End theatres and neighbourhoods with a unique character.",
+      "Beyond the city lie the English countryside of the Cotswolds, Oxford and Cambridge, Bath with its Roman baths and the mysterious stone circle of Stonehenge.",
+      "Scotland offers Edinburgh and its castle, the Highlands, lochs and islands; Wales and Northern Ireland complete a journey full of landscapes.",
+      "Ideal for London city breaks, study trips and 7–10 day tours of Scotland and the English countryside; remember the passport and the ETA electronic travel authorisation."
+    ],
+    "facts": {
+      "capital": "London",
+      "languages": "English; Welsh in Wales",
+      "currency": "Pound sterling (GBP)",
+      "timezone": "One hour behind Italy",
+      "flight": "About 2 hours 15 minutes direct to London",
+      "bestPeriod": "May–September: long days and milder weather",
+      "climate": "Oceanic: moderate temperatures and frequent rain in every season",
+      "plugs": "Type G, 230 V: an adapter is needed",
+      "driving": "Drive on the left",
+      "documents": "Passport (identity cards are not accepted) and ETA electronic travel authorisation, to be applied for online before departure. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "London",
+        "description": "Westminster, Big Ben and the Thames.",
+        "search": "Palazzo di Westminster"
+      },
+      {
+        "name": "British Museum",
+        "description": "Treasures from every civilisation, with free entry.",
+        "search": "British Museum"
+      },
+      {
+        "name": "Edinburgh",
+        "description": "The castle and the Royal Mile of the Scottish capital.",
+        "search": "Castello di Edimburgo"
+      },
+      {
+        "name": "Stonehenge",
+        "description": "The prehistoric stone circle on Salisbury Plain.",
+        "search": "Stonehenge"
+      },
+      {
+        "name": "Cotswolds",
+        "description": "Honey-coloured stone villages in the English countryside.",
+        "search": "Cotswolds"
+      },
+      {
+        "name": "Scottish Highlands",
+        "description": "Mountains, lochs and castles such as Eilean Donan.",
+        "search": "Eilean Donan"
+      }
+    ],
+    "gettingAround": [
+      "Underground (Tube) and buses in London, paid with a contactless card",
+      "Frequent trains between the main cities, best booked in advance",
+      "Hire car for Scotland and the countryside (driving on the left)",
+      "Domestic flights to the Scottish islands"
+    ],
+    "food": [
+      "Fish and chips",
+      "Full English breakfast",
+      "Afternoon tea with scones",
+      "Sunday roast in the pub"
+    ],
+    "tips": [
+      "Always carry an umbrella or a waterproof jacket",
+      "Many national museums are free",
+      "In pubs you order and pay at the bar",
+      "Remember the ETA: without it you cannot travel"
+    ]
+  }
+}

@@ -1,0 +1,2111 @@
+{
+  "ES": {
+    "moreDescription": [
+      "Spain sells in many formats: city breaks (Madrid, Barcelona, Seville, Valencia), tours of Andalusia, beach holidays in the Balearics and Canaries, the Camino de Santiago, and food and wine in the Basque Country and La Rioja. The climate varies greatly between north and south: Andalusia and Madrid are scorching in July–August and ideal in spring and autumn; the Atlantic north (Galicia, Asturias, Basque Country) is green and cool, perfect in summer; the Balearics are for the beach from June to September; the Canaries have 'eternal spring' and sell mainly in winter."
+    ],
+    "morePlaces": [
+      {
+        "name": "Santiago de Compostela",
+        "description": "The cathedral at the end of the Camino, in green Galicia.",
+        "search": "Santiago de Compostela Cathedral"
+      },
+      {
+        "name": "San Sebastián",
+        "description": "La Concha bay and the pintxos of the Basque bars.",
+        "search": "San Sebastián"
+      },
+      {
+        "name": "City of Arts and Sciences",
+        "description": "Valencia's futuristic complex, home to the Oceanogràfic.",
+        "search": "City of Arts and Sciences"
+      },
+      {
+        "name": "Ronda",
+        "description": "An Andalusian white town perched over a gorge, with its Puente Nuevo.",
+        "search": "Ronda"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Barcelona and Catalonia",
+        "description": "Barcelona with Gaudí (Sagrada Família, Park Güell, Casa Batlló), the Gothic Quarter and the beaches; then Montserrat, Girona, the Costa Brava and Figueres with Dalí.",
+        "highlights": [
+          "Sagrada Família",
+          "Park Güell",
+          "Gothic Quarter",
+          "Montserrat",
+          "Girona",
+          "Costa Brava"
+        ],
+        "seasons": "BBOOOOBBOOBB",
+        "seasonNote": "Lovely all year; July–August hot and crowded; beach season June to September."
+      },
+      {
+        "name": "Madrid and Castile (Toledo, Segovia, Salamanca)",
+        "description": "The capital with the Prado, the Reina Sofía and the Royal Palace; Toledo, city of three cultures, Segovia with its aqueduct, and university Salamanca.",
+        "highlights": [
+          "Prado",
+          "Royal Palace",
+          "Retiro",
+          "Toledo",
+          "Segovia",
+          "Salamanca"
+        ],
+        "seasons": "BBOOOODDOOBB",
+        "seasonNote": "Spring and autumn are ideal; July–August very hot; winter cold but sunny."
+      },
+      {
+        "name": "Andalusia (Seville, Granada, Córdoba, Málaga)",
+        "description": "The Alhambra, the Mezquita, Seville's cathedral and Alcázar, flamenco, the white villages, Ronda and the Costa del Sol.",
+        "highlights": [
+          "Alhambra",
+          "Seville",
+          "Mezquita",
+          "Ronda",
+          "White villages",
+          "Málaga"
+        ],
+        "seasons": "BBOOOBXXBOOB",
+        "seasonNote": "March–May and October are ideal; July–August over 40 °C inland; Holy Week and the Feria de Abril in Seville."
+      },
+      {
+        "name": "Atlantic north (Basque Country, Cantabria, Asturias, Galicia)",
+        "description": "Green Spain: San Sebastián and its pintxos, the Guggenheim in Bilbao, the Picos de Europa, wild beaches and Santiago de Compostela.",
+        "highlights": [
+          "San Sebastián",
+          "Guggenheim Bilbao",
+          "Picos de Europa",
+          "Playa de las Catedrales",
+          "Santiago"
+        ],
+        "seasons": "DDDBOOOOOBDD",
+        "seasonNote": "May to September; rainy winters."
+      },
+      {
+        "name": "Balearic Islands (Mallorca, Menorca, Ibiza, Formentera)",
+        "description": "Sea and coves: large, varied Mallorca, peaceful Menorca, party-loving and chic Ibiza, and Formentera with its Caribbean-style beaches.",
+        "highlights": [
+          "Palma",
+          "Serra de Tramuntana",
+          "Menorca's coves",
+          "Ibiza",
+          "Ses Illetes"
+        ],
+        "seasons": "XXDBOOOOOBXX",
+        "seasonNote": "Beach season June to September; May and October good and quiet; many hotels close in winter."
+      },
+      {
+        "name": "Canary Islands (Tenerife, Gran Canaria, Lanzarote, Fuerteventura, La Palma)",
+        "description": "Volcanic islands in the Atlantic with a mild climate all year: Teide on Tenerife, the Maspalomas dunes, Lanzarote's lunar landscapes and Fuerteventura's beaches.",
+        "highlights": [
+          "Teide",
+          "Maspalomas",
+          "Timanfaya",
+          "Corralejo",
+          "La Palma"
+        ],
+        "seasons": "OOOOOOOOOOOO",
+        "seasonNote": "Sells all year: winter is the main season (20–24 °C); the sea is warmer in summer and autumn."
+      },
+      {
+        "name": "Valencia and the Mediterranean coast",
+        "description": "Valencia with the City of Arts, paella and the Fallas; the Costa Blanca with Alicante and towns such as Altea.",
+        "highlights": [
+          "City of Arts",
+          "Albufera",
+          "Fallas",
+          "Alicante",
+          "Altea"
+        ],
+        "seasons": "BBOOOOBBOOBB",
+        "seasonNote": "Beach season June to September; the Fallas in mid-March."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Alhambra, Granada",
+        "description": "The Nasrid Palaces and Generalife gardens, with timed tickets to be booked months ahead."
+      },
+      {
+        "name": "Flamenco show",
+        "description": "In a tablao in Seville or Granada, in the Sacromonte district."
+      },
+      {
+        "name": "Tapas and pintxos",
+        "description": "A bar crawl in Madrid, Seville or San Sebastián."
+      },
+      {
+        "name": "Camino de Santiago",
+        "description": "The final stretch from Sarria (100 km) with hotels and luggage transfer."
+      },
+      {
+        "name": "Climbing Mount Teide",
+        "description": "Cable car and trail, or stargazing in the national park."
+      },
+      {
+        "name": "Menorca's coves",
+        "description": "By boat or on foot along the Camí de Cavalls."
+      },
+      {
+        "name": "Holy Week and festivals",
+        "description": "Processions in Seville, the Feria de Abril, San Fermín in Pamplona, the Fallas in Valencia."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Andalusia",
+        "days": 8,
+        "route": "Málaga (1) → Granada (2) → Córdoba (1) → Seville (3) → Ronda",
+        "description": "Fly & drive or guided tour, ideal in spring and autumn.",
+        "plan": [
+          {
+            "t": "Arrival in Málaga",
+            "a": [
+              "volo|Flight from Italy||",
+              "transfer|Car pick-up or transfer||Málaga",
+              "alloggio|Hotel in the centre||Málaga",
+              "attivita|Alcazaba and Picasso Museum||Málaga"
+            ]
+          },
+          {
+            "t": "Málaga to Granada",
+            "a": [
+              "transfer|Transfer to Granada|About 1 hour 40 minutes.|Granada",
+              "alloggio|Hotel in the Albaicín or the centre||Granada",
+              "attivita|Albaicín and Mirador de San Nicolás at sunset||Granada",
+              "ristorante|Free tapas with every drink||Granada"
+            ]
+          },
+          {
+            "t": "Alhambra",
+            "a": [
+              "attivita|Alhambra, Nasrid Palaces and Generalife|Timed entry, to be booked well in advance.|Granada",
+              "attivita|Sacromonte and flamenco show in a cave||Granada"
+            ]
+          },
+          {
+            "t": "Granada to Córdoba",
+            "a": [
+              "transfer|Transfer to Córdoba||Córdoba",
+              "alloggio|Hotel in the Judería||Córdoba",
+              "attivita|Mezquita-Catedral|The great mosque with its forest of columns.|Córdoba",
+              "attivita|Flower-filled patios and Alcázar de los Reyes Cristianos||Córdoba"
+            ]
+          },
+          {
+            "t": "Seville",
+            "a": [
+              "transfer|Transfer to Seville||Seville",
+              "alloggio|Hotel in the Barrio Santa Cruz||Seville",
+              "attivita|Cathedral and Giralda||Seville"
+            ]
+          },
+          {
+            "t": "Seville",
+            "a": [
+              "attivita|Real Alcázar|Mudéjar palaces and gardens.|Seville",
+              "attivita|Plaza de España and Parque de María Luisa||Seville",
+              "attivita|Flamenco in Triana||Seville"
+            ]
+          },
+          {
+            "t": "Seville",
+            "a": [
+              "attivita|Metropol Parasol and the Triana district||Seville",
+              "attivita|Optional excursion to Jerez or Cádiz||Andalusia"
+            ]
+          },
+          {
+            "t": "Ronda and return",
+            "a": [
+              "attivita|Ronda and the Puente Nuevo over the Tajo gorge|On the way to Málaga.|Ronda",
+              "transfer|Transfer to Málaga airport||Málaga",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Madrid and art cities",
+        "days": 6,
+        "route": "Madrid (3) → Toledo (1) → Segovia (1)",
+        "description": "Museums and historic cities by train or by car.",
+        "plan": [
+          {
+            "t": "Arrival in Madrid",
+            "a": [
+              "volo|Flight from Italy||",
+              "transfer|Transfer to the hotel||Madrid",
+              "alloggio|Hotel near Gran Vía or Sol||Madrid",
+              "attivita|Puerta del Sol, Plaza Mayor and Mercado de San Miguel||Madrid"
+            ]
+          },
+          {
+            "t": "Madrid's museums",
+            "a": [
+              "attivita|Prado Museum|Velázquez, Goya and Bosch.|Madrid",
+              "attivita|Retiro Park and Crystal Palace||Madrid",
+              "attivita|Reina Sofía and Guernica||Madrid"
+            ]
+          },
+          {
+            "t": "Royal Madrid",
+            "a": [
+              "attivita|Royal Palace and Almudena Cathedral||Madrid",
+              "attivita|Tapas in La Latina||Madrid",
+              "attivita|Match at the Bernabéu or stadium tour (optional)||Madrid"
+            ]
+          },
+          {
+            "t": "Toledo",
+            "a": [
+              "treno|AVE train to Toledo|30 minutes.|Toledo",
+              "alloggio|Hotel in the old town||Toledo",
+              "attivita|Cathedral, synagogues and El Greco|The city of three cultures.|Toledo"
+            ]
+          },
+          {
+            "t": "Segovia",
+            "a": [
+              "transfer|Transfer to Segovia||Segovia",
+              "alloggio|Hotel in Segovia||Segovia",
+              "attivita|Roman aqueduct, Alcázar and cochinillo||Segovia"
+            ]
+          },
+          {
+            "t": "Return",
+            "a": [
+              "treno|Train to Madrid||Madrid",
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Northern Spain",
+        "days": 9,
+        "route": "Bilbao (2) → San Sebastián (2) → Santander → Picos de Europa (2) → Santiago de Compostela (2)",
+        "description": "Greenery, sea and gastronomy, from May to September.",
+        "plan": [
+          {
+            "t": "Arrival in Bilbao",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Bilbao||Bilbao",
+              "attivita|Guggenheim Museum||Bilbao"
+            ]
+          },
+          {
+            "t": "Bilbao",
+            "a": [
+              "attivita|Casco Viejo and pintxos||Bilbao",
+              "attivita|Vizcaya Bridge (UNESCO)||Getxo"
+            ]
+          },
+          {
+            "t": "San Sebastián",
+            "a": [
+              "transfer|Transfer to San Sebastián||San Sebastián",
+              "alloggio|Hotel near La Concha||San Sebastián",
+              "attivita|La Concha beach and Monte Igueldo||San Sebastián",
+              "ristorante|Pintxos crawl in the Parte Vieja||San Sebastián"
+            ]
+          },
+          {
+            "t": "San Sebastián",
+            "a": [
+              "attivita|Getaria and txakoli||Getaria",
+              "ristorante|Dinner at an asador or Michelin-starred restaurant||San Sebastián"
+            ]
+          },
+          {
+            "t": "Santander and Picos de Europa",
+            "a": [
+              "attivita|Santander and the Palacio de la Magdalena||Santander",
+              "transfer|Transfer to the Picos de Europa||Picos de Europa",
+              "alloggio|Rural hotel in the Picos||Picos de Europa"
+            ]
+          },
+          {
+            "t": "Picos de Europa",
+            "a": [
+              "attivita|Fuente Dé cable car and the Covadonga lakes||Picos de Europa"
+            ]
+          },
+          {
+            "t": "Towards Santiago",
+            "a": [
+              "transfer|Transfer to Galicia along the Asturian coast||Santiago",
+              "alloggio|Hotel in the old town||Santiago de Compostela",
+              "attivita|Praia das Catedrais (at low tide)||Ribadeo"
+            ]
+          },
+          {
+            "t": "Santiago",
+            "a": [
+              "attivita|Cathedral and Pilgrims' Mass with the botafumeiro||Santiago de Compostela",
+              "ristorante|Pulpo a feira and Albariño||Santiago de Compostela"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italian citizens only need an identity card valid for travel abroad.",
+      "Many places (Barcelona, the Balearics, and the Canaries in future) charge tourist taxes: let the client know.",
+      "The Alhambra, Sagrada Família and Prado must be booked in advance.",
+      "Spaniards eat late: lunch after 2 pm, dinner after 9 pm.",
+      "The Canaries in winter and the Balearics in summer are two very different beach products: suggest them according to the season."
+    ]
+  },
+  "PT": {
+    "moreDescription": [
+      "Portugal is close, welcoming and affordable: Lisbon and Porto for city breaks, fly & drive from north to south with the Douro Valley, Coimbra, Óbidos and the Alentejo, beaches in the Algarve and the Atlantic islands of Madeira and the Azores. The climate is mild: spring and autumn are ideal everywhere, summer is perfect for the Algarve and the Azores, and Madeira is pleasant all year. The Atlantic is cool even in summer (18–21 °C)."
+    ],
+    "morePlaces": [
+      {
+        "name": "Madeira",
+        "description": "The island of eternal spring, with levadas, cliffs and Funchal.",
+        "search": "Madeira"
+      },
+      {
+        "name": "Azores",
+        "description": "Nine volcanic islands with crater lakes, hot springs and whales.",
+        "search": "Sete Cidades"
+      },
+      {
+        "name": "Óbidos",
+        "description": "A walled medieval village where ginjinha is served in chocolate cups.",
+        "search": "Óbidos"
+      },
+      {
+        "name": "Évora",
+        "description": "A Roman and medieval city in the heart of the Alentejo.",
+        "search": "Évora"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Lisbon and surroundings (Sintra, Cascais)",
+        "description": "Lisbon with the Alfama, tram 28, Belém and fado; Sintra with its romantic palaces; Cascais and the Estoril coast; Cabo da Roca.",
+        "highlights": [
+          "Alfama",
+          "Belém",
+          "Tram 28",
+          "Sintra",
+          "Cascais",
+          "Cabo da Roca"
+        ],
+        "seasons": "BBOOOOBBOOBB",
+        "seasonNote": "Lovely all year; July–August hot and crowded; in June, the popular saints' festivals."
+      },
+      {
+        "name": "Porto and the Douro Valley",
+        "description": "Porto with the Ribeira, the port wine cellars and the Lello bookshop; the Douro Valley with terraced vineyards, quintas and river cruises.",
+        "highlights": [
+          "Ribeira",
+          "Vila Nova de Gaia cellars",
+          "Lello bookshop",
+          "Douro Valley",
+          "Pinhão"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "April to October; grape harvest in September; rainy winters."
+      },
+      {
+        "name": "Centre (Coimbra, Óbidos, Nazaré, Fátima)",
+        "description": "Coimbra's university, the village of Óbidos, the giant waves of Nazaré, the monasteries of Batalha and Alcobaça and the sanctuary of Fátima.",
+        "highlights": [
+          "Coimbra",
+          "Óbidos",
+          "Nazaré",
+          "Batalha",
+          "Fátima",
+          "Tomar"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "Spring and summer; the giant waves at Nazaré between October and February."
+      },
+      {
+        "name": "Alentejo",
+        "description": "Countryside of cork oaks and olive groves, white villages such as Monsaraz, Évora and the wild beaches of the Vicentine coast.",
+        "highlights": [
+          "Évora",
+          "Monsaraz",
+          "Marvão",
+          "Comporta",
+          "Costa Vicentina"
+        ],
+        "seasons": "BBOOOBDDOOBB",
+        "seasonNote": "Spring and autumn; July–August very hot inland."
+      },
+      {
+        "name": "Algarve",
+        "description": "Golden cliffs, caves and beaches: Lagos, the Benagil cave, Ponta da Piedade, Tavira and golf resorts.",
+        "highlights": [
+          "Benagil",
+          "Ponta da Piedade",
+          "Lagos",
+          "Praia da Marinha",
+          "Tavira"
+        ],
+        "seasons": "DDBBOOOOOBDD",
+        "seasonNote": "Beach season June to September; spring and autumn for golf and walking."
+      },
+      {
+        "name": "Madeira and the Azores",
+        "description": "Madeira with Funchal, the levadas and natural pools; the Azores with volcanic lakes, tea, hot springs and whales.",
+        "highlights": [
+          "Funchal",
+          "Levadas",
+          "Pico do Arieiro",
+          "Sete Cidades",
+          "Furnas",
+          "Whales"
+        ],
+        "seasons": "BBBOOOOOOBBB",
+        "seasonNote": "Madeira is lovely all year; the Azores are at their best from May to September, with whales from April to October."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Fado evening",
+        "description": "In a casa de fado in Lisbon's Alfama or Mouraria."
+      },
+      {
+        "name": "Douro cruise",
+        "description": "Through the vineyards, with tastings at the quintas."
+      },
+      {
+        "name": "Benagil cave",
+        "description": "By boat or kayak inside the Algarve's most famous cave."
+      },
+      {
+        "name": "Madeira's levadas",
+        "description": "Walks along irrigation channels through forests and cliffs."
+      },
+      {
+        "name": "Whale watching in the Azores",
+        "description": "Sperm whales and fin whales almost all year round."
+      },
+      {
+        "name": "Pastéis de Belém",
+        "description": "The most famous pastry, at the historic bakery."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Portugal from north to south",
+        "days": 11,
+        "route": "Porto (2) → Douro (1) → Coimbra (1) → Óbidos and Nazaré (1) → Lisbon (3) → Algarve (2)",
+        "description": "Classic fly & drive, ideal from April to October.",
+        "plan": [
+          {
+            "t": "Arrival in Porto",
+            "a": [
+              "volo|Flight from Italy||",
+              "transfer|Transfer to the hotel||Porto",
+              "alloggio|Hotel in the centre or the Ribeira||Porto",
+              "attivita|Ribeira and Dom Luís I Bridge at sunset||Porto"
+            ]
+          },
+          {
+            "t": "Porto",
+            "a": [
+              "attivita|Livraria Lello, Torre dos Clérigos and São Bento station||Porto",
+              "attivita|Port cellars in Vila Nova de Gaia||Porto"
+            ]
+          },
+          {
+            "t": "Douro Valley",
+            "a": [
+              "transfer|Transfer to the Douro Valley||Douro",
+              "attivita|Quinta with tasting and river cruise||Douro",
+              "alloggio|Quinta among the vineyards||Douro"
+            ]
+          },
+          {
+            "t": "Coimbra",
+            "a": [
+              "transfer|Transfer to Coimbra||Coimbra",
+              "alloggio|Hotel in Coimbra||Coimbra",
+              "attivita|University and Biblioteca Joanina||Coimbra"
+            ]
+          },
+          {
+            "t": "Óbidos and Nazaré",
+            "a": [
+              "attivita|Nazaré and its giant waves||Nazaré",
+              "attivita|Óbidos with ginjinha in a chocolate cup||Óbidos",
+              "alloggio|Hotel in Óbidos||Óbidos"
+            ]
+          },
+          {
+            "t": "Lisbon",
+            "a": [
+              "transfer|Transfer to Lisbon||Lisbon",
+              "alloggio|Hotel in Baixa or Chiado||Lisbon",
+              "attivita|Alfama by tram 28 and São Jorge Castle||Lisbon"
+            ]
+          },
+          {
+            "t": "Lisbon",
+            "a": [
+              "attivita|Belém: Jerónimos Monastery, Tower and pastéis||Lisbon",
+              "attivita|Fado in the Alfama||Lisbon"
+            ]
+          },
+          {
+            "t": "Sintra",
+            "a": [
+              "attivita|Sintra: Palácio da Pena and Quinta da Regaleira||Sintra",
+              "attivita|Cabo da Roca and Cascais||Cascais"
+            ]
+          },
+          {
+            "t": "Algarve",
+            "a": [
+              "transfer|Transfer to the Algarve||Algarve",
+              "alloggio|Seafront hotel||Algarve",
+              "attivita|Lagos and Ponta da Piedade||Lagos"
+            ]
+          },
+          {
+            "t": "Algarve",
+            "a": [
+              "traghetto|Benagil cave by boat||Benagil"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to Faro airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Lisbon and Porto",
+        "days": 7,
+        "route": "Lisbon (3) → train → Porto (3)",
+        "description": "The two cities by train.",
+        "plan": [
+          {
+            "t": "Arrival in Lisbon",
+            "a": [
+              "volo|Flight from Italy||",
+              "transfer|Transfer to the hotel||Lisbon",
+              "alloggio|Hotel in the centre||Lisbon",
+              "attivita|Baixa, Rossio and Elevador de Santa Justa||Lisbon"
+            ]
+          },
+          {
+            "t": "Lisbon",
+            "a": [
+              "attivita|Alfama, tram 28 and the Castle||Lisbon",
+              "attivita|Fado in the evening||Lisbon"
+            ]
+          },
+          {
+            "t": "Belém and Sintra",
+            "a": [
+              "attivita|Belém and pastéis de nata||Lisbon",
+              "attivita|Sintra and Palácio da Pena||Sintra"
+            ]
+          },
+          {
+            "t": "To Porto",
+            "a": [
+              "treno|Alfa Pendular train to Porto|About 3 hours.|Porto",
+              "alloggio|Hotel in Porto||Porto",
+              "attivita|Ribeira at sunset||Porto"
+            ]
+          },
+          {
+            "t": "Porto",
+            "a": [
+              "attivita|Livraria Lello, São Bento and Clérigos||Porto",
+              "attivita|Port cellars in Gaia||Porto"
+            ]
+          },
+          {
+            "t": "Douro",
+            "a": [
+              "attivita|Douro Valley excursion with cruise||Douro"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Azores",
+        "days": 8,
+        "route": "São Miguel (4) → Pico and Faial (3)",
+        "description": "Volcanic nature and whales, from May to September.",
+        "plan": [
+          {
+            "t": "Arrival on São Miguel",
+            "a": [
+              "volo|Flight to Ponta Delgada via Lisbon||",
+              "alloggio|Hotel in Ponta Delgada||Ponta Delgada",
+              "attivita|Ponta Delgada town centre||Ponta Delgada"
+            ]
+          },
+          {
+            "t": "Sete Cidades",
+            "a": [
+              "attivita|Sete Cidades lakes and Lagoa do Fogo||São Miguel"
+            ]
+          },
+          {
+            "t": "Whale watching",
+            "a": [
+              "traghetto|Whale and dolphin watching||São Miguel",
+              "attivita|Gorreana tea plantation||São Miguel"
+            ]
+          },
+          {
+            "t": "Furnas",
+            "a": [
+              "attivita|Furnas: Terra Nostra and cozido cooked in volcanic earth||Furnas"
+            ]
+          },
+          {
+            "t": "Pico",
+            "a": [
+              "volo|Flight to Pico||Pico",
+              "alloggio|Hotel on Pico||Pico",
+              "attivita|Pico's UNESCO vineyards||Pico"
+            ]
+          },
+          {
+            "t": "Pico",
+            "a": [
+              "attivita|Climb Mount Pico or visit the lava caves||Pico"
+            ]
+          },
+          {
+            "t": "Faial",
+            "a": [
+              "traghetto|Ferry to Faial||Faial",
+              "attivita|Capelinhos volcano and Horta harbour with Peter Café Sport||Faial"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight via Lisbon||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians only need an identity card valid for travel abroad.",
+      "Lisbon and Porto charge daily tourist taxes.",
+      "The Atlantic is cold even in summer: tell clients who expect Mediterranean-style sea.",
+      "In the Algarve and Lisbon August is crowded and expensive: June and September are better.",
+      "In Madeira landings can be diverted in strong winds: warn the client."
+    ]
+  },
+  "FR": {
+    "moreDescription": [
+      "France is the world's top tourist destination: Paris with its museums and monuments, the Loire châteaux, Normandy and Mont-Saint-Michel, Brittany, Provence with its lavender, the Côte d'Azur, Alsace with its villages and Christmas markets, the wine regions (Bordeaux, Burgundy, Champagne), the Alps for skiing and Corsica for the sea. For Italians it is also ideal by car. Lavender in Provence blooms between late June and mid-July."
+    ],
+    "morePlaces": [
+      {
+        "name": "Côte d'Azur",
+        "description": "Nice, Èze, Saint-Paul-de-Vence, Cannes and the Principality of Monaco.",
+        "search": "Èze"
+      },
+      {
+        "name": "Villages of Alsace",
+        "description": "Colmar, Riquewihr and Eguisheim with their half-timbered houses and markets.",
+        "search": "Colmar"
+      },
+      {
+        "name": "Corsica",
+        "description": "The island of the Calanques de Piana, Bonifacio and the beaches of Palombaggia.",
+        "search": "Bonifacio"
+      },
+      {
+        "name": "Chamonix and Mont Blanc",
+        "description": "The Aiguille du Midi and the Mer de Glace.",
+        "search": "Aiguille du Midi"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Paris and Île-de-France",
+        "description": "The Eiffel Tower, the Louvre, the Musée d'Orsay, Montmartre, the restored Notre-Dame, the Marais and Seine cruises; outside the city, Versailles, Giverny and Disneyland Paris.",
+        "highlights": [
+          "Eiffel Tower",
+          "Louvre",
+          "Orsay",
+          "Montmartre",
+          "Notre-Dame",
+          "Versailles",
+          "Disneyland"
+        ],
+        "seasons": "BBBOOOBBOOBO",
+        "seasonNote": "Lovely all year; spring and September are ideal; December for the Christmas lights."
+      },
+      {
+        "name": "Normandy and Brittany",
+        "description": "Mont-Saint-Michel, the D-Day beaches, Étretat, Honfleur and Giverny; Brittany with Saint-Malo, lighthouses and the Pink Granite Coast.",
+        "highlights": [
+          "Mont-Saint-Michel",
+          "D-Day beaches",
+          "Étretat",
+          "Honfleur",
+          "Saint-Malo"
+        ],
+        "seasons": "DDDBOOOOBDDD",
+        "seasonNote": "May to September; rainy, windy winters."
+      },
+      {
+        "name": "Loire Valley",
+        "description": "The Renaissance châteaux of Chambord, Chenonceau and Amboise with Leonardo's tomb, vineyards and cycle routes.",
+        "highlights": [
+          "Chambord",
+          "Chenonceau",
+          "Amboise",
+          "Clos Lucé",
+          "Villandry"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "April to October; many châteaux have shorter opening hours in winter."
+      },
+      {
+        "name": "Provence",
+        "description": "The lavender fields of the Luberon and Valensole, villages such as Gordes and Roussillon, Avignon, Arles, the Verdon Gorge and the Camargue.",
+        "highlights": [
+          "Valensole",
+          "Gordes",
+          "Avignon",
+          "Arles",
+          "Verdon Gorge",
+          "Camargue"
+        ],
+        "seasons": "DDBOOOOBOBDD",
+        "seasonNote": "Lavender between late June and mid-July; spring and September are ideal; August hot and crowded."
+      },
+      {
+        "name": "Côte d'Azur",
+        "description": "Nice, Antibes, Cannes, Saint-Tropez, the hilltop villages of Èze and Saint-Paul-de-Vence, and Monaco.",
+        "highlights": [
+          "Nice",
+          "Èze",
+          "Saint-Paul-de-Vence",
+          "Cannes",
+          "Saint-Tropez",
+          "Monaco"
+        ],
+        "seasons": "BBBOOOOOOBBB",
+        "seasonNote": "Beach season June to September; mild in winter; in February the carnival and Menton's lemon festival."
+      },
+      {
+        "name": "Alsace and Champagne",
+        "description": "Strasbourg, Colmar and the villages of the wine route; the cellars of Reims and Épernay.",
+        "highlights": [
+          "Strasbourg",
+          "Colmar",
+          "Riquewihr",
+          "Reims",
+          "Épernay"
+        ],
+        "seasons": "DDDBOOOOOBDO",
+        "seasonNote": "May to October; December for Europe's most famous Christmas markets."
+      },
+      {
+        "name": "French Alps",
+        "description": "Chamonix and Mont Blanc, the great ski areas (Val d'Isère, Courchevel, Les 3 Vallées), Annecy and its lake.",
+        "highlights": [
+          "Aiguille du Midi",
+          "Mer de Glace",
+          "Courchevel",
+          "Val d'Isère",
+          "Annecy"
+        ],
+        "seasons": "OOOBDOOOBDDO",
+        "seasonNote": "Skiing from December to April; trekking from June to September."
+      },
+      {
+        "name": "Corsica",
+        "description": "The island of beauty: Bonifacio on its cliffs, the beaches of Palombaggia and Santa Giulia, the Calanques de Piana, Calvi and the GR20 trek.",
+        "highlights": [
+          "Bonifacio",
+          "Palombaggia",
+          "Calanques de Piana",
+          "Scandola",
+          "Calvi"
+        ],
+        "seasons": "XXDBOOOOOBXX",
+        "seasonNote": "Beach season June to September; May and October for sightseeing and trekking."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Seine cruise",
+        "description": "In the evening with the lights of Paris, dinner optional."
+      },
+      {
+        "name": "Loire châteaux by bike",
+        "description": "Along the Loire à Vélo among châteaux and vineyards."
+      },
+      {
+        "name": "Lavender fields",
+        "description": "Between late June and mid-July, at Valensole and Sénanque Abbey."
+      },
+      {
+        "name": "Champagne tasting",
+        "description": "In the historic cellars of Reims and Épernay."
+      },
+      {
+        "name": "Christmas markets in Alsace",
+        "description": "Strasbourg and Colmar in December."
+      },
+      {
+        "name": "Mont-Saint-Michel and the tides",
+        "description": "A visit to the abbey and a guided walk across the bay."
+      },
+      {
+        "name": "Aiguille du Midi",
+        "description": "A cable car up to 3,842 metres facing Mont Blanc."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Paris",
+        "days": 5,
+        "route": "Paris (4), with Versailles",
+        "description": "The classic city break.",
+        "plan": [
+          {
+            "t": "Arrival in Paris",
+            "a": [
+              "volo|Flight from Italy||",
+              "transfer|Transfer to the hotel||Paris",
+              "alloggio|Hotel in the centre|Marais, Saint-Germain or Opéra.|Paris",
+              "attivita|Seine cruise at sunset||Paris"
+            ]
+          },
+          {
+            "t": "Classic Paris",
+            "a": [
+              "attivita|Eiffel Tower with pre-booked ticket||Paris",
+              "attivita|Arc de Triomphe and the Champs-Élysées||Paris",
+              "attivita|Notre-Dame and Île de la Cité||Paris"
+            ]
+          },
+          {
+            "t": "Museums",
+            "a": [
+              "attivita|Louvre|Timed entry.|Paris",
+              "attivita|Musée d'Orsay and Saint-Germain||Paris"
+            ]
+          },
+          {
+            "t": "Versailles",
+            "a": [
+              "treno|RER to Versailles||Versailles",
+              "attivita|Palace and gardens of Versailles||Versailles",
+              "attivita|Montmartre and Sacré-Cœur in the evening||Paris"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "attivita|The Marais and Galeries Lafayette||Paris",
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Normandy, Brittany and the Loire",
+        "days": 9,
+        "route": "Paris (2) → Giverny → Rouen → Étretat and Honfleur (1) → D-Day beaches (1) → Mont-Saint-Michel (1) → Saint-Malo (1) → Loire (2)",
+        "description": "Road trip from May to September.",
+        "plan": [
+          {
+            "t": "Arrival in Paris",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Paris||Paris",
+              "attivita|The Seine and the historic centre||Paris"
+            ]
+          },
+          {
+            "t": "Paris",
+            "a": [
+              "attivita|Eiffel Tower and Louvre||Paris"
+            ]
+          },
+          {
+            "t": "Giverny, Rouen and Étretat",
+            "a": [
+              "attivita|Monet's gardens at Giverny||Giverny",
+              "attivita|Rouen and its cathedral||Rouen",
+              "attivita|Cliffs of Étretat||Étretat",
+              "alloggio|Hotel in Honfleur||Honfleur"
+            ]
+          },
+          {
+            "t": "D-Day beaches",
+            "a": [
+              "attivita|Omaha Beach, Pointe du Hoc and the American cemetery||Normandy",
+              "attivita|Bayeux Tapestry||Bayeux",
+              "alloggio|Hotel in Bayeux||Bayeux"
+            ]
+          },
+          {
+            "t": "Mont-Saint-Michel",
+            "a": [
+              "transfer|Transfer to Mont-Saint-Michel||Mont-Saint-Michel",
+              "attivita|Abbey and high tide||Mont-Saint-Michel",
+              "alloggio|Hotel near the Mont||Mont-Saint-Michel"
+            ]
+          },
+          {
+            "t": "Saint-Malo",
+            "a": [
+              "transfer|Transfer to Saint-Malo||Saint-Malo",
+              "attivita|The corsair city and its walls||Saint-Malo",
+              "ristorante|Crêpes and Breton cider||Saint-Malo",
+              "alloggio|Hotel in Saint-Malo||Saint-Malo"
+            ]
+          },
+          {
+            "t": "Loire Valley",
+            "a": [
+              "transfer|Transfer to the Loire||Loire",
+              "alloggio|Château hotel in the Loire||Loire",
+              "attivita|Château de Chenonceau||Chenonceau"
+            ]
+          },
+          {
+            "t": "Loire",
+            "a": [
+              "attivita|Châteaux of Chambord and Amboise by bike or car||Loire"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "treno|Train to Paris||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Provence and the Côte d'Azur",
+        "days": 8,
+        "route": "Nice (2) → Èze and Monaco → Verdon Gorge → Luberon (2) → Avignon and Arles (2)",
+        "description": "Ideal by car from Italy, in July for the lavender.",
+        "plan": [
+          {
+            "t": "Arrival in Nice",
+            "a": [
+              "volo|Flight from Italy||",
+              "transfer|Car pick-up||Nice",
+              "alloggio|Hotel in Nice||Nice",
+              "attivita|Promenade des Anglais and Vieux Nice||Nice"
+            ]
+          },
+          {
+            "t": "Èze and Monaco",
+            "a": [
+              "attivita|Èze and its exotic garden||Èze",
+              "attivita|Monaco: Prince's Palace and Casino||Monaco"
+            ]
+          },
+          {
+            "t": "Verdon Gorge",
+            "a": [
+              "transfer|Verdon Gorge scenic road||Verdon",
+              "attivita|Lac de Sainte-Croix by pedalo or kayak||Verdon",
+              "alloggio|Hotel in Moustiers-Sainte-Marie||Moustiers"
+            ]
+          },
+          {
+            "t": "Luberon",
+            "a": [
+              "transfer|Transfer to the Luberon||Luberon",
+              "alloggio|Provençal mas in the Luberon||Luberon",
+              "attivita|Valensole lavender (June–July)||Valensole"
+            ]
+          },
+          {
+            "t": "Luberon",
+            "a": [
+              "attivita|Gordes, Roussillon and Sénanque Abbey||Luberon",
+              "attivita|Provençal market||Luberon"
+            ]
+          },
+          {
+            "t": "Avignon",
+            "a": [
+              "transfer|Transfer to Avignon||Avignon",
+              "alloggio|Hotel in Avignon||Avignon",
+              "attivita|Palais des Papes and Pont d'Avignon||Avignon"
+            ]
+          },
+          {
+            "t": "Arles and the Camargue",
+            "a": [
+              "attivita|Roman Arles and Van Gogh sites||Arles",
+              "attivita|Camargue with flamingos and white horses||Camargue"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to Marseille or Nice airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians only need an identity card valid for travel abroad.",
+      "The Louvre, Versailles and the Eiffel Tower have timed tickets: book in advance.",
+      "Lavender blooming varies from year to year: give a range, not an exact date.",
+      "Many French cities have low-emission zones that require a Crit'Air sticker for cars.",
+      "Corsica is easily reached by ferry from Italy (Livorno, Genoa, Savona)."
+    ]
+  },
+  "GR": {
+    "moreDescription": [
+      "Greece is sea and history: Athens with the Acropolis, the Peloponnese with Olympia, Mycenae and Epidaurus, Delphi and the Meteora, and over 200 inhabited islands grouped into archipelagos. The Cyclades (Santorini, Mykonos, Paros, Naxos, Milos) are the most famous and the windiest (the meltemi blows in July–August); the Ionian Islands (Corfu, Kefalonia, Zakynthos, Lefkada) are green with calm seas; Crete and Rhodes have the longest season. The ideal time is late May–June and September, with a warm sea and fewer crowds."
+    ],
+    "morePlaces": [
+      {
+        "name": "Milos",
+        "description": "The island of Sarakiniko's lunar landscapes and coves reachable by boat.",
+        "search": "Sarakiniko"
+      },
+      {
+        "name": "Navagio Beach",
+        "description": "Shipwreck Beach on Zakynthos, seen from the viewpoint or by boat.",
+        "search": "Navagio"
+      },
+      {
+        "name": "Balos",
+        "description": "The turquoise lagoon of western Crete.",
+        "search": "Balos Lagoon"
+      },
+      {
+        "name": "Nafplio",
+        "description": "Greece's first capital, a base for Mycenae and Epidaurus.",
+        "search": "Nafplio"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Athens and Attica",
+        "description": "The Acropolis and its museum, the Plaka, the Agora and the Monastiraki district; the Temple of Poseidon at Cape Sounion at sunset.",
+        "highlights": [
+          "Acropolis",
+          "Acropolis Museum",
+          "Plaka",
+          "Agora",
+          "Cape Sounion"
+        ],
+        "seasons": "BBOOOOBBOOBB",
+        "seasonNote": "Spring and autumn are ideal; July–August very hot."
+      },
+      {
+        "name": "Mainland Greece and the Peloponnese (Delphi, Meteora, Olympia, Mycenae)",
+        "description": "The great archaeological sites and the monasteries perched on the rocks of the Meteora; Nafplio, Monemvasia and the Mani.",
+        "highlights": [
+          "Delphi",
+          "Meteora",
+          "Olympia",
+          "Mycenae",
+          "Epidaurus",
+          "Monemvasia"
+        ],
+        "seasons": "DDBOOOBBOOBD",
+        "seasonNote": "April to October; in summer, visit in the morning."
+      },
+      {
+        "name": "Cyclades (Santorini, Mykonos, Paros, Naxos, Milos)",
+        "description": "White houses and blue domes: Santorini with its caldera and sunsets, glamorous Mykonos, Paros and Naxos with beaches and villages, Milos with its cliffs.",
+        "highlights": [
+          "Oia",
+          "Caldera",
+          "Mykonos",
+          "Naoussa",
+          "Naxos",
+          "Sarakiniko"
+        ],
+        "seasons": "XXDBOOOOOBXX",
+        "seasonNote": "June to September; July–August windy (meltemi) and crowded; many hotels closed from November to March."
+      },
+      {
+        "name": "Crete",
+        "description": "The largest Greek island: the palace of Knossos, Venetian Chania, the beaches of Balos and Elafonissi, the Samaria Gorge and mountain villages.",
+        "highlights": [
+          "Knossos",
+          "Chania",
+          "Balos",
+          "Elafonissi",
+          "Samaria Gorge",
+          "Spinalonga"
+        ],
+        "seasons": "DDDBOOOOOOBD",
+        "seasonNote": "Long season from April–May to October."
+      },
+      {
+        "name": "Ionian Islands (Corfu, Kefalonia, Zakynthos, Lefkada)",
+        "description": "Green islands with turquoise sea: Venetian Corfu, Kefalonia with Myrtos and Melissani cave, Zakynthos with Navagio, Lefkada with Porto Katsiki.",
+        "highlights": [
+          "Corfu",
+          "Myrtos",
+          "Melissani",
+          "Navagio",
+          "Porto Katsiki"
+        ],
+        "seasons": "XXDBOOOOOBXX",
+        "seasonNote": "June to September; rainier than the Cyclades in winter, but less windy in summer."
+      },
+      {
+        "name": "Dodecanese and Rhodes",
+        "description": "Rhodes with the Knights' old town and Lindos, Kos, Patmos and Symi with its colourful houses.",
+        "highlights": [
+          "Rhodes Town",
+          "Lindos",
+          "Symi",
+          "Patmos",
+          "Kos"
+        ],
+        "seasons": "DDDBOOOOOOBD",
+        "seasonNote": "May to October; Rhodes has one of the longest seasons."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Sunset in Oia",
+        "description": "Santorini's ritual, or by catamaran in the caldera."
+      },
+      {
+        "name": "Island hopping by ferry",
+        "description": "Around the Cyclades, combining 2–4 islands."
+      },
+      {
+        "name": "Meteora at dawn",
+        "description": "A visit to the hanging monasteries and sunset from the viewpoints."
+      },
+      {
+        "name": "Samaria Gorge",
+        "description": "A 16 km hike down to the sea, from May to October."
+      },
+      {
+        "name": "Boat trips on Milos or Zakynthos",
+        "description": "To reach beaches and caves accessible only from the sea."
+      },
+      {
+        "name": "Greek cuisine",
+        "description": "Seaside tavernas, cookery classes and Santorini wine tastings."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Athens and the Cyclades",
+        "days": 10,
+        "route": "Athens (2) → Mykonos (3) → Santorini (4)",
+        "description": "The best-selling combination, from June to September.",
+        "plan": [
+          {
+            "t": "Arrival in Athens",
+            "a": [
+              "volo|Flight from Italy||",
+              "transfer|Transfer to the hotel||Athens",
+              "alloggio|Hotel in the Plaka||Athens",
+              "attivita|Plaka and Monastiraki||Athens"
+            ]
+          },
+          {
+            "t": "Athens",
+            "a": [
+              "attivita|Acropolis and Acropolis Museum||Athens",
+              "attivita|Cape Sounion at sunset||Sounion"
+            ]
+          },
+          {
+            "t": "Mykonos",
+            "a": [
+              "traghetto|Fast ferry to Mykonos||Mykonos",
+              "alloggio|Hotel on Mykonos||Mykonos",
+              "attivita|Little Venice and the windmills at sunset||Mykonos"
+            ]
+          },
+          {
+            "t": "Mykonos",
+            "a": [
+              "attivita|Psarou and Paradise beaches||Mykonos"
+            ]
+          },
+          {
+            "t": "Delos",
+            "a": [
+              "traghetto|Excursion to Delos||Delos"
+            ]
+          },
+          {
+            "t": "Santorini",
+            "a": [
+              "traghetto|Ferry to Santorini||Santorini",
+              "alloggio|Caldera-view hotel in Fira or Imerovigli||Santorini",
+              "attivita|Fira and the caldera walk||Santorini"
+            ]
+          },
+          {
+            "t": "Santorini",
+            "a": [
+              "traghetto|Caldera cruise with a stop at the hot springs||Santorini"
+            ]
+          },
+          {
+            "t": "Santorini",
+            "a": [
+              "attivita|Akrotiri and Red Beach||Santorini",
+              "attivita|Assyrtiko wine tasting||Santorini"
+            ]
+          },
+          {
+            "t": "Santorini",
+            "a": [
+              "attivita|Oia at sunset||Oia"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Classical Greece",
+        "days": 8,
+        "route": "Athens (2) → Corinth → Mycenae → Epidaurus → Nafplio (1) → Olympia (1) → Delphi (1) → Meteora (1)",
+        "description": "Archaeological tour by coach or car, from April to October.",
+        "plan": [
+          {
+            "t": "Arrival in Athens",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Athens||Athens",
+              "attivita|Plaka||Athens"
+            ]
+          },
+          {
+            "t": "Athens",
+            "a": [
+              "attivita|Acropolis and Acropolis Museum||Athens"
+            ]
+          },
+          {
+            "t": "Peloponnese",
+            "a": [
+              "attivita|Corinth Canal||Corinth",
+              "attivita|Mycenae and the Tomb of Agamemnon||Mycenae",
+              "attivita|Theatre of Epidaurus||Epidaurus",
+              "alloggio|Hotel in Nafplio||Nafplio"
+            ]
+          },
+          {
+            "t": "Olympia",
+            "a": [
+              "transfer|Transfer to Olympia||Olympia",
+              "attivita|Olympia site and ancient stadium||Olympia",
+              "alloggio|Hotel in Olympia||Olympia"
+            ]
+          },
+          {
+            "t": "Delphi",
+            "a": [
+              "transfer|Rio–Antirrio Bridge towards Delphi||Delphi",
+              "attivita|Sanctuary of Apollo||Delphi",
+              "alloggio|Hotel in Delphi||Delphi"
+            ]
+          },
+          {
+            "t": "Meteora",
+            "a": [
+              "transfer|Transfer to Kalambaka||Meteora",
+              "alloggio|Hotel in Kalambaka||Kalambaka",
+              "attivita|Meteora monasteries at sunset||Meteora"
+            ]
+          },
+          {
+            "t": "Back to Athens",
+            "a": [
+              "attivita|Morning visit to the monasteries||Meteora",
+              "transfer|Return to Athens||Athens"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Crete road trip",
+        "days": 9,
+        "route": "Heraklion (2) → Rethymno (1) → Chania (3) → Elounda (2)",
+        "description": "The great island by car.",
+        "plan": [
+          {
+            "t": "Arrival in Heraklion",
+            "a": [
+              "volo|Flight from Italy||",
+              "transfer|Car pick-up||Heraklion",
+              "alloggio|Hotel in Heraklion||Heraklion"
+            ]
+          },
+          {
+            "t": "Knossos",
+            "a": [
+              "attivita|Palace of Knossos and Archaeological Museum||Heraklion"
+            ]
+          },
+          {
+            "t": "Rethymno",
+            "a": [
+              "transfer|Transfer to Rethymno||Rethymno",
+              "alloggio|Hotel in Rethymno||Rethymno",
+              "attivita|Fortress and Venetian town||Rethymno"
+            ]
+          },
+          {
+            "t": "Chania",
+            "a": [
+              "transfer|Transfer to Chania||Chania",
+              "alloggio|Hotel on the Venetian harbour||Chania",
+              "attivita|Venetian harbour and lighthouse||Chania"
+            ]
+          },
+          {
+            "t": "Balos",
+            "a": [
+              "traghetto|Balos and Gramvousa by boat||Balos"
+            ]
+          },
+          {
+            "t": "Samaria Gorge",
+            "a": [
+              "attivita|Samaria Gorge hike|16 km, from May to October.|Samaria"
+            ]
+          },
+          {
+            "t": "Elounda",
+            "a": [
+              "transfer|Transfer to Elounda||Elounda",
+              "alloggio|Resort in Elounda||Elounda",
+              "attivita|Spinalonga island||Spinalonga"
+            ]
+          },
+          {
+            "t": "Elounda",
+            "a": [
+              "attivita|Beach time and Agios Nikolaos||Elounda"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians only need an identity card valid for travel abroad.",
+      "The July–August meltemi can cause ferry cancellations: leave a margin before the return flight.",
+      "Santorini and Mykonos are expensive in high season: Paros, Naxos and Milos offer better value for money.",
+      "There is a tourist tax (higher in Santorini and Mykonos in high season) and a fee for cruise passengers.",
+      "Acropolis tickets are timed: book early morning slots."
+    ]
+  },
+  "HR": {
+    "moreDescription": [
+      "Croatia is one of Italians' favourite beach destinations, reachable by car, ferry or plane. The Dalmatian coast with Split, the islands (Hvar, Brač, Korčula, Vis) and Dubrovnik is the best-known part; Istria offers Venetian towns and great food; inland are the Plitvice Lakes and Zagreb. The sea is at its best from June to September, but July and August are crowded: June and September are the golden months."
+    ],
+    "morePlaces": [
+      {
+        "name": "Korčula Island",
+        "description": "A fortified medieval town and vineyards, said by tradition to be Marco Polo's birthplace.",
+        "search": "Korčula"
+      },
+      {
+        "name": "Zlatni Rat",
+        "description": "The horn-shaped beach at Bol, on the island of Brač.",
+        "search": "Zlatni Rat"
+      },
+      {
+        "name": "Vis Island and the Blue Cave",
+        "description": "The wildest island and the cave on Biševo.",
+        "search": "Biševo Blue Cave"
+      },
+      {
+        "name": "Zagreb",
+        "description": "The Central European capital, with one of Europe's finest Advent markets.",
+        "search": "Zagreb"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Istria and Kvarner",
+        "description": "Rovinj, Poreč with the Euphrasian Basilica, Pula with its Roman arena, inland villages with truffles and olive oil; Opatija and the islands of Krk and Lošinj.",
+        "highlights": [
+          "Rovinj",
+          "Poreč",
+          "Pula Arena",
+          "Motovun",
+          "Opatija",
+          "Lošinj"
+        ],
+        "seasons": "XXDBOOOOOBXX",
+        "seasonNote": "Beach season June to September; autumn for white truffles."
+      },
+      {
+        "name": "Northern Dalmatia (Zadar, Šibenik, Kornati, Krka)",
+        "description": "Zadar with its sea organ, Šibenik and its cathedral, the Krka waterfalls and the Kornati archipelago.",
+        "highlights": [
+          "Zadar",
+          "Sea organ",
+          "Šibenik",
+          "Krka",
+          "Kornati"
+        ],
+        "seasons": "XXDBOOOOOBXX",
+        "seasonNote": "May to October."
+      },
+      {
+        "name": "Central Dalmatia and islands (Split, Hvar, Brač, Vis)",
+        "description": "Split with Diocletian's Palace, Trogir, the islands of Hvar, Brač and Vis, Biokovo Nature Park and the Makarska Riviera.",
+        "highlights": [
+          "Diocletian's Palace",
+          "Trogir",
+          "Hvar",
+          "Zlatni Rat",
+          "Vis",
+          "Makarska"
+        ],
+        "seasons": "XXDBOOOOOBXX",
+        "seasonNote": "June to September; July–August crowded."
+      },
+      {
+        "name": "Dubrovnik and the south",
+        "description": "The 'pearl of the Adriatic' with its walls, the Elaphiti Islands, Korčula and the Pelješac peninsula with the oysters of Ston.",
+        "highlights": [
+          "Dubrovnik city walls",
+          "Mount Srđ",
+          "Elaphiti Islands",
+          "Korčula",
+          "Ston"
+        ],
+        "seasons": "DDBOOOBBOOBD",
+        "seasonNote": "April to October; July–August hot and crowded with cruise passengers."
+      },
+      {
+        "name": "Inland (Plitvice, Zagreb)",
+        "description": "The sixteen Plitvice Lakes linked by waterfalls, and Zagreb with its old town.",
+        "highlights": [
+          "Plitvice Lakes",
+          "Zagreb",
+          "Rastoke"
+        ],
+        "seasons": "DDDBOOOOOODO",
+        "seasonNote": "Spring and autumn for Plitvice (crowded in summer); December for Advent in Zagreb."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Walking Dubrovnik's walls",
+        "description": "Early in the morning or at sunset, before or after the cruise crowds."
+      },
+      {
+        "name": "Island hopping by catamaran",
+        "description": "Between Split, Hvar, Brač and Korčula."
+      },
+      {
+        "name": "Gulet cruise",
+        "description": "A week by boat among the Dalmatian islands, with cabins and lunch on board."
+      },
+      {
+        "name": "Plitvice Lakes",
+        "description": "Boardwalks among turquoise lakes and waterfalls, with timed tickets."
+      },
+      {
+        "name": "Truffles in Istria",
+        "description": "Truffle hunting and lunch in Motovun."
+      },
+      {
+        "name": "Kayaking in Dubrovnik",
+        "description": "Around the walls to the island of Lokrum."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Croatia",
+        "days": 9,
+        "route": "Zagreb (1) → Plitvice (1) → Zadar (1) → Split (2) → Hvar (1) → Dubrovnik (2)",
+        "description": "Fly & drive or tour, from May to October.",
+        "plan": [
+          {
+            "t": "Arrival in Zagreb",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Zagreb||Zagreb",
+              "attivita|Upper Town and Museum of Broken Relationships||Zagreb"
+            ]
+          },
+          {
+            "t": "Plitvice",
+            "a": [
+              "transfer|Transfer to Plitvice||Plitvice",
+              "attivita|Plitvice Lakes|Boardwalks across 16 lakes and waterfalls.|Plitvice",
+              "alloggio|Hotel near the park||Plitvice"
+            ]
+          },
+          {
+            "t": "Zadar",
+            "a": [
+              "transfer|Transfer to Zadar||Zadar",
+              "alloggio|Hotel in Zadar||Zadar",
+              "attivita|Sea Organ and Greeting to the Sun||Zadar"
+            ]
+          },
+          {
+            "t": "Split",
+            "a": [
+              "transfer|Transfer to Split with a stop at Krka||Split",
+              "alloggio|Hotel in Split||Split",
+              "attivita|Diocletian's Palace||Split"
+            ]
+          },
+          {
+            "t": "Split",
+            "a": [
+              "attivita|Trogir and Split's Riva||Trogir"
+            ]
+          },
+          {
+            "t": "Hvar",
+            "a": [
+              "traghetto|Catamaran to Hvar||Hvar",
+              "alloggio|Hotel on Hvar||Hvar",
+              "attivita|Spanish Fortress and main square||Hvar"
+            ]
+          },
+          {
+            "t": "Dubrovnik",
+            "a": [
+              "traghetto|Catamaran to Dubrovnik||Dubrovnik",
+              "alloggio|Hotel in Dubrovnik||Dubrovnik",
+              "attivita|Dubrovnik city walls||Dubrovnik"
+            ]
+          },
+          {
+            "t": "Dubrovnik",
+            "a": [
+              "attivita|Srđ cable car and Lokrum island||Dubrovnik"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Dalmatian islands",
+        "days": 8,
+        "route": "Split (2) → Brač (2) → Hvar (2) → Korčula (1)",
+        "description": "Sea and islands by ferry and catamaran.",
+        "plan": [
+          {
+            "t": "Arrival in Split",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Split||Split",
+              "attivita|Diocletian's Palace||Split"
+            ]
+          },
+          {
+            "t": "Split",
+            "a": [
+              "attivita|Trogir and beaches||Split"
+            ]
+          },
+          {
+            "t": "Brač",
+            "a": [
+              "traghetto|Ferry to Brač||Brač",
+              "alloggio|Hotel in Bol||Bol",
+              "attivita|Zlatni Rat||Bol"
+            ]
+          },
+          {
+            "t": "Brač",
+            "a": [
+              "attivita|Blaca Monastery and Vidova Gora||Brač"
+            ]
+          },
+          {
+            "t": "Hvar",
+            "a": [
+              "traghetto|Catamaran to Hvar||Hvar",
+              "alloggio|Hotel on Hvar||Hvar",
+              "attivita|Hvar town and fortress||Hvar"
+            ]
+          },
+          {
+            "t": "Hvar",
+            "a": [
+              "traghetto|Pakleni Islands by boat||Hvar"
+            ]
+          },
+          {
+            "t": "Korčula",
+            "a": [
+              "traghetto|Catamaran to Korčula||Korčula",
+              "alloggio|Hotel on Korčula||Korčula",
+              "attivita|Old town and Marco Polo's house||Korčula"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "traghetto|Catamaran to Split or Dubrovnik||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Istria and Kvarner",
+        "days": 7,
+        "route": "Rovinj (3) → Poreč and Motovun (1) → Opatija (2)",
+        "description": "Venetian towns, truffles and sea a few hours from Italy; great by car.",
+        "plan": [
+          {
+            "t": "Rovinj",
+            "a": [
+              "transfer|Arrival in Istria by car||Rovinj",
+              "alloggio|Hotel in Rovinj||Rovinj",
+              "attivita|Old town and St Euphemia's Church||Rovinj"
+            ]
+          },
+          {
+            "t": "Rovinj",
+            "a": [
+              "traghetto|Rovinj islands and the Lim Channel||Rovinj"
+            ]
+          },
+          {
+            "t": "Inland Istria",
+            "a": [
+              "attivita|Grožnjan and Motovun with truffles||Istria"
+            ]
+          },
+          {
+            "t": "Poreč and Motovun",
+            "a": [
+              "attivita|Euphrasian Basilica in Poreč||Poreč",
+              "alloggio|Hotel in Motovun or Poreč||Poreč"
+            ]
+          },
+          {
+            "t": "Opatija",
+            "a": [
+              "transfer|Transfer to Opatija||Opatija",
+              "alloggio|Hotel in Opatija||Opatija",
+              "attivita|Franz Joseph seafront promenade||Opatija"
+            ]
+          },
+          {
+            "t": "Kvarner",
+            "a": [
+              "attivita|Krk island or Učka Nature Park||Kvarner"
+            ]
+          },
+          {
+            "t": "Return",
+            "a": [
+              "transfer|Drive home||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians only need an identity card; Croatia is in the euro area and Schengen.",
+      "Ferries from Italy: Ancona–Split, Ancona–Zadar, Bari–Dubrovnik.",
+      "In high season book car ferries and Plitvice tickets in advance.",
+      "Many beaches are pebbly or rocky: recommend water shoes.",
+      "Dubrovnik limits cruise passenger numbers: avoid days with several ships in port."
+    ]
+  },
+  "GB": {
+    "moreDescription": [
+      "The United Kingdom comprises England, Scotland, Wales and Northern Ireland. London is the main city-break destination, with free museums, theatres and shopping; outside the city are Oxford, Cambridge, Bath, Stonehenge and the Cotswolds; the south-west with Cornwall and Devon; the Lake District; and Scotland with Edinburgh and the Highlands. The climate is mild and changeable: the best season runs from May to September, with very long days in June; December is in high demand for London at Christmas."
+    ],
+    "morePlaces": [
+      {
+        "name": "Bath",
+        "description": "The Roman baths and Georgian architecture.",
+        "search": "Roman Baths"
+      },
+      {
+        "name": "Isle of Skye",
+        "description": "Dramatic Hebridean landscapes with the Old Man of Storr and the Quiraing.",
+        "search": "Isle of Skye"
+      },
+      {
+        "name": "Lake District",
+        "description": "Lakes and fells in the north of England, Beatrix Potter country.",
+        "search": "Lake District"
+      },
+      {
+        "name": "Cornwall",
+        "description": "Cliffs, fishing villages such as St Ives and the castle of St Michael's Mount.",
+        "search": "St Michael's Mount"
+      }
+    ],
+    "areas": [
+      {
+        "name": "London",
+        "description": "Buckingham Palace, Westminster, the Tower of London, the British Museum, the National Gallery, Tate Modern, Camden, Notting Hill, West End musicals and Harry Potter at the Warner Bros. studios.",
+        "highlights": [
+          "Westminster",
+          "Tower of London",
+          "British Museum",
+          "Tate Modern",
+          "West End",
+          "Harry Potter studios"
+        ],
+        "seasons": "BBBOOOOOOBBO",
+        "seasonNote": "Lovely all year; May–September drier; December for the Christmas lights."
+      },
+      {
+        "name": "Southern England (Oxford, Cambridge, Bath, Stonehenge, Cotswolds)",
+        "description": "University cities, Roman baths, the stone circle of Stonehenge and the golden-stone villages of the Cotswolds.",
+        "highlights": [
+          "Oxford",
+          "Cambridge",
+          "Bath",
+          "Stonehenge",
+          "Cotswolds",
+          "Windsor"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "April to October."
+      },
+      {
+        "name": "South-west (Cornwall, Devon)",
+        "description": "Cliffs, surf beaches, fishing villages and gardens.",
+        "highlights": [
+          "St Ives",
+          "St Michael's Mount",
+          "Land's End",
+          "Eden Project",
+          "Dartmoor"
+        ],
+        "seasons": "DDDBOOOOBDDD",
+        "seasonNote": "May to September."
+      },
+      {
+        "name": "Northern England (York, Lake District, Liverpool, Manchester)",
+        "description": "Medieval York, the Lake District, the Beatles' Liverpool and football-mad Manchester.",
+        "highlights": [
+          "York",
+          "Lake District",
+          "Liverpool",
+          "Manchester",
+          "Hadrian's Wall"
+        ],
+        "seasons": "DDDBOOOOBDDD",
+        "seasonNote": "May to September."
+      },
+      {
+        "name": "Scotland (Edinburgh, Highlands, Skye)",
+        "description": "Edinburgh with its castle and the Royal Mile; the Highlands with Loch Ness, Glencoe and whisky distilleries; the Isle of Skye.",
+        "highlights": [
+          "Edinburgh Castle",
+          "Royal Mile",
+          "Loch Ness",
+          "Glencoe",
+          "Skye",
+          "Distilleries"
+        ],
+        "seasons": "DDDBOOOOBDDB",
+        "seasonNote": "May to September; the Edinburgh Festival in August; Hogmanay at the end of December; midges in the Highlands in summer."
+      },
+      {
+        "name": "Wales and Northern Ireland",
+        "description": "Castles and Snowdonia National Park in Wales; Belfast with Titanic Belfast and the Giant's Causeway in Northern Ireland.",
+        "highlights": [
+          "Snowdonia",
+          "Conwy",
+          "Titanic Belfast",
+          "Giant's Causeway",
+          "Dark Hedges"
+        ],
+        "seasons": "DDDBOOOOBDDD",
+        "seasonNote": "May to September."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "West End musical",
+        "description": "A show in London, to be booked before departure."
+      },
+      {
+        "name": "Harry Potter studios",
+        "description": "The Warner Bros. tour near London, with timed tickets."
+      },
+      {
+        "name": "Afternoon tea",
+        "description": "Tea and scones in a grand hotel or a country tearoom."
+      },
+      {
+        "name": "Jacobite steam train",
+        "description": "The Harry Potter train over the Glenfinnan Viaduct, from April to October."
+      },
+      {
+        "name": "Whisky distillery tour",
+        "description": "In Speyside or on the island of Islay."
+      },
+      {
+        "name": "Premier League football",
+        "description": "A match in a historic stadium (tickets are hard to get)."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "London",
+        "days": 5,
+        "route": "London (4)",
+        "description": "City break with museums, musicals and shopping.",
+        "plan": [
+          {
+            "t": "Arrival in London",
+            "a": [
+              "volo|Flight from Italy||",
+              "transfer|Heathrow or Gatwick Express train||London",
+              "alloggio|Hotel in the centre||London",
+              "attivita|South Bank and the London Eye||London"
+            ]
+          },
+          {
+            "t": "Royal London",
+            "a": [
+              "attivita|Buckingham Palace and the Changing of the Guard||London",
+              "attivita|Westminster and Big Ben||London",
+              "attivita|Covent Garden||London"
+            ]
+          },
+          {
+            "t": "Museums",
+            "a": [
+              "attivita|British Museum||London",
+              "attivita|National Gallery and Trafalgar Square||London",
+              "attivita|West End musical||London"
+            ]
+          },
+          {
+            "t": "Tower and markets",
+            "a": [
+              "attivita|Tower of London and Tower Bridge||London",
+              "attivita|Borough Market and Camden||London"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Southern England",
+        "days": 8,
+        "route": "London (3) → Windsor → Oxford (1) → Cotswolds (1) → Bath (1) → Stonehenge → London",
+        "description": "Fly & drive or coach tour.",
+        "plan": [
+          {
+            "t": "Arrival in London",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in London||London",
+              "attivita|Westminster and South Bank||London"
+            ]
+          },
+          {
+            "t": "London",
+            "a": [
+              "attivita|Tower of London and British Museum||London"
+            ]
+          },
+          {
+            "t": "London",
+            "a": [
+              "attivita|Notting Hill, Hyde Park and Kensington||London"
+            ]
+          },
+          {
+            "t": "Windsor and Oxford",
+            "a": [
+              "attivita|Windsor Castle||Windsor",
+              "attivita|Oxford and its colleges||Oxford",
+              "alloggio|Hotel in Oxford||Oxford"
+            ]
+          },
+          {
+            "t": "Cotswolds",
+            "a": [
+              "attivita|Cotswolds villages: Bibury and Castle Combe||Cotswolds",
+              "alloggio|Inn in the Cotswolds||Cotswolds"
+            ]
+          },
+          {
+            "t": "Bath",
+            "a": [
+              "attivita|Roman Baths and the Royal Crescent||Bath",
+              "alloggio|Hotel in Bath||Bath"
+            ]
+          },
+          {
+            "t": "Stonehenge",
+            "a": [
+              "attivita|Stonehenge||Stonehenge",
+              "transfer|Return to London||London"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Scotland",
+        "days": 9,
+        "route": "Edinburgh (3) → Highlands and Loch Ness (2) → Skye (2) → Glasgow (1)",
+        "description": "Castles, lochs and whisky, from May to September.",
+        "plan": [
+          {
+            "t": "Arrival in Edinburgh",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Edinburgh||Edinburgh",
+              "attivita|Royal Mile||Edinburgh"
+            ]
+          },
+          {
+            "t": "Edinburgh",
+            "a": [
+              "attivita|Edinburgh Castle||Edinburgh",
+              "attivita|Holyrood and Arthur's Seat||Edinburgh"
+            ]
+          },
+          {
+            "t": "Edinburgh",
+            "a": [
+              "attivita|New Town and a whisky distillery||Edinburgh"
+            ]
+          },
+          {
+            "t": "Highlands",
+            "a": [
+              "transfer|Transfer to the Highlands via Glencoe||Highlands",
+              "attivita|Glencoe||Glencoe",
+              "alloggio|Hotel near Loch Ness||Loch Ness"
+            ]
+          },
+          {
+            "t": "Loch Ness",
+            "a": [
+              "traghetto|Loch Ness cruise and Urquhart Castle||Loch Ness"
+            ]
+          },
+          {
+            "t": "Skye",
+            "a": [
+              "transfer|Transfer to Skye via Eilean Donan||Skye",
+              "alloggio|Hotel in Portree||Skye",
+              "attivita|Old Man of Storr||Skye"
+            ]
+          },
+          {
+            "t": "Skye",
+            "a": [
+              "attivita|Fairy Pools and the Quiraing||Skye"
+            ]
+          },
+          {
+            "t": "Glasgow",
+            "a": [
+              "transfer|Transfer to Glasgow||Glasgow",
+              "alloggio|Hotel in Glasgow||Glasgow",
+              "attivita|Cathedral and Kelvingrove||Glasgow"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Since Brexit a passport is required (an identity card is not enough), plus the ETA electronic travel authorisation, applied for online.",
+      "Driving is on the left; it is best to pick up hire cars outside London.",
+      "Many of London's big museums are free, while attractions such as the Tower or the London Eye should be booked.",
+      "The pound is the currency: cards are accepted everywhere, even for small amounts.",
+      "Sockets are type G: an adapter is needed."
+    ]
+  }
+}
