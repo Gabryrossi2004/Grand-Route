@@ -1,7 +1,8 @@
 // Guida Italia della libreria in inglese: stesse chiavi e stessa struttura di src/data/italia.
 // Una regione che manca qui si mostra in italiano.
 import type { ItalyRegion } from "@/lib/italyLibrary";
+import f_nord_ovest from "./nord-ovest.json";
 
-const FILES: Record<string, unknown>[] = [];
+const FILES: Record<string, unknown>[] = [f_nord_ovest];
 
 export const ITALY_REGIONS_EN = Object.assign({}, ...FILES) as Record<string, ItalyRegion>;

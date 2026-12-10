@@ -1,0 +1,1624 @@
+{
+  "piemonte": {
+    "name": "Piedmont",
+    "tagline": "Royal residences, Barolo hills and Alpine peaks: Italy at its most elegant and least crowded.",
+    "description": [
+      "Piedmont is a region of composed contrasts: Turin, Italy's first capital, with its arcades and historic cafés; the vine-covered hills of the Langhe, Roero and Monferrato, a UNESCO World Heritage Site; and a crown of Alps stretching from Monviso to Monte Rosa. It is a refined, understated destination that rewards travellers looking for quality rather than crowds.",
+      "Must-sees: the Savoy Residences (the Reggia di Venaria, Stupinigi, Racconigi Castle), the Egyptian Museum and the Mole Antonelliana in Turin, the villages of Barolo, La Morra and Neive, Alba with its truffle market, Lake Maggiore with the Borromean Islands and Lake Orta, and the Sacra di San Michele perched above the Susa Valley.",
+      "The most requested experiences revolve around food and wine: tastings in the cellars of Barolo and Barbaresco, white truffle hunting in autumn, Michelin-starred dinners among the hills. In winter the Olympic valleys (Sestriere, Bardonecchia) offer skiing; in summer, trekking in the Gran Paradiso and Alta Valsesia parks.",
+      "Ideal for couples, wine and food lovers, cultural trips and high-end incentives. Recommended length: 4-7 days between Turin and the Langhe; it pairs well with Liguria (1h30 by road) or the Lombard lakes. The golden season is autumn, between the grape harvest and the Alba Truffle Fair.",
+      "Piedmont sells above all on taste and landscape: the Langhe, Roero and Monferrato (UNESCO) with Barolo, Barbaresco and Alba white truffle in autumn, Turin with the Egyptian Museum and the Savoy residences, Lake Maggiore and Lake Orta. It is perfect for couples, wine lovers and coach groups; demand is very high in autumn and farm stays in the Langhe must be booked well in advance."
+    ],
+    "facts": {
+      "capoluogo": "Turin",
+      "aeroporti": "Turin Caselle (TRN), Cuneo Levaldigi (CUF); Milan Malpensa is convenient for the Novara area and Lake Maggiore",
+      "comeArrivare": "High-speed rail Milan–Turin in 50 minutes, Rome–Turin in about 4h30; A4, A6 and A21 motorways",
+      "periodo": "September-November for the grape harvest and truffles; May-June for the lakes and hills; December-March for skiing",
+      "clima": "Continental: cold, foggy winters on the plain and hot summers; cool in the mountains even in August",
+      "unesco": "Savoy Residences, Vineyard Landscapes of the Langhe-Roero and Monferrato, Sacri Monti, Ivrea industrial city, prehistoric pile dwellings",
+      "prodotti": "Barolo, Barbaresco, Barbera, Moscato d'Asti; Alba white truffle, PGI hazelnuts, Castelmagno cheese, gianduiotti chocolates"
+    },
+    "places": [
+      {
+        "name": "Egyptian Museum, Turin",
+        "description": "The world's most important Egyptian collection after Cairo's, in a modern layout.",
+        "search": "Museo Egizio Torino"
+      },
+      {
+        "name": "Reggia di Venaria",
+        "description": "Baroque Savoy palace with monumental gardens, a few kilometres from Turin.",
+        "search": "Reggia di Venaria Reale"
+      },
+      {
+        "name": "Barolo and La Morra",
+        "description": "Hilltop villages among the Nebbiolo vineyards, with castles, wine bars and viewpoints over the vines.",
+        "search": "La Morra Langhe"
+      },
+      {
+        "name": "Borromean Islands",
+        "description": "Isola Bella and Isola Madre on Lake Maggiore: palaces and Italian gardens on the water.",
+        "search": "Isole Borromee"
+      },
+      {
+        "name": "Sacra di San Michele",
+        "description": "Thousand-year-old abbey perched on a peak at the mouth of the Susa Valley, a symbol of Piedmont.",
+        "search": "Sacra di San Michele"
+      },
+      {
+        "name": "Lake Orta and Orta San Giulio",
+        "description": "A small, romantic lake with a village facing the island of San Giulio.",
+        "search": "Orta San Giulio"
+      }
+    ],
+    "experiences": [
+      "Barolo and Barbaresco tastings in historic cellars and with young producers",
+      "White truffle hunting with a trifolau and his dog, from October to December",
+      "Tour of Turin's historic cafés with bicerin and chocolate",
+      "Lake Maggiore cruise between Stresa and the Borromean Islands",
+      "Trekking or e-biking through the hazelnut groves of the Alta Langa"
+    ],
+    "food": [
+      "Vitello tonnato, Alba-style raw beef and agnolotti del plin",
+      "Tajarin with white truffle and beef braised in Barolo",
+      "Bagna cauda, the winter ritual of vegetables dipped in a garlic and anchovy sauce",
+      "Bicerin, gianduiotti and hazelnut cake"
+    ],
+    "gettingAround": [
+      "Turin is best seen on foot and by metro and tram; the royal residences are reached by car or shuttle",
+      "For the Langhe and Monferrato you need a car or a driver: local trains do not serve the villages",
+      "The lakes can be reached by train from Milan and Turin, then by scheduled ferries"
+    ],
+    "tips": [
+      "The best wineries must be booked in advance, especially in October",
+      "In autumn expect morning fog on the hills: drive carefully",
+      "The Alba Truffle Fair takes place at weekends from October to early December"
+    ],
+    "zones": [
+      {
+        "id": "torino",
+        "name": "Turin and the Savoy Residences",
+        "lat": 45.07,
+        "lon": 7.68,
+        "tagline": "Baroque capital, world-class museums and the palaces of the House of Savoy.",
+        "description": [
+          "Turin is an elegant and surprising city: 18 kilometres of arcades, Baroque squares such as Piazza San Carlo and Piazza Castello, historic cafés and a lively food scene. The Egyptian Museum, the Cinema Museum inside the Mole Antonelliana and the Royal Museums alone justify two days.",
+          "Around the city lies the Savoy 'crown of delights': the Reggia di Venaria and its gardens, the Stupinigi Hunting Lodge, and the castles of Racconigi and Rivoli. On the hills, the Basilica of Superga offers the best view over the city and the Alps."
+        ],
+        "highlights": [
+          {
+            "name": "Mole Antonelliana",
+            "description": "The city's symbol, home to the National Cinema Museum and a panoramic lift.",
+            "search": "Mole Antonelliana"
+          },
+          {
+            "name": "Royal Museums",
+            "description": "Royal Palace, Armoury and Galleria Sabauda in a single route.",
+            "search": "Musei Reali Torino"
+          },
+          {
+            "name": "Stupinigi Hunting Lodge",
+            "description": "Juvarra's masterpiece, the Savoy hunting and party residence.",
+            "search": "Palazzina di caccia di Stupinigi"
+          },
+          {
+            "name": "Basilica of Superga",
+            "description": "Juvarra's basilica on the hill, with views over Turin and the Alpine arc.",
+            "search": "Basilica di Superga"
+          }
+        ],
+        "experiences": [
+          "Turin-style aperitivo in a historic café on Via Po",
+          "Private visit to the Egyptian Museum with an Egyptologist",
+          "Tour of the Quadrilatero Romano and the Porta Palazzo market"
+        ],
+        "idealFor": "Cultural weekends, group trips and incentives; 2-3 days, to combine with the Langhe",
+        "bestPeriod": "All year round; December for the Luci d'Artista light festival"
+      },
+      {
+        "id": "langhe-roero",
+        "name": "Langhe and Roero",
+        "lat": 44.62,
+        "lon": 8.0,
+        "tagline": "The hills of Barolo and truffles, a UNESCO World Heritage Site.",
+        "description": [
+          "A sea of vine-covered hills dotted with castles and villages: Barolo, La Morra, Serralunga, Monforte, Barbaresco and Neive. This is the home of some of the world's most famous red wines and, in autumn, of the Alba white truffle. Alba is the main town, with medieval towers and gourmet food shops.",
+          "Across the Tanaro river, the Roero offers wilder landscapes, with its sandstone Rocche and white Arneis wines. Further south the Alta Langa becomes a land of hazelnut groves and woods. Michelin-starred restaurants, farm stays and boutique hotels among the vines make the area perfect for slow stays."
+        ],
+        "highlights": [
+          {
+            "name": "Barolo and the WiMu",
+            "description": "The village of the 'king of wines', with the wine museum inside Falletti Castle.",
+            "search": "Barolo (Italia)"
+          },
+          {
+            "name": "La Morra",
+            "description": "The most famous viewpoint in the Langhe, overlooking all the vineyards.",
+            "search": "La Morra"
+          },
+          {
+            "name": "Alba",
+            "description": "City of a hundred towers and capital of the white truffle.",
+            "search": "Alba (Italia)"
+          },
+          {
+            "name": "Neive and Barbaresco",
+            "description": "Among Italy's most beautiful villages, in the heart of the Barbaresco area.",
+            "search": "Neive"
+          },
+          {
+            "name": "Grinzane Cavour",
+            "description": "Castle with a regional wine shop, linked to Count Cavour.",
+            "search": "Castello di Grinzane Cavour"
+          }
+        ],
+        "experiences": [
+          "Vertical Barolo tasting at a winery",
+          "Truffle hunting with a trifolau",
+          "Lunch at a Michelin-starred restaurant among the vines",
+          "E-bike ride along the ridges"
+        ],
+        "idealFor": "Couples, wine and food lovers, discerning small groups; 3-4 days",
+        "bestPeriod": "September-November (grape harvest and truffles); May-June"
+      },
+      {
+        "id": "monferrato",
+        "name": "Monferrato",
+        "lat": 45.0,
+        "lon": 8.35,
+        "tagline": "Gentle hills, castles and 'infernot' cellars carved into the rock.",
+        "description": [
+          "Less known than the Langhe and therefore more authentic, the Monferrato is a succession of hills with castles, Romanesque parish churches and vineyards of Barbera, Grignolino and Moscato. Casale Monferrato, Asti and Nizza Monferrato are the main towns, each with a strong winemaking tradition.",
+          "A special feature of the area are the infernot, small cellars hand-carved into the local 'pietra da cantoni' stone, now part of the UNESCO site. The underground cathedrals of Canelli, where sparkling wine rests, can be visited by appointment."
+        ],
+        "highlights": [
+          {
+            "name": "Underground cathedrals of Canelli",
+            "description": "Historic cellars dug into the hill where sparkling wine matures.",
+            "search": "Canelli cattedrali sotterranee"
+          },
+          {
+            "name": "Asti",
+            "description": "City of medieval towers, the Palio and sparkling wine.",
+            "search": "Asti"
+          },
+          {
+            "name": "Vezzolano Abbey",
+            "description": "A jewel of Piedmontese Romanesque set in the countryside.",
+            "search": "Abbazia di Vezzolano"
+          },
+          {
+            "name": "Infernot of Cella Monte",
+            "description": "Ecomuseum of the local stone and its carved cellars.",
+            "search": "Infernot Monferrato"
+          }
+        ],
+        "experiences": [
+          "Visit to the infernot with a tasting",
+          "Bike tour among Barbera and Grignolino vineyards",
+          "Dinner in a Monferrato castle"
+        ],
+        "idealFor": "Travellers seeking peace and quiet and lower prices than the Langhe; 2-3 days",
+        "bestPeriod": "April-June and September-October"
+      },
+      {
+        "id": "lago-maggiore-orta",
+        "name": "Lake Maggiore and Lake Orta",
+        "lat": 45.88,
+        "lon": 8.5,
+        "tagline": "Islands, villas and gardens on the Piedmont shores of the lakes.",
+        "description": [
+          "The Piedmont shore of Lake Maggiore is the most scenic: Stresa with its Belle Époque promenade, the Borromean Islands with the palace and terraced gardens of Isola Bella, the botanical gardens of Villa Taranto in Verbania. Ferries link the islands and both shores, all the way to Switzerland.",
+          "A few kilometres away, Lake Orta is smaller and more intimate: Orta San Giulio, with its square facing the water and its UNESCO Sacro Monte, is one of the most romantic villages in northern Italy, perfect for weddings and couples' stays."
+        ],
+        "highlights": [
+          {
+            "name": "Isola Bella",
+            "description": "Palazzo Borromeo and Baroque terraced gardens on the lake.",
+            "search": "Isola Bella"
+          },
+          {
+            "name": "Villa Taranto",
+            "description": "Botanical gardens with thousands of species, in Verbania.",
+            "search": "Villa Taranto"
+          },
+          {
+            "name": "Orta San Giulio",
+            "description": "Romantic village looking out to the island of San Giulio.",
+            "search": "Orta San Giulio"
+          },
+          {
+            "name": "Mottarone",
+            "description": "Panoramic mountain between the two lakes, reached from Stresa.",
+            "search": "Mottarone"
+          }
+        ],
+        "experiences": [
+          "Private boat around the Borromean Islands",
+          "Centovalli scenic train towards Locarno",
+          "Candlelit dinner in Orta"
+        ],
+        "idealFor": "Couples, honeymoons, families, coach groups; 2-3 days",
+        "bestPeriod": "April-October (gardens in bloom in spring)"
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Turin and the Langhe",
+        "days": 6,
+        "route": "Turin (2) → Alba (1) → Barolo and La Morra (2)",
+        "description": "A royal city and the Egyptian Museum, then the wine hills with cellar tastings; in October-November, the Alba Truffle Fair.",
+        "plan": [
+          {
+            "t": "Arrival in Turin",
+            "a": [
+              "treno|Arrival at Torino Porta Nuova|Frecciarossa from Milan (1 hour) or from Rome (4 and a half hours).|Turin",
+              "alloggio|Hotel in the centre|Around Piazza San Carlo or the Quadrilatero Romano.|Turin",
+              "attivita|Piazza Castello and the Royal Palace|The Savoy heart of the city, with the royal apartments.|Turin",
+              "ristorante|Turin aperitivo and Piedmontese dinner|Vermouth in historic cafés, then agnolotti del plin and braised beef.|Turin"
+            ]
+          },
+          {
+            "t": "Turin: Egyptian Museum and the Mole",
+            "a": [
+              "attivita|Egyptian Museum|The world's most important after Cairo's: timed tickets.|Turin",
+              "attivita|Mole Antonelliana and Cinema Museum|Panoramic lift up to the dome.|Turin",
+              "attivita|Bicerin at Caffè Al Bicerin and Via Garibaldi|The coffee, chocolate and cream drink born here.|Turin"
+            ]
+          },
+          {
+            "t": "From Turin to Alba",
+            "a": [
+              "transfer|Transfer to Alba|About 1 hour by car: hiring one is best for the Langhe.|Alba",
+              "alloggio|Farm stay or boutique hotel among the vines|Book early in autumn.|Alba",
+              "attivita|Alba old town and medieval towers|In autumn, the International White Truffle Fair.|Alba"
+            ]
+          },
+          {
+            "t": "Barolo and La Morra",
+            "a": [
+              "attivita|Winery tasting in Barolo|Guided tour and tasting of Barolo and Nebbiolo.|Barolo",
+              "attivita|La Morra viewpoint|The most famous view over the UNESCO hills.|La Morra",
+              "ristorante|Trattoria lunch with truffle tajarin||Langhe"
+            ]
+          },
+          {
+            "t": "Langhe of the castles",
+            "a": [
+              "attivita|Grinzane Cavour Castle and Barolo's WiMu|The history of wine and of Count Cavour.|Grinzane Cavour",
+              "attivita|Barolo Chapel painted by Sol LeWitt and David Tremlett|The pop-art chapel among the vineyards.|La Morra",
+              "attivita|Barbaresco and its tower|Second tasting in the Barbaresco area.|Barbaresco"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return journey|From Alba to Turin or Milan by car (1-2 hours).|"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Lakes of Piedmont",
+        "days": 4,
+        "route": "Stresa (2) → Borromean Islands → Orta San Giulio (1)",
+        "description": "The palaces and gardens of the Borromean Islands and the romantic village of Orta, ideal in spring and for honeymoons.",
+        "plan": [
+          {
+            "t": "Arrival in Stresa",
+            "a": [
+              "treno|Train to Stresa|Direct from Milan in about 1 hour.|Stresa",
+              "alloggio|Lakefront hotel|Overlooking the Borromean Islands.|Stresa",
+              "attivita|Lakefront and Villa Pallavicino|Botanical park with animals, great with children too.|Stresa"
+            ]
+          },
+          {
+            "t": "Borromean Islands",
+            "a": [
+              "traghetto|Boat to the Borromean Islands|Day ticket covering the three islands.|Lake Maggiore",
+              "attivita|Isola Bella: palace and Baroque gardens|Flower terraces and white peacocks.|Isola Bella",
+              "attivita|Isola dei Pescatori|Lake fish lunch in the village.|Isola dei Pescatori",
+              "attivita|Isola Madre and its botanical garden||Isola Madre"
+            ]
+          },
+          {
+            "t": "From Stresa to Orta San Giulio",
+            "a": [
+              "transfer|Transfer to Orta|About 40 minutes, with a stop at Mottarone (cable car, when running).|Orta San Giulio",
+              "alloggio|Hotel in the village||Orta San Giulio",
+              "attivita|San Giulio island and the UNESCO Sacro Monte|The most romantic village on the lakes.|Orta San Giulio"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return journey|Milan and Malpensa airport are about 1 hour away.|"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Slow Monferrato and Roero",
+        "days": 6,
+        "route": "Asti (1) → Monferrato and infernot (2) → Roero (1) → Bra and Pollenzo (1)",
+        "description": "UNESCO underground cellars, castles and the home town of Slow Food, by e-bike or by car.",
+        "plan": [
+          {
+            "t": "Arrival in Asti",
+            "a": [
+              "treno|Arrival in Asti|By train from Turin (30 minutes) or by car.|Asti",
+              "alloggio|Hotel in the old town||Asti",
+              "attivita|Medieval Asti: towers, cathedral and the Palio square||Asti"
+            ]
+          },
+          {
+            "t": "Monferrato of the infernot",
+            "a": [
+              "transfer|Car or e-bike in the Monferrato|UNESCO hills between Asti and Casale.|Monferrato",
+              "attivita|Visit to the infernot|Cellars carved into the local stone.|Cella Monte",
+              "alloggio|Farm stay or castle in the Monferrato||Monferrato",
+              "ristorante|Dinner with Barbera and Grignolino wines||Monferrato"
+            ]
+          },
+          {
+            "t": "Monferrato by bike",
+            "a": [
+              "attivita|Cycle route between Moncalvo and Vignale|Ridge roads with views of Monte Rosa.|Monferrato",
+              "attivita|Gabiano or Camino Castle|Historic residences open for tastings.|Monferrato"
+            ]
+          },
+          {
+            "t": "Roero",
+            "a": [
+              "transfer|Transfer to the Roero||Roero",
+              "alloggio|Farm stay in the Roero||Roero",
+              "attivita|Rocche del Roero and trails among the badlands|A landscape of natural sand towers.|Roero",
+              "attivita|Tasting of Arneis and Roero red||Roero"
+            ]
+          },
+          {
+            "t": "Bra and Pollenzo",
+            "a": [
+              "attivita|Bra, the home of Slow Food|Bra sausage, cheeses and osterias.|Bra",
+              "attivita|Agenzia di Pollenzo and the Wine Bank|University of Gastronomic Sciences and historic cellar.|Pollenzo",
+              "alloggio|Hotel in Bra or Pollenzo||Bra"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return journey|Turin is about 1 hour away.|"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "valle-d-aosta": {
+    "name": "Aosta Valley",
+    "tagline": "Italy's smallest region, at the foot of the giants of the Alps.",
+    "description": [
+      "Set between Mont Blanc, the Matterhorn, Monte Rosa and Gran Paradiso, the Aosta Valley is high mountain country in concentrated form: glaciers, wild side valleys, a medieval castle at every bend and a bilingual French-Italian culture. Aosta, the 'Rome of the Alps', preserves a remarkable Roman centre.",
+      "Must-sees: the Skyway Monte Bianco rising to 3,466 metres from Courmayeur, Cervinia at the foot of the Matterhorn, Gran Paradiso National Park with its ibex and chamois, the castles of Fénis and Issogne and Fort Bard, and the Pré-Saint-Didier spa with open-air pools facing Mont Blanc.",
+      "In winter it is one of Europe's most complete ski destinations (Monterosa Ski, Cervinia-Zermatt, Courmayeur, La Thuile); in summer it offers trekking, high-level routes, mountain biking and mountain huts with excellent food. Fontina cheese, Lardo di Arnad and mountain wines complete the experience.",
+      "Ideal for skiers, families, mountain lovers and wellness seekers. Recommended length: 3-7 days; it pairs with Turin or with a crossing into France or Switzerland through the tunnels.",
+      "For the agency, the Aosta Valley is the 'nearby' mountain destination to sell all year round: in winter Cervinia, Courmayeur, La Thuile and the Monterosa Ski area, with the Matterhorn and the Mont Blanc Skyway as iconic experiences; in summer trekking in the Gran Paradiso, medieval castles and the Pré-Saint-Didier spa. It works for families, couples and ski club groups; the bonus is its closeness to Turin and Milan and the option of combining it with Switzerland and France through the tunnels."
+    ],
+    "facts": {
+      "capoluogo": "Aosta",
+      "aeroporti": "No airport with scheduled flights: Turin Caselle (about 1h15), Milan Malpensa (about 2h), Geneva (about 1h30 from Mont Blanc)",
+      "comeArrivare": "A5 motorway Turin–Aosta–Courmayeur; Mont Blanc and Great St Bernard tunnels",
+      "periodo": "December-April for skiing; June-September for trekking and mountain huts",
+      "clima": "Alpine: snowy winters, cool sunny summers; the valley floor is among the driest in the Alps",
+      "unesco": "No sites in the region; Gran Paradiso is Italy's oldest national park",
+      "prodotti": "Fontina PDO, Lardo di Arnad, mocetta, Valle d'Aosta DOC wines (Petite Arvine, Fumin), génépy"
+    },
+    "places": [
+      {
+        "name": "Skyway Monte Bianco",
+        "description": "Rotating cable car up to Punta Helbronner, at 3,466 metres.",
+        "search": "Skyway Monte Bianco"
+      },
+      {
+        "name": "Cervinia and the Matterhorn",
+        "description": "Ski resort at the foot of the most iconic mountain in the Alps.",
+        "search": "Breuil-Cervinia"
+      },
+      {
+        "name": "Fort Bard",
+        "description": "19th-century fortress housing the Museum of the Alps, at the entrance to the valley.",
+        "search": "Forte di Bard"
+      },
+      {
+        "name": "Fénis Castle",
+        "description": "The valley's most scenic medieval castle, with frescoes.",
+        "search": "Castello di Fénis"
+      },
+      {
+        "name": "Roman Aosta",
+        "description": "Arch of Augustus, Roman theatre and Porta Praetoria in the old town.",
+        "search": "Aosta Teatro romano"
+      },
+      {
+        "name": "Valnontey and Cogne",
+        "description": "Gateway to the Gran Paradiso, with flower meadows and the Lillaz waterfalls.",
+        "search": "Cogne"
+      }
+    ],
+    "experiences": [
+      "Skyway ride with an aperitivo on the glacier",
+      "International skiing Cervinia–Zermatt on a single ski pass",
+      "Pré-Saint-Didier spa with views of Mont Blanc",
+      "Hut-to-hut trekking in the Gran Paradiso with ibex spotting",
+      "Castle visits with a Fontina tasting"
+    ],
+    "food": [
+      "Aosta Valley fondue with Fontina PDO",
+      "Polenta concia and beef carbonade",
+      "Lardo di Arnad and mocetta as starters",
+      "Aosta Valley coffee shared from the 'grolla of friendship'"
+    ],
+    "gettingAround": [
+      "A car is the most convenient option; in winter snow tyres or chains are required",
+      "Regional buses link Aosta with the side valleys",
+      "Ski lifts and free shuttle buses in the main resorts"
+    ],
+    "tips": [
+      "In the high mountains the weather changes quickly: dress in layers even in summer",
+      "Book mountain huts well ahead in July and August",
+      "The Skyway closes for maintenance at some points in the low season: check dates"
+    ],
+    "zones": [
+      {
+        "id": "monte-bianco",
+        "name": "Courmayeur and Mont Blanc",
+        "lat": 45.79,
+        "lon": 6.97,
+        "tagline": "The highest mountain in Western Europe and Italy's most chic Alpine resort.",
+        "description": [
+          "Courmayeur is an elegant resort with pedestrian Via Roma, boutiques and restaurants, at the foot of the Mont Blanc massif. The Skyway reaches Punta Helbronner in a few minutes, above the glaciers, with views of the Matterhorn and Monte Rosa.",
+          "The Ferret and Veny valleys are perfect for easy walks in summer and cross-country skiing in winter. In Pré-Saint-Didier the historic spa offers open-air pools facing Mont Blanc, even in the snow."
+        ],
+        "highlights": [
+          {
+            "name": "Skyway Monte Bianco",
+            "description": "Rotating cable car up to 3,466 metres.",
+            "search": "Skyway Monte Bianco"
+          },
+          {
+            "name": "Val Ferret",
+            "description": "Wide, flat valley, ideal for walks and cross-country skiing.",
+            "search": "Val Ferret (Italia)"
+          },
+          {
+            "name": "Pré-Saint-Didier spa",
+            "description": "Open-air thermal pools facing Mont Blanc.",
+            "search": "Pré-Saint-Didier"
+          },
+          {
+            "name": "La Thuile",
+            "description": "International ski area linked with La Rosière in France.",
+            "search": "La Thuile"
+          }
+        ],
+        "experiences": [
+          "High-altitude lunch after the Skyway",
+          "Heli-skiing or freeride with a mountain guide",
+          "Spa at sunset"
+        ],
+        "idealFor": "Couples, expert skiers, high-end clients; 3-5 days",
+        "bestPeriod": "December-April and July-September"
+      },
+      {
+        "id": "cervino-monte-rosa",
+        "name": "Cervinia and Monte Rosa",
+        "lat": 45.85,
+        "lon": 7.7,
+        "tagline": "International skiing and Walser valleys at the foot of the 4,000-metre peaks.",
+        "description": [
+          "Breuil-Cervinia offers one of the longest ski seasons in Europe and a link with Zermatt in Switzerland, beneath the pyramid of the Matterhorn. Further east, the Ayas and Gressoney valleys (Champoluc, Gressoney-La-Trinité) form the Monterosa Ski area together with Alagna.",
+          "The Gressoney valleys preserve Walser culture, with wood-and-stone houses and a language of German origin. In summer cable cars and mountain huts let you get close to the Monte Rosa glaciers without being a mountaineer."
+        ],
+        "highlights": [
+          {
+            "name": "Breuil-Cervinia",
+            "description": "Skiing up to 3,480 metres with a link to Zermatt.",
+            "search": "Breuil-Cervinia"
+          },
+          {
+            "name": "Champoluc",
+            "description": "Elegant resort in the Ayas Valley, gateway to Monterosa Ski.",
+            "search": "Champoluc"
+          },
+          {
+            "name": "Gressoney-Saint-Jean",
+            "description": "Walser village with Queen Margherita's Castel Savoia.",
+            "search": "Castel Savoia"
+          },
+          {
+            "name": "Lago Blu",
+            "description": "Small lake with the Matterhorn reflected in the water.",
+            "search": "Lago Blu Cervinia"
+          }
+        ],
+        "experiences": [
+          "Day ski trip Cervinia–Zermatt",
+          "Hike to the high-altitude lakes",
+          "Dinner in a mountain chalet with Walser dishes"
+        ],
+        "idealFor": "Skiers, families, groups of friends; 4-7 days",
+        "bestPeriod": "November-April; July-August"
+      },
+      {
+        "id": "aosta-castelli",
+        "name": "Aosta and the valley of castles",
+        "lat": 45.74,
+        "lon": 7.45,
+        "tagline": "Roman ruins and medieval castles along the Dora river.",
+        "description": [
+          "Aosta preserves an almost intact Roman layout: the Arch of Augustus, Porta Praetoria, the theatre and the cryptoporticus. The centre is pleasant and well served, an excellent base for exploring the central valley.",
+          "Along the Dora Baltea stand the region's finest castles: Fénis with its frescoed courtyard, Issogne with the pomegranate fountain, Sarre and Fort Bard, now home to the Museum of the Alps. Between castles, there are cellars producing mountain wines."
+        ],
+        "highlights": [
+          {
+            "name": "Roman theatre of Aosta",
+            "description": "Its 22-metre-high façade dominates the centre.",
+            "search": "Teatro romano Aosta"
+          },
+          {
+            "name": "Fénis Castle",
+            "description": "Turreted castle with Gothic frescoes.",
+            "search": "Castello di Fénis"
+          },
+          {
+            "name": "Issogne Castle",
+            "description": "Renaissance residence of the Challant family.",
+            "search": "Castello di Issogne"
+          },
+          {
+            "name": "Fort Bard",
+            "description": "Riverside fortress with museums and exhibitions.",
+            "search": "Forte di Bard"
+          }
+        ],
+        "experiences": [
+          "Day trip along the castle route",
+          "Tasting of 'heroic' mountain wines",
+          "Sant'Orso craft fair at the end of January"
+        ],
+        "idealFor": "Cultural trips and families; 1-2 days, to combine with the mountains",
+        "bestPeriod": "All year round"
+      },
+      {
+        "id": "gran-paradiso",
+        "name": "Gran Paradiso and Cogne",
+        "lat": 45.6,
+        "lon": 7.36,
+        "tagline": "Italy's first national park, kingdom of the ibex.",
+        "description": [
+          "Gran Paradiso National Park protects glacial valleys, larch forests and high-altitude meadows. Cogne and Valnontey are the starting point for easy walks to summer pastures and waterfalls, with a good chance of seeing ibex and chamois.",
+          "The Valsavarenche and Rhêmes valleys are even wilder and quieter. In winter Cogne is a destination for cross-country skiing and ice climbing; in summer, for trekking at every level."
+        ],
+        "highlights": [
+          {
+            "name": "Cogne",
+            "description": "Mountain village on the Sant'Orso meadows.",
+            "search": "Cogne"
+          },
+          {
+            "name": "Lillaz waterfalls",
+            "description": "Stepped waterfalls reached on an easy walk.",
+            "search": "Cascate di Lillaz"
+          },
+          {
+            "name": "Valnontey",
+            "description": "Valley with the Paradisia Alpine botanical garden.",
+            "search": "Valnontey"
+          },
+          {
+            "name": "Valsavarenche",
+            "description": "Wild valley leading towards the summit of Gran Paradiso.",
+            "search": "Valsavarenche"
+          }
+        ],
+        "experiences": [
+          "Photo safari at dawn to spot ibex",
+          "Cross-country skiing on the Cogne meadows",
+          "Trek to the Vittorio Sella hut"
+        ],
+        "idealFor": "Families, nature and trekking lovers; 2-4 days",
+        "bestPeriod": "June-September; January-March for cross-country skiing"
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Castles and Mont Blanc",
+        "days": 4,
+        "route": "Aosta (1) → Fénis, Issogne and Bard (1) → Courmayeur and Skyway (2)",
+        "description": "A long weekend taking in Roman Aosta, the castles of the central valley and the panoramic cable car up Mont Blanc, with a spa stop at Pré-Saint-Didier.",
+        "plan": [
+          {
+            "t": "Arrival in Aosta",
+            "a": [
+              "transfer|Arrival in Aosta|By car from Turin (1 hour) or Milan (2 hours).|Aosta",
+              "alloggio|Hotel in the centre||Aosta",
+              "attivita|Roman Aosta|Arch of Augustus, Porta Praetoria, Roman theatre and cryptoporticus.|Aosta"
+            ]
+          },
+          {
+            "t": "Castles of the valley",
+            "a": [
+              "attivita|Fénis Castle|The fairy-tale castle with Gothic frescoes.|Fénis",
+              "attivita|Issogne Castle|Courtyard with the pomegranate fountain.|Issogne",
+              "attivita|Fort Bard and the Museum of the Alps|19th-century fortress on a rocky spur.|Bard",
+              "alloggio|Hotel in Courmayeur||Courmayeur"
+            ]
+          },
+          {
+            "t": "Skyway Monte Bianco",
+            "a": [
+              "attivita|Skyway cable car to Punta Helbronner|3,466 metres, 360° views over the Alps: best in the morning.|Courmayeur",
+              "attivita|Lunch at altitude or at the Pavillon||Courmayeur",
+              "attivita|Pré-Saint-Didier spa|Warm open-air pools with views of Mont Blanc.|Pré-Saint-Didier"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "attivita|Walk in Val Ferret or Val Veny|Meadows and glaciers a few minutes from Courmayeur.|Courmayeur",
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Ski week",
+        "days": 8,
+        "route": "Cervinia or Courmayeur (7)",
+        "description": "Skiing for all levels; from Cervinia you can ski all the way to Zermatt with the international ski pass. Great for groups and families.",
+        "plan": [
+          {
+            "t": "Arrival in the valley",
+            "a": [
+              "transfer|Arrival in Cervinia or Courmayeur|By car or transfer coach from Turin and Milan.|",
+              "alloggio|Hotel or apartment near the lifts||Cervinia",
+              "info|Ski pass collection and equipment hire||Cervinia"
+            ]
+          },
+          {
+            "t": "Skiing",
+            "a": [
+              "attivita|Day on the slopes|Runs for all levels, ski school for beginners and children.|Cervinia"
+            ]
+          },
+          {
+            "t": "Skiing in Zermatt",
+            "a": [
+              "attivita|International ski day to Zermatt|With the international pass you ski down into Switzerland at the foot of the Matterhorn.|Zermatt"
+            ]
+          },
+          {
+            "t": "Skiing",
+            "a": [
+              "attivita|Day on the slopes and après-ski||Cervinia"
+            ]
+          },
+          {
+            "t": "Time to relax",
+            "a": [
+              "attivita|Morning skiing and afternoon at the spa|Pré-Saint-Didier spa or the hotel spa.|Aosta Valley"
+            ]
+          },
+          {
+            "t": "Skiing",
+            "a": [
+              "attivita|Day on the slopes or snowshoeing|For non-skiers: a snowshoe excursion.|Cervinia"
+            ]
+          },
+          {
+            "t": "Skiing",
+            "a": [
+              "attivita|Last day on the slopes||Cervinia"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Gran Paradiso in summer",
+        "days": 6,
+        "route": "Cogne (3) → Valsavarenche (1) → Aosta (1)",
+        "description": "Ibex, the Lillaz waterfalls and mountain huts within reach of families too, with local produce and Fontina.",
+        "plan": [
+          {
+            "t": "Arrival in Cogne",
+            "a": [
+              "transfer|Arrival in Cogne|About 30 minutes from Aosta.|Cogne",
+              "alloggio|Hotel or chalet in Cogne||Cogne",
+              "attivita|Sant'Orso meadow|The great meadow facing the Gran Paradiso.|Cogne"
+            ]
+          },
+          {
+            "t": "Lillaz waterfalls",
+            "a": [
+              "attivita|Lillaz waterfalls trail|Easy walk suitable for families.|Lillaz",
+              "attivita|Paradisia botanical garden|Alpine flora in bloom in July.|Valnontey"
+            ]
+          },
+          {
+            "t": "Mountain hut in the park",
+            "a": [
+              "attivita|Hike to the Vittorio Sella hut|Ibex and chamois along the way.|Valnontey",
+              "ristorante|Lunch at the hut with polenta and Fontina||Valnontey"
+            ]
+          },
+          {
+            "t": "Valsavarenche",
+            "a": [
+              "transfer|Transfer to Valsavarenche||Valsavarenche",
+              "alloggio|Hotel in the valley||Valsavarenche",
+              "attivita|Walk towards Pont and the Chabod hut|The wildest valley in the park.|Valsavarenche"
+            ]
+          },
+          {
+            "t": "Aosta",
+            "a": [
+              "transfer|Transfer to Aosta||Aosta",
+              "attivita|Roman Aosta and local produce|Fontina, Lardo di Arnad and mountain wines.|Aosta",
+              "alloggio|Hotel in Aosta||Aosta"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "lombardia": {
+    "name": "Lombardy",
+    "tagline": "Milan, the great lakes and little-known art cities: Italy's most dynamic region.",
+    "description": [
+      "Lombardy combines the Milan of fashion, design and Leonardo's Last Supper with the great pre-Alpine lakes — Como, Garda, Iseo, Maggiore — and often underrated art cities such as Bergamo, Mantua, Cremona and Brescia. To the north, the Alps of Valtellina and Livigno offer skiing and wellness.",
+      "Must-sees: the Duomo and the Last Supper in Milan, Bellagio and Villa del Balbianello on Lake Como, Bergamo's Città Alta with its UNESCO Venetian walls, Mantua with Palazzo Te and the Ducal Palace, Sirmione on Lake Garda, Franciacorta and its sparkling wines, and the Bernina Red Train.",
+      "Experiences range from shopping in the fashion Quadrilatero to La Scala, from lakeside villas by vintage motorboat to tastings in Franciacorta and Valtellina. The region is packed with events: Salone del Mobile, Fashion Week, international trade fairs.",
+      "Ideal for city breaks, lakeside honeymoons, business and incentives, and families (Gardaland is close by). Recommended length: 2-3 days in Milan plus 2-4 days on the lakes; it pairs with Verona and Venice or with Switzerland.",
+      "Lombardy brings together Milan, capital of fashion and design with the Last Supper and the Duomo, the great lakes (Como, Garda, Iseo), the art cities of Bergamo and Mantua, Franciacorta and the Valtellina mountains with Bormio and Livigno. It is ideal for short breaks, events and trade fairs, incentive trips and lake stays for international clients; the Last Supper and La Scala must be booked weeks in advance."
+    ],
+    "facts": {
+      "capoluogo": "Milan",
+      "aeroporti": "Milan Malpensa (MXP), Milan Linate (LIN), Bergamo Orio al Serio (BGY)",
+      "comeArrivare": "High-speed rail hub: Rome–Milan in 3 hours, Venice–Milan in 2h25; A1, A4, A7 and A8 motorways",
+      "periodo": "April-June and September-October for the cities and lakes; December-March for skiing",
+      "clima": "Continental on the plain (cold winters, muggy summers); mild on the lakes thanks to the water",
+      "unesco": "Leonardo's Last Supper, Mantua and Sabbioneta, Val Camonica rock art, Crespi d'Adda, Bergamo's Venetian walls, Rhaetian Railway, Monte San Giorgio, Sacri Monti, the Longobards in Brescia",
+      "prodotti": "Franciacorta, Valtellina Superiore, Lugana; Grana Padano, Gorgonzola, Bitto, bresaola, panettone"
+    },
+    "places": [
+      {
+        "name": "Milan Cathedral",
+        "description": "Gothic cathedral with rooftop terraces among the spires above the city.",
+        "search": "Duomo di Milano"
+      },
+      {
+        "name": "The Last Supper",
+        "description": "Leonardo's Last Supper in Santa Maria delle Grazie: book well in advance.",
+        "search": "Ultima Cena (Leonardo)"
+      },
+      {
+        "name": "Bellagio",
+        "description": "The 'pearl of Lake Como', where the lake's three branches meet.",
+        "search": "Bellagio"
+      },
+      {
+        "name": "Bergamo Alta",
+        "description": "Medieval city enclosed by Venetian walls, reached by funicular.",
+        "search": "Città Alta Bergamo"
+      },
+      {
+        "name": "Mantua",
+        "description": "City of the Gonzagas, with the Ducal Palace, the Camera degli Sposi and Palazzo Te.",
+        "search": "Mantova"
+      },
+      {
+        "name": "Sirmione",
+        "description": "Peninsula on Lake Garda with the Scaliger castle and the Grottoes of Catullus.",
+        "search": "Sirmione"
+      }
+    ],
+    "experiences": [
+      "An evening at La Scala or a visit to its costume workshops",
+      "Wooden motorboat tour among the villas of Lake Como",
+      "Franciacorta tasting at a winery",
+      "Bernina Red Train from Tirano to St. Moritz",
+      "Shopping and design between Brera and the Quadrilatero"
+    ],
+    "food": [
+      "Risotto alla milanese and Milanese veal cutlet",
+      "Valtellina pizzoccheri and bresaola",
+      "Mantuan pumpkin tortelli and Bergamo casoncelli",
+      "Panettone and a Milanese aperitivo with a Negroni sbagliato"
+    ],
+    "gettingAround": [
+      "Milan has efficient metro, trams and bike sharing; taxis and ride-hailing apps",
+      "Frequent regional trains to Como, Bergamo, Brescia, Mantua and the lakes",
+      "Scheduled ferries and hydrofoils on the lakes; a car is useful for Franciacorta and the Oltrepò"
+    ],
+    "tips": [
+      "The Last Supper must be booked weeks ahead, especially in spring",
+      "During Salone del Mobile and Fashion Week Milan hotels cost much more",
+      "On Lake Como in summer get around by ferry: narrow roads and little parking"
+    ],
+    "zones": [
+      {
+        "id": "milano",
+        "name": "Milan",
+        "lat": 45.46,
+        "lon": 9.19,
+        "tagline": "Fashion, design, art and the best food scene in the North.",
+        "description": [
+          "Milan is Italy's economic and creative capital: the Duomo and its terraces, the Galleria Vittorio Emanuele, La Scala, Sforza Castle with the Rondanini Pietà, and the Brera Art Gallery. Leonardo's Last Supper is by far the most requested visit.",
+          "Alongside classic Milan there is the contemporary city of the Porta Nuova and CityLife skyscrapers, the Fondazione Prada, and the Navigli canals with aperitivo at sunset. It is also an ideal city for short stays and as a gateway to northern Italy."
+        ],
+        "highlights": [
+          {
+            "name": "Duomo terraces",
+            "description": "A walk among spires and statues above the city.",
+            "search": "Duomo di Milano"
+          },
+          {
+            "name": "Brera Art Gallery",
+            "description": "Masterpieces by Mantegna, Raphael and Caravaggio.",
+            "search": "Pinacoteca di Brera"
+          },
+          {
+            "name": "Sforza Castle",
+            "description": "Renaissance fortress with museums and the Rondanini Pietà.",
+            "search": "Castello Sforzesco"
+          },
+          {
+            "name": "Navigli",
+            "description": "Canals lined with bars and markets, the aperitivo district.",
+            "search": "Navigli"
+          },
+          {
+            "name": "Fondazione Prada",
+            "description": "Contemporary art in a former distillery redesigned by OMA.",
+            "search": "Fondazione Prada"
+          }
+        ],
+        "experiences": [
+          "Private visit to the Last Supper",
+          "Personal shopper in the Quadrilatero",
+          "Rooftop aperitivo among the skyscrapers"
+        ],
+        "idealFor": "City breaks, business, shopping; 2-3 days",
+        "bestPeriod": "All year round, avoiding August (many places closed)"
+      },
+      {
+        "id": "lago-di-como",
+        "name": "Lake Como",
+        "lat": 45.99,
+        "lon": 9.26,
+        "tagline": "Historic villas, gardens and colourful villages among the mountains.",
+        "description": [
+          "Lake Como is Italy's most famous lake: Bellagio, Varenna, Tremezzo and Menaggio form the 'golden triangle', linked by ferries. Villa del Balbianello, Villa Carlotta and Villa Melzi are among the most photographed gardens in the world.",
+          "Como itself deserves a stop for its cathedral and the funicular up to Brunate. Historic hotels, wooden Riva motorboats and waterside restaurants make the lake a favourite for honeymoons and international clients."
+        ],
+        "highlights": [
+          {
+            "name": "Villa del Balbianello",
+            "description": "Villa and gardens on a promontory, the set of many films.",
+            "search": "Villa del Balbianello"
+          },
+          {
+            "name": "Bellagio",
+            "description": "Terraced village on the point between the two branches.",
+            "search": "Bellagio"
+          },
+          {
+            "name": "Varenna",
+            "description": "Colourful houses and Villa Monastero on the eastern shore.",
+            "search": "Varenna"
+          },
+          {
+            "name": "Villa Carlotta",
+            "description": "Museum and botanical garden in Tremezzina.",
+            "search": "Villa Carlotta"
+          }
+        ],
+        "experiences": [
+          "Vintage motorboat tour",
+          "Lunch at a villa with lake views",
+          "Seaplane flight over the lake from Como"
+        ],
+        "idealFor": "Honeymoons, couples, international clients; 3-4 days",
+        "bestPeriod": "April-October"
+      },
+      {
+        "id": "lago-di-garda-lombardo",
+        "name": "Lombard Lake Garda and Franciacorta",
+        "lat": 45.6,
+        "lon": 10.4,
+        "tagline": "Sirmione, Salò, lemon houses and Franciacorta bubbles.",
+        "description": [
+          "The western shore of Lake Garda alternates elegant towns such as Sirmione, Desenzano, Salò and Gardone Riviera — home to D'Annunzio's Vittoriale — with fjord-like views towards Limone and Tremosine. The mild climate allows olives, lemons and a long season.",
+          "Half an hour away, Franciacorta is the home of Italy's most famous traditional-method sparkling wine: gentle hills, design wineries and Lake Iseo with Monte Isola, the largest inhabited lake island in Europe."
+        ],
+        "highlights": [
+          {
+            "name": "Sirmione",
+            "description": "Scaliger castle and the Grottoes of Catullus on the peninsula.",
+            "search": "Sirmione"
+          },
+          {
+            "name": "Vittoriale degli Italiani",
+            "description": "Gabriele D'Annunzio's house-museum in Gardone.",
+            "search": "Vittoriale degli Italiani"
+          },
+          {
+            "name": "Limone sul Garda",
+            "description": "Village of lemon houses with a cycle path suspended over the lake.",
+            "search": "Limone sul Garda"
+          },
+          {
+            "name": "Monte Isola",
+            "description": "Car-free island on Lake Iseo.",
+            "search": "Monte Isola"
+          }
+        ],
+        "experiences": [
+          "Franciacorta tasting",
+          "Cliffside cycle path over the lake at Limone",
+          "Sirmione thermal baths"
+        ],
+        "idealFor": "Couples, families, groups; 3-5 days (Gardaland nearby)",
+        "bestPeriod": "April-October"
+      },
+      {
+        "id": "bergamo-brescia",
+        "name": "Bergamo, Brescia and Mantua",
+        "lat": 45.5,
+        "lon": 10.1,
+        "tagline": "Lombardy's hidden art cities.",
+        "description": [
+          "Bergamo Alta, enclosed by UNESCO Venetian walls, is one of the most beautiful medieval cities in the North, with Piazza Vecchia and the Colleoni Chapel. Brescia surprises with its Roman Capitolium and the Longobard complex of Santa Giulia, also UNESCO-listed.",
+          "Further south, Mantua is the city of the Gonzagas, surrounded by lakes: the Ducal Palace with Mantegna's Camera degli Sposi and Giulio Romano's Palazzo Te. A few kilometres away is Sabbioneta, the Renaissance 'ideal city'."
+        ],
+        "highlights": [
+          {
+            "name": "Bergamo's Città Alta",
+            "description": "Medieval centre reached by funicular.",
+            "search": "Città Alta Bergamo"
+          },
+          {
+            "name": "Santa Giulia, Brescia",
+            "description": "Longobard monastery turned city museum.",
+            "search": "Santa Giulia Brescia"
+          },
+          {
+            "name": "Ducal Palace, Mantua",
+            "description": "Gonzaga palace with the Camera degli Sposi.",
+            "search": "Palazzo Ducale Mantova"
+          },
+          {
+            "name": "Sabbioneta",
+            "description": "Renaissance ideal city, UNESCO-listed.",
+            "search": "Sabbioneta"
+          }
+        ],
+        "experiences": [
+          "A day in Bergamo Alta with polenta and casoncelli",
+          "Boat trip on the Mincio among the lotus flowers",
+          "Mantua by bike"
+        ],
+        "idealFor": "Cultural trips and groups; 2-3 days",
+        "bestPeriod": "Spring and autumn"
+      },
+      {
+        "id": "valtellina",
+        "name": "Valtellina, Livigno and the Bernina",
+        "lat": 46.3,
+        "lon": 10.1,
+        "tagline": "Heroic vineyards, spas and the Red Train to Switzerland.",
+        "description": [
+          "Valtellina is an Alpine valley with vineyards terraced on dry-stone walls, home to Sforzato wine. Bormio, with its historic spa and skiing, and Livigno, a duty-free zone for shopping and a high-altitude ski resort, are the main destinations.",
+          "From Tirano the Bernina Red Train departs, a UNESCO line crossing glaciers and viaducts to St. Moritz. The valley is also the land of pizzoccheri, bresaola and Bitto cheese."
+        ],
+        "highlights": [
+          {
+            "name": "Bernina Red Train",
+            "description": "UNESCO railway line from Tirano to St. Moritz.",
+            "search": "Ferrovia del Bernina"
+          },
+          {
+            "name": "Bagni di Bormio",
+            "description": "Historic spa with open-air pools.",
+            "search": "Bagni di Bormio"
+          },
+          {
+            "name": "Livigno",
+            "description": "Skiing, bike park and duty-free shopping.",
+            "search": "Livigno"
+          },
+          {
+            "name": "Valtellina terraces",
+            "description": "Heroic vineyards on dry-stone walls.",
+            "search": "Valtellina vigneti terrazzati"
+          }
+        ],
+        "experiences": [
+          "Red Train with return by bus",
+          "Bormio spa after skiing",
+          "Sforzato tasting at a winery"
+        ],
+        "idealFor": "Families, skiers, scenic train lovers; 3-5 days",
+        "bestPeriod": "December-April; June-September"
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Milan and Lake Como",
+        "days": 6,
+        "route": "Milan (2) → Bellagio and Varenna (3)",
+        "description": "The Duomo, the Last Supper and the fashion district, then the lake by ferry among villas and gardens.",
+        "plan": [
+          {
+            "t": "Arrival in Milan",
+            "a": [
+              "treno|Arrival at Milano Centrale||Milan",
+              "alloggio|Hotel in the centre or in Brera||Milan",
+              "attivita|Duomo and terraces|Climb up to the rooftops among the spires.|Milan",
+              "attivita|Galleria Vittorio Emanuele II and La Scala||Milan",
+              "ristorante|Aperitivo on the Navigli||Milan"
+            ]
+          },
+          {
+            "t": "Art in Milan",
+            "a": [
+              "attivita|Leonardo's Last Supper|15-minute visit with limited entry: book weeks in advance.|Milan",
+              "attivita|Sforza Castle and the Rondanini Pietà||Milan",
+              "attivita|Brera and the Art Gallery|The artists' quarter.|Milan"
+            ]
+          },
+          {
+            "t": "To the lake",
+            "a": [
+              "treno|Train to Varenna|About 1 hour from Milano Centrale.|Varenna",
+              "traghetto|Ferry to Bellagio||Bellagio",
+              "alloggio|Lakeside hotel in Bellagio|Views over the lake's three branches.|Bellagio",
+              "attivita|Stroll through the lanes of Bellagio||Bellagio"
+            ]
+          },
+          {
+            "t": "Villas of the lake",
+            "a": [
+              "attivita|Villa Carlotta in Tremezzo|Gardens and works by Canova.|Tremezzo",
+              "attivita|Villa del Balbianello|Set of famous films, reached by boat.|Lenno",
+              "attivita|Varenna and Villa Monastero||Varenna"
+            ]
+          },
+          {
+            "t": "Free day on the lake",
+            "a": [
+              "attivita|Private motorboat tour|With a stop at Nesso and its waterfall.|Lake Como",
+              "attivita|Como and the funicular to Brunate|Views over the lake's first basin.|Como"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "traghetto|Ferry and train to Milan||Milan",
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Lombard art cities",
+        "days": 7,
+        "route": "Milan (2) → Bergamo (1) → Brescia and Franciacorta (1) → Mantua (2)",
+        "description": "Bergamo's upper town, Brescia's Capitolium, Franciacorta bubbles and the Gonzagas in Mantua.",
+        "plan": [
+          {
+            "t": "Arrival in Milan",
+            "a": [
+              "treno|Arrival in Milan||Milan",
+              "alloggio|Hotel in the centre||Milan",
+              "attivita|Duomo and Galleria||Milan"
+            ]
+          },
+          {
+            "t": "Milan",
+            "a": [
+              "attivita|The Last Supper and Santa Maria delle Grazie||Milan",
+              "attivita|Sforza Castle, Brera and the Navigli in the evening||Milan"
+            ]
+          },
+          {
+            "t": "Bergamo",
+            "a": [
+              "treno|Train to Bergamo|50 minutes.|Bergamo",
+              "alloggio|Hotel in the Città Alta||Bergamo",
+              "attivita|Città Alta and the funicular|Piazza Vecchia, Colleoni Chapel and UNESCO Venetian walls.|Bergamo",
+              "ristorante|Casoncelli and polenta||Bergamo"
+            ]
+          },
+          {
+            "t": "Brescia and Franciacorta",
+            "a": [
+              "attivita|Brescia: Capitolium and Santa Giulia|The Roman temple and the UNESCO Longobard monastery.|Brescia",
+              "attivita|Franciacorta tasting|Traditional-method bubbles at a winery.|Franciacorta",
+              "alloggio|Country hotel in Franciacorta||Franciacorta"
+            ]
+          },
+          {
+            "t": "Mantua",
+            "a": [
+              "transfer|Transfer to Mantua||Mantua",
+              "alloggio|Hotel in the centre||Mantua",
+              "attivita|Ducal Palace and Mantegna's Camera degli Sposi||Mantua"
+            ]
+          },
+          {
+            "t": "Mantua and Sabbioneta",
+            "a": [
+              "attivita|Giulio Romano's Palazzo Te||Mantua",
+              "attivita|Sabbioneta, the UNESCO ideal city||Sabbioneta",
+              "ristorante|Pumpkin tortelli||Mantua"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Valtellina and the Bernina",
+        "days": 6,
+        "route": "Sondrio (1) → Tirano and Bernina Express (1) → Bormio (3)",
+        "description": "Terraced vineyards, the UNESCO red train to St. Moritz and the Bormio spas.",
+        "plan": [
+          {
+            "t": "Arrival in Sondrio",
+            "a": [
+              "treno|Train to Sondrio|About 2 hours from Milan along Lake Como.|Sondrio",
+              "alloggio|Hotel in Sondrio||Sondrio",
+              "attivita|Valtellina terraced vineyards|Sforzato tasting.|Valtellina"
+            ]
+          },
+          {
+            "t": "Bernina Express",
+            "a": [
+              "treno|Bernina Express from Tirano to St. Moritz|The UNESCO red train among glaciers and viaducts.|Tirano",
+              "attivita|St. Moritz and back|Lakeside walk, return to Tirano by train.|St. Moritz",
+              "transfer|Transfer to Bormio||Bormio",
+              "alloggio|Hotel in Bormio||Bormio"
+            ]
+          },
+          {
+            "t": "Bormio spa",
+            "a": [
+              "attivita|Bagni Vecchi di Bormio|Thermal caves and panoramic pools.|Bormio"
+            ]
+          },
+          {
+            "t": "Stelvio National Park",
+            "a": [
+              "attivita|Stelvio Pass or Valfurva|Hikes and glaciers; skiing in Bormio in winter.|Stelvio",
+              "ristorante|Pizzoccheri and sciatt||Bormio"
+            ]
+          },
+          {
+            "t": "Bormio",
+            "a": [
+              "attivita|Old town and Livigno for shopping|Livigno is a duty-free zone.|Livigno"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "liguria": {
+    "name": "Liguria",
+    "tagline": "Colourful villages above the sea, trails through the vineyards and Genoa's palaces of the Rolli.",
+    "description": [
+      "Liguria is an arc of coast squeezed between mountains and sea: to the east the Cinque Terre and Portofino, to the west the Riviera dei Fiori with Sanremo. Genoa, a city of the sea and of noble palaces, is one of Italy's least known great art cities.",
+      "Must-sees: the five villages of the Cinque Terre and the Sentiero Azzurro, Portovenere, Portofino and San Fruttuoso, Camogli, Genoa's old town with the Aquarium and the Palazzi dei Rolli, Finalborgo and the Toirano caves, and the Villa Hanbury gardens near the French border.",
+      "The best experiences are on foot or by boat: trekking on cliffside trails, boat trips to bays reachable only from the sea, pesto lessons with a mortar, Sciacchetrà tastings. The region lends itself to short stays and road trips along the coast.",
+      "Ideal for couples, hikers, families and cruise passengers (Genoa and La Spezia are cruise ports). Recommended length: 3-6 days; it pairs perfectly with Tuscany (Lucca, Pisa) or with Piedmont and the Côte d'Azur.",
+      "Liguria sells on its sea, colourful villages and trails: the Cinque Terre, Portofino and Santa Margherita on the Riviera di Levante, Genoa with its UNESCO Rolli old town and the Aquarium, the Riviera di Ponente with Sanremo, Alassio and Finale Ligure for families and outdoor lovers. For the Cinque Terre the Cinque Terre Card with trains included is the best option, and it is better to avoid the car; in high season the trails and trains are very crowded."
+    ],
+    "facts": {
+      "capoluogo": "Genoa",
+      "aeroporti": "Genoa Cristoforo Colombo (GOA); Pisa for the Cinque Terre and Nice for the Riviera di Ponente",
+      "comeArrivare": "Frequent trains along the coast (Milan–Genoa 1h30, Pisa–La Spezia 1h); A10 and A12 motorways",
+      "periodo": "April-June and September-October; July and August are crowded",
+      "clima": "Mild Mediterranean, gentle winters sheltered by the mountains; hot but breezy summers",
+      "unesco": "Portovenere, Cinque Terre and the islands of Palmaria, Tino and Tinetto; Genoa, the Strade Nuove and the Palazzi dei Rolli",
+      "prodotti": "Genoese pesto PDO, Riviera Ligure PDO olive oil, focaccia, Vermentino, Cinque Terre Sciacchetrà"
+    },
+    "places": [
+      {
+        "name": "Cinque Terre",
+        "description": "Monterosso, Vernazza, Corniglia, Manarola and Riomaggiore among vineyards and sea.",
+        "search": "Cinque Terre"
+      },
+      {
+        "name": "Portofino",
+        "description": "The most glamorous little harbour in the Mediterranean, with Castello Brown.",
+        "search": "Portofino"
+      },
+      {
+        "name": "San Fruttuoso Abbey",
+        "description": "Abbey reachable only on foot or by boat, with the Christ of the Abyss.",
+        "search": "Abbazia di San Fruttuoso"
+      },
+      {
+        "name": "Portovenere",
+        "description": "Fortified village with the church of San Pietro on the rocks.",
+        "search": "Porto Venere"
+      },
+      {
+        "name": "Genoa and the Palazzi dei Rolli",
+        "description": "Via Garibaldi and the noble palaces, the old port and the Aquarium.",
+        "search": "Palazzi dei Rolli"
+      },
+      {
+        "name": "Camogli",
+        "description": "Fishing village with tall, colourful houses.",
+        "search": "Camogli"
+      }
+    ],
+    "experiences": [
+      "Sentiero Azzurro between the Cinque Terre villages",
+      "Boat trip from Portofino to San Fruttuoso",
+      "Pesto-with-a-mortar class in a Genoese home",
+      "Sciacchetrà tasting in Manarola",
+      "Tour of Genoa's carruggi alleys with focaccia and farinata"
+    ],
+    "food": [
+      "Trofie with pesto and pansoti with walnut sauce",
+      "Genoese focaccia, cheese focaccia from Recco and farinata",
+      "Monterosso anchovies and fried seafood",
+      "Cappon magro and torta pasqualina"
+    ],
+    "gettingAround": [
+      "The train is the best way to travel along the coast and between the Cinque Terre (Cinque Terre Card)",
+      "Tourist boats link the Cinque Terre, Portovenere, Portofino and Camogli",
+      "A car is useful inland; parking in the villages is scarce and expensive"
+    ],
+    "tips": [
+      "In the Cinque Terre some trails have limited access or an entry fee: check beforehand",
+      "In summer set off early in the morning to avoid the cruise crowds",
+      "Wear hiking shoes: the cliffside trails are steep and rocky"
+    ],
+    "zones": [
+      {
+        "id": "cinque-terre",
+        "name": "Cinque Terre and the Gulf of Poets",
+        "lat": 44.12,
+        "lon": 9.71,
+        "tagline": "Five villages among terraced vineyards and blue sea.",
+        "description": [
+          "Monterosso, Vernazza, Corniglia, Manarola and Riomaggiore cling to the coast, linked by train, boats and spectacular trails. The terraced landscape, built over centuries of work, is a UNESCO site and a National Park.",
+          "The nearby Gulf of Poets includes Portovenere, with the church of San Pietro on the rocks, Palmaria island and Lerici. It is the ideal area for those who want sea and trekking in the same holiday."
+        ],
+        "highlights": [
+          {
+            "name": "Vernazza",
+            "description": "The most photographed village, with its little square on the harbour.",
+            "search": "Vernazza"
+          },
+          {
+            "name": "Manarola",
+            "description": "Colourful houses on the rock and Sciacchetrà vineyards.",
+            "search": "Manarola"
+          },
+          {
+            "name": "Portovenere",
+            "description": "Fortified village with San Pietro on the rocks.",
+            "search": "Porto Venere"
+          },
+          {
+            "name": "Palmaria Island",
+            "description": "Wild island with the Blue Grotto.",
+            "search": "Isola Palmaria"
+          }
+        ],
+        "experiences": [
+          "Monterosso–Vernazza trek",
+          "Sunset boat trip past the villages",
+          "Vineyard tasting with sea views"
+        ],
+        "idealFor": "Couples, hikers, international travellers; 2-3 days",
+        "bestPeriod": "April-June, September-October"
+      },
+      {
+        "id": "tigullio",
+        "name": "Portofino and the Gulf of Tigullio",
+        "lat": 44.32,
+        "lon": 9.2,
+        "tagline": "Glamour, villas and hidden bays in the Portofino Park.",
+        "description": [
+          "The Portofino promontory is a nature park with trails through holm oaks and pines descending to bays such as San Fruttuoso. Portofino, Santa Margherita Ligure and Camogli are the iconic villages, among yachts, historic hotels and pastel houses.",
+          "Further east, Rapallo, Zoagli, Sestri Levante with the Baia del Silenzio and the Riviera down to Moneglia offer beaches and a more family-friendly atmosphere."
+        ],
+        "highlights": [
+          {
+            "name": "Portofino",
+            "description": "The piazzetta on the harbour and the lighthouse.",
+            "search": "Portofino"
+          },
+          {
+            "name": "San Fruttuoso",
+            "description": "Abbey in a bay reachable by sea.",
+            "search": "Abbazia di San Fruttuoso"
+          },
+          {
+            "name": "Camogli",
+            "description": "Fishing village with its Fish Festival.",
+            "search": "Camogli"
+          },
+          {
+            "name": "Baia del Silenzio",
+            "description": "Sheltered beach in Sestri Levante.",
+            "search": "Baia del Silenzio"
+          }
+        ],
+        "experiences": [
+          "Private boat trip around the promontory",
+          "Camogli–San Fruttuoso trek",
+          "Seafood dinner in Santa Margherita"
+        ],
+        "idealFor": "Couples, high-spending clients, families in Sestri; 3-4 days",
+        "bestPeriod": "May-October"
+      },
+      {
+        "id": "genova",
+        "name": "Genoa",
+        "lat": 44.41,
+        "lon": 8.93,
+        "tagline": "City of the sea, carruggi alleys and UNESCO noble palaces.",
+        "description": [
+          "Genoa has one of the largest medieval old towns in Europe, a maze of alleys (carruggi) opening onto Via Garibaldi, the street of the Palazzi dei Rolli with the Strada Nuova Museums. The Old Port, redesigned by Renzo Piano, is home to the Aquarium, one of the largest in Europe.",
+          "The city is also about street food — focaccia, farinata, friscieu — and the starting point for Boccadasse, a little fishing village within the city, and for the Nervi promenade with its parks."
+        ],
+        "highlights": [
+          {
+            "name": "Genoa Aquarium",
+            "description": "One of the largest aquariums in Europe.",
+            "search": "Acquario di Genova"
+          },
+          {
+            "name": "Via Garibaldi and Palazzo Rosso",
+            "description": "Palazzi dei Rolli and the Strada Nuova Museums.",
+            "search": "Via Garibaldi Genova"
+          },
+          {
+            "name": "Boccadasse",
+            "description": "Colourful fishing village within the city.",
+            "search": "Boccadasse"
+          },
+          {
+            "name": "San Lorenzo Cathedral",
+            "description": "Cathedral with black and white stripes.",
+            "search": "Cattedrale di San Lorenzo (Genova)"
+          }
+        ],
+        "experiences": [
+          "Street food tour in the carruggi",
+          "Rolli Days visit with palaces open to the public",
+          "Sunset at Boccadasse"
+        ],
+        "idealFor": "City breaks, cruise passengers, families (Aquarium); 1-2 days",
+        "bestPeriod": "All year round"
+      },
+      {
+        "id": "riviera-di-ponente",
+        "name": "Riviera di Ponente",
+        "lat": 43.95,
+        "lon": 8.1,
+        "tagline": "Beaches, medieval villages and the Riviera dei Fiori all the way to France.",
+        "description": [
+          "From Savona to the French border the coast is gentler and full of beaches: Varigotti, Finale Ligure with the walled village of Finalborgo, Alassio with its Muretto, Cervo and Laigueglia. The hinterland offers caves, olive groves and hilltop villages such as Apricale and Dolceacqua.",
+          "Sanremo, city of flowers and of the Song Festival, and Bordighera with its palms are historic destinations of international tourism. In Ventimiglia, the Villa Hanbury botanical gardens overlook the sea."
+        ],
+        "highlights": [
+          {
+            "name": "Finalborgo",
+            "description": "Walled medieval village, among the most beautiful in Italy.",
+            "search": "Finalborgo"
+          },
+          {
+            "name": "Dolceacqua",
+            "description": "Medieval bridge and the Doria castle.",
+            "search": "Dolceacqua"
+          },
+          {
+            "name": "Sanremo",
+            "description": "Casino, flower market and La Pigna old town.",
+            "search": "Sanremo"
+          },
+          {
+            "name": "Hanbury Botanical Gardens",
+            "description": "Botanical garden on a cliff above the sea.",
+            "search": "Giardini Botanici Hanbury"
+          }
+        ],
+        "experiences": [
+          "Climbing and mountain biking in Finale",
+          "Riviera dei Fiori cycle path",
+          "Rossese di Dolceacqua wine tasting"
+        ],
+        "idealFor": "Families, outdoor sports lovers, combined with the Côte d'Azur; 3-5 days",
+        "bestPeriod": "April-October; mild even in winter"
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Cinque Terre and Portofino",
+        "days": 6,
+        "route": "La Spezia or Levanto (3) → Santa Margherita and Portofino (2)",
+        "description": "Train and boat between the five villages and the Sentiero Azzurro, then the most elegant stretch of the Riviera di Levante.",
+        "plan": [
+          {
+            "t": "Arrival in the Cinque Terre",
+            "a": [
+              "treno|Train to La Spezia or Levanto||La Spezia",
+              "alloggio|Hotel or B&B in Levanto or La Spezia|Convenient bases for the Cinque Terre trains.|Levanto",
+              "info|Cinque Terre Card|Includes trains between the villages and the trails.|"
+            ]
+          },
+          {
+            "t": "The five villages",
+            "a": [
+              "treno|Train between the villages||Cinque Terre",
+              "attivita|Riomaggiore and Manarola|Colourful houses perched above the sea.|Manarola",
+              "attivita|Corniglia and Vernazza||Vernazza",
+              "attivita|Monterosso al Mare|The largest beach in the Cinque Terre.|Monterosso"
+            ]
+          },
+          {
+            "t": "Trail and boat",
+            "a": [
+              "attivita|Sentiero Azzurro between Vernazza and Monterosso|About 2 hours, check that it is open.|Vernazza",
+              "traghetto|Boat along the coast to Portovenere||Portovenere"
+            ]
+          },
+          {
+            "t": "Santa Margherita",
+            "a": [
+              "treno|Train to Santa Margherita Ligure||Santa Margherita",
+              "alloggio|Seafront hotel||Santa Margherita",
+              "attivita|Villa Durazzo and seafront promenade||Santa Margherita"
+            ]
+          },
+          {
+            "t": "Portofino",
+            "a": [
+              "attivita|Portofino on foot or by boat|The piazzetta, Castello Brown and the lighthouse.|Portofino",
+              "attivita|San Fruttuoso and the Christ of the Abyss|Abbey reachable only by sea or on foot.|San Fruttuoso"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "treno|Return by train||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Genoa and the Riviera",
+        "days": 4,
+        "route": "Genoa (2) → Camogli and San Fruttuoso (1) → Portofino (1)",
+        "description": "The Palazzi dei Rolli, the Aquarium and focaccia, then by boat to San Fruttuoso Abbey.",
+        "plan": [
+          {
+            "t": "Arrival in Genoa",
+            "a": [
+              "treno|Arrival in Genoa||Genoa",
+              "alloggio|Hotel in the old town||Genoa",
+              "attivita|Via Garibaldi and the UNESCO Palazzi dei Rolli||Genoa",
+              "ristorante|Focaccia and pesto in the carruggi||Genoa"
+            ]
+          },
+          {
+            "t": "Genoa",
+            "a": [
+              "attivita|Genoa Aquarium|One of the largest in Europe.|Genoa",
+              "attivita|Old Port, Boccadasse and Spianata Castelletto||Genoa"
+            ]
+          },
+          {
+            "t": "Camogli and San Fruttuoso",
+            "a": [
+              "treno|Train to Camogli||Camogli",
+              "attivita|Camogli and boat to San Fruttuoso|Abbey and the Christ of the Abyss.|San Fruttuoso",
+              "alloggio|Hotel in Camogli||Camogli"
+            ]
+          },
+          {
+            "t": "Portofino",
+            "a": [
+              "attivita|Trail or boat to Portofino||Portofino",
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Outdoor Ponente",
+        "days": 7,
+        "route": "Finale Ligure (4) → Alassio (2)",
+        "description": "Mountain biking, climbing and family beaches, with a hinterland of medieval villages.",
+        "plan": [
+          {
+            "t": "Arrival in Finale Ligure",
+            "a": [
+              "treno|Arrival in Finale Ligure||Finale Ligure",
+              "alloggio|Hotel or apartment in Finale||Finale Ligure",
+              "attivita|Finalborgo, medieval village||Finale Ligure"
+            ]
+          },
+          {
+            "t": "Mountain biking",
+            "a": [
+              "attivita|Guided mountain bike day|Finale is a European capital of enduro.|Finale Ligure"
+            ]
+          },
+          {
+            "t": "Sea and Varigotti",
+            "a": [
+              "attivita|Varigotti beach and Baia dei Saraceni|Saracen village by the sea.|Varigotti"
+            ]
+          },
+          {
+            "t": "Climbing or trekking",
+            "a": [
+              "attivita|Climbing or trekking on the Manie plateau||Finale Ligure",
+              "attivita|Toirano caves|Caves with traces of the cave bear.|Toirano"
+            ]
+          },
+          {
+            "t": "Alassio",
+            "a": [
+              "transfer|Transfer to Alassio||Alassio",
+              "alloggio|Hotel on the budello lane||Alassio",
+              "attivita|Alassio's Muretto and beach||Alassio"
+            ]
+          },
+          {
+            "t": "Alassio and Laigueglia",
+            "a": [
+              "attivita|Stroll to Laigueglia and boat trip to Gallinara Island||Laigueglia"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return journey||"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
