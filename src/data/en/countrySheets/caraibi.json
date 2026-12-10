@@ -1,0 +1,680 @@
+{
+  "BS": {
+    "tagline": "Seven hundred islands, turquoise waters and the swimming pigs of Exuma.",
+    "description": [
+      "The Bahamas are an archipelago of over 700 islands and cays in the Atlantic, with some of the clearest waters on the planet.",
+      "Nassau and Paradise Island offer resorts, beaches and nightlife, while the Exumas are famous for the swimming pigs of Big Major Cay and for sandbars that emerge at low tide.",
+      "Eleuthera with the pink beach of Harbour Island, Andros with its barrier reef and blue holes, and the Abacos for sailing complete a dream trip.",
+      "Ideal for honeymoons and beach holidays of 7–10 days, often combined with Miami."
+    ],
+    "facts": {
+      "capital": "Nassau",
+      "languages": "English",
+      "currency": "Bahamian dollar (BSD), pegged to the US dollar, which is accepted everywhere",
+      "timezone": "6 hours behind Italy",
+      "flight": "With one stop (United States or London)",
+      "bestPeriod": "December–May",
+      "climate": "Tropical; hurricane season from June to November",
+      "plugs": "Type A and B, 120 V: an adapter is needed",
+      "driving": "Drive on the left",
+      "documents": "Valid passport; usually no visa needed for tourism. An ESTA is required for a stopover in the United States. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Exuma",
+        "description": "Sandbars and swimming pigs.",
+        "search": "Exuma"
+      },
+      {
+        "name": "Harbour Island",
+        "description": "The pink-sand beach.",
+        "search": "Harbour Island"
+      },
+      {
+        "name": "Nassau",
+        "description": "The colonial capital.",
+        "search": "Nassau"
+      },
+      {
+        "name": "Paradise Island",
+        "description": "Resorts and beaches.",
+        "search": "Paradise Island"
+      },
+      {
+        "name": "Andros",
+        "description": "Barrier reef and blue holes.",
+        "search": "Andros"
+      },
+      {
+        "name": "Pig Beach",
+        "description": "The pigs of Big Major Cay.",
+        "search": "Big Major Cay"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights between the islands",
+      "Fast ferries",
+      "Boats and water taxis"
+    ],
+    "food": [
+      "Conch fritters",
+      "Grilled fish",
+      "Rum punch"
+    ],
+    "tips": [
+      "High prices",
+      "Bear the hurricane season in mind",
+      "High-factor sun protection"
+    ]
+  },
+  "JM": {
+    "tagline": "Reggae, blue mountains and endless beaches: the soul of the Caribbean.",
+    "description": [
+      "Jamaica is pure energy: the home of reggae and Bob Marley, with an unmistakable musical and culinary culture.",
+      "Negril with its long beach and cliffs at sunset, Montego Bay and Ocho Rios offer resorts for every style, from all-inclusives to charming villas.",
+      "Dunn's River Falls, the luminous lagoon, the Blue Mountains with the finest coffee and the quiet south coast of Treasure Beach complete the trip.",
+      "Ideal for beach holidays of 7–10 days, honeymoons and families."
+    ],
+    "facts": {
+      "capital": "Kingston",
+      "languages": "English; Jamaican Patois",
+      "currency": "Jamaican dollar (JMD); US dollars accepted",
+      "timezone": "6 hours behind Italy (7 hours during Italian summer time)",
+      "flight": "With seasonal charter flights or one stop",
+      "bestPeriod": "December–April",
+      "climate": "Tropical; hurricane season from June to November",
+      "plugs": "Type A and B, 110 V: an adapter is needed",
+      "driving": "Drive on the left",
+      "documents": "Valid passport; usually no visa needed for tourism. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Negril",
+        "description": "Seven Mile Beach and the cliffs.",
+        "search": "Negril"
+      },
+      {
+        "name": "Dunn's River Falls",
+        "description": "Waterfalls to climb on foot.",
+        "search": "Dunn's River Falls"
+      },
+      {
+        "name": "Blue Mountains",
+        "description": "The most famous coffee in the Caribbean.",
+        "search": "Blue Mountains (Giamaica)"
+      },
+      {
+        "name": "Bob Marley Museum",
+        "description": "The home of the king of reggae in Kingston.",
+        "search": "Bob Marley Museum"
+      },
+      {
+        "name": "Montego Bay",
+        "description": "Resorts and beaches.",
+        "search": "Montego Bay"
+      },
+      {
+        "name": "Treasure Beach",
+        "description": "The authentic south coast.",
+        "search": "Treasure Beach"
+      }
+    ],
+    "gettingAround": [
+      "Transfers and car with driver",
+      "Organised excursions",
+      "Hire car for experienced drivers"
+    ],
+    "food": [
+      "Jerk chicken",
+      "Ackee and saltfish",
+      "Blue Mountain coffee and rum"
+    ],
+    "tips": [
+      "Use licensed transport",
+      "Avoid some areas of Kingston",
+      "Tip 10–15%"
+    ]
+  },
+  "PR": {
+    "tagline": "Colonial San Juan, rainforest and bioluminescent bays.",
+    "description": [
+      "Puerto Rico is a United States territory with a Latin and Caribbean soul. Old San Juan, with Spanish fortresses and colourful houses, is a colonial gem.",
+      "El Yunque rainforest, the only one in the US National Forest System, offers waterfalls and trails.",
+      "The bioluminescent bays of Vieques and Fajardo light up at night; the islands of Culebra and Vieques have some of the most beautiful beaches in the Caribbean.",
+      "Ideal for 7 days of culture and beaches, or combined with a cruise."
+    ],
+    "facts": {
+      "capital": "San Juan",
+      "languages": "Spanish and English",
+      "currency": "US dollar (USD)",
+      "timezone": "5 hours behind Italy (6 hours during Italian summer time)",
+      "flight": "With one stop in the United States",
+      "bestPeriod": "December–April",
+      "climate": "Tropical; hurricane season from June to November",
+      "plugs": "Type A and B, 120 V: an adapter is needed",
+      "driving": "Drive on the right",
+      "documents": "As for the United States: e-passport and ESTA. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Old San Juan",
+        "description": "The colonial centre and El Morro.",
+        "search": "Castillo San Felipe del Morro"
+      },
+      {
+        "name": "El Yunque",
+        "description": "The rainforest.",
+        "search": "Foresta nazionale El Yunque"
+      },
+      {
+        "name": "Vieques Bioluminescent Bay",
+        "description": "Water that lights up.",
+        "search": "Mosquito Bay"
+      },
+      {
+        "name": "Flamenco Beach",
+        "description": "Culebra's beach.",
+        "search": "Flamenco Beach"
+      },
+      {
+        "name": "Cueva Ventana",
+        "description": "The cave overlooking the valley.",
+        "search": "Cueva Ventana"
+      },
+      {
+        "name": "Ponce",
+        "description": "The pearl of the south.",
+        "search": "Ponce"
+      }
+    ],
+    "gettingAround": [
+      "Hire car",
+      "Ferries and flights to Vieques and Culebra",
+      "Taxis and ride-hailing apps in San Juan"
+    ],
+    "food": [
+      "Mofongo",
+      "Lechón asado",
+      "Piña colada, born here"
+    ],
+    "tips": [
+      "The same authorisations as for the United States are required",
+      "Book the night tours of the bays",
+      "Heavy traffic in San Juan"
+    ]
+  },
+  "BB": {
+    "tagline": "Pink-sand beaches, rum and a British atmosphere in the Caribbean.",
+    "description": [
+      "Barbados is an elegant, welcoming Caribbean island, with a west coast of calm waters and a wild east coast pounded by the Atlantic.",
+      "The beaches of the Platinum Coast, Harrison's Cave, the botanical gardens and UNESCO-listed Bridgetown are the main attractions.",
+      "The rum tradition, with the oldest distilleries in the Caribbean, and cricket reflect the link with Britain.",
+      "Ideal for honeymoons and beach stays of 7–10 days."
+    ],
+    "facts": {
+      "capital": "Bridgetown",
+      "languages": "English",
+      "currency": "Barbadian dollar (BBD); US dollars accepted",
+      "timezone": "5 hours behind Italy (6 hours during Italian summer time)",
+      "flight": "With a stop in London",
+      "bestPeriod": "December–April",
+      "climate": "Tropical",
+      "plugs": "Type A and B, 115 V: an adapter is needed",
+      "driving": "Drive on the left",
+      "documents": "Valid passport; usually no visa needed for tourism. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Harrison's Cave",
+        "description": "Crystal caves.",
+        "search": "Harrison's Cave"
+      },
+      {
+        "name": "Bridgetown",
+        "description": "The UNESCO-listed capital.",
+        "search": "Bridgetown"
+      },
+      {
+        "name": "Bathsheba",
+        "description": "The wild Atlantic coast.",
+        "search": "Bathsheba"
+      },
+      {
+        "name": "Carlisle Bay",
+        "description": "Snorkelling and wrecks.",
+        "search": "Carlisle Bay"
+      },
+      {
+        "name": "Mount Gay Rum",
+        "description": "A historic distillery.",
+        "search": "Mount Gay Rum"
+      },
+      {
+        "name": "Crane Beach",
+        "description": "The pink beach.",
+        "search": "Crane Beach"
+      }
+    ],
+    "gettingAround": [
+      "Hire car or taxi",
+      "Cheap buses",
+      "Catamaran excursions"
+    ],
+    "food": [
+      "Flying fish and cou-cou",
+      "Macaroni pie",
+      "Rum"
+    ],
+    "tips": [
+      "High prices",
+      "The west coast is calmer for families",
+      "Tip 10%"
+    ]
+  },
+  "TT": {
+    "tagline": "The Caribbean's most famous Carnival, tropical forests and the beaches of Tobago.",
+    "description": [
+      "Trinidad and Tobago is a country of two very different islands. Trinidad is famous for its Carnival, calypso, steelpan and a cuisine blending Indian, African and Creole influences.",
+      "Caroni reserve with its scarlet ibises and the northern forests, where leatherback turtles nest, attract naturalists.",
+      "Tobago is quieter, with beaches such as Pigeon Point, coral reefs and one of the oldest protected forests in the Western Hemisphere.",
+      "Ideal for Carnival or for beach stays on Tobago, 7–10 days."
+    ],
+    "facts": {
+      "capital": "Port of Spain",
+      "languages": "English",
+      "currency": "Trinidad and Tobago dollar (TTD)",
+      "timezone": "5 hours behind Italy (6 hours during Italian summer time)",
+      "flight": "With one stop (London or United States)",
+      "bestPeriod": "January–May; February for Carnival",
+      "climate": "Tropical, outside the main hurricane belt",
+      "plugs": "Type A and B, 115 V: an adapter is needed",
+      "driving": "Drive on the left",
+      "documents": "Valid passport; usually no visa needed for tourism. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Pigeon Point",
+        "description": "Tobago's signature beach.",
+        "search": "Pigeon Point"
+      },
+      {
+        "name": "Caroni Swamp",
+        "description": "Scarlet ibises at sunset.",
+        "search": "Caroni Swamp"
+      },
+      {
+        "name": "Maracas Bay",
+        "description": "Trinidad's most famous beach.",
+        "search": "Maracas Bay"
+      },
+      {
+        "name": "Pitch Lake",
+        "description": "The natural asphalt lake.",
+        "search": "Pitch Lake"
+      },
+      {
+        "name": "Tobago forest",
+        "description": "A historic forest reserve.",
+        "search": "Riserva forestale di Main Ridge"
+      },
+      {
+        "name": "Port of Spain",
+        "description": "Carnival and the Savannah.",
+        "search": "Port of Spain"
+      }
+    ],
+    "gettingAround": [
+      "Flights and ferries between the two islands",
+      "Hire car",
+      "Taxis"
+    ],
+    "food": [
+      "Doubles",
+      "Roti",
+      "Bake and shark"
+    ],
+    "tips": [
+      "Book well in advance for Carnival",
+      "Take care in Port of Spain at night",
+      "Tobago is more relaxed"
+    ]
+  },
+  "HT": {
+    "tagline": "The Citadelle, voodoo culture and vibrant art, in a country that is currently very dangerous.",
+    "description": [
+      "Haiti was the world's first independent Black republic and is home to the Citadelle Laferrière, an imposing mountain fortress and UNESCO World Heritage Site.",
+      "Naïve art, music and voodoo traditions are part of an extremely rich culture; the north coast has beaches and bays.",
+      "The security situation is extremely serious and the Italian Foreign Ministry advises against travel.",
+      "This sheet is useful as a cultural reference."
+    ],
+    "facts": {
+      "capital": "Port-au-Prince",
+      "languages": "Haitian Creole and French",
+      "currency": "Haitian gourde (HTG)",
+      "timezone": "6 hours behind Italy",
+      "flight": "Limited connections",
+      "bestPeriod": "Not applicable at present",
+      "climate": "Tropical",
+      "plugs": "Type A and B, 110 V",
+      "driving": "Drive on the right",
+      "documents": "Travel advised against. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Citadelle Laferrière",
+        "description": "The fortress in the mountains.",
+        "search": "Cittadella Laferrière"
+      },
+      {
+        "name": "Sans-Souci Palace",
+        "description": "The ruins of the royal palace.",
+        "search": "Palazzo di Sans-Souci"
+      },
+      {
+        "name": "Labadee",
+        "description": "A peninsula on the north coast.",
+        "search": "Labadee"
+      },
+      {
+        "name": "Jacmel",
+        "description": "Colonial town and carnival.",
+        "search": "Jacmel"
+      },
+      {
+        "name": "Bassin Bleu",
+        "description": "Turquoise natural pools.",
+        "search": "Bassin Bleu"
+      },
+      {
+        "name": "Île-à-Vache",
+        "description": "A quiet island in the south.",
+        "search": "Île-à-Vache"
+      }
+    ],
+    "gettingAround": [
+      "Do not offer tourist trips at present"
+    ],
+    "food": [
+      "Griot, fried pork",
+      "Rice and beans",
+      "Barbancourt rum"
+    ],
+    "tips": [
+      "Travel advised against by the Italian Foreign Ministry",
+      "No tourist offers",
+      "Follow official advice"
+    ]
+  },
+  "AW": {
+    "tagline": "White beaches, sunshine all year and a steady breeze outside the hurricane belt.",
+    "description": [
+      "Aruba is a Dutch island in the southern Caribbean with a dry, sunny climate all year round, outside the hurricane belt.",
+      "Eagle Beach and Palm Beach are among the most beautiful beaches in the Caribbean, ideal for families and couples.",
+      "Arikok National Park with its caves and natural pools, Oranjestad with its pastel houses and the flamingos of Renaissance Island complete the stay.",
+      "Ideal for beach holidays of 7–10 days in any season."
+    ],
+    "facts": {
+      "capital": "Oranjestad",
+      "languages": "Dutch and Papiamento; English and Spanish widely spoken",
+      "currency": "Aruban florin (AWG); US dollars accepted",
+      "timezone": "5 hours behind Italy (6 hours during Italian summer time)",
+      "flight": "With a stop in Amsterdam or the United States",
+      "bestPeriod": "All year round",
+      "climate": "Dry and breezy tropical",
+      "plugs": "Type A, B and F, 120 V: an adapter is needed",
+      "driving": "Drive on the right",
+      "documents": "Passport and online entry form (ED card). Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Eagle Beach",
+        "description": "White beach and fofoti trees.",
+        "search": "Eagle Beach"
+      },
+      {
+        "name": "Palm Beach",
+        "description": "Resorts and calm sea.",
+        "search": "Palm Beach (Aruba)"
+      },
+      {
+        "name": "Arikok National Park",
+        "description": "Caves and natural pools.",
+        "search": "Parco nazionale di Arikok"
+      },
+      {
+        "name": "Oranjestad",
+        "description": "Pastel-coloured houses.",
+        "search": "Oranjestad"
+      },
+      {
+        "name": "Renaissance Island",
+        "description": "The flamingo beach.",
+        "search": "Renaissance Island"
+      },
+      {
+        "name": "California Lighthouse",
+        "description": "The lighthouse on the northern tip.",
+        "search": "California Lighthouse"
+      }
+    ],
+    "gettingAround": [
+      "Hire car or jeep",
+      "Buses",
+      "Taxis"
+    ],
+    "food": [
+      "Keshi yena, stuffed cheese",
+      "Fresh fish",
+      "Pastechi"
+    ],
+    "tips": [
+      "Constant wind",
+      "High prices",
+      "Very strong sun"
+    ]
+  },
+  "CW": {
+    "tagline": "Colourful Willemstad, coves and diving in the Dutch Caribbean.",
+    "description": [
+      "Curaçao is an island of the Dutch Caribbean with a mix of cultures and a very colourful capital: UNESCO-listed Willemstad, with the Handelskade houses overlooking the harbour.",
+      "The west coast is dotted with small bays such as Grote Knip and Cas Abao, perfect for snorkelling and diving.",
+      "Christoffel park, the turtles of Playa Piskado and the famous blue liqueur complete the experience.",
+      "Ideal for beach and diving stays of 7–10 days, outside the hurricane belt."
+    ],
+    "facts": {
+      "capital": "Willemstad",
+      "languages": "Papiamento, Dutch and English",
+      "currency": "Caribbean guilder (XCG); dollars accepted",
+      "timezone": "5 hours behind Italy (6 hours during Italian summer time)",
+      "flight": "With a stop in Amsterdam",
+      "bestPeriod": "All year round",
+      "climate": "Dry tropical",
+      "plugs": "Type A, B and F, 110/220 V: an adapter is useful",
+      "driving": "Drive on the right",
+      "documents": "Passport and online digital immigration form. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Handelskade",
+        "description": "Willemstad's colourful houses.",
+        "search": "Handelskade"
+      },
+      {
+        "name": "Grote Knip",
+        "description": "The most photographed bay.",
+        "search": "Grote Knip"
+      },
+      {
+        "name": "Christoffel Park",
+        "description": "The island's highest mountain.",
+        "search": "Parco nazionale Christoffel"
+      },
+      {
+        "name": "Playa Piskado",
+        "description": "Snorkelling with turtles.",
+        "search": "Playa Piskado"
+      },
+      {
+        "name": "Queen Emma Bridge",
+        "description": "The floating bridge.",
+        "search": "Ponte della regina Emma"
+      },
+      {
+        "name": "Klein Curaçao",
+        "description": "An uninhabited islet.",
+        "search": "Klein Curaçao"
+      }
+    ],
+    "gettingAround": [
+      "Hire car",
+      "Taxis",
+      "Boats to Klein Curaçao"
+    ],
+    "food": [
+      "Keshi yena",
+      "Stoba, stew",
+      "Blue Curaçao liqueur"
+    ],
+    "tips": [
+      "Excellent for shore diving",
+      "Outside the hurricane belt",
+      "Medium to high prices"
+    ]
+  },
+  "BM": {
+    "tagline": "Pink beaches, pastel houses and a British atmosphere in the Atlantic.",
+    "description": [
+      "Bermuda is a British archipelago in the Atlantic, famous for pink-sand beaches such as Horseshoe Bay and for its white-roofed houses.",
+      "UNESCO-listed St. George's is one of the oldest English towns in the New World; the Crystal Caves reveal underground lakes.",
+      "The sea is perfect for wreck diving and golf is an institution.",
+      "Ideal for luxury stays of 5–7 days, often combined with New York."
+    ],
+    "facts": {
+      "capital": "Hamilton",
+      "languages": "English",
+      "currency": "Bermudian dollar (BMD), pegged to the US dollar",
+      "timezone": "5 hours behind Italy",
+      "flight": "With one stop in London or the United States",
+      "bestPeriod": "May–October",
+      "climate": "Subtropical, mild in winter",
+      "plugs": "Type A and B, 120 V: an adapter is needed",
+      "driving": "Drive on the left; tourists cannot hire cars",
+      "documents": "Valid passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Horseshoe Bay",
+        "description": "The pink beach.",
+        "search": "Horseshoe Bay Beach"
+      },
+      {
+        "name": "St. George's",
+        "description": "The UNESCO-listed historic town.",
+        "search": "St. George's (Bermuda)"
+      },
+      {
+        "name": "Crystal Caves",
+        "description": "Caves with underground lakes.",
+        "search": "Crystal Caves"
+      },
+      {
+        "name": "Hamilton",
+        "description": "The capital and the harbour.",
+        "search": "Hamilton (Bermuda)"
+      },
+      {
+        "name": "Royal Naval Dockyard",
+        "description": "The fort and the museum.",
+        "search": "Royal Naval Dockyard"
+      },
+      {
+        "name": "Gibbs Hill Lighthouse",
+        "description": "The cast-iron lighthouse.",
+        "search": "Gibbs Hill Lighthouse"
+      }
+    ],
+    "gettingAround": [
+      "Hire scooters and electric mini-cars",
+      "Buses and ferries",
+      "Taxis"
+    ],
+    "food": [
+      "Fish chowder",
+      "Fish sandwich",
+      "Dark 'n' Stormy"
+    ],
+    "tips": [
+      "Very high prices",
+      "Cars cannot be hired",
+      "Mild winters, but not beach weather"
+    ]
+  },
+  "KY": {
+    "tagline": "Seven Mile Beach, the rays of Stingray City and world-class diving.",
+    "description": [
+      "The Cayman Islands are a British territory in the Caribbean, among the most elegant and safe destinations in the region.",
+      "Seven Mile Beach on Grand Cayman is one of the most celebrated beaches in the Caribbean; at Stingray City you swim among rays in shallow water.",
+      "The coral walls of Little Cayman and Cayman Brac offer some of the best diving in the world.",
+      "Ideal for high-end beach and diving holidays, 7 days."
+    ],
+    "facts": {
+      "capital": "George Town",
+      "languages": "English",
+      "currency": "Cayman Islands dollar (KYD); US dollars accepted",
+      "timezone": "6 hours behind Italy (7 hours during Italian summer time)",
+      "flight": "With one stop in the United States or London",
+      "bestPeriod": "December–April",
+      "climate": "Tropical; hurricane season from June to November",
+      "plugs": "Type A and B, 120 V: an adapter is needed",
+      "driving": "Drive on the left",
+      "documents": "Valid passport; an ESTA is required for a stopover in the United States. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Seven Mile Beach",
+        "description": "The signature beach.",
+        "search": "Seven Mile Beach (Grand Cayman)"
+      },
+      {
+        "name": "Stingray City",
+        "description": "Swimming with rays.",
+        "search": "Stingray City"
+      },
+      {
+        "name": "Little Cayman",
+        "description": "Bloody Bay Wall.",
+        "search": "Little Cayman"
+      },
+      {
+        "name": "Rum Point",
+        "description": "A quiet beach.",
+        "search": "Rum Point"
+      },
+      {
+        "name": "Cayman Brac",
+        "description": "Cliffs and wrecks.",
+        "search": "Cayman Brac"
+      },
+      {
+        "name": "Starfish Point",
+        "description": "Starfish in shallow water.",
+        "search": "Starfish Point"
+      }
+    ],
+    "gettingAround": [
+      "Hire car",
+      "Domestic flights between the islands",
+      "Boat excursions"
+    ],
+    "food": [
+      "Conch and fish",
+      "Traditional turtle stew",
+      "Rum cake"
+    ],
+    "tips": [
+      "Very high prices",
+      "Calm, clear sea",
+      "A very safe country"
+    ]
+  }
+}

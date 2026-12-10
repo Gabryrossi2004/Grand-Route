@@ -1,0 +1,2409 @@
+{
+  "BS": {
+    "moreDescription": [
+      "The Bahamas are over 700 islands and islets with some of the clearest waters in the world: Nassau and Paradise Island with their big resorts, the Exumas with swimming pigs and endless sandbars, Harbour Island with its pink beach, Andros with its barrier reef and blue holes. The best season runs from December to May; from June to November it is hot with a risk of hurricanes."
+    ],
+    "areas": [
+      {
+        "name": "Nassau and Paradise Island",
+        "description": "The colonial capital, the Atlantis resort with its water park and the beaches of Cable Beach.",
+        "highlights": [
+          "Atlantis",
+          "Cable Beach",
+          "Queen's Staircase",
+          "Junkanoo"
+        ],
+        "seasons": "OOOOOBBBDDBO",
+        "seasonNote": "December to May; Junkanoo at Christmas and New Year."
+      },
+      {
+        "name": "Exuma",
+        "description": "A chain of islands with Pig Beach, iguanas, Thunderball Grotto and sandbars.",
+        "highlights": [
+          "Pig Beach",
+          "Thunderball Grotto",
+          "Exuma Cays Land and Sea Park",
+          "Sandbar"
+        ],
+        "seasons": "OOOOOBBBDDBO",
+        "seasonNote": "December to May."
+      },
+      {
+        "name": "Out Islands (Harbour Island, Eleuthera, Andros)",
+        "description": "Quiet islands with the pink beach, the Glass Window Bridge and the blue holes of Andros.",
+        "highlights": [
+          "Pink Sands Beach",
+          "Glass Window Bridge",
+          "Andros blue holes"
+        ],
+        "seasons": "OOOOOBBBDDBO",
+        "seasonNote": "December to May."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Boat trip to the Exumas",
+        "description": "Swimming pigs, nurse sharks and sandbars."
+      },
+      {
+        "name": "Snorkelling at Thunderball Grotto",
+        "description": "The cave from the James Bond film."
+      },
+      {
+        "name": "Harbour Island's pink beach",
+        "description": "By golf cart among colonial houses."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Nassau and Exuma",
+        "days": 9,
+        "route": "Nassau (3) → Exuma (5)",
+        "description": "December to May.",
+        "plan": [
+          {
+            "t": "Arrival in Nassau",
+            "a": [
+              "volo|Flight to Nassau via Miami||",
+              "transfer|Hotel transfer||Nassau",
+              "alloggio|Hotel on Cable Beach||Nassau",
+              "attivita|Beach||Nassau"
+            ]
+          },
+          {
+            "t": "Nassau",
+            "a": [
+              "attivita|Queen's Staircase, Fort Fincastle and Straw Market||Nassau"
+            ]
+          },
+          {
+            "t": "Nassau",
+            "a": [
+              "attivita|Rose Island or Paradise Island||Nassau"
+            ]
+          },
+          {
+            "t": "Exuma",
+            "a": [
+              "volo|Transfer to Exuma||Exuma",
+              "alloggio|Resort on Great Exuma||Exuma",
+              "attivita|Beach||Exuma"
+            ]
+          },
+          {
+            "t": "Exuma",
+            "a": [
+              "traghetto|Swimming pigs, nurse sharks at Compass Cay and Thunderball Grotto|The most famous trip in the Bahamas.|Exuma"
+            ]
+          },
+          {
+            "t": "Exuma",
+            "a": [
+              "attivita|Tropic of Cancer Beach||Exuma"
+            ]
+          },
+          {
+            "t": "Exuma",
+            "a": [
+              "traghetto|Exuma sandbar at sunset||Exuma"
+            ]
+          },
+          {
+            "t": "Exuma",
+            "a": [
+              "attivita|Relaxation||Exuma"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Miami and the Bahamas",
+        "days": 10,
+        "route": "Miami (3) → Nassau or Exuma (6)",
+        "description": "Combined with Florida.",
+        "plan": [
+          {
+            "t": "Arrival in Miami",
+            "a": [
+              "volo|Flight to Miami||",
+              "transfer|Hotel transfer||Miami",
+              "alloggio|Hotel in South Beach||Miami",
+              "attivita|Art Deco Ocean Drive||Miami"
+            ]
+          },
+          {
+            "t": "Miami",
+            "a": [
+              "attivita|Wynwood Walls and Little Havana||Miami"
+            ]
+          },
+          {
+            "t": "Miami",
+            "a": [
+              "attivita|Everglades by airboat||Everglades"
+            ]
+          },
+          {
+            "t": "Nassau",
+            "a": [
+              "volo|Transfer to Nassau||Nassau",
+              "alloggio|Resort in Nassau or Exuma||Nassau",
+              "attivita|Beach||Nassau"
+            ]
+          },
+          {
+            "t": "Bahamas",
+            "a": [
+              "traghetto|Exuma's swimming pigs||Exuma"
+            ]
+          },
+          {
+            "t": "Bahamas",
+            "a": [
+              "attivita|Beach||Bahamas"
+            ]
+          },
+          {
+            "t": "Bahamas",
+            "a": [
+              "traghetto|Snorkelling on the reef||Bahamas"
+            ]
+          },
+          {
+            "t": "Bahamas",
+            "a": [
+              "attivita|Relaxation||Bahamas"
+            ]
+          },
+          {
+            "t": "Bahamas",
+            "a": [
+              "attivita|Free day||Bahamas"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The Bahamas by boat",
+        "days": 9,
+        "route": "Nassau (1) → Exuma by catamaran (7)",
+        "description": "The most beautiful cays are seen from the sea: swimming pigs, Thunderball Grotto and sandbars.",
+        "plan": [
+          {
+            "t": "Arrival in Nassau",
+            "a": [
+              "volo|Flight to Nassau||",
+              "transfer|Hotel transfer||Nassau",
+              "alloggio|Hotel||Nassau"
+            ]
+          },
+          {
+            "t": "Embarkation",
+            "a": [
+              "traghetto|Boarding the catamaran||Exuma",
+              "alloggio|Cabin on board||Exuma"
+            ]
+          },
+          {
+            "t": "Exuma",
+            "a": [
+              "traghetto|Allen's Cay and its iguanas||Exuma"
+            ]
+          },
+          {
+            "t": "Exuma",
+            "a": [
+              "traghetto|Exuma Land and Sea Park||Exuma"
+            ]
+          },
+          {
+            "t": "Exuma",
+            "a": [
+              "traghetto|Thunderball Grotto||Exuma"
+            ]
+          },
+          {
+            "t": "Exuma",
+            "a": [
+              "traghetto|Swimming pigs of Big Major Cay||Exuma"
+            ]
+          },
+          {
+            "t": "Exuma",
+            "a": [
+              "traghetto|Compass Cay and nurse sharks||Exuma"
+            ]
+          },
+          {
+            "t": "Exuma",
+            "a": [
+              "traghetto|Return and disembarkation||Exuma"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa; an ESTA is needed when transiting through the USA.",
+      "From June to November recommend hurricane insurance.",
+      "An expensive destination: resort meals cost a lot."
+    ]
+  },
+  "JM": {
+    "moreDescription": [
+      "Jamaica means reggae, rum, jerk cooking and beaches: Negril with Seven Mile Beach and cliffs at sunset, Montego Bay and Ocho Rios with all-inclusive resorts, Dunn's River Falls, the coffee-growing Blue Mountains and the more authentic south coast. Best season from December to April."
+    ],
+    "areas": [
+      {
+        "name": "Negril and the west",
+        "description": "A very long beach and the cliffs of Rick's Café.",
+        "highlights": [
+          "Seven Mile Beach",
+          "Rick's Café",
+          "Cliffs"
+        ],
+        "seasons": "OOOOBBBBDDBO",
+        "seasonNote": "December to April; hurricanes possible from August to October."
+      },
+      {
+        "name": "North coast (Montego Bay, Ocho Rios)",
+        "description": "Resorts, Dunn's River Falls, the Blue Hole and Nine Mile with Bob Marley's birthplace.",
+        "highlights": [
+          "Dunn's River Falls",
+          "Blue Hole",
+          "Nine Mile",
+          "Rose Hall"
+        ],
+        "seasons": "OOOOBBBBDDBO",
+        "seasonNote": "December to April."
+      },
+      {
+        "name": "Kingston and the Blue Mountains",
+        "description": "The Bob Marley Museum and the Blue Mountain coffee plantations.",
+        "highlights": [
+          "Bob Marley Museum",
+          "Blue Mountains",
+          "Port Royal"
+        ],
+        "seasons": "OOOOBBBBDDBO",
+        "seasonNote": "December to April."
+      },
+      {
+        "name": "South coast (Treasure Beach)",
+        "description": "Fishing villages, the Black River and YS Falls.",
+        "highlights": [
+          "Treasure Beach",
+          "Black River",
+          "YS Falls"
+        ],
+        "seasons": "OOOOBBBBDDBO",
+        "seasonNote": "December to April."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Dunn's River Falls",
+        "description": "Climbing the falls in a human chain."
+      },
+      {
+        "name": "Sunset at Rick's Café",
+        "description": "With cliff diving."
+      },
+      {
+        "name": "Blue Mountain coffee",
+        "description": "A tour of the plantations."
+      },
+      {
+        "name": "Jerk and rum",
+        "description": "Spicy cooking and distilleries."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Jamaica",
+        "days": 10,
+        "route": "Montego Bay (1) → Ocho Rios (3) → Negril (5)",
+        "description": "Beach and culture, December to April.",
+        "plan": [
+          {
+            "t": "Arrival in Montego Bay",
+            "a": [
+              "volo|Flight to Montego Bay||",
+              "transfer|Hotel transfer||Montego Bay",
+              "alloggio|Hotel||Montego Bay"
+            ]
+          },
+          {
+            "t": "Ocho Rios",
+            "a": [
+              "transfer|Transfer to Ocho Rios||Ocho Rios",
+              "alloggio|Resort in Ocho Rios||Ocho Rios",
+              "attivita|Beach||Ocho Rios"
+            ]
+          },
+          {
+            "t": "Ocho Rios",
+            "a": [
+              "attivita|Climbing Dunn's River Falls||Ocho Rios"
+            ]
+          },
+          {
+            "t": "Ocho Rios",
+            "a": [
+              "attivita|Nine Mile, Bob Marley's village||Ocho Rios"
+            ]
+          },
+          {
+            "t": "Negril",
+            "a": [
+              "transfer|Transfer to Negril||Negril",
+              "alloggio|Resort on Seven Mile Beach||Negril",
+              "attivita|Beach||Negril"
+            ]
+          },
+          {
+            "t": "Negril",
+            "a": [
+              "attivita|Rick's Café and cliff diving at sunset||Negril"
+            ]
+          },
+          {
+            "t": "Negril",
+            "a": [
+              "attivita|YS Falls and Black River||Negril"
+            ]
+          },
+          {
+            "t": "Negril",
+            "a": [
+              "traghetto|Catamaran and snorkelling||Negril"
+            ]
+          },
+          {
+            "t": "Negril",
+            "a": [
+              "attivita|Relaxation||Negril"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Authentic Jamaica",
+        "days": 10,
+        "route": "Kingston (2) → Blue Mountains (2) → Port Antonio (2) → Treasure Beach (3)",
+        "description": "Reggae, coffee plantations and the island's least touristy coast.",
+        "plan": [
+          {
+            "t": "Arrival in Kingston",
+            "a": [
+              "volo|Flight to Kingston||",
+              "transfer|Hotel transfer||Kingston",
+              "alloggio|Hotel||Kingston",
+              "attivita|Bob Marley Museum||Kingston"
+            ]
+          },
+          {
+            "t": "Kingston",
+            "a": [
+              "attivita|Port Royal and Devon House||Kingston"
+            ]
+          },
+          {
+            "t": "Blue Mountains",
+            "a": [
+              "transfer|Transfer to the Blue Mountains||Blue Mountains",
+              "alloggio|Lodge among the coffee plantations||Blue Mountains",
+              "attivita|Blue Mountain coffee plantation||Blue Mountains"
+            ]
+          },
+          {
+            "t": "Blue Mountains",
+            "a": [
+              "attivita|Sunrise on Blue Mountain Peak||Blue Mountains"
+            ]
+          },
+          {
+            "t": "Port Antonio",
+            "a": [
+              "transfer|Transfer to Port Antonio||Port Antonio",
+              "alloggio|Villa||Port Antonio",
+              "attivita|Frenchman's Cove||Port Antonio"
+            ]
+          },
+          {
+            "t": "Port Antonio",
+            "a": [
+              "attivita|Blue Lagoon and rafting on the Rio Grande||Port Antonio"
+            ]
+          },
+          {
+            "t": "Treasure Beach",
+            "a": [
+              "transfer|Transfer to Treasure Beach||Treasure Beach",
+              "alloggio|Guesthouse||Treasure Beach",
+              "attivita|Beach||Treasure Beach"
+            ]
+          },
+          {
+            "t": "Treasure Beach",
+            "a": [
+              "attivita|Pelican Bar out at sea||Treasure Beach"
+            ]
+          },
+          {
+            "t": "Treasure Beach",
+            "a": [
+              "attivita|Relaxation||Treasure Beach"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "A week in Montego Bay",
+        "days": 8,
+        "route": "Montego Bay (7)",
+        "description": "An all-inclusive resort, rafting on the Martha Brae and a day trip to Dunn's River Falls.",
+        "plan": [
+          {
+            "t": "Arrival in Montego Bay",
+            "a": [
+              "volo|Flight to Montego Bay||",
+              "transfer|Hotel transfer||Montego Bay",
+              "alloggio|All-inclusive resort||Montego Bay",
+              "attivita|Beach||Montego Bay"
+            ]
+          },
+          {
+            "t": "Montego Bay",
+            "a": [
+              "attivita|Doctor's Cave Beach||Montego Bay"
+            ]
+          },
+          {
+            "t": "Montego Bay",
+            "a": [
+              "attivita|Dunn's River Falls||Montego Bay"
+            ]
+          },
+          {
+            "t": "Montego Bay",
+            "a": [
+              "attivita|Bamboo rafting on the Martha Brae||Montego Bay"
+            ]
+          },
+          {
+            "t": "Montego Bay",
+            "a": [
+              "traghetto|Catamaran||Montego Bay"
+            ]
+          },
+          {
+            "t": "Montego Bay",
+            "a": [
+              "attivita|Luminous Lagoon at night||Montego Bay"
+            ]
+          },
+          {
+            "t": "Montego Bay",
+            "a": [
+              "attivita|Relaxation||Montego Bay"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa.",
+      "Outside the resorts, recommend organised excursions.",
+      "Check viaggiaresicuri.it for some areas of Kingston."
+    ]
+  },
+  "PR": {
+    "moreDescription": [
+      "Puerto Rico is a United States territory with a Latin soul: colonial Old San Juan with its UNESCO-listed fortresses, El Yunque rainforest, the bioluminescent bays, and the islands of Vieques and Culebra with Flamenco Beach. Great for those already travelling in the USA. Best season from December to April."
+    ],
+    "areas": [
+      {
+        "name": "San Juan",
+        "description": "Old San Juan with El Morro, colourful houses and the nightlife of La Placita.",
+        "highlights": [
+          "El Morro",
+          "Old San Juan",
+          "Condado"
+        ],
+        "seasons": "OOOOBBBBDDBO",
+        "seasonNote": "December to April; hurricanes from August to October."
+      },
+      {
+        "name": "East (El Yunque, Fajardo)",
+        "description": "The rainforest and Fajardo's bioluminescent bay.",
+        "highlights": [
+          "El Yunque",
+          "Laguna Grande"
+        ],
+        "seasons": "OOOOBBBBDDBO",
+        "seasonNote": "December to April."
+      },
+      {
+        "name": "Vieques and Culebra",
+        "description": "Some of the most beautiful beaches in the Caribbean and the brightest bioluminescent bay in the world.",
+        "highlights": [
+          "Flamenco Beach",
+          "Mosquito Bay",
+          "Playa Negra"
+        ],
+        "seasons": "OOOOBBBBDDBO",
+        "seasonNote": "December to April; bioluminescence is best with no moon."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Kayaking in the bioluminescent bay",
+        "description": "At night the water lights up with every movement."
+      },
+      {
+        "name": "Trekking in El Yunque",
+        "description": "Waterfalls and rainforest."
+      },
+      {
+        "name": "Salsa in San Juan",
+        "description": "Venues with live music."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Puerto Rico",
+        "days": 8,
+        "route": "San Juan (3) → Fajardo and El Yunque (1) → Vieques or Culebra (3)",
+        "description": "December to April.",
+        "plan": [
+          {
+            "t": "Arrival in San Juan",
+            "a": [
+              "volo|Flight to San Juan||",
+              "transfer|Hotel transfer||San Juan",
+              "alloggio|Hotel in Old San Juan||San Juan",
+              "attivita|Old San Juan||San Juan"
+            ]
+          },
+          {
+            "t": "San Juan",
+            "a": [
+              "attivita|El Morro and Castillo San Cristóbal||San Juan",
+              "attivita|La Placita in the evening||San Juan"
+            ]
+          },
+          {
+            "t": "San Juan",
+            "a": [
+              "attivita|Condado beach and mofongo||San Juan"
+            ]
+          },
+          {
+            "t": "El Yunque",
+            "a": [
+              "attivita|El Yunque rainforest||El Yunque",
+              "attivita|Bioluminescent bay by kayak||Fajardo",
+              "alloggio|Hotel in Fajardo||Fajardo"
+            ]
+          },
+          {
+            "t": "Vieques",
+            "a": [
+              "traghetto|Transfer to Vieques||Vieques",
+              "alloggio|Hotel on Vieques||Vieques",
+              "attivita|Wild beaches||Vieques"
+            ]
+          },
+          {
+            "t": "Vieques",
+            "a": [
+              "attivita|Mosquito Bay, the brightest bay in the world||Vieques"
+            ]
+          },
+          {
+            "t": "Culebra",
+            "a": [
+              "attivita|Flamenco Beach||Culebra"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Puerto Rico by car",
+        "days": 10,
+        "route": "San Juan (3) → El Yunque (1) → Ponce (2) → Rincón (3)",
+        "description": "A tour of the island: rainforest, colonial towns and surf beaches in the west.",
+        "plan": [
+          {
+            "t": "Arrival in San Juan",
+            "a": [
+              "volo|Flight to San Juan||",
+              "transfer|Hotel transfer||San Juan",
+              "alloggio|Hotel in Old San Juan||San Juan",
+              "attivita|Old San Juan||San Juan"
+            ]
+          },
+          {
+            "t": "San Juan",
+            "a": [
+              "attivita|El Morro||San Juan"
+            ]
+          },
+          {
+            "t": "San Juan",
+            "a": [
+              "attivita|Bacardí and Condado||San Juan"
+            ]
+          },
+          {
+            "t": "El Yunque",
+            "a": [
+              "transfer|Drive to El Yunque||El Yunque",
+              "alloggio|Hotel||El Yunque",
+              "attivita|Rainforest||El Yunque"
+            ]
+          },
+          {
+            "t": "Ponce",
+            "a": [
+              "transfer|Drive to Ponce||Ponce",
+              "alloggio|Hotel||Ponce",
+              "attivita|Parque de Bombas||Ponce"
+            ]
+          },
+          {
+            "t": "Ponce",
+            "a": [
+              "attivita|Coffee in the Jayuya mountains||Ponce"
+            ]
+          },
+          {
+            "t": "Rincón",
+            "a": [
+              "transfer|Drive to Rincón||Rincón",
+              "alloggio|Seafront hotel||Rincón",
+              "attivita|Surfing and sunsets||Rincón"
+            ]
+          },
+          {
+            "t": "Rincón",
+            "a": [
+              "attivita|Whales (winter)||Rincón"
+            ]
+          },
+          {
+            "t": "Rincón",
+            "a": [
+              "attivita|Relaxation||Rincón"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Caribbean cruise",
+        "days": 10,
+        "route": "San Juan (2) → Eastern Caribbean cruise (7)",
+        "description": "San Juan is the departure port for many cruises: it is worth adding two nights in the city.",
+        "plan": [
+          {
+            "t": "Arrival in San Juan",
+            "a": [
+              "volo|Flight to San Juan||",
+              "transfer|Hotel transfer||San Juan",
+              "alloggio|Hotel||San Juan",
+              "attivita|Old San Juan||San Juan"
+            ]
+          },
+          {
+            "t": "San Juan",
+            "a": [
+              "attivita|El Morro||San Juan"
+            ]
+          },
+          {
+            "t": "Embarkation",
+            "a": [
+              "traghetto|Boarding the cruise ship||San Juan"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|St. Thomas||St. Thomas"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|St. Kitts||St. Kitts"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|Antigua||Antigua"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|Saint Lucia||Saint Lucia"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|Barbados||Barbados"
+            ]
+          },
+          {
+            "t": "Cruise",
+            "a": [
+              "traghetto|At sea and disembarkation||San Juan"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "United States entry rules apply: an ESTA is required.",
+      "The US dollar is used.",
+      "Consider hurricane insurance from June to November."
+    ]
+  },
+  "BB": {
+    "moreDescription": [
+      "Barbados is a Caribbean island with a British imprint, elegant and safe: the west coast (the 'Platinum Coast') with calm sea and luxury resorts, the lively south coast, the wild Atlantic east coast with Bathsheba, Harrison's Cave, Mount Gay rum and cricket. Best season from December to April."
+    ],
+    "areas": [
+      {
+        "name": "West coast (Holetown, Speightstown)",
+        "description": "Calm sea, luxury resorts and turtles.",
+        "highlights": [
+          "Holetown",
+          "Turtles",
+          "Speightstown"
+        ],
+        "seasons": "OOOOBBBBDDBO",
+        "seasonNote": "December to April."
+      },
+      {
+        "name": "South coast and Bridgetown",
+        "description": "The UNESCO-listed capital, Carlisle Bay with its wrecks, and Oistins with its Friday fish fry.",
+        "highlights": [
+          "Bridgetown",
+          "Carlisle Bay",
+          "Oistins",
+          "Crane Beach"
+        ],
+        "seasons": "OOOOBBBBDDBO",
+        "seasonNote": "December to April."
+      },
+      {
+        "name": "East coast and interior",
+        "description": "The waves of Bathsheba, Harrison's Cave and the gardens.",
+        "highlights": [
+          "Bathsheba",
+          "Harrison's Cave",
+          "Hunte's Gardens"
+        ],
+        "seasons": "OOOOBBBBDDBO",
+        "seasonNote": "December to April."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Snorkelling with turtles",
+        "description": "By catamaran on the west coast."
+      },
+      {
+        "name": "Oistins Fish Fry",
+        "description": "Friday evening with fish and music."
+      },
+      {
+        "name": "Mount Gay distillery",
+        "description": "The oldest rum in the world."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Barbados",
+        "days": 9,
+        "route": "West or south coast (8)",
+        "description": "December to April.",
+        "plan": [
+          {
+            "t": "Arrival in Barbados",
+            "a": [
+              "volo|Flight to Bridgetown||",
+              "transfer|Hotel transfer||Barbados",
+              "alloggio|Hotel on the west coast||Barbados",
+              "attivita|Beach||Barbados"
+            ]
+          },
+          {
+            "t": "Barbados",
+            "a": [
+              "attivita|Bridgetown and the UNESCO Garrison||Barbados"
+            ]
+          },
+          {
+            "t": "Barbados",
+            "a": [
+              "attivita|Harrison's Cave||Barbados"
+            ]
+          },
+          {
+            "t": "Barbados",
+            "a": [
+              "traghetto|Catamaran with turtles in Carlisle Bay||Barbados"
+            ]
+          },
+          {
+            "t": "Barbados",
+            "a": [
+              "attivita|Bathsheba and the east coast||Barbados"
+            ]
+          },
+          {
+            "t": "Barbados",
+            "a": [
+              "attivita|Oistins Fish Fry on Friday||Barbados"
+            ]
+          },
+          {
+            "t": "Barbados",
+            "a": [
+              "attivita|Rum at Mount Gay||Barbados"
+            ]
+          },
+          {
+            "t": "Barbados",
+            "a": [
+              "attivita|Relaxation||Barbados"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Barbados and the Grenadines",
+        "days": 11,
+        "route": "Barbados (5) → Mustique or Bequia (5)",
+        "description": "Beaches and social life in Barbados, then a quiet Grenadine island reached by a short flight.",
+        "plan": [
+          {
+            "t": "Arrival in Barbados",
+            "a": [
+              "volo|Flight to Bridgetown||",
+              "transfer|Hotel transfer||Barbados",
+              "alloggio|Hotel||Barbados",
+              "attivita|Beach||Barbados"
+            ]
+          },
+          {
+            "t": "Barbados",
+            "a": [
+              "attivita|Harrison's Cave||Barbados"
+            ]
+          },
+          {
+            "t": "Barbados",
+            "a": [
+              "traghetto|Catamaran with turtles||Barbados"
+            ]
+          },
+          {
+            "t": "Barbados",
+            "a": [
+              "attivita|Oistins||Barbados"
+            ]
+          },
+          {
+            "t": "Barbados",
+            "a": [
+              "attivita|Relaxation||Barbados"
+            ]
+          },
+          {
+            "t": "Bequia",
+            "a": [
+              "volo|Transfer to Bequia||Bequia",
+              "alloggio|Hotel on Bequia||Bequia",
+              "attivita|Port Elizabeth||Bequia"
+            ]
+          },
+          {
+            "t": "Bequia",
+            "a": [
+              "attivita|Princess Margaret Beach||Bequia"
+            ]
+          },
+          {
+            "t": "Bequia",
+            "a": [
+              "traghetto|Tobago Cays with turtles||Bequia"
+            ]
+          },
+          {
+            "t": "Bequia",
+            "a": [
+              "attivita|Day trip to Mustique||Bequia"
+            ]
+          },
+          {
+            "t": "Bequia",
+            "a": [
+              "attivita|Relaxation||Bequia"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Barbados, coast to coast",
+        "days": 9,
+        "route": "West coast (5) → East coast, Bathsheba (3)",
+        "description": "First the sheltered coast with luxury hotels, then the wild Atlantic coast with surfing, gardens and rum plantations.",
+        "plan": [
+          {
+            "t": "Arrival in Barbados",
+            "a": [
+              "volo|Flight to Bridgetown||",
+              "transfer|Hotel transfer||Barbados",
+              "alloggio|Hotel on the west coast||Barbados",
+              "attivita|Beach||Barbados"
+            ]
+          },
+          {
+            "t": "Barbados",
+            "a": [
+              "attivita|Bridgetown||Barbados"
+            ]
+          },
+          {
+            "t": "Barbados",
+            "a": [
+              "traghetto|Catamaran||Barbados"
+            ]
+          },
+          {
+            "t": "Barbados",
+            "a": [
+              "attivita|Harrison's Cave||Barbados"
+            ]
+          },
+          {
+            "t": "Barbados",
+            "a": [
+              "attivita|Relaxation||Barbados"
+            ]
+          },
+          {
+            "t": "Bathsheba",
+            "a": [
+              "transfer|Transfer to Bathsheba||Bathsheba",
+              "alloggio|Guesthouse in Bathsheba||Bathsheba",
+              "attivita|Atlantic coast||Bathsheba"
+            ]
+          },
+          {
+            "t": "Bathsheba",
+            "a": [
+              "attivita|Andromeda Gardens and Hunte's Gardens||Bathsheba"
+            ]
+          },
+          {
+            "t": "Bathsheba",
+            "a": [
+              "attivita|St. Nicholas Abbey||Bathsheba"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa.",
+      "Driving is on the left.",
+      "Also an excellent base for southern Caribbean cruises."
+    ]
+  },
+  "TT": {
+    "moreDescription": [
+      "Trinidad and Tobago combines two different islands: Trinidad, energetic and multicultural, with one of the most famous Carnivals in the world, steel pan music and Caroni Swamp with its scarlet ibises; and quiet Tobago, with beaches such as Pigeon Point and the oldest protected forest in the Western Hemisphere. Best season from January to May; Carnival takes place before Lent."
+    ],
+    "areas": [
+      {
+        "name": "Trinidad",
+        "description": "Port of Spain, Carnival, Caroni Swamp, Maracas Bay and the Asa Wright Nature Centre.",
+        "highlights": [
+          "Carnival",
+          "Caroni Swamp",
+          "Maracas Bay",
+          "Asa Wright"
+        ],
+        "seasons": "OOOOOBDDDDBB",
+        "seasonNote": "January to May; Carnival in February–March."
+      },
+      {
+        "name": "Tobago",
+        "description": "Beaches, Buccoo Reef, the forest and turtles.",
+        "highlights": [
+          "Pigeon Point",
+          "Buccoo Reef",
+          "Main Ridge Forest",
+          "Speyside"
+        ],
+        "seasons": "OOOOOBDDDDBB",
+        "seasonNote": "January to May; turtles from March to August."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Trinidad Carnival",
+        "description": "Costumes, soca and calypso for days."
+      },
+      {
+        "name": "Scarlet ibises at Caroni",
+        "description": "By boat at sunset."
+      },
+      {
+        "name": "Snorkelling on Tobago",
+        "description": "Buccoo Reef and Speyside."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Two islands",
+        "days": 10,
+        "route": "Trinidad (3) → Tobago (6)",
+        "description": "January to May.",
+        "plan": [
+          {
+            "t": "Arrival in Trinidad",
+            "a": [
+              "volo|Flight to Port of Spain||",
+              "transfer|Hotel transfer||Trinidad",
+              "alloggio|Hotel||Trinidad",
+              "attivita|Queen's Park Savannah||Trinidad"
+            ]
+          },
+          {
+            "t": "Trinidad",
+            "a": [
+              "attivita|Caroni Swamp and scarlet ibises at sunset||Trinidad"
+            ]
+          },
+          {
+            "t": "Trinidad",
+            "a": [
+              "attivita|Maracas Beach and bake and shark||Trinidad"
+            ]
+          },
+          {
+            "t": "Tobago",
+            "a": [
+              "volo|Transfer to Tobago||Tobago",
+              "alloggio|Hotel on Tobago||Tobago",
+              "attivita|Pigeon Point||Tobago"
+            ]
+          },
+          {
+            "t": "Tobago",
+            "a": [
+              "traghetto|Buccoo Reef and Nylon Pool||Tobago"
+            ]
+          },
+          {
+            "t": "Tobago",
+            "a": [
+              "attivita|Main Ridge, the oldest protected forest||Tobago"
+            ]
+          },
+          {
+            "t": "Tobago",
+            "a": [
+              "attivita|Speyside and Little Tobago||Tobago"
+            ]
+          },
+          {
+            "t": "Tobago",
+            "a": [
+              "attivita|Englishman's Bay||Tobago"
+            ]
+          },
+          {
+            "t": "Tobago",
+            "a": [
+              "attivita|Relaxation||Tobago"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Trinidad Carnival",
+        "days": 7,
+        "route": "Port of Spain (6)",
+        "description": "One of the most famous carnivals in the world, with calypso, steelbands and J'ouvert at dawn.",
+        "plan": [
+          {
+            "t": "Arrival in Port of Spain",
+            "a": [
+              "volo|Flight to Port of Spain||",
+              "transfer|Hotel transfer||Port of Spain",
+              "alloggio|Hotel||Port of Spain",
+              "attivita|Panyards and steelbands||Port of Spain"
+            ]
+          },
+          {
+            "t": "Carnival",
+            "a": [
+              "attivita|Panorama, the steelband final||Port of Spain"
+            ]
+          },
+          {
+            "t": "Carnival",
+            "a": [
+              "attivita|Dimanche Gras||Port of Spain"
+            ]
+          },
+          {
+            "t": "Carnival",
+            "a": [
+              "attivita|J'ouvert at dawn||Port of Spain"
+            ]
+          },
+          {
+            "t": "Carnival",
+            "a": [
+              "attivita|Costume parade||Port of Spain"
+            ]
+          },
+          {
+            "t": "Rest",
+            "a": [
+              "attivita|Maracas Beach||Port of Spain"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Tobago nature",
+        "days": 8,
+        "route": "Tobago (7)",
+        "description": "The hemisphere's oldest protected rainforest, Buccoo Reef and the beaches of Castara.",
+        "plan": [
+          {
+            "t": "Arrival in Tobago",
+            "a": [
+              "volo|Flight to Tobago via Port of Spain||",
+              "transfer|Hotel transfer||Tobago",
+              "alloggio|Hotel||Tobago",
+              "attivita|Pigeon Point||Tobago"
+            ]
+          },
+          {
+            "t": "Tobago",
+            "a": [
+              "traghetto|Buccoo Reef||Tobago"
+            ]
+          },
+          {
+            "t": "Tobago",
+            "a": [
+              "attivita|Main Ridge||Tobago"
+            ]
+          },
+          {
+            "t": "Tobago",
+            "a": [
+              "attivita|Speyside and manta rays||Tobago"
+            ]
+          },
+          {
+            "t": "Tobago",
+            "a": [
+              "attivita|Argyle Falls||Tobago"
+            ]
+          },
+          {
+            "t": "Tobago",
+            "a": [
+              "attivita|Turtles (seasonal)||Tobago"
+            ]
+          },
+          {
+            "t": "Tobago",
+            "a": [
+              "attivita|Relaxation||Tobago"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa.",
+      "During Carnival prices are very high and minimum stays apply.",
+      "Check viaggiaresicuri.it for some areas of Port of Spain."
+    ]
+  },
+  "HT": {
+    "areas": [
+      {
+        "name": "Haiti",
+        "description": "The Citadelle, Sans-Souci Palace, Jacmel and the beaches of the south.",
+        "highlights": [
+          "Citadelle Laferrière",
+          "Sans-Souci",
+          "Jacmel"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel advised against."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "No experiences can be offered",
+        "description": "The country is not currently a tourist destination."
+      }
+    ],
+    "itineraries": [],
+    "agentTips": [
+      "Travel advised against: check viaggiaresicuri.it.",
+      "Cruises calling at Labadee are a separate case: check with the cruise line."
+    ]
+  },
+  "AW": {
+    "moreDescription": [
+      "Aruba is an island of the Dutch Caribbean outside the hurricane belt: guaranteed sunshine all year, constant trade winds, white beaches such as Eagle Beach and Palm Beach, the desert landscape of Arikok park and the flamingos of Renaissance Island. Ideal for those who want the Caribbean in summer or autumn too."
+    ],
+    "areas": [
+      {
+        "name": "West coast (Eagle Beach, Palm Beach)",
+        "description": "Some of the most beautiful beaches in the world, with hotels and resorts.",
+        "highlights": [
+          "Eagle Beach",
+          "Palm Beach",
+          "Fofoti trees",
+          "Renaissance Island"
+        ],
+        "seasons": "OOOOOOOOOOOO",
+        "seasonNote": "Sunshine all year, outside the hurricane zone."
+      },
+      {
+        "name": "Arikok and the north coast",
+        "description": "A park with cacti, caves, the natural pool and the wild coast.",
+        "highlights": [
+          "Arikok National Park",
+          "Natural Pool",
+          "California Lighthouse"
+        ],
+        "seasons": "OOOOOOOOOOOO",
+        "seasonNote": "All year round."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Flamingos on Renaissance Island",
+        "description": "On the private beach of the resort's island."
+      },
+      {
+        "name": "Jeep tour in Arikok",
+        "description": "All the way to the natural pool."
+      },
+      {
+        "name": "Kitesurfing and windsurfing",
+        "description": "Constant trade winds."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Aruba",
+        "days": 9,
+        "route": "Eagle Beach or Palm Beach (8)",
+        "description": "All year round.",
+        "plan": [
+          {
+            "t": "Arrival in Aruba",
+            "a": [
+              "volo|Flight to Aruba||",
+              "transfer|Hotel transfer||Aruba",
+              "alloggio|Hotel on Eagle Beach or Palm Beach||Aruba",
+              "attivita|Beach||Aruba"
+            ]
+          },
+          {
+            "t": "Aruba",
+            "a": [
+              "attivita|Arikok by 4x4 and the Natural Pool||Aruba"
+            ]
+          },
+          {
+            "t": "Aruba",
+            "a": [
+              "attivita|Flamingo Beach (with pass)||Aruba"
+            ]
+          },
+          {
+            "t": "Aruba",
+            "a": [
+              "traghetto|Snorkelling on the Antilla wreck||Aruba"
+            ]
+          },
+          {
+            "t": "Aruba",
+            "a": [
+              "attivita|Oranjestad||Aruba"
+            ]
+          },
+          {
+            "t": "Aruba",
+            "a": [
+              "attivita|Baby Beach||Aruba"
+            ]
+          },
+          {
+            "t": "Aruba",
+            "a": [
+              "attivita|California Lighthouse at sunset||Aruba"
+            ]
+          },
+          {
+            "t": "Aruba",
+            "a": [
+              "attivita|Relaxation||Aruba"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "ABC Islands",
+        "days": 12,
+        "route": "Aruba (5) → Curaçao (6)",
+        "description": "Dutch islands with short flights.",
+        "plan": [
+          {
+            "t": "Arrival in Aruba",
+            "a": [
+              "volo|Flight to Aruba||",
+              "transfer|Hotel transfer||Aruba",
+              "alloggio|Hotel on Palm Beach||Aruba",
+              "attivita|Beach||Aruba"
+            ]
+          },
+          {
+            "t": "Aruba",
+            "a": [
+              "attivita|Arikok||Aruba"
+            ]
+          },
+          {
+            "t": "Aruba",
+            "a": [
+              "traghetto|Antilla wreck||Aruba"
+            ]
+          },
+          {
+            "t": "Aruba",
+            "a": [
+              "attivita|Flamingo Beach||Aruba"
+            ]
+          },
+          {
+            "t": "Aruba",
+            "a": [
+              "attivita|Relaxation||Aruba"
+            ]
+          },
+          {
+            "t": "Curaçao",
+            "a": [
+              "volo|Transfer to Curaçao||Curaçao",
+              "alloggio|Hotel in Willemstad||Curaçao",
+              "attivita|Punda and Otrobanda||Curaçao"
+            ]
+          },
+          {
+            "t": "Curaçao",
+            "a": [
+              "attivita|Playa Kenepa||Curaçao"
+            ]
+          },
+          {
+            "t": "Curaçao",
+            "a": [
+              "attivita|Klein Curaçao||Curaçao"
+            ]
+          },
+          {
+            "t": "Curaçao",
+            "a": [
+              "attivita|Shete Boka||Curaçao"
+            ]
+          },
+          {
+            "t": "Curaçao",
+            "a": [
+              "attivita|Relaxation||Curaçao"
+            ]
+          },
+          {
+            "t": "Curaçao",
+            "a": [
+              "attivita|Last day||Curaçao"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Aruba for families",
+        "days": 9,
+        "route": "Palm Beach (8)",
+        "description": "Hotels with kids' clubs, calm shallow water, jeep excursions in Arikok park and snorkelling: Aruba lies outside the hurricane belt.",
+        "plan": [
+          {
+            "t": "Arrival in Aruba",
+            "a": [
+              "volo|Flight to Aruba||",
+              "transfer|Hotel transfer||Aruba",
+              "alloggio|Family resort on Palm Beach||Aruba",
+              "attivita|Beach||Aruba"
+            ]
+          },
+          {
+            "t": "Aruba",
+            "a": [
+              "attivita|Baby Beach||Aruba"
+            ]
+          },
+          {
+            "t": "Aruba",
+            "a": [
+              "attivita|Butterfly Farm||Aruba"
+            ]
+          },
+          {
+            "t": "Aruba",
+            "a": [
+              "traghetto|Atlantis submarine||Aruba"
+            ]
+          },
+          {
+            "t": "Aruba",
+            "a": [
+              "attivita|Arikok||Aruba"
+            ]
+          },
+          {
+            "t": "Aruba",
+            "a": [
+              "attivita|Flamingos||Aruba"
+            ]
+          },
+          {
+            "t": "Aruba",
+            "a": [
+              "attivita|Beach||Aruba"
+            ]
+          },
+          {
+            "t": "Aruba",
+            "a": [
+              "attivita|Relaxation||Aruba"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "The online ED card is required before arrival.",
+      "Outside the hurricane belt: a great choice for summer and autumn.",
+      "High prices; the Aruban florin or US dollar is used."
+    ]
+  },
+  "CW": {
+    "moreDescription": [
+      "Curaçao is the largest island of the Dutch Caribbean: Willemstad with its UNESCO-listed colourful houses and floating bridge, dozens of small bays for snorkelling and diving with turtles, Christoffel park and the deserted islet of Klein Curaçao. Outside the hurricane belt: it sells all year round."
+    ],
+    "areas": [
+      {
+        "name": "Willemstad",
+        "description": "The Handelskade waterfront, the Queen Emma Bridge and the Pietermaai district.",
+        "highlights": [
+          "Handelskade",
+          "Queen Emma Bridge",
+          "Pietermaai",
+          "Synagogue"
+        ],
+        "seasons": "OOOOOOOOOOOO",
+        "seasonNote": "All year round."
+      },
+      {
+        "name": "Westpunt and the bays",
+        "description": "Beaches such as Grote Knip and Playa Piskado with its turtles, Christoffel park and Shete Boka.",
+        "highlights": [
+          "Grote Knip",
+          "Playa Piskado",
+          "Christoffel",
+          "Shete Boka"
+        ],
+        "seasons": "OOOOOOOOOOOO",
+        "seasonNote": "All year round."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Turtles at Playa Piskado",
+        "description": "Snorkelling among turtles in front of the fishermen."
+      },
+      {
+        "name": "Klein Curaçao",
+        "description": "A boat trip to the deserted island with its lighthouse."
+      },
+      {
+        "name": "Shore diving",
+        "description": "Dozens of sites accessible from the beach."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Curaçao",
+        "days": 9,
+        "route": "Willemstad (3) → Westpunt (5)",
+        "description": "All year round.",
+        "plan": [
+          {
+            "t": "Arrival in Willemstad",
+            "a": [
+              "volo|Flight to Curaçao||",
+              "transfer|Hotel transfer||Willemstad",
+              "alloggio|Hotel in Willemstad||Willemstad",
+              "attivita|UNESCO-listed Punda and Otrobanda||Willemstad"
+            ]
+          },
+          {
+            "t": "Willemstad",
+            "a": [
+              "attivita|Queen Emma Bridge and floating market||Willemstad"
+            ]
+          },
+          {
+            "t": "Willemstad",
+            "a": [
+              "attivita|Klein Curaçao by boat||Willemstad"
+            ]
+          },
+          {
+            "t": "Westpunt",
+            "a": [
+              "transfer|Transfer to Westpunt||Westpunt",
+              "alloggio|Hotel||Westpunt",
+              "attivita|Playa Kenepa||Westpunt"
+            ]
+          },
+          {
+            "t": "Westpunt",
+            "a": [
+              "attivita|Playa Piskado and turtles||Westpunt"
+            ]
+          },
+          {
+            "t": "Westpunt",
+            "a": [
+              "attivita|Christoffelpark||Westpunt"
+            ]
+          },
+          {
+            "t": "Westpunt",
+            "a": [
+              "attivita|Shete Boka||Westpunt"
+            ]
+          },
+          {
+            "t": "Westpunt",
+            "a": [
+              "attivita|Relaxation||Westpunt"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Curaçao diving",
+        "days": 8,
+        "route": "Willemstad (1) → Westpunt (6)",
+        "description": "Shore diving with 65 sites accessible without a boat; the colourful capital is a UNESCO World Heritage Site.",
+        "plan": [
+          {
+            "t": "Arrival in Willemstad",
+            "a": [
+              "volo|Flight to Curaçao||",
+              "transfer|Hotel transfer||Willemstad",
+              "alloggio|Hotel||Willemstad",
+              "attivita|Punda||Willemstad"
+            ]
+          },
+          {
+            "t": "Westpunt",
+            "a": [
+              "transfer|Transfer to Westpunt||Westpunt",
+              "alloggio|Dive resort||Westpunt",
+              "attivita|Check-out dive||Westpunt"
+            ]
+          },
+          {
+            "t": "Westpunt",
+            "a": [
+              "attivita|Diving at Mushroom Forest||Westpunt"
+            ]
+          },
+          {
+            "t": "Westpunt",
+            "a": [
+              "attivita|Tugboat||Westpunt"
+            ]
+          },
+          {
+            "t": "Westpunt",
+            "a": [
+              "attivita|Playa Kalki||Westpunt"
+            ]
+          },
+          {
+            "t": "Westpunt",
+            "a": [
+              "attivita|Diving||Westpunt"
+            ]
+          },
+          {
+            "t": "Westpunt",
+            "a": [
+              "attivita|Relaxation||Westpunt"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "ABC: Curaçao and Bonaire",
+        "days": 12,
+        "route": "Curaçao (5) → Bonaire (5)",
+        "description": "A colonial town and snorkelling on Curaçao, then Bonaire for diving, flamingos and kitesurfing.",
+        "plan": [
+          {
+            "t": "Arrival in Willemstad",
+            "a": [
+              "volo|Flight to Curaçao||",
+              "transfer|Hotel transfer||Willemstad",
+              "alloggio|Hotel||Willemstad",
+              "attivita|Punda||Willemstad"
+            ]
+          },
+          {
+            "t": "Curaçao",
+            "a": [
+              "attivita|Playa Kenepa||Curaçao"
+            ]
+          },
+          {
+            "t": "Curaçao",
+            "a": [
+              "traghetto|Klein Curaçao||Curaçao"
+            ]
+          },
+          {
+            "t": "Curaçao",
+            "a": [
+              "attivita|Shete Boka||Curaçao"
+            ]
+          },
+          {
+            "t": "Curaçao",
+            "a": [
+              "attivita|Relaxation||Curaçao"
+            ]
+          },
+          {
+            "t": "Bonaire",
+            "a": [
+              "volo|Transfer to Bonaire||Bonaire",
+              "alloggio|Dive resort||Bonaire",
+              "attivita|Kralendijk||Bonaire"
+            ]
+          },
+          {
+            "t": "Bonaire",
+            "a": [
+              "attivita|Shore diving||Bonaire"
+            ]
+          },
+          {
+            "t": "Bonaire",
+            "a": [
+              "attivita|Pekelmeer flamingos||Bonaire"
+            ]
+          },
+          {
+            "t": "Bonaire",
+            "a": [
+              "attivita|Klein Bonaire||Bonaire"
+            ]
+          },
+          {
+            "t": "Bonaire",
+            "a": [
+              "attivita|Washington Slagbaai||Bonaire"
+            ]
+          },
+          {
+            "t": "Bonaire",
+            "a": [
+              "attivita|Relaxation||Bonaire"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "The Digital Immigration Card is required before arrival.",
+      "Outside the hurricane belt.",
+      "A hire car is recommended for exploring the bays."
+    ]
+  },
+  "BM": {
+    "moreDescription": [
+      "Bermuda is not in the Caribbean but in the Atlantic, level with North Carolina: pink beaches such as Horseshoe Bay, pastel houses, UNESCO-listed St. George's and the Crystal Caves. The climate is subtropical: the beach season runs from May to October; in winter it is cool. A very expensive destination."
+    ],
+    "areas": [
+      {
+        "name": "South Shore",
+        "description": "Pink-sand beaches and coves.",
+        "highlights": [
+          "Horseshoe Bay",
+          "Warwick Long Bay",
+          "Elbow Beach"
+        ],
+        "seasons": "DDDBOOOOOODD",
+        "seasonNote": "May to October; hurricanes possible from August to October."
+      },
+      {
+        "name": "St. George's and Hamilton",
+        "description": "The UNESCO-listed historic town and the capital, with the Royal Naval Dockyard.",
+        "highlights": [
+          "St. George's",
+          "Hamilton",
+          "Royal Naval Dockyard",
+          "Crystal Caves"
+        ],
+        "seasons": "BBBBOOOOOOBB",
+        "seasonNote": "All year round."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Pink beaches",
+        "description": "Horseshoe Bay and hidden coves."
+      },
+      {
+        "name": "Crystal Caves",
+        "description": "Caves with underground lakes."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "New York and Bermuda",
+        "days": 10,
+        "route": "New York (4) → Bermuda (5)",
+        "description": "A 2-hour flight from New York.",
+        "plan": [
+          {
+            "t": "Arrival in New York",
+            "a": [
+              "volo|Flight to New York||",
+              "transfer|Hotel transfer||New York",
+              "alloggio|Hotel in Manhattan||New York",
+              "attivita|Times Square||New York"
+            ]
+          },
+          {
+            "t": "New York",
+            "a": [
+              "attivita|Central Park, the Met and Fifth Avenue||New York"
+            ]
+          },
+          {
+            "t": "New York",
+            "a": [
+              "attivita|Statue of Liberty and Ground Zero||New York"
+            ]
+          },
+          {
+            "t": "New York",
+            "a": [
+              "attivita|Brooklyn and the High Line||New York"
+            ]
+          },
+          {
+            "t": "Bermuda",
+            "a": [
+              "volo|Transfer to Bermuda||Bermuda",
+              "alloggio|Seafront hotel||Bermuda",
+              "attivita|Horseshoe Bay||Bermuda"
+            ]
+          },
+          {
+            "t": "Bermuda",
+            "a": [
+              "attivita|UNESCO-listed St. George's||Bermuda"
+            ]
+          },
+          {
+            "t": "Bermuda",
+            "a": [
+              "attivita|Crystal Caves||Bermuda"
+            ]
+          },
+          {
+            "t": "Bermuda",
+            "a": [
+              "traghetto|Snorkelling on the wrecks||Bermuda"
+            ]
+          },
+          {
+            "t": "Bermuda",
+            "a": [
+              "attivita|Relaxation||Bermuda"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Bermuda beaches and golf",
+        "days": 8,
+        "route": "Bermuda (7)",
+        "description": "The pink beaches of Horseshoe Bay, caves and golf courses; flights via London or US cities, best season May–October.",
+        "plan": [
+          {
+            "t": "Arrival in Bermuda",
+            "a": [
+              "volo|Flight to Bermuda via London or New York||",
+              "transfer|Hotel transfer||Bermuda",
+              "alloggio|Hotel||Bermuda",
+              "attivita|Pink beach||Bermuda"
+            ]
+          },
+          {
+            "t": "Bermuda",
+            "a": [
+              "attivita|Horseshoe Bay||Bermuda"
+            ]
+          },
+          {
+            "t": "Bermuda",
+            "a": [
+              "attivita|Golf||Bermuda"
+            ]
+          },
+          {
+            "t": "Bermuda",
+            "a": [
+              "attivita|St. George's||Bermuda"
+            ]
+          },
+          {
+            "t": "Bermuda",
+            "a": [
+              "attivita|Crystal Caves||Bermuda"
+            ]
+          },
+          {
+            "t": "Bermuda",
+            "a": [
+              "traghetto|Wrecks||Bermuda"
+            ]
+          },
+          {
+            "t": "Bermuda",
+            "a": [
+              "attivita|Relaxation||Bermuda"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Boston and Bermuda",
+        "days": 9,
+        "route": "Boston (3) → Bermuda (5)",
+        "description": "City and sea with a two-hour flight: great in May, June and September.",
+        "plan": [
+          {
+            "t": "Arrival in Boston",
+            "a": [
+              "volo|Flight to Boston||",
+              "transfer|Hotel transfer||Boston",
+              "alloggio|Hotel||Boston",
+              "attivita|Freedom Trail||Boston"
+            ]
+          },
+          {
+            "t": "Boston",
+            "a": [
+              "attivita|Harvard and Cambridge||Boston"
+            ]
+          },
+          {
+            "t": "Boston",
+            "a": [
+              "attivita|Whale watching from Boston (seasonal)||Boston"
+            ]
+          },
+          {
+            "t": "Bermuda",
+            "a": [
+              "volo|Transfer to Bermuda||Bermuda",
+              "alloggio|Hotel||Bermuda",
+              "attivita|Horseshoe Bay||Bermuda"
+            ]
+          },
+          {
+            "t": "Bermuda",
+            "a": [
+              "attivita|St. George's||Bermuda"
+            ]
+          },
+          {
+            "t": "Bermuda",
+            "a": [
+              "attivita|Crystal Caves||Bermuda"
+            ]
+          },
+          {
+            "t": "Bermuda",
+            "a": [
+              "traghetto|Wrecks||Bermuda"
+            ]
+          },
+          {
+            "t": "Bermuda",
+            "a": [
+              "attivita|Relaxation||Bermuda"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "A British territory; reached via London or the United States (an ESTA is needed in transit).",
+      "Cars cannot be hired: electric scooters or taxis.",
+      "Very high prices."
+    ]
+  },
+  "KY": {
+    "moreDescription": [
+      "The Cayman Islands are three luxury Caribbean islands: Grand Cayman with Seven Mile Beach and Stingray City, and Little Cayman and Cayman Brac for extraordinary diving along vertical walls. Best season from December to April."
+    ],
+    "areas": [
+      {
+        "name": "Grand Cayman",
+        "description": "Seven Mile Beach, Stingray City, Starfish Point and Rum Point.",
+        "highlights": [
+          "Seven Mile Beach",
+          "Stingray City",
+          "Starfish Point",
+          "Rum Point"
+        ],
+        "seasons": "OOOOOBBBDDBO",
+        "seasonNote": "December to April; hurricanes possible from August to October."
+      },
+      {
+        "name": "Little Cayman and Cayman Brac",
+        "description": "Diving on the Bloody Bay Wall and peaceful nature.",
+        "highlights": [
+          "Bloody Bay Wall",
+          "Point of Sand",
+          "Cayman Brac"
+        ],
+        "seasons": "OOOOOBBBDDBO",
+        "seasonNote": "December to April."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Stingray City",
+        "description": "Standing on a sandbank among the rays."
+      },
+      {
+        "name": "Diving the Bloody Bay Wall",
+        "description": "A sheer coral wall."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Grand Cayman",
+        "days": 8,
+        "route": "Seven Mile Beach (7)",
+        "description": "December to April.",
+        "plan": [
+          {
+            "t": "Arrival in Grand Cayman",
+            "a": [
+              "volo|Flight to Grand Cayman via Miami||",
+              "transfer|Hotel transfer||Grand Cayman",
+              "alloggio|Resort on Seven Mile Beach||Grand Cayman",
+              "attivita|Beach||Grand Cayman"
+            ]
+          },
+          {
+            "t": "Grand Cayman",
+            "a": [
+              "traghetto|Stingray City among the rays||Grand Cayman"
+            ]
+          },
+          {
+            "t": "Grand Cayman",
+            "a": [
+              "attivita|Rum Point and Starfish Point||Grand Cayman"
+            ]
+          },
+          {
+            "t": "Grand Cayman",
+            "a": [
+              "attivita|Crystal Caves||Grand Cayman"
+            ]
+          },
+          {
+            "t": "Grand Cayman",
+            "a": [
+              "attivita|Bioluminescence at night||Grand Cayman"
+            ]
+          },
+          {
+            "t": "Grand Cayman",
+            "a": [
+              "attivita|Relaxation||Grand Cayman"
+            ]
+          },
+          {
+            "t": "Grand Cayman",
+            "a": [
+              "attivita|Last day||Grand Cayman"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Cayman diving",
+        "days": 8,
+        "route": "Grand Cayman (4) → Little Cayman (3)",
+        "description": "Stingray City and the vertical walls of Bloody Bay, among the best dive sites in the Caribbean.",
+        "plan": [
+          {
+            "t": "Arrival in Grand Cayman",
+            "a": [
+              "volo|Flight to Grand Cayman||",
+              "transfer|Hotel transfer||Grand Cayman",
+              "alloggio|Dive resort||Grand Cayman",
+              "attivita|Beach||Grand Cayman"
+            ]
+          },
+          {
+            "t": "Grand Cayman",
+            "a": [
+              "traghetto|Stingray City||Grand Cayman"
+            ]
+          },
+          {
+            "t": "Grand Cayman",
+            "a": [
+              "attivita|Kittiwake wreck||Grand Cayman"
+            ]
+          },
+          {
+            "t": "Grand Cayman",
+            "a": [
+              "attivita|Diving on the North Wall||Grand Cayman"
+            ]
+          },
+          {
+            "t": "Little Cayman",
+            "a": [
+              "volo|Transfer to Little Cayman||Little Cayman",
+              "alloggio|Dive lodge||Little Cayman",
+              "attivita|The island||Little Cayman"
+            ]
+          },
+          {
+            "t": "Little Cayman",
+            "a": [
+              "attivita|Bloody Bay Wall||Little Cayman"
+            ]
+          },
+          {
+            "t": "Little Cayman",
+            "a": [
+              "attivita|Diving||Little Cayman"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Miami and the Caymans",
+        "days": 10,
+        "route": "Miami (3) → Grand Cayman (6)",
+        "description": "City and sea with a one-hour flight; great for couples from December to April.",
+        "plan": [
+          {
+            "t": "Arrival in Miami",
+            "a": [
+              "volo|Flight to Miami||",
+              "transfer|Hotel transfer||Miami",
+              "alloggio|Hotel in South Beach||Miami",
+              "attivita|Ocean Drive||Miami"
+            ]
+          },
+          {
+            "t": "Miami",
+            "a": [
+              "attivita|Wynwood and Little Havana||Miami"
+            ]
+          },
+          {
+            "t": "Miami",
+            "a": [
+              "attivita|Everglades||Miami"
+            ]
+          },
+          {
+            "t": "Grand Cayman",
+            "a": [
+              "volo|Transfer to Grand Cayman||Grand Cayman",
+              "alloggio|Resort||Grand Cayman",
+              "attivita|Seven Mile Beach||Grand Cayman"
+            ]
+          },
+          {
+            "t": "Grand Cayman",
+            "a": [
+              "traghetto|Stingray City||Grand Cayman"
+            ]
+          },
+          {
+            "t": "Grand Cayman",
+            "a": [
+              "attivita|Rum Point||Grand Cayman"
+            ]
+          },
+          {
+            "t": "Grand Cayman",
+            "a": [
+              "attivita|Crystal Caves||Grand Cayman"
+            ]
+          },
+          {
+            "t": "Grand Cayman",
+            "a": [
+              "attivita|Relaxation||Grand Cayman"
+            ]
+          },
+          {
+            "t": "Grand Cayman",
+            "a": [
+              "attivita|Last day||Grand Cayman"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "A British territory; flights via the United States or London.",
+      "An expensive destination.",
+      "Very safe and suitable for families."
+    ]
+  }
+}
