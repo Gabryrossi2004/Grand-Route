@@ -57,16 +57,13 @@ const navItems: NavItem[] = [
     account: true,
     children: [
       { href: "/dashboard/settings", label: "settings" },
-      { href: "/dashboard/settings#funzioni", label: "features", hint: "featuresHint" },
-      { href: "/dashboard/settings/personalizza", label: "lookAndFeel", hint: "lookAndFeelHint" },
-      { href: "/dashboard/settings#notifiche", label: "notifications", hint: "notificationsHint" },
-      { href: "/dashboard/team", label: "team", hint: "teamHint", also: ["/dashboard/interni"] },
-      { href: "/dashboard/registro", label: "changeLog", hint: "changeLogHint" },
-      { href: "/dashboard/sconto", label: "routeDiscount", hint: "routeDiscountHint", also: ["/dashboard/invita"] },
+      { href: "/dashboard/settings/personalizza", label: "lookAndFeel" },
+      { href: "/dashboard/team", label: "team", also: ["/dashboard/interni", "/dashboard/registro"] },
+      { href: "/dashboard/sconto", label: "routeDiscount", also: ["/dashboard/invita"] },
       { href: "/dashboard/settings/guida", label: "guide" },
-      { href: "/sicurezza", label: "security", hint: "securityHint" },
-      { href: "/dashboard/domande", label: "questions", hint: "questionsHint" },
-      { href: "/dashboard?giro=1", label: "tour", hint: "tourHint" },
+      { href: "/sicurezza", label: "security" },
+      { href: "/dashboard/domande", label: "questions" },
+      { href: "/dashboard?giro=1", label: "tour" },
     ],
   },
 ];
@@ -90,7 +87,6 @@ function hiddenFor(team: NavTeam): Set<string> {
   const hidden = new Set<string>();
   // «Team e reparti»: schede Team (titolari) e Reparti e smistamento (tutti), solo con un account aziendale
   if (team.accountMode !== "azienda") hidden.add("/dashboard/team");
-  if (!(team.isTitolare && team.accountMode === "azienda")) hidden.add("/dashboard/registro");
   if (!team.isTitolare) hidden.add("/dashboard/sconto");
   return hidden;
 }

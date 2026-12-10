@@ -844,7 +844,7 @@ export const sections: Section[] = [
             see the ones they handle. From inside the conversation you can <strong>take it on</strong>,{" "}
             <strong>pass it to a colleague or a department</strong> with an internal note (the partner doesn’t see it) or put it
             back in general mail. Read status, starred and archive are personal. In{" "}
-            <strong>Account → Extensions and routing</strong> everyone sets their role, <strong>department</strong> (Management,
+            <strong>Account → Team &amp; departments → Departments &amp; routing</strong> everyone sets their role, <strong>department</strong> (Management,
             Booking, Operations, Accounts), extension number and whether they’re <strong>contactable by partners</strong>: anyone
             writing to the agency can choose a person or department instead of writing to everyone. During holidays you name a{" "}
             <strong>stand-in</strong>: new conversations and alerts go to them, and they also see the open conversations of the
@@ -921,7 +921,7 @@ export const sections: Section[] = [
           <>
             With a company account the site keeps a <strong>change log</strong>: who changed what and when on trips, activities,
             services, payments, documents, clients, suppliers, operations and team roles. Owners read it in{" "}
-            <strong>Account → Change log</strong>, with filters by person, type and period. Inside each trip, the{" "}
+            <strong>Account → Team &amp; departments → Change log</strong>, with filters by person, type and period. Inside each trip, the{" "}
             <strong>Change history</strong> section shows that trip’s history to all colleagues: useful when, in an emergency,
             someone corrects another person’s work. Repeated changes to the same item within 10 minutes become a single line, and
             activities added one after another (for example from an itinerary created with Zefiro) are grouped. For{" "}

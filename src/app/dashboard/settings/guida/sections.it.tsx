@@ -860,7 +860,7 @@ export const sections: Section[] = [
             <strong> private</strong>; gli altri colleghi vedono solo quelle che seguono. Da dentro la conversazione si può
             <strong> prendere in carico</strong>, <strong>passare a un collega o a un reparto</strong> con una nota interna (il
             partner non la vede) o rimetterla nella posta generale. Letto, preferiti e archivio sono personali.
-            In <strong>Account → Interni e smistamento</strong> ogni persona indica il suo ruolo, il <strong>reparto</strong>
+            In <strong>Account → Team e reparti → Reparti e smistamento</strong> ogni persona indica il suo ruolo, il <strong>reparto</strong>
             (Direzione, Booking, Operativo, Contabilità), il numero interno e se è <strong>contattabile dai partner</strong>: chi
             scrive all&apos;agenzia può scegliere una persona o un reparto invece di scrivere a tutti. Nelle ferie si indica un
             <strong> sostituto</strong>: a lui vanno le conversazioni nuove e gli avvisi, e vede anche quelle già aperte di chi
@@ -937,7 +937,7 @@ export const sections: Section[] = [
           <>
             Con un account aziendale il sito tiene un <strong>registro delle modifiche</strong>: chi ha cambiato cosa e quando su
             viaggi, attività, servizi, pagamenti, documenti, clienti, fornitori, operativo e ruoli del team. Lo leggono i
-            titolari in <strong>Account → Registro delle modifiche</strong>, con i filtri per persona, tipo e periodo. Dentro ogni
+            titolari in <strong>Account → Team e reparti → Registro delle modifiche</strong>, con i filtri per persona, tipo e periodo. Dentro ogni
             viaggio la sezione <strong>Cronologia modifiche</strong> mostra la storia di quel viaggio a tutti i colleghi: serve
             quando in un&apos;emergenza qualcuno corregge il lavoro di un altro. Le modifiche ripetute sullo stesso elemento
             entro 10 minuti diventano una riga sola, e le attività aggiunte di seguito (per esempio da un itinerario creato con

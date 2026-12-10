@@ -9,7 +9,7 @@ import { TEAM_TEXTS } from "@/components/team/team.texts";
 import TeamComingSoon from "@/components/TeamComingSoon";
 import InternoCard, { type InternoData } from "@/components/team/InternoCard";
 import RoutingCard from "@/components/team/RoutingCard";
-import SectionTabs from "@/components/SectionTabs";
+import SectionTabs, { teamTabs } from "@/components/SectionTabs";
 import { TABS_TEXTS } from "@/components/sectionTabs.texts";
 import type { RoutingInput } from "@/app/dashboard/interni/actions";
 
@@ -96,7 +96,7 @@ export default async function InterniPage() {
   return (
     <>
     {team.isTitolare && (
-      <SectionTabs label={tt("teamLabel")} current="/dashboard/interni" tabs={[{ href: "/dashboard/team", label: tt("team") }, { href: "/dashboard/interni", label: tt("departments") }]} />
+      <SectionTabs label={tt("teamLabel")} current="/dashboard/interni" tabs={teamTabs(tt, true)} />
     )}
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
       <div>

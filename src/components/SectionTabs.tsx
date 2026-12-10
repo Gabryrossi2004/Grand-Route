@@ -2,6 +2,15 @@ import Link from "next/link";
 
 // Schede in cima a una pagina che ne raggruppa più di una sotto un'unica voce del menu
 // (es. «Team e reparti»: Team | Reparti e smistamento). Le pagine restano separate, qui si passa dall'una all'altra.
+// Schede di «Team e reparti»: il Registro delle modifiche lo vedono solo i titolari
+export function teamTabs(tt: (k: "team" | "departments" | "log") => string, showLog: boolean) {
+  return [
+    { href: "/dashboard/team", label: tt("team") },
+    { href: "/dashboard/interni", label: tt("departments") },
+    ...(showLog ? [{ href: "/dashboard/registro", label: tt("log") }] : []),
+  ];
+}
+
 export default function SectionTabs({ tabs, current, label }: { tabs: { href: string; label: string }[]; current: string; label: string }) {
   if (tabs.length < 2) return null;
   return (

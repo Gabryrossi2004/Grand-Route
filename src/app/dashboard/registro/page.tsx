@@ -8,6 +8,8 @@ import AuditList from "@/components/team/AuditList";
 import { ENTITY_FILTERS, type AuditEntity, type AuditEntry } from "@/lib/audit";
 import { getProTexts } from "@/lib/i18n/server";
 import { TEAM_TEXTS } from "@/components/team/team.texts";
+import SectionTabs, { teamTabs } from "@/components/SectionTabs";
+import { TABS_TEXTS } from "@/components/sectionTabs.texts";
 
 export async function generateMetadata() {
   const { t } = await getProTexts(TEAM_TEXTS);
@@ -35,6 +37,7 @@ export default async function RegistroPage({ searchParams }: { searchParams: Pro
 
   const sp = await searchParams;
   const { t, lang } = await getProTexts(TEAM_TEXTS);
+  const { t: tt } = await getProTexts(TABS_TEXTS);
   const people = await getTeamPeople();
   const persona = sp.persona && UUID.test(sp.persona) ? sp.persona : "";
   const tipo = ENTITY_FILTERS.some((f) => f.id === sp.tipo) ? (sp.tipo as AuditEntity) : "";
@@ -68,6 +71,7 @@ export default async function RegistroPage({ searchParams }: { searchParams: Pro
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-5">
+      <SectionTabs label={tt("teamLabel")} current="/dashboard/registro" tabs={teamTabs(tt, true)} />
       <div>
         <Link href="/dashboard/team" className="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-gr-primary">
           <ArrowLeft size={15} aria-hidden /> {t("team")}

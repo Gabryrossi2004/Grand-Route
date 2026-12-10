@@ -13,7 +13,7 @@ import MemberControls from "@/components/team/MemberControls";
 import RevokeInviteButton from "@/components/team/RevokeInviteButton";
 import CopyLinkButton from "@/components/team/CopyLinkButton";
 import AccountModeCard from "@/components/team/AccountModeCard";
-import SectionTabs from "@/components/SectionTabs";
+import SectionTabs, { teamTabs } from "@/components/SectionTabs";
 import { TABS_TEXTS } from "@/components/sectionTabs.texts";
 
 export async function generateMetadata() {
@@ -34,7 +34,7 @@ export default async function TeamPage() {
   const { t, lang, locale } = await getProTexts(TEAM_TEXTS);
   const { t: tt } = await getProTexts(TABS_TEXTS);
   const tabs = team.accountMode === "azienda" ? (
-    <SectionTabs label={tt("teamLabel")} current="/dashboard/team" tabs={[{ href: "/dashboard/team", label: tt("team") }, { href: "/dashboard/interni", label: tt("departments") }]} />
+    <SectionTabs label={tt("teamLabel")} current="/dashboard/team" tabs={teamTabs(tt, true)} />
   ) : null;
 
   const header = (
