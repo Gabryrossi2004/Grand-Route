@@ -1,0 +1,3462 @@
+{
+  "EC": {
+    "moreDescription": [
+      "Ecuador packs four worlds into a small country: the Andes with volcanoes and indigenous markets, the Amazon rainforest, the Pacific coast and the Galápagos, where wildlife does not fear humans. Quito and Cuenca have UNESCO-listed colonial centres. The Galápagos can be visited all year: from December to May warmer water and calm sea, from June to November cooler water but richer in marine life. In the Andes the driest season runs from June to September."
+    ],
+    "morePlaces": [
+      {
+        "name": "Baños",
+        "description": "A small town among waterfalls and hot springs, with the swing over the void.",
+        "search": "Baños de Agua Santa"
+      },
+      {
+        "name": "Yasuní",
+        "description": "An Amazon park among the richest in biodiversity in the world.",
+        "search": "Yasuní National Park"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Galápagos",
+        "description": "Volcanic islands with giant tortoises, marine iguanas, sea lions, blue-footed boobies and snorkelling with sharks and penguins. They are visited by cruise (5–8 days) or with stays on the inhabited islands (Santa Cruz, Isabela, San Cristóbal).",
+        "highlights": [
+          "Santa Cruz",
+          "Isabela",
+          "San Cristóbal",
+          "Giant tortoises",
+          "Blue-footed boobies",
+          "Cruise"
+        ],
+        "seasons": "OOOOOBBBBBBO",
+        "seasonNote": "All year: December–May warm, calm sea; June–November cooler and choppier, with more marine life."
+      },
+      {
+        "name": "Quito and the northern Andes (Otavalo, Cotopaxi, Quilotoa)",
+        "description": "Quito's colonial centre, the equator line, the Otavalo market, Cotopaxi volcano and the crater lagoon of Quilotoa; historic haciendas.",
+        "highlights": [
+          "Quito",
+          "Mitad del Mundo",
+          "Otavalo",
+          "Cotopaxi",
+          "Quilotoa"
+        ],
+        "seasons": "BBDDBOOOOBBB",
+        "seasonNote": "Drier from June to September; can be visited all year."
+      },
+      {
+        "name": "Southern Andes (Cuenca, Baños, Chimborazo)",
+        "description": "Colonial Cuenca, Baños with its waterfalls and hot springs, the Devil's Nose train and Chimborazo.",
+        "highlights": [
+          "Cuenca",
+          "Baños",
+          "Devil's Nose",
+          "Ingapirca",
+          "Chimborazo"
+        ],
+        "seasons": "BBDDBOOOOBBB",
+        "seasonNote": "As for Quito."
+      },
+      {
+        "name": "The Amazon (Cuyabeno, Yasuní)",
+        "description": "Forest lodges with canoes, indigenous communities and wildlife.",
+        "highlights": [
+          "Cuyabeno",
+          "Yasuní",
+          "Jungle lodges"
+        ],
+        "seasons": "BBBDDDBBOOOB",
+        "seasonNote": "Can be visited all year; frequent rain."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Galápagos cruise",
+        "description": "Boats for 16 to 100 passengers with naturalist guides, with itineraries covering different islands."
+      },
+      {
+        "name": "Snorkelling with sea lions",
+        "description": "At Kicker Rock or on Isabela."
+      },
+      {
+        "name": "Otavalo market",
+        "description": "On Saturdays, the largest indigenous market in South America."
+      },
+      {
+        "name": "A night in a hacienda",
+        "description": "Old colonial farms at the foot of the volcanoes."
+      },
+      {
+        "name": "Devil's Nose train",
+        "description": "A zigzag railway up the mountain."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "The Andes and the Galápagos",
+        "days": 12,
+        "route": "Quito (2) → Otavalo (1) → Cotopaxi (1) → Galápagos (6) → Quito (1)",
+        "description": "The classic combination.",
+        "plan": [
+          {
+            "t": "Arrival in Quito",
+            "a": [
+              "volo|Flight to Quito||",
+              "transfer|Transfer to the hotel||Quito",
+              "alloggio|Hotel in the historic centre||Quito",
+              "attivita|UNESCO-listed historic centre|La Compañía and Plaza Grande.|Quito"
+            ]
+          },
+          {
+            "t": "Quito",
+            "a": [
+              "attivita|Mitad del Mundo and the TelefériQo||Quito"
+            ]
+          },
+          {
+            "t": "Otavalo",
+            "a": [
+              "transfer|Transfer to Otavalo||Otavalo",
+              "alloggio|Hacienda in Otavalo||Otavalo",
+              "attivita|Otavalo craft market|The largest in the Andes, on Saturdays.|Otavalo"
+            ]
+          },
+          {
+            "t": "Cotopaxi",
+            "a": [
+              "transfer|Transfer to Cotopaxi||Cotopaxi",
+              "alloggio|Hacienda at the foot of the volcano||Cotopaxi",
+              "attivita|Limpiopungo Lagoon and the Cotopaxi refuge||Cotopaxi"
+            ]
+          },
+          {
+            "t": "Galápagos",
+            "a": [
+              "volo|Flight to Baltra||",
+              "transfer|Transfer to Puerto Ayora||Santa Cruz",
+              "alloggio|Hotel on Santa Cruz||Santa Cruz",
+              "attivita|Giant tortoises at the El Chato reserve||Santa Cruz"
+            ]
+          },
+          {
+            "t": "Galápagos",
+            "a": [
+              "attivita|Charles Darwin Research Station and Tortuga Bay||Santa Cruz"
+            ]
+          },
+          {
+            "t": "Galápagos",
+            "a": [
+              "traghetto|North Seymour: blue-footed boobies and frigatebirds||North Seymour"
+            ]
+          },
+          {
+            "t": "Isabela",
+            "a": [
+              "traghetto|Transfer to Isabela||Isabela",
+              "alloggio|Hotel in Puerto Villamil||Isabela",
+              "attivita|Flamingos and lagoon||Isabela"
+            ]
+          },
+          {
+            "t": "Isabela",
+            "a": [
+              "traghetto|Los Túneles: snorkelling with sea turtles and seahorses||Isabela"
+            ]
+          },
+          {
+            "t": "Isabela",
+            "a": [
+              "attivita|Sierra Negra volcano||Isabela"
+            ]
+          },
+          {
+            "t": "Back to Quito",
+            "a": [
+              "volo|Flight to Quito||Quito",
+              "alloggio|Hotel||Quito"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Galápagos island hopping",
+        "days": 9,
+        "route": "Quito (1) → Santa Cruz (3) → Isabela (2) → San Cristóbal (2)",
+        "description": "A cheaper alternative to a cruise.",
+        "plan": [
+          {
+            "t": "Arrival in Quito",
+            "a": [
+              "volo|Flight to Quito||",
+              "transfer|Transfer to the hotel||Quito",
+              "alloggio|Hotel in the historic centre||Quito",
+              "attivita|Historic centre||Quito"
+            ]
+          },
+          {
+            "t": "Santa Cruz",
+            "a": [
+              "volo|Flight to Baltra||",
+              "alloggio|Hotel in Puerto Ayora||Santa Cruz",
+              "attivita|Giant tortoises at El Chato||Santa Cruz"
+            ]
+          },
+          {
+            "t": "Santa Cruz",
+            "a": [
+              "attivita|Tortuga Bay and the Darwin Station||Santa Cruz"
+            ]
+          },
+          {
+            "t": "Santa Cruz",
+            "a": [
+              "traghetto|North Seymour or Bartolomé||Santa Cruz"
+            ]
+          },
+          {
+            "t": "Isabela",
+            "a": [
+              "traghetto|Transfer to Isabela||Isabela",
+              "alloggio|Hotel||Isabela",
+              "attivita|Flamingos||Isabela"
+            ]
+          },
+          {
+            "t": "Isabela",
+            "a": [
+              "traghetto|Los Túneles||Isabela"
+            ]
+          },
+          {
+            "t": "San Cristóbal",
+            "a": [
+              "traghetto|Transfer to San Cristóbal||San Cristóbal",
+              "alloggio|Hotel||San Cristóbal",
+              "attivita|Sea lions on the seafront||San Cristóbal"
+            ]
+          },
+          {
+            "t": "San Cristóbal",
+            "a": [
+              "traghetto|Kicker Rock with hammerhead sharks||San Cristóbal"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Flight to Quito or Guayaquil and return to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Ecuador with the family",
+        "days": 10,
+        "route": "Quito (2) → Mindo (2) → Baños (2) → the Amazon, Tena (3)",
+        "description": "Cloud forest, waterfalls and a night in an Amazon lodge without the cost of the Galápagos.",
+        "plan": [
+          {
+            "t": "Arrival in Quito",
+            "a": [
+              "volo|Flight to Quito||",
+              "transfer|Transfer to the hotel||Quito",
+              "alloggio|Hotel||Quito",
+              "attivita|Historic centre||Quito"
+            ]
+          },
+          {
+            "t": "Quito",
+            "a": [
+              "attivita|Mitad del Mundo||Quito"
+            ]
+          },
+          {
+            "t": "Mindo",
+            "a": [
+              "transfer|Transfer to Mindo||Mindo",
+              "alloggio|Lodge in the cloud forest||Mindo",
+              "attivita|Hummingbirds and butterflies||Mindo"
+            ]
+          },
+          {
+            "t": "Mindo",
+            "a": [
+              "attivita|Cable car, waterfalls and a chocolate factory||Mindo"
+            ]
+          },
+          {
+            "t": "Baños",
+            "a": [
+              "transfer|Transfer to Baños||Baños",
+              "alloggio|Hotel||Baños",
+              "attivita|Hot springs||Baños"
+            ]
+          },
+          {
+            "t": "Baños",
+            "a": [
+              "attivita|Swing at the end of the world and Pailón del Diablo||Baños"
+            ]
+          },
+          {
+            "t": "Tena",
+            "a": [
+              "transfer|Transfer to Tena||Tena",
+              "alloggio|Lodge in the Amazon||Tena",
+              "attivita|Napo River||Tena"
+            ]
+          },
+          {
+            "t": "The Amazon",
+            "a": [
+              "attivita|Kichwa community and canoeing||Tena"
+            ]
+          },
+          {
+            "t": "The Amazon",
+            "a": [
+              "attivita|Animal rescue centre||Tena"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for tourism.",
+      "The Galápagos require a transit card (TCT) and a park entry fee, paid in Quito/Guayaquil and on arrival.",
+      "The best cruises sell out many months in advance.",
+      "Quito is at 2,850 metres: take the first day easy.",
+      "The US dollar is used. Check viaggiaresicuri.it for some coastal areas."
+    ]
+  },
+  "BO": {
+    "moreDescription": [
+      "Bolivia is the most Andean country in South America: the Salar de Uyuni, the largest salt flat in the world, the colourful lagoons with flamingos, Lake Titicaca with the Isla del Sol, La Paz with its cable cars, and colonial Sucre and Potosí. Travel is almost always at high altitude. The dry season (May–October) is the best for tours; from January to March the Salar is covered with water and becomes a mirror."
+    ],
+    "areas": [
+      {
+        "name": "Salar de Uyuni and Sud Lípez",
+        "description": "The salt flat with Isla Incahuasi and its cacti, the Colorada and Verde lagoons, the geysers and the Polques hot springs; a 3-day 4x4 tour to the Chilean border.",
+        "highlights": [
+          "Salar de Uyuni",
+          "Isla Incahuasi",
+          "Laguna Colorada",
+          "Laguna Verde",
+          "Sol de Mañana geysers"
+        ],
+        "seasons": "OOBBOOOOOOBB",
+        "seasonNote": "Dry and cold from May to October; mirror effect from January to March (some areas inaccessible)."
+      },
+      {
+        "name": "La Paz and Titicaca",
+        "description": "La Paz with the Mi Teleférico cable cars and the Valley of the Moon, Copacabana and the Isla del Sol.",
+        "highlights": [
+          "Mi Teleférico",
+          "Witches' Market",
+          "Valley of the Moon",
+          "Copacabana",
+          "Isla del Sol"
+        ],
+        "seasons": "DDDBOOOOOBBD",
+        "seasonNote": "May to October."
+      },
+      {
+        "name": "Sucre and Potosí",
+        "description": "The white constitutional capital and the mining city of the Cerro Rico.",
+        "highlights": [
+          "Sucre",
+          "Potosí",
+          "Cerro Rico",
+          "Casa de la Moneda"
+        ],
+        "seasons": "DDDBOOOOOBBD",
+        "seasonNote": "May to October."
+      },
+      {
+        "name": "The Bolivian Amazon (Rurrenabaque, Madidi)",
+        "description": "Madidi park and the pampas with pink river dolphins and caimans.",
+        "highlights": [
+          "Madidi",
+          "Pampas",
+          "Rurrenabaque"
+        ],
+        "seasons": "DDDBOOOOOBDD",
+        "seasonNote": "May to October."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Salar tour by 4x4",
+        "description": "3 days among salt, lagoons and volcanoes, with nights in salt hotels."
+      },
+      {
+        "name": "Mirror effect",
+        "description": "From January to March, photos with the sky reflected."
+      },
+      {
+        "name": "La Paz cable cars",
+        "description": "The highest urban cable-car network in the world."
+      },
+      {
+        "name": "Isla del Sol",
+        "description": "Inca trails on Titicaca."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Bolivia",
+        "days": 12,
+        "route": "La Paz (2) → Titicaca (2) → Sucre (2) → Potosí (1) → Uyuni and Sud Lípez (3) → San Pedro de Atacama",
+        "description": "From May to October, ending in Chile.",
+        "plan": [
+          {
+            "t": "Arrival in La Paz",
+            "a": [
+              "volo|Flight to La Paz||",
+              "transfer|Transfer to the hotel||La Paz",
+              "alloggio|Hotel in La Paz||La Paz",
+              "attivita|Rest for the altitude||La Paz"
+            ]
+          },
+          {
+            "t": "La Paz",
+            "a": [
+              "attivita|Mi Teleférico cable cars, the Witches' Market and the Valley of the Moon||La Paz"
+            ]
+          },
+          {
+            "t": "Copacabana",
+            "a": [
+              "transfer|Transfer to Copacabana||Copacabana",
+              "alloggio|Hotel on the lake||Copacabana",
+              "attivita|Lake Titicaca||Copacabana"
+            ]
+          },
+          {
+            "t": "Titicaca",
+            "a": [
+              "traghetto|Isla del Sol and the Inca trail||Isla del Sol"
+            ]
+          },
+          {
+            "t": "Sucre",
+            "a": [
+              "volo|Transfer to Sucre||Sucre",
+              "alloggio|Colonial hotel||Sucre",
+              "attivita|UNESCO-listed white city||Sucre"
+            ]
+          },
+          {
+            "t": "Sucre",
+            "a": [
+              "attivita|Dinosaur footprints at Cal Orck'o||Sucre"
+            ]
+          },
+          {
+            "t": "Potosí",
+            "a": [
+              "transfer|Transfer to Potosí||Potosí",
+              "alloggio|Hotel||Potosí",
+              "attivita|Cerro Rico mines and the Casa de la Moneda||Potosí"
+            ]
+          },
+          {
+            "t": "Uyuni",
+            "a": [
+              "transfer|Transfer to Uyuni||Uyuni",
+              "alloggio|Salt hotel||Uyuni",
+              "attivita|Train cemetery and the Salar de Uyuni at sunset||Uyuni"
+            ]
+          },
+          {
+            "t": "Salar de Uyuni",
+            "a": [
+              "attivita|Isla Incahuasi and giant cacti||Salar de Uyuni"
+            ]
+          },
+          {
+            "t": "Sud Lípez",
+            "a": [
+              "attivita|Laguna Colorada with its flamingos||Sud Lípez"
+            ]
+          },
+          {
+            "t": "San Pedro de Atacama",
+            "a": [
+              "transfer|Sol de Mañana geysers, Laguna Verde and the Chilean border||Sud Lípez",
+              "alloggio|Hotel in San Pedro||San Pedro de Atacama"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to Calama||",
+              "volo|Flight via Santiago to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Peru and Bolivia",
+        "days": 13,
+        "route": "Cusco and Machu Picchu (5) → Puno (1) → Isla del Sol (1) → La Paz (2) → Uyuni (3)",
+        "description": "The Andes in two countries.",
+        "plan": [
+          {
+            "t": "Arrival in Cusco",
+            "a": [
+              "volo|Flight to Cusco via Lima||",
+              "transfer|Transfer to the hotel||Cusco",
+              "alloggio|Hotel in Cusco||Cusco",
+              "attivita|Plaza de Armas||Cusco"
+            ]
+          },
+          {
+            "t": "Cusco",
+            "a": [
+              "attivita|Qorikancha and Sacsayhuamán||Cusco"
+            ]
+          },
+          {
+            "t": "Sacred Valley",
+            "a": [
+              "attivita|Pisac and Ollantaytambo||Sacred Valley"
+            ]
+          },
+          {
+            "t": "Machu Picchu",
+            "a": [
+              "treno|Train to Aguas Calientes||Aguas Calientes",
+              "attivita|Visit of Machu Picchu||Machu Picchu",
+              "alloggio|Hotel in Aguas Calientes||Aguas Calientes"
+            ]
+          },
+          {
+            "t": "Cusco",
+            "a": [
+              "treno|Return to Cusco||Cusco",
+              "alloggio|Hotel||Cusco"
+            ]
+          },
+          {
+            "t": "Puno",
+            "a": [
+              "transfer|Transfer to Puno||Puno",
+              "alloggio|Hotel on Titicaca||Puno",
+              "attivita|Floating islands of the Uros||Puno"
+            ]
+          },
+          {
+            "t": "Isla del Sol",
+            "a": [
+              "traghetto|Transfer to the Isla del Sol||Isla del Sol",
+              "alloggio|Ecolodge on the island||Isla del Sol",
+              "attivita|Via Copacabana and the border||Isla del Sol"
+            ]
+          },
+          {
+            "t": "La Paz",
+            "a": [
+              "transfer|Transfer to La Paz||La Paz",
+              "alloggio|Hotel||La Paz",
+              "attivita|Cable cars||La Paz"
+            ]
+          },
+          {
+            "t": "La Paz",
+            "a": [
+              "attivita|Valley of the Moon and the Witches' Market||La Paz"
+            ]
+          },
+          {
+            "t": "Uyuni",
+            "a": [
+              "volo|Transfer to Uyuni||Uyuni",
+              "alloggio|Salt hotel||Uyuni",
+              "attivita|The Salar at sunset||Uyuni"
+            ]
+          },
+          {
+            "t": "Salar",
+            "a": [
+              "attivita|Isla Incahuasi||Salar de Uyuni"
+            ]
+          },
+          {
+            "t": "Salar",
+            "a": [
+              "attivita|Reflections on the salar (rainy season)||Salar de Uyuni"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Flight to La Paz or Lima and return to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Amazonian Bolivia",
+        "days": 9,
+        "route": "La Paz (2) → Rurrenabaque (1) → Madidi (3) → Pampas (2)",
+        "description": "For those who have already seen the altiplano: community lodges in Madidi, pink river dolphins and caimans in the pampas.",
+        "plan": [
+          {
+            "t": "Arrival in La Paz",
+            "a": [
+              "volo|Flight to La Paz||",
+              "transfer|Transfer to the hotel||La Paz",
+              "alloggio|Hotel||La Paz",
+              "attivita|Cable cars||La Paz"
+            ]
+          },
+          {
+            "t": "La Paz",
+            "a": [
+              "attivita|Valley of the Moon||La Paz"
+            ]
+          },
+          {
+            "t": "Rurrenabaque",
+            "a": [
+              "volo|Transfer to Rurrenabaque||Rurrenabaque",
+              "alloggio|Hotel||Rurrenabaque",
+              "attivita|Beni River||Rurrenabaque"
+            ]
+          },
+          {
+            "t": "Madidi",
+            "a": [
+              "traghetto|Canoe up the river to the lodge||Madidi",
+              "alloggio|Ecolodge in Madidi||Madidi"
+            ]
+          },
+          {
+            "t": "Madidi",
+            "a": [
+              "attivita|Forest trails and the parrot clay lick||Madidi"
+            ]
+          },
+          {
+            "t": "Madidi",
+            "a": [
+              "attivita|Night walk||Madidi"
+            ]
+          },
+          {
+            "t": "Pampas",
+            "a": [
+              "transfer|Transfer to the Pampas||Pampas",
+              "alloggio|Lodge in the Pampas||Pampas",
+              "attivita|Pink river dolphins of the Yacuma River||Pampas"
+            ]
+          },
+          {
+            "t": "Pampas",
+            "a": [
+              "attivita|Caimans, capybaras and anacondas||Pampas"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Flight to La Paz and return to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for tourism.",
+      "Altitudes above 3,600 metres: acclimatisation is essential; Salar tours reach 4,900 m.",
+      "Accommodation in the Sud Lípez is basic: this must be explained clearly.",
+      "Roadblocks and protests can interrupt itineraries: check before departure."
+    ]
+  },
+  "PA": {
+    "moreDescription": [
+      "Panama combines a modern capital and the colonial Casco Viejo, the Canal with its locks, the Caribbean islands of San Blas of the Guna Yala community, Bocas del Toro, the coffee mountains of Boquete and the Pacific islands. Also excellent as a beach extension after Costa Rica. Dry season from December to April."
+    ],
+    "areas": [
+      {
+        "name": "Panama City and the Canal",
+        "description": "The UNESCO-listed Casco Viejo, the Miraflores locks, the Biomuseo and Gatún Lake with its monkeys.",
+        "highlights": [
+          "Casco Viejo",
+          "Miraflores locks",
+          "Biomuseo",
+          "Gatún Lake"
+        ],
+        "seasons": "OOOOBDDDDDDB",
+        "seasonNote": "December to April."
+      },
+      {
+        "name": "San Blas (Guna Yala)",
+        "description": "365 small Caribbean islands run by the Guna, with simple huts or by sailing boat.",
+        "highlights": [
+          "San Blas Islands",
+          "Guna culture",
+          "Sailing boat"
+        ],
+        "seasons": "OOOOBBBBDDDB",
+        "seasonNote": "December to April; can be visited almost all year."
+      },
+      {
+        "name": "Bocas del Toro",
+        "description": "A Caribbean archipelago with stilt houses, dolphins and beaches.",
+        "highlights": [
+          "Isla Colón",
+          "Starfish Beach",
+          "Zapatilla"
+        ],
+        "seasons": "BBBBBDDBOOBD",
+        "seasonNote": "A different climate: September–October and February–March are the best months."
+      },
+      {
+        "name": "Boquete and Chiriquí",
+        "description": "Geisha coffee mountains, Barú volcano and the quetzal.",
+        "highlights": [
+          "Boquete",
+          "Barú Volcano",
+          "Geisha coffee"
+        ],
+        "seasons": "OOOOBDDDDDDB",
+        "seasonNote": "December to April."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Canal transit",
+        "description": "A partial crossing through the locks."
+      },
+      {
+        "name": "San Blas Islands by sailing boat",
+        "description": "2–4 days among the islands."
+      },
+      {
+        "name": "Coffee tour in Boquete",
+        "description": "A tasting of Geisha coffee."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Panama",
+        "days": 10,
+        "route": "Panama City (3) → San Blas (3) → Boquete (2) → Panama City (1)",
+        "description": "From December to April.",
+        "plan": [
+          {
+            "t": "Arrival in Panama City",
+            "a": [
+              "volo|Flight to Panama City||",
+              "transfer|Transfer to the hotel||Panama City",
+              "alloggio|Hotel in the Casco Viejo||Panama City",
+              "attivita|UNESCO-listed Casco Viejo||Panama City"
+            ]
+          },
+          {
+            "t": "Panama City",
+            "a": [
+              "attivita|Miraflores locks on the Canal||Panama City",
+              "attivita|Amador Causeway||Panama City"
+            ]
+          },
+          {
+            "t": "Panama City",
+            "a": [
+              "attivita|Gamboa and Gatún Lake among the monkeys||Gamboa"
+            ]
+          },
+          {
+            "t": "San Blas",
+            "a": [
+              "transfer|Transfer to San Blas||San Blas",
+              "alloggio|Hut on a Guna island||San Blas",
+              "attivita|Caribbean islands||San Blas"
+            ]
+          },
+          {
+            "t": "San Blas",
+            "a": [
+              "traghetto|Natural pool and deserted islets||San Blas"
+            ]
+          },
+          {
+            "t": "San Blas",
+            "a": [
+              "attivita|Relaxing and Guna culture||San Blas"
+            ]
+          },
+          {
+            "t": "Boquete",
+            "a": [
+              "volo|Transfer to Boquete||Boquete",
+              "alloggio|Lodge among the coffee plantations||Boquete",
+              "attivita|Flight to David||Boquete"
+            ]
+          },
+          {
+            "t": "Boquete",
+            "a": [
+              "attivita|Geisha coffee plantation and hanging bridges||Boquete"
+            ]
+          },
+          {
+            "t": "Panama City",
+            "a": [
+              "volo|Transfer to Panama City||Panama City",
+              "alloggio|Hotel||Panama City",
+              "attivita|Last evening||Panama City"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Costa Rica and Bocas",
+        "days": 14,
+        "route": "Costa Rica (9) → Bocas del Toro (4)",
+        "description": "A Caribbean extension overland.",
+        "plan": [
+          {
+            "t": "Arrival in San José",
+            "a": [
+              "volo|Flight to San José||",
+              "transfer|Transfer to the hotel||San José",
+              "alloggio|Hotel||San José"
+            ]
+          },
+          {
+            "t": "Tortuguero",
+            "a": [
+              "transfer|Transfer to Tortuguero||Tortuguero",
+              "alloggio|Lodge on the canal||Tortuguero",
+              "attivita|Canals||Tortuguero"
+            ]
+          },
+          {
+            "t": "Tortuguero",
+            "a": [
+              "traghetto|Canals at dawn||Tortuguero"
+            ]
+          },
+          {
+            "t": "Arenal",
+            "a": [
+              "transfer|Transfer to Arenal||Arenal",
+              "alloggio|Hotel with hot springs||Arenal",
+              "attivita|Volcano||Arenal"
+            ]
+          },
+          {
+            "t": "Arenal",
+            "a": [
+              "attivita|Hanging bridges and waterfall||Arenal"
+            ]
+          },
+          {
+            "t": "Monteverde",
+            "a": [
+              "transfer|Transfer to Monteverde||Monteverde",
+              "alloggio|Lodge||Monteverde",
+              "attivita|Night walk||Monteverde"
+            ]
+          },
+          {
+            "t": "Monteverde",
+            "a": [
+              "attivita|Cloud forest||Monteverde"
+            ]
+          },
+          {
+            "t": "Puerto Viejo",
+            "a": [
+              "transfer|Transfer to Puerto Viejo||Puerto Viejo",
+              "alloggio|Hotel on the Caribbean||Puerto Viejo",
+              "attivita|Beach||Puerto Viejo"
+            ]
+          },
+          {
+            "t": "Puerto Viejo",
+            "a": [
+              "attivita|Cahuita National Park||Puerto Viejo"
+            ]
+          },
+          {
+            "t": "Bocas del Toro",
+            "a": [
+              "traghetto|Transfer to Bocas del Toro||Bocas del Toro",
+              "alloggio|Overwater hotel||Bocas del Toro",
+              "attivita|Isla Colón||Bocas del Toro"
+            ]
+          },
+          {
+            "t": "Bocas",
+            "a": [
+              "traghetto|Starfish Beach and Dolphin Bay||Bocas del Toro"
+            ]
+          },
+          {
+            "t": "Bocas",
+            "a": [
+              "attivita|Isla Bastimentos and Red Frog Beach||Bocas del Toro"
+            ]
+          },
+          {
+            "t": "Bocas",
+            "a": [
+              "attivita|Zapatilla||Bocas del Toro"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Flight to Panama City and return to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Panama by the sea",
+        "days": 9,
+        "route": "Panama City (2) → Bocas del Toro (3) → San Blas (3)",
+        "description": "City, Caribbean islands and the islands of the Kuna Yala with simple accommodation.",
+        "plan": [
+          {
+            "t": "Arrival in Panama City",
+            "a": [
+              "volo|Flight to Panama City||",
+              "transfer|Transfer to the hotel||Panama City",
+              "alloggio|Hotel in the Casco Viejo||Panama City",
+              "attivita|Casco Viejo||Panama City"
+            ]
+          },
+          {
+            "t": "Panama City",
+            "a": [
+              "attivita|Panama Canal||Panama City"
+            ]
+          },
+          {
+            "t": "Bocas del Toro",
+            "a": [
+              "volo|Transfer to Bocas del Toro||Bocas del Toro",
+              "alloggio|Overwater hotel||Bocas del Toro",
+              "attivita|Isla Colón||Bocas del Toro"
+            ]
+          },
+          {
+            "t": "Bocas",
+            "a": [
+              "traghetto|Starfish Beach||Bocas del Toro"
+            ]
+          },
+          {
+            "t": "Bocas",
+            "a": [
+              "attivita|Bastimentos Island||Bocas del Toro"
+            ]
+          },
+          {
+            "t": "San Blas",
+            "a": [
+              "volo|Transfer to San Blas||San Blas",
+              "alloggio|Island hut||San Blas",
+              "attivita|Islands||San Blas"
+            ]
+          },
+          {
+            "t": "San Blas",
+            "a": [
+              "traghetto|Natural pool||San Blas"
+            ]
+          },
+          {
+            "t": "San Blas",
+            "a": [
+              "attivita|Relaxing||San Blas"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for tourism.",
+      "The US dollar is used.",
+      "Accommodation on San Blas is very basic: explain this clearly.",
+      "Copa Airlines hub for connections throughout Latin America."
+    ]
+  },
+  "GT": {
+    "moreDescription": [
+      "Guatemala is the heart of the Mayan world: Tikal in the Petén jungle, colonial Antigua among volcanoes, Lake Atitlán with its indigenous villages, the Chichicastenango market and the turquoise pools of Semuc Champey. The dry season runs from November to April; Holy Week in Antigua is spectacular."
+    ],
+    "areas": [
+      {
+        "name": "Antigua and the volcanoes",
+        "description": "The UNESCO-listed colonial city with baroque churches and the Agua, Fuego and Acatenango volcanoes; Pacaya with its lava.",
+        "highlights": [
+          "Antigua",
+          "Santa Catalina Arch",
+          "Acatenango",
+          "Pacaya"
+        ],
+        "seasons": "OOOOBDDDDDBO",
+        "seasonNote": "November to April; Holy Week with its flower carpets."
+      },
+      {
+        "name": "The highlands (Atitlán, Chichicastenango)",
+        "description": "The lake between three volcanoes with villages such as San Juan and Santiago, and the Chichicastenango market (Thursdays and Sundays).",
+        "highlights": [
+          "Lake Atitlán",
+          "San Juan La Laguna",
+          "Chichicastenango"
+        ],
+        "seasons": "OOOOBDDDDDBO",
+        "seasonNote": "November to April."
+      },
+      {
+        "name": "Petén (Tikal, Flores)",
+        "description": "The pyramids of Tikal in the jungle, Yaxhá and the island of Flores.",
+        "highlights": [
+          "Tikal",
+          "Yaxhá",
+          "Flores"
+        ],
+        "seasons": "OOOODDDDDDBO",
+        "seasonNote": "November to April."
+      },
+      {
+        "name": "Alta Verapaz (Semuc Champey)",
+        "description": "Turquoise natural pools and caves in the forest.",
+        "highlights": [
+          "Semuc Champey",
+          "K'anba Caves"
+        ],
+        "seasons": "OOOOBDDDDDBO",
+        "seasonNote": "November to April."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Sunrise at Tikal",
+        "description": "From Temple IV above the jungle."
+      },
+      {
+        "name": "A night on Acatenango",
+        "description": "A trek with views of Fuego's eruptions."
+      },
+      {
+        "name": "Boat on Lake Atitlán",
+        "description": "Among the Mayan villages."
+      },
+      {
+        "name": "Holy Week in Antigua",
+        "description": "Processions and carpets of coloured sawdust."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Guatemala",
+        "days": 10,
+        "route": "Guatemala City → Antigua (3) → Atitlán (2) → Chichicastenango → flight → Flores and Tikal (2)",
+        "description": "From November to April.",
+        "plan": [
+          {
+            "t": "Arrival in Guatemala City",
+            "a": [
+              "volo|Flight to Guatemala City||",
+              "transfer|Transfer to the hotel||Guatemala City",
+              "alloggio|Transfer to Antigua||Guatemala City",
+              "attivita|Antigua Guatemala||Guatemala City"
+            ]
+          },
+          {
+            "t": "Antigua",
+            "a": [
+              "attivita|Santa Catalina Arch and baroque churches||Antigua",
+              "attivita|Cerro de la Cruz||Antigua"
+            ]
+          },
+          {
+            "t": "Antigua",
+            "a": [
+              "attivita|Hike on Pacaya volcano||Antigua"
+            ]
+          },
+          {
+            "t": "Atitlán",
+            "a": [
+              "transfer|Transfer to Atitlán||Atitlán",
+              "alloggio|Hotel on the lake||Atitlán",
+              "attivita|The lake between three volcanoes||Atitlán"
+            ]
+          },
+          {
+            "t": "Atitlán",
+            "a": [
+              "traghetto|The villages of San Juan and Santiago by launch||Atitlán"
+            ]
+          },
+          {
+            "t": "Chichicastenango",
+            "a": [
+              "attivita|Chichicastenango market (Thursdays and Sundays)||Chichicastenango",
+              "transfer|Return to the city||Guatemala City",
+              "alloggio|Hotel||Guatemala City"
+            ]
+          },
+          {
+            "t": "Flores",
+            "a": [
+              "volo|Transfer to Flores||Flores",
+              "alloggio|Hotel on the island of Flores||Flores",
+              "attivita|Sunset over Lake Petén Itzá||Flores"
+            ]
+          },
+          {
+            "t": "Tikal",
+            "a": [
+              "attivita|Tikal at dawn among the pyramids in the jungle||Tikal"
+            ]
+          },
+          {
+            "t": "Flores",
+            "a": [
+              "attivita|Yaxhá or relaxing||Flores"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The Mayan world",
+        "days": 14,
+        "route": "Riviera Maya (3) → Belize (3) → Tikal (2) → Antigua (3) → Atitlán (2)",
+        "description": "Mexico, Belize and Guatemala.",
+        "plan": [
+          {
+            "t": "Arrival in Cancún",
+            "a": [
+              "volo|Flight to Cancún||",
+              "transfer|Transfer to the hotel||Cancún",
+              "alloggio|Hotel in Tulum||Cancún",
+              "attivita|Beach||Cancún"
+            ]
+          },
+          {
+            "t": "Tulum",
+            "a": [
+              "attivita|Tulum ruins and a cenote||Tulum"
+            ]
+          },
+          {
+            "t": "Chichén Itzá",
+            "a": [
+              "attivita|Chichén Itzá and Ik Kil cenote||Chichén Itzá"
+            ]
+          },
+          {
+            "t": "San Ignacio",
+            "a": [
+              "transfer|Transfer to San Ignacio||San Ignacio",
+              "alloggio|Jungle lodge||San Ignacio",
+              "attivita|Via Bacalar and the border||San Ignacio"
+            ]
+          },
+          {
+            "t": "Belize",
+            "a": [
+              "attivita|ATM Cave||San Ignacio"
+            ]
+          },
+          {
+            "t": "Belize",
+            "a": [
+              "attivita|Xunantunich||San Ignacio"
+            ]
+          },
+          {
+            "t": "Flores",
+            "a": [
+              "transfer|Transfer to Flores||Flores",
+              "alloggio|Hotel||Flores",
+              "attivita|Lake Petén Itzá||Flores"
+            ]
+          },
+          {
+            "t": "Tikal",
+            "a": [
+              "attivita|Tikal||Tikal"
+            ]
+          },
+          {
+            "t": "Antigua",
+            "a": [
+              "volo|Transfer to Antigua||Antigua",
+              "alloggio|Hotel||Antigua",
+              "attivita|Antigua||Antigua"
+            ]
+          },
+          {
+            "t": "Antigua",
+            "a": [
+              "attivita|Baroque churches||Antigua"
+            ]
+          },
+          {
+            "t": "Antigua",
+            "a": [
+              "attivita|Pacaya volcano||Antigua"
+            ]
+          },
+          {
+            "t": "Atitlán",
+            "a": [
+              "transfer|Transfer to Atitlán||Atitlán",
+              "alloggio|Hotel on the lake||Atitlán",
+              "attivita|The lake||Atitlán"
+            ]
+          },
+          {
+            "t": "Atitlán",
+            "a": [
+              "traghetto|Villages by launch||Atitlán"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Guatemala and the sea",
+        "days": 12,
+        "route": "Antigua (3) → Atitlán (3) → Flores and Tikal (2) → Belize, Caye Caulker (3)",
+        "description": "The Guatemalan classic with a beach extension on the Belize reef.",
+        "plan": [
+          {
+            "t": "Arrival in Guatemala City",
+            "a": [
+              "volo|Flight to Guatemala City||",
+              "transfer|Transfer to the hotel||Guatemala City",
+              "alloggio|Hotel in Antigua||Guatemala City",
+              "attivita|Antigua||Guatemala City"
+            ]
+          },
+          {
+            "t": "Antigua",
+            "a": [
+              "attivita|Baroque churches||Antigua"
+            ]
+          },
+          {
+            "t": "Antigua",
+            "a": [
+              "attivita|Pacaya volcano||Antigua"
+            ]
+          },
+          {
+            "t": "Atitlán",
+            "a": [
+              "transfer|Transfer to Atitlán||Atitlán",
+              "alloggio|Hotel on the lake||Atitlán",
+              "attivita|The lake||Atitlán"
+            ]
+          },
+          {
+            "t": "Atitlán",
+            "a": [
+              "traghetto|Villages||Atitlán"
+            ]
+          },
+          {
+            "t": "Atitlán",
+            "a": [
+              "attivita|Chichicastenango||Atitlán"
+            ]
+          },
+          {
+            "t": "Flores",
+            "a": [
+              "volo|Transfer to Flores||Flores",
+              "alloggio|Hotel||Flores",
+              "attivita|The lake||Flores"
+            ]
+          },
+          {
+            "t": "Tikal",
+            "a": [
+              "attivita|Tikal||Tikal"
+            ]
+          },
+          {
+            "t": "Caye Caulker",
+            "a": [
+              "traghetto|Transfer to Caye Caulker||Caye Caulker",
+              "alloggio|Beachfront hotel||Caye Caulker",
+              "attivita|Via Belize City||Caye Caulker"
+            ]
+          },
+          {
+            "t": "Caye Caulker",
+            "a": [
+              "traghetto|Snorkelling at Hol Chan with nurse sharks||Caye Caulker"
+            ]
+          },
+          {
+            "t": "Caye Caulker",
+            "a": [
+              "attivita|Relaxing||Caye Caulker"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for tourism.",
+      "Check viaggiaresicuri.it; use private transfers or tourist shuttles.",
+      "The Acatenango trek is demanding: good physical fitness is needed."
+    ]
+  },
+  "BZ": {
+    "moreDescription": [
+      "Belize has the second-largest coral reef in the world, with the Great Blue Hole and islands (cayes) for snorkelling and diving, and a jungle interior with Mayan sites and caves. It is small and English-speaking, ideal combined with Mexico and Guatemala. Dry season from December to April; hurricane risk from June to November."
+    ],
+    "areas": [
+      {
+        "name": "Cayes and the reef (Ambergris, Caye Caulker, atolls)",
+        "description": "Islands for snorkelling and diving, Hol Chan, the Great Blue Hole and the Lighthouse and Turneffe atolls.",
+        "highlights": [
+          "Great Blue Hole",
+          "Hol Chan",
+          "Caye Caulker",
+          "Ambergris Caye"
+        ],
+        "seasons": "OOOOOBBBDDBO",
+        "seasonNote": "December to May; whale sharks at Gladden Spit from March to June."
+      },
+      {
+        "name": "Inland (Cayo, San Ignacio)",
+        "description": "The Actun Tunichil Muknal cave, Xunantunich, Caracol and jungle lodges.",
+        "highlights": [
+          "ATM Cave",
+          "Xunantunich",
+          "Caracol"
+        ],
+        "seasons": "OOOOBDDDDDBO",
+        "seasonNote": "December to April."
+      },
+      {
+        "name": "The South (Placencia, Hopkins)",
+        "description": "Beaches, Garifuna culture and the Cockscomb jaguar sanctuary.",
+        "highlights": [
+          "Placencia",
+          "Hopkins",
+          "Cockscomb"
+        ],
+        "seasons": "OOOOOBBBDDBO",
+        "seasonNote": "December to May."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Flight over the Great Blue Hole",
+        "description": "Or a dive for experienced divers."
+      },
+      {
+        "name": "Actun Tunichil Muknal",
+        "description": "A Mayan cave with skeletons and pottery, explored swimming and on foot."
+      },
+      {
+        "name": "Snorkelling at Hol Chan",
+        "description": "With nurse sharks and rays."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Jungle and reef",
+        "days": 9,
+        "route": "San Ignacio (3) → Caye Caulker or Ambergris (5)",
+        "description": "From December to May.",
+        "plan": [
+          {
+            "t": "Arrival in San Ignacio",
+            "a": [
+              "volo|Flight to Belize City||",
+              "transfer|Transfer to the hotel||San Ignacio",
+              "alloggio|Jungle lodge||San Ignacio",
+              "attivita|San Ignacio||San Ignacio"
+            ]
+          },
+          {
+            "t": "San Ignacio",
+            "a": [
+              "attivita|ATM Cave, one of the most impressive Mayan sites||San Ignacio"
+            ]
+          },
+          {
+            "t": "San Ignacio",
+            "a": [
+              "attivita|Xunantunich and canoeing on the Macal||San Ignacio"
+            ]
+          },
+          {
+            "t": "Caye Caulker",
+            "a": [
+              "traghetto|Transfer to Caye Caulker||Caye Caulker",
+              "alloggio|Beachfront hotel||Caye Caulker",
+              "attivita|Go slow||Caye Caulker"
+            ]
+          },
+          {
+            "t": "Caye Caulker",
+            "a": [
+              "traghetto|Hol Chan and Shark Ray Alley||Caye Caulker"
+            ]
+          },
+          {
+            "t": "Caye Caulker",
+            "a": [
+              "attivita|Blue Hole by boat or by air||Caye Caulker"
+            ]
+          },
+          {
+            "t": "Caye Caulker",
+            "a": [
+              "attivita|Kayaking and mangroves||Caye Caulker"
+            ]
+          },
+          {
+            "t": "Caye Caulker",
+            "a": [
+              "attivita|Relaxing||Caye Caulker"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Diving in Belize",
+        "days": 8,
+        "route": "Ambergris Caye (7), with the Blue Hole and Hol Chan",
+        "description": "Diving and snorkelling on the world's second-largest reef; the Great Blue Hole is a day trip by boat.",
+        "plan": [
+          {
+            "t": "Arrival on Ambergris Caye",
+            "a": [
+              "volo|Flight to Belize City and domestic flight||",
+              "transfer|Transfer to the hotel||Ambergris Caye",
+              "alloggio|Resort in San Pedro||Ambergris Caye",
+              "attivita|Beach||Ambergris Caye"
+            ]
+          },
+          {
+            "t": "Ambergris",
+            "a": [
+              "traghetto|Hol Chan and Shark Ray Alley||Ambergris Caye"
+            ]
+          },
+          {
+            "t": "Ambergris",
+            "a": [
+              "traghetto|Great Blue Hole and Lighthouse Reef||Blue Hole"
+            ]
+          },
+          {
+            "t": "Ambergris",
+            "a": [
+              "attivita|Reef diving||Ambergris Caye"
+            ]
+          },
+          {
+            "t": "Ambergris",
+            "a": [
+              "traghetto|Turneffe Atoll||Turneffe"
+            ]
+          },
+          {
+            "t": "Ambergris",
+            "a": [
+              "attivita|Relaxing||Ambergris Caye"
+            ]
+          },
+          {
+            "t": "Ambergris",
+            "a": [
+              "attivita|Last day||Ambergris Caye"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Belize and the Riviera Maya",
+        "days": 12,
+        "route": "Cancún (1) → Tulum (3) → Bacalar (1) → Belize, San Ignacio (3) → Caye Caulker (3)",
+        "description": "An overland combination with Mexico: cenotes, Mayan ruins and Caribbean islands.",
+        "plan": [
+          {
+            "t": "Arrival in Cancún",
+            "a": [
+              "volo|Flight to Cancún||",
+              "transfer|Transfer to the hotel||Cancún",
+              "alloggio|Hotel||Cancún"
+            ]
+          },
+          {
+            "t": "Tulum",
+            "a": [
+              "transfer|Transfer to Tulum||Tulum",
+              "alloggio|Hotel||Tulum",
+              "attivita|Ruins by the sea||Tulum"
+            ]
+          },
+          {
+            "t": "Tulum",
+            "a": [
+              "attivita|Cenote||Tulum"
+            ]
+          },
+          {
+            "t": "Tulum",
+            "a": [
+              "attivita|Cobá||Tulum"
+            ]
+          },
+          {
+            "t": "Bacalar",
+            "a": [
+              "transfer|Transfer to Bacalar||Bacalar",
+              "alloggio|Hotel on the lagoon||Bacalar",
+              "attivita|Lagoon of seven colours||Bacalar"
+            ]
+          },
+          {
+            "t": "San Ignacio",
+            "a": [
+              "transfer|Transfer to San Ignacio||San Ignacio",
+              "alloggio|Jungle lodge||San Ignacio",
+              "attivita|Border crossing||San Ignacio"
+            ]
+          },
+          {
+            "t": "San Ignacio",
+            "a": [
+              "attivita|ATM Cave||San Ignacio"
+            ]
+          },
+          {
+            "t": "San Ignacio",
+            "a": [
+              "attivita|Xunantunich||San Ignacio"
+            ]
+          },
+          {
+            "t": "Caye Caulker",
+            "a": [
+              "traghetto|Transfer to Caye Caulker||Caye Caulker",
+              "alloggio|Hotel||Caye Caulker",
+              "attivita|Sea||Caye Caulker"
+            ]
+          },
+          {
+            "t": "Caye Caulker",
+            "a": [
+              "traghetto|Hol Chan||Caye Caulker"
+            ]
+          },
+          {
+            "t": "Caye Caulker",
+            "a": [
+              "attivita|Relaxing||Caye Caulker"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for tourism.",
+      "Consider hurricane insurance from June to November.",
+      "The Belize dollar is used (US dollars accepted)."
+    ]
+  },
+  "HN": {
+    "moreDescription": [
+      "Honduras is known for the Bay Islands (Roatán and Utila) with their coral reef, some of the cheapest diving in the world, and for the Mayan site of Copán, with the finest stelae of the Mayan world. The islands are at their best from February to August (rain in autumn). Check viaggiaresicuri.it for the mainland."
+    ],
+    "areas": [
+      {
+        "name": "Bay Islands (Roatán, Utila)",
+        "description": "Beaches, resorts, diving and whale sharks at Utila.",
+        "highlights": [
+          "West Bay",
+          "Utila",
+          "Whale sharks",
+          "Mesoamerican reef"
+        ],
+        "seasons": "BOOOOOOOBXXD",
+        "seasonNote": "February to August; October–December rainy."
+      },
+      {
+        "name": "Copán",
+        "description": "The Mayan site with stelae, the Hieroglyphic Stairway and macaws.",
+        "highlights": [
+          "Copán Ruinas",
+          "Hieroglyphic Stairway",
+          "Macaw Mountain"
+        ],
+        "seasons": "OOOOBDDDDDBO",
+        "seasonNote": "November to April."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Diving course at Utila",
+        "description": "Some of the cheapest certifications in the world."
+      },
+      {
+        "name": "Copán",
+        "description": "The 'Paris of the Mayan world'."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Copán and Roatán",
+        "days": 8,
+        "route": "San Pedro Sula (1) → Copán (2) → Roatán (4)",
+        "description": "Archaeology and the sea.",
+        "plan": [
+          {
+            "t": "Arrival in San Pedro Sula",
+            "a": [
+              "volo|Flight to San Pedro Sula||",
+              "transfer|Transfer to the hotel||San Pedro Sula",
+              "alloggio|Hotel||San Pedro Sula"
+            ]
+          },
+          {
+            "t": "Copán",
+            "a": [
+              "transfer|Transfer to Copán||Copán",
+              "alloggio|Hotel in Copán Ruinas||Copán",
+              "attivita|The town||Copán"
+            ]
+          },
+          {
+            "t": "Copán",
+            "a": [
+              "attivita|Mayan ruins of Copán and the Hieroglyphic Stairway||Copán",
+              "attivita|Macaw reserve||Copán"
+            ]
+          },
+          {
+            "t": "Roatán",
+            "a": [
+              "volo|Transfer to Roatán||Roatán",
+              "alloggio|Resort in West Bay||Roatán",
+              "attivita|Beach||Roatán"
+            ]
+          },
+          {
+            "t": "Roatán",
+            "a": [
+              "attivita|Snorkelling on the reef||Roatán"
+            ]
+          },
+          {
+            "t": "Roatán",
+            "a": [
+              "attivita|Dive||Roatán"
+            ]
+          },
+          {
+            "t": "Roatán",
+            "a": [
+              "attivita|Relaxing||Roatán"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Caribbean Honduras",
+        "days": 9,
+        "route": "La Ceiba (1) → Pico Bonito (2) → Utila (5)",
+        "description": "Tropical forest and the cheapest Caribbean island for a diving certification, with whale sharks from March to April.",
+        "plan": [
+          {
+            "t": "Arrival in La Ceiba",
+            "a": [
+              "volo|Flight to San Pedro Sula and transfer||",
+              "transfer|Transfer to the hotel||La Ceiba",
+              "alloggio|Hotel in La Ceiba||La Ceiba"
+            ]
+          },
+          {
+            "t": "Pico Bonito",
+            "a": [
+              "transfer|Transfer to Pico Bonito||Pico Bonito",
+              "alloggio|Lodge in the forest||Pico Bonito",
+              "attivita|River||Pico Bonito"
+            ]
+          },
+          {
+            "t": "Pico Bonito",
+            "a": [
+              "attivita|Rafting on the Cangrejal||Pico Bonito"
+            ]
+          },
+          {
+            "t": "Utila",
+            "a": [
+              "traghetto|Transfer to Utila||Utila",
+              "alloggio|Hotel on Utila||Utila",
+              "attivita|The divers' island||Utila"
+            ]
+          },
+          {
+            "t": "Utila",
+            "a": [
+              "attivita|Whale sharks (seasonal)||Utila"
+            ]
+          },
+          {
+            "t": "Utila",
+            "a": [
+              "attivita|Diving course||Utila"
+            ]
+          },
+          {
+            "t": "Utila",
+            "a": [
+              "attivita|Cays||Utila"
+            ]
+          },
+          {
+            "t": "Utila",
+            "a": [
+              "attivita|Relaxing||Utila"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Diving in Roatán",
+        "days": 8,
+        "route": "Roatán (7)",
+        "description": "The Mesoamerican reef a few metres from the shore at West Bay; flights via the United States.",
+        "plan": [
+          {
+            "t": "Arrival in Roatán",
+            "a": [
+              "volo|Flight to Roatán||",
+              "transfer|Transfer to the hotel||Roatán",
+              "alloggio|Resort in West Bay||Roatán",
+              "attivita|Beach||Roatán"
+            ]
+          },
+          {
+            "t": "Roatán",
+            "a": [
+              "attivita|Diving||Roatán"
+            ]
+          },
+          {
+            "t": "Roatán",
+            "a": [
+              "attivita|Diving||Roatán"
+            ]
+          },
+          {
+            "t": "Roatán",
+            "a": [
+              "attivita|Snorkelling||Roatán"
+            ]
+          },
+          {
+            "t": "Roatán",
+            "a": [
+              "attivita|Relaxing||Roatán"
+            ]
+          },
+          {
+            "t": "Roatán",
+            "a": [
+              "attivita|Diving||Roatán"
+            ]
+          },
+          {
+            "t": "Roatán",
+            "a": [
+              "attivita|Last day||Roatán"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for tourism.",
+      "Check viaggiaresicuri.it; on the mainland private transfers are better.",
+      "Roatán has direct flights from the USA."
+    ]
+  },
+  "SV": {
+    "moreDescription": [
+      "El Salvador is the smallest country in Central America: surf beaches on the Pacific (El Tunco, El Zonte), the Ruta de las Flores with colonial villages and coffee, volcanoes such as Santa Ana with its crater lake, and the Mayan site of Joya de Cerén. In recent years safety has improved greatly. Dry season from November to April."
+    ],
+    "areas": [
+      {
+        "name": "The surf coast (El Tunco, El Zonte)",
+        "description": "Waves for all levels and sunsets over the Pacific.",
+        "highlights": [
+          "El Tunco",
+          "El Zonte",
+          "Punta Roca"
+        ],
+        "seasons": "OOOOBBBBDDBO",
+        "seasonNote": "Best surf from March to October; sun from November to April."
+      },
+      {
+        "name": "Volcanoes and the Ruta de las Flores",
+        "description": "Santa Ana volcano, Lake Coatepeque, and villages such as Juayúa and Ataco.",
+        "highlights": [
+          "Santa Ana Volcano",
+          "Lake Coatepeque",
+          "Juayúa",
+          "Ataco"
+        ],
+        "seasons": "OOOOBDDDDDBO",
+        "seasonNote": "November to April; the Juayúa food festival at weekends."
+      },
+      {
+        "name": "Suchitoto and Joya de Cerén",
+        "description": "The colonial village on the lake and the 'Pompeii of the Americas'.",
+        "highlights": [
+          "Suchitoto",
+          "Joya de Cerén"
+        ],
+        "seasons": "OOOOBDDDDDBO",
+        "seasonNote": "November to April."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Surfing at El Tunco",
+        "description": "Lessons and board hire."
+      },
+      {
+        "name": "Trekking on Santa Ana",
+        "description": "Up to the turquoise lake in the crater."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "El Salvador",
+        "days": 8,
+        "route": "San Salvador (1) → Ruta de las Flores (2) → Santa Ana (1) → El Tunco (3)",
+        "description": "From November to April.",
+        "plan": [
+          {
+            "t": "Arrival in San Salvador",
+            "a": [
+              "volo|Flight to San Salvador||",
+              "transfer|Transfer to the hotel||San Salvador",
+              "alloggio|Hotel||San Salvador"
+            ]
+          },
+          {
+            "t": "Ruta de las Flores",
+            "a": [
+              "transfer|Transfer to the Ruta de las Flores||Ruta de las Flores",
+              "alloggio|Hotel in Juayúa||Ruta de las Flores",
+              "attivita|Colourful villages||Ruta de las Flores"
+            ]
+          },
+          {
+            "t": "Ruta de las Flores",
+            "a": [
+              "attivita|Waterfalls and the food festival||Juayúa"
+            ]
+          },
+          {
+            "t": "Santa Ana",
+            "a": [
+              "transfer|Transfer to Santa Ana||Santa Ana",
+              "alloggio|Hotel||Santa Ana",
+              "attivita|Santa Ana volcano||Santa Ana"
+            ]
+          },
+          {
+            "t": "El Tunco",
+            "a": [
+              "transfer|Transfer to El Tunco||El Tunco",
+              "alloggio|Beachfront hotel||El Tunco",
+              "attivita|Surfing||El Tunco"
+            ]
+          },
+          {
+            "t": "El Tunco",
+            "a": [
+              "attivita|Beach||El Tunco"
+            ]
+          },
+          {
+            "t": "El Tunco",
+            "a": [
+              "attivita|Relaxing||El Tunco"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Surfing El Salvador",
+        "days": 8,
+        "route": "San Salvador (1) → El Tunco (3) → El Zonte (3)",
+        "description": "Surf City: consistent waves all year and villages on the Pacific.",
+        "plan": [
+          {
+            "t": "Arrival in San Salvador",
+            "a": [
+              "volo|Flight to San Salvador||",
+              "transfer|Transfer to the hotel||San Salvador",
+              "alloggio|Hotel||San Salvador"
+            ]
+          },
+          {
+            "t": "El Tunco",
+            "a": [
+              "transfer|Transfer to El Tunco||El Tunco",
+              "alloggio|Surf hotel||El Tunco",
+              "attivita|Beach||El Tunco"
+            ]
+          },
+          {
+            "t": "El Tunco",
+            "a": [
+              "attivita|Surfing||El Tunco"
+            ]
+          },
+          {
+            "t": "El Tunco",
+            "a": [
+              "attivita|Surfing||El Tunco"
+            ]
+          },
+          {
+            "t": "El Zonte",
+            "a": [
+              "transfer|Transfer to El Zonte||El Zonte",
+              "alloggio|Hotel||El Zonte",
+              "attivita|Bitcoin Beach||El Zonte"
+            ]
+          },
+          {
+            "t": "El Zonte",
+            "a": [
+              "attivita|Surfing||El Zonte"
+            ]
+          },
+          {
+            "t": "El Zonte",
+            "a": [
+              "attivita|Relaxing||El Zonte"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Guatemala and El Salvador",
+        "days": 11,
+        "route": "Antigua (3) → Atitlán (2) → Ruta de las Flores (2) → El Tunco (3)",
+        "description": "Two neighbouring countries with volcanic lakes, coffee and the sea.",
+        "plan": [
+          {
+            "t": "Arrival in Guatemala City",
+            "a": [
+              "volo|Flight to Guatemala City||",
+              "transfer|Transfer to the hotel||Guatemala City",
+              "alloggio|Hotel in Antigua||Guatemala City",
+              "attivita|Antigua||Guatemala City"
+            ]
+          },
+          {
+            "t": "Antigua",
+            "a": [
+              "attivita|Baroque churches||Antigua"
+            ]
+          },
+          {
+            "t": "Antigua",
+            "a": [
+              "attivita|Pacaya||Antigua"
+            ]
+          },
+          {
+            "t": "Atitlán",
+            "a": [
+              "transfer|Transfer to Atitlán||Atitlán",
+              "alloggio|Hotel||Atitlán",
+              "attivita|The lake||Atitlán"
+            ]
+          },
+          {
+            "t": "Atitlán",
+            "a": [
+              "traghetto|Villages||Atitlán"
+            ]
+          },
+          {
+            "t": "Ruta de las Flores",
+            "a": [
+              "transfer|Transfer to the Ruta de las Flores||Ruta de las Flores",
+              "alloggio|Hotel||Ruta de las Flores",
+              "attivita|Border crossing||Ruta de las Flores"
+            ]
+          },
+          {
+            "t": "Ruta de las Flores",
+            "a": [
+              "attivita|Waterfalls||Juayúa"
+            ]
+          },
+          {
+            "t": "El Tunco",
+            "a": [
+              "transfer|Transfer to El Tunco||El Tunco",
+              "alloggio|Hotel||El Tunco",
+              "attivita|Surfing||El Tunco"
+            ]
+          },
+          {
+            "t": "El Tunco",
+            "a": [
+              "attivita|Beach||El Tunco"
+            ]
+          },
+          {
+            "t": "El Tunco",
+            "a": [
+              "attivita|Relaxing||El Tunco"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa; an entry fee may be required.",
+      "The US dollar is used.",
+      "Check viaggiaresicuri.it for updates."
+    ]
+  },
+  "NI": {
+    "moreDescription": [
+      "Nicaragua is the land of lakes and volcanoes: colonial Granada on Lake Nicaragua, Ometepe Island with its two volcanoes, León with its churches and volcanoes for sandboarding, Masaya volcano with visible lava and the Caribbean Corn Islands. Dry season from December to April. Always check the political situation on viaggiaresicuri.it."
+    ],
+    "areas": [
+      {
+        "name": "Granada, Masaya and Apoyo",
+        "description": "The colonial city, the islets of the lake, Masaya volcano and the Laguna de Apoyo.",
+        "highlights": [
+          "Granada",
+          "Isletas",
+          "Masaya Volcano",
+          "Laguna de Apoyo"
+        ],
+        "seasons": "OOOOBDDDDDBO",
+        "seasonNote": "December to April."
+      },
+      {
+        "name": "Ometepe",
+        "description": "The island of the Concepción and Maderas volcanoes.",
+        "highlights": [
+          "Concepción",
+          "Maderas",
+          "Ojo de Agua"
+        ],
+        "seasons": "OOOOBDDDDDBO",
+        "seasonNote": "December to April."
+      },
+      {
+        "name": "León and the Pacific",
+        "description": "The university city, Cerro Negro and the beaches of San Juan del Sur.",
+        "highlights": [
+          "León",
+          "Cerro Negro",
+          "San Juan del Sur"
+        ],
+        "seasons": "OOOOBDDDDDBO",
+        "seasonNote": "December to April."
+      },
+      {
+        "name": "Corn Islands",
+        "description": "Caribbean islands with snorkelling.",
+        "highlights": [
+          "Little Corn",
+          "Big Corn"
+        ],
+        "seasons": "BOOOOBDDDDDB",
+        "seasonNote": "February to May."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Masaya's lava",
+        "description": "An evening visit to the crater."
+      },
+      {
+        "name": "Sandboarding on Cerro Negro",
+        "description": "A descent down the volcano."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Nicaragua",
+        "days": 10,
+        "route": "Granada (3) → Ometepe (2) → San Juan del Sur (2) → León (2)",
+        "description": "From December to April.",
+        "plan": [
+          {
+            "t": "Arrival in Granada",
+            "a": [
+              "volo|Flight to Managua||",
+              "transfer|Transfer to the hotel||Granada",
+              "alloggio|Colonial hotel in Granada||Granada",
+              "attivita|Granada||Granada"
+            ]
+          },
+          {
+            "t": "Granada",
+            "a": [
+              "traghetto|Isletas of Lake Nicaragua||Granada"
+            ]
+          },
+          {
+            "t": "Granada",
+            "a": [
+              "attivita|Masaya volcano at night||Granada"
+            ]
+          },
+          {
+            "t": "Ometepe",
+            "a": [
+              "traghetto|Transfer to Ometepe||Ometepe",
+              "alloggio|Island hotel||Ometepe",
+              "attivita|The island with two volcanoes||Ometepe"
+            ]
+          },
+          {
+            "t": "Ometepe",
+            "a": [
+              "attivita|Ojo de Agua and San Ramón waterfall||Ometepe"
+            ]
+          },
+          {
+            "t": "San Juan del Sur",
+            "a": [
+              "transfer|Transfer to San Juan del Sur||San Juan del Sur",
+              "alloggio|Hotel||San Juan del Sur",
+              "attivita|Beach||San Juan del Sur"
+            ]
+          },
+          {
+            "t": "San Juan del Sur",
+            "a": [
+              "attivita|Surfing and turtles||San Juan del Sur"
+            ]
+          },
+          {
+            "t": "León",
+            "a": [
+              "transfer|Transfer to León||León",
+              "alloggio|Hotel||León",
+              "attivita|Cathedral||León"
+            ]
+          },
+          {
+            "t": "León",
+            "a": [
+              "attivita|Volcano boarding on Cerro Negro||León"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Nicaragua and the Corn Islands",
+        "days": 9,
+        "route": "Managua (1) → Granada (2) → Corn Islands (5)",
+        "description": "A colonial city and Caribbean islands with snorkelling on almost untouched reefs.",
+        "plan": [
+          {
+            "t": "Arrival in Managua",
+            "a": [
+              "volo|Flight to Managua||",
+              "transfer|Transfer to the hotel||Managua",
+              "alloggio|Hotel||Managua"
+            ]
+          },
+          {
+            "t": "Granada",
+            "a": [
+              "transfer|Transfer to Granada||Granada",
+              "alloggio|Hotel||Granada",
+              "attivita|Colonial city||Granada"
+            ]
+          },
+          {
+            "t": "Granada",
+            "a": [
+              "attivita|Isletas and Masaya||Granada"
+            ]
+          },
+          {
+            "t": "Corn Islands",
+            "a": [
+              "volo|Transfer to the Corn Islands||Corn Islands",
+              "alloggio|Hotel||Corn Islands",
+              "attivita|Big Corn||Corn Islands"
+            ]
+          },
+          {
+            "t": "Little Corn",
+            "a": [
+              "traghetto|Transfer to Little Corn||Little Corn",
+              "alloggio|Hotel||Little Corn",
+              "attivita|Little Corn||Little Corn"
+            ]
+          },
+          {
+            "t": "Little Corn",
+            "a": [
+              "attivita|Snorkelling||Little Corn"
+            ]
+          },
+          {
+            "t": "Little Corn",
+            "a": [
+              "attivita|Relaxing||Little Corn"
+            ]
+          },
+          {
+            "t": "Little Corn",
+            "a": [
+              "attivita|Last day||Little Corn"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Nicaragua with Costa Rica",
+        "days": 12,
+        "route": "San José (1) → Arenal (2) → Granada (3) → Ometepe (2) → San Juan del Sur (3)",
+        "description": "An overland combination for independent travellers, with volcanoes, lake and surfing.",
+        "plan": [
+          {
+            "t": "Arrival in San José",
+            "a": [
+              "volo|Flight to San José||",
+              "transfer|Transfer to the hotel||San José",
+              "alloggio|Hotel||San José"
+            ]
+          },
+          {
+            "t": "Arenal",
+            "a": [
+              "transfer|Transfer to Arenal||Arenal",
+              "alloggio|Hotel||Arenal",
+              "attivita|Hot springs||Arenal"
+            ]
+          },
+          {
+            "t": "Arenal",
+            "a": [
+              "attivita|Hanging bridges||Arenal"
+            ]
+          },
+          {
+            "t": "Granada",
+            "a": [
+              "transfer|Transfer to Granada||Granada",
+              "alloggio|Hotel||Granada",
+              "attivita|Peñas Blancas border crossing||Granada"
+            ]
+          },
+          {
+            "t": "Granada",
+            "a": [
+              "traghetto|Isletas||Granada"
+            ]
+          },
+          {
+            "t": "Granada",
+            "a": [
+              "attivita|Masaya||Granada"
+            ]
+          },
+          {
+            "t": "Ometepe",
+            "a": [
+              "traghetto|Transfer to Ometepe||Ometepe",
+              "alloggio|Hotel||Ometepe",
+              "attivita|Volcanoes||Ometepe"
+            ]
+          },
+          {
+            "t": "Ometepe",
+            "a": [
+              "attivita|Ojo de Agua||Ometepe"
+            ]
+          },
+          {
+            "t": "San Juan del Sur",
+            "a": [
+              "transfer|Transfer to San Juan del Sur||San Juan del Sur",
+              "alloggio|Hotel||San Juan del Sur",
+              "attivita|Beach||San Juan del Sur"
+            ]
+          },
+          {
+            "t": "San Juan del Sur",
+            "a": [
+              "attivita|Surfing||San Juan del Sur"
+            ]
+          },
+          {
+            "t": "San Juan del Sur",
+            "a": [
+              "attivita|Relaxing||San Juan del Sur"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Always check viaggiaresicuri.it and the entry rules (pre-registration).",
+      "It combines with Costa Rica overland."
+    ]
+  },
+  "UY": {
+    "moreDescription": [
+      "Uruguay is a calm and safe country: Montevideo with its Rambla, colonial Colonia del Sacramento an hour by ferry from Buenos Aires, the elegant beaches of Punta del Este and José Ignacio, road-free Cabo Polonio, the estancias and the Tannat wineries. The beaches are at their best from December to March; the cities in the southern spring and autumn."
+    ],
+    "areas": [
+      {
+        "name": "Montevideo and Colonia",
+        "description": "The Ciudad Vieja, the Mercado del Puerto and the UNESCO-listed town of Colonia.",
+        "highlights": [
+          "Ciudad Vieja",
+          "Mercado del Puerto",
+          "Colonia del Sacramento"
+        ],
+        "seasons": "OOOOBDDDBOOO",
+        "seasonNote": "October to April."
+      },
+      {
+        "name": "Atlantic coast (Punta del Este, José Ignacio, Cabo Polonio)",
+        "description": "Fashionable beaches and bohemian villages, sea lions and whales.",
+        "highlights": [
+          "Punta del Este",
+          "Casapueblo",
+          "José Ignacio",
+          "Cabo Polonio"
+        ],
+        "seasons": "OOOBDDDDBBBO",
+        "seasonNote": "December to March; whales from July to November."
+      },
+      {
+        "name": "Inland (estancias and wine)",
+        "description": "Estancias with gauchos and the wineries of Canelones and Carmelo.",
+        "highlights": [
+          "Estancias",
+          "Tannat wineries",
+          "Carmelo"
+        ],
+        "seasons": "OOOOBDDDBOOO",
+        "seasonNote": "Grape harvest in February–March."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Asado at the Mercado del Puerto",
+        "description": "The Uruguayan barbecue."
+      },
+      {
+        "name": "A night on an estancia",
+        "description": "Horse riding with the gauchos."
+      },
+      {
+        "name": "Sunset at Casapueblo",
+        "description": "The sculpture-house of Carlos Páez Vilaró."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Buenos Aires and Uruguay",
+        "days": 9,
+        "route": "Buenos Aires (3) → ferry → Colonia (1) → Montevideo (2) → Punta del Este (2)",
+        "description": "From October to April.",
+        "plan": [
+          {
+            "t": "Arrival in Buenos Aires",
+            "a": [
+              "volo|Flight to Buenos Aires||",
+              "transfer|Transfer to the hotel||Buenos Aires",
+              "alloggio|Hotel in Palermo||Buenos Aires",
+              "attivita|Plaza de Mayo||Buenos Aires"
+            ]
+          },
+          {
+            "t": "Buenos Aires",
+            "a": [
+              "attivita|San Telmo and La Boca||Buenos Aires"
+            ]
+          },
+          {
+            "t": "Buenos Aires",
+            "a": [
+              "attivita|Recoleta and tango||Buenos Aires"
+            ]
+          },
+          {
+            "t": "Colonia",
+            "a": [
+              "traghetto|Transfer to Colonia||Colonia",
+              "alloggio|Hotel||Colonia",
+              "attivita|UNESCO-listed Barrio Histórico||Colonia"
+            ]
+          },
+          {
+            "t": "Montevideo",
+            "a": [
+              "transfer|Transfer to Montevideo||Montevideo",
+              "alloggio|Hotel||Montevideo",
+              "attivita|Ciudad Vieja and the Mercado del Puerto||Montevideo"
+            ]
+          },
+          {
+            "t": "Montevideo",
+            "a": [
+              "attivita|Rambla and asado||Montevideo"
+            ]
+          },
+          {
+            "t": "Punta del Este",
+            "a": [
+              "transfer|Transfer to Punta del Este||Punta del Este",
+              "alloggio|Hotel||Punta del Este",
+              "attivita|La Mano||Punta del Este"
+            ]
+          },
+          {
+            "t": "Punta del Este",
+            "a": [
+              "attivita|Casapueblo and José Ignacio||Punta del Este"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Uruguay's wine country",
+        "days": 6,
+        "route": "Montevideo (2) → Carmelo (2) → Colonia (1)",
+        "description": "Tannat wineries, estancias and the UNESCO-listed historic centre of Colonia.",
+        "plan": [
+          {
+            "t": "Arrival in Montevideo",
+            "a": [
+              "volo|Flight to Montevideo||",
+              "transfer|Transfer to the hotel||Montevideo",
+              "alloggio|Hotel||Montevideo",
+              "attivita|Ciudad Vieja||Montevideo"
+            ]
+          },
+          {
+            "t": "Montevideo",
+            "a": [
+              "attivita|Tannat in Canelones||Montevideo"
+            ]
+          },
+          {
+            "t": "Carmelo",
+            "a": [
+              "transfer|Transfer to Carmelo||Carmelo",
+              "alloggio|Hotel among the vineyards||Carmelo",
+              "attivita|Vineyards||Carmelo"
+            ]
+          },
+          {
+            "t": "Carmelo",
+            "a": [
+              "attivita|Wineries by bike||Carmelo"
+            ]
+          },
+          {
+            "t": "Colonia",
+            "a": [
+              "transfer|Transfer to Colonia||Colonia",
+              "alloggio|Hotel||Colonia",
+              "attivita|Barrio Histórico||Colonia"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "traghetto|Ferry to Buenos Aires||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Punta del Este and the coast",
+        "days": 8,
+        "route": "Montevideo (2) → Punta del Este (3) → José Ignacio (1) → Cabo Polonio (1)",
+        "description": "The southern summer between fashionable beaches and villages without electricity.",
+        "plan": [
+          {
+            "t": "Arrival in Montevideo",
+            "a": [
+              "volo|Flight to Montevideo||",
+              "transfer|Transfer to the hotel||Montevideo",
+              "alloggio|Hotel||Montevideo",
+              "attivita|Ciudad Vieja||Montevideo"
+            ]
+          },
+          {
+            "t": "Montevideo",
+            "a": [
+              "attivita|Rambla||Montevideo"
+            ]
+          },
+          {
+            "t": "Punta del Este",
+            "a": [
+              "transfer|Transfer to Punta del Este||Punta del Este",
+              "alloggio|Hotel||Punta del Este",
+              "attivita|La Mano||Punta del Este"
+            ]
+          },
+          {
+            "t": "Punta del Este",
+            "a": [
+              "attivita|Casapueblo||Punta del Este"
+            ]
+          },
+          {
+            "t": "Punta del Este",
+            "a": [
+              "attivita|Isla de Lobos||Punta del Este"
+            ]
+          },
+          {
+            "t": "José Ignacio",
+            "a": [
+              "transfer|Transfer to José Ignacio||José Ignacio",
+              "alloggio|Posada||José Ignacio",
+              "attivita|Lighthouse||José Ignacio"
+            ]
+          },
+          {
+            "t": "Cabo Polonio",
+            "a": [
+              "transfer|Transfer to Cabo Polonio||Cabo Polonio",
+              "alloggio|Posada without electricity||Cabo Polonio",
+              "attivita|Sea lions and dunes||Cabo Polonio"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa.",
+      "Fast ferries from Buenos Aires to Colonia and Montevideo.",
+      "High prices for South America, especially in Punta del Este in January."
+    ]
+  },
+  "PY": {
+    "moreDescription": [
+      "Paraguay is one of the least touristy countries in South America: the Jesuit missions of Trinidad and Jesús (UNESCO), Asunción, the Itaipú Dam and the wild Chaco. It is often combined with the Iguazú Falls. The best period is April to October, when it is less hot."
+    ],
+    "areas": [
+      {
+        "name": "Jesuit missions",
+        "description": "The ruins of Trinidad and Jesús de Tavarangüe, with an evening light show.",
+        "highlights": [
+          "Trinidad",
+          "Jesús de Tavarangüe"
+        ],
+        "seasons": "BBBOOOOOOOBB",
+        "seasonNote": "April to October; very hot summers."
+      },
+      {
+        "name": "Asunción and surroundings",
+        "description": "The capital, Lake San Bernardino and the Itaipú Dam near Iguazú.",
+        "highlights": [
+          "Asunción",
+          "San Bernardino",
+          "Itaipú"
+        ],
+        "seasons": "BBBOOOOOOOBB",
+        "seasonNote": "April to October."
+      },
+      {
+        "name": "Chaco",
+        "description": "Dry forests and Mennonite colonies, wildlife.",
+        "highlights": [
+          "Chaco",
+          "Mennonite colonies"
+        ],
+        "seasons": "DDDBOOOOODDD",
+        "seasonNote": "May to September."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "The missions at sunset",
+        "description": "A light show at Trinidad."
+      },
+      {
+        "name": "Tereré",
+        "description": "The cold national drink."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Iguazú and the missions",
+        "days": 6,
+        "route": "Iguazú (2) → Encarnación and the missions (2) → Asunción (1)",
+        "description": "From April to October.",
+        "plan": [
+          {
+            "t": "Arrival in Iguazú",
+            "a": [
+              "volo|Flight to Iguazú||",
+              "transfer|Transfer to the hotel||Iguazú",
+              "alloggio|Hotel||Iguazú",
+              "attivita|Argentine side||Iguazú"
+            ]
+          },
+          {
+            "t": "Iguazú",
+            "a": [
+              "attivita|Brazilian side||Iguazú"
+            ]
+          },
+          {
+            "t": "Encarnación",
+            "a": [
+              "transfer|Transfer to Encarnación||Encarnación",
+              "alloggio|Hotel||Encarnación",
+              "attivita|UNESCO-listed Jesuit missions of Trinidad and Jesús||Encarnación"
+            ]
+          },
+          {
+            "t": "Encarnación",
+            "a": [
+              "attivita|Costanera and San Cosme||Encarnación"
+            ]
+          },
+          {
+            "t": "Asunción",
+            "a": [
+              "transfer|Transfer to Asunción||Asunción",
+              "alloggio|Hotel||Asunción",
+              "attivita|Historic centre||Asunción"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Asunción and the Chaco",
+        "days": 7,
+        "route": "Asunción (2) → Chaco (4)",
+        "description": "The wildest Paraguay: Mennonite colonies, wildlife and wide open spaces.",
+        "plan": [
+          {
+            "t": "Arrival in Asunción",
+            "a": [
+              "volo|Flight to Asunción||",
+              "transfer|Transfer to the hotel||Asunción",
+              "alloggio|Hotel||Asunción",
+              "attivita|Historic centre||Asunción"
+            ]
+          },
+          {
+            "t": "Asunción",
+            "a": [
+              "attivita|Areguá and Lake Ypacaraí||Asunción"
+            ]
+          },
+          {
+            "t": "Chaco",
+            "a": [
+              "transfer|Transfer to the Chaco||Chaco",
+              "alloggio|Estancia in the Chaco||Chaco",
+              "attivita|Mennonite colonies||Chaco"
+            ]
+          },
+          {
+            "t": "Chaco",
+            "a": [
+              "attivita|Chaco wildlife||Chaco"
+            ]
+          },
+          {
+            "t": "Chaco",
+            "a": [
+              "attivita|Defensores del Chaco National Park||Chaco"
+            ]
+          },
+          {
+            "t": "Chaco",
+            "a": [
+              "attivita|Salt lagoons||Chaco"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Iguazú and the Pantanal",
+        "days": 9,
+        "route": "Iguazú (2) → Asunción (1) → Brazilian Pantanal (5)",
+        "description": "Waterfalls and the wetland richest in wildlife in South America.",
+        "plan": [
+          {
+            "t": "Arrival in Iguazú",
+            "a": [
+              "volo|Flight to Iguazú||",
+              "transfer|Transfer to the hotel||Iguazú",
+              "alloggio|Hotel||Iguazú",
+              "attivita|Argentine side||Iguazú"
+            ]
+          },
+          {
+            "t": "Iguazú",
+            "a": [
+              "attivita|Brazilian side||Iguazú"
+            ]
+          },
+          {
+            "t": "Asunción",
+            "a": [
+              "transfer|Transfer to Asunción||Asunción",
+              "alloggio|Hotel||Asunción",
+              "attivita|The city||Asunción"
+            ]
+          },
+          {
+            "t": "Pantanal",
+            "a": [
+              "volo|Transfer to the Pantanal||Pantanal",
+              "alloggio|Fazenda||Pantanal",
+              "attivita|Pantanal||Pantanal"
+            ]
+          },
+          {
+            "t": "Pantanal",
+            "a": [
+              "attivita|Jaguars||Pantanal"
+            ]
+          },
+          {
+            "t": "Pantanal",
+            "a": [
+              "attivita|Caimans||Pantanal"
+            ]
+          },
+          {
+            "t": "Pantanal",
+            "a": [
+              "attivita|Horse riding||Pantanal"
+            ]
+          },
+          {
+            "t": "Pantanal",
+            "a": [
+              "attivita|Relaxing||Pantanal"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa.",
+      "Yellow fever vaccination is recommended.",
+      "Ciudad del Este is a chaotic commercial border area."
+    ]
+  },
+  "VE": {
+    "moreDescription": [
+      "Venezuela has extraordinary nature: Angel Falls, the highest waterfall in the world, tepuis such as Roraima, the Los Roques archipelago and the Andes of Mérida. The political, economic and security situation means travel is advised against: always check viaggiaresicuri.it. It has a large community of Italian origin."
+    ],
+    "areas": [
+      {
+        "name": "Canaima and Angel Falls",
+        "description": "The park of the tepuis with the highest waterfall in the world.",
+        "highlights": [
+          "Angel Falls",
+          "Canaima Lagoon"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel advised against; Angel Falls is most spectacular from June to November."
+      },
+      {
+        "name": "Los Roques",
+        "description": "A Caribbean coral archipelago with posadas.",
+        "highlights": [
+          "Gran Roque",
+          "Cayo de Agua"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel advised against."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Angel Falls",
+        "description": "To be proposed when the situation allows."
+      }
+    ],
+    "itineraries": [],
+    "agentTips": [
+      "Travel advised against: check viaggiaresicuri.it.",
+      "Limited international flights; payment cards unreliable."
+    ]
+  },
+  "GY": {
+    "moreDescription": [
+      "Guyana is the English-speaking, wild side of South America: Kaieteur Falls in the forest (five times higher than Niagara), the Rupununi savannahs with lodges and ranches, the Iwokrama reserve with its canopy walkway, giant otters and jaguars. Niche ecotourism. Best periods September–November and February–April."
+    ],
+    "areas": [
+      {
+        "name": "Kaieteur and Georgetown",
+        "description": "A scenic flight and visit to the falls; the wooden colonial capital.",
+        "highlights": [
+          "Kaieteur Falls",
+          "St George's Cathedral",
+          "Stabroek Market"
+        ],
+        "seasons": "BBBOBDDDOOOB",
+        "seasonNote": "September–November and February–April are drier."
+      },
+      {
+        "name": "The interior (Iwokrama, Rupununi)",
+        "description": "Rainforest, savannahs, community lodges and wildlife.",
+        "highlights": [
+          "Iwokrama",
+          "Canopy walkway",
+          "Rupununi",
+          "Giant otters"
+        ],
+        "seasons": "BBBOBDDDOOOB",
+        "seasonNote": "As for the coast."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Flight over Kaieteur",
+        "description": "A day trip from Georgetown."
+      },
+      {
+        "name": "Iwokrama canopy walkway",
+        "description": "At dawn above the forest."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Wild Guyana",
+        "days": 9,
+        "route": "Georgetown (1) → Kaieteur → Iwokrama (3) → Rupununi (3) → Georgetown (1)",
+        "description": "With a specialist operator.",
+        "plan": [
+          {
+            "t": "Arrival in Georgetown",
+            "a": [
+              "volo|Flight to Georgetown||",
+              "transfer|Transfer to the hotel||Georgetown",
+              "alloggio|Hotel||Georgetown",
+              "attivita|Stabroek Market||Georgetown"
+            ]
+          },
+          {
+            "t": "Kaieteur and Iwokrama",
+            "a": [
+              "volo|Flight over Kaieteur Falls||Kaieteur",
+              "transfer|Continue into the forest||Iwokrama",
+              "alloggio|Lodge at Iwokrama||Iwokrama"
+            ]
+          },
+          {
+            "t": "Iwokrama",
+            "a": [
+              "attivita|Canopy walkway||Iwokrama"
+            ]
+          },
+          {
+            "t": "Iwokrama",
+            "a": [
+              "attivita|Essequibo River||Iwokrama"
+            ]
+          },
+          {
+            "t": "Rupununi",
+            "a": [
+              "transfer|Transfer to the Rupununi||Rupununi",
+              "alloggio|Savannah ranch||Rupununi",
+              "attivita|Savannah||Rupununi"
+            ]
+          },
+          {
+            "t": "Rupununi",
+            "a": [
+              "attivita|Giant otters||Rupununi"
+            ]
+          },
+          {
+            "t": "Rupununi",
+            "a": [
+              "attivita|Giant anteaters||Rupununi"
+            ]
+          },
+          {
+            "t": "Georgetown",
+            "a": [
+              "volo|Transfer to Georgetown||Georgetown",
+              "alloggio|Hotel||Georgetown",
+              "attivita|The city||Georgetown"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Guyana and Suriname",
+        "days": 11,
+        "route": "Georgetown (2) → Kaieteur → Rupununi (3) → Paramaribo (3) → Brownsberg (2)",
+        "description": "Two little-known South American countries, intact forest and Dutch and English colonial cities.",
+        "plan": [
+          {
+            "t": "Arrival in Georgetown",
+            "a": [
+              "volo|Flight to Georgetown||",
+              "transfer|Transfer to the hotel||Georgetown",
+              "alloggio|Hotel||Georgetown",
+              "attivita|The city||Georgetown"
+            ]
+          },
+          {
+            "t": "Kaieteur",
+            "a": [
+              "volo|Flight over Kaieteur||Kaieteur",
+              "alloggio|Hotel||Georgetown"
+            ]
+          },
+          {
+            "t": "Rupununi",
+            "a": [
+              "volo|Transfer to the Rupununi||Rupununi",
+              "alloggio|Ranch||Rupununi",
+              "attivita|Savannah||Rupununi"
+            ]
+          },
+          {
+            "t": "Rupununi",
+            "a": [
+              "attivita|Giant otters||Rupununi"
+            ]
+          },
+          {
+            "t": "Rupununi",
+            "a": [
+              "attivita|Anteaters||Rupununi"
+            ]
+          },
+          {
+            "t": "Paramaribo",
+            "a": [
+              "volo|Transfer to Paramaribo||Paramaribo",
+              "alloggio|Hotel||Paramaribo",
+              "attivita|UNESCO-listed centre||Paramaribo"
+            ]
+          },
+          {
+            "t": "Paramaribo",
+            "a": [
+              "attivita|Fort Zeelandia||Paramaribo"
+            ]
+          },
+          {
+            "t": "Paramaribo",
+            "a": [
+              "attivita|Dolphins at Commewijne||Paramaribo"
+            ]
+          },
+          {
+            "t": "Brownsberg",
+            "a": [
+              "transfer|Transfer to Brownsberg||Brownsberg",
+              "alloggio|Lodge||Brownsberg",
+              "attivita|Forest||Brownsberg"
+            ]
+          },
+          {
+            "t": "Brownsberg",
+            "a": [
+              "attivita|Monkeys and waterfalls||Brownsberg"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Kaieteur in a day",
+        "days": 4,
+        "route": "Georgetown (3), with a flight over Kaieteur",
+        "description": "A scenic flight over the most powerful single-drop waterfall in the world and the wooden capital.",
+        "plan": [
+          {
+            "t": "Arrival in Georgetown",
+            "a": [
+              "volo|Flight to Georgetown||",
+              "transfer|Transfer to the hotel||Georgetown",
+              "alloggio|Hotel||Georgetown",
+              "attivita|Stabroek Market||Georgetown"
+            ]
+          },
+          {
+            "t": "Kaieteur",
+            "a": [
+              "attivita|Flight over Kaieteur Falls||Kaieteur"
+            ]
+          },
+          {
+            "t": "Georgetown",
+            "a": [
+              "attivita|Botanical gardens||Georgetown"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for tourism (check).",
+      "Yellow fever vaccination recommended; malaria prophylaxis in the interior.",
+      "Small planes with limited luggage."
+    ]
+  },
+  "SR": {
+    "moreDescription": [
+      "Suriname is a small multi-ethnic country (Creole, Indian, Javanese, Maroon) with the UNESCO-listed wooden colonial capital of Paramaribo and an interior covered by Amazon rainforest. The official language is Dutch. Best periods February–April and August–November."
+    ],
+    "areas": [
+      {
+        "name": "Paramaribo and the coast",
+        "description": "The wooden historic centre, Fort Zeelandia, the plantations of the Commewijne River and the turtles of Galibi.",
+        "highlights": [
+          "Historic centre",
+          "Fort Zeelandia",
+          "Commewijne",
+          "Galibi"
+        ],
+        "seasons": "BOOODDDOOOOD",
+        "seasonNote": "February–April and August–November; turtles from February to August."
+      },
+      {
+        "name": "The interior (Brownsberg, Central Suriname)",
+        "description": "Forest, Maroon villages and riverside lodges.",
+        "highlights": [
+          "Brownsberg",
+          "Maroon villages",
+          "Central Suriname Nature Reserve"
+        ],
+        "seasons": "BOOODDDOOOOD",
+        "seasonNote": "As for the coast."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Dolphins on the Suriname River",
+        "description": "A sunset boat trip with Guiana dolphins."
+      },
+      {
+        "name": "Jungle lodge",
+        "description": "Stays in Maroon villages."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Suriname",
+        "days": 8,
+        "route": "Paramaribo (3) → Commewijne (1) → the interior (3)",
+        "description": "For curious travellers.",
+        "plan": [
+          {
+            "t": "Arrival in Paramaribo",
+            "a": [
+              "volo|Flight to Paramaribo||",
+              "transfer|Transfer to the hotel||Paramaribo",
+              "alloggio|Hotel||Paramaribo",
+              "attivita|UNESCO-listed centre||Paramaribo"
+            ]
+          },
+          {
+            "t": "Paramaribo",
+            "a": [
+              "attivita|Fort Zeelandia||Paramaribo"
+            ]
+          },
+          {
+            "t": "Paramaribo",
+            "a": [
+              "attivita|Market||Paramaribo"
+            ]
+          },
+          {
+            "t": "Commewijne",
+            "a": [
+              "transfer|Transfer to Commewijne||Commewijne",
+              "alloggio|Plantation hotel||Commewijne",
+              "attivita|Dolphins||Commewijne"
+            ]
+          },
+          {
+            "t": "The interior",
+            "a": [
+              "volo|Transfer to the interior||Interior",
+              "alloggio|Lodge in the interior||Interior",
+              "attivita|River||Interior"
+            ]
+          },
+          {
+            "t": "The interior",
+            "a": [
+              "attivita|Maroon villages||Interior"
+            ]
+          },
+          {
+            "t": "The interior",
+            "a": [
+              "attivita|Rapids||Interior"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Paramaribo and French Guiana",
+        "days": 8,
+        "route": "Paramaribo (3) → Cayenne (2) → Kourou and the Îles du Salut (2)",
+        "description": "A UNESCO-listed Dutch city and the European spaceport at Kourou.",
+        "plan": [
+          {
+            "t": "Arrival in Paramaribo",
+            "a": [
+              "volo|Flight to Paramaribo||",
+              "transfer|Transfer to the hotel||Paramaribo",
+              "alloggio|Hotel||Paramaribo",
+              "attivita|City centre||Paramaribo"
+            ]
+          },
+          {
+            "t": "Paramaribo",
+            "a": [
+              "attivita|Fort Zeelandia||Paramaribo"
+            ]
+          },
+          {
+            "t": "Paramaribo",
+            "a": [
+              "attivita|Commewijne||Paramaribo"
+            ]
+          },
+          {
+            "t": "Cayenne",
+            "a": [
+              "transfer|Transfer to Cayenne||Cayenne",
+              "alloggio|Hotel||Cayenne",
+              "attivita|The city||Cayenne"
+            ]
+          },
+          {
+            "t": "Cayenne",
+            "a": [
+              "attivita|Market||Cayenne"
+            ]
+          },
+          {
+            "t": "Kourou",
+            "a": [
+              "transfer|Transfer to Kourou||Kourou",
+              "alloggio|Hotel||Kourou",
+              "attivita|Space centre||Kourou"
+            ]
+          },
+          {
+            "t": "Îles du Salut",
+            "a": [
+              "traghetto|The Îles du Salut and the penal colony||Îles du Salut"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Suriname in the forest",
+        "days": 7,
+        "route": "Paramaribo (2) → Brownsberg (1) → Brokopondo Lake (1) → Danpaati (2)",
+        "description": "Riverside lodges with Maroon communities and primary forest.",
+        "plan": [
+          {
+            "t": "Arrival in Paramaribo",
+            "a": [
+              "volo|Flight to Paramaribo||",
+              "transfer|Transfer to the hotel||Paramaribo",
+              "alloggio|Hotel||Paramaribo",
+              "attivita|City centre||Paramaribo"
+            ]
+          },
+          {
+            "t": "Paramaribo",
+            "a": [
+              "attivita|Fort Zeelandia||Paramaribo"
+            ]
+          },
+          {
+            "t": "Brownsberg",
+            "a": [
+              "transfer|Transfer to Brownsberg||Brownsberg",
+              "alloggio|Lodge||Brownsberg",
+              "attivita|Monkeys||Brownsberg"
+            ]
+          },
+          {
+            "t": "Brokopondo",
+            "a": [
+              "transfer|Transfer to Brokopondo||Brokopondo",
+              "alloggio|Lodge||Brokopondo",
+              "attivita|The lake||Brokopondo"
+            ]
+          },
+          {
+            "t": "Danpaati",
+            "a": [
+              "volo|Transfer to Danpaati||Danpaati",
+              "alloggio|Riverside lodge||Danpaati",
+              "attivita|Maroon villages||Danpaati"
+            ]
+          },
+          {
+            "t": "Danpaati",
+            "a": [
+              "attivita|Canoeing||Danpaati"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "A visa or tourist card (e-visa) is required.",
+      "Flights via Amsterdam.",
+      "Yellow fever vaccination recommended; malaria prophylaxis in the interior."
+    ]
+  }
+}

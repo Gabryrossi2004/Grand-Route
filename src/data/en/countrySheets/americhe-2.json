@@ -1,0 +1,886 @@
+{
+  "EC": {
+    "tagline": "The Galápagos, the Andes of the volcanoes and the Amazon in a single country.",
+    "description": [
+      "Ecuador packs four different worlds into a compact territory: the Galápagos Islands, the Andes, the Amazon and the Pacific coast.",
+      "The Galápagos, a World Heritage Site, are Darwin's natural laboratory: giant tortoises, marine iguanas, sea lions and birds that do not fear humans, to be discovered on a cruise or by island hopping.",
+      "In the Andes, Quito has one of the best-preserved colonial centres in the Americas; the Avenue of the Volcanoes with Cotopaxi, the indigenous markets of Otavalo and Cuenca complete the trip, while the Amazon is explored from forest lodges.",
+      "Ideal for 10–14 days of nature and culture, for families, couples and wildlife lovers."
+    ],
+    "facts": {
+      "capital": "Quito",
+      "languages": "Spanish; Quechua widely spoken",
+      "currency": "US dollar (USD)",
+      "timezone": "6 hours behind Italy (7 hours behind during Italian summer time)",
+      "flight": "About 13–15 hours with one stopover to Quito or Guayaquil",
+      "bestPeriod": "June–September in the Andes; Galápagos all year",
+      "climate": "Spring-like in the Andes, tropical in the Amazon and on the coast",
+      "plugs": "Type A and B, 120 V: an adapter is needed",
+      "driving": "Drive on the right; a driver is better",
+      "documents": "Valid passport; a visa is usually not needed for tourism. For the Galápagos an entry fee and a transit card are paid. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Galápagos Islands",
+        "description": "Giant tortoises and unique wildlife.",
+        "search": "Isole Galápagos"
+      },
+      {
+        "name": "Quito historic centre",
+        "description": "Baroque churches and colonial squares.",
+        "search": "Centro storico di Quito"
+      },
+      {
+        "name": "Cotopaxi",
+        "description": "One of the highest active volcanoes in the world.",
+        "search": "Cotopaxi"
+      },
+      {
+        "name": "Otavalo",
+        "description": "The great indigenous market.",
+        "search": "Otavalo"
+      },
+      {
+        "name": "Cuenca",
+        "description": "The colonial city of the south.",
+        "search": "Cuenca (Ecuador)"
+      },
+      {
+        "name": "Quilotoa Lagoon",
+        "description": "The lake in a crater.",
+        "search": "Quilotoa"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights to the Galápagos and the Amazon",
+      "Car with driver in the Andes",
+      "Cruises or boats between the islands"
+    ],
+    "food": [
+      "Ecuadorian ceviche",
+      "Locro de papa",
+      "Chocolate and bananas"
+    ],
+    "tips": [
+      "Quito is at 2,800 metres",
+      "Strict rules in the Galápagos to protect the wildlife",
+      "Book cruises in advance"
+    ]
+  },
+  "BO": {
+    "tagline": "The Salar de Uyuni, Lake Titicaca and the colonial cities of the Andes.",
+    "description": [
+      "Bolivia is one of the most authentic countries in South America, with unrivalled high-altitude landscapes.",
+      "The Salar de Uyuni, the largest salt flat in the world, becomes an endless mirror in the rainy season; the colourful lagoons and geysers of the south-west look like another planet.",
+      "La Paz is the highest capital in the world, with urban cable cars and markets; Lake Titicaca with the Isla del Sol and the colonial cities of Sucre and Potosí complete the trip.",
+      "Ideal for adventurous travellers, 10–14 days, often combined with Peru or Chile."
+    ],
+    "facts": {
+      "capital": "Sucre (seat of government: La Paz)",
+      "languages": "Spanish; Quechua and Aymara",
+      "currency": "Boliviano (BOB)",
+      "timezone": "5 hours behind Italy (6 hours behind during Italian summer time)",
+      "flight": "About 15–17 hours with one or two stopovers",
+      "bestPeriod": "May–October; January–March for the mirror effect on the Salar",
+      "climate": "Cold and dry on the high plateaus, tropical in the lowlands",
+      "plugs": "Type A and C, 230 V: an adapter is useful",
+      "driving": "Drive on the right; at altitude only with a driver",
+      "documents": "Valid passport; a visa is usually not needed for tourism. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Salar de Uyuni",
+        "description": "The largest salt flat in the world.",
+        "search": "Salar de Uyuni"
+      },
+      {
+        "name": "Laguna Colorada",
+        "description": "The red lagoon of the flamingos.",
+        "search": "Laguna Colorada"
+      },
+      {
+        "name": "Isla del Sol",
+        "description": "The sacred island of Titicaca.",
+        "search": "Isla del Sol"
+      },
+      {
+        "name": "La Paz",
+        "description": "Cable cars and markets in the highest capital.",
+        "search": "La Paz"
+      },
+      {
+        "name": "Sucre",
+        "description": "The white colonial city.",
+        "search": "Sucre"
+      },
+      {
+        "name": "Potosí",
+        "description": "The Cerro Rico of the silver mines.",
+        "search": "Potosí"
+      }
+    ],
+    "gettingAround": [
+      "4x4 with driver for the Salar",
+      "Domestic flights",
+      "Coaches between cities"
+    ],
+    "food": [
+      "Salteñas",
+      "Sopa de maní",
+      "Quinoa and coca tea"
+    ],
+    "tips": [
+      "Acclimatise to the altitude",
+      "Warm clothing for the nights on the Salar",
+      "Cash needed in remote areas"
+    ]
+  },
+  "PA": {
+    "tagline": "The Canal, Caribbean islands and tropical forests between two oceans.",
+    "description": [
+      "Panama links two oceans and two continents. The Panama Canal, one of the great feats of engineering, can be seen from the Miraflores locks or by sailing through it.",
+      "Panama City combines a modern skyline with the colonial Casco Viejo, a UNESCO World Heritage Site, with its squares, churches and bars.",
+      "The San Blas archipelago, run by the Guna people, offers small white-sand islands; Bocas del Toro and the mountains of Boquete with their Geisha coffee complete the trip.",
+      "Ideal for 8–10 days or combined with Costa Rica."
+    ],
+    "facts": {
+      "capital": "Panama City",
+      "languages": "Spanish; English widely spoken",
+      "currency": "Balboa (PAB), pegged to the US dollar, which circulates freely",
+      "timezone": "6 hours behind Italy (7 hours behind during Italian summer time)",
+      "flight": "About 12–13 hours, direct or with one stopover",
+      "bestPeriod": "December–April",
+      "climate": "Tropical: rainy season from May to November",
+      "plugs": "Type A and B, 120 V: an adapter is needed",
+      "driving": "Drive on the right",
+      "documents": "Passport valid for at least 3 months; a visa is usually not needed for tourism. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Panama Canal",
+        "description": "The Miraflores locks.",
+        "search": "Canale di Panama"
+      },
+      {
+        "name": "Casco Viejo",
+        "description": "The colonial historic centre.",
+        "search": "Casco Viejo"
+      },
+      {
+        "name": "San Blas",
+        "description": "Caribbean islands of the Guna people.",
+        "search": "Arcipelago di San Blas"
+      },
+      {
+        "name": "Bocas del Toro",
+        "description": "Islands, sea and forest.",
+        "search": "Bocas del Toro"
+      },
+      {
+        "name": "Boquete",
+        "description": "Mountains and coffee.",
+        "search": "Boquete"
+      },
+      {
+        "name": "Portobelo",
+        "description": "Spanish forts on the Caribbean.",
+        "search": "Portobelo"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights to Bocas and the Pacific",
+      "Car or transfers",
+      "Boats to San Blas"
+    ],
+    "food": [
+      "Sancocho, chicken soup",
+      "Ceviche",
+      "Geisha coffee"
+    ],
+    "tips": [
+      "The US dollar is used",
+      "Basic facilities on San Blas",
+      "Mosquito repellent"
+    ]
+  },
+  "GT": {
+    "tagline": "Mayan temples in the jungle, volcanoes and vividly colourful indigenous markets.",
+    "description": [
+      "Guatemala is the heart of the Mayan world. Tikal, with its pyramids rising out of the Petén forest, is one of the most spectacular archaeological sites in the Americas.",
+      "Antigua, a UNESCO-listed colonial city surrounded by volcanoes, enchants with its churches, colourful houses and cobbled streets.",
+      "Lake Atitlán, one of the most beautiful lakes in the world, and the markets of Chichicastenango with Mayan people in traditional dress are unforgettable experiences.",
+      "Ideal for 8–12 days, often combined with Mexico, Belize or Honduras with Copán."
+    ],
+    "facts": {
+      "capital": "Guatemala City",
+      "languages": "Spanish; many Mayan languages",
+      "currency": "Quetzal (GTQ)",
+      "timezone": "7 hours behind Italy (8 hours behind during Italian summer time)",
+      "flight": "About 13–15 hours with one stopover",
+      "bestPeriod": "November–April",
+      "climate": "Temperate in the highlands, tropical in the Petén and on the coast",
+      "plugs": "Type A and B, 120 V: an adapter is needed",
+      "driving": "Drive on the right; a driver is better",
+      "documents": "Passport valid for at least 6 months; a visa is usually not needed for tourism. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Tikal",
+        "description": "Mayan pyramids in the jungle.",
+        "search": "Tikal"
+      },
+      {
+        "name": "Antigua Guatemala",
+        "description": "The colonial city among the volcanoes.",
+        "search": "Antigua Guatemala"
+      },
+      {
+        "name": "Lake Atitlán",
+        "description": "The lake between three volcanoes.",
+        "search": "Lago Atitlán"
+      },
+      {
+        "name": "Chichicastenango",
+        "description": "The great indigenous market.",
+        "search": "Chichicastenango"
+      },
+      {
+        "name": "Semuc Champey",
+        "description": "Turquoise natural pools.",
+        "search": "Semuc Champey"
+      },
+      {
+        "name": "Pacaya Volcano",
+        "description": "A hike on an active volcano.",
+        "search": "Pacaya"
+      }
+    ],
+    "gettingAround": [
+      "Tourist shuttles and cars with drivers",
+      "Domestic flights to Flores (Tikal)",
+      "Boats on Lake Atitlán"
+    ],
+    "food": [
+      "Pepián, a spiced stew",
+      "Tortillas and frijoles",
+      "Antigua coffee"
+    ],
+    "tips": [
+      "Avoid travelling at night",
+      "Get around on tourist transport",
+      "Antigua is at 1,500 metres: cool evenings"
+    ]
+  },
+  "BZ": {
+    "tagline": "A coral reef, the Great Blue Hole and Mayan temples in the forest.",
+    "description": [
+      "Belize is a small English-speaking Caribbean country with the second-largest coral reef in the world, a paradise for snorkelling and diving.",
+      "The Great Blue Hole, a perfectly circular marine sinkhole, is one of the most famous dives; Caye Caulker and Ambergris Caye offer laid-back islands.",
+      "Inland, the Mayan ruins of Caracol, Xunantunich and Lamanai and the caves of Actun Tunichil Muknal combine archaeology and jungle adventure.",
+      "Ideal for 7–10 days of sea and forest, often combined with Guatemala and Mexico."
+    ],
+    "facts": {
+      "capital": "Belmopan",
+      "languages": "English; Spanish and Creole widely spoken",
+      "currency": "Belize dollar (BZD); US dollars accepted",
+      "timezone": "7 hours behind Italy (8 hours behind during Italian summer time)",
+      "flight": "With one or two stopovers via the United States or Mexico",
+      "bestPeriod": "December–April",
+      "climate": "Tropical with a rainy and hurricane season from June to November",
+      "plugs": "Type A, B and G, 110/220 V: an adapter is useful",
+      "driving": "Drive on the right",
+      "documents": "Valid passport; a visa is usually not needed for tourism. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Great Blue Hole",
+        "description": "The circular marine sinkhole.",
+        "search": "Great Blue Hole"
+      },
+      {
+        "name": "Caye Caulker",
+        "description": "The «go slow» island.",
+        "search": "Caye Caulker"
+      },
+      {
+        "name": "Belize Barrier Reef",
+        "description": "Snorkelling at Hol Chan.",
+        "search": "Barriera corallina del Belize"
+      },
+      {
+        "name": "Xunantunich",
+        "description": "Mayan temples above the river.",
+        "search": "Xunantunich"
+      },
+      {
+        "name": "Caracol",
+        "description": "The great Mayan city in the forest.",
+        "search": "Caracol (Belize)"
+      },
+      {
+        "name": "Actun Tunichil Muknal",
+        "description": "The cave of the Mayan skeletons.",
+        "search": "Actun Tunichil Muknal"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights on small planes",
+      "Fast ferries to the islands",
+      "Hire car"
+    ],
+    "food": [
+      "Rice and beans with chicken",
+      "Lobster in season",
+      "Fry jacks"
+    ],
+    "tips": [
+      "Take the hurricane season into account",
+      "Prices higher than in neighbouring countries",
+      "Mosquito repellent"
+    ]
+  },
+  "HN": {
+    "tagline": "Mayan Copán and the Bay Islands on the coral reef.",
+    "description": [
+      "Honduras is home to Copán, one of the most refined Mayan cities, famous for its carved stelae and the Hieroglyphic Stairway.",
+      "The Bay Islands, Roatán, Utila and Guanaja, lie on the Mesoamerican reef and are among the cheapest places in the world to learn to dive; at Utila you can meet whale sharks.",
+      "The Mosquitia forest and Pico Bonito park offer wild nature for the more adventurous.",
+      "Ideal for 4–7 day beach or archaeological extensions, often with Guatemala; safety in the cities should be checked."
+    ],
+    "facts": {
+      "capital": "Tegucigalpa",
+      "languages": "Spanish; English on the Bay Islands",
+      "currency": "Lempira (HNL)",
+      "timezone": "7 hours behind Italy (8 hours behind during Italian summer time)",
+      "flight": "With one or two stopovers; flights to Roatán via the United States",
+      "bestPeriod": "February–August",
+      "climate": "Tropical; hurricane season from June to November",
+      "plugs": "Type A and B, 120 V: an adapter is needed",
+      "driving": "Drive on the right",
+      "documents": "Passport valid for at least 6 months; a visa is usually not needed for tourism. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Copán",
+        "description": "The Mayan city of the stelae.",
+        "search": "Copán"
+      },
+      {
+        "name": "Roatán",
+        "description": "Beaches and coral reef.",
+        "search": "Roatán"
+      },
+      {
+        "name": "Utila",
+        "description": "Diving and whale sharks.",
+        "search": "Utila"
+      },
+      {
+        "name": "Pico Bonito",
+        "description": "Rainforest and waterfalls.",
+        "search": "Parco nazionale Pico Bonito"
+      },
+      {
+        "name": "Lake Yojoa",
+        "description": "Lake and birdwatching.",
+        "search": "Lago de Yojoa"
+      },
+      {
+        "name": "Gracias",
+        "description": "A colonial town.",
+        "search": "Gracias (Honduras)"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights and ferries to the islands",
+      "Tourist shuttles",
+      "Avoid travelling at night"
+    ],
+    "food": [
+      "Baleada",
+      "Fried fish with plantain",
+      "Sopa de caracol"
+    ],
+    "tips": [
+      "Check which city areas are advised against",
+      "The islands are the calmest areas",
+      "Mosquito repellent"
+    ]
+  },
+  "SV": {
+    "tagline": "Volcanoes, Pacific surfing and the Ruta de las Flores.",
+    "description": [
+      "El Salvador is the smallest country in Central America, with dozens of volcanoes, crater lakes and a Pacific coast famous for surfing at El Tunco and El Zonte.",
+      "The Ruta de las Flores crosses colonial villages, coffee plantations and food markets; Suchitoto is a colonial town overlooking a lake.",
+      "Joya de Cerén, the «Pompeii of the Americas», preserves a Mayan village buried by volcanic ash.",
+      "Ideal for surfers and curious travellers, 5–7 days, combined with Guatemala and Honduras."
+    ],
+    "facts": {
+      "capital": "San Salvador",
+      "languages": "Spanish",
+      "currency": "US dollar (USD)",
+      "timezone": "7 hours behind Italy (8 hours behind during Italian summer time)",
+      "flight": "With one stopover to San Salvador",
+      "bestPeriod": "November–April",
+      "climate": "Tropical with a rainy season from May to October",
+      "plugs": "Type A and B, 120 V: an adapter is needed",
+      "driving": "Drive on the right",
+      "documents": "Valid passport; a visa is usually not needed for tourism, with a tourist fee on arrival. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Ruta de las Flores",
+        "description": "Villages and coffee plantations.",
+        "search": "Ruta de las Flores"
+      },
+      {
+        "name": "El Tunco",
+        "description": "Surfing on the Pacific.",
+        "search": "El Tunco"
+      },
+      {
+        "name": "Joya de Cerén",
+        "description": "The Mayan village under the ash.",
+        "search": "Joya de Cerén"
+      },
+      {
+        "name": "Suchitoto",
+        "description": "A colonial town on the lake.",
+        "search": "Suchitoto"
+      },
+      {
+        "name": "Santa Ana Volcano",
+        "description": "The crater with its green lagoon.",
+        "search": "Vulcano di Santa Ana"
+      },
+      {
+        "name": "Lake Coatepeque",
+        "description": "The lake in a caldera.",
+        "search": "Lago de Coatepeque"
+      }
+    ],
+    "gettingAround": [
+      "Car with driver",
+      "Tourist shuttles",
+      "Short distances"
+    ],
+    "food": [
+      "Pupusas",
+      "Yuca frita",
+      "Salvadoran coffee"
+    ],
+    "tips": [
+      "Check the current situation",
+      "Excellent waves from March to October",
+      "The dollar is the currency"
+    ]
+  },
+  "NI": {
+    "tagline": "Lakes, volcanoes and colonial cities in the land of lakes and volcanoes.",
+    "description": [
+      "Nicaragua offers active volcanoes, large lakes and colonial cities such as Granada and León, with colourful churches and squares.",
+      "Ometepe Island, formed by two volcanoes in Lake Nicaragua, is one of the most evocative places in Central America.",
+      "On the Pacific coast San Juan del Sur is a surfing destination, while the Corn Islands in the Caribbean offer crystal-clear sea.",
+      "The political situation must be checked carefully before proposing the trip."
+    ],
+    "facts": {
+      "capital": "Managua",
+      "languages": "Spanish",
+      "currency": "Córdoba (NIO); dollars accepted",
+      "timezone": "7 hours behind Italy (8 hours behind during Italian summer time)",
+      "flight": "With one or two stopovers to Managua",
+      "bestPeriod": "December–April",
+      "climate": "Tropical with a rainy season from May to November",
+      "plugs": "Type A and B, 120 V: an adapter is needed",
+      "driving": "Drive on the right",
+      "documents": "Passport valid for at least 6 months and advance registration; check the situation on viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Granada",
+        "description": "The colonial city on the lake.",
+        "search": "Granada (Nicaragua)"
+      },
+      {
+        "name": "Ometepe Island",
+        "description": "Two volcanoes in the lake.",
+        "search": "Ometepe"
+      },
+      {
+        "name": "León",
+        "description": "The cathedral and the murals.",
+        "search": "León (Nicaragua)"
+      },
+      {
+        "name": "Masaya Volcano",
+        "description": "The crater with visible lava.",
+        "search": "Vulcano Masaya"
+      },
+      {
+        "name": "Corn Islands",
+        "description": "Caribbean islands.",
+        "search": "Corn Islands"
+      },
+      {
+        "name": "Laguna de Apoyo",
+        "description": "The lake in the crater.",
+        "search": "Laguna de Apoyo"
+      }
+    ],
+    "gettingAround": [
+      "Shuttles and cars with drivers",
+      "Ferries to Ometepe",
+      "Domestic flights to the Corn Islands"
+    ],
+    "food": [
+      "Gallo pinto",
+      "Vigorón",
+      "Flor de Caña rum"
+    ],
+    "tips": [
+      "Check the political situation",
+      "Registration before arrival",
+      "Mosquito repellent"
+    ]
+  },
+  "UY": {
+    "tagline": "Atlantic beaches, vineyards and the tranquillity of the Río de la Plata.",
+    "description": [
+      "Uruguay is one of the calmest and safest countries in South America. Montevideo has a historic centre with art deco buildings and a long rambla on the Río de la Plata.",
+      "Colonia del Sacramento, a UNESCO-listed Portuguese colonial town, is reached by ferry from Buenos Aires.",
+      "Punta del Este is the most glamorous seaside resort on the continent, while José Ignacio and Cabo Polonio offer wilder beaches; the estancias and Tannat vineyards invite you to slow down.",
+      "Ideal as an extension of a trip to Argentina, 4–7 days."
+    ],
+    "facts": {
+      "capital": "Montevideo",
+      "languages": "Spanish",
+      "currency": "Uruguayan peso (UYU)",
+      "timezone": "4 hours behind Italy (5 hours behind during Italian summer time)",
+      "flight": "About 14–15 hours with one stopover; ferries from Buenos Aires",
+      "bestPeriod": "December–March for the beaches; spring and autumn for the cities",
+      "climate": "Temperate, with summer from December to March",
+      "plugs": "Type C, F and I, 220 V: an adapter is useful",
+      "driving": "Drive on the right",
+      "documents": "Valid passport; a visa is usually not needed for tourism. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Colonia del Sacramento",
+        "description": "The Portuguese colonial town.",
+        "search": "Colonia del Sacramento"
+      },
+      {
+        "name": "Montevideo",
+        "description": "The Ciudad Vieja and the rambla.",
+        "search": "Montevideo"
+      },
+      {
+        "name": "Punta del Este",
+        "description": "The hand in the sand.",
+        "search": "Punta del Este"
+      },
+      {
+        "name": "Cabo Polonio",
+        "description": "A village without roads, with sea lions.",
+        "search": "Cabo Polonio"
+      },
+      {
+        "name": "Casapueblo",
+        "description": "The sculpture-house by the sea.",
+        "search": "Casapueblo"
+      },
+      {
+        "name": "José Ignacio",
+        "description": "The chic village on the ocean.",
+        "search": "José Ignacio"
+      }
+    ],
+    "gettingAround": [
+      "Comfortable coaches between cities",
+      "Hire car for the coast",
+      "Ferries to Buenos Aires"
+    ],
+    "food": [
+      "Asado",
+      "Chivito, the Uruguayan sandwich",
+      "Tannat wine and mate"
+    ],
+    "tips": [
+      "Very safe",
+      "Mate is drunk everywhere",
+      "Prices higher than in neighbouring countries"
+    ]
+  },
+  "PY": {
+    "tagline": "Jesuit missions, the Chaco and the quiet nature of the heart of South America.",
+    "description": [
+      "Paraguay is one of the least known countries in South America. The Jesuit missions of Trinidad and Jesús de Tavarangüe, UNESCO World Heritage Sites, tell the story of the meeting between the Jesuits and the Guaraní people.",
+      "Asunción, the capital, has a historic centre overlooking the Paraguay River; the Chaco is a vast wild region rich in wildlife.",
+      "The Iguazú Falls are a short distance from Ciudad del Este, the country's eastern gateway.",
+      "Ideal as an extension of a trip to Iguazú or to Argentina and Brazil."
+    ],
+    "facts": {
+      "capital": "Asunción",
+      "languages": "Spanish and Guaraní",
+      "currency": "Guaraní (PYG)",
+      "timezone": "4 hours behind Italy (5 hours behind during Italian summer time)",
+      "flight": "With one stopover to Asunción",
+      "bestPeriod": "April–October",
+      "climate": "Subtropical: very hot summers",
+      "plugs": "Type C, 220 V",
+      "driving": "Drive on the right",
+      "documents": "Valid passport; a visa is usually not needed for tourism. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Trinidad Mission",
+        "description": "UNESCO-listed Jesuit ruins.",
+        "search": "Missione di Santísima Trinidad de Paraná"
+      },
+      {
+        "name": "Asunción",
+        "description": "The Palacio de los López.",
+        "search": "Asunción"
+      },
+      {
+        "name": "Chaco",
+        "description": "Wild nature.",
+        "search": "Gran Chaco"
+      },
+      {
+        "name": "Itaipú Dam",
+        "description": "One of the largest hydroelectric plants.",
+        "search": "Diga di Itaipú"
+      },
+      {
+        "name": "Jesús de Tavarangüe",
+        "description": "The unfinished mission.",
+        "search": "Jesús de Tavarangüe"
+      },
+      {
+        "name": "San Bernardino",
+        "description": "Lake Ypacaraí.",
+        "search": "Lago Ypacaraí"
+      }
+    ],
+    "gettingAround": [
+      "Coaches between cities",
+      "Car with driver",
+      "Limited domestic flights"
+    ],
+    "food": [
+      "Chipá, cheese bread",
+      "Sopa paraguaya",
+      "Tereré, cold mate"
+    ],
+    "tips": [
+      "Intense heat in summer",
+      "Cash is useful",
+      "Combine with Iguazú"
+    ]
+  },
+  "VE": {
+    "tagline": "Angel Falls, the tepuis and the Caribbean of Los Roques, in a country in crisis.",
+    "description": [
+      "Venezuela is home to some unique natural wonders: Angel Falls, the highest waterfall in the world, in Canaima park among the flat-topped tepui mountains.",
+      "The Los Roques archipelago is a Caribbean paradise of white sand and turquoise water; Mérida in the Andes and the Llanos offer nature and wildlife.",
+      "The serious political, economic and security crisis makes travel very complicated today, and the Italian Foreign Ministry reports high risks.",
+      "A useful reference sheet; always check the official advice."
+    ],
+    "facts": {
+      "capital": "Caracas",
+      "languages": "Spanish",
+      "currency": "Bolívar (VES); dollars widely used",
+      "timezone": "5 hours behind Italy (6 hours behind during Italian summer time)",
+      "flight": "Limited connections: check",
+      "bestPeriod": "December–April; June–November for Angel Falls in full flow",
+      "climate": "Tropical, cool in the mountains",
+      "plugs": "Type A and B, 120 V",
+      "driving": "Drive on the right",
+      "documents": "Passport; check the situation on viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Angel Falls",
+        "description": "The highest waterfall in the world.",
+        "search": "Salto Angel"
+      },
+      {
+        "name": "Los Roques",
+        "description": "A Caribbean archipelago.",
+        "search": "Los Roques"
+      },
+      {
+        "name": "Mount Roraima",
+        "description": "The legendary tepui.",
+        "search": "Monte Roraima"
+      },
+      {
+        "name": "Canaima National Park",
+        "description": "Lagoons and waterfalls.",
+        "search": "Parco nazionale Canaima"
+      },
+      {
+        "name": "Mérida",
+        "description": "The Venezuelan Andes.",
+        "search": "Mérida (Venezuela)"
+      },
+      {
+        "name": "Llanos",
+        "description": "Plains rich in wildlife.",
+        "search": "Llanos"
+      }
+    ],
+    "gettingAround": [
+      "Only with specialist operators",
+      "Domestic flights",
+      "Boats and small planes"
+    ],
+    "food": [
+      "Arepas",
+      "Pabellón criollo",
+      "Cachapas"
+    ],
+    "tips": [
+      "Check the situation before any proposal",
+      "Cash in dollars",
+      "Insurance with adequate cover"
+    ]
+  },
+  "GY": {
+    "tagline": "Kaieteur Falls and pristine forests in the northern Amazon.",
+    "description": [
+      "Guyana is the only English-speaking country in South America, mostly covered by intact rainforest.",
+      "Kaieteur Falls, with a single drop of over 200 metres, are among the most powerful in the world and are reached by small plane.",
+      "The Rupununi savannahs, eco-lodges run by indigenous communities and sightings of giant otters, black caimans and jaguars attract naturalists.",
+      "For travellers who love nature and adventure, 7–10 days."
+    ],
+    "facts": {
+      "capital": "Georgetown",
+      "languages": "English; Guyanese Creole",
+      "currency": "Guyanese dollar (GYD)",
+      "timezone": "5 hours behind Italy (6 hours behind during Italian summer time)",
+      "flight": "With stopovers (via the United States or the Caribbean)",
+      "bestPeriod": "September–November and February–April",
+      "climate": "Humid equatorial",
+      "plugs": "Type A, B, D and G, 120/240 V: a universal adapter is useful",
+      "driving": "Drive on the left",
+      "documents": "Valid passport; a visa is usually not needed for tourism. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Kaieteur Falls",
+        "description": "One of the most powerful waterfalls in the world.",
+        "search": "Cascate Kaieteur"
+      },
+      {
+        "name": "Rupununi",
+        "description": "Savannahs and wildlife.",
+        "search": "Rupununi"
+      },
+      {
+        "name": "Iwokrama",
+        "description": "Rainforest and canopy walkways.",
+        "search": "Riserva della foresta di Iwokrama"
+      },
+      {
+        "name": "Georgetown",
+        "description": "The wooden cathedral.",
+        "search": "Cattedrale di San Giorgio (Georgetown)"
+      },
+      {
+        "name": "Shell Beach",
+        "description": "Turtle nesting.",
+        "search": "Shell Beach (Guyana)"
+      },
+      {
+        "name": "Essequibo River",
+        "description": "Guyana's great river.",
+        "search": "Essequibo"
+      }
+    ],
+    "gettingAround": [
+      "Small planes to the interior",
+      "Boats on the rivers",
+      "4x4 in the savannahs"
+    ],
+    "food": [
+      "Pepperpot",
+      "Indian-influenced curry",
+      "Demerara rum"
+    ],
+    "tips": [
+      "Malaria prophylaxis in the interior",
+      "High prices for domestic flights",
+      "Lodges to be booked in advance"
+    ]
+  },
+  "SR": {
+    "tagline": "Colonial Paramaribo, virgin forests and cultures from all over the world.",
+    "description": [
+      "Suriname is the only Dutch-speaking country in South America, with a population that mixes Indian, Javanese, African, Chinese and European origins.",
+      "The historic centre of Paramaribo, a UNESCO World Heritage Site, is made up of white wooden colonial houses; the mosque and the synagogue stand side by side.",
+      "The interior is covered by virgin forest, with the Central Suriname Nature Reserve, Maroon villages along the rivers and jungle lodges.",
+      "For curious travellers and naturalists, often combined with Guyana or French Guiana."
+    ],
+    "facts": {
+      "capital": "Paramaribo",
+      "languages": "Dutch; Sranan Tongo widely spoken",
+      "currency": "Surinamese dollar (SRD)",
+      "timezone": "4 hours behind Italy (5 hours behind during Italian summer time)",
+      "flight": "With a stopover in Amsterdam",
+      "bestPeriod": "February–April and August–November",
+      "climate": "Humid equatorial",
+      "plugs": "Type C and F, 127/220 V",
+      "driving": "Drive on the left",
+      "documents": "Passport and electronic tourist card (e-tourist card). Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Paramaribo historic centre",
+        "description": "Wooden colonial houses.",
+        "search": "Paramaribo"
+      },
+      {
+        "name": "Central Suriname Nature Reserve",
+        "description": "Virgin rainforest.",
+        "search": "Riserva naturale del Suriname centrale"
+      },
+      {
+        "name": "Brownsberg",
+        "description": "Nature park and lake.",
+        "search": "Brownsberg Nature Park"
+      },
+      {
+        "name": "Galibi",
+        "description": "Turtle nesting.",
+        "search": "Galibi"
+      },
+      {
+        "name": "Fort Zeelandia",
+        "description": "The colonial fort.",
+        "search": "Fort Zeelandia (Paramaribo)"
+      },
+      {
+        "name": "Suriname River",
+        "description": "Maroon villages and lodges.",
+        "search": "Suriname (fiume)"
+      }
+    ],
+    "gettingAround": [
+      "Small planes and boats to the interior",
+      "Cars and taxis in Paramaribo",
+      "Organised excursions"
+    ],
+    "food": [
+      "Roti",
+      "Javanese-influenced nasi goreng",
+      "Pom, a Creole bake"
+    ],
+    "tips": [
+      "Malaria prophylaxis for the interior",
+      "Basic lodges",
+      "Mosquito repellent"
+    ]
+  }
+}
