@@ -2850,5 +2850,1161 @@
       "An environmental fee is included in the air ticket; permits are needed for the Rock Islands.",
       "Flights via Taipei, Manila, Seoul or Guam."
     ]
+  },
+  "FM": {
+    "moreDescription": [
+      "The Federated States of Micronesia include Chuuk with its lagoon of Japanese wrecks (a diver's paradise), Pohnpei with the ruins of Nan Madol built on the water, Yap with its stone money and manta rays, and Kosrae. Niche tourism for divers and curious travellers. The best season is December to April."
+    ],
+    "areas": [
+      {
+        "name": "Chuuk",
+        "description": "The lagoon with over 60 wrecks of the Japanese fleet.",
+        "highlights": [
+          "Truk Lagoon wrecks",
+          "Fujikawa Maru"
+        ],
+        "seasons": "OOOOBDDDDDBO",
+        "seasonNote": "December to April."
+      },
+      {
+        "name": "Pohnpei and Yap",
+        "description": "The ruins of Nan Madol, waterfalls, stone money and the manta rays of Yap.",
+        "highlights": [
+          "Nan Madol",
+          "Stone money",
+          "Yap manta rays"
+        ],
+        "seasons": "OOOOBDDDDDBO",
+        "seasonNote": "December to April."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Diving in Chuuk",
+        "description": "Liveaboard on the wrecks."
+      },
+      {
+        "name": "Nan Madol",
+        "description": "The 'Venice of the Pacific' by kayak."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Micronesia diving",
+        "days": 11,
+        "route": "Guam (1) → Chuuk (6) → Pohnpei (3)",
+        "description": "On the 'Island Hopper' flight.",
+        "plan": [
+          {
+            "t": "Arrival in Guam",
+            "a": [
+              "volo|Flight to Guam||",
+              "transfer|Transfer to hotel||Guam",
+              "alloggio|Hotel||Guam"
+            ]
+          },
+          {
+            "t": "Chuuk",
+            "a": [
+              "volo|Transfer to Chuuk||Chuuk",
+              "alloggio|Dive resort||Chuuk",
+              "attivita|Lagoon||Chuuk"
+            ]
+          },
+          {
+            "t": "Chuuk",
+            "a": [
+              "attivita|Japanese wrecks of Truk Lagoon||Chuuk"
+            ]
+          },
+          {
+            "t": "Chuuk",
+            "a": [
+              "attivita|Fujikawa Maru||Chuuk"
+            ]
+          },
+          {
+            "t": "Chuuk",
+            "a": [
+              "attivita|San Francisco Maru||Chuuk"
+            ]
+          },
+          {
+            "t": "Chuuk",
+            "a": [
+              "attivita|Shinkoku Maru||Chuuk"
+            ]
+          },
+          {
+            "t": "Chuuk",
+            "a": [
+              "attivita|Diving||Chuuk"
+            ]
+          },
+          {
+            "t": "Pohnpei",
+            "a": [
+              "volo|Transfer to Pohnpei||Pohnpei",
+              "alloggio|Hotel||Pohnpei",
+              "attivita|Island||Pohnpei"
+            ]
+          },
+          {
+            "t": "Pohnpei",
+            "a": [
+              "attivita|Nan Madol (UNESCO)||Pohnpei"
+            ]
+          },
+          {
+            "t": "Pohnpei",
+            "a": [
+              "attivita|Manta rays||Pohnpei"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Yap and its stone money",
+        "days": 7,
+        "route": "Guam (1) → Yap (5)",
+        "description": "Manta rays, traditional villages and the great rai stones used as money.",
+        "plan": [
+          {
+            "t": "Arrival in Guam",
+            "a": [
+              "volo|Flight to Guam||",
+              "transfer|Transfer to hotel||Guam",
+              "alloggio|Hotel||Guam"
+            ]
+          },
+          {
+            "t": "Yap",
+            "a": [
+              "volo|Transfer to Yap||Yap",
+              "alloggio|Dive resort||Yap",
+              "attivita|Stone money||Yap"
+            ]
+          },
+          {
+            "t": "Yap",
+            "a": [
+              "traghetto|Mi'l Channel manta rays||Yap"
+            ]
+          },
+          {
+            "t": "Yap",
+            "a": [
+              "attivita|Villages and stone money banks||Yap"
+            ]
+          },
+          {
+            "t": "Yap",
+            "a": [
+              "attivita|Traditional dances||Yap"
+            ]
+          },
+          {
+            "t": "Yap",
+            "a": [
+              "attivita|Relaxation||Yap"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Kosrae and Pohnpei",
+        "days": 9,
+        "route": "Pohnpei (4) → Kosrae (4)",
+        "description": "The ruins of Nan Madol, waterfalls and Kosrae's pristine reef, for those seeking the most remote Pacific.",
+        "plan": [
+          {
+            "t": "Arrival in Pohnpei",
+            "a": [
+              "volo|Flight to Pohnpei via Guam||",
+              "transfer|Transfer to hotel||Pohnpei",
+              "alloggio|Hotel||Pohnpei",
+              "attivita|Island||Pohnpei"
+            ]
+          },
+          {
+            "t": "Pohnpei",
+            "a": [
+              "attivita|Nan Madol||Pohnpei"
+            ]
+          },
+          {
+            "t": "Pohnpei",
+            "a": [
+              "attivita|Waterfalls||Pohnpei"
+            ]
+          },
+          {
+            "t": "Pohnpei",
+            "a": [
+              "attivita|Manta rays||Pohnpei"
+            ]
+          },
+          {
+            "t": "Kosrae",
+            "a": [
+              "volo|Transfer to Kosrae||Kosrae",
+              "alloggio|Lodge||Kosrae",
+              "attivita|Island||Kosrae"
+            ]
+          },
+          {
+            "t": "Kosrae",
+            "a": [
+              "attivita|Lelu ruins||Kosrae"
+            ]
+          },
+          {
+            "t": "Kosrae",
+            "a": [
+              "attivita|Diving||Kosrae"
+            ]
+          },
+          {
+            "t": "Kosrae",
+            "a": [
+              "attivita|Relaxation||Kosrae"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for short stays (check).",
+      "The US dollar is used.",
+      "Connections via the United 'Island Hopper' flight between Guam and Hawaii."
+    ]
+  },
+  "MH": {
+    "moreDescription": [
+      "The Marshall Islands are very low-lying atolls in the central Pacific: lagoons, fishing and diving at Bikini (the nuclear test site, now home to wrecks). Tourism is almost non-existent and connections are limited. The best season is December to April."
+    ],
+    "areas": [
+      {
+        "name": "Majuro and the atolls",
+        "description": "The capital on a narrow atoll and remote lagoons.",
+        "highlights": [
+          "Majuro Lagoon",
+          "Arno",
+          "Bikini Atoll"
+        ],
+        "seasons": "OOOOBDDDDDBO",
+        "seasonNote": "December to April."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Bikini wrecks",
+        "description": "For experienced divers, when accessible."
+      },
+      {
+        "name": "Atoll life",
+        "description": "Canoes and remote villages."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Marshall Islands",
+        "days": 6,
+        "route": "Majuro (5)",
+        "description": "Part of an 'island hopper' journey across the Pacific.",
+        "plan": [
+          {
+            "t": "Arrival in Majuro",
+            "a": [
+              "volo|Flight to Majuro||",
+              "transfer|Transfer to hotel||Majuro",
+              "alloggio|Hotel||Majuro",
+              "attivita|Atoll||Majuro"
+            ]
+          },
+          {
+            "t": "Majuro",
+            "a": [
+              "traghetto|Lagoon||Majuro"
+            ]
+          },
+          {
+            "t": "Majuro",
+            "a": [
+              "attivita|Alele Museum||Majuro"
+            ]
+          },
+          {
+            "t": "Majuro",
+            "a": [
+              "attivita|Laura Beach||Majuro"
+            ]
+          },
+          {
+            "t": "Majuro",
+            "a": [
+              "attivita|Relaxation||Majuro"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Bikini diving",
+        "days": 10,
+        "route": "Majuro (1) → Bikini (8)",
+        "description": "Diving on the fleet sunk in the nuclear tests: a trip for experienced divers with limited departures.",
+        "plan": [
+          {
+            "t": "Arrival in Majuro",
+            "a": [
+              "volo|Flight to Majuro||",
+              "transfer|Transfer to hotel||Majuro",
+              "alloggio|Hotel||Majuro"
+            ]
+          },
+          {
+            "t": "Bikini",
+            "a": [
+              "volo|Flight to Bikini||Bikini",
+              "alloggio|Liveaboard||Bikini"
+            ]
+          },
+          {
+            "t": "Bikini",
+            "a": [
+              "traghetto|USS Saratoga aircraft carrier||Bikini"
+            ]
+          },
+          {
+            "t": "Bikini",
+            "a": [
+              "traghetto|Battleship Nagato||Bikini"
+            ]
+          },
+          {
+            "t": "Bikini",
+            "a": [
+              "traghetto|Nuclear test wrecks||Bikini"
+            ]
+          },
+          {
+            "t": "Bikini",
+            "a": [
+              "traghetto|Diving||Bikini"
+            ]
+          },
+          {
+            "t": "Bikini",
+            "a": [
+              "traghetto|Diving||Bikini"
+            ]
+          },
+          {
+            "t": "Bikini",
+            "a": [
+              "traghetto|Diving||Bikini"
+            ]
+          },
+          {
+            "t": "Return",
+            "a": [
+              "volo|Flight to Majuro||Majuro"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Micronesia island hopping",
+        "days": 13,
+        "route": "Guam (1) → Chuuk (4) → Pohnpei (3) → Kosrae (2) → Majuro (3)",
+        "description": "United's legendary 'Island Hopper' linking the atolls of the central Pacific.",
+        "plan": [
+          {
+            "t": "Arrival in Guam",
+            "a": [
+              "volo|Flight to Guam||",
+              "transfer|Transfer to hotel||Guam",
+              "alloggio|Hotel||Guam"
+            ]
+          },
+          {
+            "t": "Chuuk",
+            "a": [
+              "volo|Transfer to Chuuk||Chuuk",
+              "alloggio|Dive resort||Chuuk",
+              "attivita|Lagoon||Chuuk"
+            ]
+          },
+          {
+            "t": "Chuuk",
+            "a": [
+              "traghetto|Wrecks||Chuuk"
+            ]
+          },
+          {
+            "t": "Chuuk",
+            "a": [
+              "traghetto|Wrecks||Chuuk"
+            ]
+          },
+          {
+            "t": "Chuuk",
+            "a": [
+              "attivita|Relaxation||Chuuk"
+            ]
+          },
+          {
+            "t": "Pohnpei",
+            "a": [
+              "volo|Transfer to Pohnpei||Pohnpei",
+              "alloggio|Hotel||Pohnpei",
+              "attivita|Island||Pohnpei"
+            ]
+          },
+          {
+            "t": "Pohnpei",
+            "a": [
+              "attivita|Nan Madol||Pohnpei"
+            ]
+          },
+          {
+            "t": "Kosrae",
+            "a": [
+              "volo|Transfer to Kosrae||Kosrae",
+              "alloggio|Lodge||Kosrae",
+              "attivita|Island||Kosrae"
+            ]
+          },
+          {
+            "t": "Kosrae",
+            "a": [
+              "attivita|Lelu||Kosrae"
+            ]
+          },
+          {
+            "t": "Majuro",
+            "a": [
+              "volo|Transfer to Majuro||Majuro",
+              "alloggio|Hotel||Majuro",
+              "attivita|Atoll||Majuro"
+            ]
+          },
+          {
+            "t": "Majuro",
+            "a": [
+              "attivita|Lagoon||Majuro"
+            ]
+          },
+          {
+            "t": "Majuro",
+            "a": [
+              "attivita|Relaxation||Majuro"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Check the entry rules (visa).",
+      "The US dollar is used.",
+      "Very limited connections: allow spare days."
+    ]
+  },
+  "KI": {
+    "moreDescription": [
+      "Kiribati is an archipelago of atolls straddling the equator and the International Date Line: Kiritimati (Christmas Island) is famous for fly fishing and birdwatching, Tarawa for its Second World War history. A remote, niche destination. Hot all year round."
+    ],
+    "areas": [
+      {
+        "name": "Kiritimati (Christmas Island)",
+        "description": "Lagoons for bonefish fishing and seabird colonies.",
+        "highlights": [
+          "Fly fishing",
+          "Seabirds",
+          "Lagoon"
+        ],
+        "seasons": "BBBBOOOOOOBB",
+        "seasonNote": "Can be visited all year round."
+      },
+      {
+        "name": "Tarawa",
+        "description": "The capital and the remains of the Battle of Tarawa.",
+        "highlights": [
+          "Second World War sites",
+          "Lagoon"
+        ],
+        "seasons": "BBBBOOOOOOBB",
+        "seasonNote": "All year round."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Fly fishing on Kiritimati",
+        "description": "Among the best in the world for bonefish."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Fishing on Kiritimati",
+        "days": 8,
+        "route": "Honolulu or Fiji → Kiritimati (7)",
+        "description": "For fishing enthusiasts.",
+        "plan": [
+          {
+            "t": "Arrival on Kiritimati",
+            "a": [
+              "volo|Flight to Honolulu or Fiji and weekly flight to Kiritimati||",
+              "transfer|Transfer to hotel||Kiritimati",
+              "alloggio|Fishing lodge||Kiritimati",
+              "attivita|Lagoon||Kiritimati"
+            ]
+          },
+          {
+            "t": "Kiritimati",
+            "a": [
+              "traghetto|Bonefish on the flats||Kiritimati"
+            ]
+          },
+          {
+            "t": "Kiritimati",
+            "a": [
+              "traghetto|Giant trevally||Kiritimati"
+            ]
+          },
+          {
+            "t": "Kiritimati",
+            "a": [
+              "traghetto|Fishing||Kiritimati"
+            ]
+          },
+          {
+            "t": "Kiritimati",
+            "a": [
+              "attivita|Seabirds||Kiritimati"
+            ]
+          },
+          {
+            "t": "Kiritimati",
+            "a": [
+              "traghetto|Fishing||Kiritimati"
+            ]
+          },
+          {
+            "t": "Kiritimati",
+            "a": [
+              "attivita|Relaxation||Kiritimati"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Tarawa",
+        "days": 6,
+        "route": "Fiji → Tarawa (5)",
+        "description": "The history of the 1943 battle and atoll life; infrequent flights to be planned well in advance.",
+        "plan": [
+          {
+            "t": "Arrival in Tarawa",
+            "a": [
+              "volo|Flight to Fiji and then Tarawa||",
+              "transfer|Transfer to hotel||Tarawa",
+              "alloggio|Hotel||Tarawa",
+              "attivita|Atoll||Tarawa"
+            ]
+          },
+          {
+            "t": "Tarawa",
+            "a": [
+              "attivita|Battle of Tarawa sites||Tarawa"
+            ]
+          },
+          {
+            "t": "Tarawa",
+            "a": [
+              "traghetto|Lagoon||Tarawa"
+            ]
+          },
+          {
+            "t": "Tarawa",
+            "a": [
+              "attivita|Villages||Tarawa"
+            ]
+          },
+          {
+            "t": "Tarawa",
+            "a": [
+              "attivita|Relaxation||Tarawa"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Fiji and Kiribati",
+        "days": 12,
+        "route": "Nadi (2) → Mamanuca (4) → Kiritimati (5)",
+        "description": "The Fijian sea and bonefish fishing on the world's largest atoll.",
+        "plan": [
+          {
+            "t": "Arrival in Nadi",
+            "a": [
+              "volo|Flight to Nadi||",
+              "transfer|Transfer to hotel||Nadi",
+              "alloggio|Hotel||Nadi"
+            ]
+          },
+          {
+            "t": "Nadi",
+            "a": [
+              "attivita|Garden of the Sleeping Giant||Nadi"
+            ]
+          },
+          {
+            "t": "Mamanuca",
+            "a": [
+              "traghetto|Transfer to the Mamanucas||Mamanuca",
+              "alloggio|Resort||Mamanuca",
+              "attivita|Beach||Mamanuca"
+            ]
+          },
+          {
+            "t": "Mamanuca",
+            "a": [
+              "traghetto|Cloud 9||Mamanuca"
+            ]
+          },
+          {
+            "t": "Mamanuca",
+            "a": [
+              "attivita|Snorkelling||Mamanuca"
+            ]
+          },
+          {
+            "t": "Mamanuca",
+            "a": [
+              "attivita|Relaxation||Mamanuca"
+            ]
+          },
+          {
+            "t": "Kiritimati",
+            "a": [
+              "volo|Transfer to Kiritimati||Kiritimati",
+              "alloggio|Lodge||Kiritimati",
+              "attivita|Lagoon||Kiritimati"
+            ]
+          },
+          {
+            "t": "Kiritimati",
+            "a": [
+              "traghetto|Fishing||Kiritimati"
+            ]
+          },
+          {
+            "t": "Kiritimati",
+            "a": [
+              "attivita|Birds||Kiritimati"
+            ]
+          },
+          {
+            "t": "Kiritimati",
+            "a": [
+              "traghetto|Fishing||Kiritimati"
+            ]
+          },
+          {
+            "t": "Kiritimati",
+            "a": [
+              "attivita|Relaxation||Kiritimati"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Check the entry rules.",
+      "Very infrequent (weekly) flights: itineraries are rigid.",
+      "Very simple accommodation."
+    ]
+  },
+  "TV": {
+    "moreDescription": [
+      "Tuvalu is one of the least visited countries in the world: nine very low-lying atolls threatened by rising seas, with Funafuti Lagoon and a marine conservation area. Tourism is almost non-existent, only for travellers who collect countries."
+    ],
+    "areas": [
+      {
+        "name": "Funafuti",
+        "description": "The lagoon, the marine conservation area and the airstrip that becomes the town square.",
+        "highlights": [
+          "Funafuti Lagoon",
+          "Conservation area",
+          "Islets"
+        ],
+        "seasons": "BBBBOOOOOOBB",
+        "seasonNote": "Drier from May to October."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Lagoon islets",
+        "description": "Boat trip to the marine reserve."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Tuvalu",
+        "days": 5,
+        "route": "Fiji → Funafuti (4)",
+        "description": "For 'country collectors'.",
+        "plan": [
+          {
+            "t": "Arrival in Funafuti",
+            "a": [
+              "volo|Flight to Fiji and then Funafuti||",
+              "transfer|Transfer to hotel||Funafuti",
+              "alloggio|Guesthouse||Funafuti",
+              "attivita|Atoll||Funafuti"
+            ]
+          },
+          {
+            "t": "Funafuti",
+            "a": [
+              "traghetto|Funafuti Conservation Area||Funafuti"
+            ]
+          },
+          {
+            "t": "Funafuti",
+            "a": [
+              "attivita|The airstrip in the evening||Funafuti"
+            ]
+          },
+          {
+            "t": "Funafuti",
+            "a": [
+              "attivita|Relaxation||Funafuti"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Fiji and Tuvalu",
+        "days": 9,
+        "route": "Nadi (4) → Funafuti (4)",
+        "description": "One of the smallest countries and one of the most threatened by the sea, with an extension to Fiji.",
+        "plan": [
+          {
+            "t": "Arrival in Nadi",
+            "a": [
+              "volo|Flight to Nadi||",
+              "transfer|Transfer to hotel||Nadi",
+              "alloggio|Resort||Nadi",
+              "attivita|Beach||Nadi"
+            ]
+          },
+          {
+            "t": "Fiji",
+            "a": [
+              "traghetto|Mamanuca Islands||Fiji"
+            ]
+          },
+          {
+            "t": "Fiji",
+            "a": [
+              "attivita|Snorkelling||Fiji"
+            ]
+          },
+          {
+            "t": "Fiji",
+            "a": [
+              "attivita|Relaxation||Fiji"
+            ]
+          },
+          {
+            "t": "Funafuti",
+            "a": [
+              "volo|Transfer to Funafuti||Funafuti",
+              "alloggio|Guesthouse||Funafuti",
+              "attivita|Atoll||Funafuti"
+            ]
+          },
+          {
+            "t": "Funafuti",
+            "a": [
+              "traghetto|Conservation area||Funafuti"
+            ]
+          },
+          {
+            "t": "Funafuti",
+            "a": [
+              "attivita|Village||Funafuti"
+            ]
+          },
+          {
+            "t": "Funafuti",
+            "a": [
+              "attivita|Relaxation||Funafuti"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The remote Pacific",
+        "days": 12,
+        "route": "Nadi (2) → Funafuti (3) → Tarawa (4) → Nadi (2)",
+        "description": "For country collectors: atolls between Tuvalu and Kiribati.",
+        "plan": [
+          {
+            "t": "Arrival in Nadi",
+            "a": [
+              "volo|Flight to Nadi||",
+              "transfer|Transfer to hotel||Nadi",
+              "alloggio|Hotel||Nadi"
+            ]
+          },
+          {
+            "t": "Nadi",
+            "a": [
+              "attivita|Relaxation||Nadi"
+            ]
+          },
+          {
+            "t": "Funafuti",
+            "a": [
+              "volo|Transfer to Funafuti||Funafuti",
+              "alloggio|Guesthouse||Funafuti",
+              "attivita|Atoll||Funafuti"
+            ]
+          },
+          {
+            "t": "Funafuti",
+            "a": [
+              "traghetto|Conservation area||Funafuti"
+            ]
+          },
+          {
+            "t": "Funafuti",
+            "a": [
+              "attivita|Relaxation||Funafuti"
+            ]
+          },
+          {
+            "t": "Tarawa",
+            "a": [
+              "volo|Transfer to Tarawa||Tarawa",
+              "alloggio|Hotel||Tarawa",
+              "attivita|Atoll||Tarawa"
+            ]
+          },
+          {
+            "t": "Tarawa",
+            "a": [
+              "attivita|Battle sites||Tarawa"
+            ]
+          },
+          {
+            "t": "Tarawa",
+            "a": [
+              "traghetto|Lagoon||Tarawa"
+            ]
+          },
+          {
+            "t": "Tarawa",
+            "a": [
+              "attivita|Relaxation||Tarawa"
+            ]
+          },
+          {
+            "t": "Nadi",
+            "a": [
+              "volo|Transfer to Nadi||Nadi",
+              "alloggio|Resort||Nadi",
+              "attivita|Beach||Nadi"
+            ]
+          },
+          {
+            "t": "Nadi",
+            "a": [
+              "attivita|Relaxation||Nadi"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Visa on arrival.",
+      "Flights only from Fiji, a few times a week.",
+      "Very few, basic places to stay."
+    ]
+  },
+  "NR": {
+    "moreDescription": [
+      "Nauru is one of the smallest countries in the world, a 21 km² island in the central Pacific marked by phosphate mining. You can drive around it in an hour and tourism is almost non-existent: it appeals only to those who collect countries."
+    ],
+    "areas": [
+      {
+        "name": "Nauru",
+        "description": "The coast with its coral formations, Buada Lagoon and the mines on the plateau.",
+        "highlights": [
+          "Buada Lagoon",
+          "Anibare Bay",
+          "Command Ridge"
+        ],
+        "seasons": "BBBBOOOOOOBB",
+        "seasonNote": "Equatorial climate; drier from May to October."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Round-the-island tour",
+        "description": "By car in under an hour."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Nauru",
+        "days": 3,
+        "route": "Brisbane or Fiji → Nauru (2)",
+        "description": "For 'country collectors'.",
+        "plan": [
+          {
+            "t": "Arrival in Nauru",
+            "a": [
+              "volo|Flight to Brisbane or Fiji and then Nauru||",
+              "transfer|Transfer to hotel||Nauru",
+              "alloggio|Hotel||Nauru",
+              "attivita|Round-the-island tour||Nauru"
+            ]
+          },
+          {
+            "t": "Nauru",
+            "a": [
+              "attivita|Command Ridge and Anibare Bay||Nauru"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Nauru and Fiji",
+        "days": 8,
+        "route": "Nadi (3) → Nauru (3) → Fiji (2)",
+        "description": "One of the least visited countries in the world, with a beach extension to Fiji.",
+        "plan": [
+          {
+            "t": "Arrival in Nadi",
+            "a": [
+              "volo|Flight to Nadi||",
+              "transfer|Transfer to hotel||Nadi",
+              "alloggio|Resort||Nadi",
+              "attivita|Beach||Nadi"
+            ]
+          },
+          {
+            "t": "Fiji",
+            "a": [
+              "traghetto|Mamanuca Islands||Fiji"
+            ]
+          },
+          {
+            "t": "Fiji",
+            "a": [
+              "attivita|Relaxation||Fiji"
+            ]
+          },
+          {
+            "t": "Nauru",
+            "a": [
+              "volo|Transfer to Nauru||Nauru",
+              "alloggio|Hotel||Nauru",
+              "attivita|Round-the-island tour||Nauru"
+            ]
+          },
+          {
+            "t": "Nauru",
+            "a": [
+              "attivita|Command Ridge||Nauru"
+            ]
+          },
+          {
+            "t": "Nauru",
+            "a": [
+              "attivita|Anibare Bay||Nauru"
+            ]
+          },
+          {
+            "t": "Fiji",
+            "a": [
+              "volo|Transfer to Fiji||Fiji",
+              "alloggio|Resort||Fiji",
+              "attivita|Beach||Fiji"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Nauru and Australia",
+        "days": 8,
+        "route": "Brisbane (3) → Nauru (3) → Brisbane (2)",
+        "description": "For country collectors: Nauru Airlines flights from Brisbane.",
+        "plan": [
+          {
+            "t": "Arrival in Brisbane",
+            "a": [
+              "volo|Flight to Brisbane||",
+              "transfer|Transfer to hotel||Brisbane",
+              "alloggio|Hotel||Brisbane",
+              "attivita|South Bank||Brisbane"
+            ]
+          },
+          {
+            "t": "Brisbane",
+            "a": [
+              "attivita|Lone Pine koalas||Brisbane"
+            ]
+          },
+          {
+            "t": "Brisbane",
+            "a": [
+              "attivita|Gold Coast||Brisbane"
+            ]
+          },
+          {
+            "t": "Nauru",
+            "a": [
+              "volo|Transfer to Nauru||Nauru",
+              "alloggio|Hotel||Nauru",
+              "attivita|Round-the-island tour||Nauru"
+            ]
+          },
+          {
+            "t": "Nauru",
+            "a": [
+              "attivita|Command Ridge||Nauru"
+            ]
+          },
+          {
+            "t": "Nauru",
+            "a": [
+              "attivita|Anibare Bay||Nauru"
+            ]
+          },
+          {
+            "t": "Brisbane",
+            "a": [
+              "volo|Transfer to Brisbane||Brisbane",
+              "alloggio|Hotel||Brisbane",
+              "attivita|City||Brisbane"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "A visa is required and must be applied for in advance.",
+      "Very limited flights.",
+      "The Australian dollar is used."
+    ]
   }
 }

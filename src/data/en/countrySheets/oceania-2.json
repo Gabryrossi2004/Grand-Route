@@ -678,5 +678,345 @@
       "Reef-safe sun protection",
       "Excellent for diving all year round"
     ]
+  },
+  "FM": {
+    "tagline": "The ruins of Nan Madol and the wrecks of Chuuk in remote Micronesia.",
+    "description": [
+      "The Federated States of Micronesia span hundreds of islands scattered across the Pacific, divided into four states with distinct cultures.",
+      "Pohnpei is home to Nan Madol, a stone city built on artificial islets; Chuuk is famous for its lagoon holding dozens of Second World War wrecks.",
+      "Yap preserves its giant stone money, and Kosrae offers unspoilt nature.",
+      "For divers and travellers seeking remote places."
+    ],
+    "facts": {
+      "capital": "Palikir",
+      "languages": "English and local languages",
+      "currency": "US dollar (USD)",
+      "timezone": "In Pohnpei: 10 hours ahead of Italy (9 during Italian summer time)",
+      "flight": "With connections via Guam or Hawaii",
+      "bestPeriod": "December–April",
+      "climate": "Humid tropical",
+      "plugs": "Type A and B, 120 V: an adapter is needed",
+      "driving": "Driving is on the right",
+      "documents": "Valid passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Nan Madol",
+        "description": "The stone city on the water.",
+        "search": "Nan Madol"
+      },
+      {
+        "name": "Chuuk Lagoon",
+        "description": "Underwater wrecks.",
+        "search": "Laguna di Chuuk"
+      },
+      {
+        "name": "Yap",
+        "description": "The stone money.",
+        "search": "Yap"
+      },
+      {
+        "name": "Kosrae",
+        "description": "Unspoilt nature.",
+        "search": "Kosrae"
+      },
+      {
+        "name": "Pohnpei",
+        "description": "Waterfalls and mountains.",
+        "search": "Pohnpei"
+      },
+      {
+        "name": "Yap Rai stones",
+        "description": "Giant stone money.",
+        "search": "Rai (moneta)"
+      }
+    ],
+    "gettingAround": [
+      "Island Hopper flights",
+      "Boats",
+      "Limited services"
+    ],
+    "food": [
+      "Fish",
+      "Taro and breadfruit",
+      "Coconut"
+    ],
+    "tips": [
+      "Infrequent connections",
+      "Respect local customs",
+      "Ideal for experienced divers"
+    ]
+  },
+  "MH": {
+    "tagline": "Coral atolls lost in the Pacific and the legend of Bikini.",
+    "description": [
+      "The Marshall Islands are a chain of coral atolls in the central Pacific, among the most remote places on the planet.",
+      "Bikini Atoll, once the site of nuclear tests, is now known to divers for its fleet of sunken ships; Majuro is the capital on a narrow atoll.",
+      "Turquoise lagoons and a seafaring culture, with its ancient stick navigation charts, are the country's appeal.",
+      "For travellers who collect remote places, and for divers."
+    ],
+    "facts": {
+      "capital": "Majuro",
+      "languages": "Marshallese and English",
+      "currency": "US dollar (USD)",
+      "timezone": "11 hours ahead of Italy (10 during Italian summer time)",
+      "flight": "With connections via Hawaii or Guam",
+      "bestPeriod": "December–April",
+      "climate": "Tropical",
+      "plugs": "Type A and B, 120 V: an adapter is needed",
+      "driving": "Driving is on the right",
+      "documents": "Valid passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Bikini Atoll",
+        "description": "Wrecks and nuclear history.",
+        "search": "Atollo di Bikini"
+      },
+      {
+        "name": "Majuro",
+        "description": "The capital on the atoll.",
+        "search": "Majuro"
+      },
+      {
+        "name": "Arno",
+        "description": "A quiet atoll near Majuro.",
+        "search": "Arno (atollo)"
+      },
+      {
+        "name": "Majuro Lagoon",
+        "description": "Snorkelling and boats.",
+        "search": "Atollo di Majuro"
+      },
+      {
+        "name": "Kwajalein",
+        "description": "One of the largest lagoons.",
+        "search": "Kwajalein"
+      },
+      {
+        "name": "Alele Museum",
+        "description": "Marshallese culture and navigation.",
+        "search": "Isole Marshall"
+      }
+    ],
+    "gettingAround": [
+      "Infrequent domestic flights",
+      "Boats",
+      "Shared taxis in Majuro"
+    ],
+    "food": [
+      "Fish",
+      "Breadfruit",
+      "Coconut"
+    ],
+    "tips": [
+      "Very limited connections",
+      "Basic services",
+      "Bikini accessible only on special expeditions"
+    ]
+  },
+  "KI": {
+    "tagline": "Atolls straddling the equator and the world's first sunrise.",
+    "description": [
+      "Kiribati is a group of atolls scattered across a vast stretch of ocean, straddling the equator and the International Date Line.",
+      "Kiritimati Atoll (Christmas Island) is a destination for bonefish sport fishing and birdwatching; Tarawa preserves traces of the Second World War.",
+      "Life moves slowly, bound to the sea and to tradition.",
+      "For sport anglers and travellers in search of extreme places."
+    ],
+    "facts": {
+      "capital": "South Tarawa",
+      "languages": "Gilbertese and English",
+      "currency": "Australian dollar (AUD)",
+      "timezone": "In Tarawa: 11 hours ahead of Italy (10 during Italian summer time)",
+      "flight": "With connections via Fiji or Hawaii",
+      "bestPeriod": "April–October",
+      "climate": "Equatorial tropical",
+      "plugs": "Type I, 240 V",
+      "driving": "Driving is on the left",
+      "documents": "Passport; check whether a visa is required on viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Kiritimati",
+        "description": "Sport fishing and seabirds.",
+        "search": "Kiritimati"
+      },
+      {
+        "name": "Tarawa",
+        "description": "The capital and its war history.",
+        "search": "Tarawa"
+      },
+      {
+        "name": "Phoenix Islands",
+        "description": "Marine protected area.",
+        "search": "Area protetta delle Isole Phoenix"
+      },
+      {
+        "name": "Abemama",
+        "description": "Stevenson's atoll.",
+        "search": "Abemama"
+      },
+      {
+        "name": "Tarawa Lagoon",
+        "description": "Boats and villages.",
+        "search": "Atollo di Tarawa"
+      },
+      {
+        "name": "Butaritari",
+        "description": "Green atoll in the north.",
+        "search": "Butaritari"
+      }
+    ],
+    "gettingAround": [
+      "Infrequent flights",
+      "Boats",
+      "Very limited services"
+    ],
+    "food": [
+      "Fish",
+      "Taro",
+      "Coconut"
+    ],
+    "tips": [
+      "Very infrequent connections",
+      "Basic services",
+      "Book sport fishing with specialist operators"
+    ]
+  },
+  "TV": {
+    "tagline": "One of the smallest and most remote countries in the world, threatened by the ocean.",
+    "description": [
+      "Tuvalu is a small archipelago of atolls in the Pacific, among the least visited countries in the world.",
+      "Funafuti Lagoon, with its marine conservation area, offers turquoise waters and uninhabited islets.",
+      "The country is a symbol of the fight against climate change, as its highest point is just a few metres above sea level.",
+      "For travellers who collect countries or seek places off the map."
+    ],
+    "facts": {
+      "capital": "Funafuti",
+      "languages": "Tuvaluan and English",
+      "currency": "Australian dollar (AUD)",
+      "timezone": "11 hours ahead of Italy (10 during Italian summer time)",
+      "flight": "Via Fiji, with few flights a week",
+      "bestPeriod": "May–October",
+      "climate": "Tropical",
+      "plugs": "Type I, 220 V",
+      "driving": "Driving is on the left",
+      "documents": "Passport; visa on arrival. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Funafuti Lagoon",
+        "description": "Turquoise waters and islets.",
+        "search": "Funafuti"
+      },
+      {
+        "name": "Funafuti Conservation Area",
+        "description": "Marine reserve.",
+        "search": "Funafuti Conservation Area"
+      },
+      {
+        "name": "Fongafale",
+        "description": "The main island.",
+        "search": "Fongafale"
+      },
+      {
+        "name": "Nanumea",
+        "description": "A remote atoll.",
+        "search": "Nanumea"
+      },
+      {
+        "name": "Nukufetau",
+        "description": "Lagoon and war history.",
+        "search": "Nukufetau"
+      },
+      {
+        "name": "Funafuti airstrip",
+        "description": "The runway that becomes the town square.",
+        "search": "Aeroporto Internazionale di Funafuti"
+      }
+    ],
+    "gettingAround": [
+      "Scooter and bicycle",
+      "Boats on the lagoon",
+      "Minimal services"
+    ],
+    "food": [
+      "Fish",
+      "Pulaka (taro)",
+      "Coconut"
+    ],
+    "tips": [
+      "Very few flights",
+      "Book everything well in advance",
+      "Basic services"
+    ]
+  },
+  "NR": {
+    "tagline": "The world's smallest island republic.",
+    "description": [
+      "Nauru is one of the smallest countries in the world: an island of just 21 square kilometres in the central Pacific.",
+      "The coast offers beaches and Buada Lagoon; the interior bears the scars of phosphate mining.",
+      "It is a destination for country collectors rather than for traditional holidays.",
+      "Visa and connections must be arranged well in advance."
+    ],
+    "facts": {
+      "capital": "Yaren (district)",
+      "languages": "Nauruan and English",
+      "currency": "Australian dollar (AUD)",
+      "timezone": "11 hours ahead of Italy (10 during Italian summer time)",
+      "flight": "Via Brisbane or Fiji, with few flights",
+      "bestPeriod": "May–October",
+      "climate": "Tropical",
+      "plugs": "Type I, 240 V",
+      "driving": "Driving is on the left",
+      "documents": "Passport and a visa to be applied for in advance. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Buada Lagoon",
+        "description": "The inland lake.",
+        "search": "Laguna di Buada"
+      },
+      {
+        "name": "Anibare Bay",
+        "description": "The most beautiful beach.",
+        "search": "Anibare"
+      },
+      {
+        "name": "Command Ridge",
+        "description": "The highest point and its guns.",
+        "search": "Command Ridge"
+      },
+      {
+        "name": "Phosphate plateau",
+        "description": "The mining landscape.",
+        "search": "Nauru"
+      },
+      {
+        "name": "Yaren",
+        "description": "The parliament district.",
+        "search": "Yaren"
+      },
+      {
+        "name": "Moqua Well",
+        "description": "The underground lake.",
+        "search": "Moqua Well"
+      }
+    ],
+    "gettingAround": [
+      "The island ring road",
+      "Car or scooter",
+      "Minimal services"
+    ],
+    "food": [
+      "Fish",
+      "Coconut",
+      "Imported food"
+    ],
+    "tips": [
+      "Apply for the visa in advance",
+      "Very few flights",
+      "Very limited services"
+    ]
   }
 }
