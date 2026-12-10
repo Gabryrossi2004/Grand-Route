@@ -1,0 +1,2074 @@
+{
+  "BW": {
+    "moreDescription": [
+      "Botswana is one of the most exclusive safari destinations in the world: few properties, few tourists and spectacular nature. The Okavango Delta is explored by 4x4, by mokoro (dugout canoe) and on foot; Chobe has the largest concentrations of elephants in Africa; the Makgadikgadi Pans and the Kalahari offer desert, meerkats and endless skies. Travel between camps is often by light aircraft. The dry season from May to October is best for wildlife; the delta is full of water from June to August."
+    ],
+    "areas": [
+      {
+        "name": "Okavango Delta and Moremi",
+        "description": "An inland delta that floods in the dry season: mokoro and boat safaris, on foot and by 4x4, with lions, leopards, wild dogs and elephants.",
+        "highlights": [
+          "Mokoro",
+          "Moremi",
+          "Chief's Island",
+          "Wild dogs",
+          "Scenic flights"
+        ],
+        "seasons": "DDDBOOOOOOBD",
+        "seasonNote": "May to October is ideal (high water June–August); December to March brings rain and lower prices."
+      },
+      {
+        "name": "Chobe and Linyanti",
+        "description": "The Chobe River with herds of elephants and boat safaris, easy to reach from Kasane and Victoria Falls; Linyanti and Savuti for the big predators.",
+        "highlights": [
+          "Chobe River",
+          "Boat safaris",
+          "Savuti",
+          "Linyanti"
+        ],
+        "seasons": "DDDBOOOOOOBD",
+        "seasonNote": "May to October; September–October has the highest elephant concentrations."
+      },
+      {
+        "name": "Makgadikgadi and Kalahari",
+        "description": "Endless salt pans with meerkats, the San Bushmen, Baines' Baobabs and the zebra migration in the green season.",
+        "highlights": [
+          "Meerkats",
+          "Makgadikgadi Pans",
+          "San Bushmen",
+          "Central Kalahari"
+        ],
+        "seasons": "OOOBOOOOODBO",
+        "seasonNote": "Dry pans from May to October; zebra migration from December to March."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Mokoro in the delta",
+        "description": "A silent canoe among channels and water lilies."
+      },
+      {
+        "name": "Scenic flight over the Okavango",
+        "description": "By doors-off helicopter or on the flights between camps."
+      },
+      {
+        "name": "Meerkats in the Makgadikgadi",
+        "description": "Get within a few metres of colonies habituated to humans."
+      },
+      {
+        "name": "Boat safari on the Chobe",
+        "description": "Elephants crossing the river at sunset."
+      },
+      {
+        "name": "A night under the stars on the pans",
+        "description": "A sleep-out in the white desert."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Botswana fly-in",
+        "days": 10,
+        "route": "Maun (1) → Okavango (3) → Moremi or Linyanti (3) → Chobe (2) → Victoria Falls",
+        "description": "A luxury safari with light-aircraft hops between camps, May to October.",
+        "plan": [
+          {
+            "t": "Arrival in Maun",
+            "a": [
+              "volo|Flight to Maun via Johannesburg||",
+              "alloggio|Lodge in Maun||Maun",
+              "attivita|Scenic flight over the delta (optional)||Maun"
+            ]
+          },
+          {
+            "t": "Okavango",
+            "a": [
+              "volo|Transfer to the Okavango||Okavango",
+              "alloggio|Camp in the delta||Okavango",
+              "attivita|Mokoro at sunset|Traditional canoe through the channels.|Okavango"
+            ]
+          },
+          {
+            "t": "Okavango",
+            "a": [
+              "attivita|Walking safari on the islands||Okavango"
+            ]
+          },
+          {
+            "t": "Okavango",
+            "a": [
+              "traghetto|Motorboat and mokoro||Okavango"
+            ]
+          },
+          {
+            "t": "Moremi",
+            "a": [
+              "volo|Transfer to Moremi||Moremi",
+              "alloggio|Camp in Moremi or Linyanti||Moremi",
+              "attivita|Game drive||Moremi"
+            ]
+          },
+          {
+            "t": "Moremi",
+            "a": [
+              "attivita|Wild dogs and leopards||Moremi"
+            ]
+          },
+          {
+            "t": "Moremi",
+            "a": [
+              "attivita|Dawn and night game drives||Moremi"
+            ]
+          },
+          {
+            "t": "Chobe",
+            "a": [
+              "volo|Transfer to Chobe||Chobe",
+              "alloggio|Lodge in Kasane||Chobe",
+              "attivita|Chobe river cruise with elephants||Chobe"
+            ]
+          },
+          {
+            "t": "Chobe",
+            "a": [
+              "attivita|Game drive in the park||Chobe"
+            ]
+          },
+          {
+            "t": "Victoria Falls",
+            "a": [
+              "transfer|Transfer to Victoria Falls||Victoria Falls",
+              "attivita|Visit to the falls||Victoria Falls",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Falls and Chobe",
+        "days": 6,
+        "route": "Victoria Falls (2) → Chobe (3)",
+        "description": "An extension to a trip to South Africa or Namibia.",
+        "plan": [
+          {
+            "t": "Arrival in Victoria Falls",
+            "a": [
+              "volo|Flight to Victoria Falls||",
+              "alloggio|Hotel at the falls||Victoria Falls",
+              "attivita|Sunset cruise on the Zambezi||Victoria Falls"
+            ]
+          },
+          {
+            "t": "Victoria Falls",
+            "a": [
+              "attivita|Visit to the falls and helicopter||Victoria Falls"
+            ]
+          },
+          {
+            "t": "Chobe",
+            "a": [
+              "transfer|Transfer to Chobe||Chobe",
+              "alloggio|Lodge on the Chobe||Chobe",
+              "attivita|River cruise||Chobe"
+            ]
+          },
+          {
+            "t": "Chobe",
+            "a": [
+              "attivita|Dawn game drive||Chobe"
+            ]
+          },
+          {
+            "t": "Chobe",
+            "a": [
+              "attivita|Sedudu Island and hippos||Chobe"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Kalahari and Okavango",
+        "days": 9,
+        "route": "Maun (1) → Makgadikgadi (2) → Central Kalahari (2) → Okavango (3)",
+        "description": "Salt pans, desert and delta: meerkats, the San Bushmen and mokoro in the delta; recommended from May to October.",
+        "plan": [
+          {
+            "t": "Arrival in Maun",
+            "a": [
+              "volo|Flight to Maun||",
+              "alloggio|Lodge in Maun||Maun"
+            ]
+          },
+          {
+            "t": "Makgadikgadi",
+            "a": [
+              "transfer|Transfer to Makgadikgadi||Makgadikgadi",
+              "alloggio|Camp on the pans||Makgadikgadi",
+              "attivita|Meerkats||Makgadikgadi"
+            ]
+          },
+          {
+            "t": "Makgadikgadi",
+            "a": [
+              "attivita|Quad biking on the pans and San Bushmen||Makgadikgadi"
+            ]
+          },
+          {
+            "t": "Central Kalahari",
+            "a": [
+              "volo|Transfer to the Central Kalahari||Central Kalahari",
+              "alloggio|Camp in the Kalahari||Central Kalahari",
+              "attivita|Black-maned lions||Central Kalahari"
+            ]
+          },
+          {
+            "t": "Central Kalahari",
+            "a": [
+              "attivita|Deception Valley||Central Kalahari"
+            ]
+          },
+          {
+            "t": "Okavango",
+            "a": [
+              "volo|Transfer to the Okavango||Okavango",
+              "alloggio|Camp in the delta||Okavango",
+              "attivita|Mokoro||Okavango"
+            ]
+          },
+          {
+            "t": "Okavango",
+            "a": [
+              "attivita|Walking safari||Okavango"
+            ]
+          },
+          {
+            "t": "Okavango",
+            "a": [
+              "attivita|Game drive||Okavango"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for tourist stays; check the rules for minors.",
+      "Camps are few and expensive, with a 'high value, low volume' policy: book 9–12 months ahead for high season.",
+      "On light aircraft the baggage allowance is about 20 kg in soft bags.",
+      "Malaria prophylaxis recommended in the north."
+    ]
+  },
+  "ZM": {
+    "moreDescription": [
+      "Zambia is the home of the walking safari and of wild parks: South Luangwa with leopards and walking safaris, the Lower Zambezi with canoeing among hippos and elephants, and the vast, little-visited Kafue. Livingstone is the base for the Zambian side of Victoria Falls, with the Devil's Pool on the edge of the drop. The dry season from June to October is best; many camps close from December to March."
+    ],
+    "areas": [
+      {
+        "name": "Livingstone and Victoria Falls",
+        "description": "The Zambian side of the falls, the Devil's Pool, the bridge and the Zambezi River with sunset cruises.",
+        "highlights": [
+          "Victoria Falls",
+          "Devil's Pool",
+          "Victoria Falls Bridge",
+          "Zambezi cruise"
+        ],
+        "seasons": "BBOOOOOOBDDB",
+        "seasonNote": "Peak flow in March–May (very high spray); Devil's Pool only from mid-August to around January, when the water is low."
+      },
+      {
+        "name": "South Luangwa",
+        "description": "The park of the leopard and the walking safari, with lodges on the river.",
+        "highlights": [
+          "Leopards",
+          "Walking safaris",
+          "Night drives",
+          "Luangwa River"
+        ],
+        "seasons": "XXXDBOOOOODX",
+        "seasonNote": "June to October; many camps close at the height of the rainy season."
+      },
+      {
+        "name": "Lower Zambezi",
+        "description": "Canoeing and boating on the river among elephants and hippos, tiger fishing.",
+        "highlights": [
+          "Canoeing",
+          "Tiger fishing",
+          "Elephants on the river"
+        ],
+        "seasons": "XXXDBOOOOODX",
+        "seasonNote": "May to October."
+      },
+      {
+        "name": "Kafue and Liuwa",
+        "description": "Huge, wild parks; in Liuwa the wildebeest migration in November.",
+        "highlights": [
+          "Busanga Plains",
+          "Liuwa Plain"
+        ],
+        "seasons": "XXXXDOOOOBBX",
+        "seasonNote": "Kafue from June to October; Liuwa in November."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Devil's Pool",
+        "description": "A swim on the edge of the falls, with guides, from about August to January."
+      },
+      {
+        "name": "Walking safari",
+        "description": "Born in South Luangwa, on foot with a guide and an armed scout."
+      },
+      {
+        "name": "Canoeing on the Zambezi",
+        "description": "In the Lower Zambezi among elephants."
+      },
+      {
+        "name": "Flight of angels over the falls",
+        "description": "By helicopter or microlight."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Zambia",
+        "days": 10,
+        "route": "Livingstone (2) → South Luangwa (4) → Lower Zambezi (3)",
+        "description": "Walking and river safaris, June to October.",
+        "plan": [
+          {
+            "t": "Arrival in Livingstone",
+            "a": [
+              "volo|Flight to Livingstone||",
+              "alloggio|Lodge on the Zambezi||Livingstone",
+              "attivita|Sunset cruise||Livingstone"
+            ]
+          },
+          {
+            "t": "Livingstone",
+            "a": [
+              "attivita|Victoria Falls and Devil's Pool (seasonal)||Livingstone"
+            ]
+          },
+          {
+            "t": "South Luangwa",
+            "a": [
+              "volo|Transfer to South Luangwa||South Luangwa",
+              "alloggio|Camp on the Luangwa River||South Luangwa",
+              "attivita|Night drive|Leopards at night.|South Luangwa"
+            ]
+          },
+          {
+            "t": "South Luangwa",
+            "a": [
+              "attivita|Walking safari||South Luangwa"
+            ]
+          },
+          {
+            "t": "South Luangwa",
+            "a": [
+              "attivita|Game drive||South Luangwa"
+            ]
+          },
+          {
+            "t": "South Luangwa",
+            "a": [
+              "attivita|Game drive||South Luangwa"
+            ]
+          },
+          {
+            "t": "Lower Zambezi",
+            "a": [
+              "volo|Transfer to the Lower Zambezi||Lower Zambezi",
+              "alloggio|Camp on the Zambezi||Lower Zambezi",
+              "attivita|Canoeing among hippos and elephants||Lower Zambezi"
+            ]
+          },
+          {
+            "t": "Lower Zambezi",
+            "a": [
+              "attivita|Tiger fishing||Lower Zambezi"
+            ]
+          },
+          {
+            "t": "Lower Zambezi",
+            "a": [
+              "attivita|Game drive||Lower Zambezi"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Walking safari",
+        "days": 8,
+        "route": "Lusaka (1) → South Luangwa (6)",
+        "description": "The cradle of the walking safari: leopards and seasonal camps on the Luangwa River.",
+        "plan": [
+          {
+            "t": "Arrival in Lusaka",
+            "a": [
+              "volo|Flight to Lusaka||",
+              "alloggio|Hotel in Lusaka||Lusaka"
+            ]
+          },
+          {
+            "t": "South Luangwa",
+            "a": [
+              "volo|Transfer to South Luangwa||South Luangwa",
+              "alloggio|Seasonal camp||South Luangwa",
+              "attivita|Game drive||South Luangwa"
+            ]
+          },
+          {
+            "t": "Walking safari",
+            "a": [
+              "attivita|Walking safari between camps||South Luangwa"
+            ]
+          },
+          {
+            "t": "Walking safari",
+            "a": [
+              "attivita|Walking safari||South Luangwa"
+            ]
+          },
+          {
+            "t": "Walking safari",
+            "a": [
+              "attivita|Night drive||South Luangwa"
+            ]
+          },
+          {
+            "t": "Walking safari",
+            "a": [
+              "attivita|Walking safari||South Luangwa"
+            ]
+          },
+          {
+            "t": "Walking safari",
+            "a": [
+              "attivita|Game drive||South Luangwa"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Falls and Zambezi",
+        "days": 7,
+        "route": "Livingstone (3) → Lower Zambezi (3)",
+        "description": "Victoria Falls and canoeing among hippos and elephants.",
+        "plan": [
+          {
+            "t": "Arrival in Livingstone",
+            "a": [
+              "volo|Flight to Livingstone||",
+              "alloggio|Lodge||Livingstone",
+              "attivita|Sunset cruise||Livingstone"
+            ]
+          },
+          {
+            "t": "Livingstone",
+            "a": [
+              "attivita|Victoria Falls||Livingstone"
+            ]
+          },
+          {
+            "t": "Livingstone",
+            "a": [
+              "attivita|Rafting or helicopter||Livingstone"
+            ]
+          },
+          {
+            "t": "Lower Zambezi",
+            "a": [
+              "volo|Transfer to the Lower Zambezi||Lower Zambezi",
+              "alloggio|Camp on the river||Lower Zambezi",
+              "attivita|Canoeing||Lower Zambezi"
+            ]
+          },
+          {
+            "t": "Lower Zambezi",
+            "a": [
+              "attivita|Game drive||Lower Zambezi"
+            ]
+          },
+          {
+            "t": "Lower Zambezi",
+            "a": [
+              "attivita|Boat trip||Lower Zambezi"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "A visa is required (the KAZA Univisa also covers Zambia and Zimbabwe).",
+      "Many seasonal camps: check opening dates.",
+      "Malaria prophylaxis recommended.",
+      "Combines well with Botswana, Zimbabwe and Malawi."
+    ]
+  },
+  "ZW": {
+    "moreDescription": [
+      "Zimbabwe offers the widest view of Victoria Falls, excellent parks such as Hwange (large herds of elephants) and Mana Pools (walking and canoe safaris among elephants), Lake Kariba and the ruins of Great Zimbabwe. Its guides are among the best in Africa. The dry season from May to October is best for wildlife."
+    ],
+    "areas": [
+      {
+        "name": "Victoria Falls",
+        "description": "The rainforest trail in front of the falls, activities on the Zambezi and the famous colonial hotel.",
+        "highlights": [
+          "Victoria Falls",
+          "Rainforest",
+          "Sunset cruise",
+          "Victoria Falls Hotel"
+        ],
+        "seasons": "BBOOOOOOBDDB",
+        "seasonNote": "Maximum spray from March to May; in October–November the falls are lower but the rocks are visible."
+      },
+      {
+        "name": "Hwange",
+        "description": "The country's largest park, with thousands of elephants around the waterholes.",
+        "highlights": [
+          "Elephants",
+          "Waterholes",
+          "Wild dogs"
+        ],
+        "seasons": "DDDBOOOOOOBD",
+        "seasonNote": "July to October is ideal."
+      },
+      {
+        "name": "Mana Pools and Kariba",
+        "description": "Walking safaris and canoeing on the Zambezi, houseboats on Lake Kariba.",
+        "highlights": [
+          "Mana Pools",
+          "Canoeing",
+          "Lake Kariba",
+          "Matusadona"
+        ],
+        "seasons": "XXXDBOOOOODX",
+        "seasonNote": "Mana Pools is open roughly from April to November."
+      },
+      {
+        "name": "Great Zimbabwe and Matobo",
+        "description": "The ruins of the medieval city that gave the country its name, and the Matobo Hills with rhinos and rock paintings.",
+        "highlights": [
+          "Great Zimbabwe",
+          "Matobo",
+          "Rhinos"
+        ],
+        "seasons": "BBBOOOOOOBBB",
+        "seasonNote": "Can be visited all year round."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Walk at the falls",
+        "description": "The trail with 16 viewpoints."
+      },
+      {
+        "name": "Canoeing in Mana Pools",
+        "description": "Among hippos and elephants on the Zambezi."
+      },
+      {
+        "name": "Walking safari with the best guides",
+        "description": "Zimbabwe's professional guides are legendary."
+      },
+      {
+        "name": "Rafting on the Zambezi",
+        "description": "Grade 5 rapids below the falls, from August to December."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Falls and Hwange",
+        "days": 6,
+        "route": "Victoria Falls (2) → Hwange (3)",
+        "description": "June to October.",
+        "plan": [
+          {
+            "t": "Arrival in Victoria Falls",
+            "a": [
+              "volo|Flight to Victoria Falls||",
+              "alloggio|Hotel at the falls||Victoria Falls",
+              "attivita|Sunset cruise||Victoria Falls"
+            ]
+          },
+          {
+            "t": "Victoria Falls",
+            "a": [
+              "attivita|Visit to the falls||Victoria Falls"
+            ]
+          },
+          {
+            "t": "Hwange",
+            "a": [
+              "transfer|Transfer to Hwange||Hwange",
+              "alloggio|Lodge in Hwange||Hwange",
+              "attivita|Waterhole||Hwange"
+            ]
+          },
+          {
+            "t": "Hwange",
+            "a": [
+              "attivita|Large herds of elephants||Hwange"
+            ]
+          },
+          {
+            "t": "Hwange",
+            "a": [
+              "attivita|Game drive||Hwange"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Complete Zimbabwe",
+        "days": 10,
+        "route": "Victoria Falls (2) → Hwange (3) → Mana Pools (3) → Harare (1)",
+        "description": "For safari enthusiasts.",
+        "plan": [
+          {
+            "t": "Arrival in Victoria Falls",
+            "a": [
+              "volo|Flight to Victoria Falls||",
+              "alloggio|Hotel||Victoria Falls",
+              "attivita|Sunset cruise||Victoria Falls"
+            ]
+          },
+          {
+            "t": "Victoria Falls",
+            "a": [
+              "attivita|The falls||Victoria Falls"
+            ]
+          },
+          {
+            "t": "Hwange",
+            "a": [
+              "transfer|Transfer to Hwange||Hwange",
+              "alloggio|Lodge||Hwange",
+              "attivita|Elephants||Hwange"
+            ]
+          },
+          {
+            "t": "Hwange",
+            "a": [
+              "attivita|Game drive||Hwange"
+            ]
+          },
+          {
+            "t": "Hwange",
+            "a": [
+              "attivita|Walking safari||Hwange"
+            ]
+          },
+          {
+            "t": "Mana Pools",
+            "a": [
+              "volo|Transfer to Mana Pools||Mana Pools",
+              "alloggio|Camp in Mana Pools||Mana Pools",
+              "attivita|Canoeing on the Zambezi||Mana Pools"
+            ]
+          },
+          {
+            "t": "Mana Pools",
+            "a": [
+              "attivita|Walking safari||Mana Pools"
+            ]
+          },
+          {
+            "t": "Mana Pools",
+            "a": [
+              "attivita|Elephants standing on their hind legs||Mana Pools"
+            ]
+          },
+          {
+            "t": "Harare",
+            "a": [
+              "volo|Transfer to Harare||Harare",
+              "alloggio|Hotel in Harare||Harare"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Mana Pools and Kariba",
+        "days": 8,
+        "route": "Harare (1) → Lake Kariba (2) → Mana Pools (4)",
+        "description": "Zimbabwe's wildest safari, with canoeing on the Zambezi.",
+        "plan": [
+          {
+            "t": "Arrival in Harare",
+            "a": [
+              "volo|Flight to Harare||",
+              "alloggio|Hotel||Harare"
+            ]
+          },
+          {
+            "t": "Lake Kariba",
+            "a": [
+              "volo|Transfer to Lake Kariba||Lake Kariba",
+              "alloggio|Lodge on the lake||Lake Kariba",
+              "attivita|Sunset on the lake||Lake Kariba"
+            ]
+          },
+          {
+            "t": "Lake Kariba",
+            "a": [
+              "traghetto|Boat among the submerged trees||Lake Kariba"
+            ]
+          },
+          {
+            "t": "Mana Pools",
+            "a": [
+              "volo|Transfer to Mana Pools||Mana Pools",
+              "alloggio|Camp||Mana Pools",
+              "attivita|Game drive||Mana Pools"
+            ]
+          },
+          {
+            "t": "Mana Pools",
+            "a": [
+              "attivita|Canoeing on the Zambezi||Mana Pools"
+            ]
+          },
+          {
+            "t": "Mana Pools",
+            "a": [
+              "attivita|Walking safari||Mana Pools"
+            ]
+          },
+          {
+            "t": "Mana Pools",
+            "a": [
+              "attivita|Game drive||Mana Pools"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Visa on arrival or KAZA Univisa.",
+      "Cash (US dollars in small notes) is often essential.",
+      "Malaria prophylaxis recommended.",
+      "The falls are easily combined with a day trip to Chobe (Botswana)."
+    ]
+  },
+  "MW": {
+    "moreDescription": [
+      "Malawi, 'the warm heart of Africa', is a small, welcoming country dominated by Lake Malawi, with beaches, villages and colourful fish (cichlids). Liwonde and Majete offer Big Five safaris thanks to wildlife reintroduction; Mount Mulanje and the Zomba Plateau are perfect for trekking. It combines well with Zambia. Dry season from May to October."
+    ],
+    "areas": [
+      {
+        "name": "Lake Malawi (Cape Maclear, Likoma)",
+        "description": "Beaches, kayaking and snorkelling in the UNESCO-listed lake, and islands such as Likoma and Mumbo.",
+        "highlights": [
+          "Cape Maclear",
+          "Likoma Island",
+          "Mumbo Island",
+          "Cichlids"
+        ],
+        "seasons": "DDDBOOOOOOBD",
+        "seasonNote": "May to October; September–November is hot with clearer water."
+      },
+      {
+        "name": "Liwonde and Majete",
+        "description": "Boat and 4x4 safaris on the Shire River with elephants, hippos and rhinos.",
+        "highlights": [
+          "Shire River",
+          "Rhinos",
+          "Elephants"
+        ],
+        "seasons": "DDDBOOOOOOBD",
+        "seasonNote": "June to October."
+      },
+      {
+        "name": "Mountains (Mulanje, Zomba, Nyika)",
+        "description": "Trekking on the Mulanje Massif, the Zomba Plateau and the Nyika grasslands.",
+        "highlights": [
+          "Mulanje",
+          "Zomba",
+          "Nyika"
+        ],
+        "seasons": "DDDBOOOOOBDD",
+        "seasonNote": "May to October."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Kayaking on the lake",
+        "description": "Among the islands of Lake Malawi National Park."
+      },
+      {
+        "name": "Boat safari in Liwonde",
+        "description": "Along the Shire River."
+      },
+      {
+        "name": "Trekking on Mulanje",
+        "description": "Several days between mountain huts."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Lake and safari",
+        "days": 9,
+        "route": "Lilongwe (1) → Liwonde (2) → Cape Maclear (3) → Mumbo (2)",
+        "description": "May to October.",
+        "plan": [
+          {
+            "t": "Arrival in Lilongwe",
+            "a": [
+              "volo|Flight to Lilongwe||",
+              "alloggio|Hotel||Lilongwe"
+            ]
+          },
+          {
+            "t": "Liwonde",
+            "a": [
+              "transfer|Transfer to Liwonde||Liwonde",
+              "alloggio|Lodge on the Shire River||Liwonde",
+              "attivita|Boat trip among hippos and elephants||Liwonde"
+            ]
+          },
+          {
+            "t": "Liwonde",
+            "a": [
+              "attivita|Rhinos and game drive||Liwonde"
+            ]
+          },
+          {
+            "t": "Cape Maclear",
+            "a": [
+              "transfer|Transfer to Cape Maclear||Cape Maclear",
+              "alloggio|Lodge on Lake Malawi||Cape Maclear",
+              "attivita|Beach||Cape Maclear"
+            ]
+          },
+          {
+            "t": "Cape Maclear",
+            "a": [
+              "attivita|Snorkelling with cichlids||Cape Maclear"
+            ]
+          },
+          {
+            "t": "Cape Maclear",
+            "a": [
+              "attivita|Kayaking||Cape Maclear"
+            ]
+          },
+          {
+            "t": "Mumbo",
+            "a": [
+              "traghetto|Transfer to Mumbo||Mumbo",
+              "alloggio|Island eco-camp||Mumbo",
+              "attivita|Desert island||Mumbo"
+            ]
+          },
+          {
+            "t": "Mumbo",
+            "a": [
+              "attivita|Relaxation and snorkelling||Mumbo"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Zambia and Malawi",
+        "days": 11,
+        "route": "South Luangwa (4) → Lilongwe → Lake Malawi (5)",
+        "description": "Safari and lake.",
+        "plan": [
+          {
+            "t": "Arrival in South Luangwa",
+            "a": [
+              "volo|Flight to Mfuwe via Lusaka||",
+              "alloggio|Camp in the park||South Luangwa",
+              "attivita|Game drive||South Luangwa"
+            ]
+          },
+          {
+            "t": "South Luangwa",
+            "a": [
+              "attivita|Walking safari||South Luangwa"
+            ]
+          },
+          {
+            "t": "South Luangwa",
+            "a": [
+              "attivita|Night drive||South Luangwa"
+            ]
+          },
+          {
+            "t": "South Luangwa",
+            "a": [
+              "attivita|Game drive||South Luangwa"
+            ]
+          },
+          {
+            "t": "Lilongwe",
+            "a": [
+              "transfer|Transfer to Lilongwe||Lilongwe",
+              "alloggio|Hotel||Lilongwe",
+              "attivita|Mchinji border crossing||Lilongwe"
+            ]
+          },
+          {
+            "t": "Lake Malawi",
+            "a": [
+              "transfer|Transfer to Lake Malawi||Lake Malawi",
+              "alloggio|Lodge on the lake||Lake Malawi",
+              "attivita|Beach||Lake Malawi"
+            ]
+          },
+          {
+            "t": "Lake Malawi",
+            "a": [
+              "attivita|Snorkelling||Lake Malawi"
+            ]
+          },
+          {
+            "t": "Lake Malawi",
+            "a": [
+              "attivita|Kayaking||Lake Malawi"
+            ]
+          },
+          {
+            "t": "Lake Malawi",
+            "a": [
+              "attivita|Villages||Lake Malawi"
+            ]
+          },
+          {
+            "t": "Lake Malawi",
+            "a": [
+              "attivita|Relaxation||Lake Malawi"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Malawi for families",
+        "days": 8,
+        "route": "Lilongwe (1) → Majete (3) → Lake Malawi (3)",
+        "description": "A reserve with recovering Big Five and freshwater beaches: a quiet, welcoming Africa.",
+        "plan": [
+          {
+            "t": "Arrival in Lilongwe",
+            "a": [
+              "volo|Flight to Lilongwe||",
+              "alloggio|Hotel||Lilongwe"
+            ]
+          },
+          {
+            "t": "Majete",
+            "a": [
+              "transfer|Transfer to Majete||Majete",
+              "alloggio|Lodge in Majete||Majete",
+              "attivita|Game drive||Majete"
+            ]
+          },
+          {
+            "t": "Majete",
+            "a": [
+              "attivita|Big Five in a quiet reserve||Majete"
+            ]
+          },
+          {
+            "t": "Majete",
+            "a": [
+              "attivita|Boat trip on the Shire River||Majete"
+            ]
+          },
+          {
+            "t": "Lake Malawi",
+            "a": [
+              "transfer|Transfer to Lake Malawi||Lake Malawi",
+              "alloggio|Family lodge||Lake Malawi",
+              "attivita|Beach||Lake Malawi"
+            ]
+          },
+          {
+            "t": "Lake Malawi",
+            "a": [
+              "attivita|Kayaking||Lake Malawi"
+            ]
+          },
+          {
+            "t": "Lake Malawi",
+            "a": [
+              "attivita|Snorkelling||Lake Malawi"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Check the entry rules (visa exemption or online visa).",
+      "Malaria prophylaxis recommended.",
+      "Simple but welcoming properties: great for responsible travellers."
+    ]
+  },
+  "MZ": {
+    "moreDescription": [
+      "Mozambique has over 2,500 km of Indian Ocean coastline with islands and coral reefs: the Bazaruto Archipelago, UNESCO-listed Mozambique Island, the Quirimbas, and Tofo with whale sharks and manta rays. It is an excellent beach extension after a safari in South Africa. The best season runs from May to November; from January to March there is a risk of cyclones. The north (Cabo Delgado) has areas that are advised against."
+    ],
+    "experiences": [
+      {
+        "name": "Snorkelling in Bazaruto",
+        "description": "At Two Mile Reef."
+      },
+      {
+        "name": "Whale sharks in Tofo",
+        "description": "Boat trips to swim with whale sharks."
+      },
+      {
+        "name": "Dhow at sunset",
+        "description": "A traditional sailing boat among the islands."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Kruger and Bazaruto",
+        "days": 11,
+        "route": "Johannesburg (1) → Kruger (3) → Vilanculos and Bazaruto (6)",
+        "description": "Safari and beach, May to November.",
+        "plan": [
+          {
+            "t": "Arrival in Johannesburg",
+            "a": [
+              "volo|Flight to Johannesburg||",
+              "alloggio|Hotel||Johannesburg"
+            ]
+          },
+          {
+            "t": "Kruger",
+            "a": [
+              "volo|Transfer to Kruger||Kruger",
+              "alloggio|Lodge in Sabi Sand||Kruger",
+              "attivita|Game drive||Kruger"
+            ]
+          },
+          {
+            "t": "Kruger",
+            "a": [
+              "attivita|Big Five||Kruger"
+            ]
+          },
+          {
+            "t": "Kruger",
+            "a": [
+              "attivita|Walking safari||Kruger"
+            ]
+          },
+          {
+            "t": "Vilanculos",
+            "a": [
+              "volo|Transfer to Vilanculos||Vilanculos",
+              "alloggio|Resort in Vilanculos||Vilanculos",
+              "attivita|Beach||Vilanculos"
+            ]
+          },
+          {
+            "t": "Bazaruto",
+            "a": [
+              "traghetto|Bazaruto Archipelago|Dunes and snorkelling at Two Mile Reef.|Bazaruto"
+            ]
+          },
+          {
+            "t": "Vilanculos",
+            "a": [
+              "attivita|Relaxation||Vilanculos"
+            ]
+          },
+          {
+            "t": "Vilanculos",
+            "a": [
+              "traghetto|Dugongs and manta rays||Vilanculos"
+            ]
+          },
+          {
+            "t": "Vilanculos",
+            "a": [
+              "attivita|Dhow at sunset||Vilanculos"
+            ]
+          },
+          {
+            "t": "Vilanculos",
+            "a": [
+              "attivita|Free day||Vilanculos"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Ilha de Moçambique",
+        "days": 7,
+        "route": "Nampula (1) → Ilha de Moçambique (3) → Nacala (2)",
+        "description": "A UNESCO-listed stone town and bays for snorkelling in the north of the country.",
+        "plan": [
+          {
+            "t": "Arrival in Nampula",
+            "a": [
+              "volo|Flight to Nampula||",
+              "alloggio|Hotel||Nampula"
+            ]
+          },
+          {
+            "t": "Ilha de Moçambique",
+            "a": [
+              "transfer|Transfer to Ilha de Moçambique||Ilha de Moçambique",
+              "alloggio|Hotel in the stone town||Ilha de Moçambique",
+              "attivita|UNESCO stone town||Ilha de Moçambique"
+            ]
+          },
+          {
+            "t": "Ilha",
+            "a": [
+              "attivita|Fortress of São Sebastião||Ilha de Moçambique"
+            ]
+          },
+          {
+            "t": "Ilha",
+            "a": [
+              "traghetto|Goa and Sete Paus islands||Ilha de Moçambique"
+            ]
+          },
+          {
+            "t": "Nacala",
+            "a": [
+              "transfer|Transfer to Nacala||Nacala",
+              "alloggio|Seafront lodge||Nacala",
+              "attivita|Snorkelling||Nacala"
+            ]
+          },
+          {
+            "t": "Nacala",
+            "a": [
+              "attivita|Beach||Nacala"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Quirimbas",
+        "days": 9,
+        "route": "Pemba (1) → Ibo (3) → private Quirimbas islands (4)",
+        "description": "A remote archipelago with luxury lodges; always check the situation in Cabo Delgado province.",
+        "plan": [
+          {
+            "t": "Arrival in Pemba",
+            "a": [
+              "volo|Flight to Pemba||",
+              "alloggio|Hotel||Pemba",
+              "attivita|Check security in Cabo Delgado||Pemba"
+            ]
+          },
+          {
+            "t": "Ibo",
+            "a": [
+              "volo|Transfer to Ibo||Ibo",
+              "alloggio|Lodge in Ibo||Ibo",
+              "attivita|Fort of São João||Ibo"
+            ]
+          },
+          {
+            "t": "Ibo",
+            "a": [
+              "attivita|Ibo silversmiths||Ibo"
+            ]
+          },
+          {
+            "t": "Ibo",
+            "a": [
+              "traghetto|Sandbank||Ibo"
+            ]
+          },
+          {
+            "t": "Quirimbas",
+            "a": [
+              "volo|Transfer to the Quirimbas||Quirimbas",
+              "alloggio|Private island lodge||Quirimbas",
+              "attivita|Beach||Quirimbas"
+            ]
+          },
+          {
+            "t": "Quirimbas",
+            "a": [
+              "attivita|Diving||Quirimbas"
+            ]
+          },
+          {
+            "t": "Quirimbas",
+            "a": [
+              "attivita|Relaxation||Quirimbas"
+            ]
+          },
+          {
+            "t": "Quirimbas",
+            "a": [
+              "attivita|Dhow||Quirimbas"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Check the entry rules (exemption or e-visa).",
+      "The north (Cabo Delgado) has areas advised against: check viaggiaresicuri.it.",
+      "Malaria prophylaxis recommended.",
+      "Risk of cyclones from January to March."
+    ],
+    "areas": [
+      {
+        "name": "Bazaruto and Vilanculos",
+        "description": "Islands of dunes and turquoise lagoons with luxury resorts, dugongs and traditional sailing boats.",
+        "highlights": [
+          "Bazaruto",
+          "Benguerra",
+          "Dhow",
+          "Dugongs"
+        ],
+        "seasons": "DDDBOOOOOOOB",
+        "seasonNote": "May to November; January–March is hot with cyclones."
+      },
+      {
+        "name": "Tofo and Inhambane",
+        "description": "Beaches and diving with whale sharks and manta rays all year round.",
+        "highlights": [
+          "Whale sharks",
+          "Manta rays",
+          "Tofo"
+        ],
+        "seasons": "BDDBOOOOOOOB",
+        "seasonNote": "Humpback whales from July to October."
+      },
+      {
+        "name": "North (Mozambique Island, Quirimbas)",
+        "description": "The UNESCO-listed colonial town and the Quirimbas archipelago.",
+        "highlights": [
+          "Mozambique Island",
+          "Quirimbas",
+          "Ibo"
+        ],
+        "seasons": "DDDBOOOOOOOB",
+        "seasonNote": "May to November; check security in Cabo Delgado."
+      },
+      {
+        "name": "Maputo",
+        "description": "The capital with colonial architecture and the fish market.",
+        "highlights": [
+          "Railway station",
+          "Fish market",
+          "Inhaca"
+        ],
+        "seasons": "BBBBOOOOOOBB",
+        "seasonNote": "All year round."
+      }
+    ]
+  },
+  "LS": {
+    "moreDescription": [
+      "Lesotho is the 'kingdom in the sky', a country lying entirely above 1,000 metres and surrounded by South Africa: mountains, Basotho villages, ponies, the Maletsunyane Falls and Sani Pass, one of the most spectacular roads in Africa. It is often visited as a detour from a trip to South Africa (Drakensberg). Green in the southern summer; snow and skiing at Afriski in winter."
+    ],
+    "areas": [
+      {
+        "name": "Mountains (Sani Pass, Maletsunyane)",
+        "description": "Sani Pass by 4x4 with the highest pub in Africa, the Maletsunyane Falls and Katse Dam.",
+        "highlights": [
+          "Sani Pass",
+          "Maletsunyane",
+          "Katse Dam",
+          "Afriski"
+        ],
+        "seasons": "OOOBBBBBBOOO",
+        "seasonNote": "Green from September to April; snow and cold from June to August."
+      },
+      {
+        "name": "Maseru and Thaba Bosiu",
+        "description": "The capital and King Moshoeshoe's sacred mountain.",
+        "highlights": [
+          "Thaba Bosiu",
+          "Cultural village"
+        ],
+        "seasons": "OOOBBBBBBOOO",
+        "seasonNote": "All year round."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Sani Pass by 4x4",
+        "description": "From South Africa's Drakensberg to Lesotho."
+      },
+      {
+        "name": "Pony trekking",
+        "description": "On horseback between Basotho villages."
+      },
+      {
+        "name": "Abseiling at Maletsunyane",
+        "description": "One of the longest commercial abseils in the world."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Drakensberg and Lesotho",
+        "days": 4,
+        "route": "Underberg (1) → Sani Pass → Lesotho (2)",
+        "description": "A detour from a South Africa tour.",
+        "plan": [
+          {
+            "t": "Underberg",
+            "a": [
+              "transfer|Arrival in Underberg from Durban||Underberg",
+              "alloggio|Lodge||Underberg"
+            ]
+          },
+          {
+            "t": "Sani Pass",
+            "a": [
+              "transfer|Sani Pass by 4x4||Sani Pass",
+              "attivita|Highest pub in Africa||Sani Pass",
+              "alloggio|Lodge in Lesotho||Lesotho"
+            ]
+          },
+          {
+            "t": "Lesotho",
+            "a": [
+              "attivita|Basotho villages and ponies||Lesotho"
+            ]
+          },
+          {
+            "t": "Return",
+            "a": [
+              "transfer|Return to Durban||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Lesotho on horseback",
+        "days": 7,
+        "route": "Maseru (1) → Malealea (3) → Semonkong (2)",
+        "description": "Basotho ponies, rock paintings and the Maletsunyane Falls, among the highest in Africa.",
+        "plan": [
+          {
+            "t": "Arrival in Maseru",
+            "a": [
+              "volo|Flight to Maseru via Johannesburg||",
+              "alloggio|Hotel||Maseru"
+            ]
+          },
+          {
+            "t": "Malealea",
+            "a": [
+              "transfer|Transfer to Malealea||Malealea",
+              "alloggio|Lodge in Malealea||Malealea",
+              "attivita|Basotho ponies||Malealea"
+            ]
+          },
+          {
+            "t": "Malealea",
+            "a": [
+              "attivita|Rock paintings||Malealea"
+            ]
+          },
+          {
+            "t": "Malealea",
+            "a": [
+              "attivita|Waterfall||Malealea"
+            ]
+          },
+          {
+            "t": "Semonkong",
+            "a": [
+              "transfer|Transfer to Semonkong||Semonkong",
+              "alloggio|Lodge||Semonkong",
+              "attivita|Maletsunyane Falls||Semonkong"
+            ]
+          },
+          {
+            "t": "Semonkong",
+            "a": [
+              "attivita|Abseiling||Semonkong"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "South Africa and Lesotho",
+        "days": 11,
+        "route": "Johannesburg (1) → Drakensberg (2) → Sani Pass and Lesotho (2) → Durban (2) → Hluhluwe (3)",
+        "description": "Mountains, the Indian Ocean and safari in KwaZulu-Natal.",
+        "plan": [
+          {
+            "t": "Arrival in Johannesburg",
+            "a": [
+              "volo|Flight to Johannesburg||",
+              "alloggio|Hotel||Johannesburg"
+            ]
+          },
+          {
+            "t": "Drakensberg",
+            "a": [
+              "transfer|Transfer to the Drakensberg||Drakensberg",
+              "alloggio|Lodge||Drakensberg",
+              "attivita|Amphitheatre||Drakensberg"
+            ]
+          },
+          {
+            "t": "Drakensberg",
+            "a": [
+              "attivita|San rock paintings||Drakensberg"
+            ]
+          },
+          {
+            "t": "Lesotho",
+            "a": [
+              "transfer|Transfer to Lesotho||Lesotho",
+              "alloggio|Lodge||Lesotho",
+              "attivita|Sani Pass||Lesotho"
+            ]
+          },
+          {
+            "t": "Lesotho",
+            "a": [
+              "attivita|Villages||Lesotho"
+            ]
+          },
+          {
+            "t": "Durban",
+            "a": [
+              "transfer|Transfer to Durban||Durban",
+              "alloggio|Seafront hotel||Durban",
+              "attivita|Golden Mile||Durban"
+            ]
+          },
+          {
+            "t": "Durban",
+            "a": [
+              "attivita|Indian market||Durban"
+            ]
+          },
+          {
+            "t": "Hluhluwe",
+            "a": [
+              "transfer|Transfer to Hluhluwe||Hluhluwe",
+              "alloggio|Lodge||Hluhluwe",
+              "attivita|Rhinos||Hluhluwe"
+            ]
+          },
+          {
+            "t": "Hluhluwe",
+            "a": [
+              "attivita|Game drive||Hluhluwe"
+            ]
+          },
+          {
+            "t": "St Lucia",
+            "a": [
+              "traghetto|iSimangaliso estuary||St Lucia"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for short stays.",
+      "Sani Pass requires a 4x4: an organised tour is best.",
+      "Check that the South African car hire allows entry into Lesotho."
+    ]
+  },
+  "SZ": {
+    "moreDescription": [
+      "Eswatini (formerly Swaziland) is a small kingdom between South Africa and Mozambique, with nature reserves (Hlane, Mkhaya, Mlilwane), a living traditional culture with royal ceremonies, and crafts. It combines easily with Kruger and KwaZulu-Natal. The dry season (May–September) is ideal for safaris."
+    ],
+    "areas": [
+      {
+        "name": "Reserves (Hlane, Mkhaya, Mlilwane)",
+        "description": "Safaris with rhinos, elephants and lions in Hlane; black rhinos in Mkhaya; trekking and mountain biking in Mlilwane.",
+        "highlights": [
+          "Hlane",
+          "Mkhaya",
+          "Mlilwane"
+        ],
+        "seasons": "BBBBOOOOOBBB",
+        "seasonNote": "May to September is ideal."
+      },
+      {
+        "name": "Ezulwini Valley",
+        "description": "The 'valley of heaven' with cultural villages, craft markets and the Ngwenya glass factory.",
+        "highlights": [
+          "Cultural village",
+          "Ngwenya Glass",
+          "Markets"
+        ],
+        "seasons": "BBBBOOOOOBBB",
+        "seasonNote": "All year round; the Umhlanga reed dance in late August–September."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Rhino safari in Mkhaya",
+        "description": "On foot and by 4x4."
+      },
+      {
+        "name": "Umhlanga",
+        "description": "The reed dance between August and September."
+      },
+      {
+        "name": "Crafts",
+        "description": "Glass, candles and textiles."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Kruger and Eswatini",
+        "days": 6,
+        "route": "Kruger (3) → Eswatini (2)",
+        "description": "Combined with a trip to South Africa.",
+        "plan": [
+          {
+            "t": "Arrival in Kruger",
+            "a": [
+              "volo|Flight to Nelspruit||",
+              "alloggio|Lodge||Kruger",
+              "attivita|Game drive||Kruger"
+            ]
+          },
+          {
+            "t": "Kruger",
+            "a": [
+              "attivita|Big Five||Kruger"
+            ]
+          },
+          {
+            "t": "Kruger",
+            "a": [
+              "attivita|Safari||Kruger"
+            ]
+          },
+          {
+            "t": "Eswatini",
+            "a": [
+              "transfer|Transfer to Eswatini||Eswatini",
+              "alloggio|Lodge in Mlilwane||Eswatini",
+              "attivita|Cultural village||Eswatini"
+            ]
+          },
+          {
+            "t": "Eswatini",
+            "a": [
+              "attivita|Markets and Ngwenya candles||Eswatini"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Cultural Eswatini",
+        "days": 4,
+        "route": "Mbabane (1) → Ezulwini (2)",
+        "description": "The Umhlanga festival in late August, traditional villages and Mlilwane reserve.",
+        "plan": [
+          {
+            "t": "Arrival in Mbabane",
+            "a": [
+              "volo|Flight to Manzini via Johannesburg||",
+              "alloggio|Hotel||Mbabane"
+            ]
+          },
+          {
+            "t": "Ezulwini",
+            "a": [
+              "transfer|Transfer to Ezulwini||Ezulwini",
+              "alloggio|Lodge||Ezulwini",
+              "attivita|Cultural village||Ezulwini"
+            ]
+          },
+          {
+            "t": "Ezulwini",
+            "a": [
+              "attivita|Mlilwane by bike||Ezulwini"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "South Africa, Eswatini and Mozambique",
+        "days": 13,
+        "route": "Johannesburg (1) → Kruger (3) → Eswatini (2) → Maputo (1) → Tofo (5)",
+        "description": "Safari, the kingdom of Eswatini and Mozambique's coast with whale sharks.",
+        "plan": [
+          {
+            "t": "Arrival in Johannesburg",
+            "a": [
+              "volo|Flight to Johannesburg||",
+              "alloggio|Hotel||Johannesburg"
+            ]
+          },
+          {
+            "t": "Kruger",
+            "a": [
+              "transfer|Transfer to Kruger||Kruger",
+              "alloggio|Lodge||Kruger",
+              "attivita|Game drive||Kruger"
+            ]
+          },
+          {
+            "t": "Kruger",
+            "a": [
+              "attivita|Safari||Kruger"
+            ]
+          },
+          {
+            "t": "Kruger",
+            "a": [
+              "attivita|Safari||Kruger"
+            ]
+          },
+          {
+            "t": "Eswatini",
+            "a": [
+              "transfer|Transfer to Eswatini||Eswatini",
+              "alloggio|Lodge||Eswatini",
+              "attivita|Swazi culture||Eswatini"
+            ]
+          },
+          {
+            "t": "Eswatini",
+            "a": [
+              "attivita|Hlane and rhinos||Eswatini"
+            ]
+          },
+          {
+            "t": "Maputo",
+            "a": [
+              "transfer|Transfer to Maputo||Maputo",
+              "alloggio|Hotel||Maputo",
+              "attivita|City||Maputo"
+            ]
+          },
+          {
+            "t": "Tofo",
+            "a": [
+              "transfer|Transfer to Tofo||Tofo",
+              "alloggio|Lodge||Tofo",
+              "attivita|Beach||Tofo"
+            ]
+          },
+          {
+            "t": "Tofo",
+            "a": [
+              "traghetto|Whale sharks||Tofo"
+            ]
+          },
+          {
+            "t": "Tofo",
+            "a": [
+              "attivita|Diving with manta rays||Tofo"
+            ]
+          },
+          {
+            "t": "Tofo",
+            "a": [
+              "attivita|Relaxation||Tofo"
+            ]
+          },
+          {
+            "t": "Tofo",
+            "a": [
+              "attivita|Beach||Tofo"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for short stays.",
+      "Check that the South African car hire allows crossing the border.",
+      "An absolute monarchy: respect traditions and ceremonies."
+    ]
+  },
+  "KM": {
+    "moreDescription": [
+      "The Comoros are a volcanic archipelago between Madagascar and Mozambique, authentic and with little tourism: Mount Karthala, Mohéli Marine Park with turtles and whales, beaches and the scents of ylang-ylang and vanilla. Simple accommodation. The best time is from May to October."
+    ],
+    "areas": [
+      {
+        "name": "Grande Comore (Ngazidja)",
+        "description": "The capital Moroni, Mount Karthala and beaches such as Itsandra.",
+        "highlights": [
+          "Moroni",
+          "Karthala",
+          "Itsandra",
+          "Lac Salé"
+        ],
+        "seasons": "DDDBOOOOOOBD",
+        "seasonNote": "May to October; January–March brings rain and cyclones."
+      },
+      {
+        "name": "Mohéli and Anjouan",
+        "description": "Mohéli Marine Park with turtles and humpback whales; Anjouan with ylang-ylang plantations.",
+        "highlights": [
+          "Mohéli Marine Park",
+          "Turtles",
+          "Humpback whales",
+          "Anjouan"
+        ],
+        "seasons": "DDDBOOOOOOBD",
+        "seasonNote": "Whales from July to October."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Turtles on Mohéli",
+        "description": "Night-time egg-laying on the beaches."
+      },
+      {
+        "name": "Trekking on Karthala",
+        "description": "Two days up to the crater."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Comoros",
+        "days": 8,
+        "route": "Grande Comore (3) → Mohéli (4)",
+        "description": "For travellers in search of authentic islands.",
+        "plan": [
+          {
+            "t": "Arrival in Moroni",
+            "a": [
+              "volo|Flight to Moroni||",
+              "alloggio|Hotel||Moroni",
+              "attivita|Medina||Moroni"
+            ]
+          },
+          {
+            "t": "Grande Comore",
+            "a": [
+              "attivita|Mount Karthala||Grande Comore"
+            ]
+          },
+          {
+            "t": "Grande Comore",
+            "a": [
+              "attivita|Salt lake and beaches||Grande Comore"
+            ]
+          },
+          {
+            "t": "Mohéli",
+            "a": [
+              "volo|Transfer to Mohéli||Mohéli",
+              "alloggio|Eco-lodge||Mohéli",
+              "attivita|Marine park||Mohéli"
+            ]
+          },
+          {
+            "t": "Mohéli",
+            "a": [
+              "attivita|Turtles||Mohéli"
+            ]
+          },
+          {
+            "t": "Mohéli",
+            "a": [
+              "traghetto|Whales (seasonal)||Mohéli"
+            ]
+          },
+          {
+            "t": "Mohéli",
+            "a": [
+              "attivita|Relaxation||Mohéli"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Comoros and Mayotte",
+        "days": 9,
+        "route": "Grande Comore (3) → Anjouan (2) → Mayotte (3)",
+        "description": "Mount Karthala, ylang-ylang plantations and the Mayotte lagoon.",
+        "plan": [
+          {
+            "t": "Arrival in Moroni",
+            "a": [
+              "volo|Flight to Moroni||",
+              "alloggio|Hotel||Moroni"
+            ]
+          },
+          {
+            "t": "Grande Comore",
+            "a": [
+              "attivita|Karthala||Grande Comore"
+            ]
+          },
+          {
+            "t": "Grande Comore",
+            "a": [
+              "attivita|Beaches||Grande Comore"
+            ]
+          },
+          {
+            "t": "Anjouan",
+            "a": [
+              "volo|Transfer to Anjouan||Anjouan",
+              "alloggio|Hotel||Anjouan",
+              "attivita|Ylang-ylang||Anjouan"
+            ]
+          },
+          {
+            "t": "Anjouan",
+            "a": [
+              "attivita|Distilleries||Anjouan"
+            ]
+          },
+          {
+            "t": "Mayotte",
+            "a": [
+              "volo|Transfer to Mayotte||Mayotte",
+              "alloggio|Hotel||Mayotte",
+              "attivita|Lagoon||Mayotte"
+            ]
+          },
+          {
+            "t": "Mayotte",
+            "a": [
+              "traghetto|Dolphins and turtles||Mayotte"
+            ]
+          },
+          {
+            "t": "Mayotte",
+            "a": [
+              "attivita|Snorkelling||Mayotte"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Comoros and Madagascar",
+        "days": 11,
+        "route": "Antananarivo (1) → Nosy Be (5) → Grande Comore (4)",
+        "description": "The sea at Nosy Be with an extension to the spice islands.",
+        "plan": [
+          {
+            "t": "Arrival in Antananarivo",
+            "a": [
+              "volo|Flight to Antananarivo||",
+              "alloggio|Hotel||Antananarivo"
+            ]
+          },
+          {
+            "t": "Nosy Be",
+            "a": [
+              "volo|Transfer to Nosy Be||Nosy Be",
+              "alloggio|Resort||Nosy Be",
+              "attivita|Beach||Nosy Be"
+            ]
+          },
+          {
+            "t": "Nosy Be",
+            "a": [
+              "traghetto|Nosy Komba||Nosy Be"
+            ]
+          },
+          {
+            "t": "Nosy Be",
+            "a": [
+              "traghetto|Nosy Iranja||Nosy Be"
+            ]
+          },
+          {
+            "t": "Nosy Be",
+            "a": [
+              "attivita|Relaxation||Nosy Be"
+            ]
+          },
+          {
+            "t": "Nosy Be",
+            "a": [
+              "attivita|Mont Passot||Nosy Be"
+            ]
+          },
+          {
+            "t": "Grande Comore",
+            "a": [
+              "volo|Transfer to Grande Comore||Grande Comore",
+              "alloggio|Hotel||Grande Comore",
+              "attivita|Moroni||Grande Comore"
+            ]
+          },
+          {
+            "t": "Grande Comore",
+            "a": [
+              "attivita|Karthala||Grande Comore"
+            ]
+          },
+          {
+            "t": "Grande Comore",
+            "a": [
+              "attivita|Beaches||Grande Comore"
+            ]
+          },
+          {
+            "t": "Grande Comore",
+            "a": [
+              "attivita|Relaxation||Grande Comore"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Visa on arrival: check the procedure.",
+      "A Muslim country: covered clothing away from the beaches.",
+      "Irregular domestic connections; simple accommodation."
+    ]
+  }
+}

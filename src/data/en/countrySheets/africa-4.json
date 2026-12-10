@@ -1,0 +1,546 @@
+{
+  "BW": {
+    "tagline": "The Okavango Delta, elephants by the thousand and exclusive safaris.",
+    "description": [
+      "Botswana is one of Africa's most exclusive safari destinations, with a low-impact tourism policy and high-quality lodges.",
+      "The Okavango Delta, a UNESCO World Heritage Site, is explored by mokoro (traditional canoe), on foot and by 4x4 among lions, leopards and wild dogs.",
+      "Chobe National Park is home to one of the largest elephant populations in the world, while the Makgadikgadi Pans and the Kalahari offer lunar landscapes and encounters with meerkats.",
+      "Ideal for high-end safaris of 7–10 days, often combined with Victoria Falls."
+    ],
+    "facts": {
+      "capital": "Gaborone",
+      "languages": "English and Setswana",
+      "currency": "Botswana pula (BWP)",
+      "timezone": "1 hour ahead of Italy (same time during Italian summer time)",
+      "flight": "With a stop in Johannesburg for Maun or Kasane",
+      "bestPeriod": "May–October (dry season)",
+      "climate": "Semi-arid: hot days, cold nights in the southern winter",
+      "plugs": "Type D, G and M, 230 V: a universal adapter is useful",
+      "driving": "Drive on the left; many sandy tracks",
+      "documents": "Passport with at least 2 blank pages; usually no visa needed for tourism. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Okavango Delta",
+        "description": "Mokoro safaris among channels and islands.",
+        "search": "Delta dell'Okavango"
+      },
+      {
+        "name": "Chobe National Park",
+        "description": "Elephants on the river.",
+        "search": "Parco nazionale del Chobe"
+      },
+      {
+        "name": "Makgadikgadi Pans",
+        "description": "Salt flats and meerkats.",
+        "search": "Makgadikgadi"
+      },
+      {
+        "name": "Moremi Game Reserve",
+        "description": "Wildlife in the heart of the delta.",
+        "search": "Riserva di Moremi"
+      },
+      {
+        "name": "Central Kalahari",
+        "description": "The desert of black-maned lions.",
+        "search": "Riserva del Kalahari Centrale"
+      },
+      {
+        "name": "Tsodilo Hills",
+        "description": "San rock art.",
+        "search": "Tsodilo"
+      }
+    ],
+    "gettingAround": [
+      "Charter flights between camps",
+      "4x4 and mokoro safaris",
+      "Self-drive only for experienced travellers"
+    ],
+    "food": [
+      "Seswaa, shredded beef",
+      "Pap, maize porridge",
+      "Grilled meat"
+    ],
+    "tips": [
+      "Soft luggage of max 20 kg on charter flights",
+      "Malaria prophylaxis in the north",
+      "Book camps many months in advance"
+    ]
+  },
+  "ZM": {
+    "tagline": "Victoria Falls, walking safaris and the Zambezi River.",
+    "description": [
+      "Zambia shares Victoria Falls with Zimbabwe, one of the most impressive natural spectacles in the world, which can also be admired from the Devil's Pool in the dry season.",
+      "South Luangwa National Park is the home of the walking safari, with leopards and large herds of elephants; the Lower Zambezi offers canoeing among hippos and crocodiles.",
+      "Kafue, one of the largest parks in Africa, and the Liuwa Plain with the second-largest wildebeest migration complete the trip.",
+      "Ideal for authentic, less crowded safaris, 8–12 days."
+    ],
+    "facts": {
+      "capital": "Lusaka",
+      "languages": "English; Bemba and Nyanja",
+      "currency": "Zambian kwacha (ZMW)",
+      "timezone": "1 hour ahead of Italy (same time during Italian summer time)",
+      "flight": "With one stop to Lusaka or Livingstone",
+      "bestPeriod": "June–October",
+      "climate": "Highland tropical: dry season from May to October",
+      "plugs": "Type C, D and G, 230 V: a universal adapter is useful",
+      "driving": "Drive on the left",
+      "documents": "Passport with blank pages; visa (on arrival or electronic), with the option of a combined KAZA visa for Zimbabwe. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Victoria Falls",
+        "description": "The smoke that thunders.",
+        "search": "Cascate Vittoria"
+      },
+      {
+        "name": "South Luangwa",
+        "description": "The park of walking safaris.",
+        "search": "Parco nazionale di South Luangwa"
+      },
+      {
+        "name": "Lower Zambezi",
+        "description": "Canoeing among hippos.",
+        "search": "Parco nazionale del Basso Zambesi"
+      },
+      {
+        "name": "Kafue",
+        "description": "One of the largest parks in Africa.",
+        "search": "Parco nazionale del Kafue"
+      },
+      {
+        "name": "Devil's Pool",
+        "description": "The pool on the edge of the falls.",
+        "search": "Devil's Pool"
+      },
+      {
+        "name": "Liuwa Plain",
+        "description": "The second wildebeest migration.",
+        "search": "Parco nazionale di Liuwa Plain"
+      }
+    ],
+    "gettingAround": [
+      "Charter flights between parks",
+      "4x4 with guide",
+      "Canoe on the Zambezi"
+    ],
+    "food": [
+      "Nshima, maize porridge",
+      "Lake fish (bream)",
+      "Grilled meat"
+    ],
+    "tips": [
+      "Malaria prophylaxis",
+      "The falls are fullest between February and May",
+      "The KAZA visa is handy for Zimbabwe"
+    ]
+  },
+  "ZW": {
+    "tagline": "Victoria Falls, Hwange and the ruins of Great Zimbabwe.",
+    "description": [
+      "Zimbabwe offers the widest view of Victoria Falls, with trails through the rainforest created by the spray.",
+      "Hwange National Park is home to large herds of elephants, while Lake Kariba and Mana Pools National Park are perfect for boat and walking safaris.",
+      "The ruins of Great Zimbabwe, a medieval stone city and UNESCO World Heritage Site, and the Matobo Hills with their rock art tell an ancient story.",
+      "Ideal for safaris and the falls, 7–10 days, often combined with Botswana and Zambia."
+    ],
+    "facts": {
+      "capital": "Harare",
+      "languages": "English, Shona and Ndebele",
+      "currency": "ZiG and the US dollar, widely used",
+      "timezone": "1 hour ahead of Italy (same time during Italian summer time)",
+      "flight": "With one stop to Victoria Falls or Harare",
+      "bestPeriod": "May–October",
+      "climate": "Highland tropical",
+      "plugs": "Type D and G, 220 V: an adapter is useful",
+      "driving": "Drive on the left",
+      "documents": "Passport with blank pages; visa on arrival or electronic (KAZA also available). Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Victoria Falls",
+        "description": "The view from the Zimbabwean side.",
+        "search": "Cascate Vittoria"
+      },
+      {
+        "name": "Hwange National Park",
+        "description": "Elephants by the thousand.",
+        "search": "Parco nazionale di Hwange"
+      },
+      {
+        "name": "Great Zimbabwe",
+        "description": "The medieval stone city.",
+        "search": "Grande Zimbabwe"
+      },
+      {
+        "name": "Mana Pools",
+        "description": "Walking safaris on the Zambezi.",
+        "search": "Parco nazionale di Mana Pools"
+      },
+      {
+        "name": "Lake Kariba",
+        "description": "Sunsets and houseboats.",
+        "search": "Lago Kariba"
+      },
+      {
+        "name": "Matobo",
+        "description": "Granite hills and rock art.",
+        "search": "Parco nazionale Matobo"
+      }
+    ],
+    "gettingAround": [
+      "Charter and domestic flights",
+      "4x4 with guide",
+      "Houseboats on Kariba"
+    ],
+    "food": [
+      "Sadza, maize porridge",
+      "Grilled meat",
+      "Kapenta fish"
+    ],
+    "tips": [
+      "Cash dollars in small notes",
+      "Malaria prophylaxis",
+      "A raincoat for the falls"
+    ]
+  },
+  "MW": {
+    "tagline": "Lake Malawi, the warm heart of Africa.",
+    "description": [
+      "Malawi is called the warm heart of Africa for the kindness of its people. Lake Malawi, with clear waters and hundreds of species of colourful fish, covers much of the country.",
+      "Cape Maclear and Likoma Island are perfect for snorkelling, kayaking and relaxing on the lake's beaches.",
+      "Liwonde National Park offers boat safaris among hippos and elephants, while the Zomba Plateau and the Mulanje Massif are ideal for trekking.",
+      "Ideal as a relaxing extension to a safari in Zambia or Tanzania."
+    ],
+    "facts": {
+      "capital": "Lilongwe",
+      "languages": "English and Chichewa",
+      "currency": "Malawian kwacha (MWK)",
+      "timezone": "1 hour ahead of Italy (same time during Italian summer time)",
+      "flight": "With one stop to Lilongwe or Blantyre",
+      "bestPeriod": "May–October",
+      "climate": "Tropical with a rainy season from November to April",
+      "plugs": "Type G, 230 V: an adapter is needed",
+      "driving": "Drive on the left",
+      "documents": "Valid passport; Italian citizens usually need no visa for tourist stays. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Lake Malawi",
+        "description": "The lake of colourful cichlids.",
+        "search": "Lago Malawi"
+      },
+      {
+        "name": "Cape Maclear",
+        "description": "Beaches and snorkelling.",
+        "search": "Cape Maclear"
+      },
+      {
+        "name": "Liwonde National Park",
+        "description": "Boat safaris.",
+        "search": "Parco nazionale di Liwonde"
+      },
+      {
+        "name": "Mount Mulanje",
+        "description": "Trekking on the massif.",
+        "search": "Monte Mulanje"
+      },
+      {
+        "name": "Likoma Island",
+        "description": "The cathedral on the lake.",
+        "search": "Likoma"
+      },
+      {
+        "name": "Zomba Plateau",
+        "description": "Views and forests.",
+        "search": "Zomba"
+      }
+    ],
+    "gettingAround": [
+      "Car with driver",
+      "The Ilala ferry on the lake",
+      "Limited domestic flights"
+    ],
+    "food": [
+      "Chambo, lake fish",
+      "Nsima",
+      "Tropical fruit"
+    ],
+    "tips": [
+      "Malaria prophylaxis",
+      "Beware of bilharzia in some parts of the lake",
+      "Cash is useful"
+    ]
+  },
+  "MZ": {
+    "tagline": "Tropical archipelagos, sailing dhows and endless beaches on the Indian Ocean.",
+    "description": [
+      "Mozambique has one of the most beautiful coastlines in Africa, with over 2,500 kilometres of beaches on the Indian Ocean.",
+      "The Bazaruto and Quirimbas archipelagos offer white-sand islands, dugongs, manta rays and charming resorts reached by plane or dhow.",
+      "Mozambique Island, the former colonial capital and a UNESCO World Heritage Site, and Maputo with its Portuguese architecture tell the country's story; Tofo is famous for whale sharks.",
+      "Ideal as a beach extension after a safari in South Africa, 5–8 days; some areas in the north are advised against."
+    ],
+    "facts": {
+      "capital": "Maputo",
+      "languages": "Portuguese",
+      "currency": "Mozambican metical (MZN)",
+      "timezone": "1 hour ahead of Italy (same time during Italian summer time)",
+      "flight": "With one stop (Johannesburg or Lisbon)",
+      "bestPeriod": "May–November",
+      "climate": "Tropical with a humid season and cyclones from December to March",
+      "plugs": "Type C, F and M, 220 V: an adapter is useful",
+      "driving": "Drive on the left",
+      "documents": "Valid passport; usually no visa needed for short stays. Some northern provinces are advised against: check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Bazaruto Archipelago",
+        "description": "Dunes, lagoons and dugongs.",
+        "search": "Arcipelago di Bazaruto"
+      },
+      {
+        "name": "Mozambique Island",
+        "description": "The former colonial capital.",
+        "search": "Isola di Mozambico"
+      },
+      {
+        "name": "Quirimbas",
+        "description": "Remote islands in the north.",
+        "search": "Arcipelago delle Quirimbas"
+      },
+      {
+        "name": "Tofo",
+        "description": "Whale sharks and manta rays.",
+        "search": "Tofo"
+      },
+      {
+        "name": "Maputo",
+        "description": "The railway station and the market.",
+        "search": "Maputo"
+      },
+      {
+        "name": "Vilanculos",
+        "description": "Gateway to Bazaruto.",
+        "search": "Vilanculos"
+      }
+    ],
+    "gettingAround": [
+      "Domestic and charter flights",
+      "Dhows and boats between the islands",
+      "Organised transfers"
+    ],
+    "food": [
+      "Piri piri prawns",
+      "Matapa",
+      "Fish and lobster"
+    ],
+    "tips": [
+      "Check the advised-against areas in the north",
+      "Malaria prophylaxis",
+      "Cash in meticais or rand"
+    ]
+  },
+  "LS": {
+    "tagline": "The kingdom in the sky: mountains, Basotho villages and spectacular passes.",
+    "description": [
+      "Lesotho is a small mountain kingdom entirely surrounded by South Africa, with its lowest point at over 1,400 metres.",
+      "Sani Pass, one of the most spectacular roads in Africa, climbs up from South Africa through dizzying hairpin bends; the Maletsunyane Falls are among the highest on the continent.",
+      "Horseback excursions on Basotho ponies, traditional villages and the Afriski slopes offer unique experiences.",
+      "Ideal as an adventurous extension to a trip to South Africa, 2–4 days."
+    ],
+    "facts": {
+      "capital": "Maseru",
+      "languages": "Sesotho and English",
+      "currency": "Loti (LSL), pegged to the South African rand",
+      "timezone": "1 hour ahead of Italy (same time during Italian summer time)",
+      "flight": "Via Johannesburg, then by car",
+      "bestPeriod": "September–April; winter for snow",
+      "climate": "Mountain: mild summers, cold and snowy winters",
+      "plugs": "Type M, 220 V: an adapter is needed",
+      "driving": "Drive on the left; 4x4 for Sani Pass",
+      "documents": "Valid passport; usually no visa needed for short stays. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Sani Pass",
+        "description": "Dizzying hairpin bends through the mountains.",
+        "search": "Passo di Sani"
+      },
+      {
+        "name": "Maletsunyane Falls",
+        "description": "A drop of almost 200 metres.",
+        "search": "Cascata di Maletsunyane"
+      },
+      {
+        "name": "Thaba Bosiu",
+        "description": "The sacred mountain of the Basotho.",
+        "search": "Thaba Bosiu"
+      },
+      {
+        "name": "Sehlabathebe National Park",
+        "description": "High-altitude landscapes.",
+        "search": "Parco nazionale di Sehlabathebe"
+      },
+      {
+        "name": "Katse Dam",
+        "description": "The great artificial lake.",
+        "search": "Diga di Katse"
+      },
+      {
+        "name": "Afriski",
+        "description": "Skiing in Africa.",
+        "search": "Afriski"
+      }
+    ],
+    "gettingAround": [
+      "4x4",
+      "Basotho ponies for excursions",
+      "Tours from South Africa"
+    ],
+    "food": [
+      "Papa, maize porridge",
+      "Moroho, greens",
+      "Mutton"
+    ],
+    "tips": [
+      "Challenging mountain roads",
+      "Cold in winter",
+      "Basotho blankets, the classic souvenir"
+    ]
+  },
+  "SZ": {
+    "tagline": "Nature reserves, royal ceremonies and crafts in the small kingdom of Eswatini.",
+    "description": [
+      "Eswatini, formerly Swaziland, is one of the last absolute monarchies in Africa, small and welcoming, between South Africa and Mozambique.",
+      "The Hlane, Mlilwane and Mkhaya reserves offer walking, cycling and 4x4 safaris with rhinos and elephants.",
+      "Traditional ceremonies such as the Umhlanga, the reed dance, and crafts such as candles and glass are part of the country's charm.",
+      "Ideal as a 1–3 day stop between Kruger and Mozambique or KwaZulu-Natal."
+    ],
+    "facts": {
+      "capital": "Mbabane (royal and legislative capital: Lobamba)",
+      "languages": "Swati and English",
+      "currency": "Lilangeni (SZL), pegged to the rand",
+      "timezone": "1 hour ahead of Italy (same time during Italian summer time)",
+      "flight": "Via Johannesburg, then by car or domestic flight",
+      "bestPeriod": "May–September for safaris",
+      "climate": "Subtropical with rainy summers",
+      "plugs": "Type M, 230 V: an adapter is needed",
+      "driving": "Drive on the left",
+      "documents": "Valid passport; usually no visa needed for short stays. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Hlane Royal National Park",
+        "description": "Lions, elephants and rhinos.",
+        "search": "Parco nazionale reale di Hlane"
+      },
+      {
+        "name": "Mlilwane",
+        "description": "Safaris by bike and on horseback.",
+        "search": "Mlilwane"
+      },
+      {
+        "name": "Mkhaya",
+        "description": "The black rhino reserve.",
+        "search": "Riserva di Mkhaya"
+      },
+      {
+        "name": "Ezulwini Valley",
+        "description": "Crafts and culture.",
+        "search": "Ezulwini"
+      },
+      {
+        "name": "Sibebe Rock",
+        "description": "One of the largest granite monoliths.",
+        "search": "Sibebe"
+      },
+      {
+        "name": "Ngwenya Glass",
+        "description": "The recycled-glass workshop.",
+        "search": "Ngwenya"
+      }
+    ],
+    "gettingAround": [
+      "Hire car from South Africa",
+      "Organised tours",
+      "Short distances"
+    ],
+    "food": [
+      "Sishwala, porridge",
+      "Grilled meat",
+      "Tropical fruit"
+    ],
+    "tips": [
+      "Combines very well with Kruger",
+      "Respect the royal ceremonies",
+      "Malaria prophylaxis in some areas"
+    ]
+  },
+  "KM": {
+    "tagline": "Volcanic islands, the scent of ylang-ylang and an almost unexplored sea.",
+    "description": [
+      "The Comoros are a volcanic archipelago in the Indian Ocean between Madagascar and Mozambique, known as the perfume islands for their ylang-ylang, vanilla and clove plantations.",
+      "Grande Comore is home to Mount Karthala, one of the most active volcanoes in the world; Mohéli is a marine park where turtles nest and whales swim.",
+      "Tourism is little developed and life flows slowly among villages, medinas and deserted beaches.",
+      "For adventurous travellers looking for islands off the beaten track."
+    ],
+    "facts": {
+      "capital": "Moroni",
+      "languages": "Comorian, French and Arabic",
+      "currency": "Comorian franc (KMF)",
+      "timezone": "2 hours ahead of Italy (1 hour during Italian summer time)",
+      "flight": "With one or two stops to Moroni",
+      "bestPeriod": "May–October",
+      "climate": "Tropical with a humid season from November to April",
+      "plugs": "Type C and E, 220 V",
+      "driving": "Drive on the right",
+      "documents": "Passport and visa on arrival. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Mount Karthala",
+        "description": "The great active volcano.",
+        "search": "Karthala"
+      },
+      {
+        "name": "Mohéli Marine Park",
+        "description": "Turtles and whales.",
+        "search": "Parco nazionale di Mohéli"
+      },
+      {
+        "name": "Moroni",
+        "description": "The medina and the old port.",
+        "search": "Moroni"
+      },
+      {
+        "name": "Anjouan",
+        "description": "Mountains and waterfalls.",
+        "search": "Anjouan"
+      },
+      {
+        "name": "Lac Salé",
+        "description": "A crater lake by the sea.",
+        "search": "Lac Salé"
+      },
+      {
+        "name": "Itsandra Beach",
+        "description": "A beach near Moroni.",
+        "search": "Itsandra"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights between the islands",
+      "Shared taxis",
+      "Boats"
+    ],
+    "food": [
+      "Fish in coconut",
+      "Rice and cassava",
+      "Local spices"
+    ],
+    "tips": [
+      "Limited infrastructure",
+      "Modest clothing",
+      "Cash is essential"
+    ]
+  }
+}
