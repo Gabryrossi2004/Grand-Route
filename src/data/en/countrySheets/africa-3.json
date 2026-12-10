@@ -1,0 +1,546 @@
+{
+  "SN": {
+    "tagline": "Music, historic islands and the Pink Lake: Senegal is welcoming West Africa.",
+    "description": [
+      "Senegal is famous for teranga, Senegalese hospitality. Dakar is lively and creative, with markets, mbalax music and the African Renaissance Monument.",
+      "Gorée Island, a UNESCO World Heritage Site, is a place of remembrance of the slave trade; Saint-Louis preserves elegant colonial architecture on the Senegal River.",
+      "The Pink Lake, the islands of the Sine-Saloum delta with mangroves and birds, and the beaches of the Petite Côte and Casamance offer nature and relaxation.",
+      "Ideal for 7–10 days of culture and beach, also suitable for first-time visitors to West Africa."
+    ],
+    "facts": {
+      "capital": "Dakar",
+      "languages": "French and Wolof",
+      "currency": "West African CFA franc (XOF)",
+      "timezone": "1 hour behind Italy (2 hours during Italian summer time)",
+      "flight": "About 5 hours 30 minutes, direct or with one stop",
+      "bestPeriod": "November–May",
+      "climate": "Dry tropical: rainy season from July to October",
+      "plugs": "Type C, D, E and K, 230 V: an adapter is useful",
+      "driving": "Drive on the right; a driver is better",
+      "documents": "Valid passport; usually no visa needed for short stays. Check viaggiaresicuri.it and the recommended vaccinations"
+    },
+    "places": [
+      {
+        "name": "Gorée Island",
+        "description": "The House of Slaves and the colourful houses.",
+        "search": "Isola di Gorée"
+      },
+      {
+        "name": "Saint-Louis",
+        "description": "The colonial city on the river.",
+        "search": "Saint-Louis (Senegal)"
+      },
+      {
+        "name": "Pink Lake",
+        "description": "The salt lake with pink water.",
+        "search": "Lago Retba"
+      },
+      {
+        "name": "Sine-Saloum Delta",
+        "description": "Mangroves and shell islands.",
+        "search": "Sine-Saloum"
+      },
+      {
+        "name": "African Renaissance Monument",
+        "description": "Dakar's giant statue.",
+        "search": "Monumento della Rinascita africana"
+      },
+      {
+        "name": "Casamance",
+        "description": "Beaches and villages of the south.",
+        "search": "Casamance"
+      }
+    ],
+    "gettingAround": [
+      "Car with driver",
+      "Bush taxis between towns",
+      "Pirogues in the delta"
+    ],
+    "food": [
+      "Thieboudienne, rice and fish",
+      "Chicken yassa",
+      "Bissap, hibiscus drink"
+    ],
+    "tips": [
+      "Consider malaria prophylaxis",
+      "Haggle in the markets",
+      "Respect religious customs"
+    ]
+  },
+  "GM": {
+    "tagline": "River, Atlantic beaches and birdwatching in mainland Africa's smallest country.",
+    "description": [
+      "The Gambia is a narrow strip of land along the river of the same name, surrounded by Senegal. The Atlantic beaches around Banjul are a popular winter destination.",
+      "The Gambia River can be travelled by boat among mangroves, villages and islands such as Kunta Kinteh, linked to the history of the slave trade.",
+      "It is a birdwatching paradise, with hundreds of species, and a peaceful, welcoming country.",
+      "Ideal for week-long winter beach stays, possibly with river excursions."
+    ],
+    "facts": {
+      "capital": "Banjul",
+      "languages": "English; Mandinka and Wolof",
+      "currency": "Gambian dalasi (GMD)",
+      "timezone": "1 hour behind Italy (2 hours during Italian summer time)",
+      "flight": "About 6 hours by charter or with one stop",
+      "bestPeriod": "November–April",
+      "climate": "Tropical, with a rainy season from June to October",
+      "plugs": "Type G, 230 V: an adapter is needed",
+      "driving": "Drive on the right",
+      "documents": "Valid passport; usually no visa needed for short stays. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Kunta Kinteh Island",
+        "description": "A place of remembrance on the river.",
+        "search": "Isola di Kunta Kinteh"
+      },
+      {
+        "name": "Gambia River",
+        "description": "Cruises among the mangroves.",
+        "search": "Gambia (fiume)"
+      },
+      {
+        "name": "Kololi beaches",
+        "description": "The Atlantic coast.",
+        "search": "Kololi"
+      },
+      {
+        "name": "Abuko",
+        "description": "A nature reserve near the coast.",
+        "search": "Riserva naturale di Abuko"
+      },
+      {
+        "name": "Banjul",
+        "description": "The capital and Arch 22.",
+        "search": "Banjul"
+      },
+      {
+        "name": "Wassu stone circles",
+        "description": "Prehistoric monoliths.",
+        "search": "Cerchi di pietre della Senegambia"
+      }
+    ],
+    "gettingAround": [
+      "Taxis and car with driver",
+      "River boats",
+      "Organised excursions"
+    ],
+    "food": [
+      "Domoda, peanut stew",
+      "Benachin, spiced rice",
+      "Grilled fish"
+    ],
+    "tips": [
+      "Consider malaria prophylaxis",
+      "Beware of pushy beach vendors",
+      "Respect local customs"
+    ]
+  },
+  "GW": {
+    "tagline": "The Bijagós archipelago: wild islands, saltwater hippos and turtles.",
+    "description": [
+      "Guinea-Bissau is a small West African country with a natural treasure: the Bijagós archipelago, a biosphere reserve with remote islands, sea turtles and hippos that swim in the sea.",
+      "The matriarchal culture of some islands and animist traditions make the trip unique.",
+      "The country has limited infrastructure and an unstable political situation, to be checked before departure.",
+      "For adventurous travellers and sport fishermen, usually in island lodges."
+    ],
+    "facts": {
+      "capital": "Bissau",
+      "languages": "Portuguese and Kriol",
+      "currency": "West African CFA franc (XOF)",
+      "timezone": "1 hour behind Italy (2 hours during Italian summer time)",
+      "flight": "With one stop (Lisbon or Dakar)",
+      "bestPeriod": "November–May",
+      "climate": "Tropical, with a rainy season from June to October",
+      "plugs": "Type C, 220 V",
+      "driving": "Drive on the right",
+      "documents": "Passport, visa and yellow fever vaccination. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Bijagós Archipelago",
+        "description": "Wild islands and a biosphere reserve.",
+        "search": "Arcipelago delle Bijagós"
+      },
+      {
+        "name": "Orango",
+        "description": "The saltwater hippos.",
+        "search": "Orango"
+      },
+      {
+        "name": "Bubaque Island",
+        "description": "The gateway to the Bijagós.",
+        "search": "Bubaque"
+      },
+      {
+        "name": "Poilão",
+        "description": "Green turtle nesting site.",
+        "search": "Poilão"
+      },
+      {
+        "name": "Bissau Velho",
+        "description": "The colonial centre.",
+        "search": "Bissau"
+      },
+      {
+        "name": "Cacheu",
+        "description": "Mangroves and a historic fort.",
+        "search": "Cacheu"
+      }
+    ],
+    "gettingAround": [
+      "Boats between the islands",
+      "Lodges with organised transfers",
+      "Limited infrastructure"
+    ],
+    "food": [
+      "Fish and seafood",
+      "Rice with sauces",
+      "Local cashews"
+    ],
+    "tips": [
+      "Check the political situation",
+      "Malaria prophylaxis",
+      "Cash is essential"
+    ]
+  },
+  "GN": {
+    "tagline": "The Fouta Djallon and the sources of West Africa's great rivers.",
+    "description": [
+      "Guinea is a green, little-visited country where the Niger, the Senegal and the Gambia rivers rise. The Fouta Djallon plateau offers waterfalls, canyons and Fula villages.",
+      "The Loos Islands off Conakry and the UNESCO-listed Mount Nimba complete its generous nature.",
+      "The country has limited infrastructure and the situation must be checked before departure.",
+      "For experienced travellers seeking authenticity."
+    ],
+    "facts": {
+      "capital": "Conakry",
+      "languages": "French; Pular, Malinké and Susu",
+      "currency": "Guinean franc (GNF)",
+      "timezone": "1 hour behind Italy (2 hours during Italian summer time)",
+      "flight": "With one stop to Conakry",
+      "bestPeriod": "November–April",
+      "climate": "Tropical, with heavy summer rains",
+      "plugs": "Type C, F and K, 220 V",
+      "driving": "Drive on the right",
+      "documents": "Passport, visa and yellow fever vaccination. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Fouta Djallon",
+        "description": "A plateau of waterfalls and villages.",
+        "search": "Futa Jallon"
+      },
+      {
+        "name": "Kambadaga Falls",
+        "description": "Waterfalls in the Fouta Djallon.",
+        "search": "Kambadaga"
+      },
+      {
+        "name": "Loos Islands",
+        "description": "Beaches off Conakry.",
+        "search": "Isole di Los"
+      },
+      {
+        "name": "Mount Nimba",
+        "description": "A UNESCO-listed nature reserve.",
+        "search": "Monte Nimba"
+      },
+      {
+        "name": "Conakry",
+        "description": "The capital on the peninsula.",
+        "search": "Conakry"
+      },
+      {
+        "name": "Dalaba",
+        "description": "The highland town.",
+        "search": "Dalaba"
+      }
+    ],
+    "gettingAround": [
+      "4x4 with driver",
+      "Shared taxis",
+      "Roads often difficult"
+    ],
+    "food": [
+      "Rice with peanut sauce",
+      "Fouti",
+      "Tropical fruit"
+    ],
+    "tips": [
+      "Check the situation",
+      "Malaria prophylaxis",
+      "Cash is essential"
+    ]
+  },
+  "SL": {
+    "tagline": "White-sand beaches, islands and chimpanzees on the Atlantic coast.",
+    "description": [
+      "Sierra Leone has some of the most beautiful beaches in West Africa, such as River Number Two and the Banana Islands, a short distance from Freetown.",
+      "The Tacugama chimpanzee sanctuary and Tiwai Island, with extraordinary biodiversity, attract nature lovers.",
+      "Bunce Island recalls the history of the Atlantic slave trade; Freetown is lively and colourful.",
+      "For curious travellers, 7–10 days, with infrastructure still developing."
+    ],
+    "facts": {
+      "capital": "Freetown",
+      "languages": "English and Krio",
+      "currency": "Sierra Leonean leone (SLE)",
+      "timezone": "1 hour behind Italy (2 hours during Italian summer time)",
+      "flight": "With one stop to Freetown",
+      "bestPeriod": "November–April",
+      "climate": "Tropical, with very heavy rains from May to October",
+      "plugs": "Type D and G, 230 V",
+      "driving": "Drive on the right",
+      "documents": "Passport, visa and yellow fever vaccination. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "River Number Two",
+        "description": "A white beach at the river mouth.",
+        "search": "River Number Two"
+      },
+      {
+        "name": "Banana Islands",
+        "description": "Tropical islands.",
+        "search": "Isole Banana"
+      },
+      {
+        "name": "Tacugama",
+        "description": "The chimpanzee sanctuary.",
+        "search": "Tacugama Chimpanzee Sanctuary"
+      },
+      {
+        "name": "Tiwai Island",
+        "description": "Primates and forest.",
+        "search": "Isola di Tiwai"
+      },
+      {
+        "name": "Bunce Island",
+        "description": "The slave-trade fort.",
+        "search": "Isola di Bunce"
+      },
+      {
+        "name": "Freetown",
+        "description": "The Cotton Tree and the centre.",
+        "search": "Freetown"
+      }
+    ],
+    "gettingAround": [
+      "Car with driver",
+      "Boats to the islands",
+      "Ferry from the airport"
+    ],
+    "food": [
+      "Cassava leaves",
+      "Fish and rice",
+      "Jollof rice"
+    ],
+    "tips": [
+      "The airport is separated from the capital by an arm of the sea",
+      "Malaria prophylaxis",
+      "Check the situation"
+    ]
+  },
+  "LR": {
+    "tagline": "Rainforests, surf and a unique history on the Pepper Coast.",
+    "description": [
+      "Liberia, founded by freed American slaves, is Africa's oldest republic. The rainforests of Sapo National Park are home to pygmy hippos and forest elephants.",
+      "The coast offers beaches and surf waves, as at Robertsport.",
+      "The country has few tourist facilities and should be visited with local operators.",
+      "For adventurous travellers and lovers of wild nature."
+    ],
+    "facts": {
+      "capital": "Monrovia",
+      "languages": "English",
+      "currency": "Liberian dollar (LRD); US dollars widely used",
+      "timezone": "1 hour behind Italy (2 hours during Italian summer time)",
+      "flight": "With one stop to Monrovia",
+      "bestPeriod": "November–April",
+      "climate": "Tropical and very rainy",
+      "plugs": "Type A and B, 120 V",
+      "driving": "Drive on the right",
+      "documents": "Passport, visa and yellow fever vaccination. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Sapo National Park",
+        "description": "Primary rainforest.",
+        "search": "Parco nazionale di Sapo"
+      },
+      {
+        "name": "Robertsport",
+        "description": "Beaches and surf.",
+        "search": "Robertsport"
+      },
+      {
+        "name": "Monrovia",
+        "description": "The capital on the ocean.",
+        "search": "Monrovia"
+      },
+      {
+        "name": "Lake Piso",
+        "description": "A coastal lagoon.",
+        "search": "Lago Piso"
+      },
+      {
+        "name": "Providence Island",
+        "description": "Where the founders landed.",
+        "search": "Providence Island (Liberia)"
+      },
+      {
+        "name": "Gola Forest",
+        "description": "Biodiversity on the border.",
+        "search": "Parco nazionale della foresta di Gola"
+      }
+    ],
+    "gettingAround": [
+      "4x4 with driver",
+      "Taxis in town",
+      "Limited infrastructure"
+    ],
+    "food": [
+      "Jollof rice",
+      "Palm butter soup",
+      "Fish and cassava"
+    ],
+    "tips": [
+      "Malaria prophylaxis",
+      "Cash dollars",
+      "Travel with local operators"
+    ]
+  },
+  "CI": {
+    "tagline": "The basilica of Yamoussoukro, lagoons and Atlantic beaches.",
+    "description": [
+      "Côte d'Ivoire is one of the most dynamic countries in West Africa. Abidjan, with the Plateau skyline on its lagoons, is a lively metropolis.",
+      "Yamoussoukro is home to the Basilica of Our Lady of Peace, one of the largest churches in the world, inspired by St Peter's.",
+      "Grand-Bassam, the UNESCO-listed former colonial capital, Assinie with its beaches and Taï park with its chimpanzees complete the trip.",
+      "Ideal for extended business trips and cultural discovery, 6–8 days."
+    ],
+    "facts": {
+      "capital": "Yamoussoukro (economic centre: Abidjan)",
+      "languages": "French",
+      "currency": "West African CFA franc (XOF)",
+      "timezone": "1 hour behind Italy (2 hours during Italian summer time)",
+      "flight": "About 6 hours 30 minutes, direct or with one stop",
+      "bestPeriod": "November–March",
+      "climate": "Humid tropical",
+      "plugs": "Type C and E, 220 V",
+      "driving": "Drive on the right",
+      "documents": "Passport, electronic visa and yellow fever vaccination. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Basilica of Yamoussoukro",
+        "description": "Our Lady of Peace.",
+        "search": "Basilica di Nostra Signora della Pace"
+      },
+      {
+        "name": "Grand-Bassam",
+        "description": "The UNESCO-listed colonial town.",
+        "search": "Grand-Bassam"
+      },
+      {
+        "name": "Abidjan",
+        "description": "The Plateau and the Ébrié Lagoon.",
+        "search": "Abidjan"
+      },
+      {
+        "name": "Assinie",
+        "description": "Beaches between lagoon and ocean.",
+        "search": "Assinie-Mafia"
+      },
+      {
+        "name": "Taï National Park",
+        "description": "Forest and chimpanzees.",
+        "search": "Parco nazionale di Taï"
+      },
+      {
+        "name": "Man",
+        "description": "Mountains and waterfalls of the west.",
+        "search": "Man (Costa d'Avorio)"
+      }
+    ],
+    "gettingAround": [
+      "Car with driver",
+      "Limited domestic flights",
+      "Taxis and lagoon boats in Abidjan"
+    ],
+    "food": [
+      "Attiéké with fish",
+      "Alloco, fried plantain",
+      "Kedjenou, chicken stew"
+    ],
+    "tips": [
+      "Malaria prophylaxis",
+      "Avoid the northern border areas",
+      "Check the situation"
+    ]
+  },
+  "GH": {
+    "tagline": "Coastal castles, rainforests and West Africa at its most welcoming.",
+    "description": [
+      "Ghana is one of the most stable and welcoming countries in West Africa. Accra is a lively capital, with markets, beaches and a growing cultural scene.",
+      "The coast holds the castles of Cape Coast and Elmina, UNESCO-listed places of remembrance of the slave trade.",
+      "Kakum park, with its walkways suspended above the forest, and Mole park with its elephants offer nature; Kumasi is the heart of Ashanti culture.",
+      "Ideal for a first trip to West Africa, 8–10 days, including heritage (roots) trips."
+    ],
+    "facts": {
+      "capital": "Accra",
+      "languages": "English; Twi and other local languages",
+      "currency": "Ghanaian cedi (GHS)",
+      "timezone": "1 hour behind Italy (2 hours during Italian summer time)",
+      "flight": "About 6 hours 30 minutes with one stop",
+      "bestPeriod": "November–March",
+      "climate": "Tropical, with two rainy seasons",
+      "plugs": "Type D and G, 230 V: an adapter is needed",
+      "driving": "Drive on the right",
+      "documents": "Passport, visa and yellow fever vaccination. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Cape Coast Castle",
+        "description": "A place of remembrance of the slave trade.",
+        "search": "Castello di Cape Coast"
+      },
+      {
+        "name": "Elmina Castle",
+        "description": "The oldest European fort in sub-Saharan Africa.",
+        "search": "Castello di Elmina"
+      },
+      {
+        "name": "Kakum National Park",
+        "description": "Walkways suspended above the forest.",
+        "search": "Parco nazionale di Kakum"
+      },
+      {
+        "name": "Mole National Park",
+        "description": "Safari with elephants.",
+        "search": "Parco nazionale di Mole"
+      },
+      {
+        "name": "Kumasi",
+        "description": "The Ashanti kingdom and the great market.",
+        "search": "Kumasi"
+      },
+      {
+        "name": "Wli Falls",
+        "description": "The country's highest waterfalls.",
+        "search": "Cascate di Wli"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights to Kumasi and Tamale",
+      "Car with driver",
+      "Coaches between cities"
+    ],
+    "food": [
+      "Jollof rice",
+      "Fufu with soups",
+      "Kelewele, spiced plantain"
+    ],
+    "tips": [
+      "Malaria prophylaxis",
+      "Heavy traffic in Accra",
+      "Friendly, English-speaking people"
+    ]
+  }
+}

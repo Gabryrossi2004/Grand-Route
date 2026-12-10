@@ -1,0 +1,1918 @@
+{
+  "SN": {
+    "moreDescription": [
+      "Senegal is the gateway to West Africa: lively, musical Dakar, Gorée Island and the memory of the slave trade, UNESCO-listed colonial Saint-Louis, the Sine-Saloum delta with mangroves and shell islands, the Pink Lake and green, peaceful Casamance. Excellent for a first trip to West Africa, also with beach stays in Saly and Cap Skirring. The dry season runs from November to May."
+    ],
+    "areas": [
+      {
+        "name": "Dakar and Gorée",
+        "description": "The capital with its markets, mbalax music and the Renaissance Monument; Gorée Island with the House of Slaves.",
+        "highlights": [
+          "Gorée",
+          "House of Slaves",
+          "Renaissance Monument",
+          "Sandaga Market",
+          "Pink Lake"
+        ],
+        "seasons": "OOOOOBDDDBOO",
+        "seasonNote": "November to May; rain and humid heat from July to October."
+      },
+      {
+        "name": "Saint-Louis and the north",
+        "description": "The old colonial capital on the Senegal River and the Djoudj bird park.",
+        "highlights": [
+          "Saint-Louis",
+          "Faidherbe Bridge",
+          "Djoudj",
+          "Lompoul dunes"
+        ],
+        "seasons": "OOOOBBDDDBOO",
+        "seasonNote": "Djoudj with migratory birds from November to April."
+      },
+      {
+        "name": "Petite Côte and Sine-Saloum",
+        "description": "The Saly resorts and the Sine-Saloum delta with mangroves, fishing villages and the shell island of Joal-Fadiouth.",
+        "highlights": [
+          "Saly",
+          "Sine-Saloum",
+          "Joal-Fadiouth",
+          "Bandia Reserve"
+        ],
+        "seasons": "OOOOOBDDDBOO",
+        "seasonNote": "November to May."
+      },
+      {
+        "name": "Casamance",
+        "description": "The greenest region, with the beaches of Cap Skirring, Diola villages and impluvium houses.",
+        "highlights": [
+          "Cap Skirring",
+          "Ziguinchor",
+          "Diola villages"
+        ],
+        "seasons": "OOOOBDXXXDBO",
+        "seasonNote": "November to April; check the security situation inland."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Gorée Island",
+        "description": "A visit to the House of Slaves and the colourful lanes."
+      },
+      {
+        "name": "Pirogue in the Sine-Saloum",
+        "description": "Among mangroves and island villages."
+      },
+      {
+        "name": "Pink Lake",
+        "description": "The salt lake and its salt harvesting."
+      },
+      {
+        "name": "Music in Dakar",
+        "description": "Live mbalax concerts."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Senegal",
+        "days": 10,
+        "route": "Dakar (2) → Gorée → Pink Lake (1) → Saint-Louis (2) → Sine-Saloum (2) → Saly (2)",
+        "description": "November to May.",
+        "plan": [
+          {
+            "t": "Arrival in Dakar",
+            "a": [
+              "volo|Flight to Dakar||",
+              "alloggio|Hotel in Dakar||Dakar",
+              "attivita|Corniche and Kermel market||Dakar"
+            ]
+          },
+          {
+            "t": "Gorée",
+            "a": [
+              "traghetto|Gorée Island and the House of Slaves|UNESCO-listed, 20 minutes by ferry.|Gorée"
+            ]
+          },
+          {
+            "t": "Pink Lake",
+            "a": [
+              "transfer|Transfer to the Pink Lake||Pink Lake",
+              "alloggio|Lakeside lodge||Pink Lake",
+              "attivita|Pink Lake Retba and the salt harvesters||Pink Lake"
+            ]
+          },
+          {
+            "t": "Saint-Louis",
+            "a": [
+              "transfer|Transfer to Saint-Louis||Saint-Louis",
+              "alloggio|Colonial hotel||Saint-Louis",
+              "attivita|Saint-Louis by horse-drawn carriage||Saint-Louis"
+            ]
+          },
+          {
+            "t": "Djoudj",
+            "a": [
+              "attivita|Djoudj bird park|Pelicans and flamingos from November to April.|Djoudj"
+            ]
+          },
+          {
+            "t": "Sine-Saloum",
+            "a": [
+              "transfer|Transfer to the Sine-Saloum||Sine-Saloum",
+              "alloggio|Lodge among the mangroves||Sine-Saloum",
+              "attivita|Pirogue among the mangroves||Sine-Saloum"
+            ]
+          },
+          {
+            "t": "Sine-Saloum",
+            "a": [
+              "attivita|Shell island of Joal-Fadiouth||Joal-Fadiouth"
+            ]
+          },
+          {
+            "t": "Saly",
+            "a": [
+              "transfer|Transfer to Saly||Saly",
+              "alloggio|Resort in Saly||Saly",
+              "attivita|Beach||Saly"
+            ]
+          },
+          {
+            "t": "Saly",
+            "a": [
+              "attivita|Bandia Reserve||Bandia"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Casamance",
+        "days": 8,
+        "route": "Ziguinchor (1) → Cap Skirring (4) → Diola villages (2)",
+        "description": "Senegal's greenest region, between beaches and impluvium houses.",
+        "plan": [
+          {
+            "t": "Arrival in Ziguinchor",
+            "a": [
+              "volo|Flight to Ziguinchor via Dakar||",
+              "alloggio|Hotel in Ziguinchor||Ziguinchor",
+              "attivita|Market and riverfront||Ziguinchor"
+            ]
+          },
+          {
+            "t": "Cap Skirring",
+            "a": [
+              "transfer|Transfer to Cap Skirring||Cap Skirring",
+              "alloggio|Resort in Cap Skirring||Cap Skirring",
+              "attivita|Beach||Cap Skirring"
+            ]
+          },
+          {
+            "t": "Cap Skirring",
+            "a": [
+              "attivita|Beach and the fishing village of Boucotte||Cap Skirring"
+            ]
+          },
+          {
+            "t": "Cap Skirring",
+            "a": [
+              "traghetto|Pirogue on the Casamance River||Cap Skirring"
+            ]
+          },
+          {
+            "t": "Cap Skirring",
+            "a": [
+              "attivita|Free day||Cap Skirring"
+            ]
+          },
+          {
+            "t": "Diola villages",
+            "a": [
+              "transfer|Transfer to the Diola villages||Diola villages",
+              "alloggio|Village campement||Diola villages",
+              "attivita|Impluvium houses of Enampore||Diola villages"
+            ]
+          },
+          {
+            "t": "Diola villages",
+            "a": [
+              "attivita|King of Oussouye and the sacred forest||Oussouye"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "A week in Saly",
+        "days": 8,
+        "route": "Saly (7)",
+        "description": "Beach and resorts an hour from Dakar, with excursions to the Pink Lake and Gorée Island.",
+        "plan": [
+          {
+            "t": "Arrival in Saly",
+            "a": [
+              "volo|Flight to Dakar and transfer to Saly||",
+              "alloggio|Resort in Saly||Saly"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Beach||Saly"
+            ]
+          },
+          {
+            "t": "Gorée",
+            "a": [
+              "traghetto|Gorée Island||Gorée"
+            ]
+          },
+          {
+            "t": "Pink Lake",
+            "a": [
+              "attivita|Pink Lake by 4x4 through the dunes||Pink Lake"
+            ]
+          },
+          {
+            "t": "Bandia",
+            "a": [
+              "attivita|Bandia Reserve with giraffes and rhinos||Bandia"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Free day||Saly"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Last day||Saly"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for short stays.",
+      "Yellow fever vaccination recommended (mandatory if arriving from at-risk countries); malaria prophylaxis.",
+      "Check viaggiaresicuri.it for inland Casamance and the border with Mali."
+    ]
+  },
+  "GM": {
+    "moreDescription": [
+      "The Gambia is the smallest country in mainland Africa, a strip along the Gambia River: beaches and resorts on the Atlantic coast, excellent birdwatching, river cruises and Kunta Kinteh Island, linked to the history of the slave trade. Best time from November to April."
+    ],
+    "areas": [
+      {
+        "name": "Coast (Kololi, Banjul)",
+        "description": "Beaches and resorts, the Abuko reserve and the markets of Banjul.",
+        "highlights": [
+          "Kololi",
+          "Abuko",
+          "Banjul",
+          "Kachikally"
+        ],
+        "seasons": "OOOOBBDDDBOO",
+        "seasonNote": "November to April."
+      },
+      {
+        "name": "Gambia River",
+        "description": "Cruises, the chimpanzees of River Gambia National Park, Kunta Kinteh Island and the Wassu stone circles.",
+        "highlights": [
+          "Kunta Kinteh Island",
+          "Chimpanzees",
+          "Wassu circles"
+        ],
+        "seasons": "OOOOBDDDDBOO",
+        "seasonNote": "November to April."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "River cruise",
+        "description": "Several days with birdwatching."
+      },
+      {
+        "name": "Sacred crocodiles of Kachikally",
+        "description": "The sanctuary near Banjul."
+      },
+      {
+        "name": "Kunta Kinteh",
+        "description": "Remembering the transatlantic slave trade."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Beach and river",
+        "days": 9,
+        "route": "Kololi (6) → river cruise (2)",
+        "description": "November to April.",
+        "plan": [
+          {
+            "t": "Arrival in Kololi",
+            "a": [
+              "volo|Flight to Banjul||",
+              "alloggio|Hotel in Kololi||Kololi",
+              "attivita|Beach||Kololi"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Kololi beach||Kololi"
+            ]
+          },
+          {
+            "t": "Banjul",
+            "a": [
+              "attivita|Banjul, Albert Market and Arch 22||Banjul"
+            ]
+          },
+          {
+            "t": "Kachikally",
+            "a": [
+              "attivita|Sacred crocodile pool and Bijilo||Bakau"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Free day||Kololi"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Abuko reserve||Abuko"
+            ]
+          },
+          {
+            "t": "Gambia River",
+            "a": [
+              "traghetto|Gambia River cruise|UNESCO-listed Kunta Kinteh Island.|Gambia River"
+            ]
+          },
+          {
+            "t": "Gambia River",
+            "a": [
+              "traghetto|Chimpanzees of River Gambia National Park||Gambia River"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The Gambia and Senegal",
+        "days": 9,
+        "route": "Kololi (3) → Sine-Saloum in Senegal (3) → Dakar (2)",
+        "description": "Gambian beaches and the Saloum delta with its mangroves, returning from Dakar.",
+        "plan": [
+          {
+            "t": "Arrival in Kololi",
+            "a": [
+              "volo|Flight to Banjul||",
+              "alloggio|Hotel in Kololi||Kololi",
+              "attivita|Beach||Kololi"
+            ]
+          },
+          {
+            "t": "Banjul",
+            "a": [
+              "attivita|Banjul and the market||Banjul"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Beach day||Kololi"
+            ]
+          },
+          {
+            "t": "Sine-Saloum",
+            "a": [
+              "transfer|Transfer to the Sine-Saloum||Sine-Saloum",
+              "alloggio|Delta lodge||Sine-Saloum",
+              "attivita|Border crossing and mangroves||Sine-Saloum"
+            ]
+          },
+          {
+            "t": "Sine-Saloum",
+            "a": [
+              "traghetto|Pirogue among the islands||Sine-Saloum"
+            ]
+          },
+          {
+            "t": "Sine-Saloum",
+            "a": [
+              "attivita|Fadiouth||Joal-Fadiouth"
+            ]
+          },
+          {
+            "t": "Dakar",
+            "a": [
+              "transfer|Transfer to Dakar||Dakar",
+              "alloggio|Hotel in Dakar||Dakar",
+              "attivita|Corniche||Dakar"
+            ]
+          },
+          {
+            "t": "Gorée",
+            "a": [
+              "traghetto|Gorée Island||Gorée"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Birdwatching in the Gambia",
+        "days": 8,
+        "route": "Kololi (2) → Tendaba (2) → Georgetown (2) → Kololi (1)",
+        "description": "Over 500 bird species along the river: between November and March it is a destination for enthusiasts.",
+        "plan": [
+          {
+            "t": "Arrival in Kololi",
+            "a": [
+              "volo|Flight to Banjul||",
+              "alloggio|Hotel in Kololi||Kololi",
+              "attivita|Hotel gardens and first birds||Kololi"
+            ]
+          },
+          {
+            "t": "Kololi",
+            "a": [
+              "attivita|Abuko and Brufut Woods||Kololi"
+            ]
+          },
+          {
+            "t": "Tendaba",
+            "a": [
+              "transfer|Transfer to Tendaba||Tendaba",
+              "alloggio|Tendaba camp||Tendaba",
+              "attivita|Kiang West||Tendaba"
+            ]
+          },
+          {
+            "t": "Tendaba",
+            "a": [
+              "traghetto|Bao Bolong mangroves by boat||Tendaba"
+            ]
+          },
+          {
+            "t": "Georgetown",
+            "a": [
+              "transfer|Transfer to Georgetown||Georgetown",
+              "alloggio|Lodge in Georgetown||Georgetown",
+              "attivita|River and islands||Georgetown"
+            ]
+          },
+          {
+            "t": "Georgetown",
+            "a": [
+              "traghetto|Boat among the chimpanzee islands||Georgetown"
+            ]
+          },
+          {
+            "t": "Kololi",
+            "a": [
+              "transfer|Transfer to Kololi||Kololi",
+              "alloggio|Hotel in Kololi||Kololi"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Check the entry rules.",
+      "Yellow fever and malaria prophylaxis.",
+      "Pairs well with Senegal."
+    ]
+  },
+  "GW": {
+    "moreDescription": [
+      "Guinea-Bissau is known for the Bijagós archipelago, a biosphere reserve with wild islands, saltwater hippos, turtles and a matriarchal culture. Niche tourism, with simple or fishing lodges. Best time from November to May. Check the political situation on viaggiaresicuri.it."
+    ],
+    "areas": [
+      {
+        "name": "Bijagós Archipelago",
+        "description": "Islands such as Bubaque, Orango with its hippos and Poilão with its green turtles.",
+        "highlights": [
+          "Bubaque",
+          "Orango",
+          "Poilão",
+          "Sport fishing"
+        ],
+        "seasons": "OOOOOBDDDBOO",
+        "seasonNote": "November to May; turtles from July to November."
+      },
+      {
+        "name": "Bissau and the mainland",
+        "description": "The capital with its colonial quarter, and Cacheu.",
+        "highlights": [
+          "Bissau Velho",
+          "Cacheu"
+        ],
+        "seasons": "OOOOOBDDDBOO",
+        "seasonNote": "November to May."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Orango hippos",
+        "description": "Hippos that swim in the sea."
+      },
+      {
+        "name": "Sport fishing",
+        "description": "Specialist lodges in the Bijagós."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Bijagós",
+        "days": 8,
+        "route": "Bissau (1) → Bubaque and Orango (6)",
+        "description": "Wild islands from November to May.",
+        "plan": [
+          {
+            "t": "Arrival in Bissau",
+            "a": [
+              "volo|Flight to Bissau via Lisbon||",
+              "alloggio|Hotel in Bissau||Bissau",
+              "attivita|Bissau Velho||Bissau"
+            ]
+          },
+          {
+            "t": "Bubaque",
+            "a": [
+              "traghetto|Transfer to Bubaque||Bubaque",
+              "alloggio|Lodge on Bubaque||Bubaque",
+              "attivita|Bruce beach||Bubaque"
+            ]
+          },
+          {
+            "t": "Bubaque",
+            "a": [
+              "attivita|Villages and market||Bubaque"
+            ]
+          },
+          {
+            "t": "Orango",
+            "a": [
+              "traghetto|Orango's saltwater hippos||Orango"
+            ]
+          },
+          {
+            "t": "Orango",
+            "a": [
+              "attivita|Matriarchal Bijagós culture||Orango"
+            ]
+          },
+          {
+            "t": "Poilão",
+            "a": [
+              "traghetto|Turtles at João Vieira and Poilão (seasonal)||João Vieira"
+            ]
+          },
+          {
+            "t": "Bubaque",
+            "a": [
+              "attivita|Relaxation||Bubaque"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "traghetto|Return to Bissau||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Bissau and Cacheu",
+        "days": 6,
+        "route": "Bissau (2) → Cacheu (2) → Varela (1)",
+        "description": "The colonial city, Cacheu fort and the wild beach of Varela.",
+        "plan": [
+          {
+            "t": "Arrival in Bissau",
+            "a": [
+              "volo|Flight to Bissau||",
+              "alloggio|Hotel in Bissau||Bissau",
+              "attivita|Old town and harbour||Bissau"
+            ]
+          },
+          {
+            "t": "Bissau",
+            "a": [
+              "attivita|Bandim market and fortress||Bissau"
+            ]
+          },
+          {
+            "t": "Cacheu",
+            "a": [
+              "transfer|Transfer to Cacheu||Cacheu",
+              "alloggio|Guesthouse in Cacheu||Cacheu",
+              "attivita|Cacheu fort||Cacheu"
+            ]
+          },
+          {
+            "t": "Cacheu",
+            "a": [
+              "traghetto|Mangroves of Cacheu park||Cacheu"
+            ]
+          },
+          {
+            "t": "Varela",
+            "a": [
+              "transfer|Transfer to Varela||Varela",
+              "alloggio|Campement in Varela||Varela",
+              "attivita|Wild beach||Varela"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Bijagós by boat",
+        "days": 9,
+        "route": "Bissau (1) → Bijagós island cruise (7)",
+        "description": "The biosphere reserve with saltwater hippos and turtles, seen from a boat with cabins.",
+        "plan": [
+          {
+            "t": "Arrival in Bissau",
+            "a": [
+              "volo|Flight to Bissau||",
+              "alloggio|Hotel in Bissau||Bissau"
+            ]
+          },
+          {
+            "t": "Boarding",
+            "a": [
+              "traghetto|Boarding the boat with cabins||Bijagós"
+            ]
+          },
+          {
+            "t": "Islands",
+            "a": [
+              "traghetto|Rubane Island||Bijagós"
+            ]
+          },
+          {
+            "t": "Islands",
+            "a": [
+              "traghetto|Orango and its hippos||Orango"
+            ]
+          },
+          {
+            "t": "Islands",
+            "a": [
+              "traghetto|Fishing and snorkelling||Bijagós"
+            ]
+          },
+          {
+            "t": "Islands",
+            "a": [
+              "traghetto|Traditional villages||Bijagós"
+            ]
+          },
+          {
+            "t": "Islands",
+            "a": [
+              "traghetto|Turtles at Poilão||Poilão"
+            ]
+          },
+          {
+            "t": "Islands",
+            "a": [
+              "traghetto|Deserted beaches||Bijagós"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "traghetto|Return to Bissau||",
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "A visa is required; yellow fever and malaria prophylaxis.",
+      "Check viaggiaresicuri.it: frequent political instability.",
+      "Limited connections between the islands: private boats are better."
+    ]
+  },
+  "GN": {
+    "moreDescription": [
+      "Guinea is green and mountainous, with the Fouta Djallon plateau (source of West Africa's great rivers, with waterfalls and Fula villages) and the Loos Islands off Conakry. Tourism is undeveloped; always check the situation on viaggiaresicuri.it. Best time from November to April."
+    ],
+    "areas": [
+      {
+        "name": "Fouta Djallon",
+        "description": "Highlands, waterfalls such as Kambadaga and treks between villages.",
+        "highlights": [
+          "Dalaba",
+          "Kambadaga Falls",
+          "Doucki"
+        ],
+        "seasons": "OOOOBDDDDBOO",
+        "seasonNote": "November to April."
+      },
+      {
+        "name": "Conakry and the Loos Islands",
+        "description": "The capital and the islands with beaches.",
+        "highlights": [
+          "Conakry",
+          "Loos Islands"
+        ],
+        "seasons": "OOOOBDXXXDBO",
+        "seasonNote": "November to April."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Trekking in the Fouta Djallon",
+        "description": "With local guides among waterfalls and villages."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Fouta Djallon",
+        "days": 8,
+        "route": "Conakry (1) → Dalaba (3) → Doucki (3)",
+        "description": "For experienced travellers.",
+        "plan": [
+          {
+            "t": "Arrival in Conakry",
+            "a": [
+              "volo|Flight to Conakry||",
+              "alloggio|Hotel in Conakry||Conakry"
+            ]
+          },
+          {
+            "t": "Dalaba",
+            "a": [
+              "transfer|Transfer to Dalaba||Dalaba",
+              "alloggio|Hotel in Dalaba||Dalaba",
+              "attivita|Cool climate and pine forests||Dalaba"
+            ]
+          },
+          {
+            "t": "Dalaba",
+            "a": [
+              "attivita|Ditinn Falls||Dalaba"
+            ]
+          },
+          {
+            "t": "Dalaba",
+            "a": [
+              "attivita|Fula villages||Dalaba"
+            ]
+          },
+          {
+            "t": "Doucki",
+            "a": [
+              "transfer|Transfer to Doucki||Doucki",
+              "alloggio|Doucki campement||Doucki",
+              "attivita|Doucki canyon||Doucki"
+            ]
+          },
+          {
+            "t": "Doucki",
+            "a": [
+              "attivita|Canyon trek and caves||Doucki"
+            ]
+          },
+          {
+            "t": "Doucki",
+            "a": [
+              "attivita|Waterfalls and villages||Doucki"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Loos Islands",
+        "days": 5,
+        "route": "Conakry (1) → Loos Islands (3)",
+        "description": "Beaches reachable by boat from the capital, for those in Guinea on business.",
+        "plan": [
+          {
+            "t": "Arrival in Conakry",
+            "a": [
+              "volo|Flight to Conakry||",
+              "alloggio|Hotel in Conakry||Conakry"
+            ]
+          },
+          {
+            "t": "Loos Islands",
+            "a": [
+              "traghetto|Transfer to the Loos Islands||Loos Islands",
+              "alloggio|Hotel on Kassa or Room||Loos Islands",
+              "attivita|Beaches||Loos Islands"
+            ]
+          },
+          {
+            "t": "Loos Islands",
+            "a": [
+              "attivita|Relaxation||Loos Islands"
+            ]
+          },
+          {
+            "t": "Loos Islands",
+            "a": [
+              "attivita|Island tour||Loos Islands"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Mountain Guinea",
+        "days": 10,
+        "route": "Conakry (1) → Kindia (1) → Dalaba (2) → Labé (2) → Doucki (3)",
+        "description": "The waterfalls and canyons of the Fouta Djallon, with simple accommodation and a local guide.",
+        "plan": [
+          {
+            "t": "Arrival in Conakry",
+            "a": [
+              "volo|Flight to Conakry||",
+              "alloggio|Hotel in Conakry||Conakry"
+            ]
+          },
+          {
+            "t": "Kindia",
+            "a": [
+              "transfer|Transfer to Kindia||Kindia",
+              "alloggio|Hotel in Kindia||Kindia",
+              "attivita|Voile de la Mariée waterfall||Kindia"
+            ]
+          },
+          {
+            "t": "Dalaba",
+            "a": [
+              "transfer|Transfer to Dalaba||Dalaba",
+              "alloggio|Hotel in Dalaba||Dalaba"
+            ]
+          },
+          {
+            "t": "Dalaba",
+            "a": [
+              "attivita|Ditinn Falls||Dalaba"
+            ]
+          },
+          {
+            "t": "Labé",
+            "a": [
+              "transfer|Transfer to Labé||Labé",
+              "alloggio|Hotel in Labé||Labé",
+              "attivita|Market||Labé"
+            ]
+          },
+          {
+            "t": "Labé",
+            "a": [
+              "attivita|Saala Falls||Labé"
+            ]
+          },
+          {
+            "t": "Doucki",
+            "a": [
+              "transfer|Transfer to Doucki||Doucki",
+              "alloggio|Doucki campement||Doucki"
+            ]
+          },
+          {
+            "t": "Doucki",
+            "a": [
+              "attivita|Canyon||Doucki"
+            ]
+          },
+          {
+            "t": "Doucki",
+            "a": [
+              "attivita|Villages||Doucki"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "A visa is required; yellow fever vaccination is mandatory.",
+      "Always check viaggiaresicuri.it.",
+      "Very basic roads and facilities."
+    ]
+  },
+  "SL": {
+    "moreDescription": [
+      "Sierra Leone surprises with some of the most beautiful tropical beaches in West Africa (River Number Two, Banana Islands), the Tacugama chimpanzee sanctuary and Tiwai Island with its primates. Tourism is in its early days; best time from November to April."
+    ],
+    "areas": [
+      {
+        "name": "Freetown and the peninsula",
+        "description": "The capital, the peninsula beaches, the Banana Islands and Tacugama.",
+        "highlights": [
+          "River Number Two",
+          "Banana Islands",
+          "Tacugama",
+          "Bunce Island"
+        ],
+        "seasons": "OOOOBDXXXDBO",
+        "seasonNote": "November to April; very heavy rains July–September."
+      },
+      {
+        "name": "Interior (Tiwai)",
+        "description": "Forest with 11 primate species and pygmy hippos.",
+        "highlights": [
+          "Tiwai Island",
+          "Primates"
+        ],
+        "seasons": "OOOOBDXXXDBO",
+        "seasonNote": "November to April."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Peninsula beaches",
+        "description": "White sand with forest behind."
+      },
+      {
+        "name": "Tacugama chimpanzees",
+        "description": "A sanctuary for orphaned chimpanzees."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Sierra Leone",
+        "days": 8,
+        "route": "Freetown (2) → peninsula beaches (3) → Tiwai (2)",
+        "description": "November to April.",
+        "plan": [
+          {
+            "t": "Arrival in Freetown",
+            "a": [
+              "volo|Flight to Freetown||",
+              "alloggio|Hotel in Freetown||Freetown",
+              "attivita|Cotton Tree and market||Freetown"
+            ]
+          },
+          {
+            "t": "Freetown",
+            "a": [
+              "attivita|Tacugama sanctuary||Freetown"
+            ]
+          },
+          {
+            "t": "Peninsula",
+            "a": [
+              "transfer|Transfer to the peninsula||Peninsula",
+              "alloggio|Beach hotel||Peninsula",
+              "attivita|River No. 2||Peninsula"
+            ]
+          },
+          {
+            "t": "Peninsula",
+            "a": [
+              "attivita|Tokeh Beach||Peninsula"
+            ]
+          },
+          {
+            "t": "Banana Islands",
+            "a": [
+              "traghetto|Day trip to the Banana Islands||Banana Islands"
+            ]
+          },
+          {
+            "t": "Tiwai",
+            "a": [
+              "transfer|Transfer to Tiwai||Tiwai",
+              "alloggio|Island camp||Tiwai",
+              "attivita|Boat on the Moa River||Tiwai"
+            ]
+          },
+          {
+            "t": "Tiwai",
+            "a": [
+              "attivita|Pygmy hippos and primates||Tiwai"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Freetown and the islands",
+        "days": 6,
+        "route": "Freetown (1) → Banana Islands (3) → River No. 2 (1)",
+        "description": "White-sand beaches an hour from the capital and the Tacugama chimpanzee sanctuary.",
+        "plan": [
+          {
+            "t": "Arrival in Freetown",
+            "a": [
+              "volo|Flight to Freetown||",
+              "alloggio|Hotel in Freetown||Freetown",
+              "attivita|Tacugama||Freetown"
+            ]
+          },
+          {
+            "t": "Banana Islands",
+            "a": [
+              "traghetto|Transfer to the Banana Islands||Banana Islands",
+              "alloggio|Island lodge||Banana Islands",
+              "attivita|Beach||Banana Islands"
+            ]
+          },
+          {
+            "t": "Banana Islands",
+            "a": [
+              "attivita|Snorkelling||Banana Islands"
+            ]
+          },
+          {
+            "t": "Banana Islands",
+            "a": [
+              "attivita|Relaxation||Banana Islands"
+            ]
+          },
+          {
+            "t": "River No. 2",
+            "a": [
+              "transfer|Transfer to River No. 2||River No. 2",
+              "alloggio|Beach hotel||River No. 2"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Sierra Leone nature",
+        "days": 9,
+        "route": "Freetown (2) → Tiwai (2) → Gola (3) → Freetown (1)",
+        "description": "Pygmy hippos and primates in the rainforests, with a local guide.",
+        "plan": [
+          {
+            "t": "Arrival in Freetown",
+            "a": [
+              "volo|Flight to Freetown||",
+              "alloggio|Hotel in Freetown||Freetown"
+            ]
+          },
+          {
+            "t": "Freetown",
+            "a": [
+              "attivita|Tacugama||Freetown"
+            ]
+          },
+          {
+            "t": "Tiwai",
+            "a": [
+              "transfer|Transfer to Tiwai||Tiwai",
+              "alloggio|Camp||Tiwai",
+              "attivita|Moa River||Tiwai"
+            ]
+          },
+          {
+            "t": "Tiwai",
+            "a": [
+              "attivita|Primates||Tiwai"
+            ]
+          },
+          {
+            "t": "Gola",
+            "a": [
+              "transfer|Transfer to Gola||Gola",
+              "alloggio|Lodge in the park||Gola"
+            ]
+          },
+          {
+            "t": "Gola",
+            "a": [
+              "attivita|Gola rainforest||Gola"
+            ]
+          },
+          {
+            "t": "Gola",
+            "a": [
+              "attivita|Birds and pangolins||Gola"
+            ]
+          },
+          {
+            "t": "Freetown",
+            "a": [
+              "transfer|Transfer to Freetown||Freetown",
+              "alloggio|Hotel in Freetown||Freetown"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "A visa is required; yellow fever vaccination mandatory and malaria prophylaxis.",
+      "From the airport to Freetown you cross the bay by boat or take a long road transfer.",
+      "Check viaggiaresicuri.it."
+    ]
+  },
+  "LR": {
+    "moreDescription": [
+      "Liberia has primary rainforests (Sapo), surf beaches such as Robertsport and a unique history linked to freed American slaves. Tourism is very limited; check viaggiaresicuri.it. Best time from November to April."
+    ],
+    "areas": [
+      {
+        "name": "Coast (Monrovia, Robertsport)",
+        "description": "The capital and the surf village of Robertsport with Lake Piso.",
+        "highlights": [
+          "Robertsport",
+          "Lake Piso",
+          "Providence Island"
+        ],
+        "seasons": "OOOOBDXXXDBO",
+        "seasonNote": "November to April."
+      },
+      {
+        "name": "Forests (Sapo, Gola)",
+        "description": "Primary forests with pygmy hippos and chimpanzees.",
+        "highlights": [
+          "Sapo National Park",
+          "Gola Forest"
+        ],
+        "seasons": "OOOOBDXXXDBO",
+        "seasonNote": "November to April."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Surfing at Robertsport",
+        "description": "Long waves and deserted beaches."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Liberia",
+        "days": 6,
+        "route": "Monrovia (2) → Robertsport (3)",
+        "description": "For adventurous travellers.",
+        "plan": [
+          {
+            "t": "Arrival in Monrovia",
+            "a": [
+              "volo|Flight to Monrovia||",
+              "alloggio|Hotel in Monrovia||Monrovia",
+              "attivita|Providence Island||Monrovia"
+            ]
+          },
+          {
+            "t": "Monrovia",
+            "a": [
+              "attivita|National museum and market||Monrovia"
+            ]
+          },
+          {
+            "t": "Robertsport",
+            "a": [
+              "transfer|Transfer to Robertsport||Robertsport",
+              "alloggio|Beach lodge||Robertsport",
+              "attivita|Beach||Robertsport"
+            ]
+          },
+          {
+            "t": "Robertsport",
+            "a": [
+              "attivita|Surfing||Robertsport"
+            ]
+          },
+          {
+            "t": "Robertsport",
+            "a": [
+              "attivita|Lake Piso||Robertsport"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Liberia surf",
+        "days": 6,
+        "route": "Monrovia (1) → Robertsport (4)",
+        "description": "Consistent waves and deserted beaches: a surf village for adventurous travellers.",
+        "plan": [
+          {
+            "t": "Arrival in Monrovia",
+            "a": [
+              "volo|Flight to Monrovia||",
+              "alloggio|Hotel in Monrovia||Monrovia"
+            ]
+          },
+          {
+            "t": "Robertsport",
+            "a": [
+              "transfer|Transfer to Robertsport||Robertsport",
+              "alloggio|Surf lodge||Robertsport",
+              "attivita|Cotton Trees waves||Robertsport"
+            ]
+          },
+          {
+            "t": "Surf",
+            "a": [
+              "attivita|Surf lesson or session||Robertsport"
+            ]
+          },
+          {
+            "t": "Surf",
+            "a": [
+              "attivita|Surfing||Robertsport"
+            ]
+          },
+          {
+            "t": "Surf",
+            "a": [
+              "attivita|Lake Piso by canoe||Robertsport"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Liberia and Sierra Leone",
+        "days": 12,
+        "route": "Monrovia (2) → Robertsport (2) → Freetown (3) → Banana Islands (2) → Tiwai (2)",
+        "description": "An overland combination in West Africa, only with a local operator.",
+        "plan": [
+          {
+            "t": "Arrival in Monrovia",
+            "a": [
+              "volo|Flight to Monrovia||",
+              "alloggio|Hotel in Monrovia||Monrovia"
+            ]
+          },
+          {
+            "t": "Monrovia",
+            "a": [
+              "attivita|City||Monrovia"
+            ]
+          },
+          {
+            "t": "Robertsport",
+            "a": [
+              "transfer|Transfer to Robertsport||Robertsport",
+              "alloggio|Lodge||Robertsport",
+              "attivita|Beach||Robertsport"
+            ]
+          },
+          {
+            "t": "Robertsport",
+            "a": [
+              "attivita|Surfing||Robertsport"
+            ]
+          },
+          {
+            "t": "Freetown",
+            "a": [
+              "transfer|Transfer to Freetown||Freetown",
+              "alloggio|Hotel in Freetown||Freetown",
+              "attivita|Bo Waterside border crossing||Freetown"
+            ]
+          },
+          {
+            "t": "Freetown",
+            "a": [
+              "attivita|Tacugama||Freetown"
+            ]
+          },
+          {
+            "t": "Freetown",
+            "a": [
+              "attivita|River No. 2||Freetown"
+            ]
+          },
+          {
+            "t": "Banana Islands",
+            "a": [
+              "traghetto|Transfer to the Banana Islands||Banana Islands",
+              "alloggio|Lodge||Banana Islands"
+            ]
+          },
+          {
+            "t": "Banana Islands",
+            "a": [
+              "attivita|Relaxation||Banana Islands"
+            ]
+          },
+          {
+            "t": "Tiwai",
+            "a": [
+              "transfer|Transfer to Tiwai||Tiwai",
+              "alloggio|Camp||Tiwai"
+            ]
+          },
+          {
+            "t": "Tiwai",
+            "a": [
+              "attivita|Primates||Tiwai"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "A visa is required; yellow fever vaccination is mandatory.",
+      "Very limited facilities and healthcare.",
+      "The US dollar is also used."
+    ]
+  },
+  "CI": {
+    "moreDescription": [
+      "Côte d'Ivoire is one of the most dynamic economies in West Africa: modern Abidjan on its lagoon, UNESCO-listed colonial Grand-Bassam, the beaches of Assinie, the basilica of Yamoussoukro (a copy of St Peter's) and the forests of Taï and Man. Best time from November to March. Check viaggiaresicuri.it for the north."
+    ],
+    "areas": [
+      {
+        "name": "Abidjan and the coast (Grand-Bassam, Assinie)",
+        "description": "The Plateau district, the lagoon, Grand-Bassam and the chic beaches of Assinie.",
+        "highlights": [
+          "Plateau",
+          "Grand-Bassam",
+          "Assinie"
+        ],
+        "seasons": "OOOBDXXBBDBO",
+        "seasonNote": "November to March; heavy rains May–July."
+      },
+      {
+        "name": "Centre and west (Yamoussoukro, Man, Taï)",
+        "description": "The Basilica of Our Lady of Peace, the waterfalls and mountains of Man and the Taï forest with its chimpanzees.",
+        "highlights": [
+          "Basilica of Yamoussoukro",
+          "Man",
+          "Taï National Park"
+        ],
+        "seasons": "OOOBDDDDBBBO",
+        "seasonNote": "November to March."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Basilica of Yamoussoukro",
+        "description": "The largest church in Africa."
+      },
+      {
+        "name": "Weekend in Assinie",
+        "description": "Beaches and lagoons."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Côte d'Ivoire",
+        "days": 7,
+        "route": "Abidjan (2) → Grand-Bassam (1) → Yamoussoukro (1) → Assinie (2)",
+        "description": "November to March.",
+        "plan": [
+          {
+            "t": "Arrival in Abidjan",
+            "a": [
+              "volo|Flight to Abidjan||",
+              "alloggio|Hotel in the Plateau||Abidjan",
+              "attivita|St Paul's Cathedral||Abidjan"
+            ]
+          },
+          {
+            "t": "Abidjan",
+            "a": [
+              "attivita|Treichville market and Cocody||Abidjan"
+            ]
+          },
+          {
+            "t": "Grand-Bassam",
+            "a": [
+              "transfer|Transfer to Grand-Bassam||Grand-Bassam",
+              "alloggio|Beach hotel||Grand-Bassam",
+              "attivita|UNESCO-listed colonial town||Grand-Bassam"
+            ]
+          },
+          {
+            "t": "Yamoussoukro",
+            "a": [
+              "transfer|Transfer to Yamoussoukro||Yamoussoukro",
+              "alloggio|Hotel in Yamoussoukro||Yamoussoukro",
+              "attivita|Basilica of Our Lady of Peace||Yamoussoukro"
+            ]
+          },
+          {
+            "t": "Assinie",
+            "a": [
+              "transfer|Transfer to Assinie||Assinie",
+              "alloggio|Resort in Assinie||Assinie",
+              "attivita|Lagoon||Assinie"
+            ]
+          },
+          {
+            "t": "Assinie",
+            "a": [
+              "attivita|Beach||Assinie"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Abidjan and Assinie",
+        "days": 6,
+        "route": "Abidjan (2) → Assinie (3)",
+        "description": "A long weekend for business travellers: the 'Paris of Africa' and the beaches of Assinie.",
+        "plan": [
+          {
+            "t": "Arrival in Abidjan",
+            "a": [
+              "volo|Flight to Abidjan||",
+              "alloggio|Hotel in Abidjan||Abidjan"
+            ]
+          },
+          {
+            "t": "Abidjan",
+            "a": [
+              "attivita|Plateau, Cocody and maquis restaurants||Abidjan"
+            ]
+          },
+          {
+            "t": "Assinie",
+            "a": [
+              "transfer|Transfer to Assinie||Assinie",
+              "alloggio|Resort in Assinie||Assinie",
+              "attivita|Beach||Assinie"
+            ]
+          },
+          {
+            "t": "Assinie",
+            "a": [
+              "attivita|Lagoon by boat||Assinie"
+            ]
+          },
+          {
+            "t": "Assinie",
+            "a": [
+              "attivita|Relaxation||Assinie"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Western Côte d'Ivoire",
+        "days": 9,
+        "route": "Abidjan (1) → Yamoussoukro (1) → Man (3) → Taï (3)",
+        "description": "Mountains, liana bridges and chimpanzees in Taï park, for adventurous travellers with a guide.",
+        "plan": [
+          {
+            "t": "Arrival in Abidjan",
+            "a": [
+              "volo|Flight to Abidjan||",
+              "alloggio|Hotel in Abidjan||Abidjan"
+            ]
+          },
+          {
+            "t": "Yamoussoukro",
+            "a": [
+              "transfer|Transfer to Yamoussoukro||Yamoussoukro",
+              "alloggio|Hotel||Yamoussoukro",
+              "attivita|Basilica||Yamoussoukro"
+            ]
+          },
+          {
+            "t": "Man",
+            "a": [
+              "transfer|Transfer to Man||Man",
+              "alloggio|Hotel in Man||Man",
+              "attivita|Man waterfall||Man"
+            ]
+          },
+          {
+            "t": "Man",
+            "a": [
+              "attivita|Liana bridges||Man"
+            ]
+          },
+          {
+            "t": "Man",
+            "a": [
+              "attivita|Dent de Man||Man"
+            ]
+          },
+          {
+            "t": "Taï",
+            "a": [
+              "transfer|Transfer to Taï||Taï",
+              "alloggio|Ecolodge||Taï",
+              "attivita|Taï forest||Taï"
+            ]
+          },
+          {
+            "t": "Taï",
+            "a": [
+              "attivita|Chimpanzees||Taï"
+            ]
+          },
+          {
+            "t": "Taï",
+            "a": [
+              "attivita|Forest||Taï"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "A visa (e-visa) is required; yellow fever vaccination is mandatory.",
+      "Check viaggiaresicuri.it for the northern border areas.",
+      "Malaria prophylaxis."
+    ]
+  },
+  "GH": {
+    "moreDescription": [
+      "Ghana is the most accessible country in English-speaking West Africa: the slave castles of Cape Coast and Elmina, the Kakum canopy walkway, Kumasi, capital of the Ashanti kingdom, Mole park with its elephants, and lively Accra. Very popular for heritage tourism from the diaspora. Best time from November to March."
+    ],
+    "areas": [
+      {
+        "name": "Accra and the coast (Cape Coast, Elmina, Kakum)",
+        "description": "The capital, the UNESCO-listed slave-trade castles and Kakum park with its canopy walk.",
+        "highlights": [
+          "Cape Coast Castle",
+          "Elmina Castle",
+          "Kakum",
+          "Jamestown"
+        ],
+        "seasons": "OOOBDXXBBDBO",
+        "seasonNote": "November to March; heavy rains May–June."
+      },
+      {
+        "name": "Ashanti (Kumasi)",
+        "description": "Kejetia market, the royal palace and the kente craft villages.",
+        "highlights": [
+          "Kejetia Market",
+          "Manhyia Palace",
+          "Kente villages"
+        ],
+        "seasons": "OOOBDDDBBBBO",
+        "seasonNote": "November to March."
+      },
+      {
+        "name": "North and Volta (Mole, Wli)",
+        "description": "Walking safaris with elephants at Mole and the Wli falls in the Volta region.",
+        "highlights": [
+          "Mole National Park",
+          "Wli Falls",
+          "Larabanga Mosque"
+        ],
+        "seasons": "OOOBDDDDDBOO",
+        "seasonNote": "December to April for Mole."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Slave-trade castles",
+        "description": "A guided visit to Cape Coast and Elmina."
+      },
+      {
+        "name": "Kakum canopy walk",
+        "description": "Walkways suspended above the forest."
+      },
+      {
+        "name": "Kente in Bonwire",
+        "description": "Weaving the royal cloth."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Ghana",
+        "days": 9,
+        "route": "Accra (2) → Cape Coast and Elmina (2) → Kakum → Kumasi (2) → Mole (2)",
+        "description": "November to March.",
+        "plan": [
+          {
+            "t": "Arrival in Accra",
+            "a": [
+              "volo|Flight to Accra||",
+              "alloggio|Hotel in Accra||Accra",
+              "attivita|Jamestown and Makola||Accra"
+            ]
+          },
+          {
+            "t": "Accra",
+            "a": [
+              "attivita|Kwame Nkrumah Memorial and Labadi Beach||Accra"
+            ]
+          },
+          {
+            "t": "Cape Coast",
+            "a": [
+              "transfer|Transfer to Cape Coast||Cape Coast",
+              "alloggio|Beach hotel||Cape Coast",
+              "attivita|Cape Coast Castle||Cape Coast"
+            ]
+          },
+          {
+            "t": "Elmina",
+            "a": [
+              "attivita|Elmina Castle||Elmina"
+            ]
+          },
+          {
+            "t": "Kakum and Kumasi",
+            "a": [
+              "attivita|Kakum canopy bridges||Kakum",
+              "transfer|Transfer to Kumasi||Kumasi",
+              "alloggio|Hotel in Kumasi||Kumasi"
+            ]
+          },
+          {
+            "t": "Kumasi",
+            "a": [
+              "attivita|Manhyia Palace and Kejetia market||Kumasi"
+            ]
+          },
+          {
+            "t": "Mole",
+            "a": [
+              "transfer|Transfer to Mole||Mole",
+              "alloggio|Mole Motel||Mole",
+              "attivita|Elephants at sunset||Mole"
+            ]
+          },
+          {
+            "t": "Mole",
+            "a": [
+              "attivita|Walking safari||Mole"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Flight to Accra||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Accra and the Volta",
+        "days": 6,
+        "route": "Accra (2) → Lake Volta and Akosombo (2) → Wli (1)",
+        "description": "A short eastern circuit with the country's highest waterfall and the Volta dam.",
+        "plan": [
+          {
+            "t": "Arrival in Accra",
+            "a": [
+              "volo|Flight to Accra||",
+              "alloggio|Hotel in Accra||Accra"
+            ]
+          },
+          {
+            "t": "Accra",
+            "a": [
+              "attivita|Jamestown||Accra"
+            ]
+          },
+          {
+            "t": "Akosombo",
+            "a": [
+              "transfer|Transfer to Akosombo||Akosombo",
+              "alloggio|Hotel on Lake Volta||Akosombo",
+              "attivita|Dam||Akosombo"
+            ]
+          },
+          {
+            "t": "Lake Volta",
+            "a": [
+              "traghetto|Lake cruise||Lake Volta"
+            ]
+          },
+          {
+            "t": "Wli",
+            "a": [
+              "transfer|Transfer to Wli||Wli",
+              "alloggio|Lodge||Wli",
+              "attivita|Wli Falls||Wli"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Ghana and Togo",
+        "days": 11,
+        "route": "Accra (2) → Cape Coast (2) → Kumasi (2) → Hohoe (1) → Kpalimé (2) → Lomé (1)",
+        "description": "Slave castles, the Ashanti kingdom and Togo's markets in a single overland tour.",
+        "plan": [
+          {
+            "t": "Arrival in Accra",
+            "a": [
+              "volo|Flight to Accra||",
+              "alloggio|Hotel in Accra||Accra"
+            ]
+          },
+          {
+            "t": "Accra",
+            "a": [
+              "attivita|Jamestown||Accra"
+            ]
+          },
+          {
+            "t": "Cape Coast",
+            "a": [
+              "transfer|Transfer to Cape Coast||Cape Coast",
+              "alloggio|Hotel||Cape Coast",
+              "attivita|Castle||Cape Coast"
+            ]
+          },
+          {
+            "t": "Elmina",
+            "a": [
+              "attivita|Elmina and Kakum||Elmina"
+            ]
+          },
+          {
+            "t": "Kumasi",
+            "a": [
+              "transfer|Transfer to Kumasi||Kumasi",
+              "alloggio|Hotel in Kumasi||Kumasi"
+            ]
+          },
+          {
+            "t": "Kumasi",
+            "a": [
+              "attivita|Palace and market||Kumasi"
+            ]
+          },
+          {
+            "t": "Hohoe",
+            "a": [
+              "transfer|Transfer to Hohoe||Hohoe",
+              "alloggio|Hotel||Hohoe",
+              "attivita|Wli Falls||Hohoe"
+            ]
+          },
+          {
+            "t": "Kpalimé",
+            "a": [
+              "transfer|Transfer to Kpalimé||Kpalimé",
+              "alloggio|Hotel in Kpalimé||Kpalimé",
+              "attivita|Border crossing||Kpalimé"
+            ]
+          },
+          {
+            "t": "Kpalimé",
+            "a": [
+              "attivita|Coffee hills||Kpalimé"
+            ]
+          },
+          {
+            "t": "Lomé",
+            "a": [
+              "transfer|Transfer to Lomé||Lomé",
+              "alloggio|Hotel in Lomé||Lomé",
+              "attivita|Fetish market||Lomé"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "A visa is required; yellow fever vaccination is mandatory.",
+      "Malaria prophylaxis recommended.",
+      "A stable, welcoming country: an excellent first trip to West Africa."
+    ]
+  }
+}
