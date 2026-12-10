@@ -1685,5 +1685,1681 @@
       "Alcohol is banned.",
       "The weekend is Friday and Saturday."
     ]
+  },
+  "LB": {
+    "moreDescription": [
+      "Lebanon is small but packed: cosmopolitan Beirut, Byblos among the oldest inhabited cities in the world, the Roman temples of Baalbek, Jeita Grotto, the holy Qadisha Valley with its cedars and one of the best cuisines in the Mediterranean. The security situation is unstable: always check viaggiaresicuri.it before offering the trip."
+    ],
+    "areas": [
+      {
+        "name": "Beirut and the coast (Byblos, Jeita)",
+        "description": "Beirut with the national museum, the Gemmayze district and the Corniche; Byblos with its ancient harbour; Jeita Grotto.",
+        "highlights": [
+          "National museum",
+          "Gemmayze",
+          "Corniche",
+          "Byblos",
+          "Jeita"
+        ],
+        "seasons": "DDBOOOBBOOBD",
+        "seasonNote": "Spring and autumn are ideal; check the security situation."
+      },
+      {
+        "name": "Bekaa Valley (Baalbek, Anjar)",
+        "description": "The Roman temples of Baalbek, the Umayyad city of Anjar and the Bekaa wineries.",
+        "highlights": [
+          "Baalbek",
+          "Anjar",
+          "Ksara wineries"
+        ],
+        "seasons": "DDBOOOBBOOBD",
+        "seasonNote": "Spring and autumn; area often advised against: check."
+      },
+      {
+        "name": "North (Qadisha, Cedars)",
+        "description": "The holy valley with cave monasteries and the Cedars of God forest.",
+        "highlights": [
+          "Qadisha Valley",
+          "Cedars of God",
+          "Bsharri"
+        ],
+        "seasons": "DDDBOOOOOBDD",
+        "seasonNote": "May to October; skiing in winter."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Lebanese mezze",
+        "description": "A long lunch with hummus, tabbouleh and Bekaa wine."
+      },
+      {
+        "name": "Jeita Grotto",
+        "description": "By boat through the lower cave."
+      },
+      {
+        "name": "Trekking in the Qadisha",
+        "description": "Among Maronite monasteries."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Lebanon",
+        "days": 6,
+        "route": "Beirut (3) → Byblos → Qadisha (1) → Baalbek (1)",
+        "description": "Only if the security situation allows.",
+        "plan": [
+          {
+            "t": "Arrival in Beirut",
+            "a": [
+              "volo|Flight from Italy||",
+              "info|Offer only if the Italian Foreign Ministry does not advise against it||",
+              "alloggio|Hotel in Beirut||Beirut",
+              "attivita|Corniche and Raouché||Beirut"
+            ]
+          },
+          {
+            "t": "Beirut",
+            "a": [
+              "attivita|National museum and Gemmayzeh||Beirut"
+            ]
+          },
+          {
+            "t": "Beirut",
+            "a": [
+              "attivita|Jeita Grotto and Harissa||Jeita"
+            ]
+          },
+          {
+            "t": "Byblos and Qadisha",
+            "a": [
+              "attivita|Phoenician Byblos||Byblos",
+              "transfer|Qadisha Valley||Qadisha",
+              "alloggio|Hotel in the valley||Qadisha"
+            ]
+          },
+          {
+            "t": "Baalbek",
+            "a": [
+              "attivita|Roman temples of Baalbek||Baalbek",
+              "alloggio|Hotel in the Bekaa||Bekaa"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Beirut||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Lebanon between sea and mountains",
+        "days": 7,
+        "route": "Beirut (2) → Byblos (1) → Cedars of God (1) → Sidon and Tyre (2)",
+        "description": "Phoenician cities, ancient cedars and food; only when the Italian Foreign Ministry's advice allows.",
+        "plan": [
+          {
+            "t": "Arrival in Beirut",
+            "a": [
+              "volo|Flight from Italy||",
+              "info|Check the travel advice||",
+              "alloggio|Hotel in Beirut||Beirut"
+            ]
+          },
+          {
+            "t": "Beirut",
+            "a": [
+              "attivita|National museum and centre||Beirut"
+            ]
+          },
+          {
+            "t": "Byblos",
+            "a": [
+              "transfer|Transfer to Byblos||Byblos",
+              "alloggio|Hotel in Byblos||Byblos",
+              "attivita|Phoenician harbour||Byblos"
+            ]
+          },
+          {
+            "t": "Cedars",
+            "a": [
+              "transfer|Transfer to the Cedars of God||Cedars",
+              "alloggio|Hotel at the Cedars||Cedars",
+              "attivita|Forest of ancient cedars||Cedars"
+            ]
+          },
+          {
+            "t": "Sidon and Tyre",
+            "a": [
+              "transfer|Transfer south||Sidon",
+              "attivita|Sidon Sea Castle||Sidon",
+              "alloggio|Hotel in Tyre||Tyre"
+            ]
+          },
+          {
+            "t": "Tyre",
+            "a": [
+              "attivita|Roman ruins of Tyre||Tyre"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Beirut||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Beirut and the Bekaa",
+        "days": 4,
+        "route": "Beirut (2) → Baalbek and Bekaa wineries (1)",
+        "description": "A short trip with the Roman temples of Baalbek and the Château Ksara wineries.",
+        "plan": [
+          {
+            "t": "Arrival in Beirut",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Beirut||Beirut",
+              "attivita|Corniche||Beirut"
+            ]
+          },
+          {
+            "t": "Beirut",
+            "a": [
+              "attivita|National museum and Mar Mikhael||Beirut"
+            ]
+          },
+          {
+            "t": "Bekaa",
+            "a": [
+              "attivita|Baalbek and Château Ksara||Bekaa",
+              "alloggio|Hotel in the Bekaa||Bekaa"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Beirut||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Always check viaggiaresicuri.it: the situation changes quickly and some areas are advised against.",
+      "Travellers with Israeli stamps in their passport may be refused entry.",
+      "The banking system is in crisis: plan on cash in dollars or euros.",
+      "Consider insurance that covers the country."
+    ]
+  },
+  "PS": {
+    "moreDescription": [
+      "The Palestinian Territories include places central to Christian pilgrimage: Bethlehem with the Church of the Nativity, Jericho, the Monastery of St George in the Judaean Desert, and Hebron. They are usually visited together with Jerusalem and Israel. The security situation is very delicate: check viaggiaresicuri.it before any proposal; the Gaza Strip is inaccessible."
+    ],
+    "areas": [
+      {
+        "name": "Bethlehem",
+        "description": "The Church of the Nativity, the Milk Grotto, Shepherds' Field and the separation wall with its murals.",
+        "highlights": [
+          "Church of the Nativity",
+          "Milk Grotto",
+          "Shepherds' Field",
+          "Herodion"
+        ],
+        "seasons": "BBOOOBDDOOBO",
+        "seasonNote": "Spring and autumn are ideal; Christmas is in high demand; check the situation."
+      },
+      {
+        "name": "Jericho and the Judaean Desert",
+        "description": "The lowest city in the world, the Mount of Temptation and the Monastery of St George of Choziba.",
+        "highlights": [
+          "Mount of Temptation",
+          "St George of Choziba",
+          "Wadi Qelt",
+          "Hisham's Palace"
+        ],
+        "seasons": "OOOODXXXDOOO",
+        "seasonNote": "October to April; scorching summer."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Mass in the Church of the Nativity",
+        "description": "The centrepiece of pilgrimages."
+      },
+      {
+        "name": "Wadi Qelt",
+        "description": "A desert walk to the monastery."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Holy Land pilgrimage",
+        "days": 8,
+        "route": "Jerusalem (3) → Bethlehem (1) → Jericho and the Dead Sea (1) → Galilee (2)",
+        "description": "With a licensed guide, only if the situation allows.",
+        "plan": [
+          {
+            "t": "Arrival in Jerusalem",
+            "a": [
+              "volo|Flight to Tel Aviv||",
+              "info|Always check the Italian Foreign Ministry's advice||",
+              "alloggio|Hotel in Jerusalem||Jerusalem"
+            ]
+          },
+          {
+            "t": "Jerusalem",
+            "a": [
+              "attivita|Mount of Olives, Gethsemane and Via Dolorosa||Jerusalem"
+            ]
+          },
+          {
+            "t": "Jerusalem",
+            "a": [
+              "attivita|Holy Sepulchre and Western Wall||Jerusalem"
+            ]
+          },
+          {
+            "t": "Bethlehem",
+            "a": [
+              "transfer|Transfer to Bethlehem||Bethlehem",
+              "attivita|Church of the Nativity and Shepherds' Field||Bethlehem",
+              "alloggio|Hotel in Bethlehem||Bethlehem"
+            ]
+          },
+          {
+            "t": "Jericho and the Dead Sea",
+            "a": [
+              "attivita|Jericho and the Mount of Temptation||Jericho",
+              "attivita|Swim in the Dead Sea||Dead Sea",
+              "alloggio|Hotel on the Dead Sea||Dead Sea"
+            ]
+          },
+          {
+            "t": "Galilee",
+            "a": [
+              "transfer|Transfer to Galilee||Galilee",
+              "alloggio|Hotel in Nazareth or Tiberias||Nazareth",
+              "attivita|Basilica of the Annunciation||Nazareth"
+            ]
+          },
+          {
+            "t": "Galilee",
+            "a": [
+              "attivita|Sea of Galilee, Capernaum and Mount of Beatitudes||Galilee"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to Tel Aviv||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Bethlehem and Jerusalem",
+        "days": 5,
+        "route": "Jerusalem (3) → Bethlehem (1)",
+        "description": "A short trip to the Nativity sites, always checking the Italian Foreign Ministry's advice.",
+        "plan": [
+          {
+            "t": "Arrival in Jerusalem",
+            "a": [
+              "volo|Flight to Tel Aviv||",
+              "alloggio|Hotel in Jerusalem||Jerusalem"
+            ]
+          },
+          {
+            "t": "Jerusalem",
+            "a": [
+              "attivita|Old City and Holy Sepulchre||Jerusalem"
+            ]
+          },
+          {
+            "t": "Jerusalem",
+            "a": [
+              "attivita|Mount of Olives and Via Dolorosa||Jerusalem"
+            ]
+          },
+          {
+            "t": "Bethlehem",
+            "a": [
+              "attivita|Church of the Nativity||Bethlehem",
+              "alloggio|Hotel in Bethlehem||Bethlehem"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to Tel Aviv||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Jordan and the Holy Land",
+        "days": 10,
+        "route": "Amman (1) → Mount Nebo → Petra (2) → Jerusalem (3) → Bethlehem (1) → Galilee (2)",
+        "description": "A pilgrimage to the biblical sites on both sides of the Jordan.",
+        "plan": [
+          {
+            "t": "Arrival in Amman",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Amman||Amman",
+              "attivita|Citadel||Amman"
+            ]
+          },
+          {
+            "t": "Mount Nebo and Petra",
+            "a": [
+              "attivita|Mount Nebo and the Madaba mosaics||Madaba",
+              "transfer|King's Highway to Petra||Petra",
+              "alloggio|Hotel in Petra||Petra"
+            ]
+          },
+          {
+            "t": "Petra",
+            "a": [
+              "attivita|Siq, Treasury and Monastery||Petra"
+            ]
+          },
+          {
+            "t": "Jerusalem",
+            "a": [
+              "transfer|Allenby Bridge and transfer to Jerusalem||Jerusalem",
+              "alloggio|Hotel in Jerusalem||Jerusalem"
+            ]
+          },
+          {
+            "t": "Jerusalem",
+            "a": [
+              "attivita|Holy Sepulchre and Western Wall||Jerusalem"
+            ]
+          },
+          {
+            "t": "Jerusalem",
+            "a": [
+              "attivita|Mount of Olives||Jerusalem"
+            ]
+          },
+          {
+            "t": "Bethlehem",
+            "a": [
+              "attivita|Church of the Nativity||Bethlehem",
+              "alloggio|Hotel in Bethlehem||Bethlehem"
+            ]
+          },
+          {
+            "t": "Galilee",
+            "a": [
+              "transfer|Transfer to Galilee||Galilee",
+              "alloggio|Hotel in Tiberias||Tiberias"
+            ]
+          },
+          {
+            "t": "Galilee",
+            "a": [
+              "attivita|Nazareth, Capernaum and the Sea of Galilee||Galilee"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to Tel Aviv||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Always check viaggiaresicuri.it: checkpoints and security change often.",
+      "Gaza is inaccessible to tourists.",
+      "Local Palestinian agencies and guides are essential for entering Bethlehem and Jericho.",
+      "Entry is via Israel: Israeli entry rules apply."
+    ]
+  },
+  "IQ": {
+    "moreDescription": [
+      "Iraq is the cradle of Mesopotamian civilisation (Babylon, Ur, Nineveh) and has Shia holy sites such as Najaf and Karbala; Iraqi Kurdistan with Erbil is the most accessible part. The security situation remains complex and much of the country is advised against: this sheet is for information only and must always be checked on viaggiaresicuri.it."
+    ],
+    "areas": [
+      {
+        "name": "Iraqi Kurdistan (Erbil, Sulaymaniyah)",
+        "description": "Erbil's citadel, inhabited for millennia, the bazaars and the Kurdish mountains.",
+        "highlights": [
+          "Erbil Citadel",
+          "Bazaar",
+          "Rawanduz mountains"
+        ],
+        "seasons": "DDBOOBDDOOBD",
+        "seasonNote": "Spring and autumn; always check the situation."
+      },
+      {
+        "name": "Mesopotamia (Babylon, Ur, marshes)",
+        "description": "The ruins of Babylon, the Ziggurat of Ur and the marshes of the Ma'dan.",
+        "highlights": [
+          "Babylon",
+          "Ziggurat of Ur",
+          "Mesopotamian Marshes"
+        ],
+        "seasons": "OOBDXXXXXDOO",
+        "seasonNote": "November to March; areas advised against: check."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Erbil Citadel",
+        "description": "A UNESCO World Heritage Site in Kurdistan."
+      }
+    ],
+    "itineraries": [],
+    "agentTips": [
+      "Always check viaggiaresicuri.it: much of the country is advised against.",
+      "The visa for Kurdistan and the one for federal Iraq follow different rules.",
+      "Offer only with specialist local operators and adequate insurance."
+    ]
+  },
+  "IR": {
+    "moreDescription": [
+      "Iran holds the legacy of Persia: Isfahan with Naqsh-e Jahan Square, Shiraz with the Pink Mosque and its gardens, the ruins of Persepolis, the desert city of Yazd and Kashan with its historic houses. The political and security context is delicate and the Italian Foreign Ministry advises against travel: always check viaggiaresicuri.it before any proposal."
+    ],
+    "areas": [
+      {
+        "name": "Isfahan",
+        "description": "Naqsh-e Jahan Square with the Imam and Lotfollah mosques, the bridges over the river and the Armenian quarter.",
+        "highlights": [
+          "Naqsh-e Jahan",
+          "Imam Mosque",
+          "Si-o-se Pol Bridge",
+          "Vank Cathedral"
+        ],
+        "seasons": "DDOOOBDDBOOD",
+        "seasonNote": "Spring and autumn are ideal; check the situation."
+      },
+      {
+        "name": "Shiraz and Persepolis",
+        "description": "The Nasir al-Mulk Pink Mosque, Persian gardens, the poets' tombs, Persepolis and Naqsh-e Rostam.",
+        "highlights": [
+          "Nasir al-Mulk",
+          "Eram Garden",
+          "Persepolis",
+          "Naqsh-e Rostam"
+        ],
+        "seasons": "DDOOOBDDBOOD",
+        "seasonNote": "Spring and autumn."
+      },
+      {
+        "name": "Yazd and Kashan",
+        "description": "Yazd's windcatchers, the Zoroastrian temples, the historic houses and the Fin Garden in Kashan.",
+        "highlights": [
+          "Yazd",
+          "Windcatchers",
+          "Fire temple",
+          "Kashan",
+          "Fin Garden"
+        ],
+        "seasons": "BBOOOBXXBOOB",
+        "seasonNote": "Spring and autumn; scorching summer."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Light in the Pink Mosque",
+        "description": "Early morning in Shiraz."
+      },
+      {
+        "name": "Night in a traditional house",
+        "description": "Courtyard hotels in historic Yazd or Kashan."
+      }
+    ],
+    "itineraries": [],
+    "agentTips": [
+      "The Italian Foreign Ministry currently advises against travel: always check viaggiaresicuri.it.",
+      "International credit cards don't work.",
+      "Women must wear a headscarf in public.",
+      "Many insurance policies exclude the country."
+    ]
+  },
+  "SY": {
+    "areas": [
+      {
+        "name": "Damascus",
+        "description": "The old city, the Umayyad Mosque and the Hamidiyeh souk.",
+        "highlights": [
+          "Umayyad Mosque",
+          "Hamidiyeh Souk",
+          "Old city"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel currently advised against."
+      },
+      {
+        "name": "Historic sites (Palmyra, Krak, Aleppo, Bosra)",
+        "description": "Roman, Crusader and Islamic ruins and fortresses, partly damaged by the conflict.",
+        "highlights": [
+          "Palmyra",
+          "Krak des Chevaliers",
+          "Aleppo Citadel",
+          "Bosra"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel currently advised against."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "A heritage to rediscover",
+        "description": "To be offered only when the situation allows."
+      }
+    ],
+    "itineraries": [],
+    "agentTips": [
+      "Travel advised against: always check viaggiaresicuri.it.",
+      "There is no standard travel insurance cover.",
+      "Refer any business or humanitarian trips to specialist organisations."
+    ]
+  },
+  "YE": {
+    "areas": [
+      {
+        "name": "Socotra",
+        "description": "An island with a unique ecosystem of dragon's blood trees, white dunes and lagoons.",
+        "highlights": [
+          "Dragon's blood trees",
+          "Diksam Plateau",
+          "Detwah Lagoon"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel advised against; climatically the best time would be October–April."
+      },
+      {
+        "name": "Mainland Yemen",
+        "description": "Sana'a, Shibam and Wadi Hadramawt.",
+        "highlights": [
+          "Sana'a",
+          "Shibam",
+          "Wadi Hadramawt"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel advised against."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Socotra's nature",
+        "description": "Only with specialist operators and if the situation allows."
+      }
+    ],
+    "itineraries": [],
+    "agentTips": [
+      "Travel advised against: always check viaggiaresicuri.it.",
+      "Standard insurance does not cover the country.",
+      "For Socotra, permits and flights change often."
+    ]
+  },
+  "AF": {
+    "areas": [
+      {
+        "name": "Central and western Afghanistan",
+        "description": "The lakes of Band-e Amir, the Bamiyan Valley, the Minaret of Jam and Herat.",
+        "highlights": [
+          "Band-e Amir",
+          "Bamiyan",
+          "Minaret of Jam",
+          "Herat"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel strongly advised against."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "No experiences to offer",
+        "description": "The country is not currently a tourist destination."
+      }
+    ],
+    "itineraries": [],
+    "agentTips": [
+      "Travel strongly advised against: check viaggiaresicuri.it.",
+      "Do not offer tourist packages.",
+      "For work or aid trips, refer to specialist organisations."
+    ]
+  },
+  "KZ": {
+    "moreDescription": [
+      "Kazakhstan is the largest country in Central Asia, with the Tien Shan mountains, alpine lakes, canyons and boundless steppes. Almaty is the base for nature (Charyn, Kolsai, Kaindy, Big Almaty Lake); Astana is the futuristic capital; in the south lies the Silk Road with Turkistan. The best time is from May to September; in winter, skiing at Shymbulak near Almaty."
+    ],
+    "morePlaces": [
+      {
+        "name": "Kolsai Lakes",
+        "description": "Three alpine lakes among fir forests.",
+        "search": "Kolsai Lakes"
+      },
+      {
+        "name": "Shymbulak",
+        "description": "Ski resort 30 minutes from Almaty.",
+        "search": "Shymbulak"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Almaty and the Tien Shan",
+        "description": "Almaty with the Green Bazaar and the Kok-Tobe cable car; mountains with Big Almaty Lake, the Kolsai and Kaindy lakes and Charyn Canyon.",
+        "highlights": [
+          "Almaty",
+          "Big Almaty Lake",
+          "Charyn",
+          "Kolsai",
+          "Kaindy",
+          "Shymbulak"
+        ],
+        "seasons": "BBDBOOOOOBDB",
+        "seasonNote": "May to September for nature; skiing December to March."
+      },
+      {
+        "name": "Astana",
+        "description": "The capital, with futuristic buildings such as the Baiterek tower and the Pyramid of Peace.",
+        "highlights": [
+          "Baiterek",
+          "Khan Shatyr",
+          "Palace of Peace"
+        ],
+        "seasons": "XXDBOOOOBDXX",
+        "seasonNote": "May to September; one of the coldest winters in the world."
+      },
+      {
+        "name": "South and Silk Road (Turkistan, Shymkent)",
+        "description": "The UNESCO-listed Mausoleum of Khoja Ahmed Yasawi and the caravan cities.",
+        "highlights": [
+          "Yasawi Mausoleum",
+          "Otrar",
+          "Sauran"
+        ],
+        "seasons": "DDOOOBDDOOBD",
+        "seasonNote": "Spring and autumn."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Charyn Canyon",
+        "description": "The 'Valley of Castles', an excursion from Almaty."
+      },
+      {
+        "name": "Lake Kaindy",
+        "description": "The lake with sunken trees."
+      },
+      {
+        "name": "Night in a yurt",
+        "description": "On the steppe or near the lakes."
+      },
+      {
+        "name": "Skiing at Shymbulak",
+        "description": "Snow and sun right next to the city."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Nature of Kazakhstan",
+        "days": 7,
+        "route": "Almaty (3) → Charyn → Kolsai and Kaindy (2) → Almaty (1)",
+        "description": "May to September.",
+        "plan": [
+          {
+            "t": "Arrival in Almaty",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Almaty||Almaty",
+              "attivita|Green Bazaar and Zenkov Cathedral||Almaty"
+            ]
+          },
+          {
+            "t": "Almaty",
+            "a": [
+              "attivita|Kok Tobe and Medeu||Almaty"
+            ]
+          },
+          {
+            "t": "Almaty",
+            "a": [
+              "attivita|Big Almaty Lake||Almaty"
+            ]
+          },
+          {
+            "t": "Charyn and Kolsai",
+            "a": [
+              "attivita|Charyn Canyon||Charyn",
+              "alloggio|Guesthouse in Saty||Saty"
+            ]
+          },
+          {
+            "t": "Kolsai and Kaindy",
+            "a": [
+              "attivita|Kolsai lakes and Kaindy's sunken forest||Kolsai"
+            ]
+          },
+          {
+            "t": "Almaty",
+            "a": [
+              "transfer|Return to Almaty||Almaty",
+              "alloggio|Hotel||Almaty"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Central Asia",
+        "days": 12,
+        "route": "Almaty (3) → Kyrgyzstan, Issyk-Kul (3) → Bishkek (1) → Uzbekistan (4)",
+        "description": "Between mountains and the Silk Road.",
+        "plan": [
+          {
+            "t": "Arrival in Almaty",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Almaty||Almaty"
+            ]
+          },
+          {
+            "t": "Almaty",
+            "a": [
+              "attivita|Medeu and Kok Tobe||Almaty"
+            ]
+          },
+          {
+            "t": "Almaty",
+            "a": [
+              "attivita|Charyn Canyon||Charyn"
+            ]
+          },
+          {
+            "t": "Issyk-Kul",
+            "a": [
+              "transfer|Border crossing and transfer to Issyk-Kul||Issyk-Kul",
+              "alloggio|Hotel or yurt on the lake||Issyk-Kul"
+            ]
+          },
+          {
+            "t": "Issyk-Kul",
+            "a": [
+              "attivita|Skazka Canyon and Jeti-Oguz||Issyk-Kul"
+            ]
+          },
+          {
+            "t": "Issyk-Kul",
+            "a": [
+              "attivita|Eagle hunters||Issyk-Kul"
+            ]
+          },
+          {
+            "t": "Bishkek",
+            "a": [
+              "transfer|Transfer to Bishkek||Bishkek",
+              "alloggio|Hotel in Bishkek||Bishkek",
+              "attivita|Osh Bazaar||Bishkek"
+            ]
+          },
+          {
+            "t": "Uzbekistan",
+            "a": [
+              "volo|Flight to Tashkent and train to Samarkand||Samarkand",
+              "alloggio|Hotel in Samarkand||Samarkand"
+            ]
+          },
+          {
+            "t": "Samarkand",
+            "a": [
+              "attivita|Registan and Shah-i-Zinda||Samarkand"
+            ]
+          },
+          {
+            "t": "Bukhara",
+            "a": [
+              "treno|Train to Bukhara||Bukhara",
+              "alloggio|Hotel in Bukhara||Bukhara"
+            ]
+          },
+          {
+            "t": "Bukhara",
+            "a": [
+              "attivita|Old town||Bukhara"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Flight from Bukhara or Tashkent||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Astana and the steppe",
+        "days": 6,
+        "route": "Astana (3) → Burabay (2)",
+        "description": "The futuristic capital and Burabay park, the 'Kazakh Switzerland', with lakes and forests.",
+        "plan": [
+          {
+            "t": "Arrival in Astana",
+            "a": [
+              "volo|Flight to Astana||",
+              "alloggio|Hotel in Astana||Astana",
+              "attivita|Bayterek and Nur Alem||Astana"
+            ]
+          },
+          {
+            "t": "Astana",
+            "a": [
+              "attivita|Khan Shatyr and Palace of Peace||Astana"
+            ]
+          },
+          {
+            "t": "Astana",
+            "a": [
+              "attivita|National museum||Astana"
+            ]
+          },
+          {
+            "t": "Burabay",
+            "a": [
+              "transfer|Transfer to Burabay||Burabay",
+              "alloggio|Resort in Burabay||Burabay",
+              "attivita|Lake and rocks||Burabay"
+            ]
+          },
+          {
+            "t": "Burabay",
+            "a": [
+              "attivita|Excursions and kumys||Burabay"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Astana||",
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for short stays.",
+      "Huge distances: domestic flights between Almaty and Astana.",
+      "Check the registration rules for long stays."
+    ]
+  },
+  "KG": {
+    "moreDescription": [
+      "Kyrgyzstan is the land of mountains and nomadic culture: alpine lakes such as Issyk-Kul and Song-Kul, summer pastures with yurts, horses, hunting eagles and some of the finest trekking in Asia. It is the ideal destination for adventurous travellers. The season runs from June to September; in winter many areas are inaccessible."
+    ],
+    "areas": [
+      {
+        "name": "Issyk-Kul",
+        "description": "The great salt lake among the mountains, with Karakol, Skazka Canyon, the red rocks of Jeti-Oguz and the Cholpon-Ata petroglyphs.",
+        "highlights": [
+          "Karakol",
+          "Jeti-Oguz",
+          "Skazka Canyon",
+          "Cholpon-Ata",
+          "Altyn-Arashan"
+        ],
+        "seasons": "XXXDBOOOODXX",
+        "seasonNote": "June to September; July–August for swimming in the lake."
+      },
+      {
+        "name": "Song-Kul and the central mountains",
+        "description": "The high lake at 3,000 metres with nomadic herders and yurts, and the Tash Rabat caravanserai.",
+        "highlights": [
+          "Song-Kul",
+          "Yurts",
+          "Tash Rabat",
+          "Kochkor"
+        ],
+        "seasons": "XXXXXOOODXXX",
+        "seasonNote": "Late June to early September."
+      },
+      {
+        "name": "Bishkek and Ala Archa",
+        "description": "The capital with the Osh Bazaar, and Ala Archa National Park an hour away.",
+        "highlights": [
+          "Osh Bazaar",
+          "Ala Archa",
+          "Burana"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "May to September."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Night in a yurt at Song-Kul",
+        "description": "With herding families, on horseback."
+      },
+      {
+        "name": "Nomad games festival",
+        "description": "Summer displays of horsemen and eagles."
+      },
+      {
+        "name": "Trek to Ala-Kul",
+        "description": "One of the most beautiful glacial lakes, from Karakol."
+      },
+      {
+        "name": "Eagle hunting",
+        "description": "Demonstrations by traditional hunters."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Nomadic Kyrgyzstan",
+        "days": 9,
+        "route": "Bishkek (1) → Southern Issyk-Kul (2) → Karakol (2) → Kochkor → Song-Kul (2) → Bishkek (1)",
+        "description": "Lakes and yurts, June to September.",
+        "plan": [
+          {
+            "t": "Arrival in Bishkek",
+            "a": [
+              "volo|Flight to Bishkek||",
+              "alloggio|Hotel in Bishkek||Bishkek",
+              "attivita|Osh Bazaar||Bishkek"
+            ]
+          },
+          {
+            "t": "Issyk-Kul",
+            "a": [
+              "transfer|Transfer to the south shore of Issyk-Kul||Issyk-Kul",
+              "alloggio|Yurt on the lake||Issyk-Kul",
+              "attivita|Skazka Canyon||Issyk-Kul"
+            ]
+          },
+          {
+            "t": "Issyk-Kul",
+            "a": [
+              "attivita|Eagle hunters in Bokonbaevo||Issyk-Kul"
+            ]
+          },
+          {
+            "t": "Karakol",
+            "a": [
+              "transfer|Transfer to Karakol||Karakol",
+              "alloggio|Guesthouse in Karakol||Karakol",
+              "attivita|Dungan mosque and wooden cathedral||Karakol"
+            ]
+          },
+          {
+            "t": "Karakol",
+            "a": [
+              "attivita|Jeti-Oguz and the Altyn Arashan valley||Karakol"
+            ]
+          },
+          {
+            "t": "Song-Kul",
+            "a": [
+              "transfer|Transfer to Kochkor and Song-Kul||Song-Kul",
+              "alloggio|Yurt camp||Song-Kul",
+              "attivita|Shyrdak felt-making in Kochkor||Kochkor"
+            ]
+          },
+          {
+            "t": "Song-Kul",
+            "a": [
+              "attivita|Riding with nomadic herders||Song-Kul"
+            ]
+          },
+          {
+            "t": "Bishkek",
+            "a": [
+              "transfer|Return to Bishkek via the Burana Tower||Bishkek",
+              "alloggio|Hotel||Bishkek"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Kyrgyzstan and Uzbekistan",
+        "days": 12,
+        "route": "Bishkek (1) → Song-Kul (2) → Osh (2) → Fergana (1) → Tashkent (1) → Samarkand (2) → Bukhara (2)",
+        "description": "Mountains and nomads, then the Silk Road cities overland.",
+        "plan": [
+          {
+            "t": "Arrival in Bishkek",
+            "a": [
+              "volo|Flight to Bishkek||",
+              "alloggio|Hotel in Bishkek||Bishkek"
+            ]
+          },
+          {
+            "t": "Song-Kul",
+            "a": [
+              "transfer|Transfer to Song-Kul||Song-Kul",
+              "alloggio|Yurt camp||Song-Kul"
+            ]
+          },
+          {
+            "t": "Song-Kul",
+            "a": [
+              "attivita|Horses and nomads||Song-Kul"
+            ]
+          },
+          {
+            "t": "Osh",
+            "a": [
+              "volo|Flight to Osh||Osh",
+              "alloggio|Hotel in Osh||Osh",
+              "attivita|UNESCO-listed Sulaiman Mountain||Osh"
+            ]
+          },
+          {
+            "t": "Osh",
+            "a": [
+              "attivita|Osh bazaar||Osh"
+            ]
+          },
+          {
+            "t": "Fergana",
+            "a": [
+              "transfer|Border crossing and Fergana Valley||Fergana",
+              "alloggio|Hotel in Fergana||Fergana",
+              "attivita|Margilan silk||Fergana"
+            ]
+          },
+          {
+            "t": "Tashkent",
+            "a": [
+              "treno|Train to Tashkent||Tashkent",
+              "alloggio|Hotel in Tashkent||Tashkent"
+            ]
+          },
+          {
+            "t": "Samarkand",
+            "a": [
+              "treno|Train to Samarkand||Samarkand",
+              "alloggio|Hotel in Samarkand||Samarkand",
+              "attivita|Registan||Samarkand"
+            ]
+          },
+          {
+            "t": "Samarkand",
+            "a": [
+              "attivita|Shah-i-Zinda||Samarkand"
+            ]
+          },
+          {
+            "t": "Bukhara",
+            "a": [
+              "treno|Train to Bukhara||Bukhara",
+              "alloggio|Hotel in Bukhara||Bukhara"
+            ]
+          },
+          {
+            "t": "Bukhara",
+            "a": [
+              "attivita|Old town||Bukhara"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Ala-Kul trek",
+        "days": 7,
+        "route": "Bishkek (1) → Karakol (1) → Ala-Kul and Altyn Arashan trek (4)",
+        "description": "One of the finest treks in Central Asia, with a glacial lake and hot springs; July to September.",
+        "plan": [
+          {
+            "t": "Arrival in Bishkek",
+            "a": [
+              "volo|Flight to Bishkek||",
+              "alloggio|Hotel in Bishkek||Bishkek"
+            ]
+          },
+          {
+            "t": "Karakol",
+            "a": [
+              "transfer|Transfer to Karakol||Karakol",
+              "alloggio|Guesthouse||Karakol"
+            ]
+          },
+          {
+            "t": "Trek day 1",
+            "a": [
+              "attivita|Climb to Sirota camp||Karakol",
+              "alloggio|Tent||Karakol"
+            ]
+          },
+          {
+            "t": "Trek day 2",
+            "a": [
+              "attivita|Ala-Kul glacial lake|3,500 metres.|Ala-Kul",
+              "alloggio|Tent||Ala-Kul"
+            ]
+          },
+          {
+            "t": "Trek day 3",
+            "a": [
+              "attivita|Pass and descent to Altyn Arashan||Altyn Arashan",
+              "alloggio|Lodge with hot springs||Altyn Arashan"
+            ]
+          },
+          {
+            "t": "Trek day 4",
+            "a": [
+              "attivita|Descent to Karakol||Karakol",
+              "alloggio|Guesthouse||Karakol"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Bishkek||",
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for short stays.",
+      "Slow, unpaved mountain roads: a driver and 4x4 are recommended.",
+      "Basic yurt accommodation: let the client know.",
+      "Pairs well with Kazakhstan and Uzbekistan."
+    ]
+  },
+  "TJ": {
+    "moreDescription": [
+      "Tajikistan is the land of the Pamirs, the 'roof of the world': the Pamir Highway, one of the highest and most spectacular roads on the planet, the Wakhan Valley on the Afghan border, Iskanderkul and the Seven Lakes. It is a destination for adventurous travellers, from June to September."
+    ],
+    "areas": [
+      {
+        "name": "Dushanbe and the Fann Mountains",
+        "description": "The capital and the Fann Mountains with Lake Iskanderkul and the Seven Lakes of Marguzor.",
+        "highlights": [
+          "Dushanbe",
+          "Iskanderkul",
+          "Seven Lakes",
+          "Penjikent"
+        ],
+        "seasons": "XXDBOOOOOBDX",
+        "seasonNote": "May to October."
+      },
+      {
+        "name": "Pamirs (Pamir Highway, Wakhan)",
+        "description": "The M41 road across plateaus above 4,000 metres, the Wakhan Valley with its fortresses and hot springs, and Lake Karakul.",
+        "highlights": [
+          "Pamir Highway",
+          "Khorog",
+          "Wakhan Valley",
+          "Lake Karakul",
+          "Murghab"
+        ],
+        "seasons": "XXXXXOOOOXXX",
+        "seasonNote": "June to September."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Pamir Highway by 4x4",
+        "description": "A multi-day journey with homestays."
+      },
+      {
+        "name": "Seven Lakes trek",
+        "description": "Turquoise lakes in the Fann Mountains."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Pamir Highway",
+        "days": 10,
+        "route": "Dushanbe (1) → Khorog (2) → Wakhan (3) → Murghab (1) → Karakul → Osh in Kyrgyzstan (1)",
+        "description": "A 4x4 expedition, June to September.",
+        "plan": [
+          {
+            "t": "Arrival in Dushanbe",
+            "a": [
+              "volo|Flight to Dushanbe||",
+              "info|GBAO permit for the Pamirs||",
+              "alloggio|Hotel in Dushanbe||Dushanbe"
+            ]
+          },
+          {
+            "t": "Towards Khorog",
+            "a": [
+              "transfer|Along the Panj on the Afghan border||Khorog",
+              "alloggio|Guesthouse in Khorog||Khorog"
+            ]
+          },
+          {
+            "t": "Khorog",
+            "a": [
+              "attivita|Botanical garden and bazaar||Khorog"
+            ]
+          },
+          {
+            "t": "Wakhan",
+            "a": [
+              "transfer|Wakhan Valley||Wakhan",
+              "alloggio|Homestay||Wakhan",
+              "attivita|Yamchun Fortress and Bibi Fatima hot springs||Wakhan"
+            ]
+          },
+          {
+            "t": "Wakhan",
+            "a": [
+              "attivita|Villages and views of the Hindu Kush||Wakhan"
+            ]
+          },
+          {
+            "t": "Wakhan",
+            "a": [
+              "attivita|Langar and petroglyphs||Langar"
+            ]
+          },
+          {
+            "t": "Murghab",
+            "a": [
+              "transfer|Pamir plateau||Murghab",
+              "alloggio|Homestay in Murghab||Murghab"
+            ]
+          },
+          {
+            "t": "Karakul",
+            "a": [
+              "transfer|Lake Karakul and the Kyzyl-Art pass towards Osh||Karakul"
+            ]
+          },
+          {
+            "t": "Osh",
+            "a": [
+              "transfer|Arrival in Osh, Kyrgyzstan||Osh",
+              "alloggio|Hotel in Osh||Osh"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight from Osh||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Fann and Iskanderkul",
+        "days": 7,
+        "route": "Dushanbe (1) → Iskanderkul (2) → Fann Mountains (3)",
+        "description": "Turquoise lakes and trekking in Tajikistan's most accessible mountains.",
+        "plan": [
+          {
+            "t": "Arrival in Dushanbe",
+            "a": [
+              "volo|Flight to Dushanbe||",
+              "alloggio|Hotel in Dushanbe||Dushanbe"
+            ]
+          },
+          {
+            "t": "Iskanderkul",
+            "a": [
+              "transfer|Transfer to Lake Iskanderkul||Iskanderkul",
+              "alloggio|Guesthouse||Iskanderkul",
+              "attivita|Lake and waterfall||Iskanderkul"
+            ]
+          },
+          {
+            "t": "Iskanderkul",
+            "a": [
+              "attivita|Hike to Snake Lake||Iskanderkul"
+            ]
+          },
+          {
+            "t": "Fann Mountains",
+            "a": [
+              "transfer|Transfer to the Fann Mountains||Fann",
+              "alloggio|Camp||Fann"
+            ]
+          },
+          {
+            "t": "Fann Mountains",
+            "a": [
+              "attivita|Kulikalon lakes||Fann"
+            ]
+          },
+          {
+            "t": "Fann Mountains",
+            "a": [
+              "attivita|Lake Alauddin||Fann"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Dushanbe||",
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Tajikistan and Uzbekistan",
+        "days": 9,
+        "route": "Samarkand (2) → Penjikent (1) → Seven Lakes (2) → Dushanbe (2) → Khujand (1)",
+        "description": "Silk Road cities and mountain lakes in a single trip.",
+        "plan": [
+          {
+            "t": "Arrival in Samarkand",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Samarkand||Samarkand"
+            ]
+          },
+          {
+            "t": "Samarkand",
+            "a": [
+              "attivita|Registan and Shah-i-Zinda||Samarkand"
+            ]
+          },
+          {
+            "t": "Penjikent",
+            "a": [
+              "transfer|Border crossing and Penjikent||Penjikent",
+              "alloggio|Guesthouse||Penjikent",
+              "attivita|Ancient Sogdian Panjakent||Penjikent"
+            ]
+          },
+          {
+            "t": "Seven Lakes",
+            "a": [
+              "transfer|Valley of the Seven Lakes of Marguzor||Seven Lakes",
+              "alloggio|Homestay||Seven Lakes"
+            ]
+          },
+          {
+            "t": "Seven Lakes",
+            "a": [
+              "attivita|Hike among the lakes||Seven Lakes"
+            ]
+          },
+          {
+            "t": "Dushanbe",
+            "a": [
+              "transfer|Transfer to Dushanbe||Dushanbe",
+              "alloggio|Hotel in Dushanbe||Dushanbe"
+            ]
+          },
+          {
+            "t": "Dushanbe",
+            "a": [
+              "attivita|National museum and Hisor||Dushanbe"
+            ]
+          },
+          {
+            "t": "Khujand",
+            "a": [
+              "transfer|Transfer to Khujand||Khujand",
+              "alloggio|Hotel in Khujand||Khujand",
+              "attivita|Fortress and Panjshanbe bazaar||Khujand"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "An e-visa is required and, for the Pamirs, the special GBAO permit.",
+      "High altitude and simple facilities: assess the client's physical condition.",
+      "Check viaggiaresicuri.it for the border areas with Afghanistan."
+    ]
+  },
+  "TM": {
+    "moreDescription": [
+      "Turkmenistan is one of the most closed countries in the world: Ashgabat with its white-marble palaces, the burning Darvaza gas crater, and the ancient Silk Road cities of Merv, Nisa and Kunya-Urgench. The visa requires a letter of invitation and a tour with a local agency. Best time April–May and September–October."
+    ],
+    "areas": [
+      {
+        "name": "Ashgabat and Nisa",
+        "description": "The white-marble capital and the Parthian fortress of Nisa.",
+        "highlights": [
+          "Ashgabat",
+          "Nisa",
+          "Kov-Ata Cave"
+        ],
+        "seasons": "DDOOOBXXOOBD",
+        "seasonNote": "Spring and autumn; scorching summer."
+      },
+      {
+        "name": "Karakum Desert (Darvaza)",
+        "description": "The gas crater that has been burning for decades, best seen at night with camping.",
+        "highlights": [
+          "Darvaza Crater"
+        ],
+        "seasons": "DDOOOBXXOOBD",
+        "seasonNote": "Spring and autumn."
+      },
+      {
+        "name": "Merv and Kunya-Urgench",
+        "description": "UNESCO-listed Silk Road cities.",
+        "highlights": [
+          "Merv",
+          "Kunya-Urgench"
+        ],
+        "seasons": "DDOOOBXXOOBD",
+        "seasonNote": "Spring and autumn."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Night at the Darvaza Crater",
+        "description": "Camping near the 'Door to Hell'."
+      },
+      {
+        "name": "Ancient Merv",
+        "description": "One of the great cities of the Silk Road."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Turkmenistan and Uzbekistan",
+        "days": 10,
+        "route": "Ashgabat (2) → Darvaza (1) → Kunya-Urgench → Khiva (2) → Bukhara (2) → Samarkand (2)",
+        "description": "The Silk Road across two countries.",
+        "plan": [
+          {
+            "t": "Arrival in Ashgabat",
+            "a": [
+              "volo|Flight to Ashgabat||",
+              "info|Letter of invitation for the visa||",
+              "alloggio|Hotel in Ashgabat||Ashgabat"
+            ]
+          },
+          {
+            "t": "Ashgabat",
+            "a": [
+              "attivita|White-marble city and Nisa||Ashgabat"
+            ]
+          },
+          {
+            "t": "Darvaza",
+            "a": [
+              "transfer|Karakum Desert||Darvaza",
+              "alloggio|Tented camp||Darvaza",
+              "attivita|Door to Hell at night||Darvaza"
+            ]
+          },
+          {
+            "t": "Kunya-Urgench and Khiva",
+            "a": [
+              "attivita|UNESCO-listed Kunya-Urgench||Kunya-Urgench",
+              "transfer|Border crossing and transfer to Khiva||Khiva",
+              "alloggio|Hotel in Khiva||Khiva"
+            ]
+          },
+          {
+            "t": "Khiva",
+            "a": [
+              "attivita|Itchan Kala||Khiva"
+            ]
+          },
+          {
+            "t": "Bukhara",
+            "a": [
+              "transfer|Transfer to Bukhara||Bukhara",
+              "alloggio|Hotel in Bukhara||Bukhara"
+            ]
+          },
+          {
+            "t": "Bukhara",
+            "a": [
+              "attivita|Old town||Bukhara"
+            ]
+          },
+          {
+            "t": "Samarkand",
+            "a": [
+              "treno|Train to Samarkand||Samarkand",
+              "alloggio|Hotel in Samarkand||Samarkand"
+            ]
+          },
+          {
+            "t": "Samarkand",
+            "a": [
+              "attivita|Registan and Shah-i-Zinda||Samarkand"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "treno|Train to Tashkent and return flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Darvaza and Ashgabat",
+        "days": 4,
+        "route": "Ashgabat (2) → Darvaza (1)",
+        "description": "The white-marble capital and the 'Door to Hell' at night, in a tented camp.",
+        "plan": [
+          {
+            "t": "Arrival in Ashgabat",
+            "a": [
+              "volo|Flight to Ashgabat||",
+              "alloggio|Hotel in Ashgabat||Ashgabat"
+            ]
+          },
+          {
+            "t": "Ashgabat",
+            "a": [
+              "attivita|Monuments, Tolkuchka bazaar and Nisa||Ashgabat"
+            ]
+          },
+          {
+            "t": "Darvaza",
+            "a": [
+              "transfer|Karakum Desert||Darvaza",
+              "alloggio|Tented camp||Darvaza",
+              "attivita|Door to Hell||Darvaza"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Ashgabat||",
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Merv and the Silk Road",
+        "days": 7,
+        "route": "Ashgabat (2) → Merv (2) → Darvaza (1) → Dashoguz (1)",
+        "description": "UNESCO-listed ancient Merv and desert landscapes, then on towards Khiva.",
+        "plan": [
+          {
+            "t": "Arrival in Ashgabat",
+            "a": [
+              "volo|Flight to Ashgabat||",
+              "alloggio|Hotel in Ashgabat||Ashgabat"
+            ]
+          },
+          {
+            "t": "Ashgabat",
+            "a": [
+              "attivita|Marble city and Nisa||Ashgabat"
+            ]
+          },
+          {
+            "t": "Merv",
+            "a": [
+              "volo|Flight to Mary||Mary",
+              "alloggio|Hotel in Mary||Mary",
+              "attivita|UNESCO-listed ancient Merv||Merv"
+            ]
+          },
+          {
+            "t": "Merv",
+            "a": [
+              "attivita|Mausoleum of Sultan Sanjar||Merv"
+            ]
+          },
+          {
+            "t": "Darvaza",
+            "a": [
+              "transfer|Transfer to Darvaza||Darvaza",
+              "alloggio|Tented camp||Darvaza",
+              "attivita|Door to Hell||Darvaza"
+            ]
+          },
+          {
+            "t": "Dashoguz",
+            "a": [
+              "transfer|Transfer to Dashoguz via Kunya-Urgench||Dashoguz",
+              "alloggio|Hotel in Dashoguz||Dashoguz"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Border crossing to Khiva or return flight||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "The visa requires a letter of invitation through a local agency: allow plenty of time.",
+      "Limited freedom of movement and heavily controlled internet.",
+      "Check viaggiaresicuri.it and the registration rules."
+    ]
   }
 }

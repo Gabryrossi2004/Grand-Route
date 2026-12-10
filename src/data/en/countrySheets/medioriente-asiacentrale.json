@@ -474,5 +474,747 @@
       "Modest dress",
       "Extreme heat from May to September"
     ]
+  },
+  "LB": {
+    "tagline": "Roman ruins, ancient cedars and one of the finest cuisines in the Mediterranean.",
+    "description": [
+      "Lebanon packs history, sea and mountains into a small territory. Baalbek preserves some of the most imposing Roman temples in the world, and Byblos is among the oldest inhabited cities.",
+      "Beirut is lively and cosmopolitan, with museums, neighbourhoods such as Gemmayzeh and famous nightlife; Jeita Grotto and the holy Qadisha Valley with its cedars are spectacular.",
+      "Lebanese cuisine, with mezze, grilled meats and Bekaa Valley wines, is a reason to travel in itself.",
+      "The security situation must always be checked before offering the trip: the Italian Foreign Ministry reports risks in several areas."
+    ],
+    "facts": {
+      "capital": "Beirut",
+      "languages": "Arabic; French and English widely spoken",
+      "currency": "Lebanese pound (LBP); the US dollar is widely used",
+      "timezone": "1 hour ahead of Italy",
+      "flight": "About 3 hours 30 minutes to Beirut",
+      "bestPeriod": "April–June and September–October",
+      "climate": "Mediterranean on the coast, snow in the mountains in winter",
+      "plugs": "Type C, D and G, 220 V: a universal adapter is useful",
+      "driving": "Drive on the right; chaotic traffic",
+      "documents": "Passport; visa usually on arrival. Check the security situation on viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Baalbek",
+        "description": "The temples of Jupiter and Bacchus.",
+        "search": "Baalbek"
+      },
+      {
+        "name": "Byblos",
+        "description": "One of the oldest cities in the world.",
+        "search": "Biblo"
+      },
+      {
+        "name": "Jeita Grotto",
+        "description": "Caves with an underground river.",
+        "search": "Grotta di Jeita"
+      },
+      {
+        "name": "Qadisha Valley",
+        "description": "Monasteries and the cedars of Lebanon.",
+        "search": "Valle di Qadisha"
+      },
+      {
+        "name": "Beirut",
+        "description": "The Corniche and Pigeon Rocks.",
+        "search": "Roccia dei Piccioni"
+      },
+      {
+        "name": "Anjar",
+        "description": "An Umayyad city in the Bekaa Valley.",
+        "search": "Anjar"
+      }
+    ],
+    "gettingAround": [
+      "Car with driver",
+      "Shared taxis (service)",
+      "Organised excursions"
+    ],
+    "food": [
+      "Mezze: hummus, tabbouleh, fattoush",
+      "Kibbeh",
+      "Bekaa wines and arak"
+    ],
+    "tips": [
+      "Always check the latest situation",
+      "Cash dollars are useful",
+      "Avoid the border areas"
+    ]
+  },
+  "PS": {
+    "tagline": "Bethlehem, Jericho and the holy sites of the West Bank, in a complex region.",
+    "description": [
+      "The Palestinian Territories hold places central to religious history: Bethlehem with the Church of the Nativity, Jericho among the oldest cities in the world, and Hebron with the Tomb of the Patriarchs.",
+      "The Judaean Desert and the Monastery of St George of Choziba, clinging to Wadi Qelt, are among the most striking landscapes.",
+      "Visits are often part of Holy Land pilgrimages combined with Israel and Jordan.",
+      "The security situation is very delicate: always check the Italian Foreign Ministry's latest advice before any proposal."
+    ],
+    "facts": {
+      "capital": "Ramallah (administrative seat)",
+      "languages": "Arabic; English widely spoken",
+      "currency": "Israeli new shekel (ILS); Jordanian dinar also used",
+      "timezone": "1 hour ahead of Italy",
+      "flight": "Access via Israel or Jordan",
+      "bestPeriod": "March–May and September–November",
+      "climate": "Mediterranean and semi-arid",
+      "plugs": "Type H and C, 230 V",
+      "driving": "Drive on the right; checkpoints",
+      "documents": "Passport; entry via Israel or Jordan under those countries' rules. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Church of the Nativity",
+        "description": "The birthplace of Jesus in Bethlehem.",
+        "search": "Basilica della Natività"
+      },
+      {
+        "name": "Jericho",
+        "description": "The Mount of Temptation.",
+        "search": "Gerico"
+      },
+      {
+        "name": "Monastery of St George of Choziba",
+        "description": "A monastery in Wadi Qelt.",
+        "search": "Monastero di San Giorgio di Koziba"
+      },
+      {
+        "name": "Hebron",
+        "description": "The Tomb of the Patriarchs.",
+        "search": "Tomba dei Patriarchi"
+      },
+      {
+        "name": "Herodion",
+        "description": "Herod's fortress.",
+        "search": "Herodion"
+      },
+      {
+        "name": "Shepherds' Field",
+        "description": "Where the angels appeared to the shepherds.",
+        "search": "Campo dei Pastori"
+      }
+    ],
+    "gettingAround": [
+      "With licensed guides and drivers",
+      "Organised pilgrimages",
+      "Local taxis"
+    ],
+    "food": [
+      "Maqluba, upside-down rice",
+      "Musakhan, sumac chicken",
+      "Nablus knafeh"
+    ],
+    "tips": [
+      "Check the situation before departure",
+      "Cover up at holy sites",
+      "Travel with experienced operators"
+    ]
+  },
+  "IQ": {
+    "tagline": "Mesopotamia: the cradle of civilisation between the Tigris and Euphrates, to be visited with great caution.",
+    "description": [
+      "Iraq holds the remains of the first urban civilisations: Babylon, Ur with its ziggurat, Nineveh, and the UNESCO-listed Mesopotamian Marshes.",
+      "Iraqi Kurdistan, with Erbil and its citadel inhabited for millennia, is the area most visited by foreigners.",
+      "The Shia holy cities of Najaf and Karbala draw millions of pilgrims.",
+      "The Italian Foreign Ministry reports high risks across much of the country: always check the latest advice and rely only on specialist operators."
+    ],
+    "facts": {
+      "capital": "Baghdad",
+      "languages": "Arabic and Kurdish",
+      "currency": "Iraqi dinar (IQD)",
+      "timezone": "2 hours ahead of Italy (1 hour during Italian summer time)",
+      "flight": "With a stop, to Baghdad or Erbil",
+      "bestPeriod": "October–April",
+      "climate": "Desert: scorching summers, mild winters",
+      "plugs": "Type C, D and G, 230 V: a universal adapter is useful",
+      "driving": "Drive on the right; only with a local driver",
+      "documents": "Passport and visa; check the security situation on viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Erbil Citadel",
+        "description": "A city inhabited for over 6,000 years.",
+        "search": "Cittadella di Erbil"
+      },
+      {
+        "name": "Babylon",
+        "description": "The ruins of Nebuchadnezzar's city.",
+        "search": "Babilonia"
+      },
+      {
+        "name": "Ziggurat of Ur",
+        "description": "The stepped Sumerian temple.",
+        "search": "Ziggurat di Ur"
+      },
+      {
+        "name": "Mesopotamian Marshes",
+        "description": "The world of the Marsh Arabs.",
+        "search": "Paludi mesopotamiche"
+      },
+      {
+        "name": "Samarra",
+        "description": "The spiral minaret.",
+        "search": "Grande moschea di Samarra"
+      },
+      {
+        "name": "Nineveh",
+        "description": "The ancient Assyrian capital.",
+        "search": "Ninive"
+      }
+    ],
+    "gettingAround": [
+      "Only with specialist operators and a driver",
+      "Domestic flights",
+      "Itineraries to be agreed with the authorities"
+    ],
+    "food": [
+      "Masgouf, grilled fish",
+      "Dolma",
+      "Kleicha, date biscuits"
+    ],
+    "tips": [
+      "Check the risks and the areas advised against",
+      "Dedicated insurance",
+      "Covering clothing"
+    ]
+  },
+  "IR": {
+    "tagline": "Persepolis, tiled mosques and Persian gardens: an ancient civilisation to discover with caution.",
+    "description": [
+      "Iran holds one of the richest artistic heritages in the world. Isfahan, with the great Naqsh-e Jahan Square and its turquoise-domed mosques, is among the most beautiful cities in Asia.",
+      "Shiraz is the city of poets and gardens, close to the ruins of Persepolis, capital of the Achaemenids; Yazd, in the desert, has windcatchers and Zoroastrian temples.",
+      "Kashan with its historic houses and Tehran with its museums and palaces complete an itinerary that surprises with the hospitality of its people.",
+      "The international and security situation must always be checked carefully before offering the trip."
+    ],
+    "facts": {
+      "capital": "Tehran",
+      "languages": "Persian (Farsi)",
+      "currency": "Iranian rial (IRR); international cards cannot be used",
+      "timezone": "2½ hours ahead of Italy (1½ hours during Italian summer time)",
+      "flight": "About 5 hours, direct or with one stop",
+      "bestPeriod": "March–May and October–November",
+      "climate": "Arid and semi-arid: hot summers, cold winters in the north",
+      "plugs": "Type C and F, 220 V: no adapter needed",
+      "driving": "Drive on the right; a driver is better",
+      "documents": "Passport and visa; check the situation on viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Naqsh-e Jahan Square",
+        "description": "Isfahan's great square.",
+        "search": "Piazza Naqsh-e Jahan"
+      },
+      {
+        "name": "Persepolis",
+        "description": "The Achaemenid ceremonial capital.",
+        "search": "Persepoli"
+      },
+      {
+        "name": "Nasir al-Mulk Mosque",
+        "description": "Shiraz's Pink Mosque.",
+        "search": "Moschea di Nasir al-Mulk"
+      },
+      {
+        "name": "Yazd",
+        "description": "A city of mud brick and windcatchers.",
+        "search": "Yazd"
+      },
+      {
+        "name": "Fin Garden",
+        "description": "Kashan's Persian garden.",
+        "search": "Giardino di Fin"
+      },
+      {
+        "name": "Golestan Palace",
+        "description": "The Qajar royal palace in Tehran.",
+        "search": "Palazzo del Golestan"
+      }
+    ],
+    "gettingAround": [
+      "Cheap domestic flights",
+      "VIP coaches between cities",
+      "Car with driver"
+    ],
+    "food": [
+      "Chelo kebab",
+      "Fesenjan, chicken with walnuts and pomegranate",
+      "Tea and saffron sweets"
+    ],
+    "tips": [
+      "Women must cover their heads in public",
+      "Bring cash: cards don't work",
+      "Check the situation before departure"
+    ]
+  },
+  "SY": {
+    "tagline": "Palmyra, Damascus and Aleppo: treasures of humanity in a country scarred by war.",
+    "description": [
+      "Syria holds some of the oldest cities in the world: Damascus with the Umayyad Mosque, Aleppo with its citadel, and the site of Palmyra in the desert.",
+      "Krak des Chevaliers, one of the best-preserved Crusader castles, and the Dead Cities of the north tell centuries of history.",
+      "After years of conflict the situation remains highly unstable and the Italian Foreign Ministry advises against travel.",
+      "This sheet is useful as a cultural reference: do not offer trips without checking the official advice."
+    ],
+    "facts": {
+      "capital": "Damascus",
+      "languages": "Arabic",
+      "currency": "Syrian pound (SYP)",
+      "timezone": "2 hours ahead of Italy (1 hour during Italian summer time)",
+      "flight": "Limited connections: check",
+      "bestPeriod": "Spring and autumn",
+      "climate": "Mediterranean on the coast, arid inland",
+      "plugs": "Type C and E, 220 V",
+      "driving": "Drive on the right",
+      "documents": "Travel advised against. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Umayyad Mosque",
+        "description": "The Great Mosque of Damascus.",
+        "search": "Moschea degli Omayyadi"
+      },
+      {
+        "name": "Palmyra",
+        "description": "The ruins of the caravan city.",
+        "search": "Palmira"
+      },
+      {
+        "name": "Krak des Chevaliers",
+        "description": "The Crusader castle.",
+        "search": "Krak dei Cavalieri"
+      },
+      {
+        "name": "Aleppo Citadel",
+        "description": "The hilltop fortress.",
+        "search": "Cittadella di Aleppo"
+      },
+      {
+        "name": "Bosra",
+        "description": "The basalt Roman theatre.",
+        "search": "Bosra"
+      },
+      {
+        "name": "Dead Cities",
+        "description": "Abandoned Byzantine villages.",
+        "search": "Città morte"
+      }
+    ],
+    "gettingAround": [
+      "Do not offer tourist trips at present"
+    ],
+    "food": [
+      "Kibbeh",
+      "Fattoush",
+      "Aleppo pistachio sweets"
+    ],
+    "tips": [
+      "Travel advised against by the Italian Foreign Ministry",
+      "Follow official advice only",
+      "Insurance generally does not cover the destination"
+    ]
+  },
+  "YE": {
+    "tagline": "Sana'a, Socotra and Shibam: places unique in the world, now inaccessible because of the war.",
+    "description": [
+      "Yemen holds extraordinary places: the old city of Sana'a with its decorated tower houses, Shibam, the 'Manhattan of the desert' with its mud skyscrapers, and the island of Socotra with its dragon's blood trees.",
+      "The country's history is linked to the ancient kingdom of Sheba and the incense routes.",
+      "The ongoing conflict makes the country extremely dangerous and the Italian Foreign Ministry advises against all travel.",
+      "This sheet is useful as a cultural reference and for the future."
+    ],
+    "facts": {
+      "capital": "Sana'a",
+      "languages": "Arabic",
+      "currency": "Yemeni rial (YER)",
+      "timezone": "2 hours ahead of Italy (1 hour during Italian summer time)",
+      "flight": "Very limited connections",
+      "bestPeriod": "October–March",
+      "climate": "Desert and mountain",
+      "plugs": "Type A, D and G, 230 V",
+      "driving": "Drive on the right",
+      "documents": "Travel advised against. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Old City of Sana'a",
+        "description": "Decorated tower houses.",
+        "search": "Città vecchia di Sana'a"
+      },
+      {
+        "name": "Shibam",
+        "description": "The mud skyscrapers.",
+        "search": "Shibam"
+      },
+      {
+        "name": "Socotra",
+        "description": "Dragon's blood trees.",
+        "search": "Socotra"
+      },
+      {
+        "name": "Dar al-Hajar",
+        "description": "The palace on the rock.",
+        "search": "Dar al-Hajar"
+      },
+      {
+        "name": "Marib",
+        "description": "The dam of the kingdom of Sheba.",
+        "search": "Marib"
+      },
+      {
+        "name": "Wadi Hadramawt",
+        "description": "The valley of mud cities.",
+        "search": "Hadramawt"
+      }
+    ],
+    "gettingAround": [
+      "Do not offer tourist trips at present"
+    ],
+    "food": [
+      "Saltah, the national stew",
+      "Hadramawt honey",
+      "Bint al-sahn, layered pastry"
+    ],
+    "tips": [
+      "Travel advised against by the Italian Foreign Ministry",
+      "No tourist proposals",
+      "Follow official advice"
+    ]
+  },
+  "AF": {
+    "tagline": "Mountains, valleys and thousands of years of history in a country currently advised against for travellers.",
+    "description": [
+      "For centuries Afghanistan was a crossroads of the Silk Road, with sites such as the Bamiyan Valley, the Minaret of Jam and the turquoise lakes of Band-e Amir.",
+      "Herat preserves the great Friday Mosque and a historic citadel; the Wakhan Corridor is one of the most remote areas of Asia.",
+      "The political and security situation is extremely critical and the Italian Foreign Ministry advises against all travel.",
+      "This sheet is useful only as a cultural reference."
+    ],
+    "facts": {
+      "capital": "Kabul",
+      "languages": "Dari and Pashto",
+      "currency": "Afghani (AFN)",
+      "timezone": "3½ hours ahead of Italy (2½ hours during Italian summer time)",
+      "flight": "Very limited connections",
+      "bestPeriod": "Not applicable at present",
+      "climate": "Arid continental, cold in the mountains",
+      "plugs": "Type C and F, 220 V",
+      "driving": "Drive on the right",
+      "documents": "Travel advised against. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Band-e Amir",
+        "description": "Turquoise lakes among the mountains.",
+        "search": "Band-e Amir"
+      },
+      {
+        "name": "Bamiyan Valley",
+        "description": "The niches of the Buddhas.",
+        "search": "Buddha di Bamiyan"
+      },
+      {
+        "name": "Minaret of Jam",
+        "description": "A 12th-century minaret.",
+        "search": "Minareto di Jam"
+      },
+      {
+        "name": "Herat",
+        "description": "The Friday Mosque.",
+        "search": "Grande moschea di Herat"
+      },
+      {
+        "name": "Wakhan Corridor",
+        "description": "Remote Pamir valleys.",
+        "search": "Corridoio del Wakhan"
+      },
+      {
+        "name": "Blue Mosque of Mazar-i-Sharif",
+        "description": "The shrine of blue tiles.",
+        "search": "Moschea Blu (Mazar-i Sharif)"
+      }
+    ],
+    "gettingAround": [
+      "Do not offer tourist trips"
+    ],
+    "food": [
+      "Kabuli pulao",
+      "Mantu, dumplings",
+      "Bolani, stuffed flatbread"
+    ],
+    "tips": [
+      "Travel advised against by the Italian Foreign Ministry",
+      "No tourist proposals",
+      "Follow official advice"
+    ]
+  },
+  "KZ": {
+    "tagline": "Endless steppes, Tian Shan mountains and futuristic cities in the heart of Asia.",
+    "description": [
+      "Kazakhstan is the ninth-largest country in the world, with landscapes of steppe, canyons and snow-capped mountains. Almaty, at the foot of the Tian Shan, is the liveliest city, with parks and markets.",
+      "Nearby, Charyn Canyon, the Kolsai and Kaindy lakes with their sunken trees and the Shymbulak resort offer spectacular nature.",
+      "Astana, the capital, is a showcase of futuristic architecture, while Turkistan preserves the Mausoleum of Khoja Ahmed Yasawi on the Silk Road.",
+      "Ideal for curious travellers and nature lovers, also combined with Kyrgyzstan and Uzbekistan."
+    ],
+    "facts": {
+      "capital": "Astana",
+      "languages": "Kazakh and Russian",
+      "currency": "Kazakhstani tenge (KZT)",
+      "timezone": "In Astana: 4 hours ahead of Italy (3 hours during Italian summer time)",
+      "flight": "About 6 hours with one stop to Almaty or Astana",
+      "bestPeriod": "May–September",
+      "climate": "Extreme continental: hot summers, very cold winters",
+      "plugs": "Type C and F, 220 V: no adapter needed",
+      "driving": "Drive on the right; long distances",
+      "documents": "Valid passport; Italian citizens usually need no visa for short stays. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Charyn Canyon",
+        "description": "The valley of red rock castles.",
+        "search": "Canyon di Charyn"
+      },
+      {
+        "name": "Lake Kaindy",
+        "description": "Sunken trees in a mountain lake.",
+        "search": "Lago Kaindy"
+      },
+      {
+        "name": "Almaty",
+        "description": "The city at the foot of the mountains.",
+        "search": "Almaty"
+      },
+      {
+        "name": "Astana",
+        "description": "The Bayterek tower and modern architecture.",
+        "search": "Bayterek"
+      },
+      {
+        "name": "Mausoleum of Khoja Ahmed Yasawi",
+        "description": "Turkistan's Timurid masterpiece.",
+        "search": "Mausoleo di Khoja Ahmed Yasawi"
+      },
+      {
+        "name": "Big Almaty Lake",
+        "description": "The turquoise lake above Almaty.",
+        "search": "Lago Grande di Almaty"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights",
+      "Night and high-speed trains",
+      "4x4 with driver for the parks"
+    ],
+    "food": [
+      "Beshbarmak, meat with noodles",
+      "Plov",
+      "Kumis, fermented mare's milk"
+    ],
+    "tips": [
+      "Huge distances: plan with domestic flights",
+      "Russian is useful for communicating",
+      "Very harsh winters"
+    ]
+  },
+  "KG": {
+    "tagline": "Tian Shan mountains, alpine lakes and yurts: the land of the nomads.",
+    "description": [
+      "Kyrgyzstan is an almost entirely mountainous country, with high-altitude pastures, crystal-clear lakes and a nomadic culture that is still very much alive.",
+      "Lake Issyk-Kul, one of the largest alpine lakes in the world, and Lake Song-Kul, where you sleep in shepherds' yurts, are the main destinations.",
+      "The Karakol and Jeti-Oguz valleys, the fairy-tale Skazka Canyon and the Tash Rabat caravanserai on the Silk Road round off the trip.",
+      "Ideal for trekking, horseback journeys and 8–12 day adventures, often combined with Kazakhstan or Uzbekistan."
+    ],
+    "facts": {
+      "capital": "Bishkek",
+      "languages": "Kyrgyz and Russian",
+      "currency": "Kyrgyz som (KGS)",
+      "timezone": "5 hours ahead of Italy (4 hours during Italian summer time)",
+      "flight": "About 7–9 hours with one stop to Bishkek",
+      "bestPeriod": "June–September",
+      "climate": "Mountain continental: mild summers at altitude, harsh winters",
+      "plugs": "Type C and F, 220 V: no adapter needed",
+      "driving": "Drive on the right; demanding mountain roads",
+      "documents": "Valid passport; Italian citizens usually need no visa for short stays. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Lake Issyk-Kul",
+        "description": "The great lake among the mountains.",
+        "search": "Issyk-Kul"
+      },
+      {
+        "name": "Lake Song-Kul",
+        "description": "Nights in a yurt among the pastures.",
+        "search": "Song-Kul"
+      },
+      {
+        "name": "Jeti-Oguz",
+        "description": "The red rocks of the Seven Bulls.",
+        "search": "Jeti-Ögüz"
+      },
+      {
+        "name": "Skazka Canyon",
+        "description": "The fairy-tale canyon.",
+        "search": "Canyon Skazka"
+      },
+      {
+        "name": "Tash Rabat",
+        "description": "The stone caravanserai.",
+        "search": "Tash Rabat"
+      },
+      {
+        "name": "Ala Archa",
+        "description": "A mountain park near Bishkek.",
+        "search": "Parco nazionale di Ala Archa"
+      }
+    ],
+    "gettingAround": [
+      "4x4 with driver",
+      "Marshrutkas between towns",
+      "Horseback and trekking in the mountains"
+    ],
+    "food": [
+      "Beshbarmak",
+      "Plov",
+      "Kumis and borsok bread"
+    ],
+    "tips": [
+      "Basic facilities in the mountains",
+      "Cash is essential",
+      "Warm clothing even in summer at altitude"
+    ]
+  },
+  "TJ": {
+    "tagline": "The Pamir Highway and the highest mountains in Central Asia.",
+    "description": [
+      "Tajikistan is a land of mountains: over 90 per cent of its territory is mountainous, with Pamir peaks rising above 7,000 metres.",
+      "The Pamir Highway, one of the highest roads in the world, crosses lunar landscapes, isolated villages and the Wakhan Valley overlooking Afghanistan.",
+      "The Fann Mountains with Iskanderkul and the Seven Lakes are perfect for trekking; Dushanbe is a quiet capital with parks and markets.",
+      "For adventurous travellers and mountain lovers, 10–14 days, with experienced operators."
+    ],
+    "facts": {
+      "capital": "Dushanbe",
+      "languages": "Tajik; Russian widely spoken",
+      "currency": "Tajikistani somoni (TJS)",
+      "timezone": "4 hours ahead of Italy (3 hours during Italian summer time)",
+      "flight": "With one stop (Istanbul, Dubai or Moscow) to Dushanbe",
+      "bestPeriod": "June–September",
+      "climate": "Extreme mountain continental",
+      "plugs": "Type C and F, 220 V: no adapter needed",
+      "driving": "Drive on the right; 4x4 with driver only",
+      "documents": "Passport with an electronic visa; the Pamirs require a special permit (GBAO). Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Pamir Highway",
+        "description": "The road on the roof of the world.",
+        "search": "Strada del Pamir"
+      },
+      {
+        "name": "Lake Iskanderkul",
+        "description": "Alexander the Great's lake.",
+        "search": "Iskanderkul"
+      },
+      {
+        "name": "Seven Lakes",
+        "description": "Turquoise lakes in the Fann Mountains.",
+        "search": "Sette laghi di Marguzor"
+      },
+      {
+        "name": "Wakhan Valley",
+        "description": "Fortresses and border villages.",
+        "search": "Valle del Wakhan"
+      },
+      {
+        "name": "Dushanbe",
+        "description": "The capital and its giant flag.",
+        "search": "Dušanbe"
+      },
+      {
+        "name": "Lake Karakul",
+        "description": "A high-altitude lake in the Pamirs.",
+        "search": "Lago Karakul (Tagikistan)"
+      }
+    ],
+    "gettingAround": [
+      "4x4 with an experienced driver",
+      "Limited domestic flights",
+      "Organised treks"
+    ],
+    "food": [
+      "Tajik plov",
+      "Qurutob, the national dish",
+      "Green tea"
+    ],
+    "tips": [
+      "Altitude sickness possible above 3,500 metres",
+      "Very basic facilities",
+      "GBAO permit to be requested with the visa"
+    ]
+  },
+  "TM": {
+    "tagline": "The Door to Hell, Merv and a white-marble capital: Central Asia's most mysterious country.",
+    "description": [
+      "Turkmenistan is one of the least visited countries in the world. The Darvaza gas crater, known as the Door to Hell, burns non-stop in the Karakum Desert.",
+      "The ancient cities of Merv and Nisa, UNESCO World Heritage Sites, tell the story of the Silk Road and the Parthian Empire.",
+      "Ashgabat, the capital, is built almost entirely of white marble, with grandiose monuments and empty boulevards.",
+      "For curious travellers and country collectors, usually on organised tours with a mandatory guide."
+    ],
+    "facts": {
+      "capital": "Ashgabat",
+      "languages": "Turkmen; Russian widely spoken",
+      "currency": "Turkmenistani manat (TMT)",
+      "timezone": "4 hours ahead of Italy (3 hours during Italian summer time)",
+      "flight": "With one stop (Istanbul or Dubai) to Ashgabat",
+      "bestPeriod": "April–May and September–October",
+      "climate": "Continental desert: scorching summers, cold winters",
+      "plugs": "Type C and F, 220 V: no adapter needed",
+      "driving": "Drive on the right; only with a driver",
+      "documents": "Passport with a visa (letter of invitation through a local agency). Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Darvaza Crater",
+        "description": "The Door to Hell.",
+        "search": "Cratere di Darvaza"
+      },
+      {
+        "name": "Merv",
+        "description": "An ancient Silk Road oasis.",
+        "search": "Merv"
+      },
+      {
+        "name": "Ashgabat",
+        "description": "The city of white marble.",
+        "search": "Ashgabat"
+      },
+      {
+        "name": "Nisa",
+        "description": "A Parthian fortress.",
+        "search": "Nisa (Turkmenistan)"
+      },
+      {
+        "name": "Kunya-Urgench",
+        "description": "Minarets and mausoleums in the desert.",
+        "search": "Kunya-Urgench"
+      },
+      {
+        "name": "Kov-Ata Cave",
+        "description": "An underground thermal lake.",
+        "search": "Kow Ata"
+      }
+    ],
+    "gettingAround": [
+      "Organised tours with a guide",
+      "4x4 in the desert",
+      "Domestic flights"
+    ],
+    "food": [
+      "Plov",
+      "Dograma, bread and meat soup",
+      "Turkmen melon"
+    ],
+    "tips": [
+      "Complex visa: rely on specialist operators",
+      "Photography banned in many government areas",
+      "Very limited internet"
+    ]
   }
 }
