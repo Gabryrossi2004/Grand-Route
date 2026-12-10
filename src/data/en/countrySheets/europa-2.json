@@ -610,5 +610,481 @@
       "Bled is crowded in summer: go early",
       "Many outdoor activities need booking"
     ]
+  },
+  "SK": {
+    "tagline": "Castles, the Tatra Mountains and Bratislava on the Danube, in the heart of Europe.",
+    "description": [
+      "Slovakia is a little-known but charming destination. Bratislava, on the Danube, has a compact old town, a castle on the hill and Vienna close by.",
+      "The country has hundreds of castles and ruins: Spiš Castle, one of the largest in Europe, and Bojnice Castle look like something out of a fairy tale.",
+      "The High Tatras offer glacial lakes and trails, Slovak Paradise has gorges and ladders in the rock, and villages such as Vlkolínec preserve traditional architecture.",
+      "Ideal as a stop on a Vienna–Bratislava–Budapest tour or for 5–6 day active holidays in the mountains."
+    ],
+    "facts": {
+      "capital": "Bratislava",
+      "languages": "Slovak",
+      "currency": "Euro (EUR)",
+      "timezone": "Same time as Italy",
+      "flight": "About 1 hour 30 minutes to Bratislava or Vienna (60 km away)",
+      "bestPeriod": "May–September; winter for skiing",
+      "climate": "Continental: hot summers, cold winters",
+      "plugs": "Type C and E, 230 V: small Italian plugs work",
+      "driving": "Drive on the right; electronic vignette on motorways",
+      "documents": "Identity card valid for travel abroad or passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Spiš Castle",
+        "description": "One of the largest fortresses in Europe.",
+        "search": "Castello di Spiš"
+      },
+      {
+        "name": "Bratislava",
+        "description": "The castle and the old town.",
+        "search": "Castello di Bratislava"
+      },
+      {
+        "name": "High Tatras",
+        "description": "Glacial lakes such as Štrbské pleso.",
+        "search": "Štrbské pleso"
+      },
+      {
+        "name": "Bojnice Castle",
+        "description": "The romantic fairy-tale castle.",
+        "search": "Castello di Bojnice"
+      },
+      {
+        "name": "Slovak Paradise",
+        "description": "Gorges, waterfalls and ladders in the rock.",
+        "search": "Parco nazionale Slovenský raj"
+      },
+      {
+        "name": "Vlkolínec",
+        "description": "The UNESCO-listed village of wooden houses.",
+        "search": "Vlkolínec"
+      }
+    ],
+    "gettingAround": [
+      "Trains between Bratislava, Žilina and Poprad",
+      "Car for castles and mountains",
+      "Danube boats towards Vienna"
+    ],
+    "food": [
+      "Bryndzové halušky, dumplings with sheep's cheese",
+      "Kapustnica, sauerkraut soup",
+      "Wines from the south of the country"
+    ],
+    "tips": [
+      "Prices lower than in Western Europe",
+      "In the Tatras the weather changes quickly",
+      "Vienna–Bratislava in an hour by train or boat"
+    ]
+  },
+  "CY": {
+    "tagline": "Aphrodite's island: beaches, ancient mosaics and mountain villages.",
+    "description": [
+      "Cyprus is a Mediterranean island with sunshine almost all year round. The coast offers beaches such as Nissi Beach and the Cape Greco lagoon, and lively resorts such as Ayia Napa and Limassol.",
+      "History is everywhere: the mosaics of Paphos, the site of Kourion overlooking the sea, Aphrodite's Rock where the goddess is said to have been born, and Crusader castles.",
+      "The Troodos Mountains are home to UNESCO-listed frescoed Byzantine churches and wine villages; Nicosia is Europe's last divided capital.",
+      "Ideal for beach holidays even in spring and autumn, for families and couples, 5–7 days; mild winters suit cultural trips."
+    ],
+    "facts": {
+      "capital": "Nicosia",
+      "languages": "Greek and Turkish; English spoken everywhere",
+      "currency": "Euro (EUR) in the Republic of Cyprus",
+      "timezone": "One hour ahead of Italy",
+      "flight": "About 3 hours to Larnaca or Paphos",
+      "bestPeriod": "April–June and September–November",
+      "climate": "Mediterranean: very hot summers, mild winters",
+      "plugs": "Type G, 230 V: an adapter is needed",
+      "driving": "Drive on the left",
+      "documents": "Identity card valid for travel abroad or passport; for crossing to the north of the island, check the rules. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Paphos mosaics",
+        "description": "Roman villas with decorated floors.",
+        "search": "Paphos"
+      },
+      {
+        "name": "Kourion",
+        "description": "The ancient theatre by the sea.",
+        "search": "Kourion"
+      },
+      {
+        "name": "Aphrodite's Rock",
+        "description": "The birthplace of the goddess.",
+        "search": "Petra tou Romiou"
+      },
+      {
+        "name": "Troodos churches",
+        "description": "Byzantine frescoes in mountain churches.",
+        "search": "Chiese dipinte della regione di Troodos"
+      },
+      {
+        "name": "Cape Greco",
+        "description": "Sea caves and turquoise water.",
+        "search": "Capo Greco"
+      },
+      {
+        "name": "Nicosia",
+        "description": "The Venetian walls and the divided city.",
+        "search": "Nicosia"
+      }
+    ],
+    "gettingAround": [
+      "Hire car (driving on the left)",
+      "Buses between coastal towns",
+      "Organised excursions in the Troodos"
+    ],
+    "food": [
+      "Grilled halloumi",
+      "Meze, lots of small dishes",
+      "Commandaria, a sweet wine"
+    ],
+    "tips": [
+      "Strong sun in summer",
+      "Short distances",
+      "Bring an adapter for British-style sockets"
+    ]
+  },
+  "EE": {
+    "tagline": "Medieval Tallinn, wild islands and the highly digital gateway to the Baltic.",
+    "description": [
+      "Estonia is the most Nordic of the Baltic states. Tallinn has one of the best-preserved medieval centres in Europe, with walls, towers and the Town Hall Square.",
+      "Outside the city, forests, bogs and coasts prevail: Lahemaa National Park with its manor houses and the islands of Saaremaa and Hiiumaa offer unspoilt nature.",
+      "Tartu is the university city and Pärnu the summer seaside resort; Estonia is also known for its digital innovation and relaxed atmosphere.",
+      "Ideal for a 3-day city break or a tour of the Baltic capitals with Latvia and Lithuania, perhaps combined with Helsinki by ferry."
+    ],
+    "facts": {
+      "capital": "Tallinn",
+      "languages": "Estonian; English and Russian widely spoken",
+      "currency": "Euro (EUR)",
+      "timezone": "One hour ahead of Italy",
+      "flight": "About 3 hours to Tallinn, often with a stopover",
+      "bestPeriod": "May–September; December for the Christmas market",
+      "climate": "Cool temperate: cool summers, harsh winters",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right",
+      "documents": "Identity card valid for travel abroad or passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Tallinn Old Town",
+        "description": "Medieval walls and towers.",
+        "search": "Città vecchia di Tallinn"
+      },
+      {
+        "name": "Lahemaa National Park",
+        "description": "Forests, coastline and manor houses.",
+        "search": "Parco nazionale di Lahemaa"
+      },
+      {
+        "name": "Saaremaa",
+        "description": "The island of windmills and the bishop's castle.",
+        "search": "Saaremaa"
+      },
+      {
+        "name": "Tartu",
+        "description": "The university city.",
+        "search": "Tartu"
+      },
+      {
+        "name": "Kadriorg",
+        "description": "Peter the Great's Baroque palace.",
+        "search": "Palazzo di Kadriorg"
+      },
+      {
+        "name": "Pärnu",
+        "description": "The summer capital on the Baltic.",
+        "search": "Pärnu"
+      }
+    ],
+    "gettingAround": [
+      "Comfortable buses between the Baltic cities",
+      "Ferries to Helsinki and the islands",
+      "Car for the national parks"
+    ],
+    "food": [
+      "Black rye bread",
+      "Smoked fish",
+      "Kama, a cereal dessert"
+    ],
+    "tips": [
+      "Free Wi-Fi almost everywhere",
+      "Prices lower than in Finland",
+      "Dark winters: best in summer"
+    ]
+  },
+  "LV": {
+    "tagline": "Art Nouveau Riga, Baltic beaches and endless forests.",
+    "description": [
+      "Latvia revolves around Riga, a capital with Europe's largest collection of Art Nouveau buildings, a medieval old town and the great Central Market in former zeppelin hangars.",
+      "Jūrmala is the seaside resort with long beaches and wooden houses, while Gauja National Park offers castles, caves and forest trails.",
+      "Rundāle's Baroque palace, the Versailles of the Baltic, and the wild Kurzeme coast complete a peaceful and surprising trip.",
+      "Ideal as part of a 7–8 day tour of the three Baltic capitals or for a weekend in Riga."
+    ],
+    "facts": {
+      "capital": "Riga",
+      "languages": "Latvian; Russian and English widely spoken",
+      "currency": "Euro (EUR)",
+      "timezone": "One hour ahead of Italy",
+      "flight": "About 2 hours 45 minutes to Riga",
+      "bestPeriod": "May–September",
+      "climate": "Cool temperate",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right",
+      "documents": "Identity card valid for travel abroad or passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Riga Old Town",
+        "description": "The House of the Blackheads and the cathedral.",
+        "search": "Casa delle Teste Nere"
+      },
+      {
+        "name": "Riga's Art Nouveau",
+        "description": "The façades of Alberta iela.",
+        "search": "Art Nouveau a Riga"
+      },
+      {
+        "name": "Rundāle Palace",
+        "description": "Rastrelli's Baroque palace.",
+        "search": "Palazzo di Rundāle"
+      },
+      {
+        "name": "Jūrmala",
+        "description": "Beaches and wooden villas.",
+        "search": "Jūrmala"
+      },
+      {
+        "name": "Sigulda",
+        "description": "Turaida Castle in the Gauja Valley.",
+        "search": "Castello di Turaida"
+      },
+      {
+        "name": "Riga Central Market",
+        "description": "Housed in former zeppelin hangars.",
+        "search": "Mercato centrale di Riga"
+      }
+    ],
+    "gettingAround": [
+      "Buses and regional trains",
+      "Car for national parks and the coast",
+      "Trams in Riga"
+    ],
+    "food": [
+      "Rye bread",
+      "Pelēkie zirņi, grey peas with bacon",
+      "Riga Black Balsam"
+    ],
+    "tips": [
+      "Riga is easy to explore on foot",
+      "Moderate prices",
+      "June for the midsummer festival"
+    ]
+  },
+  "LT": {
+    "tagline": "Baroque Vilnius, castles on the water and the dunes of the Curonian Spit.",
+    "description": [
+      "Lithuania is the southernmost of the Baltic states. Vilnius has a large UNESCO-listed Baroque old town, churches and the artists' quarter of Užupis.",
+      "Trakai Castle, on an island in a lake, is the symbol of the country; the Hill of Crosses, with thousands of crosses, is a deeply evocative place.",
+      "The Curonian Spit, a thin tongue of sand with towering dunes between lagoon and sea, is one of the natural wonders of the Baltic.",
+      "Ideal as part of a Baltic tour or for a weekend in Vilnius, with affordable prices and plenty of history."
+    ],
+    "facts": {
+      "capital": "Vilnius",
+      "languages": "Lithuanian; English and Russian widely spoken",
+      "currency": "Euro (EUR)",
+      "timezone": "One hour ahead of Italy",
+      "flight": "About 2 hours 30 minutes to Vilnius",
+      "bestPeriod": "May–September",
+      "climate": "Cold continental",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right",
+      "documents": "Identity card valid for travel abroad or passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Trakai Castle",
+        "description": "The castle on an island in the lake.",
+        "search": "Castello dell'isola di Trakai"
+      },
+      {
+        "name": "Vilnius",
+        "description": "The Baroque centre and the Gate of Dawn.",
+        "search": "Centro storico di Vilnius"
+      },
+      {
+        "name": "Hill of Crosses",
+        "description": "Thousands of crosses near Šiauliai.",
+        "search": "Collina delle Croci"
+      },
+      {
+        "name": "Curonian Spit",
+        "description": "Sand dunes between lagoon and sea.",
+        "search": "Istmo dei Curi"
+      },
+      {
+        "name": "Užupis",
+        "description": "Vilnius's artists' republic.",
+        "search": "Užupis"
+      },
+      {
+        "name": "Kaunas",
+        "description": "Modernist architecture and a castle.",
+        "search": "Kaunas"
+      }
+    ],
+    "gettingAround": [
+      "Buses and trains between cities",
+      "Car for Trakai and the coast",
+      "Ferry to the Curonian Spit"
+    ],
+    "food": [
+      "Cepelinai, stuffed potato dumplings",
+      "Cold beetroot soup",
+      "Šakotis, the tree cake"
+    ],
+    "tips": [
+      "Affordable prices",
+      "Many people speak English",
+      "The Curonian Spit is a national park: entry fee"
+    ]
+  },
+  "LU": {
+    "tagline": "Fortresses on the rock, green valleys and Europe's small but mighty capital.",
+    "description": [
+      "Luxembourg is one of Europe's smallest countries but has a lot to offer. The capital is built on a plateau with fortifications and casemates carved into the rock, a UNESCO World Heritage Site.",
+      "The Grund district, in the Alzette valley, is a postcard view, while Kirchberg is home to European institutions and contemporary architecture.",
+      "The north with the Ardennes, Vianden Castle and the Mullerthal region with its trails among the rocks, and the Moselle Valley with its vineyards, complete the trip.",
+      "Ideal for 2–3 days or as a stop on a Benelux tour; public transport is free throughout the country."
+    ],
+    "facts": {
+      "capital": "Luxembourg City",
+      "languages": "Luxembourgish, French and German",
+      "currency": "Euro (EUR)",
+      "timezone": "Same time as Italy",
+      "flight": "About 1 hour 30 minutes to Luxembourg",
+      "bestPeriod": "May–September",
+      "climate": "Temperate oceanic",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right; some of the cheapest fuel in Europe",
+      "documents": "Identity card valid for travel abroad or passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Bock Casemates",
+        "description": "Tunnels carved into the rock.",
+        "search": "Casematte del Bock"
+      },
+      {
+        "name": "Grund",
+        "description": "The district on the Alzette river.",
+        "search": "Grund (Lussemburgo)"
+      },
+      {
+        "name": "Vianden Castle",
+        "description": "The medieval castle in the hills.",
+        "search": "Castello di Vianden"
+      },
+      {
+        "name": "Mullerthal",
+        "description": "Luxembourg's Little Switzerland.",
+        "search": "Mullerthal"
+      },
+      {
+        "name": "Moselle Valley",
+        "description": "Vineyards and wine cellars.",
+        "search": "Mosella"
+      },
+      {
+        "name": "Grand Ducal Palace",
+        "description": "The Grand Duke's residence.",
+        "search": "Palazzo Granducale (Lussemburgo)"
+      }
+    ],
+    "gettingAround": [
+      "Free public transport",
+      "Trains to Brussels and Metz",
+      "Car for the north"
+    ],
+    "food": [
+      "Judd mat Gaardebounen, smoked pork collar with broad beans",
+      "Moselle wines",
+      "Quetschentaart, plum tart"
+    ],
+    "tips": [
+      "Hotels are expensive on weekdays due to business travel",
+      "A compact country: easy to see in a few days",
+      "Free transport for tourists too"
+    ]
+  },
+  "MC": {
+    "tagline": "Glamour, Formula 1 and views over the Côte d'Azur.",
+    "description": [
+      "The Principality of Monaco is a small state on the sea between Nice and Sanremo, famous for its luxury, the Monte-Carlo Casino and the Formula 1 Grand Prix.",
+      "On the Rock stand the Prince's Palace with its changing of the guard, the cathedral where Grace Kelly rests and the famous Oceanographic Museum.",
+      "The harbour with its yachts, the exotic gardens and the boutiques complete a visit that combines perfectly with Nice, Èze and Menton.",
+      "Ideal for a day trip or a weekend on the Côte d'Azur, including by car from Italy."
+    ],
+    "facts": {
+      "capital": "Monaco",
+      "languages": "French; Italian widely spoken",
+      "currency": "Euro (EUR)",
+      "timezone": "Same time as Italy",
+      "flight": "Nice airport is 30 minutes away; by car or train from Liguria",
+      "bestPeriod": "April–October; May for the Grand Prix",
+      "climate": "Mild Mediterranean",
+      "plugs": "Type C and E, 230 V",
+      "driving": "Drive on the right; underground public car parks",
+      "documents": "Identity card valid for travel abroad or passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Monte-Carlo Casino",
+        "description": "The Belle Époque casino.",
+        "search": "Casinò di Monte Carlo"
+      },
+      {
+        "name": "Prince's Palace",
+        "description": "The changing of the guard on the Rock.",
+        "search": "Palazzo dei Principi di Monaco"
+      },
+      {
+        "name": "Oceanographic Museum",
+        "description": "The aquarium perched above the sea.",
+        "search": "Museo oceanografico di Monaco"
+      },
+      {
+        "name": "Port Hercule",
+        "description": "The yacht harbour.",
+        "search": "Port Hercule"
+      },
+      {
+        "name": "Exotic Garden",
+        "description": "Succulents and views over the principality.",
+        "search": "Giardino esotico di Monaco"
+      },
+      {
+        "name": "Monaco Cathedral",
+        "description": "The tombs of Prince Rainier and Princess Grace.",
+        "search": "Cattedrale di Monaco"
+      }
+    ],
+    "gettingAround": [
+      "On foot, with public lifts",
+      "Regional trains from Nice and Ventimiglia",
+      "City buses"
+    ],
+    "food": [
+      "Barbagiuan, fried ravioli",
+      "Socca",
+      "French and Italian gourmet cuisine"
+    ],
+    "tips": [
+      "Smart dress for the casino",
+      "Hotels are very expensive during the Grand Prix",
+      "Easy as a day trip"
+    ]
   }
 }
