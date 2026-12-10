@@ -495,5 +495,360 @@
       "Soft, light luggage on domestic flights (often 15 kg)",
       "Tips for guides and lodge staff are customary"
     ]
+  },
+  "TZ": {
+    "tagline": "The Serengeti, Ngorongoro, Kilimanjaro and the beaches of Zanzibar.",
+    "description": [
+      "Tanzania offers some of the most spectacular safaris in Africa. The Serengeti is the stage for the great migration, and the Ngorongoro Crater concentrates incredible wildlife in a volcanic caldera.",
+      "Tarangire, with its baobabs and elephants, and Lake Manyara complete the northern circuit, while Kilimanjaro, the roof of Africa, draws trekking enthusiasts.",
+      "Zanzibar combines white-sand beaches, turquoise sea and Stone Town, the UNESCO-listed old town with its carved doors.",
+      "Ideal for 6–8 day safaris in the north combined with the beaches of Zanzibar, honeymoons and Kilimanjaro expeditions; one of Africa's great classics."
+    ],
+    "facts": {
+      "capital": "Dodoma (economic centre: Dar es Salaam)",
+      "languages": "Swahili and English",
+      "currency": "Tanzanian shilling (TZS); US dollars widely used",
+      "timezone": "Two hours ahead of Italy (one hour during Italian summer time)",
+      "flight": "About 9–11 hours with one stop; seasonal direct flights to Zanzibar",
+      "bestPeriod": "June–October for safaris; January–February for the calving season in the Serengeti",
+      "climate": "Tropical: hot on the coast, cool at night in the highlands; long rains in April–May",
+      "plugs": "Type D and G, 230 V: an adapter is needed",
+      "driving": "Drive on the left; in the parks only with a guide and 4x4",
+      "documents": "Passport valid for at least 6 months and a visa (online or on arrival); health insurance is required for Zanzibar. Check viaggiaresicuri.it and the recommended vaccinations"
+    },
+    "places": [
+      {
+        "name": "Serengeti",
+        "description": "Endless plains and the great migration.",
+        "search": "Parco nazionale del Serengeti"
+      },
+      {
+        "name": "Ngorongoro Crater",
+        "description": "A caldera with thousands of animals.",
+        "search": "Cratere di Ngorongoro"
+      },
+      {
+        "name": "Tarangire",
+        "description": "Giant baobabs and large herds of elephants.",
+        "search": "Parco nazionale di Tarangire"
+      },
+      {
+        "name": "Kilimanjaro",
+        "description": "The highest mountain in Africa.",
+        "search": "Kilimangiaro"
+      },
+      {
+        "name": "Stone Town",
+        "description": "Zanzibar's old town.",
+        "search": "Stone Town"
+      },
+      {
+        "name": "Nungwi",
+        "description": "Beaches and sunsets in the north of Zanzibar.",
+        "search": "Nungwi"
+      }
+    ],
+    "gettingAround": [
+      "Safari by 4x4 with a guide starting from Arusha",
+      "Domestic flights on small planes between parks and Zanzibar",
+      "Fast ferries between Dar es Salaam and Zanzibar",
+      "Organised transfers on the island"
+    ],
+    "food": [
+      "Spiced pilau and biryani",
+      "Mishkaki, meat skewers",
+      "Fish and seafood in Zanzibar",
+      "Zanzibar spices: cloves, cinnamon, vanilla"
+    ],
+    "tips": [
+      "Antimalarial prophylaxis and vaccinations to be discussed with a doctor",
+      "In Zanzibar wear covered clothing away from the beaches",
+      "Soft luggage for domestic flights",
+      "Tips for guides and staff are customary"
+    ]
+  },
+  "ZA": {
+    "tagline": "Safaris, vineyards, oceans and lively cities: South Africa is a world in one country.",
+    "description": [
+      "South Africa offers surprising variety. Cape Town, at the foot of Table Mountain, is one of the most beautiful cities in the world, with the Cape of Good Hope and the penguin colonies at Boulders Beach.",
+      "The Winelands of Stellenbosch and Franschhoek produce excellent wines, while the Garden Route follows the coast past lagoons, forests and beaches.",
+      "Kruger and the neighbouring private reserves are among the best places to spot the Big Five, with top-class lodges.",
+      "Perfect for 12–16 day trips combining Cape Town, the Garden Route and a safari, self-drive included; suitable for couples, families and honeymoons, often with an extension to Victoria Falls."
+    ],
+    "facts": {
+      "capital": "Pretoria (administrative); Cape Town (legislative)",
+      "languages": "11 official languages; English is spoken everywhere",
+      "currency": "South African rand (ZAR)",
+      "timezone": "One hour ahead of Italy (same time during Italian summer time)",
+      "flight": "About 11–13 hours with one stop to Johannesburg or Cape Town",
+      "bestPeriod": "May–September for safaris; October–April for Cape Town and the coast",
+      "climate": "Temperate: hot southern summer (December–February), mild winter on the coast and cool inland",
+      "plugs": "Type M and N (also C), 230 V: an adapter is needed",
+      "driving": "Drive on the left; good roads, avoid driving at night",
+      "documents": "Passport valid for at least 30 days beyond your return with at least 2 blank pages; a visa is usually not required for short stays. Additional documents for minors. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Table Mountain",
+        "description": "The flat-topped mountain overlooking Cape Town.",
+        "search": "Table Mountain"
+      },
+      {
+        "name": "Cape of Good Hope",
+        "description": "The headland at the tip of the Cape Peninsula.",
+        "search": "Capo di Buona Speranza"
+      },
+      {
+        "name": "Kruger National Park",
+        "description": "Safaris among the Big Five.",
+        "search": "Parco nazionale Kruger"
+      },
+      {
+        "name": "Boulders Beach",
+        "description": "The beach of the African penguins.",
+        "search": "Boulders Beach"
+      },
+      {
+        "name": "Stellenbosch",
+        "description": "Historic wine estates in the Winelands.",
+        "search": "Stellenbosch"
+      },
+      {
+        "name": "Blyde River Canyon",
+        "description": "One of the largest canyons in the world.",
+        "search": "Blyde River Canyon"
+      }
+    ],
+    "gettingAround": [
+      "Hire car (drive on the left) for the Garden Route",
+      "Domestic flights between Johannesburg, Cape Town and Kruger",
+      "Safaris in private reserves with rangers",
+      "Luxury trains such as the Blue Train"
+    ],
+    "food": [
+      "Braai, the South African barbecue",
+      "Bobotie, a spiced meat bake",
+      "Biltong, dried meat",
+      "Wines from the Winelands"
+    ],
+    "tips": [
+      "In the cities avoid isolated areas and do not display valuables",
+      "Kruger is a malaria area: consult a doctor",
+      "Book the Table Mountain cable car and check the wind",
+      "A 10–15% tip at restaurants"
+    ]
+  },
+  "NA": {
+    "tagline": "Red dunes, endless deserts and free-roaming wildlife: Namibia is the ultimate road trip.",
+    "description": [
+      "Namibia is one of the least populated countries in the world, perfect for travelling freely. Sossusvlei and Deadvlei, with the highest red dunes in the world and petrified trees, are the symbol of the country.",
+      "Etosha National Park, with its waterholes, allows spectacular safaris even on your own; Swakopmund and the Skeleton Coast show where desert meets ocean.",
+      "Damaraland with its rock engravings and desert elephants, and the Fish River Canyon in the south, complete an unforgettable itinerary.",
+      "Ideal for 12–15 day road trips, self-drive or guided, for independent travellers and lovers of photography and wide open spaces."
+    ],
+    "facts": {
+      "capital": "Windhoek",
+      "languages": "English; Afrikaans and German widely spoken",
+      "currency": "Namibian dollar (NAD), pegged to the South African rand",
+      "timezone": "One hour ahead of Italy (same time during Italian summer time)",
+      "flight": "About 12–14 hours with one stop to Windhoek",
+      "bestPeriod": "May–October: dry season, ideal for wildlife",
+      "climate": "Desert: hot days and cold nights, especially in winter",
+      "plugs": "Type D and M, 220 V: an adapter is needed",
+      "driving": "Drive on the left; many gravel roads, 4x4 recommended",
+      "documents": "Passport valid for at least 6 months with blank pages; since 2025 Italian citizens need a visa (online or on arrival). Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Sossusvlei",
+        "description": "The highest red dunes in the world.",
+        "search": "Sossusvlei"
+      },
+      {
+        "name": "Deadvlei",
+        "description": "Petrified trees on a white clay pan.",
+        "search": "Deadvlei"
+      },
+      {
+        "name": "Etosha National Park",
+        "description": "Safaris around the waterholes.",
+        "search": "Parco nazionale d'Etosha"
+      },
+      {
+        "name": "Swakopmund",
+        "description": "A colonial town between desert and ocean.",
+        "search": "Swakopmund"
+      },
+      {
+        "name": "Fish River Canyon",
+        "description": "The largest canyon in Africa.",
+        "search": "Fish River Canyon"
+      },
+      {
+        "name": "Twyfelfontein",
+        "description": "Rock engravings in Damaraland.",
+        "search": "Twyfelfontein"
+      }
+    ],
+    "gettingAround": [
+      "Hire 4x4 (self-drive) with pre-booked lodges",
+      "Group tours or private guide",
+      "Charter flights between Windhoek and remote areas",
+      "Long distances: plan stages of no more than 400 km"
+    ],
+    "food": [
+      "Grilled meat (braai), including game",
+      "Biltong",
+      "Walvis Bay oysters",
+      "Strudel and German-style beers"
+    ],
+    "tips": [
+      "Refuel whenever possible: petrol stations are rare",
+      "Do not drive at night because of animals on the road",
+      "Dress in layers: big temperature swings",
+      "The north (Etosha) can be a malaria area in some months"
+    ]
+  },
+  "MG": {
+    "tagline": "Baobabs, lemurs and tropical beaches: Madagascar is a continent of its own.",
+    "description": [
+      "Madagascar is an island unlike any other: eighty per cent of its animal and plant species exist nowhere else. Lemurs, chameleons and rainforests are at the heart of every trip.",
+      "The famous Avenue of the Baobabs near Morondava, the limestone pinnacles of the Tsingy and parks such as Isalo and Ranomafana offer surprising landscapes.",
+      "Nosy Be and the north-western islands are a beach destination loved by Italians, with warm sea, white beaches and encounters with whale sharks and turtles.",
+      "Perfect for 12–15 day nature tours along the RN7 or beach stays in Nosy Be, for curious travellers and nature-loving families."
+    ],
+    "facts": {
+      "capital": "Antananarivo",
+      "languages": "Malagasy and French",
+      "currency": "Malagasy ariary (MGA)",
+      "timezone": "Two hours ahead of Italy (one hour during Italian summer time)",
+      "flight": "About 9–11 hours with seasonal direct flights to Nosy Be or one stop to Antananarivo",
+      "bestPeriod": "April–November (dry season); September–November for lemurs",
+      "climate": "Tropical: rain and cyclones between January and March, cool in the highlands",
+      "plugs": "Type C and E, 220 V: no adapter needed",
+      "driving": "Drive on the right; difficult roads, a local driver is better",
+      "documents": "Passport valid for at least 6 months and a visa (online or on arrival). Check viaggiaresicuri.it and the recommended vaccinations"
+    },
+    "places": [
+      {
+        "name": "Avenue of the Baobabs",
+        "description": "Giant baobabs at sunset near Morondava.",
+        "search": "Viale dei Baobab"
+      },
+      {
+        "name": "Tsingy de Bemaraha",
+        "description": "A forest of stone pinnacles.",
+        "search": "Tsingy di Bemaraha"
+      },
+      {
+        "name": "Nosy Be",
+        "description": "The island of perfumes and beaches.",
+        "search": "Nosy Be"
+      },
+      {
+        "name": "Isalo National Park",
+        "description": "Canyons and natural pools.",
+        "search": "Parco nazionale dell'Isalo"
+      },
+      {
+        "name": "Andasibe",
+        "description": "The forest of the indri, the largest lemur.",
+        "search": "Parco nazionale di Andasibe-Mantadia"
+      },
+      {
+        "name": "Ranomafana",
+        "description": "Rainforest and hot springs.",
+        "search": "Parco nazionale di Ranomafana"
+      }
+    ],
+    "gettingAround": [
+      "4x4 with driver along the Route Nationale 7",
+      "Domestic flights (schedules may change)",
+      "Boats and transfers between the Nosy Be islands",
+      "Long travel times due to road conditions"
+    ],
+    "food": [
+      "Romazava, a meat and vegetable stew",
+      "Rice, the basis of every meal",
+      "Grilled zebu",
+      "Local vanilla and cocoa"
+    ],
+    "tips": [
+      "Antimalarial prophylaxis to be discussed with a doctor",
+      "Bring cash in euros: cash machines are not everywhere",
+      "Build slack into itineraries for flight delays",
+      "Insect repellent is essential"
+    ]
+  },
+  "MU": {
+    "tagline": "Turquoise lagoons, green mountains and charming resorts in the Indian Ocean.",
+    "description": [
+      "Mauritius is a tropical island protected by a coral reef, with calm lagoons and white beaches such as Belle Mare, Le Morne and Trou aux Biches.",
+      "The interior surprises with volcanic mountains, waterfalls, tea and sugar cane plantations and the Seven Coloured Earths of Chamarel.",
+      "The multicultural population, with Indian, African, Chinese and European influences, is reflected in the cuisine and the temples; excellent for honeymoons and families.",
+      "Ideal for honeymoons, families and 7–10 day beach stays, often combined with a safari in South Africa or the island of Réunion."
+    ],
+    "facts": {
+      "capital": "Port Louis",
+      "languages": "English and French; Mauritian Creole spoken by everyone",
+      "currency": "Mauritian rupee (MUR)",
+      "timezone": "Three hours ahead of Italy (two hours during Italian summer time)",
+      "flight": "About 11–12 hours with direct flights or one stop",
+      "bestPeriod": "May–December: dry, pleasant weather",
+      "climate": "Tropical: hot, humid summer from January to March with cyclone risk, mild winter from June to September",
+      "plugs": "Type C and G, 230 V: an adapter is useful",
+      "driving": "Drive on the left",
+      "documents": "Passport valid for at least 6 months; a visa is usually not required for tourist stays. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Le Morne Brabant",
+        "description": "The UNESCO-listed mountain over the lagoon.",
+        "search": "Le Morne Brabant"
+      },
+      {
+        "name": "Chamarel",
+        "description": "The Seven Coloured Earths and the waterfall.",
+        "search": "Terra dei sette colori Chamarel"
+      },
+      {
+        "name": "Île aux Cerfs",
+        "description": "An islet of beaches and turquoise lagoon.",
+        "search": "Île aux Cerfs"
+      },
+      {
+        "name": "Black River Gorges",
+        "description": "The national park of endemic forests.",
+        "search": "Parco nazionale delle Gole del Black River"
+      },
+      {
+        "name": "Grand Bassin",
+        "description": "The sacred Hindu lake with the great statue of Shiva.",
+        "search": "Grand Bassin"
+      },
+      {
+        "name": "Port Louis",
+        "description": "The central market and the Caudan Waterfront.",
+        "search": "Port Louis"
+      }
+    ],
+    "gettingAround": [
+      "Hire car (drive on the left) or driver for excursions",
+      "Taxis to be agreed in advance",
+      "Catamaran excursions",
+      "Cheap but slow public buses"
+    ],
+    "food": [
+      "Dholl puri, lentil flatbread",
+      "Curry and Creole rougaille",
+      "Fish and seafood",
+      "Local agricultural rum"
+    ],
+    "tips": [
+      "High-factor sun cream and respect for the corals",
+      "The east side is windier in winter, the west more sheltered",
+      "The sea may have sea urchins and coral: water shoes are useful",
+      "Tips appreciated but not compulsory"
+    ]
   }
 }

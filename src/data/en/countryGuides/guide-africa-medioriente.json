@@ -2256,5 +2256,1912 @@
       "July–October and Christmas are peak season: the best camps in the Mara sell out months in advance.",
       "Explain to the client the difference between the national reserve and private conservancies: price, crowds and activities differ greatly."
     ]
+  },
+  "TZ": {
+    "moreDescription": [
+      "Tanzania offers perhaps the most spectacular safari in Africa, with the Serengeti and the Ngorongoro Crater, plus the beaches of Zanzibar. The northern circuit (Arusha, Tarangire, Manyara, Ngorongoro, Serengeti) sells all year except April–May: the migration moves through the Serengeti and must be followed month by month (south for calving in January–February, west in June–July, north with the Mara River crossings from August to October). The southern parks (Ruaha, Nyerere) are wilder and less visited. Zanzibar ends the trip with white beaches and the historic town of Stone Town."
+    ],
+    "morePlaces": [
+      {
+        "name": "Lake Manyara",
+        "description": "A small park with forest, a lake and tree-climbing lions.",
+        "search": "Lake Manyara National Park"
+      },
+      {
+        "name": "Ruaha National Park",
+        "description": "The great wild park of the south, with lions, elephants and wild dogs.",
+        "search": "Ruaha National Park"
+      },
+      {
+        "name": "Mnemba Atoll",
+        "description": "Zanzibar's marine reserve with dolphins, turtles and corals.",
+        "search": "Mnemba Island"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Northern circuit (Serengeti, Ngorongoro, Tarangire, Manyara)",
+        "description": "The classic safari: Tarangire with its elephants and baobabs, Manyara, the Ngorongoro Crater with an extremely high density of animals and the Serengeti with the great migration. Travel by 4x4 with a guide or on domestic flights.",
+        "highlights": [
+          "Serengeti",
+          "Ngorongoro Crater",
+          "Tarangire",
+          "Lake Manyara",
+          "Olduvai Gorge"
+        ],
+        "seasons": "OOBXDOOOOODB",
+        "seasonNote": "June–October dry season; January–February calving in the southern Serengeti; April–May long rains, many camps closed."
+      },
+      {
+        "name": "Southern parks (Ruaha, Nyerere)",
+        "description": "Safaris away from the crowds: Ruaha with big cats and wild dogs, Nyerere (formerly Selous) with boat and walking safaris along the Rufiji River.",
+        "highlights": [
+          "Ruaha",
+          "Nyerere",
+          "Boat safari on the Rufiji",
+          "Walking safari"
+        ],
+        "seasons": "BBDXXOOOOOBD",
+        "seasonNote": "Ideal from June to October; many camps closed from March to May."
+      },
+      {
+        "name": "Zanzibar",
+        "description": "White beaches at Nungwi, Kendwa and on the tidal east coast, UNESCO-listed Stone Town, spice plantations, Jozani Forest and Mnemba Atoll.",
+        "highlights": [
+          "Stone Town",
+          "Nungwi and Kendwa",
+          "Paje and Matemwe",
+          "Mnemba",
+          "Jozani",
+          "Prison Island"
+        ],
+        "seasons": "OOBXXOOOOODB",
+        "seasonNote": "June to October and December to February; April–May long rains; November short rains."
+      },
+      {
+        "name": "Kilimanjaro",
+        "description": "Africa's highest mountain (5,895 m), climbed in 6–8 days on routes such as Machame or Lemosho, with no technical difficulties but at high altitude.",
+        "highlights": [
+          "Machame Route",
+          "Lemosho Route",
+          "Uhuru Peak"
+        ],
+        "seasons": "OOBXXBOOOOBB",
+        "seasonNote": "January to March and June to October; avoid April–May."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Descent into the Ngorongoro Crater",
+        "description": "A day in the caldera with lions, rhinos and flamingos."
+      },
+      {
+        "name": "Hot-air balloon over the Serengeti",
+        "description": "A dawn flight with a champagne breakfast in the savannah."
+      },
+      {
+        "name": "Calving in the southern Serengeti",
+        "description": "In January–February thousands of wildebeest give birth on the Ndutu plains, with plenty of predators."
+      },
+      {
+        "name": "Mara River crossings",
+        "description": "From August to October in the northern Serengeti, at Kogatende."
+      },
+      {
+        "name": "Spice tour and Stone Town",
+        "description": "Clove, vanilla and cinnamon plantations and a guided tour of the historic town."
+      },
+      {
+        "name": "Snorkelling at Mnemba",
+        "description": "With dolphins, turtles and corals."
+      },
+      {
+        "name": "Sunset dhow",
+        "description": "A trip on a traditional boat from Nungwi or Kendwa."
+      },
+      {
+        "name": "Climbing Kilimanjaro",
+        "description": "For fit hikers, with guides and porters, 6–8 days."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Northern safari and Zanzibar",
+        "days": 13,
+        "route": "Arusha (1) → Tarangire (1) → Ngorongoro (1) → Serengeti (3) → flight to Zanzibar (6)",
+        "description": "The best-selling combination, ideal from June to October and from December to February.",
+        "plan": [
+          {
+            "t": "Arrival in Arusha",
+            "a": [
+              "volo|Flight to Kilimanjaro||",
+              "transfer|Transfer to Arusha||Arusha",
+              "alloggio|Lodge in Arusha||Arusha"
+            ]
+          },
+          {
+            "t": "Tarangire",
+            "a": [
+              "attivita|Game drive in Tarangire|Baobabs and large herds of elephants.|Tarangire",
+              "alloggio|Lodge in Tarangire or Karatu||Tarangire"
+            ]
+          },
+          {
+            "t": "Ngorongoro",
+            "a": [
+              "attivita|Descent into the Ngorongoro Crater|The «Garden of Eden» with the Big Five.|Ngorongoro",
+              "alloggio|Lodge on the crater rim||Ngorongoro"
+            ]
+          },
+          {
+            "t": "Serengeti",
+            "a": [
+              "transfer|Transfer to the Serengeti with game drive||Serengeti",
+              "alloggio|Tented camp||Serengeti"
+            ]
+          },
+          {
+            "t": "Serengeti",
+            "a": [
+              "attivita|Full-day game drive|Big cats and, depending on the season, the migration.|Serengeti"
+            ]
+          },
+          {
+            "t": "Serengeti",
+            "a": [
+              "attivita|Sunrise hot-air balloon (optional)||Serengeti"
+            ]
+          },
+          {
+            "t": "Flight to Zanzibar",
+            "a": [
+              "volo|Flight to Zanzibar||Zanzibar",
+              "alloggio|Resort in Nungwi or Kendwa||Zanzibar"
+            ]
+          },
+          {
+            "t": "Zanzibar",
+            "a": [
+              "attivita|Relaxing on the beach||Zanzibar"
+            ]
+          },
+          {
+            "t": "Stone Town",
+            "a": [
+              "attivita|Stone Town and spice tour||Zanzibar"
+            ]
+          },
+          {
+            "t": "Zanzibar",
+            "a": [
+              "traghetto|Safari Blue or snorkelling at Mnemba||Zanzibar"
+            ]
+          },
+          {
+            "t": "Zanzibar",
+            "a": [
+              "attivita|Free day||Zanzibar"
+            ]
+          },
+          {
+            "t": "Zanzibar",
+            "a": [
+              "attivita|Last day at the beach||Zanzibar"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||Zanzibar",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Migration and calving",
+        "days": 9,
+        "route": "Arusha (1) → Ngorongoro (2) → Ndutu (3) → Central Serengeti (2)",
+        "description": "In January–February, to see the calving and the predators.",
+        "plan": [
+          {
+            "t": "Arrival in Arusha",
+            "a": [
+              "volo|Flight to Kilimanjaro||",
+              "alloggio|Lodge in Arusha||Arusha"
+            ]
+          },
+          {
+            "t": "Ngorongoro",
+            "a": [
+              "transfer|Transfer towards the crater||Ngorongoro",
+              "alloggio|Lodge on the crater rim||Ngorongoro"
+            ]
+          },
+          {
+            "t": "Ngorongoro",
+            "a": [
+              "attivita|A day in the crater||Ngorongoro"
+            ]
+          },
+          {
+            "t": "Ndutu",
+            "a": [
+              "transfer|Transfer to Ndutu||Ndutu",
+              "alloggio|Mobile camp in Ndutu||Ndutu"
+            ]
+          },
+          {
+            "t": "Ndutu",
+            "a": [
+              "attivita|Wildebeest calving (January–March) and predators||Ndutu"
+            ]
+          },
+          {
+            "t": "Ndutu",
+            "a": [
+              "attivita|Full-day game drive||Ndutu"
+            ]
+          },
+          {
+            "t": "Central Serengeti",
+            "a": [
+              "transfer|Transfer to Seronera||Serengeti",
+              "alloggio|Tented camp||Serengeti"
+            ]
+          },
+          {
+            "t": "Serengeti",
+            "a": [
+              "attivita|Full-day game drive||Serengeti"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Flight to Arusha and return to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Southern safari",
+        "days": 9,
+        "route": "Dar es Salaam (1) → Nyerere (3) → Ruaha (4)",
+        "description": "For those who have already done the north or want a wilder Africa, from June to October.",
+        "plan": [
+          {
+            "t": "Arrival in Dar es Salaam",
+            "a": [
+              "volo|Flight to Dar es Salaam||",
+              "alloggio|Hotel in Dar es Salaam||Dar es Salaam"
+            ]
+          },
+          {
+            "t": "Nyerere",
+            "a": [
+              "volo|Flight to Nyerere (formerly Selous)||Nyerere",
+              "alloggio|Camp on the Rufiji River||Nyerere"
+            ]
+          },
+          {
+            "t": "Nyerere",
+            "a": [
+              "attivita|Boat safari on the Rufiji||Nyerere"
+            ]
+          },
+          {
+            "t": "Nyerere",
+            "a": [
+              "attivita|Walking and jeep safari|Wild dogs and hippos.|Nyerere"
+            ]
+          },
+          {
+            "t": "Ruaha",
+            "a": [
+              "volo|Flight to Ruaha||Ruaha",
+              "alloggio|Camp in Ruaha||Ruaha"
+            ]
+          },
+          {
+            "t": "Ruaha",
+            "a": [
+              "attivita|Full-day game drive|Large lion prides and kudu.|Ruaha"
+            ]
+          },
+          {
+            "t": "Ruaha",
+            "a": [
+              "attivita|Walking safari||Ruaha"
+            ]
+          },
+          {
+            "t": "Ruaha",
+            "a": [
+              "attivita|Last game drive||Ruaha"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Flight to Dar es Salaam and return to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "The visa is applied for online before departure (e-visa); mandatory travel insurance is required for Zanzibar: check the rules in force.",
+      "A yellow fever certificate may be required if transiting through at-risk countries (for example long layovers in Kenya or Ethiopia).",
+      "Park fees are high and must be factored into the price; Ngorongoro also charges a crater descent fee.",
+      "On Zanzibar the east coast has strong tides: for those who always want to swim, Nungwi and Kendwa are better.",
+      "Recommend antimalarial prophylaxis, soft luggage for small planes and neutral-coloured clothing for the safari."
+    ]
+  },
+  "ZA": {
+    "moreDescription": [
+      "South Africa is a complete destination, ideal for self-drive too: Cape Town with Table Mountain and the vineyards, the Garden Route along the ocean, Kruger and the private reserves for the Big Five, the Drakensberg and the Zululand coast. Being in the southern hemisphere, the seasons are reversed: Cape Town is at its best from November to March (our summer is their wetter winter), while safaris in Kruger are ideal from May to October, in the dry season, when the animals gather around water."
+    ],
+    "morePlaces": [
+      {
+        "name": "Franschhoek",
+        "description": "A valley of vineyards with wine estates, top restaurants and the Wine Tram.",
+        "search": "Franschhoek"
+      },
+      {
+        "name": "Garden Route",
+        "description": "The coastal road past lagoons, forests and beaches from Mossel Bay to Tsitsikamma.",
+        "search": "Garden Route"
+      },
+      {
+        "name": "Hermanus",
+        "description": "The best place in the world to watch whales from land, between July and November.",
+        "search": "Hermanus"
+      },
+      {
+        "name": "Sabi Sand",
+        "description": "The private reserve next to Kruger with the most exclusive lodges and leopard sightings.",
+        "search": "Sabi Sand Game Reserve"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Cape Town and the peninsula",
+        "description": "One of the most beautiful cities in the world: Table Mountain, the Waterfront, Bo-Kaap, Robben Island, the scenic Chapman's Peak Drive to the Cape of Good Hope and the penguins of Boulders Beach.",
+        "highlights": [
+          "Table Mountain",
+          "V&A Waterfront",
+          "Bo-Kaap",
+          "Cape of Good Hope",
+          "Boulders Beach",
+          "Robben Island"
+        ],
+        "seasons": "OOOBBDDDBOOO",
+        "seasonNote": "Hot, dry southern summer (November–March); cool, rainy winter (June–August)."
+      },
+      {
+        "name": "Winelands (Stellenbosch, Franschhoek, Paarl)",
+        "description": "Valleys of vineyards and historic Cape Dutch wine estates, with tastings, some of the country's best restaurants and boutique hotels.",
+        "highlights": [
+          "Stellenbosch",
+          "Franschhoek Wine Tram",
+          "Paarl",
+          "Historic wine estates"
+        ],
+        "seasons": "OOOBBDDDBOOO",
+        "seasonNote": "As for Cape Town; harvest in February–March."
+      },
+      {
+        "name": "Garden Route and Overberg",
+        "description": "The most famous road trip: Hermanus with its whales, Oudtshoorn with ostriches and the Cango Caves, Knysna, Plettenberg Bay and Tsitsikamma National Park.",
+        "highlights": [
+          "Hermanus",
+          "Oudtshoorn",
+          "Knysna",
+          "Plettenberg Bay",
+          "Tsitsikamma"
+        ],
+        "seasons": "OOOBBBBBBOOO",
+        "seasonNote": "Mild weather all year; whales from July to November."
+      },
+      {
+        "name": "Kruger and private reserves (Sabi Sand, Timbavati)",
+        "description": "The country's most famous park and the unfenced private reserves with luxury lodges, open-vehicle safaris and a high chance of seeing the Big Five. Nearby, the Panorama Route with the Blyde River Canyon.",
+        "highlights": [
+          "Kruger",
+          "Sabi Sand",
+          "Timbavati",
+          "Blyde River Canyon",
+          "God's Window"
+        ],
+        "seasons": "DDBBOOOOOOBD",
+        "seasonNote": "May to October, the ideal dry season; the southern summer is hot, green and rainy."
+      },
+      {
+        "name": "Malaria-free reserves (Madikwe, Pilanesberg, Eastern Cape)",
+        "description": "Big Five safaris in malaria-free areas: the right choice for families with young children and for those who do not want prophylaxis.",
+        "highlights": [
+          "Madikwe",
+          "Pilanesberg",
+          "Shamwari",
+          "Addo Elephant Park"
+        ],
+        "seasons": "BBBBOOOOOOBB",
+        "seasonNote": "Can be visited all year; the dry winter is excellent for sightings."
+      },
+      {
+        "name": "KwaZulu-Natal (Drakensberg, iSimangaliso, Durban)",
+        "description": "The Drakensberg mountains with rock paintings, the iSimangaliso Wetland Park with hippos and turtles, and Durban with its Indian culture and Indian Ocean beaches.",
+        "highlights": [
+          "Drakensberg",
+          "iSimangaliso",
+          "Hluhluwe-iMfolozi",
+          "Durban"
+        ],
+        "seasons": "BBBBOOOOOBBB",
+        "seasonNote": "Dry, sunny winter; hot, humid summer with thunderstorms."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Table Mountain cable car",
+        "description": "Views over the city and the ocean; go up on days without wind or cloud."
+      },
+      {
+        "name": "Safari in a private reserve",
+        "description": "Dawn and sunset game drives in an open vehicle, with ranger and tracker."
+      },
+      {
+        "name": "Winelands tasting",
+        "description": "A tour of the wine estates of Stellenbosch and Franschhoek, also by Wine Tram."
+      },
+      {
+        "name": "Boulders Beach penguins",
+        "description": "A colony of African penguins on a beach near Cape Town."
+      },
+      {
+        "name": "Whale watching in Hermanus",
+        "description": "Southern right whales from land or by boat, from July to November."
+      },
+      {
+        "name": "Robben Island",
+        "description": "Nelson Mandela's prison, with tours led by former inmates."
+      },
+      {
+        "name": "Luxury train",
+        "description": "Rovos Rail or the Blue Train between Pretoria, Cape Town and Victoria Falls."
+      },
+      {
+        "name": "Bloukrans bungee",
+        "description": "One of the highest jumps in the world, on the Garden Route."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "The Cape, Garden Route and Kruger",
+        "days": 14,
+        "route": "Cape Town (4) → Winelands (1) → Hermanus (1) → Garden Route (3) → flight → Kruger or Sabi Sand (3) → Johannesburg (1)",
+        "description": "The complete classic, excellent from October to April (safaris are best in the dry season).",
+        "plan": [
+          {
+            "t": "Arrival in Cape Town",
+            "a": [
+              "volo|Flight to Cape Town with one stop||",
+              "transfer|Car pick-up||Cape Town",
+              "alloggio|Hotel at the V&A Waterfront||Cape Town"
+            ]
+          },
+          {
+            "t": "Cape Town",
+            "a": [
+              "attivita|Table Mountain by cable car||Cape Town",
+              "attivita|Bo-Kaap and V&A Waterfront||Cape Town"
+            ]
+          },
+          {
+            "t": "Cape Peninsula",
+            "a": [
+              "attivita|Chapman's Peak, Cape of Good Hope and the Boulders penguins||Cape Peninsula"
+            ]
+          },
+          {
+            "t": "Cape Town",
+            "a": [
+              "traghetto|Robben Island||Cape Town",
+              "attivita|Kirstenbosch Gardens||Cape Town"
+            ]
+          },
+          {
+            "t": "Winelands",
+            "a": [
+              "transfer|Transfer to Franschhoek||Franschhoek",
+              "alloggio|Wine estate||Franschhoek",
+              "attivita|Tastings in Stellenbosch and Franschhoek||Winelands"
+            ]
+          },
+          {
+            "t": "Hermanus",
+            "a": [
+              "transfer|Transfer to Hermanus||Hermanus",
+              "alloggio|Hotel in Hermanus||Hermanus",
+              "attivita|Whales from the cliffs (June–November)||Hermanus"
+            ]
+          },
+          {
+            "t": "Garden Route",
+            "a": [
+              "transfer|Transfer to Knysna||Knysna",
+              "alloggio|Lodge in Knysna||Knysna",
+              "attivita|Knysna Heads||Knysna"
+            ]
+          },
+          {
+            "t": "Garden Route",
+            "a": [
+              "attivita|Tsitsikamma and Storms River||Tsitsikamma"
+            ]
+          },
+          {
+            "t": "Garden Route",
+            "a": [
+              "attivita|Plettenberg Bay and Robberg||Plettenberg Bay"
+            ]
+          },
+          {
+            "t": "Kruger",
+            "a": [
+              "volo|Flight from Port Elizabeth to Nelspruit||Kruger",
+              "alloggio|Lodge in the Sabi Sand||Sabi Sand",
+              "attivita|Sunset game drive||Sabi Sand"
+            ]
+          },
+          {
+            "t": "Kruger",
+            "a": [
+              "attivita|Dawn and sunset game drives: the Big Five||Sabi Sand"
+            ]
+          },
+          {
+            "t": "Kruger",
+            "a": [
+              "attivita|Walking safari with a ranger||Sabi Sand"
+            ]
+          },
+          {
+            "t": "Johannesburg",
+            "a": [
+              "volo|Flight to Johannesburg||Johannesburg",
+              "alloggio|Hotel in Johannesburg||Johannesburg",
+              "attivita|Apartheid Museum||Johannesburg"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "South Africa and Victoria Falls",
+        "days": 10,
+        "route": "Cape Town (4) → Sabi Sand (3) → Victoria Falls (2)",
+        "description": "City, luxury safari and a natural wonder.",
+        "plan": [
+          {
+            "t": "Arrival in Cape Town",
+            "a": [
+              "volo|Flight to Cape Town||",
+              "alloggio|Hotel at the Waterfront||Cape Town"
+            ]
+          },
+          {
+            "t": "Cape Town",
+            "a": [
+              "attivita|Table Mountain and Bo-Kaap||Cape Town"
+            ]
+          },
+          {
+            "t": "Cape Peninsula",
+            "a": [
+              "attivita|Cape of Good Hope and penguins||Cape Peninsula"
+            ]
+          },
+          {
+            "t": "Winelands",
+            "a": [
+              "attivita|Stellenbosch and Franschhoek||Winelands"
+            ]
+          },
+          {
+            "t": "Sabi Sand",
+            "a": [
+              "volo|Flight to Kruger||Sabi Sand",
+              "alloggio|Lodge in the Sabi Sand||Sabi Sand",
+              "attivita|Game drive||Sabi Sand"
+            ]
+          },
+          {
+            "t": "Sabi Sand",
+            "a": [
+              "attivita|Dawn and sunset game drives||Sabi Sand"
+            ]
+          },
+          {
+            "t": "Sabi Sand",
+            "a": [
+              "attivita|Walking safari||Sabi Sand"
+            ]
+          },
+          {
+            "t": "Victoria Falls",
+            "a": [
+              "volo|Flight to Victoria Falls||Victoria Falls",
+              "alloggio|Hotel at the falls||Victoria Falls",
+              "attivita|Sunset cruise on the Zambezi||Victoria Falls"
+            ]
+          },
+          {
+            "t": "Victoria Falls",
+            "a": [
+              "attivita|Visit to the falls and helicopter flight||Victoria Falls"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight via Johannesburg||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Malaria-free for families",
+        "days": 12,
+        "route": "Cape Town (4) → Garden Route (4) → Eastern Cape, Shamwari or Addo (3)",
+        "description": "All by car, with a safari in a malaria-free reserve.",
+        "plan": [
+          {
+            "t": "Arrival in Cape Town",
+            "a": [
+              "volo|Flight to Cape Town||",
+              "alloggio|Hotel or apartment at the Waterfront||Cape Town"
+            ]
+          },
+          {
+            "t": "Cape Town",
+            "a": [
+              "attivita|Table Mountain and Two Oceans Aquarium||Cape Town"
+            ]
+          },
+          {
+            "t": "Cape Town",
+            "a": [
+              "attivita|Boulders penguins and Cape of Good Hope||Cape Peninsula"
+            ]
+          },
+          {
+            "t": "Cape Town",
+            "a": [
+              "attivita|Kirstenbosch and Camps Bay||Cape Town"
+            ]
+          },
+          {
+            "t": "Garden Route",
+            "a": [
+              "transfer|Transfer along the coast||Garden Route",
+              "alloggio|Lodge in Plettenberg Bay||Plettenberg Bay"
+            ]
+          },
+          {
+            "t": "Garden Route",
+            "a": [
+              "attivita|Monkeyland and Birds of Eden||Plettenberg Bay"
+            ]
+          },
+          {
+            "t": "Garden Route",
+            "a": [
+              "attivita|Tsitsikamma and the suspension bridge||Tsitsikamma"
+            ]
+          },
+          {
+            "t": "Garden Route",
+            "a": [
+              "traghetto|Dolphins and seals in Plettenberg Bay||Plettenberg Bay"
+            ]
+          },
+          {
+            "t": "Eastern Cape",
+            "a": [
+              "transfer|Transfer to the Eastern Cape||Eastern Cape",
+              "alloggio|Lodge at Shamwari or Addo (malaria-free area)||Eastern Cape"
+            ]
+          },
+          {
+            "t": "Safari",
+            "a": [
+              "attivita|Game drive with the Big Five||Eastern Cape"
+            ]
+          },
+          {
+            "t": "Safari",
+            "a": [
+              "attivita|Junior ranger programme for children||Eastern Cape"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to Port Elizabeth||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians do not need a visa for short tourist stays; specific documents are required for minors: check the rules.",
+      "Driving is on the left: self-drive is common and convenient, but it should be explained to the client.",
+      "In the cities advise against displaying valuables, recommend taxis or ride-hailing apps in the evening and following the hotels' advice.",
+      "For families with young children, suggest the malaria-free reserves.",
+      "Remember that the seasons are reversed: in December Cape Town is in full summer."
+    ]
+  },
+  "NA": {
+    "moreDescription": [
+      "Namibia is the land of wide open spaces: red deserts, a foggy coast, parks with desert-adapted animals and some of the most beautiful starry skies in the world. It is the ideal destination for 4x4 self-drive, often with a rooftop tent, but there are also guided tours and fly-in safaris. The dry season, from May to October, is best for seeing wildlife in Etosha; the southern summer (November–April) is hot, with afternoon thunderstorms and green landscapes."
+    ],
+    "morePlaces": [
+      {
+        "name": "Kolmanskop",
+        "description": "A ghost mining town swallowed by sand, near Lüderitz.",
+        "search": "Kolmanskop"
+      },
+      {
+        "name": "Skeleton Coast",
+        "description": "The coast of shipwrecks and seal colonies, between desert and ocean.",
+        "search": "Skeleton Coast"
+      },
+      {
+        "name": "Spitzkoppe",
+        "description": "Granite peaks rising from the desert, perfect at sunset.",
+        "search": "Spitzkoppe"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Namib and Sossusvlei",
+        "description": "The highest red dunes in the world, the white clay pan of Deadvlei with its dead trees, Sesriem Canyon and the NamibRand reserve with its starry skies.",
+        "highlights": [
+          "Dune 45",
+          "Deadvlei",
+          "Big Daddy",
+          "Sesriem Canyon",
+          "NamibRand"
+        ],
+        "seasons": "BBBOOOOOOOBB",
+        "seasonNote": "Can be visited all year; very hot at midday from November to February."
+      },
+      {
+        "name": "Swakopmund and the coast",
+        "description": "A German colonial town on the ocean, a base for desert excursions, kayaking with seals at Walvis Bay, Sandwich Harbour by 4x4 and scenic flights.",
+        "highlights": [
+          "Swakopmund",
+          "Walvis Bay",
+          "Sandwich Harbour",
+          "Cape Cross"
+        ],
+        "seasons": "BBBBBBBBBBBB",
+        "seasonNote": "Cool and foggy all year, due to the cold ocean."
+      },
+      {
+        "name": "Damaraland and Kaokoland",
+        "description": "Mountains, the UNESCO-listed rock engravings of Twyfelfontein, desert-adapted elephants and rhinos, and the Himba people.",
+        "highlights": [
+          "Twyfelfontein",
+          "Desert elephants",
+          "Brandberg",
+          "Himba villages"
+        ],
+        "seasons": "DDBBOOOOOOBD",
+        "seasonNote": "Dry season from May to October."
+      },
+      {
+        "name": "Etosha",
+        "description": "The great park with its white salt pan and waterholes where elephants, lions, rhinos and antelopes gather; floodlit waterholes at night in the park's camps.",
+        "highlights": [
+          "Okaukuejo",
+          "Halali",
+          "Namutoni",
+          "Floodlit waterholes"
+        ],
+        "seasons": "DDDBOOOOOOBD",
+        "seasonNote": "From July to October animals gather at the waterholes; from December to March the park is green and the animals more dispersed."
+      },
+      {
+        "name": "Caprivi (Zambezi) and the north-east",
+        "description": "Rivers, wetlands and boat safaris, the gateway to the Okavango in Botswana and to Victoria Falls.",
+        "highlights": [
+          "Okavango River",
+          "Bwabwata",
+          "Kwando River"
+        ],
+        "seasons": "DDDBOOOOOBDD",
+        "seasonNote": "May to October."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Sunrise on Dune 45 and Deadvlei",
+        "description": "Enter when the park opens to see the light on the dunes."
+      },
+      {
+        "name": "4x4 self-drive",
+        "description": "A free itinerary with pre-booked lodges or campsites, on well-maintained gravel roads."
+      },
+      {
+        "name": "Night waterholes at Etosha",
+        "description": "In the park's camps you can watch animals drinking under floodlights."
+      },
+      {
+        "name": "Rhino tracking",
+        "description": "On foot in Damaraland with conservancy guides."
+      },
+      {
+        "name": "Kayaking with seals at Walvis Bay",
+        "description": "A trip in the lagoon among seals, dolphins and flamingos."
+      },
+      {
+        "name": "Scenic flight over the dunes and coast",
+        "description": "From Swakopmund or Sossusvlei, over the Namib and the shipwrecks."
+      },
+      {
+        "name": "A night under the stars",
+        "description": "In the NamibRand reserve, one of the darkest skies in the world."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Namibia self-drive",
+        "days": 14,
+        "route": "Windhoek (1) → Sossusvlei (2) → Swakopmund (2) → Damaraland (2) → Etosha (3) → Okonjima (1) → Windhoek (1)",
+        "description": "The most complete loop, from May to October, with a 4x4 and pre-booked lodges.",
+        "plan": [
+          {
+            "t": "Arrival in Windhoek",
+            "a": [
+              "volo|Flight to Windhoek||",
+              "transfer|4x4 pick-up||Windhoek",
+              "alloggio|Guesthouse in Windhoek||Windhoek"
+            ]
+          },
+          {
+            "t": "Sossusvlei",
+            "a": [
+              "transfer|Transfer to the Namib||Sossusvlei",
+              "alloggio|Lodge in Sesriem||Sossusvlei",
+              "attivita|Sesriem Canyon at sunset||Sesriem"
+            ]
+          },
+          {
+            "t": "Sossusvlei",
+            "a": [
+              "attivita|Sunrise on Dune 45, Deadvlei and Big Daddy||Sossusvlei"
+            ]
+          },
+          {
+            "t": "Swakopmund",
+            "a": [
+              "transfer|Through the Kuiseb and Walvis Bay||Swakopmund",
+              "alloggio|Hotel in Swakopmund||Swakopmund"
+            ]
+          },
+          {
+            "t": "Swakopmund",
+            "a": [
+              "traghetto|Catamaran at Walvis Bay with dolphins and seals||Walvis Bay",
+              "attivita|Sandwich Harbour by 4x4||Swakopmund"
+            ]
+          },
+          {
+            "t": "Damaraland",
+            "a": [
+              "transfer|Transfer to Damaraland via Cape Cross||Damaraland",
+              "alloggio|Lodge in Damaraland||Damaraland",
+              "attivita|UNESCO-listed Twyfelfontein||Twyfelfontein"
+            ]
+          },
+          {
+            "t": "Damaraland",
+            "a": [
+              "attivita|Desert elephants||Damaraland"
+            ]
+          },
+          {
+            "t": "Etosha",
+            "a": [
+              "transfer|Transfer to Etosha||Etosha",
+              "alloggio|Lodge near the park||Etosha",
+              "attivita|Waterholes at sunset||Etosha"
+            ]
+          },
+          {
+            "t": "Etosha",
+            "a": [
+              "attivita|Safari in the park||Etosha"
+            ]
+          },
+          {
+            "t": "Etosha",
+            "a": [
+              "attivita|Eastern Etosha and Namutoni||Etosha"
+            ]
+          },
+          {
+            "t": "Okonjima",
+            "a": [
+              "transfer|Transfer to Okonjima||Okonjima",
+              "alloggio|Lodge in Okonjima||Okonjima",
+              "attivita|Cheetahs and leopards of the AfriCat Foundation||Okonjima"
+            ]
+          },
+          {
+            "t": "Windhoek",
+            "a": [
+              "transfer|Return to Windhoek||Windhoek",
+              "alloggio|Guesthouse||Windhoek"
+            ]
+          },
+          {
+            "t": "Windhoek",
+            "a": [
+              "attivita|Joe's Beerhouse and Christuskirche||Windhoek"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Car drop-off||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Namibia and Botswana",
+        "days": 15,
+        "route": "Windhoek (1) → Sossusvlei (2) → Swakopmund (2) → Etosha (3) → Caprivi (2) → Chobe (2) → Victoria Falls (2)",
+        "description": "Desert, safaris and rivers all the way to Victoria Falls.",
+        "plan": [
+          {
+            "t": "Arrival in Windhoek",
+            "a": [
+              "volo|Flight to Windhoek||",
+              "alloggio|Guesthouse||Windhoek"
+            ]
+          },
+          {
+            "t": "Sossusvlei",
+            "a": [
+              "transfer|Transfer to the Namib||Sossusvlei",
+              "alloggio|Lodge||Sossusvlei"
+            ]
+          },
+          {
+            "t": "Sossusvlei",
+            "a": [
+              "attivita|Dune 45 and Deadvlei||Sossusvlei"
+            ]
+          },
+          {
+            "t": "Swakopmund",
+            "a": [
+              "transfer|Transfer to Swakopmund||Swakopmund",
+              "alloggio|Hotel||Swakopmund"
+            ]
+          },
+          {
+            "t": "Swakopmund",
+            "a": [
+              "traghetto|Walvis Bay by catamaran||Walvis Bay"
+            ]
+          },
+          {
+            "t": "Etosha",
+            "a": [
+              "transfer|Transfer to Etosha||Etosha",
+              "alloggio|Lodge||Etosha"
+            ]
+          },
+          {
+            "t": "Etosha",
+            "a": [
+              "attivita|Safari||Etosha"
+            ]
+          },
+          {
+            "t": "Etosha",
+            "a": [
+              "attivita|Safari||Etosha"
+            ]
+          },
+          {
+            "t": "Caprivi",
+            "a": [
+              "transfer|Transfer to the Caprivi Strip||Caprivi",
+              "alloggio|Riverside lodge||Caprivi"
+            ]
+          },
+          {
+            "t": "Caprivi",
+            "a": [
+              "traghetto|Boat on the Okavango River||Caprivi"
+            ]
+          },
+          {
+            "t": "Chobe",
+            "a": [
+              "transfer|Border and Kasane||Chobe",
+              "alloggio|Lodge in Kasane||Chobe",
+              "traghetto|Chobe cruise with elephants||Chobe"
+            ]
+          },
+          {
+            "t": "Chobe",
+            "a": [
+              "attivita|Game drive in Chobe||Chobe"
+            ]
+          },
+          {
+            "t": "Victoria Falls",
+            "a": [
+              "transfer|Transfer to Victoria Falls||Victoria Falls",
+              "alloggio|Hotel||Victoria Falls"
+            ]
+          },
+          {
+            "t": "Victoria Falls",
+            "a": [
+              "attivita|Falls and helicopter||Victoria Falls"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight via Johannesburg||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Northern Namibia",
+        "days": 10,
+        "route": "Windhoek (1) → Waterberg (1) → Etosha (3) → Kaokoland and the Himba (3) → Windhoek (1)",
+        "description": "For those who have already seen Sossusvlei: Etosha, the Himba people and the landscapes of the north-west.",
+        "plan": [
+          {
+            "t": "Arrival in Windhoek",
+            "a": [
+              "volo|Flight to Windhoek||",
+              "alloggio|Guesthouse||Windhoek"
+            ]
+          },
+          {
+            "t": "Waterberg",
+            "a": [
+              "transfer|Transfer to the Waterberg||Waterberg",
+              "alloggio|Lodge||Waterberg",
+              "attivita|Hike on the plateau||Waterberg"
+            ]
+          },
+          {
+            "t": "Etosha",
+            "a": [
+              "transfer|Transfer to Etosha||Etosha",
+              "alloggio|Lodge||Etosha"
+            ]
+          },
+          {
+            "t": "Etosha",
+            "a": [
+              "attivita|Safari||Etosha"
+            ]
+          },
+          {
+            "t": "Etosha",
+            "a": [
+              "attivita|Floodlit waterholes at night||Etosha"
+            ]
+          },
+          {
+            "t": "Kaokoland",
+            "a": [
+              "transfer|Transfer to Opuwo||Kaokoland",
+              "alloggio|Lodge in Opuwo||Kaokoland"
+            ]
+          },
+          {
+            "t": "Kaokoland",
+            "a": [
+              "attivita|Himba village with a local guide||Kaokoland"
+            ]
+          },
+          {
+            "t": "Kaokoland",
+            "a": [
+              "attivita|Epupa Falls||Epupa"
+            ]
+          },
+          {
+            "t": "Windhoek",
+            "a": [
+              "transfer|Return to Windhoek||Windhoek",
+              "alloggio|Guesthouse||Windhoek"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Since 2025 Italians need a visa (online or on arrival): check the current procedure.",
+      "Distances are long and roads are gravel: no more than 300–400 km a day; a 4x4 is strongly recommended.",
+      "Lodges are few and sell out in high season (July–October): book many months in advance.",
+      "Driving is on the left; fuel and cash must be planned in remote areas.",
+      "Combines very well with Botswana, Victoria Falls and South Africa."
+    ]
+  },
+  "MG": {
+    "moreDescription": [
+      "Madagascar is a world apart: over 90% of its species exist nowhere else, starting with the lemurs. For the Italian market it is above all Nosy Be, the northern island with resorts often run by Italians and direct flights; but the main island offers unforgettable tours along the RN7 in the south, in the west of the baobabs and the Tsingy, and in the forests of the east. Roads are slow and domestic flights unreliable: a good Madagascar trip must be built with generous timings. The dry season runs from April to November; from January to March there are rains and cyclones."
+    ],
+    "morePlaces": [
+      {
+        "name": "Île Sainte-Marie",
+        "description": "A tropical island in the east, with humpback whales between July and September.",
+        "search": "Île Sainte-Marie"
+      },
+      {
+        "name": "Nosy Iranja",
+        "description": "Two islets joined by a sandbar, a classic excursion from Nosy Be.",
+        "search": "Nosy Iranja"
+      },
+      {
+        "name": "Anja Reserve",
+        "description": "A small community reserve with ring-tailed lemurs, along the RN7.",
+        "search": "Anja Community Reserve"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Highlands and eastern forests (Antananarivo, Andasibe)",
+        "description": "The capital and, 3–4 hours away, Andasibe with its rainforest and the indri, the largest lemur, whose song can be heard at dawn.",
+        "highlights": [
+          "Antananarivo",
+          "Andasibe",
+          "Mantadia Reserve",
+          "Indri"
+        ],
+        "seasons": "DDDBOOOOOOBD",
+        "seasonNote": "Drier weather from April to November; evenings in the highlands are cool during the southern winter."
+      },
+      {
+        "name": "The south along the RN7 (Antsirabe, Ranomafana, Isalo, Ifaty)",
+        "description": "The classic road trip: the town of Antsirabe, the Ranomafana forest, the ring-tailed lemurs of Anja, the canyons and natural pools of Isalo, down to the sea at Ifaty and Anakao.",
+        "highlights": [
+          "Antsirabe",
+          "Ranomafana",
+          "Anja",
+          "Isalo",
+          "Ifaty"
+        ],
+        "seasons": "DDDBOOOOOOBD",
+        "seasonNote": "April to November; January to March rains and more difficult roads."
+      },
+      {
+        "name": "West (Morondava, baobabs, Tsingy de Bemaraha)",
+        "description": "The Avenue of the Baobabs at sunset, the Kirindy reserve with the fossa, and the Tsingy de Bemaraha, UNESCO-listed limestone pinnacles explored on walkways and via ferrata.",
+        "highlights": [
+          "Avenue of the Baobabs",
+          "Kirindy",
+          "Grand Tsingy",
+          "Petit Tsingy"
+        ],
+        "seasons": "XXXDOOOOOOBX",
+        "seasonNote": "The Tsingy are only accessible in the dry season, roughly May to November."
+      },
+      {
+        "name": "Nosy Be and the north (Diego Suarez, Ankarana)",
+        "description": "Nosy Be with beaches, resorts and islets such as Nosy Iranja, Nosy Komba and Nosy Tanikely; in the north Diego Suarez with the Emerald Sea and the Ankarana reserve.",
+        "highlights": [
+          "Nosy Be",
+          "Nosy Iranja",
+          "Nosy Komba",
+          "Emerald Sea",
+          "Ankarana"
+        ],
+        "seasons": "XDDBOOOOOOOB",
+        "seasonNote": "April to December; whale sharks between October and December; January–March cyclone season."
+      },
+      {
+        "name": "Île Sainte-Marie",
+        "description": "A long, green island on the east coast, with beaches, old pirate cemeteries and humpback whales arriving to give birth.",
+        "highlights": [
+          "Humpback whales",
+          "Île aux Nattes",
+          "Pirate cemetery"
+        ],
+        "seasons": "XDDDBOOOOOBD",
+        "seasonNote": "Whales from July to September; rains and cyclones from January to March."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Night walk in Andasibe",
+        "description": "Looking for chameleons, nocturnal lemurs and colourful frogs."
+      },
+      {
+        "name": "Avenue of the Baobabs at sunset",
+        "description": "Madagascar's most famous photo, near Morondava."
+      },
+      {
+        "name": "Tsingy de Bemaraha",
+        "description": "Suspended walkways and via ferrata among the stone pinnacles, with a guide."
+      },
+      {
+        "name": "Isalo natural pools",
+        "description": "Trekking through canyons and oases, with a swim in the natural pools."
+      },
+      {
+        "name": "Boat trips from Nosy Be",
+        "description": "Nosy Iranja, Nosy Tanikely for snorkelling, Nosy Komba with its lemurs."
+      },
+      {
+        "name": "Whale sharks at Nosy Be",
+        "description": "Between October and December, boat trips to swim alongside whale sharks."
+      },
+      {
+        "name": "Whales at Sainte-Marie",
+        "description": "Between July and September, humpback watching from boats and from the shore."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Nosy Be beach holiday",
+        "days": 10,
+        "route": "Nosy Be (9), with island excursions",
+        "description": "The best-selling formula in Italy, with seasonal direct flights.",
+        "plan": [
+          {
+            "t": "Arrival in Nosy Be",
+            "a": [
+              "volo|Flight to Nosy Be|Seasonal direct flights from Italy.|",
+              "alloggio|Seafront resort||Nosy Be"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Andilana beach||Nosy Be"
+            ]
+          },
+          {
+            "t": "Nosy Komba",
+            "a": [
+              "traghetto|Nosy Komba and the lemurs||Nosy Komba"
+            ]
+          },
+          {
+            "t": "Nosy Tanikely",
+            "a": [
+              "traghetto|Snorkelling in the Tanikely reserve||Nosy Tanikely"
+            ]
+          },
+          {
+            "t": "Nosy Iranja",
+            "a": [
+              "traghetto|Nosy Iranja sandbar and turtles||Nosy Iranja"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Free day||Nosy Be"
+            ]
+          },
+          {
+            "t": "Mont Passot",
+            "a": [
+              "attivita|Sunset from Mont Passot and ylang-ylang||Nosy Be"
+            ]
+          },
+          {
+            "t": "Whale sharks",
+            "a": [
+              "traghetto|Whale sharks (October–December) or dolphins||Nosy Be"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Last day||Nosy Be"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The south along the RN7 and the sea",
+        "days": 14,
+        "route": "Antananarivo (1) → Andasibe (2) → Antsirabe (1) → Ranomafana (2) → Isalo (2) → Ifaty (4) → Antananarivo (1)",
+        "description": "The grand tour with lemurs, forests, canyons and sea, from April to November.",
+        "plan": [
+          {
+            "t": "Arrival in Antananarivo",
+            "a": [
+              "volo|Flight to Antananarivo||",
+              "alloggio|Hotel in Antananarivo||Antananarivo"
+            ]
+          },
+          {
+            "t": "Andasibe",
+            "a": [
+              "transfer|Transfer to Andasibe||Andasibe",
+              "alloggio|Forest lodge||Andasibe",
+              "attivita|Night walk||Andasibe"
+            ]
+          },
+          {
+            "t": "Andasibe",
+            "a": [
+              "attivita|The song of the indri||Andasibe"
+            ]
+          },
+          {
+            "t": "Antsirabe",
+            "a": [
+              "transfer|Transfer to Antsirabe||Antsirabe",
+              "alloggio|Colonial hotel||Antsirabe",
+              "attivita|Pousse-pousse and craft workshops||Antsirabe"
+            ]
+          },
+          {
+            "t": "Ranomafana",
+            "a": [
+              "transfer|Transfer to Ranomafana||Ranomafana",
+              "alloggio|Lodge||Ranomafana"
+            ]
+          },
+          {
+            "t": "Ranomafana",
+            "a": [
+              "attivita|Golden bamboo lemurs||Ranomafana"
+            ]
+          },
+          {
+            "t": "Isalo",
+            "a": [
+              "transfer|Across the plateau and Ambalavao||Isalo",
+              "alloggio|Lodge in Isalo||Isalo"
+            ]
+          },
+          {
+            "t": "Isalo",
+            "a": [
+              "attivita|Canyons, natural pools and the Isalo Window at sunset||Isalo"
+            ]
+          },
+          {
+            "t": "Ifaty",
+            "a": [
+              "transfer|Transfer to Toliara and Ifaty||Ifaty",
+              "alloggio|Seafront resort||Ifaty"
+            ]
+          },
+          {
+            "t": "Ifaty",
+            "a": [
+              "attivita|Spiny forest of baobabs||Ifaty"
+            ]
+          },
+          {
+            "t": "Ifaty",
+            "a": [
+              "traghetto|Snorkelling on the reef||Ifaty"
+            ]
+          },
+          {
+            "t": "Ifaty",
+            "a": [
+              "attivita|Free day||Ifaty"
+            ]
+          },
+          {
+            "t": "Antananarivo",
+            "a": [
+              "volo|Flight to Antananarivo||Antananarivo",
+              "alloggio|Hotel||Antananarivo"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Baobabs, Tsingy and Nosy Be",
+        "days": 13,
+        "route": "Antananarivo (1) → Morondava (2) → Tsingy de Bemaraha (2) → Morondava (1) → Nosy Be (7)",
+        "description": "The wild west and the northern sea, from May to November.",
+        "plan": [
+          {
+            "t": "Arrival in Antananarivo",
+            "a": [
+              "volo|Flight to Antananarivo||",
+              "alloggio|Hotel||Antananarivo"
+            ]
+          },
+          {
+            "t": "Morondava",
+            "a": [
+              "volo|Flight to Morondava||Morondava",
+              "alloggio|Seafront hotel||Morondava",
+              "attivita|Avenue of the Baobabs at sunset||Morondava"
+            ]
+          },
+          {
+            "t": "To the Tsingy",
+            "a": [
+              "transfer|Track to Bekopaka and river ferries||Bekopaka",
+              "alloggio|Lodge near the Tsingy||Bekopaka"
+            ]
+          },
+          {
+            "t": "Tsingy",
+            "a": [
+              "attivita|UNESCO-listed Grand Tsingy de Bemaraha||Bemaraha"
+            ]
+          },
+          {
+            "t": "Morondava",
+            "a": [
+              "transfer|Return to Morondava via the Kirindy forest||Morondava",
+              "alloggio|Hotel||Morondava"
+            ]
+          },
+          {
+            "t": "Nosy Be",
+            "a": [
+              "volo|Flight to Nosy Be via Antananarivo||Nosy Be",
+              "alloggio|Seafront resort||Nosy Be"
+            ]
+          },
+          {
+            "t": "Nosy Be",
+            "a": [
+              "traghetto|Nosy Komba and Tanikely||Nosy Be"
+            ]
+          },
+          {
+            "t": "Nosy Be",
+            "a": [
+              "traghetto|Nosy Iranja||Nosy Be"
+            ]
+          },
+          {
+            "t": "Nosy Be",
+            "a": [
+              "attivita|Relaxation||Nosy Be"
+            ]
+          },
+          {
+            "t": "Nosy Be",
+            "a": [
+              "attivita|Mont Passot||Nosy Be"
+            ]
+          },
+          {
+            "t": "Nosy Be",
+            "a": [
+              "attivita|Free day||Nosy Be"
+            ]
+          },
+          {
+            "t": "Nosy Be",
+            "a": [
+              "attivita|Last day||Nosy Be"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "The visa is obtained online or on arrival; check passport validity and current procedures.",
+      "Domestic flights are often delayed or changed: plan buffer nights and slack before the return flight.",
+      "Explain to the client that roads are slow: 200 km can take a whole day.",
+      "Recommend antimalarial prophylaxis and repellents, especially on the coast.",
+      "Avoid beach holidays between January and March because of cyclones."
+    ]
+  },
+  "MU": {
+    "moreDescription": [
+      "Mauritius sells all year, but the choice of coast matters. The southern summer (November–April) is hot and humid, with a risk of cyclones between January and March; the winter (May–October) is dry, with 23–25 °C and trade winds blowing mainly on the east coast. That is why in our summer the north and west coasts are recommended, being more sheltered and sunny, while in our winter all coasts work, with the east coast perfect for those who want a breeze. The island also offers much more than the beach: nature, Creole and Indian culture and excellent cuisine."
+    ],
+    "morePlaces": [
+      {
+        "name": "Pamplemousses Botanical Garden",
+        "description": "A historic garden with giant water lilies and rare palms.",
+        "search": "Sir Seewoosagur Ramgoolam Botanical Garden"
+      },
+      {
+        "name": "Rodrigues Island",
+        "description": "The small sister island, authentic and far from mass tourism.",
+        "search": "Rodrigues"
+      },
+      {
+        "name": "Le Morne underwater waterfall",
+        "description": "The island's most famous optical illusion, visible by helicopter or seaplane.",
+        "search": "Le Morne Brabant"
+      }
+    ],
+    "areas": [
+      {
+        "name": "North coast (Grand Baie, Trou aux Biches, Cap Malheureux)",
+        "description": "The liveliest area, with restaurants, shops, sheltered beaches and departures for the northern islands.",
+        "highlights": [
+          "Grand Baie",
+          "Trou aux Biches",
+          "Cap Malheureux",
+          "Île Plate and Gabriel"
+        ],
+        "seasons": "DDDBOOOOOOOO",
+        "seasonNote": "Sheltered and sunny all year; cyclone risk between January and March."
+      },
+      {
+        "name": "East coast (Belle Mare, Trou d'Eau Douce)",
+        "description": "The longest, whitest beaches with turquoise lagoons and luxury resorts; the starting point for Île aux Cerfs.",
+        "highlights": [
+          "Belle Mare",
+          "Île aux Cerfs",
+          "Trou d'Eau Douce",
+          "Pointe de Flacq"
+        ],
+        "seasons": "DDDBOBBBOOOO",
+        "seasonNote": "Splendid from September to April; windy and cooler between June and August."
+      },
+      {
+        "name": "West and south-west coast (Flic en Flac, Tamarin, Le Morne)",
+        "description": "Sunsets, calm sea, morning dolphins at Tamarin and the Le Morne peninsula with its iconic mountain, kitesurfing and elegant resorts.",
+        "highlights": [
+          "Le Morne",
+          "Flic en Flac",
+          "Tamarin",
+          "Dolphins"
+        ],
+        "seasons": "DDDBOOOOOOOO",
+        "seasonNote": "The driest and sunniest coast, ideal in every season."
+      },
+      {
+        "name": "Wild south and highlands (Chamarel, Black River Gorges, Grand Bassin)",
+        "description": "The green interior: the Black River Gorges, the Seven Coloured Earths of Chamarel, the sacred Hindu lake of Grand Bassin and the south coast with cliffs and cane fields.",
+        "highlights": [
+          "Chamarel",
+          "Black River Gorges",
+          "Grand Bassin",
+          "Gris Gris"
+        ],
+        "seasons": "BBBBOOOOOOBB",
+        "seasonNote": "Cooler and wetter than the coast; beautiful all year."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Catamaran to Île aux Cerfs",
+        "description": "A day on a boat with snorkelling, lunch and the Grande Rivière Sud-Est waterfall."
+      },
+      {
+        "name": "Swimming with dolphins",
+        "description": "At dawn in Tamarin bay, with responsible operators."
+      },
+      {
+        "name": "Hike up Le Morne",
+        "description": "A half-day trek on the UNESCO-listed mountain with views over the lagoon."
+      },
+      {
+        "name": "Chamarel and rum distillery",
+        "description": "The Seven Coloured Earths, the waterfall and a tasting of craft rum."
+      },
+      {
+        "name": "Helicopter or seaplane",
+        "description": "A flight over the lagoon and Le Morne's 'underwater waterfall'."
+      },
+      {
+        "name": "Golf",
+        "description": "Some of the best courses in the Indian Ocean, often included in the resorts."
+      },
+      {
+        "name": "Kitesurfing at Le Morne",
+        "description": "One of the most famous spots in the world, with schools for all levels."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Honeymoon",
+        "days": 11,
+        "route": "Resort on the east or west coast (9 nights) with excursions",
+        "description": "The most requested formula: resort with half board or all-inclusive and a few excursions.",
+        "plan": [
+          {
+            "t": "Arrival in Mauritius",
+            "a": [
+              "volo|Flight to Mauritius||",
+              "transfer|Transfer to the resort||Mauritius",
+              "alloggio|Resort on the east or west coast|East for sheltered lagoons, west for sunsets.|Mauritius"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Lagoon and relaxation||Mauritius"
+            ]
+          },
+          {
+            "t": "Île aux Cerfs",
+            "a": [
+              "traghetto|Île aux Cerfs by catamaran||Île aux Cerfs"
+            ]
+          },
+          {
+            "t": "Wild south",
+            "a": [
+              "attivita|Chamarel, Seven Coloured Earths and Black River Gorges||Chamarel"
+            ]
+          },
+          {
+            "t": "Dolphins",
+            "a": [
+              "traghetto|Swimming with dolphins at Tamarin at dawn||Tamarin"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Couples' spa||Mauritius"
+            ]
+          },
+          {
+            "t": "North",
+            "a": [
+              "attivita|Port Louis, Pamplemousses and Cap Malheureux||North"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Free day||Mauritius"
+            ]
+          },
+          {
+            "t": "Le Morne",
+            "a": [
+              "attivita|UNESCO-listed Le Morne Brabant and kitesurfing||Le Morne"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Romantic dinner on the beach||Mauritius"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Mauritius and Rodrigues",
+        "days": 13,
+        "route": "Mauritius (8) → Rodrigues (4)",
+        "description": "For those also looking for an authentic, peaceful island.",
+        "plan": [
+          {
+            "t": "Arrival in Mauritius",
+            "a": [
+              "volo|Flight to Mauritius||",
+              "alloggio|Resort in Mauritius||Mauritius"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Relaxation||Mauritius"
+            ]
+          },
+          {
+            "t": "Île aux Cerfs",
+            "a": [
+              "traghetto|Île aux Cerfs||Mauritius"
+            ]
+          },
+          {
+            "t": "South",
+            "a": [
+              "attivita|Chamarel and Black River||Mauritius"
+            ]
+          },
+          {
+            "t": "Dolphins",
+            "a": [
+              "traghetto|Dolphins at Tamarin||Mauritius"
+            ]
+          },
+          {
+            "t": "North",
+            "a": [
+              "attivita|Port Louis and Pamplemousses||Mauritius"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Free day||Mauritius"
+            ]
+          },
+          {
+            "t": "Le Morne",
+            "a": [
+              "attivita|Le Morne||Mauritius"
+            ]
+          },
+          {
+            "t": "Rodrigues",
+            "a": [
+              "volo|Flight to Rodrigues||Rodrigues",
+              "alloggio|Hotel or guesthouse||Rodrigues"
+            ]
+          },
+          {
+            "t": "Rodrigues",
+            "a": [
+              "traghetto|Île aux Cocos||Rodrigues"
+            ]
+          },
+          {
+            "t": "Rodrigues",
+            "a": [
+              "attivita|Coastal trek and Caverne Patate caves||Rodrigues"
+            ]
+          },
+          {
+            "t": "Rodrigues",
+            "a": [
+              "attivita|François Leguat tortoise reserve||Rodrigues"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Flight to Italy via Mauritius||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Dubai and Mauritius",
+        "days": 12,
+        "route": "Dubai (3) → Mauritius (8)",
+        "description": "A classic combination, turning the stopover into a holiday.",
+        "plan": [
+          {
+            "t": "Arrival in Dubai",
+            "a": [
+              "volo|Flight to Dubai||",
+              "alloggio|Hotel in Dubai||Dubai"
+            ]
+          },
+          {
+            "t": "Dubai",
+            "a": [
+              "attivita|Burj Khalifa and the Marina||Dubai"
+            ]
+          },
+          {
+            "t": "Dubai",
+            "a": [
+              "attivita|Desert safari||Dubai"
+            ]
+          },
+          {
+            "t": "Mauritius",
+            "a": [
+              "volo|Flight to Mauritius||Mauritius",
+              "alloggio|Resort||Mauritius"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Relaxation||Mauritius"
+            ]
+          },
+          {
+            "t": "Mauritius",
+            "a": [
+              "traghetto|Île aux Cerfs||Mauritius"
+            ]
+          },
+          {
+            "t": "Mauritius",
+            "a": [
+              "attivita|Chamarel||Mauritius"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Spa||Mauritius"
+            ]
+          },
+          {
+            "t": "Mauritius",
+            "a": [
+              "traghetto|Dolphins||Mauritius"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Free day||Mauritius"
+            ]
+          },
+          {
+            "t": "Sea",
+            "a": [
+              "attivita|Last day||Mauritius"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight via Dubai||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Match the coast to the season: in July–August the north and west are better; the east coast is beautiful but windy.",
+      "Between January and March there is a risk of cyclones: recommend insurance that covers weather events.",
+      "Italians enter visa-free for tourist stays; always check the required entry forms.",
+      "Explain clearly the difference between half board, full board and all-inclusive in the resorts.",
+      "Excellent combinations: Dubai, the Seychelles, Réunion, South Africa."
+    ]
   }
 }
