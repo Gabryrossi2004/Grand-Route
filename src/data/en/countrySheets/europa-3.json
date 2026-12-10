@@ -610,5 +610,413 @@
       "Low prices",
       "Warm hospitality"
     ]
+  },
+  "MD": {
+    "tagline": "Endless underground wine cellars, cave monasteries and authentic countryside.",
+    "description": [
+      "Moldova is one of Europe's least-visited countries but a perfect destination for wine lovers: the cellars of Mileștii Mici and Cricova have kilometres of underground galleries.",
+      "The Orheiul Vechi complex, with a monastery carved into the rock above a bend in the river, is the most evocative place in the country.",
+      "Chișinău, the capital, is green and peaceful, with parks, markets and Soviet architecture; the countryside preserves rural traditions.",
+      "Suited to 3–5 day food, wine and culture trips, perhaps combined with Romania."
+    ],
+    "facts": {
+      "capital": "Chișinău",
+      "languages": "Romanian; Russian widely spoken",
+      "currency": "Moldovan leu (MDL)",
+      "timezone": "One hour ahead of Italy",
+      "flight": "About 2 hours 30 minutes to Chișinău",
+      "bestPeriod": "May–October; October for the wine festival",
+      "climate": "Continental",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right",
+      "documents": "Passport or valid identity card; avoid the breakaway region of Transnistria unless up-to-date checks say otherwise. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Orheiul Vechi",
+        "description": "The monastery in the rock.",
+        "search": "Orheiul Vechi"
+      },
+      {
+        "name": "Cricova cellars",
+        "description": "An underground city of wine.",
+        "search": "Cricova"
+      },
+      {
+        "name": "Mileștii Mici",
+        "description": "The largest wine collection in the world.",
+        "search": "Mileștii Mici"
+      },
+      {
+        "name": "Chișinău",
+        "description": "Parks and the Nativity Cathedral.",
+        "search": "Chișinău"
+      },
+      {
+        "name": "Căpriana Monastery",
+        "description": "One of the oldest in the country.",
+        "search": "Monastero di Căpriana"
+      },
+      {
+        "name": "Soroca",
+        "description": "The fortress on the Dniester.",
+        "search": "Fortezza di Soroca"
+      }
+    ],
+    "gettingAround": [
+      "Car with driver for the wineries",
+      "Minibuses between towns",
+      "Cheap taxis"
+    ],
+    "food": [
+      "Mămăligă with cheese and sour cream",
+      "Plăcinte, filled pastries",
+      "Local wines"
+    ],
+    "tips": [
+      "Book winery visits in advance",
+      "Very low prices",
+      "Check the guidance on Transnistria"
+    ]
+  },
+  "UA": {
+    "tagline": "A country of great culture and history, now marked by conflict: tourist travel is advised against.",
+    "description": [
+      "Ukraine is a vast country with cities of great beauty such as Kyiv, with the golden domes of the Kyiv Pechersk Lavra and St Sophia's, and Lviv, a Habsburg jewel.",
+      "Odesa on the Black Sea, the Carpathians with their wooden villages and the castle of Kamianets-Podilskyi reflect an exceptionally rich heritage.",
+      "Because of the ongoing conflict, the Italian Foreign Ministry advises against travel to the country: this sheet is useful as a cultural reference and for the future.",
+      "Before making any proposal, always check the latest advice on viaggiaresicuri.it."
+    ],
+    "facts": {
+      "capital": "Kyiv",
+      "languages": "Ukrainian; Russian widely spoken",
+      "currency": "Ukrainian hryvnia (UAH)",
+      "timezone": "One hour ahead of Italy",
+      "flight": "Airspace closed to civilian flights: check the situation",
+      "bestPeriod": "To be assessed according to the security situation",
+      "climate": "Continental: hot summers, cold winters",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right",
+      "documents": "Travel advised against due to the security situation. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Kyiv Pechersk Lavra",
+        "description": "The great monastery complex.",
+        "search": "Lavra delle Grotte di Kiev"
+      },
+      {
+        "name": "St Sophia's Cathedral",
+        "description": "11th-century mosaics in Kyiv.",
+        "search": "Cattedrale di Santa Sofia (Kiev)"
+      },
+      {
+        "name": "Lviv",
+        "description": "The Habsburg-era old town.",
+        "search": "Leopoli"
+      },
+      {
+        "name": "Odesa",
+        "description": "The Potemkin Stairs on the Black Sea.",
+        "search": "Scalinata Potëmkin"
+      },
+      {
+        "name": "Kamianets-Podilskyi",
+        "description": "The fortress on the river bend.",
+        "search": "Fortezza di Kam'janec'-Podil's'kyj"
+      },
+      {
+        "name": "Tunnel of Love",
+        "description": "The green tunnel at Klevan.",
+        "search": "Tunnel dell'amore"
+      }
+    ],
+    "gettingAround": [
+      "Trains (services subject to the situation)",
+      "No civilian flights at present",
+      "Consider only with official guidance"
+    ],
+    "food": [
+      "Borscht",
+      "Varenyky, dumplings",
+      "Salo and black bread"
+    ],
+    "tips": [
+      "Do not offer tourist trips while travel is advised against",
+      "Register on Dove Siamo nel Mondo for essential travel",
+      "Follow the Italian Foreign Ministry's advice"
+    ]
+  },
+  "BY": {
+    "tagline": "Primeval forests and rebuilt cities, in a country that is hard to access today.",
+    "description": [
+      "Belarus is home to the Białowieża Forest, one of Europe's last primeval forests with European bison, and castles such as those of Mir and Nesvizh, UNESCO World Heritage Sites.",
+      "Minsk, the capital, displays monumental Soviet architecture, wide avenues and parks; Brest preserves the Second World War memorial fortress.",
+      "The political situation and flight restrictions make travel complicated today: always check the latest advice from the Italian Foreign Ministry.",
+      "A useful reference sheet; tourist proposals only after careful checks."
+    ],
+    "facts": {
+      "capital": "Minsk",
+      "languages": "Belarusian and Russian",
+      "currency": "Belarusian ruble (BYN)",
+      "timezone": "2 hours ahead of Italy (1 hour when Italy is on summer time)",
+      "flight": "Air links with the EU suspended: check",
+      "bestPeriod": "May–September",
+      "climate": "Continental: cold winters",
+      "plugs": "Type C and F, 220 V: no adapter needed",
+      "driving": "Drive on the right",
+      "documents": "Passport; entry rules and the situation must be checked carefully on viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Mir Castle",
+        "description": "The Gothic-Renaissance castle.",
+        "search": "Castello di Mir"
+      },
+      {
+        "name": "Nesvizh Castle",
+        "description": "The Radziwiłł residence.",
+        "search": "Castello di Njasviž"
+      },
+      {
+        "name": "Białowieża Forest",
+        "description": "The forest of the European bison.",
+        "search": "Foresta di Białowieża"
+      },
+      {
+        "name": "Minsk",
+        "description": "Soviet architecture and parks.",
+        "search": "Minsk"
+      },
+      {
+        "name": "Brest Fortress",
+        "description": "The war memorial.",
+        "search": "Fortezza di Brest"
+      },
+      {
+        "name": "Polotsk",
+        "description": "St Sophia Cathedral.",
+        "search": "Polack"
+      }
+    ],
+    "gettingAround": [
+      "Trains between cities",
+      "Car with driver",
+      "Consider the border restrictions"
+    ],
+    "food": [
+      "Draniki, potato pancakes",
+      "Machanka, stew with pancakes",
+      "Mushroom soups"
+    ],
+    "tips": [
+      "Check the situation before suggesting the trip",
+      "Western credit cards often do not work",
+      "Cash is essential"
+    ]
+  },
+  "RU": {
+    "tagline": "St Petersburg, Moscow and the Trans-Siberian: a vast country, currently advised against.",
+    "description": [
+      "Russia is the largest country in the world and is home to masterpieces such as the Kremlin and Red Square in Moscow, and the Hermitage and imperial palaces of St Petersburg.",
+      "The Golden Ring with its towns of colourful-domed churches, Lake Baikal in Siberia and the legendary Trans-Siberian Railway have made generations of travellers dream.",
+      "Because of the international situation, the Italian Foreign Ministry advises against travel; sanctions, suspended direct flights and the unavailability of Western card payments make the trip very complicated.",
+      "A useful cultural reference sheet; do not offer trips without checking the official advice."
+    ],
+    "facts": {
+      "capital": "Moscow",
+      "languages": "Russian",
+      "currency": "Russian ruble (RUB)",
+      "timezone": "Moscow: 2 hours ahead of Italy (1 hour when Italy is on summer time)",
+      "flight": "Direct flights from the EU suspended: only via third countries",
+      "bestPeriod": "May–September; June for St Petersburg's White Nights",
+      "climate": "Continental with very cold winters",
+      "plugs": "Type C and F, 220 V: no adapter needed",
+      "driving": "Drive on the right",
+      "documents": "Passport and visa; travel advised against. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Red Square",
+        "description": "St Basil's Cathedral and the Kremlin.",
+        "search": "Piazza Rossa"
+      },
+      {
+        "name": "Hermitage Museum",
+        "description": "The Winter Palace in St Petersburg.",
+        "search": "Ermitage"
+      },
+      {
+        "name": "Peterhof",
+        "description": "The fountains of the palace on the Baltic.",
+        "search": "Peterhof"
+      },
+      {
+        "name": "Lake Baikal",
+        "description": "The deepest lake in the world.",
+        "search": "Bajkal"
+      },
+      {
+        "name": "Suzdal",
+        "description": "One of the towns of the Golden Ring.",
+        "search": "Suzdal'"
+      },
+      {
+        "name": "Church of the Saviour on Spilled Blood",
+        "description": "Mosaics and domes in St Petersburg.",
+        "search": "Chiesa del Salvatore sul sangue versato"
+      }
+    ],
+    "gettingAround": [
+      "High-speed Moscow–St Petersburg trains",
+      "Trans-Siberian for Siberia",
+      "Monumental metro in Moscow"
+    ],
+    "food": [
+      "Blini with caviar",
+      "Pelmeni",
+      "Borscht and stroganoff"
+    ],
+    "tips": [
+      "Travel advised against: check before every proposal",
+      "Western cards do not work",
+      "A visa and registration are required"
+    ]
+  },
+  "GL": {
+    "tagline": "Giant icebergs, colourful villages and the ice sheet: the most authentic Arctic.",
+    "description": [
+      "Greenland is the largest island in the world, mostly covered by an ice sheet. Small villages of colourful houses line its coasts.",
+      "Ilulissat, with its UNESCO-listed Icefjord, is the most spectacular place: enormous icebergs float in the bay, to be admired by boat or from above.",
+      "In summer you can spot whales and hike across the tundra; in winter there are dog sleds and the northern lights. Inuit culture is alive and fascinating.",
+      "A destination for explorers, experienced travellers and photographers, usually combined with Iceland or Denmark."
+    ],
+    "facts": {
+      "capital": "Nuuk",
+      "languages": "Greenlandic and Danish; English in tourism",
+      "currency": "Danish krone (DKK)",
+      "timezone": "Nuuk: 3 hours behind Italy",
+      "flight": "Via Copenhagen or Reykjavík, with domestic flights to the towns",
+      "bestPeriod": "June–September for icebergs and whales; February–April for sledding and auroras",
+      "climate": "Arctic: cool summers, very cold and dark winters",
+      "plugs": "Type C and K, 230 V",
+      "driving": "There are no roads between towns: only planes and boats",
+      "documents": "Passport or identity card; Greenland is in neither Schengen nor the EU. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Ilulissat Icefjord",
+        "description": "UNESCO-listed giant icebergs.",
+        "search": "Fiordo ghiacciato di Ilulissat"
+      },
+      {
+        "name": "Nuuk",
+        "description": "The small capital on the fjord.",
+        "search": "Nuuk"
+      },
+      {
+        "name": "Kangerlussuaq",
+        "description": "The gateway to the ice sheet.",
+        "search": "Kangerlussuaq"
+      },
+      {
+        "name": "Disko Bay",
+        "description": "Whales and icebergs.",
+        "search": "Baia di Disko"
+      },
+      {
+        "name": "Tasiilaq",
+        "description": "A village on the east coast.",
+        "search": "Tasiilaq"
+      },
+      {
+        "name": "Ice sheet",
+        "description": "Excursions on the permanent ice.",
+        "search": "Calotta glaciale della Groenlandia"
+      }
+    ],
+    "gettingAround": [
+      "Air Greenland domestic flights",
+      "Ships along the west coast",
+      "Boat and sled excursions"
+    ],
+    "food": [
+      "Arctic fish and seafood",
+      "Musk ox and reindeer meat",
+      "Suaasat, a traditional soup"
+    ],
+    "tips": [
+      "Very high prices",
+      "Allow spare days for the weather",
+      "Technical clothing is essential"
+    ]
+  },
+  "FO": {
+    "tagline": "Sheer cliffs, grass-roofed villages and waterfalls plunging into the ocean.",
+    "description": [
+      "The Faroe Islands are a North Atlantic archipelago between Scotland, Norway and Iceland, with lush green landscapes, dizzying cliffs and sheep everywhere.",
+      "Lake Sørvágsvatn, which seems to hang above the ocean, the Múlafossur waterfall at Gásadalur and the village of Saksun are unforgettable sights.",
+      "Tórshavn, one of the smallest capitals in the world, has a centre of grass-roofed houses; the cliffs of Mykines are home to puffin colonies.",
+      "Ideal for nature and photography lovers, over 4–6 days, also combined with Iceland."
+    ],
+    "facts": {
+      "capital": "Tórshavn",
+      "languages": "Faroese and Danish; English widely spoken",
+      "currency": "Faroese króna and Danish krone (DKK)",
+      "timezone": "One hour behind Italy",
+      "flight": "Via Copenhagen, Edinburgh or Reykjavík",
+      "bestPeriod": "May–September",
+      "climate": "Subpolar oceanic: cool, windy and damp all year",
+      "plugs": "Type C and K, 230 V",
+      "driving": "Drive on the right; toll undersea tunnels",
+      "documents": "Passport or identity card; the islands are not in the EU. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Lake Sørvágsvatn",
+        "description": "The lake suspended above the ocean.",
+        "search": "Sørvágsvatn"
+      },
+      {
+        "name": "Gásadalur",
+        "description": "The waterfall that drops into the sea.",
+        "search": "Gásadalur"
+      },
+      {
+        "name": "Saksun",
+        "description": "A village with a grass-roofed church.",
+        "search": "Saksun"
+      },
+      {
+        "name": "Mykines",
+        "description": "The puffin island.",
+        "search": "Mykines"
+      },
+      {
+        "name": "Tórshavn",
+        "description": "The Tinganes district.",
+        "search": "Tórshavn"
+      },
+      {
+        "name": "Kallur",
+        "description": "The lighthouse on the Kalsoy cliffs.",
+        "search": "Kalsoy"
+      }
+    ],
+    "gettingAround": [
+      "Hire car using tunnels and bridges",
+      "Ferries and helicopters between islands",
+      "Scheduled buses"
+    ],
+    "food": [
+      "Fermented dried lamb (ræst)",
+      "Fish and salmon",
+      "Local beer"
+    ],
+    "tips": [
+      "Many trails cross private land and charge a fee",
+      "Highly changeable weather",
+      "Book ferries to Mykines in advance"
+    ]
   }
 }

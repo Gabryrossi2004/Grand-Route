@@ -2121,5 +2121,975 @@
       "Travellers entering Kosovo from Albania or North Macedonia may have problems leaving towards Serbia: check the rules.",
       "Serbian monasteries may ask for ID at the entrance and require covered clothing."
     ]
+  },
+  "MD": {
+    "moreDescription": [
+      "Moldova is a small destination for wine lovers: the underground cellars of Cricova and Mileștii Mici (with kilometres of galleries), cave monasteries such as Orheiul Vechi and a green, peaceful capital, Chișinău. The best period is May to October, with the National Wine Day in early October. The regional situation should be checked; Transnistria is a breakaway territory and travel there is advised against."
+    ],
+    "areas": [
+      {
+        "name": "Chișinău and the wineries",
+        "description": "The capital with its parks and market, the cellars of Cricova and Mileștii Mici and the Purcari estate.",
+        "highlights": [
+          "Cricova",
+          "Mileștii Mici",
+          "Purcari",
+          "Castel Mimi",
+          "Chișinău"
+        ],
+        "seasons": "DDBOOOOOOOBD",
+        "seasonNote": "May to October; wine festival in early October."
+      },
+      {
+        "name": "Centre and north (Orheiul Vechi, Soroca)",
+        "description": "The rock monastery of Orheiul Vechi, traditional villages and Soroca Fortress on the Dniester.",
+        "highlights": [
+          "Orheiul Vechi",
+          "Butuceni",
+          "Soroca",
+          "Căpriana Monastery"
+        ],
+        "seasons": "DDBOOOOOOBDD",
+        "seasonNote": "May to October."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Cricova cellars",
+        "description": "By car through the underground galleries, with a tasting."
+      },
+      {
+        "name": "Orheiul Vechi",
+        "description": "A monastery carved into the rock above a bend in the river."
+      },
+      {
+        "name": "Lunch in a village",
+        "description": "Country cooking in Butuceni."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Wine Moldova",
+        "days": 4,
+        "route": "Chișinău (3), with wineries and Orheiul Vechi",
+        "description": "A long food and wine weekend.",
+        "plan": [
+          {
+            "t": "Arrival in Chișinău",
+            "a": [
+              "volo|Flight to Chișinău|Always check the Italian Foreign Ministry's advice.|",
+              "alloggio|Hotel in Chișinău||Chișinău",
+              "attivita|Centre and central market||Chișinău"
+            ]
+          },
+          {
+            "t": "Wineries",
+            "a": [
+              "attivita|Underground cellars of Cricova and Mileștii Mici|The largest wine galleries in the world.|Cricova"
+            ]
+          },
+          {
+            "t": "Orheiul Vechi",
+            "a": [
+              "attivita|Orheiul Vechi rock monastery||Orheiul Vechi"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Moldova and Romania",
+        "days": 9,
+        "route": "Iași (1) → Chișinău (2) → Cricova and Mileștii Mici (1) → Soroca (1) → Bukovina (2) → Suceava (1)",
+        "description": "The world's largest underground cellars and the painted monasteries of Bukovina.",
+        "plan": [
+          {
+            "t": "Arrival in Iași",
+            "a": [
+              "volo|Flight to Iași||",
+              "alloggio|Hotel in Iași||Iași",
+              "attivita|Palace of Culture||Iași"
+            ]
+          },
+          {
+            "t": "Chișinău",
+            "a": [
+              "transfer|Transfer to Chișinău||Chișinău",
+              "alloggio|Hotel in Chișinău||Chișinău",
+              "attivita|City centre||Chișinău"
+            ]
+          },
+          {
+            "t": "Chișinău",
+            "a": [
+              "attivita|Orheiul Vechi||Orheiul Vechi"
+            ]
+          },
+          {
+            "t": "Wineries",
+            "a": [
+              "attivita|Cricova and Mileștii Mici||Cricova"
+            ]
+          },
+          {
+            "t": "Soroca",
+            "a": [
+              "transfer|Transfer to Soroca||Soroca",
+              "alloggio|Hotel in Soroca||Soroca",
+              "attivita|Fortress on the Dniester||Soroca"
+            ]
+          },
+          {
+            "t": "Bukovina",
+            "a": [
+              "transfer|Transfer to Bukovina||Bukovina",
+              "alloggio|Guesthouse in Bukovina||Bukovina"
+            ]
+          },
+          {
+            "t": "Bukovina",
+            "a": [
+              "attivita|Painted monasteries of Voroneț and Moldovița||Bukovina"
+            ]
+          },
+          {
+            "t": "Suceava",
+            "a": [
+              "transfer|Transfer to Suceava||Suceava",
+              "alloggio|Hotel in Suceava||Suceava",
+              "attivita|Suceava Fortress||Suceava"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Chișinău and the monasteries",
+        "days": 5,
+        "route": "Chișinău (2) → Orheiul Vechi (1) → Saharna and Țipova (1)",
+        "description": "Rock-cut monasteries on the Dniester river, always checking the travel advice.",
+        "plan": [
+          {
+            "t": "Arrival in Chișinău",
+            "a": [
+              "volo|Flight to Chișinău||",
+              "alloggio|Hotel in Chișinău||Chișinău"
+            ]
+          },
+          {
+            "t": "Chișinău",
+            "a": [
+              "attivita|Centre and Cricova||Chișinău"
+            ]
+          },
+          {
+            "t": "Orheiul Vechi",
+            "a": [
+              "transfer|Transfer to Orheiul Vechi||Orheiul Vechi",
+              "alloggio|Guesthouse||Orheiul Vechi",
+              "attivita|Rock monastery||Orheiul Vechi"
+            ]
+          },
+          {
+            "t": "Saharna and Țipova",
+            "a": [
+              "attivita|Saharna and Țipova monasteries on the Dniester||Saharna",
+              "transfer|Return to Chișinău||Chișinău"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Always check the situation on viaggiaresicuri.it given the proximity to Ukraine.",
+      "Travel to Transnistria is advised against; it is outside the control of the Moldovan authorities.",
+      "The currency is the Moldovan leu; EU roaming is not included.",
+      "Winery visits must be booked in advance."
+    ]
+  },
+  "UA": {
+    "areas": [
+      {
+        "name": "Kyiv",
+        "description": "The Kyiv Pechersk Lavra, St Sophia's, St Michael's Monastery and Andriyivskyy Descent.",
+        "highlights": [
+          "Pechersk Lavra",
+          "St Sophia's",
+          "St Michael's",
+          "Andriyivskyy Descent"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel currently advised against: check the situation."
+      },
+      {
+        "name": "West (Lviv, Carpathians)",
+        "description": "Lviv with its UNESCO-listed old town and cafés, and the Carpathians with wooden villages and churches.",
+        "highlights": [
+          "Lviv",
+          "Carpathians",
+          "Wooden churches"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel currently advised against: check the situation."
+      },
+      {
+        "name": "South (Odesa)",
+        "description": "The city on the Black Sea with the Potemkin Stairs and the opera house.",
+        "highlights": [
+          "Potemkin Stairs",
+          "Opera house"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel currently advised against: check the situation."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "UNESCO heritage",
+        "description": "St Sophia's, the Lavra and the centre of Lviv, once it is possible to visit them again."
+      }
+    ],
+    "itineraries": [],
+    "agentTips": [
+      "The Italian Foreign Ministry currently advises against travel: do not offer tourist packages and always check viaggiaresicuri.it.",
+      "Travel insurance normally does not cover countries at war.",
+      "For business or humanitarian trips, refer the client to specialised organisations."
+    ]
+  },
+  "BY": {
+    "moreDescription": [
+      "Belarus has UNESCO-listed castles (Mir and Nesvizh), the primeval Białowieża Forest with European bison and a capital, Minsk, with a Soviet character. The political context and relations with the European Union mean travel is currently advised against or complicated: always check viaggiaresicuri.it before making any proposal."
+    ],
+    "areas": [
+      {
+        "name": "Minsk",
+        "description": "Wide Soviet avenues, the Great Patriotic War Museum and the Upper Town.",
+        "highlights": [
+          "Independence Avenue",
+          "War museum",
+          "Upper Town"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel currently advised against or complicated: check."
+      },
+      {
+        "name": "Castles and forests (Mir, Nesvizh, Białowieża)",
+        "description": "The Radziwiłł castles and the Białowieża Forest.",
+        "highlights": [
+          "Mir Castle",
+          "Nesvizh",
+          "Białowieża",
+          "Brest Fortress"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel currently advised against or complicated: check."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Białowieża bison",
+        "description": "Can also be seen from the Polish side of the forest."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "The Polish alternative",
+        "days": 4,
+        "route": "Warsaw (1) → Białowieża, Polish side (2)",
+        "description": "To see the primeval forest without entering Belarus.",
+        "plan": [
+          {
+            "t": "Arrival in Warsaw",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Warsaw||Warsaw",
+              "attivita|Old town||Warsaw"
+            ]
+          },
+          {
+            "t": "Białowieża",
+            "a": [
+              "transfer|Transfer to Białowieża||Białowieża",
+              "alloggio|Hotel in Białowieża||Białowieża",
+              "attivita|European bison reserve||Białowieża"
+            ]
+          },
+          {
+            "t": "Białowieża",
+            "a": [
+              "attivita|Guided visit to the primeval forest||Białowieża"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Warsaw||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Minsk and the castles",
+        "days": 5,
+        "route": "Minsk (3) → Mir and Nesvizh (1)",
+        "description": "Only when the Italian Foreign Ministry's advice allows it: a Soviet capital and UNESCO-listed castles.",
+        "plan": [
+          {
+            "t": "Arrival in Minsk",
+            "a": [
+              "info|Only offer this trip if the Italian Foreign Ministry does not advise against it||",
+              "volo|Flight to Minsk||",
+              "alloggio|Hotel in Minsk||Minsk"
+            ]
+          },
+          {
+            "t": "Minsk",
+            "a": [
+              "attivita|Independence Avenue and Upper Town||Minsk"
+            ]
+          },
+          {
+            "t": "Minsk",
+            "a": [
+              "attivita|Great Patriotic War Museum||Minsk"
+            ]
+          },
+          {
+            "t": "Mir and Nesvizh",
+            "a": [
+              "attivita|UNESCO-listed Mir and Nesvizh castles||Mir"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Brest and Białowieża",
+        "days": 5,
+        "route": "Warsaw (1) → Brest (2) → Białowieża (2)",
+        "description": "The primeval forest with European bison and Brest Fortress; only to be offered when travel to Belarus is permitted.",
+        "plan": [
+          {
+            "t": "Arrival in Warsaw",
+            "a": [
+              "volo|Flight from Italy||",
+              "info|Only offer if travel to Belarus is permitted||",
+              "alloggio|Hotel in Warsaw||Warsaw"
+            ]
+          },
+          {
+            "t": "Brest",
+            "a": [
+              "transfer|Transfer to Brest||Brest",
+              "alloggio|Hotel in Brest||Brest",
+              "attivita|Brest Fortress||Brest"
+            ]
+          },
+          {
+            "t": "Brest",
+            "a": [
+              "attivita|Central Brest||Brest"
+            ]
+          },
+          {
+            "t": "Białowieża",
+            "a": [
+              "transfer|Transfer to Białowieża||Białowieża",
+              "alloggio|Hotel in Białowieża||Białowieża",
+              "attivita|Forest and bison||Białowieża"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Warsaw||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Always check viaggiaresicuri.it: travel is currently advised against.",
+      "Western payment cards may not work and direct flights from the EU are suspended.",
+      "Suggest the Polish side of the Białowieża Forest as an alternative."
+    ]
+  },
+  "RU": {
+    "areas": [
+      {
+        "name": "Moscow",
+        "description": "The Kremlin, Red Square, St Basil's, the monumental metro and the Tretyakov Gallery.",
+        "highlights": [
+          "Kremlin",
+          "Red Square",
+          "St Basil's",
+          "Metro"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel currently advised against: check the situation."
+      },
+      {
+        "name": "St Petersburg",
+        "description": "The Hermitage, Nevsky Prospekt, Peterhof, Pushkin and the White Nights in June.",
+        "highlights": [
+          "Hermitage",
+          "Peterhof",
+          "Catherine Palace",
+          "White Nights"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel currently advised against: check the situation."
+      },
+      {
+        "name": "Golden Ring and Siberia",
+        "description": "Suzdal, Vladimir, the Trans-Siberian and Lake Baikal.",
+        "highlights": [
+          "Suzdal",
+          "Trans-Siberian",
+          "Lake Baikal"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel currently advised against: check the situation."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Hermitage and Kremlin",
+        "description": "To be offered only when the situation allows."
+      }
+    ],
+    "itineraries": [],
+    "agentTips": [
+      "The Italian Foreign Ministry currently advises against travel: always check viaggiaresicuri.it.",
+      "Credit and debit cards issued in Italy do not work; there are no direct flights from the EU.",
+      "Travel insurance often excludes Russia."
+    ]
+  },
+  "GL": {
+    "moreDescription": [
+      "Greenland is the largest island in the world, 80% covered by ice: people go to see giant icebergs, glaciers, colourful Inuit villages, whales and, in winter, auroras and dog sleds. There are no roads between towns: you travel by plane or ship. Summer (June–September) is the main season, with the midnight sun; February–April for snow, light and sledding. It is an expensive, niche destination."
+    ],
+    "areas": [
+      {
+        "name": "Disko Bay (Ilulissat)",
+        "description": "The UNESCO-listed Ilulissat Icefjord, where enormous icebergs calve, with boat trips among the ice and whales.",
+        "highlights": [
+          "Icefjord",
+          "Icebergs",
+          "Whales",
+          "Sermermiut trail",
+          "Eqi"
+        ],
+        "seasons": "BBOOBOOOOBDD",
+        "seasonNote": "June to September for icebergs and whales; March–April for sledding and snow."
+      },
+      {
+        "name": "Kangerlussuaq and the ice sheet",
+        "description": "The air gateway, with musk oxen, reindeer and the excursion to the ice sheet.",
+        "highlights": [
+          "Ice sheet",
+          "Musk oxen",
+          "Russell Glacier"
+        ],
+        "seasons": "BBOOBOOOOBDD",
+        "seasonNote": "Summer for the ice sheet; winter for the aurora."
+      },
+      {
+        "name": "South and east (Nuuk, Narsaq, Tasiilaq)",
+        "description": "The capital Nuuk with its fjord, the farms and Viking ruins of the south, and the wild east coast of Tasiilaq.",
+        "highlights": [
+          "Nuuk",
+          "Viking ruins",
+          "Tasiilaq",
+          "Nuuk Fjord"
+        ],
+        "seasons": "DDBBBOOOODDD",
+        "seasonNote": "June to September."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Sailing among the icebergs",
+        "description": "Even at night under the midnight sun in Ilulissat."
+      },
+      {
+        "name": "Dog sledding",
+        "description": "With Inuit hunters, from February to April."
+      },
+      {
+        "name": "Walk on the ice sheet",
+        "description": "An excursion from the Russell Glacier."
+      },
+      {
+        "name": "Whale watching",
+        "description": "Humpback and minke whales in Disko Bay."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Summer Greenland",
+        "days": 8,
+        "route": "Copenhagen or Reykjavík → Kangerlussuaq (2) → Ilulissat (4) → Nuuk (1)",
+        "description": "From June to September, with domestic flights.",
+        "plan": [
+          {
+            "t": "Arrival in Kangerlussuaq",
+            "a": [
+              "volo|Flight to Kangerlussuaq via Copenhagen||",
+              "alloggio|Hotel in Kangerlussuaq||Kangerlussuaq"
+            ]
+          },
+          {
+            "t": "Kangerlussuaq",
+            "a": [
+              "attivita|Ice sheet (Point 660) and musk oxen||Kangerlussuaq"
+            ]
+          },
+          {
+            "t": "Ilulissat",
+            "a": [
+              "volo|Flight to Ilulissat||Ilulissat",
+              "alloggio|Hotel in Ilulissat||Ilulissat",
+              "attivita|UNESCO-listed Icefjord trail||Ilulissat"
+            ]
+          },
+          {
+            "t": "Ilulissat",
+            "a": [
+              "traghetto|Midnight cruise among the icebergs||Ilulissat"
+            ]
+          },
+          {
+            "t": "Ilulissat",
+            "a": [
+              "traghetto|Eqi Glacier by boat||Ilulissat"
+            ]
+          },
+          {
+            "t": "Ilulissat",
+            "a": [
+              "attivita|Oqaatsut village and summer sledding||Ilulissat"
+            ]
+          },
+          {
+            "t": "Nuuk",
+            "a": [
+              "volo|Flight to Nuuk||Nuuk",
+              "alloggio|Hotel in Nuuk||Nuuk",
+              "attivita|National Museum and the Qilakitsoq mummies||Nuuk"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight via Copenhagen||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "East Greenland",
+        "days": 7,
+        "route": "Reykjavík (1) → Kulusuk (1) → Tasiilaq (4)",
+        "description": "Icebergs, Inuit villages and sled dogs; short flights from Iceland.",
+        "plan": [
+          {
+            "t": "Arrival in Reykjavík",
+            "a": [
+              "volo|Flight to Reykjavík||",
+              "alloggio|Hotel in Reykjavík||Reykjavík"
+            ]
+          },
+          {
+            "t": "Kulusuk",
+            "a": [
+              "volo|Flight to Kulusuk||Kulusuk",
+              "alloggio|Hotel in Kulusuk||Kulusuk",
+              "attivita|Inuit village||Kulusuk"
+            ]
+          },
+          {
+            "t": "Tasiilaq",
+            "a": [
+              "transfer|Helicopter or boat to Tasiilaq||Tasiilaq",
+              "alloggio|Hotel in Tasiilaq||Tasiilaq",
+              "attivita|Valley of Flowers||Tasiilaq"
+            ]
+          },
+          {
+            "t": "Tasiilaq",
+            "a": [
+              "traghetto|Boat among the icebergs||Tasiilaq"
+            ]
+          },
+          {
+            "t": "Tasiilaq",
+            "a": [
+              "attivita|Excursion with sled dogs||Tasiilaq"
+            ]
+          },
+          {
+            "t": "Tasiilaq",
+            "a": [
+              "attivita|Kayaking in the fjord||Tasiilaq"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Flight to Reykjavík and return to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Expedition cruise",
+        "days": 12,
+        "route": "Reykjavík → cruise along the west coast (10) → Kangerlussuaq",
+        "description": "The most comfortable way to see fjords and glaciers: small ships with Zodiac landings.",
+        "plan": [
+          {
+            "t": "Reykjavík",
+            "a": [
+              "volo|Flight to Reykjavík||",
+              "alloggio|Hotel in Reykjavík||Reykjavík"
+            ]
+          },
+          {
+            "t": "Embarkation",
+            "a": [
+              "crociera|Board the expedition ship||Reykjavík"
+            ]
+          },
+          {
+            "t": "At sea",
+            "a": [
+              "crociera|Crossing the Denmark Strait with lectures on board||"
+            ]
+          },
+          {
+            "t": "Fjords",
+            "a": [
+              "crociera|Zodiac landings in the fjords||Greenland"
+            ]
+          },
+          {
+            "t": "Villages",
+            "a": [
+              "attivita|Visit to an Inuit village||Greenland"
+            ]
+          },
+          {
+            "t": "Glaciers",
+            "a": [
+              "crociera|Glacier fronts and icebergs||Greenland"
+            ]
+          },
+          {
+            "t": "Wildlife",
+            "a": [
+              "attivita|Whale and seal watching||Greenland"
+            ]
+          },
+          {
+            "t": "Excursion",
+            "a": [
+              "attivita|Trekking on the tundra||Greenland"
+            ]
+          },
+          {
+            "t": "Ilulissat",
+            "a": [
+              "attivita|Ilulissat Icefjord||Ilulissat"
+            ]
+          },
+          {
+            "t": "Disko Bay",
+            "a": [
+              "crociera|Disko Bay||Disko"
+            ]
+          },
+          {
+            "t": "Disembarkation",
+            "a": [
+              "crociera|Disembark at Kangerlussuaq||Kangerlussuaq"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight via Copenhagen||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Greenland is part of the Kingdom of Denmark but in neither the EU nor Schengen: a valid document is required.",
+      "Flights depart from Copenhagen or Reykjavík (and seasonally from other cities): seats are limited.",
+      "Weather often delays domestic flights: leave buffer days.",
+      "A very expensive destination: a high budget for accommodation and excursions."
+    ]
+  },
+  "FO": {
+    "moreDescription": [
+      "The Faroe Islands are 18 volcanic islands between Iceland and Norway, with vertical cliffs, waterfalls into the sea, grass-roofed villages and puffin colonies. They are linked by undersea tunnels and ferries: ideal for a 4–6 day fly-drive. The best period is May to September; the weather changes quickly all year round."
+    ],
+    "areas": [
+      {
+        "name": "Vágar and Mykines",
+        "description": "Lake Sørvágsvatn suspended above the ocean, the Gásadalur waterfall and the island of Mykines with its puffins.",
+        "highlights": [
+          "Sørvágsvatn",
+          "Gásadalur",
+          "Mykines",
+          "Puffins"
+        ],
+        "seasons": "XXXDBOOOBDXX",
+        "seasonNote": "Puffins from May to August; Mykines only accessible in good weather."
+      },
+      {
+        "name": "Streymoy and Eysturoy (Tórshavn, Saksun, Gjógv)",
+        "description": "The capital Tórshavn with the Tinganes district, the Saksun lagoon and the village of Gjógv.",
+        "highlights": [
+          "Tórshavn",
+          "Tinganes",
+          "Saksun",
+          "Gjógv",
+          "Kirkjubøur"
+        ],
+        "seasons": "DDDBOOOOBDDD",
+        "seasonNote": "May to September."
+      },
+      {
+        "name": "Northern isles (Kalsoy, Viðoy)",
+        "description": "The Kallur lighthouse on the cliffs and the Enniberg headland.",
+        "highlights": [
+          "Kallur lighthouse",
+          "Klaksvík",
+          "Enniberg"
+        ],
+        "seasons": "XXXDBOOOBDXX",
+        "seasonNote": "May to September."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Hike to Lake Sørvágsvatn",
+        "description": "The lake that seems to hang above the ocean."
+      },
+      {
+        "name": "Puffins on Mykines",
+        "description": "From May to August, with a ferry booking."
+      },
+      {
+        "name": "Kallur lighthouse",
+        "description": "A ridge trail on the island of Kalsoy."
+      },
+      {
+        "name": "Boat trip under the Vestmanna cliffs",
+        "description": "Among caves and sea stacks."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "The Faroes by car",
+        "days": 5,
+        "route": "Vágar (1) → Tórshavn (2) → Eysturoy (1) → Kalsoy (1)",
+        "description": "Fly-drive from May to September.",
+        "plan": [
+          {
+            "t": "Arrival in Vágar",
+            "a": [
+              "volo|Flight to Vágar via Copenhagen||",
+              "transfer|Car pick-up||Vágar",
+              "alloggio|Hotel in Vágar||Vágar",
+              "attivita|Múlafossur waterfall at Gásadalur||Gásadalur"
+            ]
+          },
+          {
+            "t": "Tórshavn",
+            "a": [
+              "transfer|Transfer to Tórshavn||Tórshavn",
+              "alloggio|Hotel in Tórshavn||Tórshavn",
+              "attivita|Tinganes, the oldest parliament||Tórshavn"
+            ]
+          },
+          {
+            "t": "Tórshavn",
+            "a": [
+              "attivita|Kirkjubøur and Lake Sørvágsvatn||Streymoy"
+            ]
+          },
+          {
+            "t": "Eysturoy",
+            "a": [
+              "transfer|Transfer to Eysturoy||Eysturoy",
+              "alloggio|Guesthouse in Gjógv||Gjógv",
+              "attivita|Gjógv and Slættaratindur||Eysturoy"
+            ]
+          },
+          {
+            "t": "Kalsoy",
+            "a": [
+              "traghetto|Ferry to Kalsoy and Kallur lighthouse||Kalsoy",
+              "transfer|Return to the airport||Vágar"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The Faroes and Iceland",
+        "days": 8,
+        "route": "Reykjavík (2) → Golden Circle (1) → flight → Tórshavn (2) → Mykines (1) → Gásadalur (1)",
+        "description": "Two Nordic islands with a short flight: geysers in Iceland, puffins and cliffs in the Faroes.",
+        "plan": [
+          {
+            "t": "Arrival in Reykjavík",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Reykjavík||Reykjavík"
+            ]
+          },
+          {
+            "t": "Reykjavík",
+            "a": [
+              "attivita|Central Reykjavík and the Blue Lagoon||Reykjavík"
+            ]
+          },
+          {
+            "t": "Golden Circle",
+            "a": [
+              "attivita|Þingvellir, Geysir and Gullfoss||Golden Circle",
+              "alloggio|Hotel in Reykjavík||Reykjavík"
+            ]
+          },
+          {
+            "t": "Faroe Islands",
+            "a": [
+              "volo|Flight to Vágar||Vágar",
+              "alloggio|Hotel in Tórshavn||Tórshavn",
+              "attivita|Tinganes||Tórshavn"
+            ]
+          },
+          {
+            "t": "Tórshavn",
+            "a": [
+              "attivita|Saksun and Tjørnuvík||Streymoy"
+            ]
+          },
+          {
+            "t": "Mykines",
+            "a": [
+              "traghetto|Boat to Mykines and the puffins||Mykines",
+              "alloggio|Guesthouse on Mykines||Mykines"
+            ]
+          },
+          {
+            "t": "Gásadalur",
+            "a": [
+              "attivita|Múlafossur waterfall and Sørvágsvatn||Vágar",
+              "alloggio|Hotel in Vágar||Vágar"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight via Copenhagen||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Faroe Islands trekking",
+        "days": 7,
+        "route": "Tórshavn (2) → Mykines (1) → Saksun and Tjørnuvík (2) → Gjógv (1)",
+        "description": "Hikes on trails above sheer drops to the ocean; June to August with plenty of daylight.",
+        "plan": [
+          {
+            "t": "Arrival in Tórshavn",
+            "a": [
+              "volo|Flight to Vágar||",
+              "alloggio|Hotel in Tórshavn||Tórshavn",
+              "attivita|Tinganes||Tórshavn"
+            ]
+          },
+          {
+            "t": "Tórshavn",
+            "a": [
+              "attivita|Trek to Kirkjubøur||Streymoy"
+            ]
+          },
+          {
+            "t": "Mykines",
+            "a": [
+              "traghetto|Boat to Mykines||Mykines",
+              "alloggio|Guesthouse||Mykines",
+              "attivita|Lighthouse trail and puffins||Mykines"
+            ]
+          },
+          {
+            "t": "Saksun",
+            "a": [
+              "transfer|Transfer to Saksun||Saksun",
+              "alloggio|Guesthouse in Tjørnuvík||Tjørnuvík",
+              "attivita|Saksun lagoon||Saksun"
+            ]
+          },
+          {
+            "t": "Tjørnuvík",
+            "a": [
+              "attivita|Tjørnuvík–Saksun trail||Streymoy"
+            ]
+          },
+          {
+            "t": "Gjógv",
+            "a": [
+              "transfer|Transfer to Gjógv||Gjógv",
+              "alloggio|Guesthouse in Gjógv||Gjógv",
+              "attivita|Slættaratindur, the highest peak||Eysturoy"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight via Copenhagen||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "The Faroe Islands are part of the Kingdom of Denmark but in neither the EU nor Schengen; currency: Faroese/Danish krone.",
+      "Fly via Copenhagen, Edinburgh or Reykjavík (and seasonal flights from other cities).",
+      "Some trails cross private land and require an access ticket.",
+      "The weather is highly changeable: recommend waterproof clothing and spare days."
+    ]
   }
 }
