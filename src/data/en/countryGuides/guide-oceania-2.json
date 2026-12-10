@@ -1,0 +1,2854 @@
+{
+  "FJ": {
+    "moreDescription": [
+      "Fiji is over 300 islands in the South Pacific, with a famous culture of hospitality ('Bula!'): resorts for families and couples on the Coral Coast and in Denarau, picture-postcard islands in the Mamanucas and Yasawas, and diving with sharks and soft corals at Taveuni and in Beqa Lagoon. It is often combined with Australia and New Zealand. The dry season runs from May to October; from November to April it is hot and humid with a risk of cyclones."
+    ],
+    "areas": [
+      {
+        "name": "Mamanuca and Yasawa",
+        "description": "Islands near Nadi with white beaches, private-island resorts and the Blue Lagoon of the Yasawas.",
+        "highlights": [
+          "Mamanuca Islands",
+          "Cloud 9",
+          "Yasawa Islands",
+          "Blue Lagoon",
+          "Sawa-i-Lau Caves"
+        ],
+        "seasons": "DDDBOOOOOOBD",
+        "seasonNote": "May to October; from November to April heat, rain and cyclones."
+      },
+      {
+        "name": "Viti Levu (Nadi, Coral Coast, Pacific Harbour)",
+        "description": "The main island with Denarau, the Coral Coast, the Sigatoka dunes and shark diving in Beqa Lagoon.",
+        "highlights": [
+          "Denarau",
+          "Coral Coast",
+          "Sigatoka Sand Dunes",
+          "Beqa Lagoon",
+          "Fijian villages"
+        ],
+        "seasons": "DDDBOOOOOOBD",
+        "seasonNote": "May to October."
+      },
+      {
+        "name": "Taveuni and Vanua Levu",
+        "description": "The garden island with its waterfalls and the Rainbow Reef, and Savusavu.",
+        "highlights": [
+          "Rainbow Reef",
+          "Bouma Falls",
+          "Savusavu"
+        ],
+        "seasons": "DDDBOOOOOOBD",
+        "seasonNote": "May to October."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Kava ceremony",
+        "description": "A village visit with the welcome ritual."
+      },
+      {
+        "name": "Island hopping by catamaran",
+        "description": "On the Yasawa Flyer between the islands."
+      },
+      {
+        "name": "Shark dive at Beqa",
+        "description": "Bull and tiger sharks for experienced divers."
+      },
+      {
+        "name": "Cloud 9",
+        "description": "The floating platform in the middle of the sea."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Fiji beaches",
+        "days": 11,
+        "route": "Nadi (1) → Mamanuca (4) → Yasawa (4)",
+        "description": "May to October.",
+        "plan": [
+          {
+            "t": "Arrival in Nadi",
+            "a": [
+              "volo|Flight to Nadi via Asia or Australia||",
+              "transfer|Hotel transfer||Nadi",
+              "alloggio|Hotel in Denarau||Nadi",
+              "attivita|Rest after the long journey||Nadi"
+            ]
+          },
+          {
+            "t": "Mamanuca",
+            "a": [
+              "traghetto|Transfer to the Mamanucas||Mamanuca",
+              "alloggio|Resort in the Mamanucas||Mamanuca",
+              "attivita|Beach||Mamanuca"
+            ]
+          },
+          {
+            "t": "Mamanuca",
+            "a": [
+              "traghetto|Cloud 9, the floating bar||Mamanuca"
+            ]
+          },
+          {
+            "t": "Mamanuca",
+            "a": [
+              "attivita|Snorkelling on the reef||Mamanuca"
+            ]
+          },
+          {
+            "t": "Mamanuca",
+            "a": [
+              "attivita|Monuriki, the Cast Away island||Mamanuca"
+            ]
+          },
+          {
+            "t": "Yasawa",
+            "a": [
+              "traghetto|Transfer to the Yasawas||Yasawa",
+              "alloggio|Resort in the Yasawas||Yasawa",
+              "attivita|Yasawa Flyer||Yasawa"
+            ]
+          },
+          {
+            "t": "Yasawa",
+            "a": [
+              "attivita|Sawa-i-Lau Caves||Yasawa"
+            ]
+          },
+          {
+            "t": "Yasawa",
+            "a": [
+              "attivita|Village and kava ceremony||Yasawa"
+            ]
+          },
+          {
+            "t": "Yasawa",
+            "a": [
+              "traghetto|Manta rays at Drawaqa (May–October)||Yasawa"
+            ]
+          },
+          {
+            "t": "Yasawa",
+            "a": [
+              "attivita|Relaxation||Yasawa"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Australia and Fiji",
+        "days": 17,
+        "route": "Sydney (4) → Uluru (2) → Cairns (3) → Fiji (7)",
+        "description": "An Oceania combination.",
+        "plan": [
+          {
+            "t": "Arrival in Sydney",
+            "a": [
+              "volo|Flight to Sydney||",
+              "transfer|Hotel transfer||Sydney",
+              "alloggio|Hotel||Sydney",
+              "attivita|Opera House||Sydney"
+            ]
+          },
+          {
+            "t": "Sydney",
+            "a": [
+              "attivita|Bondi and Manly||Sydney"
+            ]
+          },
+          {
+            "t": "Sydney",
+            "a": [
+              "attivita|Blue Mountains||Sydney"
+            ]
+          },
+          {
+            "t": "Sydney",
+            "a": [
+              "attivita|Harbour Bridge||Sydney"
+            ]
+          },
+          {
+            "t": "Uluru",
+            "a": [
+              "volo|Transfer to Uluru||Uluru",
+              "alloggio|Resort||Uluru",
+              "attivita|Sunset at Uluru||Uluru"
+            ]
+          },
+          {
+            "t": "Uluru",
+            "a": [
+              "attivita|Kata Tjuta||Uluru"
+            ]
+          },
+          {
+            "t": "Cairns",
+            "a": [
+              "volo|Transfer to Cairns||Cairns",
+              "alloggio|Hotel||Cairns",
+              "attivita|Esplanade||Cairns"
+            ]
+          },
+          {
+            "t": "Great Barrier Reef",
+            "a": [
+              "traghetto|Great Barrier Reef||Cairns"
+            ]
+          },
+          {
+            "t": "Daintree",
+            "a": [
+              "attivita|Rainforest||Daintree"
+            ]
+          },
+          {
+            "t": "Fiji",
+            "a": [
+              "volo|Transfer to Fiji||Fiji",
+              "alloggio|Resort in the Mamanucas||Fiji",
+              "attivita|Beach||Fiji"
+            ]
+          },
+          {
+            "t": "Fiji",
+            "a": [
+              "traghetto|Cloud 9||Fiji"
+            ]
+          },
+          {
+            "t": "Fiji",
+            "a": [
+              "attivita|Snorkelling||Fiji"
+            ]
+          },
+          {
+            "t": "Fiji",
+            "a": [
+              "attivita|Village and kava||Fiji"
+            ]
+          },
+          {
+            "t": "Fiji",
+            "a": [
+              "attivita|Relaxation||Fiji"
+            ]
+          },
+          {
+            "t": "Fiji",
+            "a": [
+              "attivita|Spa||Fiji"
+            ]
+          },
+          {
+            "t": "Fiji",
+            "a": [
+              "attivita|Last day||Fiji"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Fiji for families",
+        "days": 10,
+        "route": "Denarau (4) → Coral Coast (5)",
+        "description": "Resorts with kids' clubs, the kava tradition and beaches reachable by car, with no boat transfers between islands.",
+        "plan": [
+          {
+            "t": "Arrival in Denarau",
+            "a": [
+              "volo|Flight to Nadi||",
+              "transfer|Hotel transfer||Denarau",
+              "alloggio|Family resort in Denarau||Denarau",
+              "attivita|Pool||Denarau"
+            ]
+          },
+          {
+            "t": "Denarau",
+            "a": [
+              "traghetto|Day trip to the Mamanuca Islands||Denarau"
+            ]
+          },
+          {
+            "t": "Denarau",
+            "a": [
+              "attivita|Garden of the Sleeping Giant and mud pools||Denarau"
+            ]
+          },
+          {
+            "t": "Denarau",
+            "a": [
+              "attivita|Relaxation||Denarau"
+            ]
+          },
+          {
+            "t": "Coral Coast",
+            "a": [
+              "transfer|Transfer to the Coral Coast||Coral Coast",
+              "alloggio|Resort on the Coral Coast||Coral Coast",
+              "attivita|Beach||Coral Coast"
+            ]
+          },
+          {
+            "t": "Coral Coast",
+            "a": [
+              "attivita|Sigatoka Sand Dunes||Coral Coast"
+            ]
+          },
+          {
+            "t": "Coral Coast",
+            "a": [
+              "attivita|Kula Wild Adventure Park||Coral Coast"
+            ]
+          },
+          {
+            "t": "Coral Coast",
+            "a": [
+              "attivita|Snorkelling||Coral Coast"
+            ]
+          },
+          {
+            "t": "Coral Coast",
+            "a": [
+              "attivita|Relaxation||Coral Coast"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for tourist stays.",
+      "Flights via Australia, New Zealand, Asia or the United States.",
+      "In the villages wear covered clothing and no hats."
+    ]
+  },
+  "NC": {
+    "moreDescription": [
+      "New Caledonia is a French territory in the Pacific with one of the largest lagoons in the world (a UNESCO World Heritage Site), Kanak culture, French-flavoured Nouméa and the Île des Pins with its araucaria pines and natural pool. The best weather is from September to December; January to March is cyclone season. Check the political situation on viaggiaresicuri.it."
+    ],
+    "areas": [
+      {
+        "name": "Nouméa and Grande Terre",
+        "description": "The capital with the Tjibaou Cultural Centre, beaches and the mountainous interior.",
+        "highlights": [
+          "Tjibaou Centre",
+          "Anse Vata",
+          "Amédée Lighthouse",
+          "Rivière Bleue park"
+        ],
+        "seasons": "DDDBBBBBOOOO",
+        "seasonNote": "September to December is ideal; cyclones January–March."
+      },
+      {
+        "name": "Île des Pins and the Loyalty Islands",
+        "description": "Turquoise bays, the natural pool of Oro, Lifou and Ouvéa.",
+        "highlights": [
+          "Île des Pins",
+          "Oro natural pool",
+          "Kuto Bay",
+          "Ouvéa",
+          "Lifou"
+        ],
+        "seasons": "DDDBBBBBOOOO",
+        "seasonNote": "September to December; whales in July–September."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Oro natural pool",
+        "description": "Snorkelling in a sheltered lagoon."
+      },
+      {
+        "name": "Amédée Lighthouse",
+        "description": "A day trip to the lighthouse islet."
+      },
+      {
+        "name": "Kanak culture",
+        "description": "Renzo Piano's Tjibaou Centre."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "New Caledonia",
+        "days": 10,
+        "route": "Nouméa (3) → Île des Pins (3) → Ouvéa or Lifou (3)",
+        "description": "September to December.",
+        "plan": [
+          {
+            "t": "Arrival in Nouméa",
+            "a": [
+              "volo|Flight to Nouméa via Tokyo or Sydney||",
+              "transfer|Hotel transfer||Nouméa",
+              "alloggio|Hotel at Anse Vata||Nouméa",
+              "attivita|Beach||Nouméa"
+            ]
+          },
+          {
+            "t": "Nouméa",
+            "a": [
+              "attivita|Renzo Piano's Tjibaou Cultural Centre||Nouméa"
+            ]
+          },
+          {
+            "t": "Nouméa",
+            "a": [
+              "traghetto|Amédée Lighthouse and the UNESCO lagoon||Nouméa"
+            ]
+          },
+          {
+            "t": "Île des Pins",
+            "a": [
+              "volo|Transfer to the Île des Pins||Île des Pins",
+              "alloggio|Hotel on the Île des Pins||Île des Pins",
+              "attivita|Kanumera Bay||Île des Pins"
+            ]
+          },
+          {
+            "t": "Île des Pins",
+            "a": [
+              "attivita|Oro natural pool||Île des Pins"
+            ]
+          },
+          {
+            "t": "Île des Pins",
+            "a": [
+              "traghetto|Sailing pirogue in Upi Bay||Île des Pins"
+            ]
+          },
+          {
+            "t": "Lifou",
+            "a": [
+              "volo|Transfer to Lifou||Lifou",
+              "alloggio|Hotel||Lifou",
+              "attivita|Jokin cliffs||Lifou"
+            ]
+          },
+          {
+            "t": "Lifou",
+            "a": [
+              "attivita|Vanilla and Kanak culture||Lifou"
+            ]
+          },
+          {
+            "t": "Lifou",
+            "a": [
+              "attivita|Relaxation||Lifou"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "New Caledonia and Vanuatu",
+        "days": 11,
+        "route": "Nouméa (3) → Île des Pins (3) → Port Vila (2) → Tanna (2)",
+        "description": "The world's largest lagoon and Mount Yasur volcano.",
+        "plan": [
+          {
+            "t": "Arrival in Nouméa",
+            "a": [
+              "volo|Flight to Nouméa||",
+              "transfer|Hotel transfer||Nouméa",
+              "alloggio|Hotel||Nouméa",
+              "attivita|Anse Vata||Nouméa"
+            ]
+          },
+          {
+            "t": "Nouméa",
+            "a": [
+              "attivita|Tjibaou Centre||Nouméa"
+            ]
+          },
+          {
+            "t": "Nouméa",
+            "a": [
+              "traghetto|Amédée Lighthouse||Nouméa"
+            ]
+          },
+          {
+            "t": "Île des Pins",
+            "a": [
+              "volo|Transfer to the Île des Pins||Île des Pins",
+              "alloggio|Hotel||Île des Pins",
+              "attivita|Kanumera||Île des Pins"
+            ]
+          },
+          {
+            "t": "Île des Pins",
+            "a": [
+              "attivita|Oro pool||Île des Pins"
+            ]
+          },
+          {
+            "t": "Île des Pins",
+            "a": [
+              "attivita|Relaxation||Île des Pins"
+            ]
+          },
+          {
+            "t": "Port Vila",
+            "a": [
+              "volo|Transfer to Port Vila||Port Vila",
+              "alloggio|Resort||Port Vila",
+              "attivita|Lagoon||Port Vila"
+            ]
+          },
+          {
+            "t": "Port Vila",
+            "a": [
+              "attivita|Blue Lagoon||Port Vila"
+            ]
+          },
+          {
+            "t": "Tanna",
+            "a": [
+              "volo|Transfer to Tanna||Tanna",
+              "alloggio|Bungalow||Tanna",
+              "attivita|Village||Tanna"
+            ]
+          },
+          {
+            "t": "Tanna",
+            "a": [
+              "attivita|Mount Yasur at sunset|You look into the active crater up close.|Tanna"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Australia and New Caledonia",
+        "days": 12,
+        "route": "Sydney (4) → Nouméa (3) → Île des Pins (4)",
+        "description": "City and the French Pacific sea, with direct flights from Sydney or Brisbane.",
+        "plan": [
+          {
+            "t": "Arrival in Sydney",
+            "a": [
+              "volo|Flight to Sydney||",
+              "transfer|Hotel transfer||Sydney",
+              "alloggio|Hotel||Sydney",
+              "attivita|Opera House||Sydney"
+            ]
+          },
+          {
+            "t": "Sydney",
+            "a": [
+              "attivita|Bondi||Sydney"
+            ]
+          },
+          {
+            "t": "Sydney",
+            "a": [
+              "attivita|Blue Mountains||Sydney"
+            ]
+          },
+          {
+            "t": "Sydney",
+            "a": [
+              "attivita|Manly||Sydney"
+            ]
+          },
+          {
+            "t": "Nouméa",
+            "a": [
+              "volo|Transfer to Nouméa||Nouméa",
+              "alloggio|Hotel||Nouméa",
+              "attivita|Anse Vata||Nouméa"
+            ]
+          },
+          {
+            "t": "Nouméa",
+            "a": [
+              "attivita|Tjibaou Centre||Nouméa"
+            ]
+          },
+          {
+            "t": "Nouméa",
+            "a": [
+              "traghetto|Amédée Lighthouse||Nouméa"
+            ]
+          },
+          {
+            "t": "Île des Pins",
+            "a": [
+              "volo|Transfer to the Île des Pins||Île des Pins",
+              "alloggio|Hotel||Île des Pins",
+              "attivita|Kanumera||Île des Pins"
+            ]
+          },
+          {
+            "t": "Île des Pins",
+            "a": [
+              "attivita|Oro pool||Île des Pins"
+            ]
+          },
+          {
+            "t": "Île des Pins",
+            "a": [
+              "traghetto|Pirogue in Upi||Île des Pins"
+            ]
+          },
+          {
+            "t": "Île des Pins",
+            "a": [
+              "attivita|Relaxation||Île des Pins"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "French territory: check documents and entry rules.",
+      "The CFP franc is used; high prices.",
+      "Check viaggiaresicuri.it for any political tensions."
+    ]
+  },
+  "PG": {
+    "moreDescription": [
+      "Papua New Guinea is one of travel's last frontiers: hundreds of different cultures, the tribal festivals of the Highlands (Goroka, Mount Hagen), the Sepik River with the art of its spirit houses, exceptional diving and birds of paradise. Travel is with specialist operators; security in some areas is critical. Best season from May to October."
+    ],
+    "areas": [
+      {
+        "name": "Highlands (Goroka, Mount Hagen, Tari)",
+        "description": "Tribal festivals with traditional face paint and costumes, birds of paradise.",
+        "highlights": [
+          "Goroka Show",
+          "Mount Hagen Show",
+          "Huli wigmen",
+          "Birds of paradise"
+        ],
+        "seasons": "DDDBOOOOOBDD",
+        "seasonNote": "Mount Hagen festival in August and Goroka in September."
+      },
+      {
+        "name": "Sepik and the coast (Madang, Milne Bay)",
+        "description": "Villages on the Sepik River and diving at Madang, Kimbe Bay and Milne Bay.",
+        "highlights": [
+          "Sepik River",
+          "Kimbe Bay",
+          "Milne Bay",
+          "Madang"
+        ],
+        "seasons": "DDDBOOOOOBDD",
+        "seasonNote": "May to October."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Highland festivals",
+        "description": "Hundreds of tribes gathered with dances and costumes."
+      },
+      {
+        "name": "Sepik River cruise",
+        "description": "Art and spirit houses."
+      },
+      {
+        "name": "Diving in Kimbe Bay",
+        "description": "Some of the highest marine biodiversity in the world."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Festivals and the Sepik",
+        "days": 12,
+        "route": "Port Moresby (1) → Mount Hagen (4) → Sepik (5) → Port Moresby (1)",
+        "description": "With a specialist operator, in August–September.",
+        "plan": [
+          {
+            "t": "Arrival in Port Moresby",
+            "a": [
+              "volo|Flight to Port Moresby via Singapore or Brisbane||",
+              "transfer|Hotel transfer||Port Moresby",
+              "alloggio|Hotel||Port Moresby"
+            ]
+          },
+          {
+            "t": "Mount Hagen",
+            "a": [
+              "volo|Transfer to Mount Hagen||Mount Hagen",
+              "alloggio|Highland lodge||Mount Hagen",
+              "attivita|Market||Mount Hagen"
+            ]
+          },
+          {
+            "t": "Mount Hagen",
+            "a": [
+              "attivita|Cultural festival (August) or sing-sing||Mount Hagen"
+            ]
+          },
+          {
+            "t": "Mount Hagen",
+            "a": [
+              "attivita|Huli wigmen of the Tari valley||Mount Hagen"
+            ]
+          },
+          {
+            "t": "Mount Hagen",
+            "a": [
+              "attivita|Birds of paradise||Mount Hagen"
+            ]
+          },
+          {
+            "t": "Sepik",
+            "a": [
+              "volo|Transfer to the Sepik||Sepik",
+              "alloggio|Lodge on the river||Sepik",
+              "attivita|Ambunti||Sepik"
+            ]
+          },
+          {
+            "t": "Sepik",
+            "a": [
+              "traghetto|Villages and spirit houses||Sepik"
+            ]
+          },
+          {
+            "t": "Sepik",
+            "a": [
+              "traghetto|Chambri Lakes||Sepik"
+            ]
+          },
+          {
+            "t": "Sepik",
+            "a": [
+              "traghetto|Village carvings||Sepik"
+            ]
+          },
+          {
+            "t": "Sepik",
+            "a": [
+              "attivita|Relaxation||Sepik"
+            ]
+          },
+          {
+            "t": "Port Moresby",
+            "a": [
+              "volo|Transfer to Port Moresby||Port Moresby",
+              "alloggio|Hotel||Port Moresby"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Tufi, Rabaul and Kimbe Bay",
+        "days": 12,
+        "route": "Port Moresby (1) → Tufi (4) → Rabaul (3) → Kimbe Bay (3)",
+        "description": "Tropical fjords, volcanoes and some of the richest diving in the Pacific.",
+        "plan": [
+          {
+            "t": "Arrival in Port Moresby",
+            "a": [
+              "volo|Flight to Port Moresby||",
+              "transfer|Hotel transfer||Port Moresby",
+              "alloggio|Hotel||Port Moresby"
+            ]
+          },
+          {
+            "t": "Tufi",
+            "a": [
+              "volo|Transfer to Tufi||Tufi",
+              "alloggio|Dive resort among the fjords||Tufi",
+              "attivita|Fjords||Tufi"
+            ]
+          },
+          {
+            "t": "Tufi",
+            "a": [
+              "attivita|Diving||Tufi"
+            ]
+          },
+          {
+            "t": "Tufi",
+            "a": [
+              "attivita|Villages||Tufi"
+            ]
+          },
+          {
+            "t": "Tufi",
+            "a": [
+              "traghetto|Reef||Tufi"
+            ]
+          },
+          {
+            "t": "Rabaul",
+            "a": [
+              "volo|Transfer to Rabaul||Rabaul",
+              "alloggio|Hotel||Rabaul",
+              "attivita|Tavurvur volcano||Rabaul"
+            ]
+          },
+          {
+            "t": "Rabaul",
+            "a": [
+              "attivita|Second World War wrecks||Rabaul"
+            ]
+          },
+          {
+            "t": "Rabaul",
+            "a": [
+              "attivita|Baining fire dances||Rabaul"
+            ]
+          },
+          {
+            "t": "Kimbe Bay",
+            "a": [
+              "volo|Transfer to Kimbe Bay||Kimbe Bay",
+              "alloggio|Walindi resort||Kimbe Bay",
+              "attivita|Reef||Kimbe Bay"
+            ]
+          },
+          {
+            "t": "Kimbe Bay",
+            "a": [
+              "attivita|Diving||Kimbe Bay"
+            ]
+          },
+          {
+            "t": "Kimbe Bay",
+            "a": [
+              "attivita|Relaxation||Kimbe Bay"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Sepik River cruise",
+        "days": 9,
+        "route": "Port Moresby (1) → Wewak → Sepik River cruise (6) → Madang (1)",
+        "description": "Villages with spirit houses and sacred art, by boat along the great river.",
+        "plan": [
+          {
+            "t": "Arrival in Port Moresby",
+            "a": [
+              "volo|Flight to Port Moresby||",
+              "transfer|Hotel transfer||Port Moresby",
+              "alloggio|Hotel||Port Moresby"
+            ]
+          },
+          {
+            "t": "Wewak",
+            "a": [
+              "volo|Flight to Wewak||Wewak",
+              "traghetto|Boarding the river boat||Sepik"
+            ]
+          },
+          {
+            "t": "Sepik",
+            "a": [
+              "traghetto|Middle Sepik villages||Sepik"
+            ]
+          },
+          {
+            "t": "Sepik",
+            "a": [
+              "traghetto|Spirit houses||Sepik"
+            ]
+          },
+          {
+            "t": "Sepik",
+            "a": [
+              "traghetto|Chambri Lakes||Sepik"
+            ]
+          },
+          {
+            "t": "Sepik",
+            "a": [
+              "traghetto|Crocodile ceremonies||Sepik"
+            ]
+          },
+          {
+            "t": "Sepik",
+            "a": [
+              "traghetto|Lower Sepik||Sepik"
+            ]
+          },
+          {
+            "t": "Madang",
+            "a": [
+              "transfer|Transfer to Madang||Madang",
+              "alloggio|Hotel||Madang",
+              "attivita|Town||Madang"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "A visa (e-visa) is required.",
+      "Check viaggiaresicuri.it: Port Moresby and some areas are risky.",
+      "Malaria prophylaxis and insurance with evacuation cover are essential."
+    ]
+  },
+  "SB": {
+    "moreDescription": [
+      "The Solomon Islands are an archipelago with little tourism, Second World War wrecks, lagoons such as Marovo, villages on artificial islands and extraordinary diving. Simple accommodation and eco-lodges. Best season from May to October."
+    ],
+    "areas": [
+      {
+        "name": "Guadalcanal and Honiara",
+        "description": "The capital, the Guadalcanal battle sites and the wrecks.",
+        "highlights": [
+          "Second World War sites",
+          "Iron Bottom Sound wrecks"
+        ],
+        "seasons": "DDDBOOOOOBDD",
+        "seasonNote": "May to October."
+      },
+      {
+        "name": "Western Province (Marovo, Gizo)",
+        "description": "Marovo Lagoon, Gizo and Munda with diving and villages.",
+        "highlights": [
+          "Marovo Lagoon",
+          "Gizo",
+          "Munda",
+          "Skull Island"
+        ],
+        "seasons": "DDDBOOOOOBDD",
+        "seasonNote": "May to October."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Wreck diving",
+        "description": "Ships and planes from the Pacific War."
+      },
+      {
+        "name": "Eco-lodge in Marovo",
+        "description": "Villages and lagoon."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Solomon Islands",
+        "days": 10,
+        "route": "Honiara (2) → Munda (3) → Marovo (4)",
+        "description": "For divers and adventurous travellers.",
+        "plan": [
+          {
+            "t": "Arrival in Honiara",
+            "a": [
+              "volo|Flight to Honiara via Brisbane||",
+              "transfer|Hotel transfer||Honiara",
+              "alloggio|Hotel||Honiara",
+              "attivita|Market||Honiara"
+            ]
+          },
+          {
+            "t": "Honiara",
+            "a": [
+              "attivita|Guadalcanal battlefields||Honiara"
+            ]
+          },
+          {
+            "t": "Munda",
+            "a": [
+              "volo|Transfer to Munda||Munda",
+              "alloggio|Dive lodge||Munda",
+              "attivita|Roviana Lagoon||Munda"
+            ]
+          },
+          {
+            "t": "Munda",
+            "a": [
+              "attivita|Wrecks||Munda"
+            ]
+          },
+          {
+            "t": "Munda",
+            "a": [
+              "attivita|Skull Island||Munda"
+            ]
+          },
+          {
+            "t": "Marovo",
+            "a": [
+              "traghetto|Transfer to Marovo||Marovo",
+              "alloggio|Eco-lodge on the lagoon||Marovo",
+              "attivita|The world's largest lagoon||Marovo"
+            ]
+          },
+          {
+            "t": "Marovo",
+            "a": [
+              "attivita|Woodcarvers||Marovo"
+            ]
+          },
+          {
+            "t": "Marovo",
+            "a": [
+              "traghetto|Snorkelling||Marovo"
+            ]
+          },
+          {
+            "t": "Marovo",
+            "a": [
+              "attivita|Relaxation||Marovo"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Historic Guadalcanal",
+        "days": 6,
+        "route": "Honiara (5)",
+        "description": "Second World War battlefields and wrecks to explore by snorkelling.",
+        "plan": [
+          {
+            "t": "Arrival in Honiara",
+            "a": [
+              "volo|Flight to Honiara||",
+              "transfer|Hotel transfer||Honiara",
+              "alloggio|Hotel||Honiara",
+              "attivita|Market||Honiara"
+            ]
+          },
+          {
+            "t": "Honiara",
+            "a": [
+              "attivita|Bloody Ridge and Red Beach||Honiara"
+            ]
+          },
+          {
+            "t": "Honiara",
+            "a": [
+              "attivita|Bonegi wrecks||Honiara"
+            ]
+          },
+          {
+            "t": "Honiara",
+            "a": [
+              "attivita|Museum||Honiara"
+            ]
+          },
+          {
+            "t": "Honiara",
+            "a": [
+              "attivita|Mataniko Falls||Honiara"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Solomons and Papua",
+        "days": 12,
+        "route": "Port Moresby (1) → Rabaul (3) → Honiara (2) → Marovo (5)",
+        "description": "The remote Melanesian Pacific for experienced travellers and divers.",
+        "plan": [
+          {
+            "t": "Arrival in Port Moresby",
+            "a": [
+              "volo|Flight to Port Moresby||",
+              "transfer|Hotel transfer||Port Moresby",
+              "alloggio|Hotel||Port Moresby"
+            ]
+          },
+          {
+            "t": "Rabaul",
+            "a": [
+              "volo|Transfer to Rabaul||Rabaul",
+              "alloggio|Hotel||Rabaul",
+              "attivita|Volcano||Rabaul"
+            ]
+          },
+          {
+            "t": "Rabaul",
+            "a": [
+              "attivita|Wrecks||Rabaul"
+            ]
+          },
+          {
+            "t": "Rabaul",
+            "a": [
+              "attivita|Fire dances||Rabaul"
+            ]
+          },
+          {
+            "t": "Honiara",
+            "a": [
+              "volo|Transfer to Honiara||Honiara",
+              "alloggio|Hotel||Honiara",
+              "attivita|Market||Honiara"
+            ]
+          },
+          {
+            "t": "Honiara",
+            "a": [
+              "attivita|Guadalcanal||Honiara"
+            ]
+          },
+          {
+            "t": "Marovo",
+            "a": [
+              "traghetto|Transfer to Marovo||Marovo",
+              "alloggio|Eco-lodge||Marovo",
+              "attivita|Lagoon||Marovo"
+            ]
+          },
+          {
+            "t": "Marovo",
+            "a": [
+              "attivita|Diving||Marovo"
+            ]
+          },
+          {
+            "t": "Marovo",
+            "a": [
+              "attivita|Villages||Marovo"
+            ]
+          },
+          {
+            "t": "Marovo",
+            "a": [
+              "traghetto|Snorkelling||Marovo"
+            ]
+          },
+          {
+            "t": "Marovo",
+            "a": [
+              "attivita|Relaxation||Marovo"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Visa on arrival.",
+      "Malaria prophylaxis.",
+      "Flights via Australia or Fiji."
+    ]
+  },
+  "VU": {
+    "moreDescription": [
+      "Vanuatu is an archipelago of 80 islands with active volcanoes (Mount Yasur on Tanna, where you can reach the crater rim), the wreck of the SS President Coolidge, the blue holes of Espiritu Santo and Champagne Beach. A living Melanesian culture. Best season from May to October."
+    ],
+    "areas": [
+      {
+        "name": "Efate (Port Vila)",
+        "description": "The capital, Mele Cascades and the lagoon.",
+        "highlights": [
+          "Port Vila",
+          "Mele Cascades",
+          "Hideaway Island"
+        ],
+        "seasons": "DDDBOOOOOOBD",
+        "seasonNote": "May to October; cyclones from January to March."
+      },
+      {
+        "name": "Tanna",
+        "description": "Mount Yasur and the kastom villages.",
+        "highlights": [
+          "Mount Yasur",
+          "Kastom villages"
+        ],
+        "seasons": "DDDBOOOOOOBD",
+        "seasonNote": "May to October."
+      },
+      {
+        "name": "Espiritu Santo",
+        "description": "Champagne Beach, the blue holes and the Coolidge wreck.",
+        "highlights": [
+          "Champagne Beach",
+          "Blue holes",
+          "SS President Coolidge"
+        ],
+        "seasons": "DDDBOOOOOOBD",
+        "seasonNote": "May to October."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "The rim of Yasur",
+        "description": "The world's most active accessible volcano, at sunset."
+      },
+      {
+        "name": "Diving the Coolidge",
+        "description": "One of the most famous wrecks in the world."
+      },
+      {
+        "name": "A swim in the blue holes",
+        "description": "Turquoise fresh water in the jungle."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Vanuatu",
+        "days": 10,
+        "route": "Port Vila (3) → Tanna (2) → Espiritu Santo (4)",
+        "description": "May to October.",
+        "plan": [
+          {
+            "t": "Arrival in Port Vila",
+            "a": [
+              "volo|Flight to Port Vila via Sydney or Nouméa||",
+              "transfer|Hotel transfer||Port Vila",
+              "alloggio|Resort on the lagoon||Port Vila",
+              "attivita|Waterfront||Port Vila"
+            ]
+          },
+          {
+            "t": "Port Vila",
+            "a": [
+              "attivita|Blue Lagoon and Mele Cascades||Port Vila"
+            ]
+          },
+          {
+            "t": "Port Vila",
+            "a": [
+              "traghetto|Hideaway Island and the underwater post office||Port Vila"
+            ]
+          },
+          {
+            "t": "Tanna",
+            "a": [
+              "volo|Transfer to Tanna||Tanna",
+              "alloggio|Bungalow||Tanna",
+              "attivita|Village||Tanna"
+            ]
+          },
+          {
+            "t": "Tanna",
+            "a": [
+              "attivita|Mount Yasur at sunset||Tanna"
+            ]
+          },
+          {
+            "t": "Espiritu Santo",
+            "a": [
+              "volo|Transfer to Espiritu Santo||Espiritu Santo",
+              "alloggio|Resort||Espiritu Santo",
+              "attivita|Champagne Beach||Espiritu Santo"
+            ]
+          },
+          {
+            "t": "Espiritu Santo",
+            "a": [
+              "attivita|Blue Holes||Espiritu Santo"
+            ]
+          },
+          {
+            "t": "Espiritu Santo",
+            "a": [
+              "attivita|SS President Coolidge wreck||Espiritu Santo"
+            ]
+          },
+          {
+            "t": "Espiritu Santo",
+            "a": [
+              "attivita|Relaxation||Espiritu Santo"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Vanuatu diving",
+        "days": 8,
+        "route": "Espiritu Santo (8)",
+        "description": "The SS President Coolidge, one of the most famous wrecks in the world, and the blue holes.",
+        "plan": [
+          {
+            "t": "Arrival in Espiritu Santo",
+            "a": [
+              "volo|Flight to Espiritu Santo via Port Vila||",
+              "transfer|Hotel transfer||Espiritu Santo",
+              "alloggio|Dive resort||Espiritu Santo",
+              "attivita|Champagne Beach||Espiritu Santo"
+            ]
+          },
+          {
+            "t": "Espiritu Santo",
+            "a": [
+              "attivita|SS President Coolidge||Espiritu Santo"
+            ]
+          },
+          {
+            "t": "Espiritu Santo",
+            "a": [
+              "attivita|SS President Coolidge, the Lady||Espiritu Santo"
+            ]
+          },
+          {
+            "t": "Espiritu Santo",
+            "a": [
+              "attivita|Million Dollar Point||Espiritu Santo"
+            ]
+          },
+          {
+            "t": "Espiritu Santo",
+            "a": [
+              "attivita|Blue Holes||Espiritu Santo"
+            ]
+          },
+          {
+            "t": "Espiritu Santo",
+            "a": [
+              "attivita|Diving||Espiritu Santo"
+            ]
+          },
+          {
+            "t": "Espiritu Santo",
+            "a": [
+              "attivita|Relaxation||Espiritu Santo"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Australia and Vanuatu",
+        "days": 10,
+        "route": "Brisbane (3) → Port Vila (3) → Tanna (2) → Port Vila (2)",
+        "description": "City and the Melanesian Pacific with Mount Yasur.",
+        "plan": [
+          {
+            "t": "Arrival in Brisbane",
+            "a": [
+              "volo|Flight to Brisbane||",
+              "transfer|Hotel transfer||Brisbane",
+              "alloggio|Hotel||Brisbane",
+              "attivita|South Bank||Brisbane"
+            ]
+          },
+          {
+            "t": "Brisbane",
+            "a": [
+              "attivita|Lone Pine koalas||Brisbane"
+            ]
+          },
+          {
+            "t": "Brisbane",
+            "a": [
+              "attivita|Gold Coast||Brisbane"
+            ]
+          },
+          {
+            "t": "Port Vila",
+            "a": [
+              "volo|Transfer to Port Vila||Port Vila",
+              "alloggio|Resort||Port Vila",
+              "attivita|Lagoon||Port Vila"
+            ]
+          },
+          {
+            "t": "Port Vila",
+            "a": [
+              "attivita|Blue Lagoon||Port Vila"
+            ]
+          },
+          {
+            "t": "Port Vila",
+            "a": [
+              "attivita|Hideaway Island||Port Vila"
+            ]
+          },
+          {
+            "t": "Tanna",
+            "a": [
+              "volo|Transfer to Tanna||Tanna",
+              "alloggio|Bungalow||Tanna",
+              "attivita|Village||Tanna"
+            ]
+          },
+          {
+            "t": "Tanna",
+            "a": [
+              "attivita|Mount Yasur||Tanna"
+            ]
+          },
+          {
+            "t": "Port Vila",
+            "a": [
+              "volo|Transfer to Port Vila||Port Vila",
+              "alloggio|Resort||Port Vila",
+              "attivita|Market||Port Vila"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for short stays.",
+      "Flights via Australia, New Zealand or Fiji.",
+      "Access to Yasur depends on the alert level."
+    ]
+  },
+  "WS": {
+    "moreDescription": [
+      "Samoa is the heart of Polynesian culture (fa'a Samoa): villages with open fale, the natural pool of To Sua, beaches with fale on the sand, the blowholes of Savai'i and waterfalls. A slow, authentic pace. Best season from May to October."
+    ],
+    "areas": [
+      {
+        "name": "Upolu",
+        "description": "Apia, the To Sua Ocean Trench, Lalomanu beach and the waterfalls.",
+        "highlights": [
+          "To Sua",
+          "Lalomanu",
+          "Papapapaitai Falls",
+          "Stevenson Museum"
+        ],
+        "seasons": "DDDBOOOOOOBD",
+        "seasonNote": "May to October."
+      },
+      {
+        "name": "Savai'i",
+        "description": "Lava fields, the Alofaaga blowholes and traditional villages.",
+        "highlights": [
+          "Alofaaga Blowholes",
+          "Lava fields",
+          "Canopy walk"
+        ],
+        "seasons": "DDDBOOOOOOBD",
+        "seasonNote": "May to October."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "To Sua Ocean Trench",
+        "description": "A swim in a sinkhole connected to the sea."
+      },
+      {
+        "name": "A night in a beach fale",
+        "description": "Open huts at Lalomanu."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Samoa",
+        "days": 9,
+        "route": "Upolu (5) → Savai'i (3)",
+        "description": "May to October.",
+        "plan": [
+          {
+            "t": "Arrival in Upolu",
+            "a": [
+              "volo|Flight to Apia via Auckland||",
+              "transfer|Hotel transfer||Upolu",
+              "alloggio|Hotel in Apia||Upolu",
+              "attivita|Waterfront||Upolu"
+            ]
+          },
+          {
+            "t": "Upolu",
+            "a": [
+              "attivita|To Sua Ocean Trench|The most photographed natural pool in the Pacific.|Upolu"
+            ]
+          },
+          {
+            "t": "Upolu",
+            "a": [
+              "attivita|Lalomanu Beach in a beach fale||Upolu"
+            ]
+          },
+          {
+            "t": "Upolu",
+            "a": [
+              "attivita|Robert Louis Stevenson's villa||Upolu"
+            ]
+          },
+          {
+            "t": "Upolu",
+            "a": [
+              "attivita|Samoan cultural village||Upolu"
+            ]
+          },
+          {
+            "t": "Savai'i",
+            "a": [
+              "traghetto|Transfer to Savai'i||Savai'i",
+              "alloggio|Beach fale||Savai'i",
+              "attivita|The island||Savai'i"
+            ]
+          },
+          {
+            "t": "Savai'i",
+            "a": [
+              "attivita|Alofaaga Blowholes and waterfalls||Savai'i"
+            ]
+          },
+          {
+            "t": "Savai'i",
+            "a": [
+              "attivita|Lava fields||Savai'i"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Samoa and Fiji",
+        "days": 11,
+        "route": "Nadi (4) → Apia (2) → Lalomanu (4)",
+        "description": "Two Polynesian islands with the To Sua Ocean Trench, one of the most beautiful natural pools.",
+        "plan": [
+          {
+            "t": "Arrival in Nadi",
+            "a": [
+              "volo|Flight to Nadi||",
+              "transfer|Hotel transfer||Nadi",
+              "alloggio|Resort||Nadi",
+              "attivita|Beach||Nadi"
+            ]
+          },
+          {
+            "t": "Fiji",
+            "a": [
+              "traghetto|Mamanuca||Fiji"
+            ]
+          },
+          {
+            "t": "Fiji",
+            "a": [
+              "attivita|Snorkelling||Fiji"
+            ]
+          },
+          {
+            "t": "Fiji",
+            "a": [
+              "attivita|Relaxation||Fiji"
+            ]
+          },
+          {
+            "t": "Apia",
+            "a": [
+              "volo|Transfer to Apia||Apia",
+              "alloggio|Hotel||Apia",
+              "attivita|Waterfront||Apia"
+            ]
+          },
+          {
+            "t": "Apia",
+            "a": [
+              "attivita|Villa Stevenson||Apia"
+            ]
+          },
+          {
+            "t": "Lalomanu",
+            "a": [
+              "transfer|Transfer to Lalomanu||Lalomanu",
+              "alloggio|Beach fale||Lalomanu",
+              "attivita|Beach||Lalomanu"
+            ]
+          },
+          {
+            "t": "Lalomanu",
+            "a": [
+              "attivita|To Sua||Lalomanu"
+            ]
+          },
+          {
+            "t": "Lalomanu",
+            "a": [
+              "attivita|Snorkelling||Lalomanu"
+            ]
+          },
+          {
+            "t": "Lalomanu",
+            "a": [
+              "attivita|Relaxation||Lalomanu"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Samoa and New Zealand",
+        "days": 13,
+        "route": "Auckland (2) → Rotorua (2) → Apia (2) → Savai'i (6)",
+        "description": "A direct flight from Auckland to end a New Zealand trip by the sea.",
+        "plan": [
+          {
+            "t": "Arrival in Auckland",
+            "a": [
+              "volo|Flight to Auckland||",
+              "transfer|Hotel transfer||Auckland",
+              "alloggio|Hotel||Auckland",
+              "attivita|Sky Tower||Auckland"
+            ]
+          },
+          {
+            "t": "Auckland",
+            "a": [
+              "attivita|Waiheke||Auckland"
+            ]
+          },
+          {
+            "t": "Rotorua",
+            "a": [
+              "transfer|Drive to Rotorua||Rotorua",
+              "alloggio|Hotel||Rotorua",
+              "attivita|Te Puia||Rotorua"
+            ]
+          },
+          {
+            "t": "Rotorua",
+            "a": [
+              "attivita|Hobbiton||Rotorua"
+            ]
+          },
+          {
+            "t": "Apia",
+            "a": [
+              "volo|Transfer to Apia||Apia",
+              "alloggio|Hotel||Apia",
+              "attivita|Waterfront||Apia"
+            ]
+          },
+          {
+            "t": "Apia",
+            "a": [
+              "attivita|To Sua||Apia"
+            ]
+          },
+          {
+            "t": "Savai'i",
+            "a": [
+              "traghetto|Transfer to Savai'i||Savai'i",
+              "alloggio|Fale||Savai'i",
+              "attivita|Beach||Savai'i"
+            ]
+          },
+          {
+            "t": "Savai'i",
+            "a": [
+              "attivita|Blowholes||Savai'i"
+            ]
+          },
+          {
+            "t": "Savai'i",
+            "a": [
+              "attivita|Lava fields||Savai'i"
+            ]
+          },
+          {
+            "t": "Savai'i",
+            "a": [
+              "attivita|Snorkelling with turtles||Savai'i"
+            ]
+          },
+          {
+            "t": "Savai'i",
+            "a": [
+              "attivita|Relaxation||Savai'i"
+            ]
+          },
+          {
+            "t": "Savai'i",
+            "a": [
+              "attivita|Last day||Savai'i"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians receive a permit on arrival.",
+      "On Sunday everything stops for church.",
+      "Flights via Auckland, Sydney or Fiji."
+    ]
+  },
+  "TO": {
+    "moreDescription": [
+      "Tonga is the only Pacific kingdom never to have been colonised: peaceful islands and, above all, the chance to swim with humpback whales in the waters of Vava'u and Ha'apai between July and October. Best season from May to October."
+    ],
+    "areas": [
+      {
+        "name": "Vava'u",
+        "description": "Islands and sheltered bays, swimming with whales, sailing.",
+        "highlights": [
+          "Swimming with whales",
+          "Swallows Cave",
+          "Sailing"
+        ],
+        "seasons": "DDDDBOOOOOBD",
+        "seasonNote": "Whales from July to October."
+      },
+      {
+        "name": "Tongatapu and Ha'apai",
+        "description": "The capital, the Mapu'a 'a Vaea blowholes and the remote islands of Ha'apai.",
+        "highlights": [
+          "Blowholes",
+          "Ha'amonga 'a Maui",
+          "Ha'apai"
+        ],
+        "seasons": "DDDDBOOOOOBD",
+        "seasonNote": "May to October."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Swimming with humpback whales",
+        "description": "One of the few nations where it is permitted, with licensed operators."
+      },
+      {
+        "name": "Sailing in Vava'u",
+        "description": "Charters among the islands."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Whales in Tonga",
+        "days": 9,
+        "route": "Tongatapu (1) → Vava'u (7)",
+        "description": "July to October.",
+        "plan": [
+          {
+            "t": "Arrival in Tongatapu",
+            "a": [
+              "volo|Flight to Tongatapu via Auckland or Fiji||",
+              "transfer|Hotel transfer||Tongatapu",
+              "alloggio|Hotel||Tongatapu"
+            ]
+          },
+          {
+            "t": "Vava'u",
+            "a": [
+              "volo|Transfer to Vava'u||Vava'u",
+              "alloggio|Lodge in Neiafu||Vava'u",
+              "attivita|Harbour||Vava'u"
+            ]
+          },
+          {
+            "t": "Vava'u",
+            "a": [
+              "traghetto|Swimming with humpback whales (July–October)|One of the few places in the world where it is permitted.|Vava'u"
+            ]
+          },
+          {
+            "t": "Vava'u",
+            "a": [
+              "traghetto|Humpback whales||Vava'u"
+            ]
+          },
+          {
+            "t": "Vava'u",
+            "a": [
+              "traghetto|Swallows Cave||Vava'u"
+            ]
+          },
+          {
+            "t": "Vava'u",
+            "a": [
+              "attivita|Kayaking||Vava'u"
+            ]
+          },
+          {
+            "t": "Vava'u",
+            "a": [
+              "traghetto|Humpback whales||Vava'u"
+            ]
+          },
+          {
+            "t": "Vava'u",
+            "a": [
+              "attivita|Relaxation||Vava'u"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Tonga by the sea",
+        "days": 8,
+        "route": "Tongatapu (2) → Ha'apai (5)",
+        "description": "Almost deserted islands, kayaking and authentic Polynesian culture.",
+        "plan": [
+          {
+            "t": "Arrival in Tongatapu",
+            "a": [
+              "volo|Flight to Tongatapu||",
+              "transfer|Hotel transfer||Tongatapu",
+              "alloggio|Hotel||Tongatapu",
+              "attivita|Nuku'alofa||Tongatapu"
+            ]
+          },
+          {
+            "t": "Tongatapu",
+            "a": [
+              "attivita|Blowholes and the Ha'amonga trilithon||Tongatapu"
+            ]
+          },
+          {
+            "t": "Ha'apai",
+            "a": [
+              "volo|Transfer to Ha'apai||Ha'apai",
+              "alloggio|Resort||Ha'apai",
+              "attivita|The island||Ha'apai"
+            ]
+          },
+          {
+            "t": "Ha'apai",
+            "a": [
+              "attivita|Snorkelling||Ha'apai"
+            ]
+          },
+          {
+            "t": "Ha'apai",
+            "a": [
+              "attivita|Kayaking||Ha'apai"
+            ]
+          },
+          {
+            "t": "Ha'apai",
+            "a": [
+              "attivita|Whales (seasonal)||Ha'apai"
+            ]
+          },
+          {
+            "t": "Ha'apai",
+            "a": [
+              "attivita|Relaxation||Ha'apai"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Fiji and Tonga",
+        "days": 12,
+        "route": "Nadi (3) → Tongatapu (1) → Vava'u (7)",
+        "description": "Fiji's beaches and the whale season in Tonga, from July to October.",
+        "plan": [
+          {
+            "t": "Arrival in Nadi",
+            "a": [
+              "volo|Flight to Nadi||",
+              "transfer|Hotel transfer||Nadi",
+              "alloggio|Resort||Nadi",
+              "attivita|Beach||Nadi"
+            ]
+          },
+          {
+            "t": "Fiji",
+            "a": [
+              "traghetto|Mamanuca||Fiji"
+            ]
+          },
+          {
+            "t": "Fiji",
+            "a": [
+              "attivita|Relaxation||Fiji"
+            ]
+          },
+          {
+            "t": "Tongatapu",
+            "a": [
+              "volo|Transfer to Tongatapu||Tongatapu",
+              "alloggio|Hotel||Tongatapu",
+              "attivita|Nuku'alofa||Tongatapu"
+            ]
+          },
+          {
+            "t": "Vava'u",
+            "a": [
+              "volo|Transfer to Vava'u||Vava'u",
+              "alloggio|Lodge||Vava'u",
+              "attivita|Harbour||Vava'u"
+            ]
+          },
+          {
+            "t": "Vava'u",
+            "a": [
+              "traghetto|Humpback whales||Vava'u"
+            ]
+          },
+          {
+            "t": "Vava'u",
+            "a": [
+              "traghetto|Humpback whales||Vava'u"
+            ]
+          },
+          {
+            "t": "Vava'u",
+            "a": [
+              "attivita|Swallows Cave||Vava'u"
+            ]
+          },
+          {
+            "t": "Vava'u",
+            "a": [
+              "attivita|Kayaking||Vava'u"
+            ]
+          },
+          {
+            "t": "Vava'u",
+            "a": [
+              "attivita|Relaxation||Vava'u"
+            ]
+          },
+          {
+            "t": "Vava'u",
+            "a": [
+              "attivita|Last day||Vava'u"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians receive a permit on arrival.",
+      "Whale trips must be booked months in advance.",
+      "Activities almost stop on Sunday."
+    ]
+  },
+  "CK": {
+    "moreDescription": [
+      "The Cook Islands are a Polynesian archipelago linked to New Zealand: Rarotonga with green mountains and a lagoon, and Aitutaki with one of the most beautiful lagoons in the Pacific. A relaxed atmosphere and more affordable prices than French Polynesia. Best season from May to October."
+    ],
+    "areas": [
+      {
+        "name": "Rarotonga",
+        "description": "The lagoon, the cross-island walk and the Saturday market.",
+        "highlights": [
+          "Muri Lagoon",
+          "Cross-Island Track",
+          "Punanga Nui Market"
+        ],
+        "seasons": "DDDBOOOOOOBD",
+        "seasonNote": "May to October; cyclones possible from December to March."
+      },
+      {
+        "name": "Aitutaki",
+        "description": "The turquoise lagoon with One Foot Island and uninhabited motu.",
+        "highlights": [
+          "Aitutaki Lagoon",
+          "One Foot Island",
+          "Honeymoon Island"
+        ],
+        "seasons": "DDDBOOOOOOBD",
+        "seasonNote": "May to October."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Aitutaki lagoon cruise",
+        "description": "Snorkelling and a passport stamp on One Foot Island."
+      },
+      {
+        "name": "Island Night",
+        "description": "Polynesian dancing with dinner."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Cook Islands",
+        "days": 10,
+        "route": "Rarotonga (4) → Aitutaki (5)",
+        "description": "An excellent extension to a trip to New Zealand.",
+        "plan": [
+          {
+            "t": "Arrival in Rarotonga",
+            "a": [
+              "volo|Flight to Rarotonga via Auckland or Los Angeles||",
+              "transfer|Hotel transfer||Rarotonga",
+              "alloggio|Resort on Muri Lagoon||Rarotonga",
+              "attivita|Lagoon||Rarotonga"
+            ]
+          },
+          {
+            "t": "Rarotonga",
+            "a": [
+              "attivita|Round-the-island tour by bus or scooter||Rarotonga"
+            ]
+          },
+          {
+            "t": "Rarotonga",
+            "a": [
+              "attivita|Cross-Island Track and the Needle||Rarotonga"
+            ]
+          },
+          {
+            "t": "Rarotonga",
+            "a": [
+              "attivita|Punanga Nui Saturday market and cultural evening||Rarotonga"
+            ]
+          },
+          {
+            "t": "Aitutaki",
+            "a": [
+              "volo|Transfer to Aitutaki||Aitutaki",
+              "alloggio|Resort on the lagoon||Aitutaki",
+              "attivita|Lagoon||Aitutaki"
+            ]
+          },
+          {
+            "t": "Aitutaki",
+            "a": [
+              "traghetto|Lagoon tour and One Foot Island||Aitutaki"
+            ]
+          },
+          {
+            "t": "Aitutaki",
+            "a": [
+              "attivita|Snorkelling with giant trevally||Aitutaki"
+            ]
+          },
+          {
+            "t": "Aitutaki",
+            "a": [
+              "attivita|Relaxation||Aitutaki"
+            ]
+          },
+          {
+            "t": "Aitutaki",
+            "a": [
+              "attivita|Spa||Aitutaki"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Cook Islands and Polynesia",
+        "days": 14,
+        "route": "Tahiti (2) → Bora Bora (5) → Rarotonga (2) → Aitutaki (4)",
+        "description": "Two archipelagos in one trip: luxury on Bora Bora and the most beautiful lagoon in the Pacific on Aitutaki.",
+        "plan": [
+          {
+            "t": "Arrival in Tahiti",
+            "a": [
+              "volo|Flight to Papeete||",
+              "transfer|Hotel transfer||Tahiti",
+              "alloggio|Hotel||Tahiti"
+            ]
+          },
+          {
+            "t": "Tahiti",
+            "a": [
+              "attivita|Papeete market||Tahiti"
+            ]
+          },
+          {
+            "t": "Bora Bora",
+            "a": [
+              "volo|Transfer to Bora Bora||Bora Bora",
+              "alloggio|Overwater bungalow||Bora Bora",
+              "attivita|Sunset||Bora Bora"
+            ]
+          },
+          {
+            "t": "Bora Bora",
+            "a": [
+              "traghetto|Lagoon||Bora Bora"
+            ]
+          },
+          {
+            "t": "Bora Bora",
+            "a": [
+              "attivita|Relaxation||Bora Bora"
+            ]
+          },
+          {
+            "t": "Bora Bora",
+            "a": [
+              "attivita|Spa||Bora Bora"
+            ]
+          },
+          {
+            "t": "Bora Bora",
+            "a": [
+              "attivita|Free day||Bora Bora"
+            ]
+          },
+          {
+            "t": "Rarotonga",
+            "a": [
+              "volo|Transfer to Rarotonga||Rarotonga",
+              "alloggio|Resort||Rarotonga",
+              "attivita|Muri Lagoon||Rarotonga"
+            ]
+          },
+          {
+            "t": "Rarotonga",
+            "a": [
+              "attivita|Round-the-island tour||Rarotonga"
+            ]
+          },
+          {
+            "t": "Aitutaki",
+            "a": [
+              "volo|Transfer to Aitutaki||Aitutaki",
+              "alloggio|Resort||Aitutaki",
+              "attivita|Lagoon||Aitutaki"
+            ]
+          },
+          {
+            "t": "Aitutaki",
+            "a": [
+              "traghetto|One Foot Island||Aitutaki"
+            ]
+          },
+          {
+            "t": "Aitutaki",
+            "a": [
+              "attivita|Relaxation||Aitutaki"
+            ]
+          },
+          {
+            "t": "Aitutaki",
+            "a": [
+              "attivita|Last day||Aitutaki"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "New Zealand and the Cook Islands",
+        "days": 15,
+        "route": "Auckland (2) → Rotorua (2) → Queenstown (3) → Rarotonga (2) → Aitutaki (5)",
+        "description": "New Zealand followed by the Cook Islands' sea, with a direct flight from Auckland.",
+        "plan": [
+          {
+            "t": "Arrival in Auckland",
+            "a": [
+              "volo|Flight to Auckland||",
+              "transfer|Hotel transfer||Auckland",
+              "alloggio|Hotel||Auckland",
+              "attivita|Sky Tower||Auckland"
+            ]
+          },
+          {
+            "t": "Auckland",
+            "a": [
+              "attivita|Waiheke||Auckland"
+            ]
+          },
+          {
+            "t": "Rotorua",
+            "a": [
+              "transfer|Drive to Rotorua||Rotorua",
+              "alloggio|Hotel||Rotorua",
+              "attivita|Te Puia||Rotorua"
+            ]
+          },
+          {
+            "t": "Rotorua",
+            "a": [
+              "attivita|Hobbiton||Rotorua"
+            ]
+          },
+          {
+            "t": "Queenstown",
+            "a": [
+              "volo|Transfer to Queenstown||Queenstown",
+              "alloggio|Hotel||Queenstown",
+              "attivita|Skyline||Queenstown"
+            ]
+          },
+          {
+            "t": "Milford Sound",
+            "a": [
+              "attivita|Milford Sound||Milford Sound"
+            ]
+          },
+          {
+            "t": "Queenstown",
+            "a": [
+              "attivita|Jet boat||Queenstown"
+            ]
+          },
+          {
+            "t": "Rarotonga",
+            "a": [
+              "volo|Transfer to Rarotonga||Rarotonga",
+              "alloggio|Resort||Rarotonga",
+              "attivita|Muri Lagoon||Rarotonga"
+            ]
+          },
+          {
+            "t": "Rarotonga",
+            "a": [
+              "attivita|Round-the-island tour||Rarotonga"
+            ]
+          },
+          {
+            "t": "Aitutaki",
+            "a": [
+              "volo|Transfer to Aitutaki||Aitutaki",
+              "alloggio|Resort||Aitutaki",
+              "attivita|Lagoon||Aitutaki"
+            ]
+          },
+          {
+            "t": "Aitutaki",
+            "a": [
+              "traghetto|One Foot Island||Aitutaki"
+            ]
+          },
+          {
+            "t": "Aitutaki",
+            "a": [
+              "attivita|Snorkelling||Aitutaki"
+            ]
+          },
+          {
+            "t": "Aitutaki",
+            "a": [
+              "attivita|Relaxation||Aitutaki"
+            ]
+          },
+          {
+            "t": "Aitutaki",
+            "a": [
+              "attivita|Last day||Aitutaki"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for short stays.",
+      "The New Zealand dollar is used.",
+      "Flights via Auckland."
+    ]
+  },
+  "GU": {
+    "moreDescription": [
+      "Guam is a United States territory in the western Pacific, mainly visited by Japanese and Korean tourists: the beaches of Tumon Bay, Chamorro culture, Second World War sites and shopping. Best season from December to June."
+    ],
+    "areas": [
+      {
+        "name": "Tumon and Hagåtña",
+        "description": "The beaches and hotels of Tumon Bay, the capital and the Two Lovers Point viewpoint.",
+        "highlights": [
+          "Tumon Bay",
+          "Two Lovers Point",
+          "Plaza de España"
+        ],
+        "seasons": "OOOOOBDDDDBO",
+        "seasonNote": "December to June; typhoons from July to November."
+      },
+      {
+        "name": "South of the island",
+        "description": "Chamorro villages and the War in the Pacific historical park.",
+        "highlights": [
+          "War in the Pacific Park",
+          "Umatac",
+          "Cocos Island"
+        ],
+        "seasons": "OOOOOBDDDDBO",
+        "seasonNote": "December to June."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Snorkelling in Tumon Bay",
+        "description": "A marine reserve close to the hotels."
+      },
+      {
+        "name": "Chamorro cuisine",
+        "description": "The Wednesday night market."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Guam and Micronesia",
+        "days": 9,
+        "route": "Guam (3) → Palau (5)",
+        "description": "Combined with Palau.",
+        "plan": [
+          {
+            "t": "Arrival in Guam",
+            "a": [
+              "volo|Flight to Guam via Tokyo or Manila||",
+              "transfer|Hotel transfer||Guam",
+              "alloggio|Hotel in Tumon||Guam",
+              "attivita|Beach||Guam"
+            ]
+          },
+          {
+            "t": "Guam",
+            "a": [
+              "attivita|Two Lovers Point and Hagåtña||Guam"
+            ]
+          },
+          {
+            "t": "Guam",
+            "a": [
+              "attivita|Snorkelling at Ypao||Guam"
+            ]
+          },
+          {
+            "t": "Palau",
+            "a": [
+              "volo|Transfer to Palau||Palau",
+              "alloggio|Resort in Koror||Palau",
+              "attivita|Lagoon||Palau"
+            ]
+          },
+          {
+            "t": "Palau",
+            "a": [
+              "traghetto|Rock Islands and the Milky Way||Palau"
+            ]
+          },
+          {
+            "t": "Palau",
+            "a": [
+              "traghetto|Jellyfish Lake||Palau"
+            ]
+          },
+          {
+            "t": "Palau",
+            "a": [
+              "attivita|Blue Corner||Palau"
+            ]
+          },
+          {
+            "t": "Palau",
+            "a": [
+              "attivita|Relaxation||Palau"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Guam for families",
+        "days": 6,
+        "route": "Tumon (5)",
+        "description": "Sheltered beaches, water parks and shopping: a convenient stop between Japan and Micronesia.",
+        "plan": [
+          {
+            "t": "Arrival in Guam",
+            "a": [
+              "volo|Flight to Guam||",
+              "transfer|Hotel transfer||Guam",
+              "alloggio|Resort in Tumon||Guam",
+              "attivita|Beach||Guam"
+            ]
+          },
+          {
+            "t": "Guam",
+            "a": [
+              "attivita|Fish Eye Marine Park||Guam"
+            ]
+          },
+          {
+            "t": "Guam",
+            "a": [
+              "attivita|Two Lovers Point||Guam"
+            ]
+          },
+          {
+            "t": "Guam",
+            "a": [
+              "attivita|Water park||Guam"
+            ]
+          },
+          {
+            "t": "Guam",
+            "a": [
+              "attivita|Relaxation||Guam"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Guam and Saipan",
+        "days": 8,
+        "route": "Guam (3) → Saipan (4)",
+        "description": "Two Mariana islands with Second World War history and the Grotto for divers.",
+        "plan": [
+          {
+            "t": "Arrival in Guam",
+            "a": [
+              "volo|Flight to Guam||",
+              "transfer|Hotel transfer||Guam",
+              "alloggio|Hotel in Tumon||Guam",
+              "attivita|Beach||Guam"
+            ]
+          },
+          {
+            "t": "Guam",
+            "a": [
+              "attivita|Hagåtña||Guam"
+            ]
+          },
+          {
+            "t": "Guam",
+            "a": [
+              "attivita|Snorkelling||Guam"
+            ]
+          },
+          {
+            "t": "Saipan",
+            "a": [
+              "volo|Transfer to Saipan||Saipan",
+              "alloggio|Resort||Saipan",
+              "attivita|Beach||Saipan"
+            ]
+          },
+          {
+            "t": "Saipan",
+            "a": [
+              "attivita|The Grotto||Saipan"
+            ]
+          },
+          {
+            "t": "Saipan",
+            "a": [
+              "traghetto|Managaha Island||Saipan"
+            ]
+          },
+          {
+            "t": "Saipan",
+            "a": [
+              "attivita|Relaxation||Saipan"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "US entry rules apply (ESTA or Guam-CNMI Visa Waiver: check).",
+      "The US dollar is used.",
+      "Flights via Tokyo, Seoul or Manila."
+    ]
+  },
+  "PW": {
+    "moreDescription": [
+      "Palau is one of the best diving destinations in the world: the Rock Islands like green mushrooms on turquoise water, Jellyfish Lake with harmless jellyfish, Blue Corner with sharks and manta rays, and war wrecks. It is also a pioneer of environmental protection (the 'Palau Pledge'). Best season from November to April."
+    ],
+    "areas": [
+      {
+        "name": "Koror and the Rock Islands",
+        "description": "The UNESCO-listed limestone islands, the Milky Way with its white mud, Jellyfish Lake and the dive sites.",
+        "highlights": [
+          "Rock Islands",
+          "Jellyfish Lake",
+          "Milky Way",
+          "Blue Corner",
+          "German Channel"
+        ],
+        "seasons": "OOOOBDDDDBOO",
+        "seasonNote": "November to April; typhoons rare but possible in summer."
+      },
+      {
+        "name": "Babeldaob",
+        "description": "The largest island, with the Badrulchau monoliths and waterfalls.",
+        "highlights": [
+          "Badrulchau monoliths",
+          "Ngardmau Falls"
+        ],
+        "seasons": "OOOOBDDDDBOO",
+        "seasonNote": "November to April."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Diving at Blue Corner",
+        "description": "Sharks, manta rays and schools of barracuda."
+      },
+      {
+        "name": "Swimming with jellyfish",
+        "description": "In Jellyfish Lake, when it is open."
+      },
+      {
+        "name": "Kayaking among the Rock Islands",
+        "description": "Hidden lagoons and beaches."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Palau diving",
+        "days": 9,
+        "route": "Koror (8)",
+        "description": "November to April, with dive packages.",
+        "plan": [
+          {
+            "t": "Arrival in Koror",
+            "a": [
+              "volo|Flight to Palau via Manila, Taipei or Seoul||",
+              "transfer|Hotel transfer||Koror",
+              "alloggio|Dive resort in Koror||Koror",
+              "attivita|Harbour||Koror"
+            ]
+          },
+          {
+            "t": "Koror",
+            "a": [
+              "traghetto|Blue Corner, one of the most famous dives in the world||Koror"
+            ]
+          },
+          {
+            "t": "Koror",
+            "a": [
+              "traghetto|German Channel and manta rays||Koror"
+            ]
+          },
+          {
+            "t": "Koror",
+            "a": [
+              "traghetto|Ulong Channel||Koror"
+            ]
+          },
+          {
+            "t": "Koror",
+            "a": [
+              "attivita|Jellyfish Lake||Koror"
+            ]
+          },
+          {
+            "t": "Koror",
+            "a": [
+              "traghetto|Japanese wrecks||Koror"
+            ]
+          },
+          {
+            "t": "Koror",
+            "a": [
+              "traghetto|Peleliu Wall||Koror"
+            ]
+          },
+          {
+            "t": "Koror",
+            "a": [
+              "attivita|Relaxation||Koror"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Palau sea and lakes",
+        "days": 8,
+        "route": "Koror (7), with the Rock Islands and Jellyfish Lake",
+        "description": "The Rock Islands by kayak and Jellyfish Lake, when it is open to visitors.",
+        "plan": [
+          {
+            "t": "Arrival in Koror",
+            "a": [
+              "volo|Flight to Palau||",
+              "transfer|Hotel transfer||Koror",
+              "alloggio|Resort||Koror",
+              "attivita|Harbour||Koror"
+            ]
+          },
+          {
+            "t": "Koror",
+            "a": [
+              "traghetto|UNESCO-listed Rock Islands||Koror"
+            ]
+          },
+          {
+            "t": "Koror",
+            "a": [
+              "attivita|Jellyfish Lake among stingless jellyfish||Koror"
+            ]
+          },
+          {
+            "t": "Koror",
+            "a": [
+              "traghetto|Milky Way and white mud||Koror"
+            ]
+          },
+          {
+            "t": "Koror",
+            "a": [
+              "attivita|Kayaking||Koror"
+            ]
+          },
+          {
+            "t": "Koror",
+            "a": [
+              "attivita|Babeldaob||Koror"
+            ]
+          },
+          {
+            "t": "Koror",
+            "a": [
+              "attivita|Relaxation||Koror"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Palau and the Philippines",
+        "days": 12,
+        "route": "Manila (1) → Palawan (4) → Palau (6)",
+        "description": "Two different seas: the lagoons of El Nido and world-class diving in Palau.",
+        "plan": [
+          {
+            "t": "Arrival in Manila",
+            "a": [
+              "volo|Flight to Manila||",
+              "transfer|Hotel transfer||Manila",
+              "alloggio|Hotel||Manila",
+              "attivita|Intramuros||Manila"
+            ]
+          },
+          {
+            "t": "El Nido",
+            "a": [
+              "volo|Transfer to El Nido||El Nido",
+              "alloggio|Resort||El Nido",
+              "attivita|Lagoons||El Nido"
+            ]
+          },
+          {
+            "t": "El Nido",
+            "a": [
+              "traghetto|Island hopping||El Nido"
+            ]
+          },
+          {
+            "t": "El Nido",
+            "a": [
+              "attivita|Nacpan Beach||El Nido"
+            ]
+          },
+          {
+            "t": "El Nido",
+            "a": [
+              "attivita|Relaxation||El Nido"
+            ]
+          },
+          {
+            "t": "Palau",
+            "a": [
+              "volo|Transfer to Palau||Palau",
+              "alloggio|Resort||Palau",
+              "attivita|Harbour||Palau"
+            ]
+          },
+          {
+            "t": "Palau",
+            "a": [
+              "traghetto|Rock Islands||Palau"
+            ]
+          },
+          {
+            "t": "Palau",
+            "a": [
+              "attivita|Jellyfish Lake||Palau"
+            ]
+          },
+          {
+            "t": "Palau",
+            "a": [
+              "traghetto|Blue Corner||Palau"
+            ]
+          },
+          {
+            "t": "Palau",
+            "a": [
+              "attivita|Kayaking||Palau"
+            ]
+          },
+          {
+            "t": "Palau",
+            "a": [
+              "attivita|Relaxation||Palau"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Airport transfer||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians receive a permit on arrival; the Palau Pledge is signed on entry.",
+      "An environmental fee is included in the air ticket; permits are needed for the Rock Islands.",
+      "Flights via Taipei, Manila, Seoul or Guam."
+    ]
+  }
+}

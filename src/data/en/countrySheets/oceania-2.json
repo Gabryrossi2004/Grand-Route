@@ -1,0 +1,682 @@
+{
+  "FJ": {
+    "tagline": "Coral islands, 'bula' hospitality and lagoons for every dream.",
+    "description": [
+      "Fiji is an archipelago of over 300 islands in the South Pacific, famous for the warm welcome summed up in the greeting 'bula'.",
+      "The Mamanuca and Yasawa islands offer white-sand islands, coral reefs and resorts for every budget; the Coral Coast of Viti Levu is convenient and varied.",
+      "Taveuni, the garden island, and the Rainbow Reef are among the best places in the world for soft coral diving; traditional villages welcome visitors with the kava ceremony.",
+      "Ideal for honeymoons and families, 7–10 days, often combined with Australia or New Zealand."
+    ],
+    "facts": {
+      "capital": "Suva",
+      "languages": "English, Fijian and Fiji Hindi",
+      "currency": "Fijian dollar (FJD)",
+      "timezone": "11 hours ahead of Italy (10 hours during Italian summer time)",
+      "flight": "About 24–26 hours with two stops to Nadi",
+      "bestPeriod": "May–October",
+      "climate": "Tropical; humid season and cyclones from November to April",
+      "plugs": "Type I, 240 V: an adapter is needed",
+      "driving": "Drive on the left",
+      "documents": "Passport valid for at least 6 months; usually no visa needed for tourism. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Mamanuca Islands",
+        "description": "Islands and resorts near Nadi.",
+        "search": "Isole Mamanuca"
+      },
+      {
+        "name": "Yasawa Islands",
+        "description": "Remote beaches and caves.",
+        "search": "Isole Yasawa"
+      },
+      {
+        "name": "Taveuni",
+        "description": "The garden island.",
+        "search": "Taveuni"
+      },
+      {
+        "name": "Rainbow Reef",
+        "description": "Colourful soft corals.",
+        "search": "Rainbow Reef"
+      },
+      {
+        "name": "Suva",
+        "description": "The capital and the Fiji Museum.",
+        "search": "Suva"
+      },
+      {
+        "name": "Garden of the Sleeping Giant",
+        "description": "An orchid garden.",
+        "search": "Garden of the Sleeping Giant"
+      }
+    ],
+    "gettingAround": [
+      "Ferries and catamarans between the islands",
+      "Seaplanes and domestic flights",
+      "Organised transfers"
+    ],
+    "food": [
+      "Kokoda, fish marinated in coconut",
+      "Lovo, underground cooking",
+      "Indian-influenced curries"
+    ],
+    "tips": [
+      "Covered clothing in the villages",
+      "Bring a packet of kava as a gift",
+      "Reef-safe sun protection"
+    ]
+  },
+  "NC": {
+    "tagline": "The world's largest lagoon and a corner of France in the Pacific.",
+    "description": [
+      "New Caledonia is a French collectivity in the Pacific, surrounded by one of the largest lagoons in the world, a UNESCO World Heritage Site.",
+      "Nouméa combines a French atmosphere, city beaches and Renzo Piano's Tjibaou Cultural Centre, dedicated to Kanak culture.",
+      "The Île des Pins with its natural pools and araucaria pines, the Loyalty Islands and the wild coast of Grande Terre complete the trip.",
+      "Ideal for 7–10 days, often combined with Australia or New Zealand."
+    ],
+    "facts": {
+      "capital": "Nouméa",
+      "languages": "French; Kanak languages",
+      "currency": "CFP franc (XPF)",
+      "timezone": "10 hours ahead of Italy (9 hours during Italian summer time)",
+      "flight": "About 24 hours with stops (Paris, Tokyo or Sydney)",
+      "bestPeriod": "September–December",
+      "climate": "Temperate tropical; cyclones possible from January to March",
+      "plugs": "Type C and E, 220 V",
+      "driving": "Drive on the right",
+      "documents": "Identity card or passport (French territory); check the documents needed for stopover countries. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Île des Pins",
+        "description": "Natural pools and araucaria pines.",
+        "search": "Isola dei Pini (Nuova Caledonia)"
+      },
+      {
+        "name": "Tjibaou Cultural Centre",
+        "description": "Renzo Piano's architecture.",
+        "search": "Centro culturale Tjibaou"
+      },
+      {
+        "name": "New Caledonia Lagoon",
+        "description": "A UNESCO World Heritage Site.",
+        "search": "Lagune della Nuova Caledonia"
+      },
+      {
+        "name": "Ouvéa",
+        "description": "A Loyalty Island with endless beaches.",
+        "search": "Ouvéa"
+      },
+      {
+        "name": "Heart of Voh",
+        "description": "Heart-shaped mangroves.",
+        "search": "Cuore di Voh"
+      },
+      {
+        "name": "Nouméa",
+        "description": "Anse Vata and the town centre.",
+        "search": "Nouméa"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights to the islands",
+      "Hire car on Grande Terre",
+      "Ferries"
+    ],
+    "food": [
+      "Bougna, Kanak cooking",
+      "Fish and seafood",
+      "French cuisine"
+    ],
+    "tips": [
+      "High prices",
+      "Respect Kanak culture",
+      "Excellent for diving"
+    ]
+  },
+  "PG": {
+    "tagline": "Tribal festivals, forests and extraordinary diving in a world apart.",
+    "description": [
+      "Papua New Guinea is one of the most culturally diverse countries in the world, with over 800 languages and tribal traditions that are still alive.",
+      "The highland festivals, such as the Goroka Show and the Mount Hagen Show, bring together tribal groups in spectacular face paint and costumes.",
+      "The Sepik River with its villages and spirit houses, the historic Kokoda Track and the underwater worlds of Milne Bay and New Britain attract experienced travellers and divers.",
+      "For adventurous travellers, with specialist operators; security in the towns must be considered."
+    ],
+    "facts": {
+      "capital": "Port Moresby",
+      "languages": "English, Tok Pisin and Hiri Motu",
+      "currency": "Kina (PGK)",
+      "timezone": "9 hours ahead of Italy (8 hours during Italian summer time)",
+      "flight": "About 24–28 hours with stops (Singapore, Manila or Brisbane)",
+      "bestPeriod": "May–October; September for the festivals",
+      "climate": "Humid tropical",
+      "plugs": "Type I, 240 V: an adapter is needed",
+      "driving": "Drive on the left; only with a driver",
+      "documents": "Passport and electronic visa. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Goroka Show",
+        "description": "The highland tribal festival.",
+        "search": "Goroka"
+      },
+      {
+        "name": "Sepik River",
+        "description": "Villages and spirit houses.",
+        "search": "Sepik"
+      },
+      {
+        "name": "Kokoda Track",
+        "description": "The historic trail.",
+        "search": "Kokoda Track"
+      },
+      {
+        "name": "Tufi",
+        "description": "Tropical fjords and diving.",
+        "search": "Tufi"
+      },
+      {
+        "name": "Rabaul",
+        "description": "Volcanoes and wrecks.",
+        "search": "Rabaul"
+      },
+      {
+        "name": "Mount Hagen",
+        "description": "The cultural show.",
+        "search": "Mount Hagen"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights are essential",
+      "Boats along the rivers",
+      "Organised tours"
+    ],
+    "food": [
+      "Mumu, earth-oven cooking",
+      "Sweet potatoes",
+      "Fish and coconut"
+    ],
+    "tips": [
+      "Travel with experienced operators",
+      "Take care in Port Moresby",
+      "Malaria prophylaxis"
+    ]
+  },
+  "SB": {
+    "tagline": "Second World War wrecks, lagoons and Pacific villages.",
+    "description": [
+      "The Solomon Islands are an archipelago with little tourism, unspoilt lagoons, traditional villages and some of the best wreck dive sites in the world.",
+      "Marovo Lagoon, one of the largest double-barrier lagoons, and the stilt villages of Langa Langa offer authentic experiences.",
+      "Guadalcanal preserves the Second World War battle sites.",
+      "For divers and travellers looking for authentic islands."
+    ],
+    "facts": {
+      "capital": "Honiara",
+      "languages": "English; Solomon Islands Pijin",
+      "currency": "Solomon Islands dollar (SBD)",
+      "timezone": "10 hours ahead of Italy (9 hours during Italian summer time)",
+      "flight": "With stops via Brisbane or Port Moresby",
+      "bestPeriod": "May–October",
+      "climate": "Humid tropical",
+      "plugs": "Type I and G, 220 V",
+      "driving": "Drive on the left",
+      "documents": "Passport; visitor's permit on arrival. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Marovo Lagoon",
+        "description": "The great double-barrier lagoon.",
+        "search": "Laguna di Marovo"
+      },
+      {
+        "name": "Guadalcanal",
+        "description": "The battle sites.",
+        "search": "Guadalcanal"
+      },
+      {
+        "name": "Gizo",
+        "description": "Wreck diving.",
+        "search": "Gizo"
+      },
+      {
+        "name": "Langa Langa",
+        "description": "Villages on artificial islands.",
+        "search": "Laguna di Langa Langa"
+      },
+      {
+        "name": "Rennell",
+        "description": "Lake Tegano.",
+        "search": "Rennell"
+      },
+      {
+        "name": "Honiara",
+        "description": "The capital and the market.",
+        "search": "Honiara"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights",
+      "Boats between the islands",
+      "Basic services"
+    ],
+    "food": [
+      "Fish and coconut",
+      "Taro and sweet potatoes",
+      "Tropical fruit"
+    ],
+    "tips": [
+      "Malaria prophylaxis",
+      "Limited infrastructure",
+      "Respect village property"
+    ]
+  },
+  "VU": {
+    "tagline": "Active volcanoes, vine-tower jumps and black and white sand beaches.",
+    "description": [
+      "Vanuatu is an archipelago of 83 Pacific islands with surprising nature and culture.",
+      "On the island of Tanna you can look into the crater of Mount Yasur up close, one of the most accessible active volcanoes in the world.",
+      "Pentecost is famous for the 'naghol', the ritual jump from wooden towers with vines tied to the ankles, forerunner of bungee jumping; Espiritu Santo offers blue holes and Champagne Beach.",
+      "Ideal for curious travellers and divers, often combined with Australia or New Caledonia."
+    ],
+    "facts": {
+      "capital": "Port Vila",
+      "languages": "Bislama, English and French",
+      "currency": "Vatu (VUV)",
+      "timezone": "10 hours ahead of Italy (9 hours during Italian summer time)",
+      "flight": "With stops via Australia or Fiji",
+      "bestPeriod": "May–October",
+      "climate": "Tropical; cyclones from November to April",
+      "plugs": "Type I, 220 V: an adapter is needed",
+      "driving": "Drive on the right",
+      "documents": "Passport valid for at least 6 months; usually no visa needed for tourism. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Mount Yasur",
+        "description": "Tanna's active crater.",
+        "search": "Yasur"
+      },
+      {
+        "name": "Champagne Beach",
+        "description": "Santo's white beach.",
+        "search": "Champagne Beach (Vanuatu)"
+      },
+      {
+        "name": "Espiritu Santo blue holes",
+        "description": "Turquoise freshwater pools.",
+        "search": "Espiritu Santo"
+      },
+      {
+        "name": "Pentecost",
+        "description": "The jump from vine towers.",
+        "search": "Pentecoste (Vanuatu)"
+      },
+      {
+        "name": "SS President Coolidge wreck",
+        "description": "One of the most famous wrecks.",
+        "search": "SS President Coolidge"
+      },
+      {
+        "name": "Port Vila",
+        "description": "The capital and the lagoon.",
+        "search": "Port Vila"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights between the islands",
+      "Taxis and minibuses",
+      "Boats"
+    ],
+    "food": [
+      "Lap lap, the national dish",
+      "Fish and coconut",
+      "Kava"
+    ],
+    "tips": [
+      "The naghol takes place between April and June",
+      "Malaria prophylaxis",
+      "Basic services on the smaller islands"
+    ]
+  },
+  "WS": {
+    "tagline": "Lagoons, natural pools and the heart of Polynesian culture.",
+    "description": [
+      "Samoa is the heart of Polynesian culture, where 'fa'a Samoa', the Samoan way, still guides daily life.",
+      "The To Sua Ocean Trench, a natural pool in a crater, the beaches of Lalomanu and the fale, open huts on the beach, are iconic images.",
+      "Savai'i, the big island, offers lava fields, blowholes and traditional villages.",
+      "Ideal for an authentic, relaxed stay, often combined with New Zealand or Fiji."
+    ],
+    "facts": {
+      "capital": "Apia",
+      "languages": "Samoan and English",
+      "currency": "Samoan tala (WST)",
+      "timezone": "12 hours ahead of Italy (11 hours during Italian summer time)",
+      "flight": "With stops via New Zealand, Australia or Fiji",
+      "bestPeriod": "May–October",
+      "climate": "Tropical; humid season from November to April",
+      "plugs": "Type I, 230 V: an adapter is needed",
+      "driving": "Drive on the left",
+      "documents": "Valid passport; entry permit on arrival. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "To Sua Ocean Trench",
+        "description": "The pool in the crater.",
+        "search": "To Sua Ocean Trench"
+      },
+      {
+        "name": "Lalomanu Beach",
+        "description": "Fale on the beach.",
+        "search": "Lalomanu"
+      },
+      {
+        "name": "Savai'i",
+        "description": "Lava fields and blowholes.",
+        "search": "Savai'i"
+      },
+      {
+        "name": "Alofaaga Blowholes",
+        "description": "Jets of water from the lava.",
+        "search": "Alofaaga Blowholes"
+      },
+      {
+        "name": "Robert Louis Stevenson Museum",
+        "description": "The writer's home.",
+        "search": "Vailima"
+      },
+      {
+        "name": "Papase'ea Sliding Rocks",
+        "description": "Natural slides.",
+        "search": "Papaseea Sliding Rocks"
+      }
+    ],
+    "gettingAround": [
+      "Hire car",
+      "Colourful buses",
+      "Ferry between Upolu and Savai'i"
+    ],
+    "food": [
+      "Oka, raw fish in coconut",
+      "Umu, the stone oven",
+      "Palusami"
+    ],
+    "tips": [
+      "Sunday is devoted to church and rest",
+      "Respect village rules",
+      "Covered clothing"
+    ]
+  },
+  "TO": {
+    "tagline": "Swimming with humpback whales in Polynesia's last kingdom.",
+    "description": [
+      "Tonga is the only kingdom in Polynesia and one of the best places in the world to swim with humpback whales, between July and October.",
+      "The Vava'u archipelago offers sheltered bays ideal for sailing, sea caves and uninhabited islands.",
+      "Tongatapu, the main island, has spectacular blowholes and the Ha'amonga 'a Maui trilithon.",
+      "For lovers of the sea and nature, 7–10 days."
+    ],
+    "facts": {
+      "capital": "Nuku'alofa",
+      "languages": "Tongan and English",
+      "currency": "Pa'anga (TOP)",
+      "timezone": "12 hours ahead of Italy (11 hours during Italian summer time)",
+      "flight": "With stops via New Zealand, Australia or Fiji",
+      "bestPeriod": "July–October for the whales",
+      "climate": "Tropical",
+      "plugs": "Type I, 240 V: an adapter is needed",
+      "driving": "Drive on the left",
+      "documents": "Valid passport; permit on arrival. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Vava'u",
+        "description": "Humpback whales and sailing.",
+        "search": "Vava'u"
+      },
+      {
+        "name": "Mapu'a 'a Vaea",
+        "description": "The blowholes of Tongatapu.",
+        "search": "Mapu'a 'a Vaea"
+      },
+      {
+        "name": "Ha'amonga 'a Maui",
+        "description": "The stone trilithon.",
+        "search": "Ha'amonga 'a Maui"
+      },
+      {
+        "name": "Swallows Cave",
+        "description": "A sea cave in Vava'u.",
+        "search": "Swallows Cave"
+      },
+      {
+        "name": "Ha'apai",
+        "description": "Remote, peaceful islands.",
+        "search": "Ha'apai"
+      },
+      {
+        "name": "Nuku'alofa",
+        "description": "The royal palace.",
+        "search": "Nuku'alofa"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights",
+      "Boats and ferries",
+      "Taxis"
+    ],
+    "food": [
+      "'Ota 'ika, raw fish",
+      "Lu pulu",
+      "Tropical fruit"
+    ],
+    "tips": [
+      "Almost everything is closed on Sunday",
+      "Whale excursions with licensed operators",
+      "Modest clothing"
+    ]
+  },
+  "CK": {
+    "tagline": "Aitutaki and Rarotonga: miniature turquoise lagoons in the Pacific.",
+    "description": [
+      "The Cook Islands are a small archipelago in free association with New Zealand, with spectacular lagoons and a relaxed Polynesian atmosphere.",
+      "Rarotonga, the main island, is surrounded by a lagoon and green mountains to explore on trails such as the Cross Island Track.",
+      "Aitutaki, with a lagoon considered among the most beautiful in the world and the islet of One Foot Island, is perfect for honeymoons.",
+      "Ideal for 7–10 days, often combined with New Zealand."
+    ],
+    "facts": {
+      "capital": "Avarua",
+      "languages": "English and Cook Islands Māori",
+      "currency": "New Zealand dollar (NZD)",
+      "timezone": "11 hours behind Italy (12 hours during Italian summer time)",
+      "flight": "Via Auckland",
+      "bestPeriod": "May–October",
+      "climate": "Tropical",
+      "plugs": "Type I, 240 V: an adapter is needed",
+      "driving": "Drive on the left; local licence for scooters",
+      "documents": "Valid passport. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Aitutaki Lagoon",
+        "description": "One of the most beautiful lagoons in the world.",
+        "search": "Aitutaki"
+      },
+      {
+        "name": "One Foot Island",
+        "description": "The islet with the post office.",
+        "search": "One Foot Island"
+      },
+      {
+        "name": "Rarotonga",
+        "description": "Lagoon and mountains.",
+        "search": "Rarotonga"
+      },
+      {
+        "name": "Muri Beach",
+        "description": "Lagoon and islets.",
+        "search": "Muri (Rarotonga)"
+      },
+      {
+        "name": "Cross Island Track",
+        "description": "The trail through the mountains.",
+        "search": "Te Rua Manga"
+      },
+      {
+        "name": "Avarua",
+        "description": "The Saturday market.",
+        "search": "Avarua"
+      }
+    ],
+    "gettingAround": [
+      "Scooters and the round-island bus on Rarotonga",
+      "Domestic flights to Aitutaki",
+      "Lagoon cruises"
+    ],
+    "food": [
+      "Ika mata, raw fish",
+      "Tropical fruit",
+      "Grilled fish"
+    ],
+    "tips": [
+      "High prices",
+      "No high-rises: an authentic atmosphere",
+      "Great for honeymoons"
+    ]
+  },
+  "GU": {
+    "tagline": "Pacific beaches, Chamorro culture and the history of the Pacific War.",
+    "description": [
+      "Guam is a United States territory in the Mariana Islands, a very popular destination for Japanese and Korean tourists.",
+      "Tumon Bay offers beaches and resorts, while Chamorro culture can be discovered in the villages and at festivals.",
+      "Second World War sites, viewpoints such as Two Lovers Point and diving complete the stay.",
+      "Useful as a stop on a trip to the western Pacific or Micronesia."
+    ],
+    "facts": {
+      "capital": "Hagåtña",
+      "languages": "English and Chamorro",
+      "currency": "US dollar (USD)",
+      "timezone": "9 hours ahead of Italy (8 hours during Italian summer time)",
+      "flight": "With stops in Asia (Tokyo, Seoul or Manila)",
+      "bestPeriod": "December–May",
+      "climate": "Tropical; typhoons from July to November",
+      "plugs": "Type A and B, 110 V: an adapter is needed",
+      "driving": "Drive on the right",
+      "documents": "US entry rules (Guam-CNMI programme or ESTA). Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Tumon Bay",
+        "description": "Beaches and resorts.",
+        "search": "Tumon"
+      },
+      {
+        "name": "Two Lovers Point",
+        "description": "The clifftop viewpoint.",
+        "search": "Two Lovers Point"
+      },
+      {
+        "name": "War in the Pacific National Historical Park",
+        "description": "The history of the war.",
+        "search": "War in the Pacific National Historical Park"
+      },
+      {
+        "name": "Cocos Island",
+        "description": "Islet and lagoon.",
+        "search": "Isola di Cocos (Guam)"
+      },
+      {
+        "name": "Hagåtña",
+        "description": "The capital and the Plaza de España.",
+        "search": "Hagåtña"
+      },
+      {
+        "name": "Fort Soledad",
+        "description": "The Spanish fort.",
+        "search": "Umatac"
+      }
+    ],
+    "gettingAround": [
+      "Hire car",
+      "Tourist buses",
+      "Taxis"
+    ],
+    "food": [
+      "Kelaguen",
+      "Chamorro red rice",
+      "Barbecue"
+    ],
+    "tips": [
+      "Check the US entry rules",
+      "Bear the typhoon season in mind",
+      "American prices"
+    ]
+  },
+  "PW": {
+    "tagline": "The Rock Islands and Jellyfish Lake: one of the planet's underwater paradises.",
+    "description": [
+      "Palau is a Micronesian archipelago famous for the Rock Islands, hundreds of mushroom-shaped limestone islets covered in vegetation, a UNESCO World Heritage Site.",
+      "Jellyfish Lake, where you swim among harmless jellyfish, and dive sites such as Blue Corner are world-famous.",
+      "Palau is a pioneer in ocean protection: visitors are asked to sign an environmental pledge.",
+      "Ideal for divers and sea lovers, 7–10 days."
+    ],
+    "facts": {
+      "capital": "Ngerulmud",
+      "languages": "Palauan and English",
+      "currency": "US dollar (USD)",
+      "timezone": "8 hours ahead of Italy (7 hours during Italian summer time)",
+      "flight": "With stops in Asia (Taipei, Seoul or Manila)",
+      "bestPeriod": "November–April",
+      "climate": "Humid tropical",
+      "plugs": "Type A and B, 120 V: an adapter is needed",
+      "driving": "Drive on the right",
+      "documents": "Valid passport; permit on arrival and environmental pledge. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Rock Islands",
+        "description": "Mushroom-shaped islets and lagoons.",
+        "search": "Rock Islands"
+      },
+      {
+        "name": "Jellyfish Lake",
+        "description": "Swimming among jellyfish.",
+        "search": "Jellyfish Lake"
+      },
+      {
+        "name": "Blue Corner",
+        "description": "One of the most famous dive sites.",
+        "search": "Palau"
+      },
+      {
+        "name": "Milky Way",
+        "description": "A lagoon with white mud.",
+        "search": "Rock Islands Southern Lagoon"
+      },
+      {
+        "name": "Ngardmau Falls",
+        "description": "The highest waterfalls in Micronesia.",
+        "search": "Cascate di Ngardmau"
+      },
+      {
+        "name": "Koror",
+        "description": "The main town.",
+        "search": "Koror"
+      }
+    ],
+    "gettingAround": [
+      "Boats to the Rock Islands",
+      "Hire car on Babeldaob",
+      "Taxis"
+    ],
+    "food": [
+      "Fish and seafood",
+      "Taro",
+      "Japanese and American influences"
+    ],
+    "tips": [
+      "A Rock Islands permit must be purchased",
+      "Reef-safe sun protection",
+      "Excellent for diving all year round"
+    ]
+  }
+}
