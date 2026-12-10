@@ -29,6 +29,7 @@ import {
   Rocket,
 } from "lucide-react";
 import ZefiroTripMenu from "@/components/ZefiroTripMenu";
+import ZefiroAutoAction from "@/components/ZefiroAutoAction";
 import ZefiroTripTools from "@/components/ZefiroTripTools";
 import TripEditWithZefiro from "@/components/TripEditWithZefiro";
 import GenerateWithZefiro from "@/app/dashboard/trips/new/GenerateWithZefiro";
@@ -356,6 +357,7 @@ export default async function TripDetailPage({
             <p className="text-xs text-[#cbd1d8]">{t("itineraryIntro")}</p>
           </div>
           <ZefiroTripMenu hasContent={hasContent} />
+          <ZefiroAutoAction />
           <GenerateWithZefiro
             clients={[]}
             promptStyles={(promptStyles as PromptStyle[]) || []}

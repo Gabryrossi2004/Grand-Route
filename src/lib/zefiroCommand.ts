@@ -44,11 +44,39 @@ export type ContactField = "phone" | "email" | "address" | "birth" | "fiscal" | 
 export type DayRef = { n: number } | { last: true } | { month: number; day: number };
 export type EntityHint = "client" | "supplier" | "trip" | null;
 
+export type Period = "today" | "tomorrow" | "week" | "month" | "nextMonth" | "upcoming" | "overdue";
+export type QueryKey =
+  | "departures" | "tripsDraft" | "tripsNoPrice" | "tripsPending" | "tripsChanges" | "tripFact" | "tripActs"
+  | "birthdays" | "docExpiry" | "ops" | "opsToConfirm" | "servicesToBook" | "payments" | "unreadMessages";
+export type TripFactField = "start" | "end" | "duration" | "price" | "assigned" | "code";
+export type ActKind = "volo" | "alloggio" | "transfer" | "treno" | "traghetto" | "crociera" | "ristorante";
+export type TripTool = "trip-translate" | "trip-review" | "trip-suggest" | "trip-checklist" | "trip-describe" | "trip-edit";
+
 export type Intent =
   | { kind: "page"; key: PageKey; href: string }
-  | { kind: "trip"; tripQuery: string; day: DayRef | null }
+  | { kind: "trip"; tripQuery: string; day: DayRef | null; list?: boolean }
+  | {
+      kind: "query";
+      q: QueryKey;
+      period: Period | null;
+      tripQuery: string;
+      field?: TripFactField;
+      act?: ActKind;
+      day?: DayRef | null;
+      months?: number;
+      docs?: "passport" | "idcard" | "all";
+      direction?: "incasso" | "pagamento" | null;
+    }
+  | { kind: "newClient"; name: string; phone: string | null; email: string | null }
+  | { kind: "duplicate"; tripQuery: string }
+  | { kind: "tripLink"; tripQuery: string }
+  | { kind: "confirmService"; query: string }
+  | { kind: "tripTool"; tool: TripTool; tripQuery: string }
+  | { kind: "newTripAi"; brief: string }
+  | { kind: "help"; question: string }
+  | { kind: "ai"; question: string; search?: Extract<Intent, { kind: "search" }> }
   | { kind: "contact"; field: ContactField | "all" | null; who: string; hint: EntityHint }
-  | { kind: "search"; query: string; hint: EntityHint; go: boolean }
+  | { kind: "search"; query: string; hint: EntityHint; go: boolean; category?: string; latest?: boolean }
   | { kind: "empty" };
 
 /** Minuscolo, senza accenti né punteggiatura: «Città» → «citta». */
@@ -85,6 +113,14 @@ const HINT_WORDS: Record<string, EntityHint> = {
 const CARD_WORDS = new Set(
   "anagrafica anagrafiche scheda schede dati dato profilo contatto contatti rubrica informazioni info dettagli dettaglio card profile details detail contact record file".split(" "),
 );
+// «cosa c'è il giorno 3»: si vuole l'elenco delle attività, non aprire la pagina
+const LIST_WORDS = new Set("cosa attivita programma elenca elenco lista activities activity schedule itinerary what whats list agenda".split(" "));
+const SUPPLIER_CATEGORY: Record<string, string> = {
+  trasporti: "trasporto", trasporto: "trasporto", autisti: "trasporto", autista: "trasporto", noleggio: "trasporto", transfer: "trasporto", transport: "trasporto", drivers: "trasporto",
+  alloggi: "alloggio", alloggio: "alloggio", hotel: "alloggio", strutture: "alloggio", accommodation: "alloggio", hotels: "alloggio",
+  guide: "attivita", escursioni: "attivita", esperienze: "attivita", attivita: "attivita", activities: "attivita", guides: "attivita", excursions: "attivita",
+  ristoranti: "ristorazione", ristorazione: "ristorazione", ristorante: "ristorazione", restaurants: "ristorazione", restaurant: "ristorazione",
+};
 const DAY_WORDS = new Set(["giorno", "giornata", "day"]);
 
 const FIELD_WORDS: Record<string, ContactField> = {
@@ -170,8 +206,8 @@ function matchPage(tokens: string[]): Intent | null {
   return null;
 }
 
-/** Il cuore: da una frase scritta a un'intenzione. */
-export function parseCommand(text: string): Intent {
+/** Il riconoscimento di base: pagine, giorno di un viaggio, dati di una persona, ricerca per nome. */
+function parseBasic(text: string): Intent {
   const raw = text.trim();
   if (!raw) return { kind: "empty" };
 
@@ -186,9 +222,10 @@ export function parseCommand(text: string): Intent {
     dayWord ?? (date && !isDataQuestion && (hadDayWord || afterDay.some((t) => t.length > 1)) ? { month: date.month, day: date.day } : null);
   if (day && (hadDayWord || date)) {
     const tripQuery = afterDay
-      .filter((t) => !FILLER.has(t) && !HINT_WORDS[t] && !LAST_WORDS.has(t) && !TITLES.has(t))
+      .filter((t) => !FILLER.has(t) && !HINT_WORDS[t] && !LAST_WORDS.has(t) && !TITLES.has(t) && !LIST_WORDS.has(t) && t.length > 1)
       .join(" ");
-    return { kind: "trip", tripQuery, day };
+    const wantsList = tokens.some((t) => LIST_WORDS.has(t));
+    return { kind: "trip", tripQuery, day, ...(wantsList ? { list: true } : {}) };
   }
 
   // 2) un dato di una persona (telefono, email…)
@@ -221,9 +258,14 @@ export function parseCommand(text: string): Intent {
   // 4) ricerca per nome
   let hint: EntityHint = null;
   for (const t of tokens) if (HINT_WORDS[t]) hint = HINT_WORDS[t];
-  const query = tokens.filter((t) => !FILLER.has(t) && !HINT_WORDS[t] && !TITLES.has(t)).join(" ");
-  if (!query) return { kind: "empty" };
-  return { kind: "search", query, hint, go: verbs };
+  const latest = tokens.some((t) => ["ultimo", "ultima", "last", "latest", "recente", "recent"].includes(t));
+  let category: string | undefined;
+  if (hint === "supplier") for (const t of tokens) if (SUPPLIER_CATEGORY[t]) category = SUPPLIER_CATEGORY[t];
+  const query = tokens
+    .filter((t) => !FILLER.has(t) && !HINT_WORDS[t] && !TITLES.has(t) && !(latest && ["ultimo", "ultima", "last", "latest", "recente", "recent"].includes(t)) && !(hint === "supplier" && SUPPLIER_CATEGORY[t]))
+    .join(" ");
+  if (!query && !category) return { kind: "empty" };
+  return { kind: "search", query, hint, go: verbs, ...(category ? { category } : {}), ...(latest && hint === "trip" ? { latest: true } : {}) };
 }
 
 // ——— Confronto tra parole (tollera accenti, parole a metà e piccoli errori di battitura) ———
@@ -269,4 +311,169 @@ export function matchScore(query: string, haystack: string): { score: number; fu
     sum += best;
   }
   return { score: sum / q.length, full: matched === q.length };
+}
+
+// ——— Livello superiore: azioni, elenchi (scadenze, servizi, pagamenti…), domande «come si fa» e domande libere ———
+
+const has = (tokens: string[], ...ws: string[]) => ws.some((w) => tokens.includes(w));
+const hasPhrase = (norm: string, ...ps: string[]) => ps.some((p) => norm.includes(p));
+
+const QUESTION_START = new Set("quali quanti quante quanto quanta chi che quando dove come perche cosa which how who what when where why whose".split(" "));
+// verbi e parole delle domande («quando parte», «quanti giorni dura»…): non fanno parte del nome del viaggio
+const NOISE = new Set("parte partono partenza partenze dura durata segue seguono occupa gestisce costa prezzo torna ritorna rientra finisce termina ora orario c ce ho devo fare giorni giorno day days volo voli treno".split(" "));
+const PERIOD_STOP = new Set(
+  "oggi today domani tomorrow questa questo settimana settimane week mese mesi month months prossimo prossima prossimi prossime next upcoming entro within scaduti scaduto scadute scadono overdue late ritardo".split(" "),
+);
+
+function detectPeriod(n: string, tokens: string[]): Period | null {
+  if (hasPhrase(n, "prossimo mese", "mese prossimo", "next month")) return "nextMonth";
+  if (hasPhrase(n, "questa settimana", "this week", "settimana") || has(tokens, "week")) return "week";
+  if (hasPhrase(n, "questo mese", "this month") || has(tokens, "mese", "month")) return "month";
+  if (has(tokens, "oggi", "today")) return "today";
+  if (has(tokens, "domani", "tomorrow")) return "tomorrow";
+  if (has(tokens, "scaduti", "scaduto", "scadute", "scaduta", "overdue", "late", "ritardo", "arretrati")) return "overdue";
+  if (has(tokens, "prossimi", "prossime", "prossimo", "prossima", "upcoming", "next", "imminenti", "vicini", "vicine")) return "upcoming";
+  return null;
+}
+
+const ACT_WORDS: Record<string, ActKind> = {
+  dormono: "alloggio", dormire: "alloggio", dorme: "alloggio", dormiamo: "alloggio", dormiranno: "alloggio", stay: "alloggio", stays: "alloggio", sleep: "alloggio", sleeping: "alloggio", accommodation: "alloggio",
+  volo: "volo", voli: "volo", flight: "volo", flights: "volo", aereo: "volo",
+  treno: "treno", treni: "treno", train: "treno", trains: "treno",
+  transfer: "transfer", transfers: "transfer",
+  traghetto: "traghetto", traghetti: "traghetto", ferry: "traghetto", ferries: "traghetto",
+  crociera: "crociera", cruise: "crociera",
+  ristorante: "ristorante", ristoranti: "ristorante", cena: "ristorante", cene: "ristorante", pranzo: "ristorante", restaurant: "ristorante", restaurants: "ristorante", dinner: "ristorante", lunch: "ristorante",
+};
+const STAY_WORDS = ["hotel", "alloggio", "alloggi", "albergo", "alberghi"];
+
+const TOOL_RULES: { tool: TripTool; test: (n: string, t: string[]) => boolean }[] = [
+  { tool: "trip-translate", test: (n, t) => has(t, "traduci", "tradurre", "traduzione", "translate", "translation") },
+  { tool: "trip-review", test: (n, t) => has(t, "controlla", "verifica", "revisiona", "controllare", "check", "review") && has(t, "viaggio", "itinerario", "trip", "itinerary") },
+  { tool: "trip-suggest", test: (n, t) => has(t, "suggerisci", "suggerimenti", "suggest", "suggestions", "consigliami") && has(t, "attivita", "idee", "activities", "ideas", "cosa") },
+  { tool: "trip-checklist", test: (n, t) => has(t, "checklist") },
+  { tool: "trip-describe", test: (n, t) => hasPhrase(n, "completa le descrizioni", "completa descrizioni", "scrivi le descrizioni", "complete the descriptions", "write the descriptions") },
+  { tool: "trip-edit", test: (n) => hasPhrase(n, "modifica con zefiro", "modifica il viaggio con", "edit with zefiro", "edit the trip with") },
+];
+
+const MONTHS_RE = /(?:entro|within|nei prossimi|in the next)?\s*(\d{1,2})\s*(?:mesi|mese|months|month)/;
+
+/** Il cuore: da una frase scritta a un'intenzione. */
+export function parseCommand(text: string): Intent {
+  const raw = text.trim();
+  if (!raw) return { kind: "empty" };
+  const n = norm(raw);
+  const tokens = n.split(" ").filter(Boolean);
+  const base = (extraDrop: (t: string) => boolean = () => false) =>
+    tokens.filter((t) => !FILLER.has(t) && !HINT_WORDS[t] && !TITLES.has(t) && !PERIOD_STOP.has(t) && !QUESTION_START.has(t) && !NOISE.has(t) && t.length > 1 && !extraDrop(t)).join(" ");
+
+  // — Azioni che scrivono (chiedono sempre conferma) —
+  const NEW = has(tokens, "nuovo", "nuova", "crea", "aggiungi", "aggiungere", "inserisci", "registra", "new", "add", "create");
+  if (NEW && has(tokens, "cliente", "client", "customer")) {
+    const lower = raw.toLowerCase();
+    const email = raw.match(/[\w.+-]+@[\w-]+\.[\w.-]+/)?.[0] ?? null;
+    const phone = raw.replace(email ?? "", " ").match(/\+?\d[\d\s().-]{6,}\d/)?.[0]?.replace(/\s+/g, " ").trim() ?? null;
+    const afterWord = lower.split(/\b(?:cliente|client|customer)\b/)[1] ?? "";
+    let name = raw.slice(raw.length - afterWord.length);
+    name = name
+      .replace(email ?? "\u0000", " ")
+      .replace(phone ?? "\u0000", " ")
+      .replace(/\b(?:telefono|tel|cellulare|cell|numero|phone|mobile|number|email|e-mail|mail|chiamato|chiamata|di nome|named|called|con|with)\b/gi, " ")
+      .replace(/[,:;]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (name.length >= 2 && /[a-zà-ÿ]/i.test(name)) return { kind: "newClient", name: name.slice(0, 120), phone, email };
+  }
+  if (has(tokens, "duplica", "duplicare", "clona", "duplicate", "clone") || (has(tokens, "copia", "copy") && has(tokens, "viaggio", "trip", "itinerario", "itinerary") && !has(tokens, "link"))) {
+    const q = base((t) => has([t], "duplica", "duplicare", "clona", "duplicate", "clone", "copia", "copy"));
+    return { kind: "duplicate", tripQuery: q };
+  }
+  if (has(tokens, "link", "collegamento", "url") && !has(tokens, "invito", "inviti", "invite", "invites", "referral")) {
+    return { kind: "tripLink", tripQuery: base((t) => has([t], "link", "collegamento", "url", "copia", "copy", "pubblico", "public", "mandami", "manda", "dammi", "send", "share", "condividi", "mostrami", "show")) };
+  }
+  if (has(tokens, "segna", "segnare", "imposta", "metti", "set", "mark") && has(tokens, "servizio", "servizi", "service", "services") && has(tokens, "confermato", "confermati", "confirmed")) {
+    return { kind: "confirmService", query: base((t) => has([t], "segna", "segnare", "imposta", "metti", "set", "mark", "servizio", "servizi", "service", "services", "confermato", "confermati", "confirmed", "come", "as", "to")) };
+  }
+  for (const rule of TOOL_RULES) {
+    if (rule.test(n, tokens)) {
+      return { kind: "tripTool", tool: rule.tool, tripQuery: base((t) => has([t], "traduci", "tradurre", "traduzione", "translate", "translation", "controlla", "verifica", "revisiona", "controllare", "check", "review", "suggerisci", "suggerimenti", "suggest", "suggestions", "attivita", "idee", "activities", "ideas", "checklist", "modifica", "edit", "zefiro", "completa", "descrizioni", "descriptions", "inglese", "english")) };
+    }
+  }
+  // «Crea un viaggio di 7 giorni in Sicilia per due persone»: troppo ricco per una pagina → Zefiro con AI
+  if (has(tokens, "crea", "creami", "genera", "generami", "organizza", "organizzami", "pianifica", "progetta", "create", "generate", "plan", "make", "build") && has(tokens, "viaggio", "itinerario", "trip", "itinerary") && tokens.length >= 6) {
+    return { kind: "newTripAi", brief: raw.slice(0, 600) };
+  }
+
+  // — Elenchi e ricerche sui dati (senza AI) —
+  const period = detectPeriod(n, tokens);
+  const departWords = has(tokens, "parte", "partono", "partenza", "partenze", "partiranno", "parto", "depart", "departs", "departing", "departure", "departures", "leaving", "leave", "leaves");
+  const core = base();
+  if (departWords) {
+    if (has(tokens, "quando", "when") && core) return { kind: "query", q: "tripFact", field: "start", period: null, tripQuery: core };
+    return { kind: "query", q: "departures", period: period ?? "upcoming", tripQuery: "" };
+  }
+  if (has(tokens, "quando", "when") && has(tokens, "torna", "ritorna", "rientra", "rientro", "finisce", "termina", "returns", "return", "ends", "end", "back") && core) return { kind: "query", q: "tripFact", field: "end", period: null, tripQuery: core };
+  if (hasPhrase(n, "quanti giorni", "quanto dura", "durata", "how long", "how many days", "duration") && !has(tokens, "clienti")) return { kind: "query", q: "tripFact", field: "duration", period: null, tripQuery: core };
+  if (hasPhrase(n, "chi segue", "chi si occupa", "chi gestisce", "responsabile", "who follows", "who is handling", "assigned to", "who handles")) return { kind: "query", q: "tripFact", field: "assigned", period: null, tripQuery: core };
+  if (hasPhrase(n, "senza prezzo", "without price", "no price", "prezzo mancante", "senza tariffa")) return { kind: "query", q: "tripsNoPrice", period: null, tripQuery: "" };
+  if (hasPhrase(n, "quanto costa", "qual e il prezzo", "prezzo del", "prezzo di", "how much", "price of", "cost of") && core) return { kind: "query", q: "tripFact", field: "price", period: null, tripQuery: core };
+  if (has(tokens, "bozza", "bozze", "draft", "drafts", "unpublished") || hasPhrase(n, "non pubblicati", "non pubblicato", "not published")) return { kind: "query", q: "tripsDraft", period: null, tripQuery: "" };
+  if (hasPhrase(n, "in attesa", "da approvare", "waiting for approval", "awaiting approval", "pending approval", "da far approvare")) return { kind: "query", q: "tripsPending", period: null, tripQuery: "" };
+  if (hasPhrase(n, "richieste di modifica", "modifiche richieste", "change requests", "changes requested", "chiesto modifiche")) return { kind: "query", q: "tripsChanges", period: null, tripQuery: "" };
+
+  // compleanni (senza un nome: con un nome è «compleanno di Mario»)
+  if (
+    has(tokens, "compleanni", "birthdays") ||
+    hasPhrase(n, "compie gli anni", "compiono gli anni", "compie anni", "compiono anni", "fa gli anni", "fanno gli anni", "turns", "have a birthday", "has a birthday") ||
+    (has(tokens, "compleanno", "birthday") && (!core.replace(/compleanno|birthday/g, "").trim() || (period && hasPhrase(n, "chi ", "who ", "quali", "which")))) 
+  ) {
+    return { kind: "query", q: "birthdays", period: period ?? "month", tripQuery: "" };
+  }
+  // scadenze dei documenti
+  if (has(tokens, "scadenza", "scadenze", "scade", "scadono", "scadenti", "scaduti", "scaduto", "scaduta", "scadute", "expire", "expires", "expiring", "expiry", "expired") && has(tokens, "passaporto", "passaporti", "passport", "passports", "documento", "documenti", "documents", "identita", "carta", "id")) {
+    const m = n.match(MONTHS_RE);
+    return {
+      kind: "query", q: "docExpiry", period: period === "overdue" ? "overdue" : null, tripQuery: "", months: m ? Math.min(60, Number(m[1])) : 6,
+      docs: has(tokens, "passaporto", "passaporti", "passport", "passports") ? "passport" : has(tokens, "identita", "carta", "id") && !has(tokens, "documenti", "documents") ? "idcard" : "all",
+    };
+  }
+  // messaggi non letti
+  if (has(tokens, "messaggi", "messaggio", "messages", "message", "chat") && has(tokens, "letti", "leggere", "nuovi", "unread", "new", "risposto", "pending")) return { kind: "query", q: "unreadMessages", period: null, tripQuery: "" };
+  // pagamenti
+  const payWords = has(tokens, "pagamenti", "pagamento", "incassi", "incasso", "incassare", "pagare", "payments", "payment", "collect", "receivable", "payable", "dovuti", "saldo", "saldi", "acconti", "acconto");
+  if (payWords) {
+    const direction = has(tokens, "incassare", "incassi", "incasso", "collect", "receivable", "clienti") ? "incasso" : has(tokens, "pagare", "payable", "fornitori") ? "pagamento" : null;
+    return { kind: "query", q: "payments", period: period ?? "overdue", tripQuery: "", direction };
+  }
+  // servizi dell'operativo
+  const serviceWords = has(tokens, "servizi", "servizio", "services", "service", "operativo");
+  if (serviceWords && hasPhrase(n, "da prenotare", "to book", "da richiedere", "non prenotati")) return { kind: "query", q: "servicesToBook", period: null, tripQuery: "" };
+  if (serviceWords && hasPhrase(n, "da confermare", "non confermati", "non confermato", "unconfirmed", "to confirm", "not confirmed")) return { kind: "query", q: "opsToConfirm", period: null, tripQuery: "" };
+  if (serviceWords && period && period !== "overdue") return { kind: "query", q: "ops", period, tripQuery: "" };
+  if (has(tokens, "cosa", "what", "agenda") && has(tokens, "oggi", "today", "domani", "tomorrow") && has(tokens, "fare", "do", "devo", "have", "programma", "schedule", "c", "ho")) return { kind: "query", q: "ops", period: period ?? "today", tripQuery: "" };
+  // attività di un certo tipo dentro un viaggio (volo, hotel, treno…)
+  const actFromWord = tokens.map((t) => ACT_WORDS[t]).find(Boolean);
+  const stay = has(tokens, ...STAY_WORDS) && has(tokens, "dove", "quale", "quali", "where", "which", "elenca", "lista", "list", "nome", "name");
+  if ((actFromWord || stay) && !has(tokens, "fornitore", "fornitori", "supplier", "suppliers", "cliente", "clienti")) {
+    const act: ActKind = (stay ? "alloggio" : actFromWord) as ActKind;
+    const withoutDay = takeDay(tokens);
+    const dropDay = new Set(tokens.filter((t) => !withoutDay.rest.includes(t)));
+    const q = base((t) => !!ACT_WORDS[t] || STAY_WORDS.includes(t) || dropDay.has(t) || has([t], "dove", "quale", "quali", "where", "which", "ora", "orario", "dormono", "nome", "name", "elenca", "lista", "list", "che", "a"));
+    return { kind: "query", q: "tripActs", act, period: null, tripQuery: q, day: withoutDay.day };
+  }
+
+  // — Il riconoscimento di base —
+  const basic = parseBasic(raw);
+  if (basic.kind === "page" || basic.kind === "trip" || basic.kind === "contact") return basic;
+
+  // «come si fa a…»: domande sul funzionamento del sito
+  const HOW_TO_SECOND = new Set(["si", "faccio", "posso", "devo", "fare", "funziona", "do", "can", "to", "does", "should"]);
+  if (((tokens[0] === "come" || tokens[0] === "how") && HOW_TO_SECOND.has(tokens[1] ?? "") || hasPhrase(n, "dove si", "dove posso", "where do i", "where can i", "come si", "how do i", "how can i", "how to")) && tokens.length >= 3) {
+    return { kind: "help", question: raw.slice(0, 400) };
+  }
+  // domande e frasi lunghe: niente nome da cercare → Zefiro con AI (dopo aver provato senza)
+  const sentence = tokens.length >= 4 || raw.includes("?") || QUESTION_START.has(tokens[0] ?? "");
+  if (basic.kind === "search" && !sentence) return basic;
+  if (sentence && tokens.length >= 2) return { kind: "ai", question: raw.slice(0, 500), ...(basic.kind === "search" ? { search: basic } : {}) };
+  return basic;
 }

@@ -98,10 +98,17 @@ export default function GenerateWithZefiro({
       }
     };
     window.addEventListener(ZEFIRO_ACTION_EVENT, onAction);
-    const param = !trip ? new URLSearchParams(window.location.search).get("zefiro") : null;
+    const params = !trip ? new URLSearchParams(window.location.search) : null;
+    const param = params?.get("zefiro") ?? null;
+    // la barra di Zefiro può portare qui con la descrizione già scritta («?brief=…»)
+    const preset = param === "genera" ? (params?.get("brief") ?? "").trim().slice(0, 600) : "";
     const timer = param
       ? window.setTimeout(() => {
           resetAll(param === "proposte" ? "browse" : param === "genera" ? "brief" : "choose");
+          if (preset) {
+            setBriefMode("free");
+            setBriefText(preset);
+          }
           setOpen(true);
         }, 0)
       : null;

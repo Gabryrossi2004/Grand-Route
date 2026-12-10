@@ -1,0 +1,31 @@
+import type { ContactField } from "@/lib/zefiroCommand";
+
+// Cosa risponde la barra di Zefiro (tipi condivisi tra server e schermo)
+export type PersonCard = {
+  id: string;
+  type: "client" | "supplier";
+  name: string;
+  href: string;
+  values: Partial<Record<ContactField, string | null>>;
+};
+export type Choice = { type: "trip" | "client" | "supplier"; label: string; href: string; sub?: string; date?: string | null };
+export type ListRow = { label: string; sub?: string; href?: string; tag?: string; tone?: "alert" | "ok" };
+
+export type CommandResult =
+  | { kind: "go"; href: string; label: string; day?: number; ai?: boolean }
+  | { kind: "people"; field: ContactField | "all" | null; people: PersonCard[]; approx?: boolean }
+  | { kind: "choices"; items: Choice[]; day?: number; approx?: boolean }
+  // elenco di risultati (viaggi in partenza, scadenze, servizi…)
+  | { kind: "list"; title: string; rows: ListRow[]; more?: number; empty?: string }
+  // risposta in una frase (e magari qualche riga di appoggio); ai = scritta dall'AI
+  | { kind: "answer"; text: string; rows?: ListRow[]; ai?: boolean; href?: string }
+  // un'azione che modifica i dati: si esegue solo dopo il consenso
+  | { kind: "confirm"; payload: ConfirmPayload; title: string; lines: string[]; confirmLabel: string }
+  | { kind: "done"; text: string; href?: string }
+  | { kind: "copy"; label: string; path: string; note?: string }
+  | { kind: "none"; reason: "noTrip" | "noPerson" | "noMatch" | "dayOutOfRange" | "signedOut" | "error" | "aiLimit" | "aiOff"; days?: number; message?: string };
+
+export type ConfirmPayload =
+  | { type: "newClient"; name: string; phone: string | null; email: string | null }
+  | { type: "duplicate"; tripId: string }
+  | { type: "confirmService"; ids: string[] };

@@ -1,25 +1,27 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
+import { areaHosts, areaHref } from "@/lib/areas";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 import { companyIdOf } from "@/lib/team";
-import { APPROX_MIN, matchScore, parseCommand, type ContactField, type EntityHint } from "@/lib/zefiroCommand";
+import { getProTexts } from "@/lib/i18n/server";
+import { decryptField } from "@/lib/encryption";
+import { romeToday } from "@/lib/destinationInfo";
+import { countryNameIn, nameItOfCode } from "@/lib/geo/countryCodes";
+import { ZCMD_TEXTS } from "@/components/zefiroCommand.texts";
+import type { Choice, CommandResult, ConfirmPayload, PersonCard } from "@/lib/zefiroTypes";
+import { APPROX_MIN, matchScore, parseCommand, type ContactField, type EntityHint, type Intent } from "@/lib/zefiroCommand";
+import { pickTrip, runQuery, tripActivities, type QueryCtx } from "@/lib/zefiroQueries";
+import { askZefiroAgent } from "@/lib/zefiroAgent";
+import { askHelp } from "@/lib/actions/help";
+import { setOpsStatus } from "@/lib/actions/opsSheet";
+import { duplicateTripAsVariant } from "@/app/dashboard/trips/[id]/actions";
 
 // La barra di Zefiro, lato dati: cerca nelle anagrafiche e nei viaggi dell'agenzia.
 // NESSUNA intelligenza artificiale: solo letture del database (con i permessi dell'utente), quindi costo AI zero.
 
-export type PersonCard = {
-  id: string;
-  type: "client" | "supplier";
-  name: string;
-  href: string;
-  values: Partial<Record<ContactField, string | null>>;
-};
-export type Choice = { type: "trip" | "client" | "supplier"; label: string; href: string; sub?: string; date?: string | null };
-export type CommandResult =
-  | { kind: "go"; href: string; label: string; day?: number }
-  | { kind: "people"; field: ContactField | "all" | null; people: PersonCard[]; approx?: boolean }
-  | { kind: "choices"; items: Choice[]; day?: number; approx?: boolean }
-  | { kind: "none"; reason: "noTrip" | "noPerson" | "noMatch" | "dayOutOfRange" | "signedOut" | "error"; days?: number };
+export type { PersonCard, Choice, CommandResult, ListRow, ConfirmPayload } from "@/lib/zefiroTypes";
 
 type TripRow = { id: string; title: string; destination: string | null; start_date: string | null; client_id: string | null };
 
@@ -44,14 +46,21 @@ async function loadTrips(supabase: Awaited<ReturnType<typeof createClient>>, com
   return { trips: ((trips as TripRow[]) ?? []).map((t) => ({ ...t, clientName: t.client_id ? clientName.get(t.client_id) ?? "" : "" })) };
 }
 
-export async function runZefiroCommand(text: string, currentTripId: string | null): Promise<CommandResult> {
+// I campi sensibili dei clienti sono cifrati nel database: si leggono sempre decifrati (e mai nella parte AI).
+const plain = (value: string | null | undefined): string | null => {
+  if (!value) return null;
   try {
-    const user = await getCachedUser();
-    if (!user) return { kind: "none", reason: "signedOut" };
-    const supabase = await createClient();
-    const companyId = await companyIdOf(user.id);
-    const intent = parseCommand(text);
+    return decryptField(value) || null;
+  } catch {
+    return null;
+  }
+};
 
+type Supa = Awaited<ReturnType<typeof createClient>>;
+
+// Le ricerche «classiche» (pagine, giorno di un viaggio, contatti, ricerca per nome): nessuna AI
+async function basic(intent: Intent, supabase: Supa, companyId: string, currentTripId: string | null): Promise<CommandResult> {
+  {
     // ——— Un giorno di un viaggio ———
     if (intent.kind === "trip") {
       let candidates: { id: string; title: string; start_date: string | null; ambiguous?: boolean }[] = [];
@@ -112,8 +121,8 @@ export async function runZefiroCommand(text: string, currentTripId: string | nul
         const people: { score: number; card: PersonCard }[] = [];
         for (const { row, score } of rank((clientRows as Record<string, string | null>[]) ?? [], intent.who, (c) => c.full_name ?? "", approx)) {
           const all: Record<ContactField, string | null> = {
-            phone: row.phone, email: row.email, address: row.residence_address, birth: row.date_of_birth,
-            fiscal: row.fiscal_code, passport: row.passport_number, idcard: row.id_card_number, notes: row.notes,
+            phone: row.phone, email: row.email, address: plain(row.residence_address), birth: plain(row.date_of_birth),
+            fiscal: plain(row.fiscal_code), passport: plain(row.passport_number), idcard: plain(row.id_card_number), notes: row.notes,
           };
           // tutta l'anagrafica: si mostrano i dati presenti (telefono ed email sempre)
           const fields = wanted.filter((f) => intent.field !== "all" || all[f] || f === "phone" || f === "email");
@@ -142,20 +151,38 @@ export async function runZefiroCommand(text: string, currentTripId: string | nul
       const tripData = hint !== "client" && hint !== "supplier" ? (await loadTrips(supabase, companyId)).trips : [];
       const [{ data: clientRows }, { data: supplierRows }] = await Promise.all([
         hint !== "trip" && hint !== "supplier" ? supabase.from("clients").select("id, full_name, phone, email").eq("owner_id", companyId).limit(5000) : Promise.resolve({ data: [] }),
-        hint !== "trip" && hint !== "client" ? supabase.from("suppliers").select("id, full_name, phone, email").eq("owner_id", companyId).limit(3000) : Promise.resolve({ data: [] }),
+        hint !== "trip" && hint !== "client"
+          ? supabase.from("suppliers").select("id, full_name, phone, email, category, countries").eq("owner_id", companyId).limit(3000)
+          : Promise.resolve({ data: [] }),
       ]);
+      type SupplierRow = { id: string; full_name: string; phone: string | null; email: string | null; category?: string | null; countries?: string[] | null };
+      // nome + paesi (in italiano e in inglese): «fornitori in Giappone» trova anche chi lavora lì
+      const supplierHay = (row: SupplierRow) => `${row.full_name} ${(row.countries ?? []).map((c) => `${nameItOfCode(c)} ${countryNameIn(c, "en")}`).join(" ")}`;
       const collect = (approx: boolean) => {
-        const found: { score: number; item: Choice }[] = [];
+        const found: { score: number; item: Choice; date?: string | null }[] = [];
         for (const { row, score } of rank(tripData, intent.query, (t) => `${t.title} ${t.destination ?? ""} ${t.clientName}`, approx)) {
-          found.push({ score, item: { type: "trip", label: row.title, href: `/dashboard/trips/${row.id}`, sub: row.clientName || row.destination || undefined, date: row.start_date } });
+          found.push({ score, date: row.start_date, item: { type: "trip", label: row.title, href: `/dashboard/trips/${row.id}`, sub: row.clientName || row.destination || undefined, date: row.start_date } });
         }
         for (const { row, score } of rank((clientRows as Record<string, string | null>[]) ?? [], intent.query, (c) => c.full_name ?? "", approx)) {
           found.push({ score, item: { type: "client", label: row.full_name as string, href: `/dashboard/clients/${row.id}`, sub: row.phone || row.email || undefined } });
         }
-        for (const { row, score } of rank((supplierRows as Record<string, string | null>[]) ?? [], intent.query, (s) => s.full_name ?? "", approx)) {
-          found.push({ score, item: { type: "supplier", label: row.full_name as string, href: "/dashboard/suppliers", sub: row.phone || row.email || undefined } });
+        let suppliers = (supplierRows as SupplierRow[]) ?? [];
+        if (intent.category) suppliers = suppliers.filter((s) => s.category === intent.category);
+        const ranked = intent.query
+          ? rank(suppliers, intent.query, supplierHay, approx)
+          : approx
+            ? []
+            : suppliers.map((row) => ({ row, score: 1 }));
+        for (const { row, score } of ranked) {
+          found.push({ score, item: { type: "supplier", label: row.full_name, href: "/dashboard/suppliers", sub: row.phone || row.email || undefined } });
         }
-        return found.sort((a, b) => b.score - a.score).slice(0, MAX_ITEMS).map((f) => f.item);
+        found.sort((a, b) => b.score - a.score);
+        // «l'ultimo viaggio di…»: solo il viaggio più recente tra quelli trovati
+        if (intent.latest) {
+          const trips = found.filter((f) => f.item.type === "trip").sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
+          return trips.slice(0, 1).map((f) => f.item);
+        }
+        return found.slice(0, MAX_ITEMS).map((f) => f.item);
       };
       let items = collect(false);
       let approx = false;
@@ -164,13 +191,176 @@ export async function runZefiroCommand(text: string, currentTripId: string | nul
         approx = items.length > 0;
       }
       if (!items.length) return { kind: "none", reason: "noMatch" };
-      // un solo risultato e un «vai a…» esplicito: ci si porta subito
-      if (items.length === 1 && intent.go && !approx) return { kind: "go", href: items[0].href, label: items[0].label };
+      // un solo risultato e un «vai a…» esplicito (o «l'ultimo viaggio di…»): ci si porta subito
+      if (items.length === 1 && (intent.go || intent.latest) && !approx) return { kind: "go", href: items[0].href, label: items[0].label };
       return { kind: "choices", items, approx };
     }
 
     return { kind: "none", reason: "noMatch" };
-  } catch {
+  }
+}
+
+
+// ——— Il punto d'ingresso della barra ———
+const TRIP_TOOL_PATH = (id: string, tool: string) => `/dashboard/trips/${id}?zefiro=${tool}`;
+
+export async function runZefiroCommand(text: string, currentTripId: string | null): Promise<CommandResult> {
+  try {
+    const user = await getCachedUser();
+    if (!user) return { kind: "none", reason: "signedOut" };
+    const supabase = await createClient();
+    const companyId = await companyIdOf(user.id);
+    const { t, lang, locale } = await getProTexts(ZCMD_TEXTS);
+    const ctx: QueryCtx = { supabase, companyId, lang, locale, t, currentTripId };
+    const intent = parseCommand(text);
+    const today = romeToday();
+
+    switch (intent.kind) {
+      case "query":
+        return await runQuery(ctx, intent);
+
+      case "trip":
+        if (intent.list) return await tripActivities(ctx, intent.tripQuery, { day: intent.day });
+        return await basic(intent, supabase, companyId, currentTripId);
+
+      // ——— azioni che modificano i dati: si mostra cosa succederà e si aspetta il consenso ———
+      case "newClient": {
+        const name = intent.name.trim();
+        if (!name) return { kind: "none", reason: "noMatch" };
+        const { data } = await supabase.from("clients").select("id, full_name").eq("owner_id", companyId).limit(5000);
+        const similar = ((data as { id: string; full_name: string }[]) ?? [])
+          .map((c) => ({ c, ...matchScore(name, c.full_name) }))
+          .filter((r) => r.full)
+          .slice(0, 3)
+          .map((r) => r.c.full_name);
+        const lines = [t("cName", { v: name }), ...(intent.phone ? [t("cPhone", { v: intent.phone })] : []), ...(intent.email ? [t("cEmail", { v: intent.email })] : []), ...(similar.length ? [t("cSimilar", { names: similar.join(", ") })] : [])];
+        return { kind: "confirm", payload: { type: "newClient", name, phone: intent.phone, email: intent.email }, title: t("cNewClientTitle"), lines, confirmLabel: t("cNewClientBtn") };
+      }
+      case "duplicate": {
+        const picked = await pickTrip(ctx, intent.tripQuery);
+        if ("choices" in picked) return { kind: "choices", items: picked.choices };
+        if ("none" in picked) return { kind: "none", reason: "noTrip" };
+        return { kind: "confirm", payload: { type: "duplicate", tripId: picked.trip.id }, title: t("cDuplicateTitle", { trip: picked.trip.title }), lines: [t("cDuplicateLine", { trip: picked.trip.title })], confirmLabel: t("cDuplicateBtn") };
+      }
+      case "confirmService": {
+        const { data } = await supabase.from("ops_rows").select("id, service_date, client, supplier, service").eq("owner_id", companyId).eq("status", "da_confermare").gte("service_date", today).order("service_date", { ascending: true }).limit(200);
+        const rows = ((data as { id: string; service_date: string; client: string; supplier: string; service: string }[]) ?? [])
+          .map((r) => ({ r, ...matchScore(intent.query, `${r.service} ${r.supplier} ${r.client}`) }))
+          .filter((x) => !intent.query || x.full)
+          .slice(0, 20);
+        if (!rows.length) return { kind: "none", reason: "noMatch", message: t("noService") };
+        return {
+          kind: "confirm",
+          payload: { type: "confirmService", ids: rows.map((x) => x.r.id) },
+          title: t("cServiceTitle", { n: rows.length }),
+          lines: rows.slice(0, 6).map((x) => [x.r.service || x.r.supplier, x.r.service_date, x.r.client].filter(Boolean).join(" · ")),
+          confirmLabel: t("cServiceBtn"),
+        };
+      }
+      case "tripLink": {
+        const picked = await pickTrip(ctx, intent.tripQuery);
+        if ("choices" in picked) return { kind: "choices", items: picked.choices };
+        if ("none" in picked) return { kind: "none", reason: "noTrip" };
+        const slug = (picked.trip as { public_slug?: string | null }).public_slug;
+        if (!slug) return { kind: "none", reason: "noTrip" };
+        const host = (await headers()).get("host");
+        const url = areaHosts() ? areaHref("client", `/t/${slug}`) : `${host?.includes("localhost") ? "http" : "https"}://${host}/t/${slug}`;
+        return { kind: "copy", label: t("tripLinkTitle", { trip: picked.trip.title }), path: url, note: picked.trip.is_published ? undefined : t("tripLinkDraft") };
+      }
+
+      // ——— strumenti di Zefiro (AI): si apre la schermata giusta, la stellina avvisa che userà l'AI ———
+      case "tripTool": {
+        const picked = await pickTrip(ctx, intent.tripQuery);
+        if ("choices" in picked) return { kind: "choices", items: picked.choices.map((c) => ({ ...c, href: `${c.href}?zefiro=${intent.tool}` })) };
+        if ("none" in picked) return { kind: "none", reason: "noTrip" };
+        return { kind: "go", href: TRIP_TOOL_PATH(picked.trip.id, intent.tool), label: t("aiOpenTool", { trip: picked.trip.title }), ai: true };
+      }
+      case "newTripAi":
+        return { kind: "go", href: `/dashboard/trips/new?zefiro=genera&brief=${encodeURIComponent(intent.brief)}`, label: t("aiOpenNewTrip"), ai: true };
+
+      // ——— «come si fa…?»: prima le risposte già date dal team, poi il manuale con l'AI ———
+      case "help": {
+        const res = await askHelp({ question: intent.question, page: null, context: "zefiro-bar" });
+        if (!res.ok) return { kind: "none", reason: "error" };
+        if (res.answer) return { kind: "answer", text: res.answer, ai: res.source === "ai" };
+        return { kind: "answer", text: t("helpForwarded") };
+      }
+
+      // ——— domande libere: prima la ricerca normale, poi (solo se serve) l'AI ———
+      case "ai": {
+        if (intent.search) {
+          const found = await basic(intent.search, supabase, companyId, currentTripId);
+          if (found.kind === "choices" && !found.approx) return found;
+        }
+        return await askAi(ctx, intent.question, today);
+      }
+
+      default: {
+        const result = await basic(intent, supabase, companyId, currentTripId);
+        // frase lunga che non corrisponde a nulla: meglio provare con l'AI che rispondere «non trovo»
+        if (result.kind === "none" && (result.reason === "noMatch" || result.reason === "noPerson" || result.reason === "noTrip") && text.trim().split(/\s+/).length >= 4) {
+          return await askAi(ctx, text.trim().slice(0, 500), today);
+        }
+        return result;
+      }
+    }
+  } catch (error) {
+    // il redirect di Next non è un errore
+    if (error && typeof error === "object" && "digest" in error && String((error as { digest: unknown }).digest).startsWith("NEXT_REDIRECT")) throw error;
+    console.error("[zefiro-bar]", error);
+    return { kind: "none", reason: "error" };
+  }
+}
+
+async function askAi(ctx: QueryCtx, question: string, today: string): Promise<CommandResult> {
+  const res = await askZefiroAgent(ctx, question, today);
+  if (!res.ok) return { kind: "none", reason: res.reason === "error" ? "error" : res.reason, message: res.reason === "error" ? ctx.t("aiNoAnswer") : undefined };
+  return { kind: "answer", text: res.text, rows: res.rows.length ? res.rows : undefined, ai: true };
+}
+
+// ——— Esecuzione delle azioni confermate ———
+export async function confirmZefiroAction(payload: ConfirmPayload): Promise<CommandResult> {
+  try {
+    const user = await getCachedUser();
+    if (!user) return { kind: "none", reason: "signedOut" };
+    const supabase = await createClient();
+    const companyId = await companyIdOf(user.id);
+    const { t } = await getProTexts(ZCMD_TEXTS);
+    const err: CommandResult = { kind: "none", reason: "error", message: t("errAction") };
+
+    if (payload.type === "newClient") {
+      const name = String(payload.name ?? "").replace(/\s+/g, " ").trim().slice(0, 200);
+      if (!name) return err;
+      const phone = payload.phone ? String(payload.phone).trim().slice(0, 60) : null;
+      const email = payload.email ? String(payload.email).trim().slice(0, 200) : null;
+      const { data, error } = await supabase.from("clients").insert({ owner_id: companyId, full_name: name, phone, email }).select("id").single();
+      if (error || !data) {
+        console.error("[zefiro-bar] nuovo cliente", error?.message);
+        return err;
+      }
+      revalidatePath("/dashboard/clients");
+      return { kind: "done", text: t("doneClient"), href: `/dashboard/clients/${(data as { id: string }).id}` };
+    }
+
+    if (payload.type === "duplicate") {
+      const { data } = await supabase.from("trips").select("id").eq("id", String(payload.tripId)).eq("owner_id", companyId).maybeSingle();
+      if (!data) return err;
+      // finisce con un redirect alla copia: non va intercettato
+      await duplicateTripAsVariant((data as { id: string }).id);
+      return { kind: "done", text: "" };
+    }
+
+    if (payload.type === "confirmService") {
+      const ids = Array.isArray(payload.ids) ? payload.ids.filter((x) => typeof x === "string").slice(0, 50) : [];
+      if (!ids.length) return err;
+      const res = await setOpsStatus(ids, "confermato");
+      if (!res.ok) return err;
+      return { kind: "done", text: t("doneService", { n: ids.length }), href: "/dashboard/operativo" };
+    }
+    return err;
+  } catch (error) {
+    if (error && typeof error === "object" && "digest" in error && String((error as { digest: unknown }).digest).startsWith("NEXT_REDIRECT")) throw error;
+    console.error("[zefiro-bar] azione", error);
     return { kind: "none", reason: "error" };
   }
 }
