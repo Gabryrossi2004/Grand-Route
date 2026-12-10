@@ -1,0 +1,3317 @@
+{
+  "JP": {
+    "moreDescription": [
+      "To sell Japan well you need to understand its rhythm: everything is punctual, clean and safe, but distances are almost always covered by train and city hotels have small rooms. The experience clients remember most is often the night in a ryokan, the traditional inn with tatami, futons, hot-spring baths (onsen) and a multi-course kaiseki dinner. Etiquette matters: no tipping, shoes off in traditional settings, silence on public transport, and tattoos often not allowed in public onsen."
+    ],
+    "morePlaces": [
+      {
+        "name": "Arashiyama",
+        "description": "Bamboo grove, Zen temples and the Togetsukyo bridge on the outskirts of Kyoto.",
+        "search": "Arashiyama"
+      },
+      {
+        "name": "Nara",
+        "description": "The Great Buddha of Todai-ji and the park with free-roaming deer, 45 minutes from Kyoto.",
+        "search": "Tōdai-ji"
+      },
+      {
+        "name": "Hakone",
+        "description": "Onsen, Lake Ashi and, on clear days, views of Fuji, an hour and a half from Tokyo.",
+        "search": "Hakone"
+      },
+      {
+        "name": "Kanazawa",
+        "description": "Kenroku-en garden, the geisha district and the fish market on the Sea of Japan.",
+        "search": "Kenroku-en"
+      },
+      {
+        "name": "Mount Koya",
+        "description": "A Buddhist monastery on the mountain where you sleep in temples (shukubo) with a vegetarian dinner.",
+        "search": "Kōyasan"
+      }
+    ],
+    "bestPeriod": "Late March–mid May (cherry blossom and spring) and mid October–November (autumn colours) for Honshu; June is the rainy season, July–August hot and humid with typhoons possible until September; Hokkaido is ideal in winter for snow and in July for lavender",
+    "areas": [
+      {
+        "name": "Tokyo and surroundings (Kamakura, Nikko, Hakone, Fuji)",
+        "description": "The capital is a collection of very different districts: traditional Asakusa, neon-lit Shibuya and Shinjuku, elegant Ginza, youthful Harajuku. Day trips reach Kamakura with its Great Buddha, Nikko with its forest shrines and Hakone for onsen and views of Fuji.",
+        "highlights": [
+          "Asakusa and Senso-ji",
+          "Shibuya Crossing",
+          "Meiji Shrine",
+          "teamLab",
+          "Kamakura",
+          "Nikko",
+          "Hakone"
+        ],
+        "seasons": "BBBOODDDDOOB",
+        "seasonNote": "Spring and autumn are ideal; cold but clear winters; rainy June, hot and humid July–August, typhoon risk in September."
+      },
+      {
+        "name": "Kyoto, Nara and Osaka (Kansai)",
+        "description": "Kyoto is the heart of classical Japan, with over a thousand temples, the Gion district and Zen gardens; Nara preserves the oldest temples and the deer; Osaka is the capital of street food and nightlife, and a convenient base for Kobe and Himeji too.",
+        "highlights": [
+          "Fushimi Inari",
+          "Kinkaku-ji",
+          "Gion",
+          "Arashiyama",
+          "Nara",
+          "Dotonbori",
+          "Himeji Castle"
+        ],
+        "seasons": "BBBOODDDDOOB",
+        "seasonNote": "Climate as for Tokyo; the cherry blossom (early April) and autumn colour (second half of November) periods are the most beautiful and the most crowded."
+      },
+      {
+        "name": "Hiroshima, Miyajima and the Inland Sea",
+        "description": "Hiroshima with its Peace Memorial is a moving stop; the island of Miyajima with its torii in the water is one of the most famous images of the country. In the Inland Sea, Naoshima is the island of contemporary art.",
+        "highlights": [
+          "Peace Memorial Park",
+          "Itsukushima",
+          "Naoshima",
+          "Okayama and Korakuen garden"
+        ],
+        "seasons": "BBBOODDDDOOB",
+        "seasonNote": "As for the rest of Honshu; 1–2 hours by shinkansen from Kyoto or Osaka."
+      },
+      {
+        "name": "Japanese Alps (Takayama, Shirakawa-go, Kanazawa, Matsumoto)",
+        "description": "Rural Japan: thatched-roof houses at Shirakawa-go, the wooden old town of Takayama, the black castle of Matsumoto, the gardens of Kanazawa. In winter the snow and evening illuminations create fairy-tale scenes.",
+        "highlights": [
+          "Shirakawa-go",
+          "Takayama",
+          "Kanazawa",
+          "Matsumoto Castle",
+          "Kamikochi"
+        ],
+        "seasons": "BBDOODBBBOOB",
+        "seasonNote": "Splendid spring and autumn; cool, pleasant summers; snowy winters, beautiful but with possible road disruption."
+      },
+      {
+        "name": "Hokkaido",
+        "description": "The northern island: powder snow for skiing at Niseko and Furano, the Sapporo Snow Festival in February, lavender and flower fields in July, nature and volcanic lakes. Ideal for those who have already been to Tokyo and Kyoto.",
+        "highlights": [
+          "Niseko",
+          "Sapporo",
+          "Furano and Biei",
+          "Otaru",
+          "Shiretoko National Park"
+        ],
+        "seasons": "OOODDBOOOBDO",
+        "seasonNote": "Winter is excellent for snow and skiing; July–August cool with flowers; April–May unappealing because of the thaw."
+      },
+      {
+        "name": "Okinawa",
+        "description": "The subtropical southern islands: white beaches, coral, the culture of the Ryukyu Kingdom and a cuisine all of its own. Perfect as a beach extension to a cultural tour.",
+        "highlights": [
+          "Naha and Shuri Castle",
+          "Kerama Islands",
+          "Ishigaki",
+          "Miyako"
+        ],
+        "seasons": "BBBODBBDDBBB",
+        "seasonNote": "Beach season from April to October; rainy season in May–June, typhoons possible between August and September."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "A night in a ryokan with onsen",
+        "description": "A traditional inn with kaiseki dinner and hot-spring baths: in Hakone, Kyoto or the Alps. Include at least one night on every trip."
+      },
+      {
+        "name": "Tea ceremony and kimono in Kyoto",
+        "description": "A private experience in a Gion teahouse, also with kimono dressing for a photo walk."
+      },
+      {
+        "name": "Travelling by shinkansen",
+        "description": "The bullet train links Tokyo, Kyoto, Osaka and Hiroshima: punctual and comfortable, it is part of the experience."
+      },
+      {
+        "name": "Hanami under the cherry blossoms",
+        "description": "Picnics and walks in the blossoming parks between late March and early April; the dates change every year and follow the bloom forecasts."
+      },
+      {
+        "name": "A night in a temple on Mount Koya",
+        "description": "Sleep in a monastery, dine on the monks' vegetarian cuisine and join the dawn prayers."
+      },
+      {
+        "name": "Food tour in Osaka or Tokyo",
+        "description": "Ramen, sushi, takoyaki and izakaya with a local guide: the best way to understand Japanese cuisine."
+      },
+      {
+        "name": "Sumo tournament",
+        "description": "Six tournaments a year: Tokyo in January, May and September, Osaka in March, Nagoya in July, Fukuoka in November; tickets must be bought early."
+      },
+      {
+        "name": "Art on Naoshima",
+        "description": "A museum island with works by Tadao Ando, Yayoi Kusama and Monet: a day trip from Okayama or a night on the island."
+      },
+      {
+        "name": "Skiing at Niseko or Hakuba",
+        "description": "Ultra-light snow from December to March, with onsen and Japanese food after the slopes."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "The classic first-timer's trip",
+        "days": 13,
+        "route": "Tokyo (4) → Hakone (1) → Kyoto (4) → Hiroshima and Miyajima (1) → Osaka (2)",
+        "description": "The best-selling itinerary: the metropolis, a ryokan with Fuji views, the Japan of the temples, the memory of Hiroshima and the food of Osaka. Nara is a day trip from Kyoto.",
+        "plan": [
+          {
+            "t": "Arrival in Tokyo",
+            "a": [
+              "volo|Flight to Tokyo|Direct flight from Italy or with one stopover, about 14 hours.|",
+              "transfer|Transfer to the hotel by Narita Express or limousine bus||Tokyo",
+              "alloggio|Hotel in Shinjuku or Ginza|Convenient areas for the metro and JR lines.|Tokyo"
+            ]
+          },
+          {
+            "t": "Traditional Tokyo",
+            "a": [
+              "attivita|Asakusa and Senso-ji temple|The city's oldest temple and the Nakamise shopping street.|Asakusa",
+              "attivita|Sumida River cruise|By boat to the Hama-rikyu gardens.|Tokyo",
+              "attivita|Tokyo Skytree at sunset|Views over the city from Japan's tallest tower.|Sumida"
+            ]
+          },
+          {
+            "t": "Modern Tokyo",
+            "a": [
+              "attivita|Meiji Shrine and Harajuku|The sacred forest in the heart of the city and Takeshita Street.|Harajuku",
+              "attivita|Shibuya Crossing and Shibuya Sky|The world's most famous crossing seen from above.|Shibuya",
+              "ristorante|Dinner in Shinjuku, Omoide Yokocho|Alleys of bars serving yakitori skewers.|Shinjuku"
+            ]
+          },
+          {
+            "t": "Excursion to Nikko or Kamakura",
+            "a": [
+              "attivita|Nikko, shrines in the forest|The gold-decorated Toshogu and Kegon Falls (alternatively Kamakura and the Great Buddha).|Nikko",
+              "info|Japan Rail Pass|Consider the pass if the trip involves a lot of train travel.|"
+            ]
+          },
+          {
+            "t": "From Tokyo to Hakone",
+            "a": [
+              "treno|Romancecar train to Hakone|About 90 minutes from Shinjuku.|Hakone",
+              "attivita|Hakone loop: Lake Ashi, ropeway and Owakudani|Pirate ship on the lake and views of Fuji on clear days.|Hakone",
+              "alloggio|A night in a ryokan with onsen|Kaiseki dinner and hot-spring baths: the most memorable experience of the trip.|Hakone"
+            ]
+          },
+          {
+            "t": "From Hakone to Kyoto",
+            "a": [
+              "treno|Shinkansen from Odawara to Kyoto|About 2 hours on the bullet train.|Kyoto",
+              "alloggio|Hotel in Kyoto|Best near the station or in Gion.|Kyoto",
+              "attivita|Evening walk in Gion|The geisha district, Hanamikoji and Pontocho.|Gion"
+            ]
+          },
+          {
+            "t": "Kyoto: temples and gardens",
+            "a": [
+              "attivita|Fushimi Inari at dawn|Thousands of red torii, early to avoid the crowds.|Kyoto",
+              "attivita|Kiyomizu-dera and Higashiyama|The temple on stilts and the lanes of Sannenzaka.|Kyoto",
+              "attivita|Tea ceremony|An experience in a traditional teahouse.|Kyoto"
+            ]
+          },
+          {
+            "t": "Kyoto: Arashiyama and the Golden Pavilion",
+            "a": [
+              "attivita|Arashiyama bamboo grove|With Tenryu-ji temple and the Togetsukyo bridge.|Arashiyama",
+              "attivita|Kinkaku-ji, the Golden Pavilion|The gold-covered temple reflected in its pond.|Kyoto",
+              "attivita|Nishiki Market|«Kyoto's kitchen» for tastings and souvenirs.|Kyoto"
+            ]
+          },
+          {
+            "t": "Excursion to Nara",
+            "a": [
+              "treno|Train to Nara|45 minutes from Kyoto.|Nara",
+              "attivita|Todai-ji and the Great Buddha|The bronze statue and the park with free-roaming deer.|Nara",
+              "attivita|Kasuga Taisha shrine|Stone lanterns in the forest.|Nara"
+            ]
+          },
+          {
+            "t": "Hiroshima and Miyajima",
+            "a": [
+              "treno|Shinkansen to Hiroshima|About 1 hour 40 minutes from Kyoto.|Hiroshima",
+              "attivita|Peace Park and Museum|The Atomic Bomb Dome, a UNESCO World Heritage Site.|Hiroshima",
+              "traghetto|Ferry to Miyajima|The floating torii of Itsukushima Shrine.|Miyajima",
+              "alloggio|Hotel in Hiroshima or ryokan on Miyajima||Miyajima"
+            ]
+          },
+          {
+            "t": "From Hiroshima to Osaka",
+            "a": [
+              "treno|Shinkansen to Osaka|With an optional stop at Himeji Castle.|Himeji",
+              "alloggio|Hotel in Namba or Umeda||Osaka",
+              "ristorante|Street food in Dotonbori|Takoyaki and okonomiyaki among the neon signs.|Osaka"
+            ]
+          },
+          {
+            "t": "Osaka",
+            "a": [
+              "attivita|Osaka Castle|The castle and its park.|Osaka",
+              "attivita|Shinsekai and Kuromon Market|The retro district and the fish market.|Osaka",
+              "attivita|Free time for shopping||Osaka"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to Kansai airport|Haruka train or limousine bus.|Osaka",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Alps and traditions",
+        "days": 12,
+        "route": "Tokyo (3) → Matsumoto (1) → Takayama (2) → Shirakawa-go → Kanazawa (2) → Kyoto (3)",
+        "description": "For those who want rural, less crowded Japan, with luggage forwarding between hotels and a night in a ryokan.",
+        "plan": [
+          {
+            "t": "Arrival in Tokyo",
+            "a": [
+              "volo|Flight to Tokyo||",
+              "transfer|Transfer to the hotel||Tokyo",
+              "alloggio|Hotel in Tokyo||Tokyo"
+            ]
+          },
+          {
+            "t": "Tokyo",
+            "a": [
+              "attivita|Asakusa, Senso-ji and Ueno|The traditional face of the capital.|Tokyo",
+              "attivita|Shibuya and Harajuku|The modern face, with Shibuya Sky.|Tokyo"
+            ]
+          },
+          {
+            "t": "Tokyo",
+            "a": [
+              "attivita|teamLab and Odaiba|The digital museum and the bay.|Tokyo",
+              "info|Luggage forwarding|The big suitcase is sent ahead to Kyoto so you travel light in the Alps.|"
+            ]
+          },
+          {
+            "t": "From Tokyo to Matsumoto",
+            "a": [
+              "treno|Azusa express train|About 2 hours 40 minutes.|Matsumoto",
+              "attivita|Crow Castle|One of the most beautiful original castles in Japan.|Matsumoto",
+              "alloggio|Hotel in Matsumoto||Matsumoto"
+            ]
+          },
+          {
+            "t": "From Matsumoto to Takayama",
+            "a": [
+              "transfer|Scenic bus to Takayama|Through the Northern Alps.|Takayama",
+              "attivita|Sanmachi Suji old town|Wooden houses, sake and the morning market.|Takayama",
+              "alloggio|Ryokan in Takayama|With a Hida beef dinner.|Takayama"
+            ]
+          },
+          {
+            "t": "Takayama",
+            "a": [
+              "attivita|Hida Folk Village|A museum village of thatched-roof houses.|Takayama",
+              "attivita|Morning markets and Takayama Jinya|The old local government office.|Takayama"
+            ]
+          },
+          {
+            "t": "Shirakawa-go and Kanazawa",
+            "a": [
+              "transfer|Bus to Shirakawa-go|The UNESCO-listed village of gassho houses.|Shirakawa-go",
+              "transfer|Bus to Kanazawa||Kanazawa",
+              "alloggio|Hotel in Kanazawa||Kanazawa"
+            ]
+          },
+          {
+            "t": "Kanazawa",
+            "a": [
+              "attivita|Kenroku-en garden|One of the three most beautiful gardens in Japan.|Kanazawa",
+              "attivita|Higashi Chaya geisha district|Wooden teahouses and gold leaf.|Kanazawa",
+              "attivita|Omicho Market|Ultra-fresh fish from the Sea of Japan.|Kanazawa"
+            ]
+          },
+          {
+            "t": "From Kanazawa to Kyoto",
+            "a": [
+              "treno|Thunderbird train to Kyoto|About 2 hours 15 minutes.|Kyoto",
+              "alloggio|Hotel in Kyoto||Kyoto",
+              "attivita|Gion at sunset||Kyoto"
+            ]
+          },
+          {
+            "t": "Kyoto",
+            "a": [
+              "attivita|Fushimi Inari and Kiyomizu-dera||Kyoto",
+              "attivita|Golden Pavilion and Ryoan-ji|The golden temple and the most famous Zen garden.|Kyoto"
+            ]
+          },
+          {
+            "t": "Kyoto and Nara",
+            "a": [
+              "attivita|Arashiyama in the morning||Arashiyama",
+              "attivita|Afternoon in Nara with the deer||Nara"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to Kansai airport||Kyoto",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Japan and the sea",
+        "days": 15,
+        "route": "Tokyo (4) → Kyoto (4) → Osaka (2) → Okinawa (4)",
+        "description": "A cultural tour with a beach extension in Okinawa, ideal from April to October and for honeymoons.",
+        "plan": [
+          {
+            "t": "Arrival in Tokyo",
+            "a": [
+              "volo|Flight to Tokyo||",
+              "transfer|Transfer to the hotel||Tokyo",
+              "alloggio|Hotel in Tokyo||Tokyo"
+            ]
+          },
+          {
+            "t": "Traditional Tokyo",
+            "a": [
+              "attivita|Asakusa and Senso-ji||Tokyo",
+              "attivita|Hama-rikyu gardens and Ginza||Tokyo"
+            ]
+          },
+          {
+            "t": "Modern Tokyo",
+            "a": [
+              "attivita|Shibuya, Harajuku and Meiji Shrine||Tokyo",
+              "ristorante|Dinner in Shinjuku||Tokyo"
+            ]
+          },
+          {
+            "t": "Excursion to Kamakura",
+            "a": [
+              "attivita|The Great Buddha and temples of Kamakura|With the beach at Enoshima.|Kamakura"
+            ]
+          },
+          {
+            "t": "From Tokyo to Kyoto",
+            "a": [
+              "treno|Shinkansen to Kyoto||Kyoto",
+              "alloggio|Hotel in Kyoto||Kyoto",
+              "attivita|Walk in Gion||Kyoto"
+            ]
+          },
+          {
+            "t": "Kyoto",
+            "a": [
+              "attivita|Fushimi Inari and Kiyomizu-dera||Kyoto",
+              "attivita|Tea ceremony in kimono||Kyoto"
+            ]
+          },
+          {
+            "t": "Kyoto",
+            "a": [
+              "attivita|Arashiyama and Kinkaku-ji||Kyoto"
+            ]
+          },
+          {
+            "t": "Nara",
+            "a": [
+              "attivita|Todai-ji and the deer park||Nara"
+            ]
+          },
+          {
+            "t": "From Kyoto to Osaka",
+            "a": [
+              "treno|Train to Osaka|30 minutes.|Osaka",
+              "alloggio|Hotel in Osaka||Osaka",
+              "ristorante|Street food in Dotonbori||Osaka"
+            ]
+          },
+          {
+            "t": "Osaka",
+            "a": [
+              "attivita|Castle and Kuromon Market||Osaka"
+            ]
+          },
+          {
+            "t": "From Osaka to Okinawa",
+            "a": [
+              "volo|Flight to Okinawa|About 2 hours 15 minutes.|Okinawa",
+              "alloggio|Beachfront resort in Okinawa|Onna area or the Kerama Islands.|Okinawa"
+            ]
+          },
+          {
+            "t": "Okinawa: the sea",
+            "a": [
+              "attivita|Relaxing and snorkelling|The most beautiful beaches in Japan.|Okinawa"
+            ]
+          },
+          {
+            "t": "Okinawa: Kerama Islands",
+            "a": [
+              "traghetto|Excursion to the Kerama Islands|Turquoise water and sea turtles.|Kerama"
+            ]
+          },
+          {
+            "t": "Okinawa: culture",
+            "a": [
+              "attivita|Shuri Castle and Churaumi Aquarium|The Ryukyu Kingdom and one of the largest aquariums in the world.|Okinawa"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||Okinawa",
+              "volo|Return flight to Italy via Tokyo||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Cherry blossom and autumn colour dates shift by one or two weeks every year: book well in advance but warn the client that the bloom is not guaranteed.",
+      "If possible avoid Golden Week (29 April–5 May), Obon in mid-August and New Year: full trains and high prices.",
+      "Since 2023 the Japan Rail Pass costs much more: it is only worthwhile for long itineraries; single tickets or regional passes often cost less.",
+      "Offer luggage forwarding between hotels (takkyubin): the client travels by train with a small bag.",
+      "City hotel rooms are small: for couples and families check the square metres or offer superior rooms.",
+      "Remind the client about the Visit Japan Web online registration before departure and that cash is still needed in many restaurants and temples."
+    ]
+  },
+  "TH": {
+    "moreDescription": [
+      "The key to selling Thailand is the climate, which differs greatly between the two coasts. The Andaman Sea (Phuket, Krabi, Phi Phi, Khao Lak, Koh Lanta) is perfect from November to April and not recommended from June to October because of the south-west monsoon, with rough seas and some islands closed. The Gulf of Thailand (Koh Samui, Koh Phangan, Koh Tao) follows the opposite calendar: it is the right choice for July and August, while between October and December it rains heavily. Bangkok and the north can be visited all year, but the most pleasant period is November to February."
+    ],
+    "morePlaces": [
+      {
+        "name": "Khao Sok National Park",
+        "description": "Rainforest with Cheow Lan Lake and floating bungalows, halfway between Phuket and Koh Samui.",
+        "search": "Parco nazionale di Khao Sok"
+      },
+      {
+        "name": "Phang Nga Bay",
+        "description": "Limestone karsts rising from the sea, James Bond Island and caves to explore by kayak.",
+        "search": "Baia di Phang Nga"
+      },
+      {
+        "name": "Sukhothai",
+        "description": "The first capital of Siam, a historical park of temples and Buddhas among lotus ponds.",
+        "search": "Sukhothai (parco storico)"
+      },
+      {
+        "name": "Koh Samui",
+        "description": "The most complete island in the Gulf, with resorts at every level, beaches and the Big Buddha.",
+        "search": "Ko Samui"
+      }
+    ],
+    "bestPeriod": "November–February for Bangkok, the north and the Andaman Sea (Phuket, Krabi, Phi Phi: excellent until April); the Gulf of Thailand (Koh Samui, Phangan, Tao) is the choice for summer (February–September), while from October to December it rains heavily there",
+    "areas": [
+      {
+        "name": "Bangkok and surroundings (Ayutthaya, floating markets, Kanchanaburi)",
+        "description": "The capital combines the golden temples of the Grand Palace, Wat Pho and Wat Arun with skyscrapers, rooftop bars and night markets. Day trips reach the ancient capital Ayutthaya, the Damnoen Saduak floating market and Kanchanaburi with the Bridge on the River Kwai.",
+        "highlights": [
+          "Grand Palace",
+          "Wat Pho",
+          "Wat Arun",
+          "Chinatown",
+          "Ayutthaya",
+          "Floating market",
+          "Kanchanaburi"
+        ],
+        "seasons": "OOBDDDDDDBOO",
+        "seasonNote": "November–February cool and dry; March–May very hot; from June to October afternoon downpours, but the city remains visitable."
+      },
+      {
+        "name": "The North (Chiang Mai, Chiang Rai, Golden Triangle, Pai)",
+        "description": "Green mountains, Lanna-style temples, hill-tribe villages, elephant sanctuaries and northern cuisine. Chiang Rai has the White Temple and the Blue Temple; the Golden Triangle is where Thailand meets Laos and Myanmar.",
+        "highlights": [
+          "Chiang Mai old city",
+          "Doi Suthep",
+          "White Temple",
+          "Golden Triangle",
+          "Pai",
+          "Ethical elephant sanctuaries"
+        ],
+        "seasons": "OOXDDDDDDBOO",
+        "seasonNote": "November–February is ideal; between March and April the air is often smoky from agricultural burning; the rainy season makes everything green but wet."
+      },
+      {
+        "name": "Andaman Sea (Phuket, Krabi, Phi Phi, Khao Lak, Koh Lanta)",
+        "description": "The west coast with the most famous beaches: the karsts of Krabi and Railay, Phi Phi, Phang Nga Bay, Khao Lak for families and the Similan Islands for snorkelling. A huge choice of resorts, from family villages to luxury.",
+        "highlights": [
+          "Railay and Ao Nang",
+          "Phi Phi Islands",
+          "Phang Nga Bay",
+          "Khao Lak",
+          "Koh Lanta",
+          "Similan Islands"
+        ],
+        "seasons": "OOOBDXXXXXBO",
+        "seasonNote": "Perfect from November to April; from June to October the monsoon brings rough seas and rain, and the Similans are closed from mid-May to mid-October."
+      },
+      {
+        "name": "Gulf of Thailand (Koh Samui, Koh Phangan, Koh Tao)",
+        "description": "The east-coast islands: Samui with elegant resorts and easy beaches, Phangan with quiet bays and the Full Moon Party, Tao for diving and snorkelling. Reached by direct flight to Samui or by ferry.",
+        "highlights": [
+          "Chaweng and Lamai",
+          "Big Buddha",
+          "Ang Thong Marine Park",
+          "Koh Phangan",
+          "Koh Tao",
+          "Koh Nang Yuan"
+        ],
+        "seasons": "BOOOOOOOBDXD",
+        "seasonNote": "The beach destination for summer: good from February to September; from October to December the north-east monsoon brings heavy rain, especially in November."
+      },
+      {
+        "name": "Hua Hin and Koh Samet (near Bangkok)",
+        "description": "The sea a few hours from the capital: Hua Hin is the royal family's seaside resort, with golf courses and family resorts; Koh Samet is a small, dry island, ideal for two or three nights.",
+        "highlights": [
+          "Hua Hin",
+          "Khao Sam Roi Yot",
+          "Koh Samet"
+        ],
+        "seasons": "OOOBBBBBDDBO",
+        "seasonNote": "One of the driest areas in the country: it sells almost all year, with more rain between September and November."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Thai cookery class",
+        "description": "In Bangkok or Chiang Mai, with a market visit and preparation of curries, pad thai and soups: everyone loves it, families included."
+      },
+      {
+        "name": "Ethical elephant sanctuary",
+        "description": "You feed and walk with the elephants without riding them: choose only places that do not put on shows or offer rides."
+      },
+      {
+        "name": "Kayaking in Phang Nga Bay",
+        "description": "Among karsts and sea caves, with a stop at James Bond Island; best with a dawn departure to avoid the crowds."
+      },
+      {
+        "name": "Phi Phi Islands by private boat",
+        "description": "A day by longtail or speedboat with snorkelling and Maya Bay (usually closed every year between August and September)."
+      },
+      {
+        "name": "Loy Krathong and Yi Peng",
+        "description": "In November, at full moon, lanterns on the river and in the sky: Chiang Mai offers the most beautiful spectacle."
+      },
+      {
+        "name": "Songkran",
+        "description": "Thai New Year (13–15 April) is a water festival throughout the country: fun, but worth flagging to the client."
+      },
+      {
+        "name": "A night in Khao Sok's floating bungalows",
+        "description": "On Cheow Lan Lake, among forest and karsts, with canoe and jungle excursions."
+      },
+      {
+        "name": "Diving at Koh Tao",
+        "description": "One of the cheapest places in the world to get certified, with whale sharks at certain times."
+      },
+      {
+        "name": "Thai massage at Wat Pho",
+        "description": "The temple's massage school is the oldest in the country."
+      },
+      {
+        "name": "Bangkok night markets and rooftops",
+        "description": "From the Chinatown market to skyscraper bars with river views."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic winter (November–April)",
+        "days": 14,
+        "route": "Bangkok (3) → Chiang Mai (3) → Chiang Rai (1) → Krabi or Phuket (6)",
+        "description": "Temples, the north and the Andaman Sea at the best time: the most requested package for honeymoons and first trips to Asia.",
+        "plan": [
+          {
+            "t": "Arrival in Bangkok",
+            "a": [
+              "volo|Flight to Bangkok|About 11 hours direct or with one stopover in the Gulf.|",
+              "transfer|Transfer to the hotel||Bangkok",
+              "alloggio|Riverside or Sukhumvit hotel||Bangkok"
+            ]
+          },
+          {
+            "t": "Bangkok's temples",
+            "a": [
+              "attivita|Grand Palace and Wat Phra Kaew|The Emerald Buddha: shoulders and knees covered.|Bangkok",
+              "attivita|Wat Pho and the Reclining Buddha|With a Thai massage at the temple school.|Bangkok",
+              "attivita|Wat Arun at sunset|Crossing the river by boat.|Bangkok"
+            ]
+          },
+          {
+            "t": "Bangkok's markets and canals",
+            "a": [
+              "attivita|Damnoen Saduak floating market|And the Maeklong railway market.|Ratchaburi",
+              "attivita|Cruise on the khlongs of Thonburi||Bangkok",
+              "ristorante|Street food in Chinatown (Yaowarat)||Bangkok"
+            ]
+          },
+          {
+            "t": "From Bangkok to Chiang Mai",
+            "a": [
+              "volo|Domestic flight to Chiang Mai|About 1 hour 10 minutes.|Chiang Mai",
+              "alloggio|Hotel in the old city||Chiang Mai",
+              "attivita|Night Bazaar||Chiang Mai"
+            ]
+          },
+          {
+            "t": "Chiang Mai",
+            "a": [
+              "attivita|Doi Suthep|The golden temple on the mountain above the city.|Chiang Mai",
+              "attivita|Temples of the old city|Wat Chedi Luang and Wat Phra Singh.|Chiang Mai",
+              "attivita|Thai cookery class||Chiang Mai"
+            ]
+          },
+          {
+            "t": "Chiang Mai: elephants",
+            "a": [
+              "attivita|Ethical elephant sanctuary|Feeding them and walking them to the river, without riding.|Chiang Mai",
+              "attivita|Saturday or Sunday market||Chiang Mai"
+            ]
+          },
+          {
+            "t": "From Chiang Mai to Chiang Rai",
+            "a": [
+              "transfer|Transfer with a stop at the White Temple|Wat Rong Khun, a work of contemporary art.|Chiang Rai",
+              "attivita|Blue Temple and Baan Dam||Chiang Rai",
+              "alloggio|Hotel in Chiang Rai||Chiang Rai"
+            ]
+          },
+          {
+            "t": "Golden Triangle and flight to the coast",
+            "a": [
+              "attivita|Golden Triangle|Where Thailand, Laos and Myanmar meet.|Chiang Saen",
+              "volo|Flight to Krabi or Phuket via Bangkok||Krabi",
+              "alloggio|Beachfront resort||Krabi"
+            ]
+          },
+          {
+            "t": "Andaman Sea",
+            "a": [
+              "attivita|Relaxing on the beach||Krabi"
+            ]
+          },
+          {
+            "t": "Phi Phi Islands",
+            "a": [
+              "traghetto|Boat trip to Phi Phi|Maya Bay and snorkelling.|Phi Phi"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Free day at the beach||Krabi"
+            ]
+          },
+          {
+            "t": "Phang Nga Bay",
+            "a": [
+              "attivita|Phang Nga by kayak|Karsts, caves and James Bond Island.|Phang Nga"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Railay and Ao Nang|Climbing or simply relaxing among the rock walls.|Railay"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||Krabi",
+              "volo|Return flight to Italy via Bangkok||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Summer on the right coast (June–September)",
+        "days": 13,
+        "route": "Bangkok (3) → Ayutthaya (1) → Chiang Mai (2) → Koh Samui (7)",
+        "description": "In summer the beach must be sold in the Gulf: Samui as a base, with excursions to Phangan, Tao and Ang Thong Marine Park.",
+        "plan": [
+          {
+            "t": "Arrival in Bangkok",
+            "a": [
+              "volo|Flight to Bangkok||",
+              "transfer|Transfer to the hotel||Bangkok",
+              "alloggio|Hotel in Bangkok||Bangkok"
+            ]
+          },
+          {
+            "t": "Bangkok",
+            "a": [
+              "attivita|Grand Palace, Wat Pho and Wat Arun||Bangkok",
+              "ristorante|Dinner on a rooftop||Bangkok"
+            ]
+          },
+          {
+            "t": "Bangkok",
+            "a": [
+              "attivita|Floating market and railway market||Ratchaburi",
+              "attivita|Chinatown in the evening||Bangkok"
+            ]
+          },
+          {
+            "t": "Ayutthaya",
+            "a": [
+              "transfer|Transfer to Ayutthaya|An hour and a half north.|Ayutthaya",
+              "attivita|Ancient capital of Siam|UNESCO-listed ruined temples, also by bike.|Ayutthaya",
+              "alloggio|Hotel in Ayutthaya||Ayutthaya"
+            ]
+          },
+          {
+            "t": "From Ayutthaya to Chiang Mai",
+            "a": [
+              "treno|Train or flight to Chiang Mai||Chiang Mai",
+              "alloggio|Hotel in Chiang Mai||Chiang Mai"
+            ]
+          },
+          {
+            "t": "Chiang Mai",
+            "a": [
+              "attivita|Doi Suthep and the old city||Chiang Mai",
+              "attivita|Elephant sanctuary||Chiang Mai"
+            ]
+          },
+          {
+            "t": "From Chiang Mai to Koh Samui",
+            "a": [
+              "volo|Flight to Koh Samui|Direct with Bangkok Airways.|Koh Samui",
+              "alloggio|Resort on Koh Samui|Chaweng for nightlife, Bophut or Lamai for peace and quiet.|Koh Samui"
+            ]
+          },
+          {
+            "t": "Koh Samui",
+            "a": [
+              "attivita|Relaxing on the beach||Koh Samui"
+            ]
+          },
+          {
+            "t": "Ang Thong Marine Park",
+            "a": [
+              "traghetto|Excursion to Ang Thong|42 islands, kayaking and the emerald lagoon.|Ang Thong"
+            ]
+          },
+          {
+            "t": "Koh Samui",
+            "a": [
+              "attivita|Big Buddha and Fisherman's Village|The Friday night market in Bophut.|Koh Samui"
+            ]
+          },
+          {
+            "t": "Koh Tao and Nang Yuan",
+            "a": [
+              "traghetto|Snorkelling at Koh Tao and Nang Yuan||Koh Tao"
+            ]
+          },
+          {
+            "t": "Koh Samui",
+            "a": [
+              "attivita|Free day at the beach or spa||Koh Samui"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||Koh Samui",
+              "volo|Return flight to Italy via Bangkok||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Nature and islands",
+        "days": 12,
+        "route": "Bangkok (2) → Khao Sok (2) → Koh Yao Noi or Railay (3) → Koh Lanta (4)",
+        "description": "For couples and travellers who want fewer crowds: rainforest, karsts and quiet islands, from December to April.",
+        "plan": [
+          {
+            "t": "Arrival in Bangkok",
+            "a": [
+              "volo|Flight to Bangkok||",
+              "transfer|Transfer to the hotel||Bangkok",
+              "alloggio|Hotel in Bangkok||Bangkok"
+            ]
+          },
+          {
+            "t": "Bangkok",
+            "a": [
+              "attivita|Temples and a river cruise||Bangkok"
+            ]
+          },
+          {
+            "t": "From Bangkok to Khao Sok",
+            "a": [
+              "volo|Flight to Surat Thani and transfer to Khao Sok||Khao Sok",
+              "alloggio|Jungle lodge||Khao Sok"
+            ]
+          },
+          {
+            "t": "Khao Sok",
+            "a": [
+              "attivita|Cheow Lan Lake by boat|Karsts in the oldest rainforest in the world.|Khao Sok"
+            ]
+          },
+          {
+            "t": "From Khao Sok to Koh Yao Noi",
+            "a": [
+              "transfer|Transfer and boat to Koh Yao Noi||Koh Yao Noi",
+              "alloggio|Resort on Koh Yao Noi|Views over Phang Nga Bay.|Koh Yao Noi"
+            ]
+          },
+          {
+            "t": "Koh Yao Noi",
+            "a": [
+              "attivita|Kayaking in Phang Nga Bay||Phang Nga"
+            ]
+          },
+          {
+            "t": "Koh Yao Noi",
+            "a": [
+              "attivita|Island tour by bike|Fishing villages and rice paddies.|Koh Yao Noi"
+            ]
+          },
+          {
+            "t": "From Koh Yao Noi to Koh Lanta",
+            "a": [
+              "traghetto|Boat to Koh Lanta||Koh Lanta",
+              "alloggio|Resort on Koh Lanta||Koh Lanta"
+            ]
+          },
+          {
+            "t": "Koh Lanta",
+            "a": [
+              "attivita|Long Beach and Kantiang Bay||Koh Lanta"
+            ]
+          },
+          {
+            "t": "Koh Rok Islands",
+            "a": [
+              "traghetto|Snorkelling at the Koh Rok islands|Some of the clearest water in the Andaman Sea.|Koh Rok"
+            ]
+          },
+          {
+            "t": "Koh Lanta",
+            "a": [
+              "attivita|Old Town and the national park||Koh Lanta"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to Krabi airport||Koh Lanta",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Do not sell the Andaman Sea in July–August or Samui in November: it is the most common mistake and the client remembers it.",
+      "Christmas, New Year and Chinese New Year are the price peak: many resorts require minimum stays and compulsory gala dinners.",
+      "For entry, check the current rules: visa exemption for short tourist stays and the Thailand Digital Arrival Card to be completed online before arrival.",
+      "Only offer ethical elephant sanctuaries: clients ask about this more and more, and it matters for the agency's reputation.",
+      "Temples require covered shoulders and knees; at the Grand Palace checks are strict.",
+      "For the islands, logistics matter: Samui has an airport, Phangan and Tao only ferries; Phi Phi and Lanta are reached by boat from Phuket or Krabi."
+    ]
+  },
+  "VN": {
+    "moreDescription": [
+      "Vietnam is over 1,600 kilometres long and has three different climates: the north has a cool, grey winter (December–February) and a hot, rainy summer; the centre (Hue, Hoi An) is beautiful from February to August but suffers rain, typhoons and floods between October and December; the south is hot all year, dry from December to April. That is why the best months for a north-to-south trip are March–April and late September–November for the north, with care for the centre in autumn."
+    ],
+    "morePlaces": [
+      {
+        "name": "Ninh Binh and Trang An",
+        "description": "'Halong Bay on land': rice fields and limestone pinnacles to discover by rowing boat.",
+        "search": "Tràng An"
+      },
+      {
+        "name": "Hai Van Pass",
+        "description": "A scenic road between Hue and Da Nang, over mountains plunging into the sea.",
+        "search": "Hải Vân Pass"
+      },
+      {
+        "name": "Ho Chi Minh City",
+        "description": "The country's most dynamic city, with the Reunification Palace and the Cu Chi tunnels.",
+        "search": "Ho Chi Minh City"
+      },
+      {
+        "name": "Phu Quoc",
+        "description": "The south-western island with beaches and resorts, perfect for ending a winter trip.",
+        "search": "Phú Quốc"
+      }
+    ],
+    "bestPeriod": "March–April and late September–November for the north; February–August for the centre (avoid October–December because of rain and typhoons); December–April for the south and Phu Quoc",
+    "areas": [
+      {
+        "name": "The North (Hanoi, Halong, Ninh Binh)",
+        "description": "Hanoi with its Old Quarter and Hoan Kiem Lake, the overnight cruise in Halong Bay or the quieter Lan Ha Bay, the rice fields and rivers of Ninh Binh between limestone cliffs.",
+        "highlights": [
+          "Hanoi Old Quarter",
+          "Halong Bay",
+          "Lan Ha Bay",
+          "Trang An",
+          "Tam Coc"
+        ],
+        "seasons": "DBOOBDDDBOOB",
+        "seasonNote": "Spring and autumn are ideal; cool and often misty winter; hot, rainy summer, with typhoons that can cancel cruises between July and September."
+      },
+      {
+        "name": "Northern mountains (Sapa, Ha Giang)",
+        "description": "Terraced rice fields, Hmong and Dao minority villages, trekking and homestays. Ha Giang offers the most spectacular motorbike route in the country.",
+        "highlights": [
+          "Sapa",
+          "Muong Hoa Valley",
+          "Ha Giang Loop",
+          "Bac Ha (Sunday market)"
+        ],
+        "seasons": "DDOOOBDDOOBD",
+        "seasonNote": "September–October for the golden rice fields, March–May for the green; cold winter, sometimes with snow."
+      },
+      {
+        "name": "The Centre (Hue, Hoi An, Da Nang)",
+        "description": "The ancient imperial capital of Hue, Hoi An with its lanterns and tailors, Da Nang with beaches and the Golden Bridge in the Ba Na Hills. An excellent area for combining culture and the sea.",
+        "highlights": [
+          "Hue Imperial City",
+          "Hoi An",
+          "An Bang Beach",
+          "Marble Mountains",
+          "My Son"
+        ],
+        "seasons": "BOOOOOOODXXD",
+        "seasonNote": "From February to August it is the best area in the country; between October and December heavy rain, typhoons and floods in Hoi An."
+      },
+      {
+        "name": "The South (Ho Chi Minh City, Mekong Delta)",
+        "description": "Saigon with its colonial atmosphere and the Cu Chi tunnels, the Mekong Delta with floating markets, orchards and homestays on the canals.",
+        "highlights": [
+          "Reunification Palace",
+          "Cu Chi Tunnels",
+          "Can Tho and Cai Rang market",
+          "Ben Tre"
+        ],
+        "seasons": "OOOOBDDDDDBO",
+        "seasonNote": "Dry from December to April; in the rainy season the downpours are short and in the afternoon."
+      },
+      {
+        "name": "Southern islands (Phu Quoc, Con Dao)",
+        "description": "Phu Quoc has resorts at every level and sunsets over the sea; Con Dao is wilder, with turtles and a national park.",
+        "highlights": [
+          "Phu Quoc",
+          "Sao Beach",
+          "Con Dao"
+        ],
+        "seasons": "OOOOBXXXXDBO",
+        "seasonNote": "Calm seas from November to April; from June to September the south-west monsoon brings rough seas."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Overnight cruise in Halong or Lan Ha Bay",
+        "description": "Kayaking among the limestone stacks, caves and sunset on deck; Lan Ha is quieter and less crowded."
+      },
+      {
+        "name": "Street food tour in Hanoi",
+        "description": "Pho, bun cha, banh mi and egg coffee with a guide, in the evening among the alleys of the Old Quarter."
+      },
+      {
+        "name": "Tailor-made clothes in Hoi An",
+        "description": "Tailors make clothes and shoes in 24–48 hours: allow at least a day's margin."
+      },
+      {
+        "name": "Rowing boat in Trang An",
+        "description": "Among caves and temples in the Ninh Binh landscape, with cycling through the rice fields."
+      },
+      {
+        "name": "Trekking and homestay in Sapa",
+        "description": "Through the rice fields with guides from the local ethnic groups, sleeping in a family home."
+      },
+      {
+        "name": "Hai Van Pass by jeep or vintage motorbike",
+        "description": "The transfer between Hue and Hoi An becomes a scenic excursion."
+      },
+      {
+        "name": "Mekong Delta by boat",
+        "description": "A floating market at dawn, coconut candy workshops and lunch in a garden."
+      },
+      {
+        "name": "Phong Nha Caves",
+        "description": "Paradise Cave and Dark Cave can be visited in a day; Son Doong requires expeditions booked months in advance."
+      },
+      {
+        "name": "Vietnamese cookery class in Hoi An",
+        "description": "With a visit to the Tra Que organic gardens or a basket boat among the water palms."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "From north to south",
+        "days": 16,
+        "route": "Hanoi (2) → Ninh Binh (1) → Halong (1 on a cruise) → Hue (2) → Hoi An (3) → Ho Chi Minh City (2) → Mekong Delta (1) → Phu Quoc (3)",
+        "description": "The complete classic, ideal between March and April; between October and December it is best to shorten the centre.",
+        "plan": [
+          {
+            "t": "Arrival in Hanoi",
+            "a": [
+              "volo|Flight to Hanoi||",
+              "transfer|Transfer to the hotel||Hanoi",
+              "alloggio|Hotel in the Old Quarter||Hanoi"
+            ]
+          },
+          {
+            "t": "Hanoi",
+            "a": [
+              "attivita|Ho Chi Minh Mausoleum, Temple of Literature and Hoan Kiem Lake||Hanoi",
+              "attivita|Water puppet theatre||Hanoi"
+            ]
+          },
+          {
+            "t": "Ninh Binh",
+            "a": [
+              "transfer|Transfer to Ninh Binh||Ninh Binh",
+              "attivita|Boat through the caves of Tam Coc or Trang An||Ninh Binh",
+              "alloggio|Hotel among the rice fields||Ninh Binh"
+            ]
+          },
+          {
+            "t": "Halong Bay",
+            "a": [
+              "transfer|Transfer to the bay||Halong",
+              "crociera|Overnight cruise in Halong or Lan Ha Bay||Halong"
+            ]
+          },
+          {
+            "t": "Halong and Hue",
+            "a": [
+              "attivita|Tai chi at dawn and caves||Halong",
+              "volo|Flight from Hanoi to Hue||Hue",
+              "alloggio|Hotel in Hue||Hue"
+            ]
+          },
+          {
+            "t": "Hue",
+            "a": [
+              "attivita|Imperial citadel and royal tombs||Hue"
+            ]
+          },
+          {
+            "t": "To Hoi An",
+            "a": [
+              "transfer|Hai Van Pass to Hoi An||Hoi An",
+              "alloggio|Hotel in Hoi An||Hoi An",
+              "attivita|Old town with its lanterns||Hoi An"
+            ]
+          },
+          {
+            "t": "Hoi An",
+            "a": [
+              "attivita|My Son Sanctuary||My Son",
+              "attivita|Tailor and cookery class||Hoi An"
+            ]
+          },
+          {
+            "t": "Hoi An",
+            "a": [
+              "attivita|An Bang Beach by bike||Hoi An"
+            ]
+          },
+          {
+            "t": "Ho Chi Minh City",
+            "a": [
+              "volo|Flight to Ho Chi Minh City||Ho Chi Minh City",
+              "alloggio|Hotel in District 1||Ho Chi Minh City",
+              "attivita|Ben Thanh Market and street food by scooter||Ho Chi Minh City"
+            ]
+          },
+          {
+            "t": "Ho Chi Minh City",
+            "a": [
+              "attivita|Cu Chi Tunnels and War Remnants Museum||Ho Chi Minh City"
+            ]
+          },
+          {
+            "t": "Mekong Delta",
+            "a": [
+              "transfer|Transfer to Can Tho or Ben Tre||Mekong",
+              "attivita|Floating markets and canals by boat||Mekong",
+              "alloggio|Homestay or riverside lodge||Mekong"
+            ]
+          },
+          {
+            "t": "Phu Quoc",
+            "a": [
+              "volo|Flight to Phu Quoc||Phu Quoc",
+              "alloggio|Beachfront resort||Phu Quoc"
+            ]
+          },
+          {
+            "t": "Phu Quoc",
+            "a": [
+              "attivita|Snorkelling at the An Thoi islands||Phu Quoc"
+            ]
+          },
+          {
+            "t": "Phu Quoc",
+            "a": [
+              "attivita|Free day at the beach||Phu Quoc"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||Phu Quoc",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Vietnam and Cambodia",
+        "days": 12,
+        "route": "Hanoi (2) → Halong (1) → Hoi An (3) → Ho Chi Minh City (2) → Siem Reap (3)",
+        "description": "The best-selling combination, with Angkor as the grand finale.",
+        "plan": [
+          {
+            "t": "Arrival in Hanoi",
+            "a": [
+              "volo|Flight to Hanoi||",
+              "alloggio|Hotel in the Old Quarter||Hanoi"
+            ]
+          },
+          {
+            "t": "Hanoi",
+            "a": [
+              "attivita|City tour and water puppets||Hanoi"
+            ]
+          },
+          {
+            "t": "Halong Bay",
+            "a": [
+              "crociera|Overnight cruise||Halong"
+            ]
+          },
+          {
+            "t": "Halong and Hoi An",
+            "a": [
+              "attivita|Caves at dawn||Halong",
+              "volo|Flight to Da Nang and transfer to Hoi An||Hoi An",
+              "alloggio|Hotel in Hoi An||Hoi An"
+            ]
+          },
+          {
+            "t": "Hoi An",
+            "a": [
+              "attivita|Old town and My Son||Hoi An"
+            ]
+          },
+          {
+            "t": "Hoi An",
+            "a": [
+              "attivita|Countryside by bike and cookery class||Hoi An"
+            ]
+          },
+          {
+            "t": "Ho Chi Minh City",
+            "a": [
+              "volo|Flight to Ho Chi Minh City||Ho Chi Minh City",
+              "alloggio|Hotel in District 1||Ho Chi Minh City"
+            ]
+          },
+          {
+            "t": "Ho Chi Minh City",
+            "a": [
+              "attivita|Cu Chi Tunnels and a day in the Mekong Delta||Mekong"
+            ]
+          },
+          {
+            "t": "Siem Reap",
+            "a": [
+              "volo|Flight to Siem Reap||Siem Reap",
+              "alloggio|Hotel in Siem Reap||Siem Reap",
+              "attivita|Phare circus show||Siem Reap"
+            ]
+          },
+          {
+            "t": "Angkor",
+            "a": [
+              "attivita|Angkor Wat at dawn, Angkor Thom and Bayon||Angkor"
+            ]
+          },
+          {
+            "t": "Angkor",
+            "a": [
+              "attivita|Ta Prohm, Banteay Srei and Tonle Sap Lake||Angkor"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||Siem Reap",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Summer between the centre and the north",
+        "days": 12,
+        "route": "Hanoi (2) → Ninh Binh (2) → Hoi An (5) → Hue (2)",
+        "description": "In July and August the centre is in its best season: culture and sea in Hoi An and Da Nang.",
+        "plan": [
+          {
+            "t": "Arrival in Hanoi",
+            "a": [
+              "volo|Flight to Hanoi||",
+              "alloggio|Hotel in the Old Quarter||Hanoi"
+            ]
+          },
+          {
+            "t": "Hanoi",
+            "a": [
+              "attivita|City tour||Hanoi"
+            ]
+          },
+          {
+            "t": "Ninh Binh",
+            "a": [
+              "transfer|Transfer to Ninh Binh||Ninh Binh",
+              "alloggio|Hotel among the rice fields||Ninh Binh",
+              "attivita|Boat in Tam Coc||Ninh Binh"
+            ]
+          },
+          {
+            "t": "Ninh Binh",
+            "a": [
+              "attivita|Bai Dinh Pagoda and Hang Mua by bike||Ninh Binh"
+            ]
+          },
+          {
+            "t": "Hoi An",
+            "a": [
+              "volo|Flight to Da Nang and transfer to Hoi An||Hoi An",
+              "alloggio|Resort on An Bang or Cua Dai beach||Hoi An"
+            ]
+          },
+          {
+            "t": "Hoi An",
+            "a": [
+              "attivita|Old town with its lanterns||Hoi An"
+            ]
+          },
+          {
+            "t": "Hoi An",
+            "a": [
+              "attivita|My Son and the Marble Mountains||Hoi An"
+            ]
+          },
+          {
+            "t": "Hoi An",
+            "a": [
+              "attivita|Sea and the Cham Islands by boat||Hoi An"
+            ]
+          },
+          {
+            "t": "Hoi An",
+            "a": [
+              "attivita|Free day||Hoi An"
+            ]
+          },
+          {
+            "t": "Hue",
+            "a": [
+              "transfer|Hai Van Pass to Hue||Hue",
+              "alloggio|Hotel in Hue||Hue"
+            ]
+          },
+          {
+            "t": "Hue",
+            "a": [
+              "attivita|Imperial citadel and a boat on the Perfume River||Hue"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Flight to Hanoi and return to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Explain to the client that they will find different climates on the same trip: in winter the north requires a jumper and a light jacket.",
+      "Halong cruises can be cancelled because of typhoons (July–September): plan an alternative and a refund clause.",
+      "Tet (Lunar New Year, between late January and February) brings closures, full flights and high prices.",
+      "Italians are exempt from a visa for short stays; always check the current length and, beyond it, the e-visa.",
+      "Excellent value for money: the boutique hotels of Hoi An and Hanoi allow significant upgrades at modest cost.",
+      "Domestic flights are frequent and cheap: given the country's distances they are almost always the right choice."
+    ]
+  },
+  "KH": {
+    "moreDescription": [
+      "Cambodia sells mainly on Angkor, but it is worth a few extra days: Phnom Penh tells the country's recent history, the coast of Kep and Kampot is quiet and authentic, and the Koh Rong islands offer white beaches. The climate is tropical: dry and pleasant from November to February, very hot between March and May, rainy from June to October, when the temples are green and almost deserted."
+    ],
+    "morePlaces": [
+      {
+        "name": "Beng Mealea",
+        "description": "A jungle temple enveloped by roots, an hour from Siem Reap.",
+        "search": "Beng Mealea"
+      },
+      {
+        "name": "Kampot and Kep",
+        "description": "A colonial riverside town, pepper plantations and the crab market by the sea.",
+        "search": "Kampot"
+      },
+      {
+        "name": "Koh Rong",
+        "description": "Islands with white beaches and bioluminescent plankton at night.",
+        "search": "Koh Rong"
+      },
+      {
+        "name": "Battambang",
+        "description": "A colonial town with the bamboo train and the Phare circus.",
+        "search": "Battambang"
+      }
+    ],
+    "bestPeriod": "November–February (dry and less hot); March–May very hot; June–October rainy but with green temples and few tourists",
+    "areas": [
+      {
+        "name": "Siem Reap and the temples of Angkor",
+        "description": "The largest religious complex in the world: Angkor Wat, the Bayon with its stone faces, Ta Prohm enveloped by roots, Banteay Srei with its pink bas-reliefs. Siem Reap is a pleasant town with excellent hotels.",
+        "highlights": [
+          "Angkor Wat at dawn",
+          "Bayon",
+          "Ta Prohm",
+          "Banteay Srei",
+          "Beng Mealea",
+          "Kbal Spean"
+        ],
+        "seasons": "OOBDDDDDDBOO",
+        "seasonNote": "November–February is ideal; from March to May it is very hot, so visit at dawn and sunset; in the rainy season the temples are green and quiet."
+      },
+      {
+        "name": "Phnom Penh",
+        "description": "The capital on the Mekong: the Royal Palace, Silver Pagoda, National Museum, Central Market and the memorial sites of the Khmer Rouge regime.",
+        "highlights": [
+          "Royal Palace and Silver Pagoda",
+          "National Museum",
+          "Tuol Sleng (S-21)",
+          "Choeung Ek Killing Fields",
+          "Sunset cruise"
+        ],
+        "seasons": "OOBDDDDDDBOO",
+        "seasonNote": "As for Siem Reap; two nights are enough."
+      },
+      {
+        "name": "Coast and islands (Kep, Kampot, Koh Rong)",
+        "description": "A slow pace, seafood, pepper plantations and islands with white beaches, to be offered as a 3–4 night extension.",
+        "highlights": [
+          "Kampot",
+          "Kep and its crab market",
+          "Koh Rong",
+          "Koh Rong Samloem",
+          "Bokor National Park"
+        ],
+        "seasons": "OOOOBXXXXDBO",
+        "seasonNote": "Calm seas from November to April; from June to October rain and rough seas, and some properties close."
+      },
+      {
+        "name": "Tonle Sap and Battambang",
+        "description": "The great lake with its stilt and floating villages, and Battambang with its colonial atmosphere and surrounding countryside.",
+        "highlights": [
+          "Kompong Phluk",
+          "Battambang",
+          "Bamboo train",
+          "Phnom Sampeau"
+        ],
+        "seasons": "BBDDDDBOOOOB",
+        "seasonNote": "The water villages are at their best when the lake is full, from August to December; in the dry season (March–May) the water is low."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Dawn at Angkor Wat",
+        "description": "The temple's reflection in the pool at dawn: the most famous moment of the trip, to be organised with a guide and a 4:30 departure."
+      },
+      {
+        "name": "Temples by bike or tuk-tuk",
+        "description": "The small and grand circuits with a guide, stopping at the less crowded temples."
+      },
+      {
+        "name": "Phare circus show",
+        "description": "Acrobats and artists trained by a social school: a moving evening in Siem Reap."
+      },
+      {
+        "name": "Apsara dances with dinner",
+        "description": "A classical Khmer dance show in one of Siem Reap's restaurants."
+      },
+      {
+        "name": "Tonle Sap floating villages",
+        "description": "A boat trip among stilt houses and flooded forests."
+      },
+      {
+        "name": "Pepper plantation in Kampot",
+        "description": "A visit with a tasting of the famous Kampot pepper, and pepper crab in Kep."
+      },
+      {
+        "name": "Snorkelling and bioluminescent plankton on Koh Rong",
+        "description": "Days on white beaches and night swims among the plankton."
+      },
+      {
+        "name": "Remembrance in Phnom Penh",
+        "description": "Tuol Sleng and Choeung Ek with a guide: an intense visit, to be offered with sensitivity."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Angkor and Phnom Penh",
+        "days": 7,
+        "route": "Phnom Penh (2) → Siem Reap (4)",
+        "description": "Essential Cambodia, perfect in combination with Vietnam or Thailand.",
+        "plan": [
+          {
+            "t": "Arrival in Phnom Penh",
+            "a": [
+              "volo|Flight from Italy||",
+              "transfer|Transfer to the hotel||Phnom Penh",
+              "alloggio|Riverside hotel||Phnom Penh",
+              "attivita|Sunset on the Mekong by boat||Phnom Penh"
+            ]
+          },
+          {
+            "t": "Phnom Penh",
+            "a": [
+              "attivita|Royal Palace and Silver Pagoda||Phnom Penh",
+              "attivita|Tuol Sleng Museum and the Killing Fields|The history of the Khmer Rouge, with a guide.|Phnom Penh",
+              "attivita|Central Market and Russian Market||Phnom Penh"
+            ]
+          },
+          {
+            "t": "Siem Reap",
+            "a": [
+              "volo|Flight to Siem Reap||Siem Reap",
+              "alloggio|Hotel in Siem Reap||Siem Reap",
+              "attivita|Phare circus in the evening||Siem Reap"
+            ]
+          },
+          {
+            "t": "Angkor",
+            "a": [
+              "attivita|Angkor Wat at dawn|3-day pass.|Angkor",
+              "attivita|Angkor Thom and the Bayon with its smiling faces||Angkor"
+            ]
+          },
+          {
+            "t": "Angkor",
+            "a": [
+              "attivita|Ta Prohm among the roots and Banteay Srei||Angkor"
+            ]
+          },
+          {
+            "t": "Tonle Sap",
+            "a": [
+              "traghetto|Tonle Sap floating villages||Tonle Sap",
+              "attivita|Night market and Pub Street||Siem Reap"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Complete Cambodia",
+        "days": 13,
+        "route": "Phnom Penh (2) → Kampot and Kep (2) → Koh Rong (3) → Battambang (1) → Siem Reap (4)",
+        "description": "History, coast, islands and Angkor, from November to April.",
+        "plan": [
+          {
+            "t": "Arrival in Phnom Penh",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Phnom Penh||Phnom Penh",
+              "attivita|Riverside at sunset||Phnom Penh"
+            ]
+          },
+          {
+            "t": "Phnom Penh",
+            "a": [
+              "attivita|Royal Palace and Tuol Sleng||Phnom Penh"
+            ]
+          },
+          {
+            "t": "Kampot",
+            "a": [
+              "transfer|Transfer to Kampot||Kampot",
+              "alloggio|Riverside lodge||Kampot",
+              "attivita|Kampot pepper plantation||Kampot"
+            ]
+          },
+          {
+            "t": "Kep",
+            "a": [
+              "attivita|Kep crab market and Bokor||Kep"
+            ]
+          },
+          {
+            "t": "Koh Rong",
+            "a": [
+              "traghetto|Speedboat from Sihanoukville to Koh Rong||Koh Rong",
+              "alloggio|Beachfront bungalow||Koh Rong"
+            ]
+          },
+          {
+            "t": "Koh Rong",
+            "a": [
+              "attivita|Beach and bioluminescent plankton in the evening||Koh Rong"
+            ]
+          },
+          {
+            "t": "Koh Rong",
+            "a": [
+              "attivita|Snorkelling and Koh Rong Samloem||Koh Rong"
+            ]
+          },
+          {
+            "t": "Battambang",
+            "a": [
+              "transfer|Transfer to Battambang||Battambang",
+              "alloggio|Hotel in Battambang||Battambang",
+              "attivita|Bamboo train and bat cave||Battambang"
+            ]
+          },
+          {
+            "t": "Siem Reap",
+            "a": [
+              "traghetto|Boat across Tonle Sap to Siem Reap (seasonal)||Siem Reap",
+              "alloggio|Hotel in Siem Reap||Siem Reap"
+            ]
+          },
+          {
+            "t": "Angkor",
+            "a": [
+              "attivita|Angkor Wat at dawn and Angkor Thom||Angkor"
+            ]
+          },
+          {
+            "t": "Angkor",
+            "a": [
+              "attivita|Ta Prohm and Banteay Srei||Angkor"
+            ]
+          },
+          {
+            "t": "Angkor",
+            "a": [
+              "attivita|Beng Mealea or Koh Ker||Angkor"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Angkor and Thailand",
+        "days": 10,
+        "route": "Bangkok (3) → Siem Reap (3) → Phuket or Krabi (4)",
+        "description": "An easy combination for a first time in Asia: city, temples and sea.",
+        "plan": [
+          {
+            "t": "Arrival in Bangkok",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Bangkok||Bangkok",
+              "attivita|Chao Phraya cruise||Bangkok"
+            ]
+          },
+          {
+            "t": "Bangkok",
+            "a": [
+              "attivita|Grand Palace, Wat Pho and Wat Arun||Bangkok"
+            ]
+          },
+          {
+            "t": "Bangkok",
+            "a": [
+              "attivita|Floating market and Chinatown||Bangkok"
+            ]
+          },
+          {
+            "t": "Siem Reap",
+            "a": [
+              "volo|Flight to Siem Reap||Siem Reap",
+              "alloggio|Hotel in Siem Reap||Siem Reap",
+              "attivita|Pub Street||Siem Reap"
+            ]
+          },
+          {
+            "t": "Angkor",
+            "a": [
+              "attivita|Angkor Wat at dawn and Bayon||Angkor"
+            ]
+          },
+          {
+            "t": "Angkor",
+            "a": [
+              "attivita|Ta Prohm and Tonle Sap||Angkor"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "volo|Flight to Phuket or Krabi||Krabi",
+              "alloggio|Beachfront resort||Krabi"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "traghetto|Phi Phi Islands||Phi Phi"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Railay and relaxation||Krabi"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "The Angkor pass is available for 1, 3 or 7 days: a complete visit needs at least two full days.",
+      "The most sacred temples (such as the upper level of Angkor Wat) require covered shoulders and knees.",
+      "The US dollar is used everywhere: advise new, small-denomination notes.",
+      "The visa can be obtained online (e-visa) or on arrival: check the rules and passport validity.",
+      "Cambodia works very well as a 3–4 night extension to a trip to Vietnam, Thailand or Laos."
+    ]
+  },
+  "ID": {
+    "moreDescription": [
+      "Indonesia is the largest archipelago in the world and for the Italian market it mainly means Bali, often combined with Java, the Gili Islands and Lombok, and for more experienced travellers Komodo, Flores, Sulawesi or Raja Ampat. The dry season runs from April to October on most islands: this is the best period, with July and August as high season. From November to March it rains more often, usually in short storms: it can be sold at better prices, as long as the client is warned. The exception is Raja Ampat, where the sea is calmest from October to April."
+    ],
+    "morePlaces": [
+      {
+        "name": "Ubud",
+        "description": "Bali's cultural heart among rice fields, temples, yoga and crafts.",
+        "search": "Ubud"
+      },
+      {
+        "name": "Nusa Penida",
+        "description": "Spectacular cliffs, Kelingking Beach and manta rays to see while snorkelling.",
+        "search": "Nusa Penida"
+      },
+      {
+        "name": "Ijen Volcano",
+        "description": "The turquoise acid lake and the 'blue fire' in the crater before dawn.",
+        "search": "Ijen"
+      },
+      {
+        "name": "Raja Ampat",
+        "description": "The diving paradise in West Papua, with the highest marine biodiversity on the planet.",
+        "search": "Raja Ampat"
+      }
+    ],
+    "bestPeriod": "April–October (dry season) for Bali, Java, Lombok, the Gilis and Komodo; from November to March frequent but short rain; Raja Ampat is at its best from October to April",
+    "areas": [
+      {
+        "name": "Bali",
+        "description": "The island of the gods offers everything: Ubud with rice fields and temples, the south with beaches and nightlife (Seminyak, Canggu, Uluwatu, Nusa Dua), the more authentic north and east (Amed, Sidemen, Munduk). Resorts, villas with private pools and spas for every budget.",
+        "highlights": [
+          "Ubud and Tegallalang",
+          "Uluwatu",
+          "Tanah Lot",
+          "Sidemen",
+          "Amed",
+          "Nusa Penida"
+        ],
+        "seasons": "DDDBOOOOOBDD",
+        "seasonNote": "April–October dry and sunny; July–August high season; from November to March rain, mostly in the afternoon."
+      },
+      {
+        "name": "Gili Islands and Lombok",
+        "description": "The three Gilis are car-free islands, with snorkelling among turtles; Lombok is wilder, with beaches in the south (Kuta Lombok), waterfalls and Mount Rinjani.",
+        "highlights": [
+          "Gili Trawangan",
+          "Gili Air",
+          "Gili Meno",
+          "Kuta Lombok",
+          "Tiu Kelep Waterfall"
+        ],
+        "seasons": "DDDBOOOOOBDD",
+        "seasonNote": "As for Bali; the Rinjani trek is closed in the rainy season."
+      },
+      {
+        "name": "Java (Yogyakarta, Borobudur, Bromo, Ijen)",
+        "description": "The island of great temples and volcanoes: Borobudur and Prambanan near Yogyakarta, dawn on Bromo, the blue fire of Ijen. It combines with Bali by entering from the east.",
+        "highlights": [
+          "Borobudur",
+          "Prambanan",
+          "Yogyakarta",
+          "Mount Bromo",
+          "Ijen"
+        ],
+        "seasons": "DDDBOOOOOBDD",
+        "seasonNote": "Dry season April–October; in the rains the volcanoes can be shrouded in cloud."
+      },
+      {
+        "name": "Komodo and Flores",
+        "description": "The Komodo dragons, Padar Island with its three bays, the pink beach, the mantas of Manta Point: visited by boat from Labuan Bajo, also on 2–3 day cruises.",
+        "highlights": [
+          "Padar Island",
+          "Komodo Island",
+          "Pink Beach",
+          "Manta Point",
+          "Labuan Bajo"
+        ],
+        "seasons": "DDBOOOOOOOBD",
+        "seasonNote": "From April to November calm seas and clear skies; January–February rainy with possible boat cancellations."
+      },
+      {
+        "name": "Raja Ampat (Papua)",
+        "description": "Remote and extraordinary: karst islands, lagoons and the richest coral reef in the world. For divers and experienced travellers, in eco-resorts or on boat cruises.",
+        "highlights": [
+          "Wayag",
+          "Piaynemo",
+          "Misool",
+          "Arborek"
+        ],
+        "seasons": "OOOOBDDDDOOO",
+        "seasonNote": "From October to April the sea is calmer; from June to September wind and waves in the south."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Sunrise on Mount Batur",
+        "description": "A night trek of about two hours to watch the sun rise over the caldera, with breakfast cooked in the volcano's steam."
+      },
+      {
+        "name": "Kecak at sunset in Uluwatu",
+        "description": "The fire dance in the clifftop temple as the sun goes down."
+      },
+      {
+        "name": "Ubud's rice fields and temples",
+        "description": "A walk through the terraces of Tegallalang or Jatiluwih and a visit to Tirta Empul with its holy water ritual."
+      },
+      {
+        "name": "Snorkelling with mantas at Nusa Penida",
+        "description": "A boat trip from Bali with Manta Bay, Crystal Bay and the Kelingking cliffs."
+      },
+      {
+        "name": "Komodo cruise",
+        "description": "Two or three days on a boat among the dragons, Padar and the pink beaches, sleeping on board."
+      },
+      {
+        "name": "Dawn at Bromo and Ijen's blue fire",
+        "description": "Two adventurous nights in East Java, perfect on the way from Yogyakarta to Bali."
+      },
+      {
+        "name": "Borobudur at dawn",
+        "description": "The largest Buddhist temple in the world in the morning light."
+      },
+      {
+        "name": "Turtles in the Gilis",
+        "description": "Snorkelling from the beach or by boat with sea turtles."
+      },
+      {
+        "name": "Balinese cookery class and spa",
+        "description": "A lesson at the market and in the kitchen, and a Balinese massage: always appreciated on honeymoons."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Java and Bali",
+        "days": 15,
+        "route": "Yogyakarta (3) → Bromo (1) → Ijen (1) → Ubud (4) → Bali beach (5)",
+        "description": "The great classic: temples, volcanoes, Balinese culture and sea, from April to October.",
+        "plan": [
+          {
+            "t": "Arrival in Yogyakarta",
+            "a": [
+              "volo|Flight to Yogyakarta via Jakarta||",
+              "transfer|Transfer to the hotel||Yogyakarta",
+              "alloggio|Hotel in Yogyakarta||Yogyakarta"
+            ]
+          },
+          {
+            "t": "Borobudur at dawn",
+            "a": [
+              "attivita|Borobudur at dawn|The largest Buddhist temple in the world.|Borobudur",
+              "attivita|Kraton and the batik district||Yogyakarta"
+            ]
+          },
+          {
+            "t": "Prambanan",
+            "a": [
+              "attivita|Hindu temples of Prambanan|With the Ramayana ballet in the evening (seasonal).|Prambanan"
+            ]
+          },
+          {
+            "t": "To Bromo",
+            "a": [
+              "volo|Flight or train to Surabaya and transfer to Bromo||Bromo",
+              "alloggio|Lodge near the crater||Bromo"
+            ]
+          },
+          {
+            "t": "Bromo and Ijen",
+            "a": [
+              "attivita|Sunrise on Mount Bromo||Bromo",
+              "transfer|Transfer to Ijen||Ijen",
+              "alloggio|Hotel near Ijen||Ijen"
+            ]
+          },
+          {
+            "t": "Ijen and Bali",
+            "a": [
+              "attivita|Ijen's blue fire and acid lake (night)|A demanding excursion with a gas mask.|Ijen",
+              "traghetto|Ferry to Bali and transfer to Ubud||Ubud",
+              "alloggio|Hotel in Ubud||Ubud"
+            ]
+          },
+          {
+            "t": "Ubud",
+            "a": [
+              "attivita|Tegallalang rice terraces and the Monkey Forest||Ubud"
+            ]
+          },
+          {
+            "t": "Ubud",
+            "a": [
+              "attivita|Tirta Empul and Gunung Kawi temples||Ubud"
+            ]
+          },
+          {
+            "t": "Ubud",
+            "a": [
+              "attivita|Cookery class or Balinese massage||Ubud"
+            ]
+          },
+          {
+            "t": "Bali beach",
+            "a": [
+              "transfer|Transfer to the coast||Bali",
+              "alloggio|Resort in Nusa Dua, Sanur or Uluwatu||Bali"
+            ]
+          },
+          {
+            "t": "Bali beach",
+            "a": [
+              "attivita|Relaxing on the beach||Bali"
+            ]
+          },
+          {
+            "t": "Bali beach",
+            "a": [
+              "attivita|Uluwatu Temple and Kecak dance at sunset||Uluwatu"
+            ]
+          },
+          {
+            "t": "Bali beach",
+            "a": [
+              "traghetto|Excursion to Nusa Penida||Nusa Penida"
+            ]
+          },
+          {
+            "t": "Bali beach",
+            "a": [
+              "attivita|Free day||Bali"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||Bali",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Bali and the Gilis",
+        "days": 12,
+        "route": "Ubud (4) → Sidemen or Amed (2) → Gili Air (3) → Uluwatu or Seminyak (3)",
+        "description": "Ideal for honeymoons and couples: rice fields, villas with pools, car-free islands and clifftop sunsets.",
+        "plan": [
+          {
+            "t": "Arrival in Bali",
+            "a": [
+              "volo|Flight to Denpasar||",
+              "transfer|Transfer to Ubud||Ubud",
+              "alloggio|Hotel in Ubud||Ubud"
+            ]
+          },
+          {
+            "t": "Ubud",
+            "a": [
+              "attivita|Tegallalang rice terraces and the Monkey Forest||Ubud"
+            ]
+          },
+          {
+            "t": "Ubud",
+            "a": [
+              "attivita|Tirta Empul and Gunung Kawi||Ubud"
+            ]
+          },
+          {
+            "t": "Ubud",
+            "a": [
+              "attivita|Sunrise on Batur or cookery class||Ubud"
+            ]
+          },
+          {
+            "t": "Sidemen",
+            "a": [
+              "transfer|Transfer to Sidemen or Amed||Sidemen",
+              "alloggio|Boutique hotel among the rice fields||Sidemen",
+              "attivita|Lempuyang Temple||East Bali"
+            ]
+          },
+          {
+            "t": "Amed",
+            "a": [
+              "attivita|Snorkelling on the Tulamben wreck||Amed"
+            ]
+          },
+          {
+            "t": "Gili Air",
+            "a": [
+              "traghetto|Fast boat to Gili Air||Gili Air",
+              "alloggio|Beachfront bungalow||Gili Air"
+            ]
+          },
+          {
+            "t": "Gili Air",
+            "a": [
+              "attivita|Snorkelling with turtles||Gili Air"
+            ]
+          },
+          {
+            "t": "Gili Air",
+            "a": [
+              "attivita|Bike ride and sunset||Gili Air"
+            ]
+          },
+          {
+            "t": "Uluwatu",
+            "a": [
+              "traghetto|Boat to Bali and transfer to Uluwatu||Uluwatu",
+              "alloggio|Clifftop resort||Uluwatu"
+            ]
+          },
+          {
+            "t": "Uluwatu",
+            "a": [
+              "attivita|Padang Padang beaches and Kecak dance||Uluwatu"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||Bali",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Bali and Komodo",
+        "days": 14,
+        "route": "Ubud (4) → Labuan Bajo and Komodo cruise (3) → South Bali (6)",
+        "description": "For those who want to add the adventure of the dragons and the Flores Sea.",
+        "plan": [
+          {
+            "t": "Arrival in Bali",
+            "a": [
+              "volo|Flight to Denpasar||",
+              "transfer|Transfer to Ubud||Ubud",
+              "alloggio|Hotel in Ubud||Ubud"
+            ]
+          },
+          {
+            "t": "Ubud",
+            "a": [
+              "attivita|Rice fields and the Monkey Forest||Ubud"
+            ]
+          },
+          {
+            "t": "Ubud",
+            "a": [
+              "attivita|Water temples||Ubud"
+            ]
+          },
+          {
+            "t": "Ubud",
+            "a": [
+              "attivita|Free day or spa||Ubud"
+            ]
+          },
+          {
+            "t": "Labuan Bajo",
+            "a": [
+              "volo|Flight to Labuan Bajo||Labuan Bajo",
+              "crociera|Boarding the phinisi|Two-night cruise in Komodo National Park.|Komodo"
+            ]
+          },
+          {
+            "t": "Komodo",
+            "a": [
+              "attivita|The dragons of Komodo and Rinca||Komodo",
+              "attivita|Pink Beach and Manta Point||Komodo"
+            ]
+          },
+          {
+            "t": "Padar",
+            "a": [
+              "attivita|Sunrise on Padar Island||Padar",
+              "volo|Disembarkation and flight to Bali||Bali",
+              "alloggio|Resort in south Bali||Bali"
+            ]
+          },
+          {
+            "t": "South Bali",
+            "a": [
+              "attivita|Relaxing on the beach||Bali"
+            ]
+          },
+          {
+            "t": "South Bali",
+            "a": [
+              "attivita|Uluwatu Temple and Kecak||Bali"
+            ]
+          },
+          {
+            "t": "South Bali",
+            "a": [
+              "traghetto|Day trip to Nusa Penida||Nusa Penida"
+            ]
+          },
+          {
+            "t": "South Bali",
+            "a": [
+              "attivita|Free day||Bali"
+            ]
+          },
+          {
+            "t": "South Bali",
+            "a": [
+              "attivita|Tanah Lot Temple at sunset||Bali"
+            ]
+          },
+          {
+            "t": "South Bali",
+            "a": [
+              "attivita|Last day at the beach||Bali"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||Bali",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Bali charges a tourist entry levy for every visitor, in addition to the visa (e-VOA or visa on arrival): check the current amounts and procedures.",
+      "On Nyepi day (March, date varies) Bali airport closes for 24 hours and guests cannot leave the hotel: always check the calendar.",
+      "Traffic in south Bali is heavy: allow generous transfer times and choose areas according to the type of client.",
+      "The fast boat from Bali to the Gilis depends on sea conditions: in high season, flights or boats from reliable operators are better.",
+      "July and August are high season with higher prices; the rainy season offers excellent deals on villas.",
+      "Temples are entered wearing a sarong and waist sash, usually provided at the entrance."
+    ]
+  },
+  "MV": {
+    "moreDescription": [
+      "Selling the Maldives means choosing the right resort: what matters is the atoll, the type of transfer (seaplane, speedboat or domestic flight plus boat), the house reef for snorkelling, the board basis (half board, full board, all inclusive) and the client's style. The dry season runs from December to April, with calm seas and clear skies; from May to November the south-west monsoon brings showers and wind, but also better prices and manta encounters in some atolls."
+    ],
+    "morePlaces": [
+      {
+        "name": "Hanifaru Bay",
+        "description": "A reserve in Baa Atoll where hundreds of manta rays gather between June and November.",
+        "search": "Hanifaru"
+      },
+      {
+        "name": "South Ari Atoll",
+        "description": "Whale shark sightings all year round in the marine protected area.",
+        "search": "South Ari Atoll"
+      },
+      {
+        "name": "Addu",
+        "description": "The southernmost atoll, on the equator, with pristine reefs and the wreck of the British Loyalty.",
+        "search": "Addu Atoll"
+      }
+    ],
+    "bestPeriod": "December–April (dry season, calm seas); May–November rainier and windier but with better prices and mantas in Baa Atoll (June–November)",
+    "areas": [
+      {
+        "name": "Northern atolls (Baa, Raa, Lhaviyani, Noonu)",
+        "description": "Resorts reached by seaplane or domestic flight, often luxurious and immersed in nature. Baa is a UNESCO Biosphere Reserve with the mantas of Hanifaru Bay.",
+        "highlights": [
+          "Hanifaru Bay",
+          "Baa Atoll",
+          "Lhaviyani",
+          "Noonu"
+        ],
+        "seasons": "OOOOBDDDDDBO",
+        "seasonNote": "Dry from December to April; in the wet season rain and wind, but it is manta season in Baa."
+      },
+      {
+        "name": "Central atolls (North and South Malé, Ari, Vaavu)",
+        "description": "The closest to the airport: North and South Malé are reached by speedboat, Ari by seaplane. South Ari is famous for whale sharks, Vaavu for channel diving.",
+        "highlights": [
+          "North Malé",
+          "South Malé",
+          "North and South Ari",
+          "Vaavu"
+        ],
+        "seasons": "OOOOBDDDDDBO",
+        "seasonNote": "December–April is ideal; the whale sharks of South Ari can be seen all year round."
+      },
+      {
+        "name": "Southern atolls (Laamu, Thaa, Gaafu, Addu)",
+        "description": "Away from the crowds, reached by domestic flight plus boat. Pristine reefs, surfing in Laamu and Thaa, waves and nature in Gaafu, the largest atoll in the world.",
+        "highlights": [
+          "Laamu",
+          "Gaafu Alifu and Dhaalu",
+          "Addu"
+        ],
+        "seasons": "OOOOBBDDDBBO",
+        "seasonNote": "Closer to the equator, they are less affected by the monsoon; the best period is still December–April."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Seaplane transfer",
+        "description": "The scenic flight over the atolls is an experience in itself: it must be scheduled during daylight."
+      },
+      {
+        "name": "Snorkelling on the house reef",
+        "description": "Turtles, reef sharks and tropical fish straight from the beach or the villa."
+      },
+      {
+        "name": "Swimming with whale sharks",
+        "description": "An excursion in South Ari Atoll with specialist guides."
+      },
+      {
+        "name": "Mantas of Hanifaru Bay",
+        "description": "Between June and November, in Baa Atoll, one of the most beautiful marine spectacles in the world."
+      },
+      {
+        "name": "Sandbank picnic",
+        "description": "A private lunch or dinner on a strip of sand in the middle of the ocean."
+      },
+      {
+        "name": "Sunset cruise with dolphins",
+        "description": "A trip on a traditional dhoni to see the dolphins."
+      },
+      {
+        "name": "Channel diving",
+        "description": "Grey sharks, mantas and eagle rays in the channels of the central atolls."
+      },
+      {
+        "name": "A day on a local island",
+        "description": "A visit to an inhabited island to discover Maldivian life beyond the resort."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Honeymoon",
+        "days": 10,
+        "route": "Malé → resort with an overwater villa (9 nights)",
+        "description": "The best-selling formula: choose a resort with a good house reef and seaplane transfer, ideal between December and April.",
+        "plan": [
+          {
+            "t": "Arrival in the Maldives",
+            "a": [
+              "volo|Flight to Malé with one stopover||",
+              "transfer|Seaplane or speedboat to the resort||Maldives",
+              "alloggio|Overwater villa|Half board or all inclusive.|Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "attivita|Snorkelling on the house reef||Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "attivita|Couples massage in the overwater spa||Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "traghetto|Excursion with mantas or whale sharks||Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "attivita|Relaxation and free day||Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "ristorante|Romantic dinner on the beach||Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "traghetto|Sunset cruise with dolphins||Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "attivita|Desert island with picnic||Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "attivita|Last day at the beach||Maldives"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Seaplane to Malé||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Dubai and the Maldives",
+        "days": 11,
+        "route": "Dubai (3) → Maldives (7)",
+        "description": "A classic combination, turning the Dubai stopover into a city break.",
+        "plan": [
+          {
+            "t": "Arrival in Dubai",
+            "a": [
+              "volo|Flight to Dubai||",
+              "alloggio|Hotel in Downtown or the Marina||Dubai",
+              "attivita|Dubai Mall and the fountains||Dubai"
+            ]
+          },
+          {
+            "t": "Dubai",
+            "a": [
+              "attivita|Burj Khalifa and Dubai Creek by abra||Dubai"
+            ]
+          },
+          {
+            "t": "Dubai",
+            "a": [
+              "attivita|Desert safari with dinner||Dubai"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "volo|Flight to Malé and seaplane||Maldives",
+              "alloggio|Resort in the Maldives||Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "attivita|Snorkelling on the reef||Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "attivita|Relaxation and spa||Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "traghetto|Excursion with mantas||Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "attivita|Free day||Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "ristorante|Dinner on the beach||Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "attivita|Last day||Maldives"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight via Dubai||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Two resorts",
+        "days": 12,
+        "route": "Resort in Malé Atoll (4) → seaplane resort in the north (7)",
+        "description": "For those who want to try two different styles or break up a long stay.",
+        "plan": [
+          {
+            "t": "Arrival in the Maldives",
+            "a": [
+              "volo|Flight to Malé||",
+              "transfer|Speedboat to the North Malé resort||Malé",
+              "alloggio|Resort in Malé Atoll||Malé"
+            ]
+          },
+          {
+            "t": "First resort",
+            "a": [
+              "attivita|Snorkelling and relaxation||Malé"
+            ]
+          },
+          {
+            "t": "First resort",
+            "a": [
+              "traghetto|Dolphin excursion||Malé"
+            ]
+          },
+          {
+            "t": "First resort",
+            "a": [
+              "attivita|Free day||Malé"
+            ]
+          },
+          {
+            "t": "Second resort",
+            "a": [
+              "transfer|Seaplane to a northern atoll||Maldives",
+              "alloggio|Overwater villa||Maldives"
+            ]
+          },
+          {
+            "t": "Second resort",
+            "a": [
+              "attivita|House reef||Maldives"
+            ]
+          },
+          {
+            "t": "Second resort",
+            "a": [
+              "traghetto|Diving or snorkelling excursion in the channels||Maldives"
+            ]
+          },
+          {
+            "t": "Second resort",
+            "a": [
+              "attivita|Spa||Maldives"
+            ]
+          },
+          {
+            "t": "Second resort",
+            "a": [
+              "attivita|Private sandbank||Maldives"
+            ]
+          },
+          {
+            "t": "Second resort",
+            "a": [
+              "ristorante|Underwater or beach dinner||Maldives"
+            ]
+          },
+          {
+            "t": "Second resort",
+            "a": [
+              "attivita|Last day||Maldives"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Seaplane to Malé||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Flights arriving in Malé in the late afternoon rule out the seaplane (it only flies in daylight): a night near the airport or a resort reachable by speedboat is needed.",
+      "Transfer costs can weigh heavily on the total: always compare the final price, not just the room.",
+      "Check the quality of the house reef: for clients who love snorkelling it is the factor that matters most.",
+      "Christmas and New Year have minimum stays and compulsory gala dinners; in August many Italians choose the Maldives despite the wet season.",
+      "Local islands (guesthouses) are cheaper but alcohol-free, with more covered clothing outside the designated beaches.",
+      "Every resort charges a green tax per person per night: check whether it is included in the price."
+    ]
+  },
+  "LK": {
+    "moreDescription": [
+      "Sri Lanka has two monsoons that hit different coasts at different times, and this is what makes it sellable all year round. The south-west coast (Bentota, Galle, Mirissa) and the mountains are at their best from December to April; the east coast (Trincomalee, Pasikudah, Arugam Bay) from May to September. The Cultural Triangle inland can be visited well almost all year. A small island, with a typical tour by car with a driver-guide, combining temples, tea, safaris, Ayurveda and the sea."
+    ],
+    "morePlaces": [
+      {
+        "name": "Polonnaruwa",
+        "description": "The ancient medieval capital with the Gal Vihara, Buddhas carved into the rock.",
+        "search": "Polonnaruwa"
+      },
+      {
+        "name": "Nuwara Eliya",
+        "description": "'Little England' among the tea plantations, with colonial villas and a cool climate.",
+        "search": "Nuwara Eliya"
+      },
+      {
+        "name": "Trincomalee",
+        "description": "East-coast bays, snorkelling at Pigeon Island and blue whales in summer.",
+        "search": "Trincomalee"
+      }
+    ],
+    "bestPeriod": "December–April for the south-west coast and the mountains; May–September for the east coast; the Cultural Triangle can be visited almost all year (more rain between October and December)",
+    "areas": [
+      {
+        "name": "Cultural Triangle (Sigiriya, Dambulla, Polonnaruwa, Anuradhapura, Kandy)",
+        "description": "The historic heart: the rock of Sigiriya, the cave temples of Dambulla, the ancient capitals, Kandy with the Temple of the Tooth. Elephants can also be seen here in Minneriya and Kaudulla national parks.",
+        "highlights": [
+          "Sigiriya",
+          "Dambulla",
+          "Polonnaruwa",
+          "Anuradhapura",
+          "Kandy",
+          "Minneriya"
+        ],
+        "seasons": "OOOOBBBBBDDB",
+        "seasonNote": "Good almost all year; the north-east monsoon brings rain between October and December."
+      },
+      {
+        "name": "Hill Country (Nuwara Eliya, Ella, Haputale)",
+        "description": "Hills covered in plantations, waterfalls, colonial villas and the famous scenic train to Ella. A cool climate, ideal for two or three nights.",
+        "highlights": [
+          "Kandy–Ella train",
+          "Nuwara Eliya",
+          "Ella and Nine Arch Bridge",
+          "Little Adam's Peak",
+          "Horton Plains"
+        ],
+        "seasons": "OOOBDDBBDDDB",
+        "seasonNote": "From January to April the weather is drier; frequent rain between May and November, especially on the western slopes."
+      },
+      {
+        "name": "South and south-west coast (Bentota, Galle, Mirissa, Tangalle)",
+        "description": "Golden-sand beaches, the Dutch fort of Galle, whale watching in Mirissa, Ayurveda resorts and design hotels.",
+        "highlights": [
+          "Galle Fort",
+          "Bentota",
+          "Mirissa",
+          "Unawatuna",
+          "Tangalle"
+        ],
+        "seasons": "OOOOBXXXDDBO",
+        "seasonNote": "Calm seas from December to April; from May to September the south-west monsoon brings rough seas and rain."
+      },
+      {
+        "name": "East coast (Trincomalee, Pasikudah, Arugam Bay)",
+        "description": "The summer beach destination: calm bays at Trincomalee and Pasikudah, surfing at Arugam Bay, snorkelling at Pigeon Island.",
+        "highlights": [
+          "Trincomalee",
+          "Pigeon Island",
+          "Pasikudah",
+          "Arugam Bay"
+        ],
+        "seasons": "DDBOOOOOOBXX",
+        "seasonNote": "From May to September it is the right coast; between November and January the north-east monsoon makes it inadvisable."
+      },
+      {
+        "name": "Southern parks (Yala, Udawalawe)",
+        "description": "Jeep safaris for leopards, elephants, buffalo and birds: Yala has the highest density of leopards in the world, Udawalawe is the elephant park.",
+        "highlights": [
+          "Yala National Park",
+          "Udawalawe",
+          "Bundala"
+        ],
+        "seasons": "OOOOOBBBXXBO",
+        "seasonNote": "Yala usually closes between September and mid October; Udawalawe is open all year."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Climbing Sigiriya Rock",
+        "description": "About 1,200 steps up to the fortress on the summit, best done at opening time to avoid the heat."
+      },
+      {
+        "name": "Train from Kandy to Ella",
+        "description": "One of the most beautiful train journeys in the world, among plantations and waterfalls; reserved seats sell out quickly."
+      },
+      {
+        "name": "Safari in Yala",
+        "description": "By jeep at dawn in search of leopards."
+      },
+      {
+        "name": "The elephant 'Gathering' at Minneriya",
+        "description": "Between July and September hundreds of elephants gather around the lake."
+      },
+      {
+        "name": "Whale watching",
+        "description": "Blue whales at Mirissa from December to April and at Trincomalee between March and August."
+      },
+      {
+        "name": "Tea plantation and factory",
+        "description": "A visit with a tasting in the hill country, also with a night in a colonial bungalow."
+      },
+      {
+        "name": "Ayurveda programme",
+        "description": "Specialist resorts on the coast with treatments, diet and yoga, from a week upwards."
+      },
+      {
+        "name": "Esala Perahera in Kandy",
+        "description": "Between July and August night processions with decorated elephants and dancers."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Winter classic",
+        "days": 14,
+        "route": "Negombo (1) → Sigiriya/Dambulla (3) → Kandy (2) → Nuwara Eliya (1) → Ella (2) → Yala (1) → Galle or Mirissa (3)",
+        "description": "The island tour from December to April, ending on the southern coast.",
+        "plan": [
+          {
+            "t": "Arrival in Negombo",
+            "a": [
+              "volo|Flight to Colombo||",
+              "transfer|Transfer to Negombo||Negombo",
+              "alloggio|Beachfront hotel in Negombo||Negombo"
+            ]
+          },
+          {
+            "t": "Dambulla",
+            "a": [
+              "transfer|Transfer to the Cultural Triangle||Dambulla",
+              "attivita|Dambulla rock temples||Dambulla",
+              "alloggio|Hotel in the Sigiriya area||Sigiriya"
+            ]
+          },
+          {
+            "t": "Sigiriya",
+            "a": [
+              "attivita|Sigiriya Lion Rock at dawn||Sigiriya",
+              "attivita|Elephant safari in Minneriya||Minneriya"
+            ]
+          },
+          {
+            "t": "Polonnaruwa",
+            "a": [
+              "attivita|The ancient capital of Polonnaruwa by bike||Polonnaruwa"
+            ]
+          },
+          {
+            "t": "Kandy",
+            "a": [
+              "transfer|Transfer to Kandy via a spice garden||Kandy",
+              "alloggio|Hotel in Kandy||Kandy",
+              "attivita|Temple of the Tooth at the evening ceremony||Kandy"
+            ]
+          },
+          {
+            "t": "Kandy",
+            "a": [
+              "attivita|Peradeniya Botanical Gardens and Kandyan dances||Kandy"
+            ]
+          },
+          {
+            "t": "Nuwara Eliya",
+            "a": [
+              "transfer|Transfer through the tea plantations||Nuwara Eliya",
+              "attivita|Visit to a tea factory||Nuwara Eliya",
+              "alloggio|Colonial hotel||Nuwara Eliya"
+            ]
+          },
+          {
+            "t": "Ella",
+            "a": [
+              "treno|The most beautiful scenic train in Asia to Ella||Ella",
+              "alloggio|Hotel in Ella||Ella"
+            ]
+          },
+          {
+            "t": "Ella",
+            "a": [
+              "attivita|Little Adam's Peak and Nine Arch Bridge||Ella"
+            ]
+          },
+          {
+            "t": "Yala",
+            "a": [
+              "transfer|Transfer to Yala||Yala",
+              "attivita|Afternoon safari: leopards and elephants||Yala",
+              "alloggio|Camp or lodge in Yala||Yala"
+            ]
+          },
+          {
+            "t": "Galle or Mirissa",
+            "a": [
+              "transfer|Transfer to the south coast||Mirissa",
+              "alloggio|Beachfront resort||Mirissa"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Whales at Mirissa (November–April)||Mirissa"
+            ]
+          },
+          {
+            "t": "Galle",
+            "a": [
+              "attivita|Galle's Dutch fort||Galle"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to Colombo airport||Colombo",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Summer between culture and the east coast",
+        "days": 12,
+        "route": "Negombo (1) → Sigiriya (3) → Kandy (2) → Trincomalee or Pasikudah (5)",
+        "description": "From May to September the beach must be sold on the east coast; Minneriya is at its peak in this period.",
+        "plan": [
+          {
+            "t": "Arrival in Negombo",
+            "a": [
+              "volo|Flight to Colombo||",
+              "alloggio|Hotel in Negombo||Negombo"
+            ]
+          },
+          {
+            "t": "Sigiriya",
+            "a": [
+              "transfer|Transfer with a stop in Dambulla||Sigiriya",
+              "alloggio|Hotel in Sigiriya||Sigiriya"
+            ]
+          },
+          {
+            "t": "Sigiriya",
+            "a": [
+              "attivita|Lion Rock and a safari in Minneriya||Sigiriya"
+            ]
+          },
+          {
+            "t": "Polonnaruwa",
+            "a": [
+              "attivita|Polonnaruwa by bike||Polonnaruwa"
+            ]
+          },
+          {
+            "t": "Kandy",
+            "a": [
+              "transfer|Transfer to Kandy||Kandy",
+              "alloggio|Hotel in Kandy||Kandy",
+              "attivita|Temple of the Tooth||Kandy"
+            ]
+          },
+          {
+            "t": "Kandy",
+            "a": [
+              "attivita|Peradeniya and a tea plantation||Kandy"
+            ]
+          },
+          {
+            "t": "East coast",
+            "a": [
+              "transfer|Transfer to Trincomalee or Pasikudah||Trincomalee",
+              "alloggio|Beachfront resort|In summer the east coast has the best sea.|Trincomalee"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Snorkelling at Pigeon Island||Trincomalee"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Relaxing on the beach||Trincomalee"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Trincomalee's temples and whales||Trincomalee"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Free day||Trincomalee"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to Colombo airport||Colombo",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Sri Lanka and the Maldives",
+        "days": 14,
+        "route": "Negombo (1) → Sigiriya (2) → Kandy (2) → Ella (1) → Galle (1) → Maldives (6)",
+        "description": "A short cultural tour with a week at a resort in the Maldives: a classic for honeymoons.",
+        "plan": [
+          {
+            "t": "Arrival in Negombo",
+            "a": [
+              "volo|Flight to Colombo||",
+              "alloggio|Hotel in Negombo||Negombo"
+            ]
+          },
+          {
+            "t": "Sigiriya",
+            "a": [
+              "transfer|Transfer via Dambulla||Sigiriya",
+              "alloggio|Hotel in Sigiriya||Sigiriya"
+            ]
+          },
+          {
+            "t": "Sigiriya",
+            "a": [
+              "attivita|Lion Rock and an elephant safari||Sigiriya"
+            ]
+          },
+          {
+            "t": "Kandy",
+            "a": [
+              "transfer|Transfer to Kandy||Kandy",
+              "alloggio|Hotel in Kandy||Kandy",
+              "attivita|Temple of the Tooth||Kandy"
+            ]
+          },
+          {
+            "t": "Kandy",
+            "a": [
+              "attivita|Peradeniya and tea plantations||Kandy"
+            ]
+          },
+          {
+            "t": "Ella",
+            "a": [
+              "treno|Scenic train to Ella||Ella",
+              "alloggio|Hotel in Ella||Ella"
+            ]
+          },
+          {
+            "t": "Galle",
+            "a": [
+              "transfer|Transfer to Galle||Galle",
+              "attivita|Galle Fort at sunset||Galle",
+              "alloggio|Hotel in Galle||Galle"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "volo|Flight from Colombo to Malé and seaplane or boat||Maldives",
+              "alloggio|Resort in the Maldives|Beach or overwater villa.|Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "attivita|Snorkelling on the island's reef||Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "attivita|Relaxation and spa||Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "traghetto|Excursion with mantas or whale sharks||Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "attivita|Romantic dinner on the beach||Maldives"
+            ]
+          },
+          {
+            "t": "Maldives",
+            "a": [
+              "attivita|Free day||Maldives"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "An electronic entry authorisation (ETA or online visa) is required before departure: check the procedure currently in force.",
+      "The tour is almost always done by car with a driver-guide: explain to the client that this is the normal and convenient formula.",
+      "On full moon days (Poya) alcohol is not sold and many places are crowded with pilgrims.",
+      "Match the right coast to the season: it is the detail that makes the difference to client satisfaction.",
+      "It combines well with the Maldives (an hour's flight) and southern India."
+    ]
+  },
+  "IN": {
+    "moreDescription": [
+      "India is a continent: for an agent it pays to think in macro-regions. The north (Delhi, Agra, Rajasthan, Varanasi) is the first-timer's destination, at its best from October to March; between April and June the heat often exceeds 40 °C and from July to September the monsoon arrives. The south (Kerala, Tamil Nadu, Goa) is greener and more relaxed, perfect from November to February. The Himalayan north (Ladakh), on the other hand, is visited in summer, when the rest of the country is under the monsoon. Indian tourism works a great deal with heritage hotels (palaces and fortresses turned into hotels) and cars with drivers."
+    ],
+    "morePlaces": [
+      {
+        "name": "Jaisalmer",
+        "description": "The Golden City in the Thar Desert, with its inhabited fort and dunes.",
+        "search": "Jaisalmer"
+      },
+      {
+        "name": "Golden Temple, Amritsar",
+        "description": "The holiest site of the Sikhs, with a communal kitchen serving thousands of meals a day.",
+        "search": "Harmandir Sahib"
+      },
+      {
+        "name": "Khajuraho",
+        "description": "Medieval temples famous for their sculptures, a UNESCO World Heritage Site.",
+        "search": "Khajuraho"
+      },
+      {
+        "name": "Ladakh",
+        "description": "Buddhist monasteries and high-altitude lunar landscapes in the Indian Himalaya.",
+        "search": "Ladakh"
+      }
+    ],
+    "bestPeriod": "October–March for Rajasthan, Delhi, Agra, Varanasi, Kerala and Goa; April–June very hot in the north; July–September monsoon (ideal only for Ladakh, from June to September)",
+    "areas": [
+      {
+        "name": "Golden Triangle and Rajasthan",
+        "description": "Delhi, the Taj Mahal in Agra and Jaipur, the Pink City; then the Rajasthan of fortresses and palaces: Udaipur on its lake, Jodhpur the Blue City, Jaisalmer in the desert, Pushkar with its sacred lake.",
+        "highlights": [
+          "Taj Mahal",
+          "Jaipur and Amber Fort",
+          "Udaipur",
+          "Jodhpur",
+          "Jaisalmer",
+          "Ranthambore"
+        ],
+        "seasons": "OOBXXXDDDOOO",
+        "seasonNote": "From October to March a dry, pleasant climate; April–June extreme heat; July–September monsoon, lighter in the desert."
+      },
+      {
+        "name": "Varanasi and the Ganges valley",
+        "description": "The holy city on the Ganges, with its evening ceremonies (aarti) and cremations on the ghats; nearby is Sarnath, where the Buddha preached his first sermon. Often combined with Khajuraho.",
+        "highlights": [
+          "Varanasi ghats",
+          "Ganga aarti",
+          "Sarnath",
+          "Khajuraho"
+        ],
+        "seasons": "OOBXXXDDDOOO",
+        "seasonNote": "As for Rajasthan; between December and January misty, cool mornings."
+      },
+      {
+        "name": "Kerala and the south",
+        "description": "Houseboats on the backwaters, the tea hills of Munnar, Periyar reserve, colonial Kochi and the beaches of Marari and Kovalam; Tamil Nadu adds the great temples of Madurai and Mahabalipuram.",
+        "highlights": [
+          "Alleppey backwaters",
+          "Kochi",
+          "Munnar",
+          "Periyar",
+          "Madurai",
+          "Mahabalipuram"
+        ],
+        "seasons": "OOBBDXXDDBOO",
+        "seasonNote": "November–February is ideal; the monsoon (June–August), however, is the preferred season for Ayurveda treatments."
+      },
+      {
+        "name": "Goa",
+        "description": "Beaches, Portuguese churches and a relaxed atmosphere: nightlife and markets in the north, quiet resorts in the south. Perfect for ending a tour with a few days at the beach.",
+        "highlights": [
+          "Old Goa",
+          "Palolem",
+          "Anjuna",
+          "Fontainhas"
+        ],
+        "seasons": "OOOBDXXXDBOO",
+        "seasonNote": "Calm seas from November to March; from June to September monsoon and many beach venues closed."
+      },
+      {
+        "name": "Ladakh (Indian Himalaya)",
+        "description": "High-altitude landscapes, monasteries such as Hemis, Thiksey and Diskit, the lakes of Pangong and Tso Moriri, the Nubra Valley. You fly into Leh, at 3,500 metres.",
+        "highlights": [
+          "Leh",
+          "Thiksey Monastery",
+          "Pangong Lake",
+          "Nubra Valley"
+        ],
+        "seasons": "XXXDBOOOODXX",
+        "seasonNote": "From June to September, when the roads are open and the rest of India is under the monsoon."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "The Taj Mahal at dawn",
+        "description": "Morning light on the white marble, before the crowds; the Taj is closed on Fridays."
+      },
+      {
+        "name": "Dawn boat ride on the Ganges",
+        "description": "In Varanasi, among the ablutions and prayers on the ghats, with the aarti ceremony in the evening."
+      },
+      {
+        "name": "A night in a heritage palace",
+        "description": "Sleeping in Rajasthan's palaces and fortresses turned into hotels, from luxury to family-run."
+      },
+      {
+        "name": "Tiger safari in Ranthambore",
+        "description": "By jeep in the park most famous for tigers, from October to June."
+      },
+      {
+        "name": "Houseboat on the backwaters",
+        "description": "A night on a traditional boat among canals and palms in Kerala."
+      },
+      {
+        "name": "A night in the Thar Desert",
+        "description": "A tented camp and a camel ride at sunset near Jaisalmer."
+      },
+      {
+        "name": "Holi or Diwali festival",
+        "description": "Holi (March) is the festival of colours; Diwali (October or November) the festival of lights: dates to be checked every year."
+      },
+      {
+        "name": "Ayurveda in Kerala",
+        "description": "Treatment programmes in specialist resorts, from at least a week."
+      },
+      {
+        "name": "Golden Temple, Amritsar",
+        "description": "An evening visit and the communal kitchen, with the closing ceremony at the Wagah border."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Golden Triangle and Varanasi",
+        "days": 8,
+        "route": "Delhi (2) → Agra (1) → Jaipur (2) → Varanasi (2)",
+        "description": "The first time in India: the Taj Mahal, the palaces of Jaipur and the spirituality of Varanasi.",
+        "plan": [
+          {
+            "t": "Arrival in Delhi",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Delhi||Delhi",
+              "info|Indian e-visa to be applied for before departure||"
+            ]
+          },
+          {
+            "t": "Delhi",
+            "a": [
+              "attivita|Old Delhi by rickshaw and Jama Masjid||Delhi",
+              "attivita|Humayun's Tomb and Qutb Minar||Delhi"
+            ]
+          },
+          {
+            "t": "Agra",
+            "a": [
+              "treno|Gatimaan Express train to Agra||Agra",
+              "alloggio|Hotel with a view of the Taj||Agra",
+              "attivita|Taj Mahal at sunset or dawn|Closed on Fridays.|Agra",
+              "attivita|Agra's Red Fort||Agra"
+            ]
+          },
+          {
+            "t": "Jaipur",
+            "a": [
+              "transfer|Transfer via Fatehpur Sikri and Abhaneri||Jaipur",
+              "alloggio|Haveli in Jaipur||Jaipur"
+            ]
+          },
+          {
+            "t": "Jaipur",
+            "a": [
+              "attivita|Amber Fort||Jaipur",
+              "attivita|Palace of the Winds and City Palace||Jaipur",
+              "attivita|Jantar Mantar||Jaipur"
+            ]
+          },
+          {
+            "t": "Varanasi",
+            "a": [
+              "volo|Flight to Varanasi||Varanasi",
+              "alloggio|Hotel on the ghats||Varanasi",
+              "attivita|Evening aarti on the Ganges||Varanasi"
+            ]
+          },
+          {
+            "t": "Varanasi",
+            "a": [
+              "traghetto|Dawn boat ride along the ghats||Varanasi",
+              "attivita|Sarnath, where the Buddha preached||Sarnath"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Flight to Delhi and return to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Complete Rajasthan",
+        "days": 15,
+        "route": "Delhi (2) → Mandawa (1) → Bikaner (1) → Jaisalmer (2) → Jodhpur (2) → Udaipur (3) → Jaipur (2) → Agra (1)",
+        "description": "Fortresses, desert and lakes, with heritage hotels all along the route.",
+        "plan": [
+          {
+            "t": "Arrival in Delhi",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Delhi||Delhi"
+            ]
+          },
+          {
+            "t": "Delhi",
+            "a": [
+              "attivita|Old and New Delhi||Delhi"
+            ]
+          },
+          {
+            "t": "Mandawa",
+            "a": [
+              "transfer|Transfer to the Shekhawati region||Mandawa",
+              "alloggio|Haveli in Mandawa||Mandawa",
+              "attivita|Frescoed havelis||Mandawa"
+            ]
+          },
+          {
+            "t": "Bikaner",
+            "a": [
+              "transfer|Transfer to Bikaner||Bikaner",
+              "alloggio|Palace hotel||Bikaner",
+              "attivita|Junagarh Fort and the rat temple||Bikaner"
+            ]
+          },
+          {
+            "t": "Jaisalmer",
+            "a": [
+              "transfer|Transfer to Jaisalmer||Jaisalmer",
+              "alloggio|Hotel in the Golden City||Jaisalmer",
+              "attivita|The living fort and havelis||Jaisalmer"
+            ]
+          },
+          {
+            "t": "Thar Desert",
+            "a": [
+              "attivita|Camels among the Sam dunes at sunset||Jaisalmer"
+            ]
+          },
+          {
+            "t": "Jodhpur",
+            "a": [
+              "transfer|Transfer to Jodhpur||Jodhpur",
+              "alloggio|Hotel in Jodhpur||Jodhpur",
+              "attivita|The Blue City||Jodhpur"
+            ]
+          },
+          {
+            "t": "Jodhpur",
+            "a": [
+              "attivita|Mehrangarh Fort and Jaswant Thada||Jodhpur"
+            ]
+          },
+          {
+            "t": "Ranakpur and Udaipur",
+            "a": [
+              "attivita|Jain temples of Ranakpur||Ranakpur",
+              "alloggio|Lakeside hotel in Udaipur||Udaipur"
+            ]
+          },
+          {
+            "t": "Udaipur",
+            "a": [
+              "attivita|City Palace and a boat on Lake Pichola||Udaipur"
+            ]
+          },
+          {
+            "t": "Udaipur",
+            "a": [
+              "attivita|Free day, cookery class||Udaipur"
+            ]
+          },
+          {
+            "t": "Jaipur",
+            "a": [
+              "transfer|Transfer to Jaipur via Pushkar||Jaipur",
+              "alloggio|Haveli in Jaipur||Jaipur"
+            ]
+          },
+          {
+            "t": "Jaipur",
+            "a": [
+              "attivita|Amber Fort and the Palace of the Winds||Jaipur"
+            ]
+          },
+          {
+            "t": "Agra",
+            "a": [
+              "transfer|Transfer to Agra||Agra",
+              "alloggio|Hotel in Agra||Agra",
+              "attivita|Taj Mahal at sunset||Agra"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Delhi||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Kerala and the sea",
+        "days": 12,
+        "route": "Kochi (2) → Munnar (2) → Periyar (1) → Alleppey by houseboat (1) → Marari or Kovalam (5)",
+        "description": "India at its gentlest and greenest, ending on the southern beaches.",
+        "plan": [
+          {
+            "t": "Arrival in Kochi",
+            "a": [
+              "volo|Flight from Italy||",
+              "alloggio|Hotel in Fort Kochi||Kochi",
+              "attivita|Chinese fishing nets at sunset||Kochi"
+            ]
+          },
+          {
+            "t": "Kochi",
+            "a": [
+              "attivita|Mattancherry and Jew Town||Kochi",
+              "attivita|Kathakali dance||Kochi"
+            ]
+          },
+          {
+            "t": "Munnar",
+            "a": [
+              "transfer|Transfer to Munnar||Munnar",
+              "alloggio|Resort among the tea plantations||Munnar",
+              "attivita|Plantations and the tea museum||Munnar"
+            ]
+          },
+          {
+            "t": "Munnar",
+            "a": [
+              "attivita|Eravikulam National Park||Munnar"
+            ]
+          },
+          {
+            "t": "Periyar",
+            "a": [
+              "transfer|Transfer to Thekkady||Periyar",
+              "alloggio|Lodge in Periyar||Periyar",
+              "attivita|Spice garden and a boat on the lake||Periyar"
+            ]
+          },
+          {
+            "t": "Alleppey",
+            "a": [
+              "transfer|Transfer to Alleppey||Alleppey",
+              "alloggio|Night on a houseboat on the backwaters||Alleppey"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "transfer|Transfer to Marari or Kovalam||Marari",
+              "alloggio|Ayurvedic beachfront resort||Marari"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Ayurvedic treatment||Marari"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Beach and fishing villages||Marari"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Yoga and relaxation||Marari"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Last day at the beach||Marari"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians need a visa: the tourist e-visa is applied for online before departure.",
+      "In Delhi between November and January pollution can be very high: warn sensitive clients.",
+      "The Taj Mahal is closed on Fridays: plan the itinerary accordingly.",
+      "Advise bottled water, cooked food and comprehensive health insurance; the stomach needs a few days to adjust.",
+      "Cars with drivers and local guides are the norm and cost little: they are part of the value of the trip.",
+      "Excellent combinations: Nepal, Sri Lanka, the Maldives, Bhutan."
+    ]
+  }
+}

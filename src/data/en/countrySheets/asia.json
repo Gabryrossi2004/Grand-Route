@@ -1,0 +1,570 @@
+{
+  "JP": {
+    "tagline": "Ancient temples, futuristic cities and a sense of hospitality like nowhere else.",
+    "description": [
+      "Japan blends tradition and modernity like no other country. Tokyo is an endless metropolis of very different districts, from the skyscrapers of Shinjuku to the alleys of Asakusa and the buzz of Shibuya.",
+      "Kyoto preserves over a thousand temples, Zen gardens and the geisha district of Gion; Nara, with its free-roaming deer and Great Buddha, and Osaka, the capital of street food, are very close by.",
+      "Mount Fuji, Hiroshima and the island of Miyajima, and the Japanese Alps with Takayama and Shirakawa-go complete a trip that thrills in every season, especially during cherry blossom time.",
+      "Perfect for a first 12–15 day trip through Tokyo, Kyoto, Nara, Osaka and Hiroshima, for couples, families with teenagers and lovers of culture and food."
+    ],
+    "facts": {
+      "capital": "Tokyo",
+      "languages": "Japanese; English not widely spoken outside the big cities",
+      "currency": "Japanese yen (JPY)",
+      "timezone": "Eight hours ahead of Italy (seven during Italian summer time)",
+      "flight": "About 13–14 hours direct to Tokyo, or with one stopover",
+      "bestPeriod": "Late March–May (cherry blossom) and October–November (autumn colours)",
+      "climate": "Temperate: hot, humid summers with the rainy season in June, cold winters in the north",
+      "plugs": "Type A and B, 100 V: an adapter is needed and check that devices support 100 V",
+      "driving": "Drive on the left; an International Driving Permit is required",
+      "documents": "Passport valid for the whole stay; for tourist stays of up to 90 days a visa is usually not needed. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Fushimi Inari",
+        "description": "Thousands of red torii on Kyoto's sacred mountain.",
+        "search": "Fushimi Inari-taisha"
+      },
+      {
+        "name": "Mount Fuji",
+        "description": "The volcano that symbolises Japan.",
+        "search": "Monte Fuji"
+      },
+      {
+        "name": "Shibuya",
+        "description": "Tokyo's most famous crossing.",
+        "search": "Shibuya"
+      },
+      {
+        "name": "Kinkaku-ji",
+        "description": "Kyoto's Golden Pavilion.",
+        "search": "Kinkaku-ji"
+      },
+      {
+        "name": "Miyajima",
+        "description": "The torii in the water at Itsukushima Shrine.",
+        "search": "Itsukushima"
+      },
+      {
+        "name": "Shirakawa-go",
+        "description": "A village of thatched-roof houses.",
+        "search": "Shirakawa-go"
+      }
+    ],
+    "gettingAround": [
+      "Shinkansen high-speed trains between cities",
+      "Japan Rail Pass to be assessed according to the itinerary",
+      "Extensive metro in Tokyo and Osaka with top-up cards (Suica, Pasmo)",
+      "Luggage forwarding service (takkyubin) from one hotel to the next"
+    ],
+    "food": [
+      "Sushi and sashimi",
+      "Ramen and udon",
+      "Osaka's okonomiyaki and takoyaki",
+      "Kaiseki cuisine in ryokan"
+    ],
+    "tips": [
+      "No tipping",
+      "Remove shoes in temples, ryokan and some homes",
+      "Carry cash: some places do not accept cards",
+      "Book in advance for cherry blossom season"
+    ]
+  },
+  "TH": {
+    "tagline": "Golden temples, tropical islands and Asia's best-loved cuisine.",
+    "description": [
+      "Thailand is the classic gateway to Asia. Bangkok is a vibrant capital of golden temples such as Wat Pho and Wat Arun, floating markets and nightlife.",
+      "The north, with Chiang Mai and Chiang Rai, offers mountain temples, night markets and villages; Ayutthaya and Sukhothai tell the story of the ancient Siamese kingdoms.",
+      "In the south, sea and islands: Phuket, Krabi and Phi Phi on the Andaman Sea, Koh Samui, Koh Phangan and Koh Tao in the gulf, to be chosen according to the season.",
+      "Ideal for 7–8 day tours of Bangkok and the north combined with a week at the beach in the south, honeymoons and families; one of the easiest countries in Asia."
+    ],
+    "facts": {
+      "capital": "Bangkok",
+      "languages": "Thai; English widely spoken in tourist areas",
+      "currency": "Thai baht (THB)",
+      "timezone": "Six hours ahead of Italy (five during Italian summer time)",
+      "flight": "About 11 hours with direct flights or one stopover to Bangkok",
+      "bestPeriod": "November–March; the gulf (Koh Samui) is also better in summer",
+      "climate": "Tropical: dry season from November to February, very hot in April, monsoon from June to October",
+      "plugs": "Type A, B, C and O, 220 V: a universal adapter is useful",
+      "driving": "Drive on the left; a driver or local transport is better",
+      "documents": "Passport valid for at least 6 months; visa exemption for short tourist stays and the digital arrival card to be completed online before the flight. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Grand Palace",
+        "description": "The palace and the Temple of the Emerald Buddha in Bangkok.",
+        "search": "Grande Palazzo Reale Bangkok"
+      },
+      {
+        "name": "Wat Arun",
+        "description": "The Temple of Dawn on the Chao Phraya River.",
+        "search": "Wat Arun"
+      },
+      {
+        "name": "Chiang Mai",
+        "description": "Temples, night markets and the mountains of the north.",
+        "search": "Doi Suthep"
+      },
+      {
+        "name": "Ayutthaya",
+        "description": "The ruins of the ancient capital of Siam.",
+        "search": "Ayutthaya"
+      },
+      {
+        "name": "Phi Phi Islands",
+        "description": "Turquoise bays and Maya Bay.",
+        "search": "Ko Phi Phi"
+      },
+      {
+        "name": "White Temple",
+        "description": "Wat Rong Khun in Chiang Rai.",
+        "search": "Wat Rong Khun"
+      }
+    ],
+    "gettingAround": [
+      "Cheap domestic flights between Bangkok, the north and the islands",
+      "Night trains and buses for long distances",
+      "Skytrain, metro and river boats in Bangkok",
+      "Ferries and longtail boats between the islands"
+    ],
+    "food": [
+      "Pad thai and green or red curry",
+      "Tom yum, spicy prawn soup",
+      "Mango sticky rice",
+      "Market street food"
+    ],
+    "tips": [
+      "In temples cover shoulders and knees and remove shoes",
+      "The utmost respect for the monarchy, even in conversation",
+      "Drink bottled water",
+      "Agree the tuk-tuk fare before getting in"
+    ]
+  },
+  "VN": {
+    "tagline": "Terraced rice fields, stone bays and lively cities along a 3,000 km coastline.",
+    "description": [
+      "Vietnam stretches from north to south with very different landscapes and atmospheres. Hanoi, with its Old Quarter and Hoan Kiem Lake, is the starting point for Halong Bay, sailed among towering limestone stacks.",
+      "The centre is home to Hue, the imperial city, and Hoi An, an ancient lantern-lit port; the mountains of Sapa and Ha Giang offer terraced rice fields and ethnic minority villages.",
+      "In the south, Ho Chi Minh City is dynamic and modern, and the Mekong Delta offers floating markets and a slow pace of life along the canals.",
+      "Perfect for 12–15 day tours from Hanoi to Ho Chi Minh City with Halong Bay, often combined with Cambodia or a few days at the beach."
+    ],
+    "facts": {
+      "capital": "Hanoi",
+      "languages": "Vietnamese; English widely spoken among young people and in tourism",
+      "currency": "Vietnamese dong (VND)",
+      "timezone": "Six hours ahead of Italy (five during Italian summer time)",
+      "flight": "About 13–15 hours with one stopover",
+      "bestPeriod": "March–April and September–November for the whole country; the south is dry from December to April",
+      "climate": "Tropical in the south, subtropical in the north with cool winters; typhoons possible in the centre in autumn",
+      "plugs": "Type A and C, 220 V: an adapter is useful",
+      "driving": "Drive on the right; heavy scooter traffic, a driver is better",
+      "documents": "Passport valid for at least 6 months; visa exemption for short tourist stays, beyond that an e-visa is required. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Halong Bay",
+        "description": "Thousands of limestone islands rising from the sea.",
+        "search": "Baia di Ha Long"
+      },
+      {
+        "name": "Hoi An",
+        "description": "The ancient port of lanterns.",
+        "search": "Hội An"
+      },
+      {
+        "name": "Hue",
+        "description": "The imperial citadel of the Nguyen dynasty.",
+        "search": "Cittadella di Huế"
+      },
+      {
+        "name": "Sapa",
+        "description": "Terraced rice fields and mountain villages.",
+        "search": "Sa Pa"
+      },
+      {
+        "name": "Mekong Delta",
+        "description": "Floating markets and canals.",
+        "search": "Delta del Mekong"
+      },
+      {
+        "name": "Phong Nha Caves",
+        "description": "Some of the largest caves in the world.",
+        "search": "Parco nazionale di Phong Nha-Kẻ Bàng"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights between Hanoi, Da Nang and Ho Chi Minh City",
+      "Night trains along the coast",
+      "One- or two-night cruises in Halong Bay",
+      "Car with driver and ride-hailing apps in the cities"
+    ],
+    "food": [
+      "Pho, noodle soup",
+      "Banh mi",
+      "Fresh spring rolls",
+      "Vietnamese coffee with condensed milk"
+    ],
+    "tips": [
+      "Cross the road at a steady pace among the scooters",
+      "Bargain in the markets",
+      "Dress in layers for the north in winter",
+      "Drink bottled water"
+    ]
+  },
+  "KH": {
+    "tagline": "The temples of Angkor and Khmer kindness in the heart of South-East Asia.",
+    "description": [
+      "Cambodia is the land of the temples of Angkor, one of the archaeological wonders of the world: Angkor Wat at dawn, the stone faces of the Bayon and the roots enveloping Ta Prohm.",
+      "Phnom Penh, the capital, combines the Royal Palace and the Silver Pagoda with the memorial sites of the country's recent history.",
+      "Tonle Sap Lake with its floating villages, the coast of Kep and Kampot with its world-famous pepper and the southern islands complete the trip.",
+      "Ideal as a 3–5 day extension to a trip to Vietnam or Thailand, centred on the temples of Angkor and Phnom Penh."
+    ],
+    "facts": {
+      "capital": "Phnom Penh",
+      "languages": "Khmer; English widely spoken in tourism",
+      "currency": "Cambodian riel (KHR); the US dollar is used everywhere",
+      "timezone": "Six hours ahead of Italy (five during Italian summer time)",
+      "flight": "About 14–16 hours with one or two stopovers",
+      "bestPeriod": "November–March",
+      "climate": "Tropical: dry and pleasant from November to February, very hot in April, monsoon from May to October",
+      "plugs": "Type A, C and G, 230 V: a universal adapter is useful",
+      "driving": "Drive on the right; a driver or tuk tuk is better",
+      "documents": "Passport valid for at least 6 months and a visa (electronic or on arrival). Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Angkor Wat",
+        "description": "The largest temple in the world, at dawn.",
+        "search": "Angkor Wat"
+      },
+      {
+        "name": "Bayon",
+        "description": "Towers with smiling stone faces.",
+        "search": "Bayon"
+      },
+      {
+        "name": "Ta Prohm",
+        "description": "The temple enveloped by jungle roots.",
+        "search": "Ta Prohm"
+      },
+      {
+        "name": "Royal Palace, Phnom Penh",
+        "description": "The palace and the Silver Pagoda.",
+        "search": "Palazzo Reale di Phnom Penh"
+      },
+      {
+        "name": "Tonle Sap",
+        "description": "The great lake and its floating villages.",
+        "search": "Tonlé Sap"
+      },
+      {
+        "name": "Banteay Srei",
+        "description": "The small, finely carved pink sandstone temple.",
+        "search": "Banteay Srei"
+      }
+    ],
+    "gettingAround": [
+      "Tuk tuk with driver for the temples of Angkor",
+      "Domestic flights or buses between Phnom Penh and Siem Reap",
+      "Boats on Tonle Sap",
+      "Car with driver for the coast"
+    ],
+    "food": [
+      "Amok, fish curry cooked in banana leaf",
+      "Beef lok lak",
+      "Crab with Kampot pepper",
+      "Tropical fruit"
+    ],
+    "tips": [
+      "Multi-day ticket for Angkor: at least 2–3 days",
+      "Shoulders and knees covered in the temples",
+      "Bring small-denomination dollars in good condition",
+      "Do not walk off the paths in rural areas"
+    ]
+  },
+  "ID": {
+    "tagline": "Bali, volcanoes and endless islands: Indonesia is the tropics in every form.",
+    "description": [
+      "Indonesia is the largest archipelago in the world, with over 17,000 islands. Bali is the most famous: Hindu temples, the terraced rice fields of Ubud, beaches and a spirituality you can feel everywhere.",
+      "Java is home to Borobudur, the largest Buddhist temple in the world, Prambanan and Mount Bromo at dawn; Lombok and the Gili Islands offer beaches and crystal-clear sea.",
+      "For the more adventurous there is Komodo National Park with its dragons, Borneo with its orangutans and Raja Ampat, a diving paradise.",
+      "Perfect for honeymoons and 10–14 day stays between Bali and Java, also with an extension to Lombok, the Gilis or Komodo."
+    ],
+    "facts": {
+      "capital": "Jakarta",
+      "languages": "Indonesian; English widely spoken in tourist areas",
+      "currency": "Indonesian rupiah (IDR)",
+      "timezone": "Bali: seven hours ahead of Italy (six during Italian summer time); Java one hour behind Bali",
+      "flight": "About 16–18 hours with one stopover to Bali or Jakarta",
+      "bestPeriod": "April–October (dry season)",
+      "climate": "Tropical: hot all year, rain from November to March",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the left; a private driver is better",
+      "documents": "Passport valid for at least 6 months and a visa on arrival (also electronic); in Bali a tourist levy is also charged. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Tegallalang Rice Terraces",
+        "description": "The rice terraces near Ubud.",
+        "search": "Tegallalang"
+      },
+      {
+        "name": "Tanah Lot Temple",
+        "description": "Bali's temple on the sea at sunset.",
+        "search": "Tanah Lot"
+      },
+      {
+        "name": "Borobudur",
+        "description": "Java's great Buddhist temple.",
+        "search": "Borobudur"
+      },
+      {
+        "name": "Mount Bromo",
+        "description": "The smoking crater at dawn.",
+        "search": "Bromo"
+      },
+      {
+        "name": "Komodo National Park",
+        "description": "Komodo dragons and pink beaches.",
+        "search": "Parco nazionale di Komodo"
+      },
+      {
+        "name": "Gili Islands",
+        "description": "Car-free islands, turtles and snorkelling.",
+        "search": "Isole Gili"
+      }
+    ],
+    "gettingAround": [
+      "Private driver in Bali (the most convenient option)",
+      "Domestic flights between Bali, Java, Lombok and Flores",
+      "Fast boats to the Gilis and Nusa Penida",
+      "Ride-hailing apps in the cities"
+    ],
+    "food": [
+      "Nasi goreng and mie goreng",
+      "Chicken satay with peanut sauce",
+      "Babi guling in Bali",
+      "Rendang, beef in coconut"
+    ],
+    "tips": [
+      "A sarong is required in temples (often provided at the entrance)",
+      "Drink bottled water",
+      "Traffic in Bali is heavy: allow plenty of time",
+      "Respect the religious ceremonies you come across in the street"
+    ]
+  },
+  "MV": {
+    "tagline": "White-sand atolls, turquoise lagoons and overwater villas.",
+    "description": [
+      "The Maldives are an archipelago of almost 1,200 coral islands grouped into atolls in the Indian Ocean. Each resort occupies its own island, with dazzling white beaches and a turquoise lagoon.",
+      "The sea is the star: snorkelling on the coral reef, manta rays, whale sharks, turtles and some of the finest diving in the world.",
+      "As well as luxury resorts there are guest houses on the inhabited islands, cheaper and in touch with local life.",
+      "Ideal for honeymoons and 7–10 day relaxing stays, also as a beach extension after a tour of Sri Lanka, India or Dubai."
+    ],
+    "facts": {
+      "capital": "Malé",
+      "languages": "Dhivehi; English spoken in all resorts",
+      "currency": "Maldivian rufiyaa (MVR); US dollars used everywhere in resorts",
+      "timezone": "Four hours ahead of Italy (three during Italian summer time)",
+      "flight": "About 9–11 hours with seasonal direct flights or one stopover",
+      "bestPeriod": "December–April (dry season)",
+      "climate": "Tropical: hot all year, south-west monsoon from May to October with more rain",
+      "plugs": "Type D and G, 230 V: a universal adapter is useful",
+      "driving": "No driving: transfers by seaplane or boat",
+      "documents": "Passport valid for at least 6 months; free tourist visa on arrival and an online declaration to be completed before the flight. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Ari Atoll",
+        "description": "Manta rays and whale sharks.",
+        "search": "Atollo di Ari"
+      },
+      {
+        "name": "Baa Atoll",
+        "description": "UNESCO Biosphere Reserve and Hanifaru Bay.",
+        "search": "Atollo di Baa"
+      },
+      {
+        "name": "Malé",
+        "description": "The small capital and its fish market.",
+        "search": "Malé"
+      },
+      {
+        "name": "North Malé Atoll",
+        "description": "Resorts close to the airport.",
+        "search": "Atollo di Malé Nord"
+      },
+      {
+        "name": "Lhaviyani Atoll",
+        "description": "Reefs and wide lagoons.",
+        "search": "Atollo di Lhaviyani"
+      },
+      {
+        "name": "Maldivian coral reef",
+        "description": "Snorkelling straight from the beach.",
+        "search": "Barriera corallina Maldive"
+      }
+    ],
+    "gettingAround": [
+      "Seaplane from the airport to the more distant resorts (daytime only)",
+      "Speedboats to the resorts near Malé",
+      "Domestic flights to the southern atolls",
+      "Boat excursions organised by the resorts"
+    ],
+    "food": [
+      "Mas huni, a tuna and coconut breakfast",
+      "Fish curry",
+      "Grilled fish",
+      "Tropical fruit"
+    ],
+    "tips": [
+      "Modest clothing on inhabited islands; alcohol only in resorts",
+      "With an evening arrival you may need to stay overnight in Malé",
+      "Choose the resort according to its house reef too",
+      "Reef-safe sunscreen"
+    ]
+  },
+  "LK": {
+    "tagline": "Temples, tea plantations, safaris and beaches on a teardrop-shaped island.",
+    "description": [
+      "Sri Lanka packs an extraordinary variety into a small space. The Cultural Triangle is home to the rock fortress of Sigiriya, the ancient capitals of Anuradhapura and Polonnaruwa and the cave temples of Dambulla.",
+      "Kandy, with the Temple of the Tooth, is the gateway to tea country: the scenic train to Ella runs through plantations and waterfalls.",
+      "Yala and Udawalawe national parks offer safaris with leopards and elephants; the south coast, with Galle and the beaches of Mirissa, is perfect for relaxing and whale watching.",
+      "Perfect for 8–10 day tours of the Cultural Triangle, tea country and safaris, combined with the south coast or the Maldives."
+    ],
+    "facts": {
+      "capital": "Sri Jayawardenepura Kotte (seat of government); Colombo is the main city",
+      "languages": "Sinhala and Tamil; English widely spoken",
+      "currency": "Sri Lankan rupee (LKR)",
+      "timezone": "Four and a half hours ahead of Italy (three and a half during Italian summer time)",
+      "flight": "About 10–12 hours with one stopover to Colombo",
+      "bestPeriod": "December–April for the south-west and the mountains; May–September for the east coast",
+      "climate": "Tropical with two monsoons affecting different coasts; cool in the mountains",
+      "plugs": "Type D and G, 230 V: an adapter is needed",
+      "driving": "Drive on the left; almost always with a driver",
+      "documents": "Passport valid for at least 6 months and an online Electronic Travel Authorisation (ETA). Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Sigiriya",
+        "description": "The fortress on Lion Rock.",
+        "search": "Sigiriya"
+      },
+      {
+        "name": "Temple of the Tooth",
+        "description": "Kandy's most sacred temple.",
+        "search": "Tempio del Dente"
+      },
+      {
+        "name": "Train to Ella",
+        "description": "One of the most beautiful railway journeys in the world.",
+        "search": "Nine Arch Bridge"
+      },
+      {
+        "name": "Galle Fort",
+        "description": "The colonial fortified town on the ocean.",
+        "search": "Forte di Galle"
+      },
+      {
+        "name": "Yala National Park",
+        "description": "Leopards, elephants and crocodiles.",
+        "search": "Parco nazionale di Yala"
+      },
+      {
+        "name": "Dambulla Cave Temples",
+        "description": "Caves with Buddhist statues and frescoes.",
+        "search": "Tempio d'oro di Dambulla"
+      }
+    ],
+    "gettingAround": [
+      "Car with driver-guide (the most common formula)",
+      "Scenic trains between Kandy and Ella",
+      "Tuk tuks for short journeys",
+      "Jeeps for safaris in the parks"
+    ],
+    "food": [
+      "Rice and curry with many small dishes",
+      "Hoppers, bowl-shaped rice pancakes",
+      "Kottu roti",
+      "Ceylon tea"
+    ],
+    "tips": [
+      "Shoulders and knees covered and shoes removed in temples",
+      "Do not pose for photos with your back to Buddha statues",
+      "Book seats on the scenic train in advance",
+      "Drink bottled water"
+    ]
+  },
+  "IN": {
+    "tagline": "Maharajas' palaces, the Taj Mahal and an overwhelming spirituality.",
+    "description": [
+      "India is a continent of colours, scents and contrasts. The Golden Triangle links Delhi, Agra with the Taj Mahal and Jaipur, the Pink City, and is the ideal first trip.",
+      "Rajasthan continues with Udaipur on its lakes, Jodhpur the Blue City, Jaisalmer in the Thar Desert and palaces turned into charming hotels.",
+      "Varanasi on the Ganges is the country's spiritual heart; in the south, Kerala offers houseboats on the backwaters, tea plantations and Ayurveda, while Goa combines beaches and Portuguese heritage.",
+      "Ideal for a first 10–12 day trip to the Golden Triangle and Rajasthan, or for southern itineraries in Kerala; for curious travellers and culture lovers."
+    ],
+    "facts": {
+      "capital": "New Delhi",
+      "languages": "Hindi and English, plus many regional languages",
+      "currency": "Indian rupee (INR)",
+      "timezone": "Four and a half hours ahead of Italy (three and a half during Italian summer time)",
+      "flight": "About 8 hours direct to Delhi or with one stopover",
+      "bestPeriod": "October–March for most of the country",
+      "climate": "Very varied: scorching heat from April to June, monsoon from June to September, mild winter in the north",
+      "plugs": "Type C, D and M, 230 V: a universal adapter is useful",
+      "driving": "Drive on the left; always with a driver",
+      "documents": "Passport valid for at least 6 months with two blank pages, and an electronic visa (e-Visa) to be applied for online. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Taj Mahal",
+        "description": "The white marble mausoleum in Agra.",
+        "search": "Taj Mahal"
+      },
+      {
+        "name": "Amber Fort",
+        "description": "The maharajas' fortress near Jaipur.",
+        "search": "Forte Amber"
+      },
+      {
+        "name": "Varanasi",
+        "description": "The ghats on the Ganges and the evening ceremonies.",
+        "search": "Ghat di Varanasi"
+      },
+      {
+        "name": "Udaipur",
+        "description": "The city of lakes and palaces.",
+        "search": "City Palace Udaipur"
+      },
+      {
+        "name": "Kerala Backwaters",
+        "description": "Canals and lagoons by houseboat.",
+        "search": "Backwaters del Kerala"
+      },
+      {
+        "name": "Hawa Mahal",
+        "description": "Jaipur's Palace of the Winds.",
+        "search": "Hawa Mahal"
+      }
+    ],
+    "gettingAround": [
+      "Car with driver for Rajasthan",
+      "Domestic flights for long distances",
+      "Trains, including luxury ones such as the Palace on Wheels",
+      "Houseboats in Kerala"
+    ],
+    "food": [
+      "Curry, dal and basmati rice",
+      "Naan and chapati bread",
+      "Tandoori chicken",
+      "Chai, spiced tea with milk"
+    ],
+    "tips": [
+      "Drink only bottled water and avoid ice",
+      "Modest clothing, especially for women",
+      "Remove shoes in temples",
+      "Allow plenty of time for car journeys"
+    ]
+  }
+}
