@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { ArrowLeft, ClipboardCheck, EyeOff, Languages, Lightbulb, ListPlus, ListTodo, MessageCircleQuestion, PencilLine, Route, Settings, TextCursorInput, Wand2 } from "lucide-react";
 import HelpAsk from "@/components/help/HelpAsk";
 import Zefiro from "@/components/Zefiro";
+import ZefiroCommandBar from "@/components/ZefiroCommandBar";
 import { setAvatarVisible } from "@/app/dashboard/settings/actions";
 import { useTexts } from "@/components/I18nProvider";
 import Bold from "@/lib/i18n/Bold";
@@ -67,6 +68,9 @@ export default function ZefiroFloating() {
   const [tourActive, setTourActive] = useState(false);
   const [landing, setLanding] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const commandInput = useRef<HTMLInputElement>(null);
+  // la barra «Cosa vuoi fare?» ha testo o risultati: al posto delle voci del menu si vedono quelli
+  const [commandActive, setCommandActive] = useState(false);
   const drag = useRef<{ startX: number; startY: number; originX: number; originY: number; moved: boolean } | null>(null);
   const fractions = useRef<{ fx: number; fy: number } | null>(null);
 
@@ -146,6 +150,21 @@ export default function ZefiroFloating() {
       clearTimeout(hideTimer);
     };
   }, [place]);
+
+  // Ctrl+K (⌘K su Mac): apre Zefiro già pronto a ricevere una frase
+  useEffect(() => {
+    if (tourActive) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey) && !event.shiftKey && !event.altKey) {
+        event.preventDefault();
+        setHelpMode(null);
+        setMenuOpen(true);
+        setTimeout(() => commandInput.current?.focus(), 30);
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [tourActive]);
 
   // Chiude il menu con Esc o cliccando altrove
   useEffect(() => {
@@ -305,10 +324,25 @@ export default function ZefiroFloating() {
       {menuOpen && !helpMode && (
         <div
           role="menu"
-          className={`absolute w-64 rounded-2xl border border-gr-line bg-white p-2 shadow-xl ${
+          className={`absolute w-72 max-w-[calc(100vw-24px)] rounded-2xl border border-gr-line bg-white p-2 shadow-xl ${
             menuBelow ? "top-full mt-2" : "bottom-full mb-2"
           } ${menuRight ? "right-0" : "left-0"}`}
         >
+          <div className="px-1 pb-2 pt-1">
+            <ZefiroCommandBar
+              pathname={pathname}
+              inputRef={commandInput}
+              onActiveChange={setCommandActive}
+              onAskHow={() => setHelpMode("question")}
+              onGo={(href) => {
+                setMenuOpen(false);
+                setCommandActive(false);
+                router.push(href);
+              }}
+            />
+          </div>
+          {!commandActive && (
+          <>
           <p className="px-3 pb-1 pt-1.5 text-xs text-slate-500">{t("howCanIHelp")}</p>
           <button type="button" role="menuitem" onClick={() => setHelpMode("question")} className={itemClass}>
             <MessageCircleQuestion size={16} className="shrink-0 text-gr-accent-strong" />
@@ -407,6 +441,8 @@ export default function ZefiroFloating() {
               <span className="block text-[11px] text-slate-500">{t("hideSub")}</span>
             </span>
           </button>
+          </>
+          )}
         </div>
       )}
     </div>

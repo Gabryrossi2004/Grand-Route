@@ -90,10 +90,10 @@ export default async function TripDetailPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ chat?: string }>;
+  searchParams: Promise<{ chat?: string; giorno?: string }>;
 }) {
   const { id } = await params;
-  const { chat } = await searchParams;
+  const { chat, giorno } = await searchParams;
   const supabase = await createClient();
   const { t, locale, lang } = await getProTexts(TRIP_TEXTS);
   // Dati dell'agenzia (per un collaboratore: quelli dell'agenzia in cui lavora)
@@ -378,9 +378,12 @@ export default async function TripDetailPage({
           <TripReview tripId={id} showButton={false} />
         </div>
         {trip.ai_notes && <AiNotes tripId={id} notes={trip.ai_notes} />}
-        <div data-tour="itinerary-days" className="flex flex-col items-stretch gap-3 bg-gradient-to-b from-white to-[#fbf7ec] p-2 sm:flex-row sm:items-start sm:p-5">
+        <div id="itinerario" data-tour="itinerary-days" className="scroll-mt-24 flex flex-col items-stretch gap-3 bg-gradient-to-b from-white to-[#fbf7ec] p-2 sm:flex-row sm:items-start sm:p-5">
           <div className="min-w-0 flex-1">
             <ItineraryEditor
+              key={giorno ?? "1"}
+              initialDay={Math.max(1, Number.parseInt(giorno ?? "", 10) || 1)}
+              scrollOnOpen={giorno !== undefined}
               tripId={id}
               days={orderedDays}
               templates={(templates as ActivityTemplate[]) || []}

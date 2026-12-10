@@ -147,17 +147,27 @@ export default function ItineraryEditor({
   templates,
   documentsByActivity,
   mode = "activities",
+  initialDay = 1,
+  scrollOnOpen = false,
 }: {
   tripId: string;
   days: DayWithActivities[];
   templates: ActivityTemplate[];
   documentsByActivity: Record<string, ActivityDocument[]>;
   mode?: "activities" | "days";
+  // giorno da aprire per primo (1 = il primo): arriva dalla barra di Zefiro («giorno 3 del Giappone»)
+  initialDay?: number;
+  scrollOnOpen?: boolean;
 }) {
   const t = useTexts(ITINERARY_TEXTS);
   const { locale } = useI18n();
-  const [selectedDayId, setSelectedDayId] = useState<string | null>(days[0]?.id ?? null);
+  const [selectedDayId, setSelectedDayId] = useState<string | null>((days[initialDay - 1] ?? days[0])?.id ?? null);
   const todayStr = new Date().toISOString().slice(0, 10);
+  // arrivati dalla barra di Zefiro: l'itinerario è già a vista sul giorno chiesto
+  useEffect(() => {
+    if (scrollOnOpen) document.getElementById("itinerario")?.scrollIntoView({ block: "start" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [draggedDayId, setDraggedDayId] = useState<string | null>(null);
   const [dragOverDayId, setDragOverDayId] = useState<string | null>(null);
   const [activeActivityId, setActiveActivityId] = useState<string | null>(null);
