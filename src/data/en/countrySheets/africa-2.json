@@ -1,0 +1,612 @@
+{
+  "DZ": {
+    "tagline": "The most spectacular Sahara, Roman cities and the Casbah of Algiers.",
+    "description": [
+      "Algeria is the largest country in Africa and one of the least touristy in the Mediterranean. Algiers, 'the white city', overlooks the sea with its UNESCO-listed Casbah and colonial buildings.",
+      "The country holds exceptional Roman ruins such as Timgad and Djemila, among the best preserved in North Africa.",
+      "The Algerian Sahara is the most spectacular: the Tassili n'Ajjer with its rock paintings, the dunes of the Erg and the oases of the M'zab Valley offer unreal landscapes.",
+      "For curious travellers, 8–12 days with local operators; security varies by region and must be checked."
+    ],
+    "facts": {
+      "capital": "Algiers",
+      "languages": "Arabic and Berber; French widely spoken",
+      "currency": "Algerian dinar (DZD)",
+      "timezone": "Same time as Italy (1 hour behind during Italian summer time)",
+      "flight": "About 2 hours direct to Algiers",
+      "bestPeriod": "October–April, especially for the desert",
+      "climate": "Mediterranean on the coast, desert in the south",
+      "plugs": "Type C and F, 230 V: no adapter needed",
+      "driving": "Drive on the right; in the south only with a guide",
+      "documents": "Passport and visa, to be applied for in advance. Check viaggiaresicuri.it for areas advised against"
+    },
+    "places": [
+      {
+        "name": "Casbah of Algiers",
+        "description": "The old city by the sea.",
+        "search": "Casbah di Algeri"
+      },
+      {
+        "name": "Timgad",
+        "description": "The Roman city with a perfect grid plan.",
+        "search": "Timgad"
+      },
+      {
+        "name": "Djemila",
+        "description": "Roman ruins among the mountains.",
+        "search": "Djemila"
+      },
+      {
+        "name": "Tassili n'Ajjer",
+        "description": "Rock paintings in the desert.",
+        "search": "Tassili n'Ajjer"
+      },
+      {
+        "name": "M'zab Valley",
+        "description": "Fortified towns in the desert.",
+        "search": "Valle del M'zab"
+      },
+      {
+        "name": "Notre-Dame d'Afrique",
+        "description": "The basilica above Algiers.",
+        "search": "Notre-Dame d'Afrique"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights to the south",
+      "Car with driver",
+      "Organised desert tours"
+    ],
+    "food": [
+      "Couscous",
+      "Chakhchoukha",
+      "Honey and almond sweets"
+    ],
+    "tips": [
+      "Apply for the visa well in advance",
+      "In the south, travel only with licensed guides",
+      "Modest dress"
+    ]
+  },
+  "LY": {
+    "tagline": "Leptis Magna and Sabratha: Roman treasures in a country that is currently unstable.",
+    "description": [
+      "Libya holds some of the most spectacular Roman ruins in the world: Leptis Magna, birthplace of Emperor Septimius Severus, and Sabratha with its theatre by the sea.",
+      "Cyrene, in Cyrenaica, and the Fezzan desert with the Akakus massif and its rock paintings complete an extraordinary heritage.",
+      "The political and security situation remains highly unstable and the Italian Foreign Ministry advises against travel.",
+      "This sheet is useful as a cultural reference."
+    ],
+    "facts": {
+      "capital": "Tripoli",
+      "languages": "Arabic",
+      "currency": "Libyan dinar (LYD)",
+      "timezone": "1 hour ahead of Italy (same time during Italian summer time)",
+      "flight": "Limited connections",
+      "bestPeriod": "October–April",
+      "climate": "Mediterranean on the coast, desert inland",
+      "plugs": "Type C, D and L, 230 V",
+      "driving": "Drive on the right",
+      "documents": "Travel advised against. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Leptis Magna",
+        "description": "The great Roman city.",
+        "search": "Leptis Magna"
+      },
+      {
+        "name": "Sabratha",
+        "description": "The theatre by the sea.",
+        "search": "Sabratha"
+      },
+      {
+        "name": "Cyrene",
+        "description": "The Greek colony in Cyrenaica.",
+        "search": "Cirene"
+      },
+      {
+        "name": "Akakus",
+        "description": "Rock paintings in the Sahara.",
+        "search": "Tadrart Acacus"
+      },
+      {
+        "name": "Ghadames",
+        "description": "The pearl of the desert.",
+        "search": "Ghadames"
+      },
+      {
+        "name": "Tripoli",
+        "description": "The medina and the Arch of Marcus Aurelius.",
+        "search": "Arco di Marco Aurelio (Tripoli)"
+      }
+    ],
+    "gettingAround": [
+      "Do not offer tourist trips at present"
+    ],
+    "food": [
+      "Bazeen",
+      "Couscous",
+      "Libyan shorba"
+    ],
+    "tips": [
+      "Travel advised against by the Italian Foreign Ministry",
+      "Follow official advice",
+      "No tourist proposals"
+    ]
+  },
+  "ET": {
+    "tagline": "Rock-hewn churches, highlands and ancient traditions: the cradle of humanity.",
+    "description": [
+      "Ethiopia is a country with a unique history and culture, with its own calendar and a thousand-year-old Orthodox Christianity.",
+      "Lalibela, with its monolithic churches carved into the rock, is one of the most spiritual places in Africa; Gondar with its castles and Axum with its giant stelae tell of ancient kingdoms.",
+      "The Simien Mountains, the Danakil Depression with the colours of Dallol and the Omo Valley with its traditional peoples offer extraordinary experiences.",
+      "For curious travellers, 10–14 days; security varies by region and checking it is essential."
+    ],
+    "facts": {
+      "capital": "Addis Ababa",
+      "languages": "Amharic; English widely used in tourism",
+      "currency": "Ethiopian birr (ETB)",
+      "timezone": "2 hours ahead of Italy (1 hour during Italian summer time)",
+      "flight": "About 6 hours 30 minutes direct to Addis Ababa",
+      "bestPeriod": "October–March",
+      "climate": "Temperate in the highlands, extremely hot in the Danakil",
+      "plugs": "Type C, E, F and L, 220 V: an adapter is useful",
+      "driving": "Drive on the right; a driver is better",
+      "documents": "Passport and electronic visa. Many regions are advised against: check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Lalibela",
+        "description": "The rock-hewn churches.",
+        "search": "Chiese monolitiche di Lalibela"
+      },
+      {
+        "name": "Simien Mountains",
+        "description": "Highlands and gelada baboons.",
+        "search": "Parco nazionale del Simien"
+      },
+      {
+        "name": "Gondar",
+        "description": "The imperial castles.",
+        "search": "Fasil Ghebbi"
+      },
+      {
+        "name": "Axum",
+        "description": "The great stelae.",
+        "search": "Stele di Axum"
+      },
+      {
+        "name": "Dallol",
+        "description": "Surreal colours in the Danakil.",
+        "search": "Dallol"
+      },
+      {
+        "name": "Omo Valley",
+        "description": "Ancient peoples and traditions.",
+        "search": "Valle dell'Omo"
+      }
+    ],
+    "gettingAround": [
+      "Ethiopian Airlines domestic flights",
+      "4x4 with driver",
+      "Organised tours"
+    ],
+    "food": [
+      "Injera with wat",
+      "Ethiopian coffee and the coffee ceremony",
+      "Tibs, sautéed meat"
+    ],
+    "tips": [
+      "Check the regions advised against",
+      "High altitude in Addis Ababa",
+      "The Ethiopian calendar differs from ours"
+    ]
+  },
+  "UG": {
+    "tagline": "Mountain gorillas, the source of the Nile and the pearl of Africa.",
+    "description": [
+      "Uganda is one of the best destinations for meeting mountain gorillas in Bwindi Impenetrable Forest, one of the most thrilling experiences in Africa.",
+      "Queen Elizabeth park with its tree-climbing lions, Murchison Falls where the Nile plunges through a narrow gorge, and Kibale with its chimpanzees round off the safari.",
+      "The source of the Nile at Jinja, Lake Bunyonyi and the Rwenzori mountains offer adventure and lush green landscapes.",
+      "Ideal for nature lovers, 8–12 days, often combined with Rwanda."
+    ],
+    "facts": {
+      "capital": "Kampala",
+      "languages": "English and Swahili; many local languages",
+      "currency": "Ugandan shilling (UGX); dollars accepted",
+      "timezone": "2 hours ahead of Italy (1 hour during Italian summer time)",
+      "flight": "With one stop to Entebbe",
+      "bestPeriod": "June–September and December–February",
+      "climate": "Equatorial, tempered by altitude",
+      "plugs": "Type G, 240 V: an adapter is needed",
+      "driving": "Drive on the left; a driver is better",
+      "documents": "Passport, electronic visa and yellow fever vaccination certificate. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Bwindi Impenetrable Forest",
+        "description": "Gorilla trekking.",
+        "search": "Parco nazionale della foresta impenetrabile di Bwindi"
+      },
+      {
+        "name": "Murchison Falls",
+        "description": "The Nile in a narrow gorge.",
+        "search": "Cascate Murchison"
+      },
+      {
+        "name": "Queen Elizabeth",
+        "description": "Tree-climbing lions and the Kazinga Channel.",
+        "search": "Parco nazionale Queen Elizabeth"
+      },
+      {
+        "name": "Kibale",
+        "description": "Chimpanzee trekking.",
+        "search": "Parco nazionale di Kibale"
+      },
+      {
+        "name": "Lake Bunyonyi",
+        "description": "A lake of islands and hills.",
+        "search": "Lago Bunyonyi"
+      },
+      {
+        "name": "Jinja",
+        "description": "The source of the Nile.",
+        "search": "Jinja"
+      }
+    ],
+    "gettingAround": [
+      "4x4 with driver-guide",
+      "Domestic flights on small planes",
+      "Boats on the lakes and the Nile"
+    ],
+    "food": [
+      "Matoke, green bananas",
+      "Rolex, omelette rolled in chapati",
+      "Lake fish"
+    ],
+    "tips": [
+      "Gorilla permits to be booked many months in advance",
+      "Malaria prophylaxis",
+      "Trekking clothing"
+    ]
+  },
+  "RW": {
+    "tagline": "The land of a thousand hills and mountain gorillas.",
+    "description": [
+      "Rwanda is an orderly, safe and very green country, reborn after the tragedy of 1994. It is famous for the mountain gorillas of Volcanoes National Park, one of the most powerful wildlife experiences in the world.",
+      "Nyungwe park, with chimpanzees and a walkway suspended above the forest, and Akagera, with the Big Five, offer different kinds of safari.",
+      "Kigali is a clean, modern capital, where the genocide memorial helps visitors understand recent history; Lake Kivu is perfect for a few days of relaxation.",
+      "Ideal for high-quality 6–10 day trips, often combined with Uganda or Tanzania."
+    ],
+    "facts": {
+      "capital": "Kigali",
+      "languages": "Kinyarwanda, English and French",
+      "currency": "Rwandan franc (RWF)",
+      "timezone": "1 hour ahead of Italy (same time during Italian summer time)",
+      "flight": "With one stop to Kigali",
+      "bestPeriod": "June–September and December–February",
+      "climate": "Tropical, tempered by altitude",
+      "plugs": "Type C and J, 230 V: an adapter is useful",
+      "driving": "Drive on the right",
+      "documents": "Passport and visa (on arrival or electronic); check the yellow fever vaccination requirement. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Volcanoes National Park",
+        "description": "The mountain gorillas.",
+        "search": "Parco nazionale dei Vulcani"
+      },
+      {
+        "name": "Nyungwe",
+        "description": "Rainforest and chimpanzees.",
+        "search": "Parco nazionale della foresta di Nyungwe"
+      },
+      {
+        "name": "Akagera",
+        "description": "Safari among savannah and lakes.",
+        "search": "Parco nazionale dell'Akagera"
+      },
+      {
+        "name": "Lake Kivu",
+        "description": "Beaches and relaxation.",
+        "search": "Lago Kivu"
+      },
+      {
+        "name": "Kigali Genocide Memorial",
+        "description": "Remembering the genocide.",
+        "search": "Kigali Genocide Memorial"
+      },
+      {
+        "name": "Kigali",
+        "description": "The green, orderly capital.",
+        "search": "Kigali"
+      }
+    ],
+    "gettingAround": [
+      "4x4 with driver",
+      "Short domestic flights",
+      "Manageable distances"
+    ],
+    "food": [
+      "Goat brochettes",
+      "Isombe, cassava leaves",
+      "Rwandan tea and coffee"
+    ],
+    "tips": [
+      "Plastic bags are banned",
+      "Gorilla permits are expensive and must be booked early",
+      "A very safe country"
+    ]
+  },
+  "BI": {
+    "tagline": "Lake Tanganyika and green hills in the heart of Africa.",
+    "description": [
+      "Burundi is a small Central African country on the shores of Lake Tanganyika, one of the deepest lakes in the world, with beaches and clear water.",
+      "Hills planted with tea and coffee, Kibira park and the UNESCO-listed royal drum traditions are its charm.",
+      "The country has few tourist facilities and the security situation must always be checked.",
+      "For experienced travellers, usually combined with Rwanda or Tanzania."
+    ],
+    "facts": {
+      "capital": "Gitega (economic capital: Bujumbura)",
+      "languages": "Kirundi, French and English",
+      "currency": "Burundian franc (BIF)",
+      "timezone": "1 hour ahead of Italy (same time during Italian summer time)",
+      "flight": "With one stop to Bujumbura",
+      "bestPeriod": "June–August",
+      "climate": "Equatorial, tempered by altitude",
+      "plugs": "Type C and E, 220 V",
+      "driving": "Drive on the right",
+      "documents": "Passport, visa and yellow fever vaccination. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Lake Tanganyika",
+        "description": "Beaches and clear water.",
+        "search": "Lago Tanganica"
+      },
+      {
+        "name": "Royal drums of Gishora",
+        "description": "The drum dance.",
+        "search": "Danza rituale del tamburo reale"
+      },
+      {
+        "name": "Kibira Park",
+        "description": "Mountain forest.",
+        "search": "Parco nazionale della Kibira"
+      },
+      {
+        "name": "Bujumbura",
+        "description": "The city on the lake.",
+        "search": "Bujumbura"
+      },
+      {
+        "name": "Karera Falls",
+        "description": "Waterfalls amid the vegetation.",
+        "search": "Cascate di Karera"
+      },
+      {
+        "name": "Southernmost source of the Nile",
+        "description": "The Rutovu pyramid.",
+        "search": "Rutovu"
+      }
+    ],
+    "gettingAround": [
+      "Car with driver",
+      "Taxis in town",
+      "Limited infrastructure"
+    ],
+    "food": [
+      "Lake fish (mukeke)",
+      "Beans and bananas",
+      "Brochettes"
+    ],
+    "tips": [
+      "Check the security situation",
+      "Cash in dollars or euros",
+      "Malaria prophylaxis"
+    ]
+  },
+  "ER": {
+    "tagline": "Modernist Asmara, the Dahlak Islands and a very closed country.",
+    "description": [
+      "Eritrea has one of the most surprising architectural heritages in Africa: Asmara, a UNESCO World Heritage Site, is an open-air museum of 1930s Italian modernism.",
+      "The steam train between Asmara and Massawa, the Ottoman port city and the Dahlak Islands with their untouched coral reefs are the main destinations.",
+      "The country is very closed and tourists need permits to move around.",
+      "Of particular interest to those looking for traces of Italian history; always check the situation before departure."
+    ],
+    "facts": {
+      "capital": "Asmara",
+      "languages": "Tigrinya and Arabic; Italian understood by older people",
+      "currency": "Eritrean nakfa (ERN)",
+      "timezone": "2 hours ahead of Italy (1 hour during Italian summer time)",
+      "flight": "With one stop to Asmara",
+      "bestPeriod": "October–March",
+      "climate": "Temperate on the plateau, very hot on the coast",
+      "plugs": "Type C and L, 230 V",
+      "driving": "Drive on the right; permits needed to leave Asmara",
+      "documents": "Passport and visa, to be applied for in advance. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Asmara",
+        "description": "Italian modernist architecture.",
+        "search": "Asmara"
+      },
+      {
+        "name": "Fiat Tagliero",
+        "description": "The aeroplane-shaped service station.",
+        "search": "Fiat Tagliero"
+      },
+      {
+        "name": "Massawa",
+        "description": "The port with an Ottoman past.",
+        "search": "Massaua"
+      },
+      {
+        "name": "Dahlak Islands",
+        "description": "Untouched coral reefs.",
+        "search": "Arcipelago delle Dahlak"
+      },
+      {
+        "name": "Asmara–Massawa railway",
+        "description": "The steam train on the hairpin bends.",
+        "search": "Ferrovia Massaua-Asmara"
+      },
+      {
+        "name": "Asmara Cathedral",
+        "description": "The 1923 church.",
+        "search": "Cattedrale di Nostra Signora del Rosario (Asmara)"
+      }
+    ],
+    "gettingAround": [
+      "Car with driver and permits",
+      "Historic train on request",
+      "Boats to the Dahlak Islands"
+    ],
+    "food": [
+      "Zigni with injera",
+      "Italian-style pasta and cappuccino",
+      "Fish in Massawa"
+    ],
+    "tips": [
+      "Permits needed to travel outside Asmara",
+      "Cash is essential",
+      "Check the situation"
+    ]
+  },
+  "DJ": {
+    "tagline": "Salt lakes, volcanoes and whale sharks at the mouth of the Red Sea.",
+    "description": [
+      "Djibouti is a small country in the Horn of Africa with extreme landscapes. Lake Assal, 155 metres below sea level, is one of the saltiest lakes on the planet.",
+      "Lake Abbe, with its limestone chimneys smoking at dawn, looks like a landscape from another world.",
+      "The Gulf of Tadjoura hosts whale sharks from November to February, and the Moucha and Maskali islands offer snorkelling and diving.",
+      "For travellers seeking unusual landscapes, 5–7 days, perhaps combined with Ethiopia."
+    ],
+    "facts": {
+      "capital": "Djibouti",
+      "languages": "French and Arabic; Somali and Afar widely spoken",
+      "currency": "Djiboutian franc (DJF)",
+      "timezone": "2 hours ahead of Italy (1 hour during Italian summer time)",
+      "flight": "With one stop to Djibouti",
+      "bestPeriod": "November–February",
+      "climate": "Desert and very hot",
+      "plugs": "Type C and E, 220 V",
+      "driving": "Drive on the right; 4x4 with driver",
+      "documents": "Passport and electronic visa. Check viaggiaresicuri.it for the border areas"
+    },
+    "places": [
+      {
+        "name": "Lake Assal",
+        "description": "The salt lake below sea level.",
+        "search": "Lago Assal"
+      },
+      {
+        "name": "Lake Abbe",
+        "description": "Smoking limestone chimneys.",
+        "search": "Lago Abbe"
+      },
+      {
+        "name": "Gulf of Tadjoura",
+        "description": "Whale sharks in winter.",
+        "search": "Golfo di Tagiura"
+      },
+      {
+        "name": "Moucha Islands",
+        "description": "Beaches and snorkelling.",
+        "search": "Isola Moucha"
+      },
+      {
+        "name": "Day Forest",
+        "description": "A forest in the mountains.",
+        "search": "Parco nazionale della foresta del Day"
+      },
+      {
+        "name": "Djibouti City",
+        "description": "The European quarter and the market.",
+        "search": "Gibuti (città)"
+      }
+    ],
+    "gettingAround": [
+      "4x4 with driver",
+      "Boats to the islands",
+      "Organised tours"
+    ],
+    "food": [
+      "Skoudehkaris, spiced rice",
+      "Grilled fish",
+      "Laxoox, spongy flatbread"
+    ],
+    "tips": [
+      "Extreme heat from May to September",
+      "High prices",
+      "Avoid the border areas"
+    ]
+  },
+  "MR": {
+    "tagline": "The Sahara, caravan towns and the iron ore train.",
+    "description": [
+      "Mauritania is an almost entirely desert country, where the Sahara meets the Atlantic. The ancient caravan towns of Chinguetti and Ouadane, UNESCO World Heritage Sites, hold libraries of manuscripts.",
+      "The Richat Structure, the Eye of the Sahara visible from space, and the dunes of the Adrar are grandiose landscapes.",
+      "The Banc d'Arguin is a birdwatching paradise, and the iron ore train, one of the longest in the world, is an extreme adventure.",
+      "For experienced travellers with specialist operators; many areas are advised against."
+    ],
+    "facts": {
+      "capital": "Nouakchott",
+      "languages": "Arabic; French widely spoken",
+      "currency": "Mauritanian ouguiya (MRU)",
+      "timezone": "1 hour behind Italy (2 hours during Italian summer time)",
+      "flight": "With one stop to Nouakchott; charter flights to Atar in season",
+      "bestPeriod": "November–March",
+      "climate": "Desert: hot by day, cool at night in winter",
+      "plugs": "Type C, 220 V",
+      "driving": "Drive on the right; in the desert only with a guide",
+      "documents": "Passport and visa (electronic). Many areas advised against: check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Chinguetti",
+        "description": "Manuscript libraries in the desert.",
+        "search": "Chinguetti"
+      },
+      {
+        "name": "Richat Structure",
+        "description": "The Eye of the Sahara.",
+        "search": "Struttura di Richat"
+      },
+      {
+        "name": "Ouadane",
+        "description": "The stone caravan town.",
+        "search": "Ouadane"
+      },
+      {
+        "name": "Banc d'Arguin",
+        "description": "A paradise for migratory birds.",
+        "search": "Parco nazionale del Banc d'Arguin"
+      },
+      {
+        "name": "Terjit",
+        "description": "The oasis with hot springs.",
+        "search": "Terjit"
+      },
+      {
+        "name": "Iron ore train",
+        "description": "One of the longest trains in the world.",
+        "search": "Ferrovia della Mauritania"
+      }
+    ],
+    "gettingAround": [
+      "4x4 with guide",
+      "Organised tours in the Adrar",
+      "Seasonal charter flights"
+    ],
+    "food": [
+      "Thieboudienne, rice and fish",
+      "Méchoui, roast lamb",
+      "Mint tea"
+    ],
+    "tips": [
+      "Check the areas advised against",
+      "Covering clothing",
+      "Cash is essential"
+    ]
+  }
+}

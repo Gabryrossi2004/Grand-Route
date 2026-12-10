@@ -1,0 +1,1897 @@
+{
+  "DZ": {
+    "moreDescription": [
+      "Algeria is the largest country in Africa and one of the least known: Algiers with its Casbah and bay, extraordinary Roman cities such as Timgad and Djemila, the M'zab Valley with the fortified towns of the Mozabites and, above all, the Sahara of the Tassili n'Ajjer and the Hoggar with rock paintings and lunar landscapes. The north is best in spring and autumn, the desert from October to April. Some border areas are advised against: check viaggiaresicuri.it."
+    ],
+    "areas": [
+      {
+        "name": "Algiers and the coast",
+        "description": "The UNESCO-listed Casbah, Notre-Dame d'Afrique, the Jardin d'Essai and the Roman ruins of Tipasa by the sea.",
+        "highlights": [
+          "Casbah",
+          "Notre-Dame d'Afrique",
+          "Jardin d'Essai",
+          "Tipasa"
+        ],
+        "seasons": "DDBOOOBBOOBD",
+        "seasonNote": "Spring and autumn are ideal."
+      },
+      {
+        "name": "Roman east (Timgad, Djemila, Constantine)",
+        "description": "The best-preserved Roman cities in North Africa and Constantine, the city of suspension bridges.",
+        "highlights": [
+          "Timgad",
+          "Djemila",
+          "Constantine"
+        ],
+        "seasons": "DDBOOOBBOOBD",
+        "seasonNote": "Spring and autumn."
+      },
+      {
+        "name": "Sahara (Tassili n'Ajjer, Hoggar, Ghardaïa)",
+        "description": "The towns of the M'zab, the Tassili rock paintings and the Hoggar mountains with the Assekrem hermitage.",
+        "highlights": [
+          "M'zab Valley",
+          "Tassili n'Ajjer",
+          "Djanet",
+          "Assekrem",
+          "Tamanrasset"
+        ],
+        "seasons": "OOOBDXXXDOOO",
+        "seasonNote": "October to April; New Year and Christmas in high demand in Djanet."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Trekking in the Tassili",
+        "description": "Several days among sandstone canyons and rock paintings, with Tuareg guides."
+      },
+      {
+        "name": "Sunrise at Assekrem",
+        "description": "From Charles de Foucauld's hermitage."
+      },
+      {
+        "name": "Casbah of Algiers",
+        "description": "A visit with a local guide."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Djanet desert",
+        "days": 8,
+        "route": "Algiers (1) → Djanet (6, trekking in the Tassili)",
+        "description": "October to April, with a local agency.",
+        "plan": [
+          {
+            "t": "Arrival in Algiers",
+            "a": [
+              "volo|Flight to Algiers||",
+              "info|Visa and licensed local operator required||",
+              "alloggio|Hotel in Algiers||Algiers"
+            ]
+          },
+          {
+            "t": "Djanet",
+            "a": [
+              "volo|Flight to Djanet||Djanet",
+              "alloggio|Tented camp||Tassili",
+              "attivita|Djanet oasis||Djanet"
+            ]
+          },
+          {
+            "t": "Tassili n'Ajjer",
+            "a": [
+              "attivita|Camel trek among the Tassili rocks||Tassili"
+            ]
+          },
+          {
+            "t": "Tassili n'Ajjer",
+            "a": [
+              "attivita|Tin Taghirt rock paintings||Tassili"
+            ]
+          },
+          {
+            "t": "Tadrart",
+            "a": [
+              "attivita|Erg Admer and the red dunes of the Tadrart||Tadrart"
+            ]
+          },
+          {
+            "t": "Tadrart",
+            "a": [
+              "attivita|Moul Naga rock arches||Tadrart"
+            ]
+          },
+          {
+            "t": "Djanet",
+            "a": [
+              "attivita|Return to Djanet and a night under the stars||Djanet"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Flight to Algiers and return to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Northern Algeria",
+        "days": 8,
+        "route": "Algiers (2) → Tipasa → Constantine (2) → Djemila → Timgad (1) → Ghardaïa (2)",
+        "description": "Roman cities and the M'zab, spring and autumn.",
+        "plan": [
+          {
+            "t": "Arrival in Algiers",
+            "a": [
+              "volo|Flight to Algiers||",
+              "alloggio|Hotel in Algiers||Algiers",
+              "attivita|UNESCO-listed Casbah||Algiers"
+            ]
+          },
+          {
+            "t": "Algiers and Tipasa",
+            "a": [
+              "attivita|Notre-Dame d'Afrique and Jardin d'Essai||Algiers",
+              "attivita|Roman ruins of Tipasa by the sea||Tipasa"
+            ]
+          },
+          {
+            "t": "Constantine",
+            "a": [
+              "volo|Flight to Constantine||Constantine",
+              "alloggio|Hotel in Constantine||Constantine",
+              "attivita|City of suspension bridges||Constantine"
+            ]
+          },
+          {
+            "t": "Djemila",
+            "a": [
+              "attivita|UNESCO-listed Roman Djemila||Djemila"
+            ]
+          },
+          {
+            "t": "Timgad",
+            "a": [
+              "attivita|Timgad, the Pompeii of Africa||Timgad",
+              "alloggio|Hotel in Batna||Batna"
+            ]
+          },
+          {
+            "t": "Ghardaïa",
+            "a": [
+              "volo|Flight to Ghardaïa||Ghardaïa",
+              "alloggio|Hotel in Ghardaïa||Ghardaïa",
+              "attivita|UNESCO-listed M'zab Valley||Ghardaïa"
+            ]
+          },
+          {
+            "t": "Ghardaïa",
+            "a": [
+              "attivita|Beni Isguen and the auction market||Ghardaïa"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Flight to Algiers and return||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Timimoun Sahara",
+        "days": 7,
+        "route": "Algiers (1) → Timimoun (5)",
+        "description": "Red-earth ksour and the western erg, ideal from October to March with a guide and organised permits.",
+        "plan": [
+          {
+            "t": "Arrival in Algiers",
+            "a": [
+              "volo|Flight to Algiers||",
+              "alloggio|Hotel in Algiers||Algiers"
+            ]
+          },
+          {
+            "t": "Timimoun",
+            "a": [
+              "volo|Flight to Timimoun||Timimoun",
+              "alloggio|Sudanese-style hotel||Timimoun",
+              "attivita|Red city and foggaras||Timimoun"
+            ]
+          },
+          {
+            "t": "Timimoun",
+            "a": [
+              "attivita|Ksour and palm groves by 4x4||Timimoun"
+            ]
+          },
+          {
+            "t": "Grand Erg",
+            "a": [
+              "attivita|Dunes of the Grand Erg Occidental||Timimoun"
+            ]
+          },
+          {
+            "t": "Grand Erg",
+            "a": [
+              "attivita|Night in a tented camp||Timimoun"
+            ]
+          },
+          {
+            "t": "Timimoun",
+            "a": [
+              "attivita|Sebkha and sunset||Timimoun"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Flight to Algiers and return||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "A visa is required; in the Sahara you travel with a local agency and a letter of invitation.",
+      "Some border areas are advised against: check viaggiaresicuri.it.",
+      "The official and informal exchange rates differ greatly: let the client know.",
+      "Ferry connections from Italy (Genoa)."
+    ]
+  },
+  "LY": {
+    "areas": [
+      {
+        "name": "Tripolitania (Tripoli, Leptis Magna, Sabratha)",
+        "description": "The medina of Tripoli and the great Roman cities by the sea.",
+        "highlights": [
+          "Leptis Magna",
+          "Sabratha",
+          "Tripoli medina"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel advised against."
+      },
+      {
+        "name": "Cyrenaica and the Sahara",
+        "description": "Greek Cyrene, Ghadames and the Akakus.",
+        "highlights": [
+          "Cyrene",
+          "Ghadames",
+          "Akakus"
+        ],
+        "seasons": "XXXXXXXXXXXX",
+        "seasonNote": "Travel advised against."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Roman sites",
+        "description": "To be offered only when the situation allows."
+      }
+    ],
+    "itineraries": [],
+    "agentTips": [
+      "Travel advised against: always check viaggiaresicuri.it.",
+      "For Roman archaeology in North Africa, offer Tunisia (El Jem, Dougga) or Algeria."
+    ]
+  },
+  "ET": {
+    "moreDescription": [
+      "Ethiopia is one of the most distinctive countries in Africa: an ancient Christianity with the rock-hewn churches of Lalibela, the castles of Gondar, the stelae of Axum, the Simien highlands with their geladas, the Danakil Depression with Dallol, and the peoples of the Omo Valley. The best time is from October to March; the Timkat (January) and Meskel (September) festivals are spectacular. Some regions are unstable: check viaggiaresicuri.it."
+    ],
+    "areas": [
+      {
+        "name": "Historic route (Lalibela, Gondar, Axum, Bahir Dar)",
+        "description": "The monolithic churches of Lalibela, the castles of Gondar, the stelae of Axum, Lake Tana with its monasteries and the Blue Nile Falls.",
+        "highlights": [
+          "Lalibela",
+          "Gondar",
+          "Axum",
+          "Lake Tana",
+          "Blue Nile Falls"
+        ],
+        "seasons": "OOOBDDXXBOOO",
+        "seasonNote": "October to March; rains in July–August; check the security situation in the north."
+      },
+      {
+        "name": "Simien Mountains",
+        "description": "Highlands and precipices with gelada baboons, the walia ibex and spectacular treks.",
+        "highlights": [
+          "Gelada",
+          "Chenek",
+          "Ras Dashen"
+        ],
+        "seasons": "OOOBDXXXBOOO",
+        "seasonNote": "October to March."
+      },
+      {
+        "name": "South (Omo Valley, Rift Valley lakes)",
+        "description": "The Mursi, Hamer and Karo peoples, tribal markets and the Rift Valley lakes.",
+        "highlights": [
+          "Omo Valley",
+          "Jinka",
+          "Turmi",
+          "Arba Minch"
+        ],
+        "seasons": "OOBDDBBBDBOO",
+        "seasonNote": "December to February and June–September."
+      },
+      {
+        "name": "Danakil (Dallol, Erta Ale)",
+        "description": "One of the hottest places on Earth, with the coloured springs of Dallol and the lava lake of Erta Ale.",
+        "highlights": [
+          "Dallol",
+          "Erta Ale",
+          "Lake Assale salt flats"
+        ],
+        "seasons": "OOBXXXXXXXBO",
+        "seasonNote": "November to February; check security."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Timkat in Gondar or Lalibela",
+        "description": "Orthodox Epiphany in January, with processions."
+      },
+      {
+        "name": "Coffee ceremony",
+        "description": "In the homeland of coffee, with roasting and incense."
+      },
+      {
+        "name": "Geladas in the Simien",
+        "description": "A walk among troops of hundreds of baboons."
+      },
+      {
+        "name": "Omo Valley markets",
+        "description": "With local guides and respect for the communities."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Historic route",
+        "days": 10,
+        "route": "Addis Ababa (1) → Bahir Dar (2) → Gondar (1) → Simien (2) → Axum (1) → Lalibela (2)",
+        "description": "With domestic flights, October to March.",
+        "plan": [
+          {
+            "t": "Arrival in Addis Ababa",
+            "a": [
+              "volo|Flight to Addis Ababa||",
+              "info|Ethiopian e-visa||",
+              "alloggio|Hotel in Addis Ababa||Addis Ababa",
+              "attivita|National museum and Lucy||Addis Ababa"
+            ]
+          },
+          {
+            "t": "Bahir Dar",
+            "a": [
+              "volo|Flight to Bahir Dar||Bahir Dar",
+              "alloggio|Hotel on Lake Tana||Bahir Dar",
+              "traghetto|Lake Tana monasteries||Lake Tana"
+            ]
+          },
+          {
+            "t": "Bahir Dar",
+            "a": [
+              "attivita|Blue Nile Falls||Bahir Dar"
+            ]
+          },
+          {
+            "t": "Gondar",
+            "a": [
+              "transfer|Transfer to Gondar||Gondar",
+              "alloggio|Hotel in Gondar||Gondar",
+              "attivita|Fasil Ghebbi castles and Debre Berhan Selassie||Gondar"
+            ]
+          },
+          {
+            "t": "Simien",
+            "a": [
+              "transfer|Transfer to the Simien Mountains||Simien",
+              "alloggio|Simien Lodge||Simien",
+              "attivita|Gelada baboons||Simien"
+            ]
+          },
+          {
+            "t": "Simien",
+            "a": [
+              "attivita|Trekking along the escarpments||Simien"
+            ]
+          },
+          {
+            "t": "Axum",
+            "a": [
+              "volo|Flight to Axum||Axum",
+              "alloggio|Hotel in Axum||Axum",
+              "attivita|Stelae and the Church of St Mary of Zion||Axum"
+            ]
+          },
+          {
+            "t": "Lalibela",
+            "a": [
+              "volo|Flight to Lalibela||Lalibela",
+              "alloggio|Hotel in Lalibela||Lalibela",
+              "attivita|Rock-hewn churches, northern group||Lalibela"
+            ]
+          },
+          {
+            "t": "Lalibela",
+            "a": [
+              "attivita|Bete Giyorgis and the eastern group||Lalibela"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Flight to Addis Ababa and return to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Omo Valley",
+        "days": 9,
+        "route": "Addis Ababa (1) → Arba Minch (1) → Jinka (2) → Turmi (3) → Addis Ababa",
+        "description": "Peoples of the south by 4x4.",
+        "plan": [
+          {
+            "t": "Arrival in Addis Ababa",
+            "a": [
+              "volo|Flight to Addis Ababa||",
+              "alloggio|Hotel||Addis Ababa"
+            ]
+          },
+          {
+            "t": "Arba Minch",
+            "a": [
+              "volo|Flight to Arba Minch||Arba Minch",
+              "alloggio|Lodge||Arba Minch",
+              "traghetto|Lake Chamo crocodiles||Arba Minch"
+            ]
+          },
+          {
+            "t": "Jinka",
+            "a": [
+              "transfer|Transfer to Jinka via the Konso villages||Jinka",
+              "alloggio|Lodge in Jinka||Jinka"
+            ]
+          },
+          {
+            "t": "Mursi",
+            "a": [
+              "attivita|Mursi village in Mago park||Jinka"
+            ]
+          },
+          {
+            "t": "Turmi",
+            "a": [
+              "transfer|Transfer to Turmi||Turmi",
+              "alloggio|Lodge in Turmi||Turmi",
+              "attivita|Hamer market||Turmi"
+            ]
+          },
+          {
+            "t": "Turmi",
+            "a": [
+              "attivita|Dassanech people on the Omo River||Omorate"
+            ]
+          },
+          {
+            "t": "Turmi",
+            "a": [
+              "attivita|Bull-jumping ceremony (if scheduled)||Turmi"
+            ]
+          },
+          {
+            "t": "Return",
+            "a": [
+              "transfer|Return to Arba Minch and flight to Addis Ababa||Addis Ababa",
+              "alloggio|Hotel||Addis Ababa"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Danakil and Erta Ale",
+        "days": 6,
+        "route": "Addis Ababa (1) → Mekele (1) → Dallol and the salt lake (2) → Erta Ale (1)",
+        "description": "One of the most extreme places on Earth: the coloured springs of Dallol and the lava lake; only with an escort and an experienced operator.",
+        "plan": [
+          {
+            "t": "Arrival in Addis Ababa",
+            "a": [
+              "volo|Flight to Addis Ababa||",
+              "alloggio|Hotel||Addis Ababa"
+            ]
+          },
+          {
+            "t": "Mekele",
+            "a": [
+              "volo|Flight to Mekele||Mekele",
+              "alloggio|Hotel in Mekele||Mekele"
+            ]
+          },
+          {
+            "t": "Dallol",
+            "a": [
+              "transfer|Descent into the Danakil||Danakil",
+              "attivita|Salt caravans at Lake Assale||Danakil",
+              "alloggio|Simple camp||Hamed Ela"
+            ]
+          },
+          {
+            "t": "Dallol",
+            "a": [
+              "attivita|Coloured springs of Dallol||Dallol"
+            ]
+          },
+          {
+            "t": "Erta Ale",
+            "a": [
+              "transfer|Transfer to the volcano||Erta Ale",
+              "attivita|Night climb to the lava lake||Erta Ale",
+              "alloggio|Bivouac on the crater||Erta Ale"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Mekele and flight to Addis Ababa||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "An e-visa is required, applied for online.",
+      "Some regions (Tigray, Amhara, Afar) may be unstable: check viaggiaresicuri.it before confirming.",
+      "Flying Ethiopian Airlines internationally gives discounts on domestic flights.",
+      "Ethiopia uses a different calendar and clock: always double-check the times given."
+    ]
+  },
+  "UG": {
+    "moreDescription": [
+      "Uganda, the 'pearl of Africa', is the ideal destination for seeing mountain gorillas in Bwindi forest and chimpanzees in Kibale, together with classic safaris in Queen Elizabeth (tree-climbing lions) and Murchison Falls on the Nile. The dry seasons are June–September and December–February; gorilla trekking runs all year, but is harder going in the rains."
+    ],
+    "areas": [
+      {
+        "name": "Bwindi and Mgahinga (gorillas)",
+        "description": "The impenetrable forest home to about half the world's mountain gorillas, with limited-number treks.",
+        "highlights": [
+          "Mountain gorillas",
+          "Bwindi",
+          "Mgahinga",
+          "Batwa"
+        ],
+        "seasons": "OOBDDOOOOBDO",
+        "seasonNote": "Possible all year; easier in the dry seasons."
+      },
+      {
+        "name": "Kibale and Lake Bunyonyi",
+        "description": "The forest with chimpanzees and the lake of 29 islands, ideal for resting.",
+        "highlights": [
+          "Kibale chimpanzees",
+          "Bigodi Swamp",
+          "Lake Bunyonyi"
+        ],
+        "seasons": "OOBDDOOOOBDO",
+        "seasonNote": "As for Bwindi."
+      },
+      {
+        "name": "Queen Elizabeth and Murchison",
+        "description": "Savannah safaris and boat trips on the Kazinga Channel and below Murchison Falls.",
+        "highlights": [
+          "Kazinga Channel",
+          "Ishasha",
+          "Murchison Falls",
+          "Ziwa rhinos"
+        ],
+        "seasons": "OOBDDOOOOBDO",
+        "seasonNote": "Dry seasons are ideal."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Gorilla trekking",
+        "description": "An hour with a gorilla family: an unforgettable experience, with an expensive permit."
+      },
+      {
+        "name": "Chimpanzees in Kibale",
+        "description": "Trekking or a half-day 'habituation experience'."
+      },
+      {
+        "name": "Boat on the Kazinga Channel",
+        "description": "Hippos, elephants and birds."
+      },
+      {
+        "name": "Rafting the Nile at Jinja",
+        "description": "Rapids at the source of the Nile."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Primates and safari",
+        "days": 10,
+        "route": "Entebbe (1) → Kibale (2) → Queen Elizabeth (2) → Bwindi (2) → Lake Bunyonyi (1) → Entebbe",
+        "description": "Gorillas, chimpanzees and savannah.",
+        "plan": [
+          {
+            "t": "Arrival in Entebbe",
+            "a": [
+              "volo|Flight to Entebbe||",
+              "alloggio|Hotel on Lake Victoria||Entebbe"
+            ]
+          },
+          {
+            "t": "Kibale",
+            "a": [
+              "transfer|Transfer to Kibale||Kibale",
+              "alloggio|Forest lodge||Kibale"
+            ]
+          },
+          {
+            "t": "Kibale",
+            "a": [
+              "attivita|Chimpanzee trekking|Permit to be booked.|Kibale",
+              "attivita|Bigodi Swamp||Kibale"
+            ]
+          },
+          {
+            "t": "Queen Elizabeth",
+            "a": [
+              "transfer|Transfer to Queen Elizabeth||Queen Elizabeth",
+              "alloggio|Lodge||Queen Elizabeth",
+              "traghetto|Kazinga Channel by boat||Queen Elizabeth"
+            ]
+          },
+          {
+            "t": "Queen Elizabeth",
+            "a": [
+              "attivita|Tree-climbing lions of Ishasha||Ishasha"
+            ]
+          },
+          {
+            "t": "Bwindi",
+            "a": [
+              "transfer|Transfer to Bwindi||Bwindi",
+              "alloggio|Lodge in Bwindi||Bwindi"
+            ]
+          },
+          {
+            "t": "Bwindi",
+            "a": [
+              "attivita|Mountain gorilla trekking|Expensive permit, to be booked well in advance.|Bwindi"
+            ]
+          },
+          {
+            "t": "Lake Bunyonyi",
+            "a": [
+              "transfer|Transfer to Lake Bunyonyi||Bunyonyi",
+              "alloggio|Lakeside lodge||Bunyonyi",
+              "traghetto|Canoeing among the islands||Bunyonyi"
+            ]
+          },
+          {
+            "t": "Return",
+            "a": [
+              "transfer|Return towards Entebbe or flight from Kisoro||Entebbe",
+              "alloggio|Hotel in Entebbe||Entebbe"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Gorilla express",
+        "days": 5,
+        "route": "Kigali → Bwindi or Mgahinga (3) → Kigali",
+        "description": "From Rwanda, with an overland transfer.",
+        "plan": [
+          {
+            "t": "Arrival in Kigali",
+            "a": [
+              "volo|Flight to Kigali||",
+              "alloggio|Hotel in Kigali||Kigali"
+            ]
+          },
+          {
+            "t": "Bwindi",
+            "a": [
+              "transfer|Transfer to Bwindi or Mgahinga||Bwindi",
+              "alloggio|Lodge||Bwindi"
+            ]
+          },
+          {
+            "t": "Gorillas",
+            "a": [
+              "attivita|Gorilla trekking||Bwindi"
+            ]
+          },
+          {
+            "t": "Bwindi",
+            "a": [
+              "attivita|Batwa village and walk||Bwindi"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Kigali||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Northern Uganda and Murchison",
+        "days": 8,
+        "route": "Entebbe (1) → Ziwa and rhinos (1) → Murchison Falls (3) → Kibale (2)",
+        "description": "The Nile falls, rhinos on foot and chimpanzees.",
+        "plan": [
+          {
+            "t": "Arrival in Entebbe",
+            "a": [
+              "volo|Flight to Entebbe||",
+              "alloggio|Hotel||Entebbe"
+            ]
+          },
+          {
+            "t": "Ziwa",
+            "a": [
+              "transfer|Transfer to Ziwa sanctuary||Ziwa",
+              "alloggio|Lodge in Ziwa||Ziwa",
+              "attivita|White rhinos on foot||Ziwa"
+            ]
+          },
+          {
+            "t": "Murchison",
+            "a": [
+              "transfer|Transfer to Murchison Falls||Murchison",
+              "alloggio|Lodge on the Nile||Murchison",
+              "attivita|Top of the falls||Murchison"
+            ]
+          },
+          {
+            "t": "Murchison",
+            "a": [
+              "attivita|Game drive on the north bank||Murchison",
+              "traghetto|Boat to the falls||Murchison"
+            ]
+          },
+          {
+            "t": "Murchison",
+            "a": [
+              "attivita|Budongo Forest and chimpanzees||Budongo"
+            ]
+          },
+          {
+            "t": "Kibale",
+            "a": [
+              "transfer|Transfer to Kibale||Kibale",
+              "alloggio|Lodge||Kibale"
+            ]
+          },
+          {
+            "t": "Kibale",
+            "a": [
+              "attivita|Chimpanzees||Kibale"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Entebbe||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "An e-visa and a yellow fever vaccination certificate are required.",
+      "Gorilla permits are limited in number: book many months in advance.",
+      "The trek can take 1 to 6 hours uphill: good fitness is needed.",
+      "Recommend malaria prophylaxis."
+    ]
+  },
+  "RW": {
+    "moreDescription": [
+      "Rwanda is the land of a thousand hills: orderly, safe and with high-quality tourism. It is famous for mountain gorilla trekking in Volcanoes National Park, but also offers chimpanzees and a canopy walkway in Nyungwe, Big Five safaris in Akagera and Lake Kivu. In Kigali the Genocide Memorial is an essential visit. The dry seasons are June–September and December–February."
+    ],
+    "areas": [
+      {
+        "name": "Volcanoes National Park",
+        "description": "Mountain gorillas, golden monkeys and the trek to Dian Fossey's grave, with luxury lodges.",
+        "highlights": [
+          "Gorillas",
+          "Golden monkeys",
+          "Dian Fossey's grave"
+        ],
+        "seasons": "OOBDDOOOOBDO",
+        "seasonNote": "Possible all year, best in the dry seasons."
+      },
+      {
+        "name": "Nyungwe",
+        "description": "Rainforest with chimpanzees, colobus monkeys and the walkway through the treetops.",
+        "highlights": [
+          "Canopy walk",
+          "Chimpanzees",
+          "Tea plantations"
+        ],
+        "seasons": "OOBDDOOOOBDO",
+        "seasonNote": "As for Volcanoes."
+      },
+      {
+        "name": "Akagera",
+        "description": "Savannah with the reintroduced Big Five and boat safaris on Lake Ihema.",
+        "highlights": [
+          "Big Five",
+          "Lake Ihema"
+        ],
+        "seasons": "OOBDDOOOOBDO",
+        "seasonNote": "Dry seasons are ideal."
+      },
+      {
+        "name": "Kigali and Lake Kivu",
+        "description": "The clean, modern capital with the Memorial, and Lake Kivu for relaxation.",
+        "highlights": [
+          "Genocide Memorial",
+          "Kimironko Market",
+          "Gisenyi",
+          "Kibuye"
+        ],
+        "seasons": "OOBDDOOOOBDO",
+        "seasonNote": "All year."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Gorilla trekking",
+        "description": "One of the most expensive permits in Africa, but a unique experience."
+      },
+      {
+        "name": "Nyungwe canopy walk",
+        "description": "A walkway suspended above the forest."
+      },
+      {
+        "name": "Kigali Genocide Memorial",
+        "description": "To understand the country's history."
+      },
+      {
+        "name": "Safari in Akagera",
+        "description": "The Big Five in a single day from Kigali."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Complete Rwanda",
+        "days": 9,
+        "route": "Kigali (1) → Akagera (2) → Nyungwe (2) → Lake Kivu (1) → Volcanoes (2)",
+        "description": "Primates and savannah.",
+        "plan": [
+          {
+            "t": "Arrival in Kigali",
+            "a": [
+              "volo|Flight to Kigali||",
+              "alloggio|Hotel in Kigali||Kigali",
+              "attivita|Genocide Memorial||Kigali"
+            ]
+          },
+          {
+            "t": "Akagera",
+            "a": [
+              "transfer|Transfer to Akagera||Akagera",
+              "alloggio|Lodge||Akagera",
+              "traghetto|Boat on Lake Ihema||Akagera"
+            ]
+          },
+          {
+            "t": "Akagera",
+            "a": [
+              "attivita|Game drive with the Big Five||Akagera"
+            ]
+          },
+          {
+            "t": "Nyungwe",
+            "a": [
+              "transfer|Transfer to Nyungwe||Nyungwe",
+              "alloggio|Forest lodge||Nyungwe",
+              "attivita|Canopy walkway||Nyungwe"
+            ]
+          },
+          {
+            "t": "Nyungwe",
+            "a": [
+              "attivita|Chimpanzee trekking||Nyungwe"
+            ]
+          },
+          {
+            "t": "Lake Kivu",
+            "a": [
+              "transfer|Transfer to Lake Kivu||Kivu",
+              "alloggio|Lakeside hotel||Kivu",
+              "traghetto|Boat on the lake||Kivu"
+            ]
+          },
+          {
+            "t": "Volcanoes",
+            "a": [
+              "transfer|Transfer to Musanze||Volcanoes",
+              "alloggio|Lodge||Volcanoes",
+              "attivita|Golden monkeys||Volcanoes"
+            ]
+          },
+          {
+            "t": "Volcanoes",
+            "a": [
+              "attivita|Mountain gorilla trekking||Volcanoes"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Kigali||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Short gorilla trip",
+        "days": 4,
+        "route": "Kigali (1) → Volcanoes (2)",
+        "description": "An extension to a safari in Kenya or Tanzania.",
+        "plan": [
+          {
+            "t": "Arrival in Kigali",
+            "a": [
+              "volo|Flight to Kigali||",
+              "alloggio|Hotel||Kigali",
+              "attivita|Genocide Memorial||Kigali"
+            ]
+          },
+          {
+            "t": "Volcanoes",
+            "a": [
+              "transfer|Transfer to Volcanoes National Park||Volcanoes",
+              "alloggio|Lodge||Volcanoes",
+              "attivita|Golden monkeys||Volcanoes"
+            ]
+          },
+          {
+            "t": "Volcanoes",
+            "a": [
+              "attivita|Gorilla trekking||Volcanoes"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Kigali||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Rwanda and Tanzania",
+        "days": 12,
+        "route": "Kigali (1) → Volcanoes (2) → Serengeti (4) → Ngorongoro (1) → Zanzibar (3)",
+        "description": "Mountain gorillas and the great migration, with a beach extension.",
+        "plan": [
+          {
+            "t": "Arrival in Kigali",
+            "a": [
+              "volo|Flight to Kigali||",
+              "alloggio|Hotel||Kigali"
+            ]
+          },
+          {
+            "t": "Volcanoes",
+            "a": [
+              "transfer|Transfer to Volcanoes National Park||Volcanoes",
+              "alloggio|Lodge||Volcanoes"
+            ]
+          },
+          {
+            "t": "Volcanoes",
+            "a": [
+              "attivita|Gorilla trekking||Volcanoes"
+            ]
+          },
+          {
+            "t": "Serengeti",
+            "a": [
+              "volo|Flight to the Serengeti via Kilimanjaro||Serengeti",
+              "alloggio|Tented camp||Serengeti"
+            ]
+          },
+          {
+            "t": "Serengeti",
+            "a": [
+              "attivita|Game drive||Serengeti"
+            ]
+          },
+          {
+            "t": "Serengeti",
+            "a": [
+              "attivita|Game drive and the great migration||Serengeti"
+            ]
+          },
+          {
+            "t": "Serengeti",
+            "a": [
+              "attivita|Hot-air balloon at dawn||Serengeti"
+            ]
+          },
+          {
+            "t": "Ngorongoro",
+            "a": [
+              "transfer|Transfer to the crater||Ngorongoro",
+              "alloggio|Lodge on the rim||Ngorongoro",
+              "attivita|Descent into the crater||Ngorongoro"
+            ]
+          },
+          {
+            "t": "Zanzibar",
+            "a": [
+              "volo|Flight to Zanzibar||Zanzibar",
+              "alloggio|Resort||Zanzibar"
+            ]
+          },
+          {
+            "t": "Zanzibar",
+            "a": [
+              "attivita|Stone Town and spices||Zanzibar"
+            ]
+          },
+          {
+            "t": "Zanzibar",
+            "a": [
+              "attivita|Beach||Zanzibar"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Visa on arrival or online for Italians: check the procedure.",
+      "The gorilla permit is very expensive and limited in number: book early.",
+      "Plastic bags are banned: warn the client.",
+      "Combines perfectly with Kenya, Tanzania and Uganda."
+    ]
+  },
+  "BI": {
+    "moreDescription": [
+      "Burundi is a small, little-visited Great Lakes country: Lake Tanganyika with the beaches of Bujumbura, the traditional royal drums, the Kibira forests and the tea-covered hills. The security situation calls for caution: check viaggiaresicuri.it. The dry season runs from June to August."
+    ],
+    "areas": [
+      {
+        "name": "Bujumbura and Lake Tanganyika",
+        "description": "Lakeside beaches, hippos and the economic capital.",
+        "highlights": [
+          "Lake Tanganyika",
+          "Saga Beach",
+          "Bujumbura"
+        ],
+        "seasons": "DBDDDOOOBDDD",
+        "seasonNote": "June to August; check security."
+      },
+      {
+        "name": "Interior (Gishora, Kibira, Karera)",
+        "description": "The Gishora royal drum sanctuary, the Kibira forest and the Karera falls.",
+        "highlights": [
+          "Gishora drums",
+          "Kibira",
+          "Karera Falls"
+        ],
+        "seasons": "DBDDDOOOBDDD",
+        "seasonNote": "June to August."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Royal drums",
+        "description": "The UNESCO-listed ritual dance."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Burundi",
+        "days": 5,
+        "route": "Bujumbura (2) → Gitega and Gishora (2)",
+        "description": "Only for experienced travellers, if the situation allows.",
+        "plan": [
+          {
+            "t": "Arrival in Bujumbura",
+            "a": [
+              "volo|Flight to Bujumbura||",
+              "info|Only with a local operator and security checks||",
+              "alloggio|Hotel on Lake Tanganyika||Bujumbura"
+            ]
+          },
+          {
+            "t": "Bujumbura",
+            "a": [
+              "attivita|Tanganyika beach and market||Bujumbura"
+            ]
+          },
+          {
+            "t": "Gitega",
+            "a": [
+              "transfer|Transfer to Gitega||Gitega",
+              "alloggio|Hotel in Gitega||Gitega",
+              "attivita|National museum||Gitega"
+            ]
+          },
+          {
+            "t": "Gishora",
+            "a": [
+              "attivita|Royal drummers of Gishora||Gishora"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Bujumbura||",
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Burundi and Rwanda",
+        "days": 9,
+        "route": "Kigali (1) → Nyungwe (2) → Bujumbura (2) → Lake Tanganyika (2) → Kigali",
+        "description": "Great Lakes nature in two countries: chimpanzees in Nyungwe and beaches on Lake Tanganyika; only with a local operator.",
+        "plan": [
+          {
+            "t": "Arrival in Kigali",
+            "a": [
+              "volo|Flight to Kigali||",
+              "alloggio|Hotel||Kigali"
+            ]
+          },
+          {
+            "t": "Nyungwe",
+            "a": [
+              "transfer|Transfer to Nyungwe||Nyungwe",
+              "alloggio|Lodge||Nyungwe"
+            ]
+          },
+          {
+            "t": "Nyungwe",
+            "a": [
+              "attivita|Chimpanzees and canopy walkway||Nyungwe"
+            ]
+          },
+          {
+            "t": "Bujumbura",
+            "a": [
+              "transfer|Border crossing and Bujumbura||Bujumbura",
+              "alloggio|Lakeside hotel||Bujumbura"
+            ]
+          },
+          {
+            "t": "Bujumbura",
+            "a": [
+              "attivita|Rusizi delta||Bujumbura"
+            ]
+          },
+          {
+            "t": "Tanganyika",
+            "a": [
+              "attivita|Tanganyika beaches||Tanganyika",
+              "alloggio|Lakeside lodge||Tanganyika"
+            ]
+          },
+          {
+            "t": "Tanganyika",
+            "a": [
+              "attivita|A day on the lake||Tanganyika"
+            ]
+          },
+          {
+            "t": "Kigali",
+            "a": [
+              "transfer|Return to Kigali||Kigali",
+              "alloggio|Hotel||Kigali"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Tanganyika and drums",
+        "days": 6,
+        "route": "Bujumbura (2) → Rusizi (1) → Gishora (1) → Kibira (1)",
+        "description": "Hippos of the Rusizi delta, the royal drummers of Gishora and the Kibira forest.",
+        "plan": [
+          {
+            "t": "Arrival in Bujumbura",
+            "a": [
+              "volo|Flight to Bujumbura||",
+              "alloggio|Hotel||Bujumbura"
+            ]
+          },
+          {
+            "t": "Bujumbura",
+            "a": [
+              "attivita|Lake Tanganyika||Bujumbura"
+            ]
+          },
+          {
+            "t": "Rusizi",
+            "a": [
+              "attivita|Hippos of the Rusizi delta||Rusizi",
+              "alloggio|Lodge||Rusizi"
+            ]
+          },
+          {
+            "t": "Gishora",
+            "a": [
+              "attivita|Royal drummers||Gishora",
+              "alloggio|Hotel in Gitega||Gitega"
+            ]
+          },
+          {
+            "t": "Kibira",
+            "a": [
+              "attivita|Kibira forest and tea plantations||Kibira",
+              "alloggio|Lodge||Kibira"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Bujumbura||",
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Always check viaggiaresicuri.it.",
+      "A visa and yellow fever vaccination are required.",
+      "Limited tourist facilities."
+    ]
+  },
+  "ER": {
+    "moreDescription": [
+      "Eritrea has strong historical ties with Italy: Asmara, a UNESCO World Heritage Site, is a 1930s Italian modernist city with cinemas, cafés and the famous Fiat Tagliero filling station. The mountain railway down to Massawa and the Dahlak Islands complete the trip. The country is closed and permits are needed to travel outside the capital; check viaggiaresicuri.it. The best time is from October to March."
+    ],
+    "areas": [
+      {
+        "name": "Asmara",
+        "description": "Rationalist and art deco architecture, Cinema Impero, the cathedral and café life.",
+        "highlights": [
+          "Fiat Tagliero",
+          "Cinema Impero",
+          "Cathedral",
+          "Bar Zilli"
+        ],
+        "seasons": "OOOOBDDDBOOO",
+        "seasonNote": "Cool highland climate; rainy July–August."
+      },
+      {
+        "name": "Massawa and Dahlak",
+        "description": "The Ottoman port city and the coral islands.",
+        "highlights": [
+          "Massawa",
+          "Dahlak Islands",
+          "Asmara–Massawa railway"
+        ],
+        "seasons": "OOOBDXXXDBOO",
+        "seasonNote": "October to April; scorching summer."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Modernist Asmara",
+        "description": "A guided walk among the Italian buildings."
+      },
+      {
+        "name": "Steam train",
+        "description": "The historic mountain railway (on request)."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Eritrea",
+        "days": 6,
+        "route": "Asmara (3) → Massawa (2)",
+        "description": "With permits and a local agency.",
+        "plan": [
+          {
+            "t": "Arrival in Asmara",
+            "a": [
+              "volo|Flight to Asmara||",
+              "info|Visa and internal travel permits||",
+              "alloggio|Hotel in Asmara||Asmara"
+            ]
+          },
+          {
+            "t": "Asmara",
+            "a": [
+              "attivita|Rationalist architecture: Fiat Tagliero and Cinema Impero||Asmara"
+            ]
+          },
+          {
+            "t": "Asmara",
+            "a": [
+              "attivita|Cathedral and market||Asmara"
+            ]
+          },
+          {
+            "t": "Massawa",
+            "a": [
+              "transfer|Descent to the Red Sea||Massawa",
+              "alloggio|Hotel in Massawa||Massawa",
+              "attivita|Ottoman old town||Massawa"
+            ]
+          },
+          {
+            "t": "Massawa",
+            "a": [
+              "attivita|Gurgussum beaches||Massawa"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Asmara||",
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Classic Eritrea",
+        "days": 8,
+        "route": "Asmara (2) → Keren (1) → Massawa (2) → Dahlak Archipelago (2)",
+        "description": "Italian rationalist architecture in Asmara, the historic train and the Dahlak Islands; only with a local operator.",
+        "plan": [
+          {
+            "t": "Arrival in Asmara",
+            "a": [
+              "volo|Flight to Asmara||",
+              "alloggio|Hotel||Asmara"
+            ]
+          },
+          {
+            "t": "Asmara",
+            "a": [
+              "attivita|Italian architecture||Asmara"
+            ]
+          },
+          {
+            "t": "Keren",
+            "a": [
+              "transfer|Transfer to Keren||Keren",
+              "alloggio|Hotel in Keren||Keren",
+              "attivita|Monday market and Italian cemetery||Keren"
+            ]
+          },
+          {
+            "t": "Massawa",
+            "a": [
+              "transfer|Transfer to Massawa||Massawa",
+              "alloggio|Hotel||Massawa"
+            ]
+          },
+          {
+            "t": "Massawa",
+            "a": [
+              "attivita|Old town||Massawa"
+            ]
+          },
+          {
+            "t": "Dahlak",
+            "a": [
+              "traghetto|Dahlak Archipelago||Dahlak",
+              "alloggio|Island camp||Dahlak"
+            ]
+          },
+          {
+            "t": "Dahlak",
+            "a": [
+              "attivita|Snorkelling||Dahlak"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Asmara||",
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Asmara and the railway",
+        "days": 5,
+        "route": "Asmara (3) → Nefasit by steam train (1) → Asmara",
+        "description": "A short trip for lovers of 20th-century Italian history and architecture.",
+        "plan": [
+          {
+            "t": "Arrival in Asmara",
+            "a": [
+              "volo|Flight to Asmara||",
+              "alloggio|Hotel||Asmara"
+            ]
+          },
+          {
+            "t": "Asmara",
+            "a": [
+              "attivita|20th-century architecture||Asmara"
+            ]
+          },
+          {
+            "t": "Asmara",
+            "a": [
+              "attivita|Historic cafés and Bar Zilli||Asmara"
+            ]
+          },
+          {
+            "t": "Railway",
+            "a": [
+              "treno|Steam train to Nefasit|On request, to be arranged in advance.|Nefasit",
+              "alloggio|Hotel in Asmara||Asmara"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "A visa from the embassy is required; travel permits are needed outside Asmara.",
+      "Always check viaggiaresicuri.it.",
+      "Almost no internet and no credit cards: cash only."
+    ]
+  },
+  "DJ": {
+    "moreDescription": [
+      "Djibouti is a small country in the Horn of Africa with extreme geological landscapes: Lake Assal, the lowest point in Africa with its white salt flats, Lake Abbe with its smoking chimneys, and the Gulf of Tadjoura, where you can swim with whale sharks from November to February. It is a niche destination; the best time is from November to February."
+    ],
+    "areas": [
+      {
+        "name": "Lakes and desert (Assal, Abbe)",
+        "description": "The salt flats of Lake Assal and the limestone chimneys of Lake Abbe at dawn.",
+        "highlights": [
+          "Lake Assal",
+          "Lake Abbe",
+          "Limestone chimneys"
+        ],
+        "seasons": "OOBDXXXXXBOO",
+        "seasonNote": "November to February; scorching summer."
+      },
+      {
+        "name": "Gulf of Tadjoura",
+        "description": "Whale sharks, corals and the Moucha Islands.",
+        "highlights": [
+          "Whale sharks",
+          "Moucha Islands",
+          "Tadjoura"
+        ],
+        "seasons": "OOBDDXXXXBOO",
+        "seasonNote": "Whale sharks from November to February."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Whale sharks",
+        "description": "A swim in Ghoubbet Bay."
+      },
+      {
+        "name": "Dawn at Lake Abbe",
+        "description": "A night in camp and sunrise among the smoking chimneys."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Djibouti",
+        "days": 6,
+        "route": "Djibouti (2) → Lake Assal (1) → Lake Abbe (1) → Tadjoura (1)",
+        "description": "November to February.",
+        "plan": [
+          {
+            "t": "Arrival in Djibouti",
+            "a": [
+              "volo|Flight to Djibouti||",
+              "alloggio|Hotel in Djibouti||Djibouti"
+            ]
+          },
+          {
+            "t": "Djibouti",
+            "a": [
+              "attivita|Market and Les Escales||Djibouti"
+            ]
+          },
+          {
+            "t": "Lake Assal",
+            "a": [
+              "transfer|Transfer to Lake Assal||Assal",
+              "attivita|Africa's lowest salt lake||Assal",
+              "alloggio|Camp||Assal"
+            ]
+          },
+          {
+            "t": "Lake Abbe",
+            "a": [
+              "transfer|Limestone chimneys of Lake Abbe||Abbe",
+              "alloggio|Camp||Abbe"
+            ]
+          },
+          {
+            "t": "Tadjoura",
+            "a": [
+              "transfer|Transfer to Tadjoura||Tadjoura",
+              "alloggio|Hotel||Tadjoura",
+              "attivita|White town on the gulf||Tadjoura"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Djibouti||",
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Whale sharks",
+        "days": 5,
+        "route": "Djibouti (1) → Gulf of Tadjoura by boat (3)",
+        "description": "From November to February you can swim with whale sharks in the Gulf of Ghoubbet; easy to combine with a trip to Ethiopia.",
+        "plan": [
+          {
+            "t": "Arrival in Djibouti",
+            "a": [
+              "volo|Flight to Djibouti||",
+              "alloggio|Hotel||Djibouti"
+            ]
+          },
+          {
+            "t": "Gulf of Tadjoura",
+            "a": [
+              "traghetto|Boarding for the gulf||Tadjoura",
+              "attivita|Swimming with whale sharks||Tadjoura"
+            ]
+          },
+          {
+            "t": "Gulf",
+            "a": [
+              "attivita|Whale sharks and snorkelling||Tadjoura"
+            ]
+          },
+          {
+            "t": "Gulf",
+            "a": [
+              "attivita|Moucha and Maskali islands||Tadjoura"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Djibouti and Ethiopia",
+        "days": 9,
+        "route": "Djibouti (3) → Lake Assal → train to Dire Dawa (1) → Harar (2) → Addis Ababa (2)",
+        "description": "The Djibouti–Addis Ababa railway links the sea with the walled city of Harar and its hyena men.",
+        "plan": [
+          {
+            "t": "Arrival in Djibouti",
+            "a": [
+              "volo|Flight to Djibouti||",
+              "alloggio|Hotel||Djibouti"
+            ]
+          },
+          {
+            "t": "Djibouti",
+            "a": [
+              "attivita|City||Djibouti"
+            ]
+          },
+          {
+            "t": "Lake Assal",
+            "a": [
+              "attivita|Lake Assal||Assal"
+            ]
+          },
+          {
+            "t": "Train",
+            "a": [
+              "treno|Train to Dire Dawa||Dire Dawa",
+              "alloggio|Hotel in Dire Dawa||Dire Dawa"
+            ]
+          },
+          {
+            "t": "Harar",
+            "a": [
+              "transfer|Transfer to Harar||Harar",
+              "alloggio|Hotel in Harar||Harar",
+              "attivita|UNESCO-listed walled city||Harar"
+            ]
+          },
+          {
+            "t": "Harar",
+            "a": [
+              "attivita|Hyena men in the evening||Harar"
+            ]
+          },
+          {
+            "t": "Addis Ababa",
+            "a": [
+              "volo|Flight to Addis Ababa||Addis Ababa",
+              "alloggio|Hotel||Addis Ababa"
+            ]
+          },
+          {
+            "t": "Addis Ababa",
+            "a": [
+              "attivita|National museum and Merkato||Addis Ababa"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "An e-visa is required.",
+      "High prices due to the presence of foreign military bases.",
+      "Check viaggiaresicuri.it for the border areas."
+    ]
+  },
+  "MR": {
+    "moreDescription": [
+      "Mauritania is pure Sahara: the caravan towns of Chinguetti and Ouadane with their ancient libraries, the Richat Structure (the 'Eye of the Sahara') visible from space, oases and dunes, the Banc d'Arguin with millions of birds, and the legendary iron ore train. The best time is from November to March; some areas are advised against, so check viaggiaresicuri.it."
+    ],
+    "experiences": [
+      {
+        "name": "Iron ore train",
+        "description": "One of the longest trains in the world, for adventurers."
+      },
+      {
+        "name": "Chinguetti libraries",
+        "description": "Medieval manuscripts kept by local families."
+      },
+      {
+        "name": "Night among the dunes",
+        "description": "Tented camps in the Adrar."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Adrar",
+        "days": 7,
+        "route": "Atar (1) → Chinguetti (2) → Ouadane (2) → Terjit (1)",
+        "description": "November to March, with a local agency.",
+        "plan": [
+          {
+            "t": "Arrival in Atar",
+            "a": [
+              "volo|Charter flight to Atar (winter season)||",
+              "alloggio|Auberge in Atar||Atar"
+            ]
+          },
+          {
+            "t": "Chinguetti",
+            "a": [
+              "transfer|Transfer to Chinguetti||Chinguetti",
+              "alloggio|Auberge||Chinguetti",
+              "attivita|Manuscript libraries||Chinguetti"
+            ]
+          },
+          {
+            "t": "Chinguetti",
+            "a": [
+              "attivita|Dunes and sunset||Chinguetti"
+            ]
+          },
+          {
+            "t": "Ouadane",
+            "a": [
+              "transfer|Transfer to Ouadane||Ouadane",
+              "alloggio|Auberge||Ouadane",
+              "attivita|UNESCO-listed ruined ksar||Ouadane"
+            ]
+          },
+          {
+            "t": "Guelb er Richat",
+            "a": [
+              "attivita|Eye of the Sahara||Ouadane"
+            ]
+          },
+          {
+            "t": "Terjit",
+            "a": [
+              "transfer|Terjit oasis||Terjit",
+              "alloggio|Camp in the oasis||Terjit"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Atar||",
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Banc d'Arguin",
+        "days": 6,
+        "route": "Nouakchott (1) → Banc d'Arguin (3) → Nouadhibou (1)",
+        "description": "Millions of migratory birds and Imraguen fishermen in the UNESCO-listed national park.",
+        "plan": [
+          {
+            "t": "Arrival in Nouakchott",
+            "a": [
+              "volo|Flight to Nouakchott||",
+              "alloggio|Hotel||Nouakchott",
+              "attivita|Fish market||Nouakchott"
+            ]
+          },
+          {
+            "t": "Banc d'Arguin",
+            "a": [
+              "transfer|Transfer along the beach||Banc d'Arguin",
+              "alloggio|Tented camp||Banc d'Arguin"
+            ]
+          },
+          {
+            "t": "Banc d'Arguin",
+            "a": [
+              "traghetto|Imraguen fishermen's sailing boats among the birds||Banc d'Arguin"
+            ]
+          },
+          {
+            "t": "Banc d'Arguin",
+            "a": [
+              "attivita|Dunes by the sea||Banc d'Arguin"
+            ]
+          },
+          {
+            "t": "Nouadhibou",
+            "a": [
+              "transfer|Transfer to Nouadhibou||Nouadhibou",
+              "alloggio|Hotel||Nouadhibou"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Iron ore train",
+        "days": 7,
+        "route": "Nouadhibou (1) → iron ore train → Choum → Atar (2) → Chinguetti (2)",
+        "description": "An adventure on the longest train in the world and the desert caravan towns.",
+        "plan": [
+          {
+            "t": "Arrival in Nouadhibou",
+            "a": [
+              "volo|Flight to Nouadhibou||",
+              "alloggio|Hotel||Nouadhibou"
+            ]
+          },
+          {
+            "t": "Iron ore train",
+            "a": [
+              "treno|Iron ore train to Choum|A spartan experience, with a guide.|Choum"
+            ]
+          },
+          {
+            "t": "Atar",
+            "a": [
+              "transfer|Transfer to Atar||Atar",
+              "alloggio|Auberge||Atar"
+            ]
+          },
+          {
+            "t": "Atar",
+            "a": [
+              "attivita|Amogjar Pass||Atar"
+            ]
+          },
+          {
+            "t": "Chinguetti",
+            "a": [
+              "transfer|Transfer to Chinguetti||Chinguetti",
+              "alloggio|Auberge||Chinguetti"
+            ]
+          },
+          {
+            "t": "Chinguetti",
+            "a": [
+              "attivita|Libraries and dunes||Chinguetti"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return to Atar||",
+              "volo|Return flight||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Visa on arrival or online: check.",
+      "Several areas are advised against: always check viaggiaresicuri.it.",
+      "A conservative Muslim country: alcohol is banned."
+    ],
+    "areas": [
+      {
+        "name": "Adrar (Chinguetti, Ouadane, Richat)",
+        "description": "UNESCO-listed towns with manuscript libraries, dunes and the Eye of the Sahara.",
+        "highlights": [
+          "Chinguetti",
+          "Ouadane",
+          "Richat Structure",
+          "Terjit oasis"
+        ],
+        "seasons": "OOBDXXXXXDOO",
+        "seasonNote": "November to March; seasonal charter flights to Atar."
+      },
+      {
+        "name": "Coast (Nouakchott, Banc d'Arguin)",
+        "description": "Nouakchott's fishing port and the Banc d'Arguin park with flamingos and pelicans.",
+        "highlights": [
+          "Fish market",
+          "Banc d'Arguin"
+        ],
+        "seasons": "OOBBDDDDDBOO",
+        "seasonNote": "November to March."
+      }
+    ]
+  }
+}
