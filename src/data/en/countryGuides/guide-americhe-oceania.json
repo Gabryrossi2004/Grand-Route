@@ -1,0 +1,2363 @@
+{
+  "US": {
+    "moreDescription": [
+      "The United States is a continent: for an agent the key is to understand the main regions and their seasons. New York and the eastern cities (Boston, Washington) sell all year, with spring and autumn ideal and Christmas in great demand; the West Coast (California) has a mild climate all year; the great parks of the South-West (Grand Canyon, Monument Valley, Utah) are perfect in spring and autumn, while summers are very hot; the northern parks (Yellowstone, Glacier) only really open between June and September. Florida and Hawaii are beach destinations, with Florida at its best from November to April (June to November is hurricane season).",
+      "The classic tour for Italians is the western fly-drive with a hire car, staying in motels and park lodges; for the cities, flight + hotel packages and guided tours in Italian work well."
+    ],
+    "morePlaces": [
+      {
+        "name": "Las Vegas",
+        "description": "The entertainment capital in the desert, a base for the Grand Canyon and the Valley of Fire.",
+        "search": "Las Vegas Strip"
+      },
+      {
+        "name": "Antelope Canyon",
+        "description": "A sandstone slot canyon with plays of light, visitable only with Navajo guides.",
+        "search": "Antelope Canyon"
+      },
+      {
+        "name": "Everglades",
+        "description": "Florida's wetlands with alligators, manatees and airboat rides.",
+        "search": "Everglades National Park"
+      },
+      {
+        "name": "New Orleans",
+        "description": "Jazz, the French Quarter and Creole cuisine on the Mississippi.",
+        "search": "French Quarter"
+      }
+    ],
+    "areas": [
+      {
+        "name": "New York and the East Coast (Boston, Washington, Philadelphia)",
+        "description": "New York with Manhattan, Central Park, the Statue of Liberty, the museums and Brooklyn; historic, university-town Boston; Washington with its monuments and the free Smithsonian museums.",
+        "highlights": [
+          "Manhattan",
+          "Central Park",
+          "Statue of Liberty",
+          "Brooklyn",
+          "Boston",
+          "Washington DC"
+        ],
+        "seasons": "DDBOOBBBOOBO",
+        "seasonNote": "Spring and autumn are ideal; December for the Christmas lights; January–February cold; hot and humid summers."
+      },
+      {
+        "name": "The West and the parks (California, Nevada, Arizona, Utah)",
+        "description": "The great fly-drive: San Francisco, the Highway 1 coast, Los Angeles, Las Vegas, the Grand Canyon, Antelope Canyon, Monument Valley, Bryce, Zion, Yosemite and Death Valley.",
+        "highlights": [
+          "San Francisco",
+          "Highway 1",
+          "Yosemite",
+          "Death Valley",
+          "Las Vegas",
+          "Grand Canyon",
+          "Monument Valley",
+          "Bryce and Zion"
+        ],
+        "seasons": "DDBOOOBBOODD",
+        "seasonNote": "Spring and September–October are ideal; July–August very hot in the deserts; in winter some mountain roads close (Tioga Pass at Yosemite)."
+      },
+      {
+        "name": "Northern parks (Yellowstone, Grand Teton, Glacier, Mount Rushmore)",
+        "description": "Geysers, bison, bears and mountains: Yellowstone and Grand Teton in Wyoming, Glacier in Montana, Mount Rushmore in South Dakota.",
+        "highlights": [
+          "Old Faithful",
+          "Grand Prismatic",
+          "Grand Teton",
+          "Glacier",
+          "Mount Rushmore"
+        ],
+        "seasons": "XXXXDOOOODXX",
+        "seasonNote": "June to September; many roads are closed from November to May."
+      },
+      {
+        "name": "Florida",
+        "description": "Miami with South Beach and Art Deco, the Keys down to Key West, the Everglades, Orlando with the Disney and Universal parks, and the Gulf Coast with its white beaches.",
+        "highlights": [
+          "Miami Beach",
+          "Florida Keys",
+          "Key West",
+          "Everglades",
+          "Orlando",
+          "Kennedy Space Center"
+        ],
+        "seasons": "OOOOBDDDDDBO",
+        "seasonNote": "Ideal from November to April; from June to November hot and humid, hurricane season (peaking August–October)."
+      },
+      {
+        "name": "The South (New Orleans, Nashville, Memphis)",
+        "description": "A journey through American music: jazz in New Orleans, country in Nashville, blues and Elvis in Memphis, and the Louisiana plantations.",
+        "highlights": [
+          "New Orleans",
+          "Nashville",
+          "Graceland",
+          "Bayou"
+        ],
+        "seasons": "BBOOOBDDBOOB",
+        "seasonNote": "Spring and autumn are ideal; very hot and humid summers."
+      },
+      {
+        "name": "Hawaii",
+        "description": "A volcanic archipelago in the Pacific: Oahu with Honolulu and Waikiki, Maui with the Road to Hana, the Big Island with its active volcanoes, Kauai with the Na Pali coast.",
+        "highlights": [
+          "Waikiki",
+          "Pearl Harbor",
+          "Road to Hana",
+          "Volcanoes National Park",
+          "Na Pali"
+        ],
+        "seasons": "BBBOOOOOOOBB",
+        "seasonNote": "Beautiful all year; winter brings more rain and big waves on the north shore; whales from December to April."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Western fly-drive",
+        "description": "A hire car from San Francisco or Los Angeles through the great parks, with pre-booked motels and lodges."
+      },
+      {
+        "name": "Helicopter over the Grand Canyon",
+        "description": "From Las Vegas or the South Rim, including a landing on the canyon floor."
+      },
+      {
+        "name": "A Broadway musical",
+        "description": "A show in Times Square, to be booked before departure."
+      },
+      {
+        "name": "A night in a Monument Valley lodge",
+        "description": "With views of the buttes at sunset and tours with Navajo guides."
+      },
+      {
+        "name": "Orlando theme parks",
+        "description": "Walt Disney World and Universal for families, with multi-day tickets."
+      },
+      {
+        "name": "Highway 1 road trip",
+        "description": "The California coast from San Francisco to Los Angeles via Big Sur."
+      },
+      {
+        "name": "New York observation decks",
+        "description": "Top of the Rock, the Empire State Building, Summit One Vanderbilt and Edge."
+      },
+      {
+        "name": "Airboat in the Everglades",
+        "description": "Among mangroves and alligators, an hour from Miami."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "New York",
+        "days": 6,
+        "route": "New York (5)",
+        "description": "The best-selling trip: Manhattan, Brooklyn, museums, musicals and shopping.",
+        "plan": [
+          {
+            "t": "Arrival in New York",
+            "a": [
+              "volo|Flight to New York|About 9 hours direct.|",
+              "transfer|Transfer to a Manhattan hotel||New York",
+              "alloggio|Hotel in Midtown|Convenient for the subway and sights.|New York"
+            ]
+          },
+          {
+            "t": "Midtown and Central Park",
+            "a": [
+              "attivita|Times Square, Rockefeller Center and Top of the Rock||New York",
+              "attivita|Central Park by bike or on foot||New York",
+              "attivita|Fifth Avenue and St Patrick's||New York"
+            ]
+          },
+          {
+            "t": "Downtown",
+            "a": [
+              "attivita|Statue of Liberty and Ellis Island|Ferry from Battery Park; tickets must be booked.|New York",
+              "attivita|Wall Street and the 9/11 Memorial||New York",
+              "attivita|Brooklyn Bridge on foot at sunset||Brooklyn"
+            ]
+          },
+          {
+            "t": "Museums and neighbourhoods",
+            "a": [
+              "attivita|Metropolitan Museum or MoMA||New York",
+              "attivita|High Line, Chelsea Market and the Vessel||New York",
+              "attivita|Broadway musical in the evening||New York"
+            ]
+          },
+          {
+            "t": "Brooklyn and Harlem",
+            "a": [
+              "attivita|DUMBO and Williamsburg||Brooklyn",
+              "attivita|Gospel service or Harlem tour||Harlem"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||New York",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The Great West fly-drive",
+        "days": 16,
+        "route": "San Francisco (3) → Yosemite (2) → Death Valley (1) → Las Vegas (2) → Zion and Bryce (2) → Monument Valley (1) → Grand Canyon (1) → Route 66 → Los Angeles (2)",
+        "description": "The classic road trip, ideal in May–June and September–October.",
+        "plan": [
+          {
+            "t": "Arrival in San Francisco",
+            "a": [
+              "volo|Flight to San Francisco||",
+              "transfer|Transfer or car pick-up||San Francisco",
+              "alloggio|Hotel in Union Square||San Francisco"
+            ]
+          },
+          {
+            "t": "San Francisco",
+            "a": [
+              "attivita|Golden Gate by bike to Sausalito||San Francisco",
+              "attivita|Cable car and Fisherman's Wharf||San Francisco"
+            ]
+          },
+          {
+            "t": "San Francisco",
+            "a": [
+              "attivita|Alcatraz|Tickets must be booked weeks in advance.|San Francisco",
+              "attivita|Chinatown and Haight-Ashbury||San Francisco"
+            ]
+          },
+          {
+            "t": "To Yosemite",
+            "a": [
+              "transfer|Car pick-up and drive to Yosemite|About 4 hours.|Yosemite",
+              "alloggio|Lodge near the park||Yosemite"
+            ]
+          },
+          {
+            "t": "Yosemite",
+            "a": [
+              "attivita|Yosemite Valley, El Capitan and Half Dome|Waterfalls and the giant sequoias of Mariposa.|Yosemite"
+            ]
+          },
+          {
+            "t": "Death Valley",
+            "a": [
+              "transfer|Over the Tioga Pass (summer) towards Death Valley||Death Valley",
+              "attivita|Zabriskie Point and Badwater||Death Valley",
+              "alloggio|Hotel in the valley||Death Valley"
+            ]
+          },
+          {
+            "t": "Las Vegas",
+            "a": [
+              "transfer|Drive to Las Vegas||Las Vegas",
+              "alloggio|Hotel on the Strip||Las Vegas",
+              "attivita|The Strip at night and a show||Las Vegas"
+            ]
+          },
+          {
+            "t": "Las Vegas",
+            "a": [
+              "attivita|Free day, Valley of Fire or scenic flight||Las Vegas"
+            ]
+          },
+          {
+            "t": "Zion",
+            "a": [
+              "transfer|Drive to Zion||Zion",
+              "attivita|Canyon shuttle and the Riverside Walk||Zion",
+              "alloggio|Hotel in Springdale||Zion"
+            ]
+          },
+          {
+            "t": "Bryce Canyon",
+            "a": [
+              "attivita|Amphitheatre of hoodoos and Navajo Loop||Bryce",
+              "alloggio|Lodge in Bryce or Page||Bryce"
+            ]
+          },
+          {
+            "t": "Monument Valley",
+            "a": [
+              "attivita|Horseshoe Bend and Antelope Canyon at Page|Antelope Canyon only with a Navajo guide, to be booked.|Page",
+              "attivita|Sunset at Monument Valley||Monument Valley",
+              "alloggio|Hotel in Monument Valley||Monument Valley"
+            ]
+          },
+          {
+            "t": "Grand Canyon",
+            "a": [
+              "attivita|South Rim: Mather Point and Desert View||Grand Canyon",
+              "alloggio|Lodge at the Grand Canyon||Grand Canyon"
+            ]
+          },
+          {
+            "t": "Route 66",
+            "a": [
+              "transfer|Along Route 66 towards Los Angeles|Stops at Seligman and Oatman.|Route 66",
+              "alloggio|Roadside motel or arrival in Los Angeles||"
+            ]
+          },
+          {
+            "t": "Los Angeles",
+            "a": [
+              "attivita|Hollywood, Griffith Observatory and Santa Monica||Los Angeles",
+              "alloggio|Hotel in Santa Monica||Los Angeles"
+            ]
+          },
+          {
+            "t": "Los Angeles",
+            "a": [
+              "attivita|Universal Studios or Malibu||Los Angeles"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Car drop-off at the airport||Los Angeles",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "New York and Florida",
+        "days": 12,
+        "route": "New York (5) → Miami (3) → Florida Keys (2)",
+        "description": "City and sea, from November to April.",
+        "plan": [
+          {
+            "t": "Arrival in New York",
+            "a": [
+              "volo|Flight to New York||",
+              "transfer|Transfer to the hotel||New York",
+              "alloggio|Hotel in Manhattan||New York"
+            ]
+          },
+          {
+            "t": "New York",
+            "a": [
+              "attivita|Midtown, Top of the Rock and Central Park||New York"
+            ]
+          },
+          {
+            "t": "New York",
+            "a": [
+              "attivita|Statue of Liberty, Wall Street and Brooklyn Bridge||New York"
+            ]
+          },
+          {
+            "t": "New York",
+            "a": [
+              "attivita|Museums, High Line and Broadway||New York"
+            ]
+          },
+          {
+            "t": "New York",
+            "a": [
+              "attivita|Brooklyn and Harlem||New York"
+            ]
+          },
+          {
+            "t": "From New York to Miami",
+            "a": [
+              "volo|Flight to Miami|About 3 hours.|Miami",
+              "alloggio|Hotel in South Beach||Miami",
+              "attivita|Ocean Drive and Art Deco at sunset||Miami"
+            ]
+          },
+          {
+            "t": "Miami",
+            "a": [
+              "attivita|Wynwood Walls and Little Havana||Miami"
+            ]
+          },
+          {
+            "t": "Everglades",
+            "a": [
+              "attivita|Airboat in the Everglades|Alligators and mangroves.|Everglades"
+            ]
+          },
+          {
+            "t": "To the Keys",
+            "a": [
+              "transfer|Overseas Highway by car|Bridges over the sea all the way to Key West.|Florida Keys",
+              "alloggio|Hotel in Key West||Key West"
+            ]
+          },
+          {
+            "t": "Key West",
+            "a": [
+              "attivita|Duval Street, Hemingway's house and sunset at Mallory Square||Key West",
+              "attivita|Snorkelling on the reef||Key West"
+            ]
+          },
+          {
+            "t": "Back to Miami",
+            "a": [
+              "transfer|Drive to Miami||Miami",
+              "alloggio|Hotel near the airport or in South Beach||Miami"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Car drop-off at the airport||Miami",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "An ESTA authorisation is mandatory before departure, applied for online (for a fee) at least 72 hours in advance; it is not needed if the client has a visa.",
+      "Hotel and restaurant prices do not include taxes; at restaurants an 18–20% tip is expected.",
+      "Car hire is best with full insurance included; an Italian licence is enough to drive, but an International Driving Permit is recommended.",
+      "Healthcare is very expensive: insurance with high medical cover is essential.",
+      "Book the most famous hotels and national park lodges (Yosemite, Grand Canyon) many months in advance."
+    ]
+  },
+  "CA": {
+    "moreDescription": [
+      "Canada sells mainly in two formats: the West, with the Rocky Mountains (Banff, Jasper, Icefields Parkway) and Vancouver, and the East, with Toronto, Niagara Falls, Montréal and Québec City. Summer (June–September) is the main season, with late September–early October spectacular for autumn colours in the East. In winter Canada means skiing, the northern lights in the north (Yukon and the Northwest Territories) and polar bears at Churchill in autumn."
+    ],
+    "morePlaces": [
+      {
+        "name": "Vancouver Island",
+        "description": "Victoria, Tofino and orca and whale watching.",
+        "search": "Tofino"
+      },
+      {
+        "name": "Jasper",
+        "description": "The wildest park in the Rockies, with lakes, glaciers and wildlife.",
+        "search": "Jasper National Park"
+      },
+      {
+        "name": "Churchill",
+        "description": "The polar bear capital of the world in autumn, and of beluga whales in summer.",
+        "search": "Churchill, Manitoba"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Canadian Rockies (Banff, Lake Louise, Jasper)",
+        "description": "Turquoise lakes, glaciers, peaks and wildlife: Banff, Lake Louise, Moraine Lake, the Icefields Parkway with the Athabasca Glacier, and Jasper.",
+        "highlights": [
+          "Lake Louise",
+          "Moraine Lake",
+          "Icefields Parkway",
+          "Athabasca Glacier",
+          "Maligne Lake"
+        ],
+        "seasons": "BBDDDOOOODDB",
+        "seasonNote": "June to September for lakes and trekking (Moraine Lake can only be reached by shuttle); December to March for skiing; April–May lakes still frozen."
+      },
+      {
+        "name": "Vancouver and the Pacific coast",
+        "description": "Vancouver between ocean and mountains, Whistler, Vancouver Island with Victoria and Tofino, orca and grizzly bear watching.",
+        "highlights": [
+          "Stanley Park",
+          "Granville Island",
+          "Whistler",
+          "Victoria",
+          "Tofino",
+          "Orcas"
+        ],
+        "seasons": "DDDBOOOOODDD",
+        "seasonNote": "May to September; rainy winters in the city and snow at Whistler."
+      },
+      {
+        "name": "Ontario (Toronto, Niagara, Algonquin)",
+        "description": "Toronto with the CN Tower, Niagara Falls and the lakes of Algonquin Park, ideal for canoeing and autumn colours.",
+        "highlights": [
+          "Niagara Falls",
+          "CN Tower",
+          "Algonquin",
+          "Thousand Islands"
+        ],
+        "seasons": "DDDBOOOOOODD",
+        "seasonNote": "May to October; autumn colours late September–early October; very cold winters."
+      },
+      {
+        "name": "Québec (Montréal, Québec City, Charlevoix, Tadoussac)",
+        "description": "French Canada: Montréal, the fortified city of Québec, the Charlevoix countryside and the whales of Tadoussac in the St Lawrence River.",
+        "highlights": [
+          "Old Montréal",
+          "Québec City",
+          "Charlevoix",
+          "Whales at Tadoussac",
+          "Mont-Tremblant"
+        ],
+        "seasons": "BBDDBOOOOODB",
+        "seasonNote": "Summer and autumn are ideal; whales from June to October; February for the Québec Winter Carnival."
+      },
+      {
+        "name": "Atlantic provinces (Nova Scotia, Newfoundland)",
+        "description": "Lighthouses, fishing villages and lobster: Halifax, the Cabot Trail on Cape Breton Island and the icebergs of Newfoundland.",
+        "highlights": [
+          "Cabot Trail",
+          "Peggy's Cove",
+          "Halifax",
+          "Newfoundland icebergs"
+        ],
+        "seasons": "XXXXDOOOODXX",
+        "seasonNote": "June to September; icebergs in Newfoundland in May and June."
+      },
+      {
+        "name": "The Far North (Yukon, Northwest Territories, Manitoba)",
+        "description": "Northern lights at Whitehorse and Yellowknife, polar bears at Churchill and wild nature.",
+        "highlights": [
+          "Auroras at Yellowknife",
+          "Whitehorse",
+          "Churchill polar bears"
+        ],
+        "seasons": "OOODXDDOOODO",
+        "seasonNote": "Auroras from late August to April; polar bears in October–November; belugas in July–August."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Canoeing on Lake Louise or Moraine Lake",
+        "description": "At dawn, before the groups arrive."
+      },
+      {
+        "name": "Train through the Rockies",
+        "description": "The Rocky Mountaineer between Vancouver and Banff or Jasper, in panoramic carriages."
+      },
+      {
+        "name": "Boat to Niagara Falls",
+        "description": "Right up to the horseshoe of the Canadian falls."
+      },
+      {
+        "name": "Whale watching at Tadoussac",
+        "description": "Rorquals and belugas at the mouth of the Saguenay River."
+      },
+      {
+        "name": "Northern lights at Yellowknife",
+        "description": "Night outings with guides and heated camps."
+      },
+      {
+        "name": "Grizzly bears in British Columbia",
+        "description": "Lodges and boat trips in the coastal rainforests."
+      },
+      {
+        "name": "Skiing at Whistler and Banff",
+        "description": "Huge ski areas and dry snow from December to April."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Western Canada",
+        "days": 13,
+        "route": "Vancouver (3) → Kamloops (1) → Jasper (2) → Icefields Parkway → Lake Louise (1) → Banff (3) → Calgary (1)",
+        "description": "A fly-drive through the Rockies, from June to September.",
+        "plan": [
+          {
+            "t": "Arrival in Vancouver",
+            "a": [
+              "volo|Flight to Vancouver||",
+              "transfer|Transfer to the hotel||Vancouver",
+              "alloggio|Hotel in Downtown||Vancouver",
+              "attivita|Gastown|The historic district with the steam clock.|Vancouver"
+            ]
+          },
+          {
+            "t": "Vancouver",
+            "a": [
+              "attivita|Stanley Park by bike|The loop along the seawall.|Vancouver",
+              "attivita|Granville Island||Vancouver"
+            ]
+          },
+          {
+            "t": "Vancouver",
+            "a": [
+              "attivita|Capilano Suspension Bridge and Grouse Mountain||Vancouver"
+            ]
+          },
+          {
+            "t": "Kamloops",
+            "a": [
+              "transfer|Drive to Kamloops||Kamloops",
+              "alloggio|Hotel in Kamloops||Kamloops",
+              "attivita|Along the Fraser Canyon||Kamloops"
+            ]
+          },
+          {
+            "t": "Jasper",
+            "a": [
+              "transfer|Drive to Jasper||Jasper",
+              "alloggio|Lodge in Jasper||Jasper",
+              "attivita|Mount Robson along the way||Jasper"
+            ]
+          },
+          {
+            "t": "Jasper",
+            "a": [
+              "attivita|Maligne Canyon and a cruise on Maligne Lake to Spirit Island||Jasper"
+            ]
+          },
+          {
+            "t": "Icefields Parkway",
+            "a": [
+              "transfer|Icefields Parkway, Canada's most beautiful road||Icefields Parkway",
+              "attivita|Athabasca Glacier by Ice Explorer||Columbia Icefield",
+              "alloggio|Lodge in Lake Louise||Lake Louise"
+            ]
+          },
+          {
+            "t": "Lake Louise",
+            "a": [
+              "attivita|Lake Louise and Moraine Lake at dawn|Shuttle or parking to be booked.|Lake Louise"
+            ]
+          },
+          {
+            "t": "Banff",
+            "a": [
+              "transfer|Drive to Banff||Banff",
+              "alloggio|Hotel in Banff||Banff",
+              "attivita|Banff Avenue||Banff"
+            ]
+          },
+          {
+            "t": "Banff",
+            "a": [
+              "attivita|Banff Gondola and Upper Hot Springs||Banff"
+            ]
+          },
+          {
+            "t": "Banff",
+            "a": [
+              "attivita|Johnston Canyon or Yoho with Emerald Lake||Banff"
+            ]
+          },
+          {
+            "t": "Calgary",
+            "a": [
+              "transfer|Drive to Calgary||Calgary",
+              "alloggio|Hotel in Calgary||Calgary",
+              "attivita|Calgary Tower||Calgary"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Eastern Canada",
+        "days": 11,
+        "route": "Toronto (2) → Niagara (1) → Thousand Islands → Ottawa (1) → Montréal (2) → Québec City (2) → Tadoussac (1)",
+        "description": "Cities, waterfalls and autumn colours, ideal in late September.",
+        "plan": [
+          {
+            "t": "Arrival in Toronto",
+            "a": [
+              "volo|Flight to Toronto||",
+              "transfer|Transfer to the hotel||Toronto",
+              "alloggio|Hotel in the centre||Toronto",
+              "attivita|CN Tower||Toronto"
+            ]
+          },
+          {
+            "t": "Toronto",
+            "a": [
+              "attivita|Distillery District and St Lawrence Market||Toronto"
+            ]
+          },
+          {
+            "t": "Niagara",
+            "a": [
+              "transfer|Drive to Niagara||Niagara",
+              "alloggio|Hotel with views of the falls||Niagara",
+              "attivita|Niagara City Cruises boat right under the falls||Niagara"
+            ]
+          },
+          {
+            "t": "Thousand Islands and Ottawa",
+            "a": [
+              "traghetto|Thousand Islands cruise||Thousand Islands",
+              "transfer|Continue to Ottawa||Ottawa",
+              "alloggio|Hotel in Ottawa||Ottawa"
+            ]
+          },
+          {
+            "t": "Ottawa",
+            "a": [
+              "attivita|Parliament Hill and the Museum of History||Ottawa"
+            ]
+          },
+          {
+            "t": "Montréal",
+            "a": [
+              "transfer|Drive to Montréal||Montréal",
+              "alloggio|Hotel in Montréal||Montréal",
+              "attivita|Old Montréal and Notre-Dame||Montréal"
+            ]
+          },
+          {
+            "t": "Montréal",
+            "a": [
+              "attivita|Mount Royal, the Plateau and bagels||Montréal"
+            ]
+          },
+          {
+            "t": "Québec City",
+            "a": [
+              "transfer|Drive to Québec City||Québec City",
+              "alloggio|Hotel in the old town||Québec City",
+              "attivita|Château Frontenac and the Petit-Champlain quarter||Québec City"
+            ]
+          },
+          {
+            "t": "Québec City",
+            "a": [
+              "attivita|Montmorency Falls and Île d'Orléans||Québec City"
+            ]
+          },
+          {
+            "t": "Tadoussac",
+            "a": [
+              "transfer|Drive to Tadoussac||Tadoussac",
+              "alloggio|Hotel in Tadoussac||Tadoussac",
+              "attivita|Whales in the Saguenay fjord|From June to October.|Tadoussac"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "East and West",
+        "days": 15,
+        "route": "Toronto (2) → Niagara (1) → Montréal (2) → flight → Vancouver (3) → Rockies (6)",
+        "description": "The best of Canada with one domestic flight.",
+        "plan": [
+          {
+            "t": "Arrival in Toronto",
+            "a": [
+              "volo|Flight to Toronto||",
+              "transfer|Transfer to the hotel||Toronto",
+              "alloggio|Hotel||Toronto",
+              "attivita|CN Tower||Toronto"
+            ]
+          },
+          {
+            "t": "Toronto",
+            "a": [
+              "attivita|Distillery District||Toronto"
+            ]
+          },
+          {
+            "t": "Niagara",
+            "a": [
+              "transfer|Drive to Niagara||Niagara",
+              "alloggio|Hotel||Niagara",
+              "attivita|The falls by boat||Niagara"
+            ]
+          },
+          {
+            "t": "Montréal",
+            "a": [
+              "treno|Transfer to Montréal||Montréal",
+              "alloggio|Hotel in Montréal||Montréal",
+              "attivita|Old Montréal||Montréal"
+            ]
+          },
+          {
+            "t": "Montréal",
+            "a": [
+              "attivita|Mount Royal||Montréal"
+            ]
+          },
+          {
+            "t": "Vancouver",
+            "a": [
+              "volo|Transfer to Vancouver||Vancouver",
+              "alloggio|Hotel in Vancouver||Vancouver",
+              "attivita|Gastown||Vancouver"
+            ]
+          },
+          {
+            "t": "Vancouver",
+            "a": [
+              "attivita|Stanley Park||Vancouver"
+            ]
+          },
+          {
+            "t": "Vancouver",
+            "a": [
+              "attivita|Capilano and Grouse||Vancouver"
+            ]
+          },
+          {
+            "t": "Jasper",
+            "a": [
+              "volo|Transfer to Jasper||Jasper",
+              "alloggio|Lodge in Jasper||Jasper",
+              "attivita|Flight to Edmonton and drive to Jasper||Jasper"
+            ]
+          },
+          {
+            "t": "Jasper",
+            "a": [
+              "attivita|Maligne Lake||Jasper"
+            ]
+          },
+          {
+            "t": "Icefields Parkway",
+            "a": [
+              "transfer|Icefields Parkway||Icefields",
+              "attivita|Athabasca Glacier||Columbia Icefield",
+              "alloggio|Lodge in Lake Louise||Lake Louise"
+            ]
+          },
+          {
+            "t": "Lake Louise",
+            "a": [
+              "attivita|Moraine Lake||Lake Louise"
+            ]
+          },
+          {
+            "t": "Banff",
+            "a": [
+              "transfer|Drive to Banff||Banff",
+              "alloggio|Hotel in Banff||Banff",
+              "attivita|Gondola||Banff"
+            ]
+          },
+          {
+            "t": "Banff",
+            "a": [
+              "attivita|Johnston Canyon||Banff"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Travellers arriving by air need an eTA electronic travel authorisation before departure, applied for online.",
+      "Taxes are added to prices at the till; at restaurants the tip is 15–20%.",
+      "In summer hotels in Banff and Lake Louise sell out quickly: book well in advance.",
+      "Distances are huge: a domestic flight is needed to combine East and West.",
+      "In the Rockies some famous car parks (Moraine Lake) are no longer accessible to private cars: pre-booked shuttles are required."
+    ]
+  },
+  "MX": {
+    "moreDescription": [
+      "Mexico is huge and varies greatly from region to region. For the Italian market the main destination is the Yucatán with the Riviera Maya (Cancún, Playa del Carmen, Tulum), which combines the Caribbean sea, cenotes and Mayan sites. Very interesting for a cultural tour are Mexico City, Oaxaca, Chiapas and the colonial cities of the highlands. The best time is the dry season, from November to April; from June to November it is the rainy and hurricane season on the Caribbean coast, and from May–June to September sargassum (seaweed) can reach the beaches of the Riviera Maya."
+    ],
+    "morePlaces": [
+      {
+        "name": "Mexico City",
+        "description": "The Zócalo, the Museum of Anthropology, the Roma and Coyoacán districts with Frida Kahlo's house.",
+        "search": "Museo Nacional de Antropología"
+      },
+      {
+        "name": "Bacalar",
+        "description": "The lagoon of seven colours in southern Quintana Roo.",
+        "search": "Bacalar Lagoon"
+      },
+      {
+        "name": "Isla Holbox",
+        "description": "A car-free island with whale sharks from June to September.",
+        "search": "Holbox"
+      },
+      {
+        "name": "San Miguel de Allende",
+        "description": "One of Mexico's most beautiful colonial cities, on the highlands.",
+        "search": "San Miguel de Allende"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Riviera Maya and the Yucatán (Cancún, Playa del Carmen, Tulum, Mérida)",
+        "description": "Caribbean beaches, all-inclusive resorts, cenotes, Mayan sites such as Chichén Itzá, Tulum and Cobá, colonial cities such as Mérida, Valladolid and Izamal, the Bacalar lagoon and the islands of Holbox and Cozumel.",
+        "highlights": [
+          "Tulum",
+          "Chichén Itzá",
+          "Cenotes",
+          "Isla Mujeres",
+          "Holbox",
+          "Bacalar",
+          "Mérida"
+        ],
+        "seasons": "OOOOBDDDXXBO",
+        "seasonNote": "December to April is ideal; from June to November rain and a risk of hurricanes (peaking September–October); sargassum can arrive from May to September."
+      },
+      {
+        "name": "Mexico City and the central highlands",
+        "description": "The capital with museums, murals and lively districts; the pyramids of Teotihuacán; the colonial cities of Puebla, Querétaro, Guanajuato and San Miguel de Allende.",
+        "highlights": [
+          "Zócalo",
+          "Museum of Anthropology",
+          "Coyoacán",
+          "Teotihuacán",
+          "Puebla",
+          "Guanajuato"
+        ],
+        "seasons": "OOOOBDDDDBOO",
+        "seasonNote": "Dry from October to April; afternoon rain in summer but a cool climate thanks to the altitude."
+      },
+      {
+        "name": "Oaxaca and Chiapas",
+        "description": "Indigenous Mexico: Oaxaca with its cuisine, mezcal and Monte Albán; Chiapas with San Cristóbal de las Casas, the Sumidero Canyon, the Agua Azul waterfalls and Palenque in the jungle.",
+        "highlights": [
+          "Oaxaca",
+          "Monte Albán",
+          "Hierve el Agua",
+          "San Cristóbal de las Casas",
+          "Sumidero",
+          "Palenque"
+        ],
+        "seasons": "OOOOBDDDDBOO",
+        "seasonNote": "November to April; in late October–early November the Día de Muertos in Oaxaca is a spectacle."
+      },
+      {
+        "name": "Pacific coast and Baja California (Los Cabos, Puerto Vallarta)",
+        "description": "Resorts and ocean: Los Cabos between desert and sea, the Sea of Cortez with grey whales and whale sharks, Puerto Vallarta and the Oaxaca coast for surfing.",
+        "highlights": [
+          "Los Cabos",
+          "Grey whales",
+          "La Paz",
+          "Puerto Vallarta",
+          "Puerto Escondido"
+        ],
+        "seasons": "OOOOBBDDDBOO",
+        "seasonNote": "November to April; whales from January to March in Baja California; hot summers with possible hurricanes."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Swimming in the cenotes",
+        "description": "Freshwater wells in the Yucatán jungle, such as Dos Ojos, Ik Kil or the Gran Cenote."
+      },
+      {
+        "name": "Chichén Itzá at opening time",
+        "description": "One of the seven modern wonders, best visited early to avoid the heat and crowds."
+      },
+      {
+        "name": "Snorkelling with turtles at Akumal",
+        "description": "In the bay where sea turtles feed close to the shore."
+      },
+      {
+        "name": "Whale sharks at Holbox or Isla Mujeres",
+        "description": "From June to September, swim alongside the largest fish in the world."
+      },
+      {
+        "name": "Día de Muertos",
+        "description": "Between late October and 2 November, the Day of the Dead with altars, flowers and parades."
+      },
+      {
+        "name": "Cookery class in Oaxaca",
+        "description": "Mole, tortillas and mezcal in one of the gastronomic capitals of the world."
+      },
+      {
+        "name": "Xcaret and eco-parks",
+        "description": "Parks with underground rivers and shows, much loved by families."
+      },
+      {
+        "name": "Hot-air balloon over Teotihuacán",
+        "description": "At dawn above the Pyramids of the Sun and the Moon."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Riviera Maya beach holiday",
+        "days": 10,
+        "route": "Playa del Carmen or Tulum (9), with excursions to Chichén Itzá and the cenotes",
+        "description": "The best-selling formula, with all-inclusive resorts.",
+        "plan": [
+          {
+            "t": "Arrival in Cancún",
+            "a": [
+              "volo|Flight to Cancún|About 11 hours, also direct.|",
+              "transfer|Transfer to the resort||Riviera Maya",
+              "alloggio|Resort in Playa del Carmen or Tulum||Riviera Maya"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Relaxing on the beach||Riviera Maya"
+            ]
+          },
+          {
+            "t": "Chichén Itzá",
+            "a": [
+              "attivita|Chichén Itzá and Ik Kil cenote|One of the seven wonders of the modern world, with a stop in Valladolid.|Chichén Itzá"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Free day||Riviera Maya"
+            ]
+          },
+          {
+            "t": "Tulum and cenotes",
+            "a": [
+              "attivita|Tulum ruins by the sea||Tulum",
+              "attivita|Swimming in the Gran Cenote or Dos Ojos||Tulum"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Spa or golf||Riviera Maya"
+            ]
+          },
+          {
+            "t": "Cozumel or Isla Mujeres",
+            "a": [
+              "traghetto|Boat trip and snorkelling|Coral reef and white beaches.|Cozumel"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Xcaret or Xel-Há|Theme parks combining nature and shows.|Riviera Maya"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Last day at the beach||Riviera Maya"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||Cancún",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Colonial Mexico and Yucatán tour",
+        "days": 15,
+        "route": "Mexico City (3) → Oaxaca (3) → San Cristóbal (2) → Palenque (1) → Campeche (1) → Mérida (2) → Riviera Maya (2)",
+        "description": "The great cultural tour ending at the beach, from November to April.",
+        "plan": [
+          {
+            "t": "Arrival in Mexico City",
+            "a": [
+              "volo|Flight to Mexico City||",
+              "transfer|Transfer to the hotel||Mexico City",
+              "alloggio|Hotel in the Centro Histórico or Roma Norte||Mexico City"
+            ]
+          },
+          {
+            "t": "Mexico City",
+            "a": [
+              "attivita|Zócalo, Templo Mayor and Palacio Nacional|With Diego Rivera's murals.|Mexico City",
+              "attivita|National Museum of Anthropology||Mexico City"
+            ]
+          },
+          {
+            "t": "Teotihuacán",
+            "a": [
+              "attivita|Pyramids of the Sun and the Moon|Also by hot-air balloon at dawn.|Teotihuacán",
+              "attivita|Coyoacán and Frida Kahlo's house||Mexico City"
+            ]
+          },
+          {
+            "t": "Flight to Oaxaca",
+            "a": [
+              "volo|Flight to Oaxaca||Oaxaca",
+              "alloggio|Hotel in the historic centre||Oaxaca",
+              "ristorante|Dinner with mole and mezcal||Oaxaca"
+            ]
+          },
+          {
+            "t": "Oaxaca",
+            "a": [
+              "attivita|Monte Albán and the historic centre||Oaxaca"
+            ]
+          },
+          {
+            "t": "Oaxaca",
+            "a": [
+              "attivita|Hierve el Agua and the Tule tree|Petrified waterfalls and craft markets.|Oaxaca"
+            ]
+          },
+          {
+            "t": "Flight to Chiapas",
+            "a": [
+              "volo|Flight to Tuxtla and the Sumidero Canyon by boat||Chiapas",
+              "alloggio|Hotel in San Cristóbal||San Cristóbal"
+            ]
+          },
+          {
+            "t": "San Cristóbal",
+            "a": [
+              "attivita|Mayan communities of San Juan Chamula and Zinacantán||San Cristóbal"
+            ]
+          },
+          {
+            "t": "Palenque",
+            "a": [
+              "transfer|Transfer via the Agua Azul waterfalls||Palenque",
+              "attivita|Palenque ruins in the jungle||Palenque",
+              "alloggio|Hotel in Palenque||Palenque"
+            ]
+          },
+          {
+            "t": "Campeche",
+            "a": [
+              "transfer|Transfer to Campeche||Campeche",
+              "attivita|Fortified city and seafront||Campeche",
+              "alloggio|Hotel in Campeche||Campeche"
+            ]
+          },
+          {
+            "t": "Mérida",
+            "a": [
+              "attivita|Uxmal along the Ruta Puuc||Uxmal",
+              "alloggio|Hacienda or hotel in Mérida||Mérida"
+            ]
+          },
+          {
+            "t": "Mérida",
+            "a": [
+              "attivita|Chichén Itzá and a cenote||Chichén Itzá"
+            ]
+          },
+          {
+            "t": "Riviera Maya",
+            "a": [
+              "transfer|Transfer to the Riviera with a stop in Valladolid||Riviera Maya",
+              "alloggio|Beachfront resort||Riviera Maya"
+            ]
+          },
+          {
+            "t": "Riviera Maya",
+            "a": [
+              "attivita|Beach and Tulum||Tulum"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to Cancún airport||Cancún",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Yucatán on the road",
+        "days": 10,
+        "route": "Cancún (1) → Valladolid (2) → Mérida (2) → Bacalar (2) → Tulum (3)",
+        "description": "A fly-drive among cenotes, Mayan sites and the sea.",
+        "plan": [
+          {
+            "t": "Arrival in Cancún",
+            "a": [
+              "volo|Flight to Cancún||",
+              "transfer|Car pick-up||Cancún",
+              "alloggio|Hotel in Cancún||Cancún"
+            ]
+          },
+          {
+            "t": "Valladolid",
+            "a": [
+              "transfer|Drive to Valladolid|About 2 hours.|Valladolid",
+              "attivita|Ek Balam and a cenote||Valladolid",
+              "alloggio|Colonial hotel||Valladolid"
+            ]
+          },
+          {
+            "t": "Chichén Itzá",
+            "a": [
+              "attivita|Chichén Itzá at opening time|Before the tour coaches.|Chichén Itzá",
+              "attivita|Las Coloradas, the pink lagoons||Río Lagartos"
+            ]
+          },
+          {
+            "t": "Mérida",
+            "a": [
+              "transfer|Drive to Mérida||Mérida",
+              "alloggio|Hotel or hacienda||Mérida",
+              "attivita|Historic centre and Paseo Montejo||Mérida"
+            ]
+          },
+          {
+            "t": "Uxmal",
+            "a": [
+              "attivita|Uxmal and the Ruta Puuc||Uxmal"
+            ]
+          },
+          {
+            "t": "Bacalar",
+            "a": [
+              "transfer|Long drive to Bacalar|About 5 hours.|Bacalar",
+              "alloggio|Hotel on the lagoon||Bacalar"
+            ]
+          },
+          {
+            "t": "Bacalar",
+            "a": [
+              "attivita|Lagoon of seven colours by boat or kayak||Bacalar"
+            ]
+          },
+          {
+            "t": "Tulum",
+            "a": [
+              "transfer|Drive to Tulum||Tulum",
+              "alloggio|Boutique hotel in Tulum||Tulum",
+              "attivita|Ruins by the sea||Tulum"
+            ]
+          },
+          {
+            "t": "Tulum",
+            "a": [
+              "attivita|Cenotes and beach||Tulum"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Car drop-off at Cancún airport||Cancún",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa; an entry form is filled in online or on arrival.",
+      "From May to September sargassum can spoil some beaches on the Riviera Maya: Isla Mujeres, Holbox and the north coast are often less affected.",
+      "June to November is hurricane season: recommend insurance that covers weather events.",
+      "Before proposing inland areas, check viaggiaresicuri.it: safety varies greatly between states.",
+      "In Tulum and some beach areas an environmental tax is charged; parks such as Xcaret should be booked in advance."
+    ]
+  },
+  "CU": {
+    "moreDescription": [
+      "Cuba means music, vintage cars, colonial cities and white beaches. The classic tour combines Havana, the Viñales valley, Cienfuegos and Trinidad, ending at the beach in Varadero or the cayos (Cayo Santa María, Cayo Coco, Cayo Largo). For accommodation the choice is between state hotels and casas particulares, the private homes of Cubans, authentic and welcoming. The dry season runs from November to April; from June to November it is hot and there is a risk of hurricanes."
+    ],
+    "morePlaces": [
+      {
+        "name": "Cayo Santa María",
+        "description": "An island linked by a long causeway, with resorts and white beaches.",
+        "search": "Cayo Santa María"
+      },
+      {
+        "name": "Santiago de Cuba",
+        "description": "The most Caribbean and musical city, cradle of the revolution and of son.",
+        "search": "Santiago de Cuba"
+      },
+      {
+        "name": "Valle de los Ingenios",
+        "description": "A valley of old sugar-cane plantations near Trinidad.",
+        "search": "Valle de los Ingenios"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Havana",
+        "description": "The UNESCO-listed old town with its colonial squares, the Malecón, the Capitolio, music bars, vintage American cars and the Fábrica de Arte Cubano.",
+        "highlights": [
+          "Habana Vieja",
+          "Malecón",
+          "Capitolio",
+          "Plaza de la Catedral",
+          "Vedado"
+        ],
+        "seasons": "OOOOBDDDDDBO",
+        "seasonNote": "November to April is ideal; hot and humid summers, hurricanes possible from August to October."
+      },
+      {
+        "name": "The West (Viñales, Pinar del Río)",
+        "description": "The valley of mogotes with tobacco plantations, caves and farmhouses.",
+        "highlights": [
+          "Viñales Valley",
+          "Tobacco plantations",
+          "Cueva del Indio",
+          "Cayo Jutías"
+        ],
+        "seasons": "OOOOBDDDDDBO",
+        "seasonNote": "As for Havana."
+      },
+      {
+        "name": "The Centre (Trinidad, Cienfuegos, Santa Clara)",
+        "description": "Trinidad, a colonial jewel with cobbled streets; Cienfuegos with its French architecture; Santa Clara with Che's mausoleum.",
+        "highlights": [
+          "Trinidad",
+          "Valle de los Ingenios",
+          "Playa Ancón",
+          "Cienfuegos",
+          "Santa Clara",
+          "Topes de Collantes"
+        ],
+        "seasons": "OOOOBDDDDDBO",
+        "seasonNote": "As for Havana."
+      },
+      {
+        "name": "The sea (Varadero and the cayos)",
+        "description": "Varadero with its long beach and large resorts; the northern cayos (Santa María, Coco, Guillermo) and Cayo Largo in the south, with white sand and turquoise sea.",
+        "highlights": [
+          "Varadero",
+          "Cayo Santa María",
+          "Cayo Coco",
+          "Cayo Guillermo",
+          "Cayo Largo"
+        ],
+        "seasons": "OOOOOBBBDDBO",
+        "seasonNote": "November to May is ideal; in summer very warm sea and a risk of hurricanes from August to October."
+      },
+      {
+        "name": "The East (Santiago de Cuba, Baracoa)",
+        "description": "The most African and musical Cuba: Santiago with its carnival and the Casa de la Trova; Baracoa, the first colonial city, among palms and cocoa.",
+        "highlights": [
+          "Santiago de Cuba",
+          "Morro Castle",
+          "Baracoa",
+          "Sierra Maestra"
+        ],
+        "seasons": "OOOOBDBDDDBO",
+        "seasonNote": "November to April; the Santiago carnival in July."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Vintage car ride in Havana",
+        "description": "A 1950s American convertible along the Malecón and through Vedado."
+      },
+      {
+        "name": "A night in a casa particular",
+        "description": "Sleep and have breakfast with a Cuban family."
+      },
+      {
+        "name": "Tobacco plantation in Viñales",
+        "description": "A visit to a farmer with a demonstration of cigar making."
+      },
+      {
+        "name": "Live music",
+        "description": "Son and salsa in the music houses of Trinidad and the Casa de la Trova in Santiago."
+      },
+      {
+        "name": "Salsa lesson",
+        "description": "An hour with a local dancer in Havana or Trinidad."
+      },
+      {
+        "name": "Catamaran trip to Cayo Blanco",
+        "description": "Snorkelling and secluded beaches from Varadero or Trinidad."
+      },
+      {
+        "name": "Trekking at Topes de Collantes",
+        "description": "Waterfalls and forests in the Escambray mountains."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Cuba and the sea",
+        "days": 13,
+        "route": "Havana (3) → Viñales (2) → Cienfuegos (1) → Trinidad (2) → Cayo Santa María or Varadero (4)",
+        "description": "The best-selling tour, by car with driver or staying in casas particulares.",
+        "plan": [
+          {
+            "t": "Arrival in Havana",
+            "a": [
+              "volo|Flight to Havana||",
+              "transfer|Transfer to the hotel||Havana",
+              "alloggio|Casa particular or hotel in Old Havana||Havana",
+              "attivita|Old Havana and its four squares||Havana"
+            ]
+          },
+          {
+            "t": "Havana",
+            "a": [
+              "attivita|Vintage car ride and the Malecón at sunset||Havana",
+              "attivita|Museum of the Revolution||Havana"
+            ]
+          },
+          {
+            "t": "Havana",
+            "a": [
+              "attivita|Fábrica de Arte Cubano and live music||Havana"
+            ]
+          },
+          {
+            "t": "Viñales",
+            "a": [
+              "transfer|Transfer to Viñales||Viñales",
+              "alloggio|Casa particular in Viñales||Viñales",
+              "attivita|Viñales Valley|UNESCO-listed mogotes and tobacco plantations.|Viñales"
+            ]
+          },
+          {
+            "t": "Viñales",
+            "a": [
+              "attivita|Tobacco plantation and the Cueva del Indio||Viñales"
+            ]
+          },
+          {
+            "t": "Cienfuegos",
+            "a": [
+              "transfer|Transfer to Cienfuegos||Cienfuegos",
+              "alloggio|Hotel in Cienfuegos||Cienfuegos",
+              "attivita|Tomás Terry Theatre and Punta Gorda||Cienfuegos"
+            ]
+          },
+          {
+            "t": "Trinidad",
+            "a": [
+              "transfer|Transfer to Trinidad||Trinidad",
+              "alloggio|Casa particular in Trinidad||Trinidad",
+              "attivita|Plaza Mayor and Casa de la Música||Trinidad"
+            ]
+          },
+          {
+            "t": "Trinidad",
+            "a": [
+              "attivita|Valle de los Ingenios and Playa Ancón||Trinidad"
+            ]
+          },
+          {
+            "t": "Cayo Santa María",
+            "a": [
+              "transfer|Transfer to Cayo Santa María||Cayo Santa María",
+              "alloggio|All-inclusive resort||Cayo Santa María",
+              "attivita|Beach|Via Santa Clara and Che's mausoleum.|Cayo Santa María"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Beach||Cayo Santa María"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "traghetto|Catamaran and snorkelling||Cayo Santa María"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Last day||Cayo Santa María"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "A week in Cayo Largo or Varadero",
+        "days": 9,
+        "route": "Havana (2) → beach (6)",
+        "description": "The Caribbean sea with a taste of the capital.",
+        "plan": [
+          {
+            "t": "Arrival in Havana",
+            "a": [
+              "volo|Flight to Havana||",
+              "transfer|Transfer to the hotel||Havana",
+              "alloggio|Hotel in Old Havana||Havana",
+              "attivita|Old Havana||Havana"
+            ]
+          },
+          {
+            "t": "Havana",
+            "a": [
+              "attivita|Vintage car and the Malecón||Havana"
+            ]
+          },
+          {
+            "t": "Varadero",
+            "a": [
+              "transfer|Transfer to Varadero||Varadero",
+              "alloggio|All-inclusive resort||Varadero",
+              "attivita|Beach||Varadero"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Beach||Varadero"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "traghetto|Cayo Blanco by catamaran||Varadero"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Saturn Cave||Varadero"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Free day||Varadero"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Last day||Varadero"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Eastern Cuba",
+        "days": 11,
+        "route": "Havana (2) → Camagüey (1) → Santiago de Cuba (2) → Baracoa (3) → Guardalavaca (2)",
+        "description": "For those who have already seen Havana and Trinidad: the most African and authentic Cuba, with Baracoa and the Sierra Maestra.",
+        "plan": [
+          {
+            "t": "Arrival in Havana",
+            "a": [
+              "volo|Flight to Havana||",
+              "transfer|Transfer to the hotel||Havana",
+              "alloggio|Hotel||Havana",
+              "attivita|Old Havana||Havana"
+            ]
+          },
+          {
+            "t": "Havana",
+            "a": [
+              "attivita|Vintage car||Havana"
+            ]
+          },
+          {
+            "t": "Camagüey",
+            "a": [
+              "volo|Transfer to Camagüey||Camagüey",
+              "alloggio|Hotel||Camagüey",
+              "attivita|City of the tinajones||Camagüey"
+            ]
+          },
+          {
+            "t": "Santiago de Cuba",
+            "a": [
+              "transfer|Transfer to Santiago de Cuba||Santiago de Cuba",
+              "alloggio|Hotel||Santiago de Cuba",
+              "attivita|Casa de la Trova||Santiago de Cuba"
+            ]
+          },
+          {
+            "t": "Santiago",
+            "a": [
+              "attivita|Morro Castle and the Basilica of El Cobre||Santiago de Cuba"
+            ]
+          },
+          {
+            "t": "Baracoa",
+            "a": [
+              "transfer|Transfer to Baracoa||Baracoa",
+              "alloggio|Casa particular||Baracoa",
+              "attivita|La Farola||Baracoa"
+            ]
+          },
+          {
+            "t": "Baracoa",
+            "a": [
+              "attivita|El Yunque and cocoa||Baracoa"
+            ]
+          },
+          {
+            "t": "Baracoa",
+            "a": [
+              "attivita|Playa Maguana||Baracoa"
+            ]
+          },
+          {
+            "t": "Guardalavaca",
+            "a": [
+              "transfer|Transfer to Guardalavaca||Guardalavaca",
+              "alloggio|Resort||Guardalavaca",
+              "attivita|Beach||Guardalavaca"
+            ]
+          },
+          {
+            "t": "Guardalavaca",
+            "a": [
+              "attivita|Relaxing||Guardalavaca"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "volo|Flight from Holguín to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "To enter, a tourist card (visa) and the online D'Viajeros form are required; health insurance is mandatory.",
+      "Credit cards issued by US-linked banks do not work and cash is often essential: inform the client about the current currency rules.",
+      "The country suffers frequent blackouts and shortages: hotels and homes may have limited services, and this must be stated clearly.",
+      "The internet is slow and limited; recommend downloading offline maps.",
+      "Travellers who have visited Cuba may then find it harder to obtain an ESTA for the United States: warn clients who travel often to the USA."
+    ]
+  },
+  "DO": {
+    "moreDescription": [
+      "The Dominican Republic is one of the best-selling Caribbean destinations for Italians, with direct flights and a wide range of all-inclusive resorts. Punta Cana and Bayahibe are the classic beach areas; Samaná offers wilder nature; Santo Domingo has the oldest colonial city in the Americas. The climate is hot all year; the best season is December to April, while from June to November there is a risk of hurricanes, and from January to March humpback whales arrive in Samaná Bay."
+    ],
+    "morePlaces": [
+      {
+        "name": "Catalina Island",
+        "description": "An island near La Romana with snorkelling over coral.",
+        "search": "Catalina Island Dominican Republic"
+      },
+      {
+        "name": "Las Terrenas",
+        "description": "A seaside town on the Samaná peninsula, with many Italian residents.",
+        "search": "Las Terrenas"
+      },
+      {
+        "name": "Cayo Levantado",
+        "description": "A small island in Samaná Bay, a stop on whale-watching excursions.",
+        "search": "Cayo Levantado"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Punta Cana and Bávaro",
+        "description": "The east coast with palm-fringed beaches, large all-inclusive resorts, golf and excursions to Saona.",
+        "highlights": [
+          "Bávaro",
+          "Cap Cana",
+          "Macao",
+          "Hoyo Azul",
+          "Saona Island"
+        ],
+        "seasons": "OOOOBBBBDDBO",
+        "seasonNote": "December to April is ideal; from June to November hot with a risk of hurricanes (peaking August–October)."
+      },
+      {
+        "name": "Bayahibe and La Romana",
+        "description": "A fishing village that has become the base for Saona and Catalina, with resorts and the village of Altos de Chavón.",
+        "highlights": [
+          "Bayahibe",
+          "Saona Island",
+          "Catalina Island",
+          "Altos de Chavón",
+          "Parque del Este"
+        ],
+        "seasons": "OOOOBBBBDDBO",
+        "seasonNote": "As for Punta Cana; the sea in the south is calmer."
+      },
+      {
+        "name": "Samaná",
+        "description": "A green peninsula with waterfalls, wild beaches and, from January to March, humpback whales in the bay.",
+        "highlights": [
+          "Whales",
+          "El Limón Waterfall",
+          "Las Terrenas",
+          "Playa Rincón",
+          "Los Haitises"
+        ],
+        "seasons": "OOOBBBBBDDBO",
+        "seasonNote": "Whales from mid-January to late March; rainier than the east coast."
+      },
+      {
+        "name": "Santo Domingo",
+        "description": "The Zona Colonial with the first cathedral in the Americas, the Alcázar de Colón and lively streets.",
+        "highlights": [
+          "Zona Colonial",
+          "Cathedral",
+          "Alcázar de Colón",
+          "Los Tres Ojos"
+        ],
+        "seasons": "OOOOBBBBDDBO",
+        "seasonNote": "Can be visited all year."
+      },
+      {
+        "name": "North coast (Puerto Plata, Cabarete)",
+        "description": "Kitesurfing and windsurfing beaches at Cabarete, the Puerto Plata cable car and the Damajagua waterfalls.",
+        "highlights": [
+          "Cabarete",
+          "Puerto Plata",
+          "27 Waterfalls of Damajagua",
+          "Sosúa"
+        ],
+        "seasons": "BBBBOOOOBDBB",
+        "seasonNote": "Rainier in winter; steady wind for water sports."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Saona Island by catamaran",
+        "description": "The classic trip with the natural starfish pool and the white beach."
+      },
+      {
+        "name": "Whales in Samaná Bay",
+        "description": "From January to March, boat trips to see the humpback whales."
+      },
+      {
+        "name": "El Limón Waterfall",
+        "description": "On horseback or on foot through the forest to a 40-metre waterfall."
+      },
+      {
+        "name": "Santo Domingo's Zona Colonial",
+        "description": "A guided tour of the first European city in the Americas."
+      },
+      {
+        "name": "Los Haitises National Park",
+        "description": "By boat among mangroves, limestone islets and caves with Taíno paintings."
+      },
+      {
+        "name": "Golf in Punta Cana",
+        "description": "Famous seaside courses such as Punta Espada and Corales."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "A week at the beach",
+        "days": 8,
+        "route": "Punta Cana or Bayahibe (7), with an excursion to Saona",
+        "description": "The most requested formula, with all-inclusive resorts.",
+        "plan": [
+          {
+            "t": "Arrival in Punta Cana",
+            "a": [
+              "volo|Flight to Punta Cana||",
+              "transfer|Transfer to the hotel||Punta Cana",
+              "alloggio|All-inclusive resort in Bávaro or Bayahibe||Punta Cana",
+              "attivita|Beach||Punta Cana"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Beach||Punta Cana"
+            ]
+          },
+          {
+            "t": "Saona",
+            "a": [
+              "traghetto|Saona Island by catamaran and the natural pool||Saona"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Hoyo Azul at Scape Park||Punta Cana"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Free day||Punta Cana"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Catalina Island and snorkelling||Bayahibe"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Last day||Punta Cana"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Beach and whales",
+        "days": 11,
+        "route": "Santo Domingo (1) → Samaná (3) → Punta Cana (6)",
+        "description": "From January to March, with nature and the sea.",
+        "plan": [
+          {
+            "t": "Arrival in Santo Domingo",
+            "a": [
+              "volo|Flight to Santo Domingo||",
+              "transfer|Transfer to the hotel||Santo Domingo",
+              "alloggio|Hotel in the Zona Colonial||Santo Domingo",
+              "attivita|UNESCO-listed Zona Colonial||Santo Domingo"
+            ]
+          },
+          {
+            "t": "Samaná",
+            "a": [
+              "transfer|Transfer to Samaná||Samaná",
+              "alloggio|Hotel in Las Terrenas or Samaná||Samaná",
+              "attivita|Beaches||Samaná"
+            ]
+          },
+          {
+            "t": "Samaná",
+            "a": [
+              "traghetto|Humpback whales (January–March)||Samaná"
+            ]
+          },
+          {
+            "t": "Samaná",
+            "a": [
+              "attivita|Cayo Levantado and El Limón Waterfall||Samaná"
+            ]
+          },
+          {
+            "t": "Punta Cana",
+            "a": [
+              "transfer|Transfer to Punta Cana||Punta Cana",
+              "alloggio|Resort||Punta Cana",
+              "attivita|Beach||Punta Cana"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Beach||Punta Cana"
+            ]
+          },
+          {
+            "t": "Saona",
+            "a": [
+              "traghetto|Saona Island||Saona"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Free day||Punta Cana"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Relaxing||Punta Cana"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Last day||Punta Cana"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The authentic Dominican Republic",
+        "days": 10,
+        "route": "Santo Domingo (2) → Jarabacoa (2) → Puerto Plata (2) → Las Terrenas (3)",
+        "description": "Colonial city, the central mountains and the north coast: for those who want more than a resort.",
+        "plan": [
+          {
+            "t": "Arrival in Santo Domingo",
+            "a": [
+              "volo|Flight to Santo Domingo||",
+              "transfer|Transfer to the hotel||Santo Domingo",
+              "alloggio|Hotel in the Zona Colonial||Santo Domingo",
+              "attivita|Zona Colonial||Santo Domingo"
+            ]
+          },
+          {
+            "t": "Santo Domingo",
+            "a": [
+              "attivita|Los Tres Ojos and the Malecón||Santo Domingo"
+            ]
+          },
+          {
+            "t": "Jarabacoa",
+            "a": [
+              "transfer|Transfer to Jarabacoa||Jarabacoa",
+              "alloggio|Mountain lodge||Jarabacoa",
+              "attivita|Jimenoa Waterfall||Jarabacoa"
+            ]
+          },
+          {
+            "t": "Jarabacoa",
+            "a": [
+              "attivita|Rafting on the Yaque del Norte||Jarabacoa"
+            ]
+          },
+          {
+            "t": "Puerto Plata",
+            "a": [
+              "transfer|Transfer to Puerto Plata||Puerto Plata",
+              "alloggio|Hotel||Puerto Plata",
+              "attivita|Cable car and Fortress||Puerto Plata"
+            ]
+          },
+          {
+            "t": "Puerto Plata",
+            "a": [
+              "attivita|27 Waterfalls of Damajagua||Puerto Plata"
+            ]
+          },
+          {
+            "t": "Las Terrenas",
+            "a": [
+              "transfer|Transfer to Las Terrenas||Las Terrenas",
+              "alloggio|Beachfront hotel||Las Terrenas",
+              "attivita|Playa Bonita||Las Terrenas"
+            ]
+          },
+          {
+            "t": "Las Terrenas",
+            "a": [
+              "attivita|Playa Rincón||Las Terrenas"
+            ]
+          },
+          {
+            "t": "Las Terrenas",
+            "a": [
+              "attivita|Relaxing||Las Terrenas"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa; the e-Ticket form must be filled in online before arrival and before the return journey.",
+      "The tourist tax is usually included in the air fare, but check.",
+      "Many east-coast beaches can have sargassum between May and September: choose resorts with sheltered beaches.",
+      "Outside the resorts, recommend organised excursions and private transfers.",
+      "Between June and November, recommend insurance with hurricane cover."
+    ]
+  },
+  "CR": {
+    "moreDescription": [
+      "Costa Rica is the land of nature: rainforests and cloud forests, volcanoes, beaches on two oceans and incredible wildlife (sloths, monkeys, toucans, turtles, whales). It is best visited as a fly-drive with a 4x4 or with private transfers, changing base every 2–3 days. The dry season runs from December to April; from May to November it is the 'green season' with afternoon rain, lower prices and lush nature; the Caribbean coast has a different climate and the best months there are September and October."
+    ],
+    "morePlaces": [
+      {
+        "name": "Guanacaste",
+        "description": "The northern Pacific coast, the driest, with beaches and resorts.",
+        "search": "Guanacaste Province"
+      },
+      {
+        "name": "Uvita and Marino Ballena",
+        "description": "The whale-tail beach and humpback whales between July and October and between December and March.",
+        "search": "Marino Ballena National Park"
+      },
+      {
+        "name": "Puerto Viejo",
+        "description": "The Afro-Caribbean Caribe, with beaches and Cahuita park.",
+        "search": "Puerto Viejo de Talamanca"
+      }
+    ],
+    "areas": [
+      {
+        "name": "Arenal and Río Celeste",
+        "description": "Arenal Volcano with natural hot springs, hanging bridges, La Fortuna waterfall and the turquoise Río Celeste.",
+        "highlights": [
+          "Arenal Volcano",
+          "Hot springs",
+          "Hanging bridges",
+          "La Fortuna Waterfall",
+          "Río Celeste"
+        ],
+        "seasons": "OOOOBDDBDDBO",
+        "seasonNote": "Rainier than the Pacific but can be visited all year."
+      },
+      {
+        "name": "Monteverde",
+        "description": "The cloud forest with hanging bridges, ziplines and the quetzal, the sacred bird of the Maya.",
+        "highlights": [
+          "Hanging bridges",
+          "Zipline",
+          "Quetzal",
+          "Night tour"
+        ],
+        "seasons": "OOOOBDDBDDDB",
+        "seasonNote": "Drier from December to April; fog and wind are normal."
+      },
+      {
+        "name": "Central and southern Pacific (Manuel Antonio, Uvita, Osa)",
+        "description": "Manuel Antonio with sloths and monkeys near the beach; Uvita with its whales; the Osa peninsula with Corcovado National Park, the wildest in the country.",
+        "highlights": [
+          "Manuel Antonio",
+          "Marino Ballena",
+          "Corcovado",
+          "Drake Bay",
+          "Caño Island"
+        ],
+        "seasons": "OOOOBDDBDXDB",
+        "seasonNote": "December to April; September–October very rainy (some Osa lodges close)."
+      },
+      {
+        "name": "Guanacaste and Nicoya",
+        "description": "The dry, sunny northern Pacific: resorts, surfing at Tamarindo and Santa Teresa, and Rincón de la Vieja volcano.",
+        "highlights": [
+          "Tamarindo",
+          "Santa Teresa",
+          "Nosara",
+          "Rincón de la Vieja",
+          "Papagayo"
+        ],
+        "seasons": "OOOOBBBBDDBO",
+        "seasonNote": "The driest area: good even in July–August."
+      },
+      {
+        "name": "The Caribbean (Tortuguero, Cahuita, Puerto Viejo)",
+        "description": "Tortuguero with its jungle canals and turtles, Cahuita and Puerto Viejo with beaches and Afro-Caribbean culture.",
+        "highlights": [
+          "Tortuguero",
+          "Green turtles",
+          "Cahuita",
+          "Puerto Viejo",
+          "Manzanillo"
+        ],
+        "seasons": "BBOBBDBBOODD",
+        "seasonNote": "A different climate from the Pacific: September–October and February–March are the best months; turtles from July to October."
+      }
+    ],
+    "experiences": [
+      {
+        "name": "Arenal hot springs",
+        "description": "Natural hot-water pools with views of the volcano."
+      },
+      {
+        "name": "Ziplines and hanging bridges",
+        "description": "Above the forest of Monteverde or Arenal."
+      },
+      {
+        "name": "Night tour in the forest",
+        "description": "With a naturalist guide in search of frogs, snakes and sloths."
+      },
+      {
+        "name": "Turtles at Tortuguero",
+        "description": "From July to October, green turtles laying eggs at night, with guides."
+      },
+      {
+        "name": "Whales at Uvita",
+        "description": "Humpback whales from July to October and from December to March."
+      },
+      {
+        "name": "Rafting on the Pacuare",
+        "description": "One of the most beautiful rafting rivers in the world."
+      },
+      {
+        "name": "Surfing in Guanacaste",
+        "description": "Schools at Tamarindo, Nosara and Santa Teresa."
+      },
+      {
+        "name": "Coffee and cocoa plantation",
+        "description": "A visit with tasting in the Central Valley or on the Caribbean coast."
+      }
+    ],
+    "itineraries": [
+      {
+        "title": "Classic Costa Rica",
+        "days": 13,
+        "route": "San José (1) → Tortuguero (2) → Arenal (3) → Monteverde (2) → Manuel Antonio (3) → San José (1)",
+        "description": "The most complete tour, as a fly-drive or with transfers, from December to April.",
+        "plan": [
+          {
+            "t": "Arrival in San José",
+            "a": [
+              "volo|Flight to San José||",
+              "transfer|Transfer to the hotel||San José",
+              "alloggio|Hotel in San José||San José"
+            ]
+          },
+          {
+            "t": "Tortuguero",
+            "a": [
+              "transfer|Transfer to Tortuguero||Tortuguero",
+              "alloggio|Lodge on the canal||Tortuguero",
+              "attivita|Canals by boat|Via Braulio Carrillo.|Tortuguero"
+            ]
+          },
+          {
+            "t": "Tortuguero",
+            "a": [
+              "traghetto|Canals at dawn and turtles (July–October)||Tortuguero"
+            ]
+          },
+          {
+            "t": "Arenal",
+            "a": [
+              "transfer|Transfer to Arenal||Arenal",
+              "alloggio|Hotel with views of the volcano||Arenal",
+              "attivita|Hot springs||Arenal"
+            ]
+          },
+          {
+            "t": "Arenal",
+            "a": [
+              "attivita|Hanging bridges and La Fortuna waterfall||Arenal"
+            ]
+          },
+          {
+            "t": "Arenal",
+            "a": [
+              "attivita|Rafting or canyoning||Arenal"
+            ]
+          },
+          {
+            "t": "Monteverde",
+            "a": [
+              "transfer|Transfer to Monteverde||Monteverde",
+              "alloggio|Lodge in the cloud forest||Monteverde",
+              "attivita|Night walk||Monteverde"
+            ]
+          },
+          {
+            "t": "Monteverde",
+            "a": [
+              "attivita|Monteverde Reserve and zipline||Monteverde"
+            ]
+          },
+          {
+            "t": "Manuel Antonio",
+            "a": [
+              "transfer|Transfer to Manuel Antonio||Manuel Antonio",
+              "alloggio|Beachfront hotel||Manuel Antonio",
+              "attivita|Beach||Manuel Antonio"
+            ]
+          },
+          {
+            "t": "Manuel Antonio",
+            "a": [
+              "attivita|National park: sloths and monkeys||Manuel Antonio"
+            ]
+          },
+          {
+            "t": "Manuel Antonio",
+            "a": [
+              "attivita|Catamaran||Manuel Antonio"
+            ]
+          },
+          {
+            "t": "San José",
+            "a": [
+              "transfer|Transfer to San José||San José",
+              "alloggio|Hotel||San José"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Nature and Guanacaste",
+        "days": 11,
+        "route": "Liberia (1) → Rincón de la Vieja (2) → Arenal (3) → Tamarindo or Papagayo (4)",
+        "description": "Volcanoes and the sea, ideal even in July–August.",
+        "plan": [
+          {
+            "t": "Arrival in Liberia",
+            "a": [
+              "volo|Flight to Liberia||",
+              "transfer|Transfer to the hotel||Liberia",
+              "alloggio|Hotel||Liberia"
+            ]
+          },
+          {
+            "t": "Rincón de la Vieja",
+            "a": [
+              "transfer|Transfer to Rincón de la Vieja||Rincón de la Vieja",
+              "alloggio|Lodge||Rincón de la Vieja",
+              "attivita|Fumaroles||Rincón de la Vieja"
+            ]
+          },
+          {
+            "t": "Rincón de la Vieja",
+            "a": [
+              "attivita|Mud baths and waterfalls||Rincón de la Vieja"
+            ]
+          },
+          {
+            "t": "Arenal",
+            "a": [
+              "transfer|Transfer to Arenal||Arenal",
+              "alloggio|Hotel||Arenal",
+              "attivita|Hot springs||Arenal"
+            ]
+          },
+          {
+            "t": "Arenal",
+            "a": [
+              "attivita|Hanging bridges||Arenal"
+            ]
+          },
+          {
+            "t": "Arenal",
+            "a": [
+              "attivita|Río Celeste||Arenal"
+            ]
+          },
+          {
+            "t": "Tamarindo",
+            "a": [
+              "transfer|Transfer to Tamarindo||Tamarindo",
+              "alloggio|Beachfront hotel||Tamarindo",
+              "attivita|Surfing||Tamarindo"
+            ]
+          },
+          {
+            "t": "Tamarindo",
+            "a": [
+              "attivita|Beach||Tamarindo"
+            ]
+          },
+          {
+            "t": "Tamarindo",
+            "a": [
+              "traghetto|Sunset catamaran||Tamarindo"
+            ]
+          },
+          {
+            "t": "Tamarindo",
+            "a": [
+              "attivita|Relaxing||Tamarindo"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Costa Rica with the family",
+        "days": 10,
+        "route": "San José (1) → Arenal (3) → Monteverde (2) → Guanacaste (4)",
+        "description": "A slow pace with short transfers: hanging bridges, ziplines, the volcano and Pacific beaches.",
+        "plan": [
+          {
+            "t": "Arrival in San José",
+            "a": [
+              "volo|Flight to San José||",
+              "transfer|Transfer to the hotel||San José",
+              "alloggio|Hotel||San José"
+            ]
+          },
+          {
+            "t": "Arenal",
+            "a": [
+              "transfer|Transfer to Arenal||Arenal",
+              "alloggio|Family hotel||Arenal",
+              "attivita|Hot springs||Arenal"
+            ]
+          },
+          {
+            "t": "Arenal",
+            "a": [
+              "attivita|Hanging bridges||Arenal"
+            ]
+          },
+          {
+            "t": "Arenal",
+            "a": [
+              "attivita|Zipline for children||Arenal"
+            ]
+          },
+          {
+            "t": "Monteverde",
+            "a": [
+              "transfer|Transfer to Monteverde||Monteverde",
+              "alloggio|Lodge||Monteverde",
+              "attivita|Night walk||Monteverde"
+            ]
+          },
+          {
+            "t": "Monteverde",
+            "a": [
+              "attivita|Reserve||Monteverde"
+            ]
+          },
+          {
+            "t": "Guanacaste",
+            "a": [
+              "transfer|Transfer to Guanacaste||Guanacaste",
+              "alloggio|Family resort||Guanacaste",
+              "attivita|Beach||Guanacaste"
+            ]
+          },
+          {
+            "t": "Guanacaste",
+            "a": [
+              "attivita|Beach||Guanacaste"
+            ]
+          },
+          {
+            "t": "Guanacaste",
+            "a": [
+              "attivita|Snorkelling||Guanacaste"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Transfer to the airport||",
+              "volo|Return flight to Italy||"
+            ]
+          }
+        ]
+      }
+    ],
+    "agentTips": [
+      "Italians enter without a visa for tourist stays; an onward ticket is required.",
+      "A 4x4 is needed for the dirt roads (Monteverde, Osa); journey times are long.",
+      "The green season (May–November) has lower prices and rain mostly in the afternoon: it sells well when explained.",
+      "The departure tax is often included in the air fare, but check.",
+      "Recommend binoculars, hiking shoes and a light raincoat."
+    ]
+  }
+}

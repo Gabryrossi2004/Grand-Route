@@ -1,0 +1,428 @@
+{
+  "US": {
+    "tagline": "Iconic cities, grand national parks and the freedom of the road trip.",
+    "description": [
+      "The United States is a country the size of a continent, with trips for every taste. New York is the iconic city: Manhattan, Central Park, the Statue of Liberty, the museums and the neighbourhoods of Brooklyn.",
+      "The West is the land of the great parks: the Grand Canyon, Monument Valley, Yosemite, Bryce and Zion, explored by car between Los Angeles, Las Vegas and San Francisco.",
+      "Florida and Hawaii offer beaches and theme parks, the South tells the story of music through New Orleans, Memphis and Nashville, and the North-West surprises with forests and volcanoes.",
+      "Perfect for city breaks in New York, 2–3 week road trips through the western parks, Florida with families and honeymoons between California and Hawaii."
+    ],
+    "facts": {
+      "capital": "Washington D.C.",
+      "languages": "English; Spanish widely spoken",
+      "currency": "US dollar (USD)",
+      "timezone": "New York: six hours behind Italy; Los Angeles: nine hours behind",
+      "flight": "About 9 hours direct to New York; 12 hours to Los Angeles",
+      "bestPeriod": "April–June and September–October; summer for the northern parks",
+      "climate": "Very varied: continental in the north-east, desert in the south-west, subtropical in Florida",
+      "plugs": "Type A and B, 120 V: an adapter is needed",
+      "driving": "Drive on the right; Italian licence plus an International Driving Permit recommended",
+      "documents": "Valid electronic passport and ESTA authorisation applied for online at least 72 hours in advance. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "New York",
+        "description": "Times Square, Central Park and the Manhattan skyline.",
+        "search": "Manhattan"
+      },
+      {
+        "name": "Grand Canyon",
+        "description": "The canyon carved by the Colorado River.",
+        "search": "Grand Canyon"
+      },
+      {
+        "name": "Monument Valley",
+        "description": "The red buttes of the West.",
+        "search": "Monument Valley"
+      },
+      {
+        "name": "San Francisco",
+        "description": "The Golden Gate and the city's hills.",
+        "search": "Golden Gate Bridge"
+      },
+      {
+        "name": "Yosemite",
+        "description": "Granite walls and waterfalls in California.",
+        "search": "Yosemite"
+      },
+      {
+        "name": "Yellowstone National Park",
+        "description": "Geysers, colourful hot springs and bison.",
+        "search": "Yellowstone"
+      }
+    ],
+    "gettingAround": [
+      "Hire car for road trips",
+      "Domestic flights between the big cities",
+      "The subway in New York",
+      "Amtrak trains on some scenic routes"
+    ],
+    "food": [
+      "Burgers and barbecue",
+      "New York pizza and bagels",
+      "Cajun cuisine in New Orleans",
+      "Clam chowder and seafood on the coasts"
+    ],
+    "tips": [
+      "Tips are part of the cost: 18–22% at restaurants",
+      "Displayed prices do not include taxes",
+      "Health insurance with high cover is essential",
+      "Huge distances: do not overload the itinerary"
+    ]
+  },
+  "CA": {
+    "tagline": "The Rocky Mountains, turquoise lakes and cosmopolitan cities in a vast country.",
+    "description": [
+      "Canada means grand nature and welcoming cities. The Rocky Mountains, with Banff and Jasper national parks, offer turquoise lakes such as Moraine and Louise, glaciers and wildlife.",
+      "Vancouver combines ocean and mountains, while Vancouver Island is ideal for whale watching. In the east, Toronto and Niagara Falls are a classic stop.",
+      "French-speaking Québec, with Montréal and historic Québec City, adds a European touch; in autumn the forests turn red during Indian summer.",
+      "Ideal for 12–15 day car or RV tours of the Rockies, trips through eastern Canada between Toronto, Niagara and Québec, or active holidays in summer and autumn."
+    ],
+    "facts": {
+      "capital": "Ottawa",
+      "languages": "English and French",
+      "currency": "Canadian dollar (CAD)",
+      "timezone": "Toronto: six hours behind Italy; Vancouver: nine hours behind",
+      "flight": "About 9 hours direct to Toronto or Montréal; 10–11 hours to Vancouver",
+      "bestPeriod": "June–September; late September–October for the autumn colours",
+      "climate": "Continental: very cold winters, hot summers inland, milder on the Pacific coast",
+      "plugs": "Type A and B, 120 V: an adapter is needed",
+      "driving": "Drive on the right; huge distances",
+      "documents": "Valid passport and an eTA electronic travel authorisation applied for online before the flight. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Moraine Lake",
+        "description": "The turquoise lake in Banff National Park.",
+        "search": "Moraine Lake"
+      },
+      {
+        "name": "Niagara Falls",
+        "description": "The falls on the border with the United States.",
+        "search": "Cascate del Niagara"
+      },
+      {
+        "name": "Québec City",
+        "description": "The fortified French-speaking city.",
+        "search": "Château Frontenac"
+      },
+      {
+        "name": "Vancouver",
+        "description": "Stanley Park and the city between sea and mountains.",
+        "search": "Stanley Park"
+      },
+      {
+        "name": "Icefields Parkway",
+        "description": "The scenic road between Banff and Jasper.",
+        "search": "Icefields Parkway"
+      },
+      {
+        "name": "Montréal",
+        "description": "The old town and French-speaking culture.",
+        "search": "Vieux-Montréal"
+      }
+    ],
+    "gettingAround": [
+      "Hire car or RV for the Rockies",
+      "Domestic flights between east and west",
+      "Scenic trains such as the Rocky Mountaineer",
+      "Ferries to Vancouver Island"
+    ],
+    "food": [
+      "Poutine, chips with cheese curds and gravy",
+      "Maple syrup",
+      "Pacific salmon",
+      "Montréal bagels"
+    ],
+    "tips": [
+      "Book accommodation and parking in the Rockies well in advance in summer",
+      "Beware of bears: follow the park rules",
+      "Tips of 15–20%",
+      "Taxes are added to the displayed price"
+    ]
+  },
+  "MX": {
+    "tagline": "Mayan pyramids, colonial cities and the Caribbean sea of the Yucatán.",
+    "description": [
+      "Mexico is a country full of history and colour. Mexico City, one of the largest metropolises in the world, combines its historic centre, the Museum of Anthropology and the pyramids of Teotihuacán.",
+      "The Yucatán is the heart of Mayan civilisation: Chichén Itzá, Tulum overlooking the sea, Uxmal and the cenotes, wells of crystal-clear water where you can swim.",
+      "Colonial cities such as Oaxaca, San Miguel de Allende and Guanajuato, Chiapas with Palenque and Baja California with its whales complete a trip of a thousand shades.",
+      "Perfect for honeymoons and beach holidays on the Riviera Maya, 10–14 day cultural tours through Mexico City, Oaxaca, Chiapas and the Yucatán, also in combination."
+    ],
+    "facts": {
+      "capital": "Mexico City",
+      "languages": "Spanish; English widely spoken in tourist areas",
+      "currency": "Mexican peso (MXN)",
+      "timezone": "Mexico City: seven hours behind Italy (eight during Italian summer time); Cancún: six hours behind (seven during summer time)",
+      "flight": "About 11–12 hours with seasonal direct flights to Cancún or one stopover",
+      "bestPeriod": "November–April",
+      "climate": "Tropical on the coasts, temperate on the highlands; rainy and hurricane season from June to October",
+      "plugs": "Type A and B, 127 V: an adapter is needed",
+      "driving": "Drive on the right; in the Yucatán a car is convenient, avoid driving at night",
+      "documents": "Passport valid for the whole stay; a visa is usually not needed for tourism. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Chichén Itzá",
+        "description": "The Pyramid of Kukulcán, a wonder of the world.",
+        "search": "Chichén Itzá"
+      },
+      {
+        "name": "Tulum",
+        "description": "Mayan ruins on the Caribbean Sea.",
+        "search": "Tulum"
+      },
+      {
+        "name": "Teotihuacán",
+        "description": "The Pyramids of the Sun and the Moon.",
+        "search": "Teotihuacán"
+      },
+      {
+        "name": "Ik Kil Cenote",
+        "description": "A natural well where you can swim.",
+        "search": "Cenote Ik Kil"
+      },
+      {
+        "name": "Oaxaca",
+        "description": "Colonial city, markets and cuisine.",
+        "search": "Oaxaca de Juárez"
+      },
+      {
+        "name": "Palenque",
+        "description": "Mayan temples in the Chiapas jungle.",
+        "search": "Palenque"
+      }
+    ],
+    "gettingAround": [
+      "Domestic flights between Mexico City, Oaxaca and Cancún",
+      "Hire car in the Yucatán",
+      "Comfortable and safe first-class buses (ADO)",
+      "The Maya Train across the Yucatán peninsula"
+    ],
+    "food": [
+      "Tacos al pastor and guacamole",
+      "Mole poblano",
+      "Cochinita pibil from the Yucatán",
+      "Tequila and mezcal"
+    ],
+    "tips": [
+      "Drink bottled water",
+      "On the Caribbean coast sargassum seaweed can arrive in summer",
+      "Tips of 10–15%",
+      "Mosquito repellent is useful all year"
+    ]
+  },
+  "CU": {
+    "tagline": "Music, vintage cars, colonial cities and white sandy beaches.",
+    "description": [
+      "Cuba is a journey back in time: Havana charms with its old town, the Malecón at sunset, American cars from the 1950s and music pouring out of every bar.",
+      "Trinidad, with its colourful houses and cobbled streets, and the Viñales valley, with its tobacco plantations and mogotes, show the island's most authentic soul.",
+      "Varadero, Cayo Santa María and Cayo Largo offer dazzling white beaches and warm sea, ideal for ending the trip.",
+      "Ideal for 10–14 day tours through Havana, Viñales and Trinidad combined with the beaches of Varadero or the cayos; for couples, groups and music lovers."
+    ],
+    "facts": {
+      "capital": "Havana",
+      "languages": "Spanish",
+      "currency": "Cuban peso (CUP); euros and dollars often requested in tourism",
+      "timezone": "Six hours behind Italy",
+      "flight": "About 10–11 hours with seasonal direct flights or one stopover",
+      "bestPeriod": "November–April",
+      "climate": "Tropical: dry and breezy in winter, hot and rainy from May to October with a risk of hurricanes",
+      "plugs": "Type A, B and C, 110/220 V: an adapter is useful",
+      "driving": "Drive on the right; hire cars are scarce and expensive",
+      "documents": "Valid passport, tourist visa and online entry form; health insurance is mandatory. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Old Havana",
+        "description": "Colonial squares, music and cafés.",
+        "search": "L'Avana Vecchia"
+      },
+      {
+        "name": "Malecón",
+        "description": "Havana's seafront at sunset.",
+        "search": "Malecón L'Avana"
+      },
+      {
+        "name": "Trinidad",
+        "description": "The colonial city of colourful houses.",
+        "search": "Trinidad Cuba"
+      },
+      {
+        "name": "Viñales Valley",
+        "description": "Tobacco and limestone hills.",
+        "search": "Valle di Viñales"
+      },
+      {
+        "name": "Varadero",
+        "description": "The long white beach.",
+        "search": "Varadero"
+      },
+      {
+        "name": "Cienfuegos",
+        "description": "The pearl of the south, a French colonial city.",
+        "search": "Cienfuegos"
+      }
+    ],
+    "gettingAround": [
+      "Car with driver or shared taxis between cities",
+      "Víazul tourist coaches",
+      "Domestic flights to the cayos",
+      "Vintage cars for city rides"
+    ],
+    "food": [
+      "Ropa vieja, shredded beef",
+      "Rice and black beans (moros y cristianos)",
+      "Lobster on the islands",
+      "Rum and cocktails such as the mojito and daiquiri"
+    ],
+    "tips": [
+      "Bring cash in euros: cards rarely work",
+      "Limited internet: download offline maps",
+      "Casas particulares are an excellent way to stay",
+      "Personal medicines: bring enough"
+    ]
+  },
+  "DO": {
+    "tagline": "Palm-fringed beaches, turquoise sea and a Caribbean rhythm.",
+    "description": [
+      "The Dominican Republic is one of the Caribbean destinations Italians love most. Punta Cana and Bayahibe offer white beaches and resorts, with excursions to the islands of Saona and Catalina.",
+      "Santo Domingo, the first city founded by Europeans in the Americas, preserves its UNESCO-listed Zona Colonial.",
+      "The Samaná peninsula offers green nature, the El Limón waterfall and, between January and March, humpback whale watching.",
+      "Perfect for one-week all-inclusive beach holidays, families and honeymoons, with excursions to Saona and Santo Domingo."
+    ],
+    "facts": {
+      "capital": "Santo Domingo",
+      "languages": "Spanish; Italian and English widely spoken in tourist areas",
+      "currency": "Dominican peso (DOP); dollars accepted",
+      "timezone": "Five hours behind Italy (six during Italian summer time)",
+      "flight": "About 9–10 hours with direct flights to Punta Cana or La Romana",
+      "bestPeriod": "December–April",
+      "climate": "Tropical: hot all year, rain and hurricanes possible from June to November",
+      "plugs": "Type A and B, 110 V: an adapter is needed",
+      "driving": "Drive on the right; chaotic traffic, organised transfers and excursions are better",
+      "documents": "Passport valid for the whole stay; an electronic entry and exit form (e-Ticket) must be filled in online. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Saona Island",
+        "description": "Palm-fringed beaches and natural pools.",
+        "search": "Isola Saona"
+      },
+      {
+        "name": "Zona Colonial",
+        "description": "The colonial city of Santo Domingo.",
+        "search": "Città coloniale di Santo Domingo"
+      },
+      {
+        "name": "Punta Cana",
+        "description": "Resorts and beaches on the Atlantic.",
+        "search": "Punta Cana"
+      },
+      {
+        "name": "Samaná",
+        "description": "Green nature and whales in winter.",
+        "search": "Penisola di Samaná"
+      },
+      {
+        "name": "El Limón Waterfall",
+        "description": "A waterfall in the Samaná forest.",
+        "search": "Salto El Limón"
+      },
+      {
+        "name": "Altos de Chavón",
+        "description": "A Mediterranean-style village above the river.",
+        "search": "Altos de Chavón"
+      }
+    ],
+    "gettingAround": [
+      "Organised transfers from the airports",
+      "Catamaran excursions to Saona",
+      "Taxis with fares agreed in advance",
+      "Domestic flights or a car with driver to Samaná"
+    ],
+    "food": [
+      "La bandera: rice, beans and meat",
+      "Mangú, plantain mash",
+      "Fish and lobster",
+      "Dominican rum and coffee"
+    ],
+    "tips": [
+      "Drink bottled water",
+      "Mosquito repellent",
+      "Fill in the e-Ticket before both the outbound and return journeys",
+      "Get around on licensed excursions"
+    ]
+  },
+  "CR": {
+    "tagline": "Volcanoes, rainforests and two oceans: the «pura vida» of nature.",
+    "description": [
+      "Costa Rica is an ecotourism paradise: over a quarter of the country is protected and home to extraordinary biodiversity, including sloths, monkeys, colourful frogs and toucans.",
+      "Arenal Volcano with its hot springs, the Monteverde cloud forest with its hanging bridges and Tortuguero, where sea turtles nest, are must-see stops.",
+      "On the Pacific coast Manuel Antonio park combines forest and beaches, while Guanacaste and the Caribbean coast complete the trip with sea and relaxation.",
+      "Ideal for 10–14 day nature trips, self-drive or guided, families with teenagers and active honeymoons, combined with the Pacific or Caribbean coast."
+    ],
+    "facts": {
+      "capital": "San José",
+      "languages": "Spanish; English widely spoken in tourism",
+      "currency": "Costa Rican colón (CRC); dollars accepted almost everywhere",
+      "timezone": "Seven hours behind Italy (eight during Italian summer time)",
+      "flight": "About 12–14 hours with one stopover",
+      "bestPeriod": "December–April (dry season)",
+      "climate": "Tropical: green, rainy season from May to November, cooler at altitude",
+      "plugs": "Type A and B, 120 V: an adapter is needed",
+      "driving": "Drive on the right; a 4x4 is recommended for some dirt roads",
+      "documents": "Passport valid for the whole stay and an onward ticket; a visa is usually not needed for tourism. Check viaggiaresicuri.it"
+    },
+    "places": [
+      {
+        "name": "Arenal Volcano",
+        "description": "The conical volcano and its hot springs.",
+        "search": "Vulcano Arenal"
+      },
+      {
+        "name": "Monteverde",
+        "description": "The cloud forest and its hanging bridges.",
+        "search": "Riserva della foresta nebulosa di Monteverde"
+      },
+      {
+        "name": "Manuel Antonio",
+        "description": "Monkeys and sloths on the beach.",
+        "search": "Parco nazionale Manuel Antonio"
+      },
+      {
+        "name": "Tortuguero",
+        "description": "Canals and turtle-nesting beaches.",
+        "search": "Parco nazionale di Tortuguero"
+      },
+      {
+        "name": "Río Celeste",
+        "description": "The turquoise river of Tenorio park.",
+        "search": "Parco nazionale del Vulcano Tenorio"
+      },
+      {
+        "name": "Osa Peninsula",
+        "description": "Corcovado, wild nature.",
+        "search": "Parco nazionale del Corcovado"
+      }
+    ],
+    "gettingAround": [
+      "Hire car (4x4) with satnav",
+      "Tourist shuttles between destinations",
+      "Domestic flights on small planes",
+      "Boats on the Tortuguero canals"
+    ],
+    "food": [
+      "Gallo pinto, rice and beans",
+      "Casado, the typical one-plate meal",
+      "Tropical fruit and smoothies",
+      "Costa Rican coffee"
+    ],
+    "tips": [
+      "Light clothing, but also a waterproof jacket and a sweatshirt for the mountain areas",
+      "A naturalist guide is recommended in the parks to spot wildlife",
+      "Mosquito repellent",
+      "Distances are short but journeys take a long time"
+    ]
+  }
+}
