@@ -126,6 +126,21 @@ export const sections: Section[] = [
         ),
       },
       {
+        id: "zefiro-barra",
+        title: "The “What would you like to do?” bar",
+        body: (
+          <>
+            In the top bar, type what you need (it also opens with <strong>Ctrl/⌘+K</strong>). Without AI, and free of
+            charge, it finds pages, clients, suppliers, trips and the day of a trip, and answers about departures, document
+            expiry dates, birthdays, services to confirm, payments and messages. It can also do things for you (new client,
+            confirmed service, copy of a trip) but <strong>only after you confirm</strong>. If your question is open-ended, it
+            answers with AI and flags this with the <strong>star</strong>: in that case Zefiro only receives the name, phone
+            and email of clients and suppliers and the trip data needed for the answer; tax codes, documents, dates of birth
+            and addresses are never sent to it.
+          </>
+        ),
+      },
+      {
         id: "scheda-viaggio",
         title: "The trip page",
         body: (

@@ -129,6 +129,21 @@ export const sections: Section[] = [
         ),
       },
       {
+        id: "zefiro-barra",
+        title: "La barra «Cosa vuoi fare?»",
+        body: (
+          <>
+            Nella barra in alto scrivi cosa ti serve (si apre anche con <strong>Ctrl/⌘+K</strong>). Senza AI e gratis
+            trova pagine, clienti, fornitori, viaggi e il giorno di un viaggio, e risponde su partenze, scadenze di
+            documenti, compleanni, servizi da confermare, pagamenti e messaggi. Può anche fare qualcosa per te (nuovo
+            cliente, servizio confermato, copia di un viaggio) ma <strong>solo dopo la tua conferma</strong>. Se la
+            domanda è libera, risponde con l&apos;AI e lo segnala con la <strong>stellina</strong>: in quel caso a
+            Zefiro arrivano solo nome, telefono ed email dei clienti e dei fornitori e i dati dei viaggi che servono
+            alla risposta; codice fiscale, documenti, date di nascita e indirizzi non le arrivano mai.
+          </>
+        ),
+      },
+      {
         id: "scheda-viaggio",
         title: "La scheda del viaggio",
         body: (

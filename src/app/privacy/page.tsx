@@ -156,7 +156,10 @@ export default function PrivacyPage() {
                 sceglie di sottoporgli, le domande che i clienti rivolgono a Zefiro sul proprio viaggio e quelle sul
                 funzionamento del sito). Quando
                 si usa Zefiro, solo il testo necessario alla richiesta e i dati del viaggio che il cliente può già
-                vedere vengono inviati per l&apos;elaborazione.
+                vedere vengono inviati per l&apos;elaborazione. Se un&apos;agenzia fa a Zefiro una domanda libera dalla
+                barra «Cosa vuoi fare?» (le risposte con la stellina), possono essere inviati anche nome, telefono ed
+                email dei clienti e dei fornitori e i dati dei viaggi necessari alla risposta; codice fiscale,
+                documenti, date di nascita e indirizzi non vengono mai inviati.
               </li>
               <li>
                 <strong>OpenStreetMap (Overpass)</strong> — ricerca di luoghi vicini (farmacie, bancomat, ristoranti)
