@@ -1,26 +1,5 @@
 \set ON_ERROR_STOP 1
 -- Controlli puntuali sulla 0095 (database con la migrazione, dati di prova di seed.sql/seed2.sql e counter.sql)
-create or replace function ttest.expect(p_ok boolean, p_desc text) returns void language plpgsql as $$
-begin
-  if not p_ok then raise exception 'FAIL  %', p_desc; end if;
-  raise notice 'PASS  %', p_desc;
-end $$;
-
-create or replace function ttest.as_user(p_sub text, p_aal text, p_sql text) returns text language plpgsql as $$
-declare v text;
-begin
-  perform set_config('request.jwt.claims', json_build_object('sub', p_sub, 'role', 'authenticated', 'aal', p_aal)::text, true);
-  perform set_config('role', 'authenticated', true);
-  begin
-    execute p_sql into v;
-    v := coalesce(nullif(v, ''), 'ok');
-  exception when others then
-    v := 'ERR: ' || sqlerrm;
-  end;
-  perform set_config('role', 'postgres', true);
-  return v;
-end $$;
-
 do $$
 declare A text := 'aaaaaaaa-0000-0000-0000-000000000001'; E text := 'eeeeeeee-0000-0000-0000-000000000001';
   C text := 'cccccccc-0000-0000-0000-000000000001'; r text; st jsonb;

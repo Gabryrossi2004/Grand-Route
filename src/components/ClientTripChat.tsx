@@ -43,14 +43,18 @@ export default function ClientTripChat({
   const unread = open
     ? 0
     : messages.filter((m) => m.author_role === "agency" && !m.read_at && !seen.has(m.id)).length;
-  useEffect(() => {
-    if (!open) return;
+  // A chat aperta, i messaggi dell'agenzia contano come visti (già nello stesso disegno)
+  const [seenFor, setSeenFor] = useState<{ open: boolean; messages: typeof messages } | null>(null);
+  if (open && (seenFor?.open !== open || seenFor.messages !== messages)) {
+    setSeenFor({ open, messages });
     setSeen((current) => {
       const next = new Set(current);
       for (const m of messages) if (m.author_role === "agency") next.add(m.id);
       return next;
     });
-  }, [open, messages]);
+  } else if (!open && seenFor?.open) {
+    setSeenFor({ open, messages });
+  }
 
   useEffect(() => {
     const onOpen = (event: Event) => {

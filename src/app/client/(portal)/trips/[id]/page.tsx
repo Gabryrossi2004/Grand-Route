@@ -95,7 +95,9 @@ export default async function ClientTripPage({
   const showEmergencyButton = trip.show_emergency_button && Boolean(ownerProfile?.emergency_phone);
 
   const daysUntilDeparture = trip.start_date
-    ? Math.ceil((new Date(trip.start_date).getTime() - Date.now()) / (1000 * 60 * 60 * 24))
+    ? // componente del server: si calcola una volta a ogni richiesta, non a ogni disegno nel browser
+      // eslint-disable-next-line react-hooks/purity
+      Math.ceil((new Date(trip.start_date).getTime() - Date.now()) / (1000 * 60 * 60 * 24))
     : null;
   const showDocumentsReminder =
     !hasIdentityDocument &&

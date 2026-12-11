@@ -61,6 +61,8 @@ export default function ZefiroClientChat({
   useEffect(() => {
     try {
       const saved = sessionStorage.getItem(storeKey(tripId));
+      // dati che esistono solo nel browser: si leggono dopo il primo disegno per non avere differenze con la pagina del server
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (saved) setBubbles(JSON.parse(saved) as Bubble[]);
     } catch {
       /* conversazione non salvata: si riparte */

@@ -31,6 +31,8 @@ export default function ZefiroClientFloating({
 
   useEffect(() => {
     try {
+      // dati che esistono solo nel browser: si leggono dopo il primo disegno per non avere differenze con la pagina del server
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setMinimized(localStorage.getItem(MIN_KEY) === "1");
       if (!localStorage.getItem(HINT_KEY)) {
         setShowHint(true);

@@ -105,13 +105,15 @@ export default function TripDialoguePanel({
   const endRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLTextAreaElement>(null);
 
-  // Quando arrivano i dati veri dal server, quelli provvisori non servono più
-  useEffect(() => {
+  // Quando arrivano i dati veri dal server, quelli provvisori non servono più (già nello stesso disegno)
+  const [serverData, setServerData] = useState({ messages, approvalStatus });
+  if (serverData.messages !== messages || serverData.approvalStatus !== approvalStatus) {
+    setServerData({ messages, approvalStatus });
     setStatusOverride(null);
     setOptimistic((current) =>
       current.filter((o) => !messages.some((m) => m.author_role === o.author_role && m.kind === o.kind && m.body === o.body)),
     );
-  }, [messages, approvalStatus]);
+  }
 
   const shownMessages = [...messages, ...optimistic];
   const shownStatus = statusOverride ?? approvalStatus;

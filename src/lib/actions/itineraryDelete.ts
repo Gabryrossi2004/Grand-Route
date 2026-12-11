@@ -5,6 +5,8 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { companyIdOf } from "@/lib/team";
+import { after } from "next/server";
+import { purgeStorageTrash } from "@/lib/storageCleanup";
 
 // Eliminazione di attività e giorni: avviene SUBITO sul server (così non si perde mai, anche se si
 // cambia giorno, si ricarica la pagina o si chiude il browser) e restituisce una "fotografia" di
@@ -104,6 +106,8 @@ export async function deleteActivityNow(
     return { error: await serverErr("Non è stato possibile eliminare l'attività. Riprova.") };
   }
   revalidatePath(`/dashboard/trips/${tripId}`);
+  // file di eliminazioni precedenti non più usati (dopo la risposta: l'eliminazione non rallenta)
+  after(() => purgeStorageTrash(supabase));
   return { ok: true, snapshot };
 }
 
@@ -171,6 +175,7 @@ export async function deleteDayNow(tripId: string, dayId: string): Promise<{ ok:
   await syncTripDates(supabase, tripId);
   revalidatePath(`/dashboard/trips/${tripId}`);
   revalidatePath("/dashboard/trips");
+  after(() => purgeStorageTrash(supabase));
   return { ok: true, snapshot };
 }
 

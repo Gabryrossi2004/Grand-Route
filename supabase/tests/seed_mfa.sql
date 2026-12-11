@@ -40,7 +40,7 @@ grant usage on schema ttest to anon, authenticated;
 create or replace function ttest.visible(p_role text, p_claims text) returns table(tbl text, n text) language plpgsql as $$
 declare r record; v bigint;
 begin
-  for r in select 'public' s, c.relname t from pg_class c join pg_namespace ns on ns.oid=c.relnamespace where ns.nspname='public' and c.relkind in ('r','p') and c.relname <> 'security_settings'
+  for r in select 'public' s, c.relname t from pg_class c join pg_namespace ns on ns.oid=c.relnamespace where ns.nspname='public' and c.relkind in ('r','p') and c.relname not in ('security_settings', 'storage_trash')
            union all select 'storage','objects' order by 1,2 loop
     perform set_config('request.jwt.claims', p_claims, true);
     perform set_config('role', p_role, true);
@@ -57,3 +57,26 @@ end $$;
 -- factors: admin agency and the client have a second step
 insert into auth.mfa_factors (user_id, status) values ('aaaaaaaa-0000-0000-0000-000000000001','verified'),('cccccccc-0000-0000-0000-000000000001','verified')
   on conflict do nothing;
+
+-- Funzioni di supporto dei controlli
+create or replace function ttest.expect(p_ok boolean, p_desc text) returns void language plpgsql as $$
+begin
+  if not p_ok then raise exception 'FAIL  %', p_desc; end if;
+  raise notice 'PASS  %', p_desc;
+end $$;
+
+create or replace function ttest.as_user(p_sub text, p_aal text, p_sql text) returns text language plpgsql as $$
+declare v text;
+begin
+  perform set_config('request.jwt.claims', json_build_object('sub', p_sub, 'role', 'authenticated', 'aal', p_aal)::text, true);
+  perform set_config('role', 'authenticated', true);
+  begin
+    execute p_sql into v;
+    v := coalesce(nullif(v, ''), 'ok');
+  exception when others then
+    v := 'ERR: ' || sqlerrm;
+  end;
+  perform set_config('role', 'postgres', true);
+  return v;
+end $$;
+

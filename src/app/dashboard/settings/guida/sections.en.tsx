@@ -39,14 +39,16 @@ export const sections: Section[] = [
       },
       {
         id: "il-tuo-gestionale",
-        title: "Your workspace: compact view, menu and start page",
+        title: "Your workspace: compact view, menu, start page and language",
         body: (
           <>
             In <strong>Account → Colours and your workspace</strong> (or from Settings) everyone chooses for themselves, without
             changing anything for colleagues: the <strong>compact view</strong> (less white space, more rows per screen: you see it
             straight away in the preview), the <strong>order of the menu</strong> at the top (with the arrows; Account stays at the
             end) and the <strong>start page</strong>, the one that opens after you sign in (Home, Trips, Operations, Messages,
-            Clients or Mail). Press <strong>Save my settings</strong>.
+            Clients or Mail). Here you also choose the <strong>language</strong> of the workspace, Italian or English: it only
+            applies to you and follows you to another computer; in English you also get the automatic emails and notifications in
+            English. Trips and client documents keep their own language. Press <strong>Save my settings</strong>.
           </>
         ),
       },
@@ -415,6 +417,23 @@ export const sections: Section[] = [
         ),
         images: [{ src: "/guide/21-dashboard.png", caption: "The Home page with the statistics." }],
       },
+      {
+        id: "sconto-rotta",
+        title: "Route Discount and invitations",
+        body: (
+          <>
+            At the bottom of the Home page, after the calendar, and in <strong>Account → Route Discount and invitations</strong>{" "}
+            (owners only) you see the <strong>Route Discount</strong>: the more verified trips you have on Grand Route in the last
+            12 months, the bigger the discount on your plan (10% off from 5 trips, 20% from 15, 30% from 40). The discount will
+            apply once paid plans start: in the meantime trips are already being counted. A trip counts when the itinerary is{" "}
+            <strong>final</strong> and the client is back, the client has an account in the client area with an email address
+            different from yours, and there is independent confirmation (the client taps “Yes, I took the trip”, or a verified
+            supplier confirms a service ordered on Grand Route); at most 2 trips per client every 12 months. On the same page,
+            whoever opened the account finds <strong>Invite a colleague</strong>: 20% off for 3 months for you both, once they
+            are verified and start working.
+          </>
+        ),
+      },
     ],
   },
   {
@@ -531,9 +550,13 @@ export const sections: Section[] = [
           <>
             Your client signs in with their email and finds their trips, documents always available even offline, the weather
             and countdown, the <strong>SOS</strong> button with your emergency number, the chat with you and, during the trip, the{" "}
-            <strong>photo journal</strong> for each place. Their page also shows <strong>Your next trip</strong>: ideas,
-            curiosities, games and a button to ask you for a quote. From the client record you can see it all with{" "}
-            <strong>View as this client</strong>.
+            <strong>photo journal</strong> for each place. On their Home page they find <strong>To do before you go</strong>:
+            reminders based on the details they’ve already entered (a passport that expires too soon or is missing, an ID card that
+            expires before they’re back, entry permits such as ESTA or eTA, travel details still to complete when departure is less
+            than 45 days away). Their page also shows <strong>Your next trip</strong>: ideas, curiosities and games; the trips they
+            dream of are saved with the heart and stay on their phone only. From the client record you can see it all with{" "}
+            <strong>View as this client</strong>. Clients can also delete their account from “My account”: your client record
+            stays, unlinked.
           </>
         ),
       },
@@ -550,13 +573,29 @@ export const sections: Section[] = [
         ),
       },
       {
+        id: "documenti-clienti",
+        title: "Documents uploaded by clients (optional)",
+        body: (
+          <>
+            In <strong>Settings → Documents uploaded by clients</strong> (off by default) you let clients with an account upload,
+            under “Your travel details” in their area, a copy of their passport or ID card (PDF or photo, up to 8 files of 5 MB).
+            The file appears on that client’s record and only the client, you and your team can see it. Both you and the client can
+            delete it; deleting the client record also deletes the files. Grand Route hosts the files on your behalf: only ask for
+            what you need and delete the copies once the booking is closed.
+          </>
+        ),
+      },
+      {
         id: "richieste",
         title: "New requests and quotes",
         body: (
           <>
             On the <strong>Clients</strong> page you’ll find <strong>New requests</strong>: quotes requested by clients, referred
             friends and travellers who chose you from the showcase. With <strong>Make a client</strong> you create the record
-            and, if there’s an itinerary, it’s already among your trips.
+            and, if there’s an itinerary, it’s already among your trips. Client requests are serious ones: with{" "}
+            <strong>Voglio partire! Chiedi un preventivo</strong> (“I want to go! Ask for a quote”) the client must state the period (within 3 months, 3–6 or 6–12 months),
+            how many people and a rough budget per person; they can send at most 3 in 7 days, and not the same destination twice in
+            30 days.
           </>
         ),
       },
@@ -602,10 +641,15 @@ export const sections: Section[] = [
         title: "How it works",
         body: (
           <>
-            In <strong>Settings → Showcase for travellers</strong> (off by default) you write an introduction and choose the
-            countries you specialise in. A traveller who has put together an itinerary on their own can choose you and send it
-            over, giving consent to be contacted: the request arrives in <strong>Clients → New requests</strong> with a copy of
-            the itinerary already among your trips.
+            In <strong>Settings → Showcase for travellers</strong> (off by default) you write an introduction, choose the countries
+            you specialise in, your town and address, and upload a cover and up to 6 photos (if you don’t add any, we use the ones
+            from your Network showcase). Travellers find you under <strong>Agencies</strong> in their app, even before creating a
+            trip: they search by country (specialist agencies first) and by town. They can ask you for a quote with just the idea
+            (country, period, people and budget) or send you an itinerary they’ve put together themselves. The request can be{" "}
+            <strong>exclusive for 7 days</strong>: during that time no other agency receives it for the same destination; without
+            exclusivity it goes to at most 3 agencies. In <strong>Clients → New requests</strong> you see “Exclusive to you
+            until…” or “Also sent to N other agencies” (never which ones), and you get a notification. If there’s an itinerary, a
+            copy is already among your trips.
           </>
         ),
       },
@@ -897,6 +941,18 @@ export const sections: Section[] = [
             have any device, write to privacy@grandroute.it: once we’ve checked it’s you, we remove the second step from the
             account. It’s optional, but we recommend it for every agency because it protects client data (passports, contacts):
             before launch it will become compulsory for agencies.
+          </>
+        ),
+      },
+      {
+        id: "elimina-account",
+        title: "Deleting your account",
+        body: (
+          <>
+            Go to <strong>Account → Security &amp; sign-in → Delete my account</strong> (type DELETE to confirm). For
+            professionals it’s a <strong>request</strong>, which you can cancel: the Grand Route team completes it within 30
+            days. Clients, trips, suppliers and documents are deleted; orders, invoices and messages with partners remain, under
+            the name “Deleted account”, because your partners need them too. For clients and travellers deletion is immediate.
           </>
         ),
       },

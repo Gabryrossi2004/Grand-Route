@@ -12,6 +12,8 @@ export default function PhotoGallery({ photos }: { photos: { id: string; url: st
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [mounted, setMounted] = useState(false);
 
+  // la finestra delle foto si apre sopra la pagina (portal): esiste solo nel browser, dopo il primo disegno
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setMounted(true), []);
 
   useEffect(() => {

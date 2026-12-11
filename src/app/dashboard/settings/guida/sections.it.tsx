@@ -40,14 +40,16 @@ export const sections: Section[] = [
       },
       {
         id: "il-tuo-gestionale",
-        title: "Il tuo gestionale: vista compatta, menu e pagina di partenza",
+        title: "Il tuo gestionale: vista compatta, menu, pagina di partenza e lingua",
         body: (
           <>
             Da <strong>Account → Colori e il tuo gestionale</strong> (o da Impostazioni) ognuno sceglie per sé, senza cambiare nulla
             per i colleghi: la <strong>vista compatta</strong> (meno spazio vuoto, più righe per schermata: la vedi subito in anteprima),
             l&apos;<strong>ordine del menu</strong> in alto (con le frecce; Account resta in fondo) e la <strong>pagina di partenza</strong>,
-            cioè quella che si apre dopo l&apos;accesso (Home, Viaggi, Operativo, Messaggi, Clienti o Posta). Premi
-            <strong> Salva le mie scelte</strong>.
+            cioè quella che si apre dopo l&apos;accesso (Home, Viaggi, Operativo, Messaggi, Clienti o Posta). Qui scegli anche la{" "}
+            <strong>lingua</strong> del gestionale, italiano o inglese: vale solo per te e ti segue anche su un altro computer; in
+            inglese ricevi anche le email e le notifiche automatiche. I viaggi e i documenti per i clienti restano nella loro lingua.
+            Premi <strong>Salva le mie scelte</strong>.
           </>
         ),
       },
@@ -432,6 +434,22 @@ export const sections: Section[] = [
         ),
         images: [{ src: "/guide/21-dashboard.png", caption: "La Home del gestionale con le statistiche." }],
       },
+      {
+        id: "sconto-rotta",
+        title: "Sconto Rotta e inviti",
+        body: (
+          <>
+            In fondo alla Home, dopo il calendario, e da <strong>Account → Sconto Rotta e inviti</strong> (solo per i titolari) vedi
+            lo <strong>Sconto Rotta</strong>: più viaggi verificati hai su Grand Route negli ultimi 12 mesi, più sconto avrai sul
+            piano (−10% da 5 viaggi, −20% da 15, −30% da 40). Lo sconto si applicherà quando partiranno i piani a pagamento: intanto
+            i viaggi si contano già. Un viaggio conta quando l&apos;itinerario è <strong>finale</strong> e il cliente è rientrato,
+            il cliente ha un account nell&apos;area clienti con un&apos;email diversa dalla tua e c&apos;è una conferma indipendente
+            (il cliente tocca «Sì, ho fatto il viaggio», oppure un fornitore verificato conferma un servizio ordinato su Grand
+            Route); al massimo 2 viaggi per lo stesso cliente ogni 12 mesi. Dalla stessa pagina, chi ha aperto l&apos;account
+            trova <strong>Invita un collega</strong>: −20% per 3 mesi a te e a lui, quando è verificato e inizia a lavorare.
+          </>
+        ),
+      },
     ],
   },
   {
@@ -551,9 +569,13 @@ export const sections: Section[] = [
             Il cliente entra con la sua email e trova i suoi viaggi, i documenti sempre disponibili anche senza
             connessione, il meteo e il conto alla rovescia, il tasto <strong>SOS</strong> con il tuo numero di
             emergenza, la chat con te e, durante il viaggio, il <strong>diario con le foto</strong> per ogni luogo.
-            Nella sua pagina compare anche <strong>Il tuo prossimo viaggio</strong>: idee, curiosità, giochi e un
-            pulsante per chiederti un preventivo. Dalla scheda del cliente puoi vedere tutto con{" "}
-            <strong>Vedi come questo cliente</strong>.
+            Nella sua Home trova <strong>Da fare prima di partire</strong>: promemoria ricavati dai dati che ha già inserito
+            (passaporto che scade troppo presto o mancante, carta d&apos;identità che scade prima del rientro, permessi
+            d&apos;ingresso come ESTA o eTA, dati di viaggio da completare quando mancano meno di 45 giorni). Nella sua pagina
+            compare anche <strong>Il tuo prossimo viaggio</strong>: idee, curiosità e giochi; i viaggi che sogna li salva con il
+            cuoricino, e restano solo sul suo telefono. Dalla scheda del cliente puoi vedere tutto con{" "}
+            <strong>Vedi come questo cliente</strong>. Il cliente può anche eliminare il suo account da «Il mio account»: la tua
+            scheda cliente resta, scollegata.
           </>
         ),
       },
@@ -570,6 +592,19 @@ export const sections: Section[] = [
         ),
       },
       {
+        id: "documenti-clienti",
+        title: "Documenti caricati dai clienti (facoltativo)",
+        body: (
+          <>
+            Da <strong>Impostazioni → Documenti caricati dai clienti</strong> (spento di base) permetti ai clienti con un account
+            di caricare dalla loro area, in «I tuoi dati di viaggio», una copia del passaporto o della carta d&apos;identità (PDF o
+            foto, fino a 8 file da 5 MB). Il file compare nella scheda di quel cliente e lo vedete solo il cliente, tu e il tuo
+            team. Potete eliminarlo sia tu sia il cliente; eliminando la scheda cliente si cancellano anche i file. Grand Route
+            ospita i file per tuo conto: chiedi solo ciò che ti serve e cancella le copie a pratica chiusa.
+          </>
+        ),
+      },
+      {
         id: "richieste",
         title: "Nuove richieste e preventivi",
         body: (
@@ -577,7 +612,9 @@ export const sections: Section[] = [
             Nella pagina <strong>Clienti</strong> trovi <strong>Nuove richieste</strong>: i preventivi
             chiesti dai clienti, gli amici presentati e i viaggiatori che ti hanno scelto dalla vetrina. Con{" "}
             <strong>Diventa cliente</strong> crei la scheda e, se c&apos;è un itinerario, lo ritrovi già tra i tuoi
-            viaggi.
+            viaggi. Le richieste dei clienti sono serie: con <strong>Voglio partire! Chiedi un preventivo</strong> il cliente deve
+            indicare il periodo (entro 3 mesi, 3–6 o 6–12 mesi), quante persone e la spesa indicativa a persona; può mandarne al
+            massimo 3 in 7 giorni e non la stessa meta due volte in 30 giorni.
           </>
         ),
       },
@@ -624,10 +661,15 @@ export const sections: Section[] = [
         title: "Come funziona",
         body: (
           <>
-            Da <strong>Impostazioni → Vetrina per i viaggiatori</strong> (spenta di base) scrivi una presentazione e
-            indichi i paesi in cui sei specializzata. Un viaggiatore che ha preparato un itinerario da solo può
-            sceglierti e mandartelo, dandoti il consenso a contattarlo: la richiesta arriva in{" "}
-            <strong>Clienti → Nuove richieste</strong> con una copia dell&apos;itinerario già tra i tuoi viaggi.
+            Da <strong>Impostazioni → Vetrina per i viaggiatori</strong> (spenta di base) scrivi una presentazione, indichi i paesi
+            in cui sei specializzata, la città e l&apos;indirizzo, e carichi una copertina e fino a 6 foto (se non ne metti, si usano
+            quelle della tua vetrina nella Rete). I viaggiatori ti trovano nella voce <strong>Agenzie</strong> della loro app,
+            anche prima di creare un viaggio: cercano per paese (prima le agenzie specializzate) e per città. Possono chiederti un
+            preventivo con la sola idea (paese, periodo, persone e spesa) o mandarti un itinerario preparato da soli. La richiesta
+            può essere <strong>in esclusiva per 7 giorni</strong>: in quel periodo nessun&apos;altra agenzia la riceve per la stessa
+            meta; senza esclusiva arriva al massimo a 3 agenzie. In <strong>Clienti → Nuove richieste</strong> vedi «In esclusiva
+            per voi fino al…» oppure «Mandata anche ad altre N agenzie» (mai quali), e ricevi una notifica. Se c&apos;è un
+            itinerario, ne trovi una copia già tra i tuoi viaggi.
           </>
         ),
       },
@@ -913,6 +955,18 @@ export const sections: Section[] = [
             comunque. Se non hai più nessun dispositivo, scrivi a privacy@grandroute.it: dopo aver verificato che sei tu,
             togliamo il secondo passaggio dall&apos;account. È facoltativa, ma la consigliamo a tutte le agenzie perché
             protegge i dati dei clienti (passaporti, contatti): prima del lancio diventerà obbligatoria per le agenzie.
+          </>
+        ),
+      },
+      {
+        id: "elimina-account",
+        title: "Eliminare l'account",
+        body: (
+          <>
+            Da <strong>Account → Sicurezza e accesso → Elimina l&apos;account</strong> (scrivendo ELIMINA per conferma). Per i
+            professionisti è una <strong>richiesta</strong>, che puoi annullare: il team di Grand Route la chiude entro 30 giorni.
+            Clienti, viaggi, fornitori e documenti vengono cancellati; ordini, fatture e messaggi con i partner restano, con il
+            nome «Account eliminato», perché servono anche a loro. Per clienti e viaggiatori l&apos;eliminazione è immediata.
           </>
         ),
       },
