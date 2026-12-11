@@ -5,6 +5,7 @@ import { reserveAiCall, MAX_DRAFT_CHARS, tooLongMessage } from "@/lib/aiQuota";
 import { loadAiRules } from "@/lib/aiRulesServer";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { autoImportOnFinal, type AutoImportResult } from "@/lib/actions/opsSheet";
 import { generatePublicSlug } from "@/lib/slug";
@@ -19,6 +20,7 @@ import {
 import { generateItineraryFromDraft } from "@/lib/itineraryAi";
 import { draftFilesFrom, readDraftFiles } from "@/lib/draftFiles";
 import { companyIdOf } from "@/lib/team";
+import { purgeStorageTrash, tripFilePaths } from "@/lib/storageCleanup";
 import type {
   Activity,
   ActivityType,
@@ -322,6 +324,8 @@ export async function deleteTrip(tripId: string): Promise<{ error: string } | un
     return { error: await serverErr("Sessione scaduta: ricarica la pagina ed effettua di nuovo l'accesso.") };
   }
 
+  // i file del viaggio (documenti, foto, copertina) si leggono prima: dopo l'eliminazione si tolgono anche dallo spazio file
+  const files = await tripFilePaths(supabase, tripId);
   const { error, count } = await supabase
     .from("trips")
     .delete({ count: "exact" })
@@ -335,6 +339,7 @@ export async function deleteTrip(tripId: string): Promise<{ error: string } | un
       error: await serverErr("Il viaggio non risulta eliminabile da questo account (non ne sei il proprietario o non esiste più)."),
     };
   }
+  after(() => purgeStorageTrash(supabase, files));
 
   revalidatePath("/dashboard/trips");
   redirect("/dashboard/trips");
@@ -356,6 +361,7 @@ export async function deleteTripVariant(
     return { error: await serverErr("Sessione scaduta: ricarica la pagina ed effettua di nuovo l'accesso.") };
   }
 
+  const files = await tripFilePaths(supabase, variantId);
   const { error, count } = await supabase.from("trips").delete({ count: "exact" }).eq("id", variantId);
 
   if (error) {
@@ -366,6 +372,7 @@ export async function deleteTripVariant(
       error: await serverErr("La variante non risulta eliminabile da questo account (non ne sei il proprietario o non esiste più)."),
     };
   }
+  after(() => purgeStorageTrash(supabase, files));
 
   revalidatePath(`/dashboard/trips/${currentTripId}`);
   revalidatePath("/dashboard/trips");

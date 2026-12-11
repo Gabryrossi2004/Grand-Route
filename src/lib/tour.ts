@@ -385,6 +385,7 @@ export const agencyTourSteps = (name?: string): TourStep[] => [
       "Termini e Condizioni standard e il numero di emergenza per il tasto SOS.",
       "Messaggi automatici ai clienti e programma fedeltà con offerte riservate.",
       "Le scelte su di me: costume, dimensioni e quanto posso lavorare ogni giorno.",
+      "Da Account: le funzioni che usi (agenzia o tour operator), il tema dei colori e, solo per te, vista compatta, menu, pagina di partenza e lingua.",
     ],
   },
   {

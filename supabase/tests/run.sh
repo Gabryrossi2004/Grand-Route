@@ -1,0 +1,31 @@
+#!/bin/bash
+# Test delle regole del database: itinerari più veloci (0095) e pulizia dei file (0096).
+# Serve un PostgreSQL locale (16 o più) raggiungibile con psql: variabili PGHOST, PGUSER, PGPASSWORD come al solito.
+# Crea due database usa e getta: grold (migrazioni fino alla 0094) e grnew (tutte), con gli stessi dati di prova,
+# e controlla che:
+#   - ogni utente veda esattamente quello che vedeva prima (regole riscritte dalla 0095);
+#   - la pulizia dei file tolga solo i file che non servono più a nessuno.
+# La misura dei tempi degli itinerari con tanti dati è a parte: supabase/tests/perf_itinerary.sh
+# Uso: supabase/tests/run.sh
+set -eo pipefail
+cd "$(dirname "$0")"
+: "${PGHOST:=localhost}" "${PGUSER:=postgres}"; export PGHOST PGUSER
+MIG=../migrations
+build() { # nome, ultima migrazione inclusa
+  psql -qc "drop database if exists $1" -c "create database $1" >/dev/null
+  psql -d "$1" -q -v ON_ERROR_STOP=1 -f supabase_stub.sql >/dev/null 2>&1
+  for f in $MIG/*.sql; do
+    [[ "$(basename "$f")" > "$2" ]] && continue
+    psql -d "$1" -q -v ON_ERROR_STOP=1 -f "$f" >/tmp/gr-mig.log 2>&1 || { echo "Migrazione fallita: $f"; tail -5 /tmp/gr-mig.log; exit 1; }
+  done
+  psql -d "$1" -q -f seed_mfa.sql >/tmp/gr-seed.log 2>&1 || { echo "Dati di prova falliti su $1"; tail -5 /tmp/gr-seed.log; exit 1; }
+}
+echo "Preparo i database di prova…"
+build grold 0094_zzz
+build grnew 9999
+echo "== Prima e dopo, tabella per tabella"
+bash compare_before_after.sh
+echo "== Pulizia dei file (0096)"
+psql -d grnew -q -v ON_ERROR_STOP=1 -f storage_cleanup_checks.sql 2>&1 | sed 's/^psql:[^ ]* NOTICE:  //' | grep -v '^$\|skipping'
+psql -qc "drop database grold" -c "drop database grnew" >/dev/null
+echo "Fatto: tutti i test superati."

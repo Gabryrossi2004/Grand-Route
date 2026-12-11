@@ -149,6 +149,8 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
   useEffect(() => {
     try {
       const saved = JSON.parse(window.localStorage.getItem(WIDTHS_KEY) ?? "null") as Widths | null;
+      // dati che esistono solo nel browser: si leggono dopo il primo disegno per non avere differenze con la pagina del server
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (saved) setWidths((cur) => ({ ...cur, ...Object.fromEntries(Object.entries(saved).filter(([k, v]) => k in cur && Number.isFinite(v)).map(([k, v]) => [k, Math.min(MAX_COL, Math.max(MIN_COL, v))])) }));
     } catch {
       // senza memoria del browser si parte dalle larghezze standard

@@ -23,6 +23,8 @@ export default function ClientDocuments({ documents }: { documents: ClientDoc[] 
   const [supported, setSupported] = useState(false);
 
   useEffect(() => {
+    // dati che esistono solo nel browser: si leggono dopo il primo disegno per non avere differenze con la pagina del server
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSupported(offlineSupported());
     setSaved(Object.fromEntries(Object.keys(listOfflineDocs()).map((id) => [id, true as const])));
   }, []);

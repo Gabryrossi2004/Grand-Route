@@ -243,6 +243,7 @@ export const tourStepsEn = (name?: string): Record<string, StepText> => ({
       "Standard Terms and Conditions and the emergency number for the SOS button.",
       "Automatic messages to clients and a loyalty programme with exclusive offers.",
       "Settings about me: outfit, size and how much I can work each day.",
+      "From Account: the features you use (agency or tour operator), the colour theme and, just for you, compact view, menu, start page and language.",
     ],
   },
   help: {

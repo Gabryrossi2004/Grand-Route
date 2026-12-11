@@ -648,6 +648,8 @@ function DayPanel({
   // prima volta), lasciando intatto il comportamento desktop.
   useEffect(() => {
     if (typeof window !== "undefined" && window.innerWidth < 640) {
+      // dati che esistono solo nel browser: si leggono dopo il primo disegno per non avere differenze con la pagina del server
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCollapsedIds(new Set(sortedActivities.map((activity) => activity.id)));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

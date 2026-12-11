@@ -25,11 +25,13 @@ export default function TripTitleEditor({
   const inputRef = useRef<HTMLInputElement>(null);
   const { setTrip } = useZefiroStyle();
 
-  // Se il titolo cambia dal server (o da un'altra scheda) lo riallineiamo
-  useEffect(() => {
+  // Se il titolo cambia dal server (o da un'altra scheda) lo riallineiamo, già nello stesso disegno
+  const [serverTitle, setServerTitle] = useState(title);
+  if (title !== serverTitle) {
+    setServerTitle(title);
     setShown(title);
     setValue(title);
-  }, [title]);
+  }
 
   useEffect(() => {
     if (isEditing) {
