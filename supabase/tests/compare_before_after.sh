@@ -5,6 +5,11 @@ A=aaaaaaaa-0000-0000-0000-000000000001; C=cccccccc-0000-0000-0000-000000000001; 
 fail=0
 q(){ psql -d $1 -At -c "select tbl||' '||n from ttest.visible('$2','$3')"; }
 cl(){ echo "{\"sub\":\"$1\",\"role\":\"authenticated\",\"aal\":\"$2\"}"; }
+# 0098: chi non è l'agenzia né il cliente non legge più la riga dei viaggi pubblicati e il profilo intero dell'agenzia;
+# per loro quelle due tabelle si controllano a parte (public_trip_checks.sql), qui si confronta il resto.
+PUB='^public\.(trips|profiles) '
+check_same_pub(){ # desc role claims
+  if diff <(q grold "$2" "$3" | grep -Ev "$PUB") <(q grnew "$2" "$3" | grep -Ev "$PUB") >/tmp/d.txt; then echo "PASS  $1: tutto come prima (viaggi e profili a parte)"; else echo "FAIL  $1"; cat /tmp/d.txt; fail=1; fi; }
 check_same(){ # desc role claims
   if diff <(q grold "$2" "$3") <(q grnew "$2" "$3") >/tmp/d.txt; then echo "PASS  $1: tutto come prima ($(q grnew "$2" "$3" | awk '$2!="0"&&$2!="ERR"' | wc -l) tabelle con dati visibili)"; else echo "FAIL  $1"; cat /tmp/d.txt; fail=1; fi; }
 check_none(){ # desc role claims
@@ -17,14 +22,14 @@ check_none "Agenzia CON secondo passaggio, solo password (aal1)" authenticated "
 check_same "Agenzia CON secondo passaggio, dopo il codice (aal2)" authenticated "$(cl $A aal2)"
 check_none "Cliente CON secondo passaggio, solo password" authenticated "$(cl $C aal1)"
 check_same "Cliente CON secondo passaggio, dopo il codice" authenticated "$(cl $C aal2)"
-check_same "Agenzia SENZA secondo passaggio" authenticated "$(cl $E aal1)"
-check_same "Viaggiatore SENZA secondo passaggio" authenticated "$(cl $D aal1)"
-check_same "Visitatore non collegato" anon '{"role":"anon"}'
+check_same_pub "Agenzia SENZA secondo passaggio" authenticated "$(cl $E aal1)"
+check_same_pub "Viaggiatore SENZA secondo passaggio" authenticated "$(cl $D aal1)"
+check_same_pub "Visitatore non collegato" anon '{"role":"anon"}'
 check_same "Server con chiave di servizio" service_role '{"role":"service_role"}'
 echo "== Interruttore professionisti ACCESO"
 psql -d grnew -qc "update public.security_settings set mfa_required_pro=true"
 check_none "Agenzia SENZA secondo passaggio, obbligatorio" authenticated "$(cl $E aal1)"
-check_same "Viaggiatore SENZA secondo passaggio (non è un professionista)" authenticated "$(cl $D aal1)"
+check_same_pub "Viaggiatore SENZA secondo passaggio (non è un professionista)" authenticated "$(cl $D aal1)"
 check_same "Agenzia CON secondo passaggio, dopo il codice" authenticated "$(cl $A aal2)"
 psql -d grnew -qc "update public.security_settings set mfa_required_pro=false"
 exit $fail

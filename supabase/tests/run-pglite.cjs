@@ -45,11 +45,22 @@ async function runFile(db, f) {
   const old = await build("0094_zzz");
   const neu = await build("9999");
   const has2fa = (await neu.query("select to_regprocedure('public.mfa_ok()') is not null as ok")).rows[0].ok;
-  const same = async (desc, role, claims) => {
+  // has0098: chi non è l'agenzia né il cliente non legge più la riga dei viaggi pubblicati e il profilo intero
+  // dell'agenzia (0098): per loro quelle due tabelle possono solo scendere.
+  const has0098 = (await neu.query("select to_regprocedure('public.public_trip(text)') is not null as ok")).rows[0].ok;
+  const same = async (desc, role, claims, mayShrink = []) => {
     const a = await visible(old, role, claims), b = await visible(neu, role, claims);
-    if (a === b) say(true, `${desc}: tutto come prima (${withData(b).length} tabelle con dati visibili)`);
-    else { say(false, desc); const al = a.split("\n"), bl = b.split("\n"); al.forEach((l, i) => { if (l !== bl[i]) console.log("   prima " + l + "  dopo " + bl[i]); }); }
+    const al = a.split("\n"), bl = b.split("\n");
+    const bad = al.map((l, i) => [l, bl[i]]).filter(([x, y]) => {
+      if (x === y) return false;
+      const [tx, nx] = x.split(" "), [ty, ny] = y.split(" ");
+      return !(has0098 && tx === ty && mayShrink.includes(tx) && +ny <= +nx);
+    });
+    const shrunk = al.filter((l, i) => l !== bl[i]).length - bad.length;
+    if (!bad.length) say(true, `${desc}: tutto come prima (${withData(b).length} tabelle con dati visibili)` + (shrunk ? `, ${shrunk} con meno righe per la 0098` : ""));
+    else { say(false, desc); bad.forEach(([x, y]) => console.log("   prima " + x + "  dopo " + y)); }
   };
+  const PUB = ["public.trips", "public.profiles"];
   const none = async (desc, role, claims) => {
     const before = withData(await visible(old, role, claims)).length;
     const leak = withData(await visible(neu, role, claims));
@@ -66,18 +77,22 @@ async function runFile(db, f) {
     await same("Agenzia (amministratore)", "authenticated", cl(A, "aal2"));
     await same("Cliente con il suo viaggio", "authenticated", cl(C, "aal2"));
   }
-  await same("Agenzia SENZA secondo passaggio", "authenticated", cl(E, "aal1"));
-  await same("Viaggiatore SENZA secondo passaggio", "authenticated", cl(D, "aal1"));
-  await same("Visitatore non collegato", "anon", JSON.stringify({ role: "anon" }));
+  await same("Agenzia SENZA secondo passaggio", "authenticated", cl(E, "aal1"), PUB);
+  await same("Viaggiatore SENZA secondo passaggio", "authenticated", cl(D, "aal1"), PUB);
+  await same("Visitatore non collegato", "anon", JSON.stringify({ role: "anon" }), PUB);
   await same("Server con chiave di servizio", "service_role", JSON.stringify({ role: "service_role" }));
   if (has2fa) {
     await neu.exec("update public.security_settings set mfa_required_pro = true");
     await none("Agenzia SENZA secondo passaggio, obbligatorio", "authenticated", cl(E, "aal1"));
-    await same("Viaggiatore SENZA secondo passaggio (non è un professionista)", "authenticated", cl(D, "aal1"));
+    await same("Viaggiatore SENZA secondo passaggio (non è un professionista)", "authenticated", cl(D, "aal1"), PUB);
     await same("Agenzia CON secondo passaggio, dopo il codice", "authenticated", cl(A, "aal2"));
     await neu.exec("update public.security_settings set mfa_required_pro = false");
     console.log("== Controlli puntuali (verifica in due passaggi)");
     await runFile(neu, "mfa_aal2_checks.sql");
+  }
+  if (has0098) {
+    console.log("== Pagina pubblica del viaggio (0098)");
+    await runFile(neu, "public_trip_checks.sql");
   }
   console.log("== Pulizia dei file");
   await runFile(neu, "storage_cleanup_checks.sql");
