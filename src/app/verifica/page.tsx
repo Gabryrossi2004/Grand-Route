@@ -39,7 +39,7 @@ export default async function VerifyPage({ searchParams }: { searchParams: Promi
       <p className="mb-6 text-sm text-slate-500">
         {t("verifyIntro")}
       </p>
-      <VerifyForm dest={dest} door={porta} />
+      <VerifyForm dest={dest} door={porta} next={next} />
     </AuthShell>
     </I18nProvider>
   );

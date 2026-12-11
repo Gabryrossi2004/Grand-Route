@@ -4,12 +4,13 @@ import { Activity, BadgeCheck, ClipboardList, UserX, Flag, Sparkles, Users, Mess
 import { createClient } from "@/lib/supabase/server";
 import { ASSISTANT_NAME } from "@/lib/assistant";
 import { BUSINESS_KINDS } from "@/lib/network/kinds";
-import { createDemoData, removeDemoData } from "@/lib/actions/admin";
+import { createDemoData, removeDemoData, setMfaRequiredPro } from "@/lib/actions/admin";
 import { getProTexts } from "@/lib/i18n/server";
 import { kindLabelIn } from "@/lib/network/kinds.texts";
 import { ADMIN_TEXTS } from "./admin.texts";
 
 type Overview = Record<string, number>;
+type GuardStatus = { pre_request: boolean; pros_required: boolean; tables: number; tables_missing: number; storage: boolean };
 
 function Card({ href, icon, title, text, badge }: { href: string; icon: React.ReactNode; title: string; text: string; badge?: number }) {
   return (
@@ -32,13 +33,17 @@ export default async function AdminHome() {
   const { data: isAdmin } = await supabase.rpc("is_platform_admin");
   if (!isAdmin) notFound();
   const { t, lang } = await getProTexts(ADMIN_TEXTS);
-  const [{ data }, { data: demoData, error: demoError }, { count: pending }, { count: helpWaiting }, { count: deletions }] = await Promise.all([
+  const [{ data }, { data: demoData, error: demoError }, { count: pending }, { count: helpWaiting }, { count: deletions }, { data: guardData }] = await Promise.all([
     supabase.rpc("admin_overview"),
     supabase.rpc("admin_demo_count"),
     supabase.from("network_profiles").select("user_id", { count: "exact", head: true }).eq("status", "in_verifica"),
     supabase.from("help_questions").select("id", { count: "exact", head: true }).eq("status", "in_attesa"),
     supabase.from("account_deletion_requests").select("user_id", { count: "exact", head: true }).eq("status", "in_attesa"),
+    supabase.rpc("mfa_guard_status"),
   ]);
+  // regola del database sul secondo passaggio (migrazione 0097); senza la migrazione: null
+  const guard = (guardData ?? null) as GuardStatus | null;
+  const siteRequires = process.env.MFA_REQUIRED_PRO === "1";
   const ov = (data ?? null) as Overview | null;
   const demo = typeof demoData === "number" ? demoData : 0;
 
@@ -70,6 +75,31 @@ export default async function AdminHome() {
           <li>
             <strong>{t("pre2a")}</strong>
             {t("pre2b")}
+            <ul className="mt-1.5 list-disc space-y-1 pl-5">
+              {!guard ? (
+                <li>{t("dbMissing")}</li>
+              ) : (
+                <>
+                  <li>{t("dbInstalled", { n: guard.tables - guard.tables_missing })}</li>
+                  <li className={guard.pre_request ? "" : "font-semibold text-[#b0413e]"}>{guard.pre_request ? t("dbApiOk") : t("dbApiMissing")}</li>
+                  {guard.tables_missing > 0 && <li className="font-semibold text-[#b0413e]">{t("dbTablesMissing", { n: guard.tables_missing })}</li>}
+                  <li>
+                    {guard.pros_required ? t("dbProsOn") : t("dbProsOff")}{" "}
+                    {siteRequires || guard.pros_required ? (
+                      <form action={setMfaRequiredPro} className="mt-1 inline-block">
+                        <input type="hidden" name="on" value={guard.pros_required ? "0" : "1"} />
+                        <button className="rounded-full bg-gr-primary px-3 py-1 text-xs font-semibold text-white">
+                          {guard.pros_required ? t("dbProsTurnOff") : t("dbProsTurnOn")}
+                        </button>
+                      </form>
+                    ) : (
+                      <span className="text-amber-950/80">{t("dbProsWaitVercel")}</span>
+                    )}
+                  </li>
+                  {siteRequires && !guard.pros_required && <li className="font-semibold text-[#b0413e]">{t("dbProsMismatch")}</li>}
+                </>
+              )}
+            </ul>
           </li>
           <li>{t("pre3", { var: "MFA_REQUIRED_PRO", val: "1" })}</li>
           <li>{t("pre4")}</li>

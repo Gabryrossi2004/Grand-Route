@@ -7,7 +7,7 @@ import { ADMIN_TEXTS } from "../admin.texts";
 
 type Row = { id: number; admin_label: string; action: string; target_id: string | null; target_label: string | null; detail: string | null; created_at: string };
 
-const ACTIONS = ["sospendi", "riattiva", "reset_2fa", "invito_crea", "invito_revoca", "solo_invito", "demo_crea", "demo_rimuovi", "chiudi_account"] as const;
+const ACTIONS = ["sospendi", "riattiva", "reset_2fa", "invito_crea", "invito_revoca", "solo_invito", "demo_crea", "demo_rimuovi", "chiudi_account", "mfa_pro_on", "mfa_pro_off"] as const;
 
 // Registro delle azioni degli amministratori: chi ha fatto cosa e quando
 export default async function AdminLog() {

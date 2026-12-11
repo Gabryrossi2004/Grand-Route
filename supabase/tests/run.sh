@@ -1,9 +1,11 @@
 #!/bin/bash
-# Test delle regole del database: itinerari più veloci (0095) e pulizia dei file (0096).
+# Test delle regole del database: itinerari più veloci (0095), pulizia dei file (0096), verifica in due passaggi (0097).
 # Serve un PostgreSQL locale (16 o più) raggiungibile con psql: variabili PGHOST, PGUSER, PGPASSWORD come al solito.
 # Crea due database usa e getta: grold (migrazioni fino alla 0094) e grnew (tutte), con gli stessi dati di prova,
 # e controlla che:
-#   - ogni utente veda esattamente quello che vedeva prima (regole riscritte dalla 0095);
+#   - chi ha il secondo passaggio attivo ma ha scritto solo la password non veda né cambi nessun dato;
+#   - dopo il codice, e per chi non ha il secondo passaggio, si veda esattamente quello che si vedeva prima
+#     (vale anche per le regole riscritte dalla 0095);
 #   - la pulizia dei file tolga solo i file che non servono più a nessuno.
 # La misura dei tempi degli itinerari con tanti dati è a parte: supabase/tests/perf_itinerary.sh
 # Uso: supabase/tests/run.sh
@@ -25,6 +27,8 @@ build grold 0094_zzz
 build grnew 9999
 echo "== Prima e dopo, tabella per tabella"
 bash compare_before_after.sh
+echo "== Controlli puntuali (0097)"
+psql -d grnew -q -v ON_ERROR_STOP=1 -f mfa_aal2_checks.sql 2>&1 | sed 's/^psql:[^ ]* NOTICE:  //' | grep -v '^$'
 echo "== Pulizia dei file (0096)"
 psql -d grnew -q -v ON_ERROR_STOP=1 -f storage_cleanup_checks.sql 2>&1 | sed 's/^psql:[^ ]* NOTICE:  //' | grep -v '^$\|skipping'
 psql -qc "drop database grold" -c "drop database grnew" >/dev/null
