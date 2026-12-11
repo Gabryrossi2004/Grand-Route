@@ -255,6 +255,20 @@ export const sections: Section[] = [
           </>
         ),
       },
+      {
+        id: "mappa-percorso",
+        title: "La mappa del percorso",
+        body: (
+          <>
+            Sopra l&apos;itinerario c&apos;è il tasto <strong>Mappa del percorso</strong>: apre una mappa con le
+            tappe del viaggio numerate nell&apos;ordine dei giorni e unite da una linea; toccando un numero vedi la
+            località e i giorni che ci si passa. Le tappe si ricavano da soli dai <strong>titoli dei giorni</strong>{" "}
+            («Arrivo a Kyoto») e dal <strong>luogo delle attività</strong> (gli alloggi per primi): se una città
+            manca, scrivila lì. La stessa mappa la vede il cliente nella sua area e chiunque apra il link pubblico
+            del viaggio, con il colore della tua agenzia.
+          </>
+        ),
+      },
     ],
   },
   {

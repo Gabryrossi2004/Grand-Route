@@ -247,6 +247,19 @@ export const sections: Section[] = [
           </>
         ),
       },
+      {
+        id: "mappa-percorso",
+        title: "The route map",
+        body: (
+          <>
+            Above the itinerary there’s a <strong>Route map</strong> button: it opens a map with the trip’s stops numbered
+            in day order and joined by a line; tap a number to see the place and the days spent there. Stops are worked out
+            automatically from the <strong>day titles</strong> (“Arrival in Kyoto”) and the <strong>activities’ location</strong>{" "}
+            (accommodation first): if a city is missing, add it there. Your client sees the same map in their area, and so
+            does anyone who opens the trip’s public link, in your agency’s colour.
+          </>
+        ),
+      },
     ],
   },
   {

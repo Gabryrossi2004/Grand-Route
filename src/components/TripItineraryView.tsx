@@ -10,6 +10,7 @@ import PhotoGallery from "@/components/PhotoGallery";
 import { darkenForWhiteText, sanitizeHex } from "@/lib/brandColor";
 import Image from "next/image";
 import PrintButton from "@/components/PrintButton";
+import TripRouteMap from "@/components/routeMap/TripRouteMap";
 import { getT } from "@/lib/i18n/server";
 import { activityLabel, detailLabel, type Lang, type TKey, type Vars } from "@/lib/i18n";
 
@@ -134,6 +135,12 @@ export default async function TripItineraryView({
         )}
 
         {days.length === 0 && <p className="theme-muted">{t("trip.soon")}</p>}
+
+        {days.length > 0 && (
+          <div className="mb-6">
+            <TripRouteMap tripId={trip.id} destination={trip.destination} color={brand ?? undefined} />
+          </div>
+        )}
 
         {days.length > 0 && (
           <section className="theme-card mb-10 p-5">
