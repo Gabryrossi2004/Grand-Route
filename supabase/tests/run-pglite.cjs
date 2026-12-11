@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- script Node a sé (CommonJS), fuori dall'app */
 // Stessi test di run.sh, senza un PostgreSQL installato: usa PGlite (PostgreSQL in WebAssembly, dentro Node).
 // Serve solo quando psql non è disponibile. Preparazione (una volta, fuori dal progetto):
 //   npm i --prefix /tmp/pglite @electric-sql/pglite
