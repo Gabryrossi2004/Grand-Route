@@ -91,12 +91,3 @@ export async function setSignupInviteOnly(formData: FormData): Promise<void> {
   revalidatePath("/dashboard/admin/inviti");
   revalidatePath("/signup");
 }
-
-// Obbligo del secondo passaggio per i professionisti nel database (migrazione 0095). Va acceso insieme a MFA_REQUIRED_PRO=1
-// su Vercel: lo controlla il database (solo amministratori, dopo il codice) e lo scrive nel registro delle azioni.
-export async function setMfaRequiredPro(formData: FormData): Promise<void> {
-  const supabase = await createClient();
-  const on = String(formData.get("on") ?? "") === "1";
-  await supabase.rpc("admin_set_mfa_required_pro", { p_on: on });
-  revalidatePath("/dashboard/admin");
-}

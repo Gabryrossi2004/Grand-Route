@@ -1,4 +1,4 @@
--- 0096 — Itinerari più veloci: regole del database su giorni, attività e foto senza «scatole cinesi»
+-- 0095 — Itinerari più veloci: regole del database su giorni, attività e foto senza «scatole cinesi»
 --
 -- Il problema: le regole di lettura di trip_days, activities e activity_photos controllavano il viaggio con una
 -- sotto-domanda (EXISTS … JOIN trips …). Ogni tabella della sotto-domanda ha a sua volta le sue regole, che il database

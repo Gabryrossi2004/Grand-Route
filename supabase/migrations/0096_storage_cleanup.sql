@@ -1,4 +1,4 @@
--- 0097 — Pulizia dei file di viaggi e attività eliminati
+-- 0096 — Pulizia dei file di viaggi e attività eliminati
 --
 -- Prima: eliminando un viaggio (o un giorno, un'attività) il database cancellava le righe collegate — documenti,
 -- foto delle attività, copertina — ma i FILE restavano nello spazio di Supabase Storage, occupato e pagato per sempre.
@@ -145,6 +145,3 @@ revoke all on function public.my_storage_trash(integer, text[]) from public, ano
 revoke all on function public.my_storage_trash_done(bigint[]) from public, anon;
 grant execute on function public.my_storage_trash(integer, text[]) to authenticated;
 grant execute on function public.my_storage_trash_done(bigint[]) to authenticated;
-
--- Tabella nuova: anche lei sotto la regola della verifica in due passaggi (0095)
-select public.mfa_apply_rule();

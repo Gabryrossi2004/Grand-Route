@@ -1,5 +1,5 @@
 \set ON_ERROR_STOP 1
--- Controlli della pulizia dei file (0097)
+-- Controlli della pulizia dei file (0096)
 do $$
 declare A text := 'aaaaaaaa-0000-0000-0000-000000000001'; r text; n int;
 begin

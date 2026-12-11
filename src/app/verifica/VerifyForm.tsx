@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { completeLogin, leaveVerify } from "./actions";
+import { leaveVerify } from "./actions";
 import { cleanCode } from "@/lib/mfa";
 import { verifyAnyDevice } from "@/lib/mfaClient";
 import { useTexts } from "@/components/I18nProvider";
@@ -11,9 +11,8 @@ const field =
   "w-full rounded-lg border border-slate-300 px-3 py-3 text-center text-2xl font-semibold tracking-[0.4em] text-slate-900 outline-none transition focus:border-gr-accent focus:ring-2 focus:ring-gr-sand";
 
 
-// Il codice si controlla dal browser (vedi src/lib/mfaClient.ts). Poi il server finisce l'accesso (completeLogin: profilo,
-// inviti, porta giusta) e dice dove andare; «dest» resta come riserva se quel passo non risponde.
-export default function VerifyForm({ dest, door, next }: { dest: string; door: string; next: string }) {
+// Il codice si controlla dal browser (vedi src/lib/mfaClient.ts); «dest» è la pagina dove andare dopo.
+export default function VerifyForm({ dest, door }: { dest: string; door: string }) {
   const t = useTexts(AUTH_TEXTS);
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
@@ -27,19 +26,7 @@ export default function VerifyForm({ dest, door, next }: { dest: string; door: s
     setError("");
     const result = await verifyAnyDevice(code);
     if (result.ok) {
-      let to = dest;
-      try {
-        const outcome = await completeLogin(door, next);
-        if ("error" in outcome) {
-          setError(outcome.error);
-          setPending(false);
-          return;
-        }
-        to = outcome.to;
-      } catch {
-        /* si va comunque alla pagina prevista */
-      }
-      window.location.assign(to); // ricarico la pagina: il server legge la sessione appena rinnovata
+      window.location.assign(dest); // ricarico la pagina: il server legge la sessione appena rinnovata
       return;
     }
     setError(t(`v_${result.reason}`));

@@ -82,7 +82,6 @@ export async function updateSession(request: NextRequest, pathOverride?: string)
           url.pathname = SECURITY_PATH;
           url.search = "";
           url.searchParams.set("obbligatoria", "1");
-          url.searchParams.set("next", `${request.nextUrl.pathname}${request.nextUrl.search}`);
           return NextResponse.redirect(url);
         }
         // nessun secondo passaggio richiesto: si ricorda per qualche minuto

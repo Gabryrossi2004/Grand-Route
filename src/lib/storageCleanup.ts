@@ -2,10 +2,10 @@ import type { createClient } from "@/lib/supabase/server";
 
 type Db = Awaited<ReturnType<typeof createClient>>;
 
-// Pulizia dei file di viaggi e attività eliminati (migrazione 0097).
+// Pulizia dei file di viaggi e attività eliminati (migrazione 0096).
 // Il database tiene la lista dei file rimasti senza riga; qui si tolgono da Supabase Storage con la sessione
 // dell'agenzia (le regole dei file le permettono di cancellare solo nelle sue cartelle). Mai bloccante: se qualcosa
-// non va, i file restano in lista e si riprova alla prossima eliminazione. Senza la migrazione 0097 non fa nulla.
+// non va, i file restano in lista e si riprova alla prossima eliminazione. Senza la migrazione 0096 non fa nulla.
 
 const TRIP_COVER_MARKER = "/storage/v1/object/public/public-assets/";
 

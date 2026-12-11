@@ -1,4 +1,4 @@
--- Dati di prova per i test della verifica in due passaggi (0095): amministratore/agenzia A e cliente C con secondo
+-- Dati di prova per i test delle regole del database: amministratore/agenzia A e cliente C con secondo
 -- passaggio attivo, agenzia E e viaggiatore D senza; profili di prova della Rete; funzione ttest.visible che conta le righe
 -- visibili di ogni tabella per un ruolo e un token.
 \set ON_ERROR_STOP 1

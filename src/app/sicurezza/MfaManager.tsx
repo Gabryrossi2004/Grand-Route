@@ -6,7 +6,6 @@ import { Check, Loader2, ShieldCheck, ShieldOff, Smartphone } from "lucide-react
 import { createClient } from "@/lib/supabase/client";
 import { cleanCode } from "@/lib/mfa";
 import { verifyFactor } from "@/lib/mfaClient";
-import { completeLogin } from "@/app/verifica/actions";
 import { useI18n, useTexts } from "@/components/I18nProvider";
 import { AUTH_TEXTS } from "@/components/auth.texts";
 import Bold from "@/lib/i18n/Bold";
@@ -18,7 +17,7 @@ const MAX_DEVICES = 2;
 const fmtDate = (iso: string, locale: string) => new Date(iso).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Rome" });
 
 // Attiva, aggiunge o toglie i dispositivi del secondo passaggio. Il QR si genera nel browser: il segreto non passa dal nostro server.
-export default function MfaManager({ initial, home, forced, next }: { initial: Factor[]; home: string; signInUrl: string; forced: boolean; next?: string }) {
+export default function MfaManager({ initial, home, forced }: { initial: Factor[]; home: string; signInUrl: string; forced: boolean }) {
   const t = useTexts(AUTH_TEXTS);
   const { locale } = useI18n();
   const date = (iso: string) => fmtDate(iso, locale);
@@ -79,17 +78,8 @@ export default function MfaManager({ initial, home, forced, next }: { initial: F
     setCode("");
     setDone(t("f_done"));
     // obbligatoria: ora si può entrare (ricarico la pagina così il server legge la sessione rinnovata)
-    // e il server finisce l'accesso (profilo, inviti nel team, lingua, pagina di partenza), che prima del secondo passaggio
-    // non poteva leggere i dati (regola del database, migrazione 0095)
     if (forced) {
-      let to = home;
-      try {
-        const outcome = await completeLogin("pro", next ?? "");
-        if ("to" in outcome) to = outcome.to;
-      } catch {
-        /* si va comunque alla Home */
-      }
-      window.location.assign(to);
+      window.location.assign(home);
       return;
     }
     router.refresh();

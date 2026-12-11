@@ -6,9 +6,9 @@ export const MFA_PATH = "/verifica";
 export const SECURITY_PATH = "/sicurezza";
 
 // ATTENZIONE (promemoria di Gabriele, 01/12): accendere MFA_REQUIRED_PRO=1 NON basta a proteggere i dati. Questo controllo vale
-// per le pagine del sito. La regola nel database è la migrazione 0095 (policy «restrictive» aal2 su tutte le tabelle e i file,
-// controllo prima di ogni richiesta all'API): insieme a MFA_REQUIRED_PRO=1 va acceso anche l'interruttore in Amministrazione
-// («obbligo per i professionisti nel database»). Vedi «BLOCCANTE PRIMA DEL LANCIO» in docs/ROADMAP.md.
+// per le pagine del sito. Nello stesso momento va aggiunta la regola nel database (policy RLS «restrictive» che richiede
+// aal2 a chi ha un secondo passaggio attivo, anche nelle funzioni richiamabili dall'esterno): vedi «BLOCCANTE PRIMA DEL LANCIO»
+// in docs/ROADMAP.md. Senza quella regola chi conosce la password può ancora interrogare direttamente l'API del database.
 // Obbligatoria per i professionisti? (solo lato server: legge una variabile d'ambiente)
 export function mfaRequiredForPros(): boolean {
   return process.env.MFA_REQUIRED_PRO === "1";

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Misura quanto ci vuole ad aprire un itinerario (giorni + attività + foto, come loadTripDays) con tanti dati:
-# 30 agenzie, 1.200 viaggi, 72.000 attività, 24.000 foto. Confronta prima (fino alla 0095) e dopo (con la 0096).
+# 30 agenzie, 1.200 viaggi, 72.000 attività, 24.000 foto. Confronta prima (fino alla 0094) e dopo (con la 0095).
 # Serve un PostgreSQL locale come per run.sh. Ci mette qualche minuto (la versione vecchia è lenta).
 set -eo pipefail
 cd "$(dirname "$0")"
@@ -33,8 +33,8 @@ SQL
   run "$1" "pagina pubblica     " anon '{"role":"anon"}' "$PUB"
 }
 echo "Preparo i database (qualche minuto)…"
-build grperf_old 0095_zzz
+build grperf_old 0094_zzz
 build grperf_new 9999
-echo "== Prima (fino alla 0095)"; bench grperf_old
-echo "== Dopo (con la 0096)"; bench grperf_new
+echo "== Prima (fino alla 0094)"; bench grperf_old
+echo "== Dopo (con la 0095)"; bench grperf_new
 psql -qc "drop database grperf_old" -c "drop database grperf_new" >/dev/null

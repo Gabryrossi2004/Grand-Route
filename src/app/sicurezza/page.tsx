@@ -19,8 +19,8 @@ export async function generateMetadata() {
 }
 
 // Sicurezza dell'account: verifica in due passaggi con un'app di autenticazione. Uguale per tutte le aree.
-export default async function SecurityPage({ searchParams }: { searchParams: Promise<{ obbligatoria?: string; next?: string }> }) {
-  const { obbligatoria, next = "" } = await searchParams;
+export default async function SecurityPage({ searchParams }: { searchParams: Promise<{ obbligatoria?: string }> }) {
+  const { obbligatoria } = await searchParams;
   const supabase = await createClient();
   const { data: auth } = await supabase.auth.getClaims();
   const claims = auth?.claims;
@@ -67,7 +67,7 @@ export default async function SecurityPage({ searchParams }: { searchParams: Pro
                 <Bold text={t("secForced")} />
               </p>
             )}
-            <MfaManager initial={list} home={home} signInUrl={signInUrl} forced={Boolean(obbligatoria)} next={next} />
+            <MfaManager initial={list} home={home} signInUrl={signInUrl} forced={Boolean(obbligatoria)} />
           </div>
         </div>
         {deletion && (

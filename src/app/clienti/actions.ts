@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getT } from "@/lib/i18n/server";
-import { finishLogin } from "@/lib/loginFinish";
+import { decideAccess, safeNext } from "@/lib/areas";
 import { MFA_PATH, needsSecondStep } from "@/lib/mfa";
 
 export type ClientLoginState = { error?: string; otherDoor?: boolean; unconfirmedEmail?: string } | undefined;
@@ -21,11 +21,26 @@ export async function clientsLogin(_prev: ClientLoginState, formData: FormData):
   if (error && (error.code === "email_not_confirmed" || /not confirmed/i.test(error.message))) return { error: t("auth.emailNotConfirmed"), unconfirmedEmail: email };
   if (error || !data.user) return { error: t("auth.wrongCredentials") };
 
-  // Prima il secondo passaggio, poi i dati: con la regola del database (migrazione 0095) chi ha attivato il secondo
-  // passaggio non vede nessun dato finché non scrive il codice. Gli ultimi passi li fa /verifica dopo il codice.
+  // Collega in automatico questo account a ogni scheda cliente (di qualunque agenzia) con la stessa email:
+  // così, anche se l'agenzia ha aggiunto il viaggio dopo la registrazione, lo vedi appena accedi.
+  await supabase.rpc("claim_client_profiles");
+
+  const [{ data: profile }, { data: link }] = await Promise.all([
+    supabase.from("profiles").select("is_professional, is_traveler").eq("id", data.user.id).maybeSingle(),
+    supabase.from("clients").select("id").eq("user_id", data.user.id).limit(1).maybeSingle(),
+  ]);
+  const decision = decideAccess("client", {
+    is_professional: (profile as { is_professional?: boolean | null } | null)?.is_professional ?? null,
+    is_traveler: (profile as { is_traveler?: boolean | null } | null)?.is_traveler ?? null,
+    has_client_link: !!link,
+  });
+  if (!decision.ok) {
+    await supabase.auth.signOut();
+    return { error: t("auth.wrongAreaPro"), otherDoor: true };
+  }
+  const target = safeNext("client", next) ?? decision.to;
+  // Ha attivato la verifica in due passaggi: prima il codice dell'app
   const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel(data.session?.access_token);
-  if (needsSecondStep(aal)) redirect(`${MFA_PATH}?porta=client&next=${encodeURIComponent(next)}`);
-  const outcome = await finishLogin(supabase, "client", next);
-  if ("error" in outcome) return outcome;
-  redirect(outcome.to);
+  if (needsSecondStep(aal)) redirect(`${MFA_PATH}?porta=client&next=${encodeURIComponent(target)}`);
+  redirect(target);
 }
