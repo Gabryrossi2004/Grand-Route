@@ -1,0 +1,30 @@
+#!/bin/bash
+# Test della regola del database sulla verifica in due passaggi (migrazione 0095).
+# Serve un PostgreSQL locale (16 o più) raggiungibile con psql: variabili PGHOST, PGUSER, PGPASSWORD come al solito.
+# Crea due database usa e getta: grold (tutte le migrazioni tranne la 0095) e grnew (tutte), con gli stessi dati di prova,
+# e controlla che:
+#   - chi ha il secondo passaggio attivo ma ha scritto solo la password non veda né cambi nessun dato;
+#   - dopo il codice, e per chi non ha il secondo passaggio, si veda esattamente quello che si vedeva prima.
+# Uso: supabase/tests/run.sh
+set -e
+cd "$(dirname "$0")"
+: "${PGHOST:=localhost}" "${PGUSER:=postgres}"; export PGHOST PGUSER
+MIG=../migrations
+build() { # nome, includi la 0095 (si/no)
+  psql -qc "drop database if exists $1" -c "create database $1" >/dev/null
+  psql -d "$1" -q -v ON_ERROR_STOP=1 -f supabase_stub.sql >/dev/null 2>&1
+  for f in $MIG/*.sql; do
+    if [ "$2" = no ] && [[ "$f" == *0095_* || "$f" > "$MIG/0095" ]]; then continue; fi
+    psql -d "$1" -q -v ON_ERROR_STOP=1 -f "$f" >/tmp/gr-mig.log 2>&1 || { echo "Migrazione fallita: $f"; tail -5 /tmp/gr-mig.log; exit 1; }
+  done
+  psql -d "$1" -q -f seed_mfa.sql >/tmp/gr-seed.log 2>&1 || { echo "Dati di prova falliti su $1"; tail -5 /tmp/gr-seed.log; exit 1; }
+}
+echo "Preparo i database di prova…"
+build grold no
+build grnew si
+echo "== Prima e dopo, tabella per tabella"
+bash compare_before_after.sh
+echo "== Controlli puntuali"
+psql -d grnew -q -v ON_ERROR_STOP=1 -f mfa_aal2_checks.sql 2>&1 | sed 's/^psql:[^ ]* NOTICE:  //' | grep -v '^$'
+psql -qc "drop database grold" -c "drop database grnew" >/dev/null
+echo "Fatto: tutti i test superati."
