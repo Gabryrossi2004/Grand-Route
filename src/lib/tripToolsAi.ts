@@ -207,7 +207,7 @@ const PhotoScoresSchema = z.object({
   ),
 });
 
-export type PhotoPickInput = { id: string; title: string; type: string; place: string; photos: FoundPhoto[] };
+export type PhotoPickInput = { id: string; day: number; title: string; type: string; place: string; photos: FoundPhoto[] };
 
 type Scored = { p: FoundPhoto; score: number };
 
@@ -303,6 +303,20 @@ export async function pickBestPhotos(items: PhotoPickInput[], wanted = 4): Promi
       if (list.length < wanted) {
         const again = ranked.filter((x) => x.score >= 5 && used.has(x.p.file) && !list.some((y) => y.file === x.p.file)).map((x) => x.p);
         list.push(...again.slice(0, wanted - list.length));
+      }
+    }
+    // ancora meno di 4: le foto belle trovate per le attività dello stesso giorno, poi dei giorni vicini
+    for (const gap of [0, 1]) {
+      if (list.length >= wanted) break;
+      const near = items
+        .filter((b) => b.id !== a.id && Math.abs(b.day - a.day) === gap)
+        .flatMap((b) => results.find((r) => r.has(b.id))?.get(b.id) ?? [])
+        .filter((x) => x.score >= 5 && !list.some((y) => y.file === x.p.file))
+        // prima quelle non ancora usate altrove
+        .sort((x, y) => Number(used.has(x.p.file)) - Number(used.has(y.p.file)) || y.score - x.score);
+      for (const x of near) {
+        if (list.length >= wanted) break;
+        if (!list.some((y) => y.file === x.p.file)) list.push(x.p);
       }
     }
     list.forEach((p) => used.add(p.file));

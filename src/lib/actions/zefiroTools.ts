@@ -9,7 +9,7 @@ import { reserveAiCall } from "@/lib/aiQuota";
 import { activityTypes } from "@/lib/activityTypes";
 import { DAY_BLOCK_TITLE, parseMode } from "@/lib/itineraryMode";
 import { SuggestionSchema, buildChecklist, describeActivities, photoQueries, pickBestPhotos, suggestForDay, type DescribeInput, type PhotoPickInput, type PhotoQueryInput, type Suggestion } from "@/lib/tripToolsAi";
-import { candidatePhotos, photoFinder, trackUnsplash, type FoundPhoto } from "@/lib/activityPhotoSearch";
+import { candidatePhotos, hasUnsplash, photoFinder, trackUnsplash, unsplashLimited, type FoundPhoto } from "@/lib/activityPhotoSearch";
 import { companyIdOf } from "@/lib/team";
 
 type Act = {
@@ -300,7 +300,7 @@ const MAX_PHOTO_ACTIVITIES = 20;
 
 // Zefiro sceglie cosa cercare per ogni attività senza foto, poi si cercano 4 foto grandi su Wikimedia Commons.
 // Non salva nulla: l'agente sceglie quali tenere.
-export async function proposeActivityPhotos(tripId: string, redo = false): Promise<{ error: string } | { items: PhotoProposal[]; remaining: number }> {
+export async function proposeActivityPhotos(tripId: string, redo = false): Promise<{ error: string } | { items: PhotoProposal[]; remaining: number; limited: boolean }> {
   const loaded = await load(tripId);
   if ("error" in loaded) return { error: await serverErr(loaded.error as string) };
   const { trip, days } = loaded;
@@ -343,12 +343,19 @@ export async function proposeActivityPhotos(tripId: string, redo = false): Promi
     const candidates: PhotoPickInput[] = [];
     for (let i = 0; i < batch.length; i += 4) {
       const group = batch.slice(i, i + 4);
-      await Promise.all(group.flatMap((a) => (byId.get(a.id) ?? []).map((q) => find(q))));
+      // Unsplash (poche ricerche all'ora) solo per la ricerca più precisa, la città dell'attività e la destinazione;
+      // le altre solo su Commons. Le ricerche ripetute tra attività costano una volta sola.
+      await Promise.all(
+        group.flatMap((a) => {
+          const own = byId.get(a.id) ?? [];
+          return [...own.map((q, n) => find(q, n === 0 || n === own.length - 1)), ...fallback.map((q) => find(q, true))];
+        }),
+      );
       for (const a of group) {
         const queries = [...(byId.get(a.id) ?? []), ...fallback];
         const photos = await candidatePhotos(queries, find, used, 14);
         photos.slice(0, 4).forEach((p) => used.add(p.file));
-        if (photos.length > 0) candidates.push({ id: a.id, title: a.title, type: a.type, place: queries.join(" / "), photos });
+        if (photos.length > 0) candidates.push({ id: a.id, day: a.day, title: a.title, type: a.type, place: queries.join(" / "), photos });
       }
     }
 
@@ -360,7 +367,7 @@ export async function proposeActivityPhotos(tripId: string, redo = false): Promi
       if (photos?.length) items.push({ id: a.id, day: a.day, title: a.title, type: a.type, photos });
     }
     if (items.length === 0) return { error: await serverErr("Non ho trovato foto adatte. Riprova tra poco.") };
-    return { items, remaining: todo.length - batch.length };
+    return { items, remaining: todo.length - batch.length, limited: hasUnsplash() && unsplashLimited() };
   } catch (error) {
     console.error("[proposeActivityPhotos]", (error as Error).message);
     return { error: await serverErr("Non è stato possibile cercare le foto. Riprova tra poco.") };
