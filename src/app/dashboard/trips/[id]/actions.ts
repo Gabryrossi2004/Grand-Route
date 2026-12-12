@@ -499,26 +499,37 @@ export async function rebaseTripDates(tripId: string, formData: FormData) {
 // Scambia il contenuto (attività, titolo, note) tra due giorni trascinati
 // uno sull'altro. Le date e l'ordine dei giorni restano fissi: cambia solo
 // cosa c'è pianificato in ciascuna data.
-export async function swapDayContent(tripId: string, dayAId: string, dayBId: string) {
-  if (dayAId === dayBId) return;
+// Trascinare un giorno su un altro lo INSERISCE in quella posizione: i giorni in mezzo scalano di un posto.
+// Si spostano contenuti (attività, titolo, note); date e numeri dei giorni restano quelli del viaggio.
+export async function moveDayContent(tripId: string, fromDayId: string, toDayId: string) {
+  if (fromDayId === toDayId) return;
   const supabase = await createClient();
 
-  const [{ data: activitiesA }, { data: activitiesB }, { data: dayA }, { data: dayB }] = await Promise.all([
-    supabase.from("activities").select("id").eq("trip_day_id", dayAId),
-    supabase.from("activities").select("id").eq("trip_day_id", dayBId),
-    supabase.from("trip_days").select("title, notes").eq("id", dayAId).single(),
-    supabase.from("trip_days").select("title, notes").eq("id", dayBId).single(),
-  ]);
+  const { data: days } = await supabase
+    .from("trip_days")
+    .select("id, title, notes, activities(id)")
+    .eq("trip_id", tripId)
+    .order("day_order", { ascending: true });
+  if (!days) return;
+  const from = days.findIndex((d) => d.id === fromDayId);
+  const to = days.findIndex((d) => d.id === toDayId);
+  if (from < 0 || to < 0) return;
 
-  const idsA = (activitiesA || []).map((a) => a.id);
-  const idsB = (activitiesB || []).map((a) => a.id);
+  // Nuovo ordine dei contenuti nel tratto toccato
+  const lo = Math.min(from, to);
+  const hi = Math.max(from, to);
+  const contents = days.slice(lo, hi + 1);
+  const moved = from < to ? [...contents.slice(1), contents[0]] : [contents[contents.length - 1], ...contents.slice(0, -1)];
 
-  await Promise.all([
-    idsA.length > 0 ? supabase.from("activities").update({ trip_day_id: dayBId }).in("id", idsA) : null,
-    idsB.length > 0 ? supabase.from("activities").update({ trip_day_id: dayAId }).in("id", idsB) : null,
-    supabase.from("trip_days").update({ title: dayB?.title ?? null, notes: dayB?.notes ?? null }).eq("id", dayAId),
-    supabase.from("trip_days").update({ title: dayA?.title ?? null, notes: dayA?.notes ?? null }).eq("id", dayBId),
-  ]);
+  const updates: PromiseLike<unknown>[] = [];
+  moved.forEach((content, k) => {
+    const target = days[lo + k];
+    if (content.id === target.id) return;
+    const ids = (content.activities || []).map((a) => a.id);
+    if (ids.length > 0) updates.push(supabase.from("activities").update({ trip_day_id: target.id }).in("id", ids));
+    updates.push(supabase.from("trip_days").update({ title: content.title ?? null, notes: content.notes ?? null }).eq("id", target.id));
+  });
+  await Promise.all(updates);
 
   revalidatePath(`/dashboard/trips/${tripId}`);
 }
