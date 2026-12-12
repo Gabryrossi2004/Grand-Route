@@ -36,8 +36,34 @@ export const ADMIN_TEXTS = defineTexts({
   pre1: { it: "Avvisare le agenzie qualche giorno prima.", en: "Let the agencies know a few days beforehand." },
   pre2a: { it: "Regola di sicurezza nel database", en: "Database security rule" },
   pre2b: {
-    it: " (non ancora fatta): senza, chi conosce la password può ancora aggirare il codice parlando direttamente con l’archivio dei dati. Va fatta insieme all’obbligo, non dopo.",
-    en: " (not done yet): without it, anyone who knows the password can still get round the code by talking directly to the database. It must be done together with the requirement, not afterwards.",
+    it: ": senza, chi conosce la password può aggirare il codice parlando direttamente con l’archivio dei dati. Va accesa insieme all’obbligo, non dopo.",
+    en: ": without it, anyone who knows the password can get round the code by talking directly to the database. It must be switched on together with the requirement, not afterwards.",
+  },
+  dbMissing: { it: "Non ancora installata: serve l’aggiornamento del database 0097 (Supabase → SQL Editor).", en: "Not installed yet: this needs database update 0097 (Supabase → SQL Editor)." },
+  dbInstalled: {
+    it: "Installata: {n} tabelle e i file accettano solo chi ha scritto il codice (per chi ha il secondo passaggio attivo).",
+    en: "Installed: {n} tables and the files only accept people who have entered the code (for those with a second step switched on).",
+  },
+  dbApiOk: { it: "Controllo delle funzioni dell’archivio: attivo.", en: "Check on database functions: on." },
+  dbApiMissing: {
+    it: "Controllo delle funzioni dell’archivio: NON attivo. Riesegui in Supabase → SQL Editor: alter role authenticator set pgrst.db_pre_request = 'public.mfa_check_request'; notify pgrst, 'reload config';",
+    en: "Check on database functions: NOT on. Run again in Supabase → SQL Editor: alter role authenticator set pgrst.db_pre_request = 'public.mfa_check_request'; notify pgrst, 'reload config';",
+  },
+  dbTablesMissing: {
+    it: "{n} tabelle nuove senza la regola: in Supabase → SQL Editor esegui select public.mfa_apply_rule();",
+    en: "{n} new tables without the rule: in Supabase → SQL Editor run select public.mfa_apply_rule();",
+  },
+  dbProsOn: { it: "Obbligo per i professionisti nel database: acceso.", en: "Requirement for professionals in the database: on." },
+  dbProsOff: { it: "Obbligo per i professionisti nel database: spento.", en: "Requirement for professionals in the database: off." },
+  dbProsTurnOn: { it: "Accendi l’obbligo nel database", en: "Switch on the requirement in the database" },
+  dbProsTurnOff: { it: "Spegni l’obbligo nel database", en: "Switch off the requirement in the database" },
+  dbProsWaitVercel: {
+    it: "Si accende dopo la variabile su Vercel: prima il sito deve chiedere ai professionisti di attivare il secondo passaggio, altrimenti chi non l’ha ancora fatto vedrebbe il gestionale vuoto.",
+    en: "Switch this on after the Vercel variable: the site must first ask professionals to set up the second step, otherwise anyone who hasn’t yet would see an empty workspace.",
+  },
+  dbProsMismatch: {
+    it: "Attenzione: il sito chiede il secondo passaggio ai professionisti ma il database no. Chi non l’ha ancora attivato può aggirarlo: accendi l’obbligo anche qui.",
+    en: "Warning: the site requires the second step from professionals but the database doesn’t. Anyone who hasn’t set it up yet can get round it: switch the requirement on here too.",
   },
   pre3: { it: "Su Vercel: variabile {var} = {val}, poi Redeploy.", en: "On Vercel: variable {var} = {val}, then Redeploy." },
   pre4: { it: "Prove: accesso senza codice = nessun dato; con codice = tutto come prima.", en: "Tests: sign-in without the code = no data; with the code = everything as before." },
@@ -276,6 +302,8 @@ export const ADMIN_TEXTS = defineTexts({
   la_demo_crea: { it: "Profili di prova creati", en: "Test profiles created" },
   la_demo_rimuovi: { it: "Profili di prova rimossi", en: "Test profiles removed" },
   la_chiudi_account: { it: "Account chiuso su richiesta", en: "Account closed on request" },
+  la_mfa_pro_on: { it: "Secondo passaggio obbligatorio per i professionisti (database): acceso", en: "Mandatory second step for professionals (database): on" },
+  la_mfa_pro_off: { it: "Secondo passaggio obbligatorio per i professionisti (database): spento", en: "Mandatory second step for professionals (database): off" },
 
   // ——— segnalazioni ———
   rTitle: { it: "Segnalazioni della Community", en: "Community reports" },

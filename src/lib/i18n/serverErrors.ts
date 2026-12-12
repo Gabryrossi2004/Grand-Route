@@ -401,7 +401,7 @@ const EN: Record<string, string> = {
   // --- inviti alla registrazione ---
   "Questo link non è valido: controlla di averlo copiato per intero.": "This link isn’t valid: check that you copied all of it.",
   "Questo invito è stato annullato.": "This invitation has been cancelled.",
-  "Questo invito è già stato usato. Se sei tu, accedi con la tua email e la tua password.": "This invitation has already been used. If it was you, sign in with your email and password.",
+  "Con questo invito l’account è già stato creato. Accedi con la tua email e la password che hai scelto; se non la ricordi o non funziona, usa «Password dimenticata» nella pagina di accesso.": "An account has already been created with this invitation. Sign in with your email and the password you chose; if you don’t remember it or it doesn’t work, use “Forgot password” on the sign-in page.",
   "Questo invito è scaduto: chiedi a Grand Route di mandartene uno nuovo.": "This invitation has expired: ask Grand Route to send you a new one.",
   "Questo invito è personale: è stato fatto per un'altra email e non si può usare con questa.": "This invitation is personal: it was made for another email address and can’t be used with this one.",
   // --- invito nel team ---

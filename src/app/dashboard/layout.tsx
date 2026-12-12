@@ -54,10 +54,12 @@ export default async function DashboardLayout({
       isMember
         ? supabase.from("profiles").select("ui_font_size, ui_font_family, ai_preferences, suspended_at, is_traveler").eq("id", user.id).maybeSingle()
         : Promise.resolve({ data: null }),
-      // Messaggi dei clienti non ancora letti (0 se la chat non è ancora attiva)
+      // Messaggi dei clienti non ancora letti (0 se la chat non è ancora attiva). Il filtro sui viaggi dell'agenzia
+      // fa leggere al database solo i suoi messaggi: senza, controllava quelli di tutte le agenzie, a ogni pagina.
       supabase
         .from("trip_messages")
-        .select("id", { count: "exact", head: true })
+        .select("id, trips!inner(owner_id)", { count: "exact", head: true })
+        .eq("trips.owner_id", team?.companyId ?? user.id)
         .eq("author_role", "client")
         .is("read_at", null)
         .neq("author_id", user.id),

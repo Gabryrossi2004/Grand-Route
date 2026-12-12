@@ -52,6 +52,7 @@ import type { AuditEntry } from "@/lib/audit";
 import CoverPhotoEditor from "@/components/CoverPhotoEditor";
 import PublicLinkBar from "@/components/PublicLinkBar";
 import ItineraryEditor from "@/components/ItineraryEditor";
+import TripRouteMap from "@/components/routeMap/TripRouteMap";
 import LibraryPanel from "@/components/LibraryPanel";
 import RateBlockForm from "@/components/RateBlockForm";
 import TripPriceFields from "@/components/TripPriceFields";
@@ -380,6 +381,11 @@ export default async function TripDetailPage({
           <TripReview tripId={id} showButton={false} />
         </div>
         {trip.ai_notes && <AiNotes tripId={id} notes={trip.ai_notes} />}
+        {orderedDays.length > 0 && (
+          <div className="px-2 pt-2 sm:px-5">
+            <TripRouteMap tripId={id} destination={trip.destination} />
+          </div>
+        )}
         <div id="itinerario" data-tour="itinerary-days" className="scroll-mt-24 flex flex-col items-stretch gap-3 bg-gradient-to-b from-white to-[#fbf7ec] p-2 sm:flex-row sm:items-start sm:p-5">
           <div className="min-w-0 flex-1">
             <ItineraryEditor

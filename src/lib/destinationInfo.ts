@@ -384,3 +384,38 @@ export async function loadTripPlaces(destination: string | null | undefined, day
   }
   return places.slice(0, 10);
 }
+
+// Il percorso del viaggio per la mappa: le tappe nell'ordine dei giorni (si può tornare in un posto già visto),
+// con i giorni che ci si trascorre. Stessa ricerca delle località del meteo, in cache per 30 giorni; niente meteo.
+export type RouteStop = { place: string; country: string | null; latitude: number; longitude: number; firstDay: number; lastDay: number };
+
+export async function loadTripRoute(destination: string | null | undefined, days: DayInput[]): Promise<RouteStop[]> {
+  const countryHint = normalize(destination ?? "");
+  const cache = new Map<string, Promise<GeoResult | null>>();
+  const once = (name: string, hint: string) => {
+    const key = `${hint}|${name}`;
+    if (!cache.has(key)) cache.set(key, geocode(name, hint));
+    return cache.get(key)!;
+  };
+  const perDay = await Promise.all(
+    days.slice(0, 60).map(async (day) => {
+      for (const name of dayCandidates(day)) {
+        const geo = await once(name, countryHint);
+        if (geo) return geo;
+      }
+      return null;
+    }),
+  );
+  const stops: RouteStop[] = [];
+  perDay.forEach((geo, index) => {
+    const last = stops[stops.length - 1];
+    if (!geo) {
+      if (last) last.lastDay = index + 1;
+      return;
+    }
+    const same = last && Math.abs(last.latitude - geo.latitude) < 0.01 && Math.abs(last.longitude - geo.longitude) < 0.01;
+    if (same) last.lastDay = index + 1;
+    else stops.push({ place: geo.name, country: geo.country ?? null, latitude: geo.latitude, longitude: geo.longitude, firstDay: index + 1, lastDay: index + 1 });
+  });
+  return stops.slice(0, 40);
+}

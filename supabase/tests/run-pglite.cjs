@@ -1,0 +1,101 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- script Node a sé (CommonJS), fuori dall'app */
+// Stessi test di run.sh, senza un PostgreSQL installato: usa PGlite (PostgreSQL in WebAssembly, dentro Node).
+// Serve solo quando psql non è disponibile. Preparazione (una volta, fuori dal progetto):
+//   npm i --prefix /tmp/pglite @electric-sql/pglite
+// Uso: PGLITE=/tmp/pglite/node_modules/@electric-sql/pglite node supabase/tests/run-pglite.cjs
+// Fa: due database (migrazioni fino alla 0094 / tutte) con gli stessi dati di prova, confronto tabella per tabella
+// di ciò che vede ogni utente, controlli puntuali della verifica in due passaggi (se c'è la 0097) e della pulizia dei file.
+const path = require("path");
+const fs = require("fs");
+const base = process.env.PGLITE || "@electric-sql/pglite";
+const { PGlite } = require(base);
+const { pgcrypto } = require(path.join(path.dirname(require.resolve(base)), "contrib", "pgcrypto.cjs"));
+const dir = __dirname;
+const MIG = path.join(dir, "..", "migrations");
+const sqlOf = (f) => fs.readFileSync(f, "utf8").split("\n").filter((l) => !l.startsWith("\\")).join("\n");
+let fails = 0;
+const say = (ok, msg) => { console.log((ok ? "PASS  " : "FAIL  ") + msg); if (!ok) fails++; };
+
+async function build(last) {
+  const db = await PGlite.create({ extensions: { pgcrypto } });
+  await db.exec(sqlOf(path.join(dir, "supabase_stub.sql")));
+  for (const f of fs.readdirSync(MIG).filter((f) => f.endsWith(".sql")).sort()) {
+    if (f > last) continue;
+    try { await db.exec(sqlOf(path.join(MIG, f))); } catch (e) { console.log("Migrazione fallita: " + f + " — " + e.message); process.exit(1); }
+  }
+  await db.exec(sqlOf(path.join(dir, "seed_mfa.sql")));
+  return db;
+}
+const visible = async (db, role, claims) =>
+  (await db.query("select tbl || ' ' || n as r from ttest.visible($1, $2)", [role, claims])).rows.map((r) => r.r).join("\n");
+const withData = (s) => s.split("\n").filter((l) => { const n = l.split(" ")[1]; return n !== "0" && n !== "ERR"; });
+const cl = (sub, aal) => JSON.stringify({ sub, role: "authenticated", aal });
+const A = "aaaaaaaa-0000-0000-0000-000000000001", C = "cccccccc-0000-0000-0000-000000000001";
+const D = "dddddddd-0000-0000-0000-000000000001", E = "eeeeeeee-0000-0000-0000-000000000001";
+
+async function runFile(db, f) {
+  const notices = [];
+  try { await db.exec(sqlOf(path.join(dir, f)), { onNotice: (n) => notices.push(n.message) }); }
+  catch (e) { notices.forEach((m) => console.log(m)); say(false, f + ": " + e.message); return; }
+  notices.filter((m) => /^(PASS|FAIL)/.test(m)).forEach((m) => { console.log(m); if (m.startsWith("FAIL")) fails++; });
+}
+
+(async () => {
+  console.log("Preparo i database di prova…");
+  const old = await build("0094_zzz");
+  const neu = await build("9999");
+  const has2fa = (await neu.query("select to_regprocedure('public.mfa_ok()') is not null as ok")).rows[0].ok;
+  // has0098: chi non è l'agenzia né il cliente non legge più la riga dei viaggi pubblicati e il profilo intero
+  // dell'agenzia (0098): per loro quelle due tabelle possono solo scendere.
+  const has0098 = (await neu.query("select to_regprocedure('public.public_trip(text)') is not null as ok")).rows[0].ok;
+  const same = async (desc, role, claims, mayShrink = []) => {
+    const a = await visible(old, role, claims), b = await visible(neu, role, claims);
+    const al = a.split("\n"), bl = b.split("\n");
+    const bad = al.map((l, i) => [l, bl[i]]).filter(([x, y]) => {
+      if (x === y) return false;
+      const [tx, nx] = x.split(" "), [ty, ny] = y.split(" ");
+      return !(has0098 && tx === ty && mayShrink.includes(tx) && +ny <= +nx);
+    });
+    const shrunk = al.filter((l, i) => l !== bl[i]).length - bad.length;
+    if (!bad.length) say(true, `${desc}: tutto come prima (${withData(b).length} tabelle con dati visibili)` + (shrunk ? `, ${shrunk} con meno righe per la 0098` : ""));
+    else { say(false, desc); bad.forEach(([x, y]) => console.log("   prima " + x + "  dopo " + y)); }
+  };
+  const PUB = ["public.trips", "public.profiles"];
+  const none = async (desc, role, claims) => {
+    const before = withData(await visible(old, role, claims)).length;
+    const leak = withData(await visible(neu, role, claims));
+    say(leak.length === 0, leak.length ? `${desc}: vede ancora ${leak.join(", ")}` : `${desc}: nessun dato (prima ne vedeva in ${before} tabelle)`);
+  };
+  console.log("== Prima e dopo, tabella per tabella");
+  if (has2fa) {
+    await neu.exec("update public.security_settings set mfa_required_pro = false");
+    await none("Agenzia CON secondo passaggio, solo password (aal1)", "authenticated", cl(A, "aal1"));
+    await same("Agenzia CON secondo passaggio, dopo il codice (aal2)", "authenticated", cl(A, "aal2"));
+    await none("Cliente CON secondo passaggio, solo password", "authenticated", cl(C, "aal1"));
+    await same("Cliente CON secondo passaggio, dopo il codice", "authenticated", cl(C, "aal2"));
+  } else {
+    await same("Agenzia (amministratore)", "authenticated", cl(A, "aal2"));
+    await same("Cliente con il suo viaggio", "authenticated", cl(C, "aal2"));
+  }
+  await same("Agenzia SENZA secondo passaggio", "authenticated", cl(E, "aal1"), PUB);
+  await same("Viaggiatore SENZA secondo passaggio", "authenticated", cl(D, "aal1"), PUB);
+  await same("Visitatore non collegato", "anon", JSON.stringify({ role: "anon" }), PUB);
+  await same("Server con chiave di servizio", "service_role", JSON.stringify({ role: "service_role" }));
+  if (has2fa) {
+    await neu.exec("update public.security_settings set mfa_required_pro = true");
+    await none("Agenzia SENZA secondo passaggio, obbligatorio", "authenticated", cl(E, "aal1"));
+    await same("Viaggiatore SENZA secondo passaggio (non è un professionista)", "authenticated", cl(D, "aal1"), PUB);
+    await same("Agenzia CON secondo passaggio, dopo il codice", "authenticated", cl(A, "aal2"));
+    await neu.exec("update public.security_settings set mfa_required_pro = false");
+    console.log("== Controlli puntuali (verifica in due passaggi)");
+    await runFile(neu, "mfa_aal2_checks.sql");
+  }
+  if (has0098) {
+    console.log("== Pagina pubblica del viaggio (0098)");
+    await runFile(neu, "public_trip_checks.sql");
+  }
+  console.log("== Pulizia dei file");
+  await runFile(neu, "storage_cleanup_checks.sql");
+  console.log(fails ? `${fails} controlli NON superati.` : "Fatto: tutti i test superati.");
+  process.exit(fails ? 1 : 0);
+})();
