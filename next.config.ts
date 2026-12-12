@@ -51,6 +51,7 @@ const nextConfig: NextConfig = {
       // foto delle attività prese da Wikimedia Commons (mostrate senza ottimizzazione: sono già nella misura giusta)
       { protocol: "https", hostname: "upload.wikimedia.org", pathname: "/wikipedia/commons/**" },
       { protocol: "https", hostname: "images.pexels.com", pathname: "/photos/**" },
+      { protocol: "https", hostname: "images.unsplash.com" },
     ],
   },
   experimental: {

@@ -1,6 +1,8 @@
 import { needsCredit, thumbOf } from "@/lib/photoSrc";
 
-// Foto per le attività dell'itinerario. Due archivi di foto libere:
+// Foto per le attività dell'itinerario. Archivi di foto libere:
+//   * Unsplash (se c'è la chiave UNSPLASH_ACCESS_KEY): le foto di viaggio più belle; chiede il nome del fotografo
+//     (lo mostriamo minuscolo nella foto ingrandita), il collegamento diretto alle sue foto e di segnalare quelle usate;
 //   * Pexels (se c'è la chiave PEXELS_API_KEY): foto da catalogo di viaggio, utilizzabili senza citare l'autore;
 //   * Wikimedia Commons: prima le «Quality images» (giudicate di alta qualità dalla comunità), poi le altre foto grandi.
 // Da qui escono le CANDIDATE: le 4 da proporre le sceglie Zefiro guardandole (pickBestPhotos in tripToolsAi).
@@ -11,6 +13,7 @@ export type FoundPhoto = {
   credit: string; // vuoto se la licenza non chiede di citare l'autore
   license: string;
   source: string; // pagina della foto
+  track?: string; // Unsplash: indirizzo da chiamare quando la foto viene scelta (lo chiedono le loro regole)
 };
 
 const UA = "GrandRoute/1.0 (https://grandroute.it)";
@@ -45,6 +48,49 @@ const stripHtml = (html: string) =>
     .replace(/&#0?39;/g, "'")
     .replace(/\s+/g, " ")
     .trim();
+
+// ── Unsplash ────────────────────────────────────────────────────────────
+
+export const hasUnsplash = () => Boolean(process.env.UNSPLASH_ACCESS_KEY);
+
+type UnsplashPhoto = {
+  id: string;
+  width: number;
+  height: number;
+  urls?: { raw?: string };
+  user?: { name?: string };
+  links?: { html?: string; download_location?: string };
+};
+
+async function searchUnsplash(query: string): Promise<FoundPhoto[]> {
+  const key = process.env.UNSPLASH_ACCESS_KEY;
+  if (!key) return [];
+  const data = (await getJson(
+    `https://api.unsplash.com/search/photos?query=${encodeURIComponent(query)}&orientation=landscape&per_page=15&content_filter=high`,
+    { Authorization: `Client-ID ${key}`, "Accept-Version": "v1" },
+  )) as { results?: UnsplashPhoto[] } | null;
+  return (data?.results ?? [])
+    .filter((p) => p.urls?.raw && p.width >= MIN_WIDTH && p.width / p.height >= 1.25)
+    .map((p) => ({
+      url: `${p.urls!.raw}&w=1920&q=80&fm=jpg&fit=max`,
+      file: `unsplash:${p.id}`,
+      credit: `${(p.user?.name ?? "").slice(0, 80)} · Unsplash`,
+      license: "Unsplash",
+      source: `${p.links?.html ?? "https://unsplash.com"}?utm_source=grand_route&utm_medium=referral`,
+      track: p.links?.download_location,
+    }));
+}
+
+// Segnala a Unsplash le foto scelte (regola delle loro API); se non risponde, pazienza
+export async function trackUnsplash(urls: string[]) {
+  const key = process.env.UNSPLASH_ACCESS_KEY;
+  if (!key) return;
+  await Promise.all(
+    urls
+      .filter((u) => u.startsWith("https://api.unsplash.com/photos/"))
+      .map((u) => fetch(u, { headers: { Authorization: `Client-ID ${key}` }, signal: AbortSignal.timeout(5000) }).catch(() => null)),
+  );
+}
 
 // ── Pexels ──────────────────────────────────────────────────────────────
 
@@ -119,7 +165,7 @@ async function searchCommons(query: string, qualityOnly: boolean): Promise<Found
   return out;
 }
 
-// Tutte le foto adatte per una ricerca: Pexels (se c'è la chiave), poi le foto di qualità di Commons, poi le altre.
+// Tutte le foto adatte per una ricerca: Unsplash e Pexels (se ci sono le chiavi), poi le foto di qualità di Commons, poi le altre.
 // Con memoria per giro, così la stessa città cercata per più attività costa una sola richiesta.
 export function photoFinder() {
   const memo = new Map<string, Promise<FoundPhoto[]>>();
@@ -130,8 +176,8 @@ export function photoFinder() {
       memo.set(
         key,
         (async () => {
-          const [pexels, best] = await Promise.all([searchPexels(query), searchCommons(query, true)]);
-          const list = [...pexels, ...best];
+          const [unsplash, pexels, best] = await Promise.all([searchUnsplash(query), searchPexels(query), searchCommons(query, true)]);
+          const list = [...unsplash, ...pexels, ...best];
           if (list.length < 10) list.push(...(await searchCommons(query, false)));
           const seen = new Set<string>();
           return list.filter((p) => !seen.has(p.file) && seen.add(p.file));

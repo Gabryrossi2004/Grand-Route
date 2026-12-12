@@ -9,7 +9,7 @@ import { reserveAiCall } from "@/lib/aiQuota";
 import { activityTypes } from "@/lib/activityTypes";
 import { DAY_BLOCK_TITLE, parseMode } from "@/lib/itineraryMode";
 import { SuggestionSchema, buildChecklist, describeActivities, photoQueries, pickBestPhotos, suggestForDay, type DescribeInput, type PhotoPickInput, type PhotoQueryInput, type Suggestion } from "@/lib/tripToolsAi";
-import { candidatePhotos, photoFinder, type FoundPhoto } from "@/lib/activityPhotoSearch";
+import { candidatePhotos, photoFinder, trackUnsplash, type FoundPhoto } from "@/lib/activityPhotoSearch";
 import { companyIdOf } from "@/lib/team";
 
 type Act = {
@@ -293,7 +293,7 @@ export async function applySuggestions(tripId: string, dayId: string, suggestion
 
 // ── Foto delle attività ─────────────────────────────────────────────────
 
-const EXTERNAL = /^(wikimedia|pexels):/;
+const EXTERNAL = /^(wikimedia|pexels|unsplash):/;
 
 export type PhotoProposal = { id: string; day: number; title: string; type: string; photos: FoundPhoto[] };
 const MAX_PHOTO_ACTIVITIES = 20;
@@ -373,11 +373,12 @@ const PhotoPickSchema = z
       photos: z
         .array(
           z.object({
-            url: z.string().max(1000).regex(/^https:\/\/(upload\.wikimedia\.org\/wikipedia\/commons\/|images\.pexels\.com\/photos\/)/),
+            url: z.string().max(1000).regex(/^https:\/\/(upload\.wikimedia\.org\/wikipedia\/commons\/|images\.pexels\.com\/photos\/|images\.unsplash\.com\/)/),
             file: z.string().min(1).max(300),
             credit: z.string().max(200),
             license: z.string().max(80),
-            source: z.string().max(1000).regex(/^https:\/\/(commons\.wikimedia\.org|www\.pexels\.com)\//),
+            source: z.string().max(1000).regex(/^https:\/\/(commons\.wikimedia\.org|www\.pexels\.com|unsplash\.com)\//),
+            track: z.string().max(500).regex(/^https:\/\/api\.unsplash\.com\/photos\//).optional(),
           }),
         )
         .min(1)
@@ -402,7 +403,7 @@ export async function applyActivityPhotos(tripId: string, picks: { id: string; p
         activity_id: p.id,
         url: photo.url,
         // non è un file del nostro archivio: il prefisso lo tiene fuori dalla pulizia dei file
-        file_path: photo.file.startsWith("pexels:") ? photo.file : `wikimedia:${photo.file}`,
+        file_path: /^(pexels|unsplash):/.test(photo.file) ? photo.file : `wikimedia:${photo.file}`,
         credit: photo.credit ? `${photo.credit} · ${photo.license} · Wikimedia Commons` : null,
         source_url: photo.source,
       })),
@@ -425,6 +426,7 @@ export async function applyActivityPhotos(tripId: string, picks: { id: string; p
     console.error("[applyActivityPhotos]", error.message);
     return { error: await serverErr("Non è stato possibile salvare le foto.") };
   }
+  await trackUnsplash(parsed.data.flatMap((p) => p.photos.map((x) => x.track ?? "")));
   revalidatePath(`/dashboard/trips/${tripId}`);
   return { ok: true, added: rows.length };
 }
