@@ -57,27 +57,46 @@ type UnsplashPhoto = {
   id: string;
   width: number;
   height: number;
+  premium?: boolean;
+  plus?: boolean;
   urls?: { raw?: string };
   user?: { name?: string };
   links?: { html?: string; download_location?: string };
 };
 
+// Unsplash (versione gratuita) concede 50 ricerche all'ora: quando dice «basta» non lo si chiama più fino al giro dopo.
+// Le risposte restano in memoria una settimana (cache di Next), quindi le ricerche già fatte non contano.
+let unsplashPausedUntil = 0;
+
 async function searchUnsplash(query: string): Promise<FoundPhoto[]> {
   const key = process.env.UNSPLASH_ACCESS_KEY;
-  if (!key) return [];
-  const data = (await getJson(
-    `https://api.unsplash.com/search/photos?query=${encodeURIComponent(query)}&orientation=landscape&per_page=15&content_filter=high`,
-    { Authorization: `Client-ID ${key}`, "Accept-Version": "v1" },
-  )) as { results?: UnsplashPhoto[] } | null;
+  if (!key || Date.now() < unsplashPausedUntil) return [];
+  let data: { results?: UnsplashPhoto[] } | null = null;
+  try {
+    const response = await fetch(
+      `https://api.unsplash.com/search/photos?query=${encodeURIComponent(query)}&orientation=landscape&per_page=30&content_filter=high`,
+      { headers: { Authorization: `Client-ID ${key}`, "Accept-Version": "v1" }, signal: AbortSignal.timeout(8000), next: { revalidate: 60 * 60 * 24 * 7 } },
+    );
+    if (response.status === 403 || response.status === 429) {
+      console.warn("[searchUnsplash] limite orario raggiunto");
+      unsplashPausedUntil = Date.now() + 10 * 60 * 1000;
+      return [];
+    }
+    if (response.ok) data = (await response.json()) as { results?: UnsplashPhoto[] };
+  } catch {
+    return [];
+  }
   return (data?.results ?? [])
-    .filter((p) => p.urls?.raw && p.width >= MIN_WIDTH && p.width / p.height >= 1.25)
+    // niente foto Unsplash+ (a pagamento, su plus.unsplash.com)
+    .filter((p) => !p.premium && !p.plus && p.urls?.raw?.startsWith("https://images.unsplash.com/"))
+    .filter((p) => p.width >= MIN_WIDTH && p.width / p.height >= 1.25)
     .map((p) => ({
       url: `${p.urls!.raw}&w=1920&q=80&fm=jpg&fit=max`,
       file: `unsplash:${p.id}`,
       credit: `${(p.user?.name ?? "").slice(0, 80)} · Unsplash`,
       license: "Unsplash",
-      source: `${p.links?.html ?? "https://unsplash.com"}?utm_source=grand_route&utm_medium=referral`,
-      track: p.links?.download_location,
+      source: `${p.links?.html?.startsWith("https://unsplash.com/") ? p.links.html : `https://unsplash.com/photos/${p.id}`}?utm_source=grand_route&utm_medium=referral`,
+      track: p.links?.download_location?.startsWith("https://api.unsplash.com/photos/") ? p.links.download_location : undefined,
     }));
 }
 
@@ -178,7 +197,7 @@ export function photoFinder() {
         (async () => {
           const [unsplash, pexels, best] = await Promise.all([searchUnsplash(query), searchPexels(query), searchCommons(query, true)]);
           const list = [...unsplash, ...pexels, ...best];
-          if (list.length < 10) list.push(...(await searchCommons(query, false)));
+          if (list.length < 12) list.push(...(await searchCommons(query, false)));
           const seen = new Set<string>();
           return list.filter((p) => !seen.has(p.file) && seen.add(p.file));
         })(),
@@ -190,12 +209,12 @@ export function photoFinder() {
 
 // Le candidate di un'attività: dalle ricerche più precise a quelle più generali (la città), prima quelle non ancora
 // usate in altre attività dello stesso viaggio.
-export async function candidatePhotos(queries: string[], find: (q: string) => Promise<FoundPhoto[]>, used: Set<string>, wanted = 12): Promise<FoundPhoto[]> {
+export async function candidatePhotos(queries: string[], find: (q: string) => Promise<FoundPhoto[]>, used: Set<string>, wanted = 14): Promise<FoundPhoto[]> {
   const fresh: FoundPhoto[] = [];
   const reused: FoundPhoto[] = [];
-  // dalla ricerca più precisa al massimo 8, così restano posti per le foto della città
+  // dalla ricerca più precisa al massimo 10, così restano posti per le foto della città
   for (const [n, q] of queries.entries()) {
-    const cap = n === 0 && queries.length > 1 ? 8 : wanted;
+    const cap = n === 0 && queries.length > 1 ? 10 : wanted;
     let taken = 0;
     for (const photo of await find(q)) {
       if (fresh.length >= wanted || taken >= cap) break;
@@ -211,10 +230,10 @@ export async function candidatePhotos(queries: string[], find: (q: string) => Pr
   return [...fresh, ...reused].slice(0, wanted);
 }
 
-// Miniatura da far guardare a Zefiro (piccola: costa poco e basta per giudicare)
+// Miniatura da far guardare a Zefiro (500 px: abbastanza per giudicare luce e composizione, costa poco)
 export async function thumbForVision(photo: FoundPhoto): Promise<{ data: string; media: "image/jpeg" } | null> {
   try {
-    const response = await fetch(thumbOf(photo.url, 330), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(6000) });
+    const response = await fetch(thumbOf(photo.url, 500), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(6000) });
     if (!response.ok) return null;
     const type = response.headers.get("content-type") ?? "";
     if (!type.includes("jpeg") && !type.includes("jpg")) return null;
