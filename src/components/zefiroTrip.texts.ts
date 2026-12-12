@@ -121,6 +121,10 @@ export const ZEFIRO_TRIP_TEXTS = defineTexts({
   addPhotoMany: { it: "Aggiungi {n} foto", en: "Add {n} photos" },
   photosDoneOne: { it: "Fatto: 1 foto aggiunta.", en: "Done: 1 photo added." },
   photosDoneMany: { it: "Fatto: {n} foto aggiunte.", en: "Done: {n} photos added." },
+  photosLimited: {
+    it: "Unsplash, l'archivio delle foto più belle, ha finito le ricerche gratuite di quest'ora: molte foto vengono da Wikimedia e possono essere meno belle. Per foto migliori riprova tra un'ora.",
+    en: "Unsplash, the archive with the best photos, has used up this hour's free searches: many photos come from Wikimedia and may be less beautiful. For better photos, try again in an hour.",
+  },
   photosRemaining: {
     it: "Restano {n} attività senza foto: ripeti l'operazione per completarle.",
     en: "{n} activities still have no photos: repeat the process to complete them.",
