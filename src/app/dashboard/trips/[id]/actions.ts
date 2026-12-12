@@ -501,8 +501,8 @@ export async function rebaseTripDates(tripId: string, formData: FormData) {
 // cosa c'è pianificato in ciascuna data.
 // Trascinare un giorno su un altro lo INSERISCE in quella posizione: i giorni in mezzo scalano di un posto.
 // Si spostano contenuti (attività, titolo, note); date e numeri dei giorni restano quelli del viaggio.
-export async function moveDayContent(tripId: string, fromDayId: string, toDayId: string) {
-  if (fromDayId === toDayId) return;
+export async function moveDayContent(tripId: string, fromDayId: string, toDayId: string): Promise<{ ok: true } | { error: string }> {
+  if (fromDayId === toDayId) return { ok: true };
   const supabase = await createClient();
 
   const { data: days } = await supabase
@@ -510,10 +510,9 @@ export async function moveDayContent(tripId: string, fromDayId: string, toDayId:
     .select("id, title, notes, activities(id)")
     .eq("trip_id", tripId)
     .order("day_order", { ascending: true });
-  if (!days) return;
-  const from = days.findIndex((d) => d.id === fromDayId);
-  const to = days.findIndex((d) => d.id === toDayId);
-  if (from < 0 || to < 0) return;
+  const from = days?.findIndex((d) => d.id === fromDayId) ?? -1;
+  const to = days?.findIndex((d) => d.id === toDayId) ?? -1;
+  if (!days || from < 0 || to < 0) return { error: await serverErr("Giorno non trovato.") };
 
   // Nuovo ordine dei contenuti nel tratto toccato
   const lo = Math.min(from, to);
@@ -521,7 +520,7 @@ export async function moveDayContent(tripId: string, fromDayId: string, toDayId:
   const contents = days.slice(lo, hi + 1);
   const moved = from < to ? [...contents.slice(1), contents[0]] : [contents[contents.length - 1], ...contents.slice(0, -1)];
 
-  const updates: PromiseLike<unknown>[] = [];
+  const updates: PromiseLike<{ error: unknown }>[] = [];
   moved.forEach((content, k) => {
     const target = days[lo + k];
     if (content.id === target.id) return;
@@ -529,9 +528,11 @@ export async function moveDayContent(tripId: string, fromDayId: string, toDayId:
     if (ids.length > 0) updates.push(supabase.from("activities").update({ trip_day_id: target.id }).in("id", ids));
     updates.push(supabase.from("trip_days").update({ title: content.title ?? null, notes: content.notes ?? null }).eq("id", target.id));
   });
-  await Promise.all(updates);
+  const results = await Promise.all(updates);
 
   revalidatePath(`/dashboard/trips/${tripId}`);
+  if (results.some((r) => r.error)) return { error: await serverErr("Non sono riuscito a spostare il giorno. Ricarica la pagina e controlla.") };
+  return { ok: true };
 }
 
 export async function moveActivityToDay(tripId: string, activityId: string, targetDayId: string): Promise<{ ok: true } | { error: string }> {

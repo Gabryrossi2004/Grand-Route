@@ -126,6 +126,19 @@ function DockChip({ id, label, active }: { id: string; label: string; active: bo
 
 type MoveNote = { key: number; title: string; day: string; state: "moving" | "done" | "error"; message?: string };
 
+// Lo stesso spostamento che fa il server (moveDayContent): il contenuto (attività, titolo, note) va nella nuova
+// posizione e quelli in mezzo scalano; ogni posizione tiene il suo id, la sua data e il suo numero.
+function withDayMove(list: DayWithActivities[], move: { from: string; to: string } | null): DayWithActivities[] {
+  if (!move) return list;
+  const from = list.findIndex((d) => d.id === move.from);
+  const to = list.findIndex((d) => d.id === move.to);
+  if (from < 0 || to < 0 || from === to) return list;
+  const contents = list.map(({ title, notes, activities }) => ({ title, notes, activities }));
+  const [moved] = contents.splice(from, 1);
+  contents.splice(to, 0, moved);
+  return list.map((day, i) => ({ ...day, ...contents[i] }));
+}
+
 function dayLabel(
   day: DayWithActivities,
   index: number,
@@ -170,6 +183,9 @@ export default function ItineraryEditor({
   }, []);
   const [draggedDayId, setDraggedDayId] = useState<string | null>(null);
   const [dragOverDayId, setDragOverDayId] = useState<string | null>(null);
+  // Giorno appena spostato: il nuovo ordine si vede SUBITO, finché il server non manda l'itinerario aggiornato
+  const [dayMove, setDayMove] = useState<{ days: DayWithActivities[]; from: string; to: string } | null>(null);
+  const dayMoving = useRef(false);
   const [activeActivityId, setActiveActivityId] = useState<string | null>(null);
   // Attività appena spostate: spariscono subito dal giorno di partenza, finché il server non manda l'itinerario aggiornato
   const [movedFrom, setMovedFrom] = useState<{ days: DayWithActivities[]; map: Map<string, string> }>({ days, map: new Map() });
@@ -271,7 +287,11 @@ export default function ItineraryEditor({
     }
   }
 
-  const visibleDays = days.filter((day) => !hiddenDayIds.has(day.id));
+  const visibleDays = withDayMove(
+    days.filter((day) => !hiddenDayIds.has(day.id)),
+    dayMove && dayMove.days === days ? dayMove : null,
+  );
+  const draggedIndex = draggedDayId ? visibleDays.findIndex((d) => d.id === draggedDayId) : -1;
   const selectedDay = visibleDays.find((day) => day.id === selectedDayId) ?? visibleDays[0] ?? null;
 
   // nascoste perché appena spostate (valgono solo finché l'itinerario del server è quello di prima)
@@ -314,12 +334,31 @@ export default function ItineraryEditor({
     if (from && activity) void moveToDay(activity, from.id, dayIdOfDrop(overId));
   }
 
-  function handleDropDay(targetDayId: string) {
-    if (draggedDayId && draggedDayId !== targetDayId) {
-      void moveDayContent(tripId, draggedDayId, targetDayId);
-    }
+  async function handleDropDay(targetDayId: string) {
+    const fromId = draggedDayId;
     setDraggedDayId(null);
     setDragOverDayId(null);
+    if (!fromId || fromId === targetDayId || dayMoving.current) return;
+    dayMoving.current = true;
+    setDayMove({ days, from: fromId, to: targetDayId });
+    // il giorno che si stava guardando segue il suo contenuto nella nuova posizione
+    const from = visibleDays.findIndex((d) => d.id === fromId);
+    const to = visibleDays.findIndex((d) => d.id === targetDayId);
+    const sel = selectedDay ? visibleDays.findIndex((d) => d.id === selectedDay.id) : -1;
+    const newSel =
+      sel === from ? to : from < to && sel > from && sel <= to ? sel - 1 : from > to && sel >= to && sel < from ? sel + 1 : sel;
+    if (newSel >= 0 && newSel !== sel) setSelectedDayId(visibleDays[newSel].id);
+    const key = ++moveSeq.current;
+    try {
+      const result = await moveDayContent(tripId, fromId, targetDayId);
+      if ("error" in result) throw new Error(result.error);
+    } catch (error) {
+      setDayMove(null);
+      setMoveNote({ key, title: "", day: "", state: "error", message: (error as Error).message || t("connLostReload") });
+      setTimeout(() => setMoveNote((n) => (n?.key === key ? null : n)), 5000);
+    } finally {
+      dayMoving.current = false;
+    }
   }
 
   return (
@@ -352,18 +391,23 @@ export default function ItineraryEditor({
             tripId={tripId}
             isActive={day.id === selectedDay?.id}
             isToday={day.day_date === todayStr}
-            isDragOver={dragOverDayId === day.id}
+            isDragged={draggedDayId === day.id}
+            insertMark={
+              dragOverDayId === day.id && draggedIndex >= 0 && draggedIndex !== index
+                ? { side: draggedIndex < index ? "after" : "before", n: draggedIndex + 1 }
+                : null
+            }
             activityDragFrom={activeActivityId ? sourceDayId : null}
             onSelect={() => setSelectedDayId(day.id)}
             onDragStart={() => setDraggedDayId(day.id)}
             onDragEnter={() => {
-              if (draggedDayId && draggedDayId !== day.id) setDragOverDayId(day.id);
+              if (draggedDayId) setDragOverDayId(draggedDayId !== day.id ? day.id : null);
             }}
             onDragEnd={() => {
               setDraggedDayId(null);
               setDragOverDayId(null);
             }}
-            onDrop={() => handleDropDay(day.id)}
+            onDrop={() => void handleDropDay(day.id)}
           />
         ))}
       </aside>
@@ -465,7 +509,8 @@ function DaySidebarItem({
   tripId,
   isActive,
   isToday,
-  isDragOver,
+  isDragged,
+  insertMark,
   activityDragFrom,
   onSelect,
   onDragStart,
@@ -478,7 +523,9 @@ function DaySidebarItem({
   tripId: string;
   isActive: boolean;
   isToday: boolean;
-  isDragOver: boolean;
+  isDragged: boolean;
+  // mentre si trascina un altro giorno su questo: dove finirà (sopra o sotto) e quale giorno è
+  insertMark: { side: "before" | "after"; n: number } | null;
   // giorno di partenza dell'attività che si sta trascinando (null se non se ne trascina nessuna)
   activityDragFrom: string | null;
   onSelect: () => void;
@@ -528,8 +575,10 @@ function DaySidebarItem({
         onDrop();
       }}
       title={t("dragMoveDay")}
-      className={`cursor-grab rounded-lg border px-3 py-2 text-left transition active:cursor-grabbing ${
-        isDragOver || (canReceive && isOver)
+      className={`relative cursor-grab rounded-lg border px-3 py-2 text-left transition active:cursor-grabbing ${
+        isDragged ? "opacity-40 " : ""
+      }${
+        canReceive && isOver
           ? "border-gr-accent bg-gr-sand ring-2 ring-gr-accent-soft"
           : canReceive
             ? "border-dashed border-gr-accent bg-white"
@@ -538,6 +587,18 @@ function DaySidebarItem({
             : "border-gr-line bg-white hover:bg-slate-50"
       }`}
     >
+      {insertMark && (
+        <div
+          className={`pointer-events-none absolute inset-x-0 z-10 flex items-center ${insertMark.side === "before" ? "-top-[7px]" : "-bottom-[7px]"}`}
+          aria-hidden
+        >
+          <span className="h-3 w-3 shrink-0 rounded-full border-2 border-gr-primary bg-white" />
+          <span className="h-1 flex-1 rounded-full bg-gr-primary" />
+          <span className="absolute right-1 -translate-y-1/2 top-1/2 rounded-full bg-gr-primary px-2 py-0.5 text-[10px] font-semibold text-white shadow">
+            {fill(t("dayGoesHere"), { n: insertMark.n })}
+          </span>
+        </div>
+      )}
       <div className="flex items-center justify-between gap-2">
         <p className="flex items-center gap-1 text-xs uppercase text-slate-500">
           <GripVertical size={12} className="text-slate-300" />
