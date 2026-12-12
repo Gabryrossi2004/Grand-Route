@@ -131,9 +131,10 @@ export default function CountrySheetPanel({
       />
       <div className="country-sheet-print relative flex max-h-full w-full max-w-5xl flex-col overflow-hidden bg-gr-cream text-gr-primary-ink shadow-2xl sm:max-h-[92vh] sm:rounded-3xl">
         {/* intestazione */}
-        <div className="flex items-start gap-3 border-b border-gr-line bg-gr-primary px-5 py-4 text-white">
-          <span className="text-4xl leading-none">{flagOf(code)}</span>
-          <div className="min-w-0 flex-1">
+        {/* su telefono: bandiera e pulsanti sulla prima riga, nome e frase sotto a tutta larghezza */}
+        <div className="flex flex-wrap items-start gap-x-3 gap-y-2 border-b border-gr-line bg-gr-primary px-4 py-3 text-white sm:flex-nowrap sm:px-5 sm:py-4">
+          <span className="order-1 text-4xl leading-none">{flagOf(code)}</span>
+          <div className="order-3 min-w-0 basis-full sm:order-2 sm:basis-0 sm:flex-1">
             <p className="text-xs font-semibold uppercase tracking-wide text-[#e3c27a]">
               {t("countrySheet")}
             </p>
@@ -144,7 +145,7 @@ export default function CountrySheetPanel({
               <p className="mt-0.5 text-sm italic text-white/85">{c.tagline}</p>
             )}
           </div>
-          <div className="flex shrink-0 items-center gap-1 print:hidden">
+          <div className="order-2 ml-auto flex shrink-0 items-center gap-1 sm:order-3 print:hidden">
             {sheet && mode === "view" && (
               <>
                 <button
