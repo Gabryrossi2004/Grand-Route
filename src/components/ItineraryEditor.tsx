@@ -1176,7 +1176,7 @@ const ActivityRowBody = memo(function ActivityRowBody({
           {activity.activity_photos && activity.activity_photos.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-2">
               {activity.activity_photos.map((photo) => (
-                <div key={photo.id} className="group relative h-24 w-24">
+                <div key={photo.id} className="group relative h-24 w-24" title={photo.credit ? photo.credit.replace(/^(.*) · Unsplash$/, "$1 / Unsplash") : undefined}>
                   <div className="relative h-full w-full overflow-hidden rounded-md">
                     <Image
                       src={isExternalPhoto(photo.url) ? thumbOf(photo.url, 330) : photo.url}

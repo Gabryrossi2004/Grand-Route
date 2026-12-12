@@ -60,7 +60,7 @@ type UnsplashPhoto = {
   premium?: boolean;
   plus?: boolean;
   urls?: { raw?: string };
-  user?: { name?: string };
+  user?: { name?: string; links?: { html?: string } };
   links?: { html?: string; download_location?: string };
 };
 
@@ -99,7 +99,8 @@ async function searchUnsplash(query: string): Promise<FoundPhoto[]> {
       file: `unsplash:${p.id}`,
       credit: `${(p.user?.name ?? "").slice(0, 80)} · Unsplash`,
       license: "Unsplash",
-      source: `${p.links?.html?.startsWith("https://unsplash.com/") ? p.links.html : `https://unsplash.com/photos/${p.id}`}?utm_source=grand_route&utm_medium=referral`,
+      // il link del credito va al profilo del fotografo (regola di Unsplash)
+      source: `${p.user?.links?.html?.startsWith("https://unsplash.com/") ? p.user.links.html : p.links?.html?.startsWith("https://unsplash.com/") ? p.links.html : `https://unsplash.com/photos/${p.id}`}?utm_source=grand_route&utm_medium=referral`,
       track: p.links?.download_location?.startsWith("https://api.unsplash.com/photos/") ? p.links.download_location : undefined,
     }));
 }
