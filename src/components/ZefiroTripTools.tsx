@@ -22,7 +22,7 @@ import {
   type DescribeProposal,
   type PhotoProposal,
 } from "@/lib/actions/zefiroTools";
-import { photoSrc } from "@/lib/photoSrc";
+import { thumbOf } from "@/lib/photoSrc";
 import { useTexts } from "@/components/I18nProvider";
 import { ZEFIRO_TRIP_TEXTS } from "./zefiroTrip.texts";
 
@@ -477,12 +477,13 @@ function PhotosModal({ tripId, onClose }: { tripId: string; onClose: () => void 
   const [items, setItems] = useState<(PhotoProposal & { keep: boolean[] })[] | null>(null);
   const [remaining, setRemaining] = useState(0);
   const [done, setDone] = useState<number | null>(null);
+  const [redo, setRedo] = useState(false);
 
   async function run() {
     setBusy(true);
     setError(null);
     try {
-      const r = await proposeActivityPhotos(tripId);
+      const r = await proposeActivityPhotos(tripId, redo);
       if ("error" in r) setError(r.error);
       else {
         setItems(r.items.map((i) => ({ ...i, keep: i.photos.map(() => true) })));
@@ -503,7 +504,7 @@ function PhotosModal({ tripId, onClose }: { tripId: string; onClose: () => void 
     setBusy(true);
     setError(null);
     try {
-      const r = await applyActivityPhotos(tripId, picks);
+      const r = await applyActivityPhotos(tripId, picks, redo);
       if ("error" in r) setError(r.error);
       else {
         setDone(r.added);
@@ -554,7 +555,7 @@ function PhotosModal({ tripId, onClose }: { tripId: string; onClose: () => void 
                       className={`relative aspect-[4/3] overflow-hidden rounded-md ring-2 transition ${i.keep[k] ? "ring-gr-accent" : "opacity-40 ring-transparent grayscale"}`}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={photoSrc(p.url, 500)} alt="" loading="lazy" className="h-full w-full object-cover" />
+                      <img src={thumbOf(p.url, 500)} alt="" loading="lazy" className="h-full w-full object-cover" />
                       <span className={`absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full text-xs font-bold ${i.keep[k] ? "bg-gr-primary text-white" : "bg-white/80 text-slate-400"}`}>
                         {i.keep[k] ? "✓" : ""}
                       </span>
@@ -578,6 +579,10 @@ function PhotosModal({ tripId, onClose }: { tripId: string; onClose: () => void 
       ) : (
         <div className="flex flex-col gap-3">
           <p className="-mt-2 text-sm text-slate-500">{t("photosIntro", { name: ASSISTANT_NAME })}</p>
+          <label className="flex cursor-pointer items-start gap-2 text-sm text-slate-700">
+            <input type="checkbox" checked={redo} onChange={(e) => setRedo(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0" />
+            {t("photosRedo", { name: ASSISTANT_NAME })}
+          </label>
           {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
           {busy && <ZefiroThinking title={t("searchingPhotos", { name: ASSISTANT_NAME })} hint={t("searchingPhotosHint")} />}
           <div className="flex justify-end gap-2">

@@ -1,31 +1,32 @@
-import { needsCredit } from "@/lib/photoSrc";
+import { needsCredit, thumbOf } from "@/lib/photoSrc";
 
-// Foto per le attività dell'itinerario: immagini libere di Wikimedia Commons, grandi e orizzontali, con autore e
-// licenza (le licenze Creative Commons chiedono di citare l'autore). Prima si cercano le «Quality images» e le
-// «Featured pictures» di Commons (foto giudicate di alta qualità dalla comunità), poi le altre foto grandi.
+// Foto per le attività dell'itinerario. Due archivi di foto libere:
+//   * Pexels (se c'è la chiave PEXELS_API_KEY): foto da catalogo di viaggio, utilizzabili senza citare l'autore;
+//   * Wikimedia Commons: prima le «Quality images» (giudicate di alta qualità dalla comunità), poi le altre foto grandi.
+// Da qui escono le CANDIDATE: le 4 da proporre le sceglie Zefiro guardandole (pickBestPhotos in tripToolsAi).
 
 export type FoundPhoto = {
-  url: string; // versione da 1920 px (upload.wikimedia.org)
-  file: string; // nome del file su Commons, senza «File:»
-  credit: string;
+  url: string; // versione grande (Pexels ~1880 px, Wikimedia 1920 px)
+  file: string; // identificativo unico: «pexels:<id>» oppure il nome del file su Commons
+  credit: string; // vuoto se la licenza non chiede di citare l'autore
   license: string;
-  source: string; // pagina del file su Commons
+  source: string; // pagina della foto
 };
-
 
 const UA = "GrandRoute/1.0 (https://grandroute.it)";
 const MIN_WIDTH = 1920;
-const SKIP = /flag|bandiera|\bmap\b|mappa|locator|location[_ ]map|coat[_ ]of[_ ]arms|stemma|emblem|logo|diagram|plan\b|planimetria|\.svg$|\.gif$|\.tiff?$|\.png$/i;
-// Persone in primo piano (ritratti, folle): non adatte come foto del viaggio di un cliente
+const SKIP = /flag|bandiera|\bmap\b|mappa|locator|location map|coat of arms|stemma|emblem|logo|diagram|plan\b|planimetria|\.svg$|\.gif$|\.tiff?$|\.png$/i;
+// Persone in primo piano, foto storiche, quadri: non adatte come foto del viaggio di un cliente
 const PEOPLE =
   /\b(portraits?|ritratt\w*|selfie|faces?|crowds?|folla|wedding|bride|nude|nudity|politicians?|presidents?|soldiers?|engravings?|incisioni|paintings?|dipint\w*|drawings?|lithographs?|postcards?|cartolin\w*|historical|vintage|\d{4}s\b|19[0-6]\d)\b/i;
-// Soggetti non da cartolina
-const DULL = /\b(specimen|insect|macro|coin|stamp|manuscript|plaque|inscription|signage|sign\b|ticket|receipt|screenshot|menu|x-?ray|microscop\w*|construction|demolition|accident|flood|damage|ruined car)\b/i;
+// Soggetti non da cartolina (anche le specie di animali e piante che portano il nome di un luogo)
+const DULL =
+  /\b(specimen|species|taxon\w*|lepidoptera|moths?|butterfl\w+|insects?|beetles?|spiders?|crabs?|fish|birds?|herbarium|holotype|macro|coin|stamp|manuscript|plaque|inscription|signage|ticket|receipt|screenshot|x-?ray|microscop\w*|construction|demolition|accident|flood|damage)\b/i;
 
-async function getJson(url: string): Promise<unknown | null> {
+async function getJson(url: string, headers: Record<string, string> = {}): Promise<unknown | null> {
   try {
     const response = await fetch(url, {
-      headers: { "User-Agent": UA, "Api-User-Agent": UA },
+      headers: { "User-Agent": UA, "Api-User-Agent": UA, ...headers },
       signal: AbortSignal.timeout(8000),
       next: { revalidate: 60 * 60 * 24 * 7 },
     });
@@ -45,6 +46,32 @@ const stripHtml = (html: string) =>
     .replace(/\s+/g, " ")
     .trim();
 
+// ── Pexels ──────────────────────────────────────────────────────────────
+
+export const hasPexels = () => Boolean(process.env.PEXELS_API_KEY);
+
+type PexelsPhoto = { id: number; width: number; height: number; url: string; photographer?: string; alt?: string; src?: { large2x?: string } };
+
+async function searchPexels(query: string): Promise<FoundPhoto[]> {
+  const key = process.env.PEXELS_API_KEY;
+  if (!key) return [];
+  const data = (await getJson(`https://api.pexels.com/v1/search?query=${encodeURIComponent(query)}&orientation=landscape&size=large&per_page=15`, {
+    Authorization: key,
+  })) as { photos?: PexelsPhoto[] } | null;
+  return (data?.photos ?? [])
+    .filter((p) => p.src?.large2x && p.width >= MIN_WIDTH && p.width / p.height >= 1.25)
+    .map((p) => ({
+      // senza misura Pexels darebbe l'originale (anche 6000 px): 1920 px compressi bastano
+      url: `${p.src!.large2x!.replace(/\?.*$/, "")}?auto=compress&cs=tinysrgb&w=1920`,
+      file: `pexels:${p.id}`,
+      credit: "",
+      license: "Pexels",
+      source: p.url,
+    }));
+}
+
+// ── Wikimedia Commons ───────────────────────────────────────────────────
+
 type Page = {
   title: string;
   index?: number;
@@ -52,8 +79,7 @@ type Page = {
   imageinfo?: { thumburl?: string; descriptionurl?: string; width?: number; height?: number; mime?: string; extmetadata?: Record<string, { value?: string }> }[];
 };
 
-// Una ricerca su Commons; restituisce le foto adatte nell'ordine di pertinenza
-async function search(query: string, qualityOnly: boolean): Promise<FoundPhoto[]> {
+async function searchCommons(query: string, qualityOnly: boolean): Promise<FoundPhoto[]> {
   const q = `${query} filemime:image/jpeg filew:>${MIN_WIDTH - 1}${qualityOnly ? ' incategory:"Quality_images"' : ""}`;
   const url =
     "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6" +
@@ -81,9 +107,11 @@ async function search(query: string, qualityOnly: boolean): Promise<FoundPhoto[]
     out.push({
       url: info.thumburl.replace(/\?.*$/, ""),
       file,
-      credit: !needsCredit(license) ? "" : stripHtml(meta.Artist?.value ?? "Autore sconosciuto")
-        .replace(/^No machine-readable author provided\.\s*(.+?)\s+assumed.*$/i, "$1")
-        .slice(0, 120),
+      credit: !needsCredit(license)
+        ? ""
+        : stripHtml(meta.Artist?.value ?? "Autore sconosciuto")
+            .replace(/^No machine-readable author provided\.\s*(.+?)\s+assumed.*$/i, "$1")
+            .slice(0, 120),
       license: license.slice(0, 60),
       source: info.descriptionurl ?? `https://commons.wikimedia.org/wiki/${encodeURIComponent(page.title)}`,
     });
@@ -91,8 +119,8 @@ async function search(query: string, qualityOnly: boolean): Promise<FoundPhoto[]
   return out;
 }
 
-// Tutte le foto adatte per una ricerca: prima quelle di qualità riconosciuta, poi le altre. Con memoria per giro,
-// così la stessa città cercata per più attività costa una sola richiesta.
+// Tutte le foto adatte per una ricerca: Pexels (se c'è la chiave), poi le foto di qualità di Commons, poi le altre.
+// Con memoria per giro, così la stessa città cercata per più attività costa una sola richiesta.
 export function photoFinder() {
   const memo = new Map<string, Promise<FoundPhoto[]>>();
   return function find(query: string): Promise<FoundPhoto[]> {
@@ -102,11 +130,11 @@ export function photoFinder() {
       memo.set(
         key,
         (async () => {
-          const best = await search(query, true);
-          if (best.length >= 8) return best;
-          const more = await search(query, false);
-          const seen = new Set(best.map((p) => p.file));
-          return [...best, ...more.filter((p) => !seen.has(p.file))];
+          const [pexels, best] = await Promise.all([searchPexels(query), searchCommons(query, true)]);
+          const list = [...pexels, ...best];
+          if (list.length < 10) list.push(...(await searchCommons(query, false)));
+          const seen = new Set<string>();
+          return list.filter((p) => !seen.has(p.file) && seen.add(p.file));
         })(),
       );
     }
@@ -114,28 +142,40 @@ export function photoFinder() {
   };
 }
 
-// 4 foto per un'attività: dalle ricerche più precise a quelle più generali (la città), evitando le foto già usate
-// in altre attività dello stesso viaggio finché ce ne sono di nuove.
-export async function fourPhotos(queries: string[], find: (q: string) => Promise<FoundPhoto[]>, used: Set<string>, wanted = 4): Promise<FoundPhoto[]> {
-  const picked: FoundPhoto[] = [];
+// Le candidate di un'attività: dalle ricerche più precise a quelle più generali (la città), prima quelle non ancora
+// usate in altre attività dello stesso viaggio.
+export async function candidatePhotos(queries: string[], find: (q: string) => Promise<FoundPhoto[]>, used: Set<string>, wanted = 12): Promise<FoundPhoto[]> {
+  const fresh: FoundPhoto[] = [];
   const reused: FoundPhoto[] = [];
-  for (const q of queries) {
-    if (picked.length >= wanted) break;
+  // dalla ricerca più precisa al massimo 8, così restano posti per le foto della città
+  for (const [n, q] of queries.entries()) {
+    const cap = n === 0 && queries.length > 1 ? 8 : wanted;
+    let taken = 0;
     for (const photo of await find(q)) {
-      if (picked.length >= wanted) break;
-      if (picked.some((p) => p.file === photo.file)) continue;
-      if (used.has(photo.file)) {
-        if (!reused.some((p) => p.file === photo.file)) reused.push(photo);
-        continue;
+      if (fresh.length >= wanted || taken >= cap) break;
+      if (fresh.some((p) => p.file === photo.file) || reused.some((p) => p.file === photo.file)) continue;
+      if (used.has(photo.file)) reused.push(photo);
+      else {
+        fresh.push(photo);
+        taken++;
       }
-      picked.push(photo);
     }
+    if (fresh.length >= wanted) break;
   }
-  // se non bastano le foto nuove, si ripetono quelle già usate altrove (meglio 4 foto che meno)
-  for (const photo of reused) {
-    if (picked.length >= wanted) break;
-    picked.push(photo);
+  return [...fresh, ...reused].slice(0, wanted);
+}
+
+// Miniatura da far guardare a Zefiro (piccola: costa poco e basta per giudicare)
+export async function thumbForVision(photo: FoundPhoto): Promise<{ data: string; media: "image/jpeg" } | null> {
+  try {
+    const response = await fetch(thumbOf(photo.url, 330), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(6000) });
+    if (!response.ok) return null;
+    const type = response.headers.get("content-type") ?? "";
+    if (!type.includes("jpeg") && !type.includes("jpg")) return null;
+    const buf = Buffer.from(await response.arrayBuffer());
+    if (buf.length > 400_000) return null;
+    return { data: buf.toString("base64"), media: "image/jpeg" };
+  } catch {
+    return null;
   }
-  for (const p of picked) used.add(p.file);
-  return picked;
 }

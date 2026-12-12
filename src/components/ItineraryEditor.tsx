@@ -3,7 +3,7 @@
 import DocumentVisibilityToggle from "@/components/DocumentVisibilityToggle";
 import { memo, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import Image from "next/image";
-import { isWikimedia, photoSrc } from "@/lib/photoSrc";
+import { isExternalPhoto, thumbOf } from "@/lib/photoSrc";
 import {
   DndContext,
   DragOverlay,
@@ -1179,8 +1179,8 @@ const ActivityRowBody = memo(function ActivityRowBody({
                 <div key={photo.id} className="group relative h-24 w-24">
                   <div className="relative h-full w-full overflow-hidden rounded-md">
                     <Image
-                      src={isWikimedia(photo.url) ? photoSrc(photo.url, 330) : photo.url}
-                      unoptimized={isWikimedia(photo.url)}
+                      src={isExternalPhoto(photo.url) ? thumbOf(photo.url, 330) : photo.url}
+                      unoptimized={isExternalPhoto(photo.url)}
                       alt=""
                       fill
                       sizes="6rem"

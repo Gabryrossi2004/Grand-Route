@@ -102,10 +102,14 @@ export const ZEFIRO_TRIP_TEXTS = defineTexts({
   suggest: { it: "Suggerisci", en: "Suggest" },
   photosTitle: { it: "Foto delle attività", en: "Activity photos" },
   photosIntro: {
-    it: "{name} cerca 4 foto grandi e di qualità per ogni attività che non ne ha ancora: il luogo della visita, la città di arrivo per voli e trasferimenti, la zona per hotel e ristoranti. Poi scegli quali tenere.",
-    en: "{name} finds 4 large, high-quality photos for each activity that doesn't have any yet: the place you visit, the arrival city for flights and transfers, the area for hotels and restaurants. Then you choose which ones to keep.",
+    it: "{name} cerca una decina di foto grandi per ogni attività che non ne ha ancora (il luogo della visita, la città di arrivo per voli e trasferimenti, la zona per hotel e ristoranti), le guarda e ti propone le 4 più belle. Poi scegli quali tenere.",
+    en: "{name} finds about ten large photos for each activity that doesn't have any yet (the place you visit, the arrival city for flights and transfers, the area for hotels and restaurants), looks at them and suggests the 4 best. Then you choose which ones to keep.",
   },
   searchPhotos: { it: "Cerca le foto", en: "Find photos" },
+  photosRedo: {
+    it: "Rifai anche le attività che hanno già foto messe da {name} (le sostituisce; quelle caricate da te restano)",
+    en: "Also redo activities that already have photos added by {name} (replaces them; the ones you uploaded stay)",
+  },
   searchingPhotos: { it: "{name} sta cercando le foto…", en: "{name} is looking for photos…" },
   searchingPhotosHint: { it: "Può richiedere fino a un minuto.", en: "This can take up to a minute." },
   photosReview: {

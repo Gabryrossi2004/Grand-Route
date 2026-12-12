@@ -4,6 +4,7 @@ import { z } from "zod";
 import { recordAiCost } from "@/lib/aiQuota";
 import { activityTypeOptions } from "@/lib/activityTypes";
 import type { ActivityType } from "@/lib/types";
+import { thumbForVision, type FoundPhoto } from "@/lib/activityPhotoSearch";
 
 // Strumenti di Zefiro dentro un viaggio: completare le descrizioni, preparare la checklist,
 // suggerire attività per un giorno.
@@ -178,9 +179,10 @@ export async function photoQueries(params: { tripTitle: string; destination: str
 Per ogni attività dell'elenco scrivi cosa cercare su Wikimedia Commons per trovare belle foto da mettere nell'itinerario del cliente.
 
 REGOLE
-- Ricerche brevi (2-5 parole) con il nome proprio del luogo, come compare su Wikipedia, di solito in inglese o nella lingua locale con l'alfabeto latino: "Wat Rong Khun", "Doi Suthep", "Colosseum Rome". Niente parole generiche come "visita", "tour", "esperienza".
+- Ricerche brevi (2-5 parole) in inglese con il nome proprio del luogo E la città o il paese, così non si confonde con luoghi omonimi: "Wat Rong Khun Chiang Rai", "Grand Palace Bangkok", "Colosseum Rome". Mai il solo nome della città se c'è un luogo preciso. Niente parole generiche come "visita", "tour", "esperienza".
+- Pensa a foto da catalogo di viaggio: per una città preferisci il suo simbolo o il panorama ("Chiang Rai White Temple", "Krabi Railay beach", "Bangkok skyline sunset") alla sola parola della città.
 - Visite, escursioni, attività: il luogo o il monumento preciso, poi la zona, poi la città.
-- Voli: la città di ARRIVO (es. volo Bangkok → Chiang Rai: "Chiang Rai", poi "Chiang Rai province"). Mai aerei o aeroporti.
+- Voli: la città di ARRIVO, con il suo luogo più bello (es. volo Bangkok → Chiang Rai: "Chiang Rai White Temple", poi "Chiang Rai Thailand"). Mai aerei o aeroporti.
 - Treni, traghetti, crociere, transfer: la destinazione del tratto (città, isola o porto di arrivo); per un traghetto va bene anche il mare o la baia del percorso.
 - Alloggi: la città o il quartiere dove si trova l'hotel (mai il nome dell'hotel).
 - Ristoranti: la città o il quartiere, oppure un piatto tipico del luogo se il ristorante è di cucina locale (es. "Khao soi").
@@ -192,4 +194,96 @@ REGOLE
   });
   await recordAiCost("itinerary", response.usage);
   return response.parsed_output?.items ?? [];
+}
+
+// ── Foto delle attività: Zefiro le guarda e sceglie le più belle ────────
+
+const PhotoScoresSchema = z.object({
+  items: z.array(
+    z.object({
+      id: z.string(),
+      scores: z.array(z.number().int().min(0).max(10)).describe("Un voto per ogni foto candidata, nello stesso ordine."),
+    }),
+  ),
+});
+
+export type PhotoPickInput = { id: string; title: string; type: string; place: string; photos: FoundPhoto[] };
+
+// Per ogni attività restituisce le foto candidate in ordine di voto (le foto sbagliate, voto 0-2, sono tolte)
+async function scoreBatch(batch: PhotoPickInput[]): Promise<Map<string, FoundPhoto[]>> {
+  const content: Anthropic.Messages.ContentBlockParam[] = [];
+  const shown = new Map<string, FoundPhoto[]>();
+  // tutte le miniature del gruppo insieme
+  const allThumbs = await Promise.all(batch.map((a) => Promise.all(a.photos.map((p) => thumbForVision(p)))));
+  for (const [n, a] of batch.entries()) {
+    const thumbs = allThumbs[n];
+    const photos = a.photos.filter((_, k) => thumbs[k]);
+    if (photos.length === 0) continue;
+    shown.set(a.id, photos);
+    content.push({ type: "text", text: `ATTIVITÀ ${a.id}: «${a.title}» (${a.type}) — luogo da mostrare: ${a.place}. ${photos.length} foto candidate:` });
+    thumbs.filter(Boolean).forEach((img, k) => {
+      content.push({ type: "text", text: `${a.id} foto ${k + 1}` });
+      content.push({ type: "image", source: { type: "base64", media_type: img!.media, data: img!.data } });
+    });
+  }
+  if (content.length === 0) return new Map();
+
+  const client = new Anthropic();
+  const response = await client.messages.parse({
+    model: "claude-haiku-5-5",
+    max_tokens: 3000,
+    system: `${common}
+
+Sei il photo editor di un'agenzia di viaggi di alto livello. Per ogni attività dai un voto da 0 a 10 a ciascuna foto candidata: le foto con i voti più alti vanno nell'itinerario del cliente, che deve emozionarsi e avere voglia di partire.
+
+VOTI
+- 0-2: soggetto sbagliato o fuori tema (un altro luogo, un animale o una pianta invece del posto, un edificio di un altro paese, un oggetto qualsiasi), foto brutta, buia, sfocata, storta, sovraesposta, con scritte o cartelli in primo piano, un interno anonimo, persone in primo piano.
+- 3-5: pertinente ma banale: strade qualsiasi, cielo grigio, foto da documentazione.
+- 6-8: bella e pertinente: luce piacevole, composizione pulita, colori vivi, si riconosce il luogo o l'atmosfera.
+- 9-10: da catalogo di viaggio: il simbolo del luogo con una luce splendida (alba, tramonto, cielo blu), una vista che fa sognare.
+- Per voli, trasferimenti e hotel va bene una bella vista della città o della zona di arrivo.
+- Restituisci tutti gli id, con un voto per ogni foto nello stesso ordine.`,
+    messages: [{ role: "user", content }],
+    output_config: { effort: "low", format: zodOutputFormat(PhotoScoresSchema) },
+  });
+  await recordAiCost("itinerary", response.usage);
+
+  const out = new Map<string, FoundPhoto[]>();
+  for (const item of response.parsed_output?.items ?? []) {
+    const photos = shown.get(item.id);
+    if (!photos) continue;
+    out.set(
+      item.id,
+      photos
+        .map((p, k) => ({ p, score: item.scores[k] ?? 0 }))
+        .filter((x) => x.score >= 3)
+        .sort((a, b) => b.score - a.score)
+        .map((x) => x.p),
+    );
+  }
+  return out;
+}
+
+export async function pickBestPhotos(items: PhotoPickInput[], wanted = 4): Promise<Map<string, FoundPhoto[]>> {
+  const batches: PhotoPickInput[][] = [];
+  for (let i = 0; i < items.length; i += 5) batches.push(items.slice(i, i + 5));
+  const results = await Promise.all(
+    batches.map((b) =>
+      scoreBatch(b).catch((error) => {
+        console.error("[pickBestPhotos]", (error as Error).message);
+        return new Map<string, FoundPhoto[]>();
+      }),
+    ),
+  );
+  const out = new Map<string, FoundPhoto[]>();
+  // la stessa foto non si ripete in due attività: va a quella dove ha il voto migliore (prima in elenco)
+  const used = new Set<string>();
+  for (const a of items) {
+    const ranked = results.find((r) => r.has(a.id))?.get(a.id);
+    // se Zefiro non ha potuto guardarle, restano nell'ordine della ricerca
+    const list = (ranked ?? a.photos).filter((p) => !used.has(p.file)).slice(0, wanted);
+    list.forEach((p) => used.add(p.file));
+    if (list.length) out.set(a.id, list);
+  }
+  return out;
 }
