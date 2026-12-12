@@ -15,7 +15,7 @@ export const ITINERARY_TEXTS = defineTexts({
   dayDeleted: { it: "«{label}» eliminato", en: "“{label}” deleted" },
   activityDeleted: { it: "«{label}» eliminata", en: "“{label}” deleted" },
   undo: { it: "Annulla", en: "Undo" },
-  dragSwapDay: { it: "Trascina per scambiare il contenuto con un altro giorno", en: "Drag to swap the content with another day" },
+  dragMoveDay: { it: "Trascina per spostare il giorno in un altro punto: gli altri scalano", en: "Drag to move the day to another position: the others shift" },
   today: { it: "Oggi", en: "Today" },
   dayTitlePh: { it: "Titolo del giorno (es. Benvenuti!)", en: "Day title (e.g. Welcome!)" },
   dblClickStartDate: {

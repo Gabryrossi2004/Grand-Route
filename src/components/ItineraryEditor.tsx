@@ -61,7 +61,7 @@ import {
   rebaseTripDates,
   reorderActivities,
   saveActivityToLibrary,
-  swapDayContent,
+  moveDayContent,
   updateActivity,
   updateDayTitle,
   saveDayBlock,
@@ -316,7 +316,7 @@ export default function ItineraryEditor({
 
   function handleDropDay(targetDayId: string) {
     if (draggedDayId && draggedDayId !== targetDayId) {
-      swapDayContent(tripId, draggedDayId, targetDayId);
+      void moveDayContent(tripId, draggedDayId, targetDayId);
     }
     setDraggedDayId(null);
     setDragOverDayId(null);
@@ -527,7 +527,7 @@ function DaySidebarItem({
         e.preventDefault();
         onDrop();
       }}
-      title={t("dragSwapDay")}
+      title={t("dragMoveDay")}
       className={`cursor-grab rounded-lg border px-3 py-2 text-left transition active:cursor-grabbing ${
         isDragOver || (canReceive && isOver)
           ? "border-gr-accent bg-gr-sand ring-2 ring-gr-accent-soft"
