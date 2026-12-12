@@ -6,13 +6,20 @@ export function photoSrc(url: string, width = 960): string {
 
 export const isWikimedia = (url: string) => url.startsWith("https://upload.wikimedia.org/");
 export const isPexels = (url: string) => url.startsWith("https://images.pexels.com/");
+export const isUnsplash = (url: string) => url.startsWith("https://images.unsplash.com/");
 // Foto prese da archivi esterni (Wikimedia, Pexels): già nella misura giusta, si mostrano senza ottimizzazione di Vercel
-export const isExternalPhoto = (url: string) => isWikimedia(url) || isPexels(url);
+export const isExternalPhoto = (url: string) => isWikimedia(url) || isPexels(url) || isUnsplash(url);
 
 // Versione piccola di una foto esterna (miniature)
 export function thumbOf(url: string, width = 500): string {
   if (isWikimedia(url)) return photoSrc(url, width);
   if (isPexels(url)) return `${url.replace(/\?.*$/, "")}?auto=compress&cs=tinysrgb&w=${width}`;
+  if (isUnsplash(url)) {
+    // Unsplash chiede di non togliere i parametri della foto (ixid): si cambia solo la larghezza
+    const u = new URL(url);
+    u.searchParams.set("w", String(width));
+    return u.toString();
+  }
   return url;
 }
 

@@ -276,7 +276,7 @@ export const sections: Section[] = [
           <>
             Quando l&apos;itinerario è pronto, dal menu <strong>Zefiro</strong> scegli{" "}
             <strong>Aggiungi le foto alle attività</strong>: per ogni attività che non ha ancora foto cerca una decina di
-            foto grandi in archivi di foto libere (Pexels e Wikimedia Commons), le guarda e ti propone le 4 più belle: il
+            foto grandi in archivi di foto libere (Unsplash e Wikimedia Commons), le guarda e ti propone le 4 più belle: il
             luogo della visita, la <strong>città di arrivo</strong> per voli e trasferimenti, la zona per hotel e
             ristoranti. Con «Rifai» sostituisce le foto messe da lui in precedenza. Tocca una foto per
             toglierla, poi conferma: le foto vanno nell&apos;itinerario del cliente e nella pagina pubblica. Il nome

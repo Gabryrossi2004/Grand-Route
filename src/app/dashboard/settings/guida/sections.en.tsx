@@ -267,7 +267,7 @@ export const sections: Section[] = [
           <>
             Once the itinerary is ready, choose <strong>Add photos to the activities</strong> from the{" "}
             <strong>Zefiro</strong> menu: for each activity without photos it finds about ten large photos in free photo
-            libraries (Pexels and Wikimedia Commons), looks at them and suggests the 4 best: the place you visit, the{" "}
+            libraries (Unsplash and Wikimedia Commons), looks at them and suggests the 4 best: the place you visit, the{" "}
             <strong>arrival city</strong> for flights and transfers, the area for hotels and restaurants. “Redo” replaces
             the photos it added before. Tap a photo to remove it, then confirm: the photos
             go into the client’s itinerary and the public page. The author’s name, required by the licence, only appears
