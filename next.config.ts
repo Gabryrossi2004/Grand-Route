@@ -48,6 +48,8 @@ const nextConfig: NextConfig = {
         hostname: "*.supabase.co",
         pathname: "/storage/v1/object/public/**",
       },
+      // foto delle attività prese da Wikimedia Commons (mostrate senza ottimizzazione: sono già nella misura giusta)
+      { protocol: "https", hostname: "upload.wikimedia.org", pathname: "/wikipedia/commons/**" },
     ],
   },
   experimental: {

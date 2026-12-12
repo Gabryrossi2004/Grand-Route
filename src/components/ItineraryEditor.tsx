@@ -3,6 +3,7 @@
 import DocumentVisibilityToggle from "@/components/DocumentVisibilityToggle";
 import { memo, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import Image from "next/image";
+import { isWikimedia, photoSrc } from "@/lib/photoSrc";
 import {
   DndContext,
   DragOverlay,
@@ -1177,7 +1178,14 @@ const ActivityRowBody = memo(function ActivityRowBody({
               {activity.activity_photos.map((photo) => (
                 <div key={photo.id} className="group relative h-24 w-24">
                   <div className="relative h-full w-full overflow-hidden rounded-md">
-                    <Image src={photo.url} alt="" fill sizes="6rem" className="object-cover" />
+                    <Image
+                      src={isWikimedia(photo.url) ? photoSrc(photo.url, 330) : photo.url}
+                      unoptimized={isWikimedia(photo.url)}
+                      alt=""
+                      fill
+                      sizes="6rem"
+                      className="object-cover"
+                    />
                   </div>
                   <form action={deleteActivityPhoto.bind(null, tripId, photo.id, photo.file_path)}>
                     <button

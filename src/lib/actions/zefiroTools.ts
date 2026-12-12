@@ -8,7 +8,8 @@ import { loadAiRules } from "@/lib/aiRulesServer";
 import { reserveAiCall } from "@/lib/aiQuota";
 import { activityTypes } from "@/lib/activityTypes";
 import { DAY_BLOCK_TITLE, parseMode } from "@/lib/itineraryMode";
-import { SuggestionSchema, buildChecklist, describeActivities, suggestForDay, type DescribeInput, type Suggestion } from "@/lib/tripToolsAi";
+import { SuggestionSchema, buildChecklist, describeActivities, photoQueries, suggestForDay, type DescribeInput, type PhotoQueryInput, type Suggestion } from "@/lib/tripToolsAi";
+import { fourPhotos, photoFinder, type FoundPhoto } from "@/lib/activityPhotoSearch";
 import { companyIdOf } from "@/lib/team";
 
 type Act = {
@@ -21,7 +22,7 @@ type Act = {
   location: string | null;
   activity_order: number;
 };
-type DayRow = { id: string; day_date: string | null; title: string | null; activities: Act[] };
+type DayRow = { id: string; day_date: string | null; title: string | null; activities: (Act & { activity_photos?: { id: string }[] })[] };
 
 const strip = (html: string | null) => String(html ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
@@ -36,7 +37,7 @@ async function load(tripId: string) {
   if (!trip) return { error: await serverErr("Viaggio non trovato.") } as const;
   const { data: days } = await supabase
     .from("trip_days")
-    .select("id, day_date, day_order, title, activities(id, trip_day_id, start_time, activity_type, title, description, location, activity_order)")
+    .select("id, day_date, day_order, title, activities(id, trip_day_id, start_time, activity_type, title, description, location, activity_order, activity_photos(id))")
     .eq("trip_id", tripId)
     .order("day_order", { ascending: true });
   return { supabase, user, trip, days: (days ?? []) as unknown as DayRow[] };
@@ -288,4 +289,122 @@ export async function applySuggestions(tripId: string, dayId: string, suggestion
   }
   revalidatePath(`/dashboard/trips/${tripId}`);
   return { ok: true, added: parsed.data.length };
+}
+
+// ── Foto delle attività ─────────────────────────────────────────────────
+
+export type PhotoProposal = { id: string; day: number; title: string; type: string; photos: FoundPhoto[] };
+const MAX_PHOTO_ACTIVITIES = 25;
+
+// Zefiro sceglie cosa cercare per ogni attività senza foto, poi si cercano 4 foto grandi su Wikimedia Commons.
+// Non salva nulla: l'agente sceglie quali tenere.
+export async function proposeActivityPhotos(tripId: string): Promise<{ error: string } | { items: PhotoProposal[]; remaining: number }> {
+  const loaded = await load(tripId);
+  if ("error" in loaded) return { error: await serverErr(loaded.error as string) };
+  const { trip, days } = loaded;
+
+  const todo: (PhotoQueryInput & { order: number })[] = [];
+  days.forEach((d, i) =>
+    [...d.activities]
+      .sort((a, b) => a.activity_order - b.activity_order)
+      .forEach((a) => {
+        if ((a.activity_photos ?? []).length > 0) return;
+        // giornata intera: il programma del giorno è nel testo del blocco
+        const block = a.title === DAY_BLOCK_TITLE;
+        todo.push({
+          id: a.id,
+          day: i + 1,
+          type: a.activity_type,
+          title: block ? d.title || `Giorno ${i + 1}` : a.title,
+          location: block ? strip(a.description).slice(0, 300) : a.location,
+          dayTitle: d.title,
+          order: a.activity_order,
+        });
+      }),
+  );
+  if (todo.length === 0) return { error: await serverErr("Tutte le attività hanno già delle foto.") };
+  const batch = todo.slice(0, MAX_PHOTO_ACTIVITIES);
+
+  const quota = await reserveAiCall("itinerary");
+  if (!quota.ok) return { error: await serverErr(quota.error) };
+  try {
+    const queries = await photoQueries({ tripTitle: trip.title, destination: trip.destination, items: batch.map(({ order: _o, ...rest }) => rest) });
+    const byId = new Map(queries.map((q) => [q.id, q.queries.map((x) => x.trim()).filter(Boolean)]));
+    const fallback = [trip.destination, trip.title].filter((x): x is string => Boolean(x && x.trim()));
+    const find = photoFinder();
+    const used = new Set<string>();
+
+    // a gruppi di 4 attività alla volta, per non chiedere troppo insieme a Wikimedia
+    const items: PhotoProposal[] = [];
+    for (let i = 0; i < batch.length; i += 4) {
+      const group = batch.slice(i, i + 4);
+      // prima le ricerche (in parallelo), poi la scelta delle foto in ordine, per non ripetere le stesse foto
+      await Promise.all(group.flatMap((a) => (byId.get(a.id) ?? []).map((q) => find(q))));
+      for (const a of group) {
+        const photos = await fourPhotos([...(byId.get(a.id) ?? []), ...fallback], find, used);
+        if (photos.length > 0) items.push({ id: a.id, day: a.day, title: a.title, type: a.type, photos });
+      }
+    }
+    if (items.length === 0) return { error: await serverErr("Non ho trovato foto adatte. Riprova tra poco.") };
+    return { items, remaining: todo.length - batch.length };
+  } catch (error) {
+    console.error("[proposeActivityPhotos]", (error as Error).message);
+    return { error: await serverErr("Non è stato possibile cercare le foto. Riprova tra poco.") };
+  }
+}
+
+const PhotoPickSchema = z
+  .array(
+    z.object({
+      id: z.string().uuid(),
+      photos: z
+        .array(
+          z.object({
+            url: z.string().max(1000).regex(/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//),
+            file: z.string().min(1).max(300),
+            credit: z.string().max(200),
+            license: z.string().max(80),
+            source: z.string().max(1000).regex(/^https:\/\/commons\.wikimedia\.org\//),
+          }),
+        )
+        .min(1)
+        .max(4),
+    }),
+  )
+  .min(1)
+  .max(MAX_PHOTO_ACTIVITIES);
+
+export async function applyActivityPhotos(tripId: string, picks: { id: string; photos: FoundPhoto[] }[]): Promise<{ ok: true; added: number } | { error: string }> {
+  const parsed = PhotoPickSchema.safeParse(picks);
+  if (!parsed.success) return { error: await serverErr("I dati non sono validi. Riprova.") };
+  const loaded = await load(tripId);
+  if ("error" in loaded) return { error: await serverErr(loaded.error as string) };
+  const { supabase, days } = loaded;
+
+  const ids = new Set(days.flatMap((d) => d.activities.map((a) => a.id)));
+  const rows = parsed.data
+    .filter((p) => ids.has(p.id))
+    .flatMap((p) =>
+      p.photos.map((photo) => ({
+        activity_id: p.id,
+        url: photo.url,
+        // non è un file del nostro archivio: il prefisso lo tiene fuori dalla pulizia dei file
+        file_path: `wikimedia:${photo.file}`,
+        credit: photo.credit ? `${photo.credit} · ${photo.license} · Wikimedia Commons` : null,
+        source_url: photo.source,
+      })),
+    );
+  if (rows.length === 0) return { error: await serverErr("Scegli almeno una foto.") };
+
+  let { error } = await supabase.from("activity_photos").insert(rows);
+  // migrazione 0099 non ancora eseguita: si salvano le foto senza autore
+  if (error && /credit|source_url/.test(error.message)) {
+    ({ error } = await supabase.from("activity_photos").insert(rows.map(({ credit: _c, source_url: _s, ...r }) => r)));
+  }
+  if (error) {
+    console.error("[applyActivityPhotos]", error.message);
+    return { error: await serverErr("Non è stato possibile salvare le foto.") };
+  }
+  revalidatePath(`/dashboard/trips/${tripId}`);
+  return { ok: true, added: rows.length };
 }

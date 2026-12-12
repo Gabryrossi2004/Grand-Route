@@ -50,7 +50,7 @@ export type QueryKey =
   | "birthdays" | "docExpiry" | "ops" | "opsToConfirm" | "servicesToBook" | "payments" | "unreadMessages";
 export type TripFactField = "start" | "end" | "duration" | "price" | "assigned" | "code";
 export type ActKind = "volo" | "alloggio" | "transfer" | "treno" | "traghetto" | "crociera" | "ristorante";
-export type TripTool = "trip-translate" | "trip-review" | "trip-suggest" | "trip-checklist" | "trip-describe" | "trip-edit";
+export type TripTool = "trip-translate" | "trip-review" | "trip-suggest" | "trip-checklist" | "trip-describe" | "trip-edit" | "trip-photos";
 
 export type Intent =
   | { kind: "page"; key: PageKey; href: string }
@@ -352,6 +352,7 @@ const TOOL_RULES: { tool: TripTool; test: (n: string, t: string[]) => boolean }[
   { tool: "trip-review", test: (n, t) => has(t, "controlla", "verifica", "revisiona", "controllare", "check", "review") && has(t, "viaggio", "itinerario", "trip", "itinerary") },
   { tool: "trip-suggest", test: (n, t) => has(t, "suggerisci", "suggerimenti", "suggest", "suggestions", "consigliami") && has(t, "attivita", "idee", "activities", "ideas", "cosa") },
   { tool: "trip-checklist", test: (n, t) => has(t, "checklist") },
+  { tool: "trip-photos", test: (n, t) => has(t, "foto", "fotografie", "immagini", "photos", "pictures", "images") && has(t, "aggiungi", "metti", "inserisci", "cerca", "trova", "add", "find", "put") },
   { tool: "trip-describe", test: (n, t) => hasPhrase(n, "completa le descrizioni", "completa descrizioni", "scrivi le descrizioni", "complete the descriptions", "write the descriptions") },
   { tool: "trip-edit", test: (n) => hasPhrase(n, "modifica con zefiro", "modifica il viaggio con", "edit with zefiro", "edit the trip with") },
 ];

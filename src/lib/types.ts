@@ -188,7 +188,9 @@ export type ActivityPhoto = {
   id: string;
   activity_id: string;
   url: string;
-  file_path: string;
+  file_path: string; // «wikimedia:<file>» per le foto prese da Wikimedia Commons (non sono nel nostro archivio)
+  credit?: string | null; // autore e licenza (migrazione 0099)
+  source_url?: string | null;
   created_at: string;
 };
 

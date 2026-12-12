@@ -5,9 +5,10 @@ import { useI18n } from "@/components/I18nProvider";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
+import { isWikimedia, photoSrc } from "@/lib/photoSrc";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
-export default function PhotoGallery({ photos }: { photos: { id: string; url: string }[] }) {
+export default function PhotoGallery({ photos }: { photos: { id: string; url: string; credit?: string | null; source_url?: string | null }[] }) {
   const { t } = useI18n();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [mounted, setMounted] = useState(false);
@@ -43,7 +44,8 @@ export default function PhotoGallery({ photos }: { photos: { id: string; url: st
           className="relative aspect-square min-w-0 overflow-hidden rounded-md"
         >
           <Image
-            src={photo.url}
+            src={isWikimedia(photo.url) ? photoSrc(photo.url, 500) : photo.url}
+            unoptimized={isWikimedia(photo.url)}
             alt=""
             fill
             sizes="(min-width: 640px) 12rem, 30vw"
@@ -92,8 +94,27 @@ export default function PhotoGallery({ photos }: { photos: { id: string; url: st
             )}
 
             <div onClick={(e) => e.stopPropagation()} className="relative h-[85vh] w-[90vw] max-w-4xl sm:w-[80vw]">
-              <Image src={photos[openIndex].url} alt="" fill sizes="90vw" className="rounded-md object-contain" />
+              <Image
+                src={photos[openIndex].url}
+                unoptimized={isWikimedia(photos[openIndex].url)}
+                alt=""
+                fill
+                sizes="90vw"
+                className="rounded-md object-contain"
+              />
             </div>
+            {/* autore e licenza (obbligatori per le foto Creative Commons): solo qui, in piccolo */}
+            {photos[openIndex].credit && (
+              <a
+                href={photos[openIndex].source_url ?? undefined}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="absolute bottom-1.5 right-2 max-w-[70vw] truncate text-[9px] leading-none text-white/35 hover:text-white/70"
+              >
+                {t("photos.credit")} {photos[openIndex].credit}
+              </a>
+            )}
 
             {photos.length > 1 && (
               <button

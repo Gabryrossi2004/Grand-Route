@@ -11,18 +11,22 @@ import { activityTypes } from "@/lib/activityTypes";
 import type { PromptStyle } from "@/lib/types";
 import type { Suggestion } from "@/lib/tripToolsAi";
 import {
+  applyActivityPhotos,
   applyChecklist,
   applyDescriptions,
   applySuggestions,
+  proposeActivityPhotos,
   proposeChecklist,
   proposeDescriptions,
   proposeSuggestions,
   type DescribeProposal,
+  type PhotoProposal,
 } from "@/lib/actions/zefiroTools";
+import { photoSrc } from "@/lib/photoSrc";
 import { useTexts } from "@/components/I18nProvider";
 import { ZEFIRO_TRIP_TEXTS } from "./zefiroTrip.texts";
 
-type Tool = "describe" | "checklist" | "suggest" | null;
+type Tool = "describe" | "checklist" | "suggest" | "photos" | null;
 
 const btnPrimary = "rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-50";
 const btnGhost = "rounded-md px-3 py-1.5 text-sm font-medium text-slate-500 hover:bg-slate-50 disabled:opacity-60";
@@ -51,6 +55,7 @@ export default function ZefiroTripTools({
       if (d === "trip-describe") setTool("describe");
       else if (d === "trip-checklist") setTool("checklist");
       else if (d === "trip-suggest") setTool("suggest");
+      else if (d === "trip-photos") setTool("photos");
     };
     window.addEventListener(ZEFIRO_ACTION_EVENT, onAction);
     return () => window.removeEventListener(ZEFIRO_ACTION_EVENT, onAction);
@@ -60,6 +65,7 @@ export default function ZefiroTripTools({
   const close = () => setTool(null);
   if (tool === "describe") return <DescribeModal tripId={tripId} mode={mode} promptStyles={promptStyles} missing={missingDescriptions} onClose={close} />;
   if (tool === "checklist") return <ChecklistModal tripId={tripId} onClose={close} />;
+  if (tool === "photos") return <PhotosModal tripId={tripId} onClose={close} />;
   return <SuggestModal tripId={tripId} mode={mode} days={days} promptStyles={promptStyles} onClose={close} />;
 }
 
@@ -453,6 +459,133 @@ function SuggestModal({ tripId, mode, days, promptStyles, onClose }: { tripId: s
             </button>
             <button type="button" onClick={run} disabled={busy || !dayId} className={btnPrimary}>
               {busy ? t("oneMoment") : t("suggest")}
+            </button>
+          </div>
+        </div>
+      )}
+    </Modal>
+  );
+}
+
+// ── Foto delle attività ─────────────────────────────────────────────────
+
+function PhotosModal({ tripId, onClose }: { tripId: string; onClose: () => void }) {
+  const t = useTexts(ZEFIRO_TRIP_TEXTS);
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [items, setItems] = useState<(PhotoProposal & { keep: boolean[] })[] | null>(null);
+  const [remaining, setRemaining] = useState(0);
+  const [done, setDone] = useState<number | null>(null);
+
+  async function run() {
+    setBusy(true);
+    setError(null);
+    try {
+      const r = await proposeActivityPhotos(tripId);
+      if ("error" in r) setError(r.error);
+      else {
+        setItems(r.items.map((i) => ({ ...i, keep: i.photos.map(() => true) })));
+        setRemaining(r.remaining);
+      }
+    } catch {
+      setError(t("connectionLost"));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function apply() {
+    const picks = (items ?? [])
+      .map((i) => ({ id: i.id, photos: i.photos.filter((_, k) => i.keep[k]) }))
+      .filter((i) => i.photos.length > 0);
+    if (picks.length === 0) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const r = await applyActivityPhotos(tripId, picks);
+      if ("error" in r) setError(r.error);
+      else {
+        setDone(r.added);
+        router.refresh();
+      }
+    } catch {
+      setError(t("connectionLost"));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const toggle = (id: string, k: number) =>
+    setItems((prev) => prev?.map((x) => (x.id === id ? { ...x, keep: x.keep.map((v, j) => (j === k ? !v : v)) } : x)) ?? null);
+  const chosenCount = (items ?? []).reduce((n, i) => n + i.keep.filter(Boolean).length, 0);
+
+  return (
+    <Modal title={t("photosTitle")} icon={<AssistantIcon size={26} />} onClose={() => !busy && onClose()} wide>
+      {done !== null ? (
+        <div className="flex flex-col gap-4">
+          <p className="text-sm text-slate-700">{done === 1 ? t("photosDoneOne") : t("photosDoneMany", { n: done })}</p>
+          {remaining > 0 && <p className="text-xs text-slate-500">{t("photosRemaining", { n: remaining })}</p>}
+          <div className="flex justify-end">
+            <button type="button" onClick={onClose} className={btnPrimary}>
+              {t("close")}
+            </button>
+          </div>
+        </div>
+      ) : items ? (
+        <div className="flex flex-col gap-3">
+          <p className="-mt-2 text-sm text-slate-500">{t("photosReview")}</p>
+          <ul className="flex max-h-[60vh] flex-col gap-3 overflow-y-auto pr-1">
+            {items.map((i) => (
+              <li key={i.id} className="rounded-lg border border-slate-200 p-2.5">
+                <p className="mb-2 text-xs font-semibold text-slate-600">
+                  {t("dayTitle", { n: i.day, title: i.title })}
+                  {activityTypes[i.type as keyof typeof activityTypes] && (
+                    <span className="ml-1.5 font-normal text-slate-400">· {activityTypes[i.type as keyof typeof activityTypes].label}</span>
+                  )}
+                </p>
+                <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+                  {i.photos.map((p, k) => (
+                    <button
+                      key={p.file}
+                      type="button"
+                      onClick={() => toggle(i.id, k)}
+                      aria-pressed={i.keep[k]}
+                      className={`relative aspect-[4/3] overflow-hidden rounded-md ring-2 transition ${i.keep[k] ? "ring-gr-accent" : "opacity-40 ring-transparent grayscale"}`}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={photoSrc(p.url, 500)} alt="" loading="lazy" className="h-full w-full object-cover" />
+                      <span className={`absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full text-xs font-bold ${i.keep[k] ? "bg-gr-primary text-white" : "bg-white/80 text-slate-400"}`}>
+                        {i.keep[k] ? "✓" : ""}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+          {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
+          {busy && <ZefiroThinking title={t("savingPhotos")} hint={t("fewSeconds")} />}
+          <div className="flex items-center justify-between gap-2">
+            <button type="button" onClick={() => setItems(null)} disabled={busy} className={btnGhost}>
+              {t("back")}
+            </button>
+            <button type="button" onClick={apply} disabled={busy || chosenCount === 0} className={btnPrimary}>
+              {chosenCount === 1 ? t("addPhotoOne") : t("addPhotoMany", { n: chosenCount })}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="flex flex-col gap-3">
+          <p className="-mt-2 text-sm text-slate-500">{t("photosIntro", { name: ASSISTANT_NAME })}</p>
+          {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
+          {busy && <ZefiroThinking title={t("searchingPhotos", { name: ASSISTANT_NAME })} hint={t("searchingPhotosHint")} />}
+          <div className="flex justify-end gap-2">
+            <button type="button" onClick={onClose} disabled={busy} className={btnGhost}>
+              {t("cancel")}
+            </button>
+            <button type="button" onClick={run} disabled={busy} className={btnPrimary}>
+              {busy ? t("oneMoment") : t("searchPhotos")}
             </button>
           </div>
         </div>
