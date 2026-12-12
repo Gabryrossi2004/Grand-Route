@@ -5,7 +5,7 @@ import { useI18n } from "@/components/I18nProvider";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import { isWikimedia, photoSrc } from "@/lib/photoSrc";
+import { isExternalPhoto, thumbOf } from "@/lib/photoSrc";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
 export default function PhotoGallery({ photos }: { photos: { id: string; url: string; credit?: string | null; source_url?: string | null }[] }) {
@@ -44,8 +44,8 @@ export default function PhotoGallery({ photos }: { photos: { id: string; url: st
           className="relative aspect-square min-w-0 overflow-hidden rounded-md"
         >
           <Image
-            src={isWikimedia(photo.url) ? photoSrc(photo.url, 500) : photo.url}
-            unoptimized={isWikimedia(photo.url)}
+            src={isExternalPhoto(photo.url) ? thumbOf(photo.url, 500) : photo.url}
+            unoptimized={isExternalPhoto(photo.url)}
             alt=""
             fill
             sizes="(min-width: 640px) 12rem, 30vw"
@@ -96,7 +96,7 @@ export default function PhotoGallery({ photos }: { photos: { id: string; url: st
             <div onClick={(e) => e.stopPropagation()} className="relative h-[85vh] w-[90vw] max-w-4xl sm:w-[80vw]">
               <Image
                 src={photos[openIndex].url}
-                unoptimized={isWikimedia(photos[openIndex].url)}
+                unoptimized={isExternalPhoto(photos[openIndex].url)}
                 alt=""
                 fill
                 sizes="90vw"

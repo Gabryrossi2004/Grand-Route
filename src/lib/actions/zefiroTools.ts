@@ -8,8 +8,8 @@ import { loadAiRules } from "@/lib/aiRulesServer";
 import { reserveAiCall } from "@/lib/aiQuota";
 import { activityTypes } from "@/lib/activityTypes";
 import { DAY_BLOCK_TITLE, parseMode } from "@/lib/itineraryMode";
-import { SuggestionSchema, buildChecklist, describeActivities, photoQueries, suggestForDay, type DescribeInput, type PhotoQueryInput, type Suggestion } from "@/lib/tripToolsAi";
-import { fourPhotos, photoFinder, type FoundPhoto } from "@/lib/activityPhotoSearch";
+import { SuggestionSchema, buildChecklist, describeActivities, photoQueries, pickBestPhotos, suggestForDay, type DescribeInput, type PhotoPickInput, type PhotoQueryInput, type Suggestion } from "@/lib/tripToolsAi";
+import { candidatePhotos, photoFinder, type FoundPhoto } from "@/lib/activityPhotoSearch";
 import { companyIdOf } from "@/lib/team";
 
 type Act = {
@@ -22,7 +22,7 @@ type Act = {
   location: string | null;
   activity_order: number;
 };
-type DayRow = { id: string; day_date: string | null; title: string | null; activities: (Act & { activity_photos?: { id: string }[] })[] };
+type DayRow = { id: string; day_date: string | null; title: string | null; activities: (Act & { activity_photos?: { id: string; file_path: string }[] })[] };
 
 const strip = (html: string | null) => String(html ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
@@ -37,7 +37,7 @@ async function load(tripId: string) {
   if (!trip) return { error: await serverErr("Viaggio non trovato.") } as const;
   const { data: days } = await supabase
     .from("trip_days")
-    .select("id, day_date, day_order, title, activities(id, trip_day_id, start_time, activity_type, title, description, location, activity_order, activity_photos(id))")
+    .select("id, day_date, day_order, title, activities(id, trip_day_id, start_time, activity_type, title, description, location, activity_order, activity_photos(id, file_path))")
     .eq("trip_id", tripId)
     .order("day_order", { ascending: true });
   return { supabase, user, trip, days: (days ?? []) as unknown as DayRow[] };
@@ -293,12 +293,14 @@ export async function applySuggestions(tripId: string, dayId: string, suggestion
 
 // ── Foto delle attività ─────────────────────────────────────────────────
 
+const EXTERNAL = /^(wikimedia|pexels):/;
+
 export type PhotoProposal = { id: string; day: number; title: string; type: string; photos: FoundPhoto[] };
-const MAX_PHOTO_ACTIVITIES = 25;
+const MAX_PHOTO_ACTIVITIES = 20;
 
 // Zefiro sceglie cosa cercare per ogni attività senza foto, poi si cercano 4 foto grandi su Wikimedia Commons.
 // Non salva nulla: l'agente sceglie quali tenere.
-export async function proposeActivityPhotos(tripId: string): Promise<{ error: string } | { items: PhotoProposal[]; remaining: number }> {
+export async function proposeActivityPhotos(tripId: string, redo = false): Promise<{ error: string } | { items: PhotoProposal[]; remaining: number }> {
   const loaded = await load(tripId);
   if ("error" in loaded) return { error: await serverErr(loaded.error as string) };
   const { trip, days } = loaded;
@@ -308,7 +310,9 @@ export async function proposeActivityPhotos(tripId: string): Promise<{ error: st
     [...d.activities]
       .sort((a, b) => a.activity_order - b.activity_order)
       .forEach((a) => {
-        if ((a.activity_photos ?? []).length > 0) return;
+        const photos = a.activity_photos ?? [];
+        // «rifai»: anche le attività che hanno solo foto messe da Zefiro (quelle caricate dall'agenzia non si toccano)
+        if (photos.length > 0 && !(redo && photos.every((p) => EXTERNAL.test(p.file_path)))) return;
         // giornata intera: il programma del giorno è nel testo del blocco
         const block = a.title === DAY_BLOCK_TITLE;
         todo.push({
@@ -334,16 +338,25 @@ export async function proposeActivityPhotos(tripId: string): Promise<{ error: st
     const find = photoFinder();
     const used = new Set<string>();
 
-    // a gruppi di 4 attività alla volta, per non chiedere troppo insieme a Wikimedia
-    const items: PhotoProposal[] = [];
+    // 1. le candidate (una decina per attività), a gruppi di 4 attività per non chiedere troppo insieme agli archivi
+    const candidates: PhotoPickInput[] = [];
     for (let i = 0; i < batch.length; i += 4) {
       const group = batch.slice(i, i + 4);
-      // prima le ricerche (in parallelo), poi la scelta delle foto in ordine, per non ripetere le stesse foto
       await Promise.all(group.flatMap((a) => (byId.get(a.id) ?? []).map((q) => find(q))));
       for (const a of group) {
-        const photos = await fourPhotos([...(byId.get(a.id) ?? []), ...fallback], find, used);
-        if (photos.length > 0) items.push({ id: a.id, day: a.day, title: a.title, type: a.type, photos });
+        const queries = [...(byId.get(a.id) ?? []), ...fallback];
+        const photos = await candidatePhotos(queries, find, used, 10);
+        photos.slice(0, 4).forEach((p) => used.add(p.file));
+        if (photos.length > 0) candidates.push({ id: a.id, title: a.title, type: a.type, place: queries.join(" / "), photos });
       }
+    }
+
+    // 2. Zefiro le guarda e tiene le 4 più belle e pertinenti
+    const best = await pickBestPhotos(candidates);
+    const items: PhotoProposal[] = [];
+    for (const a of batch) {
+      const photos = best.get(a.id);
+      if (photos?.length) items.push({ id: a.id, day: a.day, title: a.title, type: a.type, photos });
     }
     if (items.length === 0) return { error: await serverErr("Non ho trovato foto adatte. Riprova tra poco.") };
     return { items, remaining: todo.length - batch.length };
@@ -360,11 +373,11 @@ const PhotoPickSchema = z
       photos: z
         .array(
           z.object({
-            url: z.string().max(1000).regex(/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//),
+            url: z.string().max(1000).regex(/^https:\/\/(upload\.wikimedia\.org\/wikipedia\/commons\/|images\.pexels\.com\/photos\/)/),
             file: z.string().min(1).max(300),
             credit: z.string().max(200),
             license: z.string().max(80),
-            source: z.string().max(1000).regex(/^https:\/\/commons\.wikimedia\.org\//),
+            source: z.string().max(1000).regex(/^https:\/\/(commons\.wikimedia\.org|www\.pexels\.com)\//),
           }),
         )
         .min(1)
@@ -374,7 +387,7 @@ const PhotoPickSchema = z
   .min(1)
   .max(MAX_PHOTO_ACTIVITIES);
 
-export async function applyActivityPhotos(tripId: string, picks: { id: string; photos: FoundPhoto[] }[]): Promise<{ ok: true; added: number } | { error: string }> {
+export async function applyActivityPhotos(tripId: string, picks: { id: string; photos: FoundPhoto[] }[], redo = false): Promise<{ ok: true; added: number } | { error: string }> {
   const parsed = PhotoPickSchema.safeParse(picks);
   if (!parsed.success) return { error: await serverErr("I dati non sono validi. Riprova.") };
   const loaded = await load(tripId);
@@ -389,12 +402,19 @@ export async function applyActivityPhotos(tripId: string, picks: { id: string; p
         activity_id: p.id,
         url: photo.url,
         // non è un file del nostro archivio: il prefisso lo tiene fuori dalla pulizia dei file
-        file_path: `wikimedia:${photo.file}`,
+        file_path: photo.file.startsWith("pexels:") ? photo.file : `wikimedia:${photo.file}`,
         credit: photo.credit ? `${photo.credit} · ${photo.license} · Wikimedia Commons` : null,
         source_url: photo.source,
       })),
     );
   if (rows.length === 0) return { error: await serverErr("Scegli almeno una foto.") };
+
+  // «rifai»: tolte le foto messe prima da Zefiro nelle attività che ricevono le nuove
+  if (redo) {
+    const replaced = new Set(rows.map((r) => r.activity_id));
+    const old = days.flatMap((d) => d.activities).filter((a) => replaced.has(a.id)).flatMap((a) => (a.activity_photos ?? []).filter((p) => EXTERNAL.test(p.file_path)).map((p) => p.id));
+    if (old.length) await supabase.from("activity_photos").delete().in("id", old);
+  }
 
   let { error } = await supabase.from("activity_photos").insert(rows);
   // migrazione 0099 non ancora eseguita: si salvano le foto senza autore
