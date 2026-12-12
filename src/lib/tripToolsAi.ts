@@ -91,11 +91,23 @@ export const SuggestionSchema = z.object({
 });
 export type Suggestion = z.infer<typeof SuggestionSchema>;
 
-const SuggestionsSchema = z.object({ suggestions: z.array(SuggestionSchema).max(5) });
+// Per l'AI: prima di ogni idea scrive quando si può fare e se va bene proprio quel giorno.
+// Le idee che non vanno bene (o di cui non è sicura) le scartiamo noi, prima che l'agente le veda.
+const CheckedSuggestionSchema = z.object({
+  when_available: z.string().describe("Quando si può fare davvero: giorni della settimana, orari, stagione (es. 'tutti i giorni dalle 18', 'solo il sabato sera', 'da novembre a febbraio'). Breve."),
+  fits_this_day: z.boolean().describe("true solo se sei sicuro che si può fare nel giorno della settimana, nella data e nell'orario proposti, e che è adatta a questi viaggiatori."),
+  ...SuggestionSchema.shape,
+});
+const SuggestionsSchema = z.object({ suggestions: z.array(CheckedSuggestionSchema).max(6) });
+
+// Frasi che tradiscono un dubbio sull'apertura: se compaiono, l'idea non è abbastanza sicura per proporla
+const UNSURE = /(verifica|controlla|se il giorno|se è aperto|se aperto|se attiv|da confermare)/i;
 
 export async function suggestForDay(params: {
   summary: string;
+  travellers: string;
   dayN: number;
+  dayDate: string | null;
   dayContent: string;
   preference: string;
   rulesBlock: string;
@@ -104,26 +116,37 @@ export async function suggestForDay(params: {
   const client = new Anthropic();
   const response = await client.messages.parse({
     model: "claude-sonnet-5-5",
-    max_tokens: 3000,
+    max_tokens: 6000,
     system: `${common}
 
 Suggerisci 4 ATTIVITÀ da aggiungere a un giorno del viaggio, tra cui l'agente sceglie.
 
+PRIMA DI PROPORRE, RAGIONA SU TUTTO QUELLO CHE SAI DEL GIORNO
+- Giorno della settimana e data (sono nel messaggio, già calcolati: non ricalcolarli). Mercati, spettacoli ed eventi che si tengono solo in certi giorni (per esempio un mercato del sabato sera o una cerimonia della domenica) si propongono SOLO se cadono proprio in quel giorno. Lo stesso vale per le chiusure settimanali note (musei chiusi il lunedì e simili).
+- Periodo dell'anno: stagione, clima (piogge, caldo, freddo, ore di luce), alta o bassa stagione, feste e ricorrenze locali di quelle date.
+- Chi viaggia: richiesta del cliente e note dell'agenzia (età, interessi, ritmo, budget, con bambini o no, coppia, amici...).
+- Il resto del giorno e del viaggio: dove si trovano, orari già occupati, spostamenti, cosa hanno fatto il giorno prima e faranno il giorno dopo (niente doppioni).
+
 REGOLE
-- Variegate (non 4 volte la stessa cosa) e adatte alla zona del giorno e ai suoi tempi: guarda cosa c'è già, gli orari e gli spostamenti, e non sovrapporle. Non riproporre ciò che è già nel giorno.
+- Per ogni idea compila when_available e fits_this_day. Metti fits_this_day = false se non si può fare in quel giorno, in quella data o a quell'orario, o se non sei sicuro: quelle idee vengono scartate. Se hai dubbi sull'apertura, scegli un'altra idea invece di scrivere «verifica» o «se il giorno è quello giusto».
+- Proponi 4 idee con fits_this_day = true (puoi aggiungerne fino a 2 scartate se ti servono per ragionare).
+- Variegate (non 4 volte la stessa cosa) e adatte alla zona del giorno e ai suoi tempi. Non riproporre ciò che è già nel giorno.
 - Rispetta la preferenza dell'agente, se c'è.
-- Luoghi e attività reali e riconoscibili, non inventati. Non inventare prezzi, orari di apertura, nomi di locali poco noti.
-- Descrizioni di 1-2 frasi (massimo 30 parole). Orario solo dove ha senso.
+- Luoghi e attività reali e riconoscibili, non inventati. Non inventare prezzi o nomi di locali poco noti.
+- Descrizioni di 1-2 frasi (massimo 30 parole), che non mettano in dubbio l'apertura. Orario solo dove ha senso. In "why" spiega in breve perché è adatta proprio a quel giorno e a quei viaggiatori.
 
 ${params.rulesBlock}${params.styleInstructions ? `\n\nSTILE DI SCRITTURA RICHIESTO:\n${params.styleInstructions}` : ""}`,
     messages: [
       {
         role: "user",
-        content: `${params.summary}\n\nGIORNO DA COMPLETARE: giorno ${params.dayN}\nCONTENUTO ATTUALE DEL GIORNO:\n${params.dayContent || "(vuoto)"}\n\nPREFERENZA DELL'AGENTE: ${params.preference || "nessuna in particolare"}`,
+        content: `${params.summary}\n\nVIAGGIATORI:\n${params.travellers}\n\nGIORNO DA COMPLETARE: giorno ${params.dayN}${params.dayDate ? `, ${params.dayDate}` : " (data non indicata: proponi solo cose possibili ogni giorno)"}\nCONTENUTO ATTUALE DEL GIORNO:\n${params.dayContent || "(vuoto)"}\n\nPREFERENZA DELL'AGENTE: ${params.preference || "nessuna in particolare"}`,
       },
     ],
-    output_config: { effort: "low", format: zodOutputFormat(SuggestionsSchema) },
+    output_config: { effort: "medium", format: zodOutputFormat(SuggestionsSchema) },
   });
   await recordAiCost("itinerary", response.usage);
-  return response.parsed_output?.suggestions ?? [];
+  return (response.parsed_output?.suggestions ?? [])
+    .filter((s) => s.fits_this_day && !UNSURE.test(`${s.description} ${s.why}`))
+    .slice(0, 5)
+    .map(({ when_available: _when, fits_this_day: _fits, ...s }) => s as Suggestion);
 }

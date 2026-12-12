@@ -163,7 +163,7 @@ export async function askZefiroAgent(ctx: QueryCtx, question: string, today: str
           id, title: trip.title, destination: trip.destination, client: names.get(trip.client_id ?? "") ?? null, start: trip.start_date, end: trip.end_date,
           price_eur: getDisplayPrice(trip)?.total ?? null, published: trip.is_published, approval: trip.approval_status,
           days: ((days as { day_order: number; day_date: string | null; title: string | null; activities: { title: string; start_time: string | null; activity_type: string; location: string | null }[] }[]) ?? []).map((d, i) => ({
-            n: i + 1, date: d.day_date, title: d.title, activities: (d.activities ?? []).slice(0, 15).map((a) => ({ title: a.title, time: a.start_time?.slice(0, 5) ?? null, type: a.activity_type, place: a.location })),
+            n: i + 1, date: d.day_date, weekday: d.day_date ? ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"][new Date(`${d.day_date}T12:00:00Z`).getUTCDay()] : null, title: d.title, activities: (d.activities ?? []).slice(0, 15).map((a) => ({ title: a.title, time: a.start_time?.slice(0, 5) ?? null, type: a.activity_type, place: a.location })),
           })),
         };
       }
