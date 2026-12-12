@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 export const INVITE_MESSAGES: Record<string, string> = {
   non_trovato: "Questo link non è valido: controlla di averlo copiato per intero.",
   revocato: "Questo invito è stato annullato.",
-  usato: "Questo invito è già stato usato. Se sei tu, accedi con la tua email e la tua password.",
+  usato: "Con questo invito l’account è già stato creato. Accedi con la tua email e la password che hai scelto; se non la ricordi o non funziona, usa «Password dimenticata» nella pagina di accesso.",
   scaduto: "Questo invito è scaduto: chiedi a Grand Route di mandartene uno nuovo.",
   email_diversa: "Questo invito è personale: è stato fatto per un'altra email e non si può usare con questa.",
 };

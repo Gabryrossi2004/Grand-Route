@@ -28,7 +28,7 @@ export const AUTH_TEXTS = defineTexts({
   haveAccount: { it: "Hai già un account? Accedi", en: "Already have an account? Sign in" },
   inv_non_trovato: { it: "Questo link non è valido: controlla di averlo copiato per intero.", en: "This link isn’t valid: check that you copied all of it." },
   inv_revocato: { it: "Questo invito è stato annullato.", en: "This invitation has been cancelled." },
-  inv_usato: { it: "Questo invito è già stato usato. Se sei tu, accedi con la tua email e la tua password.", en: "This invitation has already been used. If it was you, sign in with your email and password." },
+  inv_usato: { it: "Con questo invito l’account è già stato creato. Accedi con la tua email e la password che hai scelto; se non la ricordi o non funziona, usa «Password dimenticata» nella pagina di accesso.", en: "An account has already been created with this invitation. Sign in with your email and the password you chose; if you don’t remember it or it doesn’t work, use “Forgot password” on the sign-in page." },
   inv_scaduto: { it: "Questo invito è scaduto: chiedi a Grand Route di mandartene uno nuovo.", en: "This invitation has expired: ask Grand Route to send you a new one." },
   inv_email_diversa: { it: "Questo invito è personale: è stato fatto per un’altra email e non si può usare con questa.", en: "This invitation is personal: it was made for another email address and can’t be used with this one." },
   // verifica in due passaggi
