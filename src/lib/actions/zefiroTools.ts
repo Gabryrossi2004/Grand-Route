@@ -334,7 +334,8 @@ export async function proposeActivityPhotos(tripId: string, redo = false): Promi
   try {
     const queries = await photoQueries({ tripTitle: trip.title, destination: trip.destination, items: batch.map(({ order: _o, ...rest }) => rest) });
     const byId = new Map(queries.map((q) => [q.id, q.queries.map((x) => x.trim()).filter(Boolean)]));
-    const fallback = [trip.destination, trip.title].filter((x): x is string => Boolean(x && x.trim()));
+    // il titolo del viaggio («Thailandia 2027») non è una buona ricerca: solo la destinazione
+    const fallback = [trip.destination].filter((x): x is string => Boolean(x && x.trim()));
     const find = photoFinder();
     const used = new Set<string>();
 
@@ -345,7 +346,7 @@ export async function proposeActivityPhotos(tripId: string, redo = false): Promi
       await Promise.all(group.flatMap((a) => (byId.get(a.id) ?? []).map((q) => find(q))));
       for (const a of group) {
         const queries = [...(byId.get(a.id) ?? []), ...fallback];
-        const photos = await candidatePhotos(queries, find, used, 10);
+        const photos = await candidatePhotos(queries, find, used, 14);
         photos.slice(0, 4).forEach((p) => used.add(p.file));
         if (photos.length > 0) candidates.push({ id: a.id, title: a.title, type: a.type, place: queries.join(" / "), photos });
       }
@@ -366,31 +367,33 @@ export async function proposeActivityPhotos(tripId: string, redo = false): Promi
   }
 }
 
+const PhotoSchema = z.object({
+  url: z.string().max(2000).regex(/^https:\/\/(upload\.wikimedia\.org\/wikipedia\/commons\/|images\.pexels\.com\/photos\/|images\.unsplash\.com\/)/),
+  file: z.string().min(1).max(400),
+  credit: z.string().max(300).catch(""),
+  license: z.string().max(120).catch(""),
+  source: z.string().max(2000).regex(/^https:\/\/(commons\.wikimedia\.org|www\.pexels\.com|unsplash\.com)\//).catch(""),
+  track: z.string().max(1000).regex(/^https:\/\/api\.unsplash\.com\/photos\//).optional().catch(undefined),
+});
 const PhotoPickSchema = z
-  .array(
-    z.object({
-      id: z.string().uuid(),
-      photos: z
-        .array(
-          z.object({
-            url: z.string().max(1000).regex(/^https:\/\/(upload\.wikimedia\.org\/wikipedia\/commons\/|images\.pexels\.com\/photos\/|images\.unsplash\.com\/)/),
-            file: z.string().min(1).max(300),
-            credit: z.string().max(200),
-            license: z.string().max(80),
-            source: z.string().max(1000).regex(/^https:\/\/(commons\.wikimedia\.org|www\.pexels\.com|unsplash\.com)\//),
-            track: z.string().max(500).regex(/^https:\/\/api\.unsplash\.com\/photos\//).optional(),
-          }),
-        )
-        .min(1)
-        .max(4),
-    }),
-  )
+  .array(z.object({ id: z.string().min(1).max(64), photos: z.array(z.unknown()).max(8) }))
   .min(1)
   .max(MAX_PHOTO_ACTIVITIES);
 
 export async function applyActivityPhotos(tripId: string, picks: { id: string; photos: FoundPhoto[] }[], redo = false): Promise<{ ok: true; added: number } | { error: string }> {
-  const parsed = PhotoPickSchema.safeParse(picks);
-  if (!parsed.success) return { error: await serverErr("I dati non sono validi. Riprova.") };
+  const shape = PhotoPickSchema.safeParse(picks);
+  if (!shape.success) return { error: await serverErr("I dati non sono validi. Riprova.") };
+  // una foto con un dato strano si scarta, senza bloccare tutte le altre
+  const parsed = {
+    data: shape.data.map((p) => ({
+      id: p.id,
+      photos: p.photos.flatMap((photo) => {
+        const r = PhotoSchema.safeParse(photo);
+        if (!r.success) console.warn("[applyActivityPhotos] foto scartata:", r.error.issues[0]?.message);
+        return r.success ? [r.data] : [];
+      }).slice(0, 4),
+    })),
+  };
   const loaded = await load(tripId);
   if ("error" in loaded) return { error: await serverErr(loaded.error as string) };
   const { supabase, days } = loaded;
@@ -404,8 +407,8 @@ export async function applyActivityPhotos(tripId: string, picks: { id: string; p
         url: photo.url,
         // non è un file del nostro archivio: il prefisso lo tiene fuori dalla pulizia dei file
         file_path: /^(pexels|unsplash):/.test(photo.file) ? photo.file : `wikimedia:${photo.file}`,
-        credit: photo.credit ? `${photo.credit} · ${photo.license} · Wikimedia Commons` : null,
-        source_url: photo.source,
+        credit: !photo.credit ? null : photo.file.startsWith("unsplash:") ? photo.credit : `${photo.credit} · ${photo.license} · Wikimedia Commons`,
+        source_url: photo.source || null,
       })),
     );
   if (rows.length === 0) return { error: await serverErr("Scegli almeno una foto.") };

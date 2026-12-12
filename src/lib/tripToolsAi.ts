@@ -152,7 +152,7 @@ ${params.rulesBlock}${params.styleInstructions ? `\n\nSTILE DI SCRITTURA RICHIES
     .map(({ when_available: _when, fits_this_day: _fits, ...s }) => s as Suggestion);
 }
 
-// ── Foto delle attività: cosa cercare su Wikimedia Commons ──────────────
+// ── Foto delle attività: cosa cercare negli archivi di foto ─────────────
 
 const PhotoQueriesSchema = z.object({
   items: z.array(
@@ -176,7 +176,7 @@ export async function photoQueries(params: { tripTitle: string; destination: str
     max_tokens: 6000,
     system: `${common}
 
-Per ogni attività dell'elenco scrivi cosa cercare su Wikimedia Commons per trovare belle foto da mettere nell'itinerario del cliente.
+Per ogni attività dell'elenco scrivi cosa cercare negli archivi di foto (Unsplash e Wikimedia Commons) per trovare belle foto da mettere nell'itinerario del cliente.
 
 REGOLE
 - Ricerche brevi (2-5 parole) in inglese con il nome proprio del luogo E la città o il paese, così non si confonde con luoghi omonimi: "Wat Rong Khun Chiang Rai", "Grand Palace Bangkok", "Colosseum Rome". Mai il solo nome della città se c'è un luogo preciso. Niente parole generiche come "visita", "tour", "esperienza".
@@ -209,8 +209,10 @@ const PhotoScoresSchema = z.object({
 
 export type PhotoPickInput = { id: string; title: string; type: string; place: string; photos: FoundPhoto[] };
 
-// Per ogni attività restituisce le foto candidate in ordine di voto (le foto sbagliate, voto 0-2, sono tolte)
-async function scoreBatch(batch: PhotoPickInput[]): Promise<Map<string, FoundPhoto[]>> {
+type Scored = { p: FoundPhoto; score: number };
+
+// Per ogni attività restituisce le foto candidate con il loro voto, dalla migliore
+async function scoreBatch(batch: PhotoPickInput[]): Promise<Map<string, Scored[]>> {
   const content: Anthropic.Messages.ContentBlockParam[] = [];
   const shown = new Map<string, FoundPhoto[]>();
   // tutte le miniature del gruppo insieme
@@ -230,17 +232,21 @@ async function scoreBatch(batch: PhotoPickInput[]): Promise<Map<string, FoundPho
 
   const client = new Anthropic();
   const response = await client.messages.parse({
-    model: "claude-haiku-5-5",
+    // Sonnet: giudica la bellezza di una foto molto meglio di Haiku (costa qualche centesimo per viaggio)
+    model: "claude-sonnet-5-5",
     max_tokens: 3000,
     system: `${common}
 
 Sei il photo editor di un'agenzia di viaggi di alto livello. Per ogni attività dai un voto da 0 a 10 a ciascuna foto candidata: le foto con i voti più alti vanno nell'itinerario del cliente, che deve emozionarsi e avere voglia di partire.
 
 VOTI
-- 0-2: soggetto sbagliato o fuori tema (un altro luogo, un animale o una pianta invece del posto, un edificio di un altro paese, un oggetto qualsiasi), foto brutta, buia, sfocata, storta, sovraesposta, con scritte o cartelli in primo piano, un interno anonimo, persone in primo piano.
-- 3-5: pertinente ma banale: strade qualsiasi, cielo grigio, foto da documentazione.
-- 6-8: bella e pertinente: luce piacevole, composizione pulita, colori vivi, si riconosce il luogo o l'atmosfera.
+Sii severo: un cliente esigente deve dire «voglio andarci». Nel dubbio, voto più basso.
+- 0-2: soggetto sbagliato o fuori tema (un altro luogo, un altro paese, un animale o una pianta invece del posto, un oggetto qualsiasi), foto brutta, buia, sfocata, storta, sovraesposta, con scritte o cartelli in primo piano, un interno anonimo, persone in primo piano, foto da documentazione tecnica o d'archivio.
+- 3-4: pertinente ma banale o mediocre: strade qualsiasi, cielo grigio, luce piatta, inquadratura casuale, colori spenti, foto da turista col telefono.
+- 5-6: pertinente e discreta, ma non emoziona.
+- 7-8: bella e pertinente: luce piacevole, composizione pulita, colori vivi, si riconosce subito il luogo o la sua atmosfera.
 - 9-10: da catalogo di viaggio: il simbolo del luogo con una luce splendida (alba, tramonto, cielo blu), una vista che fa sognare.
+- Se il luogo preciso non è riconoscibile, una foto splendida della stessa città o zona vale più di una foto mediocre del luogo preciso.
 - Per voli, trasferimenti e hotel va bene una bella vista della città o della zona di arrivo.
 - Restituisci tutti gli id, con un voto per ogni foto nello stesso ordine.`,
     messages: [{ role: "user", content }],
@@ -248,40 +254,57 @@ VOTI
   });
   await recordAiCost("itinerary", response.usage);
 
-  const out = new Map<string, FoundPhoto[]>();
+  const out = new Map<string, Scored[]>();
   for (const item of response.parsed_output?.items ?? []) {
     const photos = shown.get(item.id);
     if (!photos) continue;
     out.set(
       item.id,
-      photos
-        .map((p, k) => ({ p, score: item.scores[k] ?? 0 }))
-        .filter((x) => x.score >= 3)
-        .sort((a, b) => b.score - a.score)
-        .map((x) => x.p),
+      photos.map((p, k) => ({ p, score: item.scores[k] ?? 0 })).sort((a, b) => b.score - a.score),
     );
   }
   return out;
 }
 
 export async function pickBestPhotos(items: PhotoPickInput[], wanted = 4): Promise<Map<string, FoundPhoto[]>> {
+  // gruppi piccoli: con meno foto insieme Zefiro le guarda con più attenzione
   const batches: PhotoPickInput[][] = [];
-  for (let i = 0; i < items.length; i += 5) batches.push(items.slice(i, i + 5));
+  for (let i = 0; i < items.length; i += 3) batches.push(items.slice(i, i + 3));
   const results = await Promise.all(
     batches.map((b) =>
       scoreBatch(b).catch((error) => {
         console.error("[pickBestPhotos]", (error as Error).message);
-        return new Map<string, FoundPhoto[]>();
+        return new Map<string, Scored[]>();
       }),
     ),
   );
   const out = new Map<string, FoundPhoto[]>();
-  // la stessa foto non si ripete in due attività: va a quella dove ha il voto migliore (prima in elenco)
+  // la stessa foto non si ripete in due attività
   const used = new Set<string>();
+  const take = (list: FoundPhoto[], from: FoundPhoto[]) => {
+    for (const p of from) {
+      if (list.length >= wanted) break;
+      if (used.has(p.file) || list.some((x) => x.file === p.file)) continue;
+      list.push(p);
+    }
+  };
   for (const a of items) {
     const ranked = results.find((r) => r.has(a.id))?.get(a.id);
-    // se Zefiro non ha potuto guardarle, restano nell'ordine della ricerca
-    const list = (ranked ?? a.photos).filter((p) => !used.has(p.file)).slice(0, wanted);
+    const list: FoundPhoto[] = [];
+    if (!ranked) {
+      // Zefiro non ha potuto guardarle: restano nell'ordine della ricerca
+      take(list, a.photos);
+    } else {
+      // prima le belle (7+), poi le discrete (5-6), poi le pertinenti (3-4) solo per arrivare a 4; mai le sbagliate (0-2)
+      take(list, ranked.filter((x) => x.score >= 7).map((x) => x.p));
+      take(list, ranked.filter((x) => x.score >= 5).map((x) => x.p));
+      take(list, ranked.filter((x) => x.score >= 3).map((x) => x.p));
+      // ancora meno di 4: piuttosto una bella foto già usata in un'altra attività dello stesso posto
+      if (list.length < wanted) {
+        const again = ranked.filter((x) => x.score >= 5 && used.has(x.p.file) && !list.some((y) => y.file === x.p.file)).map((x) => x.p);
+        list.push(...again.slice(0, wanted - list.length));
+      }
+    }
     list.forEach((p) => used.add(p.file));
     if (list.length) out.set(a.id, list);
   }
