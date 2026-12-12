@@ -40,6 +40,7 @@ export const ITINERARY_TEXTS = defineTexts({
   movedTo: { it: "«{title}» spostata a {day}", en: "“{title}” moved to {day}" },
   moving: { it: "Sposto «{title}»…", en: "Moving “{title}”…" },
   dropHere: { it: "Rilascia qui", en: "Drop here" },
+  dayGoesHere: { it: "Il giorno {n} va qui", en: "Day {n} goes here" },
   dragReorder: { it: "Trascina per riordinare", en: "Drag to reorder" },
   timeClash: { it: "Stesso orario di un'altra attività", en: "Same time as another activity" },
   saveToLibrary: { it: "Salva in libreria", en: "Save to library" },
