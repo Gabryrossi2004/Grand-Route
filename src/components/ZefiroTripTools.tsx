@@ -476,6 +476,7 @@ function PhotosModal({ tripId, onClose }: { tripId: string; onClose: () => void 
   const [error, setError] = useState<string | null>(null);
   const [items, setItems] = useState<(PhotoProposal & { keep: boolean[] })[] | null>(null);
   const [remaining, setRemaining] = useState(0);
+  const [limited, setLimited] = useState(false);
   const [done, setDone] = useState<number | null>(null);
   const [redo, setRedo] = useState(false);
 
@@ -488,6 +489,7 @@ function PhotosModal({ tripId, onClose }: { tripId: string; onClose: () => void 
       else {
         setItems(r.items.map((i) => ({ ...i, keep: i.photos.map(() => true) })));
         setRemaining(r.remaining);
+        setLimited(Boolean(r.limited));
       }
     } catch {
       setError(t("connectionLost"));
@@ -536,6 +538,7 @@ function PhotosModal({ tripId, onClose }: { tripId: string; onClose: () => void 
       ) : items ? (
         <div className="flex flex-col gap-3">
           <p className="-mt-2 text-sm text-slate-500">{t("photosReview")}</p>
+          {limited && <p className="rounded-md bg-amber-50 px-3 py-2 text-xs text-amber-800">{t("photosLimited")}</p>}
           <ul className="flex max-h-[60vh] flex-col gap-3 overflow-y-auto pr-1">
             {items.map((i) => (
               <li key={i.id} className="rounded-lg border border-slate-200 p-2.5">

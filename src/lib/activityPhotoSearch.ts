@@ -67,10 +67,12 @@ type UnsplashPhoto = {
 // Unsplash (versione gratuita) concede 50 ricerche all'ora: quando dice «basta» non lo si chiama più fino al giro dopo.
 // Le risposte restano in memoria una settimana (cache di Next), quindi le ricerche già fatte non contano.
 let unsplashPausedUntil = 0;
+// true se in questo giro Unsplash non ha risposto per il limite orario (lo diciamo all'agente)
+export const unsplashLimited = () => Date.now() < unsplashPausedUntil;
 
 async function searchUnsplash(query: string): Promise<FoundPhoto[]> {
   const key = process.env.UNSPLASH_ACCESS_KEY;
-  if (!key || Date.now() < unsplashPausedUntil) return [];
+  if (!key || unsplashLimited()) return [];
   let data: { results?: UnsplashPhoto[] } | null = null;
   try {
     const response = await fetch(
@@ -83,6 +85,8 @@ async function searchUnsplash(query: string): Promise<FoundPhoto[]> {
       return [];
     }
     if (response.ok) data = (await response.json()) as { results?: UnsplashPhoto[] };
+    // ultime ricerche dell'ora: ci si ferma prima di farsi bloccare
+    if (response.headers.get("x-ratelimit-remaining") === "0") unsplashPausedUntil = Date.now() + 10 * 60 * 1000;
   } catch {
     return [];
   }
@@ -188,14 +192,18 @@ async function searchCommons(query: string, qualityOnly: boolean): Promise<Found
 // Con memoria per giro, così la stessa città cercata per più attività costa una sola richiesta.
 export function photoFinder() {
   const memo = new Map<string, Promise<FoundPhoto[]>>();
-  return function find(query: string): Promise<FoundPhoto[]> {
+  // useUnsplash: Unsplash concede poche ricerche all'ora, quindi solo per le ricerche più importanti
+  return function find(query: string, useUnsplash = false): Promise<FoundPhoto[]> {
     const key = query.trim().toLowerCase();
     if (!key) return Promise.resolve([]);
-    if (!memo.has(key)) {
+    const memoKey = `${useUnsplash ? "u" : "c"}|${key}`;
+    // se la stessa ricerca è già stata fatta con Unsplash, va bene anche senza
+    if (!useUnsplash && memo.has(`u|${key}`)) return memo.get(`u|${key}`)!;
+    if (!memo.has(memoKey)) {
       memo.set(
-        key,
+        memoKey,
         (async () => {
-          const [unsplash, pexels, best] = await Promise.all([searchUnsplash(query), searchPexels(query), searchCommons(query, true)]);
+          const [unsplash, pexels, best] = await Promise.all([useUnsplash ? searchUnsplash(query) : Promise.resolve([]), searchPexels(query), searchCommons(query, true)]);
           const list = [...unsplash, ...pexels, ...best];
           if (list.length < 12) list.push(...(await searchCommons(query, false)));
           const seen = new Set<string>();
@@ -203,13 +211,13 @@ export function photoFinder() {
         })(),
       );
     }
-    return memo.get(key)!;
+    return memo.get(memoKey)!;
   };
 }
 
 // Le candidate di un'attività: dalle ricerche più precise a quelle più generali (la città), prima quelle non ancora
 // usate in altre attività dello stesso viaggio.
-export async function candidatePhotos(queries: string[], find: (q: string) => Promise<FoundPhoto[]>, used: Set<string>, wanted = 14): Promise<FoundPhoto[]> {
+export async function candidatePhotos(queries: string[], find: (q: string, useUnsplash?: boolean) => Promise<FoundPhoto[]>, used: Set<string>, wanted = 14): Promise<FoundPhoto[]> {
   const fresh: FoundPhoto[] = [];
   const reused: FoundPhoto[] = [];
   // dalla ricerca più precisa al massimo 10, così restano posti per le foto della città
