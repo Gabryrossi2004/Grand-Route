@@ -48,6 +48,14 @@ async function loadStyle(supabase: Awaited<ReturnType<typeof createClient>>, sty
   return (data?.prompt_text as string | undefined) ?? null;
 }
 
+const WEEKDAYS = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
+// «2027-02-18» → «giovedì 18/02/2027»: il giorno della settimana lo calcoliamo noi, l'AI non deve indovinarlo
+function withWeekday(date: string | null) {
+  if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return date;
+  const [y, m, d] = date.split("-");
+  return `${WEEKDAYS[new Date(`${date}T12:00:00Z`).getUTCDay()]} ${d}/${m}/${y}`;
+}
+
 // Riassunto compatto del viaggio, dato in pasto all'AI
 function summarize(trip: { title: string; destination: string | null; start_date: string | null; end_date: string | null }, days: DayRow[]) {
   const lines = days.map((d, i) => {
@@ -55,9 +63,23 @@ function summarize(trip: { title: string; destination: string | null; start_date
       .sort((a, b) => a.activity_order - b.activity_order)
       .map((a) => (a.title === DAY_BLOCK_TITLE ? strip(a.description).slice(0, 300) : `${a.start_time ? a.start_time.slice(0, 5) + " " : ""}${a.title} (${a.activity_type})`))
       .join("; ");
-    return `Giorno ${i + 1}${d.day_date ? ` (${d.day_date})` : ""}${d.title ? ` — ${d.title}` : ""}: ${acts || "vuoto"}`;
+    return `Giorno ${i + 1}${d.day_date ? ` (${withWeekday(d.day_date)})` : ""}${d.title ? ` — ${d.title}` : ""}: ${acts || "vuoto"}`;
   });
-  return `VIAGGIO: ${trip.title}${trip.destination ? ` · ${trip.destination}` : ""}${trip.start_date ? ` · dal ${trip.start_date}` : ""}${trip.end_date ? ` al ${trip.end_date}` : ""} · ${days.length} giorni\n${lines.join("\n")}`;
+  return `VIAGGIO: ${trip.title}${trip.destination ? ` · ${trip.destination}` : ""}${trip.start_date ? ` · dal ${withWeekday(trip.start_date)}` : ""}${trip.end_date ? ` al ${withWeekday(trip.end_date)}` : ""} · ${days.length} giorni\n${lines.join("\n")}`;
+}
+
+// Chi viaggia e cosa ha chiesto: quello che l'agenzia ha già scritto nel viaggio
+async function travellerContext(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  trip: { id: string; client_request_notes?: string | null; ai_notes?: string | null },
+) {
+  const { count } = await supabase.from("trip_people").select("id", { count: "exact", head: true }).eq("trip_id", trip.id);
+  const parts = [
+    count ? `Numero di viaggiatori indicato: ${count}` : "",
+    trip.client_request_notes ? `Richiesta del cliente: ${strip(trip.client_request_notes).slice(0, 1500)}` : "",
+    trip.ai_notes ? `Note dell'agenzia per Zefiro: ${strip(trip.ai_notes).slice(0, 1500)}` : "",
+  ].filter(Boolean);
+  return parts.length ? parts.join("\n") : "(nessuna informazione sui viaggiatori: proponi cose adatte a un pubblico ampio)";
 }
 
 // ── Completa le descrizioni ─────────────────────────────────────────────
@@ -203,7 +225,9 @@ export async function proposeSuggestions(tripId: string, dayId: string, preferen
   try {
     const suggestions = await suggestForDay({
       summary: summarize(trip, days),
+      travellers: await travellerContext(supabase, trip),
       dayN: index + 1,
+      dayDate: withWeekday(day.day_date),
       dayContent,
       preference: String(preference ?? "").trim().slice(0, 500),
       rulesBlock: rules.text,
