@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BookOpen, ChevronDown, ClipboardCheck, Languages, ListPlus, ListTodo, PencilLine, TextCursorInput, Wand2 } from "lucide-react";
+import { BookOpen, ChevronDown, ClipboardCheck, Images, Languages, ListPlus, ListTodo, PencilLine, TextCursorInput, Wand2 } from "lucide-react";
 import AssistantIcon from "@/components/AssistantIcon";
 import { ASSISTANT_NAME } from "@/lib/assistant";
 import { triggerZefiroAction, type ZefiroAction } from "@/components/ZefiroFloating";
@@ -72,6 +72,9 @@ export default function ZefiroTripMenu({ hasContent }: { hasContent: boolean }) 
           </button>
           <button type="button" role="menuitem" className={item} onClick={() => run("trip-describe")}>
             <TextCursorInput size={16} /> {t("describe")}
+          </button>
+          <button type="button" role="menuitem" className={item} onClick={() => run("trip-photos")}>
+            <Images size={16} /> {t("photos")}
           </button>
           <button type="button" role="menuitem" className={item} onClick={() => run("trip-checklist")}>
             <ListTodo size={16} /> {t("checklist")}

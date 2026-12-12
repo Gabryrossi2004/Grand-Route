@@ -260,6 +260,20 @@ export const sections: Section[] = [
           </>
         ),
       },
+      {
+        id: "foto-attivita",
+        title: "Activity photos with Zefiro",
+        body: (
+          <>
+            Once the itinerary is ready, choose <strong>Add photos to the activities</strong> from the{" "}
+            <strong>Zefiro</strong> menu: for each activity without photos it finds 4 large, high-quality ones on
+            Wikimedia Commons (a library of free photos): the place you visit, the <strong>arrival city</strong> for
+            flights and transfers, the area for hotels and restaurants. Tap a photo to remove it, then confirm: the photos
+            go into the client’s itinerary and the public page. The author’s name, required by the licence, only appears
+            in small print when the photo is opened full screen. You can remove any photo just like the ones you upload.
+          </>
+        ),
+      },
     ],
   },
   {

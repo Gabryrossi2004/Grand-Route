@@ -100,4 +100,25 @@ export const ZEFIRO_TRIP_TEXTS = defineTexts({
   lookingForPh: { it: "Es. qualcosa per la sera, con bambini, all'aperto…", en: "E.g. something for the evening, with children, outdoors…" },
   thinking: { it: "{name} sta pensando alle idee…", en: "{name} is coming up with ideas…" },
   suggest: { it: "Suggerisci", en: "Suggest" },
+  photosTitle: { it: "Foto delle attività", en: "Activity photos" },
+  photosIntro: {
+    it: "{name} cerca 4 foto grandi e di qualità per ogni attività che non ne ha ancora: il luogo della visita, la città di arrivo per voli e trasferimenti, la zona per hotel e ristoranti. Poi scegli quali tenere.",
+    en: "{name} finds 4 large, high-quality photos for each activity that doesn't have any yet: the place you visit, the arrival city for flights and transfers, the area for hotels and restaurants. Then you choose which ones to keep.",
+  },
+  searchPhotos: { it: "Cerca le foto", en: "Find photos" },
+  searchingPhotos: { it: "{name} sta cercando le foto…", en: "{name} is looking for photos…" },
+  searchingPhotosHint: { it: "Può richiedere fino a un minuto.", en: "This can take up to a minute." },
+  photosReview: {
+    it: "Tocca una foto per toglierla (o rimetterla). Le foto tenute vanno nell'itinerario del cliente.",
+    en: "Tap a photo to remove it (or put it back). The photos you keep go into the client's itinerary.",
+  },
+  savingPhotos: { it: "Salvo le foto…", en: "Saving the photos…" },
+  addPhotoOne: { it: "Aggiungi 1 foto", en: "Add 1 photo" },
+  addPhotoMany: { it: "Aggiungi {n} foto", en: "Add {n} photos" },
+  photosDoneOne: { it: "Fatto: 1 foto aggiunta.", en: "Done: 1 photo added." },
+  photosDoneMany: { it: "Fatto: {n} foto aggiunte.", en: "Done: {n} photos added." },
+  photosRemaining: {
+    it: "Restano {n} attività senza foto: ripeti l'operazione per completarle.",
+    en: "{n} activities still have no photos: repeat the process to complete them.",
+  },
 });

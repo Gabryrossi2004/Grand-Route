@@ -269,6 +269,21 @@ export const sections: Section[] = [
           </>
         ),
       },
+      {
+        id: "foto-attivita",
+        title: "Le foto delle attività con Zefiro",
+        body: (
+          <>
+            Quando l&apos;itinerario è pronto, dal menu <strong>Zefiro</strong> scegli{" "}
+            <strong>Aggiungi le foto alle attività</strong>: per ogni attività che non ha ancora foto ne cerca 4 grandi
+            e di qualità su Wikimedia Commons (archivio di foto libere): il luogo della visita, la{" "}
+            <strong>città di arrivo</strong> per voli e trasferimenti, la zona per hotel e ristoranti. Tocca una foto per
+            toglierla, poi conferma: le foto vanno nell&apos;itinerario del cliente e nella pagina pubblica. Il nome
+            dell&apos;autore, richiesto dalla licenza, compare in piccolo solo aprendo la foto a schermo intero. Ogni
+            foto si può togliere come quelle caricate da te.
+          </>
+        ),
+      },
     ],
   },
   {

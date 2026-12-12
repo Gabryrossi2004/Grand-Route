@@ -150,3 +150,46 @@ ${params.rulesBlock}${params.styleInstructions ? `\n\nSTILE DI SCRITTURA RICHIES
     .slice(0, 5)
     .map(({ when_available: _when, fits_this_day: _fits, ...s }) => s as Suggestion);
 }
+
+// ── Foto delle attività: cosa cercare su Wikimedia Commons ──────────────
+
+const PhotoQueriesSchema = z.object({
+  items: z.array(
+    z.object({
+      id: z.string(),
+      queries: z
+        .array(z.string())
+        .min(1)
+        .max(3)
+        .describe("Da 1 a 3 ricerche, dalla più precisa alla più generale. L'ultima è sempre la città o la zona (es. 'Chiang Rai')."),
+    }),
+  ),
+});
+
+export type PhotoQueryInput = { id: string; day: number; type: string; title: string; location: string | null; dayTitle: string | null };
+
+export async function photoQueries(params: { tripTitle: string; destination: string | null; items: PhotoQueryInput[] }) {
+  const client = new Anthropic();
+  const response = await client.messages.parse({
+    model: "claude-haiku-5-5",
+    max_tokens: 6000,
+    system: `${common}
+
+Per ogni attività dell'elenco scrivi cosa cercare su Wikimedia Commons per trovare belle foto da mettere nell'itinerario del cliente.
+
+REGOLE
+- Ricerche brevi (2-5 parole) con il nome proprio del luogo, come compare su Wikipedia, di solito in inglese o nella lingua locale con l'alfabeto latino: "Wat Rong Khun", "Doi Suthep", "Colosseum Rome". Niente parole generiche come "visita", "tour", "esperienza".
+- Visite, escursioni, attività: il luogo o il monumento preciso, poi la zona, poi la città.
+- Voli: la città di ARRIVO (es. volo Bangkok → Chiang Rai: "Chiang Rai", poi "Chiang Rai province"). Mai aerei o aeroporti.
+- Treni, traghetti, crociere, transfer: la destinazione del tratto (città, isola o porto di arrivo); per un traghetto va bene anche il mare o la baia del percorso.
+- Alloggi: la città o il quartiere dove si trova l'hotel (mai il nome dell'hotel).
+- Ristoranti: la città o il quartiere, oppure un piatto tipico del luogo se il ristorante è di cucina locale (es. "Khao soi").
+- Informazioni e altro: il luogo della giornata.
+- L'ultima ricerca è sempre la città o la zona della giornata, così una foto si trova sempre.
+- Restituisci TUTTI gli id ricevuti, ciascuno una sola volta.`,
+    messages: [{ role: "user", content: `Viaggio: ${params.tripTitle}${params.destination ? ` (${params.destination})` : ""}\n\nATTIVITÀ:\n${JSON.stringify(params.items)}` }],
+    output_config: { effort: "low", format: zodOutputFormat(PhotoQueriesSchema) },
+  });
+  await recordAiCost("itinerary", response.usage);
+  return response.parsed_output?.items ?? [];
+}

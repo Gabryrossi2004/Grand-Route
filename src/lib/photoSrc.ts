@@ -3,3 +3,8 @@
 export function photoSrc(url: string, width = 960): string {
   return url.replace(/(\/thumb\/.+\/)\d+px-([^/]+)$/, `$1${width}px-$2`);
 }
+
+export const isWikimedia = (url: string) => url.startsWith("https://upload.wikimedia.org/");
+
+// Pubblico dominio e CC0 non chiedono di citare l'autore
+export const needsCredit = (license: string) => !/public domain|pubblico dominio|^pd\b|cc0/i.test(license);

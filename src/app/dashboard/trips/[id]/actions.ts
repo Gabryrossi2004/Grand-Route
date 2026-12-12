@@ -988,7 +988,8 @@ export async function deleteActivityPhoto(tripId: string, photoId: string, _file
   // Il percorso del file si legge dal database (mai da quello che arriva dal browser)
   const { data: photo } = await supabase.from("activity_photos").select("file_path").eq("id", photoId).maybeSingle();
   if (!photo) return;
-  await supabase.storage.from("public-assets").remove([photo.file_path as string]);
+  // le foto di Wikimedia non sono nel nostro archivio: si toglie solo la riga
+  if (!String(photo.file_path).startsWith("wikimedia:")) await supabase.storage.from("public-assets").remove([photo.file_path as string]);
   await supabase.from("activity_photos").delete().eq("id", photoId);
   revalidatePath(`/dashboard/trips/${tripId}`);
 }

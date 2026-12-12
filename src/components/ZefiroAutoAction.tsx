@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { ZEFIRO_ACTION_EVENT, type ZefiroAction } from "@/components/ZefiroFloating";
 
 // La barra di Zefiro porta qui con «?zefiro=trip-translate» (e simili): si avvia lo strumento richiesto, una sola volta.
-const ALLOWED: ZefiroAction[] = ["trip-translate", "trip-review", "trip-suggest", "trip-checklist", "trip-describe", "trip-edit"];
+const ALLOWED: ZefiroAction[] = ["trip-translate", "trip-review", "trip-suggest", "trip-checklist", "trip-describe", "trip-edit", "trip-photos"];
 
 export default function ZefiroAutoAction() {
   useEffect(() => {

@@ -131,6 +131,7 @@ export const entries = {
   "trip.paid": { it: "Pagato", en: "Paid" },
   "trip.toPay": { it: "Da pagare", en: "To pay" },
   "photos.close": { it: "Chiudi", en: "Close" },
+  "photos.credit": { it: "Foto:", en: "Photo:" },
   "photos.prev": { it: "Foto precedente", en: "Previous photo" },
   "photos.next": { it: "Foto successiva", en: "Next photo" },
 
