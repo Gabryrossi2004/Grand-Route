@@ -16,7 +16,7 @@ type GalleryPhoto = {
 };
 
 // Unsplash chiede, ovunque si veda la foto, il nome del fotografo (con il link al suo profilo) e Unsplash.
-// Il più piccolo possibile: angolo in basso, 8 px, semitrasparente.
+// Il più piccolo possibile (scelta di Gabriele): angolo in basso, 6-7 px, semitrasparente.
 function UnsplashCredit({ photo, className }: { photo: GalleryPhoto; className: string }) {
   if (!isUnsplash(photo.url) || !photo.credit) return null;
   const name = photo.credit.replace(/\s*·\s*Unsplash\s*$/i, "");
@@ -73,7 +73,7 @@ export default function PhotoGallery({ photos }: { photos: GalleryPhoto[] }) {
               className="object-cover transition hover:scale-105 hover:opacity-95"
             />
           </button>
-          <UnsplashCredit photo={photo} className="absolute bottom-0.5 right-1 max-w-[95%] text-[8px] text-white/60 [text-shadow:0_0_2px_rgb(0_0_0/0.6)]" />
+          <UnsplashCredit photo={photo} className="absolute bottom-px right-0.5 max-w-[95%] text-[6px] text-white/55 [text-shadow:0_0_2px_rgb(0_0_0/0.6)]" />
         </div>
       ))}
     </div>
@@ -125,7 +125,7 @@ export default function PhotoGallery({ photos }: { photos: GalleryPhoto[] }) {
             </div>
             {/* autore e licenza (obbligatori per le foto Creative Commons e Unsplash): in piccolo */}
             {isUnsplash(photos[openIndex].url) ? (
-              <UnsplashCredit photo={photos[openIndex]} className="absolute bottom-1.5 right-2 max-w-[70vw] text-[9px] text-white/40" />
+              <UnsplashCredit photo={photos[openIndex]} className="absolute bottom-1 right-2 max-w-[70vw] text-[7px] text-white/35" />
             ) : (
               photos[openIndex].credit && (
                 <a
