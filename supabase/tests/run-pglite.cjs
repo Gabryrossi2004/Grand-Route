@@ -50,13 +50,18 @@ async function runFile(db, f) {
   const has0098 = (await neu.query("select to_regprocedure('public.public_trip(text)') is not null as ok")).rows[0].ok;
   const same = async (desc, role, claims, mayShrink = []) => {
     const a = await visible(old, role, claims), b = await visible(neu, role, claims);
+    // confronto per nome di tabella: le tabelle nate dopo (es. 0100) non ci sono «prima» e nei dati di prova sono vuote
     const al = a.split("\n"), bl = b.split("\n");
-    const bad = al.map((l, i) => [l, bl[i]]).filter(([x, y]) => {
+    const name = (l) => l.split(" ")[0];
+    const bm = new Map(bl.map((l) => [name(l), l]));
+    const added = bl.filter((l) => !al.some((x) => name(x) === name(l)));
+    const pairs = al.map((l) => [l, bm.get(name(l)) ?? name(l) + " MANCA"]).concat(added.filter((l) => withData(l).length).map((l) => [name(l) + " (nuova)", l]));
+    const bad = pairs.filter(([x, y]) => {
       if (x === y) return false;
       const [tx, nx] = x.split(" "), [ty, ny] = y.split(" ");
       return !(has0098 && tx === ty && mayShrink.includes(tx) && +ny <= +nx);
     });
-    const shrunk = al.filter((l, i) => l !== bl[i]).length - bad.length;
+    const shrunk = pairs.filter(([x, y]) => x !== y).length - bad.length;
     if (!bad.length) say(true, `${desc}: tutto come prima (${withData(b).length} tabelle con dati visibili)` + (shrunk ? `, ${shrunk} con meno righe per la 0098` : ""));
     else { say(false, desc); bad.forEach(([x, y]) => console.log("   prima " + x + "  dopo " + y)); }
   };
