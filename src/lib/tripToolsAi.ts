@@ -260,13 +260,13 @@ Sii severo: un cliente esigente deve dire «voglio andarci». Nel dubbio, voto p
     if (!photos) continue;
     out.set(
       item.id,
-      photos.map((p, k) => ({ p, score: item.scores[k] ?? 0 })).sort((a, b) => b.score - a.score),
+      photos.map((p, k) => ({ p: { ...p, score: item.scores[k] ?? 0 }, score: item.scores[k] ?? 0 })).sort((a, b) => b.score - a.score),
     );
   }
   return out;
 }
 
-export async function pickBestPhotos(items: PhotoPickInput[], wanted = 4): Promise<Map<string, FoundPhoto[]>> {
+export async function pickBestPhotos(items: PhotoPickInput[], wanted = 4, taken: Set<string> = new Set()): Promise<Map<string, FoundPhoto[]>> {
   // gruppi piccoli: con meno foto insieme Zefiro le guarda con più attenzione
   const batches: PhotoPickInput[][] = [];
   for (let i = 0; i < items.length; i += 3) batches.push(items.slice(i, i + 3));
@@ -279,8 +279,8 @@ export async function pickBestPhotos(items: PhotoPickInput[], wanted = 4): Promi
     ),
   );
   const out = new Map<string, FoundPhoto[]>();
-  // la stessa foto non si ripete in due attività
-  const used = new Set<string>();
+  // la stessa foto non si ripete in due attività (taken: già proposte dall'archivio)
+  const used = new Set<string>(taken);
   const take = (list: FoundPhoto[], from: FoundPhoto[]) => {
     for (const p of from) {
       if (list.length >= wanted) break;

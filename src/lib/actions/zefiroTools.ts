@@ -9,7 +9,7 @@ import { reserveAiCall } from "@/lib/aiQuota";
 import { activityTypes } from "@/lib/activityTypes";
 import { DAY_BLOCK_TITLE, parseMode } from "@/lib/itineraryMode";
 import { SuggestionSchema, buildChecklist, describeActivities, photoQueries, pickBestPhotos, suggestForDay, type DescribeInput, type PhotoPickInput, type PhotoQueryInput, type Suggestion } from "@/lib/tripToolsAi";
-import { candidatePhotos, hasUnsplash, photoFinder, supabasePhotoCache, trackUnsplash, unsplashLimited, type FoundPhoto } from "@/lib/activityPhotoSearch";
+import { candidatePhotos, hasUnsplash, libraryPhotos, photoFinder, placeKey, supabasePhotoCache, trackUnsplash, unsplashLimited, type FoundPhoto, type LibraryPhoto } from "@/lib/activityPhotoSearch";
 import { companyIdOf } from "@/lib/team";
 
 type Act = {
@@ -295,7 +295,8 @@ export async function applySuggestions(tripId: string, dayId: string, suggestion
 
 const EXTERNAL = /^(wikimedia|pexels|unsplash):/;
 
-export type PhotoProposal = { id: string; day: number; title: string; type: string; photos: FoundPhoto[] };
+// places: i posti cercati per l'attività, sotto cui le foto tenute entrano nell'archivio Grand Route
+export type PhotoProposal = { id: string; day: number; title: string; type: string; photos: FoundPhoto[]; places: string[] };
 const MAX_PHOTO_ACTIVITIES = 20;
 
 // Zefiro sceglie cosa cercare per ogni attività senza foto, poi si cercano 4 foto grandi su Wikimedia Commons.
@@ -340,10 +341,32 @@ export async function proposeActivityPhotos(tripId: string, redo = false): Promi
     const find = photoFinder(supabasePhotoCache(supabase));
     const used = new Set<string>();
 
+    // 0. l'archivio Grand Route: foto già tenute da un agente per gli stessi posti (gratis: niente Unsplash)
+    const placesOf = new Map(batch.map((a) => [a.id, [...new Set((byId.get(a.id) ?? []).map(placeKey).filter(Boolean))]]));
+    const library = await libraryPhotos(supabase, [...placesOf.values()].flat());
+    const libraryFor = (id: string): LibraryPhoto[] => {
+      const seen = new Set<string>();
+      // dal posto più preciso al più generale, poi dalle più scelte
+      return (placesOf.get(id) ?? []).flatMap((k) => library.filter((p) => p.place === k)).filter((p) => !used.has(p.file) && !seen.has(p.file) && seen.add(p.file));
+    };
+    // con almeno 4 foto sicure (voto alto o scelte da più agenzie) Zefiro non le riguarda: costo AI zero.
+    // «Rifai» chiede foto diverse: si cerca di nuovo, con quelle dell'archivio tra le candidate.
+    const direct = new Map<string, FoundPhoto[]>();
+    if (!redo) {
+      for (const a of batch) {
+        const sure = libraryFor(a.id).filter((p) => (p.score ?? 0) >= 7 || p.chosen >= 2);
+        if (sure.length < 4) continue;
+        const four = sure.slice(0, 4).map(({ place: _p, chosen: _c, ...photo }) => photo);
+        four.forEach((p) => used.add(p.file));
+        direct.set(a.id, four);
+      }
+    }
+    const toSearch = batch.filter((a) => !direct.has(a.id));
+
     // 1. le candidate (una decina per attività), a gruppi di 4 attività per non chiedere troppo insieme agli archivi
     const candidates: PhotoPickInput[] = [];
-    for (let i = 0; i < batch.length; i += 4) {
-      const group = batch.slice(i, i + 4);
+    for (let i = 0; i < toSearch.length; i += 4) {
+      const group = toSearch.slice(i, i + 4);
       // Unsplash (poche ricerche all'ora) solo per la ricerca più precisa, la città dell'attività e la destinazione;
       // le altre solo su Commons. Le ricerche ripetute tra attività costano una volta sola.
       await Promise.all(
@@ -354,18 +377,23 @@ export async function proposeActivityPhotos(tripId: string, redo = false): Promi
       );
       for (const a of group) {
         const queries = [...(byId.get(a.id) ?? []), ...fallback];
-        const photos = await candidatePhotos(queries, find, used, 14);
+        // prima fino a 6 foto dell'archivio, poi quelle trovate adesso
+        const fromLibrary = libraryFor(a.id)
+          .slice(0, 6)
+          .map(({ place: _p, chosen: _c, ...photo }) => photo);
+        const found = await candidatePhotos(queries, find, used, 14);
+        const photos = [...fromLibrary, ...found.filter((p) => !fromLibrary.some((l) => l.file === p.file))].slice(0, 14);
         photos.slice(0, 4).forEach((p) => used.add(p.file));
         if (photos.length > 0) candidates.push({ id: a.id, day: a.day, title: a.title, type: a.type, place: queries.join(" / "), photos });
       }
     }
 
     // 2. Zefiro le guarda e tiene le 4 più belle e pertinenti
-    const best = await pickBestPhotos(candidates);
+    const best = candidates.length ? await pickBestPhotos(candidates, 4, new Set([...direct.values()].flat().map((p) => p.file))) : new Map<string, FoundPhoto[]>();
     const items: PhotoProposal[] = [];
     for (const a of batch) {
-      const photos = best.get(a.id);
-      if (photos?.length) items.push({ id: a.id, day: a.day, title: a.title, type: a.type, photos });
+      const photos = direct.get(a.id) ?? best.get(a.id);
+      if (photos?.length) items.push({ id: a.id, day: a.day, title: a.title, type: a.type, photos, places: placesOf.get(a.id) ?? [] });
     }
     if (items.length === 0) return { error: await serverErr("Non ho trovato foto adatte. Riprova tra poco.") };
     return { items, remaining: todo.length - batch.length, limited: hasUnsplash() && unsplashLimited() };
@@ -382,19 +410,21 @@ const PhotoSchema = z.object({
   license: z.string().max(120).catch(""),
   source: z.string().max(2000).regex(/^https:\/\/(commons\.wikimedia\.org|www\.pexels\.com|unsplash\.com)\//).catch(""),
   track: z.string().max(1000).regex(/^https:\/\/api\.unsplash\.com\/photos\//).optional().catch(undefined),
+  score: z.number().int().min(0).max(10).optional().catch(undefined),
 });
 const PhotoPickSchema = z
-  .array(z.object({ id: z.string().min(1).max(64), photos: z.array(z.unknown()).max(8) }))
+  .array(z.object({ id: z.string().min(1).max(64), photos: z.array(z.unknown()).max(8), places: z.array(z.string().max(200)).max(4).optional().catch(undefined) }))
   .min(1)
   .max(MAX_PHOTO_ACTIVITIES);
 
-export async function applyActivityPhotos(tripId: string, picks: { id: string; photos: FoundPhoto[] }[], redo = false): Promise<{ ok: true; added: number } | { error: string }> {
+export async function applyActivityPhotos(tripId: string, picks: { id: string; photos: FoundPhoto[]; places?: string[] }[], redo = false): Promise<{ ok: true; added: number } | { error: string }> {
   const shape = PhotoPickSchema.safeParse(picks);
   if (!shape.success) return { error: await serverErr("I dati non sono validi. Riprova.") };
   // una foto con un dato strano si scarta, senza bloccare tutte le altre
   const parsed = {
     data: shape.data.map((p) => ({
       id: p.id,
+      places: (p.places ?? []).map(placeKey).filter(Boolean),
       photos: p.photos.flatMap((photo) => {
         const r = PhotoSchema.safeParse(photo);
         if (!r.success) console.warn("[applyActivityPhotos] foto scartata:", r.error.issues[0]?.message);
@@ -438,6 +468,18 @@ export async function applyActivityPhotos(tripId: string, picks: { id: string; p
     return { error: await serverErr("Non è stato possibile salvare le foto.") };
   }
   await trackUnsplash(parsed.data.flatMap((p) => p.photos.map((x) => x.track ?? "")));
+  // le foto tenute entrano nell'archivio Grand Route sotto i posti dell'attività (se la 0101 non c'è, pazienza)
+  await Promise.all(
+    parsed.data
+      .filter((p) => ids.has(p.id) && p.places.length > 0)
+      .flatMap((p) =>
+        p.photos.map(({ score, ...photo }) =>
+          supabase
+            .rpc("photo_library_add", { p_places: p.places, p_photo: photo, p_score: score ?? null })
+            .then(({ error: e }: { error: { message: string } | null }) => e && console.warn("[photo_library_add]", e.message)),
+        ),
+      ),
+  );
   revalidatePath(`/dashboard/trips/${tripId}`);
   return { ok: true, added: rows.length };
 }

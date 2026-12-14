@@ -101,6 +101,10 @@ async function runFile(db, f) {
   }
   console.log("== Pulizia dei file");
   await runFile(neu, "storage_cleanup_checks.sql");
+  if ((await neu.query("select to_regclass('public.photo_library') is not null as ok")).rows[0].ok) {
+    console.log("== Archivio delle foto (0101)");
+    await runFile(neu, "photo_library_checks.sql");
+  }
   console.log(fails ? `${fails} controlli NON superati.` : "Fatto: tutti i test superati.");
   process.exit(fails ? 1 : 0);
 })();

@@ -268,10 +268,12 @@ export const sections: Section[] = [
             Once the itinerary is ready, choose <strong>Add photos to the activities</strong> from the{" "}
             <strong>Zefiro</strong> menu: for each activity without photos it finds about ten large photos in free photo
             libraries (Unsplash and Wikimedia Commons), looks at them and suggests the 4 best: the place you visit, the{" "}
-            <strong>arrival city</strong> for flights and transfers, the area for hotels and restaurants. “Redo” replaces
-            the photos it added before. Tap a photo to remove it, then confirm: the photos
-            go into the client’s itinerary and the public page. The author’s name, required by the licence, only appears
-            in small print when the photo is opened full screen. You can remove any photo just like the ones you upload.
+            <strong>arrival city</strong> for flights and transfers, the area for hotels and restaurants. It looks first in
+            the <strong>Grand Route library</strong>: photos other agents already kept for the same places, which arrive
+            at once and at no cost. “Redo” looks for new photos and replaces the ones it added before. Tap a photo to
+            remove it, then confirm: the photos go into the client’s itinerary and the public page, and the ones you keep
+            join the library. The photographer’s name, required by the licence, appears in small print in the corner of
+            the photo. You can remove any photo just like the ones you upload.
           </>
         ),
       },
