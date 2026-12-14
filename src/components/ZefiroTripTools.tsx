@@ -500,7 +500,7 @@ function PhotosModal({ tripId, onClose }: { tripId: string; onClose: () => void 
 
   async function apply() {
     const picks = (items ?? [])
-      .map((i) => ({ id: i.id, photos: i.photos.filter((_, k) => i.keep[k]) }))
+      .map((i) => ({ id: i.id, places: i.places, photos: i.photos.filter((_, k) => i.keep[k]) }))
       .filter((i) => i.photos.length > 0);
     if (picks.length === 0) return;
     setBusy(true);

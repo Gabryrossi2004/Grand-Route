@@ -14,6 +14,7 @@ export type FoundPhoto = {
   license: string;
   source: string; // pagina della foto
   track?: string; // Unsplash: indirizzo da chiamare quando la foto viene scelta (lo chiedono le loro regole)
+  score?: number; // voto di Zefiro (0-10), se l'ha guardata
 };
 
 const UA = "GrandRoute/1.0 (https://grandroute.it)";
@@ -189,6 +190,57 @@ async function searchCommons(query: string, qualityOnly: boolean): Promise<Found
     });
   }
   return out;
+}
+
+// ── Archivio Grand Route delle foto scelte (tabella photo_library, 0101) ─────
+
+const STOP = new Set(["the", "of", "in", "at", "and", "a", "an", "di", "del", "della", "e", "il", "la", "lo", "le", "i", "gli", "de", "da"]);
+// Chiave di un posto: minuscole, senza accenti e punteggiatura, parole in ordine alfabetico
+// («Petra, Jordan» e «Jordan Petra» → «jordan petra»)
+export function placeKey(query: string): string {
+  const words = query
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .split(" ")
+    .filter((w) => w && !STOP.has(w));
+  return [...new Set(words)].sort().join(" ").slice(0, 200);
+}
+
+export type LibraryPhoto = FoundPhoto & { place: string; chosen: number };
+const LIBRARY_URL = /^https:\/\/(images\.unsplash\.com\/|upload\.wikimedia\.org\/wikipedia\/commons\/|images\.pexels\.com\/photos\/)/;
+
+// Le foto dell'archivio per questi posti, dalle più scelte; se la tabella non c'è ancora, nessuna
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export async function libraryPhotos(supabase: any, places: string[]): Promise<LibraryPhoto[]> {
+  const keys = [...new Set(places.filter(Boolean))].slice(0, 120);
+  if (keys.length === 0) return [];
+  try {
+    const { data, error } = await supabase
+      .from("photo_library")
+      .select("place, file, url, credit, license, source, track, score, chosen_count")
+      .in("place", keys)
+      .order("chosen_count", { ascending: false })
+      .order("score", { ascending: false, nullsFirst: false })
+      .limit(600);
+    if (error || !Array.isArray(data)) return [];
+    return (data as Record<string, unknown>[])
+      .filter((r) => typeof r.url === "string" && LIBRARY_URL.test(r.url) && typeof r.file === "string")
+      .map((r) => ({
+        place: String(r.place),
+        url: String(r.url),
+        file: String(r.file),
+        credit: String(r.credit ?? ""),
+        license: String(r.license ?? ""),
+        source: String(r.source ?? ""),
+        track: typeof r.track === "string" ? r.track : undefined,
+        score: typeof r.score === "number" ? r.score : undefined,
+        chosen: Number(r.chosen_count) || 1,
+      }));
+  } catch {
+    return [];
+  }
 }
 
 // Memoria delle ricerche su Unsplash (tabella photo_search_cache, 0100): le ricerche già fatte non consumano

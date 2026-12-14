@@ -278,10 +278,12 @@ export const sections: Section[] = [
             <strong>Aggiungi le foto alle attività</strong>: per ogni attività che non ha ancora foto cerca una decina di
             foto grandi in archivi di foto libere (Unsplash e Wikimedia Commons), le guarda e ti propone le 4 più belle: il
             luogo della visita, la <strong>città di arrivo</strong> per voli e trasferimenti, la zona per hotel e
-            ristoranti. Con «Rifai» sostituisce le foto messe da lui in precedenza. Tocca una foto per
-            toglierla, poi conferma: le foto vanno nell&apos;itinerario del cliente e nella pagina pubblica. Il nome
-            dell&apos;autore, richiesto dalla licenza, compare in piccolo solo aprendo la foto a schermo intero. Ogni
-            foto si può togliere come quelle caricate da te.
+            ristoranti. Guarda prima l&apos;<strong>archivio Grand Route</strong>: le foto che gli agenti hanno già
+            tenuto per gli stessi posti, che arrivano subito e senza costi. Con «Rifai» cerca foto nuove e sostituisce
+            quelle messe da lui in precedenza. Tocca una foto per toglierla, poi conferma: le foto vanno
+            nell&apos;itinerario del cliente e nella pagina pubblica, e quelle che tieni entrano nell&apos;archivio. Il
+            nome del fotografo, richiesto dalla licenza, compare in piccolo nell&apos;angolo della foto. Ogni foto si
+            può togliere come quelle caricate da te.
           </>
         ),
       },
