@@ -9,7 +9,7 @@ import { reserveAiCall } from "@/lib/aiQuota";
 import { activityTypes } from "@/lib/activityTypes";
 import { DAY_BLOCK_TITLE, parseMode } from "@/lib/itineraryMode";
 import { SuggestionSchema, buildChecklist, describeActivities, photoQueries, pickBestPhotos, suggestForDay, type DescribeInput, type PhotoPickInput, type PhotoQueryInput, type Suggestion } from "@/lib/tripToolsAi";
-import { candidatePhotos, hasUnsplash, photoFinder, trackUnsplash, unsplashLimited, type FoundPhoto } from "@/lib/activityPhotoSearch";
+import { candidatePhotos, hasUnsplash, photoFinder, supabasePhotoCache, trackUnsplash, unsplashLimited, type FoundPhoto } from "@/lib/activityPhotoSearch";
 import { companyIdOf } from "@/lib/team";
 
 type Act = {
@@ -303,7 +303,7 @@ const MAX_PHOTO_ACTIVITIES = 20;
 export async function proposeActivityPhotos(tripId: string, redo = false): Promise<{ error: string } | { items: PhotoProposal[]; remaining: number; limited: boolean }> {
   const loaded = await load(tripId);
   if ("error" in loaded) return { error: await serverErr(loaded.error as string) };
-  const { trip, days } = loaded;
+  const { supabase, trip, days } = loaded;
 
   const todo: (PhotoQueryInput & { order: number })[] = [];
   days.forEach((d, i) =>
@@ -336,7 +336,8 @@ export async function proposeActivityPhotos(tripId: string, redo = false): Promi
     const byId = new Map(queries.map((q) => [q.id, q.queries.map((x) => x.trim()).filter(Boolean)]));
     // il titolo del viaggio («Thailandia 2027») non è una buona ricerca: solo la destinazione
     const fallback = [trip.destination].filter((x): x is string => Boolean(x && x.trim()));
-    const find = photoFinder();
+    // le ricerche su Unsplash già fatte dall'agenzia negli ultimi 7 giorni non consumano il limite orario
+    const find = photoFinder(supabasePhotoCache(supabase));
     const used = new Set<string>();
 
     // 1. le candidate (una decina per attività), a gruppi di 4 attività per non chiedere troppo insieme agli archivi

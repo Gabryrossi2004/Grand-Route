@@ -70,25 +70,27 @@ let unsplashPausedUntil = 0;
 // true se in questo giro Unsplash non ha risposto per il limite orario (lo diciamo all'agente)
 export const unsplashLimited = () => Date.now() < unsplashPausedUntil;
 
-async function searchUnsplash(query: string): Promise<FoundPhoto[]> {
+// null = Unsplash non ha risposto (limite, errore): il risultato non va ricordato
+async function searchUnsplash(query: string): Promise<FoundPhoto[] | null> {
   const key = process.env.UNSPLASH_ACCESS_KEY;
-  if (!key || unsplashLimited()) return [];
+  if (!key || unsplashLimited()) return null;
   let data: { results?: UnsplashPhoto[] } | null = null;
   try {
     const response = await fetch(
       `https://api.unsplash.com/search/photos?query=${encodeURIComponent(query)}&orientation=landscape&per_page=30&content_filter=high`,
-      { headers: { Authorization: `Client-ID ${key}`, "Accept-Version": "v1" }, signal: AbortSignal.timeout(8000), next: { revalidate: 60 * 60 * 24 * 7 } },
+      { headers: { Authorization: `Client-ID ${key}`, "Accept-Version": "v1" }, signal: AbortSignal.timeout(8000), cache: "no-store" },
     );
     if (response.status === 403 || response.status === 429) {
       console.warn("[searchUnsplash] limite orario raggiunto");
       unsplashPausedUntil = Date.now() + 10 * 60 * 1000;
-      return [];
+      return null;
     }
-    if (response.ok) data = (await response.json()) as { results?: UnsplashPhoto[] };
+    if (!response.ok) return null;
+    data = (await response.json()) as { results?: UnsplashPhoto[] };
     // ultime ricerche dell'ora: ci si ferma prima di farsi bloccare
     if (response.headers.get("x-ratelimit-remaining") === "0") unsplashPausedUntil = Date.now() + 10 * 60 * 1000;
   } catch {
-    return [];
+    return null;
   }
   return (data?.results ?? [])
     // niente foto Unsplash+ (a pagamento, su plus.unsplash.com)
@@ -189,13 +191,61 @@ async function searchCommons(query: string, qualityOnly: boolean): Promise<Found
   return out;
 }
 
+// Memoria delle ricerche su Unsplash (tabella photo_search_cache, 0100): le ricerche già fatte non consumano
+// le 50 ricerche orarie. Se la tabella non c'è ancora, si lavora senza memoria.
+export type PhotoCache = {
+  get: (query: string) => Promise<FoundPhoto[] | null>;
+  set: (query: string, photos: FoundPhoto[]) => Promise<void>;
+};
+
+const isUnsplashPhoto = (p: unknown): p is FoundPhoto =>
+  Boolean(p && typeof p === "object" && typeof (p as FoundPhoto).url === "string" && (p as FoundPhoto).url.startsWith("https://images.unsplash.com/") && typeof (p as FoundPhoto).file === "string" && (p as FoundPhoto).file.startsWith("unsplash:"));
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function supabasePhotoCache(supabase: any, days = 7): PhotoCache {
+  return {
+    async get(query) {
+      try {
+        const { data, error } = await supabase
+          .from("photo_search_cache")
+          .select("results, created_at")
+          .eq("query", query)
+          .gte("created_at", new Date(Date.now() - days * 86_400_000).toISOString())
+          .maybeSingle();
+        if (error || !data || !Array.isArray(data.results)) return null;
+        return (data.results as unknown[]).filter(isUnsplashPhoto);
+      } catch {
+        return null;
+      }
+    },
+    async set(query, photos) {
+      try {
+        await supabase.from("photo_search_cache").upsert({ query, results: photos, created_at: new Date().toISOString() }, { onConflict: "company_id,query" });
+      } catch {
+        // pazienza: la prossima volta si cerca di nuovo
+      }
+    },
+  };
+}
+
 // Tutte le foto adatte per una ricerca: Unsplash e Pexels (se ci sono le chiavi), poi le foto di qualità di Commons, poi le altre.
 // Con memoria per giro, così la stessa città cercata per più attività costa una sola richiesta.
-export function photoFinder() {
+export function photoFinder(cache?: PhotoCache) {
   const memo = new Map<string, Promise<FoundPhoto[]>>();
+  // Unsplash: prima la memoria (gratis, per ogni ricerca), poi l'archivio vero solo per le ricerche importanti
+  async function unsplashFor(query: string, key: string, live: boolean): Promise<FoundPhoto[]> {
+    if (!hasUnsplash()) return [];
+    const remembered = cache ? await cache.get(key) : null;
+    if (remembered) return remembered.filter(isUnsplashPhoto);
+    if (!live) return [];
+    const found = await searchUnsplash(query);
+    if (found === null) return [];
+    if (cache) await cache.set(key, found);
+    return found;
+  }
   // useUnsplash: Unsplash concede poche ricerche all'ora, quindi solo per le ricerche più importanti
   return function find(query: string, useUnsplash = false): Promise<FoundPhoto[]> {
-    const key = query.trim().toLowerCase();
+    const key = query.trim().toLowerCase().slice(0, 200);
     if (!key) return Promise.resolve([]);
     const memoKey = `${useUnsplash ? "u" : "c"}|${key}`;
     // se la stessa ricerca è già stata fatta con Unsplash, va bene anche senza
@@ -204,7 +254,7 @@ export function photoFinder() {
       memo.set(
         memoKey,
         (async () => {
-          const [unsplash, pexels, best] = await Promise.all([useUnsplash ? searchUnsplash(query) : Promise.resolve([]), searchPexels(query), searchCommons(query, true)]);
+          const [unsplash, pexels, best] = await Promise.all([unsplashFor(query, key, useUnsplash), searchPexels(query), searchCommons(query, true)]);
           const list = [...unsplash, ...pexels, ...best];
           if (list.length < 12) list.push(...(await searchCommons(query, false)));
           const seen = new Set<string>();
