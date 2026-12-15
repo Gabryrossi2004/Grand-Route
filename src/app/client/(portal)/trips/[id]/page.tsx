@@ -13,12 +13,13 @@ import Link from "next/link";
 import { ArrowLeft, FileWarning } from "lucide-react";
 import { loadTripDays } from "@/lib/tripDays";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
-import type { Activity, ActivityPhoto, ApprovalStatus, Profile, TripDay, TripDocument, TripMessage, TripPayment } from "@/lib/types";
+import type { Activity, ActivityPhoto, ApprovalStatus, Profile, Trip, TripDay, TripDocument, TripMessage, TripPayment } from "@/lib/types";
 import TripGlance from "@/components/TripGlance";
 import ClientDocuments, { type ClientDoc } from "@/components/ClientDocuments";
 import ClientTripChat, { ActivityChangeButton, ApprovalBanner } from "@/components/ClientTripChat";
 import TripItineraryView from "@/components/TripItineraryView";
 import EmergencyButton from "@/components/EmergencyButton";
+import { tripForViewer } from "@/lib/clientTrips";
 
 // Promemoria documenti: mostrato solo se la partenza è vicina e non c'è
 // ancora nessun documento d'identità a sistema (né carta d'identità né
@@ -45,7 +46,7 @@ export default async function ClientTripPage({
   // Schede del cliente e viaggio insieme; poi si controlla che il viaggio sia proprio di una sua scheda
   const [{ data: myClientRows }, { data: trip }] = await Promise.all([
     supabase.from("clients").select("id, full_name, id_card_number, passport_number").eq("user_id", user?.id ?? ""),
-    supabase.from("trips").select("*").eq("id", id).maybeSingle(),
+    tripForViewer<Trip>(supabase, id).then((data) => ({ data })),
   ]);
   const clientIds = (myClientRows || []).map((row) => row.id);
   if (!trip || !clientIds.includes(trip.client_id)) notFound();

@@ -4,6 +4,7 @@ import { romeToday } from "@/lib/destinationInfo";
 import { flagOf, nameItOfCode, namesOf } from "@/lib/geo/countryCodes";
 import JournalPanel from "@/components/JournalPanel";
 import DiaryPhotoButton from "@/components/DiaryPhotoButton";
+import { clientTripRows } from "@/lib/clientTrips";
 
 export const metadata = { title: "Il diario di oggi" };
 
@@ -17,10 +18,7 @@ export default async function DiaryTodayPage({ searchParams }: { searchParams: P
   const today = romeToday();
   const { data: myClients } = await supabase.from("clients").select("id").eq("user_id", user?.id ?? "");
   const ids = (myClients ?? []).map((r) => r.id as string);
-  const { data: rows } = ids.length
-    ? await supabase.from("trips").select("id, title, start_date, end_date, countries, auto_countries").in("client_id", ids).order("start_date", { ascending: false })
-    : { data: [] };
-  const trips = (rows as TripRow[] | null) ?? [];
+  const trips = await clientTripRows<TripRow>(supabase, "id, title, start_date, end_date, countries, auto_countries", ids);
   const trip =
     trips.find((t) => t.id === tripId) ?? trips.find((t) => t.start_date && t.end_date && t.start_date <= today && t.end_date >= today) ?? trips[0];
   if (!trip) {

@@ -12,6 +12,7 @@ import ClientTodoCard from "@/components/ClientTodoCard";
 import { buildClientTodo, type TodoClient, type TodoTrip } from "@/lib/clientTodo";
 import { decryptField } from "@/lib/encryption";
 import { clientStepKeys, progressOf, shouldShowWelcome, type OnboardingStatus, type OnboardingStep } from "@/lib/onboarding";
+import { clientTripRows } from "@/lib/clientTrips";
 
 export default async function ClientHomePage({ searchParams }: { searchParams: Promise<{ iniziare?: string }> }) {
   const { t, locale } = await getT();
@@ -34,14 +35,7 @@ export default async function ClientHomePage({ searchParams }: { searchParams: P
 
   const clientIds = (myClientRows || []).map((row) => row.id);
 
-  const { data: trips } =
-    clientIds.length > 0
-      ? await supabase
-          .from("trips")
-          .select("*, profiles(agency_name, logo_url, brand_color)")
-          .in("client_id", clientIds)
-          .order("start_date", { ascending: false })
-      : { data: [] };
+  const trips = await clientTripRows<TripWithAgency>(supabase, "*, profiles(agency_name, logo_url, brand_color)", clientIds);
 
   // Se tutti i viaggi sono della stessa agenzia, il riquadro di benvenuto
   // prende il colore del suo brand e ne mostra nome e logo.

@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { encryptField } from "@/lib/encryption";
 import { sendPushToTargets, type PushTarget } from "@/lib/webpush";
 import { langOf } from "@/lib/i18n/recipientLang";
+import { tripForViewer } from "@/lib/clientTrips";
 
 export async function clientSignOut() {
   const supabase = await createClient();
@@ -24,7 +25,7 @@ export async function notifyEmergencyPush(tripId: string, tripTitle: string) {
   const typedTargets = (targets as PushTarget[]) || [];
   if (typedTargets.length === 0) return;
 
-  const { data: trip } = await supabase.from("trips").select("owner_id").eq("id", tripId).maybeSingle();
+  const trip = await tripForViewer<{ owner_id?: string }>(supabase, tripId, "owner_id");
   const en = (await langOf(supabase, (trip as { owner_id?: string } | null)?.owner_id)) === "en";
   const { expiredEndpoints } = await sendPushToTargets(typedTargets, {
     title: en ? "Emergency reported" : "Emergenza segnalata",

@@ -12,6 +12,7 @@ import { detectNearbyCategory, fetchNearby, formatNearby } from "@/lib/nearbyPla
 import { guideFor, resolveTopics } from "@/lib/zefiroTopics";
 import { localAnswer, type FaqItem } from "@/lib/zefiroLocal";
 import type { Activity, Trip, TripDay, TripPayment } from "@/lib/types";
+import { tripForViewer } from "@/lib/clientTrips";
 
 // Zefiro risponde alle domande dei clienti sul loro viaggio. Si usa il modello
 // più economico (le domande sono semplici e molte); se per qualche motivo non
@@ -127,7 +128,7 @@ export async function askZefiroAboutTrip(
 
   try {
     // 3. I dati che il cliente può già vedere (le regole del database valgono anche qui)
-    const { data: trip } = await supabase.from("trips").select("*").eq("id", tripId).maybeSingle();
+    const trip = await tripForViewer<Trip>(supabase, tripId);
     if (!trip) return { error: t("zefiro.err.noTrip") };
     const [{ data: days }, { data: payments }, { data: owner }] = await Promise.all([
       supabase
