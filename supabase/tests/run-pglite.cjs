@@ -62,10 +62,13 @@ async function runFile(db, f) {
       return !(has0098 && tx === ty && mayShrink.includes(tx) && +ny <= +nx);
     });
     const shrunk = pairs.filter(([x, y]) => x !== y).length - bad.length;
-    if (!bad.length) say(true, `${desc}: tutto come prima (${withData(b).length} tabelle con dati visibili)` + (shrunk ? `, ${shrunk} con meno righe per la 0098` : ""));
+    if (!bad.length) say(true, `${desc}: tutto come prima (${withData(b).length} tabelle con dati visibili)` + (shrunk ? `, ${shrunk} con meno righe (previsto)` : ""));
     else { say(false, desc); bad.forEach(([x, y]) => console.log("   prima " + x + "  dopo " + y)); }
   };
   const PUB = ["public.trips", "public.profiles"];
+  // 0102: il cliente legge i suoi viaggi con client_trips(), non più dalla tabella (controlli in client_trip_checks.sql)
+  const has0102 = (await neu.query("select to_regprocedure('public.client_trips()') is not null as ok")).rows[0].ok;
+  const CLIENT = has0102 ? ["public.trips"] : [];
   const none = async (desc, role, claims) => {
     const before = withData(await visible(old, role, claims)).length;
     const leak = withData(await visible(neu, role, claims));
@@ -77,10 +80,10 @@ async function runFile(db, f) {
     await none("Agenzia CON secondo passaggio, solo password (aal1)", "authenticated", cl(A, "aal1"));
     await same("Agenzia CON secondo passaggio, dopo il codice (aal2)", "authenticated", cl(A, "aal2"));
     await none("Cliente CON secondo passaggio, solo password", "authenticated", cl(C, "aal1"));
-    await same("Cliente CON secondo passaggio, dopo il codice", "authenticated", cl(C, "aal2"));
+    await same("Cliente CON secondo passaggio, dopo il codice", "authenticated", cl(C, "aal2"), CLIENT);
   } else {
     await same("Agenzia (amministratore)", "authenticated", cl(A, "aal2"));
-    await same("Cliente con il suo viaggio", "authenticated", cl(C, "aal2"));
+    await same("Cliente con il suo viaggio", "authenticated", cl(C, "aal2"), CLIENT);
   }
   await same("Agenzia SENZA secondo passaggio", "authenticated", cl(E, "aal1"), PUB);
   await same("Viaggiatore SENZA secondo passaggio", "authenticated", cl(D, "aal1"), PUB);
@@ -104,6 +107,10 @@ async function runFile(db, f) {
   if ((await neu.query("select to_regclass('public.photo_library') is not null as ok")).rows[0].ok) {
     console.log("== Archivio delle foto (0101)");
     await runFile(neu, "photo_library_checks.sql");
+  }
+  if (has0102) {
+    console.log("== Dati interni del viaggio nascosti al cliente (0102)");
+    await runFile(neu, "client_trip_checks.sql");
   }
   console.log(fails ? `${fails} controlli NON superati.` : "Fatto: tutti i test superati.");
   process.exit(fails ? 1 : 0);

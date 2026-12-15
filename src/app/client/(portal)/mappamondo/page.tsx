@@ -3,6 +3,7 @@ import { loadGlobeTrips } from "@/lib/globeTrips";
 import GlobeLoader from "@/components/GlobeLoader";
 import { countPhotosByCountry, latestPhotoByCountry } from "@/lib/actions/clientPhotos";
 import { countJournalByPlace } from "@/lib/actions/clientJournal";
+import { clientTripRows } from "@/lib/clientTrips";
 
 // Le località si cercano in rete (in cache per 30 giorni): con molti viaggi serve qualche secondo
 export const maxDuration = 60;
@@ -14,14 +15,11 @@ export default async function ClientGlobePage() {
   const { data: myClients } = await supabase.from("clients").select("id").eq("user_id", user?.id ?? "");
   const clientIds = (myClients ?? []).map((c) => c.id as string);
 
-  const { data: tripRows } =
-    clientIds.length > 0
-      ? await supabase
-          .from("trips")
-          .select("id, title, destination, start_date, end_date")
-          .in("client_id", clientIds)
-          .order("start_date", { ascending: false })
-      : { data: [] };
+  const tripRows = await clientTripRows<{ id: string; title: string; destination: string | null; start_date: string | null; end_date: string | null }>(
+    supabase,
+    "id, title, destination, start_date, end_date",
+    clientIds,
+  );
 
   const [trips, photoCounts, photoThumbs, placeNotes] = await Promise.all([
     loadGlobeTrips(supabase, (tripRows as { id: string; title: string; destination: string | null; start_date: string | null; end_date: string | null }[]) ?? []),

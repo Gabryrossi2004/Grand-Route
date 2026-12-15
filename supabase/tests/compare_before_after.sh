@@ -21,7 +21,8 @@ echo "== Interruttore professionisti SPENTO"
 check_none "Agenzia CON secondo passaggio, solo password (aal1)" authenticated "$(cl $A aal1)"
 check_same "Agenzia CON secondo passaggio, dopo il codice (aal2)" authenticated "$(cl $A aal2)"
 check_none "Cliente CON secondo passaggio, solo password" authenticated "$(cl $C aal1)"
-check_same "Cliente CON secondo passaggio, dopo il codice" authenticated "$(cl $C aal2)"
+# 0102: il cliente legge i suoi viaggi con client_trips(), non dalla tabella (client_trip_checks.sql)
+check_same_pub "Cliente CON secondo passaggio, dopo il codice" authenticated "$(cl $C aal2)"
 check_same_pub "Agenzia SENZA secondo passaggio" authenticated "$(cl $E aal1)"
 check_same_pub "Viaggiatore SENZA secondo passaggio" authenticated "$(cl $D aal1)"
 check_same_pub "Visitatore non collegato" anon '{"role":"anon"}'

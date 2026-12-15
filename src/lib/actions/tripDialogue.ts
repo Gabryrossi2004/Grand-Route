@@ -9,6 +9,7 @@ import { getLang } from "@/lib/i18n/server";
 import { translate, type Lang } from "@/lib/i18n";
 import type { TKey } from "@/lib/i18n/dictionary";
 import { companyIdOf } from "@/lib/team";
+import { tripForViewer } from "@/lib/clientTrips";
 
 type Result = { ok: true } | { error: string };
 
@@ -40,7 +41,7 @@ async function notifyOtherParty(
     // All'agenzia nella lingua del suo gestionale; ai clienti in italiano
     let lang: "it" | "en" = "it";
     if (toAgency && (typeof titleIn !== "string" || typeof bodyIn !== "string")) {
-      const { data: trip } = await supabase.from("trips").select("owner_id").eq("id", tripId).maybeSingle();
+      const trip = await tripForViewer<{ owner_id?: string }>(supabase, tripId, "owner_id");
       lang = await langOf(supabase, (trip as { owner_id?: string } | null)?.owner_id);
     }
     const title = typeof titleIn === "string" ? titleIn : titleIn[lang];
@@ -93,7 +94,7 @@ async function currentRole(supabase: Awaited<ReturnType<typeof createClient>>, t
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) return null;
-  const { data: trip } = await supabase.from("trips").select("owner_id, title").eq("id", tripId).maybeSingle();
+  const trip = await tripForViewer<{ owner_id: string; title: string }>(supabase, tripId, "owner_id, title");
   if (!trip) return null;
   // agenzia = il viaggio è dell'agenzia di chi scrive (anche un collaboratore del team)
   const companyId = await companyIdOf(user.id);

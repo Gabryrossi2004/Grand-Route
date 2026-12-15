@@ -33,5 +33,9 @@ echo "== Pagina pubblica del viaggio (0098)"
 psql -d grnew -q -v ON_ERROR_STOP=1 -f public_trip_checks.sql 2>&1 | sed 's/^psql:[^ ]* NOTICE:  //' | grep -v '^$'
 echo "== Pulizia dei file (0096)"
 psql -d grnew -q -v ON_ERROR_STOP=1 -f storage_cleanup_checks.sql 2>&1 | sed 's/^psql:[^ ]* NOTICE:  //' | grep -v '^$\|skipping'
+echo "== Archivio delle foto (0101)"
+psql -d grnew -q -v ON_ERROR_STOP=1 -f photo_library_checks.sql 2>&1 | sed 's/^psql:[^ ]* NOTICE:  //' | grep -v '^$'
+echo "== Dati interni del viaggio nascosti al cliente (0102)"
+psql -d grnew -q -v ON_ERROR_STOP=1 -f client_trip_checks.sql 2>&1 | sed 's/^psql:[^ ]* NOTICE:  //' | grep -v '^$'
 psql -qc "drop database grold" -c "drop database grnew" >/dev/null
 echo "Fatto: tutti i test superati."
