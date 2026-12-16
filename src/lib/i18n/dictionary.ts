@@ -404,6 +404,12 @@ export const entries = {
   "auth.agencyLogin": { it: "Accedi qui", en: "Log in here" },
   "auth.agencySignup": { it: "Registrati qui", en: "Sign up here" },
   "auth.wrongCredentials": { it: "Email o password non corrette.", en: "Incorrect email or password." },
+  "auth.firstTimeCreate": { it: "È la prima volta? Prima va creato l'account:", en: "First time here? Create your account first:" },
+  "auth.createAccountCta": { it: "Crea l'account", en: "Create your account" },
+  "auth.emailTaken": {
+    it: "Con questa email c'è già un account. Accedi con la tua password, oppure usa «Password dimenticata?» se non la ricordi.",
+    en: "There is already an account with this email. Log in with your password, or use “Forgot your password?” if you don't remember it.",
+  },
   "auth.emailNotConfirmed": { it: "Devi ancora confermare l'email: apri il messaggio che ti abbiamo mandato (guarda anche nello spam) e premi il link.", en: "Please confirm your email first: open the message we sent you (check spam too) and tap the link." },
   "auth.signupIntro": {
     it: "Crea il tuo account con la stessa email che la tua agenzia ha usato per te: vedrai subito i tuoi viaggi.",

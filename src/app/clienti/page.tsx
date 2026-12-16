@@ -40,7 +40,7 @@ function ClientsLogin() {
         <input type="hidden" name="next" value={next} />
         <div>
           <label htmlFor="email" className="mb-1 block text-sm font-medium text-slate-700">{t("auth.email")}</label>
-          <input id="email" name="email" type="email" required autoComplete="username" className={field} />
+          <input key={state?.email ?? ""} id="email" name="email" type="email" required autoComplete="username" defaultValue={state?.email ?? ""} className={field} />
         </div>
         <div>
           <div className="mb-1 flex items-center justify-between">
@@ -59,6 +59,14 @@ function ClientsLogin() {
                 <a href={proUrl} className="font-semibold underline">{t("auth.proLogin")}</a>
               </>
             )}
+          </p>
+        )}
+        {state?.wrongCredentials && (
+          <p className="-mt-2 text-sm text-slate-600">
+            {t("auth.firstTimeCreate")}{" "}
+            <Link href={`/client/signup?email=${encodeURIComponent(state.email ?? "")}`} className="font-semibold text-gr-primary underline">
+              {t("auth.createAccountCta")}
+            </Link>
           </p>
         )}
         {state?.unconfirmedEmail && <ResendConfirm email={state.unconfirmedEmail} />}

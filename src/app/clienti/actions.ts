@@ -6,7 +6,7 @@ import { getT } from "@/lib/i18n/server";
 import { finishLogin } from "@/lib/loginFinish";
 import { MFA_PATH, needsSecondStep } from "@/lib/mfa";
 
-export type ClientLoginState = { error?: string; otherDoor?: boolean; unconfirmedEmail?: string } | undefined;
+export type ClientLoginState = { error?: string; otherDoor?: boolean; unconfirmedEmail?: string; email?: string; wrongCredentials?: boolean } | undefined;
 
 // Accesso dei clienti: uguale per i clienti di un'agenzia e per i viaggiatori che si organizzano da soli.
 // Poi ognuno va nella sua area. Un account professionale non entra da qui (ha la sua porta).
@@ -18,8 +18,10 @@ export async function clientsLogin(_prev: ClientLoginState, formData: FormData):
   const { t } = await getT();
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error && (error.code === "email_not_confirmed" || /not confirmed/i.test(error.message))) return { error: t("auth.emailNotConfirmed"), unconfirmedEmail: email };
-  if (error || !data.user) return { error: t("auth.wrongCredentials") };
+  if (error && (error.code === "email_not_confirmed" || /not confirmed/i.test(error.message))) return { error: t("auth.emailNotConfirmed"), unconfirmedEmail: email, email };
+  // email resta scritta e, accanto all'errore, il link per creare l'account: chi arriva la prima volta spesso scrive
+  // email e password qui invece di registrarsi
+  if (error || !data.user) return { error: t("auth.wrongCredentials"), email, wrongCredentials: true };
 
   // Prima il secondo passaggio, poi i dati: con la regola del database (migrazione 0097) chi ha attivato il secondo
   // passaggio non vede nessun dato finché non scrive il codice. Gli ultimi passi li fa /verifica dopo il codice.

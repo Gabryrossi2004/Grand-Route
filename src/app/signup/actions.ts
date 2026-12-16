@@ -67,6 +67,10 @@ export async function signup(_prevState: State, formData: FormData): Promise<Sta
   if (error) {
     return { error: await serverErr(error.message) };
   }
+  // Email già registrata: Supabase non dà errore e non cambia la password (utente senza identità)
+  if (data.user && (data.user.identities ?? []).length === 0) {
+    return { error: await serverErr("Con questa email c'è già un account. Accedi con la tua password, oppure usa «Password dimenticata?» se non la ricordi.") };
+  }
 
   // Se la conferma dell'email è spenta l'account è già attivo: si entra subito (niente «controlla la tua email» a vuoto)
   if (data.session) redirect(trade ? "/dashboard" : "/rete/home");
