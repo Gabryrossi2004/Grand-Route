@@ -12,7 +12,7 @@ import ClientTodoCard from "@/components/ClientTodoCard";
 import { buildClientTodo, type TodoClient, type TodoTrip } from "@/lib/clientTodo";
 import { decryptField } from "@/lib/encryption";
 import { clientStepKeys, progressOf, shouldShowWelcome, type OnboardingStatus, type OnboardingStep } from "@/lib/onboarding";
-import { clientTripRows } from "@/lib/clientTrips";
+import { clientTripRows, myClientRows as readMyClients } from "@/lib/clientTrips";
 
 export default async function ClientHomePage({ searchParams }: { searchParams: Promise<{ iniziare?: string }> }) {
   const { t, locale } = await getT();
@@ -24,7 +24,11 @@ export default async function ClientHomePage({ searchParams }: { searchParams: P
     supabase.rpc("onboarding_status"),
     supabase.rpc("client_pending_confirmations"),
     supabase.from("profiles").select("full_name").eq("id", user?.id ?? "").maybeSingle(),
-    supabase.from("clients").select("id, passport_number, passport_expiry, id_card_number, id_card_expiry").eq("user_id", user?.id ?? ""),
+    readMyClients<{ id: string; passport_number: string | null; passport_expiry: string | null; id_card_number: string | null; id_card_expiry: string | null }>(
+      supabase,
+      user?.id,
+      "id, passport_number, passport_expiry, id_card_number, id_card_expiry",
+    ).then((data) => ({ data })),
   ]);
   const pendingConfirms = (pendingData as PendingConfirm[] | null) ?? [];
   const ob = (onboardingData as OnboardingStatus | null) ?? null;

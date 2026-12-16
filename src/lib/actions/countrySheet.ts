@@ -17,6 +17,7 @@ import { nameItOfCode } from "@/lib/geo/countryCodes";
 import { LIBRARY_UPDATED_AT, librarySheet } from "@/lib/countrySheetLibrary";
 import { companyIdOf } from "@/lib/team";
 import { getProLang } from "@/lib/i18n/server";
+import { myClientRows } from "@/lib/clientTrips";
 
 // fromLibrary: è la scheda Grand Route; libraryAvailable: l'agenzia ha la sua versione ma può tornare a quella Grand Route
 export type CountrySheet = { code: string; content: CountrySheetContent; photos: SheetPhoto[]; updatedAt: string; fromLibrary?: boolean; libraryAvailable?: boolean };
@@ -31,7 +32,7 @@ async function agencyUser() {
   const supabase = await createClient();
   const { data: profile } = await supabase.from("profiles").select("id").eq("id", user.id).maybeSingle();
   // i clienti hanno un account ma nessun profilo agenzia: la scheda paese è solo per l'agenzia
-  const { data: asClient } = await supabase.from("clients").select("id").eq("user_id", user.id).limit(1);
+  const asClient = await myClientRows<{ id: string }>(supabase, user.id, "id");
   const companyId = await companyIdOf(user.id);
   if (!profile || (asClient && asClient.length > 0 && !(await ownsTrips(companyId)))) return null;
   // le schede sono dell'agenzia (per un collaboratore: di quella in cui lavora)

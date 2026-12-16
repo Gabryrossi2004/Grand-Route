@@ -7,7 +7,7 @@ q(){ psql -d $1 -At -c "select tbl||' '||n from ttest.visible('$2','$3')"; }
 cl(){ echo "{\"sub\":\"$1\",\"role\":\"authenticated\",\"aal\":\"$2\"}"; }
 # 0098: chi non è l'agenzia né il cliente non legge più la riga dei viaggi pubblicati e il profilo intero dell'agenzia;
 # per loro quelle due tabelle si controllano a parte (public_trip_checks.sql), qui si confronta il resto.
-PUB='^public\.(trips|profiles) '
+PUB='^public\.(trips|profiles|clients) '
 check_same_pub(){ # desc role claims
   if diff <(q grold "$2" "$3" | grep -Ev "$PUB") <(q grnew "$2" "$3" | grep -Ev "$PUB") >/tmp/d.txt; then echo "PASS  $1: tutto come prima (viaggi e profili a parte)"; else echo "FAIL  $1"; cat /tmp/d.txt; fail=1; fi; }
 check_same(){ # desc role claims
@@ -19,7 +19,8 @@ check_none(){ # desc role claims
 psql -d grnew -qc "update public.security_settings set mfa_required_pro=false"
 echo "== Interruttore professionisti SPENTO"
 check_none "Agenzia CON secondo passaggio, solo password (aal1)" authenticated "$(cl $A aal1)"
-check_same "Agenzia CON secondo passaggio, dopo il codice (aal2)" authenticated "$(cl $A aal2)"
+# 0103: degli altri professionisti l'agenzia legge solo nome e logo (private_data_checks.sql)
+check_same_pub "Agenzia CON secondo passaggio, dopo il codice (aal2)" authenticated "$(cl $A aal2)"
 check_none "Cliente CON secondo passaggio, solo password" authenticated "$(cl $C aal1)"
 # 0102: il cliente legge i suoi viaggi con client_trips(), non dalla tabella (client_trip_checks.sql)
 check_same_pub "Cliente CON secondo passaggio, dopo il codice" authenticated "$(cl $C aal2)"
@@ -31,6 +32,6 @@ echo "== Interruttore professionisti ACCESO"
 psql -d grnew -qc "update public.security_settings set mfa_required_pro=true"
 check_none "Agenzia SENZA secondo passaggio, obbligatorio" authenticated "$(cl $E aal1)"
 check_same_pub "Viaggiatore SENZA secondo passaggio (non è un professionista)" authenticated "$(cl $D aal1)"
-check_same "Agenzia CON secondo passaggio, dopo il codice" authenticated "$(cl $A aal2)"
+check_same_pub "Agenzia CON secondo passaggio, dopo il codice" authenticated "$(cl $A aal2)"
 psql -d grnew -qc "update public.security_settings set mfa_required_pro=false"
 exit $fail

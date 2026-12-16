@@ -7,6 +7,7 @@ import AuthBrandHeader from "@/components/AuthBrandHeader";
 import AuthShell from "@/components/AuthShell";
 import { createClient } from "@/lib/supabase/client";
 import { useI18n } from "@/components/I18nProvider";
+import { myClientRows } from "@/lib/clientTrips";
 
 export default function ResetPasswordPage() {
   const [password, setPassword] = useState("");
@@ -44,7 +45,7 @@ export default function ResetPasswordPage() {
     const { data: auth } = await supabase.auth.getUser();
     const [{ data: me }, { data: linkedClient }] = await Promise.all([
       supabase.from("profiles").select("is_professional, is_traveler").eq("id", auth.user?.id ?? "").maybeSingle(),
-      supabase.from("clients").select("id").limit(1).maybeSingle(),
+      myClientRows<{ id: string }>(supabase, auth.user?.id, "id").then((rows) => ({ data: rows[0] ?? null })),
     ]);
     const flags = me as { is_professional?: boolean | null; is_traveler?: boolean | null } | null;
     setIsClient(Boolean(flags?.is_traveler) || flags?.is_professional === false || Boolean(linkedClient));

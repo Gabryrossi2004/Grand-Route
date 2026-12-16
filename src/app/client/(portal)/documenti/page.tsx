@@ -9,14 +9,15 @@ import { updateClientTravelDocuments } from "../actions";
 import ClientFiles from "@/components/ClientFiles";
 import { listClientUploads } from "@/lib/actions/clientUploads";
 import { getT } from "@/lib/i18n/server";
+import { myClientRows } from "@/lib/clientTrips";
 
 export default async function ClientDocumentsPage() {
   const { t } = await getT();
   const supabase = await createClient();
   const user = await getCachedUser();
 
-  const { data: rows } = await supabase.from("clients").select("*").eq("user_id", user?.id ?? "");
-  const clients = ((rows as Client[]) || []).map((client) => ({
+  const rows = await myClientRows<Client>(supabase, user?.id, "*");
+  const clients = rows.map((client) => ({
     ...client,
     date_of_birth: decryptField(client.date_of_birth),
     place_of_birth: decryptField(client.place_of_birth),

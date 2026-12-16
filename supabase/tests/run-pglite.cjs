@@ -68,7 +68,10 @@ async function runFile(db, f) {
   const PUB = ["public.trips", "public.profiles"];
   // 0102: il cliente legge i suoi viaggi con client_trips(), non più dalla tabella (controlli in client_trip_checks.sql)
   const has0102 = (await neu.query("select to_regprocedure('public.client_trips()') is not null as ok")).rows[0].ok;
-  const CLIENT = has0102 ? ["public.trips"] : [];
+  // 0103: il cliente legge le sue schede con my_client_records(); degli altri professionisti si leggono solo nome e logo
+  const has0103 = (await neu.query("select to_regprocedure('public.my_client_records()') is not null as ok")).rows[0].ok;
+  const CLIENT = [...(has0102 ? ["public.trips"] : []), ...(has0103 ? ["public.clients"] : [])];
+  const PRO = has0103 ? ["public.profiles"] : [];
   const none = async (desc, role, claims) => {
     const before = withData(await visible(old, role, claims)).length;
     const leak = withData(await visible(neu, role, claims));
@@ -78,11 +81,11 @@ async function runFile(db, f) {
   if (has2fa) {
     await neu.exec("update public.security_settings set mfa_required_pro = false");
     await none("Agenzia CON secondo passaggio, solo password (aal1)", "authenticated", cl(A, "aal1"));
-    await same("Agenzia CON secondo passaggio, dopo il codice (aal2)", "authenticated", cl(A, "aal2"));
+    await same("Agenzia CON secondo passaggio, dopo il codice (aal2)", "authenticated", cl(A, "aal2"), PRO);
     await none("Cliente CON secondo passaggio, solo password", "authenticated", cl(C, "aal1"));
     await same("Cliente CON secondo passaggio, dopo il codice", "authenticated", cl(C, "aal2"), CLIENT);
   } else {
-    await same("Agenzia (amministratore)", "authenticated", cl(A, "aal2"));
+    await same("Agenzia (amministratore)", "authenticated", cl(A, "aal2"), PRO);
     await same("Cliente con il suo viaggio", "authenticated", cl(C, "aal2"), CLIENT);
   }
   await same("Agenzia SENZA secondo passaggio", "authenticated", cl(E, "aal1"), PUB);
@@ -93,7 +96,7 @@ async function runFile(db, f) {
     await neu.exec("update public.security_settings set mfa_required_pro = true");
     await none("Agenzia SENZA secondo passaggio, obbligatorio", "authenticated", cl(E, "aal1"));
     await same("Viaggiatore SENZA secondo passaggio (non è un professionista)", "authenticated", cl(D, "aal1"), PUB);
-    await same("Agenzia CON secondo passaggio, dopo il codice", "authenticated", cl(A, "aal2"));
+    await same("Agenzia CON secondo passaggio, dopo il codice", "authenticated", cl(A, "aal2"), PRO);
     await neu.exec("update public.security_settings set mfa_required_pro = false");
     console.log("== Controlli puntuali (verifica in due passaggi)");
     await runFile(neu, "mfa_aal2_checks.sql");
@@ -111,6 +114,10 @@ async function runFile(db, f) {
   if (has0102) {
     console.log("== Dati interni del viaggio nascosti al cliente (0102)");
     await runFile(neu, "client_trip_checks.sql");
+  }
+  if (has0103) {
+    console.log("== Note della scheda cliente e profili dei professionisti (0103)");
+    await runFile(neu, "private_data_checks.sql");
   }
   console.log(fails ? `${fails} controlli NON superati.` : "Fatto: tutti i test superati.");
   process.exit(fails ? 1 : 0);

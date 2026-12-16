@@ -19,7 +19,7 @@ import ClientDocuments, { type ClientDoc } from "@/components/ClientDocuments";
 import ClientTripChat, { ActivityChangeButton, ApprovalBanner } from "@/components/ClientTripChat";
 import TripItineraryView from "@/components/TripItineraryView";
 import EmergencyButton from "@/components/EmergencyButton";
-import { tripForViewer } from "@/lib/clientTrips";
+import { myClientRows as readMyClients, tripForViewer } from "@/lib/clientTrips";
 
 // Promemoria documenti: mostrato solo se la partenza è vicina e non c'è
 // ancora nessun documento d'identità a sistema (né carta d'identità né
@@ -45,11 +45,15 @@ export default async function ClientTripPage({
 
   // Schede del cliente e viaggio insieme; poi si controlla che il viaggio sia proprio di una sua scheda
   const [{ data: myClientRows }, { data: trip }] = await Promise.all([
-    supabase.from("clients").select("id, full_name, id_card_number, passport_number").eq("user_id", user?.id ?? ""),
+    readMyClients<{ id: string; full_name: string; id_card_number: string | null; passport_number: string | null }>(
+      supabase,
+      user?.id,
+      "id, full_name, id_card_number, passport_number",
+    ).then((data) => ({ data })),
     tripForViewer<Trip>(supabase, id).then((data) => ({ data })),
   ]);
   const clientIds = (myClientRows || []).map((row) => row.id);
-  if (!trip || !clientIds.includes(trip.client_id)) notFound();
+  if (!trip || !trip.client_id || !clientIds.includes(trip.client_id)) notFound();
 
   const myClient = (myClientRows || []).find((row) => row.id === trip.client_id);
   const clientName = myClient?.full_name || "Il cliente";

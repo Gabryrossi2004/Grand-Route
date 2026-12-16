@@ -12,6 +12,7 @@ import ConfirmDeleteButton from "@/components/community/ConfirmDeleteButton";
 import { COMMUNITY_CATEGORIES, type CommunityGroup, type CommunityGroupInvite } from "@/lib/types";
 import { getProTexts } from "@/lib/i18n/server";
 import { COMMUNITY_TEXTS } from "@/components/community/community.texts";
+import { proNames } from "@/lib/clientTrips";
 
 type MemberRow = {
   role: "owner" | "member";
@@ -61,7 +62,7 @@ export default async function CommunityGroupPage({
     supabase.from("community_group_members").select("role").eq("group_id", id).eq("profile_id", user.id).maybeSingle(),
     supabase
       .from("community_group_members")
-      .select("role, profile_id, community_profile_directory(id, full_name, agency_name, logo_url)")
+      .select("role, profile_id")
       .eq("group_id", id),
     loadCommunityFeed(supabase, id, user.id, { kind: kindFilter }),
   ]);
@@ -72,7 +73,10 @@ export default async function CommunityGroupPage({
   const categoryName = COMMUNITY_CATEGORIES.some((c) => c.value === typedGroup.category)
     ? t(`cat_${typedGroup.category as (typeof COMMUNITY_CATEGORIES)[number]["value"]}`)
     : undefined;
-  const members = (memberRows as unknown as MemberRow[]) || [];
+  // nome, agenzia e logo dei membri (dalla 0103 solo questi dati degli altri professionisti)
+  const memberList = (memberRows as { role: string; profile_id: string }[] | null) ?? [];
+  const directory = new Map((await proNames(supabase, memberList.map((m) => m.profile_id))).map((p) => [p.id, p]));
+  const members = memberList.map((m) => ({ ...m, community_profile_directory: directory.get(m.profile_id) ?? null })) as unknown as MemberRow[];
 
   let invites: CommunityGroupInvite[] = [];
   if (isOwner) {
