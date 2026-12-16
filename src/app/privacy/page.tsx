@@ -11,7 +11,7 @@ export default function PrivacyPage() {
     <AuthShell wide>
       <AuthBrandHeader />
         <h1 className="mb-1 text-xl font-semibold text-slate-900">Informativa sulla Privacy</h1>
-        <p className="mb-6 text-xs text-slate-500">Ultimo aggiornamento: 22 novembre 2026</p>
+        <p className="mb-6 text-xs text-slate-500">Ultimo aggiornamento: 16 dicembre 2026</p>
 
         <div className="flex flex-col gap-5 text-sm leading-relaxed text-slate-600">
           <section>
@@ -167,8 +167,19 @@ export default function PrivacyPage() {
                 di luogo cercato: la posizione del cliente non viene salvata.
               </li>
               <li>
-                <strong>Wikimedia Commons</strong> — fotografie pubbliche mostrate nelle schede paese. Non
-                riceve dati degli utenti oltre a quelli tecnici di una normale visita.
+                <strong>Wikimedia Commons</strong> — fotografie pubbliche mostrate nelle schede paese e, quando
+                l&apos;agenzia le sceglie, nelle attività dei viaggi. Non riceve dati degli utenti oltre a quelli
+                tecnici di una normale visita.
+              </li>
+              <li>
+                <strong>Unsplash</strong> — fotografie delle attività dei viaggi proposte da Zefiro all&apos;agenzia. Per
+                cercarle riceve soltanto i nomi dei luoghi (per esempio «Petra» o «Colosseo»), nessun dato personale;
+                le foto vengono mostrate direttamente dai server di Unsplash, che ricevono quindi i dati tecnici di una
+                normale visita (come l&apos;indirizzo IP).
+              </li>
+              <li>
+                <strong>NASA GIBS</strong> — immagini satellitari della mappa del percorso. Riceve soltanto i dati
+                tecnici di una normale visita.
               </li>
               <li>
                 <strong>Open-Meteo</strong> — previsioni del tempo nell&apos;area clienti. Riceve

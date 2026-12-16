@@ -6,6 +6,7 @@ import { LANG_COOKIE } from "@/lib/i18n";
 import { decideAccess, safeNext } from "@/lib/areas";
 import { TEAM_INVITE_PATH } from "@/lib/teamInvite";
 import { parsePersonalLayout } from "@/lib/personalLayout";
+import { myClientRows } from "@/lib/clientTrips";
 
 // Gli ultimi passi dell'accesso, quelli che leggono i dati dell'account (profilo, inviti, scheda cliente…).
 //
@@ -61,7 +62,7 @@ async function finishClient(supabase: SupabaseClient, next: string | null | unde
   await supabase.rpc("claim_client_profiles");
   const [{ data: profile }, { data: link }] = await Promise.all([
     supabase.from("profiles").select("is_professional, is_traveler").eq("id", user.id).maybeSingle(),
-    supabase.from("clients").select("id").eq("user_id", user.id).limit(1).maybeSingle(),
+    myClientRows<{ id: string }>(supabase, user.id, "id").then((rows) => ({ data: rows[0] ?? null })),
   ]);
   const flags = profile as Flags;
   const decision = decideAccess("client", { is_professional: flags?.is_professional ?? null, is_traveler: flags?.is_traveler ?? null, has_client_link: !!link });

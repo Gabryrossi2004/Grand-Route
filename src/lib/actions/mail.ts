@@ -13,6 +13,7 @@ import { askMail, draftReply, summarizeThread, type MailAskResult, type MailSumm
 import { orderRequestBody, orderRequestSubject, safeFileName } from "@/lib/mail/shared";
 import type { OrderRow } from "@/lib/orders/shared";
 import { siteOrigin } from "@/lib/areas";
+import { proNames } from "@/lib/clientTrips";
 
 export type MailResult<T = object> = ({ ok: true } & T) | { ok: false; error: string };
 
@@ -239,7 +240,7 @@ export async function forwardMessage(messageId: string, recipients: string[], no
   const [{ data: t }, { data: atts }, { data: author }] = await Promise.all([
     supabase.from("mail_threads").select("subject").eq("id", orig.thread_id).maybeSingle(),
     supabase.from("mail_attachments").select("path, name, size_bytes, mime").eq("message_id", messageId),
-    orig.author_id ? supabase.from("profiles").select("agency_name, full_name").eq("id", orig.author_id).maybeSingle() : Promise.resolve({ data: null }),
+    orig.author_id ? proNames(supabase, [orig.author_id]).then((rows) => ({ data: rows[0] ?? null })) : Promise.resolve({ data: null }),
   ]);
   const subject = (t as { subject?: string } | null)?.subject ?? "";
   const who = (author as { agency_name?: string; full_name?: string } | null)?.agency_name || (author as { full_name?: string } | null)?.full_name || "";
@@ -326,7 +327,7 @@ async function transcriptOf(threadId: string): Promise<{ subject: string; text: 
   if (!t) return null;
   const list = (msgs ?? []) as { author_id: string | null; kind: string; body: string; created_at: string }[];
   const ids = [...new Set(list.map((m) => m.author_id).filter(Boolean))] as string[];
-  const { data: names } = ids.length ? await supabase.from("profiles").select("id, agency_name, full_name").in("id", ids) : { data: [] };
+  const names = await proNames(supabase, ids);
   const nameOf = new Map(((names ?? []) as { id: string; agency_name: string | null; full_name: string | null }[]).map((p) => [p.id, p.agency_name || p.full_name || "Partner"]));
   let text = list
     .map((m) => `[${new Date(m.created_at).toLocaleString("it-IT", { timeZone: "Europe/Rome", dateStyle: "short", timeStyle: "short" })}] ${nameOf.get(m.author_id ?? "") ?? "Grand Route"}${m.kind === "evento" ? " (evento)" : ""}: ${m.body}`)

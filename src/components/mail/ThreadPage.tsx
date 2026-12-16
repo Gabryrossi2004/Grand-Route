@@ -6,6 +6,7 @@ import type { MailAttachment, MailMessage } from "@/lib/mail/shared";
 import { getProTexts } from "@/lib/i18n/server";
 import { MAIL_TEXTS } from "./mail.texts";
 import type { OrderPartner, OrderRow } from "@/lib/orders/shared";
+import { proNames } from "@/lib/clientTrips";
 
 // Una conversazione: messaggi, eventi dell'ordine, allegati. Aprendola si segna come letta.
 export default async function ThreadPage({ id, base, invoiceBase }: { id: string; base: string; invoiceBase: string }) {
@@ -46,7 +47,7 @@ export default async function ThreadPage({ id, base, invoiceBase }: { id: string
   // Nomi dei partecipanti (anche chi ha scritto e poi è uscito)
   const ids = [...new Set([...participants.map((p) => p.user_id), ...messages.map((m) => m.author_id).filter(Boolean)])] as string[];
   const [{ data: profs }, { data: nps }] = await Promise.all([
-    supabase.from("profiles").select("id, agency_name, full_name").in("id", ids),
+    proNames(supabase, ids).then((data) => ({ data })),
     supabase.from("network_profiles").select("user_id, business_name").in("user_id", ids),
   ]);
   const npName = new Map(((nps ?? []) as { user_id: string; business_name: string }[]).map((n) => [n.user_id, n.business_name]));
