@@ -5402,7 +5402,7 @@
           {
             "t": "In flight",
             "a": [
-              "info|In flight, crossing the date line|You lose a calendar day.|"
+              "info|In flight, connection and time difference|With the time difference (+10-12 hours) you arrive two calendar days after leaving.|"
             ]
           },
           {
@@ -5529,7 +5529,7 @@
         ],
         "notes": [
           "Adding Tekapo and Christchurch takes 2 more days (Queenstown-Tekapo about 3 hours, Tekapo-Christchurch 3 hours).",
-          "From Italy you land on the third calendar day: the flight takes over 24 hours and crosses the date line.",
+          "From Italy you land on the third calendar day: the flight takes over 24 hours, with an 11-12 hour time difference.",
           "NZeTA and tourist levy (IVL) to be paid online before departure. Drive on the left. Best season November-April; in winter some passes can close for snow."
         ]
       },
@@ -5548,7 +5548,7 @@
           {
             "t": "In flight",
             "a": [
-              "info|In flight, crossing the date line|You lose a calendar day.|"
+              "info|In flight, connection and time difference|With the time difference (+10-12 hours) you arrive two calendar days after leaving.|"
             ]
           },
           {
@@ -5646,7 +5646,7 @@
           {
             "t": "In flight",
             "a": [
-              "info|In flight, crossing the date line|You lose a calendar day.|"
+              "info|In flight, connection and time difference|With the time difference (+10-12 hours) you arrive two calendar days after leaving.|"
             ]
           },
           {

@@ -5402,7 +5402,7 @@
           {
             "t": "In volo",
             "a": [
-              "info|In volo e passaggio della linea del cambio di data|Si perde un giorno di calendario.|"
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
             ]
           },
           {
@@ -5529,7 +5529,7 @@
         ],
         "notes": [
           "Per aggiungere Tekapo e Christchurch servono 2 giorni in più (Queenstown-Tekapo circa 3 ore, Tekapo-Christchurch 3 ore).",
-          "Dall'Italia si arriva il terzo giorno di calendario: il volo dura oltre 24 ore e si passa la linea del cambio di data.",
+          "Dall'Italia si arriva il terzo giorno di calendario: il volo dura oltre 24 ore, con 11-12 ore di fuso in più.",
           "NZeTA e tassa turistica (IVL) da pagare online prima della partenza. Guida a sinistra. Stagione migliore novembre-aprile; d'inverno alcuni passi possono chiudere per neve."
         ]
       },
@@ -5548,7 +5548,7 @@
           {
             "t": "In volo",
             "a": [
-              "info|In volo e passaggio della linea del cambio di data|Si perde un giorno di calendario.|"
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
             ]
           },
           {
@@ -5646,7 +5646,7 @@
           {
             "t": "In volo",
             "a": [
-              "info|In volo e passaggio della linea del cambio di data|Si perde un giorno di calendario.|"
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
             ]
           },
           {
