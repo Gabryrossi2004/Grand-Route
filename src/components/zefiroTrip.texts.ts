@@ -65,8 +65,8 @@ export const ZEFIRO_TRIP_TEXTS = defineTexts({
   writeDescs: { it: "Scrivi le descrizioni", en: "Write the descriptions" },
   hotelsTitle: { it: "Strutture ricettive", en: "Places to stay" },
   hotelsIntro: {
-    it: "{name} cerca sul web 2 o 3 strutture reali per ogni attività «Alloggio» del viaggio, rispettando le tue risposte. Poi scegli tu quale inserire nell'itinerario. Prezzi e disponibilità vanno verificati. Costa qualche centesimo di AI.",
-    en: "{name} searches the web for 2 or 3 real places for each «Accommodation» activity in the trip, following your answers. Then you choose which one goes into the itinerary. Check prices and availability. It costs a few cents of AI.",
+    it: "{name} cerca sul web, per ogni attività «Alloggio» del viaggio, le 3 strutture ben recensite più adatte al cliente e alle tue risposte. Poi scegli tu quale inserire nell'itinerario. Prezzi e disponibilità vanno verificati. Costa circa 30-50 centesimi di AI per viaggio.",
+    en: "For each «Accommodation» activity in the trip, {name} searches the web for the 3 well-reviewed places that best fit the client and your answers. Then you choose which one goes into the itinerary. Check prices and availability. It costs about 30-50 cents of AI per trip.",
   },
   hotelsSearching: { it: "{name} sta cercando le strutture…", en: "{name} is looking for places to stay…" },
   hotelsSearchingHint: { it: "Fino a due ricerche per sistemazione: può richiedere uno o due minuti.", en: "Up to two searches per stay: it can take a minute or two." },
