@@ -1,5 +1,6 @@
 "use server";
 
+import { rememberAccount } from "@/lib/knownAccount";
 import { createClient } from "@/lib/supabase/server";
 import { getT } from "@/lib/i18n/server";
 
@@ -35,6 +36,7 @@ export async function clientSignup(
   // identità e NON cambia la password. Senza questo controllo la persona crede di essersi registrata, poi all'accesso
   // legge «Email o password non corrette».
   if (data.user && (data.user.identities ?? []).length === 0) {
+    await rememberAccount(email);
     return { error: t("auth.emailTaken"), email };
   }
 
@@ -46,5 +48,6 @@ export async function clientSignup(
   // login (vedi 0023_fix_is_professional_on_login.sql).
   await supabase.rpc("mark_current_user_as_client");
 
+  await rememberAccount(email);
   return { success: true, email };
 }

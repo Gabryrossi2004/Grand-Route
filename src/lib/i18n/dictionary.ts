@@ -406,6 +406,8 @@ export const entries = {
   "auth.wrongCredentials": { it: "Email o password non corrette.", en: "Incorrect email or password." },
   "auth.clientEntryIntro": { it: "Il tuo viaggio in un posto solo: itinerario, documenti e messaggi.", en: "Your trip in one place: itinerary, documents and messages." },
   "auth.haveAccountLogin": { it: "Hai già un account? Entra con email e password.", en: "Already have an account? Log in with your email and password." },
+  "auth.welcomeBackLogin": { it: "Hai già un account: entra con la tua password.", en: "You already have an account: log in with your password." },
+  "auth.notYou": { it: "Non sei tu o vuoi un nuovo account?", en: "Not you, or need a new account?" },
   "auth.firstTimeCreate": { it: "È la prima volta? Prima va creato l'account:", en: "First time here? Create your account first:" },
   "auth.createAccountCta": { it: "Crea l'account", en: "Create your account" },
   "auth.emailTaken": {
