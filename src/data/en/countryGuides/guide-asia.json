@@ -155,110 +155,115 @@
       {
         "title": "The classic first-timer's trip",
         "days": 13,
-        "route": "Tokyo (4) → Hakone (1) → Kyoto (4) → Hiroshima and Miyajima (1) → Osaka (2)",
-        "description": "The best-selling itinerary: the metropolis, a ryokan with Fuji views, the Japan of the temples, the memory of Hiroshima and the food of Osaka. Nara is a day trip from Kyoto.",
+        "route": "Tokyo (3) → Hakone (1) → Kyoto (4) → Hiroshima and Miyajima (1) → Osaka (2)",
+        "description": "Tokyo, a ryokan night in Hakone, Kyoto and Nara, Hiroshima and Osaka, all by train. Best late March-May and October-November.",
+        "notes": [
+          "Overnight flight: you leave Italy on day one and land in Tokyo on day two.",
+          "Luggage: tour operators forward the big suitcase from hotel to hotel (paid service, arrives the next day). For Hakone a small overnight bag is enough.",
+          "Japan Rail Pass: since 1 October 2023 it costs about 70% more. For Tokyo-Kyoto-Osaka single tickets are often cheaper; check case by case.",
+          "Season: cherry blossom late March-early April and autumn leaves in November (book hotels well ahead). Rain from June to mid-July, hot and humid summers, typhoons possible in August and September.",
+          "With an extra day: a day trip from Tokyo to Nikko or Kamakura."
+        ],
         "plan": [
+          {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Tokyo|Direct or with one stop, about 14 hours. Arrival the next day.|"
+            ]
+          },
           {
             "t": "Arrival in Tokyo",
             "a": [
-              "volo|Flight to Tokyo|Direct flight from Italy or with one stopover, about 14 hours.|",
-              "transfer|Transfer to the hotel by Narita Express or limousine bus||Tokyo",
-              "alloggio|Hotel in Shinjuku or Ginza|Convenient areas for the metro and JR lines.|Tokyo"
+              "transfer|Transfer to the hotel|Narita Express, Keikyu from Haneda or limousine bus.|Tokyo",
+              "alloggio|Hotel in Shinjuku or Ginza|Handy for the subway and JR lines.|Tokyo",
+              "attivita|Walk around the hotel's neighbourhood|An easy day for the jet lag.|Tokyo"
             ]
           },
           {
             "t": "Traditional Tokyo",
             "a": [
-              "attivita|Asakusa and Senso-ji temple|The city's oldest temple and the Nakamise shopping street.|Asakusa",
-              "attivita|Sumida River cruise|By boat to the Hama-rikyu gardens.|Tokyo",
-              "attivita|Tokyo Skytree at sunset|Views over the city from Japan's tallest tower.|Sumida"
+              "attivita|Asakusa and Senso-ji temple|With the Nakamise shopping street.|Tokyo",
+              "attivita|Sumida River cruise|To the Hama-rikyu gardens.|Tokyo",
+              "attivita|Tokyo Skytree at sunset||Tokyo"
             ]
           },
           {
             "t": "Modern Tokyo",
             "a": [
-              "attivita|Meiji Shrine and Harajuku|The sacred forest in the heart of the city and Takeshita Street.|Harajuku",
-              "attivita|Shibuya Crossing and Shibuya Sky|The world's most famous crossing seen from above.|Shibuya",
-              "ristorante|Dinner in Shinjuku, Omoide Yokocho|Alleys of bars serving yakitori skewers.|Shinjuku"
-            ]
-          },
-          {
-            "t": "Excursion to Nikko or Kamakura",
-            "a": [
-              "attivita|Nikko, shrines in the forest|The gold-decorated Toshogu and Kegon Falls (alternatively Kamakura and the Great Buddha).|Nikko",
-              "info|Japan Rail Pass|Consider the pass if the trip involves a lot of train travel.|"
+              "attivita|Meiji Shrine and Harajuku||Tokyo",
+              "attivita|Shibuya Crossing and Shibuya Sky||Tokyo",
+              "attivita|Dinner in Shinjuku, Omoide Yokocho||Tokyo"
             ]
           },
           {
             "t": "From Tokyo to Hakone",
             "a": [
-              "treno|Romancecar train to Hakone|About 90 minutes from Shinjuku.|Hakone",
-              "attivita|Hakone loop: Lake Ashi, ropeway and Owakudani|Pirate ship on the lake and views of Fuji on clear days.|Hakone",
-              "alloggio|A night in a ryokan with onsen|Kaiseki dinner and hot-spring baths: the most memorable experience of the trip.|Hakone"
+              "treno|Romancecar train to Hakone|About 90 minutes from Shinjuku. Big suitcase forwarded to Kyoto.|Hakone",
+              "attivita|Lake Ashi, ropeway and Owakudani|Views of Mount Fuji on clear days.|Hakone",
+              "alloggio|Night in a ryokan with onsen|Kaiseki dinner and hot springs.|Hakone"
             ]
           },
           {
             "t": "From Hakone to Kyoto",
             "a": [
-              "treno|Shinkansen from Odawara to Kyoto|About 2 hours on the bullet train.|Kyoto",
-              "alloggio|Hotel in Kyoto|Best near the station or in Gion.|Kyoto",
-              "attivita|Evening walk in Gion|The geisha district, Hanamikoji and Pontocho.|Gion"
+              "treno|Shinkansen from Odawara to Kyoto|About 2 hours.|Kyoto",
+              "alloggio|Hotel in Kyoto|Near the station or in Gion.|Kyoto",
+              "attivita|Evening walk in Gion|Hanamikoji and Pontocho.|Kyoto"
             ]
           },
           {
             "t": "Kyoto: temples and gardens",
             "a": [
-              "attivita|Fushimi Inari at dawn|Thousands of red torii, early to avoid the crowds.|Kyoto",
-              "attivita|Kiyomizu-dera and Higashiyama|The temple on stilts and the lanes of Sannenzaka.|Kyoto",
-              "attivita|Tea ceremony|An experience in a traditional teahouse.|Kyoto"
+              "attivita|Fushimi Inari at dawn|Early, to beat the crowds.|Kyoto",
+              "attivita|Kiyomizu-dera and Higashiyama||Kyoto",
+              "attivita|Tea ceremony||Kyoto"
             ]
           },
           {
             "t": "Kyoto: Arashiyama and the Golden Pavilion",
             "a": [
-              "attivita|Arashiyama bamboo grove|With Tenryu-ji temple and the Togetsukyo bridge.|Arashiyama",
-              "attivita|Kinkaku-ji, the Golden Pavilion|The gold-covered temple reflected in its pond.|Kyoto",
-              "attivita|Nishiki Market|«Kyoto's kitchen» for tastings and souvenirs.|Kyoto"
+              "attivita|Arashiyama bamboo grove|Early in the morning.|Kyoto",
+              "attivita|Kinkaku-ji, the Golden Pavilion||Kyoto",
+              "attivita|Nishiki Market||Kyoto"
             ]
           },
           {
-            "t": "Excursion to Nara",
+            "t": "Day trip to Nara",
             "a": [
-              "treno|Train to Nara|45 minutes from Kyoto.|Nara",
-              "attivita|Todai-ji and the Great Buddha|The bronze statue and the park with free-roaming deer.|Nara",
-              "attivita|Kasuga Taisha shrine|Stone lanterns in the forest.|Nara"
+              "treno|Train to Nara|About 45 minutes from Kyoto.|Nara",
+              "attivita|Todai-ji and the Great Buddha|With the deer park.|Nara",
+              "attivita|Kasuga Taisha shrine||Nara"
             ]
           },
           {
             "t": "Hiroshima and Miyajima",
             "a": [
-              "treno|Shinkansen to Hiroshima|About 1 hour 40 minutes from Kyoto.|Hiroshima",
-              "attivita|Peace Park and Museum|The Atomic Bomb Dome, a UNESCO World Heritage Site.|Hiroshima",
-              "traghetto|Ferry to Miyajima|The floating torii of Itsukushima Shrine.|Miyajima",
-              "alloggio|Hotel in Hiroshima or ryokan on Miyajima||Miyajima"
+              "treno|Shinkansen to Hiroshima|About 1 hour 40 from Kyoto.|Hiroshima",
+              "attivita|Peace Park and Museum||Hiroshima",
+              "traghetto|Ferry to Miyajima|The floating torii of Itsukushima shrine.|Miyajima",
+              "alloggio|Hotel in Hiroshima or ryokan on Miyajima||Hiroshima"
             ]
           },
           {
             "t": "From Hiroshima to Osaka",
             "a": [
-              "treno|Shinkansen to Osaka|With an optional stop at Himeji Castle.|Himeji",
+              "treno|Shinkansen to Osaka|With an optional stop at Himeji Castle.|Osaka",
               "alloggio|Hotel in Namba or Umeda||Osaka",
-              "ristorante|Street food in Dotonbori|Takoyaki and okonomiyaki among the neon signs.|Osaka"
+              "attivita|Street food in Dotonbori||Osaka"
             ]
           },
           {
             "t": "Osaka",
             "a": [
-              "attivita|Osaka Castle|The castle and its park.|Osaka",
-              "attivita|Shinsekai and Kuromon Market|The retro district and the fish market.|Osaka",
-              "attivita|Free time for shopping||Osaka"
+              "attivita|Osaka Castle||Osaka",
+              "attivita|Shinsekai and Kuromon Market||Osaka"
             ]
           },
           {
             "t": "Departure",
             "a": [
               "transfer|Transfer to Kansai airport|Haruka train or limousine bus.|Osaka",
-              "volo|Return flight to Italy||"
+              "volo|Flight back to Italy||"
             ]
           }
         ]
@@ -266,74 +271,79 @@
       {
         "title": "Alps and traditions",
         "days": 12,
-        "route": "Tokyo (3) → Matsumoto (1) → Takayama (2) → Shirakawa-go → Kanazawa (2) → Kyoto (3)",
-        "description": "For those who want rural, less crowded Japan, with luggage forwarding between hotels and a night in a ryokan.",
+        "route": "Tokyo (2) → Matsumoto (1) → Takayama (2) → Kanazawa (2) → Kyoto (3)",
+        "description": "Japan's villages and castles: the Japanese Alps, Shirakawa-go and Kanazawa, then Kyoto. Lovely in spring and autumn.",
+        "notes": [
+          "Overnight flight: you leave Italy on day one and land in Tokyo on day two.",
+          "Big suitcase forwarded from Tokyo to Kyoto: in the Alps you travel with a small bag (buses and local trains).",
+          "Kanazawa → Kyoto: since 2024 the Shinkansen runs to Tsuruga, then the Thunderbird limited express to Kyoto. Book the Shirakawa-go bus.",
+          "Winter: lots of snow in Takayama and Shirakawa-go (beautiful, but slower roads and timetables)."
+        ],
         "plan": [
+          {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Tokyo|Arrival the next day.|"
+            ]
+          },
           {
             "t": "Arrival in Tokyo",
             "a": [
-              "volo|Flight to Tokyo||",
               "transfer|Transfer to the hotel||Tokyo",
-              "alloggio|Hotel in Tokyo||Tokyo"
+              "alloggio|Hotel in Tokyo||Tokyo",
+              "attivita|Asakusa and Senso-ji in the afternoon|An easy day for the jet lag.|Tokyo"
             ]
           },
           {
             "t": "Tokyo",
             "a": [
-              "attivita|Asakusa, Senso-ji and Ueno|The traditional face of the capital.|Tokyo",
-              "attivita|Shibuya and Harajuku|The modern face, with Shibuya Sky.|Tokyo"
-            ]
-          },
-          {
-            "t": "Tokyo",
-            "a": [
-              "attivita|teamLab and Odaiba|The digital museum and the bay.|Tokyo",
-              "info|Luggage forwarding|The big suitcase is sent ahead to Kyoto so you travel light in the Alps.|"
+              "attivita|Meiji Shrine, Harajuku and Shibuya||Tokyo",
+              "attivita|Forward the suitcase to Kyoto|Travel light in the Alps.|Tokyo"
             ]
           },
           {
             "t": "From Tokyo to Matsumoto",
             "a": [
-              "treno|Azusa express train|About 2 hours 40 minutes.|Matsumoto",
-              "attivita|Crow Castle|One of the most beautiful original castles in Japan.|Matsumoto",
+              "treno|Azusa limited express|About 2 hours 40.|Matsumoto",
+              "attivita|Crow Castle|One of Japan's finest original castles.|Matsumoto",
               "alloggio|Hotel in Matsumoto||Matsumoto"
             ]
           },
           {
             "t": "From Matsumoto to Takayama",
             "a": [
-              "transfer|Scenic bus to Takayama|Through the Northern Alps.|Takayama",
-              "attivita|Sanmachi Suji old town|Wooden houses, sake and the morning market.|Takayama",
+              "transfer|Scenic bus to Takayama|Across the Northern Alps, about 2 and a half hours.|Takayama",
+              "attivita|Sanmachi Suji old town|Wooden houses and sake breweries.|Takayama",
               "alloggio|Ryokan in Takayama|With a Hida beef dinner.|Takayama"
             ]
           },
           {
             "t": "Takayama",
             "a": [
-              "attivita|Hida Folk Village|A museum village of thatched-roof houses.|Takayama",
-              "attivita|Morning markets and Takayama Jinya|The old local government office.|Takayama"
+              "attivita|Morning market and Takayama Jinya||Takayama",
+              "attivita|Hida Folk Village||Takayama"
             ]
           },
           {
             "t": "Shirakawa-go and Kanazawa",
             "a": [
-              "transfer|Bus to Shirakawa-go|The UNESCO-listed village of gassho houses.|Shirakawa-go",
-              "transfer|Bus to Kanazawa||Kanazawa",
+              "transfer|Bus to Shirakawa-go|About 50 minutes.|Shirakawa-go",
+              "attivita|Village of gassho houses|UNESCO World Heritage.|Shirakawa-go",
+              "transfer|Bus to Kanazawa|About 1 and a half hours.|Kanazawa",
               "alloggio|Hotel in Kanazawa||Kanazawa"
             ]
           },
           {
             "t": "Kanazawa",
             "a": [
-              "attivita|Kenroku-en garden|One of the three most beautiful gardens in Japan.|Kanazawa",
-              "attivita|Higashi Chaya geisha district|Wooden teahouses and gold leaf.|Kanazawa",
-              "attivita|Omicho Market|Ultra-fresh fish from the Sea of Japan.|Kanazawa"
+              "attivita|Kenroku-en garden||Kanazawa",
+              "attivita|Higashi Chaya and Omicho market||Kanazawa"
             ]
           },
           {
             "t": "From Kanazawa to Kyoto",
             "a": [
-              "treno|Thunderbird train to Kyoto|About 2 hours 15 minutes.|Kyoto",
+              "treno|Shinkansen to Tsuruga and Thunderbird to Kyoto|About 2 hours 10 in total.|Kyoto",
               "alloggio|Hotel in Kyoto||Kyoto",
               "attivita|Gion at sunset||Kyoto"
             ]
@@ -341,22 +351,22 @@
           {
             "t": "Kyoto",
             "a": [
-              "attivita|Fushimi Inari and Kiyomizu-dera||Kyoto",
-              "attivita|Golden Pavilion and Ryoan-ji|The golden temple and the most famous Zen garden.|Kyoto"
+              "attivita|Fushimi Inari at dawn and Kiyomizu-dera||Kyoto",
+              "attivita|Golden Pavilion and Ryoan-ji||Kyoto"
             ]
           },
           {
             "t": "Kyoto and Nara",
             "a": [
-              "attivita|Arashiyama in the morning||Arashiyama",
-              "attivita|Afternoon in Nara with the deer||Nara"
+              "attivita|Arashiyama in the morning||Kyoto",
+              "attivita|Afternoon in Nara with the deer|About 45 minutes by train.|Nara"
             ]
           },
           {
             "t": "Departure",
             "a": [
               "transfer|Transfer to Kansai airport||Kyoto",
-              "volo|Return flight to Italy||"
+              "volo|Flight back to Italy||"
             ]
           }
         ]
@@ -364,41 +374,46 @@
       {
         "title": "Japan and the sea",
         "days": 15,
-        "route": "Tokyo (4) → Kyoto (4) → Osaka (2) → Okinawa (4)",
-        "description": "A cultural tour with a beach extension in Okinawa, ideal from April to October and for honeymoons.",
+        "route": "Tokyo (3) → Kyoto (4) → Osaka (2) → Okinawa (4)",
+        "description": "The classic Tokyo-Kyoto-Osaka with 4 beach nights in Okinawa. Best in April and October-November.",
+        "notes": [
+          "Overnight flight: you leave Italy on day one and land in Tokyo on day two.",
+          "Okinawa: rainy season in May-June and typhoons possible from July to October. From November to March the sea is cooler.",
+          "Flight home from Okinawa connects in Japan (Tokyo or Osaka): check the connections."
+        ],
         "plan": [
+          {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Tokyo|Arrival the next day.|"
+            ]
+          },
           {
             "t": "Arrival in Tokyo",
             "a": [
-              "volo|Flight to Tokyo||",
               "transfer|Transfer to the hotel||Tokyo",
-              "alloggio|Hotel in Tokyo||Tokyo"
+              "alloggio|Hotel in Tokyo||Tokyo",
+              "attivita|Walk in Ginza|An easy day for the jet lag.|Tokyo"
             ]
           },
           {
             "t": "Traditional Tokyo",
             "a": [
               "attivita|Asakusa and Senso-ji||Tokyo",
-              "attivita|Hama-rikyu gardens and Ginza||Tokyo"
+              "attivita|Hama-rikyu gardens||Tokyo"
             ]
           },
           {
             "t": "Modern Tokyo",
             "a": [
               "attivita|Shibuya, Harajuku and Meiji Shrine||Tokyo",
-              "ristorante|Dinner in Shinjuku||Tokyo"
-            ]
-          },
-          {
-            "t": "Excursion to Kamakura",
-            "a": [
-              "attivita|The Great Buddha and temples of Kamakura|With the beach at Enoshima.|Kamakura"
+              "attivita|Dinner in Shinjuku||Tokyo"
             ]
           },
           {
             "t": "From Tokyo to Kyoto",
             "a": [
-              "treno|Shinkansen to Kyoto||Kyoto",
+              "treno|Shinkansen to Kyoto|About 2 hours 15.|Kyoto",
               "alloggio|Hotel in Kyoto||Kyoto",
               "attivita|Walk in Gion||Kyoto"
             ]
@@ -407,7 +422,7 @@
             "t": "Kyoto",
             "a": [
               "attivita|Fushimi Inari and Kiyomizu-dera||Kyoto",
-              "attivita|Tea ceremony in kimono||Kyoto"
+              "attivita|Tea ceremony||Kyoto"
             ]
           },
           {
@@ -419,15 +434,15 @@
           {
             "t": "Nara",
             "a": [
-              "attivita|Todai-ji and the deer park||Nara"
+              "attivita|Todai-ji and the deer park|About 45 minutes by train from Kyoto.|Nara"
             ]
           },
           {
             "t": "From Kyoto to Osaka",
             "a": [
-              "treno|Train to Osaka|30 minutes.|Osaka",
+              "treno|Train to Osaka|About 30 minutes.|Osaka",
               "alloggio|Hotel in Osaka||Osaka",
-              "ristorante|Street food in Dotonbori||Osaka"
+              "attivita|Street food in Dotonbori||Osaka"
             ]
           },
           {
@@ -439,33 +454,33 @@
           {
             "t": "From Osaka to Okinawa",
             "a": [
-              "volo|Flight to Okinawa|About 2 hours 15 minutes.|Okinawa",
-              "alloggio|Beachfront resort in Okinawa|Onna area or the Kerama Islands.|Okinawa"
+              "volo|Flight to Okinawa|About 2 hours 15.|Okinawa",
+              "alloggio|Beach resort in Okinawa|Onna area.|Okinawa"
             ]
           },
           {
-            "t": "Okinawa: the sea",
+            "t": "Okinawa: beach",
             "a": [
-              "attivita|Relaxing and snorkelling|The most beautiful beaches in Japan.|Okinawa"
+              "attivita|Relaxing and snorkelling||Okinawa"
             ]
           },
           {
             "t": "Okinawa: Kerama Islands",
             "a": [
-              "traghetto|Excursion to the Kerama Islands|Turquoise water and sea turtles.|Kerama"
+              "traghetto|Trip to the Kerama Islands|Turquoise water and sea turtles.|Kerama Islands"
             ]
           },
           {
             "t": "Okinawa: culture",
             "a": [
-              "attivita|Shuri Castle and Churaumi Aquarium|The Ryukyu Kingdom and one of the largest aquariums in the world.|Okinawa"
+              "attivita|Shuri Castle and Churaumi Aquarium||Okinawa"
             ]
           },
           {
             "t": "Departure",
             "a": [
               "transfer|Transfer to the airport||Okinawa",
-              "volo|Return flight to Italy via Tokyo||"
+              "volo|Flight back to Italy with a connection in Japan||"
             ]
           }
         ]
@@ -623,70 +638,80 @@
       {
         "title": "Classic winter (November–April)",
         "days": 14,
-        "route": "Bangkok (3) → Chiang Mai (3) → Chiang Rai (1) → Krabi or Phuket (6)",
-        "description": "Temples, the north and the Andaman Sea at the best time: the most requested package for honeymoons and first trips to Asia.",
+        "route": "Bangkok (3) → Chiang Rai (1) → Chiang Mai (3) → Krabi or Phuket (5)",
+        "description": "Bangkok, the North with the Golden Triangle and Chiang Mai, then the Andaman Sea in its best season.",
+        "notes": [
+          "Overnight flight: you leave Italy on day one and land in Bangkok on day two.",
+          "As tour operators do it: fly Bangkok → Chiang Rai, drive to Chiang Mai (about 200 km with the White Temple), fly from Chiang Mai to the beach. Check whether the Krabi or Phuket flight is direct.",
+          "Maya Bay (Phi Phi) closes every year in August and September. Andaman Sea: monsoon from May to October.",
+          "Thailand Digital Arrival Card (TDAC) to be filled in online before arrival."
+        ],
         "plan": [
+          {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Bangkok|Direct or with one stop, about 11 hours. Arrival the next day.|"
+            ]
+          },
           {
             "t": "Arrival in Bangkok",
             "a": [
-              "volo|Flight to Bangkok|About 11 hours direct or with one stopover in the Gulf.|",
               "transfer|Transfer to the hotel||Bangkok",
-              "alloggio|Riverside or Sukhumvit hotel||Bangkok"
+              "alloggio|Riverside or Silom hotel||Bangkok",
+              "attivita|Free afternoon or evening cruise on the Chao Phraya||Bangkok"
             ]
           },
           {
             "t": "Bangkok's temples",
             "a": [
-              "attivita|Grand Palace and Wat Phra Kaew|The Emerald Buddha: shoulders and knees covered.|Bangkok",
-              "attivita|Wat Pho and the Reclining Buddha|With a Thai massage at the temple school.|Bangkok",
-              "attivita|Wat Arun at sunset|Crossing the river by boat.|Bangkok"
+              "attivita|Grand Palace and Wat Phra Kaew|Shoulders and knees covered.|Bangkok",
+              "attivita|Wat Pho and the Reclining Buddha||Bangkok",
+              "attivita|Wat Arun at sunset|Cross the river by boat.|Bangkok"
             ]
           },
           {
-            "t": "Bangkok's markets and canals",
+            "t": "Markets and canals",
             "a": [
-              "attivita|Damnoen Saduak floating market|And the Maeklong railway market.|Ratchaburi",
-              "attivita|Cruise on the khlongs of Thonburi||Bangkok",
-              "ristorante|Street food in Chinatown (Yaowarat)||Bangkok"
+              "attivita|Maeklong railway market and Damnoen Saduak floating market|Half a day, early start: about 1 and a half hours by road.|Damnoen Saduak",
+              "attivita|Street food in Chinatown in the evening||Bangkok"
             ]
           },
           {
-            "t": "From Bangkok to Chiang Mai",
+            "t": "Flight to Chiang Rai",
             "a": [
-              "volo|Domestic flight to Chiang Mai|About 1 hour 10 minutes.|Chiang Mai",
-              "alloggio|Hotel in the old city||Chiang Mai",
-              "attivita|Night Bazaar||Chiang Mai"
+              "volo|Flight Bangkok → Chiang Rai|About 1 hour 20, in the morning.|Chiang Rai",
+              "attivita|Golden Triangle and Hall of Opium|Where Thailand, Laos and Myanmar meet.|Chiang Saen",
+              "alloggio|Hotel in Chiang Rai||Chiang Rai"
+            ]
+          },
+          {
+            "t": "From Chiang Rai to Chiang Mai",
+            "a": [
+              "attivita|White Temple (Wat Rong Khun)|In the morning, at opening time.|Chiang Rai",
+              "transfer|Transfer to Chiang Mai|About 3 and a half hours with stops.|Chiang Mai",
+              "attivita|Doi Suthep at sunset||Chiang Mai",
+              "alloggio|Hotel in the old city||Chiang Mai"
             ]
           },
           {
             "t": "Chiang Mai",
             "a": [
-              "attivita|Doi Suthep|The golden temple on the mountain above the city.|Chiang Mai",
-              "attivita|Temples of the old city|Wat Chedi Luang and Wat Phra Singh.|Chiang Mai",
-              "attivita|Thai cookery class||Chiang Mai"
+              "attivita|Old city temples|Wat Chedi Luang and Wat Phra Singh.|Chiang Mai",
+              "attivita|Thai cooking class||Chiang Mai"
             ]
           },
           {
             "t": "Chiang Mai: elephants",
             "a": [
-              "attivita|Ethical elephant sanctuary|Feeding them and walking them to the river, without riding.|Chiang Mai",
+              "attivita|Ethical elephant sanctuary|Feeding and walking them to the river, no riding.|Chiang Mai",
               "attivita|Saturday or Sunday market||Chiang Mai"
             ]
           },
           {
-            "t": "From Chiang Mai to Chiang Rai",
+            "t": "Flight to the beach",
             "a": [
-              "transfer|Transfer with a stop at the White Temple|Wat Rong Khun, a work of contemporary art.|Chiang Rai",
-              "attivita|Blue Temple and Baan Dam||Chiang Rai",
-              "alloggio|Hotel in Chiang Rai||Chiang Rai"
-            ]
-          },
-          {
-            "t": "Golden Triangle and flight to the coast",
-            "a": [
-              "attivita|Golden Triangle|Where Thailand, Laos and Myanmar meet.|Chiang Saen",
-              "volo|Flight to Krabi or Phuket via Bangkok||Krabi",
-              "alloggio|Beachfront resort||Krabi"
+              "volo|Flight Chiang Mai → Krabi or Phuket|Direct or via Bangkok: to be checked.|Krabi",
+              "alloggio|Beach resort||Krabi"
             ]
           },
           {
@@ -698,13 +723,13 @@
           {
             "t": "Phi Phi Islands",
             "a": [
-              "traghetto|Boat trip to Phi Phi|Maya Bay and snorkelling.|Phi Phi"
+              "traghetto|Boat trip to Phi Phi|Maya Bay and snorkelling (Maya Bay closed in August and September).|Phi Phi"
             ]
           },
           {
             "t": "Beach",
             "a": [
-              "attivita|Free day at the beach||Krabi"
+              "attivita|Free beach day||Krabi"
             ]
           },
           {
@@ -714,16 +739,10 @@
             ]
           },
           {
-            "t": "Beach",
-            "a": [
-              "attivita|Railay and Ao Nang|Climbing or simply relaxing among the rock walls.|Railay"
-            ]
-          },
-          {
             "t": "Departure",
             "a": [
               "transfer|Transfer to the airport||Krabi",
-              "volo|Return flight to Italy via Bangkok||"
+              "volo|Flight back to Italy via Bangkok||"
             ]
           }
         ]
@@ -731,43 +750,48 @@
       {
         "title": "Summer on the right coast (June–September)",
         "days": 13,
-        "route": "Bangkok (3) → Ayutthaya (1) → Chiang Mai (2) → Koh Samui (7)",
-        "description": "In summer the beach must be sold in the Gulf: Samui as a base, with excursions to Phangan, Tao and Ang Thong Marine Park.",
+        "route": "Bangkok (2) → Ayutthaya (1) → Chiang Mai (2) → Koh Samui (6)",
+        "description": "In summer the right sea is the Gulf of Thailand: Koh Samui is dry when the Andaman coast has the monsoon.",
+        "notes": [
+          "Overnight flight: you leave Italy on day one and land in Bangkok on day two.",
+          "Koh Samui: best from January to September; heavy rain from October to December. In the North summer afternoons are often rainy.",
+          "Flight Chiang Mai → Koh Samui: check whether it is direct in that period."
+        ],
         "plan": [
+          {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Bangkok|Arrival the next day.|"
+            ]
+          },
           {
             "t": "Arrival in Bangkok",
             "a": [
-              "volo|Flight to Bangkok||",
               "transfer|Transfer to the hotel||Bangkok",
-              "alloggio|Hotel in Bangkok||Bangkok"
+              "alloggio|Hotel in Bangkok||Bangkok",
+              "attivita|Free afternoon and rooftop dinner||Bangkok"
             ]
           },
           {
             "t": "Bangkok",
             "a": [
               "attivita|Grand Palace, Wat Pho and Wat Arun||Bangkok",
-              "ristorante|Dinner on a rooftop||Bangkok"
-            ]
-          },
-          {
-            "t": "Bangkok",
-            "a": [
-              "attivita|Floating market and railway market||Ratchaburi",
               "attivita|Chinatown in the evening||Bangkok"
             ]
           },
           {
             "t": "Ayutthaya",
             "a": [
-              "transfer|Transfer to Ayutthaya|An hour and a half north.|Ayutthaya",
-              "attivita|Ancient capital of Siam|UNESCO-listed ruined temples, also by bike.|Ayutthaya",
+              "transfer|Transfer to Ayutthaya|About 1 and a half hours north.|Ayutthaya",
+              "attivita|The old capital of Siam|UNESCO temple ruins, also by bike.|Ayutthaya",
               "alloggio|Hotel in Ayutthaya||Ayutthaya"
             ]
           },
           {
             "t": "From Ayutthaya to Chiang Mai",
             "a": [
-              "treno|Train or flight to Chiang Mai||Chiang Mai",
+              "transfer|Transfer to Bangkok airport|About 1 hour.|Bangkok",
+              "volo|Flight to Chiang Mai|About 1 hour 10.|Chiang Mai",
               "alloggio|Hotel in Chiang Mai||Chiang Mai"
             ]
           },
@@ -775,13 +799,13 @@
             "t": "Chiang Mai",
             "a": [
               "attivita|Doi Suthep and the old city||Chiang Mai",
-              "attivita|Elephant sanctuary||Chiang Mai"
+              "attivita|Ethical elephant sanctuary||Chiang Mai"
             ]
           },
           {
             "t": "From Chiang Mai to Koh Samui",
             "a": [
-              "volo|Flight to Koh Samui|Direct with Bangkok Airways.|Koh Samui",
+              "volo|Flight to Koh Samui|Direct or via Bangkok: to be checked.|Koh Samui",
               "alloggio|Resort on Koh Samui|Chaweng for nightlife, Bophut or Lamai for peace and quiet.|Koh Samui"
             ]
           },
@@ -794,7 +818,7 @@
           {
             "t": "Ang Thong Marine Park",
             "a": [
-              "traghetto|Excursion to Ang Thong|42 islands, kayaking and the emerald lagoon.|Ang Thong"
+              "traghetto|Trip to Ang Thong|Islands, kayaking and the emerald lagoon.|Ang Thong"
             ]
           },
           {
@@ -812,14 +836,14 @@
           {
             "t": "Koh Samui",
             "a": [
-              "attivita|Free day at the beach or spa||Koh Samui"
+              "attivita|Free beach day or spa||Koh Samui"
             ]
           },
           {
             "t": "Departure",
             "a": [
               "transfer|Transfer to the airport||Koh Samui",
-              "volo|Return flight to Italy via Bangkok||"
+              "volo|Flight back to Italy via Bangkok||"
             ]
           }
         ]
@@ -827,59 +851,65 @@
       {
         "title": "Nature and islands",
         "days": 12,
-        "route": "Bangkok (2) → Khao Sok (2) → Koh Yao Noi or Railay (3) → Koh Lanta (4)",
-        "description": "For couples and travellers who want fewer crowds: rainforest, karsts and quiet islands, from December to April.",
+        "route": "Bangkok (2) → Khao Sok (2) → Koh Yao Noi (2) → Koh Lanta (4)",
+        "description": "Jungle and quiet Andaman islands, from November to April.",
+        "notes": [
+          "Overnight flight: you leave Italy on day one and land in Bangkok on day two.",
+          "Season: November-April. From May to October monsoon on the Andaman coast and fewer boats between the islands.",
+          "Boats between Koh Yao Noi and Koh Lanta: direct in high season, otherwise via Krabi. Times to be checked."
+        ],
         "plan": [
+          {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Bangkok|Arrival the next day.|"
+            ]
+          },
           {
             "t": "Arrival in Bangkok",
             "a": [
-              "volo|Flight to Bangkok||",
               "transfer|Transfer to the hotel||Bangkok",
-              "alloggio|Hotel in Bangkok||Bangkok"
+              "alloggio|Hotel in Bangkok||Bangkok",
+              "attivita|Evening river cruise||Bangkok"
             ]
           },
           {
             "t": "Bangkok",
             "a": [
-              "attivita|Temples and a river cruise||Bangkok"
+              "attivita|Grand Palace, Wat Pho and Wat Arun||Bangkok"
             ]
           },
           {
             "t": "From Bangkok to Khao Sok",
             "a": [
-              "volo|Flight to Surat Thani and transfer to Khao Sok||Khao Sok",
+              "volo|Flight to Surat Thani|About 1 hour 10.|Surat Thani",
+              "transfer|Transfer to Khao Sok|About 2 hours.|Khao Sok",
               "alloggio|Jungle lodge||Khao Sok"
             ]
           },
           {
             "t": "Khao Sok",
             "a": [
-              "attivita|Cheow Lan Lake by boat|Karsts in the oldest rainforest in the world.|Khao Sok"
+              "attivita|Cheow Lan Lake by boat|Karsts in the rainforest.|Khao Sok"
             ]
           },
           {
             "t": "From Khao Sok to Koh Yao Noi",
             "a": [
-              "transfer|Transfer and boat to Koh Yao Noi||Koh Yao Noi",
+              "transfer|Transfer to the pier and boat to Koh Yao Noi|About 3 hours by road and boat.|Koh Yao Noi",
               "alloggio|Resort on Koh Yao Noi|Views over Phang Nga Bay.|Koh Yao Noi"
             ]
           },
           {
             "t": "Koh Yao Noi",
             "a": [
-              "attivita|Kayaking in Phang Nga Bay||Phang Nga"
-            ]
-          },
-          {
-            "t": "Koh Yao Noi",
-            "a": [
-              "attivita|Island tour by bike|Fishing villages and rice paddies.|Koh Yao Noi"
+              "attivita|Kayaking in Phang Nga Bay||Koh Yao Noi"
             ]
           },
           {
             "t": "From Koh Yao Noi to Koh Lanta",
             "a": [
-              "traghetto|Boat to Koh Lanta||Koh Lanta",
+              "traghetto|Boat to Koh Lanta|Direct only in high season.|Koh Lanta",
               "alloggio|Resort on Koh Lanta||Koh Lanta"
             ]
           },
@@ -890,22 +920,22 @@
             ]
           },
           {
-            "t": "Koh Rok Islands",
+            "t": "Koh Rok islands",
             "a": [
-              "traghetto|Snorkelling at the Koh Rok islands|Some of the clearest water in the Andaman Sea.|Koh Rok"
+              "traghetto|Snorkelling at the Koh Rok islands||Koh Rok"
             ]
           },
           {
             "t": "Koh Lanta",
             "a": [
-              "attivita|Old Town and the national park||Koh Lanta"
+              "attivita|Old Town and national park||Koh Lanta"
             ]
           },
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to Krabi airport||Koh Lanta",
-              "volo|Return flight to Italy||"
+              "transfer|Transfer to Krabi airport|About 2 hours by road and ferries.|Krabi",
+              "volo|Flight back to Italy via Bangkok||"
             ]
           }
         ]

@@ -155,103 +155,108 @@
       {
         "title": "Il classico per la prima volta",
         "days": 13,
-        "route": "Tokyo (4) → Hakone (1) → Kyoto (4) → Hiroshima e Miyajima (1) → Osaka (2)",
-        "description": "L'itinerario più venduto: metropoli, ryokan con vista Fuji, il Giappone dei templi, la memoria di Hiroshima e il cibo di Osaka. Nara si fa in giornata da Kyoto.",
+        "route": "Tokyo (3) → Hakone (1) → Kyoto (4) → Hiroshima e Miyajima (1) → Osaka (2)",
+        "description": "Tokyo, una notte in ryokan a Hakone, Kyoto e Nara, Hiroshima e Osaka, tutto in treno. Migliori fine marzo-maggio e ottobre-novembre.",
+        "notes": [
+          "Volo notturno: si parte dall'Italia il primo giorno e si arriva a Tokyo il secondo.",
+          "Bagagli: i tour operator spediscono la valigia grande da un hotel all'altro (servizio a pagamento, arriva il giorno dopo). Per Hakone basta un bagaglio piccolo per una notte.",
+          "Japan Rail Pass: dal 1° ottobre 2023 costa circa il 70% in più. Per Tokyo-Kyoto-Osaka spesso conviene comprare i singoli biglietti; si valuta caso per caso.",
+          "Stagione: ciliegi a fine marzo-inizio aprile e foglie rosse a novembre (hotel da prenotare con molto anticipo). Piogge da giugno a metà luglio, caldo umido in estate, tifoni possibili ad agosto e settembre.",
+          "Con un giorno in più: escursione a Nikko o a Kamakura da Tokyo."
+        ],
         "plan": [
+          {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Tokyo|Diretto o con uno scalo, circa 14 ore. Arrivo il giorno dopo.|"
+            ]
+          },
           {
             "t": "Arrivo a Tokyo",
             "a": [
-              "volo|Volo per Tokyo|Volo dall'Italia diretto o con uno scalo, circa 14 ore.|",
-              "transfer|Transfer in hotel con Narita Express o limousine bus||Tokyo",
-              "alloggio|Hotel a Shinjuku o Ginza|Zone comode per metro e linee JR.|Tokyo"
+              "transfer|Transfer in hotel|Con Narita Express, Keikyu da Haneda o limousine bus.|Tokyo",
+              "alloggio|Hotel a Shinjuku o Ginza|Zone comode per metro e linee JR.|Tokyo",
+              "attivita|Passeggiata nel quartiere dell'hotel|Giornata leggera per il fuso orario.|Tokyo"
             ]
           },
           {
             "t": "Tokyo tradizionale",
             "a": [
-              "attivita|Asakusa e tempio Senso-ji|Il tempio più antico della città e la via dei negozi Nakamise.|Asakusa",
-              "attivita|Crociera sul fiume Sumida|In battello fino ai giardini Hama-rikyu.|Tokyo",
-              "attivita|Tokyo Skytree al tramonto|Vista sulla città dalla torre più alta del Giappone.|Sumida"
+              "attivita|Asakusa e tempio Senso-ji|Con la via dei negozi Nakamise.|Tokyo",
+              "attivita|Crociera sul fiume Sumida|Fino ai giardini Hama-rikyu.|Tokyo",
+              "attivita|Tokyo Skytree al tramonto||Tokyo"
             ]
           },
           {
             "t": "Tokyo moderna",
             "a": [
-              "attivita|Santuario Meiji e Harajuku|Il bosco sacro nel cuore della città e la via di Takeshita.|Harajuku",
-              "attivita|Shibuya Crossing e Shibuya Sky|L'incrocio più famoso del mondo visto dall'alto.|Shibuya",
-              "ristorante|Cena a Shinjuku, Omoide Yokocho|Vicoli di locali con spiedini yakitori.|Shinjuku"
-            ]
-          },
-          {
-            "t": "Escursione a Nikko o Kamakura",
-            "a": [
-              "attivita|Nikko, santuari nel bosco|Il Toshogu decorato in oro e la cascata di Kegon (in alternativa Kamakura e il Grande Buddha).|Nikko",
-              "info|Japan Rail Pass|Valutare il pass se il viaggio prevede molti spostamenti in treno.|"
+              "attivita|Santuario Meiji e Harajuku||Tokyo",
+              "attivita|Shibuya Crossing e Shibuya Sky||Tokyo",
+              "attivita|Cena a Shinjuku, Omoide Yokocho||Tokyo"
             ]
           },
           {
             "t": "Da Tokyo a Hakone",
             "a": [
-              "treno|Treno Romancecar per Hakone|Circa 90 minuti da Shinjuku.|Hakone",
-              "attivita|Giro di Hakone: lago Ashi, funivia e Owakudani|Battello pirata sul lago e vista sul Fuji nelle giornate limpide.|Hakone",
-              "alloggio|Notte in ryokan con onsen|Cena kaiseki e bagni termali: l'esperienza più ricordata del viaggio.|Hakone"
+              "treno|Treno Romancecar per Hakone|Circa 90 minuti da Shinjuku. Valigia grande spedita a Kyoto.|Hakone",
+              "attivita|Lago Ashi, funivia e Owakudani|Vista sul Fuji nelle giornate limpide.|Hakone",
+              "alloggio|Notte in ryokan con onsen|Cena kaiseki e bagni termali.|Hakone"
             ]
           },
           {
             "t": "Da Hakone a Kyoto",
             "a": [
-              "treno|Shinkansen da Odawara a Kyoto|Circa 2 ore sul treno proiettile.|Kyoto",
-              "alloggio|Hotel a Kyoto|Meglio vicino alla stazione o a Gion.|Kyoto",
-              "attivita|Passeggiata serale a Gion|Il quartiere delle geishe, Hanamikoji e Pontocho.|Gion"
+              "treno|Shinkansen da Odawara a Kyoto|Circa 2 ore.|Kyoto",
+              "alloggio|Hotel a Kyoto|Vicino alla stazione o a Gion.|Kyoto",
+              "attivita|Passeggiata serale a Gion|Hanamikoji e Pontocho.|Kyoto"
             ]
           },
           {
             "t": "Kyoto: templi e giardini",
             "a": [
-              "attivita|Fushimi Inari all'alba|Migliaia di torii rossi, presto per evitare la folla.|Kyoto",
-              "attivita|Kiyomizu-dera e Higashiyama|Il tempio sulle palafitte e le stradine di Sannenzaka.|Kyoto",
-              "attivita|Cerimonia del tè|Esperienza in una casa da tè tradizionale.|Kyoto"
+              "attivita|Fushimi Inari all'alba|Presto per evitare la folla.|Kyoto",
+              "attivita|Kiyomizu-dera e Higashiyama||Kyoto",
+              "attivita|Cerimonia del tè||Kyoto"
             ]
           },
           {
             "t": "Kyoto: Arashiyama e Padiglione d'Oro",
             "a": [
-              "attivita|Bosco di bambù di Arashiyama|Con il tempio Tenryu-ji e il ponte Togetsukyo.|Arashiyama",
-              "attivita|Kinkaku-ji, il Padiglione d'Oro|Il tempio ricoperto d'oro che si specchia nel laghetto.|Kyoto",
-              "attivita|Mercato di Nishiki|La «cucina di Kyoto» per assaggi e souvenir.|Kyoto"
+              "attivita|Bosco di bambù di Arashiyama|Al mattino presto.|Kyoto",
+              "attivita|Kinkaku-ji, il Padiglione d'Oro||Kyoto",
+              "attivita|Mercato di Nishiki||Kyoto"
             ]
           },
           {
             "t": "Escursione a Nara",
             "a": [
-              "treno|Treno per Nara|45 minuti da Kyoto.|Nara",
-              "attivita|Todai-ji e il Grande Buddha|La statua di bronzo e il parco con i cervi liberi.|Nara",
-              "attivita|Santuario Kasuga Taisha|Le lanterne di pietra nel bosco.|Nara"
+              "treno|Treno per Nara|Circa 45 minuti da Kyoto.|Nara",
+              "attivita|Todai-ji e il Grande Buddha|Con il parco dei cervi.|Nara",
+              "attivita|Santuario Kasuga Taisha||Nara"
             ]
           },
           {
             "t": "Hiroshima e Miyajima",
             "a": [
-              "treno|Shinkansen per Hiroshima|Circa 1 ora e 40 minuti da Kyoto.|Hiroshima",
-              "attivita|Parco e Museo della Pace|La Cupola della bomba atomica, patrimonio UNESCO.|Hiroshima",
-              "traghetto|Traghetto per Miyajima|Il torii galleggiante del santuario di Itsukushima.|Miyajima",
-              "alloggio|Hotel a Hiroshima o ryokan a Miyajima||Miyajima"
+              "treno|Shinkansen per Hiroshima|Circa 1 ora e 40 da Kyoto.|Hiroshima",
+              "attivita|Parco e Museo della Pace||Hiroshima",
+              "traghetto|Traghetto per Miyajima|Il torii nell'acqua del santuario di Itsukushima.|Miyajima",
+              "alloggio|Hotel a Hiroshima o ryokan a Miyajima||Hiroshima"
             ]
           },
           {
             "t": "Da Hiroshima a Osaka",
             "a": [
-              "treno|Shinkansen per Osaka|Con sosta facoltativa al Castello di Himeji.|Himeji",
+              "treno|Shinkansen per Osaka|Con sosta facoltativa al Castello di Himeji.|Osaka",
               "alloggio|Hotel a Namba o Umeda||Osaka",
-              "ristorante|Street food a Dotonbori|Takoyaki e okonomiyaki tra le insegne luminose.|Osaka"
+              "attivita|Street food a Dotonbori||Osaka"
             ]
           },
           {
             "t": "Osaka",
             "a": [
-              "attivita|Castello di Osaka|Il castello e il suo parco.|Osaka",
-              "attivita|Shinsekai e Kuromon Market|Il quartiere retrò e il mercato del pesce.|Osaka",
-              "attivita|Tempo libero per lo shopping||Osaka"
+              "attivita|Castello di Osaka||Osaka",
+              "attivita|Shinsekai e Kuromon Market||Osaka"
             ]
           },
           {
@@ -266,35 +271,40 @@
       {
         "title": "Alpi e tradizioni",
         "days": 12,
-        "route": "Tokyo (3) → Matsumoto (1) → Takayama (2) → Shirakawa-go → Kanazawa (2) → Kyoto (3)",
-        "description": "Per chi vuole il Giappone rurale e meno affollato, con il trasferimento dei bagagli tra gli hotel e una notte in ryokan.",
+        "route": "Tokyo (2) → Matsumoto (1) → Takayama (2) → Kanazawa (2) → Kyoto (3)",
+        "description": "Il Giappone dei villaggi e dei castelli: Alpi giapponesi, Shirakawa-go e Kanazawa, poi Kyoto. Bello in primavera e in autunno.",
+        "notes": [
+          "Volo notturno: si parte dall'Italia il primo giorno e si arriva a Tokyo il secondo.",
+          "Valigia grande spedita da Tokyo a Kyoto: nelle Alpi si viaggia con un bagaglio piccolo (bus e treni locali).",
+          "Kanazawa → Kyoto: dal 2024 lo Shinkansen arriva a Tsuruga, poi treno espresso Thunderbird per Kyoto. Bus per Shirakawa-go da prenotare.",
+          "Inverno: tanta neve a Takayama e Shirakawa-go (paesaggi bellissimi, ma strade e orari più lenti)."
+        ],
         "plan": [
+          {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Tokyo|Arrivo il giorno dopo.|"
+            ]
+          },
           {
             "t": "Arrivo a Tokyo",
             "a": [
-              "volo|Volo per Tokyo||",
               "transfer|Transfer in hotel||Tokyo",
-              "alloggio|Hotel a Tokyo||Tokyo"
+              "alloggio|Hotel a Tokyo||Tokyo",
+              "attivita|Asakusa e Senso-ji nel pomeriggio|Giornata leggera per il fuso orario.|Tokyo"
             ]
           },
           {
             "t": "Tokyo",
             "a": [
-              "attivita|Asakusa, Senso-ji e Ueno|Il volto tradizionale della capitale.|Tokyo",
-              "attivita|Shibuya e Harajuku|Il volto moderno, con lo Shibuya Sky.|Tokyo"
-            ]
-          },
-          {
-            "t": "Tokyo",
-            "a": [
-              "attivita|teamLab e Odaiba|Il museo digitale e la baia.|Tokyo",
-              "info|Spedizione bagagli|Si spedisce la valigia grande a Kyoto e si viaggia leggeri nelle Alpi.|"
+              "attivita|Santuario Meiji, Harajuku e Shibuya||Tokyo",
+              "attivita|Spedizione della valigia a Kyoto|Si viaggia leggeri nelle Alpi.|Tokyo"
             ]
           },
           {
             "t": "Da Tokyo a Matsumoto",
             "a": [
-              "treno|Treno espresso Azusa|Circa 2 ore e 40 minuti.|Matsumoto",
+              "treno|Treno espresso Azusa|Circa 2 ore e 40.|Matsumoto",
               "attivita|Castello del Corvo|Uno dei castelli originali più belli del Giappone.|Matsumoto",
               "alloggio|Hotel a Matsumoto||Matsumoto"
             ]
@@ -302,38 +312,38 @@
           {
             "t": "Da Matsumoto a Takayama",
             "a": [
-              "transfer|Bus panoramico per Takayama|Attraverso le Alpi del Nord.|Takayama",
-              "attivita|Centro storico di Sanmachi Suji|Case di legno, sake e mercato mattutino.|Takayama",
+              "transfer|Bus panoramico per Takayama|Attraverso le Alpi del Nord, circa 2 ore e mezza.|Takayama",
+              "attivita|Centro storico di Sanmachi Suji|Case di legno e birrerie di sake.|Takayama",
               "alloggio|Ryokan a Takayama|Con cena a base di manzo di Hida.|Takayama"
             ]
           },
           {
             "t": "Takayama",
             "a": [
-              "attivita|Hida Folk Village|Villaggio museo di case con il tetto di paglia.|Takayama",
-              "attivita|Mercati del mattino e Takayama Jinya|L'antica sede del governo locale.|Takayama"
+              "attivita|Mercato del mattino e Takayama Jinya||Takayama",
+              "attivita|Hida Folk Village||Takayama"
             ]
           },
           {
             "t": "Shirakawa-go e Kanazawa",
             "a": [
-              "transfer|Bus per Shirakawa-go|Il villaggio UNESCO delle case gassho.|Shirakawa-go",
-              "transfer|Bus per Kanazawa||Kanazawa",
+              "transfer|Bus per Shirakawa-go|Circa 50 minuti.|Shirakawa-go",
+              "attivita|Villaggio delle case gassho|Patrimonio UNESCO.|Shirakawa-go",
+              "transfer|Bus per Kanazawa|Circa 1 ora e mezza.|Kanazawa",
               "alloggio|Hotel a Kanazawa||Kanazawa"
             ]
           },
           {
             "t": "Kanazawa",
             "a": [
-              "attivita|Giardino Kenroku-en|Uno dei tre giardini più belli del Giappone.|Kanazawa",
-              "attivita|Quartiere delle geishe di Higashi Chaya|Case da tè in legno e foglia d'oro.|Kanazawa",
-              "attivita|Mercato di Omicho|Pesce freschissimo del Mar del Giappone.|Kanazawa"
+              "attivita|Giardino Kenroku-en||Kanazawa",
+              "attivita|Higashi Chaya e mercato di Omicho||Kanazawa"
             ]
           },
           {
             "t": "Da Kanazawa a Kyoto",
             "a": [
-              "treno|Treno Thunderbird per Kyoto|Circa 2 ore e 15 minuti.|Kyoto",
+              "treno|Shinkansen fino a Tsuruga e Thunderbird per Kyoto|Circa 2 ore e 10 in tutto.|Kyoto",
               "alloggio|Hotel a Kyoto||Kyoto",
               "attivita|Gion al tramonto||Kyoto"
             ]
@@ -341,15 +351,15 @@
           {
             "t": "Kyoto",
             "a": [
-              "attivita|Fushimi Inari e Kiyomizu-dera||Kyoto",
-              "attivita|Padiglione d'Oro e Ryoan-ji|Il tempio d'oro e il giardino zen più famoso.|Kyoto"
+              "attivita|Fushimi Inari all'alba e Kiyomizu-dera||Kyoto",
+              "attivita|Padiglione d'Oro e Ryoan-ji||Kyoto"
             ]
           },
           {
             "t": "Kyoto e Nara",
             "a": [
-              "attivita|Arashiyama al mattino||Arashiyama",
-              "attivita|Pomeriggio a Nara con i cervi||Nara"
+              "attivita|Arashiyama al mattino||Kyoto",
+              "attivita|Pomeriggio a Nara con i cervi|Circa 45 minuti di treno.|Nara"
             ]
           },
           {
@@ -364,41 +374,46 @@
       {
         "title": "Giappone e mare",
         "days": 15,
-        "route": "Tokyo (4) → Kyoto (4) → Osaka (2) → Okinawa (4)",
-        "description": "Tour culturale con estensione mare a Okinawa, ideale da aprile a ottobre e per i viaggi di nozze.",
+        "route": "Tokyo (3) → Kyoto (4) → Osaka (2) → Okinawa (4)",
+        "description": "Il classico Tokyo-Kyoto-Osaka con 4 notti di mare a Okinawa. Migliori aprile e ottobre-novembre.",
+        "notes": [
+          "Volo notturno: si parte dall'Italia il primo giorno e si arriva a Tokyo il secondo.",
+          "Okinawa: stagione delle piogge a maggio-giugno e tifoni possibili da luglio a ottobre. Da novembre a marzo il mare è più fresco.",
+          "Rientro da Okinawa con scalo in Giappone (Tokyo o Osaka): verifica le coincidenze."
+        ],
         "plan": [
+          {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Tokyo|Arrivo il giorno dopo.|"
+            ]
+          },
           {
             "t": "Arrivo a Tokyo",
             "a": [
-              "volo|Volo per Tokyo||",
               "transfer|Transfer in hotel||Tokyo",
-              "alloggio|Hotel a Tokyo||Tokyo"
+              "alloggio|Hotel a Tokyo||Tokyo",
+              "attivita|Passeggiata a Ginza|Giornata leggera per il fuso orario.|Tokyo"
             ]
           },
           {
             "t": "Tokyo tradizionale",
             "a": [
               "attivita|Asakusa e Senso-ji||Tokyo",
-              "attivita|Giardini Hama-rikyu e Ginza||Tokyo"
+              "attivita|Giardini Hama-rikyu||Tokyo"
             ]
           },
           {
             "t": "Tokyo moderna",
             "a": [
               "attivita|Shibuya, Harajuku e Santuario Meiji||Tokyo",
-              "ristorante|Cena a Shinjuku||Tokyo"
-            ]
-          },
-          {
-            "t": "Escursione a Kamakura",
-            "a": [
-              "attivita|Grande Buddha e templi di Kamakura|Con la spiaggia di Enoshima.|Kamakura"
+              "attivita|Cena a Shinjuku||Tokyo"
             ]
           },
           {
             "t": "Da Tokyo a Kyoto",
             "a": [
-              "treno|Shinkansen per Kyoto||Kyoto",
+              "treno|Shinkansen per Kyoto|Circa 2 ore e 15.|Kyoto",
               "alloggio|Hotel a Kyoto||Kyoto",
               "attivita|Passeggiata a Gion||Kyoto"
             ]
@@ -407,7 +422,7 @@
             "t": "Kyoto",
             "a": [
               "attivita|Fushimi Inari e Kiyomizu-dera||Kyoto",
-              "attivita|Cerimonia del tè in kimono||Kyoto"
+              "attivita|Cerimonia del tè||Kyoto"
             ]
           },
           {
@@ -419,15 +434,15 @@
           {
             "t": "Nara",
             "a": [
-              "attivita|Todai-ji e il parco dei cervi||Nara"
+              "attivita|Todai-ji e il parco dei cervi|Circa 45 minuti di treno da Kyoto.|Nara"
             ]
           },
           {
             "t": "Da Kyoto a Osaka",
             "a": [
-              "treno|Treno per Osaka|30 minuti.|Osaka",
+              "treno|Treno per Osaka|Circa 30 minuti.|Osaka",
               "alloggio|Hotel a Osaka||Osaka",
-              "ristorante|Street food a Dotonbori||Osaka"
+              "attivita|Street food a Dotonbori||Osaka"
             ]
           },
           {
@@ -439,33 +454,33 @@
           {
             "t": "Da Osaka a Okinawa",
             "a": [
-              "volo|Volo per Okinawa|Circa 2 ore e 15 minuti.|Okinawa",
-              "alloggio|Resort sul mare a Okinawa|Zona di Onna o isole Kerama.|Okinawa"
+              "volo|Volo per Okinawa|Circa 2 ore e 15.|Okinawa",
+              "alloggio|Resort sul mare a Okinawa|Zona di Onna.|Okinawa"
             ]
           },
           {
             "t": "Okinawa: mare",
             "a": [
-              "attivita|Relax e snorkeling|Le spiagge più belle del Giappone.|Okinawa"
+              "attivita|Relax e snorkeling||Okinawa"
             ]
           },
           {
             "t": "Okinawa: isole Kerama",
             "a": [
-              "traghetto|Escursione alle isole Kerama|Acque turchesi e tartarughe marine.|Kerama"
+              "traghetto|Escursione alle isole Kerama|Acque turchesi e tartarughe marine.|Isole Kerama"
             ]
           },
           {
             "t": "Okinawa: cultura",
             "a": [
-              "attivita|Castello di Shuri e Acquario Churaumi|Il regno di Ryukyu e uno degli acquari più grandi del mondo.|Okinawa"
+              "attivita|Castello di Shuri e Acquario Churaumi||Okinawa"
             ]
           },
           {
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||Okinawa",
-              "volo|Volo di rientro in Italia via Tokyo||"
+              "volo|Volo di rientro in Italia con scalo in Giappone||"
             ]
           }
         ]
@@ -623,45 +638,64 @@
       {
         "title": "Classico inverno (novembre–aprile)",
         "days": 14,
-        "route": "Bangkok (3) → Chiang Mai (3) → Chiang Rai (1) → Krabi o Phuket (6)",
-        "description": "Templi, nord e mare delle Andamane nel periodo migliore: il pacchetto più richiesto per viaggi di nozze e prime volte in Asia.",
+        "route": "Bangkok (3) → Chiang Rai (1) → Chiang Mai (3) → Krabi o Phuket (5)",
+        "description": "Bangkok, il Nord con il Triangolo d'Oro e Chiang Mai, poi il mare delle Andamane nella sua stagione migliore.",
+        "notes": [
+          "Volo notturno: si parte dall'Italia il primo giorno e si arriva a Bangkok il secondo.",
+          "Come i tour operator: volo Bangkok → Chiang Rai, strada fino a Chiang Mai (circa 200 km con il Tempio Bianco), volo da Chiang Mai per il mare. Verifica se il volo per Krabi o Phuket è diretto.",
+          "Maya Bay (Phi Phi) chiude ogni anno ad agosto e settembre. Mare delle Andamane: monsoni da maggio a ottobre.",
+          "Thailand Digital Arrival Card (TDAC) da compilare online prima dell'arrivo."
+        ],
         "plan": [
+          {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Bangkok|Diretto o con uno scalo, circa 11 ore. Arrivo il giorno dopo.|"
+            ]
+          },
           {
             "t": "Arrivo a Bangkok",
             "a": [
-              "volo|Volo per Bangkok|Circa 11 ore diretto o con uno scalo nel Golfo.|",
               "transfer|Transfer in hotel||Bangkok",
-              "alloggio|Hotel sul fiume o a Sukhumvit||Bangkok"
+              "alloggio|Hotel sul fiume o a Silom||Bangkok",
+              "attivita|Pomeriggio libero o crociera serale sul Chao Phraya||Bangkok"
             ]
           },
           {
             "t": "Bangkok dei templi",
             "a": [
-              "attivita|Grande Palazzo Reale e Wat Phra Kaew|Il Buddha di Smeraldo: spalle e ginocchia coperte.|Bangkok",
-              "attivita|Wat Pho e il Buddha sdraiato|Con un massaggio thai alla scuola del tempio.|Bangkok",
+              "attivita|Grande Palazzo Reale e Wat Phra Kaew|Spalle e ginocchia coperte.|Bangkok",
+              "attivita|Wat Pho e il Buddha sdraiato||Bangkok",
               "attivita|Wat Arun al tramonto|Si attraversa il fiume in barca.|Bangkok"
             ]
           },
           {
-            "t": "Bangkok tra mercati e canali",
+            "t": "Mercati e canali",
             "a": [
-              "attivita|Mercato galleggiante di Damnoen Saduak|E il mercato sui binari di Maeklong.|Ratchaburi",
-              "attivita|Crociera sui klong di Thonburi||Bangkok",
-              "ristorante|Street food a Chinatown (Yaowarat)||Bangkok"
+              "attivita|Mercato sui binari di Maeklong e mercato galleggiante di Damnoen Saduak|Mezza giornata, partenza presto: circa 1 ora e mezza di strada.|Damnoen Saduak",
+              "attivita|Street food a Chinatown la sera||Bangkok"
             ]
           },
           {
-            "t": "Da Bangkok a Chiang Mai",
+            "t": "Volo per Chiang Rai",
             "a": [
-              "volo|Volo interno per Chiang Mai|Circa 1 ora e 10 minuti.|Chiang Mai",
-              "alloggio|Hotel nella città vecchia||Chiang Mai",
-              "attivita|Night Bazaar||Chiang Mai"
+              "volo|Volo Bangkok → Chiang Rai|Circa 1 ora e 20, al mattino.|Chiang Rai",
+              "attivita|Triangolo d'Oro e Museo dell'Oppio|Dove si incontrano Thailandia, Laos e Myanmar.|Chiang Saen",
+              "alloggio|Hotel a Chiang Rai||Chiang Rai"
+            ]
+          },
+          {
+            "t": "Da Chiang Rai a Chiang Mai",
+            "a": [
+              "attivita|Tempio Bianco (Wat Rong Khun)|Al mattino, all'apertura.|Chiang Rai",
+              "transfer|Trasferimento a Chiang Mai|Circa 3 ore e mezza con le soste.|Chiang Mai",
+              "attivita|Doi Suthep al tramonto||Chiang Mai",
+              "alloggio|Hotel nella città vecchia||Chiang Mai"
             ]
           },
           {
             "t": "Chiang Mai",
             "a": [
-              "attivita|Doi Suthep|Il tempio d'oro sulla montagna sopra la città.|Chiang Mai",
               "attivita|Templi della città vecchia|Wat Chedi Luang e Wat Phra Singh.|Chiang Mai",
               "attivita|Corso di cucina thai||Chiang Mai"
             ]
@@ -674,18 +708,9 @@
             ]
           },
           {
-            "t": "Da Chiang Mai a Chiang Rai",
+            "t": "Volo per il mare",
             "a": [
-              "transfer|Trasferimento con sosta al Tempio Bianco|Wat Rong Khun, opera d'arte contemporanea.|Chiang Rai",
-              "attivita|Tempio Blu e Baan Dam||Chiang Rai",
-              "alloggio|Hotel a Chiang Rai||Chiang Rai"
-            ]
-          },
-          {
-            "t": "Triangolo d'Oro e volo per il mare",
-            "a": [
-              "attivita|Triangolo d'Oro|Il punto d'incontro di Thailandia, Laos e Myanmar.|Chiang Saen",
-              "volo|Volo per Krabi o Phuket via Bangkok||Krabi",
+              "volo|Volo Chiang Mai → Krabi o Phuket|Diretto o via Bangkok: da verificare.|Krabi",
               "alloggio|Resort sul mare||Krabi"
             ]
           },
@@ -698,7 +723,7 @@
           {
             "t": "Isole Phi Phi",
             "a": [
-              "traghetto|Escursione in barca alle Phi Phi|Maya Bay e snorkeling.|Phi Phi"
+              "traghetto|Escursione in barca alle Phi Phi|Maya Bay e snorkeling (Maya Bay chiusa ad agosto e settembre).|Phi Phi"
             ]
           },
           {
@@ -714,12 +739,6 @@
             ]
           },
           {
-            "t": "Mare",
-            "a": [
-              "attivita|Railay e Ao Nang|Arrampicata o semplice relax tra le pareti di roccia.|Railay"
-            ]
-          },
-          {
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||Krabi",
@@ -731,35 +750,39 @@
       {
         "title": "Estate al mare giusto (giugno–settembre)",
         "days": 13,
-        "route": "Bangkok (3) → Ayutthaya (1) → Chiang Mai (2) → Koh Samui (7)",
-        "description": "In estate il mare va venduto nel Golfo: Samui come base, con escursioni a Phangan, Tao e al parco marino di Ang Thong.",
+        "route": "Bangkok (2) → Ayutthaya (1) → Chiang Mai (2) → Koh Samui (6)",
+        "description": "D'estate il mare giusto è il Golfo di Thailandia: Koh Samui è asciutta quando le Andamane hanno i monsoni.",
+        "notes": [
+          "Volo notturno: si parte dall'Italia il primo giorno e si arriva a Bangkok il secondo.",
+          "Koh Samui: stagione migliore da gennaio a settembre; piogge forti da ottobre a dicembre. Al Nord d'estate piove spesso nel pomeriggio.",
+          "Volo Chiang Mai → Koh Samui: verifica se è diretto in quel periodo."
+        ],
         "plan": [
+          {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Bangkok|Arrivo il giorno dopo.|"
+            ]
+          },
           {
             "t": "Arrivo a Bangkok",
             "a": [
-              "volo|Volo per Bangkok||",
               "transfer|Transfer in hotel||Bangkok",
-              "alloggio|Hotel a Bangkok||Bangkok"
+              "alloggio|Hotel a Bangkok||Bangkok",
+              "attivita|Pomeriggio libero e cena su una rooftop||Bangkok"
             ]
           },
           {
             "t": "Bangkok",
             "a": [
               "attivita|Grande Palazzo Reale, Wat Pho e Wat Arun||Bangkok",
-              "ristorante|Cena su una rooftop||Bangkok"
-            ]
-          },
-          {
-            "t": "Bangkok",
-            "a": [
-              "attivita|Mercato galleggiante e mercato sui binari||Ratchaburi",
               "attivita|Chinatown la sera||Bangkok"
             ]
           },
           {
             "t": "Ayutthaya",
             "a": [
-              "transfer|Trasferimento ad Ayutthaya|1 ora e mezza a nord.|Ayutthaya",
+              "transfer|Trasferimento ad Ayutthaya|Circa 1 ora e mezza a nord.|Ayutthaya",
               "attivita|Antica capitale del Siam|Templi in rovina UNESCO, anche in bicicletta.|Ayutthaya",
               "alloggio|Hotel ad Ayutthaya||Ayutthaya"
             ]
@@ -767,7 +790,8 @@
           {
             "t": "Da Ayutthaya a Chiang Mai",
             "a": [
-              "treno|Treno o volo per Chiang Mai||Chiang Mai",
+              "transfer|Trasferimento all'aeroporto di Bangkok|Circa 1 ora.|Bangkok",
+              "volo|Volo per Chiang Mai|Circa 1 ora e 10.|Chiang Mai",
               "alloggio|Hotel a Chiang Mai||Chiang Mai"
             ]
           },
@@ -775,13 +799,13 @@
             "t": "Chiang Mai",
             "a": [
               "attivita|Doi Suthep e città vecchia||Chiang Mai",
-              "attivita|Santuario degli elefanti||Chiang Mai"
+              "attivita|Santuario etico degli elefanti||Chiang Mai"
             ]
           },
           {
             "t": "Da Chiang Mai a Koh Samui",
             "a": [
-              "volo|Volo per Koh Samui|Diretto con Bangkok Airways.|Koh Samui",
+              "volo|Volo per Koh Samui|Diretto o via Bangkok: da verificare.|Koh Samui",
               "alloggio|Resort a Koh Samui|Chaweng per la vita, Bophut o Lamai per la tranquillità.|Koh Samui"
             ]
           },
@@ -794,7 +818,7 @@
           {
             "t": "Parco marino di Ang Thong",
             "a": [
-              "traghetto|Escursione ad Ang Thong|42 isole, kayak e laguna di smeraldo.|Ang Thong"
+              "traghetto|Escursione ad Ang Thong|Isole, kayak e laguna di smeraldo.|Ang Thong"
             ]
           },
           {
@@ -827,59 +851,65 @@
       {
         "title": "Natura e isole",
         "days": 12,
-        "route": "Bangkok (2) → Khao Sok (2) → Koh Yao Noi o Railay (3) → Koh Lanta (4)",
-        "description": "Per coppie e viaggiatori che vogliono meno folla: foresta pluviale, faraglioni e isole tranquille, da dicembre ad aprile.",
+        "route": "Bangkok (2) → Khao Sok (2) → Koh Yao Noi (2) → Koh Lanta (4)",
+        "description": "Giungla e isole tranquille delle Andamane, da novembre ad aprile.",
+        "notes": [
+          "Volo notturno: si parte dall'Italia il primo giorno e si arriva a Bangkok il secondo.",
+          "Stagione: novembre-aprile. Da maggio a ottobre monsoni sulle Andamane e meno barche tra le isole.",
+          "Tratte in barca tra Koh Yao Noi e Koh Lanta: in alta stagione ci sono barche dirette, altrimenti via Krabi. Orari da verificare."
+        ],
         "plan": [
+          {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Bangkok|Arrivo il giorno dopo.|"
+            ]
+          },
           {
             "t": "Arrivo a Bangkok",
             "a": [
-              "volo|Volo per Bangkok||",
               "transfer|Transfer in hotel||Bangkok",
-              "alloggio|Hotel a Bangkok||Bangkok"
+              "alloggio|Hotel a Bangkok||Bangkok",
+              "attivita|Crociera serale sul fiume||Bangkok"
             ]
           },
           {
             "t": "Bangkok",
             "a": [
-              "attivita|Templi e crociera sul fiume||Bangkok"
+              "attivita|Grande Palazzo Reale, Wat Pho e Wat Arun||Bangkok"
             ]
           },
           {
             "t": "Da Bangkok a Khao Sok",
             "a": [
-              "volo|Volo per Surat Thani e transfer a Khao Sok||Khao Sok",
+              "volo|Volo per Surat Thani|Circa 1 ora e 10.|Surat Thani",
+              "transfer|Transfer a Khao Sok|Circa 2 ore.|Khao Sok",
               "alloggio|Lodge nella giungla||Khao Sok"
             ]
           },
           {
             "t": "Khao Sok",
             "a": [
-              "attivita|Lago Cheow Lan in barca|Faraglioni nella foresta pluviale più antica del mondo.|Khao Sok"
+              "attivita|Lago Cheow Lan in barca|Faraglioni nella foresta pluviale.|Khao Sok"
             ]
           },
           {
             "t": "Da Khao Sok a Koh Yao Noi",
             "a": [
-              "transfer|Transfer e barca per Koh Yao Noi||Koh Yao Noi",
+              "transfer|Transfer al molo e barca per Koh Yao Noi|Circa 3 ore tra strada e barca.|Koh Yao Noi",
               "alloggio|Resort a Koh Yao Noi|Vista sulla baia di Phang Nga.|Koh Yao Noi"
             ]
           },
           {
             "t": "Koh Yao Noi",
             "a": [
-              "attivita|Kayak nella baia di Phang Nga||Phang Nga"
-            ]
-          },
-          {
-            "t": "Koh Yao Noi",
-            "a": [
-              "attivita|Giro dell'isola in bicicletta|Villaggi di pescatori e risaie.|Koh Yao Noi"
+              "attivita|Kayak nella baia di Phang Nga||Koh Yao Noi"
             ]
           },
           {
             "t": "Da Koh Yao Noi a Koh Lanta",
             "a": [
-              "traghetto|Barca per Koh Lanta||Koh Lanta",
+              "traghetto|Barca per Koh Lanta|Diretta solo in alta stagione.|Koh Lanta",
               "alloggio|Resort a Koh Lanta||Koh Lanta"
             ]
           },
@@ -892,7 +922,7 @@
           {
             "t": "Isole Koh Rok",
             "a": [
-              "traghetto|Snorkeling alle isole Koh Rok|Tra le acque più limpide delle Andamane.|Koh Rok"
+              "traghetto|Snorkeling alle isole Koh Rok||Koh Rok"
             ]
           },
           {
@@ -904,8 +934,8 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer all'aeroporto di Krabi||Koh Lanta",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer all'aeroporto di Krabi|Circa 2 ore tra strada e traghetti.|Krabi",
+              "volo|Volo di rientro in Italia via Bangkok||"
             ]
           }
         ]
