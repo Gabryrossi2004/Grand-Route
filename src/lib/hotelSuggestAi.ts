@@ -105,7 +105,30 @@ function extractJson(text: string): unknown {
 
 const clean = (v: string | null | undefined) => (v ?? "").replace(/[|\n]/g, " ").replace(/\s+/g, " ").trim();
 
-export async function searchHotels(params: { brief: string; stays: HotelStayInput[]; prefs?: HotelPrefs | null; agencyRules?: string | null }): Promise<HotelSearchResult> {
+type HotelSearchParams = { brief: string; stays: HotelStayInput[]; prefs?: HotelPrefs | null; agencyRules?: string | null };
+
+/**
+ * Una ricerca separata per ogni località, tutte insieme (in parallelo): il tempo è quello della città più lenta,
+ * non la somma di tutte. Se una città non riesce, le altre arrivano comunque; errore solo se falliscono tutte.
+ */
+export async function searchHotels(params: HotelSearchParams): Promise<HotelSearchResult> {
+  const stays = params.stays.slice(0, MAX_STAYS);
+  const today = new Date().toLocaleDateString("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "long", year: "numeric" });
+  if (stays.length <= 1) return searchHotelsTogether({ ...params, stays });
+  const results = await Promise.allSettled(stays.map((stay) => searchHotelsTogether({ ...params, stays: [stay] })));
+  const failed = results.filter((r): r is PromiseRejectedResult => r.status === "rejected");
+  failed.forEach((r) => console.error("[searchHotels] località non riuscita:", (r.reason as Error)?.message));
+  if (failed.length === results.length) throw failed[0].reason;
+  return {
+    searchedOn: today,
+    stays: stays.map((stay, i) => {
+      const r = results[i];
+      return { n: stay.n, options: r.status === "fulfilled" ? (r.value.stays.find((st) => st.n === stay.n)?.options ?? []) : [] };
+    }),
+  };
+}
+
+async function searchHotelsTogether(params: HotelSearchParams): Promise<HotelSearchResult> {
   const stays = params.stays.slice(0, MAX_STAYS);
   const today = new Date().toLocaleDateString("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "long", year: "numeric" });
   if (stays.length === 0) return { searchedOn: today, stays: [] };

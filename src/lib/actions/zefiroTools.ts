@@ -642,8 +642,7 @@ export async function proposeHotels(
   } catch (error) {
     const detail = (error as Error).message ?? "";
     console.error("[proposeHotels]", detail);
-    // Dettaglio tecnico visibile all'agenzia finché la funzione è nuova (aiuta a capire cosa non va).
-    return { error: `${await serverErr("Non sono riuscito a cercare le strutture. Riprova tra poco.")} (${detail.replace(/\s+/g, " ").slice(0, 260)})` };
+    return { error: await serverErr("Non sono riuscito a cercare le strutture. Riprova tra poco.") };
   }
 }
 

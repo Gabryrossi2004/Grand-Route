@@ -69,7 +69,7 @@ export const ZEFIRO_TRIP_TEXTS = defineTexts({
     en: "For each «Accommodation» activity in the trip, {name} searches the web for the 3 places that best fit the client and your answers, only with a Booking score of 8 or more, cross-checked on Tripadvisor. Then you choose which one goes into the itinerary. Check prices and availability. One search per city, about 5-10 cents of AI each.",
   },
   hotelsSearching: { it: "{name} sta cercando le strutture…", en: "{name} is looking for places to stay…" },
-  hotelsSearchingHint: { it: "Una ricerca per città: può richiedere uno o due minuti.", en: "One search per city: it can take a minute or two." },
+  hotelsSearchingHint: { it: "Cerco tutte le città insieme: di solito ci vuole circa un minuto.", en: "All cities are searched at once: it usually takes about a minute." },
   hotelsSearch: { it: "Cerca le strutture", en: "Find places to stay" },
   hotelsPick: {
     it: "Ricerca del {date}. Scegli una struttura per ogni sistemazione: prende il posto dell'attività «Alloggio» (nome e luogo). Il cliente vede solo quella scelta.",
