@@ -34,42 +34,11 @@ function ClientsLogin() {
       <AuthBrandHeader area="client" label={t("auth.travellersLabel")} />
       <div className="mb-3 flex justify-end"><LanguageSwitch /></div>
       <h1 className="mb-1 text-xl font-semibold text-slate-900">{t("auth.clientArea")}</h1>
-      <p className="mb-6 text-sm text-slate-500">{t("auth.loginIntro")}</p>
+      <p className="mb-5 text-sm text-slate-500">{t("auth.clientEntryIntro")}</p>
 
-      <form action={formAction} className="flex flex-col gap-4">
-        <input type="hidden" name="next" value={next} />
-        <div>
-          <label htmlFor="email" className="mb-1 block text-sm font-medium text-slate-700">{t("auth.email")}</label>
-          <input id="email" name="email" type="email" required autoComplete="username" className={field} />
-        </div>
-        <div>
-          <div className="mb-1 flex items-center justify-between">
-            <label htmlFor="password" className="block text-sm font-medium text-slate-700">{t("auth.password")}</label>
-            <Link href="/forgot-password?area=clienti" className="text-xs font-medium text-gr-primary hover:underline">{t("auth.forgot")}</Link>
-          </div>
-          <input id="password" name="password" type="password" required autoComplete="current-password" className={field} />
-        </div>
-
-        {state?.error && (
-          <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
-            {state.error}
-            {state.otherDoor && (
-              <>
-                {" "}
-                <a href={proUrl} className="font-semibold underline">{t("auth.proLogin")}</a>
-              </>
-            )}
-          </p>
-        )}
-        {state?.unconfirmedEmail && <ResendConfirm email={state.unconfirmedEmail} />}
-
-        <button type="submit" disabled={pending} className="mt-2 rounded-lg bg-gr-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-gr-line transition hover:bg-gr-primary-dark disabled:opacity-60">
-          {pending ? t("auth.loggingIn") : t("auth.loginButton")}
-        </button>
-      </form>
-
-      <div className="mt-6">
-        <p className="mb-2 text-center text-sm font-medium text-slate-800">{t("auth.firstTime")}</p>
+      {/* Prima la registrazione (chi arriva qui la prima volta), sotto l'accesso per chi ha già un account */}
+      <section aria-labelledby="signup-title">
+        <h2 id="signup-title" className="mb-2 text-base font-semibold text-gr-primary">{t("auth.register")}</h2>
         <div className="space-y-2">
           <Link href="/client/signup" className="flex items-start gap-3 rounded-xl border border-gr-line p-3 text-left transition hover:border-gr-accent-strong hover:bg-gr-cream">
             <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gr-primary text-gr-cream"><Briefcase size={16} /></span>
@@ -86,7 +55,52 @@ function ClientsLogin() {
             </span>
           </Link>
         </div>
-      </div>
+      </section>
+
+      <section aria-labelledby="login-title" className="mt-7 border-t border-gr-line pt-5">
+        <h2 id="login-title" className="mb-1 text-base font-semibold text-gr-primary">{t("auth.loginButton")}</h2>
+        <p className="mb-4 text-sm text-slate-500">{t("auth.haveAccountLogin")}</p>
+
+        <form action={formAction} className="flex flex-col gap-4">
+          <input type="hidden" name="next" value={next} />
+          <div>
+            <label htmlFor="email" className="mb-1 block text-sm font-medium text-slate-700">{t("auth.email")}</label>
+            <input key={state?.email ?? ""} id="email" name="email" type="email" required autoComplete="username" defaultValue={state?.email ?? ""} className={field} />
+          </div>
+          <div>
+            <div className="mb-1 flex items-center justify-between">
+              <label htmlFor="password" className="block text-sm font-medium text-slate-700">{t("auth.password")}</label>
+              <Link href="/forgot-password?area=clienti" className="text-xs font-medium text-gr-primary hover:underline">{t("auth.forgot")}</Link>
+            </div>
+            <input id="password" name="password" type="password" required autoComplete="current-password" className={field} />
+          </div>
+
+          {state?.error && (
+            <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+              {state.error}
+              {state.otherDoor && (
+                <>
+                  {" "}
+                  <a href={proUrl} className="font-semibold underline">{t("auth.proLogin")}</a>
+                </>
+              )}
+            </p>
+          )}
+          {state?.wrongCredentials && (
+            <p className="-mt-2 text-sm text-slate-600">
+              {t("auth.firstTimeCreate")}{" "}
+              <Link href={`/client/signup?email=${encodeURIComponent(state.email ?? "")}`} className="font-semibold text-gr-primary underline">
+                {t("auth.createAccountCta")}
+              </Link>
+            </p>
+          )}
+          {state?.unconfirmedEmail && <ResendConfirm email={state.unconfirmedEmail} />}
+
+          <button type="submit" disabled={pending} className="mt-2 rounded-lg bg-gr-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-gr-line transition hover:bg-gr-primary-dark disabled:opacity-60">
+            {pending ? t("auth.loggingIn") : t("auth.loginButton")}
+          </button>
+        </form>
+      </section>
       <p className="mt-5 text-center text-xs text-slate-500">
         {t("auth.proQ")}{" "}
         <a href={proUrl} className="font-medium hover:underline">{t("auth.proLogin")}</a>

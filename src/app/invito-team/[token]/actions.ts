@@ -40,6 +40,9 @@ export async function joinTeamSignup(token: string, _prev: JoinState, formData: 
     }
     return { error: await serverErr(error.message) };
   }
+  if (data.user && (data.user.identities ?? []).length === 0) {
+    return { error: await serverErr("Questa email ha già un account: accedi con la tua password e poi riapri questo link.") };
+  }
   if (!data.session) return { checkEmail: true };
 
   const { data: outcome } = await supabase.rpc("accept_team_invite");

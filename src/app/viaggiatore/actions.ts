@@ -23,6 +23,10 @@ export async function travelerSignup(_prev: FormState, formData: FormData): Prom
     options: { data: { full_name: fullName, account_kind: "traveler" } },
   });
   if (error) return { error: error.message };
+  // Email già registrata: Supabase non dà errore e non cambia la password (utente senza identità)
+  if (data.user && (data.user.identities ?? []).length === 0) {
+    return { error: "Con questa email c'è già un account. Accedi con la tua password, oppure usa «Password dimenticata?» se non la ricordi." };
+  }
   // Senza conferma email c'è già una sessione: si entra subito
   if (data.session) redirect("/viaggiatore");
   return { success: true, email };

@@ -7,21 +7,21 @@ export async function clientSignup(
   _prevState: { error?: string; success?: boolean; email?: string } | undefined,
   formData: FormData,
 ) {
-  const email = String(formData.get("email") ?? "");
+  const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
   const fullName = String(formData.get("fullName") ?? "");
 
   const { t } = await getT();
   if (password.length < 8) {
-    return { error: t("auth.passwordShort") };
+    return { error: t("auth.passwordShort"), email };
   }
 
   if (!formData.get("acceptTerms")) {
-    return { error: t("auth.mustAccept") };
+    return { error: t("auth.mustAccept"), email };
   }
 
   const supabase = await createClient();
-  const { error } = await supabase.auth.signUp({
+  const { data, error } = await supabase.auth.signUp({
     email,
     password,
     // account_kind: il database sa subito che è un cliente (non un professionista): serve anche alle registrazioni su invito
@@ -29,7 +29,13 @@ export async function clientSignup(
   });
 
   if (error) {
-    return { error: error.message };
+    return { error: error.message, email };
+  }
+  // Email già registrata: Supabase non dà errore (per non rivelare chi è iscritto) ma restituisce un utente senza
+  // identità e NON cambia la password. Senza questo controllo la persona crede di essersi registrata, poi all'accesso
+  // legge «Email o password non corrette».
+  if (data.user && (data.user.identities ?? []).length === 0) {
+    return { error: t("auth.emailTaken"), email };
   }
 
   // Se la conferma email non è richiesta, signUp crea già una sessione

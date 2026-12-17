@@ -1,7 +1,8 @@
 "use client";
 
 import { areaHref, PRO_LOGIN } from "@/lib/areas";
-import { useActionState } from "react";
+import { Suspense, useActionState } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import AuthBrandHeader from "@/components/AuthBrandHeader";
 import AuthShell from "@/components/AuthShell";
@@ -11,8 +12,19 @@ import { clientSignup } from "./actions";
 import ResendConfirm from "@/components/ResendConfirm";
 
 export default function ClientSignupPage() {
+  return (
+    <Suspense>
+      <ClientSignup />
+    </Suspense>
+  );
+}
+
+function ClientSignup() {
   const [state, formAction, pending] = useActionState(clientSignup, undefined);
   const { t } = useI18n();
+  // dall'accesso non riuscito («Crea l'account») arriva l'email già scritta
+  const linkEmail = useSearchParams().get("email");
+  const startEmail = state?.email ?? linkEmail ?? "";
 
   if (state?.success) {
     return (
@@ -57,10 +69,12 @@ export default function ClientSignupPage() {
               {t("auth.email")}
             </label>
             <input
+              key={startEmail}
               id="email"
               name="email"
               type="email"
               required
+              defaultValue={startEmail}
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-gr-accent focus:ring-2 focus:ring-gr-sand"
             />
           </div>
@@ -98,7 +112,17 @@ export default function ClientSignupPage() {
             </span>
           </label>
 
-          {state?.error && <p className="text-sm text-red-600">{state.error}</p>}
+          {state?.error && (
+            <p className="text-sm text-red-600">
+              {state.error}
+              {state.error === t("auth.emailTaken") && (
+                <>
+                  {" "}
+                  <Link href="/forgot-password?area=clienti" className="font-semibold underline">{t("auth.forgot")}</Link>
+                </>
+              )}
+            </p>
+          )}
 
           <button
             type="submit"
