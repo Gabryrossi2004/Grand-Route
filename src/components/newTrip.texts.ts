@@ -146,6 +146,12 @@ export const NEW_TRIP_TEXTS = defineTexts({
   insertExample: { it: "Inserisci un esempio", en: "Insert an example" },
   backToGuided: { it: "Torna alle domande guidate", en: "Back to the guided questions" },
   writingStyle: { it: "Stile di scrittura (opzionale)", en: "Writing style (optional)" },
+  hotelsOption: { it: "Segnalami le strutture ricettive per ogni sistemazione", en: "Suggest accommodation for each stay" },
+  hotelsOptionHint: {
+    it: "Quando salvi, Zefiro cerca sul web 2-3 strutture per ogni tappa e le mette nelle note interne del viaggio (il cliente non le vede). Costa qualche centesimo in più e richiede circa mezzo minuto.",
+    en: "When you save, Zefiro searches the web for 2-3 places to stay at each stop and adds them to the trip's internal notes (the client can't see them). It costs a few cents more and takes about half a minute.",
+  },
+  searchingHotels: { it: "Zefiro cerca le strutture…", en: "Zefiro is looking for accommodation…" },
   noStyle: { it: "Nessuno in particolare", en: "None in particular" },
   draftUpload: {
     it: "Hai già una bozza? Allega uno o più file: foto, PDF, Word, Excel o testo",

@@ -122,8 +122,11 @@ export const sections: Section[] = [
             create a trip it offers two routes. <strong>Browse itinerary ideas</strong> (ready-made itineraries, free) shows you
             the hand-written itineraries for the country or region you choose, plus those you’ve saved in your Library: pick one
             and the trip starts with every day already filled in. <strong>Generate itinerary</strong> (created with AI) asks you a
-            few questions (length, style, what your client likes) and writes one or more tailored drafts. Every draft can be
-            edited: Zefiro doesn’t make up prices, opening hours or venue names.
+            few questions (length, style, what your client likes) and writes one or more tailored drafts, with realistic
+            transfer times and attention to the season. If you tick <strong>Suggest accommodation</strong>, when you save
+            Zefiro searches the web for 2-3 places to stay at each stop and adds them to the trip&apos;s internal notes (the
+            client can&apos;t see them; check availability and prices). Every draft can be edited: Zefiro doesn’t make up
+            prices, opening hours or venue names.
           </>
         ),
       },

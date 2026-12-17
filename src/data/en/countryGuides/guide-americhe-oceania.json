@@ -981,27 +981,37 @@
       {
         "title": "Riviera Maya beach holiday",
         "days": 10,
-        "route": "Playa del Carmen or Tulum (9), with excursions to Chichén Itzá and the cenotes",
-        "description": "The best-selling formula, with all-inclusive resorts.",
+        "route": "Playa del Carmen or Tulum (9), with optional excursions",
+        "description": "The best-selling formula: a beach resort and a few excursions to choose from. Best from November to April.",
+        "notes": [
+          "Season: November to April is the best time. June to November brings a hurricane risk (peak August-October). From April to August sargassum seaweed may reach the beaches: in that period consider Isla Mujeres, the west side of Cozumel or Holbox.",
+          "Excursions are optional: tour operators offer one or two, not one a day. Prices are higher at Christmas, in March and at Easter."
+        ],
         "plan": [
           {
             "t": "Arrival in Cancún",
             "a": [
-              "volo|Flight to Cancún|About 11 hours, also direct.|",
-              "transfer|Transfer to the resort||Riviera Maya",
+              "volo|Flight to Cancún|From Italy, direct or with a stop: to be checked.|",
+              "transfer|Transfer to the resort|About 1 hour to Playa del Carmen, about 2 to Tulum.|Riviera Maya",
               "alloggio|Resort in Playa del Carmen or Tulum||Riviera Maya"
             ]
           },
           {
             "t": "Beach",
             "a": [
-              "attivita|Relaxing on the beach||Riviera Maya"
+              "attivita|Rest day on the beach|To recover from the flight and the time difference.|Riviera Maya"
             ]
           },
           {
-            "t": "Chichén Itzá",
+            "t": "Beach",
             "a": [
-              "attivita|Chichén Itzá and Ik Kil cenote|One of the seven wonders of the modern world, with a stop in Valladolid.|Chichén Itzá"
+              "attivita|Beach and a cenote near the hotel||Riviera Maya"
+            ]
+          },
+          {
+            "t": "Chichén Itzá (optional)",
+            "a": [
+              "attivita|Excursion to Chichén Itzá and Valladolid|Full day leaving at dawn, to reach the site before the heat and the crowds. Stop at the Ik Kil cenote.|Chichén Itzá"
             ]
           },
           {
@@ -1013,26 +1023,20 @@
           {
             "t": "Tulum and cenotes",
             "a": [
-              "attivita|Tulum ruins by the sea||Tulum",
-              "attivita|Swimming in the Gran Cenote or Dos Ojos||Tulum"
+              "attivita|Tulum ruins by the sea|Early in the morning, before the heat.|Tulum",
+              "attivita|Gran Cenote or Dos Ojos|Swim in the fresh water of the cenotes.|Tulum"
             ]
           },
           {
             "t": "Beach",
             "a": [
-              "attivita|Spa or golf||Riviera Maya"
+              "attivita|Free day||Riviera Maya"
             ]
           },
           {
-            "t": "Cozumel or Isla Mujeres",
+            "t": "Isla Mujeres or Cozumel (optional)",
             "a": [
-              "traghetto|Boat trip and snorkelling|Coral reef and white beaches.|Cozumel"
-            ]
-          },
-          {
-            "t": "Beach",
-            "a": [
-              "attivita|Xcaret or Xel-Há|Theme parks combining nature and shows.|Riviera Maya"
+              "traghetto|Boat trip and snorkelling|Ferry from Cancún to Isla Mujeres or from Playa del Carmen to Cozumel.|Isla Mujeres"
             ]
           },
           {
@@ -1044,8 +1048,93 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||Cancún",
-              "volo|Return flight to Italy||"
+              "transfer|Transfer to the airport|Leave with time to spare: about 2 hours from Tulum.|Cancún",
+              "volo|Flight back to Italy||"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Yucatán on the road",
+        "days": 10,
+        "route": "Cancún or Playa del Carmen (1) → Mérida (2) → Valladolid (2) → Tulum (4)",
+        "description": "A fly & drive loop through colonial towns, Maya sites and cenotes, with 4 beach nights at the end. November to April.",
+        "notes": [
+          "A loop that never goes back on the same road: out to Mérida on the motorway, back to the Riviera through Valladolid and Cobá.",
+          "Chichén Itzá is visited at opening time by sleeping in Valladolid (45 minutes away): after 10 am the coaches from the Riviera arrive.",
+          "With 2-3 more days add Bacalar (2 nights) after Tulum, then about 4 hours to Cancún airport. Las Coloradas only with a night in Río Lagartos: a day trip from Valladolid is too much.",
+          "Season: November-April is dry. June to November brings rain and a hurricane risk; sargassum is possible in Tulum from April to August."
+        ],
+        "plan": [
+          {
+            "t": "Arrival in Cancún",
+            "a": [
+              "volo|Flight to Cancún|From Italy, direct or with a stop: to be checked.|",
+              "transfer|Pick up the rental car|At the airport.|Cancún",
+              "alloggio|Hotel in Cancún or Playa del Carmen|First night near the airport, no driving after the flight.|Cancún"
+            ]
+          },
+          {
+            "t": "To Mérida",
+            "a": [
+              "transfer|Drive to Mérida|About 4 hours on the motorway, with an optional stop in Izamal, the yellow town.|Mérida",
+              "alloggio|Hotel or hacienda in Mérida||Mérida",
+              "attivita|Plaza Grande and Paseo Montejo|Evening walk in the centre.|Mérida"
+            ]
+          },
+          {
+            "t": "Uxmal and the Puuc Route",
+            "a": [
+              "attivita|Uxmal and Kabah|A day on the Puuc Route, south of Mérida. Back to Mérida in the evening.|Uxmal"
+            ]
+          },
+          {
+            "t": "To Valladolid",
+            "a": [
+              "transfer|Drive to Valladolid|About 2 hours.|Valladolid",
+              "alloggio|Colonial hotel in Valladolid||Valladolid",
+              "attivita|Ek Balam and a cenote|A quiet Maya site north of Valladolid.|Ek Balam"
+            ]
+          },
+          {
+            "t": "Chichén Itzá",
+            "a": [
+              "attivita|Chichén Itzá at opening time|45 minutes from Valladolid, before the tour coaches.|Chichén Itzá",
+              "attivita|Cenote and afternoon in Valladolid|Ik Kil or Zací cenote and the old town.|Valladolid"
+            ]
+          },
+          {
+            "t": "Cobá and Tulum",
+            "a": [
+              "transfer|Drive to Tulum with a stop in Cobá|About 2 hours of driving in total.|Cobá",
+              "attivita|Cobá Maya site|In the jungle, you can also explore it by bike.|Cobá",
+              "alloggio|Hotel in Tulum or on the Riviera Maya||Tulum"
+            ]
+          },
+          {
+            "t": "Tulum",
+            "a": [
+              "attivita|Tulum ruins by the sea|Early in the morning.|Tulum",
+              "attivita|Beach||Tulum"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Gran Cenote and beach||Tulum"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Free beach day|Or snorkelling with turtles in Akumal.|Riviera Maya"
+            ]
+          },
+          {
+            "t": "Departure",
+            "a": [
+              "transfer|Return the car at Cancún airport|About 2 hours from Tulum: leave with time to spare.|Cancún",
+              "volo|Flight back to Italy||"
             ]
           }
         ]
@@ -1053,8 +1142,15 @@
       {
         "title": "Colonial Mexico and Yucatán tour",
         "days": 15,
-        "route": "Mexico City (3) → Oaxaca (3) → San Cristóbal (2) → Palenque (1) → Campeche (1) → Mérida (2) → Riviera Maya (2)",
-        "description": "The great cultural tour ending at the beach, from November to April.",
+        "route": "Mexico City (3) → Oaxaca (2) → San Cristóbal (2) → Palenque (1) → Campeche (1) → Mérida (1) → Valladolid (1) → Riviera Maya (3)",
+        "description": "The great one-way cultural tour, from Mexico City to Cancún, with 3 beach nights at the end. November to April.",
+        "notes": [
+          "Open-jaw flight: arrive in Mexico City, fly home from Cancún, so there is no backtracking.",
+          "Oaxaca → Tuxtla Gutiérrez: the direct flight (Viva) is new from October 2026, frequency and times to be checked. Otherwise the road with a night in Tehuantepec (one extra day) or the 9-10 hour night bus.",
+          "San Cristóbal → Palenque (road 199): 5-6 hours, 7-9 with stops. Roadblocks are possible, more often in January-March and August-September: leave early. Agua Azul is turquoise only from November to April.",
+          "The Tren Maya exists but has few trains a day and stations outside the towns: it is not used here. Día de Muertos in Oaxaca (late October-2 November): book hotels months ahead.",
+          "Season: November-April for the whole tour. San Cristóbal is cold in the evening; Mexico City has cool mornings in December and January."
+        ],
         "plan": [
           {
             "t": "Arrival in Mexico City",
@@ -1068,175 +1164,193 @@
             "t": "Mexico City",
             "a": [
               "attivita|Zócalo, Templo Mayor and Palacio Nacional|With Diego Rivera's murals.|Mexico City",
-              "attivita|National Museum of Anthropology||Mexico City"
+              "attivita|National Museum of Anthropology|In the afternoon, in Chapultepec park.|Mexico City"
             ]
           },
           {
-            "t": "Teotihuacán",
+            "t": "Teotihuacán and Coyoacán",
             "a": [
-              "attivita|Pyramids of the Sun and the Moon|Also by hot-air balloon at dawn.|Teotihuacán",
-              "attivita|Coyoacán and Frida Kahlo's house||Mexico City"
+              "attivita|Pyramids of the Sun and the Moon|About 1 hour's drive from the city. Optional hot-air balloon at dawn.|Teotihuacán",
+              "attivita|Coyoacán and Frida Kahlo's house|Casa Azul tickets to be booked in advance.|Mexico City"
             ]
           },
           {
             "t": "Flight to Oaxaca",
             "a": [
-              "volo|Flight to Oaxaca||Oaxaca",
-              "alloggio|Hotel in the historic centre||Oaxaca",
-              "ristorante|Dinner with mole and mezcal||Oaxaca"
+              "volo|Flight to Oaxaca|Short domestic flight.|Oaxaca",
+              "alloggio|Hotel in the old town||Oaxaca",
+              "attivita|Santo Domingo and the old town|Walk and dinner with mole and mezcal.|Oaxaca"
             ]
           },
           {
             "t": "Oaxaca",
             "a": [
-              "attivita|Monte Albán and the historic centre||Oaxaca"
+              "attivita|Monte Albán in the morning|Zapotec site on the hill above the city.|Monte Albán",
+              "attivita|Oaxaca markets|20 de Noviembre market and crafts.|Oaxaca"
             ]
           },
           {
-            "t": "Oaxaca",
+            "t": "Chiapas: Sumidero and San Cristóbal",
             "a": [
-              "attivita|Hierve el Agua and the Tule tree|Petrified waterfalls and craft markets.|Oaxaca"
-            ]
-          },
-          {
-            "t": "Flight to Chiapas",
-            "a": [
-              "volo|Flight to Tuxtla and the Sumidero Canyon by boat||Chiapas",
-              "alloggio|Hotel in San Cristóbal||San Cristóbal"
+              "volo|Flight Oaxaca → Tuxtla Gutiérrez|New route: frequency and times to be checked.|Tuxtla Gutiérrez",
+              "attivita|Sumidero Canyon by boat|About 2 hours between towering cliffs.|Chiapa de Corzo",
+              "transfer|Transfer to San Cristóbal de las Casas|Uphill road to the highlands.|San Cristóbal de las Casas",
+              "alloggio|Hotel in the centre of San Cristóbal||San Cristóbal de las Casas"
             ]
           },
           {
             "t": "San Cristóbal",
             "a": [
-              "attivita|Mayan communities of San Juan Chamula and Zinacantán||San Cristóbal"
+              "attivita|San Juan Chamula and Zinacantán|Tzotzil Maya communities, with a local guide.|San Cristóbal de las Casas",
+              "attivita|Old town and market||San Cristóbal de las Casas"
             ]
           },
           {
-            "t": "Palenque",
+            "t": "To Palenque",
             "a": [
-              "transfer|Transfer via the Agua Azul waterfalls||Palenque",
-              "attivita|Palenque ruins in the jungle||Palenque",
-              "alloggio|Hotel in Palenque||Palenque"
+              "transfer|Transfer to Palenque with stops at Agua Azul and Misol-Ha|Early start: 5-6 hours of driving, 7-9 with stops.|Palenque",
+              "alloggio|Hotel in Palenque|Arrival in the late afternoon, dinner and rest.|Palenque"
             ]
           },
           {
-            "t": "Campeche",
+            "t": "Palenque and Campeche",
             "a": [
-              "transfer|Transfer to Campeche||Campeche",
-              "attivita|Fortified city and seafront||Campeche",
-              "alloggio|Hotel in Campeche||Campeche"
+              "attivita|Palenque ruins at opening time|Temples in the jungle, in the cool of the morning.|Palenque",
+              "transfer|Transfer to Campeche|About 5-6 hours.|Campeche",
+              "alloggio|Hotel in Campeche's walled centre||Campeche"
             ]
           },
           {
-            "t": "Mérida",
+            "t": "Uxmal and Mérida",
             "a": [
-              "attivita|Uxmal along the Ruta Puuc||Uxmal",
-              "alloggio|Hacienda or hotel in Mérida||Mérida"
+              "attivita|Campeche walls and centre|Short walk in the morning.|Campeche",
+              "attivita|Uxmal and Kabah on the Puuc Route|A day on the road: without stops Campeche-Mérida is about 2 hours.|Uxmal",
+              "alloggio|Hotel or hacienda in Mérida||Mérida"
             ]
           },
           {
-            "t": "Mérida",
+            "t": "Mérida and Chichén Itzá",
             "a": [
-              "attivita|Chichén Itzá and a cenote||Chichén Itzá"
+              "attivita|Mérida centre|Plaza Grande and Paseo Montejo in the morning.|Mérida",
+              "attivita|Chichén Itzá|On the way to Valladolid.|Chichén Itzá",
+              "alloggio|Colonial hotel in Valladolid||Valladolid"
             ]
           },
           {
-            "t": "Riviera Maya",
+            "t": "To the Riviera Maya",
             "a": [
-              "transfer|Transfer to the Riviera with a stop in Valladolid||Riviera Maya",
-              "alloggio|Beachfront resort||Riviera Maya"
+              "attivita|Cenote and Valladolid centre|In the morning.|Valladolid",
+              "transfer|Transfer to the Riviera Maya|About 2 hours.|Riviera Maya",
+              "alloggio|Resort on the Riviera Maya||Riviera Maya"
             ]
           },
           {
-            "t": "Riviera Maya",
+            "t": "Beach",
             "a": [
-              "attivita|Beach and Tulum||Tulum"
+              "attivita|Rest at the beach||Riviera Maya"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Beach or the Tulum ruins by the sea||Riviera Maya"
             ]
           },
           {
             "t": "Departure",
             "a": [
               "transfer|Transfer to Cancún airport||Cancún",
-              "volo|Return flight to Italy||"
+              "volo|Flight back to Italy||"
             ]
           }
         ]
       },
       {
-        "title": "Yucatán on the road",
-        "days": 10,
-        "route": "Cancún (1) → Valladolid (2) → Mérida (2) → Bacalar (2) → Tulum (3)",
-        "description": "A fly-drive among cenotes, Mayan sites and the sea.",
+        "title": "Mexico City, Oaxaca and Riviera Maya",
+        "days": 11,
+        "route": "Mexico City (3) → Oaxaca (3) → Riviera Maya (4)",
+        "description": "A combination with domestic flights: the capital, Oaxaca's food and markets, then the beach. No long road transfers.",
+        "notes": [
+          "Domestic flights Mexico City → Oaxaca and Oaxaca → Cancún: check whether the flight is direct or connects in Mexico City.",
+          "Día de Muertos in Oaxaca (late October-2 November): a unique experience, but hotels sell out many months ahead.",
+          "Season: Mexico City and Oaxaca work all year; for the beach November-April is best (hurricanes June-November, sargassum April-August)."
+        ],
         "plan": [
           {
-            "t": "Arrival in Cancún",
+            "t": "Arrival in Mexico City",
             "a": [
-              "volo|Flight to Cancún||",
-              "transfer|Car pick-up||Cancún",
-              "alloggio|Hotel in Cancún||Cancún"
+              "volo|Flight to Mexico City||",
+              "transfer|Transfer to the hotel||Mexico City",
+              "alloggio|Hotel in the Centro Histórico or Roma Norte||Mexico City"
             ]
           },
           {
-            "t": "Valladolid",
+            "t": "Mexico City",
             "a": [
-              "transfer|Drive to Valladolid|About 2 hours.|Valladolid",
-              "attivita|Ek Balam and a cenote||Valladolid",
-              "alloggio|Colonial hotel||Valladolid"
+              "attivita|Zócalo, Templo Mayor and Palacio Nacional||Mexico City",
+              "attivita|National Museum of Anthropology||Mexico City"
             ]
           },
           {
-            "t": "Chichén Itzá",
+            "t": "Teotihuacán and Coyoacán",
             "a": [
-              "attivita|Chichén Itzá at opening time|Before the tour coaches.|Chichén Itzá",
-              "attivita|Las Coloradas, the pink lagoons||Río Lagartos"
+              "attivita|Pyramids of the Sun and the Moon|About 1 hour's drive from the city.|Teotihuacán",
+              "attivita|Coyoacán and Frida Kahlo's house|Tickets to be booked in advance.|Mexico City"
             ]
           },
           {
-            "t": "Mérida",
+            "t": "Flight to Oaxaca",
             "a": [
-              "transfer|Drive to Mérida||Mérida",
-              "alloggio|Hotel or hacienda||Mérida",
-              "attivita|Historic centre and Paseo Montejo||Mérida"
+              "volo|Flight to Oaxaca||Oaxaca",
+              "alloggio|Hotel in the old town||Oaxaca",
+              "attivita|Santo Domingo and the old town||Oaxaca"
             ]
           },
           {
-            "t": "Uxmal",
+            "t": "Oaxaca",
             "a": [
-              "attivita|Uxmal and the Ruta Puuc||Uxmal"
+              "attivita|Monte Albán in the morning||Monte Albán",
+              "attivita|Oaxacan cooking class|Mole, tortillas and the market.|Oaxaca"
             ]
           },
           {
-            "t": "Bacalar",
+            "t": "Oaxaca valley",
             "a": [
-              "transfer|Long drive to Bacalar|About 5 hours.|Bacalar",
-              "alloggio|Hotel on the lagoon||Bacalar"
+              "attivita|Tule tree, Mitla and Hierve el Agua|A day in the valley, with a stop at a mezcal distillery.|Hierve el Agua"
             ]
           },
           {
-            "t": "Bacalar",
+            "t": "Flight to the Riviera Maya",
             "a": [
-              "attivita|Lagoon of seven colours by boat or kayak||Bacalar"
+              "volo|Flight Oaxaca → Cancún|Direct or with a connection: to be checked.|Cancún",
+              "transfer|Transfer to the resort||Riviera Maya",
+              "alloggio|Resort on the Riviera Maya||Riviera Maya"
             ]
           },
           {
-            "t": "Tulum",
+            "t": "Beach",
             "a": [
-              "transfer|Drive to Tulum||Tulum",
-              "alloggio|Boutique hotel in Tulum||Tulum",
-              "attivita|Ruins by the sea||Tulum"
+              "attivita|Rest at the beach||Riviera Maya"
             ]
           },
           {
-            "t": "Tulum",
+            "t": "Tulum and cenotes",
             "a": [
-              "attivita|Cenotes and beach||Tulum"
+              "attivita|Tulum ruins by the sea|Early in the morning.|Tulum",
+              "attivita|Swim in a cenote||Tulum"
+            ]
+          },
+          {
+            "t": "Beach",
+            "a": [
+              "attivita|Last day at the beach||Riviera Maya"
             ]
           },
           {
             "t": "Departure",
             "a": [
-              "transfer|Car drop-off at Cancún airport||Cancún",
-              "volo|Return flight to Italy||"
+              "transfer|Transfer to Cancún airport||Cancún",
+              "volo|Flight back to Italy||"
             ]
           }
         ]

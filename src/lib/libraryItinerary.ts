@@ -12,6 +12,8 @@ export type LibraryItinerary = {
   description: string;
   // Programma scritto a mano: un elemento per giorno, attività nel formato «tipo|Titolo|Descrizione|Luogo»
   plan?: { t: string; a: string[] }[];
+  // Note pratiche per l'agente (stagione, mezzi da verificare, alternative): finiscono nelle note interne
+  notes?: string[];
 };
 
 export type Highlight = { name: string; description: string };
@@ -161,7 +163,7 @@ function fromPlan(it: LibraryItinerary, lang: "it" | "en"): GeneratedItinerary {
         return act(t, title ?? "", description || null, location || null);
       }),
     })),
-    agent_notes: [PHRASES[lang].notePlan],
+    agent_notes: [PHRASES[lang].notePlan, ...(it.notes ?? [])].slice(0, 8),
     questions: [],
   };
 }

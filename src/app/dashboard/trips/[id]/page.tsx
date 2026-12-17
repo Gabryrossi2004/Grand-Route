@@ -85,7 +85,7 @@ const inputClass =
 const labelClass = "mb-1 block text-sm font-medium text-slate-700";
 
 // Le funzioni di Zefiro chiamate da questa pagina possono richiedere qualche decina di secondi
-export const maxDuration = 60;
+export const maxDuration = 120; // la ricerca delle strutture (Zefiro + web) può durare più di un minuto
 
 export default async function TripDetailPage({
   params,
