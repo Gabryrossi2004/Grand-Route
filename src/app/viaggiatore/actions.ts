@@ -1,5 +1,6 @@
 "use server";
 
+import { rememberAccount } from "@/lib/knownAccount";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
@@ -25,8 +26,10 @@ export async function travelerSignup(_prev: FormState, formData: FormData): Prom
   if (error) return { error: error.message, email, fullName };
   // Email già registrata: Supabase non dà errore e non cambia la password (utente senza identità)
   if (data.user && (data.user.identities ?? []).length === 0) {
+    await rememberAccount(email);
     return { error: "Con questa email c'è già un account. Accedi con la tua password, oppure usa «Password dimenticata?» se non la ricordi.", email, fullName, emailTaken: true };
   }
+  await rememberAccount(email);
   // Senza conferma email c'è già una sessione: si entra subito
   if (data.session) redirect("/viaggiatore");
   return { success: true, email };

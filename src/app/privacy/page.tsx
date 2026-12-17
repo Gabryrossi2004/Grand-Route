@@ -100,7 +100,11 @@ export default function PrivacyPage() {
               </li>
               <li>
                 <strong>Dati tecnici:</strong> indirizzo IP, log di accesso ed errori applicativi,
-                raccolti automaticamente per garantire sicurezza e stabilità del Servizio.
+                raccolti automaticamente per garantire sicurezza e stabilità del Servizio. Usiamo solo cookie
+                tecnici: quelli della sessione di accesso, quello della lingua e, nell&apos;area clienti, uno che
+                ricorda per un anno l&apos;email di chi si è già registrato da quel dispositivo, per proporgli subito
+                l&apos;accesso. Si cancella con «Crea l&apos;account» nella pagina d&apos;ingresso o dalle
+                impostazioni del browser.
               </li>
             </ul>
           </section>
