@@ -147,6 +147,16 @@ export default function CountryGuideSections({
                 {"plan" in it && Array.isArray((it as LibraryItinerary).plan) && (
                   <p className="mt-1 text-xs font-medium text-emerald-700">{t("dayByDay")}</p>
                 )}
+                {useItinerary && ((it as LibraryItinerary).notes?.length ?? 0) > 0 && (
+                  <details className="mt-2 text-xs text-slate-600 print:hidden">
+                    <summary className="cursor-pointer font-medium text-gr-primary">{t("itineraryNotes")}</summary>
+                    <ul className="mt-1 list-disc space-y-1 pl-4">
+                      {(it as LibraryItinerary).notes!.map((note) => (
+                        <li key={note}>{note}</li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
                 {useItinerary && <UseItineraryButton kind="country" code={useItinerary.code} label={useItinerary.label} itinerary={it as LibraryItinerary} />}
               </article>
             ))}

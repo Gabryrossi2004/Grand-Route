@@ -15,7 +15,11 @@ export type AiUsageTokens = {
   output_tokens?: number | null;
   cache_read_input_tokens?: number | null;
   cache_creation_input_tokens?: number | null;
+  // Ricerche web fatte da Zefiro (strumento di Anthropic): 10 $ ogni 1.000
+  server_tool_use?: { web_search_requests?: number | null } | null;
 };
+
+export const USD_PER_WEB_SEARCH = 0.01;
 
 // Prezzi in dollari per milione di token. Per Haiku 5.5 (le domande dei
 // clienti a Zefiro) i token letti dalla cache si contano, per prudenza, al
@@ -33,8 +37,10 @@ export function costInEuro(usage: AiUsageTokens, model: PricedModel = "sonnet"):
   const output = usage.output_tokens ?? 0;
   const cached = usage.cache_read_input_tokens ?? 0;
   const written = usage.cache_creation_input_tokens ?? 0; // scrittura in cache: 1,25 volte l'ingresso
+  const searches = usage.server_tool_use?.web_search_requests ?? 0;
   const dollars =
-    (input * price.input + written * price.input * 1.25 + output * price.output + cached * price.cacheRead) / 1_000_000;
+    (input * price.input + written * price.input * 1.25 + output * price.output + cached * price.cacheRead) / 1_000_000 +
+    searches * USD_PER_WEB_SEARCH;
   return dollars * USD_TO_EUR;
 }
 

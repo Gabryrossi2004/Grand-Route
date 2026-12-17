@@ -211,6 +211,7 @@ export const SHEET_TEXTS = defineTexts({
   itineraries: { it: "Itinerari consigliati", en: "Suggested itineraries" },
   days: { it: "{n} giorni", en: "{n} days" },
   dayByDay: { it: "Programma giorno per giorno già pronto", en: "Day-by-day plan ready to use" },
+  itineraryNotes: { it: "Da sapere per l'agente (stagione, trasferimenti)", en: "Agent notes (season, transfers)" },
   agentTips: { it: "Consigli per l'agente", en: "Tips for the agent" },
   agentOnly: { it: "Solo per te: questa parte non compare nella stampa per il cliente.", en: "Just for you: this part doesn't appear in the client printout." },
   lv_O: { it: "Ottimo", en: "Excellent" },

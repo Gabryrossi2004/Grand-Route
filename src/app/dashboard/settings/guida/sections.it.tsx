@@ -125,8 +125,11 @@ export const sections: Section[] = [
             mostra gli itinerari scritti a mano per il paese o la regione che indichi e quelli che hai salvato tu
             in Libreria: ne scegli uno e il viaggio nasce già con tutti i giorni compilati.{" "}
             <strong>Genera itinerario</strong> (creato con l&apos;AI) ti fa poche domande (durata, stile, cosa
-            piace al cliente) e scrive una o più bozze su misura. Tutte le bozze si possono modificare: Zefiro non
-            inventa prezzi, orari di apertura o nomi di locali.
+            piace al cliente) e scrive una o più bozze su misura, con tempi di trasferimento realistici e attenzione
+            alla stagione. Se spunti <strong>Segnalami le strutture ricettive</strong>, al salvataggio Zefiro cerca sul
+            web 2-3 strutture per ogni sistemazione e le mette nelle note interne del viaggio (il cliente non le vede;
+            disponibilità e prezzi vanno verificati). Tutte le bozze si possono modificare: Zefiro non inventa prezzi,
+            orari di apertura o nomi di locali.
           </>
         ),
       },

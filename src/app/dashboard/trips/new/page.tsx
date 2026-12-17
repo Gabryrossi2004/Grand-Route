@@ -7,7 +7,7 @@ import { getProTexts } from "@/lib/i18n/server";
 import { NEW_TRIP_TEXTS } from "@/components/newTrip.texts";
 
 // La generazione con Zefiro può richiedere qualche decina di secondi (tre proposte in parallelo)
-export const maxDuration = 60;
+export const maxDuration = 120; // la ricerca delle strutture (Zefiro + web) può durare più di un minuto
 
 export default async function NewTripPage() {
   const { t } = await getProTexts(NEW_TRIP_TEXTS);

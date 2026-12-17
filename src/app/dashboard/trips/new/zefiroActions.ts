@@ -12,6 +12,7 @@ import { MAX_DRAFT_CHARS, reserveAiCall, tooLongMessage } from "@/lib/aiQuota";
 import { draftFilesFrom, readDraftFiles } from "@/lib/draftFiles";
 import { GeneratedItinerarySchema, generateItineraryFromDraft, type DraftImage, type GeneratedItinerary } from "@/lib/itineraryAi";
 import { generateProposalItinerary, planTripFromBrief } from "@/lib/tripBriefAi";
+import { suggestHotelsNote, withHotelNote } from "@/lib/hotelSuggestAi";
 import { addDaysIso, insertGeneratedItinerary } from "@/lib/itineraryInsert";
 import { parseMode, type ItineraryMode } from "@/lib/itineraryMode";
 import { companyIdOf } from "@/lib/team";
@@ -183,6 +184,30 @@ export async function generateProposal(input: {
   } catch (error) {
     console.error("[generateProposal]", (error as Error).message);
     return { error: await serverErr("Questa proposta non è riuscita. Riprova.") };
+  }
+}
+
+// «Segnalami le strutture»: prima di salvare, Zefiro cerca sul web 2-3 strutture per ogni
+// sistemazione della proposta e le aggiunge alle note interne (solo agenzie, non viaggiatori).
+// Se la ricerca non riesce si salva comunque la proposta com'è.
+export async function addHotelSuggestions(input: {
+  brief: string;
+  itinerary: GeneratedItinerary;
+}): Promise<{ itinerary: GeneratedItinerary; found: boolean } | { error: string }> {
+  const parsed = z
+    .object({ brief: z.string().max(MAX_BRIEF_CHARS + 6000), itinerary: GeneratedItinerarySchema })
+    .safeParse(input);
+  if (!parsed.success) return { error: await serverErr("Richiesta non valida.") };
+  if (await getIsTraveler()) return { itinerary: parsed.data.itinerary, found: false };
+  const quota = await reserveAiCall("itinerary", { record: false });
+  if (!quota.ok) return { error: await serverErr(quota.error) };
+  try {
+    const note = await suggestHotelsNote({ brief: parsed.data.brief, itinerary: parsed.data.itinerary });
+    if (!note) return { itinerary: parsed.data.itinerary, found: false };
+    return { itinerary: withHotelNote(parsed.data.itinerary, note), found: true };
+  } catch (error) {
+    console.error("[addHotelSuggestions]", (error as Error).message);
+    return { error: await serverErr("Non sono riuscito a cercare le strutture. La proposta si salva lo stesso.") };
   }
 }
 
@@ -468,6 +493,7 @@ const LibraryItineraryInput = z.object({
     route: z.string().trim().max(600),
     description: z.string().max(2000),
     plan: z.array(z.object({ t: z.string().max(200), a: z.array(z.string().max(1000)).max(12) })).max(60).optional(),
+    notes: z.array(z.string().max(800)).max(8).optional(),
   }),
 });
 

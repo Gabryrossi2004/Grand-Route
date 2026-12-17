@@ -4,6 +4,7 @@ import { getProLang } from "./server";
 // serverErr("…") restituisce il messaggio nella lingua del gestionale scelta dall'utente.
 const EN: Record<string, string> = {
   "Non sono riuscito a spostare l'attività. Riprova.": "I couldn’t move the activity. Please try again.",
+  "Non sono riuscito a cercare le strutture. La proposta si salva lo stesso.": "I couldn’t search for accommodation. The proposal will be saved anyway.",
   // Allegati della bozza (Zefiro)
   "Puoi allegare al massimo 8 file alla volta.": "You can attach up to 8 files at a time.",
   "«%» è troppo grande (massimo 9 MB).": "“%” is too large (9 MB maximum).",
