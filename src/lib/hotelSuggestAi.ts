@@ -109,19 +109,28 @@ export async function suggestHotelsNote(params: { brief: string; itinerary: Gene
 
   const client = new Anthropic();
   let finalText = "";
+  let lastStop = "";
+  let lastTypes = "";
   // Prima la ricerca web con filtri (nuova); se l'API la rifiuta (400) si riprova con quella base.
   let toolKind: "new" | "basic" = "new";
   const toolFor = (kind: "new" | "basic"): Anthropic.Messages.ToolUnion =>
     kind === "new"
       ? { type: "web_search_20260318", name: "web_search", max_uses: stays.length + 1, allowed_callers: ["direct"] }
       : { type: "web_search_20250305", name: "web_search", max_uses: stays.length + 1 };
-  // La ricerca web può fermarsi a metà («pause_turn»): si rimanda la risposta così com'è, al massimo 3 volte.
-  for (let round = 0; round < 4; round++) {
+  const textOf = (response: Anthropic.Message) =>
+    response.content
+      .filter((block): block is Anthropic.TextBlock => block.type === "text")
+      .map((block) => block.text)
+      .join("");
+  // La ricerca web può fermarsi a metà («pause_turn») o finire i token prima di scrivere il JSON:
+  // si rimanda la risposta così com'è, al massimo 5 volte; se alla fine manca il JSON, un ultimo giro lo chiede esplicitamente.
+  for (let round = 0; round < 7; round++) {
+    const closing = round >= 5; // ultimo giro: niente nuove ricerche, solo il JSON
     let response: Anthropic.Message;
     try {
       response = await client.messages.create({
         model: MODEL,
-        max_tokens: 4000,
+        max_tokens: 8000,
         system: systemPrompt(today),
         messages,
         tools: [toolFor(toolKind)],
@@ -137,16 +146,28 @@ export async function suggestHotelsNote(params: { brief: string; itinerary: Gene
       throw error;
     }
     await recordAiCost("itinerary", response.usage, "haiku");
-    finalText = response.content
-      .filter((block): block is Anthropic.TextBlock => block.type === "text")
-      .map((block) => block.text)
-      .join("");
-    if (response.stop_reason !== "pause_turn") break;
-    messages.push({ role: "assistant", content: response.content });
+    lastStop = String(response.stop_reason);
+    lastTypes = response.content.map((block) => block.type).join(",");
+    const text = textOf(response);
+    if (HotelAnswerSchema.safeParse(extractJson(text)).success) {
+      finalText = text;
+      break;
+    }
+    if (response.stop_reason === "end_turn" || response.stop_reason === "max_tokens" || closing || response.stop_reason === "pause_turn") {
+      if (response.content.length > 0) messages.push({ role: "assistant", content: response.content });
+      if (response.stop_reason !== "pause_turn") {
+        messages.push({
+          role: "user",
+          content: "Ora scrivi SOLO il JSON finale con le strutture che hai trovato, senza altro testo e senza altre ricerche. Se non hai trovato nulla, lascia \"options\" vuoto.",
+        });
+      }
+    } else {
+      break;
+    }
   }
 
   const parsed = HotelAnswerSchema.safeParse(extractJson(finalText));
-  if (!parsed.success) throw new Error(`risposta non valida: ${finalText.slice(0, 160).replace(/\s+/g, " ")}`);
+  if (!parsed.success) throw new Error(`risposta non valida (${lastStop}; ${lastTypes}): ${finalText.slice(0, 160).replace(/\s+/g, " ")}`);
 
   const byStay = new Map(parsed.data.stays.map((s) => [s.n, s.options]));
   const lines = stays.map((stay) => {
