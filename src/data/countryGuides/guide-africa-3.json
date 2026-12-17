@@ -81,7 +81,7 @@
           {
             "t": "Arrivo a Dakar",
             "a": [
-              "volo|Volo per Dakar||",
+              "volo|Volo per Dakar|Volo con scalo (o diretto stagionale), circa 6 ore fino a Dakar).|",
               "alloggio|Hotel a Dakar||Dakar",
               "attivita|Corniche e mercato Kermel||Dakar"
             ]
@@ -95,7 +95,7 @@
           {
             "t": "Lago Rosa",
             "a": [
-              "transfer|Trasferimento a Lago Rosa||Lago Rosa",
+              "transfer|Trasferimento a Lago Rosa|Circa 1 ora.|Lago Rosa",
               "alloggio|Lodge sul lago||Lago Rosa",
               "attivita|Lago Retba rosa e raccoglitori di sale||Lago Rosa"
             ]
@@ -103,7 +103,7 @@
           {
             "t": "Saint-Louis",
             "a": [
-              "transfer|Trasferimento a Saint-Louis||Saint-Louis",
+              "transfer|Trasferimento a Saint-Louis|Circa 4 ore.|Saint-Louis",
               "alloggio|Hotel coloniale||Saint-Louis",
               "attivita|Saint-Louis in calesse||Saint-Louis"
             ]
@@ -117,7 +117,7 @@
           {
             "t": "Sine-Saloum",
             "a": [
-              "transfer|Trasferimento a Sine-Saloum||Sine-Saloum",
+              "transfer|Trasferimento a Sine-Saloum|Circa 5-6 ore: giornata di viaggio.|Sine-Saloum",
               "alloggio|Lodge tra le mangrovie||Sine-Saloum",
               "attivita|Piroga tra le mangrovie||Sine-Saloum"
             ]
@@ -131,7 +131,7 @@
           {
             "t": "Saly",
             "a": [
-              "transfer|Trasferimento a Saly||Saly",
+              "transfer|Trasferimento a Saly|Circa 1 ora e mezza.|Saly",
               "alloggio|Resort a Saly||Saly",
               "attivita|Spiaggia||Saly"
             ]
@@ -145,10 +145,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 45 minuti fino all'aeroporto di Dakar.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-maggio; piogge da giugno a ottobre. Febbre gialla: vaccino richiesto o consigliato (verificare); profilassi antimalarica da valutare col medico.",
+          "Niente visto per gli italiani fino a 90 giorni. Uccelli del Djoudj da novembre ad aprile."
         ]
       },
       {
@@ -160,7 +164,7 @@
           {
             "t": "Arrivo a Ziguinchor",
             "a": [
-              "volo|Volo per Ziguinchor via Dakar||",
+              "volo|Volo per Ziguinchor via Dakar|Volo con scalo per Dakar, poi volo interno di circa 1 ora.|",
               "alloggio|Hotel a Ziguinchor||Ziguinchor",
               "attivita|Mercato e lungofiume||Ziguinchor"
             ]
@@ -168,7 +172,7 @@
           {
             "t": "Cap Skirring",
             "a": [
-              "transfer|Trasferimento a Cap Skirring||Cap Skirring",
+              "transfer|Trasferimento a Cap Skirring|Circa 1 ora e mezza.|Cap Skirring",
               "alloggio|Resort a Cap Skirring||Cap Skirring",
               "attivita|Spiaggia||Cap Skirring"
             ]
@@ -194,7 +198,7 @@
           {
             "t": "Villaggi diola",
             "a": [
-              "transfer|Trasferimento a Villaggi diola||Villaggi diola",
+              "transfer|Trasferimento a Villaggi diola|Circa 30 minuti.|Villaggi diola",
               "alloggio|Campement nel villaggio||Villaggi diola",
               "attivita|Case a impluvium di Enampore||Villaggi diola"
             ]
@@ -209,9 +213,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo per Dakar (o charter invernale da Cap Skirring) e coincidenza.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-maggio; piogge da giugno a ottobre. Febbre gialla: vaccino richiesto o consigliato (verificare); profilassi antimalarica da valutare col medico.",
+          "Casamance: zone di confine da verificare con Viaggiare Sicuri. In alternativa al volo, traghetto notturno Dakar-Ziguinchor (circa 15 ore)."
         ]
       },
       {
@@ -223,7 +231,7 @@
           {
             "t": "Arrivo a Saly",
             "a": [
-              "volo|Volo per Dakar e transfer a Saly||",
+              "volo|Volo per Dakar e transfer a Saly|Volo con scalo (o diretto stagionale), poi circa 45 minuti fino a Saly.|",
               "alloggio|Resort a Saly||Saly"
             ]
           },
@@ -236,7 +244,7 @@
           {
             "t": "Gorée",
             "a": [
-              "traghetto|Isola di Gorée||Gorée"
+              "traghetto|Isola di Gorée|Circa 1 ora e mezza fino al porto di Dakar, poi traghetto di 20 minuti.|Gorée"
             ]
           },
           {
@@ -267,9 +275,12 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-maggio; piogge da giugno a ottobre. Febbre gialla: vaccino richiesto o consigliato (verificare); profilassi antimalarica da valutare col medico."
         ]
       }
     ],
@@ -332,7 +343,7 @@
           {
             "t": "Arrivo a Kololi",
             "a": [
-              "volo|Volo per Banjul||",
+              "volo|Volo per Banjul|Volo con scalo (di solito via Bruxelles o Dakar).|",
               "alloggio|Hotel a Kololi||Kololi",
               "attivita|Spiaggia||Kololi"
             ]
@@ -370,22 +381,26 @@
           {
             "t": "Fiume Gambia",
             "a": [
-              "traghetto|Crociera sul fiume Gambia|Isola di Kunta Kinteh UNESCO.|Fiume Gambia"
+              "traghetto|Crociera sul fiume Gambia|Circa 3 ore di strada e barca fino all'isola di Kunta Kinteh.|Fiume Gambia"
             ]
           },
           {
             "t": "Fiume Gambia",
             "a": [
-              "traghetto|Scimpanzé del River Gambia National Park||Fiume Gambia"
+              "traghetto|Scimpanzé del River Gambia National Park|Isole degli scimpanzé vicino a Georgetown, circa 5 ore dalla costa: si dorme sul fiume.|Fiume Gambia"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 5-6 ore fino all'aeroporto: volo serale.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-maggio; piogge da giugno a ottobre. Febbre gialla: vaccino richiesto o consigliato (verificare); profilassi antimalarica da valutare col medico.",
+          "Visto per gli italiani: verificare le regole aggiornate."
         ]
       },
       {
@@ -397,7 +412,7 @@
           {
             "t": "Arrivo a Kololi",
             "a": [
-              "volo|Volo per Banjul||",
+              "volo|Volo per Banjul|Volo con scalo (di solito via Bruxelles o Dakar).|",
               "alloggio|Hotel a Kololi||Kololi",
               "attivita|Spiaggia||Kololi"
             ]
@@ -417,7 +432,7 @@
           {
             "t": "Sine-Saloum",
             "a": [
-              "transfer|Trasferimento a Sine-Saloum||Sine-Saloum",
+              "transfer|Trasferimento a Sine-Saloum|Circa 3-4 ore con il ponte sul Gambia e la frontiera.|Sine-Saloum",
               "alloggio|Lodge nel delta||Sine-Saloum",
               "attivita|Frontiera e mangrovie||Sine-Saloum"
             ]
@@ -437,7 +452,7 @@
           {
             "t": "Dakar",
             "a": [
-              "transfer|Trasferimento a Dakar||Dakar",
+              "transfer|Trasferimento a Dakar|Circa 3 ore.|Dakar",
               "alloggio|Hotel a Dakar||Dakar",
               "attivita|Corniche||Dakar"
             ]
@@ -451,10 +466,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 1 ora fino all'aeroporto di Dakar.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-maggio; piogge da giugno a ottobre. Febbre gialla: vaccino richiesto o consigliato (verificare); profilassi antimalarica da valutare col medico.",
+          "Arrivo a Banjul e partenza da Dakar."
         ]
       },
       {
@@ -466,7 +485,7 @@
           {
             "t": "Arrivo a Kololi",
             "a": [
-              "volo|Volo per Banjul||",
+              "volo|Volo per Banjul|Volo con scalo (di solito via Bruxelles o Dakar).|",
               "alloggio|Hotel a Kololi||Kololi",
               "attivita|Giardini dell'hotel e primi uccelli||Kololi"
             ]
@@ -480,7 +499,7 @@
           {
             "t": "Tendaba",
             "a": [
-              "transfer|Trasferimento a Tendaba||Tendaba",
+              "transfer|Trasferimento a Tendaba|Circa 3 ore.|Tendaba",
               "alloggio|Campo di Tendaba||Tendaba",
               "attivita|Kiang West||Tendaba"
             ]
@@ -494,7 +513,7 @@
           {
             "t": "Georgetown",
             "a": [
-              "transfer|Trasferimento a Georgetown||Georgetown",
+              "transfer|Trasferimento a Georgetown|Circa 3 ore.|Georgetown",
               "alloggio|Lodge a Georgetown||Georgetown",
               "attivita|Fiume e isole||Georgetown"
             ]
@@ -508,7 +527,7 @@
           {
             "t": "Kololi",
             "a": [
-              "transfer|Trasferimento a Kololi||Kololi",
+              "transfer|Trasferimento a Kololi|Circa 5 ore.|Kololi",
               "alloggio|Hotel a Kololi||Kololi"
             ]
           },
@@ -516,9 +535,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-maggio; piogge da giugno a ottobre. Febbre gialla: vaccino richiesto o consigliato (verificare); profilassi antimalarica da valutare col medico.",
+          "Birdwatching al meglio da novembre a marzo."
         ]
       }
     ],
@@ -576,7 +599,7 @@
           {
             "t": "Arrivo a Bissau",
             "a": [
-              "volo|Volo per Bissau via Lisbona||",
+              "volo|Volo per Bissau via Lisbona|Volo via Lisbona, arrivo di notte.|",
               "alloggio|Hotel a Bissau||Bissau",
               "attivita|Bissau Velho||Bissau"
             ]
@@ -584,7 +607,7 @@
           {
             "t": "Bubaque",
             "a": [
-              "traghetto|Trasferimento a Bubaque||Bubaque",
+              "traghetto|Trasferimento a Bubaque|Barca veloce del lodge circa 2-3 ore, o traghetto di linea di circa 4-5 ore (non tutti i giorni).|Bubaque",
               "alloggio|Lodge a Bubaque||Bubaque",
               "attivita|Spiaggia di Bruce||Bubaque"
             ]
@@ -598,7 +621,7 @@
           {
             "t": "Orango",
             "a": [
-              "traghetto|Ippopotami marini di Orango||Orango"
+              "traghetto|Ippopotami marini di Orango|Circa 1 ora e mezza-2 ore di barca.|Orango"
             ]
           },
           {
@@ -610,7 +633,7 @@
           {
             "t": "Poilão",
             "a": [
-              "traghetto|Tartarughe a João Vieira e Poilão (stagionale)||João Vieira"
+              "traghetto|Tartarughe a João Vieira e Poilão (stagionale)|Circa 2 ore di barca; deposizione delle tartarughe circa da luglio a novembre.|João Vieira"
             ]
           },
           {
@@ -622,10 +645,14 @@
           {
             "t": "Partenza",
             "a": [
-              "traghetto|Rientro a Bissau||",
-              "volo|Volo di rientro in Italia||"
+              "traghetto|Rientro a Bissau|Circa 2-3 ore di barca: volo notturno.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-maggio; piogge da giugno a ottobre. Febbre gialla: vaccino richiesto o consigliato (verificare); profilassi antimalarica da valutare col medico.",
+          "Visto all'arrivo o online (verificare). Trasferimenti in barca dipendono da marea e mare."
         ]
       },
       {
@@ -637,7 +664,7 @@
           {
             "t": "Arrivo a Bissau",
             "a": [
-              "volo|Volo per Bissau||",
+              "volo|Volo per Bissau|Volo via Lisbona, arrivo di notte.|",
               "alloggio|Hotel a Bissau||Bissau",
               "attivita|Città vecchia e porto||Bissau"
             ]
@@ -651,7 +678,7 @@
           {
             "t": "Cacheu",
             "a": [
-              "transfer|Trasferimento a Cacheu||Cacheu",
+              "transfer|Trasferimento a Cacheu|Circa 2 ore.|Cacheu",
               "alloggio|Guesthouse a Cacheu||Cacheu",
               "attivita|Forte di Cacheu||Cacheu"
             ]
@@ -665,7 +692,7 @@
           {
             "t": "Varela",
             "a": [
-              "transfer|Trasferimento a Varela||Varela",
+              "transfer|Trasferimento a Varela|Circa 2 ore.|Varela",
               "alloggio|Campement a Varela||Varela",
               "attivita|Spiaggia selvaggia||Varela"
             ]
@@ -673,10 +700,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 3 ore e mezza fino a Bissau.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-maggio; piogge da giugno a ottobre. Febbre gialla: vaccino richiesto o consigliato (verificare); profilassi antimalarica da valutare col medico.",
+          "Consultare Viaggiare Sicuri prima di vendere."
         ]
       },
       {
@@ -688,7 +719,7 @@
           {
             "t": "Arrivo a Bissau",
             "a": [
-              "volo|Volo per Bissau||",
+              "volo|Volo per Bissau|Volo via Lisbona, arrivo di notte.|",
               "alloggio|Hotel a Bissau||Bissau"
             ]
           },
@@ -738,9 +769,13 @@
             "t": "Partenza",
             "a": [
               "traghetto|Rientro a Bissau||",
-              "volo|Volo di rientro||"
+              "volo|Volo di rientro|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-maggio; piogge da giugno a ottobre. Febbre gialla: vaccino richiesto o consigliato (verificare); profilassi antimalarica da valutare col medico.",
+          "Rotta della barca soggetta a marea e mare."
         ]
       }
     ],
@@ -793,14 +828,14 @@
           {
             "t": "Arrivo a Conakry",
             "a": [
-              "volo|Volo per Conakry||",
+              "volo|Volo per Conakry|Volo con scalo (via Parigi, Bruxelles o Casablanca).|",
               "alloggio|Hotel a Conakry||Conakry"
             ]
           },
           {
             "t": "Dalaba",
             "a": [
-              "transfer|Trasferimento a Dalaba||Dalaba",
+              "transfer|Trasferimento a Dalaba|Circa 6-7 ore: giornata di viaggio.|Dalaba",
               "alloggio|Hotel a Dalaba||Dalaba",
               "attivita|Clima fresco e pinete||Dalaba"
             ]
@@ -820,7 +855,7 @@
           {
             "t": "Doucki",
             "a": [
-              "transfer|Trasferimento a Doucki||Doucki",
+              "transfer|Trasferimento a Doucki|Circa 3 ore.|Doucki",
               "alloggio|Campement di Doucki||Doucki",
               "attivita|Canyon di Doucki||Doucki"
             ]
@@ -840,10 +875,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 8-9 ore fino a Conakry: volo notturno.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-maggio; piogge da giugno a ottobre. Febbre gialla: vaccino richiesto o consigliato (verificare); profilassi antimalarica da valutare col medico.",
+          "Consultare Viaggiare Sicuri prima di vendere.",
+          "Visto obbligatorio (e-visa)."
         ]
       },
       {
@@ -855,14 +895,14 @@
           {
             "t": "Arrivo a Conakry",
             "a": [
-              "volo|Volo per Conakry||",
+              "volo|Volo per Conakry|Volo con scalo (via Parigi, Bruxelles o Casablanca).|",
               "alloggio|Hotel a Conakry||Conakry"
             ]
           },
           {
             "t": "Isole di Loos",
             "a": [
-              "traghetto|Trasferimento a Isole di Loos||Isole di Loos",
+              "traghetto|Trasferimento a Isole di Loos|Barca di circa 30 minuti.|Isole di Loos",
               "alloggio|Hotel a Kassa o Room||Isole di Loos",
               "attivita|Spiagge||Isole di Loos"
             ]
@@ -883,9 +923,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-maggio; piogge da giugno a ottobre. Febbre gialla: vaccino richiesto o consigliato (verificare); profilassi antimalarica da valutare col medico.",
+          "Consultare Viaggiare Sicuri prima di vendere."
         ]
       },
       {
@@ -897,14 +941,14 @@
           {
             "t": "Arrivo a Conakry",
             "a": [
-              "volo|Volo per Conakry||",
+              "volo|Volo per Conakry|Volo con scalo (via Parigi, Bruxelles o Casablanca).|",
               "alloggio|Hotel a Conakry||Conakry"
             ]
           },
           {
             "t": "Kindia",
             "a": [
-              "transfer|Trasferimento a Kindia||Kindia",
+              "transfer|Trasferimento a Kindia|Circa 3 ore.|Kindia",
               "alloggio|Hotel a Kindia||Kindia",
               "attivita|Cascata Voile de la Mariée||Kindia"
             ]
@@ -912,7 +956,7 @@
           {
             "t": "Dalaba",
             "a": [
-              "transfer|Trasferimento a Dalaba||Dalaba",
+              "transfer|Trasferimento a Dalaba|Circa 4 ore.|Dalaba",
               "alloggio|Hotel a Dalaba||Dalaba"
             ]
           },
@@ -925,7 +969,7 @@
           {
             "t": "Labé",
             "a": [
-              "transfer|Trasferimento a Labé||Labé",
+              "transfer|Trasferimento a Labé|Circa 2 ore.|Labé",
               "alloggio|Hotel a Labé||Labé",
               "attivita|Mercato||Labé"
             ]
@@ -939,7 +983,7 @@
           {
             "t": "Doucki",
             "a": [
-              "transfer|Trasferimento a Doucki||Doucki",
+              "transfer|Trasferimento a Doucki|Circa 1 ora e mezza.|Doucki",
               "alloggio|Campement di Doucki||Doucki"
             ]
           },
@@ -958,10 +1002,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 8-9 ore fino a Conakry: volo notturno.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-maggio; piogge da giugno a ottobre. Febbre gialla: vaccino richiesto o consigliato (verificare); profilassi antimalarica da valutare col medico.",
+          "Consultare Viaggiare Sicuri prima di vendere.",
+          "Visto obbligatorio (e-visa)."
         ]
       }
     ],
@@ -1019,7 +1068,7 @@
           {
             "t": "Arrivo a Freetown",
             "a": [
-              "volo|Volo per Freetown||",
+              "volo|Volo per Freetown|Volo con scalo per Lungi, poi water taxi di circa 30 minuti fino a Freetown.|",
               "alloggio|Hotel a Freetown||Freetown",
               "attivita|Albero del Cotone e mercato||Freetown"
             ]
@@ -1033,7 +1082,7 @@
           {
             "t": "Penisola",
             "a": [
-              "transfer|Trasferimento a Penisola||Penisola",
+              "transfer|Trasferimento a Penisola|Circa 1 ora.|Penisola",
               "alloggio|Hotel sulla spiaggia||Penisola",
               "attivita|River No. 2||Penisola"
             ]
@@ -1047,13 +1096,13 @@
           {
             "t": "Banana Islands",
             "a": [
-              "traghetto|Banana Islands in giornata||Banana Islands"
+              "traghetto|Banana Islands in giornata|Barca di circa 30 minuti da Kent.|Banana Islands"
             ]
           },
           {
             "t": "Tiwai",
             "a": [
-              "transfer|Trasferimento a Tiwai||Tiwai",
+              "transfer|Trasferimento a Tiwai|Circa 6 ore: giornata di viaggio.|Tiwai",
               "alloggio|Campo sull'isola||Tiwai",
               "attivita|Barca sul fiume Moa||Tiwai"
             ]
@@ -1067,10 +1116,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 7 ore fino a Freetown e water taxi per l'aeroporto: volo notturno.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-maggio; piogge da giugno a ottobre. Febbre gialla: vaccino richiesto o consigliato (verificare); profilassi antimalarica da valutare col medico.",
+          "Visto online prima della partenza."
         ]
       },
       {
@@ -1082,7 +1135,7 @@
           {
             "t": "Arrivo a Freetown",
             "a": [
-              "volo|Volo per Freetown||",
+              "volo|Volo per Freetown|Volo con scalo per Lungi, poi water taxi di circa 30 minuti.|",
               "alloggio|Hotel a Freetown||Freetown",
               "attivita|Tacugama||Freetown"
             ]
@@ -1090,7 +1143,7 @@
           {
             "t": "Banana Islands",
             "a": [
-              "traghetto|Trasferimento a Banana Islands||Banana Islands",
+              "traghetto|Trasferimento a Banana Islands|Circa 1 ora fino a Kent, poi barca di 30 minuti.|Banana Islands",
               "alloggio|Lodge sulle isole||Banana Islands",
               "attivita|Spiaggia||Banana Islands"
             ]
@@ -1117,10 +1170,13 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 1 ora e water taxi per l'aeroporto.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-maggio; piogge da giugno a ottobre. Febbre gialla: vaccino richiesto o consigliato (verificare); profilassi antimalarica da valutare col medico."
         ]
       },
       {
@@ -1132,7 +1188,7 @@
           {
             "t": "Arrivo a Freetown",
             "a": [
-              "volo|Volo per Freetown||",
+              "volo|Volo per Freetown|Volo con scalo per Lungi, poi water taxi di circa 30 minuti.|",
               "alloggio|Hotel a Freetown||Freetown"
             ]
           },
@@ -1145,7 +1201,7 @@
           {
             "t": "Tiwai",
             "a": [
-              "transfer|Trasferimento a Tiwai||Tiwai",
+              "transfer|Trasferimento a Tiwai|Circa 6 ore.|Tiwai",
               "alloggio|Campo||Tiwai",
               "attivita|Fiume Moa||Tiwai"
             ]
@@ -1159,7 +1215,7 @@
           {
             "t": "Gola",
             "a": [
-              "transfer|Trasferimento a Gola||Gola",
+              "transfer|Trasferimento a Gola|Circa 3 ore.|Gola",
               "alloggio|Lodge nel parco||Gola"
             ]
           },
@@ -1178,7 +1234,7 @@
           {
             "t": "Freetown",
             "a": [
-              "transfer|Trasferimento a Freetown||Freetown",
+              "transfer|Trasferimento a Freetown|Circa 7-8 ore: giornata di viaggio.|Freetown",
               "alloggio|Hotel a Freetown||Freetown"
             ]
           },
@@ -1186,9 +1242,12 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-maggio; piogge da giugno a ottobre. Febbre gialla: vaccino richiesto o consigliato (verificare); profilassi antimalarica da valutare col medico."
         ]
       }
     ],
@@ -1241,7 +1300,7 @@
           {
             "t": "Arrivo a Monrovia",
             "a": [
-              "volo|Volo per Monrovia||",
+              "volo|Volo per Monrovia|Volo con scalo (via Bruxelles, Casablanca o Addis Abeba).|",
               "alloggio|Hotel a Monrovia||Monrovia",
               "attivita|Providence Island||Monrovia"
             ]
@@ -1255,7 +1314,7 @@
           {
             "t": "Robertsport",
             "a": [
-              "transfer|Trasferimento a Robertsport||Robertsport",
+              "transfer|Trasferimento a Robertsport|Circa 2 ore.|Robertsport",
               "alloggio|Lodge sulla spiaggia||Robertsport",
               "attivita|Spiaggia||Robertsport"
             ]
@@ -1275,10 +1334,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 3 ore fino all'aeroporto.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-maggio; piogge da giugno a ottobre. Febbre gialla: vaccino richiesto o consigliato (verificare); profilassi antimalarica da valutare col medico.",
+          "Consultare Viaggiare Sicuri prima di vendere.",
+          "Visto obbligatorio."
         ]
       },
       {
@@ -1290,14 +1354,14 @@
           {
             "t": "Arrivo a Monrovia",
             "a": [
-              "volo|Volo per Monrovia||",
+              "volo|Volo per Monrovia|Volo con scalo (via Bruxelles, Casablanca o Addis Abeba).|",
               "alloggio|Hotel a Monrovia||Monrovia"
             ]
           },
           {
             "t": "Robertsport",
             "a": [
-              "transfer|Trasferimento a Robertsport||Robertsport",
+              "transfer|Trasferimento a Robertsport|Circa 2 ore.|Robertsport",
               "alloggio|Lodge per surfisti||Robertsport",
               "attivita|Onde di Cotton Trees||Robertsport"
             ]
@@ -1323,10 +1387,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 3 ore fino all'aeroporto.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-maggio; piogge da giugno a ottobre. Febbre gialla: vaccino richiesto o consigliato (verificare); profilassi antimalarica da valutare col medico.",
+          "Onde migliori circa da aprile a ottobre (stagione delle piogge)."
         ]
       },
       {
@@ -1338,7 +1406,7 @@
           {
             "t": "Arrivo a Monrovia",
             "a": [
-              "volo|Volo per Monrovia||",
+              "volo|Volo per Monrovia|Volo con scalo (via Bruxelles, Casablanca o Addis Abeba).|",
               "alloggio|Hotel a Monrovia||Monrovia"
             ]
           },
@@ -1351,7 +1419,7 @@
           {
             "t": "Robertsport",
             "a": [
-              "transfer|Trasferimento a Robertsport||Robertsport",
+              "transfer|Trasferimento a Robertsport|Circa 2 ore.|Robertsport",
               "alloggio|Lodge||Robertsport",
               "attivita|Spiaggia||Robertsport"
             ]
@@ -1365,7 +1433,7 @@
           {
             "t": "Freetown",
             "a": [
-              "transfer|Trasferimento a Freetown||Freetown",
+              "transfer|Trasferimento a Freetown|Circa 8-10 ore con la frontiera di Bo Waterside: giornata di viaggio.|Freetown",
               "alloggio|Hotel a Freetown||Freetown",
               "attivita|Frontiera di Bo Waterside||Freetown"
             ]
@@ -1385,7 +1453,7 @@
           {
             "t": "Banana Islands",
             "a": [
-              "traghetto|Trasferimento a Banana Islands||Banana Islands",
+              "traghetto|Trasferimento a Banana Islands|Circa 1 ora e barca di 30 minuti.|Banana Islands",
               "alloggio|Lodge||Banana Islands"
             ]
           },
@@ -1398,7 +1466,7 @@
           {
             "t": "Tiwai",
             "a": [
-              "transfer|Trasferimento a Tiwai||Tiwai",
+              "transfer|Trasferimento a Tiwai|Circa 6 ore.|Tiwai",
               "alloggio|Campo||Tiwai"
             ]
           },
@@ -1411,10 +1479,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 7 ore fino a Freetown e water taxi per l'aeroporto: volo notturno.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-maggio; piogge da giugno a ottobre. Febbre gialla: vaccino richiesto o consigliato (verificare); profilassi antimalarica da valutare col medico.",
+          "Consultare Viaggiare Sicuri prima di vendere.",
+          "Due visti: Liberia e Sierra Leone."
         ]
       }
     ],
@@ -1472,7 +1545,7 @@
           {
             "t": "Arrivo a Abidjan",
             "a": [
-              "volo|Volo per Abidjan||",
+              "volo|Volo per Abidjan|Volo con scalo (o diretto Air France via Parigi).|",
               "alloggio|Hotel al Plateau||Abidjan",
               "attivita|Cattedrale di Saint-Paul||Abidjan"
             ]
@@ -1486,7 +1559,7 @@
           {
             "t": "Grand-Bassam",
             "a": [
-              "transfer|Trasferimento a Grand-Bassam||Grand-Bassam",
+              "transfer|Trasferimento a Grand-Bassam|Circa 45 minuti.|Grand-Bassam",
               "alloggio|Hotel sulla spiaggia||Grand-Bassam",
               "attivita|Città coloniale UNESCO||Grand-Bassam"
             ]
@@ -1494,7 +1567,7 @@
           {
             "t": "Yamoussoukro",
             "a": [
-              "transfer|Trasferimento a Yamoussoukro||Yamoussoukro",
+              "transfer|Trasferimento a Yamoussoukro|Circa 3 ore e mezza.|Yamoussoukro",
               "alloggio|Hotel a Yamoussoukro||Yamoussoukro",
               "attivita|Basilica di Nostra Signora della Pace||Yamoussoukro"
             ]
@@ -1502,7 +1575,7 @@
           {
             "t": "Assinie",
             "a": [
-              "transfer|Trasferimento a Assinie||Assinie",
+              "transfer|Trasferimento a Assinie|Circa 4 ore.|Assinie",
               "alloggio|Resort ad Assinie||Assinie",
               "attivita|Laguna||Assinie"
             ]
@@ -1516,10 +1589,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 1 ora e mezza.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-maggio; piogge da giugno a ottobre. Febbre gialla: vaccino richiesto o consigliato (verificare); profilassi antimalarica da valutare col medico.",
+          "E-visa online prima della partenza."
         ]
       },
       {
@@ -1531,7 +1608,7 @@
           {
             "t": "Arrivo a Abidjan",
             "a": [
-              "volo|Volo per Abidjan||",
+              "volo|Volo per Abidjan|Volo con scalo (o diretto Air France via Parigi).|",
               "alloggio|Hotel ad Abidjan||Abidjan"
             ]
           },
@@ -1544,7 +1621,7 @@
           {
             "t": "Assinie",
             "a": [
-              "transfer|Trasferimento a Assinie||Assinie",
+              "transfer|Trasferimento a Assinie|Circa 1 ora e mezza.|Assinie",
               "alloggio|Resort ad Assinie||Assinie",
               "attivita|Spiaggia||Assinie"
             ]
@@ -1564,10 +1641,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 1 ora e mezza.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-maggio; piogge da giugno a ottobre. Febbre gialla: vaccino richiesto o consigliato (verificare); profilassi antimalarica da valutare col medico.",
+          "E-visa online."
         ]
       },
       {
@@ -1579,14 +1660,14 @@
           {
             "t": "Arrivo a Abidjan",
             "a": [
-              "volo|Volo per Abidjan||",
+              "volo|Volo per Abidjan|Volo con scalo (o diretto Air France via Parigi).|",
               "alloggio|Hotel ad Abidjan||Abidjan"
             ]
           },
           {
             "t": "Yamoussoukro",
             "a": [
-              "transfer|Trasferimento a Yamoussoukro||Yamoussoukro",
+              "transfer|Trasferimento a Yamoussoukro|Circa 3 ore.|Yamoussoukro",
               "alloggio|Hotel||Yamoussoukro",
               "attivita|Basilica||Yamoussoukro"
             ]
@@ -1594,7 +1675,7 @@
           {
             "t": "Man",
             "a": [
-              "transfer|Trasferimento a Man||Man",
+              "transfer|Trasferimento a Man|Circa 5 ore.|Man",
               "alloggio|Hotel a Man||Man",
               "attivita|Cascata di Man||Man"
             ]
@@ -1614,7 +1695,7 @@
           {
             "t": "Taï",
             "a": [
-              "transfer|Trasferimento a Taï||Taï",
+              "transfer|Trasferimento a Taï|Circa 5-6 ore.|Taï",
               "alloggio|Ecolodge||Taï",
               "attivita|Foresta di Taï||Taï"
             ]
@@ -1634,10 +1715,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 3 ore fino a San Pedro e volo per Abidjan (circa 1 ora), oppure circa 10 ore di strada.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-maggio; piogge da giugno a ottobre. Febbre gialla: vaccino richiesto o consigliato (verificare); profilassi antimalarica da valutare col medico.",
+          "Consultare Viaggiare Sicuri prima di vendere.",
+          "Scimpanzé di Taï con il progetto di ecoturismo del parco, da prenotare."
         ]
       }
     ],
@@ -1711,7 +1797,7 @@
           {
             "t": "Arrivo a Accra",
             "a": [
-              "volo|Volo per Accra||",
+              "volo|Volo per Accra|Volo con scalo (via Bruxelles, Amsterdam, Istanbul o Casablanca).|",
               "alloggio|Hotel ad Accra||Accra",
               "attivita|Jamestown e Makola||Accra"
             ]
@@ -1725,7 +1811,7 @@
           {
             "t": "Cape Coast",
             "a": [
-              "transfer|Trasferimento a Cape Coast||Cape Coast",
+              "transfer|Trasferimento a Cape Coast|Circa 3 ore.|Cape Coast",
               "alloggio|Hotel sulla spiaggia||Cape Coast",
               "attivita|Castello di Cape Coast||Cape Coast"
             ]
@@ -1740,7 +1826,7 @@
             "t": "Kakum e Kumasi",
             "a": [
               "attivita|Ponti sospesi di Kakum||Kakum",
-              "transfer|Trasferimento a Kumasi||Kumasi",
+              "transfer|Trasferimento a Kumasi|Circa 4 ore da Kakum.|Kumasi",
               "alloggio|Hotel a Kumasi||Kumasi"
             ]
           },
@@ -1753,7 +1839,7 @@
           {
             "t": "Mole",
             "a": [
-              "transfer|Trasferimento a Mole||Mole",
+              "transfer|Trasferimento a Mole|Circa 6-7 ore su strada; in alternativa volo Kumasi-Tamale e 2 ore e mezza di strada.|Mole",
               "alloggio|Mole Motel||Mole",
               "attivita|Elefanti al tramonto||Mole"
             ]
@@ -1767,10 +1853,15 @@
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo per Accra||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo per Accra|Circa 2 ore e mezza fino a Tamale, poi volo di circa 1 ora per Accra.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-marzo; piogge da aprile a ottobre (al nord da giugno a settembre). Febbre gialla: vaccino richiesto (verificare); profilassi antimalarica da valutare col medico.",
+          "Visto obbligatorio per gli italiani (verificare modalità ed e-visa).",
+          "Mole: animali più facili da vedere in stagione secca (dicembre-aprile)."
         ]
       },
       {
@@ -1782,7 +1873,7 @@
           {
             "t": "Arrivo a Accra",
             "a": [
-              "volo|Volo per Accra||",
+              "volo|Volo per Accra|Volo con scalo (via Bruxelles, Amsterdam, Istanbul o Casablanca).|",
               "alloggio|Hotel ad Accra||Accra"
             ]
           },
@@ -1795,7 +1886,7 @@
           {
             "t": "Akosombo",
             "a": [
-              "transfer|Trasferimento a Akosombo||Akosombo",
+              "transfer|Trasferimento a Akosombo|Circa 2 ore.|Akosombo",
               "alloggio|Hotel sul lago Volta||Akosombo",
               "attivita|Diga||Akosombo"
             ]
@@ -1809,7 +1900,7 @@
           {
             "t": "Wli",
             "a": [
-              "transfer|Trasferimento a Wli||Wli",
+              "transfer|Trasferimento a Wli|Circa 3 ore.|Wli",
               "alloggio|Lodge||Wli",
               "attivita|Cascate di Wli||Wli"
             ]
@@ -1817,10 +1908,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 4-5 ore da Wli all'aeroporto di Accra: volo serale.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-marzo; piogge da aprile a ottobre (al nord da giugno a settembre). Febbre gialla: vaccino richiesto (verificare); profilassi antimalarica da valutare col medico.",
+          "Visto obbligatorio per gli italiani (verificare modalità ed e-visa)."
         ]
       },
       {
@@ -1832,7 +1927,7 @@
           {
             "t": "Arrivo a Accra",
             "a": [
-              "volo|Volo per Accra||",
+              "volo|Volo per Accra|Volo con scalo (via Bruxelles, Amsterdam, Istanbul o Casablanca).|",
               "alloggio|Hotel ad Accra||Accra"
             ]
           },
@@ -1845,7 +1940,7 @@
           {
             "t": "Cape Coast",
             "a": [
-              "transfer|Trasferimento a Cape Coast||Cape Coast",
+              "transfer|Trasferimento a Cape Coast|Circa 3 ore.|Cape Coast",
               "alloggio|Hotel||Cape Coast",
               "attivita|Castello||Cape Coast"
             ]
@@ -1859,7 +1954,7 @@
           {
             "t": "Kumasi",
             "a": [
-              "transfer|Trasferimento a Kumasi||Kumasi",
+              "transfer|Trasferimento a Kumasi|Circa 4 ore, con sosta a Kakum.|Kumasi",
               "alloggio|Hotel a Kumasi||Kumasi"
             ]
           },
@@ -1872,7 +1967,7 @@
           {
             "t": "Hohoe",
             "a": [
-              "transfer|Trasferimento a Hohoe||Hohoe",
+              "transfer|Trasferimento a Hohoe|Circa 6-7 ore: giornata di viaggio.|Hohoe",
               "alloggio|Hotel||Hohoe",
               "attivita|Cascate di Wli||Hohoe"
             ]
@@ -1880,7 +1975,7 @@
           {
             "t": "Kpalimé",
             "a": [
-              "transfer|Trasferimento a Kpalimé||Kpalimé",
+              "transfer|Trasferimento a Kpalimé|Circa 1 ora e mezza con la frontiera.|Kpalimé",
               "alloggio|Hotel a Kpalimé||Kpalimé",
               "attivita|Frontiera||Kpalimé"
             ]
@@ -1894,7 +1989,7 @@
           {
             "t": "Lomé",
             "a": [
-              "transfer|Trasferimento a Lomé||Lomé",
+              "transfer|Trasferimento a Lomé|Circa 2 ore.|Lomé",
               "alloggio|Hotel a Lomé||Lomé",
               "attivita|Mercato dei feticci||Lomé"
             ]
@@ -1903,9 +1998,14 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-marzo; piogge da aprile a ottobre (al nord da giugno a settembre). Febbre gialla: vaccino richiesto (verificare); profilassi antimalarica da valutare col medico.",
+          "Visto obbligatorio per gli italiani (verificare modalità ed e-visa).",
+          "Arrivo ad Accra e partenza da Lomé: serve anche il visto del Togo."
         ]
       }
     ],
@@ -1963,7 +2063,7 @@
           {
             "t": "Arrivo a Lomé",
             "a": [
-              "volo|Volo per Lomé||",
+              "volo|Volo per Lomé|Volo con scalo (via Parigi, Bruxelles o Addis Abeba).|",
               "alloggio|Hotel a Lomé||Lomé",
               "attivita|Grande mercato||Lomé"
             ]
@@ -1977,7 +2077,7 @@
           {
             "t": "Kpalimé",
             "a": [
-              "transfer|Trasferimento a Kpalimé||Kpalimé",
+              "transfer|Trasferimento a Kpalimé|Circa 2 ore.|Kpalimé",
               "alloggio|Hotel a Kpalimé||Kpalimé",
               "attivita|Cascate di Kpimé||Kpalimé"
             ]
@@ -1991,7 +2091,7 @@
           {
             "t": "Koutammakou",
             "a": [
-              "transfer|Trasferimento a Koutammakou||Koutammakou",
+              "transfer|Trasferimento a Koutammakou|Circa 7-8 ore: giornata di viaggio.|Koutammakou",
               "alloggio|Guesthouse||Koutammakou",
               "attivita|Case Tamberma UNESCO||Koutammakou"
             ]
@@ -2005,7 +2105,7 @@
           {
             "t": "Natitingou",
             "a": [
-              "transfer|Trasferimento a Natitingou||Natitingou",
+              "transfer|Trasferimento a Natitingou|Circa 1 ora e mezza con la frontiera.|Natitingou",
               "alloggio|Hotel||Natitingou",
               "attivita|Frontiera del Benin||Natitingou"
             ]
@@ -2019,7 +2119,7 @@
           {
             "t": "Cotonou",
             "a": [
-              "volo|Trasferimento a Cotonou||Cotonou",
+              "transfer|Trasferimento a Cotonou|Circa 8-9 ore su strada: giornata di viaggio (voli interni non regolari).|Cotonou",
               "alloggio|Hotel a Cotonou||Cotonou"
             ]
           },
@@ -2027,9 +2127,15 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-marzo; piogge da aprile a ottobre (al nord da giugno a settembre). Febbre gialla: vaccino richiesto (verificare); profilassi antimalarica da valutare col medico.",
+          "Visto obbligatorio per gli italiani (verificare modalità ed e-visa).",
+          "Consultare Viaggiare Sicuri prima di vendere.",
+          "Nord del Benin: parchi Pendjari e W e zone di confine sconsigliati (verificare). Serve anche il visto del Benin."
         ]
       },
       {
@@ -2041,7 +2147,7 @@
           {
             "t": "Arrivo a Lomé",
             "a": [
-              "volo|Volo per Lomé||",
+              "volo|Volo per Lomé|Volo con scalo (via Parigi, Bruxelles o Addis Abeba).|",
               "alloggio|Hotel a Lomé||Lomé",
               "attivita|Grande mercato||Lomé"
             ]
@@ -2055,7 +2161,7 @@
           {
             "t": "Kpalimé",
             "a": [
-              "transfer|Trasferimento a Kpalimé||Kpalimé",
+              "transfer|Trasferimento a Kpalimé|Circa 2 ore.|Kpalimé",
               "alloggio|Hotel||Kpalimé",
               "attivita|Colline del caffè||Kpalimé"
             ]
@@ -2069,22 +2175,26 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 2 ore fino all'aeroporto di Lomé.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-marzo; piogge da aprile a ottobre (al nord da giugno a settembre). Febbre gialla: vaccino richiesto (verificare); profilassi antimalarica da valutare col medico.",
+          "Visto obbligatorio per gli italiani (verificare modalità ed e-visa)."
         ]
       },
       {
         "title": "Togo, Benin e Ghana",
         "days": 13,
-        "route": "Accra (2) → Cape Coast (2) → Lomé (1) → Kpalimé (2) → Abomey (1) → Ouidah (2) → Cotonou (1)",
+        "route": "Accra (2) → Cape Coast (2) → Lomé (1) → Kpalimé (2) → Abomey (1) → Ouidah (2) → Cotonou (2)",
         "description": "Golfo di Guinea in tre paesi via terra.",
         "plan": [
           {
             "t": "Arrivo a Accra",
             "a": [
-              "volo|Volo per Accra||",
+              "volo|Volo per Accra|Volo con scalo (via Bruxelles, Amsterdam, Istanbul o Casablanca).|",
               "alloggio|Hotel ad Accra||Accra"
             ]
           },
@@ -2097,7 +2207,7 @@
           {
             "t": "Cape Coast",
             "a": [
-              "transfer|Trasferimento a Cape Coast||Cape Coast",
+              "transfer|Trasferimento a Cape Coast|Circa 3 ore.|Cape Coast",
               "alloggio|Hotel||Cape Coast",
               "attivita|Castello||Cape Coast"
             ]
@@ -2111,7 +2221,7 @@
           {
             "t": "Lomé",
             "a": [
-              "transfer|Trasferimento a Lomé||Lomé",
+              "transfer|Trasferimento a Lomé|Circa 6 ore con la frontiera di Aflao: giornata di viaggio.|Lomé",
               "alloggio|Hotel a Lomé||Lomé",
               "attivita|Frontiera di Aflao||Lomé"
             ]
@@ -2119,7 +2229,7 @@
           {
             "t": "Kpalimé",
             "a": [
-              "transfer|Trasferimento a Kpalimé||Kpalimé",
+              "transfer|Trasferimento a Kpalimé|Circa 2 ore.|Kpalimé",
               "alloggio|Hotel||Kpalimé",
               "attivita|Colline||Kpalimé"
             ]
@@ -2133,7 +2243,7 @@
           {
             "t": "Abomey",
             "a": [
-              "transfer|Trasferimento a Abomey||Abomey",
+              "transfer|Trasferimento a Abomey|Circa 5-6 ore con la frontiera del Benin.|Abomey",
               "alloggio|Hotel ad Abomey||Abomey",
               "attivita|Palazzi reali UNESCO||Abomey"
             ]
@@ -2141,7 +2251,7 @@
           {
             "t": "Ouidah",
             "a": [
-              "transfer|Trasferimento a Ouidah||Ouidah",
+              "transfer|Trasferimento a Ouidah|Circa 2 ore.|Ouidah",
               "alloggio|Hotel a Ouidah||Ouidah",
               "attivita|Tempio dei Pitoni||Ouidah"
             ]
@@ -2155,7 +2265,7 @@
           {
             "t": "Cotonou",
             "a": [
-              "transfer|Trasferimento a Cotonou||Cotonou",
+              "transfer|Trasferimento a Cotonou|Circa 1 ora.|Cotonou",
               "alloggio|Hotel||Cotonou",
               "attivita|Ganvié||Cotonou"
             ]
@@ -2163,16 +2273,20 @@
           {
             "t": "Cotonou",
             "a": [
-              "attivita|Ganvié su palafitte||Ganvié"
+              "attivita|Porto-Novo e Museo Honmè|Circa 1 ora da Cotonou.|Porto-Novo"
             ]
           },
           {
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-marzo; piogge da aprile a ottobre (al nord da giugno a settembre). Febbre gialla: vaccino richiesto (verificare); profilassi antimalarica da valutare col medico.",
+          "Servono tre visti: Ghana, Togo e Benin (verificare un eventuale visto unico)."
         ]
       }
     ],
@@ -2231,7 +2345,7 @@
           {
             "t": "Arrivo a Cotonou",
             "a": [
-              "volo|Volo per Cotonou||",
+              "volo|Volo per Cotonou|Volo con scalo (via Parigi, Bruxelles o Addis Abeba).|",
               "alloggio|Hotel a Cotonou||Cotonou",
               "attivita|Mercato di Dantokpa||Cotonou"
             ]
@@ -2239,7 +2353,7 @@
           {
             "t": "Ouidah",
             "a": [
-              "transfer|Trasferimento a Ouidah||Ouidah",
+              "transfer|Trasferimento a Ouidah|Circa 1 ora.|Ouidah",
               "alloggio|Hotel a Ouidah||Ouidah",
               "attivita|Tempio dei Pitoni e Foresta sacra||Ouidah"
             ]
@@ -2253,13 +2367,14 @@
           {
             "t": "Ganvié",
             "a": [
-              "traghetto|Ganvié, la Venezia d'Africa||Ganvié"
+              "traghetto|Ganvié, la Venezia d'Africa|Circa 1 ora fino all'imbarco di Abomey-Calavi, poi 30-40 minuti in piroga.|Ganvié",
+              "alloggio|Alloggio semplice su palafitte a Ganvié|In alternativa si dorme a Cotonou.|Ganvié"
             ]
           },
           {
             "t": "Abomey",
             "a": [
-              "transfer|Trasferimento a Abomey||Abomey",
+              "transfer|Trasferimento a Abomey|Circa 2 ore e mezza.|Abomey",
               "alloggio|Hotel ad Abomey||Abomey",
               "attivita|Palazzi reali||Abomey"
             ]
@@ -2273,10 +2388,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 2 ore e mezza fino all'aeroporto di Cotonou.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-marzo; piogge da aprile a ottobre (al nord da giugno a settembre). Febbre gialla: vaccino richiesto (verificare); profilassi antimalarica da valutare col medico.",
+          "Visto obbligatorio per gli italiani (verificare modalità ed e-visa)."
         ]
       },
       {
@@ -2288,14 +2407,14 @@
           {
             "t": "Arrivo a Cotonou",
             "a": [
-              "volo|Volo per Cotonou||",
+              "volo|Volo per Cotonou|Volo con scalo (via Parigi, Bruxelles o Addis Abeba).|",
               "alloggio|Hotel a Cotonou||Cotonou"
             ]
           },
           {
             "t": "Ouidah",
             "a": [
-              "transfer|Trasferimento a Ouidah||Ouidah",
+              "transfer|Trasferimento a Ouidah|Circa 1 ora.|Ouidah",
               "alloggio|Hotel||Ouidah",
               "attivita|Tempio dei Pitoni||Ouidah"
             ]
@@ -2303,7 +2422,7 @@
           {
             "t": "Abomey",
             "a": [
-              "transfer|Trasferimento a Abomey||Abomey",
+              "transfer|Trasferimento a Abomey|Circa 2 ore.|Abomey",
               "alloggio|Hotel||Abomey",
               "attivita|Palazzi reali||Abomey"
             ]
@@ -2311,7 +2430,7 @@
           {
             "t": "Natitingou",
             "a": [
-              "transfer|Trasferimento a Natitingou||Natitingou",
+              "transfer|Trasferimento a Natitingou|Circa 6-7 ore: giornata di viaggio.|Natitingou",
               "alloggio|Hotel||Natitingou",
               "attivita|Tata Somba||Natitingou"
             ]
@@ -2325,7 +2444,7 @@
           {
             "t": "Koutammakou",
             "a": [
-              "transfer|Trasferimento a Koutammakou||Koutammakou",
+              "transfer|Trasferimento a Koutammakou|Circa 1 ora e mezza con la frontiera del Togo.|Koutammakou",
               "alloggio|Guesthouse||Koutammakou",
               "attivita|Case Tamberma||Koutammakou"
             ]
@@ -2333,7 +2452,7 @@
           {
             "t": "Kpalimé",
             "a": [
-              "transfer|Trasferimento a Kpalimé||Kpalimé",
+              "transfer|Trasferimento a Kpalimé|Circa 7-8 ore: giornata di viaggio.|Kpalimé",
               "alloggio|Hotel||Kpalimé"
             ]
           },
@@ -2346,7 +2465,7 @@
           {
             "t": "Lomé",
             "a": [
-              "transfer|Trasferimento a Lomé||Lomé",
+              "transfer|Trasferimento a Lomé|Circa 2 ore.|Lomé",
               "alloggio|Hotel a Lomé||Lomé",
               "attivita|Mercato dei feticci||Lomé"
             ]
@@ -2355,28 +2474,34 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-marzo; piogge da aprile a ottobre (al nord da giugno a settembre). Febbre gialla: vaccino richiesto (verificare); profilassi antimalarica da valutare col medico.",
+          "Visto obbligatorio per gli italiani (verificare modalità ed e-visa).",
+          "Consultare Viaggiare Sicuri prima di vendere.",
+          "Nord del Benin: parchi Pendjari e W e zone di confine sconsigliati (verificare). Arrivo a Cotonou, partenza da Lomé: serve anche il visto del Togo."
         ]
       },
       {
         "title": "Festival del vudù",
         "days": 6,
-        "route": "Cotonou (1) → Ouidah (3, festival del 10 gennaio) → Porto-Novo (1)",
+        "route": "Cotonou (1) → Ouidah (3) → Porto-Novo (1)",
         "description": "Partenza a data fissa per il festival nazionale del vudù, con visita al Tempio dei Pitoni e alla Porta del Non Ritorno.",
         "plan": [
           {
             "t": "Arrivo a Cotonou",
             "a": [
-              "volo|Volo per Cotonou||",
+              "volo|Volo per Cotonou|Volo con scalo (via Parigi, Bruxelles o Addis Abeba).|",
               "alloggio|Hotel a Cotonou||Cotonou"
             ]
           },
           {
             "t": "Ouidah",
             "a": [
-              "transfer|Trasferimento a Ouidah||Ouidah",
+              "transfer|Trasferimento a Ouidah|Circa 1 ora.|Ouidah",
               "alloggio|Hotel a Ouidah||Ouidah",
               "attivita|Tempio dei Pitoni||Ouidah"
             ]
@@ -2396,7 +2521,7 @@
           {
             "t": "Porto-Novo",
             "a": [
-              "transfer|Trasferimento a Porto-Novo||Porto-Novo",
+              "transfer|Trasferimento a Porto-Novo|Circa 1 ora e mezza.|Porto-Novo",
               "alloggio|Hotel a Porto-Novo||Porto-Novo",
               "attivita|Museo Honmè||Porto-Novo"
             ]
@@ -2404,10 +2529,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 1 ora fino all'aeroporto di Cotonou.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca novembre-marzo; piogge da aprile a ottobre (al nord da giugno a settembre). Febbre gialla: vaccino richiesto (verificare); profilassi antimalarica da valutare col medico.",
+          "Visto obbligatorio per gli italiani (verificare modalità ed e-visa).",
+          "Festa del vudù (Vodun Days) intorno al 10 gennaio: date esatte da verificare ogni anno; hotel di Ouidah da prenotare con molto anticipo."
         ]
       }
     ],
@@ -2466,7 +2596,7 @@
           {
             "t": "Arrivo a Lagos",
             "a": [
-              "volo|Volo per Lagos||",
+              "volo|Volo per Lagos|Volo con scalo (via Parigi, Francoforte, Istanbul o Casablanca).|",
               "alloggio|Hotel a Victoria Island||Lagos",
               "attivita|Lekki Conservation Centre||Lagos"
             ]
@@ -2486,7 +2616,7 @@
           {
             "t": "Osogbo",
             "a": [
-              "transfer|Trasferimento a Osogbo||Osogbo",
+              "transfer|Trasferimento a Osogbo|Circa 4 ore, traffico di Lagos permettendo.|Osogbo",
               "alloggio|Hotel a Osogbo||Osogbo",
               "attivita|Foresta sacra di Osun UNESCO||Osogbo"
             ]
@@ -2494,10 +2624,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 4-5 ore fino all'aeroporto di Lagos: partire presto.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Visto obbligatorio per gli italiani (verificare modalità ed e-visa).",
+          "Consultare Viaggiare Sicuri prima di vendere.",
+          "Muoversi solo con guida e autista locali. Festival di Osun ad agosto."
         ]
       },
       {
@@ -2509,7 +2644,7 @@
           {
             "t": "Arrivo a Lagos",
             "a": [
-              "volo|Volo per Lagos||",
+              "volo|Volo per Lagos|Volo con scalo (via Parigi, Francoforte, Istanbul o Casablanca).|",
               "alloggio|Hotel a Victoria Island||Lagos",
               "attivita|Lekki||Lagos"
             ]
@@ -2523,10 +2658,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Calcolare molto margine per il traffico verso l'aeroporto.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Visto obbligatorio per gli italiani (verificare modalità ed e-visa).",
+          "Consultare Viaggiare Sicuri prima di vendere."
         ]
       },
       {
@@ -2538,7 +2677,7 @@
           {
             "t": "Arrivo a Lagos",
             "a": [
-              "volo|Volo per Lagos||",
+              "volo|Volo per Lagos|Volo con scalo (via Parigi, Francoforte, Istanbul o Casablanca).|",
               "alloggio|Hotel a Lagos||Lagos"
             ]
           },
@@ -2551,7 +2690,7 @@
           {
             "t": "Abeokuta",
             "a": [
-              "transfer|Trasferimento a Abeokuta||Abeokuta",
+              "transfer|Trasferimento a Abeokuta|Circa 2 ore.|Abeokuta",
               "alloggio|Hotel||Abeokuta",
               "attivita|Roccia di Olumo||Abeokuta"
             ]
@@ -2559,7 +2698,7 @@
           {
             "t": "Osogbo",
             "a": [
-              "transfer|Trasferimento a Osogbo||Osogbo",
+              "transfer|Trasferimento a Osogbo|Circa 3 ore.|Osogbo",
               "alloggio|Hotel||Osogbo",
               "attivita|Foresta sacra di Osun||Osogbo"
             ]
@@ -2573,7 +2712,7 @@
           {
             "t": "Ibadan",
             "a": [
-              "transfer|Trasferimento a Ibadan||Ibadan",
+              "transfer|Trasferimento a Ibadan|Circa 1 ora e mezza.|Ibadan",
               "alloggio|Hotel||Ibadan",
               "attivita|Università e mercato||Ibadan"
             ]
@@ -2581,10 +2720,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 2-3 ore fino all'aeroporto di Lagos.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Visto obbligatorio per gli italiani (verificare modalità ed e-visa).",
+          "Consultare Viaggiare Sicuri prima di vendere.",
+          "Muoversi solo con guida e autista locali."
         ]
       }
     ],
@@ -2641,14 +2785,14 @@
           {
             "t": "Arrivo a Douala",
             "a": [
-              "volo|Volo per Douala||",
+              "volo|Volo per Douala|Volo con scalo (via Parigi, Bruxelles o Istanbul).|",
               "alloggio|Hotel a Douala||Douala"
             ]
           },
           {
             "t": "Kribi",
             "a": [
-              "transfer|Trasferimento a Kribi||Kribi",
+              "transfer|Trasferimento a Kribi|Circa 3 ore.|Kribi",
               "alloggio|Hotel sulla spiaggia||Kribi",
               "attivita|Cascate della Lobé sul mare||Kribi"
             ]
@@ -2668,7 +2812,7 @@
           {
             "t": "Foumban",
             "a": [
-              "transfer|Trasferimento a Foumban||Foumban",
+              "transfer|Trasferimento a Foumban|Circa 7-8 ore via Douala: giornata di viaggio.|Foumban",
               "alloggio|Hotel||Foumban",
               "attivita|Palazzo del sultano Bamoun||Foumban"
             ]
@@ -2682,7 +2826,7 @@
           {
             "t": "Yaoundé",
             "a": [
-              "transfer|Trasferimento a Yaoundé||Yaoundé",
+              "transfer|Trasferimento a Yaoundé|Circa 5-6 ore.|Yaoundé",
               "alloggio|Hotel a Yaoundé||Yaoundé",
               "attivita|Mont Fébé||Yaoundé"
             ]
@@ -2691,9 +2835,15 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Clima equatoriale: stagione secca principale giugno-settembre, breve pausa dicembre-febbraio. Febbre gialla: vaccino richiesto; profilassi antimalarica da valutare col medico.",
+          "Visto obbligatorio per gli italiani (verificare modalità ed e-visa).",
+          "Consultare Viaggiare Sicuri prima di vendere.",
+          "Evitare le regioni anglofone (Nord-Ovest e Sud-Ovest) e il nord."
         ]
       },
       {
@@ -2713,7 +2863,7 @@
           {
             "t": "Ngaoundéré",
             "a": [
-              "treno|Treno notturno per Ngaoundéré||Ngaoundéré",
+              "treno|Treno notturno per Ngaoundéré|Treno notturno di circa 15-16 ore.|Ngaoundéré",
               "alloggio|Hotel||Ngaoundéré"
             ]
           },
@@ -2766,6 +2916,10 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "NON PROPORRE per ora: Viaggiare Sicuri sconsiglia i viaggi nell'Estremo Nord (Rhumsiki, Waza) e nel Nord per terrorismo e rapimenti (verificare).",
+          "Clima equatoriale: stagione secca principale giugno-settembre, breve pausa dicembre-febbraio. Febbre gialla: vaccino richiesto; profilassi antimalarica da valutare col medico."
         ]
       },
       {
@@ -2784,7 +2938,7 @@
           {
             "t": "Limbe",
             "a": [
-              "transfer|Trasferimento a Limbe||Limbe",
+              "transfer|Trasferimento a Limbe|Circa 1 ora e mezza.|Limbe",
               "alloggio|Hotel a Limbe||Limbe",
               "attivita|Spiagge di sabbia nera||Limbe"
             ]
@@ -2798,7 +2952,7 @@
           {
             "t": "Buea",
             "a": [
-              "transfer|Trasferimento a Buea||Buea",
+              "transfer|Trasferimento a Buea|Circa 30 minuti.|Buea",
               "alloggio|Rifugio||Buea",
               "attivita|Inizio salita||Buea"
             ]
@@ -2822,6 +2976,10 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "NON PROPORRE per ora: Limbe e Buea sono nella regione Sud-Ovest (crisi anglofona), sconsigliata da Viaggiare Sicuri (verificare).",
+          "Monte Camerun: stagione migliore dicembre-febbraio."
         ]
       }
     ],
@@ -2922,7 +3080,7 @@
           {
             "t": "Arrivo a Malabo",
             "a": [
-              "volo|Volo per Malabo||",
+              "volo|Volo per Malabo|Volo con scalo (via Madrid, Parigi o Addis Abeba).|",
               "alloggio|Hotel a Malabo||Malabo",
               "attivita|Cattedrale||Malabo"
             ]
@@ -2936,7 +3094,7 @@
           {
             "t": "Ureka",
             "a": [
-              "transfer|Trasferimento a Ureka||Ureka",
+              "transfer|Trasferimento a Ureka|Circa 2 ore e mezza.|Ureka",
               "alloggio|Campo di ricerca||Ureka",
               "attivita|Spiaggia delle tartarughe||Ureka"
             ]
@@ -2950,7 +3108,7 @@
           {
             "t": "Pico Basilé",
             "a": [
-              "transfer|Trasferimento a Pico Basilé||Pico Basilé",
+              "transfer|Trasferimento a Pico Basilé|Circa 2 ore fino a Moka; vetta del Pico Basilé raggiungibile in auto (permessi da verificare).|Pico Basilé",
               "alloggio|Hotel a Moka||Pico Basilé",
               "attivita|Vetta||Pico Basilé"
             ]
@@ -2958,10 +3116,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 1 ora e mezza fino all'aeroporto di Malabo.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Visto obbligatorio per gli italiani (verificare modalità ed e-visa).",
+          "Ureka è tra i luoghi più piovosi d'Africa: tartarughe da novembre a febbraio, la stagione migliore.",
+          "Fotografie in pubblico limitate: chiedere sempre."
         ]
       },
       {
@@ -2973,7 +3136,7 @@
           {
             "t": "Arrivo a Malabo",
             "a": [
-              "volo|Volo per Malabo||",
+              "volo|Volo per Malabo|Volo con scalo (via Madrid, Parigi o Addis Abeba).|",
               "alloggio|Hotel a Malabo||Malabo"
             ]
           },
@@ -2986,7 +3149,7 @@
           {
             "t": "Ureka",
             "a": [
-              "transfer|Trasferimento a Ureka||Ureka",
+              "transfer|Trasferimento a Ureka|Circa 2 ore e mezza.|Ureka",
               "alloggio|Campo||Ureka",
               "attivita|Tartarughe||Ureka"
             ]
@@ -3000,10 +3163,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 2 ore e mezza fino all'aeroporto di Malabo.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Visto obbligatorio per gli italiani (verificare modalità ed e-visa).",
+          "Tartarughe da novembre a febbraio."
         ]
       },
       {
@@ -3015,7 +3182,7 @@
           {
             "t": "Arrivo a Bata",
             "a": [
-              "volo|Volo per Bata via Malabo||",
+              "volo|Volo per Bata via Malabo|Volo con scalo per Malabo, poi volo di circa 45 minuti per Bata.|",
               "alloggio|Hotel a Bata||Bata",
               "attivita|Lungomare||Bata"
             ]
@@ -3029,7 +3196,7 @@
           {
             "t": "Monte Alén",
             "a": [
-              "transfer|Trasferimento a Monte Alén||Monte Alén",
+              "transfer|Trasferimento a Monte Alén|Circa 3 ore.|Monte Alén",
               "alloggio|Lodge||Monte Alén",
               "attivita|Foresta||Monte Alén"
             ]
@@ -3043,7 +3210,7 @@
           {
             "t": "Mbini",
             "a": [
-              "transfer|Trasferimento a Mbini||Mbini",
+              "transfer|Trasferimento a Mbini|Circa 2 ore.|Mbini",
               "alloggio|Hotel||Mbini",
               "attivita|Estuario||Mbini"
             ]
@@ -3051,10 +3218,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 1 ora fino all'aeroporto di Bata.|",
+              "volo|Volo di rientro in Italia|Volo Bata-Malabo e coincidenza; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Visto obbligatorio per gli italiani (verificare modalità ed e-visa).",
+          "Clima equatoriale: stagione secca principale giugno-settembre, breve pausa dicembre-febbraio. Febbre gialla: vaccino richiesto; profilassi antimalarica da valutare col medico."
         ]
       }
     ],
@@ -3127,14 +3298,14 @@
           {
             "t": "Arrivo a Libreville",
             "a": [
-              "volo|Volo per Libreville||",
+              "volo|Volo per Libreville|Volo con scalo (via Parigi, Casablanca o Addis Abeba).|",
               "alloggio|Hotel a Libreville||Libreville"
             ]
           },
           {
             "t": "Lopé",
             "a": [
-              "treno|Treno Transgabonais per Lopé||Lopé",
+              "treno|Treno Transgabonais per Lopé|Treno Transgabonais di circa 5-7 ore (orari da verificare, ritardi frequenti).|Lopé",
               "alloggio|Lodge||Lopé"
             ]
           },
@@ -3153,7 +3324,7 @@
           {
             "t": "Loango",
             "a": [
-              "volo|Trasferimento a Loango||Loango",
+              "volo|Trasferimento a Loango|Treno per Libreville, volo per Port-Gentil o Omboué e barca per il lodge: di fatto una giornata intera (da verificare).|Loango",
               "alloggio|Lodge a Loango||Loango",
               "attivita|Laguna||Loango"
             ]
@@ -3185,10 +3356,16 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Barca e volo per Libreville, poi coincidenza.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Clima equatoriale: stagione secca principale giugno-settembre, breve pausa dicembre-febbraio. Febbre gialla: vaccino richiesto; profilassi antimalarica da valutare col medico.",
+          "Visto obbligatorio per gli italiani (verificare modalità ed e-visa).",
+          "Balene da luglio a settembre; elefanti sulla spiaggia soprattutto nella stagione delle piogge.",
+          "Lodge e voli interni da confermare con l'operatore locale prima di vendere."
         ]
       },
       {
@@ -3200,14 +3377,14 @@
           {
             "t": "Arrivo a Libreville",
             "a": [
-              "volo|Volo per Libreville||",
+              "volo|Volo per Libreville|Volo con scalo (via Parigi, Casablanca o Addis Abeba).|",
               "alloggio|Hotel||Libreville"
             ]
           },
           {
             "t": "Pongara",
             "a": [
-              "traghetto|Trasferimento a Pongara||Pongara",
+              "traghetto|Trasferimento a Pongara|Barca di circa 45 minuti dall'estuario di Libreville.|Pongara",
               "alloggio|Lodge||Pongara",
               "attivita|Spiaggia||Pongara"
             ]
@@ -3221,7 +3398,7 @@
           {
             "t": "Akanda",
             "a": [
-              "transfer|Trasferimento a Akanda||Akanda",
+              "transfer|Trasferimento a Akanda|Barca per Libreville e circa 1 ora di strada.|Akanda",
               "alloggio|Lodge||Akanda",
               "attivita|Mangrovie||Akanda"
             ]
@@ -3229,7 +3406,7 @@
           {
             "t": "Ivindo",
             "a": [
-              "volo|Trasferimento a Ivindo||Ivindo",
+              "volo|Trasferimento a Ivindo|Volo charter o circa 10 ore di strada fino a Makokou (da verificare).|Ivindo",
               "alloggio|Lodge||Ivindo",
               "attivita|Foresta||Ivindo"
             ]
@@ -3249,10 +3426,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Rientro a Libreville come all'andata, poi coincidenza.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Clima equatoriale: stagione secca principale giugno-settembre, breve pausa dicembre-febbraio. Febbre gialla: vaccino richiesto; profilassi antimalarica da valutare col medico.",
+          "Visto obbligatorio per gli italiani (verificare modalità ed e-visa).",
+          "Tartarughe liuto a Pongara da novembre a febbraio."
         ]
       },
       {
@@ -3264,14 +3446,14 @@
           {
             "t": "Arrivo a Libreville",
             "a": [
-              "volo|Volo per Libreville||",
+              "volo|Volo per Libreville|Volo con scalo (via Parigi, Casablanca o Addis Abeba).|",
               "alloggio|Hotel||Libreville"
             ]
           },
           {
             "t": "Loango",
             "a": [
-              "volo|Trasferimento a Loango||Loango",
+              "volo|Trasferimento a Loango|Volo di circa 45 minuti per Port-Gentil o Omboué, poi barca per il lodge.|Loango",
               "alloggio|Lodge a Loango||Loango",
               "attivita|Laguna||Loango"
             ]
@@ -3285,7 +3467,7 @@
           {
             "t": "Loango",
             "a": [
-              "traghetto|Balene e delfini||Loango"
+              "traghetto|Balene e delfini|Balene da luglio a settembre.|Loango"
             ]
           },
           {
@@ -3303,10 +3485,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Barca e volo per Libreville, poi coincidenza.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Clima equatoriale: stagione secca principale giugno-settembre, breve pausa dicembre-febbraio. Febbre gialla: vaccino richiesto; profilassi antimalarica da valutare col medico.",
+          "Visto obbligatorio per gli italiani (verificare modalità ed e-visa).",
+          "Lodge e voli interni da confermare con l'operatore locale prima di vendere."
         ]
       }
     ],
@@ -3364,14 +3551,14 @@
           {
             "t": "Arrivo a Brazzaville",
             "a": [
-              "volo|Volo per Brazzaville||",
+              "volo|Volo per Brazzaville|Volo con scalo (via Parigi, Casablanca o Addis Abeba).|",
               "alloggio|Hotel||Brazzaville"
             ]
           },
           {
             "t": "Odzala",
             "a": [
-              "volo|Trasferimento a Odzala||Odzala",
+              "volo|Trasferimento a Odzala|Volo charter di circa 2 ore fino al parco (operatore e giorni da verificare).|Odzala",
               "alloggio|Lodge a Odzala||Odzala",
               "attivita|Bai nella foresta||Odzala"
             ]
@@ -3410,9 +3597,14 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo charter per Brazzaville e coincidenza; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Clima equatoriale: stagione secca principale giugno-settembre, breve pausa dicembre-febbraio. Febbre gialla: vaccino richiesto; profilassi antimalarica da valutare col medico.",
+          "Visto obbligatorio per gli italiani (verificare modalità ed e-visa).",
+          "Gorilla: permessi limitati, prenotare con largo anticipo; età minima da verificare."
         ]
       },
       {
@@ -3424,7 +3616,7 @@
           {
             "t": "Arrivo a Brazzaville",
             "a": [
-              "volo|Volo per Brazzaville||",
+              "volo|Volo per Brazzaville|Volo con scalo (via Parigi, Casablanca o Addis Abeba).|",
               "alloggio|Hotel||Brazzaville",
               "attivita|Basilica di Sant'Anna||Brazzaville"
             ]
@@ -3438,7 +3630,7 @@
           {
             "t": "Kinshasa",
             "a": [
-              "traghetto|Trasferimento a Kinshasa||Kinshasa",
+              "traghetto|Trasferimento a Kinshasa|Battello veloce di circa 15-20 minuti sul fiume Congo, più le formalità di frontiera.|Kinshasa",
               "alloggio|Hotel a Kinshasa||Kinshasa",
               "attivita|Verificare la sicurezza||Kinshasa"
             ]
@@ -3447,9 +3639,14 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con scalo da Kinshasa; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Visto obbligatorio per gli italiani (verificare modalità ed e-visa).",
+          "Serve anche il visto della Repubblica Democratica del Congo per Kinshasa.",
+          "Consultare Viaggiare Sicuri prima di vendere."
         ]
       },
       {
@@ -3461,7 +3658,7 @@
           {
             "t": "Arrivo a Pointe-Noire",
             "a": [
-              "volo|Volo per Pointe-Noire||",
+              "volo|Volo per Pointe-Noire|Volo con scalo (via Parigi, Casablanca o Addis Abeba).|",
               "alloggio|Hotel sul mare||Pointe-Noire"
             ]
           },
@@ -3474,13 +3671,13 @@
           {
             "t": "Pointe-Noire",
             "a": [
-              "attivita|Gole di Diosso||Pointe-Noire"
+              "attivita|Gole di Diosso|Circa 30 minuti dalla città.|Pointe-Noire"
             ]
           },
           {
             "t": "Conkouati-Douli",
             "a": [
-              "transfer|Trasferimento a Conkouati-Douli||Conkouati-Douli",
+              "transfer|Trasferimento a Conkouati-Douli|Circa 3-4 ore su pista.|Conkouati-Douli",
               "alloggio|Campo||Conkouati-Douli",
               "attivita|Laguna||Conkouati-Douli"
             ]
@@ -3494,10 +3691,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 3-4 ore fino all'aeroporto di Pointe-Noire.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Clima equatoriale: stagione secca principale giugno-settembre, breve pausa dicembre-febbraio. Febbre gialla: vaccino richiesto; profilassi antimalarica da valutare col medico.",
+          "Visto obbligatorio per gli italiani (verificare modalità ed e-visa)."
         ]
       }
     ],
@@ -3597,7 +3798,7 @@
           {
             "t": "Arrivo a São Tomé",
             "a": [
-              "volo|Volo per São Tomé via Lisbona||",
+              "volo|Volo per São Tomé via Lisbona|Volo via Lisbona (circa 6 ore da Lisbona), pochi giorni alla settimana.|",
               "alloggio|Hotel a São Tomé||São Tomé",
               "attivita|Città coloniale||São Tomé"
             ]
@@ -3617,13 +3818,13 @@
           {
             "t": "São Tomé",
             "a": [
-              "attivita|Isola di Rolas e linea dell'Equatore||Rolas"
+              "attivita|Isola di Rolas e linea dell'Equatore|Circa 2 ore di strada fino a Porto Alegre, poi barca di 15 minuti.|Rolas"
             ]
           },
           {
             "t": "Príncipe",
             "a": [
-              "volo|Trasferimento a Príncipe||Príncipe",
+              "volo|Trasferimento a Príncipe|Volo di circa 40 minuti.|Príncipe",
               "alloggio|Eco-lodge||Príncipe",
               "attivita|Spiagge||Príncipe"
             ]
@@ -3656,9 +3857,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo Príncipe-São Tomé e coincidenza via Lisbona; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca (gravana) giugno-settembre; tartarughe da novembre a febbraio.",
+          "Visto: esenzione per soggiorni brevi da verificare. Pochi voli alla settimana: costruire le date sui voli."
         ]
       },
       {
@@ -3670,14 +3875,14 @@
           {
             "t": "Arrivo a São Tomé",
             "a": [
-              "volo|Volo per São Tomé||",
+              "volo|Volo per São Tomé|Volo via Lisbona (circa 6 ore da Lisbona), pochi giorni alla settimana.|",
               "alloggio|Hotel||São Tomé"
             ]
           },
           {
             "t": "Príncipe",
             "a": [
-              "volo|Trasferimento a Príncipe||Príncipe",
+              "volo|Trasferimento a Príncipe|Volo di circa 40 minuti.|Príncipe",
               "alloggio|Eco-lodge di lusso||Príncipe",
               "attivita|Spiaggia||Príncipe"
             ]
@@ -3716,9 +3921,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo Príncipe-São Tomé e coincidenza via Lisbona; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca (gravana) giugno-settembre.",
+          "Pochi voli alla settimana: costruire le date sui voli."
         ]
       },
       {
@@ -3730,7 +3939,7 @@
           {
             "t": "Arrivo a São Tomé",
             "a": [
-              "volo|Volo per São Tomé||",
+              "volo|Volo per São Tomé|Volo via Lisbona (circa 6 ore da Lisbona), pochi giorni alla settimana.|",
               "alloggio|Hotel||São Tomé",
               "attivita|Città||São Tomé"
             ]
@@ -3750,7 +3959,7 @@
           {
             "t": "São Tomé",
             "a": [
-              "attivita|Pico Cão Grande||São Tomé"
+              "attivita|Pico Cão Grande|Circa 1 ora e mezza dalla città.|São Tomé"
             ]
           },
           {
@@ -3763,9 +3972,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca (gravana) giugno-settembre.",
+          "Pochi voli alla settimana: costruire le date sui voli."
         ]
       }
     ],
@@ -3824,7 +4037,7 @@
           {
             "t": "Arrivo a Luanda",
             "a": [
-              "volo|Volo per Luanda||",
+              "volo|Volo per Luanda|Volo con scalo (via Lisbona o Addis Abeba).|",
               "alloggio|Hotel a Luanda||Luanda",
               "attivita|Ilha e Marginal||Luanda"
             ]
@@ -3838,7 +4051,7 @@
           {
             "t": "Kalandula",
             "a": [
-              "transfer|Trasferimento a Kalandula||Kalandula",
+              "transfer|Trasferimento a Kalandula|Circa 5-6 ore.|Kalandula",
               "alloggio|Lodge||Kalandula",
               "attivita|Cascate di Kalandula||Kalandula"
             ]
@@ -3852,7 +4065,7 @@
           {
             "t": "Lubango",
             "a": [
-              "volo|Trasferimento a Lubango||Lubango",
+              "volo|Trasferimento a Lubango|Circa 5-6 ore fino a Luanda, poi volo di circa 1 ora e mezza: giornata di viaggio.|Lubango",
               "alloggio|Hotel a Lubango||Lubango",
               "attivita|Cristo Re||Lubango"
             ]
@@ -3872,7 +4085,7 @@
           {
             "t": "Namibe",
             "a": [
-              "transfer|Trasferimento a Namibe||Namibe",
+              "transfer|Trasferimento a Namibe|Circa 3 ore scendendo dalla Serra da Leba.|Namibe",
               "alloggio|Hotel||Namibe",
               "attivita|Deserto||Namibe"
             ]
@@ -3887,9 +4100,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo Namibe-Luanda e coincidenza; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca maggio-settembre. Febbre gialla: vaccino richiesto.",
+          "Esenzione dal visto per gli italiani per soggiorni brevi (verificare)."
         ]
       },
       {
@@ -3901,7 +4118,7 @@
           {
             "t": "Arrivo a Luanda",
             "a": [
-              "volo|Volo per Luanda||",
+              "volo|Volo per Luanda|Volo con scalo (via Lisbona o Addis Abeba).|",
               "alloggio|Hotel||Luanda"
             ]
           },
@@ -3914,7 +4131,7 @@
           {
             "t": "Mussulo",
             "a": [
-              "traghetto|Trasferimento a Mussulo||Mussulo",
+              "traghetto|Trasferimento a Mussulo|Barca di circa 15 minuti.|Mussulo",
               "alloggio|Resort||Mussulo",
               "attivita|Laguna||Mussulo"
             ]
@@ -3928,7 +4145,7 @@
           {
             "t": "Cabo Ledo",
             "a": [
-              "transfer|Trasferimento a Cabo Ledo||Cabo Ledo",
+              "transfer|Trasferimento a Cabo Ledo|Circa 2 ore.|Cabo Ledo",
               "alloggio|Lodge||Cabo Ledo",
               "attivita|Surf||Cabo Ledo"
             ]
@@ -3942,29 +4159,33 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 2 ore fino all'aeroporto di Luanda.|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca e mare più fresco maggio-settembre. Febbre gialla: vaccino richiesto.",
+          "Esenzione dal visto per gli italiani per soggiorni brevi (verificare)."
         ]
       },
       {
         "title": "Angola del sud in fuoristrada",
         "days": 12,
-        "route": "Luanda (1) → Lubango (2) → Serra da Leba e Tundavala → Namibe (2) → Iona e deserto (4) → Lubango (2)",
+        "route": "Luanda (1) → Lubango (3) → Namibe (2) → Iona (4) → Lubango (1)",
         "description": "Spedizione per viaggiatori esperti con guida locale: canyon, deserto del Namib angolano e popoli Mucubal e Himba.",
         "plan": [
           {
             "t": "Arrivo a Luanda",
             "a": [
-              "volo|Volo per Luanda||",
+              "volo|Volo per Luanda|Volo con scalo (via Lisbona o Addis Abeba).|",
               "alloggio|Hotel||Luanda"
             ]
           },
           {
             "t": "Lubango",
             "a": [
-              "volo|Trasferimento a Lubango||Lubango",
+              "volo|Trasferimento a Lubango|Volo di circa 1 ora e mezza.|Lubango",
               "alloggio|Hotel||Lubango",
               "attivita|Cristo Re||Lubango"
             ]
@@ -3984,7 +4205,7 @@
           {
             "t": "Namibe",
             "a": [
-              "transfer|Trasferimento a Namibe||Namibe",
+              "transfer|Trasferimento a Namibe|Circa 3 ore.|Namibe",
               "alloggio|Hotel||Namibe"
             ]
           },
@@ -3997,7 +4218,7 @@
           {
             "t": "Iona",
             "a": [
-              "transfer|Trasferimento a Iona||Iona",
+              "transfer|Trasferimento a Iona|Circa 4-5 ore in fuoristrada.|Iona",
               "alloggio|Campo||Iona",
               "attivita|Deserto||Iona"
             ]
@@ -4023,7 +4244,7 @@
           {
             "t": "Lubango",
             "a": [
-              "transfer|Trasferimento a Lubango||Lubango",
+              "transfer|Trasferimento a Lubango|Circa 8-9 ore: giornata di viaggio.|Lubango",
               "alloggio|Hotel||Lubango"
             ]
           },
@@ -4031,9 +4252,14 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo Lubango-Luanda e coincidenza; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca maggio-settembre. Febbre gialla: vaccino richiesto.",
+          "Iona: campi semplici, guida e due fuoristrada consigliati.",
+          "Esenzione dal visto per gli italiani per soggiorni brevi (verificare)."
         ]
       }
     ],

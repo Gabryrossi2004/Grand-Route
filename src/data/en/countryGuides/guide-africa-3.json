@@ -81,7 +81,7 @@
           {
             "t": "Arrival in Dakar",
             "a": [
-              "volo|Flight to Dakar||",
+              "volo|Flight to Dakar|Flight with a connection (or seasonal direct), about 6 hours to Dakar).|",
               "alloggio|Hotel in Dakar||Dakar",
               "attivita|Corniche and Kermel market||Dakar"
             ]
@@ -95,7 +95,7 @@
           {
             "t": "Pink Lake",
             "a": [
-              "transfer|Transfer to the Pink Lake||Pink Lake",
+              "transfer|Transfer to the Pink Lake|About 1 hour.|Pink Lake",
               "alloggio|Lakeside lodge||Pink Lake",
               "attivita|Pink Lake Retba and the salt harvesters||Pink Lake"
             ]
@@ -103,7 +103,7 @@
           {
             "t": "Saint-Louis",
             "a": [
-              "transfer|Transfer to Saint-Louis||Saint-Louis",
+              "transfer|Transfer to Saint-Louis|About 4 hours.|Saint-Louis",
               "alloggio|Colonial hotel||Saint-Louis",
               "attivita|Saint-Louis by horse-drawn carriage||Saint-Louis"
             ]
@@ -117,7 +117,7 @@
           {
             "t": "Sine-Saloum",
             "a": [
-              "transfer|Transfer to the Sine-Saloum||Sine-Saloum",
+              "transfer|Transfer to the Sine-Saloum|About 5-6 hours: a travel day.|Sine-Saloum",
               "alloggio|Lodge among the mangroves||Sine-Saloum",
               "attivita|Pirogue among the mangroves||Sine-Saloum"
             ]
@@ -131,7 +131,7 @@
           {
             "t": "Saly",
             "a": [
-              "transfer|Transfer to Saly||Saly",
+              "transfer|Transfer to Saly|About 1.5 hours.|Saly",
               "alloggio|Resort in Saly||Saly",
               "attivita|Beach||Saly"
             ]
@@ -145,10 +145,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 45 minutes to Dakar airport.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-May; rains from June to October. Yellow fever: vaccine required or recommended (to be checked); malaria prophylaxis to discuss with a doctor.",
+          "No visa for Italians for up to 90 days. Djoudj birds from November to April."
         ]
       },
       {
@@ -160,7 +164,7 @@
           {
             "t": "Arrival in Ziguinchor",
             "a": [
-              "volo|Flight to Ziguinchor via Dakar||",
+              "volo|Flight to Ziguinchor via Dakar|Flight with a connection to Dakar, then a domestic flight of about 1 hour.|",
               "alloggio|Hotel in Ziguinchor||Ziguinchor",
               "attivita|Market and riverfront||Ziguinchor"
             ]
@@ -168,7 +172,7 @@
           {
             "t": "Cap Skirring",
             "a": [
-              "transfer|Transfer to Cap Skirring||Cap Skirring",
+              "transfer|Transfer to Cap Skirring|About 1.5 hours.|Cap Skirring",
               "alloggio|Resort in Cap Skirring||Cap Skirring",
               "attivita|Beach||Cap Skirring"
             ]
@@ -194,7 +198,7 @@
           {
             "t": "Diola villages",
             "a": [
-              "transfer|Transfer to the Diola villages||Diola villages",
+              "transfer|Transfer to the Diola villages|About 30 minutes.|Diola villages",
               "alloggio|Village campement||Diola villages",
               "attivita|Impluvium houses of Enampore||Diola villages"
             ]
@@ -209,9 +213,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Flight to Dakar (or winter charter from Cap Skirring) and connection.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-May; rains from June to October. Yellow fever: vaccine required or recommended (to be checked); malaria prophylaxis to discuss with a doctor.",
+          "Casamance: border areas to be checked with the travel advisory. Instead of flying, the overnight Dakar-Ziguinchor ferry (about 15 hours)."
         ]
       },
       {
@@ -223,7 +231,7 @@
           {
             "t": "Arrival in Saly",
             "a": [
-              "volo|Flight to Dakar and transfer to Saly||",
+              "volo|Flight to Dakar and transfer to Saly|Flight with a connection (or seasonal direct), then about 45 minutes to Saly.|",
               "alloggio|Resort in Saly||Saly"
             ]
           },
@@ -236,7 +244,7 @@
           {
             "t": "Gorée",
             "a": [
-              "traghetto|Gorée Island||Gorée"
+              "traghetto|Gorée Island|About 1.5 hours to Dakar port, then a 20-minute ferry.|Gorée"
             ]
           },
           {
@@ -267,9 +275,12 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-May; rains from June to October. Yellow fever: vaccine required or recommended (to be checked); malaria prophylaxis to discuss with a doctor."
         ]
       }
     ],
@@ -332,7 +343,7 @@
           {
             "t": "Arrival in Kololi",
             "a": [
-              "volo|Flight to Banjul||",
+              "volo|Flight to Banjul|Flight with a connection (usually via Brussels or Dakar).|",
               "alloggio|Hotel in Kololi||Kololi",
               "attivita|Beach||Kololi"
             ]
@@ -370,22 +381,26 @@
           {
             "t": "Gambia River",
             "a": [
-              "traghetto|Gambia River cruise|UNESCO-listed Kunta Kinteh Island.|Gambia River"
+              "traghetto|Gambia River cruise|About 3 hours by road and boat to Kunta Kinteh Island.|Gambia River"
             ]
           },
           {
             "t": "Gambia River",
             "a": [
-              "traghetto|Chimpanzees of River Gambia National Park||Gambia River"
+              "traghetto|Chimpanzees of River Gambia National Park|Chimpanzee islands near Georgetown, about 5 hours from the coast: overnight on the river.|Gambia River"
             ]
           },
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 5-6 hours to the airport: evening flight.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-May; rains from June to October. Yellow fever: vaccine required or recommended (to be checked); malaria prophylaxis to discuss with a doctor.",
+          "Visa for Italians: check the current rules."
         ]
       },
       {
@@ -397,7 +412,7 @@
           {
             "t": "Arrival in Kololi",
             "a": [
-              "volo|Flight to Banjul||",
+              "volo|Flight to Banjul|Flight with a connection (usually via Brussels or Dakar).|",
               "alloggio|Hotel in Kololi||Kololi",
               "attivita|Beach||Kololi"
             ]
@@ -417,7 +432,7 @@
           {
             "t": "Sine-Saloum",
             "a": [
-              "transfer|Transfer to the Sine-Saloum||Sine-Saloum",
+              "transfer|Transfer to the Sine-Saloum|About 3-4 hours via the Gambia bridge and the border.|Sine-Saloum",
               "alloggio|Delta lodge||Sine-Saloum",
               "attivita|Border crossing and mangroves||Sine-Saloum"
             ]
@@ -437,7 +452,7 @@
           {
             "t": "Dakar",
             "a": [
-              "transfer|Transfer to Dakar||Dakar",
+              "transfer|Transfer to Dakar|About 3 hours.|Dakar",
               "alloggio|Hotel in Dakar||Dakar",
               "attivita|Corniche||Dakar"
             ]
@@ -451,10 +466,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 1 hour to Dakar airport.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-May; rains from June to October. Yellow fever: vaccine required or recommended (to be checked); malaria prophylaxis to discuss with a doctor.",
+          "Arrive in Banjul and leave from Dakar."
         ]
       },
       {
@@ -466,7 +485,7 @@
           {
             "t": "Arrival in Kololi",
             "a": [
-              "volo|Flight to Banjul||",
+              "volo|Flight to Banjul|Flight with a connection (usually via Brussels or Dakar).|",
               "alloggio|Hotel in Kololi||Kololi",
               "attivita|Hotel gardens and first birds||Kololi"
             ]
@@ -480,7 +499,7 @@
           {
             "t": "Tendaba",
             "a": [
-              "transfer|Transfer to Tendaba||Tendaba",
+              "transfer|Transfer to Tendaba|About 3 hours.|Tendaba",
               "alloggio|Tendaba camp||Tendaba",
               "attivita|Kiang West||Tendaba"
             ]
@@ -494,7 +513,7 @@
           {
             "t": "Georgetown",
             "a": [
-              "transfer|Transfer to Georgetown||Georgetown",
+              "transfer|Transfer to Georgetown|About 3 hours.|Georgetown",
               "alloggio|Lodge in Georgetown||Georgetown",
               "attivita|River and islands||Georgetown"
             ]
@@ -508,7 +527,7 @@
           {
             "t": "Kololi",
             "a": [
-              "transfer|Transfer to Kololi||Kololi",
+              "transfer|Transfer to Kololi|About 5 hours.|Kololi",
               "alloggio|Hotel in Kololi||Kololi"
             ]
           },
@@ -516,9 +535,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-May; rains from June to October. Yellow fever: vaccine required or recommended (to be checked); malaria prophylaxis to discuss with a doctor.",
+          "Birdwatching is best November-March."
         ]
       }
     ],
@@ -576,7 +599,7 @@
           {
             "t": "Arrival in Bissau",
             "a": [
-              "volo|Flight to Bissau via Lisbon||",
+              "volo|Flight to Bissau via Lisbon|Flight via Lisbon, arriving at night.|",
               "alloggio|Hotel in Bissau||Bissau",
               "attivita|Bissau Velho||Bissau"
             ]
@@ -584,7 +607,7 @@
           {
             "t": "Bubaque",
             "a": [
-              "traghetto|Transfer to Bubaque||Bubaque",
+              "traghetto|Transfer to Bubaque|Lodge speedboat about 2-3 hours, or scheduled ferry of about 4-5 hours (not daily).|Bubaque",
               "alloggio|Lodge on Bubaque||Bubaque",
               "attivita|Bruce beach||Bubaque"
             ]
@@ -598,7 +621,7 @@
           {
             "t": "Orango",
             "a": [
-              "traghetto|Orango's saltwater hippos||Orango"
+              "traghetto|Orango's saltwater hippos|About 1.5-2 hours by boat.|Orango"
             ]
           },
           {
@@ -610,7 +633,7 @@
           {
             "t": "Poilão",
             "a": [
-              "traghetto|Turtles at João Vieira and Poilão (seasonal)||João Vieira"
+              "traghetto|Turtles at João Vieira and Poilão (seasonal)|About 2 hours by boat; turtle nesting roughly July-November.|João Vieira"
             ]
           },
           {
@@ -622,10 +645,14 @@
           {
             "t": "Departure",
             "a": [
-              "traghetto|Return to Bissau||",
-              "volo|Return flight to Italy||"
+              "traghetto|Return to Bissau|About 2-3 hours by boat: night flight.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-May; rains from June to October. Yellow fever: vaccine required or recommended (to be checked); malaria prophylaxis to discuss with a doctor.",
+          "Visa on arrival or online (to be checked). Boat transfers depend on tide and sea."
         ]
       },
       {
@@ -637,7 +664,7 @@
           {
             "t": "Arrival in Bissau",
             "a": [
-              "volo|Flight to Bissau||",
+              "volo|Flight to Bissau|Flight via Lisbon, arriving at night.|",
               "alloggio|Hotel in Bissau||Bissau",
               "attivita|Old town and harbour||Bissau"
             ]
@@ -651,7 +678,7 @@
           {
             "t": "Cacheu",
             "a": [
-              "transfer|Transfer to Cacheu||Cacheu",
+              "transfer|Transfer to Cacheu|About 2 hours.|Cacheu",
               "alloggio|Guesthouse in Cacheu||Cacheu",
               "attivita|Cacheu fort||Cacheu"
             ]
@@ -665,7 +692,7 @@
           {
             "t": "Varela",
             "a": [
-              "transfer|Transfer to Varela||Varela",
+              "transfer|Transfer to Varela|About 2 hours.|Varela",
               "alloggio|Campement in Varela||Varela",
               "attivita|Wild beach||Varela"
             ]
@@ -673,10 +700,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 3.5 hours to Bissau.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-May; rains from June to October. Yellow fever: vaccine required or recommended (to be checked); malaria prophylaxis to discuss with a doctor.",
+          "Check the Italian travel advisory before selling."
         ]
       },
       {
@@ -688,7 +719,7 @@
           {
             "t": "Arrival in Bissau",
             "a": [
-              "volo|Flight to Bissau||",
+              "volo|Flight to Bissau|Flight via Lisbon, arriving at night.|",
               "alloggio|Hotel in Bissau||Bissau"
             ]
           },
@@ -738,9 +769,13 @@
             "t": "Departure",
             "a": [
               "traghetto|Return to Bissau||",
-              "volo|Return flight||"
+              "volo|Return flight|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-May; rains from June to October. Yellow fever: vaccine required or recommended (to be checked); malaria prophylaxis to discuss with a doctor.",
+          "Boat route subject to tide and sea."
         ]
       }
     ],
@@ -793,14 +828,14 @@
           {
             "t": "Arrival in Conakry",
             "a": [
-              "volo|Flight to Conakry||",
+              "volo|Flight to Conakry|Flight with a connection (via Paris, Brussels or Casablanca).|",
               "alloggio|Hotel in Conakry||Conakry"
             ]
           },
           {
             "t": "Dalaba",
             "a": [
-              "transfer|Transfer to Dalaba||Dalaba",
+              "transfer|Transfer to Dalaba|About 6-7 hours: a travel day.|Dalaba",
               "alloggio|Hotel in Dalaba||Dalaba",
               "attivita|Cool climate and pine forests||Dalaba"
             ]
@@ -820,7 +855,7 @@
           {
             "t": "Doucki",
             "a": [
-              "transfer|Transfer to Doucki||Doucki",
+              "transfer|Transfer to Doucki|About 3 hours.|Doucki",
               "alloggio|Doucki campement||Doucki",
               "attivita|Doucki canyon||Doucki"
             ]
@@ -840,10 +875,15 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 8-9 hours to Conakry: night flight.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-May; rains from June to October. Yellow fever: vaccine required or recommended (to be checked); malaria prophylaxis to discuss with a doctor.",
+          "Check the Italian travel advisory before selling.",
+          "Visa required (e-visa)."
         ]
       },
       {
@@ -855,14 +895,14 @@
           {
             "t": "Arrival in Conakry",
             "a": [
-              "volo|Flight to Conakry||",
+              "volo|Flight to Conakry|Flight with a connection (via Paris, Brussels or Casablanca).|",
               "alloggio|Hotel in Conakry||Conakry"
             ]
           },
           {
             "t": "Loos Islands",
             "a": [
-              "traghetto|Transfer to the Loos Islands||Loos Islands",
+              "traghetto|Transfer to the Loos Islands|Boat of about 30 minutes.|Loos Islands",
               "alloggio|Hotel on Kassa or Room||Loos Islands",
               "attivita|Beaches||Loos Islands"
             ]
@@ -883,9 +923,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-May; rains from June to October. Yellow fever: vaccine required or recommended (to be checked); malaria prophylaxis to discuss with a doctor.",
+          "Check the Italian travel advisory before selling."
         ]
       },
       {
@@ -897,14 +941,14 @@
           {
             "t": "Arrival in Conakry",
             "a": [
-              "volo|Flight to Conakry||",
+              "volo|Flight to Conakry|Flight with a connection (via Paris, Brussels or Casablanca).|",
               "alloggio|Hotel in Conakry||Conakry"
             ]
           },
           {
             "t": "Kindia",
             "a": [
-              "transfer|Transfer to Kindia||Kindia",
+              "transfer|Transfer to Kindia|About 3 hours.|Kindia",
               "alloggio|Hotel in Kindia||Kindia",
               "attivita|Voile de la Mariée waterfall||Kindia"
             ]
@@ -912,7 +956,7 @@
           {
             "t": "Dalaba",
             "a": [
-              "transfer|Transfer to Dalaba||Dalaba",
+              "transfer|Transfer to Dalaba|About 4 hours.|Dalaba",
               "alloggio|Hotel in Dalaba||Dalaba"
             ]
           },
@@ -925,7 +969,7 @@
           {
             "t": "Labé",
             "a": [
-              "transfer|Transfer to Labé||Labé",
+              "transfer|Transfer to Labé|About 2 hours.|Labé",
               "alloggio|Hotel in Labé||Labé",
               "attivita|Market||Labé"
             ]
@@ -939,7 +983,7 @@
           {
             "t": "Doucki",
             "a": [
-              "transfer|Transfer to Doucki||Doucki",
+              "transfer|Transfer to Doucki|About 1.5 hours.|Doucki",
               "alloggio|Doucki campement||Doucki"
             ]
           },
@@ -958,10 +1002,15 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 8-9 hours to Conakry: night flight.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-May; rains from June to October. Yellow fever: vaccine required or recommended (to be checked); malaria prophylaxis to discuss with a doctor.",
+          "Check the Italian travel advisory before selling.",
+          "Visa required (e-visa)."
         ]
       }
     ],
@@ -1019,7 +1068,7 @@
           {
             "t": "Arrival in Freetown",
             "a": [
-              "volo|Flight to Freetown||",
+              "volo|Flight to Freetown|Flight with a connection to Lungi, then a water taxi of about 30 minutes to Freetown.|",
               "alloggio|Hotel in Freetown||Freetown",
               "attivita|Cotton Tree and market||Freetown"
             ]
@@ -1033,7 +1082,7 @@
           {
             "t": "Peninsula",
             "a": [
-              "transfer|Transfer to the peninsula||Peninsula",
+              "transfer|Transfer to the peninsula|About 1 hour.|Peninsula",
               "alloggio|Beach hotel||Peninsula",
               "attivita|River No. 2||Peninsula"
             ]
@@ -1047,13 +1096,13 @@
           {
             "t": "Banana Islands",
             "a": [
-              "traghetto|Day trip to the Banana Islands||Banana Islands"
+              "traghetto|Day trip to the Banana Islands|Boat of about 30 minutes from Kent.|Banana Islands"
             ]
           },
           {
             "t": "Tiwai",
             "a": [
-              "transfer|Transfer to Tiwai||Tiwai",
+              "transfer|Transfer to Tiwai|About 6 hours: a travel day.|Tiwai",
               "alloggio|Island camp||Tiwai",
               "attivita|Boat on the Moa River||Tiwai"
             ]
@@ -1067,10 +1116,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 7 hours to Freetown and water taxi to the airport: night flight.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-May; rains from June to October. Yellow fever: vaccine required or recommended (to be checked); malaria prophylaxis to discuss with a doctor.",
+          "Online visa before departure."
         ]
       },
       {
@@ -1082,7 +1135,7 @@
           {
             "t": "Arrival in Freetown",
             "a": [
-              "volo|Flight to Freetown||",
+              "volo|Flight to Freetown|Flight with a connection to Lungi, then a water taxi of about 30 minutes.|",
               "alloggio|Hotel in Freetown||Freetown",
               "attivita|Tacugama||Freetown"
             ]
@@ -1090,7 +1143,7 @@
           {
             "t": "Banana Islands",
             "a": [
-              "traghetto|Transfer to the Banana Islands||Banana Islands",
+              "traghetto|Transfer to the Banana Islands|About 1 hour to Kent, then a 30-minute boat.|Banana Islands",
               "alloggio|Island lodge||Banana Islands",
               "attivita|Beach||Banana Islands"
             ]
@@ -1117,10 +1170,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 1 hour and water taxi to the airport.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-May; rains from June to October. Yellow fever: vaccine required or recommended (to be checked); malaria prophylaxis to discuss with a doctor."
         ]
       },
       {
@@ -1132,7 +1188,7 @@
           {
             "t": "Arrival in Freetown",
             "a": [
-              "volo|Flight to Freetown||",
+              "volo|Flight to Freetown|Flight with a connection to Lungi, then a water taxi of about 30 minutes.|",
               "alloggio|Hotel in Freetown||Freetown"
             ]
           },
@@ -1145,7 +1201,7 @@
           {
             "t": "Tiwai",
             "a": [
-              "transfer|Transfer to Tiwai||Tiwai",
+              "transfer|Transfer to Tiwai|About 6 hours.|Tiwai",
               "alloggio|Camp||Tiwai",
               "attivita|Moa River||Tiwai"
             ]
@@ -1159,7 +1215,7 @@
           {
             "t": "Gola",
             "a": [
-              "transfer|Transfer to Gola||Gola",
+              "transfer|Transfer to Gola|About 3 hours.|Gola",
               "alloggio|Lodge in the park||Gola"
             ]
           },
@@ -1178,7 +1234,7 @@
           {
             "t": "Freetown",
             "a": [
-              "transfer|Transfer to Freetown||Freetown",
+              "transfer|Transfer to Freetown|About 7-8 hours: a travel day.|Freetown",
               "alloggio|Hotel in Freetown||Freetown"
             ]
           },
@@ -1186,9 +1242,12 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-May; rains from June to October. Yellow fever: vaccine required or recommended (to be checked); malaria prophylaxis to discuss with a doctor."
         ]
       }
     ],
@@ -1241,7 +1300,7 @@
           {
             "t": "Arrival in Monrovia",
             "a": [
-              "volo|Flight to Monrovia||",
+              "volo|Flight to Monrovia|Flight with a connection (via Brussels, Casablanca or Addis Ababa).|",
               "alloggio|Hotel in Monrovia||Monrovia",
               "attivita|Providence Island||Monrovia"
             ]
@@ -1255,7 +1314,7 @@
           {
             "t": "Robertsport",
             "a": [
-              "transfer|Transfer to Robertsport||Robertsport",
+              "transfer|Transfer to Robertsport|About 2 hours.|Robertsport",
               "alloggio|Beach lodge||Robertsport",
               "attivita|Beach||Robertsport"
             ]
@@ -1275,10 +1334,15 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 3 hours to the airport.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-May; rains from June to October. Yellow fever: vaccine required or recommended (to be checked); malaria prophylaxis to discuss with a doctor.",
+          "Check the Italian travel advisory before selling.",
+          "Visa required."
         ]
       },
       {
@@ -1290,14 +1354,14 @@
           {
             "t": "Arrival in Monrovia",
             "a": [
-              "volo|Flight to Monrovia||",
+              "volo|Flight to Monrovia|Flight with a connection (via Brussels, Casablanca or Addis Ababa).|",
               "alloggio|Hotel in Monrovia||Monrovia"
             ]
           },
           {
             "t": "Robertsport",
             "a": [
-              "transfer|Transfer to Robertsport||Robertsport",
+              "transfer|Transfer to Robertsport|About 2 hours.|Robertsport",
               "alloggio|Surf lodge||Robertsport",
               "attivita|Cotton Trees waves||Robertsport"
             ]
@@ -1323,10 +1387,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 3 hours to the airport.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-May; rains from June to October. Yellow fever: vaccine required or recommended (to be checked); malaria prophylaxis to discuss with a doctor.",
+          "Best waves roughly April-October (rainy season)."
         ]
       },
       {
@@ -1338,7 +1406,7 @@
           {
             "t": "Arrival in Monrovia",
             "a": [
-              "volo|Flight to Monrovia||",
+              "volo|Flight to Monrovia|Flight with a connection (via Brussels, Casablanca or Addis Ababa).|",
               "alloggio|Hotel in Monrovia||Monrovia"
             ]
           },
@@ -1351,7 +1419,7 @@
           {
             "t": "Robertsport",
             "a": [
-              "transfer|Transfer to Robertsport||Robertsport",
+              "transfer|Transfer to Robertsport|About 2 hours.|Robertsport",
               "alloggio|Lodge||Robertsport",
               "attivita|Beach||Robertsport"
             ]
@@ -1365,7 +1433,7 @@
           {
             "t": "Freetown",
             "a": [
-              "transfer|Transfer to Freetown||Freetown",
+              "transfer|Transfer to Freetown|About 8-10 hours including the Bo Waterside border: a travel day.|Freetown",
               "alloggio|Hotel in Freetown||Freetown",
               "attivita|Bo Waterside border crossing||Freetown"
             ]
@@ -1385,7 +1453,7 @@
           {
             "t": "Banana Islands",
             "a": [
-              "traghetto|Transfer to the Banana Islands||Banana Islands",
+              "traghetto|Transfer to the Banana Islands|About 1 hour and a 30-minute boat.|Banana Islands",
               "alloggio|Lodge||Banana Islands"
             ]
           },
@@ -1398,7 +1466,7 @@
           {
             "t": "Tiwai",
             "a": [
-              "transfer|Transfer to Tiwai||Tiwai",
+              "transfer|Transfer to Tiwai|About 6 hours.|Tiwai",
               "alloggio|Camp||Tiwai"
             ]
           },
@@ -1411,10 +1479,15 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 7 hours to Freetown and water taxi to the airport: night flight.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-May; rains from June to October. Yellow fever: vaccine required or recommended (to be checked); malaria prophylaxis to discuss with a doctor.",
+          "Check the Italian travel advisory before selling.",
+          "Two visas: Liberia and Sierra Leone."
         ]
       }
     ],
@@ -1472,7 +1545,7 @@
           {
             "t": "Arrival in Abidjan",
             "a": [
-              "volo|Flight to Abidjan||",
+              "volo|Flight to Abidjan|Flight with a connection (or via Paris with Air France).|",
               "alloggio|Hotel in the Plateau||Abidjan",
               "attivita|St Paul's Cathedral||Abidjan"
             ]
@@ -1486,7 +1559,7 @@
           {
             "t": "Grand-Bassam",
             "a": [
-              "transfer|Transfer to Grand-Bassam||Grand-Bassam",
+              "transfer|Transfer to Grand-Bassam|About 45 minutes.|Grand-Bassam",
               "alloggio|Beach hotel||Grand-Bassam",
               "attivita|UNESCO-listed colonial town||Grand-Bassam"
             ]
@@ -1494,7 +1567,7 @@
           {
             "t": "Yamoussoukro",
             "a": [
-              "transfer|Transfer to Yamoussoukro||Yamoussoukro",
+              "transfer|Transfer to Yamoussoukro|About 3.5 hours.|Yamoussoukro",
               "alloggio|Hotel in Yamoussoukro||Yamoussoukro",
               "attivita|Basilica of Our Lady of Peace||Yamoussoukro"
             ]
@@ -1502,7 +1575,7 @@
           {
             "t": "Assinie",
             "a": [
-              "transfer|Transfer to Assinie||Assinie",
+              "transfer|Transfer to Assinie|About 4 hours.|Assinie",
               "alloggio|Resort in Assinie||Assinie",
               "attivita|Lagoon||Assinie"
             ]
@@ -1516,10 +1589,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 1.5 hours.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-May; rains from June to October. Yellow fever: vaccine required or recommended (to be checked); malaria prophylaxis to discuss with a doctor.",
+          "Online e-visa before departure."
         ]
       },
       {
@@ -1531,7 +1608,7 @@
           {
             "t": "Arrival in Abidjan",
             "a": [
-              "volo|Flight to Abidjan||",
+              "volo|Flight to Abidjan|Flight with a connection (or via Paris with Air France).|",
               "alloggio|Hotel in Abidjan||Abidjan"
             ]
           },
@@ -1544,7 +1621,7 @@
           {
             "t": "Assinie",
             "a": [
-              "transfer|Transfer to Assinie||Assinie",
+              "transfer|Transfer to Assinie|About 1.5 hours.|Assinie",
               "alloggio|Resort in Assinie||Assinie",
               "attivita|Beach||Assinie"
             ]
@@ -1564,10 +1641,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 1.5 hours.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-May; rains from June to October. Yellow fever: vaccine required or recommended (to be checked); malaria prophylaxis to discuss with a doctor.",
+          "Online e-visa."
         ]
       },
       {
@@ -1579,14 +1660,14 @@
           {
             "t": "Arrival in Abidjan",
             "a": [
-              "volo|Flight to Abidjan||",
+              "volo|Flight to Abidjan|Flight with a connection (or via Paris with Air France).|",
               "alloggio|Hotel in Abidjan||Abidjan"
             ]
           },
           {
             "t": "Yamoussoukro",
             "a": [
-              "transfer|Transfer to Yamoussoukro||Yamoussoukro",
+              "transfer|Transfer to Yamoussoukro|About 3 hours.|Yamoussoukro",
               "alloggio|Hotel||Yamoussoukro",
               "attivita|Basilica||Yamoussoukro"
             ]
@@ -1594,7 +1675,7 @@
           {
             "t": "Man",
             "a": [
-              "transfer|Transfer to Man||Man",
+              "transfer|Transfer to Man|About 5 hours.|Man",
               "alloggio|Hotel in Man||Man",
               "attivita|Man waterfall||Man"
             ]
@@ -1614,7 +1695,7 @@
           {
             "t": "Taï",
             "a": [
-              "transfer|Transfer to Taï||Taï",
+              "transfer|Transfer to Taï|About 5-6 hours.|Taï",
               "alloggio|Ecolodge||Taï",
               "attivita|Taï forest||Taï"
             ]
@@ -1634,10 +1715,15 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 3 hours to San Pedro and a flight to Abidjan (about 1 hour), or about 10 hours by road.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-May; rains from June to October. Yellow fever: vaccine required or recommended (to be checked); malaria prophylaxis to discuss with a doctor.",
+          "Check the Italian travel advisory before selling.",
+          "Taï chimpanzees with the park's ecotourism project, to be booked."
         ]
       }
     ],
@@ -1711,7 +1797,7 @@
           {
             "t": "Arrival in Accra",
             "a": [
-              "volo|Flight to Accra||",
+              "volo|Flight to Accra|Flight with a connection (via Brussels, Amsterdam, Istanbul or Casablanca).|",
               "alloggio|Hotel in Accra||Accra",
               "attivita|Jamestown and Makola||Accra"
             ]
@@ -1725,7 +1811,7 @@
           {
             "t": "Cape Coast",
             "a": [
-              "transfer|Transfer to Cape Coast||Cape Coast",
+              "transfer|Transfer to Cape Coast|About 3 hours.|Cape Coast",
               "alloggio|Beach hotel||Cape Coast",
               "attivita|Cape Coast Castle||Cape Coast"
             ]
@@ -1740,7 +1826,7 @@
             "t": "Kakum and Kumasi",
             "a": [
               "attivita|Kakum canopy bridges||Kakum",
-              "transfer|Transfer to Kumasi||Kumasi",
+              "transfer|Transfer to Kumasi|About 4 hours from Kakum.|Kumasi",
               "alloggio|Hotel in Kumasi||Kumasi"
             ]
           },
@@ -1753,7 +1839,7 @@
           {
             "t": "Mole",
             "a": [
-              "transfer|Transfer to Mole||Mole",
+              "transfer|Transfer to Mole|About 6-7 hours by road; alternatively a Kumasi-Tamale flight plus 2.5 hours' drive.|Mole",
               "alloggio|Mole Motel||Mole",
               "attivita|Elephants at sunset||Mole"
             ]
@@ -1767,10 +1853,15 @@
           {
             "t": "Departure",
             "a": [
-              "volo|Flight to Accra||",
-              "volo|Return flight to Italy||"
+              "volo|Flight to Accra|About 2.5 hours to Tamale, then a flight of about 1 hour to Accra.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-March; rains April-October (in the north June-September). Yellow fever: vaccine required (to be checked); malaria prophylaxis to discuss with a doctor.",
+          "Visa required for Italians (check procedure and e-visa).",
+          "Mole: wildlife easiest to see in the dry season (December-April)."
         ]
       },
       {
@@ -1782,7 +1873,7 @@
           {
             "t": "Arrival in Accra",
             "a": [
-              "volo|Flight to Accra||",
+              "volo|Flight to Accra|Flight with a connection (via Brussels, Amsterdam, Istanbul or Casablanca).|",
               "alloggio|Hotel in Accra||Accra"
             ]
           },
@@ -1795,7 +1886,7 @@
           {
             "t": "Akosombo",
             "a": [
-              "transfer|Transfer to Akosombo||Akosombo",
+              "transfer|Transfer to Akosombo|About 2 hours.|Akosombo",
               "alloggio|Hotel on Lake Volta||Akosombo",
               "attivita|Dam||Akosombo"
             ]
@@ -1809,7 +1900,7 @@
           {
             "t": "Wli",
             "a": [
-              "transfer|Transfer to Wli||Wli",
+              "transfer|Transfer to Wli|About 3 hours.|Wli",
               "alloggio|Lodge||Wli",
               "attivita|Wli Falls||Wli"
             ]
@@ -1817,10 +1908,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 4-5 hours from Wli to Accra airport: evening flight.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-March; rains April-October (in the north June-September). Yellow fever: vaccine required (to be checked); malaria prophylaxis to discuss with a doctor.",
+          "Visa required for Italians (check procedure and e-visa)."
         ]
       },
       {
@@ -1832,7 +1927,7 @@
           {
             "t": "Arrival in Accra",
             "a": [
-              "volo|Flight to Accra||",
+              "volo|Flight to Accra|Flight with a connection (via Brussels, Amsterdam, Istanbul or Casablanca).|",
               "alloggio|Hotel in Accra||Accra"
             ]
           },
@@ -1845,7 +1940,7 @@
           {
             "t": "Cape Coast",
             "a": [
-              "transfer|Transfer to Cape Coast||Cape Coast",
+              "transfer|Transfer to Cape Coast|About 3 hours.|Cape Coast",
               "alloggio|Hotel||Cape Coast",
               "attivita|Castle||Cape Coast"
             ]
@@ -1859,7 +1954,7 @@
           {
             "t": "Kumasi",
             "a": [
-              "transfer|Transfer to Kumasi||Kumasi",
+              "transfer|Transfer to Kumasi|About 4 hours, stopping at Kakum.|Kumasi",
               "alloggio|Hotel in Kumasi||Kumasi"
             ]
           },
@@ -1872,7 +1967,7 @@
           {
             "t": "Hohoe",
             "a": [
-              "transfer|Transfer to Hohoe||Hohoe",
+              "transfer|Transfer to Hohoe|About 6-7 hours: a travel day.|Hohoe",
               "alloggio|Hotel||Hohoe",
               "attivita|Wli Falls||Hohoe"
             ]
@@ -1880,7 +1975,7 @@
           {
             "t": "Kpalimé",
             "a": [
-              "transfer|Transfer to Kpalimé||Kpalimé",
+              "transfer|Transfer to Kpalimé|About 1.5 hours including the border.|Kpalimé",
               "alloggio|Hotel in Kpalimé||Kpalimé",
               "attivita|Border crossing||Kpalimé"
             ]
@@ -1894,7 +1989,7 @@
           {
             "t": "Lomé",
             "a": [
-              "transfer|Transfer to Lomé||Lomé",
+              "transfer|Transfer to Lomé|About 2 hours.|Lomé",
               "alloggio|Hotel in Lomé||Lomé",
               "attivita|Fetish market||Lomé"
             ]
@@ -1903,9 +1998,14 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-March; rains April-October (in the north June-September). Yellow fever: vaccine required (to be checked); malaria prophylaxis to discuss with a doctor.",
+          "Visa required for Italians (check procedure and e-visa).",
+          "Arrive in Accra and leave from Lomé: a Togo visa is also needed."
         ]
       }
     ],
@@ -1963,7 +2063,7 @@
           {
             "t": "Arrival in Lomé",
             "a": [
-              "volo|Flight to Lomé||",
+              "volo|Flight to Lomé|Flight with a connection (via Paris, Brussels or Addis Ababa).|",
               "alloggio|Hotel in Lomé||Lomé",
               "attivita|Grand market||Lomé"
             ]
@@ -1977,7 +2077,7 @@
           {
             "t": "Kpalimé",
             "a": [
-              "transfer|Transfer to Kpalimé||Kpalimé",
+              "transfer|Transfer to Kpalimé|About 2 hours.|Kpalimé",
               "alloggio|Hotel in Kpalimé||Kpalimé",
               "attivita|Kpimé Falls||Kpalimé"
             ]
@@ -1991,7 +2091,7 @@
           {
             "t": "Koutammakou",
             "a": [
-              "transfer|Transfer to Koutammakou||Koutammakou",
+              "transfer|Transfer to Koutammakou|About 7-8 hours: a travel day.|Koutammakou",
               "alloggio|Guesthouse||Koutammakou",
               "attivita|UNESCO-listed Tamberma houses||Koutammakou"
             ]
@@ -2005,7 +2105,7 @@
           {
             "t": "Natitingou",
             "a": [
-              "transfer|Transfer to Natitingou||Natitingou",
+              "transfer|Transfer to Natitingou|About 1.5 hours including the border.|Natitingou",
               "alloggio|Hotel||Natitingou",
               "attivita|Benin border crossing||Natitingou"
             ]
@@ -2019,7 +2119,7 @@
           {
             "t": "Cotonou",
             "a": [
-              "volo|Transfer to Cotonou||Cotonou",
+              "transfer|Transfer to Cotonou|About 8-9 hours by road: a travel day (no regular domestic flights).|Cotonou",
               "alloggio|Hotel in Cotonou||Cotonou"
             ]
           },
@@ -2027,9 +2127,15 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-March; rains April-October (in the north June-September). Yellow fever: vaccine required (to be checked); malaria prophylaxis to discuss with a doctor.",
+          "Visa required for Italians (check procedure and e-visa).",
+          "Check the Italian travel advisory before selling.",
+          "Northern Benin: Pendjari and W parks and border areas advised against (to be checked). A Benin visa is also needed."
         ]
       },
       {
@@ -2041,7 +2147,7 @@
           {
             "t": "Arrival in Lomé",
             "a": [
-              "volo|Flight to Lomé||",
+              "volo|Flight to Lomé|Flight with a connection (via Paris, Brussels or Addis Ababa).|",
               "alloggio|Hotel in Lomé||Lomé",
               "attivita|Grand market||Lomé"
             ]
@@ -2055,7 +2161,7 @@
           {
             "t": "Kpalimé",
             "a": [
-              "transfer|Transfer to Kpalimé||Kpalimé",
+              "transfer|Transfer to Kpalimé|About 2 hours.|Kpalimé",
               "alloggio|Hotel||Kpalimé",
               "attivita|Coffee hills||Kpalimé"
             ]
@@ -2069,22 +2175,26 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 2 hours to Lomé airport.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-March; rains April-October (in the north June-September). Yellow fever: vaccine required (to be checked); malaria prophylaxis to discuss with a doctor.",
+          "Visa required for Italians (check procedure and e-visa)."
         ]
       },
       {
         "title": "Togo, Benin and Ghana",
         "days": 13,
-        "route": "Accra (2) → Cape Coast (2) → Lomé (1) → Kpalimé (2) → Abomey (1) → Ouidah (2) → Cotonou (1)",
+        "route": "Accra (2) → Cape Coast (2) → Lomé (1) → Kpalimé (2) → Abomey (1) → Ouidah (2) → Cotonou (2)",
         "description": "The Gulf of Guinea across three countries overland.",
         "plan": [
           {
             "t": "Arrival in Accra",
             "a": [
-              "volo|Flight to Accra||",
+              "volo|Flight to Accra|Flight with a connection (via Brussels, Amsterdam, Istanbul or Casablanca).|",
               "alloggio|Hotel in Accra||Accra"
             ]
           },
@@ -2097,7 +2207,7 @@
           {
             "t": "Cape Coast",
             "a": [
-              "transfer|Transfer to Cape Coast||Cape Coast",
+              "transfer|Transfer to Cape Coast|About 3 hours.|Cape Coast",
               "alloggio|Hotel||Cape Coast",
               "attivita|Castle||Cape Coast"
             ]
@@ -2111,7 +2221,7 @@
           {
             "t": "Lomé",
             "a": [
-              "transfer|Transfer to Lomé||Lomé",
+              "transfer|Transfer to Lomé|About 6 hours including the Aflao border: a travel day.|Lomé",
               "alloggio|Hotel in Lomé||Lomé",
               "attivita|Aflao border crossing||Lomé"
             ]
@@ -2119,7 +2229,7 @@
           {
             "t": "Kpalimé",
             "a": [
-              "transfer|Transfer to Kpalimé||Kpalimé",
+              "transfer|Transfer to Kpalimé|About 2 hours.|Kpalimé",
               "alloggio|Hotel||Kpalimé",
               "attivita|Hills||Kpalimé"
             ]
@@ -2133,7 +2243,7 @@
           {
             "t": "Abomey",
             "a": [
-              "transfer|Transfer to Abomey||Abomey",
+              "transfer|Transfer to Abomey|About 5-6 hours including the Benin border.|Abomey",
               "alloggio|Hotel in Abomey||Abomey",
               "attivita|UNESCO-listed royal palaces||Abomey"
             ]
@@ -2141,7 +2251,7 @@
           {
             "t": "Ouidah",
             "a": [
-              "transfer|Transfer to Ouidah||Ouidah",
+              "transfer|Transfer to Ouidah|About 2 hours.|Ouidah",
               "alloggio|Hotel in Ouidah||Ouidah",
               "attivita|Temple of Pythons||Ouidah"
             ]
@@ -2155,7 +2265,7 @@
           {
             "t": "Cotonou",
             "a": [
-              "transfer|Transfer to Cotonou||Cotonou",
+              "transfer|Transfer to Cotonou|About 1 hour.|Cotonou",
               "alloggio|Hotel||Cotonou",
               "attivita|Ganvié||Cotonou"
             ]
@@ -2163,16 +2273,20 @@
           {
             "t": "Cotonou",
             "a": [
-              "attivita|Ganvié on stilts||Ganvié"
+              "attivita|Porto-Novo and Honmè Museum|About 1 hour from Cotonou.|Porto-Novo"
             ]
           },
           {
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-March; rains April-October (in the north June-September). Yellow fever: vaccine required (to be checked); malaria prophylaxis to discuss with a doctor.",
+          "Three visas needed: Ghana, Togo and Benin (check for any single visa)."
         ]
       }
     ],
@@ -2231,7 +2345,7 @@
           {
             "t": "Arrival in Cotonou",
             "a": [
-              "volo|Flight to Cotonou||",
+              "volo|Flight to Cotonou|Flight with a connection (via Paris, Brussels or Addis Ababa).|",
               "alloggio|Hotel in Cotonou||Cotonou",
               "attivita|Dantokpa market||Cotonou"
             ]
@@ -2239,7 +2353,7 @@
           {
             "t": "Ouidah",
             "a": [
-              "transfer|Transfer to Ouidah||Ouidah",
+              "transfer|Transfer to Ouidah|About 1 hour.|Ouidah",
               "alloggio|Hotel in Ouidah||Ouidah",
               "attivita|Temple of Pythons and Sacred Forest||Ouidah"
             ]
@@ -2253,13 +2367,14 @@
           {
             "t": "Ganvié",
             "a": [
-              "traghetto|Ganvié, the Venice of Africa||Ganvié"
+              "traghetto|Ganvié, the Venice of Africa|About 1 hour to the Abomey-Calavi jetty, then 30-40 minutes by pirogue.|Ganvié",
+              "alloggio|Simple stilt-house lodging in Ganvié|Alternatively stay in Cotonou.|Ganvié"
             ]
           },
           {
             "t": "Abomey",
             "a": [
-              "transfer|Transfer to Abomey||Abomey",
+              "transfer|Transfer to Abomey|About 2.5 hours.|Abomey",
               "alloggio|Hotel in Abomey||Abomey",
               "attivita|Royal palaces||Abomey"
             ]
@@ -2273,10 +2388,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 2.5 hours to Cotonou airport.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-March; rains April-October (in the north June-September). Yellow fever: vaccine required (to be checked); malaria prophylaxis to discuss with a doctor.",
+          "Visa required for Italians (check procedure and e-visa)."
         ]
       },
       {
@@ -2288,14 +2407,14 @@
           {
             "t": "Arrival in Cotonou",
             "a": [
-              "volo|Flight to Cotonou||",
+              "volo|Flight to Cotonou|Flight with a connection (via Paris, Brussels or Addis Ababa).|",
               "alloggio|Hotel in Cotonou||Cotonou"
             ]
           },
           {
             "t": "Ouidah",
             "a": [
-              "transfer|Transfer to Ouidah||Ouidah",
+              "transfer|Transfer to Ouidah|About 1 hour.|Ouidah",
               "alloggio|Hotel||Ouidah",
               "attivita|Temple of Pythons||Ouidah"
             ]
@@ -2303,7 +2422,7 @@
           {
             "t": "Abomey",
             "a": [
-              "transfer|Transfer to Abomey||Abomey",
+              "transfer|Transfer to Abomey|About 2 hours.|Abomey",
               "alloggio|Hotel||Abomey",
               "attivita|Royal palaces||Abomey"
             ]
@@ -2311,7 +2430,7 @@
           {
             "t": "Natitingou",
             "a": [
-              "transfer|Transfer to Natitingou||Natitingou",
+              "transfer|Transfer to Natitingou|About 6-7 hours: a travel day.|Natitingou",
               "alloggio|Hotel||Natitingou",
               "attivita|Tata Somba||Natitingou"
             ]
@@ -2325,7 +2444,7 @@
           {
             "t": "Koutammakou",
             "a": [
-              "transfer|Transfer to Koutammakou||Koutammakou",
+              "transfer|Transfer to Koutammakou|About 1.5 hours including the Togo border.|Koutammakou",
               "alloggio|Guesthouse||Koutammakou",
               "attivita|Tamberma houses||Koutammakou"
             ]
@@ -2333,7 +2452,7 @@
           {
             "t": "Kpalimé",
             "a": [
-              "transfer|Transfer to Kpalimé||Kpalimé",
+              "transfer|Transfer to Kpalimé|About 7-8 hours: a travel day.|Kpalimé",
               "alloggio|Hotel||Kpalimé"
             ]
           },
@@ -2346,7 +2465,7 @@
           {
             "t": "Lomé",
             "a": [
-              "transfer|Transfer to Lomé||Lomé",
+              "transfer|Transfer to Lomé|About 2 hours.|Lomé",
               "alloggio|Hotel in Lomé||Lomé",
               "attivita|Fetish market||Lomé"
             ]
@@ -2355,28 +2474,34 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-March; rains April-October (in the north June-September). Yellow fever: vaccine required (to be checked); malaria prophylaxis to discuss with a doctor.",
+          "Visa required for Italians (check procedure and e-visa).",
+          "Check the Italian travel advisory before selling.",
+          "Northern Benin: Pendjari and W parks and border areas advised against (to be checked). Arrive in Cotonou, leave from Lomé: a Togo visa is also needed."
         ]
       },
       {
         "title": "Voodoo festival",
         "days": 6,
-        "route": "Cotonou (1) → Ouidah (3, festival on 10 January) → Porto-Novo (1)",
+        "route": "Cotonou (1) → Ouidah (3) → Porto-Novo (1)",
         "description": "A fixed-date departure for the national voodoo festival, with visits to the Temple of Pythons and the Door of No Return.",
         "plan": [
           {
             "t": "Arrival in Cotonou",
             "a": [
-              "volo|Flight to Cotonou||",
+              "volo|Flight to Cotonou|Flight with a connection (via Paris, Brussels or Addis Ababa).|",
               "alloggio|Hotel in Cotonou||Cotonou"
             ]
           },
           {
             "t": "Ouidah",
             "a": [
-              "transfer|Transfer to Ouidah||Ouidah",
+              "transfer|Transfer to Ouidah|About 1 hour.|Ouidah",
               "alloggio|Hotel in Ouidah||Ouidah",
               "attivita|Temple of Pythons||Ouidah"
             ]
@@ -2396,7 +2521,7 @@
           {
             "t": "Porto-Novo",
             "a": [
-              "transfer|Transfer to Porto-Novo||Porto-Novo",
+              "transfer|Transfer to Porto-Novo|About 1.5 hours.|Porto-Novo",
               "alloggio|Hotel in Porto-Novo||Porto-Novo",
               "attivita|Honmè Museum||Porto-Novo"
             ]
@@ -2404,10 +2529,15 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 1 hour to Cotonou airport.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-March; rains April-October (in the north June-September). Yellow fever: vaccine required (to be checked); malaria prophylaxis to discuss with a doctor.",
+          "Visa required for Italians (check procedure and e-visa).",
+          "Vodun festival (Vodun Days) around 10 January: exact dates to be checked each year; book Ouidah hotels well ahead."
         ]
       }
     ],
@@ -2466,7 +2596,7 @@
           {
             "t": "Arrival in Lagos",
             "a": [
-              "volo|Flight to Lagos||",
+              "volo|Flight to Lagos|Flight with a connection (via Paris, Frankfurt, Istanbul or Casablanca).|",
               "alloggio|Hotel on Victoria Island||Lagos",
               "attivita|Lekki Conservation Centre||Lagos"
             ]
@@ -2486,7 +2616,7 @@
           {
             "t": "Osogbo",
             "a": [
-              "transfer|Transfer to Osogbo||Osogbo",
+              "transfer|Transfer to Osogbo|About 4 hours, Lagos traffic permitting.|Osogbo",
               "alloggio|Hotel in Osogbo||Osogbo",
               "attivita|UNESCO-listed Osun Sacred Grove||Osogbo"
             ]
@@ -2494,10 +2624,15 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 4-5 hours to Lagos airport: leave early.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Visa required for Italians (check procedure and e-visa).",
+          "Check the Italian travel advisory before selling.",
+          "Travel only with a local guide and driver. Osun festival in August."
         ]
       },
       {
@@ -2509,7 +2644,7 @@
           {
             "t": "Arrival in Lagos",
             "a": [
-              "volo|Flight to Lagos||",
+              "volo|Flight to Lagos|Flight with a connection (via Paris, Frankfurt, Istanbul or Casablanca).|",
               "alloggio|Hotel on Victoria Island||Lagos",
               "attivita|Lekki||Lagos"
             ]
@@ -2523,10 +2658,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|Allow plenty of time for traffic to the airport.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Visa required for Italians (check procedure and e-visa).",
+          "Check the Italian travel advisory before selling."
         ]
       },
       {
@@ -2538,7 +2677,7 @@
           {
             "t": "Arrival in Lagos",
             "a": [
-              "volo|Flight to Lagos||",
+              "volo|Flight to Lagos|Flight with a connection (via Paris, Frankfurt, Istanbul or Casablanca).|",
               "alloggio|Hotel in Lagos||Lagos"
             ]
           },
@@ -2551,7 +2690,7 @@
           {
             "t": "Abeokuta",
             "a": [
-              "transfer|Transfer to Abeokuta||Abeokuta",
+              "transfer|Transfer to Abeokuta|About 2 hours.|Abeokuta",
               "alloggio|Hotel||Abeokuta",
               "attivita|Olumo Rock||Abeokuta"
             ]
@@ -2559,7 +2698,7 @@
           {
             "t": "Osogbo",
             "a": [
-              "transfer|Transfer to Osogbo||Osogbo",
+              "transfer|Transfer to Osogbo|About 3 hours.|Osogbo",
               "alloggio|Hotel||Osogbo",
               "attivita|Osun Sacred Grove||Osogbo"
             ]
@@ -2573,7 +2712,7 @@
           {
             "t": "Ibadan",
             "a": [
-              "transfer|Transfer to Ibadan||Ibadan",
+              "transfer|Transfer to Ibadan|About 1.5 hours.|Ibadan",
               "alloggio|Hotel||Ibadan",
               "attivita|University and market||Ibadan"
             ]
@@ -2581,10 +2720,15 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 2-3 hours to Lagos airport.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Visa required for Italians (check procedure and e-visa).",
+          "Check the Italian travel advisory before selling.",
+          "Travel only with a local guide and driver."
         ]
       }
     ],
@@ -2641,14 +2785,14 @@
           {
             "t": "Arrival in Douala",
             "a": [
-              "volo|Flight to Douala||",
+              "volo|Flight to Douala|Flight with a connection (via Paris, Brussels or Istanbul).|",
               "alloggio|Hotel in Douala||Douala"
             ]
           },
           {
             "t": "Kribi",
             "a": [
-              "transfer|Transfer to Kribi||Kribi",
+              "transfer|Transfer to Kribi|About 3 hours.|Kribi",
               "alloggio|Beach hotel||Kribi",
               "attivita|Lobé Falls on the sea||Kribi"
             ]
@@ -2668,7 +2812,7 @@
           {
             "t": "Foumban",
             "a": [
-              "transfer|Transfer to Foumban||Foumban",
+              "transfer|Transfer to Foumban|About 7-8 hours via Douala: a travel day.|Foumban",
               "alloggio|Hotel||Foumban",
               "attivita|Palace of the Bamoun sultan||Foumban"
             ]
@@ -2682,7 +2826,7 @@
           {
             "t": "Yaoundé",
             "a": [
-              "transfer|Transfer to Yaoundé||Yaoundé",
+              "transfer|Transfer to Yaoundé|About 5-6 hours.|Yaoundé",
               "alloggio|Hotel in Yaoundé||Yaoundé",
               "attivita|Mont Fébé||Yaoundé"
             ]
@@ -2691,9 +2835,15 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Equatorial climate: main dry season June-September, short break December-February. Yellow fever: vaccine required; malaria prophylaxis to discuss with a doctor.",
+          "Visa required for Italians (check procedure and e-visa).",
+          "Check the Italian travel advisory before selling.",
+          "Avoid the Anglophone regions (North-West and South-West) and the north."
         ]
       },
       {
@@ -2713,7 +2863,7 @@
           {
             "t": "Ngaoundéré",
             "a": [
-              "treno|Night train to Ngaoundéré||Ngaoundéré",
+              "treno|Night train to Ngaoundéré|Overnight train of about 15-16 hours.|Ngaoundéré",
               "alloggio|Hotel||Ngaoundéré"
             ]
           },
@@ -2766,6 +2916,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "DO NOT OFFER for now: the Italian travel advisory warns against travel to the Far North (Rhumsiki, Waza) and North regions due to terrorism and kidnappings (to be checked).",
+          "Equatorial climate: main dry season June-September, short break December-February. Yellow fever: vaccine required; malaria prophylaxis to discuss with a doctor."
         ]
       },
       {
@@ -2784,7 +2938,7 @@
           {
             "t": "Limbe",
             "a": [
-              "transfer|Transfer to Limbe||Limbe",
+              "transfer|Transfer to Limbe|About 1.5 hours.|Limbe",
               "alloggio|Hotel in Limbe||Limbe",
               "attivita|Black-sand beaches||Limbe"
             ]
@@ -2798,7 +2952,7 @@
           {
             "t": "Buea",
             "a": [
-              "transfer|Transfer to Buea||Buea",
+              "transfer|Transfer to Buea|About 30 minutes.|Buea",
               "alloggio|Mountain hut||Buea",
               "attivita|Start of the climb||Buea"
             ]
@@ -2822,6 +2976,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "DO NOT OFFER for now: Limbe and Buea are in the South-West region (Anglophone crisis), advised against by the Italian travel advisory (to be checked).",
+          "Mount Cameroon: best season December-February."
         ]
       }
     ],
@@ -2922,7 +3080,7 @@
           {
             "t": "Arrival in Malabo",
             "a": [
-              "volo|Flight to Malabo||",
+              "volo|Flight to Malabo|Flight with a connection (via Madrid, Paris or Addis Ababa).|",
               "alloggio|Hotel in Malabo||Malabo",
               "attivita|Cathedral||Malabo"
             ]
@@ -2936,7 +3094,7 @@
           {
             "t": "Ureka",
             "a": [
-              "transfer|Transfer to Ureka||Ureka",
+              "transfer|Transfer to Ureka|About 2.5 hours.|Ureka",
               "alloggio|Research camp||Ureka",
               "attivita|Turtle beach||Ureka"
             ]
@@ -2950,7 +3108,7 @@
           {
             "t": "Pico Basilé",
             "a": [
-              "transfer|Transfer to Pico Basilé||Pico Basilé",
+              "transfer|Transfer to Pico Basilé|About 2 hours to Moka; Pico Basilé summit reachable by car (permits to be checked).|Pico Basilé",
               "alloggio|Hotel in Moka||Pico Basilé",
               "attivita|Summit||Pico Basilé"
             ]
@@ -2958,10 +3116,15 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 1.5 hours to Malabo airport.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Visa required for Italians (check procedure and e-visa).",
+          "Ureka is among the wettest places in Africa: turtles November-February, the best season.",
+          "Photography in public is restricted: always ask."
         ]
       },
       {
@@ -2973,7 +3136,7 @@
           {
             "t": "Arrival in Malabo",
             "a": [
-              "volo|Flight to Malabo||",
+              "volo|Flight to Malabo|Flight with a connection (via Madrid, Paris or Addis Ababa).|",
               "alloggio|Hotel in Malabo||Malabo"
             ]
           },
@@ -2986,7 +3149,7 @@
           {
             "t": "Ureka",
             "a": [
-              "transfer|Transfer to Ureka||Ureka",
+              "transfer|Transfer to Ureka|About 2.5 hours.|Ureka",
               "alloggio|Camp||Ureka",
               "attivita|Turtles||Ureka"
             ]
@@ -3000,10 +3163,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 2.5 hours to Malabo airport.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Visa required for Italians (check procedure and e-visa).",
+          "Turtles November-February."
         ]
       },
       {
@@ -3015,7 +3182,7 @@
           {
             "t": "Arrival in Bata",
             "a": [
-              "volo|Flight to Bata via Malabo||",
+              "volo|Flight to Bata via Malabo|Flight with a connection to Malabo, then a flight of about 45 minutes to Bata.|",
               "alloggio|Hotel in Bata||Bata",
               "attivita|Seafront||Bata"
             ]
@@ -3029,7 +3196,7 @@
           {
             "t": "Monte Alén",
             "a": [
-              "transfer|Transfer to Monte Alén||Monte Alén",
+              "transfer|Transfer to Monte Alén|About 3 hours.|Monte Alén",
               "alloggio|Lodge||Monte Alén",
               "attivita|Forest||Monte Alén"
             ]
@@ -3043,7 +3210,7 @@
           {
             "t": "Mbini",
             "a": [
-              "transfer|Transfer to Mbini||Mbini",
+              "transfer|Transfer to Mbini|About 2 hours.|Mbini",
               "alloggio|Hotel||Mbini",
               "attivita|Estuary||Mbini"
             ]
@@ -3051,10 +3218,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 1 hour to Bata airport.|",
+              "volo|Return flight to Italy|Bata-Malabo flight and connection; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Visa required for Italians (check procedure and e-visa).",
+          "Equatorial climate: main dry season June-September, short break December-February. Yellow fever: vaccine required; malaria prophylaxis to discuss with a doctor."
         ]
       }
     ],
@@ -3127,14 +3298,14 @@
           {
             "t": "Arrival in Libreville",
             "a": [
-              "volo|Flight to Libreville||",
+              "volo|Flight to Libreville|Flight with a connection (via Paris, Casablanca or Addis Ababa).|",
               "alloggio|Hotel in Libreville||Libreville"
             ]
           },
           {
             "t": "Lopé",
             "a": [
-              "treno|Transgabonais train to Lopé||Lopé",
+              "treno|Transgabonais train to Lopé|Transgabonais train of about 5-7 hours (timetable to be checked, frequent delays).|Lopé",
               "alloggio|Lodge||Lopé"
             ]
           },
@@ -3153,7 +3324,7 @@
           {
             "t": "Loango",
             "a": [
-              "volo|Transfer to Loango||Loango",
+              "volo|Transfer to Loango|Train to Libreville, flight to Port-Gentil or Omboué and boat to the lodge: in practice a full day (to be checked).|Loango",
               "alloggio|Lodge in Loango||Loango",
               "attivita|Lagoon||Loango"
             ]
@@ -3185,10 +3356,16 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|Boat and flight to Libreville, then connection.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Equatorial climate: main dry season June-September, short break December-February. Yellow fever: vaccine required; malaria prophylaxis to discuss with a doctor.",
+          "Visa required for Italians (check procedure and e-visa).",
+          "Whales from July to September; elephants on the beach mainly in the rainy season.",
+          "Lodges and domestic flights to be confirmed with the local operator before selling."
         ]
       },
       {
@@ -3200,14 +3377,14 @@
           {
             "t": "Arrival in Libreville",
             "a": [
-              "volo|Flight to Libreville||",
+              "volo|Flight to Libreville|Flight with a connection (via Paris, Casablanca or Addis Ababa).|",
               "alloggio|Hotel||Libreville"
             ]
           },
           {
             "t": "Pongara",
             "a": [
-              "traghetto|Transfer to Pongara||Pongara",
+              "traghetto|Transfer to Pongara|Boat of about 45 minutes across the Libreville estuary.|Pongara",
               "alloggio|Lodge||Pongara",
               "attivita|Beach||Pongara"
             ]
@@ -3221,7 +3398,7 @@
           {
             "t": "Akanda",
             "a": [
-              "transfer|Transfer to Akanda||Akanda",
+              "transfer|Transfer to Akanda|Boat back to Libreville and about 1 hour by road.|Akanda",
               "alloggio|Lodge||Akanda",
               "attivita|Mangroves||Akanda"
             ]
@@ -3229,7 +3406,7 @@
           {
             "t": "Ivindo",
             "a": [
-              "volo|Transfer to Ivindo||Ivindo",
+              "volo|Transfer to Ivindo|Charter flight or about 10 hours by road to Makokou (to be checked).|Ivindo",
               "alloggio|Lodge||Ivindo",
               "attivita|Forest||Ivindo"
             ]
@@ -3249,10 +3426,15 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|Back to Libreville the same way, then connection.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Equatorial climate: main dry season June-September, short break December-February. Yellow fever: vaccine required; malaria prophylaxis to discuss with a doctor.",
+          "Visa required for Italians (check procedure and e-visa).",
+          "Leatherback turtles at Pongara from November to February."
         ]
       },
       {
@@ -3264,14 +3446,14 @@
           {
             "t": "Arrival in Libreville",
             "a": [
-              "volo|Flight to Libreville||",
+              "volo|Flight to Libreville|Flight with a connection (via Paris, Casablanca or Addis Ababa).|",
               "alloggio|Hotel||Libreville"
             ]
           },
           {
             "t": "Loango",
             "a": [
-              "volo|Transfer to Loango||Loango",
+              "volo|Transfer to Loango|Flight of about 45 minutes to Port-Gentil or Omboué, then boat to the lodge.|Loango",
               "alloggio|Lodge in Loango||Loango",
               "attivita|Lagoon||Loango"
             ]
@@ -3285,7 +3467,7 @@
           {
             "t": "Loango",
             "a": [
-              "traghetto|Whales and dolphins||Loango"
+              "traghetto|Whales and dolphins|Whales from July to September.|Loango"
             ]
           },
           {
@@ -3303,10 +3485,15 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|Boat and flight to Libreville, then connection.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Equatorial climate: main dry season June-September, short break December-February. Yellow fever: vaccine required; malaria prophylaxis to discuss with a doctor.",
+          "Visa required for Italians (check procedure and e-visa).",
+          "Lodges and domestic flights to be confirmed with the local operator before selling."
         ]
       }
     ],
@@ -3364,14 +3551,14 @@
           {
             "t": "Arrival in Brazzaville",
             "a": [
-              "volo|Flight to Brazzaville||",
+              "volo|Flight to Brazzaville|Flight with a connection (via Paris, Casablanca or Addis Ababa).|",
               "alloggio|Hotel||Brazzaville"
             ]
           },
           {
             "t": "Odzala",
             "a": [
-              "volo|Transfer to Odzala||Odzala",
+              "volo|Transfer to Odzala|Charter flight of about 2 hours to the park (operator and days to be checked).|Odzala",
               "alloggio|Lodge in Odzala||Odzala",
               "attivita|Forest bai||Odzala"
             ]
@@ -3410,9 +3597,14 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Charter flight to Brazzaville and connection; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Equatorial climate: main dry season June-September, short break December-February. Yellow fever: vaccine required; malaria prophylaxis to discuss with a doctor.",
+          "Visa required for Italians (check procedure and e-visa).",
+          "Gorillas: limited permits, book well ahead; minimum age to be checked."
         ]
       },
       {
@@ -3424,7 +3616,7 @@
           {
             "t": "Arrival in Brazzaville",
             "a": [
-              "volo|Flight to Brazzaville||",
+              "volo|Flight to Brazzaville|Flight with a connection (via Paris, Casablanca or Addis Ababa).|",
               "alloggio|Hotel||Brazzaville",
               "attivita|Basilica of St Anne||Brazzaville"
             ]
@@ -3438,7 +3630,7 @@
           {
             "t": "Kinshasa",
             "a": [
-              "traghetto|Transfer to Kinshasa||Kinshasa",
+              "traghetto|Transfer to Kinshasa|Fast boat of about 15-20 minutes across the Congo River, plus border formalities.|Kinshasa",
               "alloggio|Hotel in Kinshasa||Kinshasa",
               "attivita|Check security||Kinshasa"
             ]
@@ -3447,9 +3639,14 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Flight with a connection from Kinshasa; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Visa required for Italians (check procedure and e-visa).",
+          "A Democratic Republic of Congo visa is also needed for Kinshasa.",
+          "Check the Italian travel advisory before selling."
         ]
       },
       {
@@ -3461,7 +3658,7 @@
           {
             "t": "Arrival in Pointe-Noire",
             "a": [
-              "volo|Flight to Pointe-Noire||",
+              "volo|Flight to Pointe-Noire|Flight with a connection (via Paris, Casablanca or Addis Ababa).|",
               "alloggio|Seafront hotel||Pointe-Noire"
             ]
           },
@@ -3474,13 +3671,13 @@
           {
             "t": "Pointe-Noire",
             "a": [
-              "attivita|Diosso Gorge||Pointe-Noire"
+              "attivita|Diosso Gorge|About 30 minutes from the city.|Pointe-Noire"
             ]
           },
           {
             "t": "Conkouati-Douli",
             "a": [
-              "transfer|Transfer to Conkouati-Douli||Conkouati-Douli",
+              "transfer|Transfer to Conkouati-Douli|About 3-4 hours on dirt road.|Conkouati-Douli",
               "alloggio|Camp||Conkouati-Douli",
               "attivita|Lagoon||Conkouati-Douli"
             ]
@@ -3494,10 +3691,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 3-4 hours to Pointe-Noire airport.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Equatorial climate: main dry season June-September, short break December-February. Yellow fever: vaccine required; malaria prophylaxis to discuss with a doctor.",
+          "Visa required for Italians (check procedure and e-visa)."
         ]
       }
     ],
@@ -3597,7 +3798,7 @@
           {
             "t": "Arrival in São Tomé",
             "a": [
-              "volo|Flight to São Tomé via Lisbon||",
+              "volo|Flight to São Tomé via Lisbon|Flight via Lisbon (about 6 hours from Lisbon), a few days a week.|",
               "alloggio|Hotel in São Tomé||São Tomé",
               "attivita|Colonial town||São Tomé"
             ]
@@ -3617,13 +3818,13 @@
           {
             "t": "São Tomé",
             "a": [
-              "attivita|Rolas Island and the equator line||Rolas"
+              "attivita|Rolas Island and the equator line|About 2 hours by road to Porto Alegre, then a 15-minute boat.|Rolas"
             ]
           },
           {
             "t": "Príncipe",
             "a": [
-              "volo|Transfer to Príncipe||Príncipe",
+              "volo|Transfer to Príncipe|Flight of about 40 minutes.|Príncipe",
               "alloggio|Eco-lodge||Príncipe",
               "attivita|Beaches||Príncipe"
             ]
@@ -3656,9 +3857,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Príncipe-São Tomé flight and connection via Lisbon; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season (gravana) June-September; turtles November-February.",
+          "Visa: short-stay exemption to be checked. Few flights a week: build dates around them."
         ]
       },
       {
@@ -3670,14 +3875,14 @@
           {
             "t": "Arrival in São Tomé",
             "a": [
-              "volo|Flight to São Tomé||",
+              "volo|Flight to São Tomé|Flight via Lisbon (about 6 hours from Lisbon), a few days a week.|",
               "alloggio|Hotel||São Tomé"
             ]
           },
           {
             "t": "Príncipe",
             "a": [
-              "volo|Transfer to Príncipe||Príncipe",
+              "volo|Transfer to Príncipe|Flight of about 40 minutes.|Príncipe",
               "alloggio|Luxury eco-lodge||Príncipe",
               "attivita|Beach||Príncipe"
             ]
@@ -3716,9 +3921,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Príncipe-São Tomé flight and connection via Lisbon; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season (gravana) June-September.",
+          "Few flights a week: build dates around them."
         ]
       },
       {
@@ -3730,7 +3939,7 @@
           {
             "t": "Arrival in São Tomé",
             "a": [
-              "volo|Flight to São Tomé||",
+              "volo|Flight to São Tomé|Flight via Lisbon (about 6 hours from Lisbon), a few days a week.|",
               "alloggio|Hotel||São Tomé",
               "attivita|Town||São Tomé"
             ]
@@ -3750,7 +3959,7 @@
           {
             "t": "São Tomé",
             "a": [
-              "attivita|Pico Cão Grande||São Tomé"
+              "attivita|Pico Cão Grande|About 1.5 hours from the city.|São Tomé"
             ]
           },
           {
@@ -3763,9 +3972,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season (gravana) June-September.",
+          "Few flights a week: build dates around them."
         ]
       }
     ],
@@ -3824,7 +4037,7 @@
           {
             "t": "Arrival in Luanda",
             "a": [
-              "volo|Flight to Luanda||",
+              "volo|Flight to Luanda|Flight with a connection (via Lisbon or Addis Ababa).|",
               "alloggio|Hotel in Luanda||Luanda",
               "attivita|Ilha and Marginal||Luanda"
             ]
@@ -3838,7 +4051,7 @@
           {
             "t": "Kalandula",
             "a": [
-              "transfer|Transfer to Kalandula||Kalandula",
+              "transfer|Transfer to Kalandula|About 5-6 hours.|Kalandula",
               "alloggio|Lodge||Kalandula",
               "attivita|Kalandula Falls||Kalandula"
             ]
@@ -3852,7 +4065,7 @@
           {
             "t": "Lubango",
             "a": [
-              "volo|Transfer to Lubango||Lubango",
+              "volo|Transfer to Lubango|About 5-6 hours back to Luanda, then a flight of about 1.5 hours: a travel day.|Lubango",
               "alloggio|Hotel in Lubango||Lubango",
               "attivita|Christ the King||Lubango"
             ]
@@ -3872,7 +4085,7 @@
           {
             "t": "Namibe",
             "a": [
-              "transfer|Transfer to Namibe||Namibe",
+              "transfer|Transfer to Namibe|About 3 hours down the Serra da Leba.|Namibe",
               "alloggio|Hotel||Namibe",
               "attivita|Desert||Namibe"
             ]
@@ -3887,9 +4100,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Namibe-Luanda flight and connection; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season May-September. Yellow fever: vaccine required.",
+          "Visa exemption for Italians for short stays (to be checked)."
         ]
       },
       {
@@ -3901,7 +4118,7 @@
           {
             "t": "Arrival in Luanda",
             "a": [
-              "volo|Flight to Luanda||",
+              "volo|Flight to Luanda|Flight with a connection (via Lisbon or Addis Ababa).|",
               "alloggio|Hotel||Luanda"
             ]
           },
@@ -3914,7 +4131,7 @@
           {
             "t": "Mussulo",
             "a": [
-              "traghetto|Transfer to Mussulo||Mussulo",
+              "traghetto|Transfer to Mussulo|Boat of about 15 minutes.|Mussulo",
               "alloggio|Resort||Mussulo",
               "attivita|Lagoon||Mussulo"
             ]
@@ -3928,7 +4145,7 @@
           {
             "t": "Cabo Ledo",
             "a": [
-              "transfer|Transfer to Cabo Ledo||Cabo Ledo",
+              "transfer|Transfer to Cabo Ledo|About 2 hours.|Cabo Ledo",
               "alloggio|Lodge||Cabo Ledo",
               "attivita|Surfing||Cabo Ledo"
             ]
@@ -3942,29 +4159,33 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 2 hours to Luanda airport.|",
+              "volo|Return flight to Italy|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season with cooler sea May-September. Yellow fever: vaccine required.",
+          "Visa exemption for Italians for short stays (to be checked)."
         ]
       },
       {
         "title": "Southern Angola by 4x4",
         "days": 12,
-        "route": "Luanda (1) → Lubango (2) → Serra da Leba and Tundavala → Namibe (2) → Iona and the desert (4) → Lubango (2)",
+        "route": "Luanda (1) → Lubango (3) → Namibe (2) → Iona (4) → Lubango (1)",
         "description": "An expedition for experienced travellers with a local guide: canyons, the Angolan Namib Desert and the Mucubal and Himba peoples.",
         "plan": [
           {
             "t": "Arrival in Luanda",
             "a": [
-              "volo|Flight to Luanda||",
+              "volo|Flight to Luanda|Flight with a connection (via Lisbon or Addis Ababa).|",
               "alloggio|Hotel||Luanda"
             ]
           },
           {
             "t": "Lubango",
             "a": [
-              "volo|Transfer to Lubango||Lubango",
+              "volo|Transfer to Lubango|Flight of about 1.5 hours.|Lubango",
               "alloggio|Hotel||Lubango",
               "attivita|Christ the King||Lubango"
             ]
@@ -3984,7 +4205,7 @@
           {
             "t": "Namibe",
             "a": [
-              "transfer|Transfer to Namibe||Namibe",
+              "transfer|Transfer to Namibe|About 3 hours.|Namibe",
               "alloggio|Hotel||Namibe"
             ]
           },
@@ -3997,7 +4218,7 @@
           {
             "t": "Iona",
             "a": [
-              "transfer|Transfer to Iona||Iona",
+              "transfer|Transfer to Iona|About 4-5 hours by 4x4.|Iona",
               "alloggio|Camp||Iona",
               "attivita|Desert||Iona"
             ]
@@ -4023,7 +4244,7 @@
           {
             "t": "Lubango",
             "a": [
-              "transfer|Transfer to Lubango||Lubango",
+              "transfer|Transfer to Lubango|About 8-9 hours: a travel day.|Lubango",
               "alloggio|Hotel||Lubango"
             ]
           },
@@ -4031,9 +4252,14 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Lubango-Luanda flight and connection; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season May-September. Yellow fever: vaccine required.",
+          "Iona: simple camps, a guide and two 4x4s recommended.",
+          "Visa exemption for Italians for short stays (to be checked)."
         ]
       }
     ],
