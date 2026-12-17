@@ -63,14 +63,26 @@
     "itineraries": [
       {
         "title": "Fiji mare",
-        "days": 11,
-        "route": "Nadi (1) → Mamanuca (4) → Yasawa (4)",
+        "days": 13,
+        "route": "Nadi (1) → Mamanuca (4) → Yasawa (5)",
         "description": "Da maggio a ottobre.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Nadi",
             "a": [
-              "volo|Volo per Nadi via Asia o Australia||",
+              "info|Arrivo|Arrivo a Nadi, spesso al mattino presto.|",
               "transfer|Transfer in hotel||Nadi",
               "alloggio|Hotel a Denarau||Nadi",
               "attivita|Riposo dal lungo viaggio||Nadi"
@@ -79,7 +91,7 @@
           {
             "t": "Mamanuca",
             "a": [
-              "traghetto|Trasferimento a Mamanuca||Mamanuca",
+              "traghetto|Trasferimento a Mamanuca|Catamarano da Denarau, circa 30-90 minuti secondo l'isola.|Mamanuca",
               "alloggio|Resort alle Mamanuca||Mamanuca",
               "attivita|Spiaggia||Mamanuca"
             ]
@@ -105,7 +117,7 @@
           {
             "t": "Yasawa",
             "a": [
-              "traghetto|Trasferimento a Yasawa||Yasawa",
+              "traghetto|Trasferimento a Yasawa|Yasawa Flyer, circa 2-4 ore secondo l'isola.|Yasawa",
               "alloggio|Resort alle Yasawa||Yasawa",
               "attivita|Yasawa Flyer||Yasawa"
             ]
@@ -137,22 +149,32 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Yasawa Flyer fino a Denarau (circa 4-5 ore) o idrovolante; volo serale o notturno.|",
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca maggio-ottobre; da novembre ad aprile caldo umido e rischio cicloni (prezzi più bassi).",
+          "Mante a Drawaqa circa da maggio a ottobre."
         ]
       },
       {
         "title": "Australia e Fiji",
-        "days": 17,
+        "days": 18,
         "route": "Sydney (4) → Uluru (2) → Cairns (3) → Fiji (7)",
         "description": "Combinato di Oceania.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Volo con scalo, si arriva dopo più di 20 ore di viaggio.|"
+            ]
+          },
+          {
             "t": "Arrivo a Sydney",
             "a": [
-              "volo|Volo per Sydney||",
+              "info|Arrivo||",
               "transfer|Transfer in hotel||Sydney",
               "alloggio|Hotel||Sydney",
               "attivita|Opera House||Sydney"
@@ -179,7 +201,7 @@
           {
             "t": "Uluru",
             "a": [
-              "volo|Trasferimento a Uluru||Uluru",
+              "volo|Trasferimento a Uluru|Circa 3 ore e 15 minuti.|Uluru",
               "alloggio|Resort||Uluru",
               "attivita|Tramonto su Uluru||Uluru"
             ]
@@ -193,7 +215,7 @@
           {
             "t": "Cairns",
             "a": [
-              "volo|Trasferimento a Cairns||Cairns",
+              "volo|Trasferimento a Cairns|Diretto alcuni giorni (circa 2 ore e mezza).|Cairns",
               "alloggio|Hotel||Cairns",
               "attivita|Esplanade||Cairns"
             ]
@@ -213,7 +235,7 @@
           {
             "t": "Fiji",
             "a": [
-              "volo|Trasferimento a Fiji||Fiji",
+              "volo|Trasferimento a Fiji|Via Brisbane o Sydney: mezza giornata (verificare eventuali diretti).|Fiji",
               "alloggio|Resort alle Mamanuca||Fiji",
               "attivita|Spiaggia||Fiji"
             ]
@@ -221,7 +243,7 @@
           {
             "t": "Fiji",
             "a": [
-              "traghetto|Cloud 9||Fiji"
+              "traghetto|Cloud 9|Catamarano da Denarau.|Fiji"
             ]
           },
           {
@@ -258,21 +280,37 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Australia: visto elettronico ETA o eVisitor prima della partenza.",
+          "Stagione secca maggio-ottobre; da novembre ad aprile caldo umido e rischio cicloni (prezzi più bassi)."
         ]
       },
       {
         "title": "Fiji in famiglia",
-        "days": 10,
+        "days": 12,
         "route": "Denarau (4) → Coral Coast (5)",
         "description": "Resort con kids club, tradizione kava e spiagge accessibili in auto, senza barche tra le isole.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Denarau",
             "a": [
-              "volo|Volo per Nadi||",
+              "info|Arrivo|Arrivo a Nadi, spesso al mattino presto.|",
               "transfer|Transfer in hotel||Denarau",
               "alloggio|Resort per famiglie a Denarau||Denarau",
               "attivita|Piscina||Denarau"
@@ -281,7 +319,7 @@
           {
             "t": "Denarau",
             "a": [
-              "traghetto|Isole Mamanuca in giornata||Denarau"
+              "traghetto|Isole Mamanuca in giornata|Catamarano di giornata da Denarau.|Denarau"
             ]
           },
           {
@@ -299,7 +337,7 @@
           {
             "t": "Coral Coast",
             "a": [
-              "transfer|Trasferimento a Coral Coast||Coral Coast",
+              "transfer|Trasferimento a Coral Coast|Circa 1 ora e 15 minuti.|Coral Coast",
               "alloggio|Resort sulla Coral Coast||Coral Coast",
               "attivita|Spiaggia||Coral Coast"
             ]
@@ -331,10 +369,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 1 ora e mezza fino all'aeroporto di Nadi.|",
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca maggio-ottobre; da novembre ad aprile caldo umido e rischio cicloni (prezzi più bassi).",
+          "Con bambini piccoli considerare il viaggio molto lungo: valutare una sosta in Asia o Australia."
         ]
       }
     ],
@@ -392,14 +434,26 @@
     "itineraries": [
       {
         "title": "Nuova Caledonia",
-        "days": 10,
+        "days": 12,
         "route": "Nouméa (3) → Île des Pins (3) → Ouvéa o Lifou (3)",
         "description": "Da settembre a dicembre.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Nouméa",
             "a": [
-              "volo|Volo per Nouméa via Tokyo o Sydney||",
+              "info|Arrivo|Arrivo a Nouméa via Tokyo, Sydney o Brisbane.|",
               "transfer|Transfer in hotel||Nouméa",
               "alloggio|Hotel all'Anse Vata||Nouméa",
               "attivita|Spiaggia||Nouméa"
@@ -420,7 +474,7 @@
           {
             "t": "Île des Pins",
             "a": [
-              "volo|Trasferimento a Île des Pins||Île des Pins",
+              "volo|Trasferimento a Île des Pins|Volo di circa 20 minuti (o traghetto di circa 2 ore e mezza).|Île des Pins",
               "alloggio|Hotel sull'Île des Pins||Île des Pins",
               "attivita|Baia di Kanumera||Île des Pins"
             ]
@@ -440,7 +494,7 @@
           {
             "t": "Lifou",
             "a": [
-              "volo|Trasferimento a Lifou||Lifou",
+              "volo|Trasferimento a Lifou|Volo via Nouméa: mezza giornata.|Lifou",
               "alloggio|Hotel||Lifou",
               "attivita|Falesie di Jokin||Lifou"
             ]
@@ -460,22 +514,39 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Volo Lifou-Nouméa (circa 35 minuti) e coincidenza.|",
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Territorio francese: per gli italiani basta la carta d'identità (verificare con lo scalo).",
+          "Dopo i disordini del 2024 verificare Viaggiare Sicuri.",
+          "Periodo migliore settembre-dicembre; cicloni possibili da gennaio a marzo."
         ]
       },
       {
         "title": "Nuova Caledonia e Vanuatu",
-        "days": 11,
+        "days": 13,
         "route": "Nouméa (3) → Île des Pins (3) → Port Vila (2) → Tanna (2)",
         "description": "La laguna più grande del mondo e il vulcano Yasur.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Nouméa",
             "a": [
-              "volo|Volo per Nouméa||",
+              "info|Arrivo|Arrivo a Nouméa via Tokyo, Sydney o Brisbane.|",
               "transfer|Transfer in hotel||Nouméa",
               "alloggio|Hotel||Nouméa",
               "attivita|Anse Vata||Nouméa"
@@ -496,7 +567,7 @@
           {
             "t": "Île des Pins",
             "a": [
-              "volo|Trasferimento a Île des Pins||Île des Pins",
+              "volo|Trasferimento a Île des Pins|Volo di circa 20 minuti.|Île des Pins",
               "alloggio|Hotel||Île des Pins",
               "attivita|Kanumera||Île des Pins"
             ]
@@ -516,7 +587,7 @@
           {
             "t": "Port Vila",
             "a": [
-              "volo|Trasferimento a Port Vila||Port Vila",
+              "volo|Trasferimento a Port Vila|Volo via Nouméa, poi circa 1 ora fino a Port Vila.|Port Vila",
               "alloggio|Resort||Port Vila",
               "attivita|Laguna||Port Vila"
             ]
@@ -530,7 +601,7 @@
           {
             "t": "Tanna",
             "a": [
-              "volo|Trasferimento a Tanna||Tanna",
+              "volo|Trasferimento a Tanna|Volo di circa 40 minuti.|Tanna",
               "alloggio|Bungalow||Tanna",
               "attivita|Villaggio||Tanna"
             ]
@@ -544,22 +615,33 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Volo Tanna-Port Vila e coincidenza.|",
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Nuova Caledonia: carta d'identità sufficiente (verificare con lo scalo). Vanuatu: niente visto per soggiorni brevi.",
+          "Yasur: accesso secondo il livello di allerta del vulcano.",
+          "Stagione secca maggio-ottobre; da novembre ad aprile caldo umido e rischio cicloni (prezzi più bassi)."
         ]
       },
       {
         "title": "Australia e Nuova Caledonia",
-        "days": 12,
+        "days": 13,
         "route": "Sydney (4) → Nouméa (3) → Île des Pins (4)",
         "description": "Città e mare francese del Pacifico, con voli diretti da Sydney o Brisbane.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Volo con scalo, si arriva dopo più di 20 ore di viaggio.|"
+            ]
+          },
+          {
             "t": "Arrivo a Sydney",
             "a": [
-              "volo|Volo per Sydney||",
+              "info|Arrivo||",
               "transfer|Transfer in hotel||Sydney",
               "alloggio|Hotel||Sydney",
               "attivita|Opera House||Sydney"
@@ -586,7 +668,7 @@
           {
             "t": "Nouméa",
             "a": [
-              "volo|Trasferimento a Nouméa||Nouméa",
+              "volo|Trasferimento a Nouméa|Volo di circa 2 ore e 45 minuti.|Nouméa",
               "alloggio|Hotel||Nouméa",
               "attivita|Anse Vata||Nouméa"
             ]
@@ -606,7 +688,7 @@
           {
             "t": "Île des Pins",
             "a": [
-              "volo|Trasferimento a Île des Pins||Île des Pins",
+              "volo|Trasferimento a Île des Pins|Volo di circa 20 minuti.|Île des Pins",
               "alloggio|Hotel||Île des Pins",
               "attivita|Kanumera||Île des Pins"
             ]
@@ -633,9 +715,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Australia: visto elettronico ETA o eVisitor prima della partenza.",
+          "Nuova Caledonia: periodo migliore settembre-dicembre."
         ]
       }
     ],
@@ -692,14 +778,26 @@
     "itineraries": [
       {
         "title": "Festival e Sepik",
-        "days": 12,
+        "days": 14,
         "route": "Port Moresby (1) → Mount Hagen (4) → Sepik (5) → Port Moresby (1)",
         "description": "Con operatore specializzato, in agosto–settembre.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Port Moresby",
             "a": [
-              "volo|Volo per Port Moresby via Singapore o Brisbane||",
+              "info|Arrivo|Arrivo a Port Moresby via Singapore, Manila o Brisbane.|",
               "transfer|Transfer in hotel||Port Moresby",
               "alloggio|Hotel||Port Moresby"
             ]
@@ -707,7 +805,7 @@
           {
             "t": "Mount Hagen",
             "a": [
-              "volo|Trasferimento a Mount Hagen||Mount Hagen",
+              "volo|Trasferimento a Mount Hagen|Volo di circa 1 ora.|Mount Hagen",
               "alloggio|Lodge negli altipiani||Mount Hagen",
               "attivita|Mercato||Mount Hagen"
             ]
@@ -721,7 +819,7 @@
           {
             "t": "Mount Hagen",
             "a": [
-              "attivita|Huli wigmen della valle di Tari||Mount Hagen"
+              "attivita|Huli wigmen della valle di Tari|Tari è nella provincia di Hela, con scontri tribali: verificare prima di proporla; si raggiunge in volo.|Mount Hagen"
             ]
           },
           {
@@ -733,7 +831,7 @@
           {
             "t": "Sepik",
             "a": [
-              "volo|Trasferimento a Sepik||Sepik",
+              "volo|Trasferimento a Sepik|Volo per Wewak, strada fino a Pagwi e barca: giornata intera.|Sepik",
               "alloggio|Lodge sul fiume||Sepik",
               "attivita|Ambunti||Sepik"
             ]
@@ -765,7 +863,7 @@
           {
             "t": "Port Moresby",
             "a": [
-              "volo|Trasferimento a Port Moresby||Port Moresby",
+              "volo|Trasferimento a Port Moresby|Barca, strada e volo da Wewak: giornata intera.|Port Moresby",
               "alloggio|Hotel||Port Moresby"
             ]
           },
@@ -773,21 +871,39 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Festival di Mount Hagen a metà agosto e di Goroka a metà settembre: date da verificare, prenotare con molto anticipo.",
+          "Viaggiare Sicuri: criminalità a Port Moresby e violenze tribali negli altipiani; solo con operatore locale.",
+          "Visto obbligatorio (verificare e-visa).",
+          "Profilassi antimalarica da valutare col medico."
         ]
       },
       {
         "title": "Raja Ampat e Papua",
-        "days": 12,
+        "days": 14,
         "route": "Port Moresby (1) → Tufi (4) → Rabaul (3) → Kimbe Bay (3)",
         "description": "Fiordi tropicali, vulcani e immersioni tra le più ricche del Pacifico.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Port Moresby",
             "a": [
-              "volo|Volo per Port Moresby||",
+              "info|Arrivo|Arrivo a Port Moresby via Singapore, Manila o Brisbane.|",
               "transfer|Transfer in hotel||Port Moresby",
               "alloggio|Hotel||Port Moresby"
             ]
@@ -795,7 +911,7 @@
           {
             "t": "Tufi",
             "a": [
-              "volo|Trasferimento a Tufi||Tufi",
+              "volo|Trasferimento a Tufi|Volo di circa 1 ora.|Tufi",
               "alloggio|Dive resort tra i fiordi||Tufi",
               "attivita|Fiordi||Tufi"
             ]
@@ -821,7 +937,7 @@
           {
             "t": "Rabaul",
             "a": [
-              "volo|Trasferimento a Rabaul||Rabaul",
+              "volo|Trasferimento a Rabaul|Volo via Port Moresby: giornata di viaggio.|Rabaul",
               "alloggio|Hotel||Rabaul",
               "attivita|Vulcano Tavurvur||Rabaul"
             ]
@@ -841,7 +957,7 @@
           {
             "t": "Kimbe Bay",
             "a": [
-              "volo|Trasferimento a Kimbe Bay||Kimbe Bay",
+              "volo|Trasferimento a Kimbe Bay|Volo di circa 45 minuti fino a Hoskins (alcuni giorni), poi circa 1 ora di strada.|Kimbe Bay",
               "alloggio|Walindi resort||Kimbe Bay",
               "attivita|Barriera||Kimbe Bay"
             ]
@@ -862,21 +978,39 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Itinerario tutto in Papua Nuova Guinea: Raja Ampat è in Indonesia e non è incluso.",
+          "Mare migliore da maggio a novembre.",
+          "Visto obbligatorio (verificare e-visa).",
+          "Profilassi antimalarica da valutare col medico."
         ]
       },
       {
         "title": "Crociera sul Sepik",
-        "days": 9,
+        "days": 11,
         "route": "Port Moresby (1) → Wewak → crociera sul fiume Sepik (6) → Madang (1)",
         "description": "Villaggi con case degli spiriti e arte sacra, in barca lungo il grande fiume.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Port Moresby",
             "a": [
-              "volo|Volo per Port Moresby||",
+              "info|Arrivo|Arrivo a Port Moresby via Singapore, Manila o Brisbane.|",
               "transfer|Transfer in hotel||Port Moresby",
               "alloggio|Hotel||Port Moresby"
             ]
@@ -884,7 +1018,7 @@
           {
             "t": "Wewak",
             "a": [
-              "volo|Volo per Wewak||Wewak",
+              "volo|Volo per Wewak|Volo di circa 1 ora e 45 minuti.|Wewak",
               "traghetto|Imbarco sulla nave fluviale||Sepik"
             ]
           },
@@ -921,7 +1055,7 @@
           {
             "t": "Madang",
             "a": [
-              "transfer|Trasferimento a Madang||Madang",
+              "transfer|Trasferimento a Madang|Sbarco e trasferimento a Madang (orari della nave da verificare).|Madang",
               "alloggio|Hotel||Madang",
               "attivita|Città||Madang"
             ]
@@ -930,9 +1064,14 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Crociere fluviali sul Sepik rare e con poche date all'anno: verificare l'operatore prima di vendere.",
+          "Visto obbligatorio (verificare e-visa).",
+          "Profilassi antimalarica da valutare col medico."
         ]
       }
     ],
@@ -983,14 +1122,26 @@
     "itineraries": [
       {
         "title": "Isole Salomone",
-        "days": 10,
+        "days": 12,
         "route": "Honiara (2) → Munda (3) → Marovo (4)",
         "description": "Per sub e viaggiatori avventurosi.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Honiara",
             "a": [
-              "volo|Volo per Honiara via Brisbane||",
+              "info|Arrivo|Arrivo a Honiara via Brisbane (circa 3 ore da Brisbane).|",
               "transfer|Transfer in hotel||Honiara",
               "alloggio|Hotel||Honiara",
               "attivita|Mercato||Honiara"
@@ -1005,7 +1156,7 @@
           {
             "t": "Munda",
             "a": [
-              "volo|Trasferimento a Munda||Munda",
+              "volo|Trasferimento a Munda|Volo di circa 1 ora.|Munda",
               "alloggio|Dive lodge||Munda",
               "attivita|Laguna di Roviana||Munda"
             ]
@@ -1025,7 +1176,7 @@
           {
             "t": "Marovo",
             "a": [
-              "traghetto|Trasferimento a Marovo||Marovo",
+              "traghetto|Trasferimento a Marovo|Barca di circa 2-3 ore.|Marovo",
               "alloggio|Eco-lodge sulla laguna||Marovo",
               "attivita|Laguna più grande del mondo||Marovo"
             ]
@@ -1051,22 +1202,39 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Barca fino alla pista di Seghe, volo per Honiara e coincidenza per Brisbane.|",
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca maggio-ottobre; da novembre ad aprile caldo umido e rischio cicloni (prezzi più bassi).",
+          "Pochi voli alla settimana: costruire le date sui voli e tenere un giorno di margine prima del rientro.",
+          "Profilassi antimalarica da valutare col medico."
         ]
       },
       {
         "title": "Guadalcanal storico",
-        "days": 6,
+        "days": 8,
         "route": "Honiara (5)",
         "description": "Campi di battaglia della seconda guerra mondiale e relitti da esplorare in snorkeling.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Honiara",
             "a": [
-              "volo|Volo per Honiara||",
+              "info|Arrivo|Arrivo a Honiara via Brisbane.|",
               "transfer|Transfer in hotel||Honiara",
               "alloggio|Hotel||Honiara",
               "attivita|Mercato||Honiara"
@@ -1100,21 +1268,37 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca maggio-ottobre; da novembre ad aprile caldo umido e rischio cicloni (prezzi più bassi).",
+          "Profilassi antimalarica da valutare col medico."
         ]
       },
       {
         "title": "Salomone e Papua",
-        "days": 12,
+        "days": 14,
         "route": "Port Moresby (1) → Rabaul (3) → Honiara (2) → Marovo (5)",
         "description": "Pacifico melanesiano remoto per viaggiatori esperti e sub.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Port Moresby",
             "a": [
-              "volo|Volo per Port Moresby||",
+              "info|Arrivo|Arrivo a Port Moresby via Singapore, Manila o Brisbane.|",
               "transfer|Transfer in hotel||Port Moresby",
               "alloggio|Hotel||Port Moresby"
             ]
@@ -1122,7 +1306,7 @@
           {
             "t": "Rabaul",
             "a": [
-              "volo|Trasferimento a Rabaul||Rabaul",
+              "volo|Trasferimento a Rabaul|Volo di circa 1 ora e mezza.|Rabaul",
               "alloggio|Hotel||Rabaul",
               "attivita|Vulcano||Rabaul"
             ]
@@ -1142,7 +1326,7 @@
           {
             "t": "Honiara",
             "a": [
-              "volo|Trasferimento a Honiara||Honiara",
+              "volo|Trasferimento a Honiara|Volo via Port Moresby: giornata di viaggio (giorni da verificare).|Honiara",
               "alloggio|Hotel||Honiara",
               "attivita|Mercato||Honiara"
             ]
@@ -1156,7 +1340,7 @@
           {
             "t": "Marovo",
             "a": [
-              "traghetto|Trasferimento a Marovo||Marovo",
+              "traghetto|Trasferimento a Marovo|Volo per Seghe (circa 1 ora) e barca.|Marovo",
               "alloggio|Eco-lodge||Marovo",
               "attivita|Laguna||Marovo"
             ]
@@ -1189,9 +1373,15 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca maggio-ottobre; da novembre ad aprile caldo umido e rischio cicloni (prezzi più bassi).",
+          "Visto della Papua Nuova Guinea obbligatorio (verificare).",
+          "Pochi voli alla settimana: costruire le date sui voli e tenere un giorno di margine prima del rientro.",
+          "Profilassi antimalarica da valutare col medico."
         ]
       }
     ],
@@ -1256,14 +1446,26 @@
     "itineraries": [
       {
         "title": "Vanuatu",
-        "days": 10,
+        "days": 12,
         "route": "Port Vila (3) → Tanna (2) → Espiritu Santo (4)",
         "description": "Da maggio a ottobre.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Port Vila",
             "a": [
-              "volo|Volo per Port Vila via Sydney o Nouméa||",
+              "info|Arrivo|Arrivo a Port Vila via Sydney, Brisbane, Nouméa o Nadi.|",
               "transfer|Transfer in hotel||Port Vila",
               "alloggio|Resort sulla laguna||Port Vila",
               "attivita|Lungomare||Port Vila"
@@ -1284,7 +1486,7 @@
           {
             "t": "Tanna",
             "a": [
-              "volo|Trasferimento a Tanna||Tanna",
+              "volo|Trasferimento a Tanna|Volo di circa 40 minuti.|Tanna",
               "alloggio|Bungalow||Tanna",
               "attivita|Villaggio||Tanna"
             ]
@@ -1298,7 +1500,7 @@
           {
             "t": "Espiritu Santo",
             "a": [
-              "volo|Trasferimento a Espiritu Santo||Espiritu Santo",
+              "volo|Trasferimento a Espiritu Santo|Volo via Port Vila: mezza giornata.|Espiritu Santo",
               "alloggio|Resort||Espiritu Santo",
               "attivita|Champagne Beach||Espiritu Santo"
             ]
@@ -1324,22 +1526,39 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Volo per Port Vila (o diretto per Brisbane alcuni giorni) e coincidenza.|",
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca maggio-ottobre; da novembre ad aprile caldo umido e rischio cicloni (prezzi più bassi).",
+          "Yasur: accesso secondo il livello di allerta del vulcano.",
+          "Niente visto per soggiorni brevi."
         ]
       },
       {
         "title": "Vanuatu sub",
-        "days": 8,
-        "route": "Espiritu Santo (8)",
+        "days": 10,
+        "route": "Espiritu Santo (7)",
         "description": "La SS President Coolidge, uno dei relitti più famosi al mondo, e le blue holes.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Espiritu Santo",
             "a": [
-              "volo|Volo per Espiritu Santo via Port Vila||",
+              "info|Arrivo|Arrivo a Santo via Port Vila (o diretto da Brisbane alcuni giorni).|",
               "transfer|Transfer in hotel||Espiritu Santo",
               "alloggio|Dive resort||Espiritu Santo",
               "attivita|Champagne Beach||Espiritu Santo"
@@ -1384,22 +1603,32 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Niente immersioni nelle 24 ore prima del volo.|",
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Coolidge: immersioni profonde, brevetto avanzato consigliato.",
+          "Stagione secca maggio-ottobre; da novembre ad aprile caldo umido e rischio cicloni (prezzi più bassi)."
         ]
       },
       {
         "title": "Australia e Vanuatu",
-        "days": 10,
-        "route": "Brisbane (3) → Port Vila (3) → Tanna (2) → Port Vila (2)",
+        "days": 11,
+        "route": "Brisbane (3) → Port Vila (3) → Tanna (2) → Port Vila (1)",
         "description": "Città e Pacifico melanesiano con il vulcano Yasur.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Volo con scalo, si arriva dopo più di 20 ore di viaggio.|"
+            ]
+          },
+          {
             "t": "Arrivo a Brisbane",
             "a": [
-              "volo|Volo per Brisbane||",
+              "info|Arrivo||",
               "transfer|Transfer in hotel||Brisbane",
               "alloggio|Hotel||Brisbane",
               "attivita|South Bank||Brisbane"
@@ -1414,13 +1643,13 @@
           {
             "t": "Brisbane",
             "a": [
-              "attivita|Gold Coast||Brisbane"
+              "attivita|Gold Coast|Circa 1 ora per tratta.|Brisbane"
             ]
           },
           {
             "t": "Port Vila",
             "a": [
-              "volo|Trasferimento a Port Vila||Port Vila",
+              "volo|Trasferimento a Port Vila|Volo di circa 2 ore e mezza.|Port Vila",
               "alloggio|Resort||Port Vila",
               "attivita|Laguna||Port Vila"
             ]
@@ -1440,7 +1669,7 @@
           {
             "t": "Tanna",
             "a": [
-              "volo|Trasferimento a Tanna||Tanna",
+              "volo|Trasferimento a Tanna|Volo di circa 40 minuti.|Tanna",
               "alloggio|Bungalow||Tanna",
               "attivita|Villaggio||Tanna"
             ]
@@ -1454,7 +1683,7 @@
           {
             "t": "Port Vila",
             "a": [
-              "volo|Trasferimento a Port Vila||Port Vila",
+              "volo|Trasferimento a Port Vila|Volo di circa 40 minuti.|Port Vila",
               "alloggio|Resort||Port Vila",
               "attivita|Mercato||Port Vila"
             ]
@@ -1463,9 +1692,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Australia: visto elettronico ETA o eVisitor prima della partenza.",
+          "Stagione secca maggio-ottobre; da novembre ad aprile caldo umido e rischio cicloni (prezzi più bassi)."
         ]
       }
     ],
@@ -1517,14 +1750,26 @@
     "itineraries": [
       {
         "title": "Samoa",
-        "days": 9,
+        "days": 11,
         "route": "Upolu (5) → Savai'i (3)",
         "description": "Da maggio a ottobre.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Upolu",
             "a": [
-              "volo|Volo per Apia via Auckland||",
+              "info|Arrivo|Arrivo ad Apia via Auckland (circa 4 ore da Auckland), spesso di notte.|",
               "transfer|Transfer in hotel||Upolu",
               "alloggio|Hotel ad Apia||Upolu",
               "attivita|Lungomare||Upolu"
@@ -1557,7 +1802,7 @@
           {
             "t": "Savai'i",
             "a": [
-              "traghetto|Trasferimento a Savai'i||Savai'i",
+              "traghetto|Trasferimento a Savai'i|Traghetto di circa 1 ora da Mulifanua.|Savai'i",
               "alloggio|Fale sulla spiaggia||Savai'i",
               "attivita|Isola||Savai'i"
             ]
@@ -1577,22 +1822,39 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Traghetto e circa 15 minuti fino all'aeroporto.|",
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca maggio-ottobre; da novembre ad aprile caldo umido e rischio cicloni (prezzi più bassi).",
+          "Domenica quasi tutto chiuso: niente escursioni.",
+          "Niente visto per soggiorni brevi."
         ]
       },
       {
         "title": "Samoa e Fiji",
-        "days": 11,
+        "days": 13,
         "route": "Nadi (4) → Apia (2) → Lalomanu (4)",
         "description": "Due isole polinesiane con il To Sua Ocean Trench, una delle piscine naturali più belle.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Nadi",
             "a": [
-              "volo|Volo per Nadi||",
+              "info|Arrivo|Arrivo a Nadi, spesso al mattino presto.|",
               "transfer|Transfer in hotel||Nadi",
               "alloggio|Resort||Nadi",
               "attivita|Spiaggia||Nadi"
@@ -1619,7 +1881,7 @@
           {
             "t": "Apia",
             "a": [
-              "volo|Trasferimento a Apia||Apia",
+              "volo|Trasferimento a Apia|Volo di circa 2 ore (pochi giorni alla settimana).|Apia",
               "alloggio|Hotel||Apia",
               "attivita|Lungomare||Apia"
             ]
@@ -1633,7 +1895,7 @@
           {
             "t": "Lalomanu",
             "a": [
-              "transfer|Trasferimento a Lalomanu||Lalomanu",
+              "transfer|Trasferimento a Lalomanu|Circa 1 ora e 15 minuti.|Lalomanu",
               "alloggio|Fale sulla spiaggia||Lalomanu",
               "attivita|Spiaggia||Lalomanu"
             ]
@@ -1660,21 +1922,38 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca maggio-ottobre; da novembre ad aprile caldo umido e rischio cicloni (prezzi più bassi).",
+          "Samoa: domenica quasi tutto chiuso.",
+          "Pochi voli alla settimana: costruire le date sui voli e tenere un giorno di margine prima del rientro."
         ]
       },
       {
         "title": "Samoa e Nuova Zelanda",
-        "days": 13,
+        "days": 15,
         "route": "Auckland (2) → Rotorua (2) → Apia (2) → Savai'i (6)",
         "description": "Volo diretto da Auckland per chiudere il viaggio in Nuova Zelanda con il mare.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Auckland",
             "a": [
-              "volo|Volo per Auckland||",
+              "info|Arrivo|Arrivo ad Auckland, spesso al mattino.|",
               "transfer|Transfer in hotel||Auckland",
               "alloggio|Hotel||Auckland",
               "attivita|Sky Tower||Auckland"
@@ -1689,7 +1968,7 @@
           {
             "t": "Rotorua",
             "a": [
-              "transfer|In auto fino a Rotorua||Rotorua",
+              "transfer|In auto fino a Rotorua|Circa 3 ore.|Rotorua",
               "alloggio|Hotel||Rotorua",
               "attivita|Te Puia||Rotorua"
             ]
@@ -1703,7 +1982,7 @@
           {
             "t": "Apia",
             "a": [
-              "volo|Trasferimento a Apia||Apia",
+              "volo|Trasferimento a Apia|Circa 3 ore fino all'aeroporto di Auckland e volo di circa 4 ore: giornata di viaggio.|Apia",
               "alloggio|Hotel||Apia",
               "attivita|Lungomare||Apia"
             ]
@@ -1717,7 +1996,7 @@
           {
             "t": "Savai'i",
             "a": [
-              "traghetto|Trasferimento a Savai'i||Savai'i",
+              "traghetto|Trasferimento a Savai'i|Traghetto di circa 1 ora.|Savai'i",
               "alloggio|Fale||Savai'i",
               "attivita|Spiaggia||Savai'i"
             ]
@@ -1756,9 +2035,14 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Nuova Zelanda: autorizzazione elettronica NZeTA prima della partenza.",
+          "Stagione secca maggio-ottobre; da novembre ad aprile caldo umido e rischio cicloni (prezzi più bassi).",
+          "Samoa: domenica quasi tutto chiuso."
         ]
       }
     ],
@@ -1809,14 +2093,26 @@
     "itineraries": [
       {
         "title": "Balene a Tonga",
-        "days": 9,
+        "days": 11,
         "route": "Tongatapu (1) → Vava'u (7)",
         "description": "Da luglio a ottobre.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Tongatapu",
             "a": [
-              "volo|Volo per Tongatapu via Auckland o Fiji||",
+              "info|Arrivo|Arrivo a Tongatapu via Auckland o Nadi.|",
               "transfer|Transfer in hotel||Tongatapu",
               "alloggio|Hotel||Tongatapu"
             ]
@@ -1824,7 +2120,7 @@
           {
             "t": "Vava'u",
             "a": [
-              "volo|Trasferimento a Vava'u||Vava'u",
+              "volo|Trasferimento a Vava'u|Volo interno di circa 1 ora.|Vava'u",
               "alloggio|Lodge a Neiafu||Vava'u",
               "attivita|Porto||Vava'u"
             ]
@@ -1868,22 +2164,39 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Volo per Tongatapu e coincidenza.|",
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Nuoto con le megattere solo da luglio a ottobre con operatori autorizzati; uscite soggette al mare.",
+          "Domenica quasi tutto chiuso (anche i voli interni).",
+          "Pochi voli alla settimana: costruire le date sui voli e tenere un giorno di margine prima del rientro."
         ]
       },
       {
         "title": "Tonga mare",
-        "days": 8,
+        "days": 10,
         "route": "Tongatapu (2) → Ha'apai (5)",
         "description": "Isole quasi deserte, kayak e cultura polinesiana autentica.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Tongatapu",
             "a": [
-              "volo|Volo per Tongatapu||",
+              "info|Arrivo|Arrivo a Tongatapu via Auckland o Nadi.|",
               "transfer|Transfer in hotel||Tongatapu",
               "alloggio|Hotel||Tongatapu",
               "attivita|Nuku'alofa||Tongatapu"
@@ -1898,7 +2211,7 @@
           {
             "t": "Ha'apai",
             "a": [
-              "volo|Trasferimento a Ha'apai||Ha'apai",
+              "volo|Trasferimento a Ha'apai|Volo interno di circa 45 minuti.|Ha'apai",
               "alloggio|Resort||Ha'apai",
               "attivita|Isola||Ha'apai"
             ]
@@ -1918,7 +2231,7 @@
           {
             "t": "Ha'apai",
             "a": [
-              "attivita|Balene (stagionali)||Ha'apai"
+              "attivita|Balene (stagionali)|Balene da luglio a ottobre.|Ha'apai"
             ]
           },
           {
@@ -1931,21 +2244,38 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca maggio-ottobre; da novembre ad aprile caldo umido e rischio cicloni (prezzi più bassi).",
+          "Domenica quasi tutto chiuso.",
+          "Pochi voli alla settimana: costruire le date sui voli e tenere un giorno di margine prima del rientro."
         ]
       },
       {
         "title": "Fiji e Tonga",
-        "days": 12,
+        "days": 14,
         "route": "Nadi (3) → Tongatapu (1) → Vava'u (7)",
         "description": "Il mare delle Fiji e la stagione delle balene a Tonga, da luglio a ottobre.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Nadi",
             "a": [
-              "volo|Volo per Nadi||",
+              "info|Arrivo|Arrivo a Nadi, spesso al mattino presto.|",
               "transfer|Transfer in hotel||Nadi",
               "alloggio|Resort||Nadi",
               "attivita|Spiaggia||Nadi"
@@ -1966,7 +2296,7 @@
           {
             "t": "Tongatapu",
             "a": [
-              "volo|Trasferimento a Tongatapu||Tongatapu",
+              "volo|Trasferimento a Tongatapu|Volo di circa 1 ora e 45 minuti (pochi giorni alla settimana).|Tongatapu",
               "alloggio|Hotel||Tongatapu",
               "attivita|Nuku'alofa||Tongatapu"
             ]
@@ -1974,7 +2304,7 @@
           {
             "t": "Vava'u",
             "a": [
-              "volo|Trasferimento a Vava'u||Vava'u",
+              "volo|Trasferimento a Vava'u|Volo interno di circa 1 ora.|Vava'u",
               "alloggio|Lodge||Vava'u",
               "attivita|Porto||Vava'u"
             ]
@@ -2019,9 +2349,14 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Megattere da luglio a ottobre.",
+          "Tonga: domenica quasi tutto chiuso.",
+          "Pochi voli alla settimana: costruire le date sui voli e tenere un giorno di margine prima del rientro."
         ]
       }
     ],
@@ -2072,14 +2407,26 @@
     "itineraries": [
       {
         "title": "Isole Cook",
-        "days": 10,
+        "days": 12,
         "route": "Rarotonga (4) → Aitutaki (5)",
         "description": "Ottima estensione di un viaggio in Nuova Zelanda.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Rarotonga",
             "a": [
-              "volo|Volo per Rarotonga via Auckland o Los Angeles||",
+              "info|Arrivo|Arrivo a Rarotonga via Auckland (circa 4 ore da Auckland); passando dagli Stati Uniti serve l'ESTA.|",
               "transfer|Transfer in hotel||Rarotonga",
               "alloggio|Resort a Muri Lagoon||Rarotonga",
               "attivita|Laguna||Rarotonga"
@@ -2100,13 +2447,13 @@
           {
             "t": "Rarotonga",
             "a": [
-              "attivita|Mercato del sabato di Punanga Nui e serata culturale||Rarotonga"
+              "attivita|Mercato del sabato di Punanga Nui e serata culturale|Mercato di Punanga Nui solo il sabato: spostare la giornata secondo il calendario.|Rarotonga"
             ]
           },
           {
             "t": "Aitutaki",
             "a": [
-              "volo|Trasferimento a Aitutaki||Aitutaki",
+              "volo|Trasferimento a Aitutaki|Volo di circa 45 minuti.|Aitutaki",
               "alloggio|Resort sulla laguna||Aitutaki",
               "attivita|Laguna||Aitutaki"
             ]
@@ -2138,10 +2485,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Volo Aitutaki-Rarotonga e coincidenza.|",
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca maggio-ottobre; da novembre ad aprile caldo umido e rischio cicloni (prezzi più bassi).",
+          "Niente visto per soggiorni brevi."
         ]
       },
       {
@@ -2153,7 +2504,7 @@
           {
             "t": "Arrivo a Tahiti",
             "a": [
-              "volo|Volo per Papeete||",
+              "volo|Volo per Papeete|Via Parigi e Los Angeles (ESTA anche per il solo scalo): si arriva la sera dello stesso giorno.|",
               "transfer|Transfer in hotel||Tahiti",
               "alloggio|Hotel||Tahiti"
             ]
@@ -2167,7 +2518,7 @@
           {
             "t": "Bora Bora",
             "a": [
-              "volo|Trasferimento a Bora Bora||Bora Bora",
+              "volo|Trasferimento a Bora Bora|Volo di circa 50 minuti.|Bora Bora",
               "alloggio|Overwater bungalow||Bora Bora",
               "attivita|Tramonto||Bora Bora"
             ]
@@ -2199,7 +2550,7 @@
           {
             "t": "Rarotonga",
             "a": [
-              "volo|Trasferimento a Rarotonga||Rarotonga",
+              "volo|Trasferimento a Rarotonga|Volo Tahiti-Rarotonga di circa 2 ore e mezza, solo alcuni giorni (verificare).|Rarotonga",
               "alloggio|Resort||Rarotonga",
               "attivita|Muri Lagoon||Rarotonga"
             ]
@@ -2213,7 +2564,7 @@
           {
             "t": "Aitutaki",
             "a": [
-              "volo|Trasferimento a Aitutaki||Aitutaki",
+              "volo|Trasferimento a Aitutaki|Volo di circa 45 minuti.|Aitutaki",
               "alloggio|Resort||Aitutaki",
               "attivita|Laguna||Aitutaki"
             ]
@@ -2240,21 +2591,37 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca maggio-ottobre; da novembre ad aprile caldo umido e rischio cicloni (prezzi più bassi).",
+          "Pochi voli alla settimana: costruire le date sui voli e tenere un giorno di margine prima del rientro."
         ]
       },
       {
         "title": "Nuova Zelanda e Cook",
-        "days": 15,
+        "days": 17,
         "route": "Auckland (2) → Rotorua (2) → Queenstown (3) → Rarotonga (2) → Aitutaki (5)",
         "description": "La Nuova Zelanda seguita dal mare delle Cook, con volo diretto da Auckland.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Auckland",
             "a": [
-              "volo|Volo per Auckland||",
+              "info|Arrivo|Arrivo ad Auckland, spesso al mattino.|",
               "transfer|Transfer in hotel||Auckland",
               "alloggio|Hotel||Auckland",
               "attivita|Sky Tower||Auckland"
@@ -2269,7 +2636,7 @@
           {
             "t": "Rotorua",
             "a": [
-              "transfer|In auto fino a Rotorua||Rotorua",
+              "transfer|In auto fino a Rotorua|Circa 3 ore.|Rotorua",
               "alloggio|Hotel||Rotorua",
               "attivita|Te Puia||Rotorua"
             ]
@@ -2283,7 +2650,7 @@
           {
             "t": "Queenstown",
             "a": [
-              "volo|Trasferimento a Queenstown||Queenstown",
+              "volo|Trasferimento a Queenstown|Volo diretto alcuni giorni, altrimenti via Auckland o Christchurch.|Queenstown",
               "alloggio|Hotel||Queenstown",
               "attivita|Skyline||Queenstown"
             ]
@@ -2291,7 +2658,7 @@
           {
             "t": "Milford Sound",
             "a": [
-              "attivita|Milford Sound||Milford Sound"
+              "attivita|Milford Sound|Circa 4 ore per tratta su strada, o volo panoramico.|Milford Sound"
             ]
           },
           {
@@ -2303,7 +2670,7 @@
           {
             "t": "Rarotonga",
             "a": [
-              "volo|Trasferimento a Rarotonga||Rarotonga",
+              "volo|Trasferimento a Rarotonga|Volo via Auckland: giornata di viaggio; si ripassa la linea del cambio di data (si guadagna un giorno).|Rarotonga",
               "alloggio|Resort||Rarotonga",
               "attivita|Muri Lagoon||Rarotonga"
             ]
@@ -2317,7 +2684,7 @@
           {
             "t": "Aitutaki",
             "a": [
-              "volo|Trasferimento a Aitutaki||Aitutaki",
+              "volo|Trasferimento a Aitutaki|Volo di circa 45 minuti.|Aitutaki",
               "alloggio|Resort||Aitutaki",
               "attivita|Laguna||Aitutaki"
             ]
@@ -2350,9 +2717,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Nuova Zelanda: autorizzazione elettronica NZeTA prima della partenza.",
+          "Nuova Zelanda al meglio da novembre ad aprile, Cook da maggio a ottobre: scegliere le date con l'agente."
         ]
       }
     ],
@@ -2403,14 +2774,20 @@
     "itineraries": [
       {
         "title": "Guam e Micronesia",
-        "days": 9,
+        "days": 10,
         "route": "Guam (3) → Palau (5)",
         "description": "Combinato con Palau.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Volo notturno con scalo in Asia, si arriva il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Guam",
             "a": [
-              "volo|Volo per Guam via Tokyo o Manila||",
+              "info|Arrivo|Arrivo a Guam via Tokyo, Seul o Manila (circa 3-4 ore dallo scalo).|",
               "transfer|Transfer in hotel||Guam",
               "alloggio|Hotel a Tumon||Guam",
               "attivita|Spiaggia||Guam"
@@ -2431,7 +2808,7 @@
           {
             "t": "Palau",
             "a": [
-              "volo|Trasferimento a Palau||Palau",
+              "volo|Trasferimento a Palau|Volo di circa 2 ore (pochi giorni alla settimana).|Palau",
               "alloggio|Resort a Koror||Palau",
               "attivita|Laguna||Palau"
             ]
@@ -2464,21 +2841,32 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Territorio USA: ESTA o autorizzazione per Guam e Marianne (verificare).",
+          "Stagione secca dicembre-giugno; tifoni possibili da luglio a novembre.",
+          "Palau: tassa ambientale e Palau Pledge all'arrivo."
         ]
       },
       {
         "title": "Guam per famiglie",
-        "days": 6,
+        "days": 7,
         "route": "Tumon (5)",
         "description": "Spiagge riparate, parchi acquatici e shopping: tappa comoda tra Giappone e Micronesia.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Volo notturno con scalo in Asia, si arriva il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Guam",
             "a": [
-              "volo|Volo per Guam||",
+              "info|Arrivo|Arrivo a Guam via Tokyo, Seul o Manila.|",
               "transfer|Transfer in hotel||Guam",
               "alloggio|Resort a Tumon||Guam",
               "attivita|Spiaggia||Guam"
@@ -2512,21 +2900,31 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Territorio USA: ESTA o autorizzazione per Guam e Marianne (verificare).",
+          "Stagione secca dicembre-giugno; tifoni possibili da luglio a novembre."
         ]
       },
       {
         "title": "Guam e Saipan",
-        "days": 8,
+        "days": 9,
         "route": "Guam (3) → Saipan (4)",
         "description": "Due isole delle Marianne con storia della seconda guerra mondiale e la Grotto per i sub.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Volo notturno con scalo in Asia, si arriva il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Guam",
             "a": [
-              "volo|Volo per Guam||",
+              "info|Arrivo|Arrivo a Guam via Tokyo, Seul o Manila.|",
               "transfer|Transfer in hotel||Guam",
               "alloggio|Hotel a Tumon||Guam",
               "attivita|Spiaggia||Guam"
@@ -2547,7 +2945,7 @@
           {
             "t": "Saipan",
             "a": [
-              "volo|Trasferimento a Saipan||Saipan",
+              "volo|Trasferimento a Saipan|Volo di circa 50 minuti.|Saipan",
               "alloggio|Resort||Saipan",
               "attivita|Spiaggia||Saipan"
             ]
@@ -2574,9 +2972,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Territorio USA: ESTA o autorizzazione per Guam e Marianne (verificare).",
+          "Stagione secca dicembre-giugno; tifoni possibili da luglio a novembre."
         ]
       }
     ],
@@ -2632,14 +3034,20 @@
     "itineraries": [
       {
         "title": "Palau sub",
-        "days": 9,
+        "days": 10,
         "route": "Koror (8)",
         "description": "Da novembre ad aprile, con pacchetti immersione.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Volo notturno con scalo in Asia, si arriva il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Koror",
             "a": [
-              "volo|Volo per Palau via Manila, Taipei o Seul||",
+              "info|Arrivo|Arrivo a Koror via Manila, Taipei o Seul, spesso a tarda sera.|",
               "transfer|Transfer in hotel||Koror",
               "alloggio|Dive resort a Koror||Koror",
               "attivita|Porto||Koror"
@@ -2690,22 +3098,33 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Niente immersioni nelle 24 ore prima del volo.|",
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore novembre-aprile.",
+          "Tassa ambientale e Palau Pledge all'arrivo.",
+          "Jellyfish Lake: apertura e numero di meduse variano, verificare."
         ]
       },
       {
         "title": "Palau mare e laghi",
-        "days": 8,
+        "days": 9,
         "route": "Koror (7), con Rock Islands e Jellyfish Lake",
         "description": "Rock Islands in kayak e il lago delle meduse, quando è aperto ai visitatori.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Volo notturno con scalo in Asia, si arriva il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Koror",
             "a": [
-              "volo|Volo per Palau||",
+              "info|Arrivo|Arrivo a Koror via Manila, Taipei o Seul, spesso a tarda sera.|",
               "transfer|Transfer in hotel||Koror",
               "alloggio|Resort||Koror",
               "attivita|Porto||Koror"
@@ -2751,21 +3170,32 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore novembre-aprile.",
+          "Tassa ambientale e Palau Pledge all'arrivo.",
+          "Jellyfish Lake: apertura e numero di meduse variano, verificare."
         ]
       },
       {
         "title": "Palau e Filippine",
-        "days": 12,
+        "days": 13,
         "route": "Manila (1) → Palawan (4) → Palau (6)",
         "description": "Due mari diversi: lagune di El Nido e immersioni di livello mondiale a Palau.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Volo notturno con scalo in Asia, si arriva il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Manila",
             "a": [
-              "volo|Volo per Manila||",
+              "info|Arrivo|Arrivo a Manila al mattino.|",
               "transfer|Transfer in hotel||Manila",
               "alloggio|Hotel||Manila",
               "attivita|Intramuros||Manila"
@@ -2774,7 +3204,7 @@
           {
             "t": "El Nido",
             "a": [
-              "volo|Trasferimento a El Nido||El Nido",
+              "volo|Trasferimento a El Nido|Volo di circa 1 ora e 20 minuti.|El Nido",
               "alloggio|Resort||El Nido",
               "attivita|Lagune||El Nido"
             ]
@@ -2800,7 +3230,7 @@
           {
             "t": "Palau",
             "a": [
-              "volo|Trasferimento a Palau||Palau",
+              "volo|Trasferimento a Palau|Volo per Manila e volo per Palau (pochi giorni alla settimana): giornata di viaggio.|Palau",
               "alloggio|Resort||Palau",
               "attivita|Porto||Palau"
             ]
@@ -2839,9 +3269,14 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore novembre-aprile.",
+          "Palau: tassa ambientale e Palau Pledge all'arrivo.",
+          "Pochi voli alla settimana: costruire le date sui voli e tenere un giorno di margine prima del rientro."
         ]
       }
     ],
@@ -2891,14 +3326,20 @@
     "itineraries": [
       {
         "title": "Micronesia sub",
-        "days": 11,
+        "days": 12,
         "route": "Guam (1) → Chuuk (6) → Pohnpei (3)",
         "description": "Con il volo 'island hopper'.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Volo notturno con scalo in Asia, si arriva il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Guam",
             "a": [
-              "volo|Volo per Guam||",
+              "info|Arrivo|Arrivo a Guam via Tokyo, Seul o Manila.|",
               "transfer|Transfer in hotel||Guam",
               "alloggio|Hotel||Guam"
             ]
@@ -2906,7 +3347,7 @@
           {
             "t": "Chuuk",
             "a": [
-              "volo|Trasferimento a Chuuk||Chuuk",
+              "volo|Trasferimento a Chuuk|Volo di circa 1 ora e mezza.|Chuuk",
               "alloggio|Dive resort||Chuuk",
               "attivita|Laguna||Chuuk"
             ]
@@ -2944,7 +3385,7 @@
           {
             "t": "Pohnpei",
             "a": [
-              "volo|Trasferimento a Pohnpei||Pohnpei",
+              "volo|Trasferimento a Pohnpei|Volo di circa 1 ora e mezza.|Pohnpei",
               "alloggio|Hotel||Pohnpei",
               "attivita|Isola||Pohnpei"
             ]
@@ -2964,22 +3405,33 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Niente immersioni nelle 24 ore prima del volo.|",
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "United «Island Hopper» (Guam-Chuuk-Pohnpei-Kosrae-Majuro) solo alcuni giorni a settimana: date sui voli (verificare).",
+          "Territorio USA: ESTA o autorizzazione per Guam e Marianne (verificare).",
+          "Relitti di Chuuk: immersioni profonde, brevetto avanzato consigliato."
         ]
       },
       {
         "title": "Yap e le pietre-moneta",
-        "days": 7,
+        "days": 8,
         "route": "Guam (1) → Yap (5)",
         "description": "Mante, villaggi tradizionali e le grandi pietre rai usate come moneta.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Volo notturno con scalo in Asia, si arriva il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Guam",
             "a": [
-              "volo|Volo per Guam||",
+              "info|Arrivo|Arrivo a Guam via Tokyo, Seul o Manila.|",
               "transfer|Transfer in hotel||Guam",
               "alloggio|Hotel||Guam"
             ]
@@ -2987,7 +3439,7 @@
           {
             "t": "Yap",
             "a": [
-              "volo|Trasferimento a Yap||Yap",
+              "volo|Trasferimento a Yap|Volo di circa 1 ora e mezza (pochi giorni alla settimana).|Yap",
               "alloggio|Dive resort||Yap",
               "attivita|Pietre-moneta||Yap"
             ]
@@ -3007,7 +3459,7 @@
           {
             "t": "Yap",
             "a": [
-              "attivita|Danze tradizionali||Yap"
+              "attivita|Danze tradizionali|Yap Day all'inizio di marzo (verificare).|Yap"
             ]
           },
           {
@@ -3020,21 +3472,38 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Territorio USA: ESTA o autorizzazione per Guam e Marianne (verificare).",
+          "Pochi voli alla settimana: costruire le date sui voli e tenere un giorno di margine prima del rientro.",
+          "Mante di Mi'l Channel tutto l'anno, più frequenti da dicembre ad aprile."
         ]
       },
       {
         "title": "Kosrae e Pohnpei",
-        "days": 9,
+        "days": 11,
         "route": "Pohnpei (4) → Kosrae (4)",
         "description": "Le rovine di Nan Madol, cascate e la barriera intatta di Kosrae, per chi cerca il Pacifico più remoto.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Pohnpei",
             "a": [
-              "volo|Volo per Pohnpei via Guam||",
+              "info|Arrivo|Arrivo a Pohnpei via Guam (o via Honolulu).|",
               "transfer|Transfer in hotel||Pohnpei",
               "alloggio|Hotel||Pohnpei",
               "attivita|Isola||Pohnpei"
@@ -3061,7 +3530,7 @@
           {
             "t": "Kosrae",
             "a": [
-              "volo|Trasferimento a Kosrae||Kosrae",
+              "volo|Trasferimento a Kosrae|Volo di circa 1 ora.|Kosrae",
               "alloggio|Lodge||Kosrae",
               "attivita|Isola||Kosrae"
             ]
@@ -3088,9 +3557,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "United «Island Hopper» (Guam-Chuuk-Pohnpei-Kosrae-Majuro) solo alcuni giorni a settimana: date sui voli (verificare).",
+          "Territorio USA: ESTA o autorizzazione per Guam e Marianne (verificare)."
         ]
       }
     ],
@@ -3130,14 +3603,26 @@
     "itineraries": [
       {
         "title": "Isole Marshall",
-        "days": 6,
+        "days": 8,
         "route": "Majuro (5)",
         "description": "Parte di un viaggio 'island hopper' nel Pacifico.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Majuro",
             "a": [
-              "volo|Volo per Majuro||",
+              "info|Arrivo|Arrivo a Majuro via Honolulu o Guam.|",
               "transfer|Transfer in hotel||Majuro",
               "alloggio|Hotel||Majuro",
               "attivita|Atollo||Majuro"
@@ -3171,21 +3656,37 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "United «Island Hopper» (Guam-Chuuk-Pohnpei-Kosrae-Majuro) solo alcuni giorni a settimana: date sui voli (verificare).",
+          "Visto per gli italiani: verificare le regole aggiornate."
         ]
       },
       {
         "title": "Bikini sub",
-        "days": 10,
-        "route": "Majuro (1) → Bikini (8)",
+        "days": 12,
+        "route": "Majuro (1) → Bikini (7) → Majuro (1)",
         "description": "Immersioni sulla flotta affondata dei test nucleari: viaggio per sub esperti con partenze limitate.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Majuro",
             "a": [
-              "volo|Volo per Majuro||",
+              "info|Arrivo|Arrivo a Majuro via Honolulu o Guam.|",
               "transfer|Transfer in hotel||Majuro",
               "alloggio|Hotel||Majuro"
             ]
@@ -3236,28 +3737,40 @@
           {
             "t": "Rientro",
             "a": [
-              "volo|Volo per Majuro||Majuro"
+              "volo|Volo per Majuro||Majuro",
+              "alloggio|Hotel a Majuro|Niente immersioni nelle 24 ore prima del volo.|Majuro"
             ]
           },
           {
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Immersioni a Bikini molto rare: verificare che esista una crociera sub in programma prima di proporre.",
+          "Solo subacquei esperti con brevetto tecnico (relitti profondi).",
+          "United «Island Hopper» (Guam-Chuuk-Pohnpei-Kosrae-Majuro) solo alcuni giorni a settimana: date sui voli (verificare)."
         ]
       },
       {
         "title": "Micronesia island hopping",
-        "days": 13,
-        "route": "Guam (1) → Chuuk (4) → Pohnpei (3) → Kosrae (2) → Majuro (3)",
+        "days": 14,
+        "route": "Guam (1) → Chuuk (4) → Pohnpei (2) → Kosrae (2) → Majuro (3)",
         "description": "Il leggendario 'island hopper' di United che collega gli atolli del Pacifico centrale.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Volo notturno con scalo in Asia, si arriva il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Guam",
             "a": [
-              "volo|Volo per Guam||",
+              "info|Arrivo|Arrivo a Guam via Tokyo, Seul o Manila.|",
               "transfer|Transfer in hotel||Guam",
               "alloggio|Hotel||Guam"
             ]
@@ -3265,7 +3778,7 @@
           {
             "t": "Chuuk",
             "a": [
-              "volo|Trasferimento a Chuuk||Chuuk",
+              "volo|Trasferimento a Chuuk|Volo di circa 1 ora e mezza.|Chuuk",
               "alloggio|Dive resort||Chuuk",
               "attivita|Laguna||Chuuk"
             ]
@@ -3291,7 +3804,7 @@
           {
             "t": "Pohnpei",
             "a": [
-              "volo|Trasferimento a Pohnpei||Pohnpei",
+              "volo|Trasferimento a Pohnpei|Volo di circa 1 ora e mezza.|Pohnpei",
               "alloggio|Hotel||Pohnpei",
               "attivita|Isola||Pohnpei"
             ]
@@ -3305,7 +3818,7 @@
           {
             "t": "Kosrae",
             "a": [
-              "volo|Trasferimento a Kosrae||Kosrae",
+              "volo|Trasferimento a Kosrae|Volo di circa 1 ora.|Kosrae",
               "alloggio|Lodge||Kosrae",
               "attivita|Isola||Kosrae"
             ]
@@ -3319,7 +3832,7 @@
           {
             "t": "Majuro",
             "a": [
-              "volo|Trasferimento a Majuro||Majuro",
+              "volo|Trasferimento a Majuro|Volo di circa 2 ore (via Kwajalein).|Majuro",
               "alloggio|Hotel||Majuro",
               "attivita|Atollo||Majuro"
             ]
@@ -3340,9 +3853,14 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo via Honolulu o Guam; arrivo in Italia due giorni dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "United «Island Hopper» (Guam-Chuuk-Pohnpei-Kosrae-Majuro) solo alcuni giorni a settimana: date sui voli (verificare).",
+          "Le tappe vanno adattate ai giorni dei voli: ogni isola resta di solito 2-4 notti.",
+          "Territorio USA: ESTA o autorizzazione per Guam e Marianne (verificare)."
         ]
       }
     ],
@@ -3388,14 +3906,26 @@
     "itineraries": [
       {
         "title": "Pesca a Kiritimati",
-        "days": 8,
+        "days": 10,
         "route": "Honolulu o Fiji → Kiritimati (7)",
         "description": "Per appassionati di pesca.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Kiritimati",
             "a": [
-              "volo|Volo per Honolulu o Fiji e volo settimanale per Kiritimati||",
+              "info|Arrivo|Volo settimanale Nadi-Kiritimati-Honolulu: si arriva via Fiji o via Honolulu (ESTA).|",
               "transfer|Transfer in hotel||Kiritimati",
               "alloggio|Lodge di pesca||Kiritimati",
               "attivita|Laguna||Kiritimati"
@@ -3441,21 +3971,37 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Il volo è settimanale: il soggiorno dura 7 notti.",
+          "Pesca a mosca no-kill con guide del lodge."
         ]
       },
       {
         "title": "Tarawa",
-        "days": 6,
+        "days": 8,
         "route": "Fiji → Tarawa (5)",
         "description": "Storia della battaglia del 1943 e vita sugli atolli; voli poco frequenti da programmare con largo anticipo.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Tarawa",
             "a": [
-              "volo|Volo per Fiji e poi Tarawa||",
+              "info|Arrivo|Arrivo a Tarawa via Nadi (pochi voli alla settimana).|",
               "transfer|Transfer in hotel||Tarawa",
               "alloggio|Hotel||Tarawa",
               "attivita|Atollo||Tarawa"
@@ -3489,21 +4035,37 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Pochi voli alla settimana: costruire le date sui voli e tenere un giorno di margine prima del rientro.",
+          "Strutture semplici."
         ]
       },
       {
         "title": "Fiji e Kiribati",
-        "days": 12,
+        "days": 14,
         "route": "Nadi (2) → Mamanuca (4) → Kiritimati (5)",
         "description": "Mare delle Fiji e pesca al bonefish nell'atollo più grande del mondo.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Nadi",
             "a": [
-              "volo|Volo per Nadi||",
+              "info|Arrivo|Arrivo a Nadi, spesso al mattino presto.|",
               "transfer|Transfer in hotel||Nadi",
               "alloggio|Hotel||Nadi"
             ]
@@ -3543,7 +4105,7 @@
           {
             "t": "Kiritimati",
             "a": [
-              "volo|Trasferimento a Kiritimati||Kiritimati",
+              "volo|Trasferimento a Kiritimati|Volo settimanale per Kiritimati: verificare il giorno.|Kiritimati",
               "alloggio|Lodge||Kiritimati",
               "attivita|Laguna||Kiritimati"
             ]
@@ -3576,9 +4138,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Il volo per Kiritimati è settimanale: con 5 notti il rientro va verificato (di solito si sta 7 notti).",
+          "Stagione secca maggio-ottobre; da novembre ad aprile caldo umido e rischio cicloni (prezzi più bassi)."
         ]
       }
     ],
@@ -3614,14 +4180,26 @@
     "itineraries": [
       {
         "title": "Tuvalu",
-        "days": 5,
+        "days": 7,
         "route": "Fiji → Funafuti (4)",
         "description": "Per viaggiatori 'collezionisti'.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Funafuti",
             "a": [
-              "volo|Volo per Fiji e poi Funafuti||",
+              "info|Arrivo|Arrivo a Funafuti via Suva o Nadi (circa 2 ore e mezza da Suva, pochi voli alla settimana).|",
               "transfer|Transfer in hotel||Funafuti",
               "alloggio|Guesthouse||Funafuti",
               "attivita|Atollo||Funafuti"
@@ -3649,21 +4227,37 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Pochi voli alla settimana: costruire le date sui voli e tenere un giorno di margine prima del rientro.",
+          "Pochissime camere sull'isola: prenotare prima dei voli."
         ]
       },
       {
         "title": "Fiji e Tuvalu",
-        "days": 9,
+        "days": 11,
         "route": "Nadi (4) → Funafuti (4)",
         "description": "Uno degli stati più piccoli e minacciati dal mare, con estensione alle Fiji.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Nadi",
             "a": [
-              "volo|Volo per Nadi||",
+              "info|Arrivo|Arrivo a Nadi, spesso al mattino presto.|",
               "transfer|Transfer in hotel||Nadi",
               "alloggio|Resort||Nadi",
               "attivita|Spiaggia||Nadi"
@@ -3690,7 +4284,7 @@
           {
             "t": "Funafuti",
             "a": [
-              "volo|Trasferimento a Funafuti||Funafuti",
+              "volo|Trasferimento a Funafuti|Volo via Suva (pochi giorni alla settimana).|Funafuti",
               "alloggio|Guesthouse||Funafuti",
               "attivita|Atollo||Funafuti"
             ]
@@ -3717,21 +4311,37 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Pochi voli alla settimana: costruire le date sui voli e tenere un giorno di margine prima del rientro.",
+          "Pochissime camere a Funafuti: prenotare prima dei voli."
         ]
       },
       {
         "title": "Pacifico remoto",
-        "days": 12,
+        "days": 14,
         "route": "Nadi (2) → Funafuti (3) → Tarawa (4) → Nadi (2)",
         "description": "Collezionisti di paesi: atolli tra Tuvalu e Kiribati.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Nadi",
             "a": [
-              "volo|Volo per Nadi||",
+              "info|Arrivo|Arrivo a Nadi, spesso al mattino presto.|",
               "transfer|Transfer in hotel||Nadi",
               "alloggio|Hotel||Nadi"
             ]
@@ -3745,7 +4355,7 @@
           {
             "t": "Funafuti",
             "a": [
-              "volo|Trasferimento a Funafuti||Funafuti",
+              "volo|Trasferimento a Funafuti|Volo via Suva (pochi giorni alla settimana).|Funafuti",
               "alloggio|Guesthouse||Funafuti",
               "attivita|Atollo||Funafuti"
             ]
@@ -3765,7 +4375,7 @@
           {
             "t": "Tarawa",
             "a": [
-              "volo|Trasferimento a Tarawa||Tarawa",
+              "volo|Trasferimento a Tarawa|Collegamento Funafuti-Tarawa da verificare: spesso serve ripassare da Fiji.|Tarawa",
               "alloggio|Hotel||Tarawa",
               "attivita|Atollo||Tarawa"
             ]
@@ -3791,7 +4401,7 @@
           {
             "t": "Nadi",
             "a": [
-              "volo|Trasferimento a Nadi||Nadi",
+              "volo|Trasferimento a Nadi|Volo di circa 3 ore (pochi giorni alla settimana).|Nadi",
               "alloggio|Resort||Nadi",
               "attivita|Spiaggia||Nadi"
             ]
@@ -3806,9 +4416,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Itinerario possibile solo se i giorni dei voli combaciano: verificare tutto prima di proporre.",
+          "Pochi voli alla settimana: costruire le date sui voli e tenere un giorno di margine prima del rientro."
         ]
       }
     ],
@@ -3844,14 +4458,26 @@
     "itineraries": [
       {
         "title": "Nauru",
-        "days": 3,
+        "days": 5,
         "route": "Brisbane o Fiji → Nauru (2)",
         "description": "Per viaggiatori 'collezionisti'.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Nauru",
             "a": [
-              "volo|Volo per Brisbane o Fiji e poi Nauru||",
+              "info|Arrivo|Arrivo a Nauru via Brisbane (circa 4 ore e mezza) o Nadi, pochi voli alla settimana.|",
               "transfer|Transfer in hotel||Nauru",
               "alloggio|Hotel||Nauru",
               "attivita|Giro dell'isola||Nauru"
@@ -3867,21 +4493,37 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Visto obbligatorio da chiedere prima della partenza (verificare).",
+          "Pochi voli alla settimana: costruire le date sui voli e tenere un giorno di margine prima del rientro."
         ]
       },
       {
         "title": "Nauru e Fiji",
-        "days": 8,
-        "route": "Nadi (3) → Nauru (3) → Fiji (2)",
+        "days": 10,
+        "route": "Nadi (3) → Nauru (3) → Fiji (1)",
         "description": "Uno dei paesi meno visitati al mondo con estensione di mare alle Fiji.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Voli con uno o due scali (Asia, Australia o Nuova Zelanda), oltre 24 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo, scalo e fuso orario|Con il fuso orario (+10-12 ore) si arriva due giorni di calendario dopo la partenza.|"
+            ]
+          },
+          {
             "t": "Arrivo a Nadi",
             "a": [
-              "volo|Volo per Nadi||",
+              "info|Arrivo|Arrivo a Nadi, spesso al mattino presto.|",
               "transfer|Transfer in hotel||Nadi",
               "alloggio|Resort||Nadi",
               "attivita|Spiaggia||Nadi"
@@ -3902,7 +4544,7 @@
           {
             "t": "Nauru",
             "a": [
-              "volo|Trasferimento a Nauru||Nauru",
+              "volo|Trasferimento a Nauru|Volo Nadi-Nauru solo alcuni giorni, a volte via Tarawa (verificare).|Nauru",
               "alloggio|Hotel||Nauru",
               "attivita|Giro dell'isola||Nauru"
             ]
@@ -3931,21 +4573,31 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Nauru: visto obbligatorio prima della partenza (verificare).",
+          "Pochi voli alla settimana: costruire le date sui voli e tenere un giorno di margine prima del rientro."
         ]
       },
       {
         "title": "Nauru e Australia",
-        "days": 8,
-        "route": "Brisbane (3) → Nauru (3) → Brisbane (2)",
+        "days": 9,
+        "route": "Brisbane (3) → Nauru (3) → Brisbane (1)",
         "description": "Per collezionisti di paesi: voli Nauru Airlines da Brisbane.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Volo con scalo, si arriva dopo più di 20 ore di viaggio.|"
+            ]
+          },
+          {
             "t": "Arrivo a Brisbane",
             "a": [
-              "volo|Volo per Brisbane||",
+              "info|Arrivo||",
               "transfer|Transfer in hotel||Brisbane",
               "alloggio|Hotel||Brisbane",
               "attivita|South Bank||Brisbane"
@@ -3966,7 +4618,7 @@
           {
             "t": "Nauru",
             "a": [
-              "volo|Trasferimento a Nauru||Nauru",
+              "volo|Trasferimento a Nauru|Volo di circa 4 ore e mezza (pochi giorni alla settimana).|Nauru",
               "alloggio|Hotel||Nauru",
               "attivita|Giro dell'isola||Nauru"
             ]
@@ -3995,9 +4647,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con uno o due scali, oltre 24 ore; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Australia: ETA o eVisitor. Nauru: visto obbligatorio prima della partenza (verificare).",
+          "Pochi voli alla settimana: costruire le date sui voli e tenere un giorno di margine prima del rientro."
         ]
       }
     ],
