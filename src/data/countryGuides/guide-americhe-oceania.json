@@ -149,13 +149,18 @@
         "title": "New York",
         "days": 6,
         "route": "New York (5)",
-        "description": "Il viaggio più venduto: Manhattan, Brooklyn, musei, musical e shopping.",
+        "description": "La città in 4 giorni pieni, con i quartieri principali e un musical. Bella tutto l'anno: primavera e autunno i mesi migliori, dicembre per le luci di Natale.",
+        "notes": [
+          "Biglietti da prenotare con anticipo: Statua della Libertà (soprattutto piedistallo e corona), musical a Broadway, osservatori nelle ore del tramonto.",
+          "Stagione: inverno freddo con possibile neve, luglio e agosto caldi e umidi. Prezzi degli hotel più alti a dicembre.",
+          "ESTA obbligatorio prima della partenza."
+        ],
         "plan": [
           {
             "t": "Arrivo a New York",
             "a": [
-              "volo|Volo per New York|Circa 9 ore diretto.|",
-              "transfer|Transfer in hotel a Manhattan||New York",
+              "volo|Volo per New York|Circa 9 ore se diretto.|",
+              "transfer|Transfer in hotel a Manhattan|Dal JFK circa 1 ora, di più con il traffico.|New York",
               "alloggio|Hotel a Midtown|Comodo per metro e attrazioni.|New York"
             ]
           },
@@ -170,9 +175,9 @@
           {
             "t": "Downtown",
             "a": [
-              "attivita|Statua della Libertà ed Ellis Island|Traghetto da Battery Park, biglietti da prenotare.|New York",
+              "attivita|Statua della Libertà ed Ellis Island|Traghetto da Battery Park al mattino, biglietti da prenotare.|New York",
               "attivita|Wall Street e Memoriale dell'11 settembre||New York",
-              "attivita|Ponte di Brooklyn a piedi al tramonto||Brooklyn"
+              "attivita|Ponte di Brooklyn a piedi al tramonto||New York"
             ]
           },
           {
@@ -186,15 +191,15 @@
           {
             "t": "Brooklyn e Harlem",
             "a": [
-              "attivita|DUMBO e Williamsburg||Brooklyn",
-              "attivita|Messa gospel o giro di Harlem||Harlem"
+              "attivita|DUMBO e Williamsburg||New York",
+              "attivita|Messa gospel o giro di Harlem|La messa gospel è la domenica mattina.|New York"
             ]
           },
           {
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||New York",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno, arrivo il giorno dopo.|"
             ]
           }
         ]
@@ -202,21 +207,99 @@
       {
         "title": "Grande Ovest in fly & drive",
         "days": 16,
-        "route": "San Francisco (3) → Yosemite (2) → Death Valley (1) → Las Vegas (2) → Zion e Bryce (2) → Monument Valley (1) → Grand Canyon (1) → Route 66 → Los Angeles (2)",
-        "description": "Il classico on the road, ideale in maggio–giugno e settembre–ottobre.",
+        "route": "Los Angeles (2) → Las Vegas (1) → Zion (1) → Bryce Canyon (1) → Page (2) → Monument Valley (1) → Grand Canyon (1) → Las Vegas (1) → San Francisco (2) → Yosemite (2) → San Francisco (1)",
+        "description": "Los Angeles, i grandi parchi in auto e, con un volo da Las Vegas, San Francisco e Yosemite. Mai più di 5 ore di guida al giorno. Migliori aprile-giugno e settembre-ottobre.",
+        "notes": [
+          "Las Vegas → San Francisco in volo: in auto sono più di 8 ore. Serve riconsegnare l'auto a Las Vegas (supplemento per riconsegna in altra città, da verificare) e noleggiarne un'altra a San Francisco per Yosemite.",
+          "Tioga Pass (Yosemite verso est) è chiuso da novembre a fine maggio o giugno: per questo il giro non passa da lì. Death Valley solo da ottobre ad aprile: d'estate il caldo è estremo.",
+          "Prenotare presto: lodge nei parchi, Alcatraz, Antelope Canyon (solo con guida navajo). Pass annuale dei parchi conveniente rispetto ai singoli ingressi.",
+          "Fusi orari diversi tra Nevada, Utah e Arizona (l'Arizona non ha l'ora legale, la Nazione Navajo sì): attenzione agli orari delle visite guidate.",
+          "D'estate caldo forte a Page, Zion e Las Vegas; a Bryce e al Grand Canyon possibile neve in primavera e a fine autunno."
+        ],
         "plan": [
           {
-            "t": "Arrivo a San Francisco",
+            "t": "Arrivo a Los Angeles",
             "a": [
-              "volo|Volo per San Francisco||",
-              "transfer|Transfer o ritiro auto||San Francisco",
-              "alloggio|Hotel a Union Square||San Francisco"
+              "volo|Volo per Los Angeles||",
+              "transfer|Ritiro dell'auto o transfer in hotel||Los Angeles",
+              "alloggio|Hotel a Santa Monica o Hollywood||Los Angeles"
             ]
           },
           {
-            "t": "San Francisco",
+            "t": "Los Angeles",
             "a": [
-              "attivita|Golden Gate in bici fino a Sausalito||San Francisco",
+              "attivita|Hollywood e Griffith Observatory||Los Angeles",
+              "attivita|Santa Monica e Venice Beach al tramonto||Los Angeles"
+            ]
+          },
+          {
+            "t": "Verso Las Vegas",
+            "a": [
+              "transfer|Guida verso Las Vegas|Circa 4-5 ore, traffico permettendo, nel deserto del Mojave.|Las Vegas",
+              "alloggio|Hotel sulla Strip||Las Vegas",
+              "attivita|La Strip di sera||Las Vegas"
+            ]
+          },
+          {
+            "t": "Zion",
+            "a": [
+              "transfer|Guida verso Zion|Circa 3 ore; in Utah un'ora in più.|Springdale",
+              "attivita|Navetta nel canyon e Riverside Walk|Nel canyon principale si entra con la navetta del parco.|Zion National Park",
+              "alloggio|Hotel a Springdale||Springdale"
+            ]
+          },
+          {
+            "t": "Bryce Canyon",
+            "a": [
+              "transfer|Guida verso Bryce Canyon|Circa 2 ore e mezza.|Bryce Canyon",
+              "attivita|Anfiteatro degli hoodoos e Navajo Loop|Al tramonto da Sunset Point.|Bryce Canyon National Park",
+              "alloggio|Lodge a Bryce Canyon||Bryce Canyon"
+            ]
+          },
+          {
+            "t": "Verso Page",
+            "a": [
+              "transfer|Guida verso Page|Circa 3 ore.|Page",
+              "alloggio|Hotel a Page||Page",
+              "attivita|Horseshoe Bend al tramonto||Page"
+            ]
+          },
+          {
+            "t": "Page",
+            "a": [
+              "attivita|Antelope Canyon con guida navajo|Da prenotare: i raggi di luce più belli a metà giornata, da maggio a settembre.|Page",
+              "attivita|Lago Powell|In barca o dai punti panoramici.|Page"
+            ]
+          },
+          {
+            "t": "Monument Valley",
+            "a": [
+              "transfer|Guida verso la Monument Valley|Circa 2 ore.|Monument Valley",
+              "attivita|Giro in jeep con guida navajo e tramonto||Monument Valley",
+              "alloggio|Hotel nella Monument Valley||Monument Valley"
+            ]
+          },
+          {
+            "t": "Grand Canyon",
+            "a": [
+              "transfer|Guida verso il Grand Canyon con la Desert View Drive|Circa 3 ore e 15, più le soste ai punti panoramici.|Grand Canyon",
+              "attivita|Tramonto sul South Rim||Grand Canyon National Park",
+              "alloggio|Lodge al Grand Canyon o a Tusayan||Grand Canyon"
+            ]
+          },
+          {
+            "t": "Route 66 e Las Vegas",
+            "a": [
+              "attivita|Alba a Mather Point||Grand Canyon National Park",
+              "transfer|Guida verso Las Vegas con sosta a Seligman sulla Route 66|Circa 5 ore in tutto.|Las Vegas",
+              "alloggio|Hotel a Las Vegas|Riconsegna dell'auto.|Las Vegas"
+            ]
+          },
+          {
+            "t": "Volo per San Francisco",
+            "a": [
+              "volo|Volo Las Vegas → San Francisco|Volo interno di circa 1 ora e mezza.|San Francisco",
+              "alloggio|Hotel a Union Square||San Francisco",
               "attivita|Cable car e Fisherman's Wharf||San Francisco"
             ]
           },
@@ -224,99 +307,36 @@
             "t": "San Francisco",
             "a": [
               "attivita|Alcatraz|Biglietti da prenotare con settimane di anticipo.|San Francisco",
-              "attivita|Chinatown e Haight-Ashbury||San Francisco"
+              "attivita|Golden Gate in bici fino a Sausalito||San Francisco"
             ]
           },
           {
             "t": "Verso Yosemite",
             "a": [
-              "transfer|Ritiro auto e guida verso Yosemite|Circa 4 ore.|Yosemite",
+              "transfer|Ritiro dell'auto e guida verso Yosemite|Circa 4 ore.|Yosemite",
               "alloggio|Lodge vicino al parco||Yosemite"
             ]
           },
           {
             "t": "Yosemite",
             "a": [
-              "attivita|Yosemite Valley, El Capitan e Half Dome|Cascate e sequoie giganti di Mariposa.|Yosemite"
+              "attivita|Yosemite Valley, El Capitan e Half Dome|Cascate più piene in primavera. In inverno possono servire le catene.|Yosemite National Park",
+              "attivita|Sequoie giganti di Mariposa Grove||Yosemite National Park"
             ]
           },
           {
-            "t": "Death Valley",
+            "t": "Ritorno a San Francisco",
             "a": [
-              "transfer|Attraverso il Tioga Pass (estate) verso la Death Valley||Death Valley",
-              "attivita|Zabriskie Point e Badwater||Death Valley",
-              "alloggio|Hotel nella valle||Death Valley"
-            ]
-          },
-          {
-            "t": "Las Vegas",
-            "a": [
-              "transfer|Guida verso Las Vegas||Las Vegas",
-              "alloggio|Hotel sulla Strip||Las Vegas",
-              "attivita|La Strip di sera e uno spettacolo||Las Vegas"
-            ]
-          },
-          {
-            "t": "Las Vegas",
-            "a": [
-              "attivita|Giornata libera, Valley of Fire o volo panoramico||Las Vegas"
-            ]
-          },
-          {
-            "t": "Zion",
-            "a": [
-              "transfer|Guida verso Zion||Zion",
-              "attivita|Navetta nel canyon e sentiero Riverside Walk||Zion",
-              "alloggio|Hotel a Springdale||Zion"
-            ]
-          },
-          {
-            "t": "Bryce Canyon",
-            "a": [
-              "attivita|Anfiteatro degli hoodoos e Navajo Loop||Bryce",
-              "alloggio|Lodge a Bryce o Page||Bryce"
-            ]
-          },
-          {
-            "t": "Monument Valley",
-            "a": [
-              "attivita|Horseshoe Bend e Antelope Canyon a Page|Antelope Canyon solo con guida navajo, da prenotare.|Page",
-              "attivita|Tramonto alla Monument Valley||Monument Valley",
-              "alloggio|Hotel nella Monument Valley||Monument Valley"
-            ]
-          },
-          {
-            "t": "Grand Canyon",
-            "a": [
-              "attivita|South Rim: Mather Point e Desert View||Grand Canyon",
-              "alloggio|Lodge al Grand Canyon||Grand Canyon"
-            ]
-          },
-          {
-            "t": "Route 66",
-            "a": [
-              "transfer|Lungo la Route 66 verso Los Angeles|Soste a Seligman e Oatman.|Route 66",
-              "alloggio|Motel lungo la strada o arrivo a Los Angeles||"
-            ]
-          },
-          {
-            "t": "Los Angeles",
-            "a": [
-              "attivita|Hollywood, Griffith Observatory e Santa Monica||Los Angeles",
-              "alloggio|Hotel a Santa Monica||Los Angeles"
-            ]
-          },
-          {
-            "t": "Los Angeles",
-            "a": [
-              "attivita|Universal Studios o Malibu||Los Angeles"
+              "transfer|Guida verso San Francisco|Circa 4 ore. Riconsegna dell'auto.|San Francisco",
+              "alloggio|Hotel a San Francisco||San Francisco",
+              "attivita|Chinatown e Haight-Ashbury||San Francisco"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "transfer|Riconsegna auto in aeroporto||Los Angeles",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto||San Francisco",
+              "volo|Volo di rientro in Italia|Volo notturno, arrivo il giorno dopo.|"
             ]
           }
         ]
@@ -324,8 +344,13 @@
       {
         "title": "New York e Florida",
         "days": 12,
-        "route": "New York (5) → Miami (3) → Florida Keys (2)",
-        "description": "Città e mare, da novembre ad aprile.",
+        "route": "New York (5) → Miami (3) → Key West (2) → Miami (1)",
+        "description": "La città e il mare: New York, Miami, le Everglades e le Keys in auto. Meglio da novembre ad aprile.",
+        "notes": [
+          "Stagione: in Florida gli uragani vanno da giugno a novembre; da novembre ad aprile clima ideale e prezzi più alti. New York fredda in inverno.",
+          "Le Keys sono una strada sola: andata e ritorno sulla Overseas Highway, circa 3 ore e mezza per tratta senza traffico.",
+          "Auto da ritirare a Miami il giorno delle Everglades o della partenza per le Keys."
+        ],
         "plan": [
           {
             "t": "Arrivo a New York",
@@ -376,34 +401,35 @@
           {
             "t": "Everglades",
             "a": [
-              "attivita|Airboat nelle Everglades|Alligatori e mangrovie.|Everglades"
+              "attivita|Airboat nelle Everglades|Alligatori e mangrovie, mezza giornata.|Everglades"
             ]
           },
           {
             "t": "Verso le Keys",
             "a": [
-              "transfer|Overseas Highway in auto|Ponti sul mare fino a Key West.|Florida Keys",
-              "alloggio|Hotel a Key West||Key West"
+              "transfer|Overseas Highway in auto|Circa 3 ore e mezza, con soste lungo i ponti sul mare.|Key West",
+              "alloggio|Hotel a Key West||Key West",
+              "attivita|Tramonto a Mallory Square||Key West"
             ]
           },
           {
             "t": "Key West",
             "a": [
-              "attivita|Duval Street, casa di Hemingway e tramonto a Mallory Square||Key West",
-              "attivita|Snorkeling sulla barriera||Key West"
+              "attivita|Duval Street e casa di Hemingway||Key West",
+              "attivita|Snorkeling sulla barriera|In barca, con partenza dal porto.|Key West"
             ]
           },
           {
             "t": "Rientro a Miami",
             "a": [
-              "transfer|Guida verso Miami||Miami",
+              "transfer|Guida verso Miami|Circa 3 ore e mezza.|Miami",
               "alloggio|Hotel vicino all'aeroporto o a South Beach||Miami"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "transfer|Riconsegna auto in aeroporto||Miami",
+              "transfer|Riconsegna dell'auto in aeroporto||Miami",
               "volo|Volo di rientro in Italia||"
             ]
           }

@@ -438,27 +438,33 @@
         "title": "Egitto classico",
         "days": 8,
         "route": "Cairo (2) → crociera Luxor–Assuan (4) con Abu Simbel → Cairo (1)",
-        "description": "Piramidi, museo e crociera: il pacchetto più venduto, da ottobre ad aprile.",
+        "description": "Piramidi, Grand Egyptian Museum e 4 notti di crociera sul Nilo. Migliore da ottobre ad aprile.",
+        "notes": [
+          "Come i tour operator: crociera Luxor → Assuan (4 notti), il giorno libero ad Assuan è quello di Abu Simbel; Philae la mattina dopo, prima del volo per il Cairo.",
+          "Abu Simbel in bus: partenza nella notte, circa 3 ore e mezza per tratta, rientro ad Assuan verso mezzogiorno. Facoltativa e a pagamento.",
+          "Stagione: da maggio a settembre a Luxor e Assuan fa molto caldo (visite all'alba). Sveglie presto anche d'inverno.",
+          "Visto all'arrivo o tramite il tour operator; passaporto con 6 mesi di validità. Durante il Ramadan orari ridotti."
+        ],
         "plan": [
           {
             "t": "Arrivo al Cairo",
             "a": [
               "volo|Volo per il Cairo|Circa 3 ore e mezza.|",
-              "transfer|Transfer in hotel||Cairo",
-              "alloggio|Hotel a Giza o in centro||Cairo"
+              "transfer|Transfer in hotel||Il Cairo",
+              "alloggio|Hotel a Giza o in centro||Il Cairo"
             ]
           },
           {
             "t": "Piramidi e Grand Egyptian Museum",
             "a": [
-              "attivita|Piramidi di Giza e Sfinge||Giza",
-              "attivita|Grand Egyptian Museum|Il tesoro di Tutankhamon nel nuovo museo.|Giza"
+              "attivita|Piramidi di Giza e Sfinge|Al mattino presto.|Giza",
+              "attivita|Grand Egyptian Museum|Il tesoro di Tutankhamon.|Giza"
             ]
           },
           {
             "t": "Volo per Luxor e imbarco",
             "a": [
-              "volo|Volo per Luxor||Luxor",
+              "volo|Volo per Luxor|Circa 1 ora.|Luxor",
               "crociera|Imbarco sulla motonave|Pensione completa a bordo.|Luxor",
               "attivita|Templi di Karnak e Luxor||Luxor"
             ]
@@ -466,36 +472,37 @@
           {
             "t": "Valle dei Re",
             "a": [
-              "attivita|Valle dei Re, tempio di Hatshepsut e Colossi di Memnone||Luxor",
-              "crociera|Navigazione verso Edfu||Nilo"
+              "attivita|Valle dei Re, tempio di Hatshepsut e Colossi di Memnone|All'alba, prima del caldo.|Luxor",
+              "crociera|Navigazione verso Edfu|Con il passaggio della chiusa di Esna.|Esna"
             ]
           },
           {
             "t": "Edfu e Kom Ombo",
             "a": [
               "attivita|Tempio di Horus a Edfu||Edfu",
-              "attivita|Tempio di Kom Ombo||Kom Ombo"
+              "attivita|Tempio di Kom Ombo|Poi navigazione verso Assuan.|Kom Ombo"
             ]
           },
           {
             "t": "Assuan",
             "a": [
-              "attivita|Abu Simbel all'alba|Escursione facoltativa in bus o in volo.|Abu Simbel",
-              "attivita|Feluca al tramonto e tempio di Philae||Assuan"
+              "attivita|Abu Simbel all'alba (facoltativa)|Partenza nella notte, circa 3 ore e mezza per tratta. Chi resta ha la mattina libera a bordo.|Abu Simbel",
+              "attivita|Feluca al tramonto||Assuan"
             ]
           },
           {
-            "t": "Ritorno al Cairo",
+            "t": "Philae e ritorno al Cairo",
             "a": [
-              "volo|Volo per il Cairo||Cairo",
-              "attivita|Khan el-Khalili e Cairo islamico||Cairo",
-              "alloggio|Hotel al Cairo||Cairo"
+              "attivita|Tempio di Philae e Alta Diga|In barca all'isola di Agilkia.|Assuan",
+              "volo|Volo per il Cairo|Circa 1 ora e mezza.|Il Cairo",
+              "alloggio|Hotel al Cairo||Il Cairo"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||Cairo",
+              "attivita|Khan el-Khalili se l'orario del volo lo permette||Il Cairo",
+              "transfer|Transfer in aeroporto||Il Cairo",
               "volo|Volo di rientro in Italia||"
             ]
           }
@@ -504,15 +511,21 @@
       {
         "title": "Nilo e Mar Rosso",
         "days": 12,
-        "route": "Cairo (2) → crociera sul Nilo (4) → Hurghada o Marsa Alam (5)",
-        "description": "Archeologia e mare, con trasferimento via terra da Luxor al Mar Rosso.",
+        "route": "Cairo (2) → crociera Assuan–Luxor (4) → Marsa Alam (5)",
+        "description": "Cairo, crociera sul Nilo e mare a Marsa Alam, senza tornare indietro. Migliore da ottobre ad aprile.",
+        "notes": [
+          "Come i tour operator: volo Cairo → Assuan, crociera verso Luxor e da Luxor strada per Marsa Alam, così il viaggio va in una sola direzione.",
+          "Abu Simbel facoltativa ad Assuan: partenza nella notte, circa 3 ore e mezza per tratta.",
+          "Trasferimento Luxor → Marsa Alam: circa 4-5 ore di strada, da verificare. Rientro in Italia dall'aeroporto di Marsa Alam.",
+          "Stagione: Nilo da ottobre ad aprile (d'estate caldo molto forte). Mar Rosso tutto l'anno, più ventoso e fresco da dicembre a febbraio."
+        ],
         "plan": [
           {
             "t": "Arrivo al Cairo",
             "a": [
               "volo|Volo per il Cairo||",
-              "transfer|Transfer in hotel||Cairo",
-              "alloggio|Hotel al Cairo||Cairo"
+              "transfer|Transfer in hotel||Il Cairo",
+              "alloggio|Hotel al Cairo||Il Cairo"
             ]
           },
           {
@@ -523,47 +536,51 @@
             ]
           },
           {
+            "t": "Volo per Assuan e imbarco",
+            "a": [
+              "volo|Volo per Assuan|Circa 1 ora e mezza.|Assuan",
+              "attivita|Tempio di Philae||Assuan",
+              "crociera|Imbarco sulla motonave e feluca||Assuan"
+            ]
+          },
+          {
+            "t": "Abu Simbel o Kom Ombo",
+            "a": [
+              "attivita|Abu Simbel all'alba (facoltativa)|Partenza nella notte, rientro ad Assuan verso mezzogiorno.|Abu Simbel",
+              "attivita|Tempio di Kom Ombo|Poi navigazione verso Edfu.|Kom Ombo"
+            ]
+          },
+          {
+            "t": "Edfu e navigazione verso Luxor",
+            "a": [
+              "attivita|Tempio di Horus a Edfu||Edfu",
+              "crociera|Chiusa di Esna e arrivo a Luxor||Luxor"
+            ]
+          },
+          {
             "t": "Luxor",
             "a": [
-              "volo|Volo per Luxor e imbarco||Luxor",
+              "attivita|Valle dei Re e tempio di Hatshepsut|All'alba, prima del caldo.|Luxor",
               "attivita|Templi di Karnak e Luxor||Luxor"
-            ]
-          },
-          {
-            "t": "Valle dei Re",
-            "a": [
-              "attivita|Valle dei Re e tempio di Hatshepsut||Luxor"
-            ]
-          },
-          {
-            "t": "Edfu e Kom Ombo",
-            "a": [
-              "attivita|Templi di Edfu e Kom Ombo||Nilo"
-            ]
-          },
-          {
-            "t": "Assuan",
-            "a": [
-              "attivita|Philae e feluca||Assuan"
             ]
           },
           {
             "t": "Dal Nilo al Mar Rosso",
             "a": [
-              "transfer|Trasferimento a Marsa Alam o Hurghada|Circa 4 ore da Assuan o da Luxor.|Marsa Alam",
+              "transfer|Trasferimento a Marsa Alam|Circa 4-5 ore di strada.|Marsa Alam",
               "alloggio|Resort sul Mar Rosso||Marsa Alam"
             ]
           },
           {
             "t": "Mar Rosso",
             "a": [
-              "attivita|Snorkeling sulla barriera del resort||Marsa Alam"
+              "attivita|Riposo e snorkeling sulla barriera del resort||Marsa Alam"
             ]
           },
           {
             "t": "Mar Rosso",
             "a": [
-              "attivita|Escursione con delfini o tartarughe ad Abu Dabbab||Marsa Alam"
+              "attivita|Abu Dabbab con le tartarughe (facoltativa)||Marsa Alam"
             ]
           },
           {
@@ -581,7 +598,7 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||Marsa Alam",
+              "transfer|Transfer all'aeroporto di Marsa Alam||Marsa Alam",
               "volo|Volo di rientro in Italia||"
             ]
           }
@@ -590,25 +607,30 @@
       {
         "title": "Settimana a Sharm",
         "days": 8,
-        "route": "Sharm el-Sheikh (7), con escursione a Ras Mohammed",
-        "description": "Mare e immersioni con voli diretti dall'Italia.",
+        "route": "Sharm el-Sheikh (7), con escursioni facoltative",
+        "description": "Mare e barriera corallina tutto l'anno, con uno o due giorni in barca a Ras Mohammed o Tiran.",
+        "notes": [
+          "Escursioni facoltative: di solito se ne scelgono una o due, non una al giorno.",
+          "Stagione: tutto l'anno. Da dicembre a febbraio sera fresca e vento; luglio e agosto molto caldi.",
+          "Per soggiorni solo nel Sinai del Sud fino a 14 giorni basta il visto gratuito del Sinai; per escursioni al Cairo o a Luxor serve il visto ordinario."
+        ],
         "plan": [
           {
             "t": "Arrivo a Sharm",
             "a": [
               "volo|Volo diretto per Sharm el-Sheikh|Circa 4 ore.|",
-              "transfer|Transfer nel resort||Sharm",
-              "alloggio|Resort con barriera corallina|Zona di Nabq o Sharks Bay.|Sharm"
+              "transfer|Transfer nel resort||Sharm el-Sheikh",
+              "alloggio|Resort con barriera corallina|Zona di Nabq o Sharks Bay.|Sharm el-Sheikh"
             ]
           },
           {
             "t": "Mare",
             "a": [
-              "attivita|Snorkeling sulla barriera del resort||Sharm"
+              "attivita|Snorkeling sulla barriera del resort||Sharm el-Sheikh"
             ]
           },
           {
-            "t": "Ras Mohammed",
+            "t": "Ras Mohammed (facoltativa)",
             "a": [
               "traghetto|Escursione in barca a Ras Mohammed|Il parco marino più famoso del Mar Rosso.|Ras Mohammed"
             ]
@@ -616,31 +638,31 @@
           {
             "t": "Mare",
             "a": [
-              "attivita|Relax e spa||Sharm"
-            ]
-          },
-          {
-            "t": "Tiran",
-            "a": [
-              "traghetto|Escursione all'isola di Tiran||Tiran"
-            ]
-          },
-          {
-            "t": "Deserto",
-            "a": [
-              "attivita|Quad o cena beduina nel deserto|In alternativa il Monastero di Santa Caterina e il Monte Sinai.|Sinai"
+              "attivita|Relax e spa||Sharm el-Sheikh"
             ]
           },
           {
             "t": "Mare",
             "a": [
-              "attivita|Giornata libera e Naama Bay la sera||Sharm"
+              "attivita|Giornata libera|In alternativa escursione all'isola di Tiran.|Sharm el-Sheikh"
+            ]
+          },
+          {
+            "t": "Deserto (facoltativa)",
+            "a": [
+              "attivita|Cena beduina nel deserto|Oppure, con partenza nella notte, Monte Sinai all'alba e Monastero di Santa Caterina.|Sharm el-Sheikh"
+            ]
+          },
+          {
+            "t": "Mare",
+            "a": [
+              "attivita|Giornata libera e Naama Bay la sera||Sharm el-Sheikh"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||Sharm",
+              "transfer|Transfer in aeroporto||Sharm el-Sheikh",
               "volo|Volo di rientro in Italia||"
             ]
           }

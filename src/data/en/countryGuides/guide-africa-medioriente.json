@@ -438,27 +438,33 @@
         "title": "Classic Egypt",
         "days": 8,
         "route": "Cairo (2) → Luxor–Aswan cruise (4) with Abu Simbel → Cairo (1)",
-        "description": "Pyramids, museum and cruise: the best-selling package, from October to April.",
+        "description": "Pyramids, the Grand Egyptian Museum and 4 nights cruising the Nile. Best from October to April.",
+        "notes": [
+          "As tour operators do it: Luxor → Aswan cruise (4 nights); the free day in Aswan is the Abu Simbel day; Philae the next morning, before the flight to Cairo.",
+          "Abu Simbel by coach: leaves at night, about 3 and a half hours each way, back in Aswan around noon. Optional and paid.",
+          "Season: from May to September Luxor and Aswan are very hot (sightseeing at dawn). Early starts in winter too.",
+          "Visa on arrival or through the tour operator; passport valid for 6 months. Shorter opening hours during Ramadan."
+        ],
         "plan": [
           {
             "t": "Arrival in Cairo",
             "a": [
-              "volo|Flight to Cairo|About 3 hours 30 minutes.|",
+              "volo|Flight to Cairo|About 3 and a half hours.|",
               "transfer|Transfer to the hotel||Cairo",
-              "alloggio|Hotel in Giza or the centre||Cairo"
+              "alloggio|Hotel in Giza or downtown||Cairo"
             ]
           },
           {
             "t": "Pyramids and the Grand Egyptian Museum",
             "a": [
-              "attivita|Pyramids of Giza and the Sphinx||Giza",
-              "attivita|Grand Egyptian Museum|Tutankhamun's treasure in the new museum.|Giza"
+              "attivita|Giza Pyramids and the Sphinx|Early in the morning.|Giza",
+              "attivita|Grand Egyptian Museum|Tutankhamun's treasure.|Giza"
             ]
           },
           {
             "t": "Flight to Luxor and embarkation",
             "a": [
-              "volo|Flight to Luxor||Luxor",
+              "volo|Flight to Luxor|About 1 hour.|Luxor",
               "crociera|Board the cruise ship|Full board on board.|Luxor",
               "attivita|Karnak and Luxor temples||Luxor"
             ]
@@ -466,37 +472,38 @@
           {
             "t": "Valley of the Kings",
             "a": [
-              "attivita|Valley of the Kings, Temple of Hatshepsut and Colossi of Memnon||Luxor",
-              "crociera|Sail towards Edfu||Nile"
+              "attivita|Valley of the Kings, Hatshepsut's temple and the Colossi of Memnon|At dawn, before the heat.|Luxor",
+              "crociera|Sailing to Edfu|Through the Esna lock.|Esna"
             ]
           },
           {
             "t": "Edfu and Kom Ombo",
             "a": [
               "attivita|Temple of Horus at Edfu||Edfu",
-              "attivita|Kom Ombo Temple||Kom Ombo"
+              "attivita|Kom Ombo temple|Then sailing on to Aswan.|Kom Ombo"
             ]
           },
           {
             "t": "Aswan",
             "a": [
-              "attivita|Abu Simbel at dawn|Optional excursion by bus or plane.|Abu Simbel",
-              "attivita|Felucca at sunset and Philae Temple||Aswan"
+              "attivita|Abu Simbel at dawn (optional)|Leaves at night, about 3 and a half hours each way. Those who stay have a free morning on board.|Abu Simbel",
+              "attivita|Felucca at sunset||Aswan"
             ]
           },
           {
-            "t": "Back to Cairo",
+            "t": "Philae and back to Cairo",
             "a": [
-              "volo|Flight to Cairo||Cairo",
-              "attivita|Khan el-Khalili and Islamic Cairo||Cairo",
+              "attivita|Philae temple and the High Dam|By boat to Agilkia island.|Aswan",
+              "volo|Flight to Cairo|About 1 and a half hours.|Cairo",
               "alloggio|Hotel in Cairo||Cairo"
             ]
           },
           {
             "t": "Departure",
             "a": [
+              "attivita|Khan el-Khalili if the flight time allows||Cairo",
               "transfer|Transfer to the airport||Cairo",
-              "volo|Return flight to Italy||"
+              "volo|Flight back to Italy||"
             ]
           }
         ]
@@ -504,8 +511,14 @@
       {
         "title": "The Nile and the Red Sea",
         "days": 12,
-        "route": "Cairo (2) → Nile cruise (4) → Hurghada or Marsa Alam (5)",
-        "description": "Archaeology and sea, with an overland transfer from Luxor to the Red Sea.",
+        "route": "Cairo (2) → Aswan–Luxor cruise (4) → Marsa Alam (5)",
+        "description": "Cairo, a Nile cruise and the sea at Marsa Alam, never going back on yourself. Best from October to April.",
+        "notes": [
+          "As tour operators do it: fly Cairo → Aswan, cruise to Luxor and drive from Luxor to Marsa Alam, so the trip runs one way.",
+          "Optional Abu Simbel from Aswan: leaves at night, about 3 and a half hours each way.",
+          "Luxor → Marsa Alam transfer: about 4-5 hours by road, to be checked. Flight home from Marsa Alam airport.",
+          "Season: the Nile from October to April (very hot in summer). The Red Sea all year, windier and cooler from December to February."
+        ],
         "plan": [
           {
             "t": "Arrival in Cairo",
@@ -518,52 +531,56 @@
           {
             "t": "Pyramids and museum",
             "a": [
-              "attivita|Pyramids of Giza and the Sphinx||Giza",
+              "attivita|Giza Pyramids and the Sphinx||Giza",
               "attivita|Grand Egyptian Museum||Giza"
+            ]
+          },
+          {
+            "t": "Flight to Aswan and embarkation",
+            "a": [
+              "volo|Flight to Aswan|About 1 and a half hours.|Aswan",
+              "attivita|Philae temple||Aswan",
+              "crociera|Board the cruise ship and felucca ride||Aswan"
+            ]
+          },
+          {
+            "t": "Abu Simbel or Kom Ombo",
+            "a": [
+              "attivita|Abu Simbel at dawn (optional)|Leaves at night, back in Aswan around noon.|Abu Simbel",
+              "attivita|Kom Ombo temple|Then sailing to Edfu.|Kom Ombo"
+            ]
+          },
+          {
+            "t": "Edfu and sailing to Luxor",
+            "a": [
+              "attivita|Temple of Horus at Edfu||Edfu",
+              "crociera|Esna lock and arrival in Luxor||Luxor"
             ]
           },
           {
             "t": "Luxor",
             "a": [
-              "volo|Flight to Luxor and embarkation||Luxor",
+              "attivita|Valley of the Kings and Hatshepsut's temple|At dawn, before the heat.|Luxor",
               "attivita|Karnak and Luxor temples||Luxor"
-            ]
-          },
-          {
-            "t": "Valley of the Kings",
-            "a": [
-              "attivita|Valley of the Kings and Temple of Hatshepsut||Luxor"
-            ]
-          },
-          {
-            "t": "Edfu and Kom Ombo",
-            "a": [
-              "attivita|Edfu and Kom Ombo temples||Nile"
-            ]
-          },
-          {
-            "t": "Aswan",
-            "a": [
-              "attivita|Philae and felucca||Aswan"
             ]
           },
           {
             "t": "From the Nile to the Red Sea",
             "a": [
-              "transfer|Transfer to Marsa Alam or Hurghada|About 4 hours from Aswan or Luxor.|Marsa Alam",
+              "transfer|Transfer to Marsa Alam|About 4-5 hours by road.|Marsa Alam",
               "alloggio|Red Sea resort||Marsa Alam"
             ]
           },
           {
             "t": "Red Sea",
             "a": [
-              "attivita|Snorkelling on the resort's reef||Marsa Alam"
+              "attivita|Rest and snorkelling on the house reef||Marsa Alam"
             ]
           },
           {
             "t": "Red Sea",
             "a": [
-              "attivita|Excursion with dolphins or turtles at Abu Dabbab||Marsa Alam"
+              "attivita|Abu Dabbab with the turtles (optional)||Marsa Alam"
             ]
           },
           {
@@ -581,8 +598,8 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||Marsa Alam",
-              "volo|Return flight to Italy||"
+              "transfer|Transfer to Marsa Alam airport||Marsa Alam",
+              "volo|Flight back to Italy||"
             ]
           }
         ]
@@ -590,58 +607,63 @@
       {
         "title": "A week in Sharm",
         "days": 8,
-        "route": "Sharm el-Sheikh (7), with an excursion to Ras Mohammed",
-        "description": "Sea and diving with direct flights from Italy.",
+        "route": "Sharm el-Sheikh (7), with optional excursions",
+        "description": "Sea and coral reef all year, with one or two boat days to Ras Mohammed or Tiran.",
+        "notes": [
+          "Optional excursions: usually one or two are chosen, not one a day.",
+          "Season: all year. Cool, windy evenings from December to February; July and August very hot.",
+          "For stays only in South Sinai up to 14 days the free Sinai visa is enough; trips to Cairo or Luxor need the ordinary visa."
+        ],
         "plan": [
           {
             "t": "Arrival in Sharm",
             "a": [
               "volo|Direct flight to Sharm el-Sheikh|About 4 hours.|",
-              "transfer|Transfer to the resort||Sharm",
-              "alloggio|Resort with coral reef|Nabq or Sharks Bay area.|Sharm"
+              "transfer|Transfer to the resort||Sharm el-Sheikh",
+              "alloggio|Resort with a coral reef|Nabq or Sharks Bay area.|Sharm el-Sheikh"
             ]
           },
           {
-            "t": "Sea",
+            "t": "Beach",
             "a": [
-              "attivita|Snorkelling on the resort's reef||Sharm"
+              "attivita|Snorkelling on the house reef||Sharm el-Sheikh"
             ]
           },
           {
-            "t": "Ras Mohammed",
+            "t": "Ras Mohammed (optional)",
             "a": [
-              "traghetto|Boat excursion to Ras Mohammed|The most famous marine park in the Red Sea.|Ras Mohammed"
+              "traghetto|Boat trip to Ras Mohammed|The Red Sea's most famous marine park.|Ras Mohammed"
             ]
           },
           {
-            "t": "Sea",
+            "t": "Beach",
             "a": [
-              "attivita|Relaxation and spa||Sharm"
+              "attivita|Relax and spa||Sharm el-Sheikh"
             ]
           },
           {
-            "t": "Tiran",
+            "t": "Beach",
             "a": [
-              "traghetto|Excursion to Tiran Island||Tiran"
+              "attivita|Free day|Or a trip to Tiran island.|Sharm el-Sheikh"
             ]
           },
           {
-            "t": "Desert",
+            "t": "Desert (optional)",
             "a": [
-              "attivita|Quad biking or Bedouin dinner in the desert|Alternatively St Catherine's Monastery and Mount Sinai.|Sinai"
+              "attivita|Bedouin dinner in the desert|Or, leaving at night, Mount Sinai at dawn and St Catherine's Monastery.|Sharm el-Sheikh"
             ]
           },
           {
-            "t": "Sea",
+            "t": "Beach",
             "a": [
-              "attivita|Free day and Naama Bay in the evening||Sharm"
+              "attivita|Free day and Naama Bay in the evening||Sharm el-Sheikh"
             ]
           },
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||Sharm",
-              "volo|Return flight to Italy||"
+              "transfer|Transfer to the airport||Sharm el-Sheikh",
+              "volo|Flight back to Italy||"
             ]
           }
         ]

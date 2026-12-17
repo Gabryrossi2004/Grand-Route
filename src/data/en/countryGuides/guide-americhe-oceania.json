@@ -149,14 +149,19 @@
         "title": "New York",
         "days": 6,
         "route": "New York (5)",
-        "description": "The best-selling trip: Manhattan, Brooklyn, museums, musicals and shopping.",
+        "description": "The city in 4 full days, with the main neighbourhoods and a musical. Good all year: spring and autumn are best, December for the Christmas lights.",
+        "notes": [
+          "Book ahead: Statue of Liberty (especially pedestal and crown), Broadway musicals, observation decks at sunset.",
+          "Season: cold winters with possible snow, hot and humid in July and August. Hotel prices are highest in December.",
+          "ESTA required before departure."
+        ],
         "plan": [
           {
             "t": "Arrival in New York",
             "a": [
-              "volo|Flight to New York|About 9 hours direct.|",
-              "transfer|Transfer to a Manhattan hotel||New York",
-              "alloggio|Hotel in Midtown|Convenient for the subway and sights.|New York"
+              "volo|Flight to New York|About 9 hours if direct.|",
+              "transfer|Transfer to a Manhattan hotel|About 1 hour from JFK, longer in traffic.|New York",
+              "alloggio|Hotel in Midtown|Handy for the subway and the sights.|New York"
             ]
           },
           {
@@ -164,37 +169,37 @@
             "a": [
               "attivita|Times Square, Rockefeller Center and Top of the Rock||New York",
               "attivita|Central Park by bike or on foot||New York",
-              "attivita|Fifth Avenue and St Patrick's||New York"
+              "attivita|Fifth Avenue and St. Patrick's||New York"
             ]
           },
           {
             "t": "Downtown",
             "a": [
-              "attivita|Statue of Liberty and Ellis Island|Ferry from Battery Park; tickets must be booked.|New York",
+              "attivita|Statue of Liberty and Ellis Island|Morning ferry from Battery Park, tickets to be booked.|New York",
               "attivita|Wall Street and the 9/11 Memorial||New York",
-              "attivita|Brooklyn Bridge on foot at sunset||Brooklyn"
+              "attivita|Walk across Brooklyn Bridge at sunset||New York"
             ]
           },
           {
             "t": "Museums and neighbourhoods",
             "a": [
               "attivita|Metropolitan Museum or MoMA||New York",
-              "attivita|High Line, Chelsea Market and the Vessel||New York",
+              "attivita|High Line, Chelsea Market and Vessel||New York",
               "attivita|Broadway musical in the evening||New York"
             ]
           },
           {
             "t": "Brooklyn and Harlem",
             "a": [
-              "attivita|DUMBO and Williamsburg||Brooklyn",
-              "attivita|Gospel service or Harlem tour||Harlem"
+              "attivita|DUMBO and Williamsburg||New York",
+              "attivita|Gospel mass or a Harlem tour|Gospel mass is on Sunday morning.|New York"
             ]
           },
           {
             "t": "Departure",
             "a": [
               "transfer|Transfer to the airport||New York",
-              "volo|Return flight to Italy||"
+              "volo|Flight back to Italy|Overnight flight, arriving the next day.|"
             ]
           }
         ]
@@ -202,121 +207,136 @@
       {
         "title": "The Great West fly-drive",
         "days": 16,
-        "route": "San Francisco (3) → Yosemite (2) → Death Valley (1) → Las Vegas (2) → Zion and Bryce (2) → Monument Valley (1) → Grand Canyon (1) → Route 66 → Los Angeles (2)",
-        "description": "The classic road trip, ideal in May–June and September–October.",
+        "route": "Los Angeles (2) → Las Vegas (1) → Zion (1) → Bryce Canyon (1) → Page (2) → Monument Valley (1) → Grand Canyon (1) → Las Vegas (1) → San Francisco (2) → Yosemite (2) → San Francisco (1)",
+        "description": "Los Angeles, the great parks by car and, with a flight from Las Vegas, San Francisco and Yosemite. Never more than 5 hours' driving a day. Best April-June and September-October.",
+        "notes": [
+          "Las Vegas → San Francisco by plane: by car it is more than 8 hours. Return the car in Las Vegas (one-way drop fee, to be checked) and rent another in San Francisco for Yosemite.",
+          "Tioga Pass (Yosemite to the east) is closed from November to late May or June, so the tour doesn't use it. Death Valley only from October to April: summer heat is extreme.",
+          "Book early: park lodges, Alcatraz, Antelope Canyon (Navajo guide only). The annual parks pass beats single entry fees.",
+          "Different time zones in Nevada, Utah and Arizona (Arizona has no daylight saving, the Navajo Nation does): watch guided tour times.",
+          "Strong summer heat in Page, Zion and Las Vegas; snow possible at Bryce and the Grand Canyon in spring and late autumn."
+        ],
         "plan": [
           {
-            "t": "Arrival in San Francisco",
+            "t": "Arrival in Los Angeles",
             "a": [
-              "volo|Flight to San Francisco||",
-              "transfer|Transfer or car pick-up||San Francisco",
-              "alloggio|Hotel in Union Square||San Francisco"
+              "volo|Flight to Los Angeles||",
+              "transfer|Pick up the car or transfer to the hotel||Los Angeles",
+              "alloggio|Hotel in Santa Monica or Hollywood||Los Angeles"
             ]
           },
           {
-            "t": "San Francisco",
+            "t": "Los Angeles",
             "a": [
-              "attivita|Golden Gate by bike to Sausalito||San Francisco",
-              "attivita|Cable car and Fisherman's Wharf||San Francisco"
+              "attivita|Hollywood and Griffith Observatory||Los Angeles",
+              "attivita|Santa Monica and Venice Beach at sunset||Los Angeles"
             ]
           },
           {
-            "t": "San Francisco",
+            "t": "To Las Vegas",
             "a": [
-              "attivita|Alcatraz|Tickets must be booked weeks in advance.|San Francisco",
-              "attivita|Chinatown and Haight-Ashbury||San Francisco"
-            ]
-          },
-          {
-            "t": "To Yosemite",
-            "a": [
-              "transfer|Car pick-up and drive to Yosemite|About 4 hours.|Yosemite",
-              "alloggio|Lodge near the park||Yosemite"
-            ]
-          },
-          {
-            "t": "Yosemite",
-            "a": [
-              "attivita|Yosemite Valley, El Capitan and Half Dome|Waterfalls and the giant sequoias of Mariposa.|Yosemite"
-            ]
-          },
-          {
-            "t": "Death Valley",
-            "a": [
-              "transfer|Over the Tioga Pass (summer) towards Death Valley||Death Valley",
-              "attivita|Zabriskie Point and Badwater||Death Valley",
-              "alloggio|Hotel in the valley||Death Valley"
-            ]
-          },
-          {
-            "t": "Las Vegas",
-            "a": [
-              "transfer|Drive to Las Vegas||Las Vegas",
+              "transfer|Drive to Las Vegas|About 4-5 hours, traffic permitting, across the Mojave Desert.|Las Vegas",
               "alloggio|Hotel on the Strip||Las Vegas",
-              "attivita|The Strip at night and a show||Las Vegas"
-            ]
-          },
-          {
-            "t": "Las Vegas",
-            "a": [
-              "attivita|Free day, Valley of Fire or scenic flight||Las Vegas"
+              "attivita|The Strip at night||Las Vegas"
             ]
           },
           {
             "t": "Zion",
             "a": [
-              "transfer|Drive to Zion||Zion",
-              "attivita|Canyon shuttle and the Riverside Walk||Zion",
-              "alloggio|Hotel in Springdale||Zion"
+              "transfer|Drive to Zion|About 3 hours; Utah is one hour ahead.|Springdale",
+              "attivita|Canyon shuttle and Riverside Walk|The main canyon is reached on the park shuttle.|Zion National Park",
+              "alloggio|Hotel in Springdale||Springdale"
             ]
           },
           {
             "t": "Bryce Canyon",
             "a": [
-              "attivita|Amphitheatre of hoodoos and Navajo Loop||Bryce",
-              "alloggio|Lodge in Bryce or Page||Bryce"
+              "transfer|Drive to Bryce Canyon|About 2 and a half hours.|Bryce Canyon",
+              "attivita|Hoodoo amphitheatre and Navajo Loop|Sunset from Sunset Point.|Bryce Canyon National Park",
+              "alloggio|Lodge at Bryce Canyon||Bryce Canyon"
+            ]
+          },
+          {
+            "t": "To Page",
+            "a": [
+              "transfer|Drive to Page|About 3 hours.|Page",
+              "alloggio|Hotel in Page||Page",
+              "attivita|Horseshoe Bend at sunset||Page"
+            ]
+          },
+          {
+            "t": "Page",
+            "a": [
+              "attivita|Antelope Canyon with a Navajo guide|To be booked: the best light beams are at midday, May to September.|Page",
+              "attivita|Lake Powell|By boat or from the viewpoints.|Page"
             ]
           },
           {
             "t": "Monument Valley",
             "a": [
-              "attivita|Horseshoe Bend and Antelope Canyon at Page|Antelope Canyon only with a Navajo guide, to be booked.|Page",
-              "attivita|Sunset at Monument Valley||Monument Valley",
+              "transfer|Drive to Monument Valley|About 2 hours.|Monument Valley",
+              "attivita|Jeep tour with a Navajo guide and sunset||Monument Valley",
               "alloggio|Hotel in Monument Valley||Monument Valley"
             ]
           },
           {
             "t": "Grand Canyon",
             "a": [
-              "attivita|South Rim: Mather Point and Desert View||Grand Canyon",
-              "alloggio|Lodge at the Grand Canyon||Grand Canyon"
+              "transfer|Drive to the Grand Canyon on Desert View Drive|About 3 hours 15, plus viewpoint stops.|Grand Canyon",
+              "attivita|Sunset on the South Rim||Grand Canyon National Park",
+              "alloggio|Lodge at the Grand Canyon or in Tusayan||Grand Canyon"
             ]
           },
           {
-            "t": "Route 66",
+            "t": "Route 66 and Las Vegas",
             "a": [
-              "transfer|Along Route 66 towards Los Angeles|Stops at Seligman and Oatman.|Route 66",
-              "alloggio|Roadside motel or arrival in Los Angeles||"
+              "attivita|Sunrise at Mather Point||Grand Canyon National Park",
+              "transfer|Drive to Las Vegas with a stop in Seligman on Route 66|About 5 hours in total.|Las Vegas",
+              "alloggio|Hotel in Las Vegas|Return the car.|Las Vegas"
             ]
           },
           {
-            "t": "Los Angeles",
+            "t": "Flight to San Francisco",
             "a": [
-              "attivita|Hollywood, Griffith Observatory and Santa Monica||Los Angeles",
-              "alloggio|Hotel in Santa Monica||Los Angeles"
+              "volo|Flight Las Vegas → San Francisco|Domestic flight of about 1 and a half hours.|San Francisco",
+              "alloggio|Hotel in Union Square||San Francisco",
+              "attivita|Cable car and Fisherman's Wharf||San Francisco"
             ]
           },
           {
-            "t": "Los Angeles",
+            "t": "San Francisco",
             "a": [
-              "attivita|Universal Studios or Malibu||Los Angeles"
+              "attivita|Alcatraz|Tickets to be booked weeks ahead.|San Francisco",
+              "attivita|Golden Gate by bike to Sausalito||San Francisco"
+            ]
+          },
+          {
+            "t": "To Yosemite",
+            "a": [
+              "transfer|Pick up the car and drive to Yosemite|About 4 hours.|Yosemite",
+              "alloggio|Lodge near the park||Yosemite"
+            ]
+          },
+          {
+            "t": "Yosemite",
+            "a": [
+              "attivita|Yosemite Valley, El Capitan and Half Dome|Waterfalls fullest in spring. Snow chains may be needed in winter.|Yosemite National Park",
+              "attivita|Giant sequoias of Mariposa Grove||Yosemite National Park"
+            ]
+          },
+          {
+            "t": "Back to San Francisco",
+            "a": [
+              "transfer|Drive to San Francisco|About 4 hours. Return the car.|San Francisco",
+              "alloggio|Hotel in San Francisco||San Francisco",
+              "attivita|Chinatown and Haight-Ashbury||San Francisco"
             ]
           },
           {
             "t": "Departure",
             "a": [
-              "transfer|Car drop-off at the airport||Los Angeles",
-              "volo|Return flight to Italy||"
+              "transfer|Transfer to the airport||San Francisco",
+              "volo|Flight back to Italy|Overnight flight, arriving the next day.|"
             ]
           }
         ]
@@ -324,8 +344,13 @@
       {
         "title": "New York and Florida",
         "days": 12,
-        "route": "New York (5) → Miami (3) → Florida Keys (2)",
-        "description": "City and sea, from November to April.",
+        "route": "New York (5) → Miami (3) → Key West (2) → Miami (1)",
+        "description": "City and sea: New York, Miami, the Everglades and the Keys by car. Best from November to April.",
+        "notes": [
+          "Season: Florida's hurricane season runs from June to November; November to April has ideal weather and higher prices. New York is cold in winter.",
+          "The Keys are a single road: there and back on the Overseas Highway, about 3 and a half hours each way without traffic.",
+          "Pick up the car in Miami on the Everglades day or the day you leave for the Keys."
+        ],
         "plan": [
           {
             "t": "Arrival in New York",
@@ -376,35 +401,36 @@
           {
             "t": "Everglades",
             "a": [
-              "attivita|Airboat in the Everglades|Alligators and mangroves.|Everglades"
+              "attivita|Airboat in the Everglades|Alligators and mangroves, half a day.|Everglades"
             ]
           },
           {
             "t": "To the Keys",
             "a": [
-              "transfer|Overseas Highway by car|Bridges over the sea all the way to Key West.|Florida Keys",
-              "alloggio|Hotel in Key West||Key West"
+              "transfer|Overseas Highway by car|About 3 and a half hours, with stops on the sea bridges.|Key West",
+              "alloggio|Hotel in Key West||Key West",
+              "attivita|Sunset at Mallory Square||Key West"
             ]
           },
           {
             "t": "Key West",
             "a": [
-              "attivita|Duval Street, Hemingway's house and sunset at Mallory Square||Key West",
-              "attivita|Snorkelling on the reef||Key West"
+              "attivita|Duval Street and Hemingway's house||Key West",
+              "attivita|Snorkelling on the reef|By boat from the harbour.|Key West"
             ]
           },
           {
             "t": "Back to Miami",
             "a": [
-              "transfer|Drive to Miami||Miami",
+              "transfer|Drive to Miami|About 3 and a half hours.|Miami",
               "alloggio|Hotel near the airport or in South Beach||Miami"
             ]
           },
           {
             "t": "Departure",
             "a": [
-              "transfer|Car drop-off at the airport||Miami",
-              "volo|Return flight to Italy||"
+              "transfer|Return the car at the airport||Miami",
+              "volo|Flight back to Italy||"
             ]
           }
         ]
