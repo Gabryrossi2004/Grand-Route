@@ -74,7 +74,7 @@
           {
             "t": "Arrivo a Maun",
             "a": [
-              "volo|Volo per Maun via Johannesburg||",
+              "volo|Volo per Maun via Johannesburg|Volo notturno con scalo a Johannesburg (o via Addis Abeba, Doha, Dubai), poi volo regionale fino a Maun: si parte la sera prima e si arriva nel primo pomeriggio.|",
               "alloggio|Lodge a Maun||Maun",
               "attivita|Volo panoramico sul delta (facoltativo)||Maun"
             ]
@@ -82,7 +82,7 @@
           {
             "t": "Okavango",
             "a": [
-              "volo|Trasferimento a Okavango||Okavango",
+              "volo|Trasferimento a Okavango|Volo leggero di circa 30-45 minuti.|Okavango",
               "alloggio|Campo nel delta||Okavango",
               "attivita|Mokoro al tramonto|Canoa tradizionale tra i canali.|Okavango"
             ]
@@ -102,7 +102,7 @@
           {
             "t": "Moremi",
             "a": [
-              "volo|Trasferimento a Moremi||Moremi",
+              "volo|Trasferimento a Moremi|Volo leggero di circa 30-45 minuti.|Moremi",
               "alloggio|Campo a Moremi o Linyanti||Moremi",
               "attivita|Fototour||Moremi"
             ]
@@ -122,7 +122,7 @@
           {
             "t": "Chobe",
             "a": [
-              "volo|Trasferimento a Chobe||Chobe",
+              "volo|Trasferimento a Chobe|Volo leggero di circa 1 ora fino a Kasane.|Chobe",
               "alloggio|Lodge a Kasane||Chobe",
               "attivita|Crociera sul Chobe con gli elefanti||Chobe"
             ]
@@ -136,11 +136,17 @@
           {
             "t": "Cascate Vittoria",
             "a": [
-              "transfer|Trasferimento alle Cascate Vittoria||Cascate Vittoria",
+              "transfer|Trasferimento alle Cascate Vittoria|Circa 1 ora e mezza con la frontiera di Kazungula; volo nel pomeriggio.|Cascate Vittoria",
               "attivita|Visita delle cascate||Cascate Vittoria",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo da Victoria Falls via Johannesburg, notturno; arrivo in Italia il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore per gli animali: secca, giugno-ottobre; novembre-marzo stagione verde, più calda e piovosa, con prezzi più bassi.",
+          "Delta allagato e mokoro al meglio da giugno ad agosto.",
+          "Voli leggeri tra i campi: bagaglio morbido, circa 20 kg a persona inclusa la borsa a mano.",
+          "Profilassi antimalarica da valutare col medico."
         ]
       },
       {
@@ -152,7 +158,7 @@
           {
             "t": "Arrivo a Cascate Vittoria",
             "a": [
-              "volo|Volo per Victoria Falls||",
+              "volo|Volo per Victoria Falls|Volo notturno con scalo a Johannesburg (o via Addis Abeba, Doha, Dubai), poi volo regionale fino a Victoria Falls: si parte la sera prima e si arriva nel primo pomeriggio.|",
               "alloggio|Hotel alle cascate||Cascate Vittoria",
               "attivita|Crociera al tramonto sullo Zambesi||Cascate Vittoria"
             ]
@@ -166,7 +172,7 @@
           {
             "t": "Chobe",
             "a": [
-              "transfer|Trasferimento a Chobe||Chobe",
+              "transfer|Trasferimento a Chobe|Circa 1 ora e mezza con la frontiera di Kazungula.|Chobe",
               "alloggio|Lodge sul Chobe||Chobe",
               "attivita|Crociera sul fiume||Chobe"
             ]
@@ -187,9 +193,15 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo da Kasane via Johannesburg, notturno; arrivo in Italia il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore per gli animali: secca, giugno-ottobre; novembre-marzo stagione verde, più calda e piovosa, con prezzi più bassi.",
+          "Cascate con più acqua da febbraio a maggio, meno spruzzi e vista migliore da agosto a dicembre.",
+          "KAZA Univisa (Zambia e Zimbabwe, ingressi in giornata in Botswana): verificare disponibilità e regole aggiornate.",
+          "Profilassi antimalarica da valutare col medico."
         ]
       },
       {
@@ -201,14 +213,14 @@
           {
             "t": "Arrivo a Maun",
             "a": [
-              "volo|Volo per Maun||",
+              "volo|Volo per Maun|Volo notturno con scalo a Johannesburg (o via Addis Abeba, Doha, Dubai), poi volo regionale fino a Maun: si parte la sera prima e si arriva nel primo pomeriggio.|",
               "alloggio|Lodge a Maun||Maun"
             ]
           },
           {
             "t": "Makgadikgadi",
             "a": [
-              "transfer|Trasferimento a Makgadikgadi||Makgadikgadi",
+              "transfer|Trasferimento a Makgadikgadi|Circa 2-3 ore su strada o volo leggero.|Makgadikgadi",
               "alloggio|Campo nelle saline||Makgadikgadi",
               "attivita|Suricati||Makgadikgadi"
             ]
@@ -222,7 +234,7 @@
           {
             "t": "Central Kalahari",
             "a": [
-              "volo|Trasferimento a Central Kalahari||Central Kalahari",
+              "volo|Trasferimento a Central Kalahari|Volo leggero di circa 1 ora.|Central Kalahari",
               "alloggio|Campo nel Kalahari||Central Kalahari",
               "attivita|Leoni dalla criniera nera||Central Kalahari"
             ]
@@ -236,7 +248,7 @@
           {
             "t": "Okavango",
             "a": [
-              "volo|Trasferimento a Okavango||Okavango",
+              "volo|Trasferimento a Okavango|Volo leggero di circa 1 ora.|Okavango",
               "alloggio|Campo nel delta||Okavango",
               "attivita|Mokoro||Okavango"
             ]
@@ -257,9 +269,14 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo leggero per Maun, poi volo via Johannesburg notturno; arrivo in Italia il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Saline e quad solo con il terreno asciutto (circa maggio-ottobre); Kalahari centrale al meglio da dicembre ad aprile: scegliere il periodo in base alla priorità.",
+          "Voli leggeri tra i campi: bagaglio morbido, circa 20 kg a persona inclusa la borsa a mano.",
+          "Profilassi antimalarica da valutare col medico."
         ]
       }
     ],
@@ -349,7 +366,7 @@
           {
             "t": "Arrivo a Livingstone",
             "a": [
-              "volo|Volo per Livingstone||",
+              "volo|Volo per Livingstone|Volo notturno con scalo a Johannesburg (o via Addis Abeba, Doha, Dubai), poi volo regionale fino a Livingstone: si parte la sera prima e si arriva nel primo pomeriggio.|",
               "alloggio|Lodge sullo Zambesi||Livingstone",
               "attivita|Crociera al tramonto||Livingstone"
             ]
@@ -357,13 +374,13 @@
           {
             "t": "Livingstone",
             "a": [
-              "attivita|Cascate Vittoria e Devil's Pool (stagionale)||Livingstone"
+              "attivita|Cascate Vittoria e Devil's Pool (stagionale)|Devil's Pool solo con acqua bassa, circa da metà agosto a dicembre (verificare).|Livingstone"
             ]
           },
           {
             "t": "South Luangwa",
             "a": [
-              "volo|Trasferimento a South Luangwa||South Luangwa",
+              "volo|Trasferimento a South Luangwa|Volo per Mfuwe via Lusaka: mezza giornata.|South Luangwa",
               "alloggio|Campo sul fiume Luangwa||South Luangwa",
               "attivita|Fototour notturno|Leopardi di notte.|South Luangwa"
             ]
@@ -389,7 +406,7 @@
           {
             "t": "Lower Zambezi",
             "a": [
-              "volo|Trasferimento a Lower Zambezi||Lower Zambezi",
+              "volo|Trasferimento a Lower Zambezi|Volo Mfuwe-Lusaka e volo leggero fino alla pista del parco: mezza giornata.|Lower Zambezi",
               "alloggio|Campo sullo Zambesi||Lower Zambezi",
               "attivita|Canoa tra ippopotami ed elefanti||Lower Zambezi"
             ]
@@ -410,9 +427,15 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo leggero per Lusaka e coincidenza notturna; arrivo in Italia il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore per gli animali: secca, giugno-ottobre; novembre-marzo stagione verde, più calda e piovosa, con prezzi più bassi.",
+          "Molti campi stagionali chiudono da novembre ad aprile.",
+          "Visto: esenzione per gli italiani da verificare.",
+          "Profilassi antimalarica da valutare col medico."
         ]
       },
       {
@@ -424,14 +447,14 @@
           {
             "t": "Arrivo a Lusaka",
             "a": [
-              "volo|Volo per Lusaka||",
+              "volo|Volo per Lusaka|Volo notturno (diretto o con scalo): si parte la sera prima e si arriva al mattino.|",
               "alloggio|Hotel a Lusaka||Lusaka"
             ]
           },
           {
             "t": "South Luangwa",
             "a": [
-              "volo|Trasferimento a South Luangwa||South Luangwa",
+              "volo|Trasferimento a South Luangwa|Volo di circa 1 ora e 15 minuti fino a Mfuwe, poi transfer al campo.|South Luangwa",
               "alloggio|Campo stagionale||South Luangwa",
               "attivita|Fototour||South Luangwa"
             ]
@@ -470,9 +493,14 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo Mfuwe-Lusaka e coincidenza notturna; arrivo in Italia il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Safari a piedi da campo a campo solo nella stagione secca, circa giugno-ottobre.",
+          "Età minima per i safari a piedi di solito 12-16 anni (verificare).",
+          "Profilassi antimalarica da valutare col medico."
         ]
       },
       {
@@ -484,7 +512,7 @@
           {
             "t": "Arrivo a Livingstone",
             "a": [
-              "volo|Volo per Livingstone||",
+              "volo|Volo per Livingstone|Volo notturno con scalo a Johannesburg (o via Addis Abeba, Doha, Dubai), poi volo regionale fino a Livingstone: si parte la sera prima e si arriva nel primo pomeriggio.|",
               "alloggio|Lodge||Livingstone",
               "attivita|Crociera al tramonto||Livingstone"
             ]
@@ -498,13 +526,13 @@
           {
             "t": "Livingstone",
             "a": [
-              "attivita|Rafting o elicottero||Livingstone"
+              "attivita|Rafting o elicottero|Rafting al meglio con acqua bassa, circa agosto-dicembre.|Livingstone"
             ]
           },
           {
             "t": "Lower Zambezi",
             "a": [
-              "volo|Trasferimento a Lower Zambezi||Lower Zambezi",
+              "volo|Trasferimento a Lower Zambezi|Volo via Lusaka o charter: mezza giornata.|Lower Zambezi",
               "alloggio|Campo sul fiume||Lower Zambezi",
               "attivita|Canoa||Lower Zambezi"
             ]
@@ -525,9 +553,14 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo leggero per Lusaka e coincidenza notturna; arrivo in Italia il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore per gli animali: secca, giugno-ottobre; novembre-marzo stagione verde, più calda e piovosa, con prezzi più bassi.",
+          "Lower Zambezi: campi aperti circa da aprile a novembre.",
+          "Profilassi antimalarica da valutare col medico."
         ]
       }
     ],
@@ -618,7 +651,7 @@
           {
             "t": "Arrivo a Victoria Falls",
             "a": [
-              "volo|Volo per Victoria Falls||",
+              "volo|Volo per Victoria Falls|Volo notturno con scalo a Johannesburg (o via Addis Abeba, Doha, Dubai), poi volo regionale fino a Victoria Falls: si parte la sera prima e si arriva nel primo pomeriggio.|",
               "alloggio|Hotel alle cascate||Victoria Falls",
               "attivita|Crociera al tramonto||Victoria Falls"
             ]
@@ -632,7 +665,7 @@
           {
             "t": "Hwange",
             "a": [
-              "transfer|Trasferimento a Hwange||Hwange",
+              "transfer|Trasferimento a Hwange|Circa 2 ore e mezza.|Hwange",
               "alloggio|Lodge a Hwange||Hwange",
               "attivita|Pozza d'acqua||Hwange"
             ]
@@ -652,10 +685,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 2 ore e mezza fino all'aeroporto di Victoria Falls.|",
+              "volo|Volo di rientro in Italia|Volo regionale e volo notturno per l'Italia; arrivo il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Hwange al meglio da agosto a ottobre, con gli animali alle pozze.",
+          "KAZA Univisa (Zambia e Zimbabwe, ingressi in giornata in Botswana): verificare disponibilità e regole aggiornate.",
+          "Profilassi antimalarica da valutare col medico."
         ]
       },
       {
@@ -667,7 +705,7 @@
           {
             "t": "Arrivo a Victoria Falls",
             "a": [
-              "volo|Volo per Victoria Falls||",
+              "volo|Volo per Victoria Falls|Volo notturno con scalo a Johannesburg (o via Addis Abeba, Doha, Dubai), poi volo regionale fino a Victoria Falls: si parte la sera prima e si arriva nel primo pomeriggio.|",
               "alloggio|Hotel||Victoria Falls",
               "attivita|Crociera al tramonto||Victoria Falls"
             ]
@@ -681,7 +719,7 @@
           {
             "t": "Hwange",
             "a": [
-              "transfer|Trasferimento a Hwange||Hwange",
+              "transfer|Trasferimento a Hwange|Circa 2 ore e mezza.|Hwange",
               "alloggio|Lodge||Hwange",
               "attivita|Elefanti||Hwange"
             ]
@@ -701,7 +739,7 @@
           {
             "t": "Mana Pools",
             "a": [
-              "volo|Trasferimento a Mana Pools||Mana Pools",
+              "volo|Trasferimento a Mana Pools|Volo charter di circa 2 ore.|Mana Pools",
               "alloggio|Campo a Mana Pools||Mana Pools",
               "attivita|Canoa sullo Zambesi||Mana Pools"
             ]
@@ -721,7 +759,7 @@
           {
             "t": "Harare",
             "a": [
-              "volo|Trasferimento a Harare||Harare",
+              "volo|Trasferimento a Harare|Volo charter di circa 1 ora.|Harare",
               "alloggio|Hotel a Harare||Harare"
             ]
           },
@@ -729,9 +767,14 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo regionale e volo notturno per l'Italia; arrivo il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Mana Pools aperto circa da aprile a novembre; elefanti in piedi per i frutti soprattutto in ottobre-novembre.",
+          "KAZA Univisa (Zambia e Zimbabwe, ingressi in giornata in Botswana): verificare disponibilità e regole aggiornate.",
+          "Profilassi antimalarica da valutare col medico."
         ]
       },
       {
@@ -743,14 +786,14 @@
           {
             "t": "Arrivo a Harare",
             "a": [
-              "volo|Volo per Harare||",
+              "volo|Volo per Harare|Volo notturno con scalo a Johannesburg (o via Addis Abeba, Doha, Dubai), poi volo regionale fino a Harare: si parte la sera prima e si arriva nel primo pomeriggio.|",
               "alloggio|Hotel||Harare"
             ]
           },
           {
             "t": "Lago Kariba",
             "a": [
-              "volo|Trasferimento a Lago Kariba||Lago Kariba",
+              "volo|Trasferimento a Lago Kariba|Volo charter di circa 1 ora (circa 5 ore su strada).|Lago Kariba",
               "alloggio|Lodge sul lago||Lago Kariba",
               "attivita|Tramonto sul lago||Lago Kariba"
             ]
@@ -764,7 +807,7 @@
           {
             "t": "Mana Pools",
             "a": [
-              "volo|Trasferimento a Mana Pools||Mana Pools",
+              "volo|Trasferimento a Mana Pools|Volo charter di circa 30-45 minuti.|Mana Pools",
               "alloggio|Campo||Mana Pools",
               "attivita|Fototour||Mana Pools"
             ]
@@ -791,9 +834,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo charter per Harare e coincidenza notturna; arrivo in Italia il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Mana Pools aperto circa da aprile a novembre.",
+          "Profilassi antimalarica da valutare col medico."
         ]
       }
     ],
@@ -868,14 +915,14 @@
           {
             "t": "Arrivo a Lilongwe",
             "a": [
-              "volo|Volo per Lilongwe||",
+              "volo|Volo per Lilongwe|Volo con scalo (via Addis Abeba, Nairobi o Johannesburg), spesso notturno: si parte la sera prima.|",
               "alloggio|Hotel||Lilongwe"
             ]
           },
           {
             "t": "Liwonde",
             "a": [
-              "transfer|Trasferimento a Liwonde||Liwonde",
+              "transfer|Trasferimento a Liwonde|Circa 4 ore.|Liwonde",
               "alloggio|Lodge sul fiume Shire||Liwonde",
               "attivita|Barca tra ippopotami ed elefanti||Liwonde"
             ]
@@ -889,7 +936,7 @@
           {
             "t": "Cape Maclear",
             "a": [
-              "transfer|Trasferimento a Cape Maclear||Cape Maclear",
+              "transfer|Trasferimento a Cape Maclear|Circa 3 ore.|Cape Maclear",
               "alloggio|Lodge sul lago Malawi||Cape Maclear",
               "attivita|Spiaggia||Cape Maclear"
             ]
@@ -909,7 +956,7 @@
           {
             "t": "Mumbo",
             "a": [
-              "traghetto|Trasferimento a Mumbo||Mumbo",
+              "traghetto|Trasferimento a Mumbo|Barca di circa 45 minuti.|Mumbo",
               "alloggio|Eco-campo sull'isola||Mumbo",
               "attivita|Isola deserta||Mumbo"
             ]
@@ -923,22 +970,28 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Barca e circa 4 ore e mezza fino all'aeroporto di Lilongwe.|",
+              "volo|Volo di rientro in Italia|Volo regionale e volo notturno per l'Italia; arrivo il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca maggio-ottobre; animali al meglio da agosto a ottobre.",
+          "Visto: esenzione per gli italiani da verificare.",
+          "Lago: rischio bilharzia vicino a riva e canneti, chiedere al lodge.",
+          "Profilassi antimalarica da valutare col medico."
         ]
       },
       {
         "title": "Zambia e Malawi",
         "days": 11,
-        "route": "South Luangwa (4) → Lilongwe → Lago Malawi (5)",
+        "route": "South Luangwa (4) → Lilongwe (1) → Lago Malawi (5)",
         "description": "Safari e lago.",
         "plan": [
           {
             "t": "Arrivo a South Luangwa",
             "a": [
-              "volo|Volo per Mfuwe via Lusaka||",
+              "volo|Volo per Mfuwe via Lusaka|Volo notturno con scalo a Johannesburg (o via Addis Abeba, Doha, Dubai), poi volo regionale fino a Mfuwe via Lusaka: si parte la sera prima e si arriva nel primo pomeriggio.|",
               "alloggio|Campo nel parco||South Luangwa",
               "attivita|Fototour||South Luangwa"
             ]
@@ -964,7 +1017,7 @@
           {
             "t": "Lilongwe",
             "a": [
-              "transfer|Trasferimento a Lilongwe||Lilongwe",
+              "transfer|Trasferimento a Lilongwe|Circa 5 ore con la frontiera di Mchinji.|Lilongwe",
               "alloggio|Hotel||Lilongwe",
               "attivita|Frontiera di Mchinji||Lilongwe"
             ]
@@ -972,7 +1025,7 @@
           {
             "t": "Lago Malawi",
             "a": [
-              "transfer|Trasferimento a Lago Malawi||Lago Malawi",
+              "transfer|Trasferimento a Lago Malawi|Circa 4 ore fino a Cape Maclear (2 ore e mezza fino a Senga Bay).|Lago Malawi",
               "alloggio|Lodge sul lago||Lago Malawi",
               "attivita|Spiaggia||Lago Malawi"
             ]
@@ -1004,10 +1057,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 4 ore fino all'aeroporto di Lilongwe.|",
+              "volo|Volo di rientro in Italia|Volo regionale e volo notturno per l'Italia; arrivo il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore per gli animali: secca, giugno-ottobre; novembre-marzo stagione verde, più calda e piovosa, con prezzi più bassi.",
+          "Visti di Zambia e Malawi: esenzioni per gli italiani da verificare.",
+          "Profilassi antimalarica da valutare col medico."
         ]
       },
       {
@@ -1019,14 +1077,14 @@
           {
             "t": "Arrivo a Lilongwe",
             "a": [
-              "volo|Volo per Lilongwe||",
+              "volo|Volo per Lilongwe|Volo con scalo (via Addis Abeba, Nairobi o Johannesburg), spesso notturno: si parte la sera prima.|",
               "alloggio|Hotel||Lilongwe"
             ]
           },
           {
             "t": "Majete",
             "a": [
-              "transfer|Trasferimento a Majete||Majete",
+              "transfer|Trasferimento a Majete|Circa 6 ore (in alternativa volo per Blantyre e 1 ora e mezza di strada).|Majete",
               "alloggio|Lodge a Majete||Majete",
               "attivita|Fototour||Majete"
             ]
@@ -1046,7 +1104,7 @@
           {
             "t": "Lago Malawi",
             "a": [
-              "transfer|Trasferimento a Lago Malawi||Lago Malawi",
+              "transfer|Trasferimento a Lago Malawi|Circa 5 ore.|Lago Malawi",
               "alloggio|Lodge per famiglie||Lago Malawi",
               "attivita|Spiaggia||Lago Malawi"
             ]
@@ -1066,10 +1124,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 4 ore fino all'aeroporto di Lilongwe.|",
+              "volo|Volo di rientro in Italia|Volo regionale e volo notturno per l'Italia; arrivo il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca maggio-ottobre.",
+          "Età minima per i fototour nei parchi: verificare con il lodge.",
+          "Profilassi antimalarica da valutare col medico."
         ]
       }
     ],
@@ -1107,14 +1170,14 @@
           {
             "t": "Arrivo a Johannesburg",
             "a": [
-              "volo|Volo per Johannesburg||",
+              "volo|Volo per Johannesburg|Volo notturno (diretto o con scalo): si parte la sera prima e si arriva al mattino.|",
               "alloggio|Hotel||Johannesburg"
             ]
           },
           {
             "t": "Kruger",
             "a": [
-              "volo|Trasferimento a Kruger||Kruger",
+              "volo|Trasferimento a Kruger|Volo di circa 1 ora per l'aeroporto del Kruger (o circa 5 ore su strada).|Kruger",
               "alloggio|Lodge a Sabi Sand||Kruger",
               "attivita|Fototour||Kruger"
             ]
@@ -1134,7 +1197,7 @@
           {
             "t": "Vilanculos",
             "a": [
-              "volo|Trasferimento a Vilanculos||Vilanculos",
+              "volo|Trasferimento a Vilanculos|Volo per Vilanculos via Johannesburg: mezza giornata.|Vilanculos",
               "alloggio|Resort a Vilanculos||Vilanculos",
               "attivita|Spiaggia||Vilanculos"
             ]
@@ -1142,7 +1205,7 @@
           {
             "t": "Bazaruto",
             "a": [
-              "traghetto|Arcipelago di Bazaruto|Dune e snorkeling a Two Mile Reef.|Bazaruto"
+              "traghetto|Arcipelago di Bazaruto|Barca di circa 45 minuti.|Bazaruto"
             ]
           },
           {
@@ -1173,9 +1236,14 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo regionale e volo notturno per l'Italia; arrivo il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Mare migliore da maggio a novembre; cicloni possibili da gennaio a marzo.",
+          "Visto del Mozambico: esenzione per gli italiani per soggiorni brevi (verificare).",
+          "Profilassi antimalarica da valutare col medico."
         ]
       },
       {
@@ -1187,14 +1255,14 @@
           {
             "t": "Arrivo a Nampula",
             "a": [
-              "volo|Volo per Nampula||",
+              "volo|Volo per Nampula|Volo con scalo (via Johannesburg, Addis Abeba o Nairobi) e volo interno: giornata di viaggio.|",
               "alloggio|Hotel||Nampula"
             ]
           },
           {
             "t": "Ilha de Moçambique",
             "a": [
-              "transfer|Trasferimento a Ilha de Moçambique||Ilha de Moçambique",
+              "transfer|Trasferimento a Ilha de Moçambique|Circa 3 ore.|Ilha de Moçambique",
               "alloggio|Hotel nella città di pietra||Ilha de Moçambique",
               "attivita|Città di pietra UNESCO||Ilha de Moçambique"
             ]
@@ -1214,7 +1282,7 @@
           {
             "t": "Nacala",
             "a": [
-              "transfer|Trasferimento a Nacala||Nacala",
+              "transfer|Trasferimento a Nacala|Circa 3 ore.|Nacala",
               "alloggio|Lodge sul mare||Nacala",
               "attivita|Snorkeling||Nacala"
             ]
@@ -1228,10 +1296,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 3 ore fino all'aeroporto di Nampula (o voli da Nacala, pochi).|",
+              "volo|Volo di rientro in Italia|Volo regionale e volo notturno per l'Italia; arrivo il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Consultare Viaggiare Sicuri prima di vendere.",
+          "Distretti del nord della provincia di Nampula vicini a Cabo Delgado da evitare.",
+          "Visto del Mozambico: esenzione per gli italiani per soggiorni brevi (verificare)."
         ]
       },
       {
@@ -1301,6 +1374,10 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "NON PROPORRE per ora: la provincia di Cabo Delgado (Pemba, Ibo, Quirimbas) è sconsigliata da Viaggiare Sicuri per terrorismo (verificare).",
+          "Alternativa sicura: Bazaruto o Ilha de Moçambique."
         ]
       }
     ],
@@ -1410,14 +1487,14 @@
           {
             "t": "Underberg",
             "a": [
-              "transfer|Arrivo a Underberg da Durban||Underberg",
+              "transfer|Arrivo a Underberg da Durban|Circa 3 ore da Durban.|Underberg",
               "alloggio|Lodge||Underberg"
             ]
           },
           {
             "t": "Sani Pass",
             "a": [
-              "transfer|Sani Pass in 4x4||Sani Pass",
+              "transfer|Sani Pass in 4x4|Solo in 4x4 con autista; frontiera in cima al passo, serve il passaporto.|Sani Pass",
               "attivita|Pub più alto d'Africa||Sani Pass",
               "alloggio|Lodge in Lesotho||Lesotho"
             ]
@@ -1431,9 +1508,13 @@
           {
             "t": "Rientro",
             "a": [
-              "transfer|Rientro a Durban||"
+              "transfer|Rientro a Durban|Circa 4 ore fino a Durban.|"
             ]
           }
+        ],
+        "notes": [
+          "Estensione di un viaggio in Sudafrica, non un viaggio a sé.",
+          "Inverno (giugno-agosto) freddo, neve possibile sul passo."
         ]
       },
       {
@@ -1445,14 +1526,14 @@
           {
             "t": "Arrivo a Maseru",
             "a": [
-              "volo|Volo per Maseru via Johannesburg||",
+              "volo|Volo per Maseru via Johannesburg|Volo notturno per Johannesburg, poi volo di circa 1 ora per Maseru.|",
               "alloggio|Hotel||Maseru"
             ]
           },
           {
             "t": "Malealea",
             "a": [
-              "transfer|Trasferimento a Malealea||Malealea",
+              "transfer|Trasferimento a Malealea|Circa 2 ore.|Malealea",
               "alloggio|Lodge a Malealea||Malealea",
               "attivita|Pony basotho||Malealea"
             ]
@@ -1472,7 +1553,7 @@
           {
             "t": "Semonkong",
             "a": [
-              "transfer|Trasferimento a Semonkong||Semonkong",
+              "transfer|Trasferimento a Semonkong|Circa 3-4 ore su strade di montagna.|Semonkong",
               "alloggio|Lodge||Semonkong",
               "attivita|Cascata di Maletsunyane||Semonkong"
             ]
@@ -1480,16 +1561,20 @@
           {
             "t": "Semonkong",
             "a": [
-              "attivita|Discesa in corda doppia||Semonkong"
+              "attivita|Discesa in corda doppia|Discesa in corda doppia: verificare se l'attività è attiva.|Semonkong"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 2 ore e mezza fino a Maseru.|",
+              "volo|Volo di rientro in Italia|Volo regionale e volo notturno per l'Italia; arrivo il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Periodo migliore settembre-maggio; inverno freddo e con neve.",
+          "A cavallo: lodge semplici, bagaglio leggero."
         ]
       },
       {
@@ -1501,14 +1586,14 @@
           {
             "t": "Arrivo a Johannesburg",
             "a": [
-              "volo|Volo per Johannesburg||",
+              "volo|Volo per Johannesburg|Volo notturno (diretto o con scalo): si parte la sera prima e si arriva al mattino.|",
               "alloggio|Hotel||Johannesburg"
             ]
           },
           {
             "t": "Drakensberg",
             "a": [
-              "transfer|Trasferimento a Drakensberg||Drakensberg",
+              "transfer|Trasferimento a Drakensberg|Circa 4 ore fino al Drakensberg del nord.|Drakensberg",
               "alloggio|Lodge||Drakensberg",
               "attivita|Anfiteatro||Drakensberg"
             ]
@@ -1522,7 +1607,7 @@
           {
             "t": "Lesotho",
             "a": [
-              "transfer|Trasferimento a Lesotho||Lesotho",
+              "transfer|Trasferimento a Lesotho|Circa 3-4 ore fino a Underberg, poi Sani Pass in 4x4.|Lesotho",
               "alloggio|Lodge||Lesotho",
               "attivita|Sani Pass||Lesotho"
             ]
@@ -1536,7 +1621,7 @@
           {
             "t": "Durban",
             "a": [
-              "transfer|Trasferimento a Durban||Durban",
+              "transfer|Trasferimento a Durban|Circa 4 ore.|Durban",
               "alloggio|Hotel sul mare||Durban",
               "attivita|Golden Mile||Durban"
             ]
@@ -1550,7 +1635,7 @@
           {
             "t": "Hluhluwe",
             "a": [
-              "transfer|Trasferimento a Hluhluwe||Hluhluwe",
+              "transfer|Trasferimento a Hluhluwe|Circa 3 ore.|Hluhluwe",
               "alloggio|Lodge||Hluhluwe",
               "attivita|Rinoceronti||Hluhluwe"
             ]
@@ -1564,16 +1649,20 @@
           {
             "t": "St Lucia",
             "a": [
-              "traghetto|Estuario di iSimangaliso||St Lucia"
+              "traghetto|Estuario di iSimangaliso|Circa 45 minuti da Hluhluwe.|St Lucia"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 2 ore e mezza fino all'aeroporto di Durban.|",
+              "volo|Volo di rientro in Italia|Volo da Durban via Johannesburg, notturno; arrivo in Italia il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Clima mite tutto l'anno sulla costa; animali al meglio da maggio a ottobre.",
+          "Hluhluwe: zona malarica bassa, chiedere al medico."
         ]
       }
     ],
@@ -1635,7 +1724,7 @@
           {
             "t": "Arrivo a Kruger",
             "a": [
-              "volo|Volo per Nelspruit||",
+              "volo|Volo per Nelspruit|Volo notturno con scalo a Johannesburg (o via Addis Abeba, Doha, Dubai), poi volo regionale fino a Nelspruit (o Skukuza): si parte la sera prima e si arriva nel primo pomeriggio.|",
               "alloggio|Lodge||Kruger",
               "attivita|Fototour||Kruger"
             ]
@@ -1655,7 +1744,7 @@
           {
             "t": "Eswatini",
             "a": [
-              "transfer|Trasferimento a Eswatini||Eswatini",
+              "transfer|Trasferimento a Eswatini|Circa 3-4 ore con la frontiera.|Eswatini",
               "alloggio|Lodge a Mlilwane||Eswatini",
               "attivita|Villaggio culturale||Eswatini"
             ]
@@ -1669,10 +1758,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 4-5 ore fino a Johannesburg (o volo dall'aeroporto di Eswatini, pochi).|",
+              "volo|Volo di rientro in Italia|Volo regionale e volo notturno per l'Italia; arrivo il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Animali al meglio da maggio a ottobre.",
+          "Profilassi antimalarica da valutare col medico."
         ]
       },
       {
@@ -1684,14 +1777,14 @@
           {
             "t": "Arrivo a Mbabane",
             "a": [
-              "volo|Volo per Manzini via Johannesburg||",
+              "volo|Volo per Manzini via Johannesburg|Volo notturno con scalo a Johannesburg (o via Addis Abeba, Doha, Dubai), poi volo regionale fino a Eswatini (King Mswati III): si parte la sera prima e si arriva nel primo pomeriggio.|",
               "alloggio|Hotel||Mbabane"
             ]
           },
           {
             "t": "Ezulwini",
             "a": [
-              "transfer|Trasferimento a Ezulwini||Ezulwini",
+              "transfer|Trasferimento a Ezulwini|Circa 20 minuti.|Ezulwini",
               "alloggio|Lodge||Ezulwini",
               "attivita|Villaggio culturale||Ezulwini"
             ]
@@ -1705,10 +1798,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 1 ora fino all'aeroporto.|",
+              "volo|Volo di rientro in Italia|Volo regionale e volo notturno per l'Italia; arrivo il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Festa Umhlanga (agosto-settembre) e Incwala (dicembre-gennaio): date da verificare.",
+          "Estensione ideale di un viaggio in Sudafrica."
         ]
       },
       {
@@ -1720,14 +1817,14 @@
           {
             "t": "Arrivo a Johannesburg",
             "a": [
-              "volo|Volo per Johannesburg||",
+              "volo|Volo per Johannesburg|Volo notturno (diretto o con scalo): si parte la sera prima e si arriva al mattino.|",
               "alloggio|Hotel||Johannesburg"
             ]
           },
           {
             "t": "Kruger",
             "a": [
-              "transfer|Trasferimento a Kruger||Kruger",
+              "transfer|Trasferimento a Kruger|Circa 5 ore (o volo di 1 ora).|Kruger",
               "alloggio|Lodge||Kruger",
               "attivita|Fototour||Kruger"
             ]
@@ -1747,7 +1844,7 @@
           {
             "t": "Eswatini",
             "a": [
-              "transfer|Trasferimento a Eswatini||Eswatini",
+              "transfer|Trasferimento a Eswatini|Circa 3-4 ore con la frontiera.|Eswatini",
               "alloggio|Lodge||Eswatini",
               "attivita|Cultura swazi||Eswatini"
             ]
@@ -1761,7 +1858,7 @@
           {
             "t": "Maputo",
             "a": [
-              "transfer|Trasferimento a Maputo||Maputo",
+              "transfer|Trasferimento a Maputo|Circa 3-4 ore con la frontiera.|Maputo",
               "alloggio|Hotel||Maputo",
               "attivita|Città||Maputo"
             ]
@@ -1769,7 +1866,7 @@
           {
             "t": "Tofo",
             "a": [
-              "transfer|Trasferimento a Tofo||Tofo",
+              "transfer|Trasferimento a Tofo|Circa 7-8 ore su strada, o volo di circa 1 ora per Inhambane.|Tofo",
               "alloggio|Lodge||Tofo",
               "attivita|Spiaggia||Tofo"
             ]
@@ -1801,10 +1898,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 30 minuti fino all'aeroporto di Inhambane.|",
+              "volo|Volo di rientro in Italia|Volo da Inhambane via Johannesburg o Maputo; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Squali balena tutto l'anno a Tofo, più probabili da ottobre a marzo (verificare).",
+          "Visto del Mozambico: esenzione per gli italiani per soggiorni brevi (verificare).",
+          "Profilassi antimalarica da valutare col medico."
         ]
       }
     ],
@@ -1864,7 +1966,7 @@
           {
             "t": "Arrivo a Moroni",
             "a": [
-              "volo|Volo per Moroni||",
+              "volo|Volo per Moroni|Volo con scalo (via Nairobi, Addis Abeba o Parigi-Réunion): giornata di viaggio.|",
               "alloggio|Hotel||Moroni",
               "attivita|Medina||Moroni"
             ]
@@ -1872,7 +1974,7 @@
           {
             "t": "Grande Comore",
             "a": [
-              "attivita|Vulcano Karthala||Grande Comore"
+              "attivita|Vulcano Karthala|Il Karthala si sale di solito in 2 giorni con notte in tenda: in giornata solo per escursionisti allenati.|Grande Comore"
             ]
           },
           {
@@ -1884,7 +1986,7 @@
           {
             "t": "Mohéli",
             "a": [
-              "volo|Trasferimento a Mohéli||Mohéli",
+              "volo|Trasferimento a Mohéli|Volo di circa 30 minuti o barca (orari poco affidabili, verificare).|Mohéli",
               "alloggio|Eco-lodge||Mohéli",
               "attivita|Parco marino||Mohéli"
             ]
@@ -1898,7 +2000,7 @@
           {
             "t": "Mohéli",
             "a": [
-              "traghetto|Balene (stagionale)||Mohéli"
+              "traghetto|Balene (stagionale)|Balene circa da luglio a ottobre.|Mohéli"
             ]
           },
           {
@@ -1911,9 +2013,14 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo o barca per Moroni e coincidenza; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Visto all'arrivo (verificare). Stagione secca maggio-ottobre.",
+          "Collegamenti interni irregolari: tenere un giorno di margine prima del volo di rientro.",
+          "Profilassi antimalarica da valutare col medico."
         ]
       },
       {
@@ -1925,7 +2032,7 @@
           {
             "t": "Arrivo a Moroni",
             "a": [
-              "volo|Volo per Moroni||",
+              "volo|Volo per Moroni|Volo con scalo (via Nairobi, Addis Abeba o Parigi-Réunion): giornata di viaggio.|",
               "alloggio|Hotel||Moroni"
             ]
           },
@@ -1944,7 +2051,7 @@
           {
             "t": "Anjouan",
             "a": [
-              "volo|Trasferimento a Anjouan||Anjouan",
+              "volo|Trasferimento a Anjouan|Volo di circa 30 minuti (orari poco affidabili).|Anjouan",
               "alloggio|Hotel||Anjouan",
               "attivita|Ylang-ylang||Anjouan"
             ]
@@ -1958,7 +2065,7 @@
           {
             "t": "Mayotte",
             "a": [
-              "volo|Trasferimento a Mayotte||Mayotte",
+              "volo|Trasferimento a Mayotte|Collegamento Anjouan-Mayotte da verificare: spesso serve passare da Moroni.|Mayotte",
               "alloggio|Hotel||Mayotte",
               "attivita|Laguna||Mayotte"
             ]
@@ -1979,9 +2086,15 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo da Mayotte via Réunion o Parigi; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Mayotte è territorio francese (UE): basta la carta d'identità per l'ingresso da Parigi, ma dalle Comore servono controlli di frontiera.",
+          "Visto delle Comore all'arrivo (verificare).",
+          "Consultare Viaggiare Sicuri prima di vendere.",
+          "Profilassi antimalarica da valutare col medico."
         ]
       },
       {
@@ -1993,14 +2106,14 @@
           {
             "t": "Arrivo a Antananarivo",
             "a": [
-              "volo|Volo per Antananarivo||",
+              "volo|Volo per Antananarivo|Volo con scalo (via Parigi, Addis Abeba o Nairobi), spesso notturno.|",
               "alloggio|Hotel||Antananarivo"
             ]
           },
           {
             "t": "Nosy Be",
             "a": [
-              "volo|Trasferimento a Nosy Be||Nosy Be",
+              "volo|Trasferimento a Nosy Be|Volo di circa 1 ora e mezza.|Nosy Be",
               "alloggio|Resort||Nosy Be",
               "attivita|Spiaggia||Nosy Be"
             ]
@@ -2032,7 +2145,7 @@
           {
             "t": "Grande Comore",
             "a": [
-              "volo|Trasferimento a Grande Comore||Grande Comore",
+              "volo|Trasferimento a Grande Comore|Volo Nosy Be o Mahajanga-Moroni: rotte e giorni da verificare, a volte via Mayotte.|Grande Comore",
               "alloggio|Hotel||Grande Comore",
               "attivita|Moroni||Grande Comore"
             ]
@@ -2059,9 +2172,14 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo da Moroni con scalo; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Visti di Madagascar e Comore all'arrivo (verificare).",
+          "Stagione secca maggio-ottobre; cicloni possibili da gennaio a marzo.",
+          "Profilassi antimalarica da valutare col medico."
         ]
       }
     ],
