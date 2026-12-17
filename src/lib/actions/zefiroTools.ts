@@ -11,9 +11,8 @@ import { DAY_BLOCK_TITLE, parseMode } from "@/lib/itineraryMode";
 import { SuggestionSchema, buildChecklist, describeActivities, photoQueries, pickBestPhotos, suggestForDay, type DescribeInput, type PhotoPickInput, type PhotoQueryInput, type Suggestion } from "@/lib/tripToolsAi";
 import { candidatePhotos, hasUnsplash, libraryPhotos, photoFinder, placeKey, supabasePhotoCache, trackUnsplash, unsplashLimited, type FoundPhoto, type LibraryPhoto } from "@/lib/activityPhotoSearch";
 import { companyIdOf } from "@/lib/team";
-import { mergeHotelAiNotes, suggestHotelsNote } from "@/lib/hotelSuggestAi";
+import { MAX_STAYS, searchHotels, type HotelOptionFound, type HotelStayInput } from "@/lib/hotelSuggestAi";
 import { HotelPrefsSchema, type HotelPrefs } from "@/lib/hotelPrefs";
-import type { GeneratedItinerary } from "@/lib/itineraryAi";
 
 type Act = {
   id: string;
@@ -489,9 +488,11 @@ export async function applyActivityPhotos(tripId: string, picks: { id: string; p
 
 // ── Strutture ricettive (viaggio già creato) ────────────────────────────
 
-// Cerca sul web 2-3 strutture per ogni sistemazione del viaggio. Il testo si rivede e poi si salva
-// nelle note di Zefiro del viaggio (solo agenzia, mai il cliente).
-export async function proposeHotels(tripId: string, prefsInput?: HotelPrefs | null): Promise<{ error: string } | { note: string }> {
+export type HotelProposalStay = { activityId: string; day: number; title: string; location: string | null; options: HotelOptionFound[] };
+
+// Cerca sul web 2-3 strutture per ogni attività «Alloggio» del viaggio. Le proposte si mostrano
+// nella finestra di Zefiro: l'agenzia sceglie e applyHotelChoices le mette nelle attività.
+export async function proposeHotels(tripId: string, prefsInput?: HotelPrefs | null): Promise<{ error: string } | { searchedOn: string; stays: HotelProposalStay[] }> {
   const prefsParsed = HotelPrefsSchema.nullish().safeParse(prefsInput);
   if (!prefsParsed.success) return { error: await serverErr("I dati non sono validi. Riprova.") };
   const loaded = await load(tripId);
@@ -499,35 +500,67 @@ export async function proposeHotels(tripId: string, prefsInput?: HotelPrefs | nu
   const { supabase, trip, days } = loaded;
   if (parseMode(trip.itinerary_mode) === "days") return { error: await serverErr("Nel viaggio per giornata intera le sistemazioni sono dentro il testo del giorno: aggiungile come attività «Alloggio» e poi chiedimi le strutture.") };
 
-  const itinerary: GeneratedItinerary = {
-    days: days.map((d, index) => ({
-      day_index: index,
-      title: d.title ?? "",
-      activities: [...d.activities]
-        .sort((a, b) => a.activity_order - b.activity_order)
-        .filter((a) => a.activity_type === "alloggio")
-        .map((a) => ({ activity_type: "alloggio" as const, title: a.title, start_time: null, description: a.description ? strip(a.description).slice(0, 300) : null, location: a.location, details: null })),
-    })) as unknown as GeneratedItinerary["days"],
-    agent_notes: [],
-    questions: [],
-  };
-  if (!itinerary.days.some((d) => d.activities.length > 0)) return { error: await serverErr("Nel viaggio non ci sono sistemazioni: aggiungi prima almeno un'attività «Alloggio».") };
+  const found: (HotelStayInput & { activityId: string })[] = [];
+  days.forEach((d, index) => {
+    for (const a of [...d.activities].sort((x, y) => x.activity_order - y.activity_order)) {
+      if (a.activity_type !== "alloggio" || found.length >= MAX_STAYS) continue;
+      found.push({ n: found.length + 1, day: index + 1, title: a.title, location: a.location, description: a.description ? strip(a.description).slice(0, 300) : null, activityId: a.id });
+    }
+  });
+  if (found.length === 0) return { error: await serverErr("Nel viaggio non ci sono sistemazioni: aggiungi prima almeno un'attività «Alloggio».") };
 
   const quota = await reserveAiCall("itinerary", { record: false });
   if (!quota.ok) return { error: await serverErr(quota.error) };
   try {
-    const brief = `${summarize(trip, days).split("\n")[0]}\n${await travellerContext(supabase, { id: tripId, client_request_notes: trip.client_request_notes })}`;
-    const note = await suggestHotelsNote({ brief, itinerary, prefs: prefsParsed.data });
-    if (!note) return { error: await serverErr("Non ho trovato sistemazioni da cercare.") };
-    // Si salva subito nelle note di Zefiro del viaggio: la ricerca costa, non va persa se si ricarica la pagina.
-    const { error: saveError } = await supabase.from("trips").update({ ai_notes: mergeHotelAiNotes((trip.ai_notes as string | null) ?? null, note) }).eq("id", tripId);
-    if (saveError) return { error: await serverErr("Ho trovato le strutture ma non sono riuscito a salvarle nelle note. Riprova.") };
-    revalidatePath(`/dashboard/trips/${tripId}`);
-    return { note };
+    const brief = `${summarize(trip, days)}\n${await travellerContext(supabase, { id: tripId, client_request_notes: trip.client_request_notes })}`;
+    const result = await searchHotels({ brief, stays: found, prefs: prefsParsed.data });
+    const byN = new Map(result.stays.map((s) => [s.n, s.options]));
+    return {
+      searchedOn: result.searchedOn,
+      stays: found.map((f) => ({ activityId: f.activityId, day: f.day, title: f.title, location: f.location, options: byN.get(f.n) ?? [] })),
+    };
   } catch (error) {
     const detail = (error as Error).message ?? "";
     console.error("[proposeHotels]", detail);
     // Dettaglio tecnico visibile all'agenzia finché la funzione è nuova (aiuta a capire cosa non va).
     return { error: `${await serverErr("Non sono riuscito a cercare le strutture. Riprova tra poco.")} (${detail.replace(/\s+/g, " ").slice(0, 260)})` };
   }
+}
+
+const HotelChoiceSchema = z.object({
+  activityId: z.string().uuid(),
+  name: z.string().trim().min(1).max(160),
+  area: z.string().trim().max(200).default(""),
+  why: z.string().trim().max(400).default(""),
+});
+
+// La struttura scelta diventa l'attività «Alloggio»: titolo = nome, luogo = nome e zona (per la mappa),
+// descrizione = il perché, solo se l'attività non ne aveva già una.
+export async function applyHotelChoices(tripId: string, input: z.input<typeof HotelChoiceSchema>[]): Promise<{ ok: true; applied: number } | { error: string }> {
+  const parsed = z.array(HotelChoiceSchema).min(1).max(MAX_STAYS).safeParse(input);
+  if (!parsed.success) return { error: await serverErr("I dati non sono validi. Riprova.") };
+  const loaded = await load(tripId);
+  if ("error" in loaded) return { error: await serverErr(loaded.error as string) };
+  const { supabase, days } = loaded;
+  const acts = new Map(days.flatMap((d) => d.activities).map((a) => [a.id, a]));
+  let applied = 0;
+  for (const choice of parsed.data) {
+    const act = acts.get(choice.activityId);
+    if (!act || act.activity_type !== "alloggio") continue;
+    const place = choice.area || act.location || "";
+    const update: { title: string; location: string; description?: string } = {
+      title: choice.name,
+      location: place && !plainIncludes(choice.name, place) ? `${choice.name}, ${place}` : choice.name,
+    };
+    if (choice.why && strip(act.description).length < 3) update.description = choice.why;
+    const { error } = await supabase.from("activities").update(update).eq("id", act.id);
+    if (!error) applied++;
+  }
+  if (applied === 0) return { error: await serverErr("Non è stato possibile salvare le strutture. Riprova.") };
+  revalidatePath(`/dashboard/trips/${tripId}`);
+  return { ok: true, applied };
+}
+
+function plainIncludes(haystack: string, needle: string) {
+  return haystack.toLowerCase().includes(needle.toLowerCase());
 }

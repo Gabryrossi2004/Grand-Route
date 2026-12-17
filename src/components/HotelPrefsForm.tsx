@@ -1,7 +1,7 @@
 "use client";
 
 import { useTexts } from "@/components/I18nProvider";
-import { HOTEL_AREAS, HOTEL_BUDGETS, HOTEL_EXTRAS, HOTEL_STARS, HOTEL_TYPES, type HotelPrefs } from "@/lib/hotelPrefs";
+import { HOTEL_AREAS, HOTEL_BUDGETS, HOTEL_EXTRAS, HOTEL_TYPES, type HotelPrefs } from "@/lib/hotelPrefs";
 import { HOTEL_PREFS_TEXTS } from "./hotelPrefs.texts";
 
 function Chip({ on, label, onClick }: { on: boolean; label: string; onClick: () => void }) {
@@ -37,15 +37,6 @@ export default function HotelPrefsForm({ value, onChange }: { value: HotelPrefs;
         </div>
       </fieldset>
 
-      <fieldset className="flex flex-col gap-1.5">
-        <legend className="mb-1 text-xs font-semibold text-slate-700">{t("qStars")}</legend>
-        <div className="flex flex-wrap gap-1.5">
-          <Chip on={!value.stars} label={t("anything")} onClick={() => onChange({ ...value, stars: null })} />
-          {HOTEL_STARS.map((k) => (
-            <Chip key={k} on={value.stars === k} label={t(`stars_${k}`)} onClick={() => onChange({ ...value, stars: k })} />
-          ))}
-        </div>
-      </fieldset>
 
       <fieldset className="flex flex-col gap-1.5">
         <legend className="mb-1 text-xs font-semibold text-slate-700">{t("qBudget")}</legend>
