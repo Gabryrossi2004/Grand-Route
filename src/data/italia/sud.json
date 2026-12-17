@@ -246,12 +246,17 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Strada di Campo Imperatore chiusa d'inverno oltre la funivia (verificare).",
+          "Sentieri e passi in quota aperti circa da giugno a settembre; impianti con calendari stagionali.",
+          "Serve l'auto: i mezzi pubblici sono pochi."
         ]
       },
       {
         "title": "Costa dei Trabocchi in bici",
         "days": 4,
-        "route": "Ortona (1) → San Vito e Fossacesia (2) → Vasto (1)",
+        "route": "Ortona (1) → San Vito e Fossacesia (2) → Vasto",
         "description": "Ciclabile sul vecchio tracciato ferroviario tra trabocchi, calette e cene di pesce.",
         "plan": [
           {
@@ -284,6 +289,10 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Trabocchi-ristorante aperti soprattutto da maggio a settembre: prenotare.",
+          "Bici a noleggio lungo la ciclabile; trasporto bagagli da organizzare."
         ]
       },
       {
@@ -330,6 +339,9 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Stagione sciistica circa da dicembre ad aprile; prenotare presto per Natale e febbraio."
         ]
       }
     ]
@@ -491,7 +503,7 @@
             "t": "Saepinum e Termoli",
             "a": [
               "attivita|Area archeologica di Saepinum|Città romana intatta in mezzo ai campi.|Sepino",
-              "transfer|Trasferimento a Termoli||Termoli",
+              "transfer|Trasferimento a Termoli|Circa 1 ora e 30 minuti da Sepino.|Termoli",
               "alloggio|Hotel a Termoli||Termoli",
               "attivita|Borgo vecchio e castello svevo||Termoli"
             ]
@@ -503,12 +515,15 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Serve l'auto: i mezzi pubblici sono pochi."
         ]
       },
       {
         "title": "Molise sannita",
         "days": 4,
-        "route": "Isernia (1) → Pietrabbondante → Agnone (2) → Castel San Vincenzo (1)",
+        "route": "Isernia (1) → Pietrabbondante → Agnone (2) → Castel San Vincenzo",
         "description": "Teatro sannita, campane pontificie e il lago tra le Mainarde.",
         "plan": [
           {
@@ -541,12 +556,16 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Fonderia Marinelli: visite a orari fissi, verificare.",
+          "Serve l'auto: i mezzi pubblici sono pochi."
         ]
       },
       {
         "title": "Molise e Abruzzo",
         "days": 6,
-        "route": "Termoli (2) → Agnone (1) → Scanno (1) → Sulmona (2)",
+        "route": "Termoli (2) → Agnone (1) → Scanno (1) → Sulmona (1)",
         "description": "Mare, montagna e confetti di Sulmona in un tour tra due regioni.",
         "plan": [
           {
@@ -560,13 +579,13 @@
           {
             "t": "Termoli e Isole Tremiti",
             "a": [
-              "traghetto|Escursione alle Isole Tremiti||Tremiti"
+              "traghetto|Escursione alle Isole Tremiti|Traghetto o aliscafo di circa 1-2 ore, frequente solo in estate.|Tremiti"
             ]
           },
           {
             "t": "Agnone",
             "a": [
-              "transfer|Trasferimento ad Agnone||Agnone",
+              "transfer|Trasferimento ad Agnone|Circa 1 ora e mezza.|Agnone",
               "alloggio|Hotel ad Agnone||Agnone",
               "attivita|Fonderia delle campane||Agnone"
             ]
@@ -574,7 +593,7 @@
           {
             "t": "Scanno",
             "a": [
-              "transfer|Trasferimento a Scanno||Scanno",
+              "transfer|Trasferimento a Scanno|Circa 2 ore.|Scanno",
               "alloggio|Hotel a Scanno||Scanno",
               "attivita|Lago di Scanno e borgo||Scanno"
             ]
@@ -582,7 +601,7 @@
           {
             "t": "Sulmona",
             "a": [
-              "transfer|Trasferimento a Sulmona||Sulmona",
+              "transfer|Trasferimento a Sulmona|Circa 45 minuti.|Sulmona",
               "alloggio|Hotel a Sulmona||Sulmona",
               "attivita|Confetti di Sulmona e acquedotto medievale||Sulmona"
             ]
@@ -594,6 +613,10 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Serve l'auto: i mezzi pubblici sono pochi.",
+          "Barche e aliscafi frequenti solo da giugno a settembre; fuori stagione orari ridotti (verificare)."
         ]
       }
     ]
@@ -947,14 +970,14 @@
             "t": "Pompei e Sorrento",
             "a": [
               "attivita|Scavi di Pompei con guida||Pompei",
-              "transfer|Trasferimento a Sorrento||Sorrento",
+              "transfer|Trasferimento a Sorrento|Circa 40 minuti.|Sorrento",
               "alloggio|Hotel a Sorrento||Sorrento"
             ]
           },
           {
             "t": "Capri",
             "a": [
-              "traghetto|Aliscafo per Capri||Capri",
+              "traghetto|Aliscafo per Capri|Aliscafo di circa 25 minuti da Sorrento.|Capri",
               "attivita|Grotta Azzurra e giro dell'isola in barca||Capri",
               "attivita|Anacapri e seggiovia del Monte Solaro||Anacapri"
             ]
@@ -987,6 +1010,11 @@
               "transfer|Rientro via Napoli||"
             ]
           }
+        ],
+        "notes": [
+          "Pompei e Cappella Sansevero: prenotare. Grotta Azzurra solo con mare calmo.",
+          "Costiera in estate: traffico e targhe alterne per i non residenti in alcuni periodi (verificare); meglio traghetti o autista.",
+          "Periodo migliore aprile-giugno e settembre-ottobre; agosto caldo e affollato."
         ]
       },
       {
@@ -998,7 +1026,7 @@
           {
             "t": "Ischia",
             "a": [
-              "traghetto|Aliscafo da Napoli per Ischia||Ischia",
+              "traghetto|Aliscafo da Napoli per Ischia|Aliscafo di circa 1 ora da Napoli.|Ischia",
               "alloggio|Hotel termale a Ischia||Ischia",
               "attivita|Castello Aragonese||Ischia"
             ]
@@ -1018,7 +1046,7 @@
           {
             "t": "Procida",
             "a": [
-              "traghetto|Traghetto per Procida||Procida",
+              "traghetto|Traghetto per Procida|Circa 20 minuti.|Procida",
               "alloggio|Hotel a Procida||Procida",
               "attivita|Marina Corricella e Terra Murata||Procida"
             ]
@@ -1026,7 +1054,7 @@
           {
             "t": "Capri",
             "a": [
-              "traghetto|Aliscafo per Capri||Capri",
+              "traghetto|Aliscafo per Capri|Collegamento diretto solo in estate, altrimenti via Napoli.|Capri",
               "alloggio|Hotel a Capri||Capri",
               "attivita|Piazzetta, Giardini di Augusto e via Krupp||Capri"
             ]
@@ -1043,6 +1071,10 @@
               "traghetto|Aliscafo per Napoli e rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Barche e aliscafi frequenti solo da giugno a settembre; fuori stagione orari ridotti (verificare).",
+          "Capri: in agosto molto affollata, meglio maggio-giugno e settembre."
         ]
       },
       {
@@ -1069,7 +1101,7 @@
           {
             "t": "Castellabate",
             "a": [
-              "transfer|Trasferimento a Castellabate||Castellabate",
+              "transfer|Trasferimento a Castellabate|Circa 45 minuti.|Castellabate",
               "alloggio|Hotel a Santa Maria di Castellabate||Castellabate",
               "attivita|Borgo di Castellabate||Castellabate"
             ]
@@ -1083,7 +1115,7 @@
           {
             "t": "Palinuro",
             "a": [
-              "transfer|Trasferimento a Palinuro||Palinuro",
+              "transfer|Trasferimento a Palinuro|Circa 1 ora e 15 minuti.|Palinuro",
               "alloggio|Hotel a Palinuro||Palinuro",
               "traghetto|Grotta Azzurra e Spiaggia del Buondormire in barca||Palinuro"
             ]
@@ -1100,6 +1132,10 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Mare da giugno a settembre; barche a Palinuro soprattutto in estate.",
+          "Serve l'auto: i mezzi pubblici sono pochi."
         ]
       }
     ]
@@ -1389,7 +1425,7 @@
       {
         "title": "Valle d'Itria e Salento",
         "days": 8,
-        "route": "Bari (1) → Alberobello e Ostuni (3) → Lecce (2) → Otranto (2)",
+        "route": "Bari (1) → Alberobello e Ostuni (3) → Lecce (2) → Otranto (1)",
         "description": "Trulli, città bianche, barocco e mare: il tour più completo, con auto a noleggio.",
         "plan": [
           {
@@ -1404,7 +1440,7 @@
             "t": "Polignano e Alberobello",
             "a": [
               "attivita|Polignano a Mare||Polignano",
-              "transfer|Trasferimento in Valle d'Itria||Valle d'Itria",
+              "transfer|Trasferimento in Valle d'Itria|Circa 1 ora da Bari con la sosta a Polignano.|Valle d'Itria",
               "alloggio|Masseria o trullo||Valle d'Itria",
               "attivita|Trulli di Alberobello UNESCO||Alberobello"
             ]
@@ -1426,7 +1462,7 @@
           {
             "t": "Lecce",
             "a": [
-              "transfer|Trasferimento a Lecce||Lecce",
+              "transfer|Trasferimento a Lecce|Circa 1 ora e mezza.|Lecce",
               "alloggio|Hotel in centro||Lecce",
               "attivita|Santa Croce e piazza del Duomo|Il barocco leccese.|Lecce"
             ]
@@ -1441,7 +1477,7 @@
           {
             "t": "Otranto",
             "a": [
-              "transfer|Trasferimento a Otranto||Otranto",
+              "transfer|Trasferimento a Otranto|Circa 45 minuti.|Otranto",
               "alloggio|Hotel a Otranto||Otranto",
               "attivita|Cattedrale con il mosaico e castello||Otranto"
             ]
@@ -1450,15 +1486,19 @@
             "t": "Salento",
             "a": [
               "attivita|Grotta della Poesia e Santa Maria di Leuca||Salento",
-              "transfer|Rientro da Brindisi o Bari||"
+              "transfer|Rientro da Brindisi o Bari|Da Leuca circa 1 ora e 45 minuti per Brindisi, circa 3 ore per Bari: volo nel pomeriggio o sera.|"
             ]
           }
+        ],
+        "notes": [
+          "Periodo migliore maggio-giugno e settembre; agosto molto affollato.",
+          "Serve l'auto: i mezzi pubblici sono pochi."
         ]
       },
       {
         "title": "Puglia e Matera",
         "days": 5,
-        "route": "Bari (1) → Matera (2) → Alberobello (1) → Polignano (1)",
+        "route": "Bari (1) → Matera (2) → Alberobello (1) → Polignano",
         "description": "Sassi di Matera, trulli e la città sul mare di Polignano.",
         "plan": [
           {
@@ -1487,7 +1527,7 @@
           {
             "t": "Alberobello",
             "a": [
-              "transfer|Trasferimento ad Alberobello||Alberobello",
+              "transfer|Trasferimento ad Alberobello|Circa 1 ora.|Alberobello",
               "alloggio|Trullo ad Alberobello||Alberobello",
               "attivita|Rione Monti e trullo sovrano||Alberobello"
             ]
@@ -1496,9 +1536,13 @@
             "t": "Polignano e rientro",
             "a": [
               "attivita|Polignano a Mare e Lama Monachile||Polignano",
-              "transfer|Rientro da Bari||"
+              "transfer|Rientro da Bari|Circa 40 minuti da Polignano all'aeroporto di Bari.|"
             ]
           }
+        ],
+        "notes": [
+          "Periodo migliore aprile-giugno e settembre-ottobre; agosto caldo e affollato.",
+          "Serve l'auto: i mezzi pubblici sono pochi."
         ]
       },
       {
@@ -1536,7 +1580,7 @@
           {
             "t": "Tremiti",
             "a": [
-              "traghetto|Traghetto per le Isole Tremiti||Tremiti",
+              "traghetto|Traghetto per le Isole Tremiti|Traghetto o aliscafo di circa 1-1 ora e mezza, frequente solo in estate.|Tremiti",
               "alloggio|Hotel a San Domino||Tremiti",
               "attivita|Abbazia di San Nicola e snorkeling||Tremiti"
             ]
@@ -1555,6 +1599,10 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Barche e aliscafi frequenti solo da giugno a settembre; fuori stagione orari ridotti (verificare).",
+          "Serve l'auto: i mezzi pubblici sono pochi."
         ]
       }
     ]
@@ -1754,7 +1802,7 @@
       {
         "title": "Matera e Dolomiti Lucane",
         "days": 4,
-        "route": "Matera (2) → Castelmezzano e Pietrapertosa (1) → Craco (1)",
+        "route": "Matera (2) → Castelmezzano e Pietrapertosa (1) → Craco",
         "description": "Sassi e chiese rupestri, il Volo dell'Angelo tra due borghi e la città fantasma di Craco.",
         "plan": [
           {
@@ -1775,7 +1823,7 @@
           {
             "t": "Dolomiti Lucane",
             "a": [
-              "transfer|Trasferimento a Castelmezzano||Castelmezzano",
+              "transfer|Trasferimento a Castelmezzano|Circa 1 ora e 15 minuti.|Castelmezzano",
               "attivita|Volo dell'Angelo tra Castelmezzano e Pietrapertosa||Castelmezzano",
               "alloggio|Albergo nel borgo||Pietrapertosa"
             ]
@@ -1784,9 +1832,13 @@
             "t": "Craco e rientro",
             "a": [
               "attivita|Craco, la città fantasma||Craco",
-              "transfer|Rientro||"
+              "transfer|Rientro|Craco è a circa 1 ora e 15 minuti; poi circa 1 ora e mezza fino all'aeroporto di Bari.|"
             ]
           }
+        ],
+        "notes": [
+          "Volo dell'Angelo aperto circa da aprile a ottobre (verificare); Craco solo con visita guidata.",
+          "Serve l'auto: i mezzi pubblici sono pochi."
         ]
       },
       {
@@ -1824,7 +1876,7 @@
           {
             "t": "Pollino",
             "a": [
-              "transfer|Trasferimento nel Parco del Pollino||Pollino",
+              "transfer|Trasferimento nel Parco del Pollino|Circa 1 ora e mezza.|Pollino",
               "alloggio|Agriturismo nel Pollino||Pollino",
               "attivita|Borghi arbëreshë di San Paolo Albanese||Pollino"
             ]
@@ -1841,6 +1893,10 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Mare da giugno a settembre; Pollino al meglio da maggio a ottobre.",
+          "Serve l'auto: i mezzi pubblici sono pochi."
         ]
       },
       {
@@ -1866,7 +1922,7 @@
           {
             "t": "Matera",
             "a": [
-              "transfer|Trasferimento a Matera||Matera",
+              "transfer|Trasferimento a Matera|Circa 45 minuti.|Matera",
               "alloggio|Hotel nei Sassi||Matera",
               "attivita|Sassi di Matera||Matera"
             ]
@@ -1880,7 +1936,7 @@
           {
             "t": "Vulture",
             "a": [
-              "transfer|Trasferimento a Venosa||Venosa",
+              "transfer|Trasferimento a Venosa|Circa 2 ore.|Venosa",
               "attivita|Venosa e l'Incompiuta||Venosa",
               "attivita|Degustazione di Aglianico del Vulture e laghi di Monticchio||Vulture",
               "alloggio|Hotel nel Vulture||Vulture"
@@ -1889,7 +1945,7 @@
           {
             "t": "Maratea",
             "a": [
-              "transfer|Trasferimento a Maratea||Maratea",
+              "transfer|Trasferimento a Maratea|Circa 2 ore e mezza.|Maratea",
               "alloggio|Hotel a Maratea||Maratea",
               "attivita|Cristo Redentore||Maratea"
             ]
@@ -1906,6 +1962,10 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Serve l'auto: i mezzi pubblici sono pochi.",
+          "Periodo migliore aprile-giugno e settembre-ottobre; agosto caldo e affollato."
         ]
       }
     ]
@@ -2156,7 +2216,7 @@
           {
             "t": "Tropea",
             "a": [
-              "transfer|Arrivo a Lamezia e trasferimento a Tropea||Tropea",
+              "transfer|Arrivo a Lamezia e trasferimento a Tropea|Circa 1 ora da Lamezia.|Tropea",
               "alloggio|Hotel a Tropea||Tropea",
               "attivita|Santa Maria dell'Isola e centro storico||Tropea"
             ]
@@ -2188,7 +2248,7 @@
           {
             "t": "Pizzo",
             "a": [
-              "transfer|Trasferimento a Pizzo||Pizzo",
+              "transfer|Trasferimento a Pizzo|Circa 40 minuti.|Pizzo",
               "alloggio|Hotel a Pizzo||Pizzo",
               "attivita|Chiesetta di Piedigrotta e tartufo di Pizzo||Pizzo"
             ]
@@ -2196,7 +2256,7 @@
           {
             "t": "Capo Vaticano",
             "a": [
-              "transfer|Trasferimento a Capo Vaticano||Capo Vaticano",
+              "transfer|Trasferimento a Capo Vaticano|Circa 50 minuti.|Capo Vaticano",
               "alloggio|Hotel a Capo Vaticano||Capo Vaticano",
               "attivita|Grotticelle e tramonto sul faro||Capo Vaticano"
             ]
@@ -2204,21 +2264,25 @@
           {
             "t": "Rientro",
             "a": [
-              "transfer|Rientro da Lamezia||"
+              "transfer|Rientro da Lamezia|Circa 1 ora fino all'aeroporto di Lamezia.|"
             ]
           }
+        ],
+        "notes": [
+          "Escursioni alle Eolie da Tropea solo in estate (circa giugno-settembre).",
+          "Mare da giugno a settembre."
         ]
       },
       {
         "title": "Calabria tra due mari",
         "days": 8,
-        "route": "Lamezia → Scilla (2) → Reggio e i Bronzi (1) → Gerace (1) → Le Castella (2)",
+        "route": "Lamezia → Scilla (2) → Reggio e i Bronzi (1) → Gerace (1) → Le Castella (3)",
         "description": "Tirreno e Ionio, borghi arroccati e il castello aragonese sul mare.",
         "plan": [
           {
             "t": "Scilla",
             "a": [
-              "transfer|Arrivo a Lamezia e trasferimento a Scilla||Scilla",
+              "transfer|Arrivo a Lamezia e trasferimento a Scilla|Circa 1 ora e 15 minuti da Lamezia.|Scilla",
               "alloggio|Hotel a Chianalea||Scilla",
               "attivita|Chianalea, il borgo dei pescatori||Scilla"
             ]
@@ -2233,7 +2297,7 @@
           {
             "t": "Reggio Calabria",
             "a": [
-              "transfer|Trasferimento a Reggio||Reggio Calabria",
+              "transfer|Trasferimento a Reggio|Circa 30 minuti.|Reggio Calabria",
               "alloggio|Hotel sul lungomare||Reggio Calabria",
               "attivita|Bronzi di Riace al Museo Nazionale||Reggio Calabria"
             ]
@@ -2241,7 +2305,7 @@
           {
             "t": "Gerace",
             "a": [
-              "transfer|Trasferimento sullo Ionio||Gerace",
+              "transfer|Trasferimento sullo Ionio|Circa 1 ora e mezza.|Gerace",
               "alloggio|Hotel a Gerace o Locri||Gerace",
               "attivita|Gerace e la cattedrale normanna||Gerace"
             ]
@@ -2249,7 +2313,7 @@
           {
             "t": "Le Castella",
             "a": [
-              "transfer|Trasferimento a Le Castella||Le Castella",
+              "transfer|Trasferimento a Le Castella|Circa 2 ore e mezza.|Le Castella",
               "alloggio|Hotel a Isola di Capo Rizzuto||Le Castella",
               "attivita|Castello aragonese sul mare||Le Castella"
             ]
@@ -2269,9 +2333,13 @@
           {
             "t": "Rientro",
             "a": [
-              "transfer|Rientro da Crotone o Lamezia||"
+              "transfer|Rientro da Crotone o Lamezia|Circa 30 minuti per Crotone (pochi voli), circa 1 ora e 15 minuti per Lamezia.|"
             ]
           }
+        ],
+        "notes": [
+          "Museo dei Bronzi: prenotare in alta stagione.",
+          "Serve l'auto: i mezzi pubblici sono pochi."
         ]
       },
       {
@@ -2283,7 +2351,7 @@
           {
             "t": "Camigliatello",
             "a": [
-              "transfer|Arrivo nella Sila||Camigliatello",
+              "transfer|Arrivo nella Sila|Circa 1 ora da Cosenza (aeroporto di Lamezia a circa 1 ora e mezza).|Camigliatello",
               "alloggio|Hotel a Camigliatello||Camigliatello",
               "attivita|Giganti della Sila|Pini larici secolari.|Croce di Magara"
             ]
@@ -2305,7 +2373,7 @@
           {
             "t": "Mare Ionio",
             "a": [
-              "transfer|Trasferimento a Le Castella o Soverato||Soverato",
+              "transfer|Trasferimento a Le Castella o Soverato|Circa 2 ore.|Soverato",
               "alloggio|Hotel sul mare||Soverato",
               "attivita|Spiaggia||Soverato"
             ]
@@ -2328,6 +2396,10 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Sila fresca d'estate; d'inverno neve a Camigliatello e Lorica.",
+          "Serve l'auto: i mezzi pubblici sono pochi."
         ]
       }
     ]

@@ -134,8 +134,8 @@
           {
             "t": "Arrivo a Marrakech",
             "a": [
-              "volo|Volo per Marrakech|Circa 3 ore, anche low cost.|",
-              "transfer|Transfer al riad||Marrakech",
+              "volo|Volo per Marrakech|Voli diretti da molte città italiane, circa 3 ore.|",
+              "transfer|Transfer al riad|Circa 20-30 minuti; nella medina gli ultimi metri a piedi con i facchini del riad.|Marrakech",
               "alloggio|Riad nella medina||Marrakech",
               "attivita|Piazza Jemaa el-Fna al tramonto||Marrakech"
             ]
@@ -151,7 +151,7 @@
           {
             "t": "Atlante o Essaouira",
             "a": [
-              "attivita|Valle dell'Ourika e villaggi berberi, oppure Essaouira sul mare||Atlante"
+              "attivita|Valle dell'Ourika e villaggi berberi, oppure Essaouira sul mare|Ourika a circa 1 ora; Essaouira a 2 ore e mezza-3 ore per tratta: giornata lunga.|Atlante"
             ]
           },
           {
@@ -161,18 +161,22 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Periodo migliore marzo-maggio e settembre-novembre. Luglio-agosto molto caldi nell'interno; d'inverno notti fredde nel deserto e possibile neve sul passo Tizi n'Tichka.",
+          "Durante il Ramadan orari ridotti e molti ristoranti chiusi di giorno: verificare le date."
         ]
       },
       {
         "title": "Città imperiali e deserto",
         "days": 10,
-        "route": "Casablanca (1) → Rabat → Chefchaouen (1) → Fès (2) → Merzouga (1 nel deserto) → Dadès (1) → Ouarzazate (1) → Marrakech (2)",
+        "route": "Casablanca (1) → Rabat → Chefchaouen (1) → Fès (2) → Merzouga, campo nel deserto (1) → Dadès (1) → Ouarzazate (1) → Marrakech (2)",
         "description": "Il grande tour del Marocco in auto con autista, da ottobre a maggio.",
         "plan": [
           {
             "t": "Arrivo a Casablanca",
             "a": [
-              "volo|Volo per Casablanca||",
+              "volo|Volo per Casablanca|Voli diretti dall'Italia, circa 3 ore. Rientro da Marrakech (volo open jaw).|",
               "attivita|Moschea Hassan II||Casablanca",
               "alloggio|Hotel a Casablanca||Casablanca"
             ]
@@ -181,7 +185,7 @@
             "t": "Rabat e Chefchaouen",
             "a": [
               "attivita|Rabat: Kasbah degli Oudaya e Torre Hassan||Rabat",
-              "transfer|Trasferimento a Chefchaouen||Chefchaouen",
+              "transfer|Trasferimento a Chefchaouen|Casablanca-Rabat circa 1 ora e 15; Rabat-Chefchaouen circa 4 ore.|Chefchaouen",
               "alloggio|Riad nella città blu||Chefchaouen"
             ]
           },
@@ -189,7 +193,7 @@
             "t": "Verso Fès",
             "a": [
               "attivita|Passeggiata nella città blu||Chefchaouen",
-              "transfer|Trasferimento a Fès con Volubilis||Fès",
+              "transfer|Trasferimento a Fès con Volubilis|Circa 4 ore e mezza con la sosta alle rovine romane di Volubilis.|Fès",
               "alloggio|Riad nella medina||Fès"
             ]
           },
@@ -202,7 +206,7 @@
           {
             "t": "Verso il deserto",
             "a": [
-              "transfer|Attraverso il Medio Atlante e la foresta di cedri||Merzouga",
+              "transfer|Attraverso il Medio Atlante e la foresta di cedri|La tappa più lunga: circa 470 km, 7-8 ore con soste a Ifrane, Azrou e nella valle dello Ziz.|Merzouga",
               "attivita|Dromedari al tramonto tra le dune di Erg Chebbi||Merzouga",
               "alloggio|Campo tendato nel deserto||Merzouga"
             ]
@@ -211,7 +215,7 @@
             "t": "Gole del Todra e del Dadès",
             "a": [
               "attivita|Alba sulle dune||Merzouga",
-              "attivita|Gole del Todra||Todra",
+              "attivita|Gole del Todra|Da Merzouga circa 3 ore e mezza; poi circa 1 ora fino alla valle del Dadès.|Todra",
               "alloggio|Hotel nella valle del Dadès||Dadès"
             ]
           },
@@ -219,14 +223,14 @@
             "t": "Ouarzazate",
             "a": [
               "attivita|Valle delle Rose e kasbah||Dadès",
-              "attivita|Ksar di Aït Ben Haddou||Ouarzazate",
+              "attivita|Ksar di Aït Ben Haddou|Dadès-Ouarzazate circa 2 ore; Aït Ben Haddou è a 30 km da Ouarzazate.|Ouarzazate",
               "alloggio|Hotel a Ouarzazate||Ouarzazate"
             ]
           },
           {
             "t": "Verso Marrakech",
             "a": [
-              "transfer|Passo del Tizi n'Tichka||Marrakech",
+              "transfer|Passo del Tizi n'Tichka|Circa 4 ore (200 km) sul passo a 2.260 m, con molte curve.|Marrakech",
               "alloggio|Riad a Marrakech||Marrakech",
               "attivita|Jemaa el-Fna la sera||Marrakech"
             ]
@@ -240,16 +244,21 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||Marrakech",
+              "transfer|Transfer in aeroporto|Circa 20-30 minuti dalla medina.|Marrakech",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Fès-Merzouga è lunga (7-8 ore): i tour operator la fanno in un giorno con soste; per un ritmo più lento si aggiunge una notte a Midelt o Ifrane.",
+          "Periodo migliore marzo-maggio e settembre-novembre. Luglio-agosto molto caldi nell'interno; d'inverno notti fredde nel deserto e possibile neve sul passo Tizi n'Tichka.",
+          "Durante il Ramadan orari ridotti e molti ristoranti chiusi di giorno: verificare le date."
         ]
       },
       {
         "title": "Marrakech, deserto e mare",
         "days": 8,
-        "route": "Marrakech (3) → deserto di Zagora o Merzouga (2) → Essaouira (2)",
+        "route": "Marrakech (3) → deserto di Zagora (1) → Marrakech (1) → Essaouira (2)",
         "description": "Ideale per coppie: città, dune e oceano in una settimana.",
         "plan": [
           {
@@ -275,7 +284,7 @@
           {
             "t": "Verso il deserto",
             "a": [
-              "transfer|Tizi n'Tichka e Aït Ben Haddou||Ouarzazate",
+              "transfer|Tizi n'Tichka e Aït Ben Haddou|Circa 7 ore fino a Zagora (360 km) con le soste ad Aït Ben Haddou e Ouarzazate.|Ouarzazate",
               "attivita|Dromedari al tramonto||Zagora",
               "alloggio|Campo nel deserto||Zagora"
             ]
@@ -283,14 +292,14 @@
           {
             "t": "Deserto",
             "a": [
-              "attivita|Alba sulle dune e rientro verso Marrakech||Zagora",
+              "attivita|Alba sulle dune e rientro verso Marrakech|Rientro a Marrakech in giornata, circa 7 ore.|Zagora",
               "alloggio|Riad a Marrakech||Marrakech"
             ]
           },
           {
             "t": "Essaouira",
             "a": [
-              "transfer|Trasferimento a Essaouira||Essaouira",
+              "transfer|Trasferimento a Essaouira|Circa 2 ore e mezza-3 ore (190 km).|Essaouira",
               "alloggio|Riad sul mare||Essaouira",
               "attivita|Medina e porto dei pescatori||Essaouira"
             ]
@@ -304,10 +313,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer all'aeroporto di Marrakech||Marrakech",
+              "transfer|Transfer all'aeroporto di Marrakech|Circa 3 ore fino all'aeroporto di Marrakech; da Essaouira i voli diretti sono pochi.|Marrakech",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Zagora è il deserto più vicino a Marrakech (dune piccole, ma raggiungibile in 2 giorni). Le grandi dune di Merzouga richiedono almeno 3 giorni andata e ritorno.",
+          "Essaouira è ventosa tutto l'anno e l'oceano è fresco anche d'estate.",
+          "Periodo migliore marzo-maggio e settembre-novembre. Luglio-agosto molto caldi nell'interno; d'inverno notti fredde nel deserto e possibile neve sul passo Tizi n'Tichka."
         ]
       }
     ],
@@ -805,7 +819,7 @@
             "t": "Arrivo in Tunisia",
             "a": [
               "volo|Volo per Enfidha o Djerba|Circa 1 ora e mezza.|",
-              "transfer|Transfer in hotel||Hammamet",
+              "transfer|Transfer in hotel|Da Enfidha circa 45 minuti fino a Hammamet; da Djerba-Zarzis circa 20-30 minuti fino alla zona hotel.|Hammamet",
               "alloggio|Resort con centro talassoterapia||Hammamet"
             ]
           },
@@ -830,7 +844,7 @@
           {
             "t": "Escursione",
             "a": [
-              "attivita|Kairouan e El Jem in giornata||El Jem"
+              "attivita|Kairouan e El Jem in giornata|Escursione di un giorno: circa 5 ore di pullman in tutto.|El Jem"
             ]
           },
           {
@@ -842,7 +856,7 @@
           {
             "t": "Sidi Bou Said",
             "a": [
-              "attivita|Sidi Bou Said e Cartagine||Sidi Bou Said"
+              "attivita|Sidi Bou Said e Cartagine|Da Hammamet circa 1 ora e 15 per tratta.|Sidi Bou Said"
             ]
           },
           {
@@ -852,6 +866,10 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Mare da giugno a settembre; maggio e ottobre miti, talasso ideale anche d'inverno. Djerba è più calda e asciutta di Hammamet.",
+          "Da Djerba le escursioni cambiano: Matmata, Tataouine e i ksour invece di Kairouan e Cartagine."
         ]
       },
       {
@@ -872,7 +890,7 @@
             "t": "El Jem e Matmata",
             "a": [
               "attivita|Anfiteatro di El Jem||El Jem",
-              "transfer|Trasferimento a Matmata||Matmata",
+              "transfer|Trasferimento a Matmata|Tunisi-El Jem circa 2 ore e mezza; El Jem-Matmata circa 3 ore.|Matmata",
               "alloggio|Hotel troglodita||Matmata",
               "attivita|Case berbere scavate nella roccia||Matmata"
             ]
@@ -880,7 +898,7 @@
           {
             "t": "Douz",
             "a": [
-              "transfer|Trasferimento a Douz, porta del Sahara||Douz",
+              "transfer|Trasferimento a Douz, porta del Sahara|Circa 1 ora e mezza (100 km).|Douz",
               "alloggio|Hotel o campo nel deserto||Douz",
               "attivita|Cammelli tra le dune al tramonto||Douz"
             ]
@@ -888,7 +906,7 @@
           {
             "t": "Chott el-Jerid e Tozeur",
             "a": [
-              "transfer|Attraverso il lago salato Chott el-Jerid||Tozeur",
+              "transfer|Attraverso il lago salato Chott el-Jerid|Circa 2 ore sulla strada che attraversa il lago salato.|Tozeur",
               "alloggio|Hotel a Tozeur||Tozeur",
               "attivita|Medina in mattoni e palmeto||Tozeur"
             ]
@@ -902,7 +920,7 @@
           {
             "t": "Kairouan",
             "a": [
-              "transfer|Trasferimento a Kairouan||Kairouan",
+              "transfer|Trasferimento a Kairouan|Circa 4 ore e mezza (300 km).|Kairouan",
               "alloggio|Hotel a Kairouan||Kairouan",
               "attivita|Grande Moschea e bacini aghlabidi||Kairouan"
             ]
@@ -910,30 +928,34 @@
           {
             "t": "Hammamet",
             "a": [
-              "transfer|Trasferimento a Hammamet||Hammamet",
+              "transfer|Trasferimento a Hammamet|Circa 1 ora e mezza.|Hammamet",
               "alloggio|Hotel sul mare||Hammamet"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Da Hammamet circa 45 minuti fino a Enfidha o 1 ora fino a Tunisi.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Il sud va evitato da giugno ad agosto (oltre 40 °C): periodo migliore ottobre-aprile. Il festival del Sahara a Douz si tiene di solito a dicembre.",
+          "Chebika e Tamerza sono vicine al confine algerino: controllare gli avvisi di Viaggiare Sicuri prima di confermare."
         ]
       },
       {
         "title": "Tunisi e Cartagine",
         "days": 5,
-        "route": "Tunisi (2) → Cartagine e Sidi Bou Said (1) → Bizerta (1)",
+        "route": "Tunisi o Sidi Bou Said (4), con Cartagine e Bizerta in giornata",
         "description": "La medina, il Museo del Bardo e i villaggi bianco-azzurri sul mare.",
         "plan": [
           {
             "t": "Arrivo a Tunisi",
             "a": [
               "volo|Volo per Tunisi||",
-              "alloggio|Hotel a Tunisi o Gammarth||Tunisi",
+              "alloggio|Hotel a Sidi Bou Said, Gammarth o nella medina di Tunisi|Una sola base per tutto il viaggio: Sidi Bou Said e Cartagine sono a 20-30 minuti dal centro.|Tunisi",
               "attivita|Medina di Tunisi e souk||Tunisi"
             ]
           },
@@ -948,24 +970,27 @@
             "a": [
               "attivita|Terme di Antonino e porti punici||Cartagine",
               "attivita|Sidi Bou Said bianco e blu||Sidi Bou Said",
-              "alloggio|Hotel a Sidi Bou Said||Sidi Bou Said"
+              "info|Rientro in hotel|Treno locale TGM o taxi, circa 20-30 minuti.|Sidi Bou Said"
             ]
           },
           {
-            "t": "Bizerta",
+            "t": "Bizerta in giornata",
             "a": [
-              "transfer|Trasferimento a Bizerta||Bizerta",
-              "alloggio|Hotel a Bizerta||Bizerta",
+              "transfer|Escursione a Bizerta|Circa 1 ora per tratta; rientro in serata.|Bizerta",
+              "attivita|Pranzo di pesce al porto vecchio||Bizerta",
               "attivita|Porto vecchio e Kasbah||Bizerta"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Circa 20-30 minuti fino a Tunisi-Cartagine.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Città visitabile tutto l'anno; luglio-agosto caldi. Il Museo del Bardo è chiuso il lunedì: verificare gli orari."
         ]
       }
     ],
@@ -1120,7 +1145,7 @@
           {
             "t": "Arrivo ad Amman",
             "a": [
-              "volo|Volo dall'Italia||",
+              "volo|Volo dall'Italia|Voli diretti dall'Italia circa 3 ore e mezza-4 ore.|",
               "info|Jordan Pass: visto e ingressi inclusi||",
               "alloggio|Hotel ad Amman||Amman"
             ]
@@ -1138,7 +1163,8 @@
               "attivita|Madaba e la mappa a mosaico||Madaba",
               "attivita|Monte Nebo||Nebo",
               "attivita|Castello di Kerak||Kerak",
-              "alloggio|Hotel a Petra||Petra"
+              "alloggio|Hotel a Petra||Petra",
+              "info|Strada dei Re|Amman-Petra sulla strada panoramica: circa 5-6 ore con le soste. Sull'autostrada del deserto basterebbero 3 ore.|"
             ]
           },
           {
@@ -1152,7 +1178,7 @@
             "t": "Wadi Rum",
             "a": [
               "attivita|Piccola Petra di Siq al-Barid||Beida",
-              "transfer|Trasferimento nel Wadi Rum||Wadi Rum",
+              "transfer|Trasferimento nel Wadi Rum|Da Petra circa 1 ora e 45.|Wadi Rum",
               "attivita|Jeep tra le dune rosse e tramonto||Wadi Rum",
               "alloggio|Campo tendato con cena beduina||Wadi Rum"
             ]
@@ -1160,7 +1186,7 @@
           {
             "t": "Mar Morto",
             "a": [
-              "transfer|Trasferimento al Mar Morto||Mar Morto",
+              "transfer|Trasferimento al Mar Morto|Circa 4 ore (320 km) dal Wadi Rum.|Mar Morto",
               "alloggio|Resort sul Mar Morto||Mar Morto",
               "attivita|Galleggiamento e fanghi||Mar Morto"
             ]
@@ -1175,10 +1201,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Circa 1 ora dal Mar Morto all'aeroporto di Amman.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Jordan Pass: comprende visto e ingresso a Petra se acquistato prima dell'arrivo e con almeno 3 notti nel paese.",
+          "Periodo migliore marzo-maggio e settembre-novembre. Estate molto calda a Petra e nel Wadi Rum; d'inverno Amman e Petra fredde, a volte con pioggia.",
+          "Situazione regionale: controllare Viaggiare Sicuri prima di confermare."
         ]
       },
       {
@@ -1203,7 +1234,7 @@
           {
             "t": "Petra",
             "a": [
-              "transfer|Strada dei Re con Madaba e Nebo||Petra",
+              "transfer|Strada dei Re con Madaba e Nebo|Circa 5-6 ore con le soste a Madaba e sul Monte Nebo.|Petra",
               "alloggio|Hotel a Petra||Petra"
             ]
           },
@@ -1223,7 +1254,7 @@
           {
             "t": "Aqaba",
             "a": [
-              "transfer|Trasferimento ad Aqaba||Aqaba",
+              "transfer|Trasferimento ad Aqaba|Circa 1 ora dal Wadi Rum.|Aqaba",
               "alloggio|Resort sul Mar Rosso||Aqaba"
             ]
           },
@@ -1248,68 +1279,79 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Da Aqaba circa 4 ore fino all'aeroporto di Amman, oppure volo dall'aeroporto di Aqaba se disponibile.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Mar Rosso di Aqaba balneabile quasi tutto l'anno: da novembre a marzo acqua sui 21-22 °C e sere fresche.",
+          "Jordan Pass: visto e Petra inclusi con almeno 3 notti nel paese, acquistato prima dell'arrivo.",
+          "Situazione regionale: controllare Viaggiare Sicuri prima di confermare."
         ]
       },
       {
         "title": "Trekking a Petra",
         "days": 7,
-        "route": "Amman (1) → Dana (2) → trekking verso Petra (2) → Wadi Rum (1)",
+        "route": "Amman (1) → Dana (1) → Feynan (1) → Petra (2) → Wadi Rum (1)",
         "description": "Il Jordan Trail nel tratto più bello: dalla riserva di Dana si entra a Petra dalla porta posteriore.",
         "plan": [
           {
             "t": "Arrivo ad Amman",
             "a": [
-              "volo|Volo dall'Italia||",
+              "volo|Volo dall'Italia|Voli diretti circa 3 ore e mezza-4 ore.|",
               "alloggio|Hotel ad Amman||Amman"
             ]
           },
           {
             "t": "Dana",
             "a": [
-              "transfer|Trasferimento alla riserva di Dana||Dana",
-              "alloggio|Feynan Ecolodge o Dana Guest House||Dana",
-              "attivita|Villaggio ottomano di Dana||Dana"
+              "transfer|Trasferimento alla riserva di Dana|Circa 3 ore sull'autostrada del deserto.|Dana",
+              "attivita|Villaggio ottomano di Dana e sentiero sul bordo del canyon||Dana",
+              "alloggio|Dana Guest House o hotel nel villaggio||Dana"
             ]
           },
           {
-            "t": "Dana",
+            "t": "Da Dana a Feynan a piedi",
             "a": [
-              "attivita|Wadi Dana fino a Feynan||Dana"
+              "attivita|Trekking nel Wadi Dana|Circa 14 km in discesa, 5-6 ore, con guida della riserva. Bagagli trasferiti in auto.|Dana",
+              "alloggio|Feynan Ecolodge|Lodge a lume di candela nel deserto, cena vegetariana.|Feynan"
             ]
           },
           {
-            "t": "Trekking verso Petra",
+            "t": "Dalla Piccola Petra al Monastero",
             "a": [
-              "attivita|Tappa del Jordan Trail verso Little Petra||Jordan Trail",
-              "alloggio|Campo nel deserto||Jordan Trail"
+              "transfer|Trasferimento a Little Petra|Circa 2-3 ore su strada: tempi da verificare con il corrispondente.|Beida",
+              "attivita|Sentiero da Little Petra al Monastero|Circa 3-4 ore a piedi, poi discesa nella città nabatea.|Petra",
+              "alloggio|Hotel a Wadi Musa||Petra"
             ]
           },
           {
             "t": "Petra",
             "a": [
-              "attivita|Ingresso a Petra dal Monastero||Petra",
-              "alloggio|Hotel a Petra||Petra"
+              "attivita|Siq, Tesoro e Alto Luogo del Sacrificio||Petra"
             ]
           },
           {
             "t": "Wadi Rum",
             "a": [
-              "transfer|Trasferimento nel Wadi Rum||Wadi Rum",
-              "alloggio|Campo||Wadi Rum",
-              "attivita|Jebel Burdah||Wadi Rum"
+              "transfer|Trasferimento nel Wadi Rum|Circa 1 ora e 45.|Wadi Rum",
+              "attivita|Jeep e salita all'arco di Jebel Burdah||Wadi Rum",
+              "alloggio|Campo tendato||Wadi Rum"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer ad Aqaba o Amman||",
+              "transfer|Transfer in aeroporto|Aqaba circa 1 ora, Amman circa 4 ore.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Trekking da fare da marzo a maggio o da settembre a novembre: d'estate troppo caldo, d'inverno possibili piogge e freddo a Dana.",
+          "Il tratto completo Dana-Petra del Jordan Trail richiede 4-5 giorni con campi: qui c'è una versione breve con le due camminate più belle.",
+          "Jordan Pass: visto e Petra inclusi con almeno 3 notti nel paese."
         ]
       }
     ],
@@ -1414,13 +1456,13 @@
       {
         "title": "Dubai e Abu Dhabi",
         "days": 6,
-        "route": "Dubai (4) → Abu Dhabi (1–2)",
+        "route": "Dubai (4) → Abu Dhabi (1)",
         "description": "Città, deserto e cultura, ideale anche per famiglie da novembre a marzo.",
         "plan": [
           {
             "t": "Arrivo a Dubai",
             "a": [
-              "volo|Volo dall'Italia||",
+              "volo|Volo dall'Italia|Voli diretti dall'Italia circa 6 ore; rientro da Abu Dhabi.|",
               "alloggio|Hotel a Downtown o Dubai Marina||Dubai",
               "attivita|Dubai Mall e fontane danzanti||Dubai"
             ]
@@ -1450,7 +1492,7 @@
           {
             "t": "Abu Dhabi",
             "a": [
-              "transfer|Trasferimento ad Abu Dhabi||Abu Dhabi",
+              "transfer|Trasferimento ad Abu Dhabi|Circa 1 ora e mezza in auto (140 km).|Abu Dhabi",
               "alloggio|Hotel ad Abu Dhabi||Abu Dhabi",
               "attivita|Grande Moschea Sheikh Zayed||Abu Dhabi",
               "attivita|Louvre Abu Dhabi||Abu Dhabi"
@@ -1460,16 +1502,20 @@
             "t": "Partenza",
             "a": [
               "attivita|Ferrari World o Qasr Al Watan||Abu Dhabi",
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Circa 30-40 minuti fino all'aeroporto di Abu Dhabi.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Periodo migliore novembre-marzo; da giugno a settembre oltre 40 °C (si visita poco all'aperto). Durante il Ramadan orari ridotti.",
+          "Grande Moschea Sheikh Zayed: prenotazione gratuita online e abiti che coprono braccia e gambe; chiusa il venerdì mattina."
         ]
       },
       {
         "title": "Stopover",
         "days": 3,
-        "route": "Dubai (2–3) nel viaggio verso Maldive, Oceano Indiano o Asia",
+        "route": "Dubai (2) nel viaggio verso Maldive, Oceano Indiano o Asia",
         "description": "Formula molto richiesta con i voli delle compagnie del Golfo.",
         "plan": [
           {
@@ -1494,6 +1540,10 @@
               "volo|Volo di prosecuzione||"
             ]
           }
+        ],
+        "notes": [
+          "Lo stopover si prenota con il volo (Emirates e flydubai): conviene uno scalo di 2 notti, non di 1, per non perdere una giornata intera.",
+          "Periodo migliore novembre-marzo; da giugno a settembre oltre 40 °C (si visita poco all'aperto). Durante il Ramadan orari ridotti."
         ]
       },
       {
@@ -1525,7 +1575,7 @@
           {
             "t": "Maldive",
             "a": [
-              "volo|Volo per Malé e idrovolante||Maldive",
+              "volo|Volo per Malé e idrovolante|Dubai-Malé circa 4 ore e mezza. L'idrovolante vola solo di giorno: serve un volo che arrivi entro metà pomeriggio, altrimenti notte a Malé.|Maldive",
               "alloggio|Villa sull'acqua||Maldive"
             ]
           },
@@ -1544,7 +1594,7 @@
           {
             "t": "Maldive",
             "a": [
-              "traghetto|Escursione con le mante||Maldive"
+              "traghetto|Escursione con le mante|Le mante si vedono soprattutto da maggio a novembre (atollo di Baa): chiedere al resort.|Maldive"
             ]
           },
           {
@@ -1568,9 +1618,13 @@
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo di rientro via Dubai||"
+              "volo|Volo di rientro via Dubai|Malé-Dubai e coincidenza per l'Italia: verificare gli orari, spesso con attesa a Dubai.|"
             ]
           }
+        ],
+        "notes": [
+          "Maldive: stagione secca da dicembre ad aprile; da maggio a ottobre più pioggia e vento, ma prezzi più bassi.",
+          "Periodo migliore novembre-marzo; da giugno a settembre oltre 40 °C (si visita poco all'aperto). Durante il Ramadan orari ridotti."
         ]
       }
     ],
@@ -1716,7 +1770,7 @@
           {
             "t": "Arrivo a Muscat",
             "a": [
-              "volo|Volo dall'Italia||",
+              "volo|Volo dall'Italia|Niente diretti dall'Italia tutto l'anno: via Doha, Dubai, Istanbul o con voli stagionali.|",
               "alloggio|Hotel a Muscat||Muscat",
               "attivita|Corniche di Muttrah||Muscat"
             ]
@@ -1731,7 +1785,7 @@
           {
             "t": "Nizwa",
             "a": [
-              "transfer|Trasferimento a Nizwa||Nizwa",
+              "transfer|Trasferimento a Nizwa|Circa 1 ora e 45 (165 km).|Nizwa",
               "alloggio|Hotel a Nizwa||Nizwa",
               "attivita|Forte e souk di Nizwa||Nizwa"
             ]
@@ -1740,13 +1794,14 @@
             "t": "Jebel Akhdar",
             "a": [
               "attivita|Villaggi terrazzati del Jebel Akhdar||Jebel Akhdar",
-              "attivita|Forte di Bahla e castello di Jabrin||Bahla"
+              "attivita|Forte di Bahla e castello di Jabrin||Bahla",
+              "info|Strada per il Jebel Akhdar|Solo in 4x4, con controllo della polizia ai piedi della montagna: circa 1 ora da Nizwa.|Jebel Akhdar"
             ]
           },
           {
             "t": "Wahiba Sands",
             "a": [
-              "transfer|Wadi Bani Khalid e Wahiba Sands||Wahiba",
+              "transfer|Wadi Bani Khalid e Wahiba Sands|Circa 3 ore e mezza con la sosta al Wadi Bani Khalid; ultimi km nella sabbia in 4x4.|Wahiba",
               "alloggio|Campo nel deserto||Wahiba",
               "attivita|Dune al tramonto||Wahiba"
             ]
@@ -1754,7 +1809,7 @@
           {
             "t": "Ras al-Jinz",
             "a": [
-              "transfer|Trasferimento a Sur||Sur",
+              "transfer|Trasferimento a Sur|Circa 2 ore fino a Sur; Ras al-Jinz è a 45 minuti.|Sur",
               "attivita|Cantiere dei dhow di Sur||Sur",
               "alloggio|Riserva delle tartarughe||Ras al-Jinz",
               "attivita|Deposizione delle tartarughe di notte||Ras al-Jinz"
@@ -1763,7 +1818,7 @@
           {
             "t": "Verso Muscat",
             "a": [
-              "attivita|Wadi Shab e Bimmah Sinkhole||Wadi Shab",
+              "attivita|Wadi Shab e Bimmah Sinkhole|Lungo la costa verso Muscat (circa 3 ore di strada in tutto) con il wadi a piedi.|Wadi Shab",
               "alloggio|Hotel a Muscat||Muscat"
             ]
           },
@@ -1776,10 +1831,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Circa 30 minuti.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Periodo migliore ottobre-aprile; da maggio a settembre molto caldo nel nord. Visto online (eVisa) da verificare prima della partenza.",
+          "Tartarughe a Ras al-Jinz tutto l'anno, con più deposizioni da giugno a settembre e schiuse da settembre a novembre."
         ]
       },
       {
@@ -1791,7 +1850,7 @@
           {
             "t": "Arrivo a Dubai",
             "a": [
-              "volo|Volo dall'Italia||",
+              "volo|Volo dall'Italia|Voli diretti per Dubai circa 6 ore; rientro da Muscat (volo open jaw).|",
               "alloggio|Hotel a Dubai||Dubai"
             ]
           },
@@ -1810,7 +1869,7 @@
           {
             "t": "Musandam",
             "a": [
-              "transfer|Trasferimento a Khasab||Musandam",
+              "transfer|Trasferimento a Khasab|Circa 3 ore da Dubai con passaggio di frontiera (passaporto e visto dell'Oman).|Musandam",
               "traghetto|Crociera in dhow nei fiordi con i delfini||Musandam",
               "alloggio|Hotel a Khasab||Musandam"
             ]
@@ -1818,7 +1877,7 @@
           {
             "t": "Muscat",
             "a": [
-              "volo|Volo per Muscat||Muscat",
+              "volo|Volo per Muscat|Khasab-Muscat circa 1 ora e 15, pochi voli a settimana: verificare i giorni prima di fissare il programma.|Muscat",
               "alloggio|Hotel a Muscat||Muscat",
               "attivita|Souk di Muttrah||Muscat"
             ]
@@ -1832,7 +1891,7 @@
           {
             "t": "Nizwa",
             "a": [
-              "transfer|Trasferimento a Nizwa||Nizwa",
+              "transfer|Trasferimento a Nizwa|Circa 1 ora e 45.|Nizwa",
               "alloggio|Hotel a Nizwa||Nizwa",
               "attivita|Forte||Nizwa"
             ]
@@ -1846,17 +1905,21 @@
           {
             "t": "Wahiba",
             "a": [
-              "transfer|Wahiba Sands||Wahiba",
+              "transfer|Wahiba Sands|Circa 3 ore da Nizwa; ultimi km in 4x4.|Wahiba",
               "alloggio|Campo nel deserto||Wahiba"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro a Muscat||",
+              "transfer|Rientro a Muscat|Circa 3 ore e mezza-4 ore fino all'aeroporto di Muscat: volo serale.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Se il volo Khasab-Muscat non coincide, si torna a Dubai e si vola Dubai-Muscat (circa 1 ora).",
+          "Periodo migliore ottobre-aprile; da maggio a settembre molto caldo nel nord. Visto online (eVisa) da verificare prima della partenza."
         ]
       },
       {
@@ -1881,21 +1944,21 @@
           {
             "t": "Wahiba",
             "a": [
-              "transfer|Wadi Bani Khalid e Wahiba||Wahiba",
+              "transfer|Wadi Bani Khalid e Wahiba|Circa 3 ore e mezza con la sosta al wadi.|Wahiba",
               "alloggio|Campo nel deserto||Wahiba"
             ]
           },
           {
             "t": "Ras al-Jinz",
             "a": [
-              "transfer|Sur e riserva delle tartarughe||Ras al-Jinz",
+              "transfer|Sur e riserva delle tartarughe|Circa 2 ore e mezza con la sosta a Sur.|Ras al-Jinz",
               "alloggio|Hotel della riserva||Ras al-Jinz"
             ]
           },
           {
             "t": "Salalah",
             "a": [
-              "volo|Volo per Salalah||Salalah",
+              "volo|Volo per Salalah|Da Ras al-Jinz circa 4 ore fino all'aeroporto di Muscat, poi 1 ora e 40 di volo.|Salalah",
               "alloggio|Resort sul mare||Salalah"
             ]
           },
@@ -1924,6 +1987,11 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Salalah: mare e spiagge da ottobre ad aprile. Da giugno a settembre c'è il khareef: verde e fresco ma con nebbia, pioggerella e mare agitato, non adatto al bagno.",
+          "In inverno ci sono a volte voli charter diretti dall'Italia per Salalah: verificare.",
+          "Periodo migliore ottobre-aprile; da maggio a settembre molto caldo nel nord. Visto online (eVisa) da verificare prima della partenza."
         ]
       }
     ],
@@ -3190,7 +3258,7 @@
       {
         "title": "Namibia classica in self-drive",
         "days": 14,
-        "route": "Windhoek (1) → Sossusvlei (2) → Swakopmund (2) → Damaraland (2) → Etosha (3) → Okonjima (1) → Windhoek (1)",
+        "route": "Windhoek (1) → Sossusvlei (2) → Swakopmund (2) → Damaraland (2) → Etosha (3) → Okonjima (2) → Windhoek (1)",
         "description": "Il giro più completo, da maggio a ottobre, con 4x4 e lodge prenotati.",
         "plan": [
           {
@@ -3204,7 +3272,7 @@
           {
             "t": "Sossusvlei",
             "a": [
-              "transfer|Trasferimento nel Namib||Sossusvlei",
+              "transfer|Trasferimento nel Namib|Circa 5 ore (300 km), in buona parte sterrato.|Sossusvlei",
               "alloggio|Lodge a Sesriem||Sossusvlei",
               "attivita|Canyon di Sesriem al tramonto||Sesriem"
             ]
@@ -3212,13 +3280,13 @@
           {
             "t": "Sossusvlei",
             "a": [
-              "attivita|Alba sulla Duna 45, Deadvlei e Big Daddy||Sossusvlei"
+              "attivita|Alba sulla Duna 45, Deadvlei e Big Daddy|Dormire dentro il cancello di Sesriem o subito fuori permette di arrivare alla Duna 45 all'alba.|Sossusvlei"
             ]
           },
           {
             "t": "Swakopmund",
             "a": [
-              "transfer|Attraverso il Kuiseb e Walvis Bay||Swakopmund",
+              "transfer|Attraverso il Kuiseb e Walvis Bay|Circa 5-6 ore (350 km) su sterrato, con sosta a Solitaire.|Swakopmund",
               "alloggio|Hotel a Swakopmund||Swakopmund"
             ]
           },
@@ -3232,7 +3300,7 @@
           {
             "t": "Damaraland",
             "a": [
-              "transfer|Trasferimento in Damaraland con Cape Cross||Damaraland",
+              "transfer|Trasferimento in Damaraland con Cape Cross|Circa 5-6 ore con le soste a Cape Cross e a Twyfelfontein.|Damaraland",
               "alloggio|Lodge in Damaraland||Damaraland",
               "attivita|Twyfelfontein UNESCO||Twyfelfontein"
             ]
@@ -3246,7 +3314,7 @@
           {
             "t": "Etosha",
             "a": [
-              "transfer|Trasferimento a Etosha||Etosha",
+              "transfer|Trasferimento a Etosha|Circa 4 ore fino all'ingresso di Andersson (Okaukuejo).|Etosha",
               "alloggio|Lodge vicino al parco||Etosha",
               "attivita|Pozze d'acqua al tramonto||Etosha"
             ]
@@ -3266,37 +3334,43 @@
           {
             "t": "Okonjima",
             "a": [
-              "transfer|Trasferimento a Okonjima||Okonjima",
+              "transfer|Trasferimento a Okonjima|Dall'uscita di Von Lindequist circa 3 ore.|Okonjima",
               "alloggio|Lodge a Okonjima||Okonjima",
               "attivita|Ghepardi e leopardi della fondazione AfriCat||Okonjima"
             ]
           },
           {
-            "t": "Windhoek",
+            "t": "Okonjima",
             "a": [
-              "transfer|Rientro a Windhoek||Windhoek",
-              "alloggio|Guesthouse||Windhoek"
+              "attivita|Tracking dei ghepardi o dei leopardi con i ranger|Mattina e pomeriggio nella riserva.|Okonjima"
             ]
           },
           {
             "t": "Windhoek",
             "a": [
-              "attivita|Joe's Beerhouse e Christuskirche||Windhoek"
+              "transfer|Rientro a Windhoek|Circa 3 ore (250 km) su asfalto.|Windhoek",
+              "alloggio|Guesthouse a Windhoek||Windhoek",
+              "attivita|Christuskirche e cena da Joe's Beerhouse||Windhoek"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "transfer|Riconsegna auto||",
+              "transfer|Riconsegna auto|Riconsegna all'aeroporto, circa 45 minuti da Windhoek.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Periodo migliore maggio-ottobre (secco, animali alle pozze di Etosha). Da dicembre a marzo piogge al nord e caldo forte.",
+          "Molte strade sono sterrate: massimo 80 km/h, mai guidare di notte, serbatoio pieno a ogni distributore. Niente voli diretti dall'Italia (via Francoforte, Doha, Addis Abeba o Johannesburg).",
+          "Lodge a Sesriem, Etosha e Damaraland vanno prenotati con molti mesi di anticipo per luglio-ottobre."
         ]
       },
       {
         "title": "Namibia e Botswana",
         "days": 15,
-        "route": "Windhoek (1) → Sossusvlei (2) → Swakopmund (2) → Etosha (3) → Caprivi (2) → Chobe (2) → Cascate Vittoria (2)",
+        "route": "Windhoek (1) → Sossusvlei (2) → Swakopmund (2) → Etosha (2) → Rundu (1) → Caprivi (2) → Chobe (2) → Cascate Vittoria (2)",
         "description": "Deserto, safari e fiumi fino alle Cascate Vittoria.",
         "plan": [
           {
@@ -3309,7 +3383,7 @@
           {
             "t": "Sossusvlei",
             "a": [
-              "transfer|Trasferimento nel Namib||Sossusvlei",
+              "transfer|Trasferimento nel Namib|Circa 5 ore (300 km), in buona parte sterrato.|Sossusvlei",
               "alloggio|Lodge||Sossusvlei"
             ]
           },
@@ -3322,7 +3396,7 @@
           {
             "t": "Swakopmund",
             "a": [
-              "transfer|Trasferimento a Swakopmund||Swakopmund",
+              "transfer|Trasferimento a Swakopmund|Circa 5-6 ore (350 km) su sterrato.|Swakopmund",
               "alloggio|Hotel||Swakopmund"
             ]
           },
@@ -3335,7 +3409,7 @@
           {
             "t": "Etosha",
             "a": [
-              "transfer|Trasferimento a Etosha||Etosha",
+              "transfer|Trasferimento a Etosha|Circa 5 ore (400 km) su asfalto.|Etosha",
               "alloggio|Lodge||Etosha"
             ]
           },
@@ -3346,15 +3420,16 @@
             ]
           },
           {
-            "t": "Etosha",
+            "t": "Verso il Kavango",
             "a": [
-              "attivita|Safari||Etosha"
+              "transfer|Da Etosha a Rundu|Circa 4 ore (300 km) dall'uscita di Von Lindequist.|Rundu",
+              "alloggio|Lodge sul fiume Okavango||Rundu"
             ]
           },
           {
             "t": "Caprivi",
             "a": [
-              "transfer|Trasferimento nella Striscia di Caprivi||Caprivi",
+              "transfer|Trasferimento nella Striscia di Caprivi|Circa 2 ore e mezza fino a Divundu (Bwabwata).|Caprivi",
               "alloggio|Lodge sul fiume||Caprivi"
             ]
           },
@@ -3367,7 +3442,7 @@
           {
             "t": "Chobe",
             "a": [
-              "transfer|Frontiera e Kasane||Chobe",
+              "transfer|Frontiera e Kasane|Circa 5 ore (400 km) con frontiera a Ngoma.|Chobe",
               "alloggio|Lodge a Kasane||Chobe",
               "traghetto|Crociera sul Chobe con gli elefanti||Chobe"
             ]
@@ -3381,7 +3456,7 @@
           {
             "t": "Cascate Vittoria",
             "a": [
-              "transfer|Trasferimento a Victoria Falls||Cascate Vittoria",
+              "transfer|Trasferimento a Victoria Falls|Circa 1 ora e mezza con frontiera a Kazungula (Zimbabwe).|Cascate Vittoria",
               "alloggio|Hotel||Cascate Vittoria"
             ]
           },
@@ -3394,15 +3469,21 @@
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo di rientro via Johannesburg||"
+              "volo|Volo di rientro via Johannesburg|Victoria Falls-Johannesburg e coincidenza per l'Europa.|"
             ]
           }
+        ],
+        "notes": [
+          "Auto a noleggio: serve il permesso per Botswana e Zimbabwe e la riconsegna a Kasane o Victoria Falls costa un supplemento: in alternativa auto fino a Kasane e transfer.",
+          "KAZA Univisa (Zimbabwe e Zambia) acquistabile alla frontiera, da verificare.",
+          "Periodo migliore maggio-ottobre (secco, animali alle pozze di Etosha). Da dicembre a marzo piogge al nord e caldo forte.",
+          "Molte strade sono sterrate: massimo 80 km/h, mai guidare di notte, serbatoio pieno a ogni distributore. Niente voli diretti dall'Italia (via Francoforte, Doha, Addis Abeba o Johannesburg)."
         ]
       },
       {
         "title": "Namibia del nord",
         "days": 10,
-        "route": "Windhoek (1) → Waterberg (1) → Etosha (3) → Kaokoland e Himba (3) → Windhoek (1)",
+        "route": "Windhoek (1) → Waterberg (1) → Etosha (3) → Opuwo (1) → Epupa (2) → Kamanjab (1)",
         "description": "Per chi ha già visto Sossusvlei: Etosha, popolo Himba e paesaggi del nord-ovest.",
         "plan": [
           {
@@ -3415,7 +3496,7 @@
           {
             "t": "Waterberg",
             "a": [
-              "transfer|Trasferimento al Waterberg||Waterberg",
+              "transfer|Trasferimento al Waterberg|Circa 3 ore (300 km) su asfalto.|Waterberg",
               "alloggio|Lodge||Waterberg",
               "attivita|Escursione sull'altopiano||Waterberg"
             ]
@@ -3423,7 +3504,7 @@
           {
             "t": "Etosha",
             "a": [
-              "transfer|Trasferimento a Etosha||Etosha",
+              "transfer|Trasferimento a Etosha|Circa 3 ore e mezza fino all'ingresso di Von Lindequist (Namutoni).|Etosha",
               "alloggio|Lodge||Etosha"
             ]
           },
@@ -3434,44 +3515,52 @@
             ]
           },
           {
-            "t": "Etosha",
+            "t": "Attraverso Etosha",
             "a": [
-              "attivita|Pozze notturne illuminate||Etosha"
+              "attivita|Safari da est a ovest con sosta alle pozze||Etosha",
+              "alloggio|Lodge vicino a Okaukuejo||Etosha"
             ]
           },
           {
-            "t": "Kaokoland",
+            "t": "Opuwo",
             "a": [
-              "transfer|Trasferimento a Opuwo||Kaokoland",
+              "transfer|Da Etosha a Opuwo|Circa 4 ore e mezza dall'uscita di Galton Gate o Andersson.|Kaokoland",
               "alloggio|Lodge a Opuwo||Kaokoland"
             ]
           },
           {
-            "t": "Kaokoland",
+            "t": "Epupa",
             "a": [
-              "attivita|Villaggio himba con guida locale||Kaokoland"
+              "transfer|Da Opuwo a Epupa|Circa 3 ore (180 km) su sterrato.|Epupa",
+              "alloggio|Campo o lodge sul fiume Kunene||Epupa",
+              "attivita|Cascate di Epupa al tramonto||Epupa"
             ]
           },
           {
-            "t": "Kaokoland",
+            "t": "Epupa e gli Himba",
             "a": [
-              "attivita|Cascate di Epupa||Epupa"
+              "attivita|Villaggio himba con guida locale|Visita rispettosa con guida del posto, non in autonomia.|Epupa"
             ]
           },
           {
-            "t": "Windhoek",
+            "t": "Verso sud",
             "a": [
-              "transfer|Rientro a Windhoek||Windhoek",
-              "alloggio|Guesthouse||Windhoek"
+              "transfer|Da Epupa a Kamanjab|Giornata lunga: circa 6 ore (Opuwo e poi asfalto).|Kamanjab",
+              "alloggio|Lodge a Kamanjab||Kamanjab"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Da Kamanjab circa 5 ore e mezza fino all'aeroporto di Windhoek: volo serale.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Il Kaokoland è remoto: 4x4 con due ruote di scorta, scorte d'acqua e carburante pieno a Opuwo.",
+          "Periodo migliore maggio-ottobre (secco, animali alle pozze di Etosha). Da dicembre a marzo piogge al nord e caldo forte.",
+          "Molte strade sono sterrate: massimo 80 km/h, mai guidare di notte, serbatoio pieno a ogni distributore. Niente voli diretti dall'Italia (via Francoforte, Doha, Addis Abeba o Johannesburg)."
         ]
       }
     ],
@@ -3607,7 +3696,7 @@
           {
             "t": "Arrivo a Nosy Be",
             "a": [
-              "volo|Volo per Nosy Be|Voli diretti stagionali dall'Italia.|",
+              "volo|Volo per Nosy Be|Voli diretti stagionali dall'Italia (circa 9-10 ore); fuori stagione via Antananarivo o con scalo.|",
               "alloggio|Resort sul mare||Nosy Be"
             ]
           },
@@ -3650,7 +3739,7 @@
           {
             "t": "Squali balena",
             "a": [
-              "traghetto|Squali balena (ottobre-dicembre) o delfini||Nosy Be"
+              "traghetto|Squali balena (ottobre-dicembre) o delfini|Squali balena soprattutto da ottobre a dicembre, con operatori che rispettano le regole di avvicinamento.|Nosy Be"
             ]
           },
           {
@@ -3665,6 +3754,10 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore aprile-novembre (secco). Da gennaio a marzo piogge forti e rischio cicloni.",
+          "Escursioni in barca veloce: mare più mosso con il vento di luglio-agosto."
         ]
       },
       {
@@ -3676,14 +3769,14 @@
           {
             "t": "Arrivo ad Antananarivo",
             "a": [
-              "volo|Volo per Antananarivo||",
+              "volo|Volo per Antananarivo|Niente diretti dall'Italia: via Parigi, Istanbul, Addis Abeba o Nairobi.|",
               "alloggio|Hotel ad Antananarivo||Antananarivo"
             ]
           },
           {
             "t": "Andasibe",
             "a": [
-              "transfer|Trasferimento ad Andasibe||Andasibe",
+              "transfer|Trasferimento ad Andasibe|Circa 3 ore e mezza-4 ore (145 km).|Andasibe",
               "alloggio|Lodge nella foresta||Andasibe",
               "attivita|Escursione notturna||Andasibe"
             ]
@@ -3697,7 +3790,7 @@
           {
             "t": "Antsirabe",
             "a": [
-              "transfer|Trasferimento ad Antsirabe||Antsirabe",
+              "transfer|Trasferimento ad Antsirabe|Giornata lunga: si ripassa da Antananarivo, circa 6-7 ore.|Antsirabe",
               "alloggio|Hotel coloniale||Antsirabe",
               "attivita|Pousse-pousse e laboratori artigiani||Antsirabe"
             ]
@@ -3705,7 +3798,7 @@
           {
             "t": "Ranomafana",
             "a": [
-              "transfer|Trasferimento a Ranomafana||Ranomafana",
+              "transfer|Trasferimento a Ranomafana|Circa 6 ore, con sosta ad Ambositra (artigianato del legno).|Ranomafana",
               "alloggio|Lodge||Ranomafana"
             ]
           },
@@ -3718,7 +3811,7 @@
           {
             "t": "Isalo",
             "a": [
-              "transfer|Attraverso l'altopiano e Ambalavao||Isalo",
+              "transfer|Attraverso l'altopiano e Ambalavao|La tappa più lunga, circa 7-8 ore: soste a Fianarantsoa e nel parco di Anja per i lemuri catta.|Isalo",
               "alloggio|Lodge a Isalo||Isalo"
             ]
           },
@@ -3731,7 +3824,7 @@
           {
             "t": "Ifaty",
             "a": [
-              "transfer|Trasferimento a Tulear e Ifaty||Ifaty",
+              "transfer|Trasferimento a Tulear e Ifaty|Circa 4 ore e mezza fino a Toliara, poi 1 ora di pista sabbiosa fino a Ifaty.|Ifaty",
               "alloggio|Resort sul mare||Ifaty"
             ]
           },
@@ -3756,7 +3849,7 @@
           {
             "t": "Antananarivo",
             "a": [
-              "volo|Volo per Antananarivo||Antananarivo",
+              "volo|Volo per Antananarivo|Toliara-Antananarivo circa 1 ora e 15, volo interno.|Antananarivo",
               "alloggio|Hotel||Antananarivo"
             ]
           },
@@ -3767,12 +3860,17 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Strade lente e con buche: le tappe della RN7 sono di 6-8 ore, sempre con autista e senza guidare di notte.",
+          "Stagione migliore aprile-novembre (secco). Da gennaio a marzo piogge forti e rischio cicloni.",
+          "I voli interni (Tsaradia) cambiano spesso orario: lasciare margine prima del volo intercontinentale."
         ]
       },
       {
         "title": "Baobab, Tsingy e Nosy Be",
         "days": 13,
-        "route": "Antananarivo (1) → Morondava (2) → Tsingy di Bemaraha (2) → Morondava (1) → Nosy Be (7)",
+        "route": "Antananarivo (1) → Morondava (1) → Tsingy di Bemaraha (2) → Morondava (1) → Nosy Be (7)",
         "description": "L'ovest selvaggio e il mare del nord, da maggio a novembre.",
         "plan": [
           {
@@ -3785,7 +3883,7 @@
           {
             "t": "Morondava",
             "a": [
-              "volo|Volo per Morondava||Morondava",
+              "volo|Volo per Morondava|Antananarivo-Morondava circa 1 ora, volo interno.|Morondava",
               "alloggio|Hotel sul mare||Morondava",
               "attivita|Viale dei Baobab al tramonto||Morondava"
             ]
@@ -3793,7 +3891,7 @@
           {
             "t": "Verso i Tsingy",
             "a": [
-              "transfer|Pista verso Bekopaka e traghetti fluviali||Bekopaka",
+              "transfer|Pista verso Bekopaka e traghetti fluviali|Circa 8-10 ore di pista in 4x4 con due traghetti fluviali.|Bekopaka",
               "alloggio|Lodge vicino ai Tsingy||Bekopaka"
             ]
           },
@@ -3806,14 +3904,14 @@
           {
             "t": "Morondava",
             "a": [
-              "transfer|Rientro a Morondava con la foresta di Kirindy||Morondava",
+              "transfer|Rientro a Morondava con la foresta di Kirindy|Altre 8-10 ore di pista, con la sosta nella foresta di Kirindy.|Morondava",
               "alloggio|Hotel||Morondava"
             ]
           },
           {
             "t": "Nosy Be",
             "a": [
-              "volo|Volo per Nosy Be via Antananarivo||Nosy Be",
+              "volo|Volo per Nosy Be via Antananarivo|Morondava-Antananarivo-Nosy Be con i voli interni: verificare i giorni operativi.|Nosy Be",
               "alloggio|Resort sul mare||Nosy Be"
             ]
           },
@@ -3856,9 +3954,14 @@
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo di rientro||"
+              "volo|Volo di rientro|Volo diretto stagionale per l'Italia o via Antananarivo.|"
             ]
           }
+        ],
+        "notes": [
+          "I Tsingy di Bemaraha si raggiungono solo nella stagione secca (circa maggio-novembre): con le piogge la pista è chiusa.",
+          "Le giornate di pista sono molto faticose: adatto a clienti abituati ai viaggi avventurosi.",
+          "I voli interni (Tsaradia) cambiano spesso orario: lasciare margine prima del volo intercontinentale."
         ]
       }
     ],
@@ -3975,20 +4078,20 @@
       {
         "title": "Viaggio di nozze",
         "days": 11,
-        "route": "Resort su costa est o ovest (9 notti) con escursioni",
+        "route": "Resort sulla costa est o ovest (9), con escursioni",
         "description": "La formula più richiesta: resort con mezza pensione o all inclusive e qualche escursione.",
         "plan": [
           {
-            "t": "Arrivo a Mauritius",
+            "t": "Partenza dall'Italia",
             "a": [
-              "volo|Volo per Mauritius||",
-              "transfer|Transfer nel resort||Mauritius",
-              "alloggio|Resort sulla costa est o ovest|Est per lagune riparate, ovest per i tramonti.|Mauritius"
+              "volo|Volo per Mauritius|Volo notturno con scalo, arrivo la mattina dopo.|"
             ]
           },
           {
-            "t": "Mare",
+            "t": "Arrivo a Mauritius",
             "a": [
+              "transfer|Transfer nel resort|Circa 1 ora per la costa est, 1 ora e 15 per l'ovest.|Mauritius",
+              "alloggio|Resort sulla costa est o ovest||Mauritius",
               "attivita|Laguna e relax||Mauritius"
             ]
           },
@@ -4046,25 +4149,29 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore maggio-dicembre. Gennaio-marzo caldo umido e rischio cicloni. Da giugno ad agosto la costa est è ventosa: meglio nord o ovest.",
+          "Delfini a Tamarin: scegliere operatori che non inseguono i branchi; l'osservazione dalla barca è l'alternativa più rispettosa."
         ]
       },
       {
         "title": "Mauritius e Rodrigues",
         "days": 13,
-        "route": "Mauritius (8) → Rodrigues (4)",
+        "route": "Mauritius (7) → Rodrigues (4)",
         "description": "Per chi cerca anche un'isola autentica e tranquilla.",
         "plan": [
           {
-            "t": "Arrivo a Mauritius",
+            "t": "Partenza dall'Italia",
             "a": [
-              "volo|Volo per Mauritius||",
-              "alloggio|Resort a Mauritius||Mauritius"
+              "volo|Volo per Mauritius|Volo notturno con scalo, arrivo la mattina dopo.|"
             ]
           },
           {
-            "t": "Mare",
+            "t": "Arrivo a Mauritius",
             "a": [
-              "attivita|Relax||Mauritius"
+              "transfer|Transfer nel resort|Circa 1 ora.|Mauritius",
+              "alloggio|Resort a Mauritius||Mauritius"
             ]
           },
           {
@@ -4106,7 +4213,7 @@
           {
             "t": "Rodrigues",
             "a": [
-              "volo|Volo per Rodrigues||Rodrigues",
+              "volo|Volo per Rodrigues|Circa 1 ora e 30 con Air Mauritius, bagaglio con franchigia ridotta: verificare.|Rodrigues",
               "alloggio|Hotel o guesthouse||Rodrigues"
             ]
           },
@@ -4131,9 +4238,13 @@
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo via Mauritius per l'Italia||"
+              "volo|Volo via Mauritius per l'Italia|Volo del mattino per Mauritius e coincidenza serale per l'Europa: verificare che gli orari combacino.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore maggio-dicembre. Gennaio-marzo caldo umido e rischio cicloni. Da giugno ad agosto la costa est è ventosa: meglio nord o ovest.",
+          "Rodrigues è semplice e tranquilla: guesthouse e piccoli hotel, niente grandi resort."
         ]
       },
       {
@@ -4145,7 +4256,7 @@
           {
             "t": "Arrivo a Dubai",
             "a": [
-              "volo|Volo per Dubai||",
+              "volo|Volo per Dubai|Voli diretti per Dubai circa 6 ore.|",
               "alloggio|Hotel a Dubai||Dubai"
             ]
           },
@@ -4164,7 +4275,7 @@
           {
             "t": "Mauritius",
             "a": [
-              "volo|Volo per Mauritius||Mauritius",
+              "volo|Volo per Mauritius|Dubai-Mauritius circa 6 ore e mezza, volo diurno.|Mauritius",
               "alloggio|Resort||Mauritius"
             ]
           },
@@ -4213,9 +4324,13 @@
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo di rientro via Dubai||"
+              "volo|Volo di rientro via Dubai|Volo notturno per Dubai e coincidenza per l'Italia.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore maggio-dicembre. Gennaio-marzo caldo umido e rischio cicloni. Da giugno ad agosto la costa est è ventosa: meglio nord o ovest.",
+          "Dubai migliore da novembre a marzo: d'estate oltre 40 °C."
         ]
       }
     ],
@@ -4335,13 +4450,19 @@
       {
         "title": "Tre isole",
         "days": 12,
-        "route": "Mahé (3) → Praslin (4) → La Digue (3)",
+        "route": "Mahé (2) → Praslin (4) → La Digue (3) → Mahé (1)",
         "description": "La combinazione classica per conoscere le isole principali.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Mahé|Volo notturno con scalo, arrivo la mattina dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Mahé",
             "a": [
-              "volo|Volo per Mahé||",
+              "transfer|Transfer in hotel|Circa 30 minuti fino a Beau Vallon.|Mahé",
               "alloggio|Hotel a Mahé||Mahé",
               "attivita|Beau Vallon||Mahé"
             ]
@@ -4349,20 +4470,14 @@
           {
             "t": "Mahé",
             "a": [
-              "attivita|Victoria e mercato||Mahé",
-              "attivita|Anse Intendance||Mahé"
-            ]
-          },
-          {
-            "t": "Mahé",
-            "a": [
-              "attivita|Morne Seychellois e piantagione di tè||Mahé"
+              "attivita|Victoria e il mercato Sir Selwyn Clarke||Mahé",
+              "attivita|Morne Seychellois, piantagione di tè e Anse Intendance||Mahé"
             ]
           },
           {
             "t": "Praslin",
             "a": [
-              "traghetto|Catamarano per Praslin||Praslin",
+              "traghetto|Catamarano per Praslin|Cat Cocos, circa 1 ora; più corse al giorno.|Praslin",
               "alloggio|Hotel a Praslin||Praslin",
               "attivita|Anse Lazio||Praslin"
             ]
@@ -4388,7 +4503,7 @@
           {
             "t": "La Digue",
             "a": [
-              "traghetto|Traghetto per La Digue||La Digue",
+              "traghetto|Traghetto per La Digue|Circa 15 minuti da Praslin.|La Digue",
               "alloggio|Guesthouse a La Digue||La Digue",
               "attivita|Bici fino a Anse Source d'Argent||La Digue"
             ]
@@ -4406,9 +4521,10 @@
             ]
           },
           {
-            "t": "Mahé",
+            "t": "Ritorno a Mahé",
             "a": [
-              "traghetto|Rientro a Mahé||Mahé"
+              "traghetto|Traghetto per Mahé|La Digue-Praslin-Mahé circa 1 ora e 30 in tutto.|Mahé",
+              "alloggio|Hotel vicino all'aeroporto o a sud di Mahé||Mahé"
             ]
           },
           {
@@ -4417,6 +4533,11 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Mare più calmo ad aprile-maggio e ottobre-novembre. Da giugno a settembre alisei e alghe su alcune spiagge; da dicembre a marzo più caldo umido e piogge brevi.",
+          "Autorizzazione di viaggio online delle Seychelles da richiedere prima della partenza.",
+          "La Digue si gira in bici: Anse Source d'Argent è più bella con la bassa marea."
         ]
       },
       {
@@ -4428,14 +4549,14 @@
           {
             "t": "Arrivo a Mahé",
             "a": [
-              "volo|Volo per Mahé||",
+              "volo|Volo per Mahé|Volo notturno con scalo (Dubai, Doha, Addis Abeba o Istanbul), arrivo al mattino.|",
               "alloggio|Hotel a Mahé||Mahé"
             ]
           },
           {
             "t": "Isola privata",
             "a": [
-              "volo|Elicottero o volo per l'isola privata||Seychelles",
+              "volo|Elicottero o volo per l'isola privata|Elicottero o piccolo aereo secondo l'isola: tempi e bagagli da verificare con il resort.|Seychelles",
               "alloggio|Villa su isola privata||Seychelles"
             ]
           },
@@ -4487,6 +4608,10 @@
               "volo|Volo di rientro via Mahé||"
             ]
           }
+        ],
+        "notes": [
+          "Mare più calmo ad aprile-maggio e ottobre-novembre. Da giugno a settembre alisei e alghe su alcune spiagge; da dicembre a marzo più caldo umido e piogge brevi.",
+          "Autorizzazione di viaggio online delle Seychelles da richiedere prima della partenza."
         ]
       },
       {
@@ -4535,7 +4660,7 @@
           {
             "t": "Seychelles",
             "a": [
-              "volo|Volo per Mahé e catamarano per Praslin||Praslin",
+              "volo|Volo per Mahé e catamarano per Praslin|Mauritius-Mahé: pochi voli diretti a settimana, da verificare. L'ultimo catamarano per Praslin parte nel pomeriggio: se si arriva tardi, notte a Mahé.|Praslin",
               "alloggio|Hotel a Praslin||Praslin"
             ]
           },
@@ -4578,9 +4703,14 @@
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo di rientro via Mahé||"
+              "volo|Volo di rientro via Mahé|Praslin-Mahé in aereo (15 minuti) o catamarano, poi volo per l'Italia.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore maggio-dicembre. Gennaio-marzo caldo umido e rischio cicloni. Da giugno ad agosto la costa est è ventosa: meglio nord o ovest.",
+          "Mare più calmo ad aprile-maggio e ottobre-novembre. Da giugno a settembre alisei e alghe su alcune spiagge; da dicembre a marzo più caldo umido e piogge brevi.",
+          "Autorizzazione di viaggio online delle Seychelles da richiedere prima della partenza."
         ]
       }
     ],
@@ -4753,18 +4883,22 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Clima secco e ventilato quasi tutto l'anno; vento forte da dicembre a marzo (ottimo per il kite); qualche pioggia tra agosto e ottobre.",
+          "Pre-registrazione online (EASE) e tassa aeroportuale prima della partenza: da verificare."
         ]
       },
       {
         "title": "Mare e trekking",
         "days": 12,
-        "route": "Sal (5) → São Vicente (2) → Santo Antão (4)",
+        "route": "Sal (5) → São Vicente (2) → Santo Antão (3) → Sal (1)",
         "description": "Per chi vuole unire spiaggia, musica e montagne.",
         "plan": [
           {
             "t": "Arrivo a Sal",
             "a": [
-              "volo|Volo per Sal||",
+              "volo|Volo per Sal|Voli diretti dall'Italia circa 5 ore e mezza.|",
               "alloggio|Resort a Sal||Sal"
             ]
           },
@@ -4795,7 +4929,7 @@
           {
             "t": "São Vicente",
             "a": [
-              "volo|Volo per São Vicente||São Vicente",
+              "volo|Volo per São Vicente|Volo interno di circa 50 minuti: ritardi e cambi frequenti.|São Vicente",
               "alloggio|Hotel a Mindelo||São Vicente",
               "attivita|Mindelo e musica dal vivo||Mindelo"
             ]
@@ -4809,7 +4943,7 @@
           {
             "t": "Santo Antão",
             "a": [
-              "traghetto|Traghetto per Santo Antão||Santo Antão",
+              "traghetto|Traghetto per Santo Antão|Circa 1 ora da Mindelo a Porto Novo, più corse al giorno; poi circa 1 ora di strada fino a Paul.|Santo Antão",
               "alloggio|Guesthouse a Paul||Santo Antão"
             ]
           },
@@ -4826,17 +4960,24 @@
             ]
           },
           {
-            "t": "Santo Antão",
+            "t": "Ritorno a Sal",
             "a": [
-              "attivita|Cratere di Cova||Santo Antão"
+              "attivita|Cratere di Cova sulla strada per il porto||Santo Antão",
+              "traghetto|Traghetto per Mindelo e volo per Sal|Traghetto di circa 1 ora, poi volo interno.|Sal",
+              "alloggio|Hotel a Sal||Sal"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "traghetto|Traghetto per Mindelo e voli di rientro||"
+              "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "I voli interni sono poco affidabili: meglio una notte a Sal (o Boa Vista) prima del volo per l'Italia.",
+          "Clima secco e ventilato quasi tutto l'anno; vento forte da dicembre a marzo (ottimo per il kite); qualche pioggia tra agosto e ottobre.",
+          "Pre-registrazione online (EASE) e tassa aeroportuale prima della partenza: da verificare."
         ]
       },
       {
@@ -4861,7 +5002,7 @@
           {
             "t": "Fogo",
             "a": [
-              "volo|Volo per Fogo||Fogo",
+              "volo|Volo per Fogo|Praia-São Filipe circa 30 minuti in aereo, oppure traghetto di circa 4 ore; poi circa 1 ora di strada fino al cratere.|Fogo",
               "alloggio|Guesthouse a Chã das Caldeiras||Fogo"
             ]
           },
@@ -4874,7 +5015,7 @@
           {
             "t": "São Vicente",
             "a": [
-              "volo|Volo per São Vicente||São Vicente",
+              "volo|Volo per São Vicente|Spesso con scalo a Praia: verificare gli orari.|São Vicente",
               "alloggio|Hotel a Mindelo||Mindelo"
             ]
           },
@@ -4887,7 +5028,7 @@
           {
             "t": "Santo Antão",
             "a": [
-              "traghetto|Traghetto per Santo Antão||Santo Antão",
+              "traghetto|Traghetto per Santo Antão|Circa 1 ora da Mindelo a Porto Novo.|Santo Antão",
               "alloggio|Guesthouse||Santo Antão"
             ]
           },
@@ -4906,7 +5047,7 @@
           {
             "t": "Sal",
             "a": [
-              "volo|Volo per Sal||Sal",
+              "volo|Volo per Sal|Traghetto per Mindelo e volo interno per Sal.|Sal",
               "alloggio|Hotel a Sal||Sal"
             ]
           },
@@ -4916,6 +5057,11 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Voli interni e traghetti cambiano spesso orario: programma da confermare con il corrispondente locale.",
+          "Salita al Pico do Fogo: 5-6 ore andata e ritorno, con guida, partendo all'alba.",
+          "Pre-registrazione online (EASE) e tassa aeroportuale prima della partenza: da verificare."
         ]
       }
     ],
@@ -5064,7 +5210,7 @@
           {
             "t": "Galilea",
             "a": [
-              "transfer|Cesarea e Haifa con i giardini Bahá'í||Haifa",
+              "transfer|Cesarea e Haifa con i giardini Bahá'í|Tel Aviv-Cesarea-Haifa circa 1 ora e mezza di strada, poi 1 ora fino a Tiberiade.|Haifa",
               "alloggio|Hotel a Tiberiade||Tiberiade"
             ]
           },
@@ -5077,7 +5223,7 @@
           {
             "t": "Gerusalemme",
             "a": [
-              "transfer|Trasferimento a Gerusalemme lungo il Giordano||Gerusalemme",
+              "transfer|Trasferimento a Gerusalemme lungo il Giordano|Circa 2 ore e mezza lungo la valle del Giordano.|Gerusalemme",
               "alloggio|Hotel a Gerusalemme||Gerusalemme"
             ]
           },
@@ -5096,7 +5242,7 @@
           {
             "t": "Mar Morto",
             "a": [
-              "attivita|Masada e Ein Gedi||Masada",
+              "attivita|Masada e Ein Gedi|Da Gerusalemme circa 1 ora e mezza; la funivia di Masada sale in pochi minuti.|Masada",
               "alloggio|Hotel sul Mar Morto||Mar Morto",
               "attivita|Bagno nel Mar Morto||Mar Morto"
             ]
@@ -5104,10 +5250,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer a Tel Aviv||",
+              "transfer|Transfer a Tel Aviv|Circa 2 ore dal Mar Morto all'aeroporto di Tel Aviv.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Prima di proporre il viaggio verificare Viaggiare Sicuri: la situazione di sicurezza può cambiare in fretta.",
+          "Autorizzazione elettronica ETA-IL da richiedere online prima della partenza.",
+          "Shabbat dal venerdì sera al sabato sera: mezzi pubblici fermi e molti servizi chiusi. Periodo migliore marzo-maggio e ottobre-novembre."
         ]
       },
       {
@@ -5126,7 +5277,7 @@
           {
             "t": "Galilea",
             "a": [
-              "transfer|Cesarea e Haifa||Haifa",
+              "transfer|Cesarea e Haifa|Circa 1 ora e mezza fino a Haifa, poi 1 ora fino a Tiberiade.|Haifa",
               "alloggio|Hotel a Tiberiade||Tiberiade"
             ]
           },
@@ -5139,7 +5290,7 @@
           {
             "t": "Gerusalemme",
             "a": [
-              "transfer|Trasferimento a Gerusalemme||Gerusalemme",
+              "transfer|Trasferimento a Gerusalemme|Circa 2 ore e mezza.|Gerusalemme",
               "alloggio|Hotel||Gerusalemme"
             ]
           },
@@ -5158,14 +5309,14 @@
           {
             "t": "Eilat",
             "a": [
-              "transfer|Masada, Mar Morto e Negev fino a Eilat||Eilat",
+              "transfer|Masada, Mar Morto e Negev fino a Eilat|Giornata lunga: circa 5 ore di strada in tutto con le soste.|Eilat",
               "alloggio|Hotel a Eilat||Eilat"
             ]
           },
           {
             "t": "Petra",
             "a": [
-              "transfer|Frontiera di Aqaba e trasferimento a Petra||Petra",
+              "transfer|Frontiera di Aqaba e trasferimento a Petra|Valico Yitzhak Rabin-Wadi Araba (verificare orari e visto giordano), poi circa 2 ore fino a Petra.|Petra",
               "alloggio|Hotel a Petra||Petra"
             ]
           },
@@ -5178,7 +5329,7 @@
           {
             "t": "Amman",
             "a": [
-              "transfer|Trasferimento ad Amman con Madaba e Nebo||Amman",
+              "transfer|Trasferimento ad Amman con Madaba e Nebo|Circa 5-6 ore sulla Strada dei Re con le soste.|Amman",
               "alloggio|Hotel ad Amman||Amman"
             ]
           },
@@ -5188,6 +5339,11 @@
               "volo|Volo di rientro da Amman||"
             ]
           }
+        ],
+        "notes": [
+          "Prima di proporre il viaggio verificare Viaggiare Sicuri: la situazione di sicurezza può cambiare in fretta.",
+          "Autorizzazione elettronica ETA-IL da richiedere online prima della partenza.",
+          "Jordan Pass con almeno 3 notti in Giordania: qui sono 3, il visto è incluso solo se acquistato prima."
         ]
       },
       {
@@ -5212,7 +5368,7 @@
           {
             "t": "Gerusalemme",
             "a": [
-              "transfer|Trasferimento a Gerusalemme||Gerusalemme",
+              "transfer|Trasferimento a Gerusalemme|Circa 1 ora.|Gerusalemme",
               "alloggio|Hotel||Gerusalemme"
             ]
           },
@@ -5238,7 +5394,7 @@
           {
             "t": "Eilat",
             "a": [
-              "transfer|Negev e Makhtesh Ramon fino a Eilat||Eilat",
+              "transfer|Negev e Makhtesh Ramon fino a Eilat|Circa 3 ore e mezza con la sosta al Makhtesh Ramon.|Eilat",
               "alloggio|Hotel a Eilat||Eilat"
             ]
           },
@@ -5251,9 +5407,14 @@
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo di rientro da Eilat o Tel Aviv||"
+              "volo|Volo di rientro da Eilat o Tel Aviv|Dall'aeroporto Ramon (20 minuti da Eilat), oppure circa 4 ore e mezza di strada fino a Tel Aviv.|"
             ]
           }
+        ],
+        "notes": [
+          "Prima di proporre il viaggio verificare Viaggiare Sicuri: la situazione di sicurezza può cambiare in fretta.",
+          "Autorizzazione elettronica ETA-IL da richiedere online prima della partenza.",
+          "Shabbat dal venerdì sera al sabato sera: mezzi pubblici fermi e molti servizi chiusi. Periodo migliore marzo-maggio e ottobre-novembre."
         ]
       }
     ],

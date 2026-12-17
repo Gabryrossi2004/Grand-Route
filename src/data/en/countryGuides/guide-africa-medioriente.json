@@ -134,8 +134,8 @@
           {
             "t": "Arrival in Marrakech",
             "a": [
-              "volo|Flight to Marrakech|About 3 hours, low-cost options too.|",
-              "transfer|Transfer to the riad||Marrakech",
+              "volo|Flight to Marrakech|Direct flights from many Italian cities, about 3 hours.|",
+              "transfer|Transfer to the riad|About 20-30 minutes; inside the medina the last stretch is on foot with the riad's porters.|Marrakech",
               "alloggio|Riad in the medina||Marrakech",
               "attivita|Jemaa el-Fna Square at sunset||Marrakech"
             ]
@@ -151,7 +151,7 @@
           {
             "t": "Atlas or Essaouira",
             "a": [
-              "attivita|Ourika Valley and Berber villages, or Essaouira by the sea||Atlas"
+              "attivita|Ourika Valley and Berber villages, or Essaouira by the sea|Ourika is about 1 hour away; Essaouira 2.5-3 hours each way: a long day.|Atlas"
             ]
           },
           {
@@ -161,18 +161,22 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Best period March-May and September-November. July-August very hot inland; in winter cold nights in the desert and possible snow on the Tizi n'Tichka pass.",
+          "During Ramadan opening hours are shorter and many restaurants close during the day: check the dates."
         ]
       },
       {
         "title": "Imperial cities and the desert",
         "days": 10,
-        "route": "Casablanca (1) → Rabat → Chefchaouen (1) → Fez (2) → Merzouga (1 in the desert) → Dadès (1) → Ouarzazate (1) → Marrakech (2)",
+        "route": "Casablanca (1) → Rabat → Chefchaouen (1) → Fez (2) → Merzouga, desert camp (1) → Dadès (1) → Ouarzazate (1) → Marrakech (2)",
         "description": "The grand tour of Morocco by car with driver, from October to May.",
         "plan": [
           {
             "t": "Arrival in Casablanca",
             "a": [
-              "volo|Flight to Casablanca||",
+              "volo|Flight to Casablanca|Direct flights from Italy, about 3 hours. Return from Marrakech (open-jaw flight).|",
               "attivita|Hassan II Mosque||Casablanca",
               "alloggio|Hotel in Casablanca||Casablanca"
             ]
@@ -181,7 +185,7 @@
             "t": "Rabat and Chefchaouen",
             "a": [
               "attivita|Rabat: Kasbah of the Udayas and Hassan Tower||Rabat",
-              "transfer|Transfer to Chefchaouen||Chefchaouen",
+              "transfer|Transfer to Chefchaouen|Casablanca-Rabat about 1h15; Rabat-Chefchaouen about 4 hours.|Chefchaouen",
               "alloggio|Riad in the blue town||Chefchaouen"
             ]
           },
@@ -189,7 +193,7 @@
             "t": "To Fez",
             "a": [
               "attivita|Walk through the blue town||Chefchaouen",
-              "transfer|Transfer to Fez via Volubilis||Fez",
+              "transfer|Transfer to Fez via Volubilis|About 4.5 hours including the stop at the Roman ruins of Volubilis.|Fez",
               "alloggio|Riad in the medina||Fez"
             ]
           },
@@ -202,7 +206,7 @@
           {
             "t": "To the desert",
             "a": [
-              "transfer|Across the Middle Atlas and the cedar forest||Merzouga",
+              "transfer|Across the Middle Atlas and the cedar forest|The longest leg: about 470 km, 7-8 hours with stops at Ifrane, Azrou and the Ziz valley.|Merzouga",
               "attivita|Camels at sunset among the Erg Chebbi dunes||Merzouga",
               "alloggio|Tented camp in the desert||Merzouga"
             ]
@@ -211,7 +215,7 @@
             "t": "Todra and Dadès Gorges",
             "a": [
               "attivita|Sunrise over the dunes||Merzouga",
-              "attivita|Todra Gorge||Todra",
+              "attivita|Todra Gorge|About 3.5 hours from Merzouga; then about 1 hour to the Dadès valley.|Todra",
               "alloggio|Hotel in the Dadès Valley||Dadès"
             ]
           },
@@ -219,14 +223,14 @@
             "t": "Ouarzazate",
             "a": [
               "attivita|Valley of Roses and kasbahs||Dadès",
-              "attivita|Ksar of Aït Ben Haddou||Ouarzazate",
+              "attivita|Ksar of Aït Ben Haddou|Dadès-Ouarzazate about 2 hours; Aït Ben Haddou is 30 km from Ouarzazate.|Ouarzazate",
               "alloggio|Hotel in Ouarzazate||Ouarzazate"
             ]
           },
           {
             "t": "To Marrakech",
             "a": [
-              "transfer|Tizi n'Tichka Pass||Marrakech",
+              "transfer|Tizi n'Tichka Pass|About 4 hours (200 km) over the 2,260 m pass, with many bends.|Marrakech",
               "alloggio|Riad in Marrakech||Marrakech",
               "attivita|Jemaa el-Fna in the evening||Marrakech"
             ]
@@ -240,16 +244,21 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||Marrakech",
+              "transfer|Transfer to the airport|About 20-30 minutes from the medina.|Marrakech",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Fez-Merzouga is long (7-8 hours): tour operators do it in one day with stops; for a slower pace add a night in Midelt or Ifrane.",
+          "Best period March-May and September-November. July-August very hot inland; in winter cold nights in the desert and possible snow on the Tizi n'Tichka pass.",
+          "During Ramadan opening hours are shorter and many restaurants close during the day: check the dates."
         ]
       },
       {
         "title": "Marrakech, desert and sea",
         "days": 8,
-        "route": "Marrakech (3) → Zagora or Merzouga desert (2) → Essaouira (2)",
+        "route": "Marrakech (3) → Zagora desert (1) → Marrakech (1) → Essaouira (2)",
         "description": "Ideal for couples: city, dunes and ocean in one week.",
         "plan": [
           {
@@ -275,7 +284,7 @@
           {
             "t": "To the desert",
             "a": [
-              "transfer|Tizi n'Tichka and Aït Ben Haddou||Ouarzazate",
+              "transfer|Tizi n'Tichka and Aït Ben Haddou|About 7 hours to Zagora (360 km) with stops at Aït Ben Haddou and Ouarzazate.|Ouarzazate",
               "attivita|Camels at sunset||Zagora",
               "alloggio|Desert camp||Zagora"
             ]
@@ -283,14 +292,14 @@
           {
             "t": "Desert",
             "a": [
-              "attivita|Sunrise over the dunes and return towards Marrakech||Zagora",
+              "attivita|Sunrise over the dunes and return towards Marrakech|Back to Marrakech the same day, about 7 hours.|Zagora",
               "alloggio|Riad in Marrakech||Marrakech"
             ]
           },
           {
             "t": "Essaouira",
             "a": [
-              "transfer|Transfer to Essaouira||Essaouira",
+              "transfer|Transfer to Essaouira|About 2.5-3 hours (190 km).|Essaouira",
               "alloggio|Seafront riad||Essaouira",
               "attivita|Medina and fishing harbour||Essaouira"
             ]
@@ -304,10 +313,15 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to Marrakech airport||Marrakech",
+              "transfer|Transfer to Marrakech airport|About 3 hours to Marrakech airport; there are few direct flights from Essaouira.|Marrakech",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Zagora is the closest desert to Marrakech (small dunes, but reachable in 2 days). The big dunes of Merzouga need at least 3 days there and back.",
+          "Essaouira is windy all year and the ocean is cool even in summer.",
+          "Best period March-May and September-November. July-August very hot inland; in winter cold nights in the desert and possible snow on the Tizi n'Tichka pass."
         ]
       }
     ],
@@ -805,7 +819,7 @@
             "t": "Arrival in Tunisia",
             "a": [
               "volo|Flight to Enfidha or Djerba|About 1 hour 30 minutes.|",
-              "transfer|Transfer to the hotel||Hammamet",
+              "transfer|Transfer to the hotel|From Enfidha about 45 minutes to Hammamet; from Djerba-Zarzis about 20-30 minutes to the hotel area.|Hammamet",
               "alloggio|Resort with thalassotherapy centre||Hammamet"
             ]
           },
@@ -830,7 +844,7 @@
           {
             "t": "Excursion",
             "a": [
-              "attivita|Kairouan and El Jem in a day||El Jem"
+              "attivita|Kairouan and El Jem in a day|Day trip: about 5 hours by coach in total.|El Jem"
             ]
           },
           {
@@ -842,7 +856,7 @@
           {
             "t": "Sidi Bou Saïd",
             "a": [
-              "attivita|Sidi Bou Saïd and Carthage||Sidi Bou Saïd"
+              "attivita|Sidi Bou Saïd and Carthage|About 1h15 each way from Hammamet.|Sidi Bou Saïd"
             ]
           },
           {
@@ -852,6 +866,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Sea from June to September; May and October are mild, thalasso works well in winter too. Djerba is warmer and drier than Hammamet.",
+          "From Djerba the excursions change: Matmata, Tataouine and the ksour instead of Kairouan and Carthage."
         ]
       },
       {
@@ -872,7 +890,7 @@
             "t": "El Jem and Matmata",
             "a": [
               "attivita|El Jem Amphitheatre||El Jem",
-              "transfer|Transfer to Matmata||Matmata",
+              "transfer|Transfer to Matmata|Tunis-El Jem about 2.5 hours; El Jem-Matmata about 3 hours.|Matmata",
               "alloggio|Troglodyte hotel||Matmata",
               "attivita|Berber houses carved into the rock||Matmata"
             ]
@@ -880,7 +898,7 @@
           {
             "t": "Douz",
             "a": [
-              "transfer|Transfer to Douz, gateway to the Sahara||Douz",
+              "transfer|Transfer to Douz, gateway to the Sahara|About 1.5 hours (100 km).|Douz",
               "alloggio|Hotel or desert camp||Douz",
               "attivita|Camels among the dunes at sunset||Douz"
             ]
@@ -888,7 +906,7 @@
           {
             "t": "Chott el-Jerid and Tozeur",
             "a": [
-              "transfer|Across the Chott el-Jerid salt lake||Tozeur",
+              "transfer|Across the Chott el-Jerid salt lake|About 2 hours on the road across the salt lake.|Tozeur",
               "alloggio|Hotel in Tozeur||Tozeur",
               "attivita|Brick medina and palm grove||Tozeur"
             ]
@@ -902,7 +920,7 @@
           {
             "t": "Kairouan",
             "a": [
-              "transfer|Transfer to Kairouan||Kairouan",
+              "transfer|Transfer to Kairouan|About 4.5 hours (300 km).|Kairouan",
               "alloggio|Hotel in Kairouan||Kairouan",
               "attivita|Great Mosque and Aghlabid Basins||Kairouan"
             ]
@@ -910,30 +928,34 @@
           {
             "t": "Hammamet",
             "a": [
-              "transfer|Transfer to Hammamet||Hammamet",
+              "transfer|Transfer to Hammamet|About 1.5 hours.|Hammamet",
               "alloggio|Seafront hotel||Hammamet"
             ]
           },
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|From Hammamet about 45 minutes to Enfidha or 1 hour to Tunis.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Avoid the south from June to August (over 40 °C): best period October-April. The Sahara festival in Douz is usually held in December.",
+          "Chebika and Tamerza are close to the Algerian border: check the Italian foreign ministry's travel advice (Viaggiare Sicuri) before confirming."
         ]
       },
       {
         "title": "Tunis and Carthage",
         "days": 5,
-        "route": "Tunis (2) → Carthage and Sidi Bou Saïd (1) → Bizerte (1)",
+        "route": "Tunis or Sidi Bou Saïd (4), with Carthage and Bizerte as day trips",
         "description": "The medina, the Bardo Museum and the white and blue villages by the sea.",
         "plan": [
           {
             "t": "Arrival in Tunis",
             "a": [
               "volo|Flight to Tunis||",
-              "alloggio|Hotel in Tunis or Gammarth||Tunis",
+              "alloggio|Hotel in Sidi Bou Saïd, Gammarth or the Tunis medina|One base for the whole trip: Sidi Bou Saïd and Carthage are 20-30 minutes from the centre.|Tunis",
               "attivita|Tunis medina and souks||Tunis"
             ]
           },
@@ -948,24 +970,27 @@
             "a": [
               "attivita|Antonine Baths and Punic ports||Carthage",
               "attivita|White and blue Sidi Bou Saïd||Sidi Bou Saïd",
-              "alloggio|Hotel in Sidi Bou Saïd||Sidi Bou Saïd"
+              "info|Back to the hotel|TGM local train or taxi, about 20-30 minutes.|Sidi Bou Saïd"
             ]
           },
           {
-            "t": "Bizerte",
+            "t": "Bizerte day trip",
             "a": [
-              "transfer|Transfer to Bizerte||Bizerte",
-              "alloggio|Hotel in Bizerte||Bizerte",
+              "transfer|Day trip to Bizerte|About 1 hour each way; back in the evening.|Bizerte",
+              "attivita|Fish lunch at the old port||Bizerte",
               "attivita|Old port and Kasbah||Bizerte"
             ]
           },
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 20-30 minutes to Tunis-Carthage.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "A year-round city break; July-August are hot. The Bardo Museum is closed on Mondays: check opening hours."
         ]
       }
     ],
@@ -1120,7 +1145,7 @@
           {
             "t": "Arrival in Amman",
             "a": [
-              "volo|Flight from Italy||",
+              "volo|Flight from Italy|Direct flights from Italy about 3.5-4 hours.|",
               "info|Jordan Pass: visa and entry fees included||",
               "alloggio|Hotel in Amman||Amman"
             ]
@@ -1138,7 +1163,8 @@
               "attivita|Madaba and the mosaic map||Madaba",
               "attivita|Mount Nebo||Nebo",
               "attivita|Kerak Castle||Kerak",
-              "alloggio|Hotel in Petra||Petra"
+              "alloggio|Hotel in Petra||Petra",
+              "info|King's Highway|Amman-Petra on the scenic road: about 5-6 hours with stops. The Desert Highway would take 3 hours.|"
             ]
           },
           {
@@ -1152,7 +1178,7 @@
             "t": "Wadi Rum",
             "a": [
               "attivita|Little Petra at Siq al-Barid||Beidha",
-              "transfer|Transfer to Wadi Rum||Wadi Rum",
+              "transfer|Transfer to Wadi Rum|About 1h45 from Petra.|Wadi Rum",
               "attivita|Jeep among the red dunes and sunset||Wadi Rum",
               "alloggio|Tented camp with Bedouin dinner||Wadi Rum"
             ]
@@ -1160,7 +1186,7 @@
           {
             "t": "Dead Sea",
             "a": [
-              "transfer|Transfer to the Dead Sea||Dead Sea",
+              "transfer|Transfer to the Dead Sea|About 4 hours (320 km) from Wadi Rum.|Dead Sea",
               "alloggio|Dead Sea resort||Dead Sea",
               "attivita|Floating and mud treatments||Dead Sea"
             ]
@@ -1175,10 +1201,15 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 1 hour from the Dead Sea to Amman airport.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Jordan Pass: includes the visa and Petra entry if bought before arrival and with at least 3 nights in the country.",
+          "Best period March-May and September-November. Summer is very hot in Petra and Wadi Rum; in winter Amman and Petra are cold, sometimes rainy.",
+          "Regional situation: check the Italian foreign ministry's travel advice (Viaggiare Sicuri) before confirming."
         ]
       },
       {
@@ -1203,7 +1234,7 @@
           {
             "t": "Petra",
             "a": [
-              "transfer|King's Highway with Madaba and Nebo||Petra",
+              "transfer|King's Highway with Madaba and Nebo|About 5-6 hours with stops at Madaba and Mount Nebo.|Petra",
               "alloggio|Hotel in Petra||Petra"
             ]
           },
@@ -1223,7 +1254,7 @@
           {
             "t": "Aqaba",
             "a": [
-              "transfer|Transfer to Aqaba||Aqaba",
+              "transfer|Transfer to Aqaba|About 1 hour from Wadi Rum.|Aqaba",
               "alloggio|Red Sea resort||Aqaba"
             ]
           },
@@ -1248,68 +1279,79 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|From Aqaba about 4 hours to Amman airport, or a flight from Aqaba airport if available.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Aqaba's Red Sea is swimmable almost all year: from November to March water around 21-22 °C and cool evenings.",
+          "Jordan Pass: visa and Petra included with at least 3 nights in the country, bought before arrival.",
+          "Regional situation: check the Italian foreign ministry's travel advice (Viaggiare Sicuri) before confirming."
         ]
       },
       {
         "title": "Trekking to Petra",
         "days": 7,
-        "route": "Amman (1) → Dana (2) → trek towards Petra (2) → Wadi Rum (1)",
+        "route": "Amman (1) → Dana (1) → Feynan (1) → Petra (2) → Wadi Rum (1)",
         "description": "The finest stretch of the Jordan Trail: from the Dana reserve you enter Petra by the back door.",
         "plan": [
           {
             "t": "Arrival in Amman",
             "a": [
-              "volo|Flight from Italy||",
+              "volo|Flight from Italy|Direct flights about 3.5-4 hours.|",
               "alloggio|Hotel in Amman||Amman"
             ]
           },
           {
             "t": "Dana",
             "a": [
-              "transfer|Transfer to the Dana reserve||Dana",
-              "alloggio|Feynan Ecolodge or Dana Guest House||Dana",
-              "attivita|Ottoman village of Dana||Dana"
+              "transfer|Transfer to the Dana reserve|About 3 hours on the Desert Highway.|Dana",
+              "attivita|Ottoman village of Dana and canyon-rim trail||Dana",
+              "alloggio|Dana Guest House or a hotel in the village||Dana"
             ]
           },
           {
-            "t": "Dana",
+            "t": "Dana to Feynan on foot",
             "a": [
-              "attivita|Wadi Dana down to Feynan||Dana"
+              "attivita|Wadi Dana trek|About 14 km downhill, 5-6 hours, with a reserve guide. Luggage moved by car.|Dana",
+              "alloggio|Feynan Ecolodge|Candle-lit desert lodge, vegetarian dinner.|Feynan"
             ]
           },
           {
-            "t": "Trek towards Petra",
+            "t": "Little Petra to the Monastery",
             "a": [
-              "attivita|Jordan Trail stage towards Little Petra||Jordan Trail",
-              "alloggio|Desert camp||Jordan Trail"
+              "transfer|Transfer to Little Petra|About 2-3 hours by road: times to be checked with the local partner.|Beida",
+              "attivita|Little Petra to the Monastery trail|About 3-4 hours on foot, then down into the Nabataean city.|Petra",
+              "alloggio|Hotel in Wadi Musa||Petra"
             ]
           },
           {
             "t": "Petra",
             "a": [
-              "attivita|Enter Petra via the Monastery||Petra",
-              "alloggio|Hotel in Petra||Petra"
+              "attivita|Siq, Treasury and High Place of Sacrifice||Petra"
             ]
           },
           {
             "t": "Wadi Rum",
             "a": [
-              "transfer|Transfer to Wadi Rum||Wadi Rum",
-              "alloggio|Camp||Wadi Rum",
-              "attivita|Jebel Burdah||Wadi Rum"
+              "transfer|Transfer to Wadi Rum|About 1h45.|Wadi Rum",
+              "attivita|Jeep and hike to the Jebel Burdah arch||Wadi Rum",
+              "alloggio|Tented camp||Wadi Rum"
             ]
           },
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to Aqaba or Amman||",
+              "transfer|Transfer to the airport|Aqaba about 1 hour, Amman about 4 hours.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Trek from March to May or September to November: too hot in summer, possible rain and cold in Dana in winter.",
+          "The full Dana-Petra section of the Jordan Trail takes 4-5 days with camps: this is a short version with the two best walks.",
+          "Jordan Pass: visa and Petra included with at least 3 nights in the country."
         ]
       }
     ],
@@ -1414,13 +1456,13 @@
       {
         "title": "Dubai and Abu Dhabi",
         "days": 6,
-        "route": "Dubai (4) → Abu Dhabi (1–2)",
+        "route": "Dubai (4) → Abu Dhabi (1)",
         "description": "City, desert and culture, also ideal for families from November to March.",
         "plan": [
           {
             "t": "Arrival in Dubai",
             "a": [
-              "volo|Flight from Italy||",
+              "volo|Flight from Italy|Direct flights from Italy about 6 hours; return from Abu Dhabi.|",
               "alloggio|Hotel in Downtown or Dubai Marina||Dubai",
               "attivita|Dubai Mall and the dancing fountains||Dubai"
             ]
@@ -1450,7 +1492,7 @@
           {
             "t": "Abu Dhabi",
             "a": [
-              "transfer|Transfer to Abu Dhabi||Abu Dhabi",
+              "transfer|Transfer to Abu Dhabi|About 1.5 hours by car (140 km).|Abu Dhabi",
               "alloggio|Hotel in Abu Dhabi||Abu Dhabi",
               "attivita|Sheikh Zayed Grand Mosque||Abu Dhabi",
               "attivita|Louvre Abu Dhabi||Abu Dhabi"
@@ -1460,16 +1502,20 @@
             "t": "Departure",
             "a": [
               "attivita|Ferrari World or Qasr Al Watan||Abu Dhabi",
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 30-40 minutes to Abu Dhabi airport.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Best period November-March; from June to September over 40 °C (little sightseeing outdoors). During Ramadan opening hours are shorter.",
+          "Sheikh Zayed Grand Mosque: free online booking and clothes covering arms and legs; closed on Friday mornings."
         ]
       },
       {
         "title": "Stopover",
         "days": 3,
-        "route": "Dubai (2–3) on the way to the Maldives, the Indian Ocean or Asia",
+        "route": "Dubai (2) on the way to the Maldives, the Indian Ocean or Asia",
         "description": "A very popular formula with the Gulf airlines' flights.",
         "plan": [
           {
@@ -1494,6 +1540,10 @@
               "volo|Onward flight||"
             ]
           }
+        ],
+        "notes": [
+          "The stopover is booked with the flight (Emirates and flydubai): a 2-night stop is better than 1, so as not to lose a full day.",
+          "Best period November-March; from June to September over 40 °C (little sightseeing outdoors). During Ramadan opening hours are shorter."
         ]
       },
       {
@@ -1525,7 +1575,7 @@
           {
             "t": "Maldives",
             "a": [
-              "volo|Flight to Malé and seaplane||Maldives",
+              "volo|Flight to Malé and seaplane|Dubai-Malé about 4.5 hours. Seaplanes only fly by day: the flight must land by mid-afternoon, otherwise a night in Malé.|Maldives",
               "alloggio|Overwater villa||Maldives"
             ]
           },
@@ -1544,7 +1594,7 @@
           {
             "t": "Maldives",
             "a": [
-              "traghetto|Manta ray excursion||Maldives"
+              "traghetto|Manta ray excursion|Manta rays are seen mostly from May to November (Baa atoll): ask the resort.|Maldives"
             ]
           },
           {
@@ -1568,9 +1618,13 @@
           {
             "t": "Departure",
             "a": [
-              "volo|Return flight via Dubai||"
+              "volo|Return flight via Dubai|Malé-Dubai and connection to Italy: check the times, often with a wait in Dubai.|"
             ]
           }
+        ],
+        "notes": [
+          "Maldives: dry season from December to April; from May to October more rain and wind, but lower prices.",
+          "Best period November-March; from June to September over 40 °C (little sightseeing outdoors). During Ramadan opening hours are shorter."
         ]
       }
     ],
@@ -1716,7 +1770,7 @@
           {
             "t": "Arrival in Muscat",
             "a": [
-              "volo|Flight from Italy||",
+              "volo|Flight from Italy|No year-round direct flights from Italy: via Doha, Dubai, Istanbul or seasonal flights.|",
               "alloggio|Hotel in Muscat||Muscat",
               "attivita|Mutrah Corniche||Muscat"
             ]
@@ -1731,7 +1785,7 @@
           {
             "t": "Nizwa",
             "a": [
-              "transfer|Transfer to Nizwa||Nizwa",
+              "transfer|Transfer to Nizwa|About 1h45 (165 km).|Nizwa",
               "alloggio|Hotel in Nizwa||Nizwa",
               "attivita|Nizwa Fort and souk||Nizwa"
             ]
@@ -1740,13 +1794,14 @@
             "t": "Jebel Akhdar",
             "a": [
               "attivita|Terraced villages of Jebel Akhdar||Jebel Akhdar",
-              "attivita|Bahla Fort and Jabrin Castle||Bahla"
+              "attivita|Bahla Fort and Jabrin Castle||Bahla",
+              "info|Road to Jebel Akhdar|4x4 only, with a police check at the foot of the mountain: about 1 hour from Nizwa.|Jebel Akhdar"
             ]
           },
           {
             "t": "Wahiba Sands",
             "a": [
-              "transfer|Wadi Bani Khalid and Wahiba Sands||Wahiba",
+              "transfer|Wadi Bani Khalid and Wahiba Sands|About 3.5 hours with the stop at Wadi Bani Khalid; last km in the sand by 4x4.|Wahiba",
               "alloggio|Desert camp||Wahiba",
               "attivita|Dunes at sunset||Wahiba"
             ]
@@ -1754,7 +1809,7 @@
           {
             "t": "Ras al-Jinz",
             "a": [
-              "transfer|Transfer to Sur||Sur",
+              "transfer|Transfer to Sur|About 2 hours to Sur; Ras al-Jinz is 45 minutes further.|Sur",
               "attivita|Sur dhow yard||Sur",
               "alloggio|Turtle reserve||Ras al-Jinz",
               "attivita|Turtles nesting at night||Ras al-Jinz"
@@ -1763,7 +1818,7 @@
           {
             "t": "To Muscat",
             "a": [
-              "attivita|Wadi Shab and Bimmah Sinkhole||Wadi Shab",
+              "attivita|Wadi Shab and Bimmah Sinkhole|Along the coast towards Muscat (about 3 hours' driving in all) with the wadi on foot.|Wadi Shab",
               "alloggio|Hotel in Muscat||Muscat"
             ]
           },
@@ -1776,10 +1831,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 30 minutes.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Best period October-April; from May to September very hot in the north. Online visa (eVisa) to be checked before departure.",
+          "Turtles at Ras al-Jinz all year, with more nesting from June to September and hatchings from September to November."
         ]
       },
       {
@@ -1791,7 +1850,7 @@
           {
             "t": "Arrival in Dubai",
             "a": [
-              "volo|Flight from Italy||",
+              "volo|Flight from Italy|Direct flights to Dubai about 6 hours; return from Muscat (open-jaw flight).|",
               "alloggio|Hotel in Dubai||Dubai"
             ]
           },
@@ -1810,7 +1869,7 @@
           {
             "t": "Musandam",
             "a": [
-              "transfer|Transfer to Khasab||Musandam",
+              "transfer|Transfer to Khasab|About 3 hours from Dubai with a border crossing (passport and Oman visa).|Musandam",
               "traghetto|Dhow cruise in the fjords with dolphins||Musandam",
               "alloggio|Hotel in Khasab||Musandam"
             ]
@@ -1818,7 +1877,7 @@
           {
             "t": "Muscat",
             "a": [
-              "volo|Flight to Muscat||Muscat",
+              "volo|Flight to Muscat|Khasab-Muscat about 1h15, few flights a week: check the days before fixing the programme.|Muscat",
               "alloggio|Hotel in Muscat||Muscat",
               "attivita|Mutrah souk||Muscat"
             ]
@@ -1832,7 +1891,7 @@
           {
             "t": "Nizwa",
             "a": [
-              "transfer|Transfer to Nizwa||Nizwa",
+              "transfer|Transfer to Nizwa|About 1h45.|Nizwa",
               "alloggio|Hotel in Nizwa||Nizwa",
               "attivita|Fort||Nizwa"
             ]
@@ -1846,17 +1905,21 @@
           {
             "t": "Wahiba",
             "a": [
-              "transfer|Wahiba Sands||Wahiba",
+              "transfer|Wahiba Sands|About 3 hours from Nizwa; last km by 4x4.|Wahiba",
               "alloggio|Desert camp||Wahiba"
             ]
           },
           {
             "t": "Departure",
             "a": [
-              "transfer|Return to Muscat||",
+              "transfer|Return to Muscat|About 3.5-4 hours to Muscat airport: evening flight.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "If the Khasab-Muscat flight does not fit, go back to Dubai and fly Dubai-Muscat (about 1 hour).",
+          "Best period October-April; from May to September very hot in the north. Online visa (eVisa) to be checked before departure."
         ]
       },
       {
@@ -1881,21 +1944,21 @@
           {
             "t": "Wahiba",
             "a": [
-              "transfer|Wadi Bani Khalid and Wahiba||Wahiba",
+              "transfer|Wadi Bani Khalid and Wahiba|About 3.5 hours with the stop at the wadi.|Wahiba",
               "alloggio|Desert camp||Wahiba"
             ]
           },
           {
             "t": "Ras al-Jinz",
             "a": [
-              "transfer|Sur and the turtle reserve||Ras al-Jinz",
+              "transfer|Sur and the turtle reserve|About 2.5 hours with the stop at Sur.|Ras al-Jinz",
               "alloggio|Reserve hotel||Ras al-Jinz"
             ]
           },
           {
             "t": "Salalah",
             "a": [
-              "volo|Flight to Salalah||Salalah",
+              "volo|Flight to Salalah|From Ras al-Jinz about 4 hours to Muscat airport, then a 1h40 flight.|Salalah",
               "alloggio|Seafront resort||Salalah"
             ]
           },
@@ -1924,6 +1987,11 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Salalah: sea and beaches from October to April. From June to September there is the khareef: green and cool but misty, drizzly and with rough sea, not good for swimming.",
+          "In winter there are sometimes direct charter flights from Italy to Salalah: check.",
+          "Best period October-April; from May to September very hot in the north. Online visa (eVisa) to be checked before departure."
         ]
       }
     ],
@@ -3190,7 +3258,7 @@
       {
         "title": "Classic Namibia self-drive",
         "days": 14,
-        "route": "Windhoek (1) → Sossusvlei (2) → Swakopmund (2) → Damaraland (2) → Etosha (3) → Okonjima (1) → Windhoek (1)",
+        "route": "Windhoek (1) → Sossusvlei (2) → Swakopmund (2) → Damaraland (2) → Etosha (3) → Okonjima (2) → Windhoek (1)",
         "description": "The most complete loop, from May to October, with a 4x4 and pre-booked lodges.",
         "plan": [
           {
@@ -3204,7 +3272,7 @@
           {
             "t": "Sossusvlei",
             "a": [
-              "transfer|Transfer to the Namib||Sossusvlei",
+              "transfer|Transfer to the Namib|About 5 hours (300 km), largely gravel.|Sossusvlei",
               "alloggio|Lodge in Sesriem||Sossusvlei",
               "attivita|Sesriem Canyon at sunset||Sesriem"
             ]
@@ -3212,13 +3280,13 @@
           {
             "t": "Sossusvlei",
             "a": [
-              "attivita|Sunrise on Dune 45, Deadvlei and Big Daddy||Sossusvlei"
+              "attivita|Sunrise on Dune 45, Deadvlei and Big Daddy|Sleeping inside the Sesriem gate or just outside lets you reach Dune 45 at sunrise.|Sossusvlei"
             ]
           },
           {
             "t": "Swakopmund",
             "a": [
-              "transfer|Through the Kuiseb and Walvis Bay||Swakopmund",
+              "transfer|Through the Kuiseb and Walvis Bay|About 5-6 hours (350 km) on gravel, with a stop at Solitaire.|Swakopmund",
               "alloggio|Hotel in Swakopmund||Swakopmund"
             ]
           },
@@ -3232,7 +3300,7 @@
           {
             "t": "Damaraland",
             "a": [
-              "transfer|Transfer to Damaraland via Cape Cross||Damaraland",
+              "transfer|Transfer to Damaraland via Cape Cross|About 5-6 hours with stops at Cape Cross and Twyfelfontein.|Damaraland",
               "alloggio|Lodge in Damaraland||Damaraland",
               "attivita|UNESCO-listed Twyfelfontein||Twyfelfontein"
             ]
@@ -3246,7 +3314,7 @@
           {
             "t": "Etosha",
             "a": [
-              "transfer|Transfer to Etosha||Etosha",
+              "transfer|Transfer to Etosha|About 4 hours to the Andersson gate (Okaukuejo).|Etosha",
               "alloggio|Lodge near the park||Etosha",
               "attivita|Waterholes at sunset||Etosha"
             ]
@@ -3266,37 +3334,43 @@
           {
             "t": "Okonjima",
             "a": [
-              "transfer|Transfer to Okonjima||Okonjima",
+              "transfer|Transfer to Okonjima|About 3 hours from the Von Lindequist gate.|Okonjima",
               "alloggio|Lodge in Okonjima||Okonjima",
               "attivita|Cheetahs and leopards of the AfriCat Foundation||Okonjima"
             ]
           },
           {
-            "t": "Windhoek",
+            "t": "Okonjima",
             "a": [
-              "transfer|Return to Windhoek||Windhoek",
-              "alloggio|Guesthouse||Windhoek"
+              "attivita|Cheetah or leopard tracking with the rangers|Morning and afternoon in the reserve.|Okonjima"
             ]
           },
           {
             "t": "Windhoek",
             "a": [
-              "attivita|Joe's Beerhouse and Christuskirche||Windhoek"
+              "transfer|Back to Windhoek|About 3 hours (250 km) on tar.|Windhoek",
+              "alloggio|Guesthouse in Windhoek||Windhoek",
+              "attivita|Christuskirche and dinner at Joe's Beerhouse||Windhoek"
             ]
           },
           {
             "t": "Departure",
             "a": [
-              "transfer|Car drop-off||",
+              "transfer|Car drop-off|Return at the airport, about 45 minutes from Windhoek.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Best period May-October (dry, animals at Etosha's waterholes). From December to March rain in the north and strong heat.",
+          "Many roads are gravel: max 80 km/h, never drive at night, fill up at every station. No direct flights from Italy (via Frankfurt, Doha, Addis Ababa or Johannesburg).",
+          "Lodges at Sesriem, Etosha and Damaraland must be booked many months ahead for July-October."
         ]
       },
       {
         "title": "Namibia and Botswana",
         "days": 15,
-        "route": "Windhoek (1) → Sossusvlei (2) → Swakopmund (2) → Etosha (3) → Caprivi (2) → Chobe (2) → Victoria Falls (2)",
+        "route": "Windhoek (1) → Sossusvlei (2) → Swakopmund (2) → Etosha (2) → Rundu (1) → Caprivi (2) → Chobe (2) → Victoria Falls (2)",
         "description": "Desert, safaris and rivers all the way to Victoria Falls.",
         "plan": [
           {
@@ -3309,7 +3383,7 @@
           {
             "t": "Sossusvlei",
             "a": [
-              "transfer|Transfer to the Namib||Sossusvlei",
+              "transfer|Transfer to the Namib|About 5 hours (300 km), largely gravel.|Sossusvlei",
               "alloggio|Lodge||Sossusvlei"
             ]
           },
@@ -3322,7 +3396,7 @@
           {
             "t": "Swakopmund",
             "a": [
-              "transfer|Transfer to Swakopmund||Swakopmund",
+              "transfer|Transfer to Swakopmund|About 5-6 hours (350 km) on gravel.|Swakopmund",
               "alloggio|Hotel||Swakopmund"
             ]
           },
@@ -3335,7 +3409,7 @@
           {
             "t": "Etosha",
             "a": [
-              "transfer|Transfer to Etosha||Etosha",
+              "transfer|Transfer to Etosha|About 5 hours (400 km) on tar.|Etosha",
               "alloggio|Lodge||Etosha"
             ]
           },
@@ -3346,15 +3420,16 @@
             ]
           },
           {
-            "t": "Etosha",
+            "t": "To the Kavango",
             "a": [
-              "attivita|Safari||Etosha"
+              "transfer|Etosha to Rundu|About 4 hours (300 km) from the Von Lindequist gate.|Rundu",
+              "alloggio|Lodge on the Okavango river||Rundu"
             ]
           },
           {
             "t": "Caprivi",
             "a": [
-              "transfer|Transfer to the Caprivi Strip||Caprivi",
+              "transfer|Transfer to the Caprivi Strip|About 2.5 hours to Divundu (Bwabwata).|Caprivi",
               "alloggio|Riverside lodge||Caprivi"
             ]
           },
@@ -3367,7 +3442,7 @@
           {
             "t": "Chobe",
             "a": [
-              "transfer|Border and Kasane||Chobe",
+              "transfer|Border and Kasane|About 5 hours (400 km) with the border at Ngoma.|Chobe",
               "alloggio|Lodge in Kasane||Chobe",
               "traghetto|Chobe cruise with elephants||Chobe"
             ]
@@ -3381,7 +3456,7 @@
           {
             "t": "Victoria Falls",
             "a": [
-              "transfer|Transfer to Victoria Falls||Victoria Falls",
+              "transfer|Transfer to Victoria Falls|About 1.5 hours with the border at Kazungula (Zimbabwe).|Victoria Falls",
               "alloggio|Hotel||Victoria Falls"
             ]
           },
@@ -3394,15 +3469,21 @@
           {
             "t": "Departure",
             "a": [
-              "volo|Return flight via Johannesburg||"
+              "volo|Return flight via Johannesburg|Victoria Falls-Johannesburg and connection to Europe.|"
             ]
           }
+        ],
+        "notes": [
+          "Rental car: you need permission for Botswana and Zimbabwe and a drop-off in Kasane or Victoria Falls costs extra: alternatively drive to Kasane and take a transfer.",
+          "KAZA Univisa (Zimbabwe and Zambia) can be bought at the border, to be checked.",
+          "Best period May-October (dry, animals at Etosha's waterholes). From December to March rain in the north and strong heat.",
+          "Many roads are gravel: max 80 km/h, never drive at night, fill up at every station. No direct flights from Italy (via Frankfurt, Doha, Addis Ababa or Johannesburg)."
         ]
       },
       {
         "title": "Northern Namibia",
         "days": 10,
-        "route": "Windhoek (1) → Waterberg (1) → Etosha (3) → Kaokoland and the Himba (3) → Windhoek (1)",
+        "route": "Windhoek (1) → Waterberg (1) → Etosha (3) → Opuwo (1) → Epupa (2) → Kamanjab (1)",
         "description": "For those who have already seen Sossusvlei: Etosha, the Himba people and the landscapes of the north-west.",
         "plan": [
           {
@@ -3415,7 +3496,7 @@
           {
             "t": "Waterberg",
             "a": [
-              "transfer|Transfer to the Waterberg||Waterberg",
+              "transfer|Transfer to the Waterberg|About 3 hours (300 km) on tar.|Waterberg",
               "alloggio|Lodge||Waterberg",
               "attivita|Hike on the plateau||Waterberg"
             ]
@@ -3423,7 +3504,7 @@
           {
             "t": "Etosha",
             "a": [
-              "transfer|Transfer to Etosha||Etosha",
+              "transfer|Transfer to Etosha|About 3.5 hours to the Von Lindequist gate (Namutoni).|Etosha",
               "alloggio|Lodge||Etosha"
             ]
           },
@@ -3434,44 +3515,52 @@
             ]
           },
           {
-            "t": "Etosha",
+            "t": "Across Etosha",
             "a": [
-              "attivita|Floodlit waterholes at night||Etosha"
+              "attivita|East-to-west game drive with waterhole stops||Etosha",
+              "alloggio|Lodge near Okaukuejo||Etosha"
             ]
           },
           {
-            "t": "Kaokoland",
+            "t": "Opuwo",
             "a": [
-              "transfer|Transfer to Opuwo||Kaokoland",
+              "transfer|Etosha to Opuwo|About 4.5 hours from Galton Gate or the Andersson gate.|Kaokoland",
               "alloggio|Lodge in Opuwo||Kaokoland"
             ]
           },
           {
-            "t": "Kaokoland",
+            "t": "Epupa",
             "a": [
-              "attivita|Himba village with a local guide||Kaokoland"
+              "transfer|Opuwo to Epupa|About 3 hours (180 km) on gravel.|Epupa",
+              "alloggio|Camp or lodge on the Kunene river||Epupa",
+              "attivita|Epupa Falls at sunset||Epupa"
             ]
           },
           {
-            "t": "Kaokoland",
+            "t": "Epupa and the Himba",
             "a": [
-              "attivita|Epupa Falls||Epupa"
+              "attivita|Himba village with a local guide|A respectful visit with a local guide, not on your own.|Epupa"
             ]
           },
           {
-            "t": "Windhoek",
+            "t": "Heading south",
             "a": [
-              "transfer|Return to Windhoek||Windhoek",
-              "alloggio|Guesthouse||Windhoek"
+              "transfer|Epupa to Kamanjab|A long day: about 6 hours (via Opuwo, then tar).|Kamanjab",
+              "alloggio|Lodge in Kamanjab||Kamanjab"
             ]
           },
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|From Kamanjab about 5.5 hours to Windhoek airport: evening flight.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Kaokoland is remote: 4x4 with two spare wheels, water supplies and a full tank in Opuwo.",
+          "Best period May-October (dry, animals at Etosha's waterholes). From December to March rain in the north and strong heat.",
+          "Many roads are gravel: max 80 km/h, never drive at night, fill up at every station. No direct flights from Italy (via Frankfurt, Doha, Addis Ababa or Johannesburg)."
         ]
       }
     ],
@@ -3607,7 +3696,7 @@
           {
             "t": "Arrival in Nosy Be",
             "a": [
-              "volo|Flight to Nosy Be|Seasonal direct flights from Italy.|",
+              "volo|Flight to Nosy Be|Seasonal direct flights from Italy (about 9-10 hours); otherwise via Antananarivo or with a connection.|",
               "alloggio|Seafront resort||Nosy Be"
             ]
           },
@@ -3650,7 +3739,7 @@
           {
             "t": "Whale sharks",
             "a": [
-              "traghetto|Whale sharks (October–December) or dolphins||Nosy Be"
+              "traghetto|Whale sharks (October–December) or dolphins|Whale sharks mostly from October to December, with operators who follow the approach rules.|Nosy Be"
             ]
           },
           {
@@ -3665,6 +3754,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Best season April-November (dry). From January to March heavy rain and cyclone risk.",
+          "Speedboat excursions: rougher sea with the July-August wind."
         ]
       },
       {
@@ -3676,14 +3769,14 @@
           {
             "t": "Arrival in Antananarivo",
             "a": [
-              "volo|Flight to Antananarivo||",
+              "volo|Flight to Antananarivo|No direct flights from Italy: via Paris, Istanbul, Addis Ababa or Nairobi.|",
               "alloggio|Hotel in Antananarivo||Antananarivo"
             ]
           },
           {
             "t": "Andasibe",
             "a": [
-              "transfer|Transfer to Andasibe||Andasibe",
+              "transfer|Transfer to Andasibe|About 3.5-4 hours (145 km).|Andasibe",
               "alloggio|Forest lodge||Andasibe",
               "attivita|Night walk||Andasibe"
             ]
@@ -3697,7 +3790,7 @@
           {
             "t": "Antsirabe",
             "a": [
-              "transfer|Transfer to Antsirabe||Antsirabe",
+              "transfer|Transfer to Antsirabe|A long day: back through Antananarivo, about 6-7 hours.|Antsirabe",
               "alloggio|Colonial hotel||Antsirabe",
               "attivita|Pousse-pousse and craft workshops||Antsirabe"
             ]
@@ -3705,7 +3798,7 @@
           {
             "t": "Ranomafana",
             "a": [
-              "transfer|Transfer to Ranomafana||Ranomafana",
+              "transfer|Transfer to Ranomafana|About 6 hours, with a stop at Ambositra (wood crafts).|Ranomafana",
               "alloggio|Lodge||Ranomafana"
             ]
           },
@@ -3718,7 +3811,7 @@
           {
             "t": "Isalo",
             "a": [
-              "transfer|Across the plateau and Ambalavao||Isalo",
+              "transfer|Across the plateau and Ambalavao|The longest leg, about 7-8 hours: stops at Fianarantsoa and Anja park for ring-tailed lemurs.|Isalo",
               "alloggio|Lodge in Isalo||Isalo"
             ]
           },
@@ -3731,7 +3824,7 @@
           {
             "t": "Ifaty",
             "a": [
-              "transfer|Transfer to Toliara and Ifaty||Ifaty",
+              "transfer|Transfer to Toliara and Ifaty|About 4.5 hours to Toliara, then 1 hour of sandy track to Ifaty.|Ifaty",
               "alloggio|Seafront resort||Ifaty"
             ]
           },
@@ -3756,7 +3849,7 @@
           {
             "t": "Antananarivo",
             "a": [
-              "volo|Flight to Antananarivo||Antananarivo",
+              "volo|Flight to Antananarivo|Toliara-Antananarivo about 1h15, domestic flight.|Antananarivo",
               "alloggio|Hotel||Antananarivo"
             ]
           },
@@ -3767,12 +3860,17 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Slow, potholed roads: the RN7 legs take 6-8 hours, always with a driver and never at night.",
+          "Best season April-November (dry). From January to March heavy rain and cyclone risk.",
+          "Domestic flights (Tsaradia) often change schedule: leave a margin before the international flight."
         ]
       },
       {
         "title": "Baobabs, Tsingy and Nosy Be",
         "days": 13,
-        "route": "Antananarivo (1) → Morondava (2) → Tsingy de Bemaraha (2) → Morondava (1) → Nosy Be (7)",
+        "route": "Antananarivo (1) → Morondava (1) → Tsingy de Bemaraha (2) → Morondava (1) → Nosy Be (7)",
         "description": "The wild west and the northern sea, from May to November.",
         "plan": [
           {
@@ -3785,7 +3883,7 @@
           {
             "t": "Morondava",
             "a": [
-              "volo|Flight to Morondava||Morondava",
+              "volo|Flight to Morondava|Antananarivo-Morondava about 1 hour, domestic flight.|Morondava",
               "alloggio|Seafront hotel||Morondava",
               "attivita|Avenue of the Baobabs at sunset||Morondava"
             ]
@@ -3793,7 +3891,7 @@
           {
             "t": "To the Tsingy",
             "a": [
-              "transfer|Track to Bekopaka and river ferries||Bekopaka",
+              "transfer|Track to Bekopaka and river ferries|About 8-10 hours of track by 4x4 with two river ferries.|Bekopaka",
               "alloggio|Lodge near the Tsingy||Bekopaka"
             ]
           },
@@ -3806,14 +3904,14 @@
           {
             "t": "Morondava",
             "a": [
-              "transfer|Return to Morondava via the Kirindy forest||Morondava",
+              "transfer|Return to Morondava via the Kirindy forest|Another 8-10 hours of track, with the stop in Kirindy forest.|Morondava",
               "alloggio|Hotel||Morondava"
             ]
           },
           {
             "t": "Nosy Be",
             "a": [
-              "volo|Flight to Nosy Be via Antananarivo||Nosy Be",
+              "volo|Flight to Nosy Be via Antananarivo|Morondava-Antananarivo-Nosy Be on domestic flights: check the operating days.|Nosy Be",
               "alloggio|Seafront resort||Nosy Be"
             ]
           },
@@ -3856,9 +3954,14 @@
           {
             "t": "Departure",
             "a": [
-              "volo|Return flight||"
+              "volo|Return flight|Seasonal direct flight to Italy or via Antananarivo.|"
             ]
           }
+        ],
+        "notes": [
+          "The Tsingy de Bemaraha can only be reached in the dry season (about May-November): with the rains the track is closed.",
+          "The track days are very tiring: suited to clients used to adventurous travel.",
+          "Domestic flights (Tsaradia) often change schedule: leave a margin before the international flight."
         ]
       }
     ],
@@ -3975,21 +4078,21 @@
       {
         "title": "Honeymoon",
         "days": 11,
-        "route": "Resort on the east or west coast (9 nights) with excursions",
+        "route": "Resort on the east or west coast (9), with excursions",
         "description": "The most requested formula: resort with half board or all-inclusive and a few excursions.",
         "plan": [
           {
-            "t": "Arrival in Mauritius",
+            "t": "Departure from Italy",
             "a": [
-              "volo|Flight to Mauritius||",
-              "transfer|Transfer to the resort||Mauritius",
-              "alloggio|Resort on the east or west coast|East for sheltered lagoons, west for sunsets.|Mauritius"
+              "volo|Flight to Mauritius|Overnight flight with a connection, arriving the next morning.|"
             ]
           },
           {
-            "t": "Sea",
+            "t": "Arrival in Mauritius",
             "a": [
-              "attivita|Lagoon and relaxation||Mauritius"
+              "transfer|Transfer to the resort|About 1 hour to the east coast, 1h15 to the west.|Mauritius",
+              "alloggio|Resort on the east or west coast||Mauritius",
+              "attivita|Lagoon and relaxing||Mauritius"
             ]
           },
           {
@@ -4046,25 +4149,29 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Best season May-December. January-March hot, humid, cyclone risk. From June to August the east coast is windy: north or west is better.",
+          "Dolphins at Tamarin: choose operators that do not chase the pods; watching from the boat is the more respectful option."
         ]
       },
       {
         "title": "Mauritius and Rodrigues",
         "days": 13,
-        "route": "Mauritius (8) → Rodrigues (4)",
+        "route": "Mauritius (7) → Rodrigues (4)",
         "description": "For those also looking for an authentic, peaceful island.",
         "plan": [
           {
-            "t": "Arrival in Mauritius",
+            "t": "Departure from Italy",
             "a": [
-              "volo|Flight to Mauritius||",
-              "alloggio|Resort in Mauritius||Mauritius"
+              "volo|Flight to Mauritius|Overnight flight with a connection, arriving the next morning.|"
             ]
           },
           {
-            "t": "Sea",
+            "t": "Arrival in Mauritius",
             "a": [
-              "attivita|Relaxation||Mauritius"
+              "transfer|Transfer to the resort|About 1 hour.|Mauritius",
+              "alloggio|Resort in Mauritius||Mauritius"
             ]
           },
           {
@@ -4106,7 +4213,7 @@
           {
             "t": "Rodrigues",
             "a": [
-              "volo|Flight to Rodrigues||Rodrigues",
+              "volo|Flight to Rodrigues|About 1h30 with Air Mauritius, lower baggage allowance: check.|Rodrigues",
               "alloggio|Hotel or guesthouse||Rodrigues"
             ]
           },
@@ -4131,9 +4238,13 @@
           {
             "t": "Departure",
             "a": [
-              "volo|Flight to Italy via Mauritius||"
+              "volo|Flight to Italy via Mauritius|Morning flight to Mauritius and evening connection to Europe: check that the times match.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season May-December. January-March hot, humid, cyclone risk. From June to August the east coast is windy: north or west is better.",
+          "Rodrigues is simple and quiet: guesthouses and small hotels, no big resorts."
         ]
       },
       {
@@ -4145,7 +4256,7 @@
           {
             "t": "Arrival in Dubai",
             "a": [
-              "volo|Flight to Dubai||",
+              "volo|Flight to Dubai|Direct flights to Dubai about 6 hours.|",
               "alloggio|Hotel in Dubai||Dubai"
             ]
           },
@@ -4164,7 +4275,7 @@
           {
             "t": "Mauritius",
             "a": [
-              "volo|Flight to Mauritius||Mauritius",
+              "volo|Flight to Mauritius|Dubai-Mauritius about 6.5 hours, daytime flight.|Mauritius",
               "alloggio|Resort||Mauritius"
             ]
           },
@@ -4213,9 +4324,13 @@
           {
             "t": "Departure",
             "a": [
-              "volo|Return flight via Dubai||"
+              "volo|Return flight via Dubai|Overnight flight to Dubai and connection to Italy.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season May-December. January-March hot, humid, cyclone risk. From June to August the east coast is windy: north or west is better.",
+          "Dubai is best from November to March: over 40 °C in summer."
         ]
       }
     ],
@@ -4335,34 +4450,34 @@
       {
         "title": "Three islands",
         "days": 12,
-        "route": "Mahé (3) → Praslin (4) → La Digue (3)",
+        "route": "Mahé (2) → Praslin (4) → La Digue (3) → Mahé (1)",
         "description": "The classic combination to get to know the main islands.",
         "plan": [
           {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Mahé|Overnight flight with a connection, arriving the next morning.|"
+            ]
+          },
+          {
             "t": "Arrival in Mahé",
             "a": [
-              "volo|Flight to Mahé||",
-              "alloggio|Hotel on Mahé||Mahé",
+              "transfer|Transfer to the hotel|About 30 minutes to Beau Vallon.|Mahé",
+              "alloggio|Hotel in Mahé||Mahé",
               "attivita|Beau Vallon||Mahé"
             ]
           },
           {
             "t": "Mahé",
             "a": [
-              "attivita|Victoria and the market||Mahé",
-              "attivita|Anse Intendance||Mahé"
-            ]
-          },
-          {
-            "t": "Mahé",
-            "a": [
-              "attivita|Morne Seychellois and tea plantation||Mahé"
+              "attivita|Victoria and the Sir Selwyn Clarke market||Mahé",
+              "attivita|Morne Seychellois, tea plantation and Anse Intendance||Mahé"
             ]
           },
           {
             "t": "Praslin",
             "a": [
-              "traghetto|Catamaran to Praslin||Praslin",
+              "traghetto|Catamaran to Praslin|Cat Cocos, about 1 hour; several sailings a day.|Praslin",
               "alloggio|Hotel on Praslin||Praslin",
               "attivita|Anse Lazio||Praslin"
             ]
@@ -4388,7 +4503,7 @@
           {
             "t": "La Digue",
             "a": [
-              "traghetto|Ferry to La Digue||La Digue",
+              "traghetto|Ferry to La Digue|About 15 minutes from Praslin.|La Digue",
               "alloggio|Guesthouse on La Digue||La Digue",
               "attivita|Bike ride to Anse Source d'Argent||La Digue"
             ]
@@ -4406,9 +4521,10 @@
             ]
           },
           {
-            "t": "Mahé",
+            "t": "Back to Mahé",
             "a": [
-              "traghetto|Return to Mahé||Mahé"
+              "traghetto|Ferry to Mahé|La Digue-Praslin-Mahé about 1h30 in all.|Mahé",
+              "alloggio|Hotel near the airport or in southern Mahé||Mahé"
             ]
           },
           {
@@ -4417,6 +4533,11 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Calmest sea in April-May and October-November. From June to September trade winds and seaweed on some beaches; from December to March hotter, humid, short showers.",
+          "Seychelles online travel authorisation to be requested before departure.",
+          "La Digue is explored by bike: Anse Source d'Argent is best at low tide."
         ]
       },
       {
@@ -4428,14 +4549,14 @@
           {
             "t": "Arrival in Mahé",
             "a": [
-              "volo|Flight to Mahé||",
+              "volo|Flight to Mahé|Overnight flight with a connection (Dubai, Doha, Addis Ababa or Istanbul), arriving in the morning.|",
               "alloggio|Hotel on Mahé||Mahé"
             ]
           },
           {
             "t": "Private island",
             "a": [
-              "volo|Helicopter or flight to the private island||Seychelles",
+              "volo|Helicopter or flight to the private island|Helicopter or small plane depending on the island: times and luggage to be checked with the resort.|Seychelles",
               "alloggio|Villa on a private island||Seychelles"
             ]
           },
@@ -4487,6 +4608,10 @@
               "volo|Return flight via Mahé||"
             ]
           }
+        ],
+        "notes": [
+          "Calmest sea in April-May and October-November. From June to September trade winds and seaweed on some beaches; from December to March hotter, humid, short showers.",
+          "Seychelles online travel authorisation to be requested before departure."
         ]
       },
       {
@@ -4535,7 +4660,7 @@
           {
             "t": "Seychelles",
             "a": [
-              "volo|Flight to Mahé and catamaran to Praslin||Praslin",
+              "volo|Flight to Mahé and catamaran to Praslin|Mauritius-Mahé: few direct flights a week, to be checked. The last catamaran to Praslin leaves in the afternoon: if arriving late, a night in Mahé.|Praslin",
               "alloggio|Hotel on Praslin||Praslin"
             ]
           },
@@ -4578,9 +4703,14 @@
           {
             "t": "Departure",
             "a": [
-              "volo|Return flight via Mahé||"
+              "volo|Return flight via Mahé|Praslin-Mahé by plane (15 minutes) or catamaran, then the flight to Italy.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season May-December. January-March hot, humid, cyclone risk. From June to August the east coast is windy: north or west is better.",
+          "Calmest sea in April-May and October-November. From June to September trade winds and seaweed on some beaches; from December to March hotter, humid, short showers.",
+          "Seychelles online travel authorisation to be requested before departure."
         ]
       }
     ],
@@ -4753,18 +4883,22 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Dry, breezy climate almost all year; strong wind from December to March (great for kiting); some rain between August and October.",
+          "Online pre-registration (EASE) and airport fee before departure: to be checked."
         ]
       },
       {
         "title": "Sea and trekking",
         "days": 12,
-        "route": "Sal (5) → São Vicente (2) → Santo Antão (4)",
+        "route": "Sal (5) → São Vicente (2) → Santo Antão (3) → Sal (1)",
         "description": "For those who want to combine beach, music and mountains.",
         "plan": [
           {
             "t": "Arrival in Sal",
             "a": [
-              "volo|Flight to Sal||",
+              "volo|Flight to Sal|Direct flights from Italy about 5.5 hours.|",
               "alloggio|Resort on Sal||Sal"
             ]
           },
@@ -4795,7 +4929,7 @@
           {
             "t": "São Vicente",
             "a": [
-              "volo|Flight to São Vicente||São Vicente",
+              "volo|Flight to São Vicente|Domestic flight of about 50 minutes: frequent delays and changes.|São Vicente",
               "alloggio|Hotel in Mindelo||São Vicente",
               "attivita|Mindelo and live music||Mindelo"
             ]
@@ -4809,7 +4943,7 @@
           {
             "t": "Santo Antão",
             "a": [
-              "traghetto|Ferry to Santo Antão||Santo Antão",
+              "traghetto|Ferry to Santo Antão|About 1 hour from Mindelo to Porto Novo, several sailings a day; then about 1 hour by road to Paul.|Santo Antão",
               "alloggio|Guesthouse in Paul||Santo Antão"
             ]
           },
@@ -4826,17 +4960,24 @@
             ]
           },
           {
-            "t": "Santo Antão",
+            "t": "Back to Sal",
             "a": [
-              "attivita|Cova crater||Santo Antão"
+              "attivita|Cova crater on the way to the port||Santo Antão",
+              "traghetto|Ferry to Mindelo and flight to Sal|Ferry of about 1 hour, then a domestic flight.|Sal",
+              "alloggio|Hotel in Sal||Sal"
             ]
           },
           {
             "t": "Departure",
             "a": [
-              "traghetto|Ferry to Mindelo and return flights||"
+              "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Domestic flights are unreliable: better a night in Sal (or Boa Vista) before the flight to Italy.",
+          "Dry, breezy climate almost all year; strong wind from December to March (great for kiting); some rain between August and October.",
+          "Online pre-registration (EASE) and airport fee before departure: to be checked."
         ]
       },
       {
@@ -4861,7 +5002,7 @@
           {
             "t": "Fogo",
             "a": [
-              "volo|Flight to Fogo||Fogo",
+              "volo|Flight to Fogo|Praia-São Filipe about 30 minutes by plane, or a ferry of about 4 hours; then about 1 hour by road up to the crater.|Fogo",
               "alloggio|Guesthouse in Chã das Caldeiras||Fogo"
             ]
           },
@@ -4874,7 +5015,7 @@
           {
             "t": "São Vicente",
             "a": [
-              "volo|Flight to São Vicente||São Vicente",
+              "volo|Flight to São Vicente|Often via Praia: check the times.|São Vicente",
               "alloggio|Hotel in Mindelo||Mindelo"
             ]
           },
@@ -4887,7 +5028,7 @@
           {
             "t": "Santo Antão",
             "a": [
-              "traghetto|Ferry to Santo Antão||Santo Antão",
+              "traghetto|Ferry to Santo Antão|About 1 hour from Mindelo to Porto Novo.|Santo Antão",
               "alloggio|Guesthouse||Santo Antão"
             ]
           },
@@ -4906,7 +5047,7 @@
           {
             "t": "Sal",
             "a": [
-              "volo|Flight to Sal||Sal",
+              "volo|Flight to Sal|Ferry to Mindelo and domestic flight to Sal.|Sal",
               "alloggio|Hotel on Sal||Sal"
             ]
           },
@@ -4916,6 +5057,11 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Domestic flights and ferries often change schedule: programme to be confirmed with the local partner.",
+          "Pico do Fogo climb: 5-6 hours return, with a guide, starting at dawn.",
+          "Online pre-registration (EASE) and airport fee before departure: to be checked."
         ]
       }
     ],
@@ -5064,7 +5210,7 @@
           {
             "t": "Galilee",
             "a": [
-              "transfer|Caesarea and Haifa with the Bahá'í Gardens||Haifa",
+              "transfer|Caesarea and Haifa with the Bahá'í Gardens|Tel Aviv-Caesarea-Haifa about 1.5 hours' drive, then 1 hour to Tiberias.|Haifa",
               "alloggio|Hotel in Tiberias||Tiberias"
             ]
           },
@@ -5077,7 +5223,7 @@
           {
             "t": "Jerusalem",
             "a": [
-              "transfer|Transfer to Jerusalem along the Jordan||Jerusalem",
+              "transfer|Transfer to Jerusalem along the Jordan|About 2.5 hours along the Jordan valley.|Jerusalem",
               "alloggio|Hotel in Jerusalem||Jerusalem"
             ]
           },
@@ -5096,7 +5242,7 @@
           {
             "t": "Dead Sea",
             "a": [
-              "attivita|Masada and Ein Gedi||Masada",
+              "attivita|Masada and Ein Gedi|About 1.5 hours from Jerusalem; the Masada cable car goes up in a few minutes.|Masada",
               "alloggio|Dead Sea hotel||Dead Sea",
               "attivita|A dip in the Dead Sea||Dead Sea"
             ]
@@ -5104,10 +5250,15 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to Tel Aviv||",
+              "transfer|Transfer to Tel Aviv|About 2 hours from the Dead Sea to Tel Aviv airport.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Before proposing the trip check the Italian foreign ministry's travel advice (Viaggiare Sicuri): the security situation can change quickly.",
+          "ETA-IL electronic authorisation to be requested online before departure.",
+          "Shabbat from Friday evening to Saturday evening: public transport stops and many services close. Best period March-May and October-November."
         ]
       },
       {
@@ -5126,7 +5277,7 @@
           {
             "t": "Galilee",
             "a": [
-              "transfer|Caesarea and Haifa||Haifa",
+              "transfer|Caesarea and Haifa|About 1.5 hours to Haifa, then 1 hour to Tiberias.|Haifa",
               "alloggio|Hotel in Tiberias||Tiberias"
             ]
           },
@@ -5139,7 +5290,7 @@
           {
             "t": "Jerusalem",
             "a": [
-              "transfer|Transfer to Jerusalem||Jerusalem",
+              "transfer|Transfer to Jerusalem|About 2.5 hours.|Jerusalem",
               "alloggio|Hotel||Jerusalem"
             ]
           },
@@ -5158,14 +5309,14 @@
           {
             "t": "Eilat",
             "a": [
-              "transfer|Masada, Dead Sea and the Negev to Eilat||Eilat",
+              "transfer|Masada, Dead Sea and the Negev to Eilat|A long day: about 5 hours' driving in all with the stops.|Eilat",
               "alloggio|Hotel in Eilat||Eilat"
             ]
           },
           {
             "t": "Petra",
             "a": [
-              "transfer|Aqaba border crossing and transfer to Petra||Petra",
+              "transfer|Aqaba border crossing and transfer to Petra|Yitzhak Rabin-Wadi Araba crossing (check hours and the Jordanian visa), then about 2 hours to Petra.|Petra",
               "alloggio|Hotel in Petra||Petra"
             ]
           },
@@ -5178,7 +5329,7 @@
           {
             "t": "Amman",
             "a": [
-              "transfer|Transfer to Amman via Madaba and Nebo||Amman",
+              "transfer|Transfer to Amman via Madaba and Nebo|About 5-6 hours on the King's Highway with the stops.|Amman",
               "alloggio|Hotel in Amman||Amman"
             ]
           },
@@ -5188,6 +5339,11 @@
               "volo|Return flight from Amman||"
             ]
           }
+        ],
+        "notes": [
+          "Before proposing the trip check the Italian foreign ministry's travel advice (Viaggiare Sicuri): the security situation can change quickly.",
+          "ETA-IL electronic authorisation to be requested online before departure.",
+          "Jordan Pass with at least 3 nights in Jordan: here there are 3, the visa is included only if bought in advance."
         ]
       },
       {
@@ -5212,7 +5368,7 @@
           {
             "t": "Jerusalem",
             "a": [
-              "transfer|Transfer to Jerusalem||Jerusalem",
+              "transfer|Transfer to Jerusalem|About 1 hour.|Jerusalem",
               "alloggio|Hotel||Jerusalem"
             ]
           },
@@ -5238,7 +5394,7 @@
           {
             "t": "Eilat",
             "a": [
-              "transfer|The Negev and Makhtesh Ramon to Eilat||Eilat",
+              "transfer|The Negev and Makhtesh Ramon to Eilat|About 3.5 hours with the stop at Makhtesh Ramon.|Eilat",
               "alloggio|Hotel in Eilat||Eilat"
             ]
           },
@@ -5251,9 +5407,14 @@
           {
             "t": "Departure",
             "a": [
-              "volo|Return flight from Eilat or Tel Aviv||"
+              "volo|Return flight from Eilat or Tel Aviv|From Ramon airport (20 minutes from Eilat), or about 4.5 hours by road to Tel Aviv.|"
             ]
           }
+        ],
+        "notes": [
+          "Before proposing the trip check the Italian foreign ministry's travel advice (Viaggiare Sicuri): the security situation can change quickly.",
+          "ETA-IL electronic authorisation to be requested online before departure.",
+          "Shabbat from Friday evening to Saturday evening: public transport stops and many services close. Best period March-May and October-November."
         ]
       }
     ],

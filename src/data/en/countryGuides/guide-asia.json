@@ -1081,15 +1081,21 @@
     "itineraries": [
       {
         "title": "From north to south",
-        "days": 16,
-        "route": "Hanoi (2) → Ninh Binh (1) → Halong (1 on a cruise) → Hue (2) → Hoi An (3) → Ho Chi Minh City (2) → Mekong Delta (1) → Phu Quoc (3)",
+        "days": 17,
+        "route": "Hanoi (2) → Ninh Binh (1) → Halong, cruise (1) → Hue (2) → Hoi An (3) → Ho Chi Minh City (2) → Mekong Delta (1) → Phu Quoc (3)",
         "description": "The complete classic, ideal between March and April; between October and December it is best to shorten the centre.",
         "plan": [
           {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Hanoi|Overnight flight with one connection (or direct where available), arriving the next day.|"
+            ]
+          },
+          {
             "t": "Arrival in Hanoi",
             "a": [
-              "volo|Flight to Hanoi||",
-              "transfer|Transfer to the hotel||Hanoi",
+              "info|Arrival|Arrival after the overnight flight.|",
+              "transfer|Transfer to the hotel|About 45 minutes.|Hanoi",
               "alloggio|Hotel in the Old Quarter||Hanoi"
             ]
           },
@@ -1103,7 +1109,7 @@
           {
             "t": "Ninh Binh",
             "a": [
-              "transfer|Transfer to Ninh Binh||Ninh Binh",
+              "transfer|Transfer to Ninh Binh|About 2 hours.|Ninh Binh",
               "attivita|Boat through the caves of Tam Coc or Trang An||Ninh Binh",
               "alloggio|Hotel among the rice fields||Ninh Binh"
             ]
@@ -1111,7 +1117,7 @@
           {
             "t": "Halong Bay",
             "a": [
-              "transfer|Transfer to the bay||Halong",
+              "transfer|Transfer to the bay|About 2.5 hours to the port; boarding at noon.|Halong",
               "crociera|Overnight cruise in Halong or Lan Ha Bay||Halong"
             ]
           },
@@ -1119,7 +1125,7 @@
             "t": "Halong and Hue",
             "a": [
               "attivita|Tai chi at dawn and caves||Halong",
-              "volo|Flight from Hanoi to Hue||Hue",
+              "volo|Flight from Hanoi to Hue|Disembark around 10-11 am, about 2.5 hours to Hanoi airport and a 1h15 flight: a travel day.|Hue",
               "alloggio|Hotel in Hue||Hue"
             ]
           },
@@ -1132,7 +1138,7 @@
           {
             "t": "To Hoi An",
             "a": [
-              "transfer|Hai Van Pass to Hoi An||Hoi An",
+              "transfer|Hai Van Pass to Hoi An|About 3 hours with stops at the Hai Van Pass and Lang Co.|Hoi An",
               "alloggio|Hotel in Hoi An||Hoi An",
               "attivita|Old town with its lanterns||Hoi An"
             ]
@@ -1153,7 +1159,7 @@
           {
             "t": "Ho Chi Minh City",
             "a": [
-              "volo|Flight to Ho Chi Minh City||Ho Chi Minh City",
+              "volo|Flight to Ho Chi Minh City|About 1h20 from Da Nang.|Ho Chi Minh City",
               "alloggio|Hotel in District 1||Ho Chi Minh City",
               "attivita|Ben Thanh Market and street food by scooter||Ho Chi Minh City"
             ]
@@ -1167,7 +1173,7 @@
           {
             "t": "Mekong Delta",
             "a": [
-              "transfer|Transfer to Can Tho or Ben Tre||Mekong",
+              "transfer|Transfer to Can Tho or Ben Tre|About 3-4 hours.|Mekong",
               "attivita|Floating markets and canals by boat||Mekong",
               "alloggio|Homestay or riverside lodge||Mekong"
             ]
@@ -1175,7 +1181,7 @@
           {
             "t": "Phu Quoc",
             "a": [
-              "volo|Flight to Phu Quoc||Phu Quoc",
+              "volo|Flight to Phu Quoc|Flight from Can Tho (direct on some days) or via Ho Chi Minh City.|Phu Quoc",
               "alloggio|Beachfront resort||Phu Quoc"
             ]
           },
@@ -1195,21 +1201,31 @@
             "t": "Departure",
             "a": [
               "transfer|Transfer to the airport||Phu Quoc",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Via Ho Chi Minh City or an Asian hub.|"
             ]
           }
+        ],
+        "notes": [
+          "Italians need no visa for up to 45 days (check before departure). Different seasons: the north is best October-April (cool winter), the centre February-August (typhoons September-December), the south December-April.",
+          "Halong: cruises can be cancelled for bad weather or typhoons (especially July-October)."
         ]
       },
       {
         "title": "Vietnam and Cambodia",
-        "days": 12,
+        "days": 13,
         "route": "Hanoi (2) → Halong (1) → Hoi An (3) → Ho Chi Minh City (2) → Siem Reap (3)",
         "description": "The best-selling combination, with Angkor as the grand finale.",
         "plan": [
           {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Hanoi|Overnight flight with one connection (or direct where available), arriving the next day.|"
+            ]
+          },
+          {
             "t": "Arrival in Hanoi",
             "a": [
-              "volo|Flight to Hanoi||",
+              "info|Arrival|Arrival after the overnight flight.|",
               "alloggio|Hotel in the Old Quarter||Hanoi"
             ]
           },
@@ -1222,14 +1238,14 @@
           {
             "t": "Halong Bay",
             "a": [
-              "crociera|Overnight cruise||Halong"
+              "crociera|Overnight cruise|About 2.5 hours to the port, boarding at noon.|Halong"
             ]
           },
           {
             "t": "Halong and Hoi An",
             "a": [
               "attivita|Caves at dawn||Halong",
-              "volo|Flight to Da Nang and transfer to Hoi An||Hoi An",
+              "volo|Flight to Da Nang and transfer to Hoi An|Morning disembarkation, about 2.5 hours to Hanoi airport, a 1h20 flight and 45 minutes to Hoi An.|Hoi An",
               "alloggio|Hotel in Hoi An||Hoi An"
             ]
           },
@@ -1248,7 +1264,7 @@
           {
             "t": "Ho Chi Minh City",
             "a": [
-              "volo|Flight to Ho Chi Minh City||Ho Chi Minh City",
+              "volo|Flight to Ho Chi Minh City|About 1h20 from Da Nang.|Ho Chi Minh City",
               "alloggio|Hotel in District 1||Ho Chi Minh City"
             ]
           },
@@ -1261,7 +1277,7 @@
           {
             "t": "Siem Reap",
             "a": [
-              "volo|Flight to Siem Reap||Siem Reap",
+              "volo|Flight to Siem Reap|About 1 hour; the new Siem Reap airport is about 1 hour from town.|Siem Reap",
               "alloggio|Hotel in Siem Reap||Siem Reap",
               "attivita|Phare circus show||Siem Reap"
             ]
@@ -1285,18 +1301,28 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Italians need no visa for up to 45 days (check before departure). Different seasons: the north is best October-April (cool winter), the centre February-August (typhoons September-December), the south December-April.",
+          "Online visa (e-visa) or on arrival. Angkor pass for 1, 3 or 7 days with photo. The new Siem Reap airport is about 1 hour from town."
         ]
       },
       {
         "title": "Summer between the centre and the north",
-        "days": 12,
+        "days": 13,
         "route": "Hanoi (2) → Ninh Binh (2) → Hoi An (5) → Hue (2)",
         "description": "In July and August the centre is in its best season: culture and sea in Hoi An and Da Nang.",
         "plan": [
           {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Hanoi|Overnight flight with one connection (or direct where available), arriving the next day.|"
+            ]
+          },
+          {
             "t": "Arrival in Hanoi",
             "a": [
-              "volo|Flight to Hanoi||",
+              "info|Arrival|Arrival after the overnight flight.|",
               "alloggio|Hotel in the Old Quarter||Hanoi"
             ]
           },
@@ -1309,7 +1335,7 @@
           {
             "t": "Ninh Binh",
             "a": [
-              "transfer|Transfer to Ninh Binh||Ninh Binh",
+              "transfer|Transfer to Ninh Binh|About 2 hours.|Ninh Binh",
               "alloggio|Hotel among the rice fields||Ninh Binh",
               "attivita|Boat in Tam Coc||Ninh Binh"
             ]
@@ -1323,7 +1349,7 @@
           {
             "t": "Hoi An",
             "a": [
-              "volo|Flight to Da Nang and transfer to Hoi An||Hoi An",
+              "volo|Flight to Da Nang and transfer to Hoi An|Flight of about 1h20, then 45 minutes to Hoi An.|Hoi An",
               "alloggio|Resort on An Bang or Cua Dai beach||Hoi An"
             ]
           },
@@ -1354,7 +1380,7 @@
           {
             "t": "Hue",
             "a": [
-              "transfer|Hai Van Pass to Hue||Hue",
+              "transfer|Hai Van Pass to Hue|About 3 hours with stops.|Hue",
               "alloggio|Hotel in Hue||Hue"
             ]
           },
@@ -1367,9 +1393,13 @@
           {
             "t": "Departure",
             "a": [
-              "volo|Flight to Hanoi and return to Italy||"
+              "volo|Flight to Hanoi and return to Italy|Hue-Hanoi flight about 1h15 and connection to Europe.|"
             ]
           }
+        ],
+        "notes": [
+          "Designed for summer: the centre is in its dry season, Hanoi is very hot and humid.",
+          "Italians need no visa for up to 45 days (check before departure). Different seasons: the north is best October-April (cool winter), the centre February-August (typhoons September-December), the south December-April."
         ]
       }
     ],
@@ -1500,14 +1530,20 @@
     "itineraries": [
       {
         "title": "Angkor and Phnom Penh",
-        "days": 7,
+        "days": 8,
         "route": "Phnom Penh (2) → Siem Reap (4)",
         "description": "Essential Cambodia, perfect in combination with Vietnam or Thailand.",
         "plan": [
           {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Phnom Penh|Overnight flight with one connection (or direct where available), arriving the next day.|"
+            ]
+          },
+          {
             "t": "Arrival in Phnom Penh",
             "a": [
-              "volo|Flight from Italy||",
+              "info|Arrival|Arrival with one connection (Bangkok, Singapore, Doha or Dubai).|",
               "transfer|Transfer to the hotel||Phnom Penh",
               "alloggio|Riverside hotel||Phnom Penh",
               "attivita|Sunset on the Mekong by boat||Phnom Penh"
@@ -1524,7 +1560,7 @@
           {
             "t": "Siem Reap",
             "a": [
-              "volo|Flight to Siem Reap||Siem Reap",
+              "volo|Flight to Siem Reap|Flight of about 45 minutes (6 hours by road).|Siem Reap",
               "alloggio|Hotel in Siem Reap||Siem Reap",
               "attivita|Phare circus in the evening||Siem Reap"
             ]
@@ -1545,7 +1581,7 @@
           {
             "t": "Tonle Sap",
             "a": [
-              "traghetto|Tonle Sap floating villages||Tonle Sap",
+              "traghetto|Tonle Sap floating villages|About 30-45 minutes to the lake; villages with high water from August to November.|Tonle Sap",
               "attivita|Night market and Pub Street||Siem Reap"
             ]
           },
@@ -1556,18 +1592,28 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Online visa (e-visa) or on arrival. Angkor pass for 1, 3 or 7 days with photo. The new Siem Reap airport is about 1 hour from town.",
+          "Best period November-February; March-May very hot; June-October rain, rougher sea at Koh Rong."
         ]
       },
       {
         "title": "Complete Cambodia",
-        "days": 13,
-        "route": "Phnom Penh (2) → Kampot and Kep (2) → Koh Rong (3) → Battambang (1) → Siem Reap (4)",
+        "days": 14,
+        "route": "Phnom Penh (2) → Kampot and Kep (2) → Koh Rong (3) → Phnom Penh (1) → Battambang (1) → Siem Reap (3)",
         "description": "History, coast, islands and Angkor, from November to April.",
         "plan": [
           {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Phnom Penh|Overnight flight with one connection (or direct where available), arriving the next day.|"
+            ]
+          },
+          {
             "t": "Arrival in Phnom Penh",
             "a": [
-              "volo|Flight from Italy||",
+              "info|Arrival|Arrival with one connection.|",
               "alloggio|Hotel in Phnom Penh||Phnom Penh",
               "attivita|Riverside at sunset||Phnom Penh"
             ]
@@ -1581,7 +1627,7 @@
           {
             "t": "Kampot",
             "a": [
-              "transfer|Transfer to Kampot||Kampot",
+              "transfer|Transfer to Kampot|About 3 hours.|Kampot",
               "alloggio|Riverside lodge||Kampot",
               "attivita|Kampot pepper plantation||Kampot"
             ]
@@ -1595,7 +1641,7 @@
           {
             "t": "Koh Rong",
             "a": [
-              "traghetto|Speedboat from Sihanoukville to Koh Rong||Koh Rong",
+              "traghetto|Speedboat from Sihanoukville to Koh Rong|About 2 hours from Kep to Sihanoukville, then a 45-minute speedboat.|Koh Rong",
               "alloggio|Beachfront bungalow||Koh Rong"
             ]
           },
@@ -1612,24 +1658,32 @@
             ]
           },
           {
+            "t": "Back to Phnom Penh",
+            "a": [
+              "traghetto|Boat to Sihanoukville and drive to Phnom Penh|Boat of about 45 minutes and about 4 hours on the new expressway.|Phnom Penh",
+              "alloggio|Hotel in Phnom Penh||Phnom Penh"
+            ]
+          },
+          {
             "t": "Battambang",
             "a": [
-              "transfer|Transfer to Battambang||Battambang",
+              "transfer|Drive to Battambang|About 5 hours.|Battambang",
               "alloggio|Hotel in Battambang||Battambang",
-              "attivita|Bamboo train and bat cave||Battambang"
+              "attivita|Bamboo train and bat cave at sunset||Battambang"
             ]
           },
           {
             "t": "Siem Reap",
             "a": [
-              "traghetto|Boat across Tonle Sap to Siem Reap (seasonal)||Siem Reap",
-              "alloggio|Hotel in Siem Reap||Siem Reap"
+              "transfer|Drive to Siem Reap|About 3 hours; the Tonle Sap boat (6-8 hours) only at high water.|Siem Reap",
+              "alloggio|Hotel in Siem Reap||Siem Reap",
+              "attivita|Angkor Wat at sunset||Angkor"
             ]
           },
           {
             "t": "Angkor",
             "a": [
-              "attivita|Angkor Wat at dawn and Angkor Thom||Angkor"
+              "attivita|Angkor Wat at sunrise, Angkor Thom and Bayon||Angkor"
             ]
           },
           {
@@ -1639,30 +1693,34 @@
             ]
           },
           {
-            "t": "Angkor",
-            "a": [
-              "attivita|Beng Mealea or Koh Ker||Angkor"
-            ]
-          },
-          {
             "t": "Departure",
             "a": [
               "transfer|Transfer to the airport||",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Online visa (e-visa) or on arrival. Angkor pass for 1, 3 or 7 days with photo. The new Siem Reap airport is about 1 hour from town.",
+          "Best period November-February; March-May very hot; June-October rain, rougher sea at Koh Rong."
         ]
       },
       {
         "title": "Angkor and Thailand",
-        "days": 10,
-        "route": "Bangkok (3) → Siem Reap (3) → Phuket or Krabi (4)",
+        "days": 11,
+        "route": "Bangkok (3) → Siem Reap (3) → Phuket or Krabi (3)",
         "description": "An easy combination for a first time in Asia: city, temples and sea.",
         "plan": [
           {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Bangkok|Overnight flight with one connection (or direct where available), arriving the next day.|"
+            ]
+          },
+          {
             "t": "Arrival in Bangkok",
             "a": [
-              "volo|Flight from Italy||",
+              "info|Arrival|Arrival after the overnight flight.|",
               "alloggio|Hotel in Bangkok||Bangkok",
               "attivita|Chao Phraya cruise||Bangkok"
             ]
@@ -1682,7 +1740,7 @@
           {
             "t": "Siem Reap",
             "a": [
-              "volo|Flight to Siem Reap||Siem Reap",
+              "volo|Flight to Siem Reap|Flight of about 1 hour.|Siem Reap",
               "alloggio|Hotel in Siem Reap||Siem Reap",
               "attivita|Pub Street||Siem Reap"
             ]
@@ -1702,14 +1760,14 @@
           {
             "t": "Beach",
             "a": [
-              "volo|Flight to Phuket or Krabi||Krabi",
+              "volo|Flight to Phuket or Krabi|Usually via Bangkok: a travel day.|Krabi",
               "alloggio|Beachfront resort||Krabi"
             ]
           },
           {
             "t": "Beach",
             "a": [
-              "traghetto|Phi Phi Islands||Phi Phi"
+              "traghetto|Phi Phi Islands|Boat of about 1.5-2 hours each way.|Phi Phi"
             ]
           },
           {
@@ -1725,6 +1783,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Online visa (e-visa) or on arrival. Angkor pass for 1, 3 or 7 days with photo. The new Siem Reap airport is about 1 hour from town.",
+          "The Andaman coast (Phuket, Krabi) is best from November to April; May to October monsoon and rough sea."
         ]
       }
     ],
@@ -2282,15 +2344,21 @@
     "itineraries": [
       {
         "title": "Honeymoon",
-        "days": 10,
-        "route": "Malé → resort with an overwater villa (9 nights)",
+        "days": 11,
+        "route": "Malé → resort with an overwater villa (9)",
         "description": "The best-selling formula: choose a resort with a good house reef and seaplane transfer, ideal between December and April.",
         "plan": [
           {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Malé|Overnight flight with one connection (or direct where available), arriving the next day.|"
+            ]
+          },
+          {
             "t": "Arrival in the Maldives",
             "a": [
-              "volo|Flight to Malé with one stopover||",
-              "transfer|Seaplane or speedboat to the resort||Maldives",
+              "info|Arrival|Morning arrival: direct flight or one connection.|",
+              "transfer|Seaplane or speedboat to the resort|Seaplane 30-60 minutes or speedboat, depending on the resort.|Maldives",
               "alloggio|Overwater villa|Half board or all inclusive.|Maldives"
             ]
           },
@@ -2309,7 +2377,7 @@
           {
             "t": "Maldives",
             "a": [
-              "traghetto|Excursion with mantas or whale sharks||Maldives"
+              "traghetto|Excursion with mantas or whale sharks|Manta rays mostly from May to November, whale sharks in South Ari atoll all year but not guaranteed.|Maldives"
             ]
           },
           {
@@ -2346,9 +2414,13 @@
             "t": "Departure",
             "a": [
               "transfer|Seaplane to Malé||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Flights to Italy in the evening or at night.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season December-April; May-November more rain and wind but lower prices and manta rays in Baa atoll (June-November).",
+          "Seaplanes only fly by day: with arrivals after mid-afternoon you stay in Malé or use a speedboat. Online IMUGA declaration within 4 days before the flight."
         ]
       },
       {
@@ -2360,7 +2432,7 @@
           {
             "t": "Arrival in Dubai",
             "a": [
-              "volo|Flight to Dubai||",
+              "volo|Flight to Dubai|Direct flights to Dubai about 6 hours.|",
               "alloggio|Hotel in Downtown or the Marina||Dubai",
               "attivita|Dubai Mall and the fountains||Dubai"
             ]
@@ -2380,7 +2452,7 @@
           {
             "t": "Maldives",
             "a": [
-              "volo|Flight to Malé and seaplane||Maldives",
+              "volo|Flight to Malé and seaplane|Dubai-Malé about 4.5 hours: choose the morning flight to catch the seaplane.|Maldives",
               "alloggio|Resort in the Maldives||Maldives"
             ]
           },
@@ -2426,19 +2498,30 @@
               "volo|Return flight via Dubai||"
             ]
           }
+        ],
+        "notes": [
+          "Dry season December-April; May-November more rain and wind but lower prices and manta rays in Baa atoll (June-November).",
+          "Seaplanes only fly by day: with arrivals after mid-afternoon you stay in Malé or use a speedboat. Online IMUGA declaration within 4 days before the flight.",
+          "Dubai is best from November to March."
         ]
       },
       {
         "title": "Two resorts",
-        "days": 12,
+        "days": 13,
         "route": "Resort in Malé Atoll (4) → seaplane resort in the north (7)",
         "description": "For those who want to try two different styles or break up a long stay.",
         "plan": [
           {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Malé|Overnight flight with one connection (or direct where available), arriving the next day.|"
+            ]
+          },
+          {
             "t": "Arrival in the Maldives",
             "a": [
-              "volo|Flight to Malé||",
-              "transfer|Speedboat to the North Malé resort||Malé",
+              "info|Arrival|Morning arrival.|",
+              "transfer|Speedboat to the North Malé resort|About 20-40 minutes.|Malé",
               "alloggio|Resort in Malé Atoll||Malé"
             ]
           },
@@ -2463,7 +2546,7 @@
           {
             "t": "Second resort",
             "a": [
-              "transfer|Seaplane to a northern atoll||Maldives",
+              "transfer|Seaplane to a northern atoll|Boat to the airport and a 45-60 minute seaplane; luggage over 20 kg costs extra.|Maldives",
               "alloggio|Overwater villa||Maldives"
             ]
           },
@@ -2510,6 +2593,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Dry season December-April; May-November more rain and wind but lower prices and manta rays in Baa atoll (June-November).",
+          "Seaplanes only fly by day: with arrivals after mid-afternoon you stay in Malé or use a speedboat. Online IMUGA declaration within 4 days before the flight."
         ]
       }
     ],
@@ -3093,14 +3180,20 @@
     "itineraries": [
       {
         "title": "Golden Triangle and Varanasi",
-        "days": 8,
+        "days": 9,
         "route": "Delhi (2) → Agra (1) → Jaipur (2) → Varanasi (2)",
         "description": "The first time in India: the Taj Mahal, the palaces of Jaipur and the spirituality of Varanasi.",
         "plan": [
           {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Delhi|Overnight flight with one connection (or direct where available), arriving the next day.|"
+            ]
+          },
+          {
             "t": "Arrival in Delhi",
             "a": [
-              "volo|Flight from Italy||",
+              "info|Arrival|Arrival after the overnight flight.|",
               "alloggio|Hotel in Delhi||Delhi",
               "info|Indian e-visa to be applied for before departure||"
             ]
@@ -3115,7 +3208,7 @@
           {
             "t": "Agra",
             "a": [
-              "treno|Gatimaan Express train to Agra||Agra",
+              "treno|Gatimaan Express train to Agra|Gatimaan Express, about 1h40 (does not run on Fridays, when the Taj is closed).|Agra",
               "alloggio|Hotel with a view of the Taj||Agra",
               "attivita|Taj Mahal at sunset or dawn|Closed on Fridays.|Agra",
               "attivita|Agra's Red Fort||Agra"
@@ -3124,7 +3217,7 @@
           {
             "t": "Jaipur",
             "a": [
-              "transfer|Transfer via Fatehpur Sikri and Abhaneri||Jaipur",
+              "transfer|Transfer via Fatehpur Sikri and Abhaneri|About 6 hours with stops at Fatehpur Sikri and the Abhaneri stepwell.|Jaipur",
               "alloggio|Haveli in Jaipur||Jaipur"
             ]
           },
@@ -3139,7 +3232,7 @@
           {
             "t": "Varanasi",
             "a": [
-              "volo|Flight to Varanasi||Varanasi",
+              "volo|Flight to Varanasi|Flight of about 1.5 hours (direct on some days).|Varanasi",
               "alloggio|Hotel on the ghats||Varanasi",
               "attivita|Evening aarti on the Ganges||Varanasi"
             ]
@@ -3154,21 +3247,31 @@
           {
             "t": "Departure",
             "a": [
-              "volo|Flight to Delhi and return to Italy||"
+              "volo|Flight to Delhi and return to Italy|Varanasi-Delhi about 1.5 hours and an evening connection to Europe.|"
             ]
           }
+        ],
+        "notes": [
+          "Indian e-visa to be requested online before departure. The Taj Mahal is closed on Fridays.",
+          "Best period October-March; April-June very hot; July-September monsoon. In December-January morning fog on the Ganges plain (flight and train delays)."
         ]
       },
       {
         "title": "Complete Rajasthan",
-        "days": 15,
+        "days": 16,
         "route": "Delhi (2) → Mandawa (1) → Bikaner (1) → Jaisalmer (2) → Jodhpur (2) → Udaipur (3) → Jaipur (2) → Agra (1)",
         "description": "Fortresses, desert and lakes, with heritage hotels all along the route.",
         "plan": [
           {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Delhi|Overnight flight with one connection (or direct where available), arriving the next day.|"
+            ]
+          },
+          {
             "t": "Arrival in Delhi",
             "a": [
-              "volo|Flight from Italy||",
+              "info|Arrival|Arrival after the overnight flight.|",
               "alloggio|Hotel in Delhi||Delhi"
             ]
           },
@@ -3181,7 +3284,7 @@
           {
             "t": "Mandawa",
             "a": [
-              "transfer|Transfer to the Shekhawati region||Mandawa",
+              "transfer|Transfer to the Shekhawati region|About 5-6 hours (260 km).|Mandawa",
               "alloggio|Haveli in Mandawa||Mandawa",
               "attivita|Frescoed havelis||Mandawa"
             ]
@@ -3189,7 +3292,7 @@
           {
             "t": "Bikaner",
             "a": [
-              "transfer|Transfer to Bikaner||Bikaner",
+              "transfer|Transfer to Bikaner|About 3.5 hours.|Bikaner",
               "alloggio|Palace hotel||Bikaner",
               "attivita|Junagarh Fort and the rat temple||Bikaner"
             ]
@@ -3197,7 +3300,7 @@
           {
             "t": "Jaisalmer",
             "a": [
-              "transfer|Transfer to Jaisalmer||Jaisalmer",
+              "transfer|Transfer to Jaisalmer|About 5.5 hours (330 km).|Jaisalmer",
               "alloggio|Hotel in the Golden City||Jaisalmer",
               "attivita|The living fort and havelis||Jaisalmer"
             ]
@@ -3211,7 +3314,7 @@
           {
             "t": "Jodhpur",
             "a": [
-              "transfer|Transfer to Jodhpur||Jodhpur",
+              "transfer|Transfer to Jodhpur|About 5 hours.|Jodhpur",
               "alloggio|Hotel in Jodhpur||Jodhpur",
               "attivita|The Blue City||Jodhpur"
             ]
@@ -3225,7 +3328,7 @@
           {
             "t": "Ranakpur and Udaipur",
             "a": [
-              "attivita|Jain temples of Ranakpur||Ranakpur",
+              "attivita|Jain temples of Ranakpur|About 6 hours with the visit: the Ranakpur temples open to visitors at noon.|Ranakpur",
               "alloggio|Lakeside hotel in Udaipur||Udaipur"
             ]
           },
@@ -3244,7 +3347,7 @@
           {
             "t": "Jaipur",
             "a": [
-              "transfer|Transfer to Jaipur via Pushkar||Jaipur",
+              "transfer|Transfer to Jaipur via Pushkar|A very long day (about 7.5 hours with Pushkar): alternatively a 1-hour Udaipur-Jaipur flight without Pushkar.|Jaipur",
               "alloggio|Haveli in Jaipur||Jaipur"
             ]
           },
@@ -3257,7 +3360,7 @@
           {
             "t": "Agra",
             "a": [
-              "transfer|Transfer to Agra||Agra",
+              "transfer|Transfer to Agra|About 4.5-5 hours with Fatehpur Sikri.|Agra",
               "alloggio|Hotel in Agra||Agra",
               "attivita|Taj Mahal at sunset||Agra"
             ]
@@ -3265,22 +3368,33 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Return to Delhi||",
+              "transfer|Return to Delhi|About 3.5-4 hours to Delhi airport: evening flight.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Many 5-6 hour legs by car with a driver: for a slower pace drop Bikaner or add a night in Pushkar.",
+          "Indian e-visa to be requested online before departure. The Taj Mahal is closed on Fridays.",
+          "Best period October-March; April-June very hot; July-September monsoon. In December-January morning fog on the Ganges plain (flight and train delays)."
         ]
       },
       {
         "title": "Kerala and the sea",
-        "days": 12,
+        "days": 13,
         "route": "Kochi (2) → Munnar (2) → Periyar (1) → Alleppey by houseboat (1) → Marari or Kovalam (5)",
         "description": "India at its gentlest and greenest, ending on the southern beaches.",
         "plan": [
           {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Kochi|Overnight flight with one connection (or direct where available), arriving the next day.|"
+            ]
+          },
+          {
             "t": "Arrival in Kochi",
             "a": [
-              "volo|Flight from Italy||",
+              "info|Arrival|Arrival after the overnight flight via the Gulf.|",
               "alloggio|Hotel in Fort Kochi||Kochi",
               "attivita|Chinese fishing nets at sunset||Kochi"
             ]
@@ -3295,7 +3409,7 @@
           {
             "t": "Munnar",
             "a": [
-              "transfer|Transfer to Munnar||Munnar",
+              "transfer|Transfer to Munnar|About 4 hours.|Munnar",
               "alloggio|Resort among the tea plantations||Munnar",
               "attivita|Plantations and the tea museum||Munnar"
             ]
@@ -3309,7 +3423,7 @@
           {
             "t": "Periyar",
             "a": [
-              "transfer|Transfer to Thekkady||Periyar",
+              "transfer|Transfer to Thekkady|About 3.5 hours.|Periyar",
               "alloggio|Lodge in Periyar||Periyar",
               "attivita|Spice garden and a boat on the lake||Periyar"
             ]
@@ -3317,14 +3431,14 @@
           {
             "t": "Alleppey",
             "a": [
-              "transfer|Transfer to Alleppey||Alleppey",
+              "transfer|Transfer to Alleppey|About 4 hours; houseboat boarding around noon.|Alleppey",
               "alloggio|Night on a houseboat on the backwaters||Alleppey"
             ]
           },
           {
             "t": "Beach",
             "a": [
-              "transfer|Transfer to Marari or Kovalam||Marari",
+              "transfer|Transfer to Marari or Kovalam|Marari about 30 minutes; Kovalam about 4 hours.|Marari",
               "alloggio|Ayurvedic beachfront resort||Marari"
             ]
           },
@@ -3355,10 +3469,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|From Marari about 1.5 hours to Kochi airport.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Kerala is best from November to March; the monsoon (June-September) is the traditional Ayurveda season, but it rains a lot.",
+          "Indian e-visa to be requested online before departure. The Taj Mahal is closed on Fridays."
         ]
       }
     ],
@@ -3475,14 +3593,20 @@
     "itineraries": [
       {
         "title": "Classic Nepal",
-        "days": 10,
-        "route": "Kathmandu (3) → Chitwan (2) → Pokhara (3) → Kathmandu (2)",
+        "days": 11,
+        "route": "Kathmandu (3) → Chitwan (2) → Pokhara (3) → Kathmandu (1)",
         "description": "The temples of the valley, the jungle and the mountains, without demanding treks.",
         "plan": [
           {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Kathmandu|Overnight flight with one connection (or direct where available), arriving the next day.|"
+            ]
+          },
+          {
             "t": "Arrival in Kathmandu",
             "a": [
-              "volo|Flight from Italy||",
+              "info|Arrival|Arrival after the overnight flight.|",
               "alloggio|Hotel in Thamel||Kathmandu",
               "info|Visa on arrival or online||"
             ]
@@ -3503,7 +3627,7 @@
           {
             "t": "Chitwan",
             "a": [
-              "transfer|Transfer to Chitwan||Chitwan",
+              "transfer|Transfer to Chitwan|About 5-6 hours on mountain roads, or a 25-minute flight to Bharatpur.|Chitwan",
               "alloggio|Lodge in the park||Chitwan",
               "attivita|Tharu village||Chitwan"
             ]
@@ -3517,7 +3641,7 @@
           {
             "t": "Pokhara",
             "a": [
-              "transfer|Transfer to Pokhara||Pokhara",
+              "transfer|Transfer to Pokhara|About 5 hours.|Pokhara",
               "alloggio|Hotel on Phewa Lake||Pokhara"
             ]
           },
@@ -3537,7 +3661,7 @@
           {
             "t": "Kathmandu",
             "a": [
-              "volo|Flight to Kathmandu||Kathmandu",
+              "volo|Flight to Kathmandu|Flight of about 25 minutes, often delayed by weather.|Kathmandu",
               "alloggio|Hotel in Kathmandu||Kathmandu",
               "attivita|Patan||Patan"
             ]
@@ -3549,18 +3673,27 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Visa on arrival or online. Best seasons October-November and March-April; June to September monsoon with clouds and landslides."
         ]
       },
       {
         "title": "Poon Hill trek",
-        "days": 12,
-        "route": "Kathmandu (2) → Pokhara (1) → Poon Hill trek (5) → Pokhara (2) → Kathmandu (2)",
+        "days": 13,
+        "route": "Kathmandu (2) → Pokhara (1) → Poon Hill trek (4) → Pokhara (2) → Kathmandu (2)",
         "description": "The most suitable trek for those walking in the Himalaya for the first time.",
         "plan": [
           {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Kathmandu|Overnight flight with one connection (or direct where available), arriving the next day.|"
+            ]
+          },
+          {
             "t": "Arrival in Kathmandu",
             "a": [
-              "volo|Flight from Italy||",
+              "info|Arrival|Arrival after the overnight flight.|",
               "alloggio|Hotel in Kathmandu||Kathmandu"
             ]
           },
@@ -3573,14 +3706,14 @@
           {
             "t": "Pokhara",
             "a": [
-              "volo|Flight to Pokhara||Pokhara",
+              "volo|Flight to Pokhara|Flight of about 25 minutes (alternatively 6-7 hours by road).|Pokhara",
               "alloggio|Hotel in Pokhara||Pokhara"
             ]
           },
           {
             "t": "Trek day 1",
             "a": [
-              "transfer|Transfer to Nayapul||Nayapul",
+              "transfer|Transfer to Nayapul|About 1.5-2 hours by jeep; the road now goes beyond Nayapul.|Nayapul",
               "attivita|Walk to Tikhedhunga||Annapurna",
               "alloggio|Mountain lodge||Tikhedhunga"
             ]
@@ -3622,7 +3755,7 @@
           {
             "t": "Kathmandu",
             "a": [
-              "volo|Flight to Kathmandu||Kathmandu",
+              "volo|Flight to Kathmandu|Flight of about 25 minutes; keep a margin before the international flight.|Kathmandu",
               "alloggio|Hotel in Kathmandu||Kathmandu"
             ]
           },
@@ -3639,18 +3772,28 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Parks and conservation areas require a licensed guide and permits (ACAP or Sagarmatha, plus the local permit). Insurance with helicopter rescue at altitude.",
+          "Visa on arrival or online. Best seasons October-November and March-April; June to September monsoon with clouds and landslides."
         ]
       },
       {
         "title": "Everest Base Camp",
-        "days": 17,
-        "route": "Kathmandu (2) → Lukla → EBC trek (12) → Kathmandu (2), with spare days",
+        "days": 18,
+        "route": "Kathmandu (2) → Lukla → EBC trek (11) → Kathmandu (3), with a spare day",
         "description": "For experienced hikers, with local guides and porters.",
         "plan": [
           {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Kathmandu|Overnight flight with one connection (or direct where available), arriving the next day.|"
+            ]
+          },
+          {
             "t": "Arrival in Kathmandu",
             "a": [
-              "volo|Flight from Italy||",
+              "info|Arrival|Arrival after the overnight flight.|",
               "alloggio|Hotel in Kathmandu||Kathmandu",
               "info|Insurance with high-altitude cover is compulsory||"
             ]
@@ -3664,7 +3807,7 @@
           {
             "t": "Lukla",
             "a": [
-              "volo|Flight to Lukla and walk to Phakding||Phakding",
+              "volo|Flight to Lukla and walk to Phakding|Flight of about 35 minutes; in high season flights leave from Ramechhap (about 4-5 hours by road from Kathmandu, leaving at night).|Phakding",
               "alloggio|Lodge||Phakding"
             ]
           },
@@ -3739,7 +3882,7 @@
           {
             "t": "Kathmandu",
             "a": [
-              "volo|Flight to Kathmandu||Kathmandu",
+              "volo|Flight to Kathmandu|Lukla flights are often cancelled for fog: hence the spare day.|Kathmandu",
               "alloggio|Hotel in Kathmandu||Kathmandu"
             ]
           },
@@ -3762,6 +3905,11 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "High-altitude trek (up to 5,550 m): fitness and a doctor's check are needed; acclimatisation days must not be dropped.",
+          "Parks and conservation areas require a licensed guide and permits (ACAP or Sagarmatha, plus the local permit). Insurance with helicopter rescue at altitude.",
+          "Visa on arrival or online. Best seasons October-November and March-April; June to September monsoon with clouds and landslides."
         ]
       }
     ],
@@ -3908,14 +4056,20 @@
     "itineraries": [
       {
         "title": "Classic China",
-        "days": 13,
+        "days": 14,
         "route": "Beijing (4) → Xi'an (2) → Guilin and Yangshuo (3) → Shanghai (3)",
         "description": "The best-selling triangle with the Li River landscape, all by high-speed train.",
         "plan": [
           {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Beijing|Overnight flight with one connection (or direct where available), arriving the next day.|"
+            ]
+          },
+          {
             "t": "Arrival in Beijing",
             "a": [
-              "volo|Flight from Italy||",
+              "info|Arrival|Arrival after the overnight flight.|",
               "alloggio|Hotel in Beijing||Beijing",
               "info|Visa or exemption to be checked||"
             ]
@@ -3943,7 +4097,7 @@
           {
             "t": "Xi'an",
             "a": [
-              "treno|High-speed train to Xi'an||Xi'an",
+              "treno|High-speed train to Xi'an|High-speed train, about 4.5-6 hours.|Xi'an",
               "alloggio|Hotel in Xi'an||Xi'an",
               "attivita|City walls by bike and the Muslim Quarter||Xi'an"
             ]
@@ -3957,27 +4111,27 @@
           {
             "t": "Guilin",
             "a": [
-              "volo|Flight to Guilin||Guilin",
+              "volo|Flight to Guilin|Flight of about 2 hours, then about 1.5 hours to Yangshuo.|Guilin",
               "alloggio|Hotel in Yangshuo||Yangshuo"
             ]
           },
           {
             "t": "Li River",
             "a": [
-              "crociera|Li River cruise to Yangshuo||Li",
+              "crociera|Li River cruise to Yangshuo|About 4 hours' cruise from Guilin.|Li",
               "attivita|Cycling among the rice fields||Yangshuo"
             ]
           },
           {
             "t": "Longji",
             "a": [
-              "attivita|Longji rice terraces||Longji"
+              "attivita|Longji rice terraces|About 3 hours each way from Yangshuo: a long day, you can sleep in Longji.|Longji"
             ]
           },
           {
             "t": "Shanghai",
             "a": [
-              "volo|Flight to Shanghai||Shanghai",
+              "volo|Flight to Shanghai|About 1.5 hours to Guilin airport, then a 2.5-hour flight.|Shanghai",
               "alloggio|Hotel in Shanghai||Shanghai",
               "attivita|The Bund in the evening||Shanghai"
             ]
@@ -4001,18 +4155,28 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Visa exemption for Italians for up to 30 days, extended several times: check for the travel dates. Avoid Golden Week (1-7 October) and Chinese New Year.",
+          "Payments are almost only via Alipay or WeChat Pay (linkable to foreign cards) and many Google services do not work: prepare the client."
         ]
       },
       {
         "title": "China and Yunnan",
-        "days": 16,
+        "days": 17,
         "route": "Beijing (4) → Xi'an (2) → Kunming (1) → Dali (2) → Lijiang (3) → Shanghai (3)",
         "description": "For those who want to add the cultures of the ethnic minorities and the mountains of the south-west.",
         "plan": [
           {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Beijing|Overnight flight with one connection (or direct where available), arriving the next day.|"
+            ]
+          },
+          {
             "t": "Arrival in Beijing",
             "a": [
-              "volo|Flight from Italy||",
+              "info|Arrival|Arrival after the overnight flight.|",
               "alloggio|Hotel in Beijing||Beijing"
             ]
           },
@@ -4037,7 +4201,7 @@
           {
             "t": "Xi'an",
             "a": [
-              "treno|High-speed train to Xi'an||Xi'an",
+              "treno|High-speed train to Xi'an|High-speed train, about 4.5-6 hours.|Xi'an",
               "alloggio|Hotel in Xi'an||Xi'an"
             ]
           },
@@ -4050,7 +4214,7 @@
           {
             "t": "Kunming",
             "a": [
-              "volo|Flight to Kunming||Kunming",
+              "volo|Flight to Kunming|Flight of about 2.5 hours; the Stone Forest is 1.5 hours from Kunming.|Kunming",
               "alloggio|Hotel in Kunming||Kunming",
               "attivita|Stone Forest||Kunming"
             ]
@@ -4058,7 +4222,7 @@
           {
             "t": "Dali",
             "a": [
-              "treno|Train to Dali||Dali",
+              "treno|Train to Dali|High-speed train of about 2 hours.|Dali",
               "alloggio|Hotel in the old town||Dali",
               "attivita|Three Pagodas||Dali"
             ]
@@ -4072,7 +4236,7 @@
           {
             "t": "Lijiang",
             "a": [
-              "treno|Train to Lijiang||Lijiang",
+              "treno|Train to Lijiang|Train of about 1.5 hours.|Lijiang",
               "alloggio|Hotel in the old town||Lijiang",
               "attivita|UNESCO-listed old town||Lijiang"
             ]
@@ -4086,13 +4250,13 @@
           {
             "t": "Lijiang",
             "a": [
-              "attivita|Tiger Leaping Gorge||Lijiang"
+              "attivita|Tiger Leaping Gorge|About 2 hours each way from Lijiang.|Lijiang"
             ]
           },
           {
             "t": "Shanghai",
             "a": [
-              "volo|Flight to Shanghai||Shanghai",
+              "volo|Flight to Shanghai|Flight of about 3 hours.|Shanghai",
               "alloggio|Hotel in Shanghai||Shanghai"
             ]
           },
@@ -4115,18 +4279,29 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Lijiang is at 2,400 m and Jade Dragon Snow Mountain goes above 4,500 m by cable car: watch the altitude.",
+          "Visa exemption for Italians for up to 30 days, extended several times: check for the travel dates. Avoid Golden Week (1-7 October) and Chinese New Year.",
+          "Payments are almost only via Alipay or WeChat Pay (linkable to foreign cards) and many Google services do not work: prepare the client."
         ]
       },
       {
         "title": "China by high-speed train",
-        "days": 11,
+        "days": 12,
         "route": "Beijing (3) → Xi'an (2) → Chengdu (2) → Shanghai (3)",
         "description": "All by high-speed train: the Great Wall, the terracotta warriors, pandas and the Bund.",
         "plan": [
           {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Beijing|Overnight flight with one connection (or direct where available), arriving the next day.|"
+            ]
+          },
+          {
             "t": "Arrival in Beijing",
             "a": [
-              "volo|Flight from Italy||",
+              "info|Arrival|Arrival after the overnight flight.|",
               "alloggio|Hotel in Beijing||Beijing"
             ]
           },
@@ -4145,7 +4320,7 @@
           {
             "t": "Xi'an",
             "a": [
-              "treno|High-speed train to Xi'an|4 and a half hours.|Xi'an",
+              "treno|High-speed train to Xi'an|About 4.5 hours.|Xi'an",
               "alloggio|Hotel in Xi'an||Xi'an",
               "attivita|Muslim Quarter||Xi'an"
             ]
@@ -4159,7 +4334,7 @@
           {
             "t": "Chengdu",
             "a": [
-              "treno|High-speed train to Chengdu||Chengdu",
+              "treno|High-speed train to Chengdu|About 3.5 hours.|Chengdu",
               "alloggio|Hotel in Chengdu||Chengdu",
               "attivita|Sichuan hot pot||Chengdu"
             ]
@@ -4173,7 +4348,7 @@
           {
             "t": "Shanghai",
             "a": [
-              "volo|Flight to Shanghai||Shanghai",
+              "volo|Flight to Shanghai|Flight of about 2.5 hours (about 11 hours by train).|Shanghai",
               "alloggio|Hotel in Shanghai||Shanghai"
             ]
           },
@@ -4186,7 +4361,7 @@
           {
             "t": "Shanghai",
             "a": [
-              "attivita|Suzhou or Hangzhou by train||Suzhou"
+              "attivita|Suzhou or Hangzhou by train|Suzhou 30 minutes by high-speed train, Hangzhou about 1 hour.|Suzhou"
             ]
           },
           {
@@ -4196,6 +4371,11 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "High-speed train tickets are booked with a passport, up to 15 days ahead.",
+          "Visa exemption for Italians for up to 30 days, extended several times: check for the travel dates. Avoid Golden Week (1-7 October) and Chinese New Year.",
+          "Payments are almost only via Alipay or WeChat Pay (linkable to foreign cards) and many Google services do not work: prepare the client."
         ]
       }
     ],
@@ -4313,14 +4493,20 @@
     "itineraries": [
       {
         "title": "Classic Korea",
-        "days": 11,
+        "days": 12,
         "route": "Seoul (4) → Gyeongju (2) → Busan (2) → Jeju (2)",
         "description": "Palaces, ancient history, the sea and a volcanic island, with the KTX high-speed train and a domestic flight.",
         "plan": [
           {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Seoul|Overnight flight with one connection (or direct where available), arriving the next day.|"
+            ]
+          },
+          {
             "t": "Arrival in Seoul",
             "a": [
-              "volo|Flight from Italy||",
+              "info|Arrival|Arrival after the overnight flight.|",
               "alloggio|Hotel in Myeongdong||Seoul",
               "info|K-ETA to be checked||"
             ]
@@ -4342,13 +4528,13 @@
           {
             "t": "Seoul",
             "a": [
-              "attivita|DMZ day trip||DMZ"
+              "attivita|DMZ day trip|Day tour from Seoul.|DMZ"
             ]
           },
           {
             "t": "Gyeongju",
             "a": [
-              "treno|KTX train to Gyeongju||Gyeongju",
+              "treno|KTX train to Gyeongju|KTX from Seoul to Singyeongju about 2 hours.|Gyeongju",
               "alloggio|Hanok in Gyeongju||Gyeongju",
               "attivita|Royal tombs and Cheomseongdae||Gyeongju"
             ]
@@ -4362,7 +4548,7 @@
           {
             "t": "Busan",
             "a": [
-              "treno|Train to Busan||Busan",
+              "treno|Train to Busan|About 30-40 minutes by train.|Busan",
               "alloggio|Hotel in Haeundae||Busan",
               "attivita|Gamcheon Culture Village||Busan"
             ]
@@ -4376,7 +4562,7 @@
           {
             "t": "Jeju",
             "a": [
-              "volo|Flight to Jeju||Jeju",
+              "volo|Flight to Jeju|Flight of about 1 hour.|Jeju",
               "alloggio|Hotel in Jeju||Jeju",
               "attivita|Seongsan Ilchulbong||Jeju"
             ]
@@ -4390,21 +4576,31 @@
           {
             "t": "Departure",
             "a": [
-              "volo|Flight to Italy via Seoul||"
+              "volo|Flight to Italy via Seoul|Jeju-Seoul about 1 hour and connection from Incheon (about 1 hour between Seoul's two airports).|"
             ]
           }
+        ],
+        "notes": [
+          "K-ETA: the exemption for Italians has been extended several times, check for the travel dates. Best periods April-June and September-November.",
+          "DMZ only on licensed tours with a passport; access and programmes change often (the JSA may be closed)."
         ]
       },
       {
         "title": "Korea and Japan",
-        "days": 15,
+        "days": 16,
         "route": "Seoul (4) → Busan (2) → Fukuoka or Osaka → Kyoto (4) → Tokyo (4)",
         "description": "A growing combination, with a ferry or short flight between Busan and Japan.",
         "plan": [
           {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Seoul|Overnight flight with one connection (or direct where available), arriving the next day.|"
+            ]
+          },
+          {
             "t": "Arrival in Seoul",
             "a": [
-              "volo|Flight from Italy||",
+              "info|Arrival|Arrival after the overnight flight.|",
               "alloggio|Hotel in Seoul||Seoul"
             ]
           },
@@ -4429,7 +4625,7 @@
           {
             "t": "Busan",
             "a": [
-              "treno|KTX to Busan||Busan",
+              "treno|KTX to Busan|KTX about 2.5 hours.|Busan",
               "alloggio|Hotel in Busan||Busan",
               "attivita|Gamcheon||Busan"
             ]
@@ -4443,7 +4639,7 @@
           {
             "t": "To Japan",
             "a": [
-              "traghetto|Ferry or flight to Fukuoka and shinkansen to Kyoto||Kyoto",
+              "traghetto|Ferry or flight to Fukuoka and shinkansen to Kyoto|Busan-Fukuoka jetfoil about 3.5 hours or a 1-hour flight, then the Hakata-Kyoto shinkansen about 2h40: a travel day.|Kyoto",
               "alloggio|Hotel in Kyoto||Kyoto"
             ]
           },
@@ -4468,7 +4664,7 @@
           {
             "t": "Tokyo",
             "a": [
-              "treno|Shinkansen to Tokyo||Tokyo",
+              "treno|Shinkansen to Tokyo|Shinkansen about 2h15.|Tokyo",
               "alloggio|Hotel in Tokyo||Tokyo"
             ]
           },
@@ -4497,18 +4693,29 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "K-ETA: the exemption for Italians has been extended several times, check for the travel dates. Best periods April-June and September-November.",
+          "Japan: no visa for Italians for up to 90 days; the JR Pass is not worth it for this route, single tickets are better.",
+          "DMZ only on licensed tours with a passport; access and programmes change often (the JSA may be closed)."
         ]
       },
       {
         "title": "Seoul and the DMZ",
-        "days": 6,
+        "days": 7,
         "route": "Seoul (4) → DMZ day trip → Suwon (1)",
         "description": "Palaces, modern districts and the demilitarised zone, perfect for a short trip or combined with Japan.",
         "plan": [
           {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Seoul|Overnight flight with one connection (or direct where available), arriving the next day.|"
+            ]
+          },
+          {
             "t": "Arrival in Seoul",
             "a": [
-              "volo|Flight from Italy||",
+              "info|Arrival|Arrival after the overnight flight.|",
               "alloggio|Hotel in Seoul||Seoul",
               "attivita|Myeongdong and street food||Seoul"
             ]
@@ -4534,7 +4741,7 @@
           {
             "t": "Suwon",
             "a": [
-              "transfer|Transfer to Suwon||Suwon",
+              "transfer|Transfer to Suwon|About 1 hour by metro or car.|Suwon",
               "alloggio|Hotel in Suwon||Suwon",
               "attivita|UNESCO-listed Hwaseong Fortress||Suwon"
             ]
@@ -4542,10 +4749,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 1.5 hours to Incheon.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "K-ETA: the exemption for Italians has been extended several times, check for the travel dates. Best periods April-June and September-November.",
+          "DMZ only on licensed tours with a passport; access and programmes change often (the JSA may be closed)."
         ]
       }
     ],
@@ -4664,14 +4875,20 @@
     "itineraries": [
       {
         "title": "Palawan and Bohol",
-        "days": 14,
+        "days": 15,
         "route": "Manila (1) → El Nido (4) → Coron (3) → Bohol (3) → Cebu and Moalboal (2)",
         "description": "The most complete tour of islands and nature, from December to May.",
         "plan": [
           {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Manila|Overnight flight with one connection (or direct where available), arriving the next day.|"
+            ]
+          },
+          {
             "t": "Arrival in Manila",
             "a": [
-              "volo|Flight from Italy||",
+              "info|Arrival|Arrival after the overnight flight.|",
               "alloggio|Hotel in Makati||Manila",
               "info|eTravel form before the flight||"
             ]
@@ -4679,7 +4896,7 @@
           {
             "t": "El Nido",
             "a": [
-              "volo|Flight to El Nido||El Nido",
+              "volo|Flight to El Nido|Flight of about 1h20 (small planes, limited luggage).|El Nido",
               "alloggio|Resort in El Nido||El Nido"
             ]
           },
@@ -4704,7 +4921,7 @@
           {
             "t": "Coron",
             "a": [
-              "traghetto|Ferry to Coron||Coron",
+              "traghetto|Ferry to Coron|Fast boat of about 4 hours, sometimes in rough sea.|Coron",
               "alloggio|Hotel in Coron||Coron"
             ]
           },
@@ -4723,7 +4940,7 @@
           {
             "t": "Bohol",
             "a": [
-              "volo|Flight to Bohol via Cebu||Bohol",
+              "volo|Flight to Bohol via Cebu|Coron (Busuanga)-Cebu and Cebu-Bohol: a travel day.|Bohol",
               "alloggio|Resort in Panglao||Bohol"
             ]
           },
@@ -4742,7 +4959,7 @@
           {
             "t": "Cebu",
             "a": [
-              "traghetto|Ferry to Cebu and transfer to Moalboal||Moalboal",
+              "traghetto|Ferry to Cebu and transfer to Moalboal|Ferry to Cebu about 2 hours, then about 3 hours by road to Moalboal.|Moalboal",
               "alloggio|Hotel in Moalboal||Moalboal"
             ]
           },
@@ -4755,29 +4972,39 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 3 hours to Cebu airport, then a flight with a connection.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Online eTravel form within 3 days before the flight. Dry season December-May; typhoons possible from June to November, especially August-November.",
+          "Domestic flights and boats often change schedule: leave a night's margin before the international flight."
         ]
       },
       {
         "title": "Honeymoon in Palawan",
-        "days": 11,
+        "days": 12,
         "route": "Manila (1) → El Nido at a private-island resort (6) → Coron (3)",
         "description": "Lagoons, resorts on the water and private boats.",
         "plan": [
           {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Manila|Overnight flight with one connection (or direct where available), arriving the next day.|"
+            ]
+          },
+          {
             "t": "Arrival in Manila",
             "a": [
-              "volo|Flight from Italy||",
+              "info|Arrival|Arrival after the overnight flight.|",
               "alloggio|Hotel in Manila||Manila"
             ]
           },
           {
             "t": "El Nido",
             "a": [
-              "volo|Flight to El Nido and boat to the private island||El Nido",
+              "volo|Flight to El Nido and boat to the private island|Flight of about 1h20, then the resort's boat.|El Nido",
               "alloggio|Private-island resort||El Nido"
             ]
           },
@@ -4814,7 +5041,7 @@
           {
             "t": "Coron",
             "a": [
-              "traghetto|Ferry to Coron||Coron",
+              "traghetto|Ferry to Coron|Fast boat of about 4 hours.|Coron",
               "alloggio|Resort in Coron||Coron"
             ]
           },
@@ -4833,29 +5060,39 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Busuanga-Manila flight and connection: check the times.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Online eTravel form within 3 days before the flight. Dry season December-May; typhoons possible from June to November, especially August-November.",
+          "Domestic flights and boats often change schedule: leave a night's margin before the international flight."
         ]
       },
       {
         "title": "Siargao and Bohol",
-        "days": 10,
+        "days": 11,
         "route": "Manila (1) → Bohol (3) → Siargao (5)",
         "description": "Chocolate hills, tarsiers and the island of surf and lagoons.",
         "plan": [
           {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Manila|Overnight flight with one connection (or direct where available), arriving the next day.|"
+            ]
+          },
+          {
             "t": "Arrival in Manila",
             "a": [
-              "volo|Flight from Italy||",
+              "info|Arrival|Arrival after the overnight flight.|",
               "alloggio|Hotel in Manila||Manila"
             ]
           },
           {
             "t": "Bohol",
             "a": [
-              "volo|Flight to Bohol||Bohol",
+              "volo|Flight to Bohol|Flight of about 1h15.|Bohol",
               "alloggio|Resort in Panglao||Bohol"
             ]
           },
@@ -4874,7 +5111,7 @@
           {
             "t": "Siargao",
             "a": [
-              "volo|Flight to Siargao||Siargao",
+              "volo|Flight to Siargao|Usually via Cebu (ferry or flight) and a flight to Siargao: a travel day.|Siargao",
               "alloggio|Resort in General Luna||Siargao"
             ]
           },
@@ -4905,10 +5142,15 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Siargao-Manila or Cebu flight and connection.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Online eTravel form within 3 days before the flight. Dry season December-May; typhoons possible from June to November, especially August-November.",
+          "Surf at Cloud 9 is best from September to November (big waves, experts only); beginners are better off from March to July.",
+          "Domestic flights and boats often change schedule: leave a night's margin before the international flight."
         ]
       }
     ],
@@ -5013,7 +5255,7 @@
       {
         "title": "Stopover",
         "days": 3,
-        "route": "Singapore (2–3 nights)",
+        "route": "Singapore (2)",
         "description": "The perfect break on trips to Australia, Bali or Oceania.",
         "plan": [
           {
@@ -5039,18 +5281,28 @@
               "volo|Onward flight||"
             ]
           }
+        ],
+        "notes": [
+          "Stopover booked with the flight (Singapore Airlines and others). Better 2 nights than 1.",
+          "SG Arrival Card online within 3 days before arrival."
         ]
       },
       {
         "title": "Singapore and Malaysia",
-        "days": 10,
-        "route": "Singapore (3) → Malacca (1) → Kuala Lumpur (2) → Langkawi or Penang (4)",
+        "days": 11,
+        "route": "Singapore (3) → Malacca (1) → Kuala Lumpur (2) → Langkawi or Penang (3)",
         "description": "City, history and sea with short transfers.",
         "plan": [
           {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Singapore|Overnight flight with one connection (or direct where available), arriving the next day.|"
+            ]
+          },
+          {
             "t": "Arrival in Singapore",
             "a": [
-              "volo|Flight from Italy||",
+              "info|Arrival|Arrival after the overnight flight.|",
               "alloggio|Hotel in Singapore||Singapore",
               "attivita|Gardens by the Bay||Singapore"
             ]
@@ -5070,7 +5322,7 @@
           {
             "t": "Malacca",
             "a": [
-              "transfer|Transfer to Malacca||Malacca",
+              "transfer|Transfer to Malacca|About 3.5-4 hours with the border.|Malacca",
               "alloggio|Hotel in Malacca||Malacca",
               "attivita|UNESCO-listed colonial town and Jonker Street||Malacca"
             ]
@@ -5078,7 +5330,7 @@
           {
             "t": "Kuala Lumpur",
             "a": [
-              "transfer|Transfer to Kuala Lumpur||Kuala Lumpur",
+              "transfer|Transfer to Kuala Lumpur|About 2 hours.|Kuala Lumpur",
               "alloggio|Hotel in Kuala Lumpur||Kuala Lumpur",
               "attivita|Petronas Towers||Kuala Lumpur"
             ]
@@ -5092,7 +5344,7 @@
           {
             "t": "Islands",
             "a": [
-              "volo|Flight to Langkawi or Penang||Langkawi",
+              "volo|Flight to Langkawi or Penang|Flight of about 1 hour.|Langkawi",
               "alloggio|Resort in Langkawi||Langkawi"
             ]
           },
@@ -5111,22 +5363,32 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Langkawi-Kuala Lumpur or Singapore and connection to Europe.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "SG Arrival Card online within 3 days before arrival.",
+          "MDAC (arrival card) online within 3 days before. West coast (Penang, Langkawi) best December-April; east coast and islands (Perhentian, Redang) March-October, closed from November to February."
         ]
       },
       {
         "title": "Singapore and Bali",
-        "days": 11,
-        "route": "Singapore (3) → Bali (8)",
+        "days": 12,
+        "route": "Singapore (3) → Ubud (3) → Bali beach (4)",
         "description": "A classic combination for honeymoons.",
         "plan": [
           {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Singapore|Overnight flight with one connection (or direct where available), arriving the next day.|"
+            ]
+          },
+          {
             "t": "Arrival in Singapore",
             "a": [
-              "volo|Flight from Italy||",
+              "info|Arrival|Arrival after the overnight flight.|",
               "alloggio|Hotel in Singapore||Singapore",
               "attivita|Gardens by the Bay||Singapore"
             ]
@@ -5146,7 +5408,7 @@
           {
             "t": "Bali",
             "a": [
-              "volo|Flight to Bali||Bali",
+              "volo|Flight to Bali|Flight of about 2h40, then about 1.5 hours to Ubud.|Bali",
               "alloggio|Hotel in Ubud||Ubud"
             ]
           },
@@ -5165,7 +5427,7 @@
           {
             "t": "Bali beach",
             "a": [
-              "transfer|Transfer to the coast||Bali",
+              "transfer|Transfer to the coast|About 1-1.5 hours.|Bali",
               "alloggio|Resort in Seminyak or Nusa Dua||Bali"
             ]
           },
@@ -5184,7 +5446,7 @@
           {
             "t": "Bali beach",
             "a": [
-              "traghetto|Nusa Penida||Bali"
+              "traghetto|Nusa Penida|Fast boat from Sanur, about 45 minutes, often in rough sea.|Bali"
             ]
           },
           {
@@ -5194,6 +5456,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "SG Arrival Card online within 3 days before arrival.",
+          "Bali: online tourist levy and dry season April-October."
         ]
       }
     ],
@@ -5330,14 +5596,20 @@
     "itineraries": [
       {
         "title": "Classic Malaysia",
-        "days": 15,
+        "days": 16,
         "route": "Kuala Lumpur (3) → Malacca (1) → Cameron Highlands (2) → Penang (3) → Langkawi (5)",
         "description": "Cities, colonial towns, tea hills and the west-coast sea, from December to April.",
         "plan": [
           {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Kuala Lumpur|Overnight flight with one connection (or direct where available), arriving the next day.|"
+            ]
+          },
+          {
             "t": "Arrival in Kuala Lumpur",
             "a": [
-              "volo|Flight from Italy||",
+              "info|Arrival|Arrival after the overnight flight.|",
               "alloggio|Hotel in KLCC||Kuala Lumpur",
               "info|MDAC to be completed online||"
             ]
@@ -5358,7 +5630,7 @@
           {
             "t": "Malacca",
             "a": [
-              "transfer|Transfer to Malacca||Malacca",
+              "transfer|Transfer to Malacca|About 2 hours.|Malacca",
               "alloggio|Hotel in Malacca||Malacca",
               "attivita|Jonker Street and the Stadthuys||Malacca"
             ]
@@ -5366,7 +5638,7 @@
           {
             "t": "Cameron Highlands",
             "a": [
-              "transfer|Transfer to the Cameron Highlands||Cameron Highlands",
+              "transfer|Transfer to the Cameron Highlands|A long day: about 5 hours, the last stretch on a mountain road.|Cameron Highlands",
               "alloggio|Colonial hotel||Cameron Highlands",
               "attivita|BOH tea plantations||Cameron Highlands"
             ]
@@ -5380,7 +5652,7 @@
           {
             "t": "Penang",
             "a": [
-              "transfer|Transfer to Penang||Penang",
+              "transfer|Transfer to Penang|About 4 hours.|Penang",
               "alloggio|Hotel in George Town||Penang",
               "attivita|George Town street art||Penang"
             ]
@@ -5400,7 +5672,7 @@
           {
             "t": "Langkawi",
             "a": [
-              "volo|Flight to Langkawi||Langkawi",
+              "volo|Flight to Langkawi|Flight of about 40 minutes (or a ferry of about 3 hours).|Langkawi",
               "alloggio|Resort in Langkawi||Langkawi"
             ]
           },
@@ -5431,22 +5703,31 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Langkawi-Kuala Lumpur and connection to Europe.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "MDAC (arrival card) online within 3 days before. West coast (Penang, Langkawi) best December-April; east coast and islands (Perhentian, Redang) March-October, closed from November to February."
         ]
       },
       {
         "title": "Summer between Borneo and the islands",
-        "days": 13,
+        "days": 14,
         "route": "Kuala Lumpur (2) → Sepilok (2) → Kinabatangan (2) → Kota Kinabalu (1) → Perhentian or Redang (5)",
         "description": "Nature and sea in the right season, from May to September.",
         "plan": [
           {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Kuala Lumpur|Overnight flight with one connection (or direct where available), arriving the next day.|"
+            ]
+          },
+          {
             "t": "Arrival in Kuala Lumpur",
             "a": [
-              "volo|Flight from Italy||",
+              "info|Arrival|Arrival after the overnight flight.|",
               "alloggio|Hotel in Kuala Lumpur||Kuala Lumpur"
             ]
           },
@@ -5459,7 +5740,7 @@
           {
             "t": "Sepilok",
             "a": [
-              "volo|Flight to Sandakan||Sepilok",
+              "volo|Flight to Sandakan|Flight of about 2h45, then 30 minutes to Sepilok.|Sepilok",
               "alloggio|Lodge in Sepilok||Sepilok",
               "attivita|Orangutan rehabilitation centre||Sepilok"
             ]
@@ -5473,7 +5754,7 @@
           {
             "t": "Kinabatangan",
             "a": [
-              "transfer|Transfer to the Kinabatangan River||Kinabatangan",
+              "transfer|Transfer to the Kinabatangan River|About 2-3 hours.|Kinabatangan",
               "alloggio|Riverside lodge||Kinabatangan",
               "traghetto|Sunset cruise: proboscis monkeys and pygmy elephants||Kinabatangan"
             ]
@@ -5487,7 +5768,7 @@
           {
             "t": "Kota Kinabalu",
             "a": [
-              "volo|Flight to Kota Kinabalu||Kota Kinabalu",
+              "volo|Flight to Kota Kinabalu|About 2.5 hours to Sandakan and a 45-minute flight.|Kota Kinabalu",
               "alloggio|Hotel in Kota Kinabalu||Kota Kinabalu",
               "attivita|Night market||Kota Kinabalu"
             ]
@@ -5495,7 +5776,7 @@
           {
             "t": "Islands",
             "a": [
-              "volo|Flight to Kuala Terengganu and boat to Redang or Perhentian||Perhentian",
+              "volo|Flight to Kuala Terengganu and boat to Redang or Perhentian|Flight via Kuala Lumpur to Kuala Terengganu, then road to the jetty and a boat: a travel day.|Perhentian",
               "alloggio|Island resort||Perhentian"
             ]
           },
@@ -5526,22 +5807,32 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Boat, road to the airport and a flight via Kuala Lumpur: leave early.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "MDAC (arrival card) online within 3 days before. West coast (Penang, Langkawi) best December-April; east coast and islands (Perhentian, Redang) March-October, closed from November to February.",
+          "Borneo: orangutans and proboscis monkeys all year, easier to see in the dry season (March-October)."
         ]
       },
       {
         "title": "Malaysian Borneo",
-        "days": 10,
+        "days": 11,
         "route": "Kuching (3) → Bako (1) → Kota Kinabalu (2) → Kinabalu (2) → Sepilok (1)",
         "description": "Orangutans, proboscis monkeys and Mount Kinabalu, with colonial towns and local food.",
         "plan": [
           {
+            "t": "Departure from Italy",
+            "a": [
+              "volo|Flight to Kuching|Overnight flight with one connection (or direct where available), arriving the next day.|"
+            ]
+          },
+          {
             "t": "Arrival in Kuching",
             "a": [
-              "volo|Flight from Italy||",
+              "info|Arrival|Arrival via Kuala Lumpur or Singapore.|",
               "alloggio|Hotel in Kuching||Kuching",
               "attivita|Waterfront||Kuching"
             ]
@@ -5561,7 +5852,7 @@
           {
             "t": "Bako",
             "a": [
-              "traghetto|Boat to Bako National Park||Bako",
+              "traghetto|Boat to Bako National Park|About 40 minutes by car and 20-30 minutes by boat, depending on the tide.|Bako",
               "alloggio|Lodge in the park||Bako",
               "attivita|Proboscis monkeys and trails||Bako"
             ]
@@ -5569,7 +5860,7 @@
           {
             "t": "Kota Kinabalu",
             "a": [
-              "volo|Flight to Kota Kinabalu||Kota Kinabalu",
+              "volo|Flight to Kota Kinabalu|Boat back to Kuching, then a flight of about 1h40.|Kota Kinabalu",
               "alloggio|Hotel in Kota Kinabalu||Kota Kinabalu"
             ]
           },
@@ -5582,7 +5873,7 @@
           {
             "t": "Kinabalu",
             "a": [
-              "transfer|Transfer to Kinabalu Park||Kinabalu",
+              "transfer|Transfer to Kinabalu Park|About 2 hours.|Kinabalu",
               "alloggio|Lodge in the park||Kinabalu"
             ]
           },
@@ -5595,7 +5886,7 @@
           {
             "t": "Sepilok",
             "a": [
-              "transfer|Transfer to Sepilok||Sepilok",
+              "transfer|Transfer to Sepilok|About 4 hours.|Sepilok",
               "alloggio|Lodge in Sepilok||Sepilok",
               "attivita|Orangutans||Sepilok"
             ]
@@ -5603,10 +5894,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Sandakan-Kuala Lumpur and connection to Europe.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "MDAC (arrival card) online within 3 days before. West coast (Penang, Langkawi) best December-April; east coast and islands (Perhentian, Redang) March-October, closed from November to February.",
+          "Climbing Mount Kinabalu requires limited permits booked months ahead."
         ]
       }
     ],
@@ -5728,7 +6023,7 @@
           {
             "t": "Arrival in Tashkent",
             "a": [
-              "volo|Flight from Italy||",
+              "volo|Flight from Italy|Direct flights or via Istanbul; often arriving at night or dawn.|",
               "alloggio|Hotel in Tashkent||Tashkent",
               "attivita|Metro and Chorsu Bazaar||Tashkent"
             ]
@@ -5736,7 +6031,7 @@
           {
             "t": "Khiva",
             "a": [
-              "volo|Flight to Urgench and transfer to Khiva||Khiva",
+              "volo|Flight to Urgench and transfer to Khiva|Flight of about 1h40, then 30 minutes to Khiva.|Khiva",
               "alloggio|Hotel in Itchan Kala||Khiva",
               "attivita|Itchan Kala at sunset||Khiva"
             ]
@@ -5750,7 +6045,7 @@
           {
             "t": "Bukhara",
             "a": [
-              "transfer|Across the Kyzylkum Desert to Bukhara||Bukhara",
+              "transfer|Across the Kyzylkum Desert to Bukhara|About 6-7 hours (450 km) through the desert; alternatively a train of about 6-7 hours.|Bukhara",
               "alloggio|Hotel in Bukhara||Bukhara"
             ]
           },
@@ -5769,7 +6064,7 @@
           {
             "t": "Samarkand",
             "a": [
-              "treno|Afrosiyob train to Samarkand||Samarkand",
+              "treno|Afrosiyob train to Samarkand|High-speed train of about 1.5 hours.|Samarkand",
               "alloggio|Hotel in Samarkand||Samarkand",
               "attivita|Registan||Samarkand"
             ]
@@ -5783,10 +6078,13 @@
           {
             "t": "Departure",
             "a": [
-              "treno|Train to Tashkent||",
+              "treno|Train to Tashkent|High-speed train of about 2h10, then the flight.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Visa-free entry for Italians for up to 30 days. Best periods April-May and September-October; July-August over 40 °C in Bukhara and Khiva. Afrosiyob train tickets to be booked early."
         ]
       },
       {
@@ -5798,7 +6096,7 @@
           {
             "t": "Arrival in Tashkent",
             "a": [
-              "volo|Flight from Italy||",
+              "volo|Flight from Italy|Direct flights or via Istanbul.|",
               "alloggio|Hotel in Tashkent||Tashkent"
             ]
           },
@@ -5811,7 +6109,7 @@
           {
             "t": "Fergana",
             "a": [
-              "treno|Train to the Fergana Valley||Fergana",
+              "treno|Train to the Fergana Valley|Train of about 4.5-5 hours over the Kamchik pass.|Fergana",
               "alloggio|Hotel in Fergana||Fergana",
               "attivita|Margilan silk workshops||Margilan"
             ]
@@ -5825,7 +6123,7 @@
           {
             "t": "Samarkand",
             "a": [
-              "treno|Train to Samarkand||Samarkand",
+              "treno|Train to Samarkand|A long day: train via Tashkent, about 7-8 hours.|Samarkand",
               "alloggio|Hotel in Samarkand||Samarkand",
               "attivita|Registan||Samarkand"
             ]
@@ -5845,7 +6143,7 @@
           {
             "t": "Aydarkul",
             "a": [
-              "transfer|Transfer to Lake Aydarkul||Aydarkul",
+              "transfer|Transfer to Lake Aydarkul|About 4 hours.|Aydarkul",
               "alloggio|Yurt camp||Aydarkul",
               "attivita|Camels and dinner with songs||Aydarkul"
             ]
@@ -5853,7 +6151,7 @@
           {
             "t": "Bukhara",
             "a": [
-              "transfer|Transfer to Bukhara||Bukhara",
+              "transfer|Transfer to Bukhara|About 4-5 hours.|Bukhara",
               "alloggio|Hotel in Bukhara||Bukhara"
             ]
           },
@@ -5866,7 +6164,7 @@
           {
             "t": "Khiva",
             "a": [
-              "transfer|Transfer to Khiva||Khiva",
+              "transfer|Transfer to Khiva|About 6-7 hours through the desert (or train).|Khiva",
               "alloggio|Hotel in Khiva||Khiva"
             ]
           },
@@ -5879,9 +6177,12 @@
           {
             "t": "Departure",
             "a": [
-              "volo|Flight from Urgench to Tashkent and return home||"
+              "volo|Flight from Urgench to Tashkent and return home|Urgench-Tashkent flight about 1h40 and connection.|"
             ]
           }
+        ],
+        "notes": [
+          "Visa-free entry for Italians for up to 30 days. Best periods April-May and September-October; July-August over 40 °C in Bukhara and Khiva. Afrosiyob train tickets to be booked early."
         ]
       },
       {
@@ -5893,7 +6194,7 @@
           {
             "t": "Arrival in Almaty",
             "a": [
-              "volo|Flight from Italy||",
+              "volo|Flight from Italy|Flight with a connection (usually Istanbul).|",
               "alloggio|Hotel in Almaty||Almaty"
             ]
           },
@@ -5906,13 +6207,13 @@
           {
             "t": "Almaty",
             "a": [
-              "attivita|Charyn Canyon and Kolsai Lakes||Almaty"
+              "attivita|Charyn Canyon|About 3 hours each way: a full day. The Kolsai lakes need another day or a night in the area.|Almaty"
             ]
           },
           {
             "t": "Tashkent",
             "a": [
-              "volo|Flight to Tashkent||Tashkent",
+              "volo|Flight to Tashkent|Flight of about 1.5 hours.|Tashkent",
               "alloggio|Hotel in Tashkent||Tashkent",
               "attivita|Metro and Chorsu||Tashkent"
             ]
@@ -5920,7 +6221,7 @@
           {
             "t": "Samarkand",
             "a": [
-              "treno|Train to Samarkand||Samarkand",
+              "treno|Train to Samarkand|High-speed train of about 2h10.|Samarkand",
               "alloggio|Hotel in Samarkand||Samarkand",
               "attivita|Registan||Samarkand"
             ]
@@ -5940,7 +6241,7 @@
           {
             "t": "Bukhara",
             "a": [
-              "treno|Train to Bukhara||Bukhara",
+              "treno|Train to Bukhara|High-speed train of about 1.5 hours.|Bukhara",
               "alloggio|Hotel in Bukhara||Bukhara"
             ]
           },
@@ -5953,7 +6254,7 @@
           {
             "t": "Khiva",
             "a": [
-              "transfer|Transfer to Khiva||Khiva",
+              "transfer|Transfer to Khiva|About 6-7 hours through the desert (or train).|Khiva",
               "alloggio|Hotel in Khiva||Khiva",
               "attivita|Itchan Kala||Khiva"
             ]
@@ -5961,9 +6262,13 @@
           {
             "t": "Departure",
             "a": [
-              "volo|Flight from Urgench and return to Italy||"
+              "volo|Flight from Urgench and return to Italy|Urgench-Tashkent or Istanbul flight and connection.|"
             ]
           }
+        ],
+        "notes": [
+          "Kazakhstan is visa-free for Italians for short stays.",
+          "Visa-free entry for Italians for up to 30 days. Best periods April-May and September-October; July-August over 40 °C in Bukhara and Khiva. Afrosiyob train tickets to be booked early."
         ]
       }
     ],

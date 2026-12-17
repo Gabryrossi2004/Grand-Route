@@ -170,7 +170,7 @@
           {
             "t": "Málaga to Granada",
             "a": [
-              "transfer|Transfer to Granada|About 1 hour 40 minutes.|Granada",
+              "transfer|Transfer to Granada|About 1h40 by car or bus.|Granada",
               "alloggio|Hotel in the Albaicín or the centre||Granada",
               "attivita|Albaicín and Mirador de San Nicolás at sunset||Granada",
               "ristorante|Free tapas with every drink||Granada"
@@ -186,7 +186,7 @@
           {
             "t": "Granada to Córdoba",
             "a": [
-              "transfer|Transfer to Córdoba||Córdoba",
+              "transfer|Transfer to Córdoba|About 2h40 by car, or a train of about 1.5 hours.|Córdoba",
               "alloggio|Hotel in the Judería||Córdoba",
               "attivita|Mezquita-Catedral|The great mosque with its forest of columns.|Córdoba",
               "attivita|Flower-filled patios and Alcázar de los Reyes Cristianos||Córdoba"
@@ -195,7 +195,7 @@
           {
             "t": "Seville",
             "a": [
-              "transfer|Transfer to Seville||Seville",
+              "transfer|Transfer to Seville|AVE train of about 45 minutes.|Seville",
               "alloggio|Hotel in the Barrio Santa Cruz||Seville",
               "attivita|Cathedral and Giralda||Seville"
             ]
@@ -219,10 +219,14 @@
             "t": "Ronda and return",
             "a": [
               "attivita|Ronda and the Puente Nuevo over the Tajo gorge|On the way to Málaga.|Ronda",
-              "transfer|Transfer to Málaga airport||Málaga",
+              "transfer|Transfer to Málaga airport|Seville-Ronda about 1h45, Ronda-Malaga airport about 1h45: an evening flight is needed.|Málaga",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Alhambra tickets are nominal and should be bought as soon as they open (often sold out weeks ahead), with a fixed time for the Nasrid Palaces.",
+          "Best periods March-May and September-October; July-August over 40 °C in Seville and Córdoba. In May the Córdoba patios festival and the Seville fair: expensive hotels."
         ]
       },
       {
@@ -259,7 +263,7 @@
           {
             "t": "Toledo",
             "a": [
-              "treno|AVE train to Toledo|30 minutes.|Toledo",
+              "treno|AVE train to Toledo|Avant train from Atocha about 33 minutes.|Toledo",
               "alloggio|Hotel in the old town||Toledo",
               "attivita|Cathedral, synagogues and El Greco|The city of three cultures.|Toledo"
             ]
@@ -267,7 +271,7 @@
           {
             "t": "Segovia",
             "a": [
-              "transfer|Transfer to Segovia||Segovia",
+              "transfer|Transfer to Segovia|About 2 hours by car (by train you go back through Madrid).|Segovia",
               "alloggio|Hotel in Segovia||Segovia",
               "attivita|Roman aqueduct, Alcázar and cochinillo||Segovia"
             ]
@@ -275,11 +279,14 @@
           {
             "t": "Return",
             "a": [
-              "treno|Train to Madrid||Madrid",
+              "treno|Train to Madrid|Avant train of about 30 minutes to Chamartín.|Madrid",
               "transfer|Transfer to the airport||",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Prado and Royal Palace: timed tickets online. Very hot summer in Madrid and Toledo; spring and autumn are better."
         ]
       },
       {
@@ -306,7 +313,7 @@
           {
             "t": "San Sebastián",
             "a": [
-              "transfer|Transfer to San Sebastián||San Sebastián",
+              "transfer|Transfer to San Sebastián|About 1h15.|San Sebastián",
               "alloggio|Hotel near La Concha||San Sebastián",
               "attivita|La Concha beach and Monte Igueldo||San Sebastián",
               "ristorante|Pintxos crawl in the Parte Vieja||San Sebastián"
@@ -323,20 +330,20 @@
             "t": "Santander and Picos de Europa",
             "a": [
               "attivita|Santander and the Palacio de la Magdalena||Santander",
-              "transfer|Transfer to the Picos de Europa||Picos de Europa",
+              "transfer|Transfer to the Picos de Europa|About 2.5 hours to Santander, then about 1.5 hours to Cangas de Onís.|Picos de Europa",
               "alloggio|Rural hotel in the Picos||Picos de Europa"
             ]
           },
           {
             "t": "Picos de Europa",
             "a": [
-              "attivita|Fuente Dé cable car and the Covadonga lakes||Picos de Europa"
+              "attivita|Covadonga lakes and sanctuary|In high season the road is closed to cars, access by shuttle. The Fuente Dé cable car is on the other side (about 2.5 hours away): only with a night in Potes.|Picos de Europa"
             ]
           },
           {
             "t": "Towards Santiago",
             "a": [
-              "transfer|Transfer to Galicia along the Asturian coast||Santiago",
+              "transfer|Transfer to Galicia along the Asturian coast|About 5 hours' driving with the stop in Ribadeo: a travel day.|Santiago",
               "alloggio|Hotel in the old town||Santiago de Compostela",
               "attivita|Praia das Catedrais (at low tide)||Ribadeo"
             ]
@@ -355,6 +362,11 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Best period June-September; changeable weather and rain possible all year on the coast.",
+          "Praia das Catedrais: at Easter and July-September a free online permit is needed; visit only at low tide.",
+          "San Sebastián's Michelin-starred restaurants to be booked months ahead."
         ]
       }
     ],
@@ -527,7 +539,7 @@
           {
             "t": "Douro Valley",
             "a": [
-              "transfer|Transfer to the Douro Valley||Douro",
+              "transfer|Transfer to the Douro Valley|About 2 hours to Pinhão.|Douro",
               "attivita|Quinta with tasting and river cruise||Douro",
               "alloggio|Quinta among the vineyards||Douro"
             ]
@@ -535,7 +547,7 @@
           {
             "t": "Coimbra",
             "a": [
-              "transfer|Transfer to Coimbra||Coimbra",
+              "transfer|Transfer to Coimbra|About 2.5 hours.|Coimbra",
               "alloggio|Hotel in Coimbra||Coimbra",
               "attivita|University and Biblioteca Joanina||Coimbra"
             ]
@@ -545,13 +557,14 @@
             "a": [
               "attivita|Nazaré and its giant waves||Nazaré",
               "attivita|Óbidos with ginjinha in a chocolate cup||Óbidos",
-              "alloggio|Hotel in Óbidos||Óbidos"
+              "alloggio|Hotel in Óbidos||Óbidos",
+              "info|Coimbra-Nazaré about 1h15, Nazaré-Óbidos about 40 minutes||"
             ]
           },
           {
             "t": "Lisbon",
             "a": [
-              "transfer|Transfer to Lisbon||Lisbon",
+              "transfer|Transfer to Lisbon|About 1 hour from Óbidos.|Lisbon",
               "alloggio|Hotel in Baixa or Chiado||Lisbon",
               "attivita|Alfama by tram 28 and São Jorge Castle||Lisbon"
             ]
@@ -573,7 +586,7 @@
           {
             "t": "Algarve",
             "a": [
-              "transfer|Transfer to the Algarve||Algarve",
+              "transfer|Transfer to the Algarve|About 3 hours to Lagos.|Algarve",
               "alloggio|Seafront hotel||Algarve",
               "attivita|Lagos and Ponta da Piedade||Lagos"
             ]
@@ -587,10 +600,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to Faro airport||",
+              "transfer|Transfer to Faro airport|About 1 hour from Lagos.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Self-drive itinerary (pick up in Porto, drop off in Faro with a one-way fee).",
+          "Sea in the Algarve from June to September. Benagil cave: stricter rules for boats and kayaks since 2025, check what is allowed."
         ]
       },
       {
@@ -625,7 +642,7 @@
           {
             "t": "To Porto",
             "a": [
-              "treno|Alfa Pendular train to Porto|About 3 hours.|Porto",
+              "treno|Alfa Pendular train to Porto|About 2h50.|Porto",
               "alloggio|Hotel in Porto||Porto",
               "attivita|Ribeira at sunset||Porto"
             ]
@@ -640,7 +657,7 @@
           {
             "t": "Douro",
             "a": [
-              "attivita|Douro Valley excursion with cruise||Douro"
+              "attivita|Douro Valley excursion with cruise|About 2 hours each way by car or 2.5 hours on the scenic train.|Douro"
             ]
           },
           {
@@ -650,6 +667,9 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Best periods April-June and September-October. Harvest in the Douro in late September."
         ]
       },
       {
@@ -661,7 +681,7 @@
           {
             "t": "Arrival on São Miguel",
             "a": [
-              "volo|Flight to Ponta Delgada via Lisbon||",
+              "volo|Flight to Ponta Delgada via Lisbon|Lisbon-Ponta Delgada flight about 2h20.|",
               "alloggio|Hotel in Ponta Delgada||Ponta Delgada",
               "attivita|Ponta Delgada town centre||Ponta Delgada"
             ]
@@ -688,7 +708,7 @@
           {
             "t": "Pico",
             "a": [
-              "volo|Flight to Pico||Pico",
+              "volo|Flight to Pico|Flight of about 45 minutes, few a day.|Pico",
               "alloggio|Hotel on Pico||Pico",
               "attivita|Pico's UNESCO vineyards||Pico"
             ]
@@ -696,22 +716,26 @@
           {
             "t": "Pico",
             "a": [
-              "attivita|Climb Mount Pico or visit the lava caves||Pico"
+              "attivita|Mount Pico climb or lava caves|7-8 hour return climb, registration mandatory and guide recommended; good weather only.|Pico"
             ]
           },
           {
             "t": "Faial",
             "a": [
-              "traghetto|Ferry to Faial||Faial",
+              "traghetto|Ferry to Faial|Madalena-Horta ferry about 30 minutes.|Faial",
               "attivita|Capelinhos volcano and Horta harbour with Peter Café Sport||Faial"
             ]
           },
           {
             "t": "Departure",
             "a": [
-              "volo|Return flight via Lisbon||"
+              "volo|Return flight via Lisbon|Flight from Horta to Lisbon about 2.5 hours and connection.|"
             ]
           }
+        ],
+        "notes": [
+          "Very changeable weather all year: Sete Cidades and Lagoa do Fogo are often in fog, keep days flexible.",
+          "Whales and dolphins all year, blue whales mostly April-May; best season May-September."
         ]
       }
     ],
@@ -923,7 +947,7 @@
           {
             "t": "Versailles",
             "a": [
-              "treno|RER to Versailles||Versailles",
+              "treno|RER to Versailles|RER C about 45 minutes.|Versailles",
               "attivita|Palace and gardens of Versailles||Versailles",
               "attivita|Montmartre and Sacré-Cœur in the evening||Paris"
             ]
@@ -936,6 +960,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Versailles closed on Mondays, the Louvre on Tuesdays: timed tickets online. Eiffel Tower to be booked ahead.",
+          "Notre-Dame reopened in December 2024: free entry, booking recommended."
         ]
       },
       {
@@ -964,7 +992,8 @@
               "attivita|Monet's gardens at Giverny||Giverny",
               "attivita|Rouen and its cathedral||Rouen",
               "attivita|Cliffs of Étretat||Étretat",
-              "alloggio|Hotel in Honfleur||Honfleur"
+              "alloggio|Hotel in Honfleur||Honfleur",
+              "info|Long day by car: Paris-Giverny about 1h15, then Rouen, Étretat and Honfleur (about 3 hours' driving in total)||"
             ]
           },
           {
@@ -978,7 +1007,7 @@
           {
             "t": "Mont-Saint-Michel",
             "a": [
-              "transfer|Transfer to Mont-Saint-Michel||Mont-Saint-Michel",
+              "transfer|Transfer to Mont-Saint-Michel|About 1.5 hours from Bayeux.|Mont-Saint-Michel",
               "attivita|Abbey and high tide||Mont-Saint-Michel",
               "alloggio|Hotel near the Mont||Mont-Saint-Michel"
             ]
@@ -986,7 +1015,7 @@
           {
             "t": "Saint-Malo",
             "a": [
-              "transfer|Transfer to Saint-Malo||Saint-Malo",
+              "transfer|Transfer to Saint-Malo|About 1 hour.|Saint-Malo",
               "attivita|The corsair city and its walls||Saint-Malo",
               "ristorante|Crêpes and Breton cider||Saint-Malo",
               "alloggio|Hotel in Saint-Malo||Saint-Malo"
@@ -995,7 +1024,7 @@
           {
             "t": "Loire Valley",
             "a": [
-              "transfer|Transfer to the Loire||Loire",
+              "transfer|Transfer to the Loire|About 4 hours: a travel day.|Loire",
               "alloggio|Château hotel in the Loire||Loire",
               "attivita|Château de Chenonceau||Chenonceau"
             ]
@@ -1009,16 +1038,20 @@
           {
             "t": "Departure",
             "a": [
-              "treno|Train to Paris||",
+              "treno|Train to Paris|TGV from Saint-Pierre-des-Corps about 1h10, or about 3 hours by car to the airport.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Self-drive from day 3. Monet's gardens open only from April to October.",
+          "Best period May-September. Mont-Saint-Michel: check the spring-tide calendar."
         ]
       },
       {
         "title": "Provence and the Côte d'Azur",
         "days": 8,
-        "route": "Nice (2) → Èze and Monaco → Verdon Gorge → Luberon (2) → Avignon and Arles (2)",
+        "route": "Nice (2) → Èze and Monaco → Verdon Gorge (1) → Luberon (2) → Avignon and Arles (2)",
         "description": "Ideal by car from Italy, in July for the lavender.",
         "plan": [
           {
@@ -1040,7 +1073,7 @@
           {
             "t": "Verdon Gorge",
             "a": [
-              "transfer|Verdon Gorge scenic road||Verdon",
+              "transfer|Verdon Gorge scenic road|About 2.5-3 hours from Nice.|Verdon",
               "attivita|Lac de Sainte-Croix by pedalo or kayak||Verdon",
               "alloggio|Hotel in Moustiers-Sainte-Marie||Moustiers"
             ]
@@ -1048,7 +1081,7 @@
           {
             "t": "Luberon",
             "a": [
-              "transfer|Transfer to the Luberon||Luberon",
+              "transfer|Transfer to the Luberon|About 1.5 hours via Valensole.|Luberon",
               "alloggio|Provençal mas in the Luberon||Luberon",
               "attivita|Valensole lavender (June–July)||Valensole"
             ]
@@ -1063,7 +1096,7 @@
           {
             "t": "Avignon",
             "a": [
-              "transfer|Transfer to Avignon||Avignon",
+              "transfer|Transfer to Avignon|About 1 hour.|Avignon",
               "alloggio|Hotel in Avignon||Avignon",
               "attivita|Palais des Papes and Pont d'Avignon||Avignon"
             ]
@@ -1078,10 +1111,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to Marseille or Nice airport||",
+              "transfer|Transfer to Marseille or Nice airport|About 1 hour to Marseille (about 2.5 hours to Nice).|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Lavender blooms from mid-June to mid-July, then it is harvested. July-August traffic and expensive hotels; May, June and September are nicer."
         ]
       }
     ],
@@ -1254,7 +1290,7 @@
           {
             "t": "Mykonos",
             "a": [
-              "traghetto|Fast ferry to Mykonos||Mykonos",
+              "traghetto|Fast ferry to Mykonos|From Rafina or Piraeus about 2.5-3 hours.|Mykonos",
               "alloggio|Hotel on Mykonos||Mykonos",
               "attivita|Little Venice and the windmills at sunset||Mykonos"
             ]
@@ -1268,13 +1304,13 @@
           {
             "t": "Delos",
             "a": [
-              "traghetto|Excursion to Delos||Delos"
+              "traghetto|Excursion to Delos|Boat of about 30 minutes; site closed in strong wind.|Delos"
             ]
           },
           {
             "t": "Santorini",
             "a": [
-              "traghetto|Ferry to Santorini||Santorini",
+              "traghetto|Ferry to Santorini|Fast ferry of about 2-2.5 hours.|Santorini",
               "alloggio|Caldera-view hotel in Fira or Imerovigli||Santorini",
               "attivita|Fira and the caldera walk||Santorini"
             ]
@@ -1305,12 +1341,16 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Best periods May-June and September to early October; in July-August the meltemi wind can stop fast ferries. Book ferries early in summer.",
+          "Santorini: cruise passenger levy since 2025 and big crowds in Oia at sunset."
         ]
       },
       {
         "title": "Classical Greece",
         "days": 8,
-        "route": "Athens (2) → Corinth → Mycenae → Epidaurus → Nafplio (1) → Olympia (1) → Delphi (1) → Meteora (1)",
+        "route": "Athens (2) → Corinth → Mycenae → Epidaurus → Nafplio (1) → Olympia (1) → Delphi (1) → Meteora (1) → Athens (1)",
         "description": "Archaeological tour by coach or car, from April to October.",
         "plan": [
           {
@@ -1339,7 +1379,7 @@
           {
             "t": "Olympia",
             "a": [
-              "transfer|Transfer to Olympia||Olympia",
+              "transfer|Transfer to Olympia|About 3 hours.|Olympia",
               "attivita|Olympia site and ancient stadium||Olympia",
               "alloggio|Hotel in Olympia||Olympia"
             ]
@@ -1347,7 +1387,7 @@
           {
             "t": "Delphi",
             "a": [
-              "transfer|Rio–Antirrio Bridge towards Delphi||Delphi",
+              "transfer|Rio–Antirrio Bridge towards Delphi|About 3.5 hours.|Delphi",
               "attivita|Sanctuary of Apollo||Delphi",
               "alloggio|Hotel in Delphi||Delphi"
             ]
@@ -1355,7 +1395,7 @@
           {
             "t": "Meteora",
             "a": [
-              "transfer|Transfer to Kalambaka||Meteora",
+              "transfer|Transfer to Kalambaka|About 3.5 hours.|Meteora",
               "alloggio|Hotel in Kalambaka||Kalambaka",
               "attivita|Meteora monasteries at sunset||Meteora"
             ]
@@ -1364,7 +1404,8 @@
             "t": "Back to Athens",
             "a": [
               "attivita|Morning visit to the monasteries||Meteora",
-              "transfer|Return to Athens||Athens"
+              "transfer|Return to Athens|About 4.5 hours.|Athens",
+              "alloggio|Hotel in Athens||Athens"
             ]
           },
           {
@@ -1374,6 +1415,9 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Best periods April-June and September-October; in summer visit the sites early in the morning. Each Meteora monastery has a different closing day."
         ]
       },
       {
@@ -1399,7 +1443,7 @@
           {
             "t": "Rethymno",
             "a": [
-              "transfer|Transfer to Rethymno||Rethymno",
+              "transfer|Transfer to Rethymno|About 1h15.|Rethymno",
               "alloggio|Hotel in Rethymno||Rethymno",
               "attivita|Fortress and Venetian town||Rethymno"
             ]
@@ -1407,7 +1451,7 @@
           {
             "t": "Chania",
             "a": [
-              "transfer|Transfer to Chania||Chania",
+              "transfer|Transfer to Chania|About 1 hour.|Chania",
               "alloggio|Hotel on the Venetian harbour||Chania",
               "attivita|Venetian harbour and lighthouse||Chania"
             ]
@@ -1415,19 +1459,19 @@
           {
             "t": "Balos",
             "a": [
-              "traghetto|Balos and Gramvousa by boat||Balos"
+              "traghetto|Balos and Gramvousa by boat|About 45 minutes to Kissamos port, then a boat of about 1 hour.|Balos"
             ]
           },
           {
             "t": "Samaria Gorge",
             "a": [
-              "attivita|Samaria Gorge hike|16 km, from May to October.|Samaria"
+              "attivita|Samaria Gorge hike|Open roughly May-October; 16 km in 5-7 hours, dawn bus to Omalos and return by ferry and bus from Agia Roumeli: a full day.|Samaria"
             ]
           },
           {
             "t": "Elounda",
             "a": [
-              "transfer|Transfer to Elounda||Elounda",
+              "transfer|Transfer to Elounda|About 3 hours.|Elounda",
               "alloggio|Resort in Elounda||Elounda",
               "attivita|Spinalonga island||Spinalonga"
             ]
@@ -1441,10 +1485,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 1 hour to Heraklion.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Best period May-October; warm sea from June. Self-drive itinerary."
         ]
       }
     ],
@@ -1593,7 +1640,7 @@
           {
             "t": "Plitvice",
             "a": [
-              "transfer|Transfer to Plitvice||Plitvice",
+              "transfer|Transfer to Plitvice|About 2 hours.|Plitvice",
               "attivita|Plitvice Lakes|Boardwalks across 16 lakes and waterfalls.|Plitvice",
               "alloggio|Hotel near the park||Plitvice"
             ]
@@ -1601,7 +1648,7 @@
           {
             "t": "Zadar",
             "a": [
-              "transfer|Transfer to Zadar||Zadar",
+              "transfer|Transfer to Zadar|About 2 hours.|Zadar",
               "alloggio|Hotel in Zadar||Zadar",
               "attivita|Sea Organ and Greeting to the Sun||Zadar"
             ]
@@ -1609,7 +1656,7 @@
           {
             "t": "Split",
             "a": [
-              "transfer|Transfer to Split with a stop at Krka||Split",
+              "transfer|Transfer to Split with a stop at Krka|About 2.5 hours with the Krka stop.|Split",
               "alloggio|Hotel in Split||Split",
               "attivita|Diocletian's Palace||Split"
             ]
@@ -1623,7 +1670,7 @@
           {
             "t": "Hvar",
             "a": [
-              "traghetto|Catamaran to Hvar||Hvar",
+              "traghetto|Catamaran to Hvar|About 1 hour.|Hvar",
               "alloggio|Hotel on Hvar||Hvar",
               "attivita|Spanish Fortress and main square||Hvar"
             ]
@@ -1631,7 +1678,7 @@
           {
             "t": "Dubrovnik",
             "a": [
-              "traghetto|Catamaran to Dubrovnik||Dubrovnik",
+              "traghetto|Catamaran to Dubrovnik|About 3.5 hours; the direct catamaran runs roughly June-September, otherwise by road.|Dubrovnik",
               "alloggio|Hotel in Dubrovnik||Dubrovnik",
               "attivita|Dubrovnik city walls||Dubrovnik"
             ]
@@ -1649,6 +1696,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Plitvice and Krka: online tickets with entry time in summer. Best periods May-June and September; July-August crowds and high prices.",
+          "Croatia is in the euro area and Schengen: an ID card is enough."
         ]
       },
       {
@@ -1674,7 +1725,7 @@
           {
             "t": "Brač",
             "a": [
-              "traghetto|Ferry to Brač||Brač",
+              "traghetto|Ferry to Brač|Split-Bol catamaran about 1 hour (or ferry to Supetar and 45 minutes by road).|Brač",
               "alloggio|Hotel in Bol||Bol",
               "attivita|Zlatni Rat||Bol"
             ]
@@ -1688,7 +1739,7 @@
           {
             "t": "Hvar",
             "a": [
-              "traghetto|Catamaran to Hvar||Hvar",
+              "traghetto|Catamaran to Hvar|About 20-30 minutes, in season only.|Hvar",
               "alloggio|Hotel on Hvar||Hvar",
               "attivita|Hvar town and fortress||Hvar"
             ]
@@ -1702,7 +1753,7 @@
           {
             "t": "Korčula",
             "a": [
-              "traghetto|Catamaran to Korčula||Korčula",
+              "traghetto|Catamaran to Korčula|About 1.5 hours.|Korčula",
               "alloggio|Hotel on Korčula||Korčula",
               "attivita|Old town and Marco Polo's house||Korčula"
             ]
@@ -1710,10 +1761,13 @@
           {
             "t": "Departure",
             "a": [
-              "traghetto|Catamaran to Split or Dubrovnik||",
+              "traghetto|Catamaran to Split or Dubrovnik|About 2 hours to Dubrovnik or 2h45 to Split.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Island connections are full only from June to September; few sailings out of season. Best months June and September."
         ]
       },
       {
@@ -1725,7 +1779,7 @@
           {
             "t": "Rovinj",
             "a": [
-              "transfer|Arrival in Istria by car||Rovinj",
+              "transfer|Arrival in Istria by car|About 1h45 from Trieste.|Rovinj",
               "alloggio|Hotel in Rovinj||Rovinj",
               "attivita|Old town and St Euphemia's Church||Rovinj"
             ]
@@ -1752,7 +1806,7 @@
           {
             "t": "Opatija",
             "a": [
-              "transfer|Transfer to Opatija||Opatija",
+              "transfer|Transfer to Opatija|About 1h15.|Opatija",
               "alloggio|Hotel in Opatija||Opatija",
               "attivita|Franz Joseph seafront promenade||Opatija"
             ]
@@ -1769,6 +1823,9 @@
               "transfer|Drive home||"
             ]
           }
+        ],
+        "notes": [
+          "White truffle in Istria from September to December (festivals in October). Sea from June to September."
         ]
       }
     ],
@@ -1926,7 +1983,7 @@
             "t": "Arrival in London",
             "a": [
               "volo|Flight from Italy||",
-              "transfer|Heathrow or Gatwick Express train||London",
+              "transfer|Heathrow or Gatwick Express train|Heathrow Express about 15 minutes, Gatwick Express about 30.|London",
               "alloggio|Hotel in the centre||London",
               "attivita|South Bank and the London Eye||London"
             ]
@@ -1961,12 +2018,16 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "The UK requires a passport (not an ID card) and an electronic ETA to be applied for online before departure.",
+          "Changing of the Guard only on certain days: check the calendar. Book musicals ahead."
         ]
       },
       {
         "title": "Southern England",
         "days": 8,
-        "route": "London (3) → Windsor → Oxford (1) → Cotswolds (1) → Bath (1) → Stonehenge → London",
+        "route": "London (3) → Windsor → Oxford (1) → Cotswolds (1) → Bath (1) → Stonehenge → London (1)",
         "description": "Fly & drive or coach tour.",
         "plan": [
           {
@@ -1994,7 +2055,8 @@
             "a": [
               "attivita|Windsor Castle||Windsor",
               "attivita|Oxford and its colleges||Oxford",
-              "alloggio|Hotel in Oxford||Oxford"
+              "alloggio|Hotel in Oxford||Oxford",
+              "info|Hire car from London: about 1 hour to Windsor and 1 hour to Oxford||"
             ]
           },
           {
@@ -2015,7 +2077,8 @@
             "t": "Stonehenge",
             "a": [
               "attivita|Stonehenge||Stonehenge",
-              "transfer|Return to London||London"
+              "transfer|Return to London|About 2 hours from Stonehenge.|London",
+              "alloggio|Hotel in London||London"
             ]
           },
           {
@@ -2025,6 +2088,9 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Passport and electronic ETA required. Driving on the left. Best period May-September; Stonehenge with a timed ticket."
         ]
       },
       {
@@ -2057,7 +2123,7 @@
           {
             "t": "Highlands",
             "a": [
-              "transfer|Transfer to the Highlands via Glencoe||Highlands",
+              "transfer|Transfer to the Highlands via Glencoe|About 3 hours to Glencoe, then about 1.5 hours to Loch Ness.|Highlands",
               "attivita|Glencoe||Glencoe",
               "alloggio|Hotel near Loch Ness||Loch Ness"
             ]
@@ -2071,7 +2137,7 @@
           {
             "t": "Skye",
             "a": [
-              "transfer|Transfer to Skye via Eilean Donan||Skye",
+              "transfer|Transfer to Skye via Eilean Donan|About 3 hours with the stop at Eilean Donan.|Skye",
               "alloggio|Hotel in Portree||Skye",
               "attivita|Old Man of Storr||Skye"
             ]
@@ -2085,7 +2151,7 @@
           {
             "t": "Glasgow",
             "a": [
-              "transfer|Transfer to Glasgow||Glasgow",
+              "transfer|Transfer to Glasgow|About 5.5 hours: a travel day.|Glasgow",
               "alloggio|Hotel in Glasgow||Glasgow",
               "attivita|Cathedral and Kelvingrove||Glasgow"
             ]
@@ -2097,6 +2163,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Passport and electronic ETA required. Best period May-September; midges in the Highlands in summer. Edinburgh festival in August: very expensive hotels.",
+          "Few hotels on Skye and they fill early: book months ahead."
         ]
       }
     ],
@@ -2235,14 +2305,15 @@
             "a": [
               "attivita|Kilkenny Castle||Kilkenny",
               "attivita|Rock of Cashel||Cashel",
-              "alloggio|Hotel in Cork||Cork"
+              "alloggio|Hotel in Cork||Cork",
+              "info|Dublin-Kilkenny about 1.5 hours, then Cashel and Cork (about 2h15 in total)||"
             ]
           },
           {
             "t": "Killarney",
             "a": [
               "attivita|Blarney Castle||Blarney",
-              "transfer|Transfer to Killarney||Killarney",
+              "transfer|Transfer to Killarney|About 1.5 hours.|Killarney",
               "alloggio|Hotel in Killarney||Killarney"
             ]
           },
@@ -2255,6 +2326,7 @@
           {
             "t": "Cliffs of Moher and Galway",
             "a": [
+              "transfer|Drive to the cliffs via the Tarbert ferry|About 3 hours, then about 1.5 hours to Galway via the Burren.|Moher",
               "attivita|Cliffs of Moher||Moher",
               "attivita|The Burren||Burren",
               "alloggio|Hotel in Galway||Galway"
@@ -2269,10 +2341,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Return to Dublin||",
+              "transfer|Return to Dublin|About 2.5 hours to Dublin airport.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Best period May-September; rain possible in any season. Driving on the left.",
+          "Self-drive itinerary; Guinness Storehouse and Book of Kells with timed tickets."
         ]
       },
       {
@@ -2298,7 +2374,7 @@
           {
             "t": "Galway",
             "a": [
-              "transfer|Transfer to Galway||Galway",
+              "transfer|Transfer to Galway|About 2h15.|Galway",
               "alloggio|Hotel in Galway||Galway",
               "attivita|Galway town centre||Galway"
             ]
@@ -2306,7 +2382,7 @@
           {
             "t": "Aran Islands",
             "a": [
-              "traghetto|Inis Mór by bike and Dún Aonghasa||Aran"
+              "traghetto|Inis Mór by bike and Dún Aonghasa|About 45 minutes to Rossaveal, then a ferry of about 40 minutes; sailings are cancelled in rough seas.|Aran"
             ]
           },
           {
@@ -2319,7 +2395,7 @@
           {
             "t": "Donegal",
             "a": [
-              "transfer|Transfer to Donegal||Donegal",
+              "transfer|Transfer to Donegal|About 4 hours.|Donegal",
               "alloggio|Hotel in Donegal||Donegal",
               "attivita|Slieve League cliffs||Donegal"
             ]
@@ -2335,7 +2411,7 @@
           {
             "t": "Belfast",
             "a": [
-              "transfer|Transfer to Belfast||Belfast",
+              "transfer|Transfer to Belfast|About 1h15.|Belfast",
               "alloggio|Hotel in Belfast||Belfast",
               "attivita|Titanic Belfast||Belfast"
             ]
@@ -2349,16 +2425,20 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 2 hours to Dublin, or a flight from Belfast.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Best period May-September; rain possible in any season. Driving on the left.",
+          "Northern Ireland is in the UK: a passport and the electronic ETA are needed even arriving from Ireland (to be checked). Hire car: declare the border crossing."
         ]
       },
       {
         "title": "Dublin and the east coast",
         "days": 5,
-        "route": "Dublin (3) → Wicklow and Glendalough (1) → Howth (1)",
+        "route": "Dublin (4), with Wicklow and Howth",
         "description": "Short and car-free: pubs, Trinity College, the valley of the monks and the fishing village of Howth.",
         "plan": [
           {
@@ -2385,17 +2465,20 @@
           {
             "t": "Wicklow",
             "a": [
-              "attivita|Wicklow Mountains and Glendalough||Wicklow"
+              "attivita|Wicklow Mountains and Glendalough|About 1 hour each way; day tour or car.|Wicklow"
             ]
           },
           {
             "t": "Howth and departure",
             "a": [
-              "attivita|Howth, the fishing village||Howth",
+              "attivita|Howth, the fishing village|Howth is about 30 minutes from the city by DART train.|Howth",
               "transfer|Transfer to the airport||",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Best period May-September; rain possible in any season. Driving on the left."
         ]
       }
     ],
@@ -2533,7 +2616,7 @@
       {
         "title": "Ring Road",
         "days": 11,
-        "route": "Reykjavík (1) → Golden Circle → South coast (2) → Jökulsárlón (1) → Eastfjords (1) → Mývatn (2) → Akureyri (1) → Snæfellsnes (1) → Reykjavík",
+        "route": "Reykjavík (1) → Golden Circle → South coast (2) → Jökulsárlón (1) → East Fjords (1) → Mývatn (2) → Akureyri (1) → Snæfellsnes (1) → Reykjavík (1)",
         "description": "The full circuit as a fly & drive, from June to September.",
         "plan": [
           {
@@ -2562,21 +2645,21 @@
           {
             "t": "Jökulsárlón",
             "a": [
-              "attivita|Glacier lagoon and Diamond Beach||Jökulsárlón",
+              "attivita|Glacier lagoon and Diamond Beach|About 3 hours from Vík with stops.|Jökulsárlón",
               "alloggio|Hotel near the lagoon||Jökulsárlón"
             ]
           },
           {
             "t": "Eastfjords",
             "a": [
-              "transfer|Eastfjords||Eastfjords",
+              "transfer|Eastfjords|About 4 hours along the fjords.|Eastfjords",
               "alloggio|Hotel in the Austfirðir||Eastfjords"
             ]
           },
           {
             "t": "Mývatn",
             "a": [
-              "transfer|Dettifoss and Mývatn||Mývatn",
+              "transfer|Dettifoss and Mývatn|About 3.5 hours with Dettifoss.|Mývatn",
               "alloggio|Hotel at Mývatn||Mývatn",
               "attivita|Mývatn Nature Baths||Mývatn"
             ]
@@ -2591,7 +2674,7 @@
           {
             "t": "Akureyri",
             "a": [
-              "transfer|Transfer to Akureyri||Akureyri",
+              "transfer|Transfer to Akureyri|About 1 hour; Húsavík whale watching is about 1 hour from Mývatn in the other direction.|Akureyri",
               "alloggio|Hotel in Akureyri||Akureyri",
               "traghetto|Whale watching from Húsavík or Akureyri||Akureyri"
             ]
@@ -2599,7 +2682,7 @@
           {
             "t": "Snæfellsnes",
             "a": [
-              "transfer|Transfer to Snæfellsnes||Snæfellsnes",
+              "transfer|Transfer to Snæfellsnes|About 5-6 hours: a travel day.|Snæfellsnes",
               "alloggio|Hotel on Snæfellsnes||Snæfellsnes",
               "attivita|Kirkjufell||Snæfellsnes"
             ]
@@ -2608,7 +2691,8 @@
             "t": "Back to Reykjavík",
             "a": [
               "attivita|Blue Lagoon||Grindavík",
-              "transfer|Return to Reykjavík||Reykjavík"
+              "transfer|Return to Reykjavík|Snæfellsnes-Blue Lagoon about 3 hours, then 50 minutes to Reykjavík.|Reykjavík",
+              "alloggio|Hotel in Reykjavík||Reykjavík"
             ]
           },
           {
@@ -2618,6 +2702,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Ring Road best from June to August (roads open, almost 24 hours of light); September still good. Check weather and roads every morning (umferdin.is, safetravel.is).",
+          "Few hotels along the Ring Road and they fill early: book 6-9 months ahead. Blue Lagoon with timed entry."
         ]
       },
       {
@@ -2664,10 +2752,14 @@
             "t": "Departure",
             "a": [
               "attivita|Blue Lagoon on the way to the airport||Grindavík",
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 5 hours to the airport with little daylight: an evening flight is needed.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Northern lights from September to March, never guaranteed. Ice caves only roughly November-March and with a guide.",
+          "In winter 4-6 hours of daylight and icy roads: a 4x4 and an experienced driver, or tours with a driver."
         ]
       },
       {
@@ -2686,7 +2778,7 @@
           {
             "t": "Snæfellsnes",
             "a": [
-              "transfer|Transfer to Snæfellsnes||Snæfellsnes",
+              "transfer|Transfer to Snæfellsnes|About 2.5 hours.|Snæfellsnes",
               "alloggio|Hotel on Snæfellsnes||Snæfellsnes",
               "attivita|Kirkjufell and Arnarstapi||Snæfellsnes"
             ]
@@ -2700,7 +2792,7 @@
           {
             "t": "Westfjords",
             "a": [
-              "traghetto|Baldur ferry to the Westfjords||Westfjords",
+              "traghetto|Baldur ferry to the Westfjords|Stykkishólmur-Brjánslækur ferry about 2.5 hours, to be booked.|Westfjords",
               "alloggio|Guesthouse in the fjords||Westfjords"
             ]
           },
@@ -2726,11 +2818,15 @@
           {
             "t": "Departure",
             "a": [
-              "volo|Domestic flight to Reykjavík||",
+              "volo|Domestic flight to Reykjavík|Ísafjörður-Reykjavík flight about 40 minutes, often cancelled in bad weather; otherwise about 5-6 hours by car.|",
               "transfer|Transfer to the airport||",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Westfjords only from June to September (some mountain roads closed the rest of the year). Puffins at Látrabjarg from mid-May to mid-August.",
+          "Dropping the car in Ísafjörður costs extra: check; leave a spare day before the international flight."
         ]
       }
     ],
@@ -2877,16 +2973,16 @@
           {
             "t": "Bergen Railway and Flåm",
             "a": [
-              "treno|Scenic train Oslo–Myrdal||Myrdal",
-              "treno|Flåm Railway||Flåm",
+              "treno|Scenic train Oslo–Myrdal|About 4h45.|Myrdal",
+              "treno|Flåm Railway|About 1 hour.|Flåm",
               "alloggio|Hotel in Flåm||Flåm"
             ]
           },
           {
             "t": "Nærøyfjord and Bergen",
             "a": [
-              "crociera|Cruise on the UNESCO-listed Nærøyfjord||Nærøyfjord",
-              "transfer|Bus and train to Bergen||Bergen",
+              "crociera|Cruise on the UNESCO-listed Nærøyfjord|Flåm-Gudvangen about 2 hours.|Nærøyfjord",
+              "transfer|Bus and train to Bergen|Bus to Voss about 1 hour, then a train of about 1h15.|Bergen",
               "alloggio|Hotel in Bergen||Bergen"
             ]
           },
@@ -2903,6 +2999,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Runs all year, but from May to September there are more departures and daylight; fewer boats in winter. Book trains early in summer.",
+          "Norway is outside the euro but in Schengen: an ID card is enough."
         ]
       },
       {
@@ -2928,7 +3028,7 @@
           {
             "t": "Hardangerfjord",
             "a": [
-              "transfer|Hardangerfjord scenic road||Hardanger",
+              "transfer|Hardangerfjord scenic road|About 3 hours.|Hardanger",
               "attivita|Vøringsfossen waterfall||Hardanger",
               "alloggio|Fjordside hotel||Hardanger"
             ]
@@ -2936,7 +3036,7 @@
           {
             "t": "Flåm",
             "a": [
-              "transfer|Transfer to Flåm||Flåm",
+              "transfer|Transfer to Flåm|About 2.5 hours.|Flåm",
               "treno|Flåm Railway||Flåm",
               "alloggio|Hotel in Flåm||Flåm"
             ]
@@ -2944,7 +3044,7 @@
           {
             "t": "Sognefjord",
             "a": [
-              "traghetto|Ferry on the Sognefjord||Sognefjord",
+              "traghetto|Ferry on the Sognefjord|Solvorn-Urnes ferry about 15 minutes.|Sognefjord",
               "attivita|Urnes Stave Church||Urnes",
               "alloggio|Hotel on the Sognefjord||Sognefjord"
             ]
@@ -2952,7 +3052,7 @@
           {
             "t": "Geiranger",
             "a": [
-              "transfer|Drive to Geiranger||Geiranger",
+              "transfer|Drive to Geiranger|About 4 hours.|Geiranger",
               "alloggio|Hotel in Geiranger||Geiranger"
             ]
           },
@@ -2966,14 +3066,14 @@
           {
             "t": "Ålesund",
             "a": [
-              "transfer|Trollstigen and Ålesund||Ålesund",
+              "transfer|Trollstigen and Ålesund|About 4 hours with the Eidsdal-Linge ferry.|Ålesund",
               "alloggio|Hotel in Ålesund||Ålesund"
             ]
           },
           {
             "t": "Atlantic Road",
             "a": [
-              "transfer|Atlantic Road towards Trondheim||Atlanterhavsveien",
+              "transfer|Atlantic Road towards Trondheim|About 6-7 hours: a travel day.|Atlanterhavsveien",
               "alloggio|Hotel in Trondheim||Trondheim"
             ]
           },
@@ -2984,6 +3084,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Feasible from June to September: Trollstigen and the Dalsnibba road open roughly from late May-June to October. Tolls and ferries are charged by number plate (AutoPASS).",
+          "Dropping the car in Trondheim costs extra."
         ]
       },
       {
@@ -2995,7 +3099,7 @@
           {
             "t": "Arrival in Tromsø",
             "a": [
-              "volo|Flight to Tromsø via Oslo||",
+              "volo|Flight to Tromsø via Oslo|Flight via Oslo, about 2 hours from Oslo.|",
               "alloggio|Hotel in Tromsø||Tromsø",
               "attivita|Arctic Cathedral||Tromsø"
             ]
@@ -3030,6 +3134,10 @@
               "volo|Return flight via Oslo||"
             ]
           }
+        ],
+        "notes": [
+          "Northern lights from September to March; polar night from late November to mid-January. Whales reach the fjords roughly November-January, but in recent years often further north (Skjervøy, 2-3 hours).",
+          "Thermal clothing usually provided on excursions."
         ]
       }
     ],
@@ -3139,7 +3247,7 @@
           {
             "t": "Arrival in Rovaniemi",
             "a": [
-              "volo|Flight to Rovaniemi||",
+              "volo|Flight to Rovaniemi|Direct flights in December from some Italian cities, otherwise via Helsinki.|",
               "alloggio|Hotel or glass igloo||Rovaniemi",
               "attivita|Thermal clothing provided||Rovaniemi"
             ]
@@ -3168,6 +3276,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "In December 2-4 hours of light and -15/-30 °C; the Christmas period is in high demand, book months ahead.",
+          "Glass igloos and safaris should be booked together with the flight."
         ]
       },
       {
@@ -3192,7 +3304,7 @@
           {
             "t": "Saariselkä",
             "a": [
-              "transfer|Transfer to Saariselkä or Levi||Saariselkä",
+              "transfer|Transfer to Saariselkä or Levi|About 3.5 hours to Saariselkä or 2.5 hours to Levi.|Saariselkä",
               "alloggio|Glass igloo||Saariselkä"
             ]
           },
@@ -3211,9 +3323,12 @@
           {
             "t": "Departure",
             "a": [
-              "volo|Return flight from Ivalo or Kittilä||"
+              "volo|Return flight from Ivalo or Kittilä|Flight via Helsinki.|"
             ]
           }
+        ],
+        "notes": [
+          "Northern lights from late August to early April; February-March more daylight and better snow."
         ]
       },
       {
@@ -3240,7 +3355,7 @@
           {
             "t": "Savonlinna",
             "a": [
-              "treno|Train to Savonlinna||Savonlinna",
+              "treno|Train to Savonlinna|About 4 hours with a change in Parikkala.|Savonlinna",
               "alloggio|Hotel in Savonlinna||Savonlinna",
               "attivita|Olavinlinna Castle||Savonlinna"
             ]
@@ -3248,13 +3363,13 @@
           {
             "t": "Lakes",
             "a": [
-              "traghetto|Boat trip on Lake Saimaa||Saimaa"
+              "traghetto|Boat trip on Lake Saimaa|Boats in summer only.|Saimaa"
             ]
           },
           {
             "t": "Kuopio",
             "a": [
-              "traghetto|Boat or transfer to Kuopio||Kuopio",
+              "traghetto|Boat or transfer to Kuopio|About 2.5 hours by road; the historic boat (about 10 hours) runs only on some summer days.|Kuopio",
               "alloggio|Hotel in Kuopio||Kuopio",
               "attivita|Puijo Tower||Kuopio"
             ]
@@ -3268,9 +3383,12 @@
           {
             "t": "Departure",
             "a": [
-              "volo|Flight from Kuopio via Helsinki||"
+              "volo|Flight from Kuopio via Helsinki|Flight of about 1 hour to Helsinki and connection.|"
             ]
           }
+        ],
+        "notes": [
+          "Period June-August; in July the Savonlinna opera festival (hotels full)."
         ]
       }
     ],
@@ -3382,7 +3500,7 @@
             "t": "Arrival in Amsterdam",
             "a": [
               "volo|Flight from Italy||",
-              "treno|Train from Schiphol||Amsterdam",
+              "treno|Train from Schiphol|About 15 minutes.|Amsterdam",
               "alloggio|Canal-side hotel||Amsterdam",
               "attivita|Canal cruise||Amsterdam"
             ]
@@ -3409,6 +3527,9 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Anne Frank House: tickets online only, released about 6 weeks ahead and sold out quickly. Amsterdam's tourist tax is among the highest in Europe."
         ]
       },
       {
@@ -3434,7 +3555,7 @@
           {
             "t": "Keukenhof",
             "a": [
-              "attivita|Keukenhof gardens and tulip fields|From mid-March to mid-May.|Lisse"
+              "attivita|Keukenhof gardens and tulip fields|About 40 minutes by bus from Amsterdam or Schiphol.|Lisse"
             ]
           },
           {
@@ -3460,6 +3581,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Keukenhof open only from mid-March to mid-May (tulips best in mid-April), timed tickets online.",
+          "Rotterdam-Schiphol about 30 minutes by train."
         ]
       },
       {
@@ -3485,7 +3610,7 @@
           {
             "t": "Haarlem",
             "a": [
-              "attivita|Cycle to Haarlem through the dunes||Haarlem",
+              "attivita|Cycle to Haarlem through the dunes|About 25 km.|Haarlem",
               "alloggio|Hotel in Haarlem||Haarlem",
               "attivita|Grote Markt and Frans Hals Museum||Haarlem"
             ]
@@ -3493,31 +3618,34 @@
           {
             "t": "Leiden",
             "a": [
-              "attivita|Cycle through the flower fields to Leiden||Leiden",
+              "attivita|Cycle through the flower fields to Leiden|About 35 km.|Leiden",
               "alloggio|Hotel in Leiden||Leiden"
             ]
           },
           {
             "t": "The Hague",
             "a": [
-              "attivita|Ride to The Hague and Scheveningen||The Hague",
+              "attivita|Ride to The Hague and Scheveningen|About 20 km.|The Hague",
               "alloggio|Hotel in The Hague||The Hague"
             ]
           },
           {
             "t": "Delft",
             "a": [
-              "attivita|Ride to Delft||Delft",
+              "attivita|Ride to Delft|About 10 km.|Delft",
               "alloggio|Hotel in Delft||Delft"
             ]
           },
           {
             "t": "Departure",
             "a": [
-              "treno|Train to Schiphol||",
+              "treno|Train to Schiphol|About 45 minutes.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Luggage transfer between hotels to be arranged. Period April-September."
         ]
       }
     ],
@@ -3666,7 +3794,7 @@
           {
             "t": "Historic Berlin",
             "a": [
-              "attivita|Museum Island and the Pergamon||Berlin",
+              "attivita|Museum Island and the Neues Museum with Nefertiti|The Pergamon is closed for works until at least 2027.|Berlin",
               "attivita|Holocaust Memorial and Checkpoint Charlie||Berlin"
             ]
           },
@@ -3680,10 +3808,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 30-40 minutes from the centre.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Reichstag dome free but with online booking. Potsdam: about 40 minutes by S-Bahn."
         ]
       },
       {
@@ -3706,14 +3837,15 @@
             "a": [
               "attivita|UNESCO-listed Würzburg Residence||Würzburg",
               "attivita|Rothenburg ob der Tauber||Rothenburg",
-              "alloggio|Hotel in Rothenburg||Rothenburg"
+              "alloggio|Hotel in Rothenburg||Rothenburg",
+              "info|Frankfurt-Würzburg about 1.5 hours, then about 1 hour to Rothenburg||"
             ]
           },
           {
             "t": "Dinkelsbühl and Füssen",
             "a": [
               "attivita|Dinkelsbühl||Dinkelsbühl",
-              "transfer|Romantic Road to Füssen||Füssen",
+              "transfer|Romantic Road to Füssen|About 2.5-3 hours.|Füssen",
               "alloggio|Hotel in Füssen||Füssen"
             ]
           },
@@ -3728,7 +3860,7 @@
             "t": "To Munich",
             "a": [
               "attivita|Oberammergau and Linderhof||Oberammergau",
-              "transfer|Transfer to Munich||Munich",
+              "transfer|Transfer to Munich|About 1.5 hours.|Munich",
               "alloggio|Hotel in Munich||Munich"
             ]
           },
@@ -3753,12 +3885,16 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Neuschwanstein only with a timed ticket booked online; sold out weeks ahead in summer. Dropping the car in Munich costs extra.",
+          "Best period May-October; Oktoberfest (late September to early October) makes Munich hotels very expensive."
         ]
       },
       {
         "title": "Christmas markets",
         "days": 4,
-        "route": "Nuremberg (2) → Munich (2) or Cologne and Aachen",
+        "route": "Nuremberg (2) → Munich (1)",
         "description": "A long weekend in December.",
         "plan": [
           {
@@ -3779,7 +3915,7 @@
           {
             "t": "Munich",
             "a": [
-              "treno|Train to Munich||Munich",
+              "treno|Train to Munich|ICE train of about 1h10.|Munich",
               "alloggio|Hotel in Munich||Munich",
               "attivita|Marienplatz and Residenz Christmas markets||Munich"
             ]
@@ -3791,6 +3927,9 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Markets from late November to 23-24 December (some until year end): check opening dates."
         ]
       }
     ],
@@ -3958,6 +4097,9 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Schönbrunn and the Opera: timed tickets online. Christmas markets from mid-November."
         ]
       },
       {
@@ -3989,7 +4131,7 @@
           {
             "t": "Wachau",
             "a": [
-              "transfer|Transfer to the Wachau||Wachau",
+              "transfer|Transfer to the Wachau|About 1h15 to Melk.|Wachau",
               "attivita|Melk Abbey and Danube cruise||Wachau",
               "alloggio|Hotel in the Wachau||Dürnstein"
             ]
@@ -3997,7 +4139,7 @@
           {
             "t": "Salzburg",
             "a": [
-              "transfer|Transfer to Salzburg||Salzburg",
+              "transfer|Transfer to Salzburg|About 2.5 hours.|Salzburg",
               "alloggio|Hotel in Salzburg||Salzburg",
               "attivita|Mozart's house and Getreidegasse||Salzburg"
             ]
@@ -4011,7 +4153,7 @@
           {
             "t": "Hallstatt",
             "a": [
-              "transfer|Transfer to Hallstatt||Hallstatt",
+              "transfer|Transfer to Hallstatt|About 1h15.|Hallstatt",
               "alloggio|Hotel in Hallstatt||Hallstatt",
               "attivita|Village and salt mines||Hallstatt"
             ]
@@ -4019,7 +4161,7 @@
           {
             "t": "Innsbruck",
             "a": [
-              "transfer|Transfer to Innsbruck||Innsbruck",
+              "transfer|Transfer to Innsbruck|About 3 hours.|Innsbruck",
               "alloggio|Hotel in Innsbruck||Innsbruck",
               "attivita|Golden Roof and Nordkette||Innsbruck"
             ]
@@ -4031,12 +4173,16 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Wachau boats from April to October. Hallstatt is very crowded: sleep there and visit early morning or evening.",
+          "Motorway vignette required (digital too)."
         ]
       },
       {
         "title": "Christmas markets and Salzburg",
         "days": 5,
-        "route": "Salzburg (2) → Hallstatt (1) → Vienna (2)",
+        "route": "Salzburg (2) → Hallstatt (1) → Vienna (1)",
         "description": "An Advent trip: Christmas markets, Mozart's Salzburg and snowy Lake Hallstatt; by train or car.",
         "plan": [
           {
@@ -4057,7 +4203,7 @@
           {
             "t": "Hallstatt",
             "a": [
-              "transfer|Transfer to Hallstatt||Hallstatt",
+              "transfer|Transfer to Hallstatt|About 1h15 by car or about 2.5 hours by bus and train.|Hallstatt",
               "alloggio|Hotel in Hallstatt||Hallstatt",
               "attivita|Lakeside Christmas market||Hallstatt"
             ]
@@ -4065,7 +4211,7 @@
           {
             "t": "Vienna",
             "a": [
-              "treno|Train to Vienna||Vienna",
+              "treno|Train to Vienna|About 3h45 with a change in Attnang-Puchheim.|Vienna",
               "alloggio|Hotel in Vienna||Vienna",
               "attivita|Rathausplatz and Schönbrunn Christmas markets||Vienna"
             ]
@@ -4078,6 +4224,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "The Hallstatt market is open only on some Advent weekends: check the dates.",
+          "Salzburg and Vienna markets from mid-November to 24-26 December."
         ]
       }
     ],
@@ -4208,6 +4358,9 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Kutná Hora is about 1 hour by train from Prague."
         ]
       },
       {
@@ -4239,7 +4392,7 @@
           {
             "t": "Karlovy Vary",
             "a": [
-              "transfer|Transfer to Karlovy Vary||Karlovy Vary",
+              "transfer|Transfer to Karlovy Vary|About 2 hours.|Karlovy Vary",
               "alloggio|Spa hotel||Karlovy Vary",
               "attivita|Colonnades and thermal springs||Karlovy Vary"
             ]
@@ -4247,7 +4400,7 @@
           {
             "t": "Český Krumlov",
             "a": [
-              "transfer|Transfer to Český Krumlov||Český Krumlov",
+              "transfer|Transfer to Český Krumlov|About 3.5 hours.|Český Krumlov",
               "alloggio|Hotel in the old town||Český Krumlov",
               "attivita|Castle and the bends of the Vltava||Český Krumlov"
             ]
@@ -4261,10 +4414,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Return to Prague||",
+              "transfer|Return to Prague|About 2h45 to Prague airport.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Best period May-September; rafting on the Vltava only in summer."
         ]
       },
       {
@@ -4291,7 +4447,7 @@
             "t": "Kutná Hora and Brno",
             "a": [
               "attivita|Kutná Hora||Kutná Hora",
-              "transfer|Transfer to Brno||Brno",
+              "transfer|Transfer to Brno|About 2 hours.|Brno",
               "alloggio|Hotel in Brno||Brno"
             ]
           },
@@ -4312,10 +4468,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to Vienna airport||",
+              "transfer|Transfer to Vienna airport|About 1h15 from Mikulov.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Harvest and wine festivals in September-October. Czech motorway vignette (digital) required."
         ]
       }
     ],
@@ -4428,7 +4587,7 @@
       {
         "title": "Malta and Gozo",
         "days": 6,
-        "route": "Valletta or Sliema (4) → Gozo (1–2)",
+        "route": "Valletta or Sliema (4) → Gozo (1)",
         "description": "History and sea, ideal from May to October.",
         "plan": [
           {
@@ -4456,13 +4615,13 @@
           {
             "t": "Blue Grotto",
             "a": [
-              "traghetto|Blue Grotto and Marsaxlokk||Marsaxlokk"
+              "traghetto|Blue Grotto and Marsaxlokk|Boats only in calm sea, best in the morning.|Marsaxlokk"
             ]
           },
           {
             "t": "Gozo",
             "a": [
-              "traghetto|Ferry to Gozo||Gozo",
+              "traghetto|Ferry to Gozo|Fast ferry from Valletta about 45 minutes (or the Ċirkewwa ferry, 25 minutes).|Gozo",
               "alloggio|Hotel on Gozo||Gozo",
               "attivita|Citadel of Victoria and Ramla Bay||Gozo"
             ]
@@ -4470,11 +4629,14 @@
           {
             "t": "Departure",
             "a": [
-              "traghetto|Ferry to Malta||",
+              "traghetto|Ferry to Malta|Fast ferry to Valletta about 45 minutes.|",
               "transfer|Transfer to the airport||",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Best periods April-June and September-October; sea from June to October."
         ]
       },
       {
@@ -4500,7 +4662,7 @@
           {
             "t": "Comino",
             "a": [
-              "traghetto|Blue Lagoon on Comino||Comino"
+              "traghetto|Blue Lagoon on Comino|About 25 minutes by boat from Ċirkewwa.|Comino"
             ]
           },
           {
@@ -4528,6 +4690,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Comino's Blue Lagoon has limited numbers in summer, with free online booking.",
+          "Family beach season June-September."
         ]
       },
       {
@@ -4553,7 +4719,7 @@
           {
             "t": "Ragusa",
             "a": [
-              "transfer|Transfer to Ragusa||Ragusa",
+              "transfer|Transfer to Ragusa|About 1.5 hours.|Ragusa",
               "alloggio|Hotel in Ragusa Ibla||Ragusa",
               "attivita|Modica and its chocolate||Modica"
             ]
@@ -4561,7 +4727,7 @@
           {
             "t": "To Malta",
             "a": [
-              "traghetto|Catamaran from Pozzallo to Valletta|About 90 minutes.|Valletta",
+              "traghetto|Catamaran from Pozzallo to Valletta|About 40 minutes to Pozzallo, then a catamaran of about 1h45.|Valletta",
               "alloggio|Hotel in Valletta||Valletta"
             ]
           },
@@ -4590,6 +4756,9 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Pozzallo-Valletta catamaran with few sailings and possible cancellations in rough sea. Etna: summit craters only with a licensed guide."
         ]
       }
     ],
@@ -4741,7 +4910,7 @@
           {
             "t": "Cappadocia",
             "a": [
-              "volo|Flight to Cappadocia||Cappadocia",
+              "volo|Flight to Cappadocia|Flight of about 1h20 to Kayseri or Nevşehir, then about 1 hour to Göreme.|Cappadocia",
               "alloggio|Cave hotel in Göreme||Göreme",
               "attivita|Göreme valleys||Göreme"
             ]
@@ -4757,7 +4926,7 @@
             "t": "Konya and Pamukkale",
             "a": [
               "attivita|Mevlana Museum||Konya",
-              "transfer|Transfer to Pamukkale||Pamukkale",
+              "transfer|Transfer to Pamukkale|About 3 hours to Konya and about 5 hours to Pamukkale: a travel day.|Pamukkale",
               "alloggio|Thermal hotel||Pamukkale"
             ]
           },
@@ -4765,7 +4934,7 @@
             "t": "Pamukkale and Ephesus",
             "a": [
               "attivita|Travertine pools and Hierapolis||Pamukkale",
-              "transfer|Transfer to Kuşadası||Kuşadası",
+              "transfer|Transfer to Kuşadası|About 3 hours.|Kuşadası",
               "alloggio|Hotel in Kuşadası||Kuşadası"
             ]
           },
@@ -4773,7 +4942,7 @@
             "t": "Ephesus and Istanbul",
             "a": [
               "attivita|Ephesus and the House of the Virgin Mary||Ephesus",
-              "volo|Flight to Istanbul||Istanbul",
+              "volo|Flight to Istanbul|About 1 hour to Izmir airport, then a flight of about 1h10.|Istanbul",
               "alloggio|Hotel in Istanbul||Istanbul"
             ]
           },
@@ -4784,6 +4953,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Italians can travel with an ID card valid for travel abroad. Best periods April-June and September-October.",
+          "Balloons are often cancelled for wind: book the first possible morning so the next day is a backup."
         ]
       },
       {
@@ -4815,7 +4988,7 @@
           {
             "t": "Cappadocia",
             "a": [
-              "volo|Flight to Cappadocia||Cappadocia",
+              "volo|Flight to Cappadocia|Flight of about 1h20, then about 1 hour to Göreme.|Cappadocia",
               "alloggio|Cave hotel||Göreme",
               "attivita|Göreme Open-Air Museum||Göreme"
             ]
@@ -4832,6 +5005,9 @@
               "volo|Flight to Istanbul and return to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Balloons are often cancelled for wind: book the first possible morning."
         ]
       },
       {
@@ -4862,7 +5038,7 @@
           {
             "t": "Beach",
             "a": [
-              "volo|Flight to Bodrum or Dalaman||Bodrum",
+              "volo|Flight to Bodrum or Dalaman|Flight of about 1h15.|Bodrum",
               "alloggio|Seafront resort||Bodrum"
             ]
           },
@@ -4897,6 +5073,9 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Sea from June to October."
         ]
       }
     ],
@@ -5034,7 +5213,7 @@
           {
             "t": "Florence",
             "a": [
-              "treno|Frecciarossa to Florence||Florence",
+              "treno|Frecciarossa to Florence|About 1.5 hours.|Florence",
               "alloggio|Hotel in Florence||Florence",
               "attivita|Duomo and Ponte Vecchio||Florence"
             ]
@@ -5048,7 +5227,7 @@
           {
             "t": "Venice",
             "a": [
-              "treno|Frecciarossa to Venice||Venice",
+              "treno|Frecciarossa to Venice|About 2 hours.|Venice",
               "alloggio|Hotel in Venice||Venice",
               "attivita|Grand Canal and Rialto||Venice"
             ]
@@ -5065,6 +5244,9 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Vatican Museums, Colosseum, Uffizi and Accademia: named timed tickets to be booked. Venice: access fee on set days for those not staying overnight."
         ]
       },
       {
@@ -5090,7 +5272,7 @@
           {
             "t": "Chianti",
             "a": [
-              "transfer|Chianti wine road||Chianti",
+              "transfer|Chianti wine road|About 1 hour.|Chianti",
               "alloggio|Farm stay in Chianti||Chianti",
               "attivita|Chianti Classico tasting||Chianti"
             ]
@@ -5104,7 +5286,7 @@
           {
             "t": "Siena",
             "a": [
-              "transfer|Transfer to Siena||Siena",
+              "transfer|Transfer to Siena|About 1 hour.|Siena",
               "alloggio|Hotel in the Val d'Orcia||Val d'Orcia",
               "attivita|Piazza del Campo and Cathedral||Siena"
             ]
@@ -5121,6 +5303,9 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Uffizi to be booked. Best periods April-June and September-October (harvest)."
         ]
       },
       {
@@ -5146,7 +5331,7 @@
           {
             "t": "Syracuse",
             "a": [
-              "transfer|Transfer to Syracuse||Syracuse",
+              "transfer|Transfer to Syracuse|About 1 hour.|Syracuse",
               "alloggio|Hotel in Ortigia||Syracuse",
               "attivita|Neapolis Archaeological Park||Syracuse"
             ]
@@ -5174,7 +5359,7 @@
           {
             "t": "Agrigento",
             "a": [
-              "transfer|Transfer to Agrigento||Agrigento",
+              "transfer|Transfer to Agrigento|About 2h15.|Agrigento",
               "alloggio|Hotel in Agrigento||Agrigento",
               "attivita|Valley of the Temples at sunset||Agrigento"
             ]
@@ -5182,9 +5367,12 @@
           {
             "t": "Return",
             "a": [
-              "transfer|Return from Catania or Palermo||"
+              "transfer|Return from Catania or Palermo|About 2 hours to Palermo or 2.5 hours to Catania.|"
             ]
           }
+        ],
+        "notes": [
+          "Etna: summit craters only with a licensed guide. Best periods April-June and September-October."
         ]
       }
     ],

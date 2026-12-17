@@ -80,14 +80,20 @@
     "itineraries": [
       {
         "title": "Laos classico",
-        "days": 8,
+        "days": 9,
         "route": "Luang Prabang (4) → treno → Vang Vieng (2) → Vientiane (1)",
         "description": "Da novembre a marzo, con il treno veloce Laos–Cina.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Luang Prabang (via Bangkok o Hanoi)|Volo notturno con uno scalo (o diretto dove c'è), arrivo il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Luang Prabang",
             "a": [
-              "volo|Volo per Luang Prabang via Bangkok||",
+              "info|Arrivo|Arrivo dopo il volo notturno e la coincidenza di circa 1 ora e mezza.|",
               "alloggio|Hotel nella penisola||Luang Prabang",
               "attivita|Mercato notturno||Luang Prabang"
             ]
@@ -109,14 +115,14 @@
           {
             "t": "Mekong",
             "a": [
-              "traghetto|Barca sul Mekong fino alle grotte di Pak Ou||Pak Ou",
+              "traghetto|Barca sul Mekong fino alle grotte di Pak Ou|Circa 2 ore di barca risalendo il fiume.|Pak Ou",
               "attivita|Corso di cucina laotiana||Luang Prabang"
             ]
           },
           {
             "t": "Vang Vieng",
             "a": [
-              "treno|Treno veloce Laos-Cina per Vang Vieng||Vang Vieng",
+              "treno|Treno veloce Laos-Cina per Vang Vieng|Circa 1 ora di treno.|Vang Vieng",
               "alloggio|Resort sul fiume||Vang Vieng",
               "attivita|Tramonto sui karst||Vang Vieng"
             ]
@@ -130,7 +136,7 @@
           {
             "t": "Vientiane",
             "a": [
-              "treno|Treno per Vientiane||Vientiane",
+              "treno|Treno per Vientiane|Circa 1 ora di treno.|Vientiane",
               "alloggio|Hotel a Vientiane||Vientiane",
               "attivita|Pha That Luang e Patuxai||Vientiane"
             ]
@@ -142,18 +148,28 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Visto all'arrivo o e-Visa per gli italiani (verificare le regole aggiornate). Periodo migliore novembre-febbraio; marzo-aprile caldo e cielo spesso velato dal fumo dei campi bruciati; piogge da maggio a ottobre.",
+          "Treno Laos-Cina: biglietti in vendita pochi giorni prima (app LCR Ticket) e spesso esauriti; farli prenotare da un corrispondente locale."
         ]
       },
       {
         "title": "Indocina",
-        "days": 15,
-        "route": "Hanoi (2) → Baia di Halong (1) → Luang Prabang (3) → Siem Reap (3) → Phnom Penh (2) → Saigon (2)",
+        "days": 16,
+        "route": "Hanoi (2) → Baia di Halong (1) → Luang Prabang (3) → Siem Reap (3) → Phnom Penh (2) → Saigon (3)",
         "description": "Vietnam, Laos e Cambogia in un unico viaggio.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Hanoi|Volo notturno con uno scalo (o diretto dove c'è), arrivo il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo ad Hanoi",
             "a": [
-              "volo|Volo dall'Italia||",
+              "info|Arrivo|Arrivo dopo il volo notturno.|",
               "alloggio|Hotel nel Quartiere Vecchio||Hanoi"
             ]
           },
@@ -166,13 +182,13 @@
           {
             "t": "Halong",
             "a": [
-              "crociera|Crociera di una notte nella baia di Halong||Halong"
+              "crociera|Crociera di una notte nella baia di Halong|Circa 2 ore e mezza di strada da Hanoi; la nave rientra in porto in tarda mattinata.|Halong"
             ]
           },
           {
             "t": "Luang Prabang",
             "a": [
-              "volo|Volo per Luang Prabang||Luang Prabang",
+              "volo|Volo per Luang Prabang|Rientro a Hanoi circa 2 ore e mezza, poi volo di circa 1 ora: serve un volo del pomeriggio o della sera (verificare gli orari).|Luang Prabang",
               "alloggio|Hotel a Luang Prabang||Luang Prabang",
               "attivita|Phousi al tramonto||Luang Prabang"
             ]
@@ -192,7 +208,7 @@
           {
             "t": "Siem Reap",
             "a": [
-              "volo|Volo per Siem Reap||Siem Reap",
+              "volo|Volo per Siem Reap|Volo di circa 1 ora e mezza, a volte con scalo a Vientiane o Pakse.|Siem Reap",
               "alloggio|Hotel a Siem Reap||Siem Reap"
             ]
           },
@@ -211,7 +227,7 @@
           {
             "t": "Phnom Penh",
             "a": [
-              "volo|Volo per Phnom Penh||Phnom Penh",
+              "volo|Volo per Phnom Penh|Volo di circa 45 minuti o circa 6 ore di strada.|Phnom Penh",
               "alloggio|Hotel a Phnom Penh||Phnom Penh",
               "attivita|Palazzo Reale||Phnom Penh"
             ]
@@ -225,7 +241,7 @@
           {
             "t": "Saigon",
             "a": [
-              "volo|Volo per Ho Chi Minh City||Ho Chi Minh City",
+              "volo|Volo per Ho Chi Minh City|Volo di circa 1 ora (oppure circa 7 ore di bus con la frontiera).|Ho Chi Minh City",
               "alloggio|Hotel nel Distretto 1||Ho Chi Minh City"
             ]
           },
@@ -248,18 +264,28 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Tre visti: e-Visa Vietnam, visto Laos all'arrivo o e-Visa, e-Visa Cambogia (verificare le regole aggiornate).",
+          "Periodo migliore novembre-marzo per tutta la regione; a Hanoi e Halong in inverno fa fresco e il cielo è spesso grigio."
         ]
       },
       {
         "title": "Laos del sud",
-        "days": 8,
+        "days": 9,
         "route": "Pakse (1) → Altopiano di Bolaven (2) → Wat Phou (1) → 4000 Isole (3)",
         "description": "Cascate, piantagioni di caffè, tempio khmer UNESCO e la vita lenta sul Mekong.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Pakse (via Bangkok e Vientiane)|Volo notturno con uno scalo (o diretto dove c'è), arrivo il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Pakse",
             "a": [
-              "volo|Volo per Pakse via Bangkok o Vientiane||",
+              "info|Arrivo|Arrivo dopo il volo notturno e la coincidenza; in alternativa volo per Ubon Ratchathani (Thailandia) e circa 3 ore di strada con la frontiera di Chong Mek.|",
               "alloggio|Hotel a Pakse||Pakse",
               "attivita|Lungofiume||Pakse"
             ]
@@ -267,7 +293,7 @@
           {
             "t": "Bolaven",
             "a": [
-              "transfer|Altopiano di Bolaven||Bolaven",
+              "transfer|Altopiano di Bolaven|Circa 1 ora fino a Paksong.|Bolaven",
               "alloggio|Lodge tra le piantagioni di caffè||Bolaven",
               "attivita|Cascate Tad Fane||Bolaven"
             ]
@@ -288,7 +314,7 @@
           {
             "t": "4000 Isole",
             "a": [
-              "transfer|Trasferimento a Don Det||4000 Isole",
+              "transfer|Trasferimento a Don Det|Circa 2 ore e mezza di strada e barca.|4000 Isole",
               "alloggio|Bungalow sul Mekong||Don Khon"
             ]
           },
@@ -307,10 +333,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro a Pakse||",
+              "transfer|Rientro a Pakse|Circa 3 ore fino all'aeroporto di Pakse.|",
               "volo|Volo di rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Visto all'arrivo o e-Visa per gli italiani (verificare le regole aggiornate). Periodo migliore novembre-febbraio; marzo-aprile caldo e cielo spesso velato dal fumo dei campi bruciati; piogge da maggio a ottobre.",
+          "Wat Phou e le 4000 Isole sono al meglio in stagione secca; con le piogge le strade del Bolaven diventano lente."
         ]
       }
     ],
@@ -450,43 +480,37 @@
     "itineraries": [
       {
         "title": "Bhutan classico",
-        "days": 7,
-        "route": "Paro (2) → Thimphu (2) → Punakha (2) → Paro",
+        "days": 8,
+        "route": "Thimphu (2) → Punakha (2) → Paro (2)",
         "description": "Il giro della valle occidentale con la Tana della Tigre.",
         "plan": [
           {
-            "t": "Arrivo a Paro",
+            "t": "Partenza dall'Italia",
             "a": [
-              "volo|Volo per Paro via Delhi o Kathmandu|Atterraggio spettacolare tra le montagne.|",
+              "volo|Volo per Delhi o Bangkok|Volo notturno, poi coincidenza del mattino per Paro (se gli orari non combaciano, una notte di scalo).|"
+            ]
+          },
+          {
+            "t": "Arrivo a Paro e Thimphu",
+            "a": [
+              "info|Arrivo|Atterraggio tra le montagne, solo di giorno.|",
               "info|Tassa di sviluppo sostenibile giornaliera e guida obbligatoria||",
-              "alloggio|Hotel a Paro||Paro",
-              "attivita|Rinpung Dzong||Paro"
-            ]
-          },
-          {
-            "t": "Tiger's Nest",
-            "a": [
-              "attivita|Escursione al monastero di Taktsang|Circa 5 ore andata e ritorno.|Paro"
-            ]
-          },
-          {
-            "t": "Thimphu",
-            "a": [
-              "transfer|Trasferimento a Thimphu||Thimphu",
+              "transfer|Strada per Thimphu|Circa 1 ora e 15.|Thimphu",
               "alloggio|Hotel a Thimphu||Thimphu",
-              "attivita|Buddha Dordenma e Tashichho Dzong||Thimphu"
+              "attivita|Buddha Dordenma al tramonto||Thimphu"
             ]
           },
           {
             "t": "Thimphu",
             "a": [
-              "attivita|Mercato del weekend e scuola di arti tradizionali||Thimphu"
+              "attivita|Tashichho Dzong e Memorial Chorten||Thimphu",
+              "attivita|Mercato del fine settimana e scuola di arti tradizionali|Il mercato è aperto da venerdì a domenica.|Thimphu"
             ]
           },
           {
             "t": "Punakha",
             "a": [
-              "transfer|Passo di Dochula con 108 stupa||Dochula",
+              "transfer|Passo di Dochula con 108 stupa|Circa 3 ore di strada di montagna.|Dochula",
               "alloggio|Hotel a Punakha||Punakha",
               "attivita|Punakha Dzong||Punakha"
             ]
@@ -494,28 +518,55 @@
           {
             "t": "Punakha",
             "a": [
-              "attivita|Chimi Lhakhang e ponte sospeso||Punakha"
+              "attivita|Chimi Lhakhang tra le risaie e ponte sospeso||Punakha",
+              "attivita|Khamsum Yulley Namgyal Chorten||Punakha"
+            ]
+          },
+          {
+            "t": "Paro",
+            "a": [
+              "transfer|Rientro a Paro|Circa 4 ore e mezza con soste.|Paro",
+              "alloggio|Hotel a Paro||Paro",
+              "attivita|Rinpung Dzong||Paro"
+            ]
+          },
+          {
+            "t": "Tiger's Nest",
+            "a": [
+              "attivita|Escursione al monastero di Taktsang|Circa 5 ore andata e ritorno, circa 500 m di dislivello; cavalli per la salita.|Paro",
+              "attivita|Kyichu Lhakhang||Paro"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro a Paro||",
-              "volo|Volo di rientro||"
+              "transfer|Transfer all'aeroporto di Paro|Pochi minuti.|",
+              "volo|Volo di rientro|Volo del mattino per Delhi o Bangkok e coincidenza per l'Italia.|"
             ]
           }
+        ],
+        "notes": [
+          "Visto e servizi solo tramite operatore autorizzato, guida e autista obbligatori. Tassa di sviluppo sostenibile (SDF) di 100 USD a persona a notte (importo valido fino ad agosto 2027, da verificare).",
+          "Periodi migliori marzo-maggio e settembre-novembre; monsoni giugno-agosto. Feste tsechu (Paro in primavera, Thimphu in autunno) con date lunari: hotel da prenotare molto presto.",
+          "Voli per Paro (Drukair, Bhutan Airlines) soprattutto da Delhi, Kathmandu e Bangkok, di mattina: spesso serve una notte di scalo all'andata o al ritorno."
         ]
       },
       {
         "title": "Nepal e Bhutan",
-        "days": 11,
-        "route": "Kathmandu (3) → Paro (2) → Thimphu (2) → Punakha (2)",
+        "days": 12,
+        "route": "Kathmandu (3) → Paro (2) → Thimphu (2) → Punakha (2) → Paro (1)",
         "description": "L'Himalaya buddista in due paesi.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Kathmandu|Volo notturno con uno scalo (o diretto dove c'è), arrivo il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Kathmandu",
             "a": [
-              "volo|Volo dall'Italia||",
+              "info|Arrivo|Arrivo dopo il volo notturno.|",
               "alloggio|Hotel a Kathmandu||Kathmandu"
             ]
           },
@@ -534,7 +585,7 @@
           {
             "t": "Paro",
             "a": [
-              "volo|Volo per Paro con vista sull'Everest||Paro",
+              "volo|Volo per Paro con vista sull'Everest|Volo di circa 1 ora; seduti a sinistra per vedere l'Everest.|Paro",
               "alloggio|Hotel a Paro||Paro",
               "attivita|Rinpung Dzong||Paro"
             ]
@@ -548,7 +599,7 @@
           {
             "t": "Thimphu",
             "a": [
-              "transfer|Trasferimento a Thimphu||Thimphu",
+              "transfer|Trasferimento a Thimphu|Circa 1 ora e 15.|Thimphu",
               "alloggio|Hotel a Thimphu||Thimphu",
               "attivita|Buddha Dordenma||Thimphu"
             ]
@@ -562,7 +613,7 @@
           {
             "t": "Punakha",
             "a": [
-              "transfer|Passo di Dochula||Punakha",
+              "transfer|Passo di Dochula|Circa 3 ore di strada di montagna.|Punakha",
               "alloggio|Hotel a Punakha||Punakha",
               "attivita|Punakha Dzong||Punakha"
             ]
@@ -576,42 +627,54 @@
           {
             "t": "Rientro a Paro",
             "a": [
-              "transfer|Rientro a Paro||Paro",
+              "transfer|Rientro a Paro|Circa 4 ore e mezza con soste.|Paro",
               "alloggio|Hotel a Paro||Paro"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo di rientro via Kathmandu o Delhi||"
+              "volo|Volo di rientro via Kathmandu o Delhi|Volo del mattino e coincidenza per l'Italia.|"
             ]
           }
+        ],
+        "notes": [
+          "Visto e servizi solo tramite operatore autorizzato, guida e autista obbligatori. Tassa di sviluppo sostenibile (SDF) di 100 USD a persona a notte (importo valido fino ad agosto 2027, da verificare).",
+          "Periodi migliori marzo-maggio e settembre-novembre; monsoni giugno-agosto. Feste tsechu (Paro in primavera, Thimphu in autunno) con date lunari: hotel da prenotare molto presto.",
+          "Nepal: visto all'arrivo o online prima della partenza."
         ]
       },
       {
         "title": "Bhutan e trekking",
-        "days": 10,
-        "route": "Paro (2) → Thimphu (2) → Punakha (2) → Valle di Phobjikha (2) → Paro, Tiger's Nest (1)",
+        "days": 11,
+        "route": "Paro (2) → Thimphu (2) → Punakha (2) → Valle di Phobjikha (2) → Paro (1)",
         "description": "Più tempo per i monasteri e la valle delle gru dal collo nero; ricordare la tassa di sviluppo sostenibile giornaliera.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Delhi o Bangkok|Volo notturno, poi coincidenza del mattino per Paro (se gli orari non combaciano, una notte di scalo).|"
+            ]
+          },
+          {
             "t": "Arrivo a Paro",
             "a": [
-              "volo|Volo per Paro||",
+              "info|Arrivo|Atterraggio tra le montagne, solo di giorno.|",
               "alloggio|Hotel a Paro||Paro",
               "attivita|Rinpung Dzong||Paro"
             ]
           },
           {
-            "t": "Paro",
+            "t": "Tiger's Nest",
             "a": [
-              "attivita|Museo nazionale e Kyichu Lhakhang||Paro"
+              "attivita|Escursione al monastero di Taktsang|Circa 5 ore andata e ritorno, circa 500 m di dislivello.|Paro",
+              "attivita|Kyichu Lhakhang||Paro"
             ]
           },
           {
             "t": "Thimphu",
             "a": [
-              "transfer|Trasferimento a Thimphu||Thimphu",
+              "transfer|Trasferimento a Thimphu|Circa 1 ora e 15.|Thimphu",
               "alloggio|Hotel a Thimphu||Thimphu",
               "attivita|Buddha Dordenma||Thimphu"
             ]
@@ -625,7 +688,7 @@
           {
             "t": "Punakha",
             "a": [
-              "transfer|Passo di Dochula||Punakha",
+              "transfer|Passo di Dochula|Circa 3 ore di strada di montagna.|Punakha",
               "alloggio|Hotel a Punakha||Punakha",
               "attivita|Punakha Dzong||Punakha"
             ]
@@ -639,7 +702,7 @@
           {
             "t": "Phobjikha",
             "a": [
-              "transfer|Trasferimento nella valle di Phobjikha||Phobjikha",
+              "transfer|Trasferimento nella valle di Phobjikha|Circa 3 ore.|Phobjikha",
               "alloggio|Lodge a Phobjikha||Phobjikha",
               "attivita|Monastero di Gangtey||Phobjikha"
             ]
@@ -653,17 +716,22 @@
           {
             "t": "Paro",
             "a": [
-              "transfer|Rientro a Paro||Paro",
+              "transfer|Rientro a Paro|Circa 6 ore con soste: giornata di viaggio.|Paro",
               "alloggio|Hotel a Paro||Paro"
             ]
           },
           {
-            "t": "Tiger's Nest",
+            "t": "Partenza",
             "a": [
-              "attivita|Tiger's Nest||Paro",
-              "volo|Volo di rientro il giorno dopo||"
+              "transfer|Transfer all'aeroporto di Paro|Pochi minuti.|",
+              "volo|Volo di rientro|Volo del mattino per Delhi o Bangkok e coincidenza per l'Italia.|"
             ]
           }
+        ],
+        "notes": [
+          "Visto e servizi solo tramite operatore autorizzato, guida e autista obbligatori. Tassa di sviluppo sostenibile (SDF) di 100 USD a persona a notte (importo valido fino ad agosto 2027, da verificare).",
+          "Periodi migliori marzo-maggio e settembre-novembre; monsoni giugno-agosto. Feste tsechu (Paro in primavera, Thimphu in autunno) con date lunari: hotel da prenotare molto presto.",
+          "Gru dal collo nero a Phobjikha da fine ottobre a febbraio (festa delle gru a novembre)."
         ]
       }
     ],
@@ -753,14 +821,20 @@
     "itineraries": [
       {
         "title": "Mongolia classica",
-        "days": 12,
-        "route": "Ulan Bator (2) → Gobi (4) → Karakorum e Orkhon (3) → Terelj (1) → Ulan Bator (1)",
+        "days": 13,
+        "route": "Ulan Bator (2) → Gobi e Ongi (4) → Valle dell'Orkhon e Karakorum (3) → Hustai (1) → Ulan Bator (1)",
         "description": "In fuoristrada con autista e campi gher, da giugno a settembre.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Ulan Bator|Volo notturno con uno scalo (o diretto dove c'è), arrivo il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Ulan Bator",
             "a": [
-              "volo|Volo per Ulan Bator||",
+              "info|Arrivo|Arrivo dopo il volo notturno.|",
               "alloggio|Hotel a Ulan Bator||Ulan Bator",
               "attivita|Piazza Sükhbaatar||Ulan Bator"
             ]
@@ -774,60 +848,69 @@
           {
             "t": "Gobi",
             "a": [
-              "volo|Volo per Dalanzadgad||Gobi",
+              "volo|Volo per Dalanzadgad|Volo di circa 1 ora e mezza (oppure circa 9 ore di strada).|Gobi",
               "alloggio|Campo di gher||Gobi",
               "attivita|Valle di Yolyn Am||Gobi"
             ]
           },
           {
-            "t": "Gobi",
+            "t": "Khongoryn Els",
             "a": [
-              "attivita|Dune di Khongoryn Els in cammello||Gobi"
+              "transfer|Pista verso le dune|Circa 4 ore in fuoristrada.|Gobi",
+              "alloggio|Campo di gher vicino alle dune||Gobi",
+              "attivita|Dune di Khongoryn Els in cammello al tramonto||Gobi"
             ]
           },
           {
-            "t": "Gobi",
+            "t": "Bayanzag",
             "a": [
-              "attivita|Scogliere Fiammeggianti di Bayanzag e fossili||Gobi"
+              "transfer|Pista per Bayanzag|Circa 4-5 ore in fuoristrada.|Gobi",
+              "alloggio|Campo di gher||Gobi",
+              "attivita|Scogliere Fiammeggianti al tramonto e fossili||Gobi"
             ]
           },
           {
-            "t": "Gobi",
+            "t": "Ongi",
             "a": [
-              "attivita|Famiglia nomade||Gobi"
+              "transfer|Pista per Ongi|Circa 4 ore in fuoristrada.|Ongi",
+              "alloggio|Campo di gher||Ongi",
+              "attivita|Rovine del monastero di Ongi e famiglia nomade||Ongi"
+            ]
+          },
+          {
+            "t": "Valle dell'Orkhon",
+            "a": [
+              "transfer|Trasferimento nella valle dell'Orkhon|Circa 6 ore di pista: giornata di viaggio.|Orkhon",
+              "alloggio|Campo di gher||Orkhon",
+              "attivita|Cascata dell'Orkhon||Orkhon"
+            ]
+          },
+          {
+            "t": "Valle dell'Orkhon",
+            "a": [
+              "attivita|Cavalli e visita a una famiglia di pastori||Orkhon"
             ]
           },
           {
             "t": "Karakorum",
             "a": [
-              "transfer|Trasferimento verso la valle dell'Orkhon||Orkhon",
-              "alloggio|Campo di gher||Orkhon"
-            ]
-          },
-          {
-            "t": "Karakorum",
-            "a": [
+              "transfer|Strada per Kharkhorin|Circa 3 ore.|Karakorum",
+              "alloggio|Campo di gher||Karakorum",
               "attivita|Monastero di Erdene Zuu||Karakorum"
             ]
           },
           {
-            "t": "Orkhon",
+            "t": "Hustai",
             "a": [
-              "attivita|Cascata dell'Orkhon e cavalli||Orkhon"
-            ]
-          },
-          {
-            "t": "Terelj",
-            "a": [
-              "transfer|Trasferimento a Terelj||Terelj",
-              "alloggio|Campo di gher||Terelj",
-              "attivita|Statua di Gengis Khan||Terelj"
+              "transfer|Strada per Hustai con sosta alle dune di Elsen Tasarkhai|Circa 4-5 ore, quasi tutte asfaltate.|Hustai",
+              "alloggio|Campo di gher||Hustai",
+              "attivita|Cavalli di Przewalski al tramonto||Hustai"
             ]
           },
           {
             "t": "Ulan Bator",
             "a": [
-              "transfer|Rientro a Ulan Bator||Ulan Bator",
+              "transfer|Rientro a Ulan Bator|Circa 2 ore.|Ulan Bator",
               "alloggio|Hotel||Ulan Bator",
               "attivita|Spettacolo di canto armonico||Ulan Bator"
             ]
@@ -838,18 +921,29 @@
               "volo|Volo di rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Stagione da metà giugno a metà settembre: i campi di gher chiudono in inverno. Piste sterrate e lunghe ore in fuoristrada; nel Gobi forti escursioni termiche.",
+          "Esenzione dal visto per gli italiani rinnovata più volte negli ultimi anni: verificare per le date del viaggio.",
+          "Voli interni (Gobi, Mörön) con bagaglio limitato e orari che cambiano spesso."
         ]
       },
       {
         "title": "Naadam",
-        "days": 9,
-        "route": "Ulan Bator (3, festival) → Terelj (1) → Karakorum (2)",
+        "days": 10,
+        "route": "Ulan Bator (4) → Hustai (1) → Karakorum (2) → Ulan Bator (1)",
         "description": "Viaggio in occasione del festival di luglio.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Ulan Bator|Volo notturno con uno scalo (o diretto dove c'è), arrivo il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Ulan Bator",
             "a": [
-              "volo|Volo per Ulan Bator||",
+              "info|Arrivo|Arrivo dopo il volo notturno.|",
               "alloggio|Hotel a Ulan Bator||Ulan Bator"
             ]
           },
@@ -872,16 +966,17 @@
             ]
           },
           {
-            "t": "Terelj",
+            "t": "Hustai",
             "a": [
-              "transfer|Trasferimento a Terelj||Terelj",
-              "alloggio|Campo di gher||Terelj"
+              "transfer|Strada per il parco di Hustai|Circa 2 ore.|Hustai",
+              "alloggio|Campo di gher||Hustai",
+              "attivita|Cavalli di Przewalski al tramonto||Hustai"
             ]
           },
           {
             "t": "Karakorum",
             "a": [
-              "transfer|Trasferimento a Karakorum||Karakorum",
+              "transfer|Strada per Kharkhorin con sosta alle dune di Elsen Tasarkhai|Circa 4-5 ore.|Karakorum",
               "alloggio|Campo di gher||Karakorum"
             ]
           },
@@ -894,7 +989,7 @@
           {
             "t": "Ulan Bator",
             "a": [
-              "transfer|Rientro a Ulan Bator||Ulan Bator",
+              "transfer|Rientro a Ulan Bator|Circa 6 ore di strada asfaltata.|Ulan Bator",
               "alloggio|Hotel||Ulan Bator"
             ]
           },
@@ -904,18 +999,29 @@
               "volo|Volo di rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Naadam nazionale l'11-13 luglio a Ulan Bator: hotel e biglietti della cerimonia da prenotare con molti mesi di anticipo; prezzi più alti in quei giorni.",
+          "Nei villaggi si tengono Naadam locali più piccoli, spesso in date vicine: un'alternativa meno affollata.",
+          "Esenzione dal visto per gli italiani rinnovata più volte negli ultimi anni: verificare per le date del viaggio."
         ]
       },
       {
         "title": "Mongolia del nord",
-        "days": 10,
-        "route": "Ulan Bator (2) → Lago Khövsgöl (5) → Erdenet (1) → Ulan Bator (1)",
+        "days": 11,
+        "route": "Ulan Bator (2) → Lago Khövsgöl (5) → Ulan Bator (2)",
         "description": "Il lago più puro dell'Asia, renne degli Tsaatan e campi di gher; solo d'estate.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Ulan Bator|Volo notturno con uno scalo (o diretto dove c'è), arrivo il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Ulan Bator",
             "a": [
-              "volo|Volo per Ulan Bator||",
+              "info|Arrivo|Arrivo dopo il volo notturno.|",
               "alloggio|Hotel a Ulan Bator||Ulan Bator"
             ]
           },
@@ -928,7 +1034,7 @@
           {
             "t": "Khövsgöl",
             "a": [
-              "volo|Volo per Mörön e trasferimento al lago||Khövsgöl",
+              "volo|Volo per Mörön e trasferimento al lago|Volo di circa 1 ora e mezza, poi circa 2 ore e mezza di strada fino a Khatgal.|Khövsgöl",
               "alloggio|Campo di gher sul lago||Khövsgöl"
             ]
           },
@@ -941,7 +1047,7 @@
           {
             "t": "Khövsgöl",
             "a": [
-              "attivita|Visita ai pastori di renne Tsaatan||Khövsgöl"
+              "attivita|Famiglie di pastori lungo il lago|I pastori di renne Tsaatan vivono nella taiga lontano dal lago: per incontrarli servono 4-5 giorni in più a cavallo.|Khövsgöl"
             ]
           },
           {
@@ -957,17 +1063,17 @@
             ]
           },
           {
-            "t": "Erdenet",
+            "t": "Ulan Bator",
             "a": [
-              "transfer|Trasferimento a Erdenet con il monastero di Amarbayasgalant||Erdenet",
-              "alloggio|Hotel a Erdenet||Erdenet"
+              "volo|Strada per Mörön e volo per Ulan Bator|Circa 2 ore e mezza di strada e 1 ora e mezza di volo.|Ulan Bator",
+              "alloggio|Hotel||Ulan Bator"
             ]
           },
           {
-            "t": "Ulan Bator",
+            "t": "Terelj",
             "a": [
-              "transfer|Rientro a Ulan Bator||Ulan Bator",
-              "alloggio|Hotel||Ulan Bator"
+              "attivita|Parco di Gorkhi-Terelj e statua equestre di Gengis Khan in giornata|Circa 1 ora e mezza per tratta.|Terelj",
+              "attivita|Spettacolo di canto armonico||Ulan Bator"
             ]
           },
           {
@@ -976,6 +1082,12 @@
               "volo|Volo di rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Khövsgöl al meglio da fine giugno ad agosto; il lago resta gelato fino a giugno.",
+          "Il monastero di Amarbayasgalant richiede 2 giorni in più (circa 6 ore di strada da Ulan Bator).",
+          "Esenzione dal visto per gli italiani rinnovata più volte negli ultimi anni: verificare per le date del viaggio.",
+          "Voli interni (Gobi, Mörön) con bagaglio limitato e orari che cambiano spesso."
         ]
       }
     ],
@@ -1066,14 +1178,20 @@
     "itineraries": [
       {
         "title": "Taiwan classico",
-        "days": 10,
+        "days": 11,
         "route": "Taipei (3) → Hualien e Taroko (2) → Sole e Luna (1) → Alishan (1) → Tainan (2)",
         "description": "In treno ad alta velocità e auto, da ottobre ad aprile.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Taipei|Volo notturno con uno scalo (o diretto dove c'è), arrivo il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Taipei",
             "a": [
-              "volo|Volo dall'Italia||",
+              "info|Arrivo|Arrivo dopo il volo notturno.|",
               "alloggio|Hotel a Taipei||Taipei",
               "attivita|Mercato notturno di Shilin||Taipei"
             ]
@@ -1087,13 +1205,13 @@
           {
             "t": "Jiufen e Shifen",
             "a": [
-              "attivita|Jiufen, Shifen e lanterne||Jiufen"
+              "attivita|Jiufen, Shifen e lanterne|Circa 1 ora da Taipei.|Jiufen"
             ]
           },
           {
             "t": "Hualien",
             "a": [
-              "treno|Treno per Hualien||Hualien",
+              "treno|Treno per Hualien|Treno espresso di circa 2 ore e 15.|Hualien",
               "alloggio|Hotel a Hualien||Hualien",
               "attivita|Gola di Taroko||Taroko"
             ]
@@ -1107,7 +1225,7 @@
           {
             "t": "Sole e Luna",
             "a": [
-              "transfer|Trasferimento al lago Sole e Luna||Sole e Luna",
+              "transfer|Trasferimento al lago Sole e Luna|Nessuna strada diretta tra le montagne: treno per Taipei, treno veloce per Taichung e bus o auto fino al lago, circa 6 ore.|Sole e Luna",
               "alloggio|Hotel sul lago||Sole e Luna",
               "attivita|Battello e pista ciclabile||Sole e Luna"
             ]
@@ -1115,7 +1233,7 @@
           {
             "t": "Alishan",
             "a": [
-              "transfer|Trasferimento ad Alishan||Alishan",
+              "transfer|Trasferimento ad Alishan|Circa 3-4 ore in auto su strade di montagna.|Alishan",
               "alloggio|Hotel ad Alishan||Alishan",
               "attivita|Foresta di cedri e tè oolong||Alishan"
             ]
@@ -1124,7 +1242,7 @@
             "t": "Tainan",
             "a": [
               "attivita|Alba sul mare di nuvole||Alishan",
-              "transfer|Trasferimento a Tainan||Tainan",
+              "transfer|Trasferimento a Tainan|Circa 2 ore e mezza fino a Chiayi, poi 15 minuti di treno veloce.|Tainan",
               "alloggio|Hotel a Tainan||Tainan"
             ]
           },
@@ -1137,22 +1255,32 @@
           {
             "t": "Partenza",
             "a": [
-              "treno|Treno veloce per Taoyuan||",
+              "treno|Treno veloce per Taoyuan|Circa 1 ora e 45 fino all'aeroporto di Taoyuan.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Niente visto per gli italiani fino a 90 giorni. Periodo migliore ottobre-aprile; piogge di maggio-giugno e tifoni possibili da luglio a settembre.",
+          "Taroko: dopo il terremoto dell'aprile 2024 molti sentieri e tratti di strada sono rimasti chiusi; verificare cosa è aperto prima di vendere."
         ]
       },
       {
         "title": "Taipei e dintorni",
-        "days": 5,
+        "days": 6,
         "route": "Taipei (4), con Jiufen e Shifen",
         "description": "Stopover lungo o city break.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Taipei|Volo notturno con uno scalo (o diretto dove c'è), arrivo il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Taipei",
             "a": [
-              "volo|Volo dall'Italia||",
+              "info|Arrivo|Arrivo dopo il volo notturno.|",
               "alloggio|Hotel a Taipei||Taipei",
               "attivita|Mercato notturno di Raohe||Taipei"
             ]
@@ -1178,22 +1306,32 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Circa 45 minuti fino all'aeroporto di Taoyuan.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Niente visto per gli italiani fino a 90 giorni. Periodo migliore ottobre-aprile; piogge di maggio-giugno e tifoni possibili da luglio a settembre.",
+          "Jiufen è affollata nel fine settimana: meglio un giorno feriale."
         ]
       },
       {
         "title": "Taiwan del sud e isole",
-        "days": 8,
+        "days": 9,
         "route": "Kaohsiung (2) → Kenting (2) → Penghu (2) → Tainan (1)",
         "description": "Templi, spiagge tropicali e arcipelago di basalto, con treno veloce da Taipei.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Taipei|Volo notturno con uno scalo (o diretto dove c'è), arrivo il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Kaohsiung",
             "a": [
-              "volo|Volo per Taipei e treno veloce per Kaohsiung||",
+              "info|Arrivo|Arrivo dopo il volo notturno, poi treno veloce Taoyuan-Zuoying di circa 2 ore.|",
               "alloggio|Hotel a Kaohsiung||Kaohsiung"
             ]
           },
@@ -1206,7 +1344,7 @@
           {
             "t": "Kenting",
             "a": [
-              "transfer|Trasferimento a Kenting||Kenting",
+              "transfer|Trasferimento a Kenting|Circa 2 ore.|Kenting",
               "alloggio|Resort a Kenting||Kenting",
               "attivita|Spiagge e faro di Eluanbi||Kenting"
             ]
@@ -1220,7 +1358,7 @@
           {
             "t": "Penghu",
             "a": [
-              "volo|Volo per Penghu||Penghu",
+              "volo|Volo per Penghu|Circa 2 ore fino all'aeroporto di Kaohsiung, poi volo di circa 40 minuti.|Penghu",
               "alloggio|Hotel a Magong||Penghu",
               "attivita|Colonne di basalto||Penghu"
             ]
@@ -1234,7 +1372,7 @@
           {
             "t": "Tainan",
             "a": [
-              "volo|Volo per Tainan||Tainan",
+              "volo|Volo per Kaohsiung e strada per Tainan|Volo di circa 40 minuti, poi circa 1 ora.|Tainan",
               "alloggio|Hotel a Tainan||Tainan",
               "attivita|Templi e street food||Tainan"
             ]
@@ -1242,10 +1380,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Treno veloce di circa 1 ora e 45 fino all'aeroporto di Taoyuan.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Niente visto per gli italiani fino a 90 giorni. Periodo migliore ottobre-aprile; piogge di maggio-giugno e tifoni possibili da luglio a settembre.",
+          "Penghu al meglio da aprile a settembre; d'inverno vento forte e barche ridotte."
         ]
       }
     ],
@@ -1329,7 +1471,7 @@
           {
             "t": "Arrivo a Hong Kong",
             "a": [
-              "volo|Volo per Hong Kong||",
+              "volo|Volo per Hong Kong|Stopover sulla rotta per l'Asia o l'Oceania.|",
               "alloggio|Hotel a Tsim Sha Tsui||Hong Kong",
               "attivita|Star Ferry e Symphony of Lights||Hong Kong"
             ]
@@ -1344,7 +1486,7 @@
           {
             "t": "Lantau",
             "a": [
-              "attivita|Funivia Ngong Ping e Big Buddha||Lantau",
+              "attivita|Funivia Ngong Ping e Big Buddha|Circa 40 minuti in metropolitana fino a Tung Chung, poi 25 minuti di funivia.|Lantau",
               "attivita|Villaggio di pescatori di Tai O||Lantau"
             ]
           },
@@ -1354,18 +1496,28 @@
               "volo|Volo di prosecuzione o rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Hong Kong e Macao: niente visto per gli italiani (90 giorni). Periodo migliore ottobre-dicembre; estate calda e umida con tifoni possibili da giugno a settembre.",
+          "Funivia Ngong Ping chiusa per manutenzione alcune settimane l'anno: verificare."
         ]
       },
       {
         "title": "Hong Kong e Macao",
-        "days": 5,
+        "days": 6,
         "route": "Hong Kong (3) → Macao (1)",
         "description": "Due città in un viaggio breve.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Hong Kong|Volo notturno con uno scalo (o diretto dove c'è), arrivo il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Hong Kong",
             "a": [
-              "volo|Volo per Hong Kong||",
+              "info|Arrivo|Arrivo dopo il volo notturno.|",
               "alloggio|Hotel a Hong Kong||Hong Kong",
               "attivita|Star Ferry||Hong Kong"
             ]
@@ -1385,7 +1537,7 @@
           {
             "t": "Macao",
             "a": [
-              "traghetto|Traghetto o ponte per Macao||Macao",
+              "traghetto|Traghetto o ponte per Macao|Traghetto di circa 1 ora o bus sul ponte Hong Kong-Zhuhai-Macao.|Macao",
               "alloggio|Hotel a Macao||Macao",
               "attivita|Rovine di San Paolo e Senado||Macao"
             ]
@@ -1393,21 +1545,30 @@
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo di rientro da Hong Kong||"
+              "volo|Volo di rientro da Hong Kong|Bus sul ponte fino all'aeroporto di Hong Kong, circa 1 ora con i controlli.|"
             ]
           }
+        ],
+        "notes": [
+          "Hong Kong e Macao: niente visto per gli italiani (90 giorni). Periodo migliore ottobre-dicembre; estate calda e umida con tifoni possibili da giugno a settembre."
         ]
       },
       {
         "title": "Hong Kong e Cina del sud",
-        "days": 8,
-        "route": "Hong Kong (3) → Guilin e Yangshuo (3) → Shenzhen (1)",
+        "days": 9,
+        "route": "Hong Kong (3) → Yangshuo (3) → Shenzhen (1)",
         "description": "Treno veloce verso le montagne carsiche di Yangshuo: il modo più facile per unire Hong Kong e la Cina.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Hong Kong|Volo notturno con uno scalo (o diretto dove c'è), arrivo il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Hong Kong",
             "a": [
-              "volo|Volo per Hong Kong||",
+              "info|Arrivo|Arrivo dopo il volo notturno.|",
               "alloggio|Hotel a Hong Kong||Hong Kong"
             ]
           },
@@ -1426,14 +1587,14 @@
           {
             "t": "Guilin",
             "a": [
-              "treno|Treno veloce per Guilin||Guilin",
+              "treno|Treno veloce per Guilin|Treno veloce da West Kowloon circa 3 ore e mezza, poi circa 1 ora fino a Yangshuo.|Guilin",
               "alloggio|Hotel a Yangshuo||Yangshuo"
             ]
           },
           {
             "t": "Li",
             "a": [
-              "crociera|Crociera sul fiume Li||Li"
+              "crociera|Crociera sul fiume Li|Battello da Guilin a Yangshuo circa 4 ore (o zattera da Xingping, più breve).|Li"
             ]
           },
           {
@@ -1445,16 +1606,21 @@
           {
             "t": "Shenzhen",
             "a": [
-              "treno|Treno per Shenzhen||Shenzhen",
+              "treno|Treno per Shenzhen|Treno veloce da Yangshuo circa 3 ore.|Shenzhen",
               "alloggio|Hotel a Shenzhen||Shenzhen"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo di rientro da Hong Kong||"
+              "volo|Volo di rientro da Hong Kong|Circa 1 ora e mezza fino all'aeroporto di Hong Kong con la frontiera.|"
             ]
           }
+        ],
+        "notes": [
+          "Hong Kong e Macao: niente visto per gli italiani (90 giorni). Periodo migliore ottobre-dicembre; estate calda e umida con tifoni possibili da giugno a settembre.",
+          "Cina continentale: esenzione dal visto per gli italiani fino a 30 giorni, prorogata più volte (verificare per le date del viaggio). Serve il passaporto anche per il treno.",
+          "Fiume Li al meglio aprile-ottobre; d'inverno l'acqua bassa può accorciare la navigazione."
         ]
       }
     ],
@@ -1518,7 +1684,7 @@
           {
             "t": "Macao",
             "a": [
-              "traghetto|Traghetto da Hong Kong||Macao",
+              "traghetto|Traghetto da Hong Kong|Traghetto di circa 1 ora o bus sul ponte.|Macao",
               "alloggio|Hotel a Macao||Macao",
               "attivita|Centro storico UNESCO e Rovine di San Paolo||Macao"
             ]
@@ -1527,21 +1693,30 @@
             "t": "Rientro",
             "a": [
               "attivita|Taipa e pastéis de nata||Macao",
-              "traghetto|Rientro a Hong Kong||"
+              "traghetto|Rientro a Hong Kong|Circa 1 ora.|"
             ]
           }
+        ],
+        "notes": [
+          "Hong Kong e Macao: niente visto per gli italiani (90 giorni). Periodo migliore ottobre-dicembre; estate calda e umida con tifoni possibili da giugno a settembre."
         ]
       },
       {
         "title": "Macao e Hong Kong",
-        "days": 5,
+        "days": 6,
         "route": "Hong Kong (3) → Macao (1)",
         "description": "Ponte sul mare o traghetto: centro storico portoghese, casinò e cucina macanese.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Hong Kong|Volo notturno con uno scalo (o diretto dove c'è), arrivo il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Hong Kong",
             "a": [
-              "volo|Volo per Hong Kong||",
+              "info|Arrivo|Arrivo dopo il volo notturno.|",
               "alloggio|Hotel a Hong Kong||Hong Kong"
             ]
           },
@@ -1560,7 +1735,7 @@
           {
             "t": "Macao",
             "a": [
-              "traghetto|Traghetto per Macao||Macao",
+              "traghetto|Traghetto per Macao|Circa 1 ora.|Macao",
               "alloggio|Hotel a Macao||Macao",
               "attivita|Centro storico e Cotai||Macao"
             ]
@@ -1568,9 +1743,12 @@
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo di rientro da Hong Kong||"
+              "volo|Volo di rientro da Hong Kong|Bus sul ponte fino all'aeroporto di Hong Kong, circa 1 ora con i controlli.|"
             ]
           }
+        ],
+        "notes": [
+          "Hong Kong e Macao: niente visto per gli italiani (90 giorni). Periodo migliore ottobre-dicembre; estate calda e umida con tifoni possibili da giugno a settembre."
         ]
       },
       {
@@ -1582,7 +1760,7 @@
           {
             "t": "Arrivo a Macao",
             "a": [
-              "traghetto|Arrivo a Macao||Macao",
+              "traghetto|Arrivo a Macao|Traghetto da Hong Kong circa 1 ora, o volo diretto per Macao con scalo.|Macao",
               "alloggio|Hotel a Macao||Macao",
               "ristorante|Cena macanese||Macao"
             ]
@@ -1598,9 +1776,13 @@
             "t": "Partenza",
             "a": [
               "attivita|Taipa e pasticcerie||Macao",
-              "transfer|Rientro||"
+              "transfer|Rientro|Verso Hong Kong o l'aeroporto di Macao.|"
             ]
           }
+        ],
+        "notes": [
+          "Hong Kong e Macao: niente visto per gli italiani (90 giorni). Periodo migliore ottobre-dicembre; estate calda e umida con tifoni possibili da giugno a settembre.",
+          "Ristoranti stellati da prenotare con settimane di anticipo."
         ]
       }
     ],
@@ -1656,14 +1838,20 @@
     "itineraries": [
       {
         "title": "Brunei e Borneo",
-        "days": 10,
+        "days": 11,
         "route": "Bandar Seri Begawan (2) → Temburong (1) → Kota Kinabalu e Sabah (6)",
         "description": "Abbinato al Borneo malese.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Bandar Seri Begawan|Volo notturno con uno scalo (o diretto dove c'è), arrivo il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Bandar Seri Begawan",
             "a": [
-              "volo|Volo con Royal Brunei||",
+              "info|Arrivo|Arrivo dopo il volo notturno.|",
               "alloggio|Hotel a Bandar Seri Begawan||Bandar Seri Begawan",
               "attivita|Moschea Omar Ali Saifuddien||Bandar Seri Begawan"
             ]
@@ -1677,7 +1865,7 @@
           {
             "t": "Temburong",
             "a": [
-              "traghetto|Barca per Temburong||Temburong",
+              "traghetto|Barca per Temburong|Circa 45 minuti sul ponte di Temburong (o barca), poi longboat sul fiume.|Temburong",
               "alloggio|Lodge nella foresta||Temburong",
               "attivita|Passerella sugli alberi di Ulu Temburong||Temburong"
             ]
@@ -1685,7 +1873,7 @@
           {
             "t": "Kota Kinabalu",
             "a": [
-              "volo|Volo per Kota Kinabalu||Kota Kinabalu",
+              "volo|Volo per Kota Kinabalu|Rientro a Bandar Seri Begawan, poi volo di circa 40 minuti.|Kota Kinabalu",
               "alloggio|Hotel a Kota Kinabalu||Kota Kinabalu"
             ]
           },
@@ -1698,13 +1886,13 @@
           {
             "t": "Kinabalu",
             "a": [
-              "attivita|Parco del Kinabalu||Kinabalu"
+              "attivita|Parco del Kinabalu|Circa 2 ore per tratta da Kota Kinabalu.|Kinabalu"
             ]
           },
           {
             "t": "Sepilok",
             "a": [
-              "volo|Volo per Sandakan||Sepilok",
+              "volo|Volo per Sandakan|Volo di circa 45 minuti, poi 30 minuti fino a Sepilok.|Sepilok",
               "alloggio|Lodge a Sepilok||Sepilok",
               "attivita|Oranghi||Sepilok"
             ]
@@ -1712,7 +1900,7 @@
           {
             "t": "Kinabatangan",
             "a": [
-              "traghetto|Crociera sul Kinabatangan||Kinabatangan",
+              "traghetto|Crociera sul Kinabatangan|Circa 2 ore di strada fino al fiume.|Kinabatangan",
               "alloggio|Lodge sul fiume||Kinabatangan"
             ]
           },
@@ -1725,10 +1913,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Circa 2 ore e mezza fino all'aeroporto di Sandakan.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Brunei: niente visto per gli italiani fino a 90 giorni; paese a legge islamica, niente alcol in vendita. Sabah e Sarawak: MDAC online nei 3 giorni prima dell'ingresso in Malesia.",
+          "Borneo: periodo migliore marzo-ottobre; da novembre a febbraio piogge forti sulla costa."
         ]
       },
       {
@@ -1740,7 +1932,7 @@
           {
             "t": "Arrivo a Bandar Seri Begawan",
             "a": [
-              "volo|Volo con Royal Brunei||",
+              "volo|Volo con Royal Brunei|Stopover sulla rotta per l'Asia o l'Oceania.|",
               "alloggio|Hotel in città||Bandar Seri Begawan",
               "attivita|Moschea Omar Ali Saifuddien al tramonto||Bandar Seri Begawan"
             ]
@@ -1758,18 +1950,27 @@
               "volo|Volo di prosecuzione||"
             ]
           }
+        ],
+        "notes": [
+          "Brunei: niente visto per gli italiani fino a 90 giorni; paese a legge islamica, niente alcol in vendita. Sabah e Sarawak: MDAC online nei 3 giorni prima dell'ingresso in Malesia."
         ]
       },
       {
         "title": "Brunei e Sarawak",
-        "days": 9,
-        "route": "Kuching (3) → Bako (1) → Miri e Mulu (2) → Bandar Seri Begawan (2)",
+        "days": 10,
+        "route": "Kuching (3) → Bako (1) → Mulu (2) → Bandar Seri Begawan (2)",
         "description": "Borneo da ovest a est: oranghi di Semenggoh, grotte di Mulu patrimonio UNESCO e il sultanato.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Kuching (via Kuala Lumpur o Singapore)|Volo notturno con uno scalo (o diretto dove c'è), arrivo il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Kuching",
             "a": [
-              "volo|Volo dall'Italia||",
+              "info|Arrivo|Arrivo dopo il volo notturno.|",
               "alloggio|Hotel a Kuching||Kuching"
             ]
           },
@@ -1788,14 +1989,14 @@
           {
             "t": "Bako",
             "a": [
-              "traghetto|Parco di Bako||Bako",
+              "traghetto|Parco di Bako|Circa 40 minuti di strada e 20 minuti di barca, che dipende dalla marea.|Bako",
               "alloggio|Lodge||Bako"
             ]
           },
           {
             "t": "Mulu",
             "a": [
-              "volo|Volo per Mulu||Mulu",
+              "volo|Volo per Mulu|Rientro a Kuching e volo per Mulu, spesso via Miri: giornata di viaggio.|Mulu",
               "alloggio|Lodge a Mulu||Mulu",
               "attivita|Deer Cave e uscita dei pipistrelli||Mulu"
             ]
@@ -1809,7 +2010,7 @@
           {
             "t": "Brunei",
             "a": [
-              "volo|Volo per Miri e trasferimento in Brunei||Bandar Seri Begawan",
+              "volo|Volo per Miri e trasferimento in Brunei|Volo di circa 30 minuti, poi circa 3 ore e mezza di strada con la frontiera.|Bandar Seri Begawan",
               "alloggio|Hotel||Bandar Seri Begawan"
             ]
           },
@@ -1825,6 +2026,11 @@
               "volo|Volo di rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Brunei: niente visto per gli italiani fino a 90 giorni; paese a legge islamica, niente alcol in vendita. Sabah e Sarawak: MDAC online nei 3 giorni prima dell'ingresso in Malesia.",
+          "Borneo: periodo migliore marzo-ottobre; da novembre a febbraio piogge forti sulla costa.",
+          "Voli per Mulu su aerei piccoli: bagaglio limitato e pochi posti."
         ]
       }
     ],
@@ -1880,14 +2086,20 @@
     "itineraries": [
       {
         "title": "Timor Est",
-        "days": 8,
+        "days": 9,
         "route": "Dili (2) → Atauro (2) → Maubisse e Ramelau (2) → Dili (1)",
         "description": "Per viaggiatori avventurosi, da maggio a novembre.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Bali|Volo notturno con uno scalo (o diretto dove c'è), arrivo il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Dili",
             "a": [
-              "volo|Volo per Dili via Bali o Darwin||",
+              "info|Arrivo|Arrivo a Bali dopo il volo notturno, poi volo per Dili di circa 2 ore (non tutti i giorni).|",
               "alloggio|Hotel a Dili||Dili",
               "attivita|Cristo Rei al tramonto||Dili"
             ]
@@ -1901,7 +2113,7 @@
           {
             "t": "Atauro",
             "a": [
-              "traghetto|Barca per Atauro||Atauro",
+              "traghetto|Barca per Atauro|Barca veloce di circa 1 ora e mezza.|Atauro",
               "alloggio|Eco-lodge||Atauro",
               "attivita|Snorkeling sul reef||Atauro"
             ]
@@ -1915,7 +2127,7 @@
           {
             "t": "Maubisse",
             "a": [
-              "transfer|Trasferimento a Maubisse||Maubisse",
+              "transfer|Trasferimento a Maubisse|Rientro a Dili, poi circa 3 ore di strada di montagna.|Maubisse",
               "alloggio|Pousada di Maubisse||Maubisse",
               "attivita|Piantagioni di caffè||Maubisse"
             ]
@@ -1923,13 +2135,13 @@
           {
             "t": "Ramelau",
             "a": [
-              "attivita|Alba sul Monte Ramelau||Ramelau"
+              "attivita|Alba sul Monte Ramelau|Partenza notturna da Hatubuilico (circa 1 ora e mezza da Maubisse), salita di 2-3 ore.|Ramelau"
             ]
           },
           {
             "t": "Dili",
             "a": [
-              "transfer|Rientro a Dili||Dili",
+              "transfer|Rientro a Dili|Circa 4 ore.|Dili",
               "alloggio|Hotel a Dili||Dili"
             ]
           },
@@ -1939,25 +2151,35 @@
               "volo|Volo di rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Timor Est: visto all'arrivo per gli italiani (verificare). Stagione secca maggio-novembre; con le piogge le strade di montagna diventano difficili. Profilassi antimalarica da valutare col medico.",
+          "Barca veloce Dili-Atauro circa 1 ora e mezza, non tutti i giorni e con mare calmo; lasciare margine prima del volo."
         ]
       },
       {
         "title": "Atauro sub",
-        "days": 6,
+        "days": 7,
         "route": "Dili (1) → Atauro (4)",
         "description": "Una delle barriere più ricche di specie al mondo, a un'ora di barca da Dili.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Bali|Volo notturno con uno scalo (o diretto dove c'è), arrivo il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Dili",
             "a": [
-              "volo|Volo per Dili||",
+              "info|Arrivo|Arrivo a Bali dopo il volo notturno, poi volo per Dili di circa 2 ore.|",
               "alloggio|Hotel a Dili||Dili"
             ]
           },
           {
             "t": "Atauro",
             "a": [
-              "traghetto|Barca per Atauro||Atauro",
+              "traghetto|Barca per Atauro|Barca veloce di circa 1 ora e mezza.|Atauro",
               "alloggio|Eco-lodge||Atauro"
             ]
           },
@@ -1982,21 +2204,32 @@
           {
             "t": "Partenza",
             "a": [
-              "traghetto|Rientro a Dili e volo||"
+              "traghetto|Rientro a Dili e volo|Barca del mattino e volo del pomeriggio: verificare gli orari.|"
             ]
           }
+        ],
+        "notes": [
+          "Timor Est: visto all'arrivo per gli italiani (verificare). Stagione secca maggio-novembre; con le piogge le strade di montagna diventano difficili. Profilassi antimalarica da valutare col medico.",
+          "Barca veloce Dili-Atauro circa 1 ora e mezza, non tutti i giorni e con mare calmo; lasciare margine prima del volo.",
+          "Niente volo nelle 24 ore dopo l'ultima immersione: l'ultimo giorno solo snorkeling."
         ]
       },
       {
         "title": "Bali e Timor Est",
-        "days": 11,
-        "route": "Bali (5) → Dili (2) → Atauro (3)",
+        "days": 12,
+        "route": "Ubud (3) → Uluwatu (2) → Dili (2) → Atauro (3)",
         "description": "Estensione per viaggiatori curiosi dopo Bali, con volo diretto.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Bali|Volo notturno con uno scalo (o diretto dove c'è), arrivo il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Bali",
             "a": [
-              "volo|Volo dall'Italia||",
+              "info|Arrivo|Arrivo dopo il volo notturno.|",
               "alloggio|Hotel a Ubud||Ubud"
             ]
           },
@@ -2013,9 +2246,11 @@
             ]
           },
           {
-            "t": "Bali",
+            "t": "Uluwatu",
             "a": [
-              "attivita|Uluwatu||Bali"
+              "transfer|Trasferimento al mare|Circa 1 ora e mezza.|Uluwatu",
+              "alloggio|Hotel a Uluwatu o Jimbaran||Uluwatu",
+              "attivita|Tempio di Uluwatu e danza kecak al tramonto||Uluwatu"
             ]
           },
           {
@@ -2027,7 +2262,7 @@
           {
             "t": "Dili",
             "a": [
-              "volo|Volo per Dili||Dili",
+              "volo|Volo per Dili|Volo di circa 2 ore (non tutti i giorni).|Dili",
               "alloggio|Hotel a Dili||Dili",
               "attivita|Cristo Rei||Dili"
             ]
@@ -2041,28 +2276,33 @@
           {
             "t": "Atauro",
             "a": [
-              "traghetto|Barca per Atauro||Atauro",
+              "traghetto|Barca per Atauro|Barca veloce di circa 1 ora e mezza.|Atauro",
               "alloggio|Eco-lodge||Atauro"
             ]
           },
           {
             "t": "Atauro",
             "a": [
-              "attivita|Snorkeling||Atauro"
+              "attivita|Immersioni sui muri corallini||Atauro"
             ]
           },
           {
             "t": "Atauro",
             "a": [
-              "attivita|Immersioni||Atauro"
+              "attivita|Snorkeling e villaggi|Niente immersioni il giorno prima del volo.|Atauro"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo da Dili via Bali||"
+              "volo|Volo da Dili via Bali|Barca del mattino per Dili, volo per Bali e coincidenza: verificare gli orari.|"
             ]
           }
+        ],
+        "notes": [
+          "Timor Est: visto all'arrivo per gli italiani (verificare). Stagione secca maggio-novembre; con le piogge le strade di montagna diventano difficili. Profilassi antimalarica da valutare col medico.",
+          "Barca veloce Dili-Atauro circa 1 ora e mezza, non tutti i giorni e con mare calmo; lasciare margine prima del volo.",
+          "Indonesia: e-VOA online e tassa turistica di Bali da pagare prima dell'arrivo."
         ]
       }
     ],
@@ -2133,14 +2373,20 @@
     "itineraries": [
       {
         "title": "Pakistan del nord",
-        "days": 12,
-        "route": "Islamabad (1) → Gilgit (1) → Hunza (4) → Khunjerab → Skardu (3) → Islamabad (1)",
+        "days": 13,
+        "route": "Islamabad (1) → Gilgit (1) → Hunza (4) → Skardu (3) → Islamabad (2)",
         "description": "Da aprile a ottobre, con operatore locale.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Islamabad|Volo notturno con uno scalo (o diretto dove c'è), arrivo il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Islamabad",
             "a": [
-              "volo|Volo dall'Italia||",
+              "info|Arrivo|Arrivo dopo il volo notturno.|",
               "info|Visto elettronico e verifica delle indicazioni di sicurezza||",
               "alloggio|Hotel a Islamabad||Islamabad"
             ]
@@ -2148,14 +2394,14 @@
           {
             "t": "Gilgit",
             "a": [
-              "volo|Volo per Gilgit (meteo permettendo)||Gilgit",
+              "volo|Volo per Gilgit (meteo permettendo)|Volo di circa 1 ora; se cancellato, circa 14-18 ore di strada in 2 giorni.|Gilgit",
               "alloggio|Hotel a Gilgit||Gilgit"
             ]
           },
           {
             "t": "Hunza",
             "a": [
-              "transfer|Karakorum Highway fino a Karimabad||Hunza",
+              "transfer|Karakorum Highway fino a Karimabad|Circa 2 ore e mezza.|Hunza",
               "alloggio|Hotel a Karimabad||Hunza",
               "attivita|Forti di Baltit e Altit||Hunza"
             ]
@@ -2175,13 +2421,13 @@
           {
             "t": "Khunjerab",
             "a": [
-              "attivita|Passo di Khunjerab al confine con la Cina||Khunjerab"
+              "attivita|Passo di Khunjerab al confine con la Cina|Circa 3 ore e mezza per tratta; quasi 4.700 m di quota.|Khunjerab"
             ]
           },
           {
             "t": "Skardu",
             "a": [
-              "transfer|Trasferimento a Skardu||Skardu",
+              "transfer|Trasferimento a Skardu|Circa 8 ore via Gilgit: giornata di viaggio.|Skardu",
               "alloggio|Hotel a Skardu||Skardu"
             ]
           },
@@ -2200,7 +2446,7 @@
           {
             "t": "Islamabad",
             "a": [
-              "volo|Volo per Islamabad||Islamabad",
+              "volo|Volo per Islamabad|Volo di circa 1 ora, solo con bel tempo.|Islamabad",
               "alloggio|Hotel a Islamabad||Islamabad",
               "attivita|Moschea Faisal||Islamabad"
             ]
@@ -2218,18 +2464,29 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Consultare Viaggiare Sicuri prima di vendere: alcune zone del Pakistan sono sconsigliate e le regole cambiano spesso. Visto elettronico obbligatorio.",
+          "Nord al meglio da maggio a ottobre (colori d'autunno a Hunza tra ottobre e inizio novembre). Passo di Khunjerab aperto circa aprile-novembre; altopiano di Deosai solo luglio-agosto.",
+          "I voli per Gilgit e Skardu partono solo con bel tempo e vengono spesso cancellati: lasciare un giorno di margine prima del volo intercontinentale."
         ]
       },
       {
         "title": "Lahore e Islamabad",
-        "days": 6,
+        "days": 7,
         "route": "Lahore (3) → Islamabad (2)",
         "description": "Moghul, il cambio della guardia di Wagah e la capitale verde, verificando le indicazioni di sicurezza.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Lahore|Volo notturno con uno scalo (o diretto dove c'è), arrivo il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Lahore",
             "a": [
-              "volo|Volo dall'Italia||",
+              "info|Arrivo|Arrivo dopo il volo notturno.|",
               "alloggio|Hotel a Lahore||Lahore"
             ]
           },
@@ -2248,7 +2505,7 @@
           {
             "t": "Islamabad",
             "a": [
-              "transfer|Trasferimento a Islamabad||Islamabad",
+              "transfer|Trasferimento a Islamabad|Circa 4 ore e mezza in autostrada.|Islamabad",
               "alloggio|Hotel a Islamabad||Islamabad",
               "attivita|Moschea Faisal||Islamabad"
             ]
@@ -2256,7 +2513,7 @@
           {
             "t": "Islamabad",
             "a": [
-              "attivita|Taxila||Taxila"
+              "attivita|Taxila|Circa 45 minuti.|Taxila"
             ]
           },
           {
@@ -2266,25 +2523,35 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Consultare Viaggiare Sicuri prima di vendere: alcune zone del Pakistan sono sconsigliate e le regole cambiano spesso. Visto elettronico obbligatorio.",
+          "Periodo migliore ottobre-marzo; da maggio a agosto oltre 40 °C a Lahore. Cerimonia di Wagah ogni giorno al tramonto."
         ]
       },
       {
         "title": "Karakorum Highway",
-        "days": 14,
+        "days": 15,
         "route": "Islamabad (1) → Chilas (1) → Gilgit (1) → Hunza (4) → Passu (2) → Skardu (3) → Islamabad (1)",
         "description": "La strada più spettacolare d'Asia tra i giganti del Karakorum; da maggio a ottobre.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Islamabad|Volo notturno con uno scalo (o diretto dove c'è), arrivo il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Islamabad",
             "a": [
-              "volo|Volo dall'Italia||",
+              "info|Arrivo|Arrivo dopo il volo notturno.|",
               "alloggio|Hotel a Islamabad||Islamabad"
             ]
           },
           {
             "t": "Chilas",
             "a": [
-              "transfer|Lungo la Karakorum Highway fino a Chilas||Chilas",
+              "transfer|Lungo la Karakorum Highway fino a Chilas|Circa 10-12 ore: d'estate via Naran e passo di Babusar, altrimenti lungo la Karakorum Highway (verificare la sicurezza del tratto del Kohistan).|Chilas",
               "alloggio|Hotel a Chilas||Chilas"
             ]
           },
@@ -2292,13 +2559,14 @@
             "t": "Gilgit",
             "a": [
               "attivita|Petroglifi e vista sul Nanga Parbat||Chilas",
+              "transfer|Strada per Gilgit|Circa 3-4 ore.|Gilgit",
               "alloggio|Hotel a Gilgit||Gilgit"
             ]
           },
           {
             "t": "Hunza",
             "a": [
-              "transfer|Trasferimento a Karimabad||Hunza",
+              "transfer|Trasferimento a Karimabad|Circa 2 ore e mezza.|Hunza",
               "alloggio|Hotel a Karimabad||Hunza"
             ]
           },
@@ -2323,21 +2591,21 @@
           {
             "t": "Passu",
             "a": [
-              "transfer|Trasferimento a Passu||Passu",
+              "transfer|Trasferimento a Passu|Circa 1 ora.|Passu",
               "alloggio|Hotel a Passu||Passu",
               "attivita|Ponti sospesi e coni di Passu||Passu"
             ]
           },
           {
-            "t": "Passu",
+            "t": "Khunjerab",
             "a": [
-              "attivita|Passo di Khunjerab||Khunjerab"
+              "attivita|Passo di Khunjerab|Circa 2 ore e mezza per tratta da Passu.|Khunjerab"
             ]
           },
           {
             "t": "Skardu",
             "a": [
-              "transfer|Trasferimento a Skardu||Skardu",
+              "transfer|Trasferimento a Skardu|Circa 9 ore via Gilgit: giornata di viaggio.|Skardu",
               "alloggio|Hotel a Skardu||Skardu"
             ]
           },
@@ -2356,7 +2624,7 @@
           {
             "t": "Islamabad",
             "a": [
-              "volo|Volo per Islamabad||Islamabad",
+              "volo|Volo per Islamabad|Volo di circa 1 ora, solo con bel tempo.|Islamabad",
               "alloggio|Hotel||Islamabad"
             ]
           },
@@ -2367,6 +2635,11 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Consultare Viaggiare Sicuri prima di vendere: alcune zone del Pakistan sono sconsigliate e le regole cambiano spesso. Visto elettronico obbligatorio.",
+          "Nord al meglio da maggio a ottobre (colori d'autunno a Hunza tra ottobre e inizio novembre). Passo di Khunjerab aperto circa aprile-novembre; altopiano di Deosai solo luglio-agosto.",
+          "I voli per Gilgit e Skardu partono solo con bel tempo e vengono spesso cancellati: lasciare un giorno di margine prima del volo intercontinentale."
         ]
       }
     ],
@@ -2434,14 +2707,20 @@
     "itineraries": [
       {
         "title": "Bangladesh",
-        "days": 9,
+        "days": 10,
         "route": "Dhaka (2) → Sundarbans (3) → Bagerhat (1) → Sreemangal (2)",
         "description": "Da novembre a febbraio.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Dhaka|Volo notturno con uno scalo (o diretto dove c'è), arrivo il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Dhaka",
             "a": [
-              "volo|Volo dall'Italia||",
+              "info|Arrivo|Arrivo dopo il volo notturno.|",
               "alloggio|Hotel a Dhaka||Dhaka"
             ]
           },
@@ -2454,7 +2733,7 @@
           {
             "t": "Sundarbans",
             "a": [
-              "transfer|Trasferimento a Khulna e imbarco||Sundarbans",
+              "transfer|Trasferimento a Khulna e imbarco|Circa 5 ore di strada passando il ponte sul Padma, poi imbarco a Khulna o Mongla.|Sundarbans",
               "alloggio|Battello nelle Sundarbans||Sundarbans"
             ]
           },
@@ -2480,7 +2759,7 @@
           {
             "t": "Sreemangal",
             "a": [
-              "transfer|Trasferimento a Sreemangal||Sreemangal",
+              "transfer|Trasferimento a Sreemangal|Volo Jessore-Dhaka di circa 40 minuti, poi circa 4 ore di strada o treno: giornata di viaggio.|Sreemangal",
               "alloggio|Lodge tra il tè||Sreemangal",
               "attivita|Tè a sette strati||Sreemangal"
             ]
@@ -2494,22 +2773,32 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Circa 4-5 ore fino all'aeroporto di Dhaka (o volo da Sylhet).|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Bangladesh: visto da richiedere prima o all'arrivo (verificare). Periodo migliore novembre-febbraio; monsoni da giugno a settembre. Consultare Viaggiare Sicuri per la situazione politica.",
+          "Nelle Sundarbans la tigre si vede molto raramente; il programma in barca è di 3 giorni e 2 notti."
         ]
       },
       {
         "title": "Dhaka e Chittagong",
-        "days": 8,
+        "days": 9,
         "route": "Dhaka (2) → Chittagong (1) → Bandarban (2) → Cox's Bazar (2)",
         "description": "Per viaggiatori esperti: colline tribali di Bandarban e la spiaggia più lunga del mondo a Cox's Bazar.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Dhaka|Volo notturno con uno scalo (o diretto dove c'è), arrivo il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Dhaka",
             "a": [
-              "volo|Volo dall'Italia||",
+              "info|Arrivo|Arrivo dopo il volo notturno.|",
               "alloggio|Hotel a Dhaka||Dhaka"
             ]
           },
@@ -2522,7 +2811,7 @@
           {
             "t": "Chittagong",
             "a": [
-              "volo|Volo per Chittagong||Chittagong",
+              "volo|Volo per Chittagong|Volo di circa 45 minuti.|Chittagong",
               "alloggio|Hotel a Chittagong||Chittagong",
               "attivita|Porto e cantieri navali||Chittagong"
             ]
@@ -2530,7 +2819,7 @@
           {
             "t": "Bandarban",
             "a": [
-              "transfer|Trasferimento a Bandarban||Bandarban",
+              "transfer|Trasferimento a Bandarban|Circa 2 ore e mezza.|Bandarban",
               "alloggio|Resort sulle colline||Bandarban",
               "attivita|Tempio d'oro||Bandarban"
             ]
@@ -2544,7 +2833,7 @@
           {
             "t": "Cox's Bazar",
             "a": [
-              "transfer|Trasferimento a Cox's Bazar||Cox's Bazar",
+              "transfer|Trasferimento a Cox's Bazar|Circa 3-4 ore.|Cox's Bazar",
               "alloggio|Hotel sul mare||Cox's Bazar",
               "attivita|La spiaggia più lunga del mondo||Cox's Bazar"
             ]
@@ -2558,22 +2847,32 @@
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo per Dhaka||",
+              "volo|Volo per Dhaka|Volo di circa 1 ora e coincidenza.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Bangladesh: visto da richiedere prima o all'arrivo (verificare). Periodo migliore novembre-febbraio; monsoni da giugno a settembre. Consultare Viaggiare Sicuri per la situazione politica.",
+          "Colline di Chittagong (Bandarban): per gli stranieri serve un permesso e alcune zone sono chiuse; verificare prima di vendere."
         ]
       },
       {
         "title": "Patrimoni del Bangladesh",
-        "days": 7,
+        "days": 8,
         "route": "Dhaka (2) → Bogra e Mahasthangarh (1) → Paharpur (1) → Puthia e Rajshahi (2)",
         "description": "Monasteri buddhisti e templi in terracotta poco conosciuti: per appassionati di archeologia, da novembre a febbraio.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo per Dhaka|Volo notturno con uno scalo (o diretto dove c'è), arrivo il giorno dopo.|"
+            ]
+          },
+          {
             "t": "Arrivo a Dhaka",
             "a": [
-              "volo|Volo dall'Italia||",
+              "info|Arrivo|Arrivo dopo il volo notturno.|",
               "alloggio|Hotel a Dhaka||Dhaka"
             ]
           },
@@ -2586,7 +2885,7 @@
           {
             "t": "Bogra",
             "a": [
-              "transfer|Trasferimento a Bogra||Bogra",
+              "transfer|Trasferimento a Bogra|Circa 5-6 ore, dipende dal traffico.|Bogra",
               "alloggio|Hotel a Bogra||Bogra",
               "attivita|Mahasthangarh||Bogra"
             ]
@@ -2594,6 +2893,7 @@
           {
             "t": "Paharpur",
             "a": [
+              "transfer|Strada per Paharpur|Circa 1 ora e mezza.|Paharpur",
               "attivita|Monastero buddhista di Paharpur UNESCO||Paharpur",
               "alloggio|Hotel nella zona||Paharpur"
             ]
@@ -2601,7 +2901,7 @@
           {
             "t": "Rajshahi",
             "a": [
-              "transfer|Trasferimento a Rajshahi||Rajshahi",
+              "transfer|Trasferimento a Rajshahi|Circa 2 ore e mezza.|Rajshahi",
               "alloggio|Hotel a Rajshahi||Rajshahi",
               "attivita|Templi in terracotta di Puthia||Puthia"
             ]
@@ -2615,10 +2915,13 @@
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo per Dhaka||",
+              "volo|Volo per Dhaka|Volo di circa 45 minuti e coincidenza.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Bangladesh: visto da richiedere prima o all'arrivo (verificare). Periodo migliore novembre-febbraio; monsoni da giugno a settembre. Consultare Viaggiare Sicuri per la situazione politica."
         ]
       }
     ],

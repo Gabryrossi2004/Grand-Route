@@ -59,7 +59,7 @@
       {
         "title": "Djanet desert",
         "days": 8,
-        "route": "Algiers (1) → Djanet (6, trekking in the Tassili)",
+        "route": "Algiers (1) → Tassili and Tadrart (6)",
         "description": "October to April, with a local agency.",
         "plan": [
           {
@@ -73,7 +73,7 @@
           {
             "t": "Djanet",
             "a": [
-              "volo|Flight to Djanet||Djanet",
+              "volo|Flight to Djanet|Flight of about 2.5 hours, a few a week.|Djanet",
               "alloggio|Tented camp||Tassili",
               "attivita|Djanet oasis||Djanet"
             ]
@@ -111,9 +111,13 @@
           {
             "t": "Departure",
             "a": [
-              "volo|Flight to Algiers and return to Italy||"
+              "volo|Flight to Algiers and return to Italy|Flight to Algiers and connection: check the times connect, otherwise a night in Algiers.|"
             ]
           }
+        ],
+        "notes": [
+          "Season October-April; cold desert nights in winter. Visa and licensed local agency mandatory.",
+          "Check the travel advisory for the southern border areas."
         ]
       },
       {
@@ -140,7 +144,7 @@
           {
             "t": "Constantine",
             "a": [
-              "volo|Flight to Constantine||Constantine",
+              "volo|Flight to Constantine|Flight of about 1 hour.|Constantine",
               "alloggio|Hotel in Constantine||Constantine",
               "attivita|City of suspension bridges||Constantine"
             ]
@@ -148,20 +152,22 @@
           {
             "t": "Djemila",
             "a": [
-              "attivita|UNESCO-listed Roman Djemila||Djemila"
+              "attivita|UNESCO-listed Roman Djemila||Djemila",
+              "info|Djemila is about 1.5 hours from Constantine||"
             ]
           },
           {
             "t": "Timgad",
             "a": [
               "attivita|Timgad, the Pompeii of Africa||Timgad",
-              "alloggio|Hotel in Batna||Batna"
+              "alloggio|Hotel in Batna||Batna",
+              "info|Constantine-Timgad about 2 hours||"
             ]
           },
           {
             "t": "Ghardaïa",
             "a": [
-              "volo|Flight to Ghardaïa||Ghardaïa",
+              "volo|Flight to Ghardaïa|Flight via Algiers or about 7-8 hours by road: a travel day.|Ghardaïa",
               "alloggio|Hotel in Ghardaïa||Ghardaïa",
               "attivita|UNESCO-listed M'zab Valley||Ghardaïa"
             ]
@@ -178,6 +184,9 @@
               "volo|Flight to Algiers and return||"
             ]
           }
+        ],
+        "notes": [
+          "Visa required. Best periods March-May and October-November."
         ]
       },
       {
@@ -196,7 +205,7 @@
           {
             "t": "Timimoun",
             "a": [
-              "volo|Flight to Timimoun||Timimoun",
+              "volo|Flight to Timimoun|Flight of about 2 hours, a few a week.|Timimoun",
               "alloggio|Sudanese-style hotel||Timimoun",
               "attivita|Red city and foggaras||Timimoun"
             ]
@@ -231,6 +240,9 @@
               "volo|Flight to Algiers and return||"
             ]
           }
+        ],
+        "notes": [
+          "Season November-March. Visa and local agency required."
         ]
       }
     ],
@@ -359,7 +371,7 @@
           {
             "t": "Arrival in Addis Ababa",
             "a": [
-              "volo|Flight to Addis Ababa||",
+              "volo|Flight to Addis Ababa|Overnight flight with a connection (or direct Ethiopian from Rome or Milan): leave the evening before and arrive in the morning.|",
               "info|Ethiopian e-visa||",
               "alloggio|Hotel in Addis Ababa||Addis Ababa",
               "attivita|National museum and Lucy||Addis Ababa"
@@ -368,7 +380,7 @@
           {
             "t": "Bahir Dar",
             "a": [
-              "volo|Flight to Bahir Dar||Bahir Dar",
+              "volo|Flight to Bahir Dar|Flight of about 1 hour.|Bahir Dar",
               "alloggio|Hotel on Lake Tana||Bahir Dar",
               "traghetto|Lake Tana monasteries||Lake Tana"
             ]
@@ -382,7 +394,7 @@
           {
             "t": "Gondar",
             "a": [
-              "transfer|Transfer to Gondar||Gondar",
+              "transfer|Transfer to Gondar|About 3 hours.|Gondar",
               "alloggio|Hotel in Gondar||Gondar",
               "attivita|Fasil Ghebbi castles and Debre Berhan Selassie||Gondar"
             ]
@@ -390,7 +402,7 @@
           {
             "t": "Simien",
             "a": [
-              "transfer|Transfer to the Simien Mountains||Simien",
+              "transfer|Transfer to the Simien Mountains|About 3 hours.|Simien",
               "alloggio|Simien Lodge||Simien",
               "attivita|Gelada baboons||Simien"
             ]
@@ -404,7 +416,7 @@
           {
             "t": "Axum",
             "a": [
-              "volo|Flight to Axum||Axum",
+              "volo|Flight to Axum|About 3 hours to Gondar airport, then a flight (often via Addis Ababa): a travel day.|Axum",
               "alloggio|Hotel in Axum||Axum",
               "attivita|Stelae and the Church of St Mary of Zion||Axum"
             ]
@@ -412,7 +424,7 @@
           {
             "t": "Lalibela",
             "a": [
-              "volo|Flight to Lalibela||Lalibela",
+              "volo|Flight to Lalibela|Flight of about 40 minutes.|Lalibela",
               "alloggio|Hotel in Lalibela||Lalibela",
               "attivita|Rock-hewn churches, northern group||Lalibela"
             ]
@@ -426,28 +438,32 @@
           {
             "t": "Departure",
             "a": [
-              "volo|Flight to Addis Ababa and return to Italy||"
+              "volo|Flight to Addis Ababa and return to Italy|Overnight flight, arriving in Italy the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "The Italian travel advisory currently advises against Amhara (Bahir Dar, Gondar, Simien, Lalibela) and part of Tigray: check before selling this itinerary.",
+          "Online e-visa. Dry season October-March; Timkat (January) and Meskel (September) with full hotels."
         ]
       },
       {
         "title": "Omo Valley",
         "days": 9,
-        "route": "Addis Ababa (1) → Arba Minch (1) → Jinka (2) → Turmi (3) → Addis Ababa",
+        "route": "Addis Ababa (1) → Arba Minch (1) → Jinka (2) → Turmi (3) → Addis Ababa (1)",
         "description": "Peoples of the south by 4x4.",
         "plan": [
           {
             "t": "Arrival in Addis Ababa",
             "a": [
-              "volo|Flight to Addis Ababa||",
+              "volo|Flight to Addis Ababa|Overnight flight with a connection (or direct Ethiopian from Rome or Milan): leave the evening before and arrive in the morning.|",
               "alloggio|Hotel||Addis Ababa"
             ]
           },
           {
             "t": "Arba Minch",
             "a": [
-              "volo|Flight to Arba Minch||Arba Minch",
+              "volo|Flight to Arba Minch|Flight of about 1 hour.|Arba Minch",
               "alloggio|Lodge||Arba Minch",
               "traghetto|Lake Chamo crocodiles||Arba Minch"
             ]
@@ -455,7 +471,7 @@
           {
             "t": "Jinka",
             "a": [
-              "transfer|Transfer to Jinka via the Konso villages||Jinka",
+              "transfer|Transfer to Jinka via the Konso villages|About 5 hours with the stop at Konso.|Jinka",
               "alloggio|Lodge in Jinka||Jinka"
             ]
           },
@@ -468,7 +484,7 @@
           {
             "t": "Turmi",
             "a": [
-              "transfer|Transfer to Turmi||Turmi",
+              "transfer|Transfer to Turmi|About 3 hours.|Turmi",
               "alloggio|Lodge in Turmi||Turmi",
               "attivita|Hamer market||Turmi"
             ]
@@ -488,16 +504,21 @@
           {
             "t": "Return",
             "a": [
-              "transfer|Return to Arba Minch and flight to Addis Ababa||Addis Ababa",
+              "transfer|Return to Arba Minch and flight to Addis Ababa|About 6 hours to Arba Minch, then a flight: a travel day.|Addis Ababa",
               "alloggio|Hotel||Addis Ababa"
             ]
           },
           {
             "t": "Departure",
             "a": [
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight, arriving in Italy the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "Online e-visa. Best seasons October-February and June-August; difficult roads in the April-May rains.",
+          "Village photos are paid and must be agreed; markets on fixed days (check the calendar).",
+          "Check the travel advisory before selling."
         ]
       },
       {
@@ -509,21 +530,21 @@
           {
             "t": "Arrival in Addis Ababa",
             "a": [
-              "volo|Flight to Addis Ababa||",
+              "volo|Flight to Addis Ababa|Overnight flight with a connection (or direct Ethiopian from Rome or Milan): leave the evening before and arrive in the morning.|",
               "alloggio|Hotel||Addis Ababa"
             ]
           },
           {
             "t": "Mekele",
             "a": [
-              "volo|Flight to Mekele||Mekele",
+              "volo|Flight to Mekele|Flight of about 1h15.|Mekele",
               "alloggio|Hotel in Mekele||Mekele"
             ]
           },
           {
             "t": "Dallol",
             "a": [
-              "transfer|Descent into the Danakil||Danakil",
+              "transfer|Descent into the Danakil|About 4 hours.|Danakil",
               "attivita|Salt caravans at Lake Assale||Danakil",
               "alloggio|Simple camp||Hamed Ela"
             ]
@@ -537,7 +558,7 @@
           {
             "t": "Erta Ale",
             "a": [
-              "transfer|Transfer to the volcano||Erta Ale",
+              "transfer|Transfer to the volcano|About 4-5 hours of track, then a night climb of about 3 hours.|Erta Ale",
               "attivita|Night climb to the lava lake||Erta Ale",
               "alloggio|Bivouac on the crater||Erta Ale"
             ]
@@ -545,10 +566,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Return to Mekele and flight to Addis Ababa||",
-              "volo|Return flight to Italy||"
+              "transfer|Return to Mekele and flight to Addis Ababa|About 6-8 hours to Mekele and a flight: the connection to Italy must be late in the evening.|",
+              "volo|Return flight to Italy|Overnight flight, arriving in Italy the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "Only November-March (over 45 °C the rest of the year). Check the travel advisory for Afar and Tigray.",
+          "The Erta Ale lava lake is not always visible: activity changes."
         ]
       }
     ],
@@ -622,20 +647,20 @@
       {
         "title": "Primates and safari",
         "days": 10,
-        "route": "Entebbe (1) → Kibale (2) → Queen Elizabeth (2) → Bwindi (2) → Lake Bunyonyi (1) → Entebbe",
+        "route": "Entebbe (1) → Kibale (2) → Queen Elizabeth (2) → Bwindi (2) → Lake Bunyonyi (1) → Entebbe (1)",
         "description": "Gorillas, chimpanzees and savannah.",
         "plan": [
           {
             "t": "Arrival in Entebbe",
             "a": [
-              "volo|Flight to Entebbe||",
+              "volo|Flight to Entebbe|Overnight flight with a connection (via Istanbul, Doha, Dubai or Brussels): leave the evening before and arrive in the morning.|",
               "alloggio|Hotel on Lake Victoria||Entebbe"
             ]
           },
           {
             "t": "Kibale",
             "a": [
-              "transfer|Transfer to Kibale||Kibale",
+              "transfer|Transfer to Kibale|About 6 hours (or a 1-hour flight to Kasese).|Kibale",
               "alloggio|Forest lodge||Kibale"
             ]
           },
@@ -649,7 +674,7 @@
           {
             "t": "Queen Elizabeth",
             "a": [
-              "transfer|Transfer to Queen Elizabeth||Queen Elizabeth",
+              "transfer|Transfer to Queen Elizabeth|About 3 hours.|Queen Elizabeth",
               "alloggio|Lodge||Queen Elizabeth",
               "traghetto|Kazinga Channel by boat||Queen Elizabeth"
             ]
@@ -663,7 +688,7 @@
           {
             "t": "Bwindi",
             "a": [
-              "transfer|Transfer to Bwindi||Bwindi",
+              "transfer|Transfer to Bwindi|About 3 hours via Ishasha.|Bwindi",
               "alloggio|Lodge in Bwindi||Bwindi"
             ]
           },
@@ -676,7 +701,7 @@
           {
             "t": "Lake Bunyonyi",
             "a": [
-              "transfer|Transfer to Lake Bunyonyi||Bunyonyi",
+              "transfer|Transfer to Lake Bunyonyi|About 2.5 hours.|Bunyonyi",
               "alloggio|Lakeside lodge||Bunyonyi",
               "traghetto|Canoeing among the islands||Bunyonyi"
             ]
@@ -684,35 +709,40 @@
           {
             "t": "Return",
             "a": [
-              "transfer|Return towards Entebbe or flight from Kisoro||Entebbe",
+              "transfer|Return towards Entebbe or flight from Kisoro|About 8 hours by road or a flight from Kisoro of about 1.5 hours.|Entebbe",
               "alloggio|Hotel in Entebbe||Entebbe"
             ]
           },
           {
             "t": "Departure",
             "a": [
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight, arriving in Italy the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "Gorilla permits are limited: book them first, months ahead (Rwanda USD 1,500, Uganda about USD 800, prices to be checked). Minimum age 15.",
+          "Dry seasons June-September and December-February, best for treks.",
+          "Yellow fever vaccination certificate required; malaria prophylaxis to discuss with a doctor."
         ]
       },
       {
         "title": "Gorilla express",
         "days": 5,
-        "route": "Kigali → Bwindi or Mgahinga (3) → Kigali",
+        "route": "Kigali (1) → Bwindi or Mgahinga (3)",
         "description": "From Rwanda, with an overland transfer.",
         "plan": [
           {
             "t": "Arrival in Kigali",
             "a": [
-              "volo|Flight to Kigali||",
+              "volo|Flight to Kigali|Overnight flight with a connection (via Brussels, Istanbul or Doha): leave the evening before and arrive in the morning.|",
               "alloggio|Hotel in Kigali||Kigali"
             ]
           },
           {
             "t": "Bwindi",
             "a": [
-              "transfer|Transfer to Bwindi or Mgahinga||Bwindi",
+              "transfer|Transfer to Bwindi or Mgahinga|About 4-5 hours including the Rwanda-Uganda border.|Bwindi",
               "alloggio|Lodge||Bwindi"
             ]
           },
@@ -731,10 +761,15 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Return to Kigali||",
-              "volo|Return flight to Italy||"
+              "transfer|Return to Kigali|About 5 hours: evening flight.|",
+              "volo|Return flight to Italy|Overnight flight, arriving in Italy the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "Gorilla permits are limited: book them first, months ahead (Rwanda USD 1,500, Uganda about USD 800, prices to be checked). Minimum age 15.",
+          "Uganda visa (East Africa Tourist Visa if also entering Rwanda).",
+          "Yellow fever vaccination certificate required; malaria prophylaxis to discuss with a doctor."
         ]
       },
       {
@@ -746,14 +781,14 @@
           {
             "t": "Arrival in Entebbe",
             "a": [
-              "volo|Flight to Entebbe||",
+              "volo|Flight to Entebbe|Overnight flight with a connection (via Istanbul, Doha, Dubai or Brussels): leave the evening before and arrive in the morning.|",
               "alloggio|Hotel||Entebbe"
             ]
           },
           {
             "t": "Ziwa",
             "a": [
-              "transfer|Transfer to Ziwa sanctuary||Ziwa",
+              "transfer|Transfer to Ziwa sanctuary|About 4 hours.|Ziwa",
               "alloggio|Lodge in Ziwa||Ziwa",
               "attivita|White rhinos on foot||Ziwa"
             ]
@@ -761,7 +796,7 @@
           {
             "t": "Murchison",
             "a": [
-              "transfer|Transfer to Murchison Falls||Murchison",
+              "transfer|Transfer to Murchison Falls|About 3 hours.|Murchison",
               "alloggio|Lodge on the Nile||Murchison",
               "attivita|Top of the falls||Murchison"
             ]
@@ -782,7 +817,7 @@
           {
             "t": "Kibale",
             "a": [
-              "transfer|Transfer to Kibale||Kibale",
+              "transfer|Transfer to Kibale|About 6-7 hours: a travel day.|Kibale",
               "alloggio|Lodge||Kibale"
             ]
           },
@@ -795,10 +830,15 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Return to Entebbe||",
-              "volo|Return flight to Italy||"
+              "transfer|Return to Entebbe|About 6 hours (or a flight from Kasese): evening flight.|",
+              "volo|Return flight to Italy|Overnight flight, arriving in Italy the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "Kibale chimpanzee permit to be booked early.",
+          "Dry seasons June-September and December-February, best for treks.",
+          "Yellow fever vaccination certificate required; malaria prophylaxis to discuss with a doctor."
         ]
       }
     ],
@@ -887,7 +927,7 @@
           {
             "t": "Arrival in Kigali",
             "a": [
-              "volo|Flight to Kigali||",
+              "volo|Flight to Kigali|Overnight flight with a connection (via Brussels, Istanbul or Doha): leave the evening before and arrive in the morning.|",
               "alloggio|Hotel in Kigali||Kigali",
               "attivita|Genocide Memorial||Kigali"
             ]
@@ -895,7 +935,7 @@
           {
             "t": "Akagera",
             "a": [
-              "transfer|Transfer to Akagera||Akagera",
+              "transfer|Transfer to Akagera|About 2.5 hours.|Akagera",
               "alloggio|Lodge||Akagera",
               "traghetto|Boat on Lake Ihema||Akagera"
             ]
@@ -909,7 +949,7 @@
           {
             "t": "Nyungwe",
             "a": [
-              "transfer|Transfer to Nyungwe||Nyungwe",
+              "transfer|Transfer to Nyungwe|About 7 hours: a travel day.|Nyungwe",
               "alloggio|Forest lodge||Nyungwe",
               "attivita|Canopy walkway||Nyungwe"
             ]
@@ -923,7 +963,7 @@
           {
             "t": "Lake Kivu",
             "a": [
-              "transfer|Transfer to Lake Kivu||Kivu",
+              "transfer|Transfer to Lake Kivu|About 3-4 hours.|Kivu",
               "alloggio|Lakeside hotel||Kivu",
               "traghetto|Boat on the lake||Kivu"
             ]
@@ -931,7 +971,7 @@
           {
             "t": "Volcanoes",
             "a": [
-              "transfer|Transfer to Musanze||Volcanoes",
+              "transfer|Transfer to Musanze|About 3 hours along the lake.|Volcanoes",
               "alloggio|Lodge||Volcanoes",
               "attivita|Golden monkeys||Volcanoes"
             ]
@@ -945,10 +985,15 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Return to Kigali||",
-              "volo|Return flight to Italy||"
+              "transfer|Return to Kigali|About 2.5 hours: evening flight.|",
+              "volo|Return flight to Italy|Overnight flight, arriving in Italy the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "Gorilla permits are limited: book them first, months ahead (Rwanda USD 1,500, Uganda about USD 800, prices to be checked). Minimum age 15.",
+          "Dry seasons June-September and December-February, best for treks.",
+          "Visa on arrival or online."
         ]
       },
       {
@@ -960,7 +1005,7 @@
           {
             "t": "Arrival in Kigali",
             "a": [
-              "volo|Flight to Kigali||",
+              "volo|Flight to Kigali|Overnight flight with a connection (via Brussels, Istanbul or Doha): leave the evening before and arrive in the morning.|",
               "alloggio|Hotel||Kigali",
               "attivita|Genocide Memorial||Kigali"
             ]
@@ -968,7 +1013,7 @@
           {
             "t": "Volcanoes",
             "a": [
-              "transfer|Transfer to Volcanoes National Park||Volcanoes",
+              "transfer|Transfer to Volcanoes National Park|About 2.5 hours.|Volcanoes",
               "alloggio|Lodge||Volcanoes",
               "attivita|Golden monkeys||Volcanoes"
             ]
@@ -982,10 +1027,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Return to Kigali||",
-              "volo|Return flight to Italy||"
+              "transfer|Return to Kigali|About 2.5 hours: evening flight.|",
+              "volo|Return flight to Italy|Overnight flight, arriving in Italy the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "Gorilla permits are limited: book them first, months ahead (Rwanda USD 1,500, Uganda about USD 800, prices to be checked). Minimum age 15.",
+          "Dry seasons June-September and December-February, best for treks."
         ]
       },
       {
@@ -997,14 +1046,14 @@
           {
             "t": "Arrival in Kigali",
             "a": [
-              "volo|Flight to Kigali||",
+              "volo|Flight to Kigali|Overnight flight with a connection (via Brussels, Istanbul or Doha): leave the evening before and arrive in the morning.|",
               "alloggio|Hotel||Kigali"
             ]
           },
           {
             "t": "Volcanoes",
             "a": [
-              "transfer|Transfer to Volcanoes National Park||Volcanoes",
+              "transfer|Transfer to Volcanoes National Park|About 2.5 hours.|Volcanoes",
               "alloggio|Lodge||Volcanoes"
             ]
           },
@@ -1017,7 +1066,7 @@
           {
             "t": "Serengeti",
             "a": [
-              "volo|Flight to the Serengeti via Kilimanjaro||Serengeti",
+              "volo|Flight to the Serengeti via Kilimanjaro|Back to Kigali, flight to Kilimanjaro (about 1.5 hours) and a flight to the Serengeti: a travel day.|Serengeti",
               "alloggio|Tented camp||Serengeti"
             ]
           },
@@ -1042,7 +1091,7 @@
           {
             "t": "Ngorongoro",
             "a": [
-              "transfer|Transfer to the crater||Ngorongoro",
+              "transfer|Transfer to the crater|About 3-4 hours.|Ngorongoro",
               "alloggio|Lodge on the rim||Ngorongoro",
               "attivita|Descent into the crater||Ngorongoro"
             ]
@@ -1050,7 +1099,7 @@
           {
             "t": "Zanzibar",
             "a": [
-              "volo|Flight to Zanzibar||Zanzibar",
+              "volo|Flight to Zanzibar|Drive to Manyara or Arusha, then a flight of about 1.5 hours.|Zanzibar",
               "alloggio|Resort||Zanzibar"
             ]
           },
@@ -1069,9 +1118,14 @@
           {
             "t": "Departure",
             "a": [
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight, arriving in Italy the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "Gorilla permits are limited: book them first, months ahead (Rwanda USD 1,500, Uganda about USD 800, prices to be checked). Minimum age 15.",
+          "Great migration in the Serengeti: location changes by month, choose the camp accordingly.",
+          "Yellow fever vaccination certificate required; malaria prophylaxis to discuss with a doctor."
         ]
       }
     ],
@@ -1126,7 +1180,7 @@
           {
             "t": "Arrival in Bujumbura",
             "a": [
-              "volo|Flight to Bujumbura||",
+              "volo|Flight to Bujumbura|Overnight flight with a connection (via Addis Ababa, Istanbul or Nairobi): leave the evening before and arrive in the morning.|",
               "info|Only with a local operator and security checks||",
               "alloggio|Hotel on Lake Tanganyika||Bujumbura"
             ]
@@ -1140,7 +1194,7 @@
           {
             "t": "Gitega",
             "a": [
-              "transfer|Transfer to Gitega||Gitega",
+              "transfer|Transfer to Gitega|About 1.5-2 hours.|Gitega",
               "alloggio|Hotel in Gitega||Gitega",
               "attivita|National museum||Gitega"
             ]
@@ -1154,29 +1208,33 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Return to Bujumbura||",
-              "volo|Return flight||"
+              "transfer|Return to Bujumbura|About 2 hours.|",
+              "volo|Return flight|Overnight flight, arriving in Italy the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "Check the travel advisory: some areas, especially towards Congo, are advised against. Visa required.",
+          "The Gishora drummers perform on request."
         ]
       },
       {
         "title": "Burundi and Rwanda",
         "days": 9,
-        "route": "Kigali (1) → Nyungwe (2) → Bujumbura (2) → Lake Tanganyika (2) → Kigali",
+        "route": "Kigali (1) → Nyungwe (2) → Bujumbura (2) → Lake Tanganyika (2) → Kigali (1)",
         "description": "Great Lakes nature in two countries: chimpanzees in Nyungwe and beaches on Lake Tanganyika; only with a local operator.",
         "plan": [
           {
             "t": "Arrival in Kigali",
             "a": [
-              "volo|Flight to Kigali||",
+              "volo|Flight to Kigali|Overnight flight with a connection (via Brussels, Istanbul or Doha): leave the evening before and arrive in the morning.|",
               "alloggio|Hotel||Kigali"
             ]
           },
           {
             "t": "Nyungwe",
             "a": [
-              "transfer|Transfer to Nyungwe||Nyungwe",
+              "transfer|Transfer to Nyungwe|About 5-6 hours.|Nyungwe",
               "alloggio|Lodge||Nyungwe"
             ]
           },
@@ -1189,7 +1247,7 @@
           {
             "t": "Bujumbura",
             "a": [
-              "transfer|Border crossing and Bujumbura||Bujumbura",
+              "transfer|Border crossing and Bujumbura|About 3-4 hours including the border.|Bujumbura",
               "alloggio|Lakeside hotel||Bujumbura"
             ]
           },
@@ -1215,16 +1273,20 @@
           {
             "t": "Kigali",
             "a": [
-              "transfer|Return to Kigali||Kigali",
+              "transfer|Return to Kigali|About 6 hours including the border, or a flight.|Kigali",
               "alloggio|Hotel||Kigali"
             ]
           },
           {
             "t": "Departure",
             "a": [
-              "volo|Return flight||"
+              "volo|Return flight|Overnight flight, arriving in Italy the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "The Rwanda-Burundi land border was closed from January 2024: check whether it has reopened, otherwise the itinerary must use flights or is not feasible.",
+          "Check the travel advisory for Burundi."
         ]
       },
       {
@@ -1236,7 +1298,7 @@
           {
             "t": "Arrival in Bujumbura",
             "a": [
-              "volo|Flight to Bujumbura||",
+              "volo|Flight to Bujumbura|Overnight flight with a connection (via Addis Ababa, Istanbul or Nairobi): leave the evening before and arrive in the morning.|",
               "alloggio|Hotel||Bujumbura"
             ]
           },
@@ -1270,10 +1332,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Return to Bujumbura||",
-              "volo|Return flight||"
+              "transfer|Return to Bujumbura|About 2-3 hours.|",
+              "volo|Return flight|Overnight flight, arriving in Italy the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "Check the travel advisory: some areas, especially towards Congo, are advised against.",
+          "Dry season June-August."
         ]
       }
     ],
@@ -1332,7 +1398,7 @@
           {
             "t": "Arrival in Asmara",
             "a": [
-              "volo|Flight to Asmara||",
+              "volo|Flight to Asmara|Flight with a connection (via Istanbul, Cairo or Dubai), often overnight.|",
               "info|Visa and internal travel permits||",
               "alloggio|Hotel in Asmara||Asmara"
             ]
@@ -1352,7 +1418,7 @@
           {
             "t": "Massawa",
             "a": [
-              "transfer|Descent to the Red Sea||Massawa",
+              "transfer|Descent to the Red Sea|About 3 hours of hairpins, from 2,300 m to sea level.|Massawa",
               "alloggio|Hotel in Massawa||Massawa",
               "attivita|Ottoman old town||Massawa"
             ]
@@ -1366,10 +1432,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Return to Asmara||",
-              "volo|Return flight||"
+              "transfer|Return to Asmara|About 3 hours.|",
+              "volo|Return flight|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Visa in advance and permits to leave Asmara (obtained by the local agency). Check the travel advisory: border areas advised against.",
+          "Asmara is mild all year; Massawa is best October-April (very hot in summer)."
         ]
       },
       {
@@ -1381,7 +1451,7 @@
           {
             "t": "Arrival in Asmara",
             "a": [
-              "volo|Flight to Asmara||",
+              "volo|Flight to Asmara|Flight with a connection (via Istanbul, Cairo or Dubai), often overnight.|",
               "alloggio|Hotel||Asmara"
             ]
           },
@@ -1394,7 +1464,7 @@
           {
             "t": "Keren",
             "a": [
-              "transfer|Transfer to Keren||Keren",
+              "transfer|Transfer to Keren|About 2 hours.|Keren",
               "alloggio|Hotel in Keren||Keren",
               "attivita|Monday market and Italian cemetery||Keren"
             ]
@@ -1402,7 +1472,7 @@
           {
             "t": "Massawa",
             "a": [
-              "transfer|Transfer to Massawa||Massawa",
+              "transfer|Transfer to Massawa|About 3 hours.|Massawa",
               "alloggio|Hotel||Massawa"
             ]
           },
@@ -1415,7 +1485,7 @@
           {
             "t": "Dahlak",
             "a": [
-              "traghetto|Dahlak Archipelago||Dahlak",
+              "traghetto|Dahlak Archipelago|Boat of about 2 hours; special permits and high costs.|Dahlak",
               "alloggio|Island camp||Dahlak"
             ]
           },
@@ -1428,10 +1498,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Return to Asmara||",
-              "volo|Return flight||"
+              "transfer|Return to Asmara|About 3 hours.|",
+              "volo|Return flight|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Visa in advance and permits to leave Asmara (obtained by the local agency). Check the travel advisory: border areas advised against.",
+          "Keren livestock market on Mondays."
         ]
       },
       {
@@ -1443,7 +1517,7 @@
           {
             "t": "Arrival in Asmara",
             "a": [
-              "volo|Flight to Asmara||",
+              "volo|Flight to Asmara|Flight with a connection (via Istanbul, Cairo or Dubai), often overnight.|",
               "alloggio|Hotel||Asmara"
             ]
           },
@@ -1469,9 +1543,13 @@
           {
             "t": "Departure",
             "a": [
-              "volo|Return flight||"
+              "volo|Return flight|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Visa in advance and permits to leave Asmara (obtained by the local agency). Check the travel advisory: border areas advised against.",
+          "Steam train only on request for groups, at high cost: confirm before selling."
         ]
       }
     ],
@@ -1529,7 +1607,7 @@
           {
             "t": "Arrival in Djibouti",
             "a": [
-              "volo|Flight to Djibouti||",
+              "volo|Flight to Djibouti|Flight with a connection (via Paris, Istanbul or Addis Ababa), often overnight.|",
               "alloggio|Hotel in Djibouti||Djibouti"
             ]
           },
@@ -1542,7 +1620,7 @@
           {
             "t": "Lake Assal",
             "a": [
-              "transfer|Transfer to Lake Assal||Assal",
+              "transfer|Transfer to Lake Assal|About 2 hours.|Assal",
               "attivita|Africa's lowest salt lake||Assal",
               "alloggio|Camp||Assal"
             ]
@@ -1550,14 +1628,14 @@
           {
             "t": "Lake Abbe",
             "a": [
-              "transfer|Limestone chimneys of Lake Abbe||Abbe",
+              "transfer|Limestone chimneys of Lake Abbe|About 4 hours of track.|Abbe",
               "alloggio|Camp||Abbe"
             ]
           },
           {
             "t": "Tadjoura",
             "a": [
-              "transfer|Transfer to Tadjoura||Tadjoura",
+              "transfer|Transfer to Tadjoura|About 5 hours: a travel day.|Tadjoura",
               "alloggio|Hotel||Tadjoura",
               "attivita|White town on the gulf||Tadjoura"
             ]
@@ -1565,10 +1643,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Return to Djibouti||",
-              "volo|Return flight||"
+              "transfer|Return to Djibouti|Ferry of about 2 hours or about 3 hours by road.|",
+              "volo|Return flight|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Season November-February; over 40 °C from May to September. Electronic visa."
         ]
       },
       {
@@ -1580,7 +1661,7 @@
           {
             "t": "Arrival in Djibouti",
             "a": [
-              "volo|Flight to Djibouti||",
+              "volo|Flight to Djibouti|Flight with a connection (via Paris, Istanbul or Addis Ababa), often overnight.|",
               "alloggio|Hotel||Djibouti"
             ]
           },
@@ -1606,9 +1687,12 @@
           {
             "t": "Departure",
             "a": [
-              "volo|Return flight||"
+              "volo|Return flight|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Whale sharks roughly November-January (sometimes until February)."
         ]
       },
       {
@@ -1620,7 +1704,7 @@
           {
             "t": "Arrival in Djibouti",
             "a": [
-              "volo|Flight to Djibouti||",
+              "volo|Flight to Djibouti|Flight with a connection (via Paris, Istanbul or Addis Ababa), often overnight.|",
               "alloggio|Hotel||Djibouti"
             ]
           },
@@ -1639,14 +1723,14 @@
           {
             "t": "Train",
             "a": [
-              "treno|Train to Dire Dawa||Dire Dawa",
+              "treno|Train to Dire Dawa|Djibouti-Ethiopia train with irregular schedules, about 6-8 hours: confirm in advance.|Dire Dawa",
               "alloggio|Hotel in Dire Dawa||Dire Dawa"
             ]
           },
           {
             "t": "Harar",
             "a": [
-              "transfer|Transfer to Harar||Harar",
+              "transfer|Transfer to Harar|About 1 hour.|Harar",
               "alloggio|Hotel in Harar||Harar",
               "attivita|UNESCO-listed walled city||Harar"
             ]
@@ -1660,7 +1744,7 @@
           {
             "t": "Addis Ababa",
             "a": [
-              "volo|Flight to Addis Ababa||Addis Ababa",
+              "volo|Flight to Addis Ababa|Back to Dire Dawa and a flight of about 1 hour.|Addis Ababa",
               "alloggio|Hotel||Addis Ababa"
             ]
           },
@@ -1673,9 +1757,13 @@
           {
             "t": "Departure",
             "a": [
-              "volo|Return flight||"
+              "volo|Return flight|Flight with a connection, often overnight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Ethiopia: online e-visa. Check the travel advisory for the Dire Dawa and Harar area.",
+          "Season November-February."
         ]
       }
     ],
@@ -1713,14 +1801,14 @@
           {
             "t": "Arrival in Atar",
             "a": [
-              "volo|Charter flight to Atar (winter season)||",
+              "volo|Charter flight to Atar (winter season)|Charter flights from Paris only in some winter months; otherwise via Nouakchott and about 6 hours by road.|",
               "alloggio|Auberge in Atar||Atar"
             ]
           },
           {
             "t": "Chinguetti",
             "a": [
-              "transfer|Transfer to Chinguetti||Chinguetti",
+              "transfer|Transfer to Chinguetti|About 2 hours.|Chinguetti",
               "alloggio|Auberge||Chinguetti",
               "attivita|Manuscript libraries||Chinguetti"
             ]
@@ -1734,7 +1822,7 @@
           {
             "t": "Ouadane",
             "a": [
-              "transfer|Transfer to Ouadane||Ouadane",
+              "transfer|Transfer to Ouadane|About 3 hours of track.|Ouadane",
               "alloggio|Auberge||Ouadane",
               "attivita|UNESCO-listed ruined ksar||Ouadane"
             ]
@@ -1748,17 +1836,20 @@
           {
             "t": "Terjit",
             "a": [
-              "transfer|Terjit oasis||Terjit",
+              "transfer|Terjit oasis|About 5 hours: a travel day.|Terjit",
               "alloggio|Camp in the oasis||Terjit"
             ]
           },
           {
             "t": "Departure",
             "a": [
-              "transfer|Return to Atar||",
+              "transfer|Return to Atar|About 1.5 hours.|",
               "volo|Return flight||"
             ]
           }
+        ],
+        "notes": [
+          "Season November-March. Visa on arrival or electronic. Check the travel advisory: the Adrar can be visited with a local operator, other northern and eastern areas are advised against."
         ]
       },
       {
@@ -1778,7 +1869,7 @@
           {
             "t": "Banc d'Arguin",
             "a": [
-              "transfer|Transfer along the beach||Banc d'Arguin",
+              "transfer|Transfer along the beach|About 4-5 hours along the beach, at low tide.|Banc d'Arguin",
               "alloggio|Tented camp||Banc d'Arguin"
             ]
           },
@@ -1797,7 +1888,7 @@
           {
             "t": "Nouadhibou",
             "a": [
-              "transfer|Transfer to Nouadhibou||Nouadhibou",
+              "transfer|Transfer to Nouadhibou|About 3 hours.|Nouadhibou",
               "alloggio|Hotel||Nouadhibou"
             ]
           },
@@ -1807,12 +1898,15 @@
               "volo|Return flight||"
             ]
           }
+        ],
+        "notes": [
+          "Migratory birds are best October-March. Few flights from Nouadhibou: check the return."
         ]
       },
       {
         "title": "Iron ore train",
         "days": 7,
-        "route": "Nouadhibou (1) → iron ore train → Choum → Atar (2) → Chinguetti (2)",
+        "route": "Nouadhibou (1) → iron ore train (1) → Choum → Atar (2) → Chinguetti (2)",
         "description": "An adventure on the longest train in the world and the desert caravan towns.",
         "plan": [
           {
@@ -1825,13 +1919,13 @@
           {
             "t": "Iron ore train",
             "a": [
-              "treno|Iron ore train to Choum|A spartan experience, with a guide.|Choum"
+              "treno|Iron ore train to Choum|Leaves in the afternoon and reaches Choum at night or dawn (12-16 hours), on the ore wagons or in the passenger car; a spartan experience, with a guide.|Choum"
             ]
           },
           {
             "t": "Atar",
             "a": [
-              "transfer|Transfer to Atar||Atar",
+              "transfer|Transfer to Atar|About 2 hours from Choum.|Atar",
               "alloggio|Auberge||Atar"
             ]
           },
@@ -1844,7 +1938,7 @@
           {
             "t": "Chinguetti",
             "a": [
-              "transfer|Transfer to Chinguetti||Chinguetti",
+              "transfer|Transfer to Chinguetti|About 2 hours.|Chinguetti",
               "alloggio|Auberge||Chinguetti"
             ]
           },
@@ -1857,10 +1951,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Return to Atar||",
+              "transfer|Return to Atar|About 2 hours; flights from Atar only winter charters, otherwise via Nouakchott.|",
               "volo|Return flight||"
             ]
           }
+        ],
+        "notes": [
+          "Season November-February; nights on the train are cold. Check the travel advisory."
         ]
       }
     ],
@@ -1977,7 +2074,7 @@
           {
             "t": "Towards the Ennedi",
             "a": [
-              "volo|Charter flight or long track to Fada||Ennedi",
+              "volo|Charter flight or long track to Fada|Charter flight of about 2 hours or 2-3 days of track.|Ennedi",
               "alloggio|Mobile camp||Ennedi"
             ]
           },
@@ -2044,6 +2141,9 @@
               "volo|Return flight||"
             ]
           }
+        ],
+        "notes": [
+          "Organised expeditions only, November-February. Check the travel advisory: much of Chad is advised against."
         ]
       },
       {
@@ -2062,7 +2162,7 @@
           {
             "t": "Zakouma",
             "a": [
-              "volo|Charter flight to Zakouma||Zakouma",
+              "volo|Charter flight to Zakouma|Charter flight of about 2 hours.|Zakouma",
               "alloggio|Camp Nomade or Tinga||Zakouma"
             ]
           },
@@ -2096,6 +2196,9 @@
               "volo|Flight to N'Djamena and return||"
             ]
           }
+        ],
+        "notes": [
+          "Zakouma open roughly December-June, closed in the rainy season. Check the travel advisory."
         ]
       },
       {
@@ -2157,6 +2260,9 @@
               "volo|Return flight||"
             ]
           }
+        ],
+        "notes": [
+          "The Lake Chad area is strongly advised against because of terrorism: do not offer while this stays the case. The Guéra must be checked with the travel advisory."
         ]
       }
     ],

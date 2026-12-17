@@ -295,6 +295,10 @@
               "transfer|Rientro|Da Alba a Torino o Milano in auto (1-2 ore).|"
             ]
           }
+        ],
+        "notes": [
+          "Fiera del tartufo bianco di Alba circa da ottobre a inizio dicembre; vendemmia a settembre-ottobre.",
+          "Museo Egizio e cantine: prenotare."
         ]
       },
       {
@@ -334,6 +338,10 @@
               "transfer|Rientro|Milano e l'aeroporto di Malpensa sono a circa 1 ora.|"
             ]
           }
+        ],
+        "notes": [
+          "Battelli per le Isole Borromee circa da marzo a ottobre; palazzi e giardini chiusi in inverno.",
+          "Funivia del Mottarone: verificare se è in servizio."
         ]
       },
       {
@@ -389,6 +397,11 @@
               "transfer|Rientro|Torino è a circa 1 ora.|"
             ]
           }
+        ],
+        "notes": [
+          "Infernot: visite su prenotazione.",
+          "Periodo migliore aprile-giugno e settembre-ottobre; agosto caldo e affollato.",
+          "Serve l'auto: i mezzi pubblici sono pochi."
         ]
       }
     ]
@@ -633,7 +646,7 @@
       {
         "title": "Castelli e Monte Bianco",
         "days": 4,
-        "route": "Aosta (1) → Fénis, Issogne e Bard (1) → Courmayeur e Skyway (2)",
+        "route": "Aosta (1) → Fénis, Issogne e Bard → Courmayeur e Skyway (2)",
         "description": "Weekend lungo tra Aosta romana, i castelli della valle centrale e la funivia panoramica sul Monte Bianco; con terme a Pré-Saint-Didier.",
         "plan": [
           {
@@ -649,7 +662,7 @@
             "a": [
               "attivita|Castello di Fénis|Il castello delle fiabe con affreschi gotici.|Fénis",
               "attivita|Castello di Issogne|Cortile con la fontana del melograno.|Issogne",
-              "attivita|Forte di Bard e Museo delle Alpi|Fortezza ottocentesca su uno sperone di roccia.|Bard",
+              "attivita|Forte di Bard e Museo delle Alpi|Bard è verso Torino, Courmayeur verso il Monte Bianco: circa 2 ore e mezza di strada in tutto.|Bard",
               "alloggio|Hotel a Courmayeur||Courmayeur"
             ]
           },
@@ -668,6 +681,10 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Skyway: corse sospese con brutto tempo e in alcuni periodi di manutenzione (verificare).",
+          "Sentieri e passi in quota aperti circa da giugno a settembre; impianti con calendari stagionali."
         ]
       },
       {
@@ -726,6 +743,10 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Stagione sciistica circa da dicembre ad aprile; prenotare presto per Natale e febbraio.",
+          "Cervinia collegata con Zermatt: skipass internazionale a parte."
         ]
       },
       {
@@ -778,6 +799,10 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Sentieri e passi in quota aperti circa da giugno a settembre; impianti con calendari stagionali.",
+          "Stambecchi più facili da vedere a inizio estate."
         ]
       }
     ]
@@ -1119,6 +1144,10 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Cenacolo: prenotare con molto anticipo (posti limitati, ingressi a orario).",
+          "Battelli sul lago più frequenti da aprile a ottobre; ville con aperture stagionali."
         ]
       },
       {
@@ -1162,7 +1191,7 @@
           {
             "t": "Mantova",
             "a": [
-              "transfer|Trasferimento a Mantova||Mantova",
+              "transfer|Trasferimento a Mantova|Circa 1 ora e mezza da Brescia.|Mantova",
               "alloggio|Hotel in centro||Mantova",
               "attivita|Palazzo Ducale e Camera degli Sposi del Mantegna||Mantova"
             ]
@@ -1181,6 +1210,10 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Cenacolo e Camera degli Sposi: prenotare.",
+          "Franciacorta e Sabbioneta si raggiungono in auto."
         ]
       },
       {
@@ -1202,7 +1235,7 @@
             "a": [
               "treno|Bernina Express da Tirano a St. Moritz|Il trenino rosso UNESCO tra ghiacciai e viadotti.|Tirano",
               "attivita|St. Moritz e rientro|Passeggiata sul lago, ritorno a Tirano in treno.|St. Moritz",
-              "transfer|Trasferimento a Bormio||Bormio",
+              "transfer|Trasferimento a Bormio|Circa 1 ora da Tirano.|Bormio",
               "alloggio|Hotel a Bormio||Bormio"
             ]
           },
@@ -1231,6 +1264,10 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Bernina Express: prenotazione del posto obbligatoria; serve un documento per la Svizzera.",
+          "Passo dello Stelvio aperto circa da fine maggio a inizio novembre."
         ]
       }
     ]
@@ -1523,12 +1560,17 @@
               "treno|Rientro in treno||"
             ]
           }
+        ],
+        "notes": [
+          "Cinque Terre: Card per sentieri e treni; tratti del Sentiero Azzurro chiusi per frane (verificare).",
+          "Battelli circa da aprile a ottobre, sospesi con mare mosso. In auto sconsigliato.",
+          "Periodo migliore aprile-giugno e settembre-ottobre; agosto caldo e affollato."
         ]
       },
       {
         "title": "Genova e Riviera",
         "days": 4,
-        "route": "Genova (2) → Camogli e San Fruttuoso (1) → Portofino (1)",
+        "route": "Genova (2) → Camogli e San Fruttuoso (1) → Portofino",
         "description": "Palazzi dei Rolli, Acquario e focaccia, poi in battello all'abbazia di San Fruttuoso.",
         "plan": [
           {
@@ -1550,7 +1592,7 @@
           {
             "t": "Camogli e San Fruttuoso",
             "a": [
-              "treno|Treno per Camogli||Camogli",
+              "treno|Treno per Camogli|Treno di circa 30 minuti.|Camogli",
               "attivita|Camogli e battello per San Fruttuoso|Abbazia e Cristo degli Abissi.|San Fruttuoso",
               "alloggio|Hotel a Camogli||Camogli"
             ]
@@ -1562,6 +1604,10 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Battelli per San Fruttuoso soprattutto da aprile a ottobre; sentiero da Camogli circa 2 ore e mezza.",
+          "Periodo migliore aprile-giugno e settembre-ottobre; agosto caldo e affollato."
         ]
       },
       {
@@ -1600,7 +1646,7 @@
           {
             "t": "Alassio",
             "a": [
-              "transfer|Trasferimento ad Alassio||Alassio",
+              "transfer|Trasferimento ad Alassio|Circa 30 minuti.|Alassio",
               "alloggio|Hotel sul budello||Alassio",
               "attivita|Muretto di Alassio e spiaggia||Alassio"
             ]
@@ -1617,6 +1663,9 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Arrampicata e bici al meglio in primavera e autunno; d'estate caldo."
         ]
       }
     ]

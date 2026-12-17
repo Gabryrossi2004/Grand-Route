@@ -108,10 +108,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to Barcelona||",
+              "transfer|Transfer to Barcelona|About 3 hours to Barcelona airport (or Toulouse).|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Ski season roughly December-April. Andorra is outside the EU: carry your ID; limits on tax-free purchases on return."
         ]
       },
       {
@@ -145,7 +148,7 @@
           {
             "t": "Andorra",
             "a": [
-              "transfer|Transfer to Andorra||Andorra",
+              "transfer|Transfer to Andorra|About 3 hours.|Andorra",
               "alloggio|Hotel in Andorra la Vella||Andorra",
               "attivita|Caldea spa||Andorra la Vella"
             ]
@@ -159,10 +162,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Return to Barcelona||",
+              "transfer|Return to Barcelona|About 3 hours to Barcelona airport.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Sagrada Família and Park Güell with timed tickets to be booked."
         ]
       },
       {
@@ -182,7 +188,7 @@
           {
             "t": "Andorra",
             "a": [
-              "transfer|Transfer to Andorra||Andorra",
+              "transfer|Transfer to Andorra|About 3 hours.|Andorra",
               "alloggio|Hotel in Andorra la Vella||Andorra",
               "attivita|Town centre and Romanesque churches||Andorra la Vella"
             ]
@@ -208,10 +214,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Return to Barcelona||",
+              "transfer|Return to Barcelona|About 3 hours to Barcelona airport.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "High trails from June to October."
         ]
       }
     ],
@@ -286,7 +295,8 @@
               "attivita|UNESCO-listed Abbey Library of St. Gallen||St. Gallen",
               "transfer|Transfer to Vaduz||Vaduz",
               "alloggio|Hotel in Vaduz||Vaduz",
-              "attivita|Castle and Kunstmuseum||Vaduz"
+              "attivita|Castle and Kunstmuseum||Vaduz",
+              "info|Zurich-St. Gallen about 1 hour, St. Gallen-Vaduz about 1 hour||"
             ]
           },
           {
@@ -299,10 +309,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 1.5 hours to Zurich airport.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Ebenalp cable car and Aescher inn roughly May-October. Payment in francs."
         ]
       },
       {
@@ -314,7 +327,7 @@
           {
             "t": "Vaduz",
             "a": [
-              "transfer|Arrival in Vaduz by car||Vaduz",
+              "transfer|Arrival in Vaduz by car|About 3.5 hours from Milan.|Vaduz",
               "alloggio|Hotel in Vaduz||Vaduz",
               "attivita|Town centre and the Prince's wine cellar||Vaduz"
             ]
@@ -322,7 +335,7 @@
           {
             "t": "Bregenz",
             "a": [
-              "transfer|Transfer to Bregenz||Bregenz",
+              "transfer|Transfer to Bregenz|About 45 minutes.|Bregenz",
               "alloggio|Hotel in Bregenz||Bregenz",
               "attivita|Lake stage and Pfänder cable car||Bregenz"
             ]
@@ -331,16 +344,19 @@
             "t": "Lindau and Konstanz",
             "a": [
               "attivita|Lindau island||Lindau",
-              "traghetto|Lake boat to Konstanz and Mainau Island||Konstanz",
+              "traghetto|Lake boat to Konstanz and Mainau Island|About 3 hours, in season only (roughly April-October).|Konstanz",
               "alloggio|Hotel in Konstanz||Konstanz"
             ]
           },
           {
             "t": "Return",
             "a": [
-              "transfer|Return by car||"
+              "transfer|Return by car|About 4.5 hours to Milan.|"
             ]
           }
+        ],
+        "notes": [
+          "Bregenz lake festival in July-August: book tickets and hotels early."
         ]
       },
       {
@@ -360,7 +376,7 @@
           {
             "t": "Malbun",
             "a": [
-              "transfer|Transfer to Malbun||Malbun",
+              "transfer|Transfer to Malbun|About 30 minutes.|Malbun",
               "alloggio|Hotel in Malbun||Malbun",
               "attivita|Drei Schwestern trail||Malbun"
             ]
@@ -371,6 +387,9 @@
               "transfer|Return||"
             ]
           }
+        ],
+        "notes": [
+          "High trails from June to October."
         ]
       }
     ],
@@ -428,7 +447,7 @@
       {
         "title": "Riviera and Montefeltro",
         "days": 4,
-        "route": "Rimini (2) → San Marino (1) → San Leo and Urbino (1)",
+        "route": "Rimini (2) → San Marino (1), with San Leo and Urbino",
         "description": "Sea, history and villages.",
         "plan": [
           {
@@ -448,7 +467,7 @@
           {
             "t": "San Marino",
             "a": [
-              "transfer|Transfer to San Marino||San Marino",
+              "transfer|Transfer to San Marino|About 40 minutes.|San Marino",
               "alloggio|Hotel in the historic centre||San Marino",
               "attivita|Three Towers and Palazzo Pubblico||San Marino"
             ]
@@ -458,9 +477,13 @@
             "a": [
               "attivita|San Leo Fortress||San Leo",
               "attivita|Ducal Palace of Urbino||Urbino",
-              "transfer|Return||"
+              "transfer|Return||",
+              "info|San Marino-San Leo about 40 minutes, San Leo-Urbino about 1 hour||"
             ]
           }
+        ],
+        "notes": [
+          "Sea in Rimini from June to September."
         ]
       },
       {
@@ -491,6 +514,9 @@
               "transfer|Return||"
             ]
           }
+        ],
+        "notes": [
+          "Hilly historic centre on foot: comfortable shoes."
         ]
       },
       {
@@ -510,7 +536,7 @@
           {
             "t": "Urbino",
             "a": [
-              "transfer|Transfer to Urbino||Urbino",
+              "transfer|Transfer to Urbino|About 1 hour.|Urbino",
               "alloggio|Hotel in Urbino||Urbino",
               "attivita|Ducal Palace||Urbino"
             ]
@@ -524,7 +550,7 @@
           {
             "t": "Gradara",
             "a": [
-              "transfer|Transfer to Gradara||Gradara",
+              "transfer|Transfer to Gradara|About 1 hour.|Gradara",
               "alloggio|Hotel in Gradara||Gradara",
               "attivita|Fortress of Paolo and Francesca||Gradara"
             ]
@@ -532,7 +558,7 @@
           {
             "t": "Rimini",
             "a": [
-              "transfer|Transfer to Rimini||Rimini",
+              "transfer|Transfer to Rimini|About 30 minutes.|Rimini",
               "alloggio|Hotel in Rimini||Rimini",
               "attivita|Historic centre and sea||Rimini"
             ]
@@ -543,6 +569,9 @@
               "transfer|Return||"
             ]
           }
+        ],
+        "notes": [
+          "Urbino's Ducal Palace closed on Monday afternoons (to be checked)."
         ]
       }
     ],
@@ -647,7 +676,7 @@
           {
             "t": "Arrival in Kotor",
             "a": [
-              "volo|Flight to Podgorica or Tivat||",
+              "volo|Flight to Podgorica or Tivat|Tivat is 15 minutes from Kotor, Podgorica about 1.5 hours.|",
               "alloggio|Hotel in Kotor||Kotor",
               "attivita|Kotor old town||Kotor"
             ]
@@ -662,7 +691,7 @@
           {
             "t": "Budva",
             "a": [
-              "transfer|Transfer to Budva||Budva",
+              "transfer|Transfer to Budva|About 30 minutes.|Budva",
               "alloggio|Hotel in Budva||Budva",
               "attivita|Old town and beaches||Budva"
             ]
@@ -676,7 +705,7 @@
           {
             "t": "Lake Skadar",
             "a": [
-              "transfer|Transfer to Lake Skadar||Skadar",
+              "transfer|Transfer to Lake Skadar|About 45 minutes.|Skadar",
               "traghetto|Boat among the water lilies and villages||Virpazar",
               "alloggio|Guesthouse on the lake||Virpazar"
             ]
@@ -684,7 +713,7 @@
           {
             "t": "Durmitor",
             "a": [
-              "transfer|Tara Canyon and Đurđevića Bridge||Tara",
+              "transfer|Tara Canyon and Đurđevića Bridge|About 4 hours with stops: a travel day.|Tara",
               "alloggio|Hotel in Žabljak||Žabljak"
             ]
           },
@@ -697,10 +726,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 3 hours to Podgorica.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Country outside the EU: Italians usually only need an ID card valid for travel abroad (to be checked); hire car with a green card to cross borders.",
+          "Durmitor and Tara rafting from May to September; sea from June to September."
         ]
       },
       {
@@ -726,7 +759,7 @@
           {
             "t": "Kotor",
             "a": [
-              "transfer|Transfer to Kotor|Debeli Brijeg border crossing.|Kotor",
+              "transfer|Transfer to Kotor|About 2 hours, queues at the border in summer.|Kotor",
               "alloggio|Hotel in Kotor||Kotor",
               "attivita|Old town||Kotor"
             ]
@@ -740,7 +773,7 @@
           {
             "t": "Budva",
             "a": [
-              "transfer|Transfer to Budva||Budva",
+              "transfer|Transfer to Budva|About 30 minutes.|Budva",
               "alloggio|Hotel in Budva||Budva",
               "attivita|Old town and beach||Budva"
             ]
@@ -754,10 +787,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Tivat 20 minutes away or Dubrovnik about 2.5 hours.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Country outside the EU: Italians usually only need an ID card valid for travel abroad (to be checked); hire car with a green card to cross borders.",
+          "Dubrovnik walls early morning or evening, when fewer cruise passengers come."
         ]
       },
       {
@@ -769,7 +806,7 @@
           {
             "t": "Arrival in Budva",
             "a": [
-              "volo|Flight to Tivat||",
+              "volo|Flight to Tivat|About 30 minutes from Tivat to Budva.|",
               "alloggio|Hotel in Budva||Budva",
               "attivita|Old town||Budva"
             ]
@@ -803,7 +840,7 @@
           {
             "t": "Ulcinj",
             "a": [
-              "transfer|Transfer to Ulcinj||Ulcinj",
+              "transfer|Transfer to Ulcinj|About 1.5 hours.|Ulcinj",
               "alloggio|Hotel in Ulcinj||Ulcinj",
               "attivita|Old town||Ulcinj"
             ]
@@ -817,10 +854,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to Podgorica airport||",
+              "transfer|Transfer to Podgorica airport|About 1.5 hours.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Country outside the EU: Italians usually only need an ID card valid for travel abroad (to be checked); hire car with a green card to cross borders.",
+          "Sveti Stefan island is a resort closed to the public; nearby beaches accessible."
         ]
       }
     ],
@@ -945,7 +986,7 @@
             "t": "Krujë and Berat",
             "a": [
               "attivita|Krujë castle and bazaar||Krujë",
-              "transfer|Transfer to Berat||Berat",
+              "transfer|Transfer to Berat|Tirana-Krujë about 45 minutes, then about 2.5 hours to Berat.|Berat",
               "alloggio|Hotel in the Mangalem quarter||Berat",
               "attivita|The city of a thousand windows||Berat"
             ]
@@ -953,7 +994,7 @@
           {
             "t": "Gjirokastër",
             "a": [
-              "transfer|Transfer to Gjirokastër||Gjirokastër",
+              "transfer|Transfer to Gjirokastër|About 3 hours.|Gjirokastër",
               "alloggio|Hotel in the old town||Gjirokastër",
               "attivita|Castle and Skenduli House||Gjirokastër"
             ]
@@ -963,7 +1004,8 @@
             "a": [
               "attivita|Blue Eye||Muzinë",
               "attivita|Butrint archaeological park||Butrint",
-              "alloggio|Hotel in Ksamil||Ksamil"
+              "alloggio|Hotel in Ksamil||Ksamil",
+              "info|Gjirokastër-Blue Eye about 1 hour, then about 1 hour to Butrint||"
             ]
           },
           {
@@ -975,7 +1017,7 @@
           {
             "t": "Himarë",
             "a": [
-              "transfer|Along the Riviera to Himarë||Himarë",
+              "transfer|Along the Riviera to Himarë|About 2 hours along the coast.|Himarë",
               "alloggio|Hotel in Himarë||Himarë",
               "attivita|Porto Palermo and Ali Pasha's castle||Himarë"
             ]
@@ -989,7 +1031,7 @@
           {
             "t": "Vlorë",
             "a": [
-              "transfer|Llogara Pass towards Vlorë||Vlorë",
+              "transfer|Llogara Pass towards Vlorë|About 1.5 hours.|Vlorë",
               "alloggio|Hotel in Vlorë||Vlorë",
               "attivita|Seafront promenade||Vlorë"
             ]
@@ -997,10 +1039,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 2 hours to Tirana airport.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Country outside the EU: Italians usually only need an ID card valid for travel abroad (to be checked); hire car with a green card to cross borders.",
+          "Best periods May-June and September; July-August Ksamil and the riviera are very crowded."
         ]
       },
       {
@@ -1012,7 +1058,7 @@
           {
             "t": "Arrival in Sarandë",
             "a": [
-              "volo|Flight to Corfu or Tirana and transfer||",
+              "volo|Flight to Corfu or Tirana and transfer|From Corfu a 30-70 minute ferry to Saranda; from Tirana about 4.5 hours.|",
               "alloggio|Hotel in Ksamil or Sarandë||Ksamil",
               "attivita|Sarandë seafront||Sarandë"
             ]
@@ -1038,7 +1084,7 @@
           {
             "t": "Himarë",
             "a": [
-              "transfer|Transfer to Himarë or Dhërmi||Himarë",
+              "transfer|Transfer to Himarë or Dhërmi|About 1.5 hours.|Himarë",
               "alloggio|Hotel in Dhërmi||Dhërmi",
               "attivita|Beach||Dhërmi"
             ]
@@ -1058,10 +1104,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 3.5 hours to Tirana, or back to Saranda and ferry to Corfu.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Country outside the EU: Italians usually only need an ID card valid for travel abroad (to be checked); hire car with a green card to cross borders.",
+          "Sea from June to September; July-August very crowded."
         ]
       },
       {
@@ -1081,7 +1131,7 @@
           {
             "t": "Shkodër",
             "a": [
-              "transfer|Transfer to Shkodër||Shkodër",
+              "transfer|Transfer to Shkodër|About 2 hours.|Shkodër",
               "alloggio|Hotel in Shkodër||Shkodër",
               "attivita|Rozafa Castle||Shkodër"
             ]
@@ -1089,7 +1139,7 @@
           {
             "t": "Lake Koman",
             "a": [
-              "traghetto|Lake Koman ferry|One of the most beautiful boat journeys in Europe.|Koman",
+              "traghetto|Lake Koman ferry|Dawn departure from Shkodër (about 1.5 hours to the dam), ferry of about 2.5 hours; only roughly May-October.|Koman",
               "transfer|Transfer to Valbona||Valbona",
               "alloggio|Guesthouse in Valbona||Valbona"
             ]
@@ -1103,7 +1153,7 @@
           {
             "t": "Theth",
             "a": [
-              "attivita|Valbona–Theth trek|About 7 hours with a guide and luggage carried by mule.|Theth",
+              "attivita|Valbona-Theth trek|About 6-8 hours and 1,000 m of ascent, only June-September; luggage sent separately (long drive round).|Theth",
               "alloggio|Guesthouse in Theth||Theth"
             ]
           },
@@ -1116,10 +1166,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Return to Tirana by 4x4||",
+              "transfer|Return to Tirana by 4x4|About 3-4 hours: the road to Theth is now paved.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Country outside the EU: Italians usually only need an ID card valid for travel abroad (to be checked); hire car with a green card to cross borders.",
+          "Period June-September; simple guesthouses, cash in lek or euro."
         ]
       }
     ],
@@ -1238,7 +1292,7 @@
           {
             "t": "Jajce",
             "a": [
-              "transfer|Transfer to Jajce||Jajce",
+              "transfer|Transfer to Jajce|About 2.5 hours.|Jajce",
               "alloggio|Hotel in Jajce||Jajce",
               "attivita|Waterfall and Pliva watermills||Jajce"
             ]
@@ -1246,7 +1300,7 @@
           {
             "t": "Mostar",
             "a": [
-              "transfer|Transfer to Mostar||Mostar",
+              "transfer|Transfer to Mostar|About 2.5-3 hours.|Mostar",
               "alloggio|Hotel in the old town||Mostar",
               "attivita|Stari Most and divers||Mostar"
             ]
@@ -1261,10 +1315,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Return via Sarajevo or Dubrovnik||",
+              "transfer|Return via Sarajevo or Dubrovnik|About 2.5 hours to Sarajevo or Dubrovnik.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Country outside the EU: Italians usually only need an ID card valid for travel abroad (to be checked); hire car with a green card to cross borders.",
+          "Best periods May-June and September; swimming at Kravica falls only in summer."
         ]
       },
       {
@@ -1277,7 +1335,7 @@
             "t": "Arrival and Medjugorje",
             "a": [
               "volo|Flight to Split or Dubrovnik||",
-              "transfer|Transfer to Medjugorje||Medjugorje",
+              "transfer|Transfer to Medjugorje|About 2.5 hours from Split or 2 hours from Dubrovnik, including the border.|Medjugorje",
               "alloggio|Guesthouse in Medjugorje||Medjugorje"
             ]
           },
@@ -1302,6 +1360,9 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Country outside the EU: Italians usually only need an ID card valid for travel abroad (to be checked); hire car with a green card to cross borders."
         ]
       },
       {
@@ -1322,7 +1383,7 @@
           {
             "t": "Mostar",
             "a": [
-              "transfer|Transfer to Mostar via Kravica||Mostar",
+              "transfer|Transfer to Mostar via Kravica|About 2.5 hours with the Kravica stop.|Mostar",
               "alloggio|Hotel in Mostar||Mostar",
               "attivita|Stari Most||Mostar"
             ]
@@ -1336,7 +1397,7 @@
           {
             "t": "Sarajevo",
             "a": [
-              "transfer|Transfer to Sarajevo||Sarajevo",
+              "transfer|Transfer to Sarajevo|About 2.5 hours.|Sarajevo",
               "alloggio|Hotel in Sarajevo||Sarajevo",
               "attivita|Baščaršija||Sarajevo"
             ]
@@ -1350,7 +1411,7 @@
           {
             "t": "Višegrad",
             "a": [
-              "transfer|Transfer to Višegrad||Višegrad",
+              "transfer|Transfer to Višegrad|About 2 hours.|Višegrad",
               "alloggio|Hotel in Višegrad||Višegrad",
               "attivita|UNESCO-listed bridge on the Drina||Višegrad"
             ]
@@ -1358,7 +1419,7 @@
           {
             "t": "Kotor",
             "a": [
-              "transfer|Transfer to Kotor||Kotor",
+              "transfer|Transfer to Kotor|About 5 hours via Foča and Lake Piva: a travel day.|Kotor",
               "alloggio|Hotel in Kotor||Kotor"
             ]
           },
@@ -1371,7 +1432,7 @@
           {
             "t": "Dubrovnik",
             "a": [
-              "transfer|Return to Dubrovnik||Dubrovnik",
+              "transfer|Return to Dubrovnik|About 2 hours.|Dubrovnik",
               "alloggio|Hotel in Dubrovnik||Dubrovnik"
             ]
           },
@@ -1382,6 +1443,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Country outside the EU: Italians usually only need an ID card valid for travel abroad (to be checked); hire car with a green card to cross borders.",
+          "Car returned in Dubrovnik: check the rental allows Bosnia and Montenegro."
         ]
       }
     ],
@@ -1506,7 +1571,7 @@
           {
             "t": "Novi Sad",
             "a": [
-              "transfer|Transfer to Novi Sad||Novi Sad",
+              "transfer|Transfer to Novi Sad|Fast train of about 35 minutes.|Novi Sad",
               "alloggio|Hotel in Novi Sad||Novi Sad",
               "attivita|Petrovaradin Fortress and Fruška Gora monasteries||Novi Sad"
             ]
@@ -1514,7 +1579,7 @@
           {
             "t": "Danube",
             "a": [
-              "transfer|Along the Danube to Golubac||Golubac",
+              "transfer|Along the Danube to Golubac|About 3.5 hours.|Golubac",
               "attivita|Golubac Fortress and the Iron Gates||Golubac",
               "alloggio|Hotel on the Danube||Golubac"
             ]
@@ -1522,7 +1587,7 @@
           {
             "t": "Zlatibor",
             "a": [
-              "transfer|Transfer to Zlatibor||Zlatibor",
+              "transfer|Transfer to Zlatibor|About 5 hours: a travel day.|Zlatibor",
               "alloggio|Hotel in Zlatibor||Zlatibor",
               "attivita|Sirogojno ethno village||Zlatibor"
             ]
@@ -1530,16 +1595,19 @@
           {
             "t": "Zlatibor",
             "a": [
-              "treno|Šargan Eight steam train||Mokra Gora"
+              "treno|Šargan Eight steam train|About 2.5 hours, roughly April-October.|Mokra Gora"
             ]
           },
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 3.5 hours to Belgrade.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Country outside the EU: Italians usually only need an ID card valid for travel abroad (to be checked); hire car with a green card to cross borders."
         ]
       },
       {
@@ -1576,12 +1644,15 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Country outside the EU: Italians usually only need an ID card valid for travel abroad (to be checked); hire car with a green card to cross borders."
         ]
       },
       {
         "title": "Serbia's monasteries",
         "days": 8,
-        "route": "Belgrade (2) → Studenica (1) → Kopaonik (2) → Niš (1)",
+        "route": "Belgrade (2) → Studenica (1) → Kopaonik (2) → Niš (2)",
         "description": "UNESCO-listed medieval monasteries and mountains, ending in Constantine's city.",
         "plan": [
           {
@@ -1601,7 +1672,7 @@
           {
             "t": "Studenica",
             "a": [
-              "transfer|Transfer with a stop at Žiča||Studenica",
+              "transfer|Transfer with a stop at Žiča|About 2.5 hours to Žiča, then about 1 hour.|Studenica",
               "attivita|UNESCO-listed Studenica Monastery||Studenica",
               "alloggio|Hotel near the monastery||Studenica"
             ]
@@ -1609,7 +1680,7 @@
           {
             "t": "Kopaonik",
             "a": [
-              "transfer|Transfer to Kopaonik||Kopaonik",
+              "transfer|Transfer to Kopaonik|About 1.5 hours.|Kopaonik",
               "alloggio|Hotel in Kopaonik||Kopaonik",
               "attivita|Hiking or skiing||Kopaonik"
             ]
@@ -1623,7 +1694,7 @@
           {
             "t": "Niš",
             "a": [
-              "transfer|Transfer to Niš||Niš",
+              "transfer|Transfer to Niš|About 2.5 hours.|Niš",
               "alloggio|Hotel in Niš||Niš",
               "attivita|Fortress and Skull Tower||Niš"
             ]
@@ -1637,10 +1708,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Few flights from Niš; Belgrade about 2.5 hours away.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Country outside the EU: Italians usually only need an ID card valid for travel abroad (to be checked); hire car with a green card to cross borders.",
+          "Monasteries: covered clothing. Skiing at Kopaonik from December to March."
         ]
       }
     ],
@@ -1743,7 +1818,7 @@
           {
             "t": "Ohrid",
             "a": [
-              "transfer|Transfer to Ohrid||Ohrid",
+              "transfer|Transfer to Ohrid|About 3 hours.|Ohrid",
               "alloggio|Lakeside hotel||Ohrid",
               "attivita|St John at Kaneo and Samuel's Fortress||Ohrid"
             ]
@@ -1763,7 +1838,7 @@
           {
             "t": "Berat",
             "a": [
-              "transfer|Transfer to Berat in Albania||Berat",
+              "transfer|Transfer to Berat in Albania|About 4 hours including the border.|Berat",
               "alloggio|Hotel in Berat||Berat",
               "attivita|The city of a thousand windows||Berat"
             ]
@@ -1771,7 +1846,7 @@
           {
             "t": "Tirana",
             "a": [
-              "transfer|Transfer to Tirana||Tirana",
+              "transfer|Transfer to Tirana|About 2 hours.|Tirana",
               "alloggio|Hotel in Tirana||Tirana",
               "attivita|Central Tirana||Tirana"
             ]
@@ -1783,6 +1858,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Country outside the EU: Italians usually only need an ID card valid for travel abroad (to be checked); hire car with a green card to cross borders.",
+          "Best period May-September."
         ]
       },
       {
@@ -1794,7 +1873,7 @@
           {
             "t": "Arrival in Ohrid",
             "a": [
-              "volo|Flight to Ohrid or Skopje||",
+              "volo|Flight to Ohrid or Skopje|Few, seasonal flights to Ohrid; from Skopje about 3 hours.|",
               "alloggio|Lakeside hotel||Ohrid",
               "attivita|Old town||Ohrid"
             ]
@@ -1808,7 +1887,7 @@
           {
             "t": "St Naum",
             "a": [
-              "traghetto|Boat to St Naum and the springs of the Black Drin||St Naum"
+              "traghetto|Boat to St Naum and the springs of the Black Drin|About 1 hour by boat.|St Naum"
             ]
           },
           {
@@ -1824,12 +1903,16 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Country outside the EU: Italians usually only need an ID card valid for travel abroad (to be checked); hire car with a green card to cross borders.",
+          "The lake is best from June to September."
         ]
       },
       {
         "title": "Classic North Macedonia",
         "days": 7,
-        "route": "Skopje (2) → Matka (1) → Bitola and Heraclea (1) → Ohrid (3)",
+        "route": "Skopje (3), with Matka → Bitola and Heraclea (1) → Ohrid (2)",
         "description": "The capital, a canyon and ancient towns, ending on Lake Ohrid.",
         "plan": [
           {
@@ -1856,7 +1939,7 @@
           {
             "t": "Bitola",
             "a": [
-              "transfer|Transfer to Bitola||Bitola",
+              "transfer|Transfer to Bitola|About 2.5 hours.|Bitola",
               "alloggio|Hotel in Bitola||Bitola",
               "attivita|Heraclea Lyncestis and Širok Sokak||Bitola"
             ]
@@ -1864,7 +1947,7 @@
           {
             "t": "Ohrid",
             "a": [
-              "transfer|Transfer to Ohrid||Ohrid",
+              "transfer|Transfer to Ohrid|About 1h15.|Ohrid",
               "alloggio|Hotel in Ohrid||Ohrid",
               "attivita|Old town||Ohrid"
             ]
@@ -1878,10 +1961,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Ohrid airport (few flights) or Skopje about 3 hours away.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Country outside the EU: Italians usually only need an ID card valid for travel abroad (to be checked); hire car with a green card to cross borders.",
+          "Matka is about 30 minutes from Skopje."
         ]
       }
     ],
@@ -1970,7 +2057,7 @@
           {
             "t": "Prizren",
             "a": [
-              "transfer|Transfer to Prizren||Prizren",
+              "transfer|Transfer to Prizren|About 3 hours.|Prizren",
               "alloggio|Hotel in Prizren||Prizren",
               "attivita|Fortress and Ottoman bridge||Prizren"
             ]
@@ -1984,7 +2071,7 @@
           {
             "t": "Peć",
             "a": [
-              "transfer|Transfer to Peć||Peć",
+              "transfer|Transfer to Peć|About 1.5 hours.|Peć",
               "alloggio|Hotel in Peć||Peć",
               "attivita|UNESCO-listed Patriarchate of Peć||Peć"
             ]
@@ -1992,7 +2079,7 @@
           {
             "t": "Pristina",
             "a": [
-              "transfer|Transfer to Pristina via Dečani||Pristina",
+              "transfer|Transfer to Pristina via Dečani|About 2 hours with the Dečani stop.|Pristina",
               "alloggio|Hotel in Pristina||Pristina",
               "attivita|Newborn monument||Pristina"
             ]
@@ -2000,7 +2087,7 @@
           {
             "t": "Skopje",
             "a": [
-              "transfer|Transfer to Skopje||Skopje",
+              "transfer|Transfer to Skopje|About 1.5 hours including the border.|Skopje",
               "alloggio|Hotel in Skopje||Skopje",
               "attivita|Old bazaar||Skopje"
             ]
@@ -2018,6 +2105,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Country outside the EU: Italians usually only need an ID card valid for travel abroad (to be checked); hire car with a green card to cross borders.",
+          "Kosovo uses the euro. Visoki Dečani requires ID at the KFOR checkpoint."
         ]
       },
       {
@@ -2043,7 +2134,7 @@
           {
             "t": "Prizren",
             "a": [
-              "transfer|Transfer to Prizren||Prizren",
+              "transfer|Transfer to Prizren|About 1.5 hours.|Prizren",
               "alloggio|Hotel in Prizren||Prizren",
               "attivita|Fortress and Ottoman centre||Prizren"
             ]
@@ -2051,10 +2142,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Return to Pristina||",
+              "transfer|Return to Pristina|About 1.5 hours to Pristina airport.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Country outside the EU: Italians usually only need an ID card valid for travel abroad (to be checked); hire car with a green card to cross borders.",
+          "Entering Kosovo from another country can cause problems crossing into Serbia afterwards: check."
         ]
       },
       {
@@ -2079,7 +2174,7 @@
           {
             "t": "Peć",
             "a": [
-              "transfer|Transfer to Peć||Peć",
+              "transfer|Transfer to Peć|About 1.5 hours.|Peć",
               "attivita|UNESCO-listed Visoki Dečani Monastery||Dečani",
               "alloggio|Hotel in Peć||Peć"
             ]
@@ -2100,7 +2195,7 @@
           {
             "t": "Prizren",
             "a": [
-              "transfer|Transfer to Prizren||Prizren",
+              "transfer|Transfer to Prizren|About 1.5 hours.|Prizren",
               "alloggio|Hotel in Prizren||Prizren",
               "attivita|Historic centre||Prizren"
             ]
@@ -2108,10 +2203,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Return to Pristina||",
+              "transfer|Return to Pristina|About 1.5 hours to Pristina airport.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Country outside the EU: Italians usually only need an ID card valid for travel abroad (to be checked); hire car with a green card to cross borders.",
+          "Rugova and the high lakes from June to September."
         ]
       }
     ],
@@ -2201,6 +2300,9 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Check the Italian travel advisory: Transnistria advised against. Passport recommended. Cricova and Mileștii Mici cellars only with a booked tour."
         ]
       },
       {
@@ -2220,7 +2322,7 @@
           {
             "t": "Chișinău",
             "a": [
-              "transfer|Transfer to Chișinău||Chișinău",
+              "transfer|Transfer to Chișinău|About 3 hours including the border.|Chișinău",
               "alloggio|Hotel in Chișinău||Chișinău",
               "attivita|City centre||Chișinău"
             ]
@@ -2240,7 +2342,7 @@
           {
             "t": "Soroca",
             "a": [
-              "transfer|Transfer to Soroca||Soroca",
+              "transfer|Transfer to Soroca|About 2.5 hours.|Soroca",
               "alloggio|Hotel in Soroca||Soroca",
               "attivita|Fortress on the Dniester||Soroca"
             ]
@@ -2248,7 +2350,7 @@
           {
             "t": "Bukovina",
             "a": [
-              "transfer|Transfer to Bukovina||Bukovina",
+              "transfer|Transfer to Bukovina|About 4-5 hours including the border: a travel day.|Bukovina",
               "alloggio|Guesthouse in Bukovina||Bukovina"
             ]
           },
@@ -2269,10 +2371,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Flight from Suceava.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Check the Italian travel advisory: Transnistria advised against. Passport recommended for the double border crossing."
         ]
       },
       {
@@ -2297,7 +2402,7 @@
           {
             "t": "Orheiul Vechi",
             "a": [
-              "transfer|Transfer to Orheiul Vechi||Orheiul Vechi",
+              "transfer|Transfer to Orheiul Vechi|About 1 hour.|Orheiul Vechi",
               "alloggio|Guesthouse||Orheiul Vechi",
               "attivita|Rock monastery||Orheiul Vechi"
             ]
@@ -2306,7 +2411,7 @@
             "t": "Saharna and Țipova",
             "a": [
               "attivita|Saharna and Țipova monasteries on the Dniester||Saharna",
-              "transfer|Return to Chișinău||Chișinău"
+              "transfer|Return to Chișinău|About 2 hours.|Chișinău"
             ]
           },
           {
@@ -2316,6 +2421,9 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Check the Italian travel advisory. Best period May-October (harvest in September)."
         ]
       }
     ],
@@ -2428,7 +2536,7 @@
           {
             "t": "Białowieża",
             "a": [
-              "transfer|Transfer to Białowieża||Białowieża",
+              "transfer|Transfer to Białowieża|About 3.5 hours.|Białowieża",
               "alloggio|Hotel in Białowieża||Białowieża",
               "attivita|European bison reserve||Białowieża"
             ]
@@ -2442,10 +2550,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Return to Warsaw||",
+              "transfer|Return to Warsaw|About 3.5 hours to Warsaw airport.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "All-Poland alternative: the strict reserve can only be visited with a guide."
         ]
       },
       {
@@ -2486,12 +2597,15 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "The Italian foreign ministry currently advises against all travel to Belarus and there are no direct flights from the EU: do not offer while this stays the case."
         ]
       },
       {
         "title": "Brest and Białowieża",
         "days": 5,
-        "route": "Warsaw (1) → Brest (2) → Białowieża (2)",
+        "route": "Warsaw (1) → Brest (2) → Białowieża (1)",
         "description": "The primeval forest with European bison and Brest Fortress; only to be offered when travel to Belarus is permitted.",
         "plan": [
           {
@@ -2531,6 +2645,9 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "The Italian foreign ministry currently advises against all travel to Belarus and crossings with Poland are often closed: do not offer while this stays the case."
         ]
       }
     ],
@@ -2674,7 +2791,7 @@
           {
             "t": "Ilulissat",
             "a": [
-              "volo|Flight to Ilulissat||Ilulissat",
+              "volo|Flight to Ilulissat|Flight of about 1 hour.|Ilulissat",
               "alloggio|Hotel in Ilulissat||Ilulissat",
               "attivita|UNESCO-listed Icefjord trail||Ilulissat"
             ]
@@ -2700,7 +2817,7 @@
           {
             "t": "Nuuk",
             "a": [
-              "volo|Flight to Nuuk||Nuuk",
+              "volo|Flight to Nuuk|Flight of about 1h15.|Nuuk",
               "alloggio|Hotel in Nuuk||Nuuk",
               "attivita|National Museum and the Qilakitsoq mummies||Nuuk"
             ]
@@ -2711,6 +2828,10 @@
               "volo|Return flight via Copenhagen||"
             ]
           }
+        ],
+        "notes": [
+          "Season June-August, midnight sun. Domestic flights often grounded by weather: keep a spare day.",
+          "Since 2024 flights from Copenhagen mostly land in Nuuk, and an international airport is planned in Ilulissat: check the best routing for the dates."
         ]
       },
       {
@@ -2729,7 +2850,7 @@
           {
             "t": "Kulusuk",
             "a": [
-              "volo|Flight to Kulusuk||Kulusuk",
+              "volo|Flight to Kulusuk|Flight of about 2 hours from Reykjavík city airport.|Kulusuk",
               "alloggio|Hotel in Kulusuk||Kulusuk",
               "attivita|Inuit village||Kulusuk"
             ]
@@ -2737,7 +2858,7 @@
           {
             "t": "Tasiilaq",
             "a": [
-              "transfer|Helicopter or boat to Tasiilaq||Tasiilaq",
+              "transfer|Helicopter or boat to Tasiilaq|Helicopter of about 10 minutes or boat, depending on the ice.|Tasiilaq",
               "alloggio|Hotel in Tasiilaq||Tasiilaq",
               "attivita|Valley of Flowers||Tasiilaq"
             ]
@@ -2766,12 +2887,15 @@
               "volo|Flight to Reykjavík and return to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Season June-September; flights and boats depend on weather and ice: keep a spare day."
         ]
       },
       {
         "title": "Expedition cruise",
         "days": 12,
-        "route": "Reykjavík → cruise along the west coast (10) → Kangerlussuaq",
+        "route": "Reykjavík (1) → expedition cruise (10) → Kangerlussuaq",
         "description": "The most comfortable way to see fjords and glaciers: small ships with Zodiac landings.",
         "plan": [
           {
@@ -2844,9 +2968,12 @@
           {
             "t": "Departure",
             "a": [
-              "volo|Return flight via Copenhagen||"
+              "volo|Return flight via Copenhagen|Usually a charter flight run by the cruise line.|"
             ]
           }
+        ],
+        "notes": [
+          "Cruises only in summer (July-September); programme and landings depend on weather and ice."
         ]
       }
     ],
@@ -2921,7 +3048,7 @@
       {
         "title": "The Faroes by car",
         "days": 5,
-        "route": "Vágar (1) → Tórshavn (2) → Eysturoy (1) → Kalsoy (1)",
+        "route": "Vágar (1) → Tórshavn (2) → Eysturoy (1), with Kalsoy",
         "description": "Fly-drive from May to September.",
         "plan": [
           {
@@ -2936,7 +3063,7 @@
           {
             "t": "Tórshavn",
             "a": [
-              "transfer|Transfer to Tórshavn||Tórshavn",
+              "transfer|Transfer to Tórshavn|About 45 minutes through the subsea tunnel.|Tórshavn",
               "alloggio|Hotel in Tórshavn||Tórshavn",
               "attivita|Tinganes, the oldest parliament||Tórshavn"
             ]
@@ -2950,7 +3077,7 @@
           {
             "t": "Eysturoy",
             "a": [
-              "transfer|Transfer to Eysturoy||Eysturoy",
+              "transfer|Transfer to Eysturoy|About 1 hour.|Eysturoy",
               "alloggio|Guesthouse in Gjógv||Gjógv",
               "attivita|Gjógv and Slættaratindur||Eysturoy"
             ]
@@ -2958,10 +3085,14 @@
           {
             "t": "Kalsoy",
             "a": [
-              "traghetto|Ferry to Kalsoy and Kallur lighthouse||Kalsoy",
-              "transfer|Return to the airport||Vágar"
+              "traghetto|Ferry to Kalsoy and Kallur lighthouse|Ferry from Klaksvík about 20 minutes; the Kallur lighthouse trail charges a fee and is sometimes closed.|Kalsoy",
+              "transfer|Return to the airport|About 1.5 hours including the ferry: an evening flight is needed.|Vágar"
             ]
           }
+        ],
+        "notes": [
+          "Many trails cross private land and charge a fee. Very changeable weather: best period June-August.",
+          "The Faroes are outside the EU: payment in kroner; passport recommended."
         ]
       },
       {
@@ -2993,7 +3124,7 @@
           {
             "t": "Faroe Islands",
             "a": [
-              "volo|Flight to Vágar||Vágar",
+              "volo|Flight to Vágar|Flight of about 1h15, not daily.|Vágar",
               "alloggio|Hotel in Tórshavn||Tórshavn",
               "attivita|Tinganes||Tórshavn"
             ]
@@ -3007,7 +3138,7 @@
           {
             "t": "Mykines",
             "a": [
-              "traghetto|Boat to Mykines and the puffins||Mykines",
+              "traghetto|Boat to Mykines and the puffins|Boat of about 45 minutes from Sørvágur, to be booked; cancelled in rough seas.|Mykines",
               "alloggio|Guesthouse on Mykines||Mykines"
             ]
           },
@@ -3024,6 +3155,10 @@
               "volo|Return flight via Copenhagen||"
             ]
           }
+        ],
+        "notes": [
+          "Puffins on Mykines roughly May-August; paid access to the island.",
+          "Very changeable weather: keep days flexible."
         ]
       },
       {
@@ -3035,7 +3170,7 @@
           {
             "t": "Arrival in Tórshavn",
             "a": [
-              "volo|Flight to Vágar||",
+              "volo|Flight to Vágar|Flight via Copenhagen, then about 45 minutes to Tórshavn.|",
               "alloggio|Hotel in Tórshavn||Tórshavn",
               "attivita|Tinganes||Tórshavn"
             ]
@@ -3049,7 +3184,7 @@
           {
             "t": "Mykines",
             "a": [
-              "traghetto|Boat to Mykines||Mykines",
+              "traghetto|Boat to Mykines|Boat of about 45 minutes from Sørvágur, to be booked; cancelled in rough seas.|Mykines",
               "alloggio|Guesthouse||Mykines",
               "attivita|Lighthouse trail and puffins||Mykines"
             ]
@@ -3082,6 +3217,9 @@
               "volo|Return flight via Copenhagen||"
             ]
           }
+        ],
+        "notes": [
+          "Many trails charge a fee, with a guide required on some sections. Period June-August."
         ]
       }
     ],

@@ -382,7 +382,7 @@
       {
         "title": "Firenze e colline",
         "days": 6,
-        "route": "Firenze (3) → Chianti (1) → Siena (1) → San Gimignano (1)",
+        "route": "Firenze (3) → Chianti (1) → Siena (1) → San Gimignano",
         "description": "Rinascimento, vino e borghi medievali: il tour più venduto della regione, comodo con un'auto a noleggio dal secondo giorno.",
         "plan": [
           {
@@ -422,7 +422,7 @@
           {
             "t": "Siena",
             "a": [
-              "transfer|Trasferimento a Siena||Siena",
+              "transfer|Trasferimento a Siena|Circa 45 minuti.|Siena",
               "attivita|Piazza del Campo, Duomo e Torre del Mangia||Siena",
               "alloggio|Hotel a Siena||Siena"
             ]
@@ -432,15 +432,20 @@
             "a": [
               "attivita|San Gimignano e le sue torri|Con la Vernaccia e il gelato pluripremiato.|San Gimignano",
               "attivita|Monteriggioni||Monteriggioni",
-              "transfer|Rientro||"
+              "transfer|Rientro|Circa 1 ora fino a Firenze; riconsegna dell'auto.|"
             ]
           }
+        ],
+        "notes": [
+          "Uffizi, Accademia e cupola del Brunelleschi: prenotare con orario, settimane prima in alta stagione.",
+          "Centri storici con ZTL: non entrare in auto senza permesso dell'hotel (multe automatiche).",
+          "Periodo migliore aprile-giugno e settembre-ottobre; agosto caldo e affollato."
         ]
       },
       {
         "title": "Val d'Orcia e terme",
         "days": 5,
-        "route": "Pienza (2) → Montalcino (1) → Bagno Vignoni o Saturnia (2)",
+        "route": "Pienza (2) → Montalcino (1) → Bagno Vignoni o Saturnia (1)",
         "description": "Cipressi e colline da cartolina, Brunello e bagni termali, ideale per coppie.",
         "plan": [
           {
@@ -461,7 +466,7 @@
           {
             "t": "Montalcino",
             "a": [
-              "transfer|Trasferimento a Montalcino||Montalcino",
+              "transfer|Trasferimento a Montalcino|Circa 40 minuti.|Montalcino",
               "attivita|Degustazione di Brunello in cantina||Montalcino",
               "attivita|Abbazia di Sant'Antimo|Il canto gregoriano dei monaci.|Castelnuovo dell'Abate",
               "alloggio|Hotel a Montalcino||Montalcino"
@@ -470,7 +475,7 @@
           {
             "t": "Terme",
             "a": [
-              "transfer|Trasferimento a Bagno Vignoni o Saturnia||Saturnia",
+              "transfer|Trasferimento a Bagno Vignoni o Saturnia|Circa 20 minuti per Bagno Vignoni, circa 1 ora e mezza per Saturnia.|Saturnia",
               "alloggio|Hotel termale||Saturnia",
               "attivita|Cascate del Mulino di Saturnia o vasca di Bagno Vignoni||Saturnia"
             ]
@@ -482,6 +487,10 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Cantine di Brunello e Nobile: visite su prenotazione.",
+          "Periodo migliore aprile-giugno e settembre-ottobre; agosto caldo e affollato."
         ]
       },
       {
@@ -541,9 +550,13 @@
           {
             "t": "Rientro",
             "a": [
-              "traghetto|Traghetto per Piombino e rientro||"
+              "traghetto|Traghetto per Piombino e rientro|Traghetto di circa 1 ora da Portoferraio a Piombino; in estate prenotare l'auto a bordo.|"
             ]
           }
+        ],
+        "notes": [
+          "Mare da giugno a settembre; agosto molto affollato.",
+          "Traghetti per l'Elba da prenotare in anticipo in luglio e agosto."
         ]
       }
     ]
@@ -809,7 +822,7 @@
           {
             "t": "Perugia",
             "a": [
-              "transfer|Trasferimento a Perugia||Perugia",
+              "transfer|Trasferimento a Perugia|Circa 30 minuti.|Perugia",
               "alloggio|Hotel in centro||Perugia",
               "attivita|Corso Vannucci, Galleria Nazionale e Rocca Paolina||Perugia",
               "attivita|Casa del Cioccolato Perugina||Perugia"
@@ -818,7 +831,7 @@
           {
             "t": "Gubbio",
             "a": [
-              "transfer|Trasferimento a Gubbio||Gubbio",
+              "transfer|Trasferimento a Gubbio|Circa 45 minuti.|Gubbio",
               "alloggio|Hotel a Gubbio||Gubbio",
               "attivita|Palazzo dei Consoli e funivia del Monte Ingino||Gubbio"
             ]
@@ -826,7 +839,7 @@
           {
             "t": "Spoleto e Montefalco",
             "a": [
-              "transfer|Trasferimento a Spoleto||Spoleto",
+              "transfer|Trasferimento a Spoleto|Circa 1 ora e 15 minuti.|Spoleto",
               "attivita|Ponte delle Torri e Duomo||Spoleto",
               "attivita|Degustazione di Sagrantino a Montefalco||Montefalco",
               "alloggio|Hotel a Spoleto||Spoleto"
@@ -835,7 +848,7 @@
           {
             "t": "Orvieto",
             "a": [
-              "transfer|Trasferimento a Orvieto||Orvieto",
+              "transfer|Trasferimento a Orvieto|Circa 1 ora e 15 minuti.|Orvieto",
               "attivita|Duomo di Orvieto, Pozzo di San Patrizio e Orvieto sotterranea||Orvieto",
               "alloggio|Hotel a Orvieto||Orvieto"
             ]
@@ -843,9 +856,14 @@
           {
             "t": "Rientro",
             "a": [
-              "treno|Treno da Orvieto per Roma o Firenze||"
+              "treno|Treno da Orvieto per Roma o Firenze|Circa 1 ora per Roma, circa 1 ora e mezza per Firenze.|"
             ]
           }
+        ],
+        "notes": [
+          "Infiorata di Spello a giugno (Corpus Domini): data da verificare.",
+          "Centri storici con ZTL: non entrare in auto senza permesso dell'hotel (multe automatiche).",
+          "Periodo migliore aprile-giugno e settembre-ottobre; agosto caldo e affollato."
         ]
       },
       {
@@ -889,6 +907,10 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Tappe a piedi di circa 20 km: servono allenamento e scarpe da trekking; trasporto bagagli da organizzare.",
+          "Periodo migliore aprile-giugno e settembre-ottobre."
         ]
       },
       {
@@ -916,7 +938,7 @@
             "t": "Valnerina e Marmore",
             "a": [
               "attivita|Rafting sul fiume Corno o borghi della Valnerina||Valnerina",
-              "attivita|Cascata delle Marmore|Controllare gli orari di apertura delle acque.|Terni",
+              "attivita|Cascata delle Marmore|L'acqua della cascata viene aperta solo in alcune fasce orarie: verificare il calendario.|Terni",
               "alloggio|Hotel vicino alla cascata||Marmore"
             ]
           },
@@ -926,6 +948,11 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Fioritura di Castelluccio circa da fine giugno a metà luglio.",
+          "Norcia e Valnerina ancora in ricostruzione dopo il terremoto del 2016: alcuni monumenti chiusi (verificare).",
+          "Tartufo nero: stagione principale da novembre a marzo."
         ]
       }
     ]
@@ -1222,12 +1249,16 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Barche per le Due Sorelle solo in estate (circa giugno-settembre).",
+          "Grotte di Frasassi: visite guidate a orario, prenotare."
         ]
       },
       {
         "title": "Urbino e Montefeltro",
         "days": 4,
-        "route": "Urbino (2) → Gradara (1) → Pesaro (1)",
+        "route": "Urbino (2) → Gradara (1) → Pesaro",
         "description": "Il Palazzo Ducale di Federico da Montefeltro, il castello di Paolo e Francesca e la città di Rossini.",
         "plan": [
           {
@@ -1248,7 +1279,7 @@
           {
             "t": "Gradara",
             "a": [
-              "transfer|Trasferimento a Gradara||Gradara",
+              "transfer|Trasferimento a Gradara|Circa 1 ora (San Leo è a circa 1 ora da Urbino).|Gradara",
               "alloggio|Hotel a Gradara||Gradara",
               "attivita|Rocca di Gradara, il castello di Paolo e Francesca||Gradara"
             ]
@@ -1257,9 +1288,13 @@
             "t": "Pesaro e rientro",
             "a": [
               "attivita|Pesaro, la città di Rossini|Lungomare e Sfera di Pomodoro.|Pesaro",
-              "transfer|Rientro||"
+              "transfer|Rientro|Pesaro è a circa 20 minuti da Gradara.|"
             ]
           }
+        ],
+        "notes": [
+          "Periodo migliore aprile-giugno e settembre-ottobre; agosto caldo e affollato.",
+          "Centri storici con ZTL: non entrare in auto senza permesso dell'hotel (multe automatiche)."
         ]
       },
       {
@@ -1312,6 +1347,10 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Sibillini colpiti dal terremoto del 2016: verificare sentieri e strade aperti; Lago di Pilato con acqua soprattutto a inizio estate.",
+          "Sentieri e passi in quota aperti circa da giugno a settembre; impianti con calendari stagionali."
         ]
       }
     ]
@@ -1601,6 +1640,11 @@
               "transfer|Transfer in aeroporto o stazione||"
             ]
           }
+        ],
+        "notes": [
+          "Colosseo, Musei Vaticani e Galleria Borghese: prenotare con orario; Pantheon a pagamento.",
+          "Musei Vaticani chiusi la domenica (tranne l'ultima del mese) e in alcune feste.",
+          "Periodo migliore aprile-giugno e settembre-ottobre; agosto caldo e affollato."
         ]
       },
       {
@@ -1641,7 +1685,7 @@
           {
             "t": "Castelli Romani",
             "a": [
-              "attivita|Frascati e degustazione di vino||Frascati",
+              "attivita|Frascati e degustazione di vino|Circa 45 minuti da Tivoli.|Frascati",
               "attivita|Lago di Nemi e Castel Gandolfo||Castelli Romani",
               "ristorante|Porchetta di Ariccia in fraschetta||Ariccia",
               "alloggio|Hotel ai Castelli||Castelli Romani"
@@ -1650,7 +1694,7 @@
           {
             "t": "Civita di Bagnoregio",
             "a": [
-              "transfer|Trasferimento nella Tuscia||Tuscia",
+              "transfer|Trasferimento nella Tuscia|Circa 1 ora e mezza.|Tuscia",
               "attivita|Civita di Bagnoregio, la città che muore||Civita di Bagnoregio",
               "alloggio|Hotel nella Tuscia||Viterbo"
             ]
@@ -1662,6 +1706,10 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Colosseo e Musei Vaticani: prenotare con orario. Civita di Bagnoregio: biglietto per il ponte.",
+          "Dal giorno 4 serve l'auto (ritiro all'uscita da Roma)."
         ]
       },
       {
@@ -1688,7 +1736,7 @@
           {
             "t": "Gaeta",
             "a": [
-              "transfer|Trasferimento a Gaeta||Gaeta",
+              "transfer|Trasferimento a Gaeta|Circa 30 minuti.|Gaeta",
               "alloggio|Hotel a Gaeta||Gaeta",
               "attivita|Montagna Spaccata e quartiere medievale||Gaeta",
               "ristorante|Tiella di Gaeta||Gaeta"
@@ -1697,7 +1745,7 @@
           {
             "t": "Ponza",
             "a": [
-              "traghetto|Aliscafo da Formia o Terracina per Ponza||Ponza",
+              "traghetto|Aliscafo da Formia o Terracina per Ponza|Aliscafo di circa 1 ora e 10 minuti da Formia (circa 20 minuti da Gaeta).|Ponza",
               "alloggio|Hotel a Ponza||Ponza",
               "attivita|Porto e Chiaia di Luna||Ponza"
             ]
@@ -1720,6 +1768,10 @@
               "traghetto|Aliscafo e rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Barche e aliscafi frequenti solo da giugno a settembre; fuori stagione orari ridotti (verificare).",
+          "A Ponza in estate le auto dei non residenti sono limitate: lasciare l'auto a Formia."
         ]
       }
     ]

@@ -293,7 +293,7 @@
           {
             "t": "Val di Funes",
             "a": [
-              "transfer|Trasferimento in Val di Funes||Val di Funes",
+              "transfer|Trasferimento in Val di Funes|Circa 50 minuti.|Val di Funes",
               "attivita|Chiesetta di San Giovanni in Ranui e le Odle|Una delle cartoline delle Dolomiti.|Val di Funes",
               "alloggio|Maso o hotel in valle||Val di Funes"
             ]
@@ -301,7 +301,7 @@
           {
             "t": "Val Gardena",
             "a": [
-              "transfer|Trasferimento in Val Gardena||Val Gardena",
+              "transfer|Trasferimento in Val Gardena|Circa 1 ora.|Val Gardena",
               "alloggio|Hotel a Ortisei o Selva||Val Gardena",
               "attivita|Alpe di Siusi|Il più grande alpeggio d'Europa, in cabinovia.|Alpe di Siusi"
             ]
@@ -316,7 +316,7 @@
           {
             "t": "Cortina",
             "a": [
-              "transfer|Trasferimento a Cortina passando per il Falzarego||Cortina",
+              "transfer|Trasferimento a Cortina passando per il Falzarego|Circa 1 ora e mezza per i passi (Gardena e Falzarego).|Cortina",
               "alloggio|Hotel a Cortina||Cortina",
               "attivita|Cinque Torri e Lagazuoi|Musei all'aperto della Grande Guerra.|Cortina"
             ]
@@ -324,7 +324,7 @@
           {
             "t": "Tre Cime e Braies",
             "a": [
-              "attivita|Tre Cime di Lavaredo|Giro ad anello dal rifugio Auronzo (strada a pedaggio).|Tre Cime",
+              "attivita|Tre Cime di Lavaredo|Strada a pedaggio per le Tre Cime; parcheggio di Braies da prenotare in estate.|Tre Cime",
               "attivita|Lago di Braies|Accesso regolato in estate: prenotare parcheggio o navetta.|Braies",
               "alloggio|Hotel in Val Pusteria||Braies"
             ]
@@ -335,6 +335,10 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Sentieri e passi in quota aperti circa da giugno a settembre; impianti con calendari stagionali.",
+          "Lago di Braies: in estate accesso in auto limitato e su prenotazione (verificare)."
         ]
       },
       {
@@ -355,7 +359,7 @@
           {
             "t": "Bolzano",
             "a": [
-              "treno|Treno per Bolzano||Bolzano",
+              "treno|Treno per Bolzano|Treno di circa 30-40 minuti.|Bolzano",
               "alloggio|Hotel a Bolzano||Bolzano",
               "attivita|Mercatino di piazza Walther|Il mercatino più famoso d'Italia.|Bolzano",
               "attivita|Renon e trenino del Renon|Paesaggio innevato sopra la città.|Renon"
@@ -364,7 +368,7 @@
           {
             "t": "Merano",
             "a": [
-              "treno|Treno per Merano||Merano",
+              "treno|Treno per Merano|Treno di circa 40 minuti.|Merano",
               "alloggio|Hotel con spa a Merano||Merano",
               "attivita|Mercatino sul lungo Passirio e terme di Merano||Merano"
             ]
@@ -376,6 +380,10 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Mercatini circa da fine novembre al 6 gennaio (date da verificare per ogni città).",
+          "Weekend di dicembre molto affollati: meglio partire in settimana."
         ]
       },
       {
@@ -409,7 +417,7 @@
           {
             "t": "Madonna di Campiglio",
             "a": [
-              "transfer|Trasferimento a Madonna di Campiglio||Madonna di Campiglio",
+              "transfer|Trasferimento a Madonna di Campiglio|Circa 1 ora.|Madonna di Campiglio",
               "alloggio|Hotel a Campiglio||Madonna di Campiglio",
               "attivita|Lago di Nambino e passeggiata in paese||Madonna di Campiglio"
             ]
@@ -427,6 +435,10 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Lago: vento e sport d'acqua al meglio da maggio a settembre.",
+          "Sentieri e passi in quota aperti circa da giugno a settembre; impianti con calendari stagionali."
         ]
       }
     ]
@@ -747,6 +759,10 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Venezia: contributo d'accesso per chi non dorme in città in alcuni giorni (verificare il calendario); chi dorme in hotel ne è esente.",
+          "Basilica e Palazzo Ducale: prenotare in alta stagione."
         ]
       },
       {
@@ -781,7 +797,7 @@
           {
             "t": "Vicenza",
             "a": [
-              "treno|Treno per Vicenza||Vicenza",
+              "treno|Treno per Vicenza|Treno di circa 15-20 minuti.|Vicenza",
               "alloggio|Hotel a Vicenza||Vicenza",
               "attivita|Teatro Olimpico e Basilica Palladiana|La città di Palladio, UNESCO.|Vicenza",
               "attivita|Villa La Rotonda||Vicenza"
@@ -790,7 +806,7 @@
           {
             "t": "Verona",
             "a": [
-              "treno|Treno per Verona||Verona",
+              "treno|Treno per Verona|Treno di circa 30 minuti.|Verona",
               "alloggio|Hotel in centro||Verona",
               "attivita|Arena, Casa di Giulietta e piazza delle Erbe||Verona"
             ]
@@ -806,7 +822,7 @@
           {
             "t": "Lago di Garda",
             "a": [
-              "transfer|Trasferimento a Sirmione||Sirmione",
+              "transfer|Trasferimento a Sirmione|Circa 40 minuti in auto o bus.|Sirmione",
               "alloggio|Hotel sul lago||Lago di Garda",
               "attivita|Sirmione e Grotte di Catullo||Sirmione"
             ]
@@ -817,6 +833,11 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Cappella degli Scrovegni: ingressi a orario di 15-20 minuti, prenotazione obbligatoria.",
+          "Opera all'Arena circa da giugno a settembre.",
+          "In treno fino a Verona, poi auto o bus per il Garda."
         ]
       },
       {
@@ -837,7 +858,7 @@
           {
             "t": "Colline del Prosecco",
             "a": [
-              "transfer|Trasferimento a Valdobbiadene||Valdobbiadene",
+              "transfer|Trasferimento a Valdobbiadene|Circa 1 ora.|Valdobbiadene",
               "alloggio|Agriturismo tra le colline||Valdobbiadene",
               "attivita|Degustazione di Prosecco Superiore DOCG|Con il Cartizze, il cru più pregiato.|Valdobbiadene"
             ]
@@ -852,7 +873,7 @@
           {
             "t": "Cortina",
             "a": [
-              "transfer|Trasferimento a Cortina d'Ampezzo||Cortina",
+              "transfer|Trasferimento a Cortina d'Ampezzo|Circa 1 ora e 45 minuti.|Cortina",
               "alloggio|Hotel a Cortina||Cortina",
               "attivita|Corso Italia e Tofane in funivia||Cortina"
             ]
@@ -869,6 +890,10 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Vendemmia del Prosecco a settembre; colline belle da aprile a ottobre.",
+          "Sentieri e passi in quota aperti circa da giugno a settembre; impianti con calendari stagionali."
         ]
       }
     ]
@@ -1154,6 +1179,10 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Osmize aperte a rotazione: verificare quali sono aperte nei giorni del viaggio.",
+          "Bora possibile d'inverno: vento forte in città."
         ]
       },
       {
@@ -1181,7 +1210,7 @@
           {
             "t": "Cividale",
             "a": [
-              "transfer|Trasferimento a Cividale del Friuli||Cividale",
+              "transfer|Trasferimento a Cividale del Friuli|Circa 25 minuti.|Cividale",
               "alloggio|Hotel a Cividale||Cividale",
               "attivita|Tempietto longobardo e Ponte del Diavolo|Patrimonio UNESCO.|Cividale"
             ]
@@ -1197,7 +1226,7 @@
           {
             "t": "Aquileia e Grado",
             "a": [
-              "transfer|Trasferimento ad Aquileia||Aquileia",
+              "transfer|Trasferimento ad Aquileia|Circa 45 minuti, poi 15 minuti fino a Grado.|Aquileia",
               "attivita|Basilica di Aquileia e mosaici paleocristiani||Aquileia",
               "alloggio|Hotel a Grado||Grado"
             ]
@@ -1215,6 +1244,10 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Vendemmia a settembre; cantine su prenotazione.",
+          "Serve l'auto: i mezzi pubblici sono pochi."
         ]
       },
       {
@@ -1255,7 +1288,7 @@
           {
             "t": "Bled",
             "a": [
-              "transfer|Trasferimento a Bled||Bled",
+              "transfer|Trasferimento a Bled|Circa 45 minuti.|Bled",
               "alloggio|Hotel sul lago||Bled",
               "attivita|Isola di Bled in pletna e castello|Con la torta alla crema.|Bled",
               "attivita|Gola di Vintgar||Bled"
@@ -1264,7 +1297,7 @@
           {
             "t": "Pirano",
             "a": [
-              "transfer|Trasferimento a Pirano||Pirano",
+              "transfer|Trasferimento a Pirano|Circa 2 ore.|Pirano",
               "alloggio|Hotel a Pirano||Pirano",
               "attivita|Piazza Tartini e mura veneziane||Pirano"
             ]
@@ -1272,9 +1305,13 @@
           {
             "t": "Rientro",
             "a": [
-              "transfer|Rientro via Trieste||"
+              "transfer|Rientro via Trieste|Circa 45 minuti fino a Trieste.|"
             ]
           }
+        ],
+        "notes": [
+          "Slovenia: bollino autostradale elettronico obbligatorio; chiedere al noleggio il permesso per l'estero.",
+          "Gola di Vintgar aperta circa da aprile a novembre, con biglietto a orario (verificare)."
         ]
       }
     ]
@@ -1551,7 +1588,7 @@
           {
             "t": "Parma",
             "a": [
-              "treno|Treno per Parma||Parma",
+              "treno|Treno per Parma|Treno di circa 30 minuti.|Parma",
               "alloggio|Hotel a Parma||Parma",
               "attivita|Caseificio di Parmigiano Reggiano al mattino|Si vede nascere la forma.|Parma",
               "attivita|Duomo, Battistero e Teatro Farnese||Parma"
@@ -1570,6 +1607,10 @@
               "treno|Rientro in treno||"
             ]
           }
+        ],
+        "notes": [
+          "Caseifici: la lavorazione si vede solo al mattino presto, su prenotazione.",
+          "Langhirano e Torrechiara si raggiungono in auto (circa 40 minuti da Parma)."
         ]
       },
       {
@@ -1598,7 +1639,7 @@
           {
             "t": "Ravenna",
             "a": [
-              "treno|Treno per Ravenna||Ravenna",
+              "treno|Treno per Ravenna|Treno di circa 1 ora (diretto o via Ferrara).|Ravenna",
               "alloggio|Hotel a Ravenna||Ravenna",
               "attivita|San Vitale e Mausoleo di Galla Placidia|I mosaici bizantini UNESCO.|Ravenna"
             ]
@@ -1616,6 +1657,10 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Mosaici di Ravenna: biglietto cumulativo per più monumenti.",
+          "Periodo migliore aprile-giugno e settembre-ottobre; agosto caldo e affollato."
         ]
       },
       {
@@ -1659,7 +1704,7 @@
           {
             "t": "Motor Valley",
             "a": [
-              "transfer|Trasferimento verso Modena||Maranello",
+              "transfer|Trasferimento verso Modena|Circa 2 ore.|Maranello",
               "attivita|Museo Ferrari di Maranello||Maranello",
               "attivita|Museo Lamborghini o Museo Enzo Ferrari||Modena",
               "alloggio|Hotel a Modena||Modena"
@@ -1671,6 +1716,10 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Riviera e parchi divertimento aperti circa da giugno a settembre.",
+          "Musei Ferrari e Lamborghini: prenotare i tour della fabbrica (posti limitati)."
         ]
       }
     ]

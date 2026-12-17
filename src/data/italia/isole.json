@@ -358,7 +358,7 @@
             "a": [
               "attivita|Duomo di Monreale|Mosaici d'oro arabo-normanni.|Monreale",
               "attivita|Cefalù e il Duomo sul mare||Cefalù",
-              "transfer|Trasferimento ad Agrigento||Agrigento",
+              "transfer|Trasferimento ad Agrigento|Palermo-Monreale-Cefalù-Agrigento: circa 4 ore di strada in tutto, giornata lunga.|Agrigento",
               "alloggio|Hotel vicino alla Valle dei Templi||Agrigento"
             ]
           },
@@ -367,7 +367,7 @@
             "a": [
               "attivita|Valle dei Templi al mattino||Agrigento",
               "attivita|Scala dei Turchi||Realmonte",
-              "transfer|Trasferimento a Ragusa||Ragusa",
+              "transfer|Trasferimento a Ragusa|Circa 2 ore e 15 minuti.|Ragusa",
               "alloggio|Hotel a Ragusa Ibla||Ragusa"
             ]
           },
@@ -381,7 +381,7 @@
           {
             "t": "Siracusa",
             "a": [
-              "transfer|Trasferimento a Siracusa||Siracusa",
+              "transfer|Trasferimento a Siracusa|Circa 1 ora e mezza.|Siracusa",
               "alloggio|Hotel a Ortigia||Siracusa",
               "attivita|Parco della Neapolis e Orecchio di Dionisio||Siracusa",
               "attivita|Ortigia e Duomo||Siracusa"
@@ -390,7 +390,7 @@
           {
             "t": "Taormina",
             "a": [
-              "transfer|Trasferimento a Taormina||Taormina",
+              "transfer|Trasferimento a Taormina|Circa 1 ora e 45 minuti.|Taormina",
               "alloggio|Hotel a Taormina||Taormina",
               "attivita|Teatro Antico e corso Umberto||Taormina"
             ]
@@ -405,9 +405,14 @@
           {
             "t": "Rientro",
             "a": [
-              "transfer|Rientro da Catania||"
+              "transfer|Rientro da Catania|Circa 1 ora fino all'aeroporto di Catania.|"
             ]
           }
+        ],
+        "notes": [
+          "Arrivo a Palermo e partenza da Catania: auto con riconsegna in altra città (supplemento).",
+          "Escursioni sull'Etna secondo l'attività del vulcano.",
+          "Periodo migliore aprile-giugno e settembre-ottobre; agosto caldo e affollato."
         ]
       },
       {
@@ -427,7 +432,7 @@
           {
             "t": "Taormina",
             "a": [
-              "transfer|Trasferimento a Taormina||Taormina",
+              "transfer|Trasferimento a Taormina|Circa 1 ora.|Taormina",
               "alloggio|Hotel a Taormina||Taormina",
               "attivita|Teatro Antico||Taormina"
             ]
@@ -442,8 +447,8 @@
             "t": "Etna e Milazzo",
             "a": [
               "attivita|Crateri Silvestri e funivia dell'Etna||Etna",
-              "transfer|Trasferimento a Milazzo||Milazzo",
-              "traghetto|Aliscafo per Lipari||Lipari",
+              "transfer|Trasferimento a Milazzo|Circa 2 ore.|Milazzo",
+              "traghetto|Aliscafo per Lipari|Aliscafo di circa 1 ora.|Lipari",
               "alloggio|Hotel a Lipari||Lipari"
             ]
           },
@@ -457,7 +462,7 @@
           {
             "t": "Salina",
             "a": [
-              "traghetto|Aliscafo per Salina||Salina",
+              "traghetto|Aliscafo per Salina|Aliscafo di circa 25 minuti.|Salina",
               "alloggio|Hotel a Salina||Salina",
               "attivita|Pollara e malvasia||Salina"
             ]
@@ -471,9 +476,14 @@
           {
             "t": "Rientro",
             "a": [
-              "traghetto|Aliscafo per Milazzo e rientro da Catania||"
+              "traghetto|Aliscafo per Milazzo e rientro da Catania|Aliscafo per Milazzo (circa 1 ora e mezza) e circa 2 ore fino all'aeroporto di Catania.|"
             ]
           }
+        ],
+        "notes": [
+          "Barche e aliscafi frequenti solo da giugno a settembre; fuori stagione orari ridotti (verificare).",
+          "Stromboli: salita al cratere solo con guida e secondo le ordinanze; l'escursione in barca la sera è sempre possibile con mare buono.",
+          "Mare buono da giugno a settembre; aliscafi cancellati con il mare mosso."
         ]
       },
       {
@@ -499,7 +509,7 @@
           {
             "t": "Erice e Trapani",
             "a": [
-              "transfer|Trasferimento a Trapani||Trapani",
+              "transfer|Trasferimento a Trapani|Circa 1 ora e 15 minuti.|Trapani",
               "attivita|Erice e i dolci di genovesi||Erice",
               "alloggio|Hotel a Trapani||Trapani"
             ]
@@ -508,7 +518,7 @@
             "t": "Saline e Favignana",
             "a": [
               "attivita|Saline di Marsala al tramonto e Mozia||Marsala",
-              "traghetto|Aliscafo per Favignana||Favignana",
+              "traghetto|Aliscafo per Favignana|Aliscafo di circa 30 minuti da Trapani.|Favignana",
               "alloggio|Hotel a Favignana||Favignana"
             ]
           },
@@ -530,6 +540,10 @@
               "traghetto|Aliscafo per Trapani e rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Barche e aliscafi frequenti solo da giugno a settembre; fuori stagione orari ridotti (verificare).",
+          "A Favignana ci si muove in bici: auto non necessaria."
         ]
       }
     ]
@@ -838,7 +852,7 @@
           {
             "t": "Costa Smeralda",
             "a": [
-              "transfer|Trasferimento in Costa Smeralda||Costa Smeralda",
+              "transfer|Trasferimento in Costa Smeralda|Circa 30 minuti.|Costa Smeralda",
               "alloggio|Hotel in Costa Smeralda||Costa Smeralda",
               "attivita|Spiaggia del Principe||Costa Smeralda"
             ]
@@ -858,7 +872,7 @@
           {
             "t": "La Maddalena",
             "a": [
-              "traghetto|Traghetto per La Maddalena||La Maddalena",
+              "traghetto|Traghetto per La Maddalena|Circa 45 minuti fino a Palau, poi traghetto di 20 minuti.|La Maddalena",
               "alloggio|Hotel a La Maddalena||La Maddalena",
               "attivita|Caprera e la casa di Garibaldi||Caprera"
             ]
@@ -872,7 +886,7 @@
           {
             "t": "Santa Teresa",
             "a": [
-              "transfer|Trasferimento a Santa Teresa Gallura||Santa Teresa",
+              "transfer|Trasferimento a Santa Teresa Gallura|Traghetto per Palau e circa 30 minuti.|Santa Teresa",
               "alloggio|Hotel a Santa Teresa||Santa Teresa",
               "attivita|Capo Testa e Valle della Luna||Santa Teresa"
             ]
@@ -880,9 +894,13 @@
           {
             "t": "Rientro",
             "a": [
-              "transfer|Rientro da Olbia||"
+              "transfer|Rientro da Olbia|Circa 1 ora fino all'aeroporto di Olbia.|"
             ]
           }
+        ],
+        "notes": [
+          "Spiaggia Rosa di Budelli visibile solo dalla barca: sbarco vietato.",
+          "Mare da giugno a settembre; traghetti e hotel da prenotare presto per agosto."
         ]
       },
       {
@@ -894,7 +912,7 @@
           {
             "t": "Cala Gonone",
             "a": [
-              "transfer|Arrivo a Olbia e trasferimento a Cala Gonone||Cala Gonone",
+              "transfer|Arrivo a Olbia e trasferimento a Cala Gonone|Circa 1 ora e mezza da Olbia.|Cala Gonone",
               "alloggio|Hotel a Cala Gonone||Cala Gonone",
               "attivita|Lungomare e acquario||Cala Gonone"
             ]
@@ -936,9 +954,14 @@
           {
             "t": "Rientro",
             "a": [
-              "transfer|Rientro da Olbia||"
+              "transfer|Rientro da Olbia|Circa 1 ora e 45 minuti fino all'aeroporto di Olbia.|"
             ]
           }
+        ],
+        "notes": [
+          "Cala Goloritzé: accesso a numero chiuso e a pagamento in estate, prenotare (verificare).",
+          "Barche nel Golfo di Orosei circa da aprile a ottobre.",
+          "Su Gorropu: escursione impegnativa, meglio con guida."
         ]
       },
       {
@@ -965,7 +988,7 @@
           {
             "t": "Villasimius o Chia",
             "a": [
-              "transfer|Trasferimento al mare||Chia",
+              "transfer|Trasferimento al mare|Circa 1 ora per Chia (45 minuti per Villasimius).|Chia",
               "alloggio|Resort sul mare||Chia",
               "attivita|Spiaggia di Su Giudeu||Chia"
             ]
@@ -991,7 +1014,7 @@
           {
             "t": "Barumini",
             "a": [
-              "transfer|Trasferimento a Barumini||Barumini",
+              "transfer|Trasferimento a Barumini|Circa 1 ora e mezza.|Barumini",
               "attivita|Su Nuraxi di Barumini UNESCO||Barumini",
               "alloggio|Agriturismo nella Marmilla||Barumini"
             ]
@@ -999,9 +1022,13 @@
           {
             "t": "Rientro",
             "a": [
-              "transfer|Rientro da Cagliari||"
+              "transfer|Rientro da Cagliari|Circa 1 ora fino a Cagliari.|"
             ]
           }
+        ],
+        "notes": [
+          "Mare da giugno a settembre; fenicotteri presenti quasi tutto l'anno.",
+          "Serve l'auto: i mezzi pubblici sono pochi."
         ]
       }
     ]

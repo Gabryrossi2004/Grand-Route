@@ -74,7 +74,7 @@
           {
             "t": "Arrival in Maun",
             "a": [
-              "volo|Flight to Maun via Johannesburg||",
+              "volo|Flight to Maun via Johannesburg|Overnight flight connecting in Johannesburg (or via Addis Ababa, Doha, Dubai), then a regional flight to Maun: leave the evening before, arrive early afternoon.|",
               "alloggio|Lodge in Maun||Maun",
               "attivita|Scenic flight over the delta (optional)||Maun"
             ]
@@ -82,7 +82,7 @@
           {
             "t": "Okavango",
             "a": [
-              "volo|Transfer to the Okavango||Okavango",
+              "volo|Transfer to the Okavango|Light aircraft of about 30-45 minutes.|Okavango",
               "alloggio|Camp in the delta||Okavango",
               "attivita|Mokoro at sunset|Traditional canoe through the channels.|Okavango"
             ]
@@ -102,7 +102,7 @@
           {
             "t": "Moremi",
             "a": [
-              "volo|Transfer to Moremi||Moremi",
+              "volo|Transfer to Moremi|Light aircraft of about 30-45 minutes.|Moremi",
               "alloggio|Camp in Moremi or Linyanti||Moremi",
               "attivita|Game drive||Moremi"
             ]
@@ -122,7 +122,7 @@
           {
             "t": "Chobe",
             "a": [
-              "volo|Transfer to Chobe||Chobe",
+              "volo|Transfer to Chobe|Light aircraft of about 1 hour to Kasane.|Chobe",
               "alloggio|Lodge in Kasane||Chobe",
               "attivita|Chobe river cruise with elephants||Chobe"
             ]
@@ -136,11 +136,17 @@
           {
             "t": "Victoria Falls",
             "a": [
-              "transfer|Transfer to Victoria Falls||Victoria Falls",
+              "transfer|Transfer to Victoria Falls|About 1.5 hours including the Kazungula border; afternoon flight.|Victoria Falls",
               "attivita|Visit to the falls||Victoria Falls",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Flight from Victoria Falls via Johannesburg, overnight; arriving in Italy the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "Best wildlife season: dry, June-October; November-March is the green season, hotter and wetter, with lower prices.",
+          "Flooded delta and mokoro best June-August.",
+          "Light aircraft between camps: soft bags, about 20 kg per person including hand luggage.",
+          "Malaria prophylaxis to discuss with a doctor."
         ]
       },
       {
@@ -152,7 +158,7 @@
           {
             "t": "Arrival in Victoria Falls",
             "a": [
-              "volo|Flight to Victoria Falls||",
+              "volo|Flight to Victoria Falls|Overnight flight connecting in Johannesburg (or via Addis Ababa, Doha, Dubai), then a regional flight to Victoria Falls: leave the evening before, arrive early afternoon.|",
               "alloggio|Hotel at the falls||Victoria Falls",
               "attivita|Sunset cruise on the Zambezi||Victoria Falls"
             ]
@@ -166,7 +172,7 @@
           {
             "t": "Chobe",
             "a": [
-              "transfer|Transfer to Chobe||Chobe",
+              "transfer|Transfer to Chobe|About 1.5 hours including the Kazungula border.|Chobe",
               "alloggio|Lodge on the Chobe||Chobe",
               "attivita|River cruise||Chobe"
             ]
@@ -187,9 +193,15 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Flight from Kasane via Johannesburg, overnight; arriving in Italy the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "Best wildlife season: dry, June-October; November-March is the green season, hotter and wetter, with lower prices.",
+          "Falls fullest February-May; less spray and better views August-December.",
+          "KAZA Univisa (Zambia and Zimbabwe, day trips into Botswana): check availability and current rules.",
+          "Malaria prophylaxis to discuss with a doctor."
         ]
       },
       {
@@ -201,14 +213,14 @@
           {
             "t": "Arrival in Maun",
             "a": [
-              "volo|Flight to Maun||",
+              "volo|Flight to Maun|Overnight flight connecting in Johannesburg (or via Addis Ababa, Doha, Dubai), then a regional flight to Maun: leave the evening before, arrive early afternoon.|",
               "alloggio|Lodge in Maun||Maun"
             ]
           },
           {
             "t": "Makgadikgadi",
             "a": [
-              "transfer|Transfer to Makgadikgadi||Makgadikgadi",
+              "transfer|Transfer to Makgadikgadi|About 2-3 hours by road or light aircraft.|Makgadikgadi",
               "alloggio|Camp on the pans||Makgadikgadi",
               "attivita|Meerkats||Makgadikgadi"
             ]
@@ -222,7 +234,7 @@
           {
             "t": "Central Kalahari",
             "a": [
-              "volo|Transfer to the Central Kalahari||Central Kalahari",
+              "volo|Transfer to the Central Kalahari|Light aircraft of about 1 hour.|Central Kalahari",
               "alloggio|Camp in the Kalahari||Central Kalahari",
               "attivita|Black-maned lions||Central Kalahari"
             ]
@@ -236,7 +248,7 @@
           {
             "t": "Okavango",
             "a": [
-              "volo|Transfer to the Okavango||Okavango",
+              "volo|Transfer to the Okavango|Light aircraft of about 1 hour.|Okavango",
               "alloggio|Camp in the delta||Okavango",
               "attivita|Mokoro||Okavango"
             ]
@@ -257,9 +269,14 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Light aircraft to Maun, then flight via Johannesburg overnight; arriving in Italy the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "Pans and quad bikes only when dry (roughly May-October); Central Kalahari best December-April: choose the dates by priority.",
+          "Light aircraft between camps: soft bags, about 20 kg per person including hand luggage.",
+          "Malaria prophylaxis to discuss with a doctor."
         ]
       }
     ],
@@ -349,7 +366,7 @@
           {
             "t": "Arrival in Livingstone",
             "a": [
-              "volo|Flight to Livingstone||",
+              "volo|Flight to Livingstone|Overnight flight connecting in Johannesburg (or via Addis Ababa, Doha, Dubai), then a regional flight to Livingstone: leave the evening before, arrive early afternoon.|",
               "alloggio|Lodge on the Zambezi||Livingstone",
               "attivita|Sunset cruise||Livingstone"
             ]
@@ -357,13 +374,13 @@
           {
             "t": "Livingstone",
             "a": [
-              "attivita|Victoria Falls and Devil's Pool (seasonal)||Livingstone"
+              "attivita|Victoria Falls and Devil's Pool (seasonal)|Devil's Pool only at low water, roughly mid-August to December (to be checked).|Livingstone"
             ]
           },
           {
             "t": "South Luangwa",
             "a": [
-              "volo|Transfer to South Luangwa||South Luangwa",
+              "volo|Transfer to South Luangwa|Flight to Mfuwe via Lusaka: half a day.|South Luangwa",
               "alloggio|Camp on the Luangwa River||South Luangwa",
               "attivita|Night drive|Leopards at night.|South Luangwa"
             ]
@@ -389,7 +406,7 @@
           {
             "t": "Lower Zambezi",
             "a": [
-              "volo|Transfer to the Lower Zambezi||Lower Zambezi",
+              "volo|Transfer to the Lower Zambezi|Mfuwe-Lusaka flight and light aircraft to the park airstrip: half a day.|Lower Zambezi",
               "alloggio|Camp on the Zambezi||Lower Zambezi",
               "attivita|Canoeing among hippos and elephants||Lower Zambezi"
             ]
@@ -410,9 +427,15 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Light aircraft to Lusaka and overnight connection; arriving in Italy the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "Best wildlife season: dry, June-October; November-March is the green season, hotter and wetter, with lower prices.",
+          "Many seasonal camps close from November to April.",
+          "Visa: exemption for Italians to be checked.",
+          "Malaria prophylaxis to discuss with a doctor."
         ]
       },
       {
@@ -424,14 +447,14 @@
           {
             "t": "Arrival in Lusaka",
             "a": [
-              "volo|Flight to Lusaka||",
+              "volo|Flight to Lusaka|Overnight flight (direct or with a connection): leave the evening before, arrive in the morning.|",
               "alloggio|Hotel in Lusaka||Lusaka"
             ]
           },
           {
             "t": "South Luangwa",
             "a": [
-              "volo|Transfer to South Luangwa||South Luangwa",
+              "volo|Transfer to South Luangwa|Flight of about 1 hour 15 minutes to Mfuwe, then transfer to camp.|South Luangwa",
               "alloggio|Seasonal camp||South Luangwa",
               "attivita|Game drive||South Luangwa"
             ]
@@ -470,9 +493,14 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Mfuwe-Lusaka flight and overnight connection; arriving in Italy the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "Camp-to-camp walking safaris only in the dry season, roughly June-October.",
+          "Minimum age for walking safaris usually 12-16 (to be checked).",
+          "Malaria prophylaxis to discuss with a doctor."
         ]
       },
       {
@@ -484,7 +512,7 @@
           {
             "t": "Arrival in Livingstone",
             "a": [
-              "volo|Flight to Livingstone||",
+              "volo|Flight to Livingstone|Overnight flight connecting in Johannesburg (or via Addis Ababa, Doha, Dubai), then a regional flight to Livingstone: leave the evening before, arrive early afternoon.|",
               "alloggio|Lodge||Livingstone",
               "attivita|Sunset cruise||Livingstone"
             ]
@@ -498,13 +526,13 @@
           {
             "t": "Livingstone",
             "a": [
-              "attivita|Rafting or helicopter||Livingstone"
+              "attivita|Rafting or helicopter|Rafting best at low water, roughly August-December.|Livingstone"
             ]
           },
           {
             "t": "Lower Zambezi",
             "a": [
-              "volo|Transfer to the Lower Zambezi||Lower Zambezi",
+              "volo|Transfer to the Lower Zambezi|Flight via Lusaka or charter: half a day.|Lower Zambezi",
               "alloggio|Camp on the river||Lower Zambezi",
               "attivita|Canoeing||Lower Zambezi"
             ]
@@ -525,9 +553,14 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Light aircraft to Lusaka and overnight connection; arriving in Italy the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "Best wildlife season: dry, June-October; November-March is the green season, hotter and wetter, with lower prices.",
+          "Lower Zambezi: camps open roughly April-November.",
+          "Malaria prophylaxis to discuss with a doctor."
         ]
       }
     ],
@@ -618,7 +651,7 @@
           {
             "t": "Arrival in Victoria Falls",
             "a": [
-              "volo|Flight to Victoria Falls||",
+              "volo|Flight to Victoria Falls|Overnight flight connecting in Johannesburg (or via Addis Ababa, Doha, Dubai), then a regional flight to Victoria Falls: leave the evening before, arrive early afternoon.|",
               "alloggio|Hotel at the falls||Victoria Falls",
               "attivita|Sunset cruise||Victoria Falls"
             ]
@@ -632,7 +665,7 @@
           {
             "t": "Hwange",
             "a": [
-              "transfer|Transfer to Hwange||Hwange",
+              "transfer|Transfer to Hwange|About 2.5 hours.|Hwange",
               "alloggio|Lodge in Hwange||Hwange",
               "attivita|Waterhole||Hwange"
             ]
@@ -652,10 +685,15 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 2.5 hours to Victoria Falls airport.|",
+              "volo|Return flight to Italy|Regional flight and overnight flight to Italy; arriving the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "Hwange best August-October, with wildlife at the waterholes.",
+          "KAZA Univisa (Zambia and Zimbabwe, day trips into Botswana): check availability and current rules.",
+          "Malaria prophylaxis to discuss with a doctor."
         ]
       },
       {
@@ -667,7 +705,7 @@
           {
             "t": "Arrival in Victoria Falls",
             "a": [
-              "volo|Flight to Victoria Falls||",
+              "volo|Flight to Victoria Falls|Overnight flight connecting in Johannesburg (or via Addis Ababa, Doha, Dubai), then a regional flight to Victoria Falls: leave the evening before, arrive early afternoon.|",
               "alloggio|Hotel||Victoria Falls",
               "attivita|Sunset cruise||Victoria Falls"
             ]
@@ -681,7 +719,7 @@
           {
             "t": "Hwange",
             "a": [
-              "transfer|Transfer to Hwange||Hwange",
+              "transfer|Transfer to Hwange|About 2.5 hours.|Hwange",
               "alloggio|Lodge||Hwange",
               "attivita|Elephants||Hwange"
             ]
@@ -701,7 +739,7 @@
           {
             "t": "Mana Pools",
             "a": [
-              "volo|Transfer to Mana Pools||Mana Pools",
+              "volo|Transfer to Mana Pools|Charter flight of about 2 hours.|Mana Pools",
               "alloggio|Camp in Mana Pools||Mana Pools",
               "attivita|Canoeing on the Zambezi||Mana Pools"
             ]
@@ -721,7 +759,7 @@
           {
             "t": "Harare",
             "a": [
-              "volo|Transfer to Harare||Harare",
+              "volo|Transfer to Harare|Charter flight of about 1 hour.|Harare",
               "alloggio|Hotel in Harare||Harare"
             ]
           },
@@ -729,9 +767,14 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Regional flight and overnight flight to Italy; arriving the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "Mana Pools open roughly April-November; elephants standing for pods mainly in October-November.",
+          "KAZA Univisa (Zambia and Zimbabwe, day trips into Botswana): check availability and current rules.",
+          "Malaria prophylaxis to discuss with a doctor."
         ]
       },
       {
@@ -743,14 +786,14 @@
           {
             "t": "Arrival in Harare",
             "a": [
-              "volo|Flight to Harare||",
+              "volo|Flight to Harare|Overnight flight connecting in Johannesburg (or via Addis Ababa, Doha, Dubai), then a regional flight to Harare: leave the evening before, arrive early afternoon.|",
               "alloggio|Hotel||Harare"
             ]
           },
           {
             "t": "Lake Kariba",
             "a": [
-              "volo|Transfer to Lake Kariba||Lake Kariba",
+              "volo|Transfer to Lake Kariba|Charter flight of about 1 hour (about 5 hours by road).|Lake Kariba",
               "alloggio|Lodge on the lake||Lake Kariba",
               "attivita|Sunset on the lake||Lake Kariba"
             ]
@@ -764,7 +807,7 @@
           {
             "t": "Mana Pools",
             "a": [
-              "volo|Transfer to Mana Pools||Mana Pools",
+              "volo|Transfer to Mana Pools|Charter flight of about 30-45 minutes.|Mana Pools",
               "alloggio|Camp||Mana Pools",
               "attivita|Game drive||Mana Pools"
             ]
@@ -791,9 +834,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Charter flight to Harare and overnight connection; arriving in Italy the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "Mana Pools open roughly April-November.",
+          "Malaria prophylaxis to discuss with a doctor."
         ]
       }
     ],
@@ -868,14 +915,14 @@
           {
             "t": "Arrival in Lilongwe",
             "a": [
-              "volo|Flight to Lilongwe||",
+              "volo|Flight to Lilongwe|Flight with a connection (via Addis Ababa, Nairobi or Johannesburg), often overnight: leave the evening before.|",
               "alloggio|Hotel||Lilongwe"
             ]
           },
           {
             "t": "Liwonde",
             "a": [
-              "transfer|Transfer to Liwonde||Liwonde",
+              "transfer|Transfer to Liwonde|About 4 hours.|Liwonde",
               "alloggio|Lodge on the Shire River||Liwonde",
               "attivita|Boat trip among hippos and elephants||Liwonde"
             ]
@@ -889,7 +936,7 @@
           {
             "t": "Cape Maclear",
             "a": [
-              "transfer|Transfer to Cape Maclear||Cape Maclear",
+              "transfer|Transfer to Cape Maclear|About 3 hours.|Cape Maclear",
               "alloggio|Lodge on Lake Malawi||Cape Maclear",
               "attivita|Beach||Cape Maclear"
             ]
@@ -909,7 +956,7 @@
           {
             "t": "Mumbo",
             "a": [
-              "traghetto|Transfer to Mumbo||Mumbo",
+              "traghetto|Transfer to Mumbo|Boat of about 45 minutes.|Mumbo",
               "alloggio|Island eco-camp||Mumbo",
               "attivita|Desert island||Mumbo"
             ]
@@ -923,22 +970,28 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|Boat and about 4.5 hours to Lilongwe airport.|",
+              "volo|Return flight to Italy|Regional flight and overnight flight to Italy; arriving the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season May-October; wildlife best August-October.",
+          "Visa: exemption for Italians to be checked.",
+          "Lake: bilharzia risk near shore and reeds, ask the lodge.",
+          "Malaria prophylaxis to discuss with a doctor."
         ]
       },
       {
         "title": "Zambia and Malawi",
         "days": 11,
-        "route": "South Luangwa (4) → Lilongwe → Lake Malawi (5)",
+        "route": "South Luangwa (4) → Lilongwe (1) → Lake Malawi (5)",
         "description": "Safari and lake.",
         "plan": [
           {
             "t": "Arrival in South Luangwa",
             "a": [
-              "volo|Flight to Mfuwe via Lusaka||",
+              "volo|Flight to Mfuwe via Lusaka|Overnight flight connecting in Johannesburg (or via Addis Ababa, Doha, Dubai), then a regional flight to Mfuwe via Lusaka: leave the evening before, arrive early afternoon.|",
               "alloggio|Camp in the park||South Luangwa",
               "attivita|Game drive||South Luangwa"
             ]
@@ -964,7 +1017,7 @@
           {
             "t": "Lilongwe",
             "a": [
-              "transfer|Transfer to Lilongwe||Lilongwe",
+              "transfer|Transfer to Lilongwe|About 5 hours including the Mchinji border.|Lilongwe",
               "alloggio|Hotel||Lilongwe",
               "attivita|Mchinji border crossing||Lilongwe"
             ]
@@ -972,7 +1025,7 @@
           {
             "t": "Lake Malawi",
             "a": [
-              "transfer|Transfer to Lake Malawi||Lake Malawi",
+              "transfer|Transfer to Lake Malawi|About 4 hours to Cape Maclear (2.5 hours to Senga Bay).|Lake Malawi",
               "alloggio|Lodge on the lake||Lake Malawi",
               "attivita|Beach||Lake Malawi"
             ]
@@ -1004,10 +1057,15 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 4 hours to Lilongwe airport.|",
+              "volo|Return flight to Italy|Regional flight and overnight flight to Italy; arriving the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "Best wildlife season: dry, June-October; November-March is the green season, hotter and wetter, with lower prices.",
+          "Zambia and Malawi visas: exemptions for Italians to be checked.",
+          "Malaria prophylaxis to discuss with a doctor."
         ]
       },
       {
@@ -1019,14 +1077,14 @@
           {
             "t": "Arrival in Lilongwe",
             "a": [
-              "volo|Flight to Lilongwe||",
+              "volo|Flight to Lilongwe|Flight with a connection (via Addis Ababa, Nairobi or Johannesburg), often overnight: leave the evening before.|",
               "alloggio|Hotel||Lilongwe"
             ]
           },
           {
             "t": "Majete",
             "a": [
-              "transfer|Transfer to Majete||Majete",
+              "transfer|Transfer to Majete|About 6 hours (alternatively fly to Blantyre and drive 1.5 hours).|Majete",
               "alloggio|Lodge in Majete||Majete",
               "attivita|Game drive||Majete"
             ]
@@ -1046,7 +1104,7 @@
           {
             "t": "Lake Malawi",
             "a": [
-              "transfer|Transfer to Lake Malawi||Lake Malawi",
+              "transfer|Transfer to Lake Malawi|About 5 hours.|Lake Malawi",
               "alloggio|Family lodge||Lake Malawi",
               "attivita|Beach||Lake Malawi"
             ]
@@ -1066,10 +1124,15 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 4 hours to Lilongwe airport.|",
+              "volo|Return flight to Italy|Regional flight and overnight flight to Italy; arriving the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season May-October.",
+          "Minimum age for game drives: check with the lodge.",
+          "Malaria prophylaxis to discuss with a doctor."
         ]
       }
     ],
@@ -1107,14 +1170,14 @@
           {
             "t": "Arrival in Johannesburg",
             "a": [
-              "volo|Flight to Johannesburg||",
+              "volo|Flight to Johannesburg|Overnight flight (direct or with a connection): leave the evening before, arrive in the morning.|",
               "alloggio|Hotel||Johannesburg"
             ]
           },
           {
             "t": "Kruger",
             "a": [
-              "volo|Transfer to Kruger||Kruger",
+              "volo|Transfer to Kruger|Flight of about 1 hour to a Kruger airport (or about 5 hours by road).|Kruger",
               "alloggio|Lodge in Sabi Sand||Kruger",
               "attivita|Game drive||Kruger"
             ]
@@ -1134,7 +1197,7 @@
           {
             "t": "Vilanculos",
             "a": [
-              "volo|Transfer to Vilanculos||Vilanculos",
+              "volo|Transfer to Vilanculos|Flight to Vilanculos via Johannesburg: half a day.|Vilanculos",
               "alloggio|Resort in Vilanculos||Vilanculos",
               "attivita|Beach||Vilanculos"
             ]
@@ -1142,7 +1205,7 @@
           {
             "t": "Bazaruto",
             "a": [
-              "traghetto|Bazaruto Archipelago|Dunes and snorkelling at Two Mile Reef.|Bazaruto"
+              "traghetto|Bazaruto Archipelago|Boat of about 45 minutes.|Bazaruto"
             ]
           },
           {
@@ -1173,9 +1236,14 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Regional flight and overnight flight to Italy; arriving the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "Best beach season May-November; cyclones possible January-March.",
+          "Mozambique visa: exemption for Italians for short stays (to be checked).",
+          "Malaria prophylaxis to discuss with a doctor."
         ]
       },
       {
@@ -1187,14 +1255,14 @@
           {
             "t": "Arrival in Nampula",
             "a": [
-              "volo|Flight to Nampula||",
+              "volo|Flight to Nampula|Flight with a connection (via Johannesburg, Addis Ababa or Nairobi) and domestic flight: a travel day.|",
               "alloggio|Hotel||Nampula"
             ]
           },
           {
             "t": "Ilha de Moçambique",
             "a": [
-              "transfer|Transfer to Ilha de Moçambique||Ilha de Moçambique",
+              "transfer|Transfer to Ilha de Moçambique|About 3 hours.|Ilha de Moçambique",
               "alloggio|Hotel in the stone town||Ilha de Moçambique",
               "attivita|UNESCO stone town||Ilha de Moçambique"
             ]
@@ -1214,7 +1282,7 @@
           {
             "t": "Nacala",
             "a": [
-              "transfer|Transfer to Nacala||Nacala",
+              "transfer|Transfer to Nacala|About 3 hours.|Nacala",
               "alloggio|Seafront lodge||Nacala",
               "attivita|Snorkelling||Nacala"
             ]
@@ -1228,10 +1296,15 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 3 hours to Nampula airport (or the few flights from Nacala).|",
+              "volo|Return flight to Italy|Regional flight and overnight flight to Italy; arriving the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "Check the Italian travel advisory before selling.",
+          "Northern districts of Nampula province near Cabo Delgado to be avoided.",
+          "Mozambique visa: exemption for Italians for short stays (to be checked)."
         ]
       },
       {
@@ -1301,6 +1374,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "DO NOT OFFER for now: Cabo Delgado province (Pemba, Ibo, Quirimbas) is advised against by the Italian travel advisory due to terrorism (to be checked).",
+          "Safe alternative: Bazaruto or Ilha de Moçambique."
         ]
       }
     ],
@@ -1410,14 +1487,14 @@
           {
             "t": "Underberg",
             "a": [
-              "transfer|Arrival in Underberg from Durban||Underberg",
+              "transfer|Arrival in Underberg from Durban|About 3 hours from Durban.|Underberg",
               "alloggio|Lodge||Underberg"
             ]
           },
           {
             "t": "Sani Pass",
             "a": [
-              "transfer|Sani Pass by 4x4||Sani Pass",
+              "transfer|Sani Pass by 4x4|4x4 with driver only; border at the top of the pass, passport needed.|Sani Pass",
               "attivita|Highest pub in Africa||Sani Pass",
               "alloggio|Lodge in Lesotho||Lesotho"
             ]
@@ -1431,9 +1508,13 @@
           {
             "t": "Return",
             "a": [
-              "transfer|Return to Durban||"
+              "transfer|Return to Durban|About 4 hours to Durban.|"
             ]
           }
+        ],
+        "notes": [
+          "Extension to a South Africa trip, not a stand-alone trip.",
+          "Winter (June-August) is cold, snow possible on the pass."
         ]
       },
       {
@@ -1445,14 +1526,14 @@
           {
             "t": "Arrival in Maseru",
             "a": [
-              "volo|Flight to Maseru via Johannesburg||",
+              "volo|Flight to Maseru via Johannesburg|Overnight flight to Johannesburg, then a flight of about 1 hour to Maseru.|",
               "alloggio|Hotel||Maseru"
             ]
           },
           {
             "t": "Malealea",
             "a": [
-              "transfer|Transfer to Malealea||Malealea",
+              "transfer|Transfer to Malealea|About 2 hours.|Malealea",
               "alloggio|Lodge in Malealea||Malealea",
               "attivita|Basotho ponies||Malealea"
             ]
@@ -1472,7 +1553,7 @@
           {
             "t": "Semonkong",
             "a": [
-              "transfer|Transfer to Semonkong||Semonkong",
+              "transfer|Transfer to Semonkong|About 3-4 hours on mountain roads.|Semonkong",
               "alloggio|Lodge||Semonkong",
               "attivita|Maletsunyane Falls||Semonkong"
             ]
@@ -1480,16 +1561,20 @@
           {
             "t": "Semonkong",
             "a": [
-              "attivita|Abseiling||Semonkong"
+              "attivita|Abseiling|Abseil: check whether it is running.|Semonkong"
             ]
           },
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 2.5 hours to Maseru.|",
+              "volo|Return flight to Italy|Regional flight and overnight flight to Italy; arriving the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "Best September-May; winter cold with snow.",
+          "On horseback: simple lodges, light luggage."
         ]
       },
       {
@@ -1501,14 +1586,14 @@
           {
             "t": "Arrival in Johannesburg",
             "a": [
-              "volo|Flight to Johannesburg||",
+              "volo|Flight to Johannesburg|Overnight flight (direct or with a connection): leave the evening before, arrive in the morning.|",
               "alloggio|Hotel||Johannesburg"
             ]
           },
           {
             "t": "Drakensberg",
             "a": [
-              "transfer|Transfer to the Drakensberg||Drakensberg",
+              "transfer|Transfer to the Drakensberg|About 4 hours to the northern Drakensberg.|Drakensberg",
               "alloggio|Lodge||Drakensberg",
               "attivita|Amphitheatre||Drakensberg"
             ]
@@ -1522,7 +1607,7 @@
           {
             "t": "Lesotho",
             "a": [
-              "transfer|Transfer to Lesotho||Lesotho",
+              "transfer|Transfer to Lesotho|About 3-4 hours to Underberg, then Sani Pass by 4x4.|Lesotho",
               "alloggio|Lodge||Lesotho",
               "attivita|Sani Pass||Lesotho"
             ]
@@ -1536,7 +1621,7 @@
           {
             "t": "Durban",
             "a": [
-              "transfer|Transfer to Durban||Durban",
+              "transfer|Transfer to Durban|About 4 hours.|Durban",
               "alloggio|Seafront hotel||Durban",
               "attivita|Golden Mile||Durban"
             ]
@@ -1550,7 +1635,7 @@
           {
             "t": "Hluhluwe",
             "a": [
-              "transfer|Transfer to Hluhluwe||Hluhluwe",
+              "transfer|Transfer to Hluhluwe|About 3 hours.|Hluhluwe",
               "alloggio|Lodge||Hluhluwe",
               "attivita|Rhinos||Hluhluwe"
             ]
@@ -1564,16 +1649,20 @@
           {
             "t": "St Lucia",
             "a": [
-              "traghetto|iSimangaliso estuary||St Lucia"
+              "traghetto|iSimangaliso estuary|About 45 minutes from Hluhluwe.|St Lucia"
             ]
           },
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 2.5 hours to Durban airport.|",
+              "volo|Return flight to Italy|Flight from Durban via Johannesburg, overnight; arriving in Italy the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "Mild coastal climate all year; wildlife best May-October.",
+          "Hluhluwe: low-risk malaria area, ask a doctor."
         ]
       }
     ],
@@ -1635,7 +1724,7 @@
           {
             "t": "Arrival in Kruger",
             "a": [
-              "volo|Flight to Nelspruit||",
+              "volo|Flight to Nelspruit|Overnight flight connecting in Johannesburg (or via Addis Ababa, Doha, Dubai), then a regional flight to Nelspruit (or Skukuza): leave the evening before, arrive early afternoon.|",
               "alloggio|Lodge||Kruger",
               "attivita|Game drive||Kruger"
             ]
@@ -1655,7 +1744,7 @@
           {
             "t": "Eswatini",
             "a": [
-              "transfer|Transfer to Eswatini||Eswatini",
+              "transfer|Transfer to Eswatini|About 3-4 hours including the border.|Eswatini",
               "alloggio|Lodge in Mlilwane||Eswatini",
               "attivita|Cultural village||Eswatini"
             ]
@@ -1669,10 +1758,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 4-5 hours to Johannesburg (or the few flights from Eswatini's airport).|",
+              "volo|Return flight to Italy|Regional flight and overnight flight to Italy; arriving the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "Wildlife best May-October.",
+          "Malaria prophylaxis to discuss with a doctor."
         ]
       },
       {
@@ -1684,14 +1777,14 @@
           {
             "t": "Arrival in Mbabane",
             "a": [
-              "volo|Flight to Manzini via Johannesburg||",
+              "volo|Flight to Manzini via Johannesburg|Overnight flight connecting in Johannesburg (or via Addis Ababa, Doha, Dubai), then a regional flight to Eswatini (King Mswati III): leave the evening before, arrive early afternoon.|",
               "alloggio|Hotel||Mbabane"
             ]
           },
           {
             "t": "Ezulwini",
             "a": [
-              "transfer|Transfer to Ezulwini||Ezulwini",
+              "transfer|Transfer to Ezulwini|About 20 minutes.|Ezulwini",
               "alloggio|Lodge||Ezulwini",
               "attivita|Cultural village||Ezulwini"
             ]
@@ -1705,10 +1798,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 1 hour to the airport.|",
+              "volo|Return flight to Italy|Regional flight and overnight flight to Italy; arriving the next morning.|"
             ]
           }
+        ],
+        "notes": [
+          "Umhlanga (August-September) and Incwala (December-January) festivals: dates to be checked.",
+          "Ideal extension to a South Africa trip."
         ]
       },
       {
@@ -1720,14 +1817,14 @@
           {
             "t": "Arrival in Johannesburg",
             "a": [
-              "volo|Flight to Johannesburg||",
+              "volo|Flight to Johannesburg|Overnight flight (direct or with a connection): leave the evening before, arrive in the morning.|",
               "alloggio|Hotel||Johannesburg"
             ]
           },
           {
             "t": "Kruger",
             "a": [
-              "transfer|Transfer to Kruger||Kruger",
+              "transfer|Transfer to Kruger|About 5 hours (or a 1-hour flight).|Kruger",
               "alloggio|Lodge||Kruger",
               "attivita|Game drive||Kruger"
             ]
@@ -1747,7 +1844,7 @@
           {
             "t": "Eswatini",
             "a": [
-              "transfer|Transfer to Eswatini||Eswatini",
+              "transfer|Transfer to Eswatini|About 3-4 hours including the border.|Eswatini",
               "alloggio|Lodge||Eswatini",
               "attivita|Swazi culture||Eswatini"
             ]
@@ -1761,7 +1858,7 @@
           {
             "t": "Maputo",
             "a": [
-              "transfer|Transfer to Maputo||Maputo",
+              "transfer|Transfer to Maputo|About 3-4 hours including the border.|Maputo",
               "alloggio|Hotel||Maputo",
               "attivita|City||Maputo"
             ]
@@ -1769,7 +1866,7 @@
           {
             "t": "Tofo",
             "a": [
-              "transfer|Transfer to Tofo||Tofo",
+              "transfer|Transfer to Tofo|About 7-8 hours by road, or a flight of about 1 hour to Inhambane.|Tofo",
               "alloggio|Lodge||Tofo",
               "attivita|Beach||Tofo"
             ]
@@ -1801,10 +1898,15 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 30 minutes to Inhambane airport.|",
+              "volo|Return flight to Italy|Flight from Inhambane via Johannesburg or Maputo; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Whale sharks year-round at Tofo, likelier October-March (to be checked).",
+          "Mozambique visa: exemption for Italians for short stays (to be checked).",
+          "Malaria prophylaxis to discuss with a doctor."
         ]
       }
     ],
@@ -1864,7 +1966,7 @@
           {
             "t": "Arrival in Moroni",
             "a": [
-              "volo|Flight to Moroni||",
+              "volo|Flight to Moroni|Flight with a connection (via Nairobi, Addis Ababa or Paris-Réunion): a travel day.|",
               "alloggio|Hotel||Moroni",
               "attivita|Medina||Moroni"
             ]
@@ -1872,7 +1974,7 @@
           {
             "t": "Grande Comore",
             "a": [
-              "attivita|Mount Karthala||Grande Comore"
+              "attivita|Mount Karthala|Karthala is usually a 2-day climb with a night in a tent: as a day hike only for fit walkers.|Grande Comore"
             ]
           },
           {
@@ -1884,7 +1986,7 @@
           {
             "t": "Mohéli",
             "a": [
-              "volo|Transfer to Mohéli||Mohéli",
+              "volo|Transfer to Mohéli|Flight of about 30 minutes or boat (unreliable schedules, to be checked).|Mohéli",
               "alloggio|Eco-lodge||Mohéli",
               "attivita|Marine park||Mohéli"
             ]
@@ -1898,7 +2000,7 @@
           {
             "t": "Mohéli",
             "a": [
-              "traghetto|Whales (seasonal)||Mohéli"
+              "traghetto|Whales (seasonal)|Whales roughly July-October.|Mohéli"
             ]
           },
           {
@@ -1911,9 +2013,14 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Flight or boat to Moroni and connection; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Visa on arrival (to be checked). Dry season May-October.",
+          "Irregular domestic links: keep a spare day before the flight home.",
+          "Malaria prophylaxis to discuss with a doctor."
         ]
       },
       {
@@ -1925,7 +2032,7 @@
           {
             "t": "Arrival in Moroni",
             "a": [
-              "volo|Flight to Moroni||",
+              "volo|Flight to Moroni|Flight with a connection (via Nairobi, Addis Ababa or Paris-Réunion): a travel day.|",
               "alloggio|Hotel||Moroni"
             ]
           },
@@ -1944,7 +2051,7 @@
           {
             "t": "Anjouan",
             "a": [
-              "volo|Transfer to Anjouan||Anjouan",
+              "volo|Transfer to Anjouan|Flight of about 30 minutes (unreliable schedules).|Anjouan",
               "alloggio|Hotel||Anjouan",
               "attivita|Ylang-ylang||Anjouan"
             ]
@@ -1958,7 +2065,7 @@
           {
             "t": "Mayotte",
             "a": [
-              "volo|Transfer to Mayotte||Mayotte",
+              "volo|Transfer to Mayotte|Anjouan-Mayotte link to be checked: often you must go via Moroni.|Mayotte",
               "alloggio|Hotel||Mayotte",
               "attivita|Lagoon||Mayotte"
             ]
@@ -1979,9 +2086,15 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Flight from Mayotte via Réunion or Paris; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Mayotte is French territory (EU): an ID card is enough from Paris, but border checks apply coming from the Comoros.",
+          "Comoros visa on arrival (to be checked).",
+          "Check the Italian travel advisory before selling.",
+          "Malaria prophylaxis to discuss with a doctor."
         ]
       },
       {
@@ -1993,14 +2106,14 @@
           {
             "t": "Arrival in Antananarivo",
             "a": [
-              "volo|Flight to Antananarivo||",
+              "volo|Flight to Antananarivo|Flight with a connection (via Paris, Addis Ababa or Nairobi), often overnight.|",
               "alloggio|Hotel||Antananarivo"
             ]
           },
           {
             "t": "Nosy Be",
             "a": [
-              "volo|Transfer to Nosy Be||Nosy Be",
+              "volo|Transfer to Nosy Be|Flight of about 1.5 hours.|Nosy Be",
               "alloggio|Resort||Nosy Be",
               "attivita|Beach||Nosy Be"
             ]
@@ -2032,7 +2145,7 @@
           {
             "t": "Grande Comore",
             "a": [
-              "volo|Transfer to Grande Comore||Grande Comore",
+              "volo|Transfer to Grande Comore|Nosy Be or Mahajanga-Moroni flight: routes and days to be checked, sometimes via Mayotte.|Grande Comore",
               "alloggio|Hotel||Grande Comore",
               "attivita|Moroni||Grande Comore"
             ]
@@ -2059,9 +2172,14 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Flight from Moroni with a connection; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Madagascar and Comoros visas on arrival (to be checked).",
+          "Dry season May-October; cyclones possible January-March.",
+          "Malaria prophylaxis to discuss with a doctor."
         ]
       }
     ],

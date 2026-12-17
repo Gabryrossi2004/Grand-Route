@@ -358,7 +358,7 @@
             "a": [
               "attivita|Monreale Cathedral|Golden Arab-Norman mosaics.|Monreale",
               "attivita|Cefalù and its cathedral by the sea||Cefalù",
-              "transfer|Transfer to Agrigento||Agrigento",
+              "transfer|Transfer to Agrigento|Palermo-Monreale-Cefalù-Agrigento: about 4 hours' driving in all, a long day.|Agrigento",
               "alloggio|Hotel near the Valley of the Temples||Agrigento"
             ]
           },
@@ -367,7 +367,7 @@
             "a": [
               "attivita|Valley of the Temples in the morning||Agrigento",
               "attivita|Scala dei Turchi||Realmonte",
-              "transfer|Transfer to Ragusa||Ragusa",
+              "transfer|Transfer to Ragusa|About 2h15.|Ragusa",
               "alloggio|Hotel in Ragusa Ibla||Ragusa"
             ]
           },
@@ -381,7 +381,7 @@
           {
             "t": "Syracuse",
             "a": [
-              "transfer|Transfer to Syracuse||Syracuse",
+              "transfer|Transfer to Syracuse|About 1.5 hours.|Syracuse",
               "alloggio|Hotel in Ortigia||Syracuse",
               "attivita|Neapolis Park and the Ear of Dionysius||Syracuse",
               "attivita|Ortigia and the cathedral||Syracuse"
@@ -390,7 +390,7 @@
           {
             "t": "Taormina",
             "a": [
-              "transfer|Transfer to Taormina||Taormina",
+              "transfer|Transfer to Taormina|About 1h45.|Taormina",
               "alloggio|Hotel in Taormina||Taormina",
               "attivita|Ancient Theatre and Corso Umberto||Taormina"
             ]
@@ -405,9 +405,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Departure from Catania||"
+              "transfer|Departure from Catania|About 1 hour to Catania airport.|"
             ]
           }
+        ],
+        "notes": [
+          "Arrive in Palermo and leave from Catania: one-way car hire (surcharge).",
+          "Etna excursions depend on volcanic activity.",
+          "Best April-June and September-October; August hot and crowded."
         ]
       },
       {
@@ -427,7 +432,7 @@
           {
             "t": "Taormina",
             "a": [
-              "transfer|Transfer to Taormina||Taormina",
+              "transfer|Transfer to Taormina|About 1 hour.|Taormina",
               "alloggio|Hotel in Taormina||Taormina",
               "attivita|Ancient Theatre||Taormina"
             ]
@@ -442,8 +447,8 @@
             "t": "Etna and Milazzo",
             "a": [
               "attivita|Silvestri Craters and the Etna cable car||Etna",
-              "transfer|Transfer to Milazzo||Milazzo",
-              "traghetto|Hydrofoil to Lipari||Lipari",
+              "transfer|Transfer to Milazzo|About 2 hours.|Milazzo",
+              "traghetto|Hydrofoil to Lipari|Hydrofoil of about 1 hour.|Lipari",
               "alloggio|Hotel in Lipari||Lipari"
             ]
           },
@@ -457,7 +462,7 @@
           {
             "t": "Salina",
             "a": [
-              "traghetto|Hydrofoil to Salina||Salina",
+              "traghetto|Hydrofoil to Salina|Hydrofoil of about 25 minutes.|Salina",
               "alloggio|Hotel on Salina||Salina",
               "attivita|Pollara and Malvasia||Salina"
             ]
@@ -471,9 +476,14 @@
           {
             "t": "Departure",
             "a": [
-              "traghetto|Hydrofoil to Milazzo and departure from Catania||"
+              "traghetto|Hydrofoil to Milazzo and departure from Catania|Hydrofoil to Milazzo (about 1.5 hours) and about 2 hours to Catania airport.|"
             ]
           }
+        ],
+        "notes": [
+          "Boats and hydrofoils frequent only June-September; reduced timetables off-season (to be checked).",
+          "Stromboli: crater climb only with a guide and subject to local orders; the evening boat trip runs whenever the sea allows.",
+          "Good sea June-September; hydrofoils cancelled in rough seas."
         ]
       },
       {
@@ -499,7 +509,7 @@
           {
             "t": "Erice and Trapani",
             "a": [
-              "transfer|Transfer to Trapani||Trapani",
+              "transfer|Transfer to Trapani|About 1h15.|Trapani",
               "attivita|Erice and its genovesi pastries||Erice",
               "alloggio|Hotel in Trapani||Trapani"
             ]
@@ -508,7 +518,7 @@
             "t": "Salt pans and Favignana",
             "a": [
               "attivita|Marsala salt pans at sunset and Mozia||Marsala",
-              "traghetto|Hydrofoil to Favignana||Favignana",
+              "traghetto|Hydrofoil to Favignana|Hydrofoil of about 30 minutes from Trapani.|Favignana",
               "alloggio|Hotel on Favignana||Favignana"
             ]
           },
@@ -530,6 +540,10 @@
               "traghetto|Hydrofoil to Trapani and return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Boats and hydrofoils frequent only June-September; reduced timetables off-season (to be checked).",
+          "On Favignana you get around by bike: no car needed."
         ]
       }
     ]
@@ -838,7 +852,7 @@
           {
             "t": "Costa Smeralda",
             "a": [
-              "transfer|Transfer to the Costa Smeralda||Costa Smeralda",
+              "transfer|Transfer to the Costa Smeralda|About 30 minutes.|Costa Smeralda",
               "alloggio|Hotel on the Costa Smeralda||Costa Smeralda",
               "attivita|Spiaggia del Principe||Costa Smeralda"
             ]
@@ -858,7 +872,7 @@
           {
             "t": "La Maddalena",
             "a": [
-              "traghetto|Ferry to La Maddalena||La Maddalena",
+              "traghetto|Ferry to La Maddalena|About 45 minutes to Palau, then a 20-minute ferry.|La Maddalena",
               "alloggio|Hotel in La Maddalena||La Maddalena",
               "attivita|Caprera and Garibaldi's house||Caprera"
             ]
@@ -872,7 +886,7 @@
           {
             "t": "Santa Teresa",
             "a": [
-              "transfer|Transfer to Santa Teresa Gallura||Santa Teresa",
+              "transfer|Transfer to Santa Teresa Gallura|Ferry to Palau and about 30 minutes.|Santa Teresa",
               "alloggio|Hotel in Santa Teresa||Santa Teresa",
               "attivita|Capo Testa and the Valle della Luna||Santa Teresa"
             ]
@@ -880,9 +894,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Departure from Olbia||"
+              "transfer|Departure from Olbia|About 1 hour to Olbia airport.|"
             ]
           }
+        ],
+        "notes": [
+          "Budelli's Pink Beach can only be seen from the boat: landing is banned.",
+          "Beach season June-September; book ferries and hotels early for August."
         ]
       },
       {
@@ -894,7 +912,7 @@
           {
             "t": "Cala Gonone",
             "a": [
-              "transfer|Arrival in Olbia and transfer to Cala Gonone||Cala Gonone",
+              "transfer|Arrival in Olbia and transfer to Cala Gonone|About 1.5 hours from Olbia.|Cala Gonone",
               "alloggio|Hotel in Cala Gonone||Cala Gonone",
               "attivita|Seafront and aquarium||Cala Gonone"
             ]
@@ -936,9 +954,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Departure from Olbia||"
+              "transfer|Departure from Olbia|About 1h45 to Olbia airport.|"
             ]
           }
+        ],
+        "notes": [
+          "Cala Goloritzé: capped, paid access in summer, book ahead (to be checked).",
+          "Boats in the Gulf of Orosei roughly April-October.",
+          "Su Gorropu: demanding hike, best with a guide."
         ]
       },
       {
@@ -965,7 +988,7 @@
           {
             "t": "Villasimius or Chia",
             "a": [
-              "transfer|Transfer to the coast||Chia",
+              "transfer|Transfer to the coast|About 1 hour to Chia (45 minutes to Villasimius).|Chia",
               "alloggio|Seaside resort||Chia",
               "attivita|Su Giudeu beach||Chia"
             ]
@@ -991,7 +1014,7 @@
           {
             "t": "Barumini",
             "a": [
-              "transfer|Transfer to Barumini||Barumini",
+              "transfer|Transfer to Barumini|About 1.5 hours.|Barumini",
               "attivita|UNESCO Su Nuraxi di Barumini||Barumini",
               "alloggio|Farm stay in the Marmilla||Barumini"
             ]
@@ -999,9 +1022,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Departure from Cagliari||"
+              "transfer|Departure from Cagliari|About 1 hour to Cagliari.|"
             ]
           }
+        ],
+        "notes": [
+          "Beach season June-September; flamingos present most of the year.",
+          "A car is needed: public transport is limited."
         ]
       }
     ]
