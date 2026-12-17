@@ -577,7 +577,7 @@ export async function proposeHotels(
 
     // 2. archivio e memoria (se le tabelle della migrazione 0105 non ci sono ancora, si passa oltre)
     const optionsOf = new Map<string, { source: HotelSource; options: HotelOptionFound[] }>();
-    const fingerprint = (key: string) => `h:${createHash("sha1").update(JSON.stringify([key, prefs, agencyRules.trim()])).digest("hex")}`;
+    const fingerprint = (key: string) => `h:${createHash("sha1").update(JSON.stringify([key, prefs, agencyRules.trim(), "booking8-ta4"])).digest("hex")}`;
     if (useMemory) {
       for (const key of groups.keys()) {
         try {
