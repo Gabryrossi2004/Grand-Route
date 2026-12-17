@@ -144,3 +144,15 @@ export function withHotelNote(itinerary: GeneratedItinerary, note: string): Gene
   const merged = notes.length >= 8 ? [...notes.slice(0, 7), `${notes.slice(7).join(" ")}\n${note}`] : [...notes, note];
   return { ...itinerary, agent_notes: merged };
 }
+
+// Per un viaggio già creato: mette la nota nelle note di Zefiro del viaggio (testo con righe «• »),
+// al posto di una ricerca precedente se c'era.
+export function mergeHotelAiNotes(existing: string | null, note: string): string {
+  const kept: string[] = [];
+  let skipping = false;
+  for (const line of (existing ?? "").split("\n")) {
+    if (line.startsWith("• ")) skipping = line.startsWith("• Strutture consigliate da Zefiro");
+    if (!skipping && line.trim()) kept.push(line);
+  }
+  return [...kept, `• ${note}`].join("\n");
+}

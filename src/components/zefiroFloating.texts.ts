@@ -21,6 +21,7 @@ export const ZFLOAT_TEXTS = defineTexts({
   suggest: { it: "Suggerisci attività", en: "Suggest activities" },
   describe: { it: "Completa le descrizioni", en: "Complete the descriptions" },
   photos: { it: "Aggiungi le foto alle attività", en: "Add photos to the activities" },
+  hotels: { it: "Suggerisci strutture ricettive", en: "Suggest places to stay" },
   checklist: { it: "Checklist del viaggio", en: "Trip checklist" },
   review: { it: "Controlla il viaggio", en: "Check the trip" },
   translate: { it: "Traduci il viaggio", en: "Translate the trip" },

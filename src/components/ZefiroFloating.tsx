@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowLeft, ClipboardCheck, EyeOff, Images, Languages, Lightbulb, ListPlus, ListTodo, MessageCircleQuestion, PencilLine, Route, Settings, TextCursorInput, Wand2 } from "lucide-react";
+import { ArrowLeft, ClipboardCheck, EyeOff, Hotel, Images, Languages, Lightbulb, ListPlus, ListTodo, MessageCircleQuestion, PencilLine, Route, Settings, TextCursorInput, Wand2 } from "lucide-react";
 import HelpAsk from "@/components/help/HelpAsk";
 import Zefiro from "@/components/Zefiro";
 import ZefiroCommandBar from "@/components/ZefiroCommandBar";
@@ -30,7 +30,8 @@ export type ZefiroAction =
   | "trip-describe"
   | "trip-checklist"
   | "trip-suggest"
-  | "trip-photos";
+  | "trip-photos"
+  | "trip-hotels";
 
 export function triggerZefiroAction(action: ZefiroAction) {
   window.dispatchEvent(new CustomEvent<ZefiroAction>(ZEFIRO_ACTION_EVENT, { detail: action }));
@@ -413,6 +414,10 @@ export default function ZefiroFloating() {
               <button type="button" role="menuitem" onClick={() => tripAction("trip-photos")} className={itemClass}>
                 <Images size={16} className="shrink-0 text-gr-primary" />
                 {t("photos")}
+              </button>
+              <button type="button" role="menuitem" onClick={() => tripAction("trip-hotels")} className={itemClass}>
+                <Hotel size={16} className="shrink-0 text-gr-primary" />
+                {t("hotels")}
               </button>
               <button type="button" role="menuitem" onClick={() => tripAction("trip-checklist")} className={itemClass}>
                 <ListTodo size={16} className="shrink-0 text-gr-primary" />
