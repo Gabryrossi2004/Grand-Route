@@ -64,7 +64,7 @@
           {
             "t": "Arrivo a Nassau",
             "a": [
-              "volo|Volo per Nassau via Miami||",
+              "volo|Volo per Nassau via Miami|Volo con uno scalo (via Miami o un hub europeo), si arriva in giornata.|",
               "transfer|Transfer in hotel||Nassau",
               "alloggio|Hotel a Cable Beach||Nassau",
               "attivita|Spiaggia||Nassau"
@@ -85,7 +85,7 @@
           {
             "t": "Exuma",
             "a": [
-              "volo|Trasferimento a Exuma||Exuma",
+              "volo|Trasferimento a Exuma|Volo di circa 35 minuti.|Exuma",
               "alloggio|Resort a Great Exuma||Exuma",
               "attivita|Spiaggia||Exuma"
             ]
@@ -93,7 +93,7 @@
           {
             "t": "Exuma",
             "a": [
-              "traghetto|Maiali nuotatori, squali nutrice a Compass Cay e Thunderball Grotto|La gita più famosa delle Bahamas.|Exuma"
+              "traghetto|Maiali nuotatori, squali nutrice a Compass Cay e Thunderball Grotto|Giornata intera in barca veloce, circa 1 ora per raggiungere le isole.|Exuma"
             ]
           },
           {
@@ -118,9 +118,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "Con scalo negli Stati Uniti serve l'ESTA anche solo in transito."
         ]
       },
       {
@@ -132,7 +136,7 @@
           {
             "t": "Arrivo a Miami",
             "a": [
-              "volo|Volo per Miami||",
+              "volo|Volo per Miami|Volo con uno scalo (di solito via un hub europeo), si arriva in giornata.|",
               "transfer|Transfer in hotel||Miami",
               "alloggio|Hotel a South Beach||Miami",
               "attivita|Ocean Drive Art Déco||Miami"
@@ -153,7 +157,7 @@
           {
             "t": "Nassau",
             "a": [
-              "volo|Trasferimento a Nassau||Nassau",
+              "volo|Trasferimento a Nassau|Volo di circa 1 ora.|Nassau",
               "alloggio|Resort a Nassau o Exuma||Nassau",
               "attivita|Spiaggia||Nassau"
             ]
@@ -161,7 +165,7 @@
           {
             "t": "Bahamas",
             "a": [
-              "traghetto|Maiali nuotatori di Exuma||Exuma"
+              "traghetto|Maiali nuotatori di Exuma|Da Nassau volo per Exuma o gita in giornata in barca veloce (circa 2 ore per tratta).|Exuma"
             ]
           },
           {
@@ -192,9 +196,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "Stati Uniti: ESTA obbligatorio."
         ]
       },
       {
@@ -206,7 +214,7 @@
           {
             "t": "Arrivo a Nassau",
             "a": [
-              "volo|Volo per Nassau||",
+              "volo|Volo per Nassau|Volo con uno scalo (via Miami o un hub europeo), si arriva in giornata.|",
               "transfer|Transfer in hotel||Nassau",
               "alloggio|Hotel||Nassau"
             ]
@@ -258,9 +266,14 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "Con scalo negli Stati Uniti serve l'ESTA anche solo in transito.",
+          "Programma della barca soggetto a vento e meteo."
         ]
       }
     ],
@@ -349,7 +362,7 @@
           {
             "t": "Arrivo a Montego Bay",
             "a": [
-              "volo|Volo per Montego Bay||",
+              "volo|Volo per Montego Bay|Volo con uno scalo (o volo diretto stagionale dall'Italia), si arriva in giornata.|",
               "transfer|Transfer in hotel||Montego Bay",
               "alloggio|Hotel||Montego Bay"
             ]
@@ -357,7 +370,7 @@
           {
             "t": "Ocho Rios",
             "a": [
-              "transfer|Trasferimento a Ocho Rios||Ocho Rios",
+              "transfer|Trasferimento a Ocho Rios|Circa 1 ora e 45.|Ocho Rios",
               "alloggio|Resort a Ocho Rios||Ocho Rios",
               "attivita|Spiaggia||Ocho Rios"
             ]
@@ -377,7 +390,7 @@
           {
             "t": "Negril",
             "a": [
-              "transfer|Trasferimento a Negril||Negril",
+              "transfer|Trasferimento a Negril|Circa 3 ore.|Negril",
               "alloggio|Resort a Seven Mile Beach||Negril",
               "attivita|Spiaggia||Negril"
             ]
@@ -391,7 +404,8 @@
           {
             "t": "Negril",
             "a": [
-              "attivita|YS Falls e Black River||Negril"
+              "attivita|YS Falls e Black River||Negril",
+              "info|YS Falls e Black River a circa 1 ora e mezza-2 ore da Negril||"
             ]
           },
           {
@@ -410,9 +424,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "Consultare Viaggiare Sicuri per le zone da evitare."
         ]
       },
       {
@@ -424,7 +442,7 @@
           {
             "t": "Arrivo a Kingston",
             "a": [
-              "volo|Volo per Kingston||",
+              "volo|Volo per Kingston|Volo con uno scalo (di solito via un hub europeo o americano), si arriva in giornata.|",
               "transfer|Transfer in hotel||Kingston",
               "alloggio|Hotel||Kingston",
               "attivita|Bob Marley Museum||Kingston"
@@ -439,7 +457,7 @@
           {
             "t": "Blue Mountains",
             "a": [
-              "transfer|Trasferimento a Blue Mountains||Blue Mountains",
+              "transfer|Trasferimento a Blue Mountains|Circa 1 ora e mezza su strade di montagna.|Blue Mountains",
               "alloggio|Lodge tra i caffè||Blue Mountains",
               "attivita|Piantagione di Blue Mountain coffee||Blue Mountains"
             ]
@@ -447,13 +465,13 @@
           {
             "t": "Blue Mountains",
             "a": [
-              "attivita|Alba sul Blue Mountain Peak||Blue Mountains"
+              "attivita|Alba sul Blue Mountain Peak|Partenza verso le 2 di notte, salita di 3-4 ore con guida.|Blue Mountains"
             ]
           },
           {
             "t": "Port Antonio",
             "a": [
-              "transfer|Trasferimento a Port Antonio||Port Antonio",
+              "transfer|Trasferimento a Port Antonio|Circa 2 ore e mezza.|Port Antonio",
               "alloggio|Villa||Port Antonio",
               "attivita|Frenchman's Cove||Port Antonio"
             ]
@@ -467,7 +485,7 @@
           {
             "t": "Treasure Beach",
             "a": [
-              "transfer|Trasferimento a Treasure Beach||Treasure Beach",
+              "transfer|Trasferimento a Treasure Beach|Circa 4 ore e mezza-5 ore: giornata di viaggio.|Treasure Beach",
               "alloggio|Guesthouse||Treasure Beach",
               "attivita|Spiaggia||Treasure Beach"
             ]
@@ -487,10 +505,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 2 ore e mezza fino a Montego Bay o 3 ore fino a Kingston.|",
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "Consultare Viaggiare Sicuri: a Kingston alcuni quartieri sono da evitare."
         ]
       },
       {
@@ -502,7 +524,7 @@
           {
             "t": "Arrivo a Montego Bay",
             "a": [
-              "volo|Volo per Montego Bay||",
+              "volo|Volo per Montego Bay|Volo con uno scalo (o volo diretto stagionale dall'Italia), si arriva in giornata.|",
               "transfer|Transfer in hotel||Montego Bay",
               "alloggio|Resort all inclusive||Montego Bay",
               "attivita|Spiaggia||Montego Bay"
@@ -548,9 +570,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "Dunn's River Falls a circa 1 ora e 45 da Montego Bay."
         ]
       }
     ],
@@ -622,7 +648,7 @@
           {
             "t": "Arrivo a San Juan",
             "a": [
-              "volo|Volo per San Juan||",
+              "volo|Volo per San Juan|Volo con uno scalo (via Madrid o una città degli Stati Uniti), si arriva in giornata.|",
               "transfer|Transfer in hotel||San Juan",
               "alloggio|Hotel a Old San Juan||San Juan",
               "attivita|Viejo San Juan||San Juan"
@@ -652,7 +678,7 @@
           {
             "t": "Vieques",
             "a": [
-              "traghetto|Trasferimento a Vieques||Vieques",
+              "traghetto|Trasferimento a Vieques|Traghetto da Ceiba circa 45 minuti (posti limitati, orari poco affidabili) o volo di 10 minuti.|Vieques",
               "alloggio|Hotel a Vieques||Vieques",
               "attivita|Spiagge selvagge||Vieques"
             ]
@@ -666,16 +692,22 @@
           {
             "t": "Culebra",
             "a": [
-              "attivita|Flamenco Beach||Culebra"
+              "attivita|Flamenco Beach|Collegamenti tra Vieques e Culebra scarsi: gita in barca organizzata o piccolo aereo; verificare.|Culebra"
             ]
           },
           {
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|",
+              "info|Rientro a San Juan in traghetto e auto o piccolo aereo prima del volo||"
             ]
           }
+        ],
+        "notes": [
+          "Porto Rico è territorio degli Stati Uniti: ESTA obbligatorio.",
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "Baie bioluminescenti al meglio nelle notti senza luna."
         ]
       },
       {
@@ -687,7 +719,7 @@
           {
             "t": "Arrivo a San Juan",
             "a": [
-              "volo|Volo per San Juan||",
+              "volo|Volo per San Juan|Volo con uno scalo (via Madrid o una città degli Stati Uniti), si arriva in giornata.|",
               "transfer|Transfer in hotel||San Juan",
               "alloggio|Hotel a Old San Juan||San Juan",
               "attivita|Viejo San Juan||San Juan"
@@ -708,7 +740,7 @@
           {
             "t": "El Yunque",
             "a": [
-              "transfer|In auto fino a El Yunque||El Yunque",
+              "transfer|In auto fino a El Yunque|Circa 1 ora.|El Yunque",
               "alloggio|Hotel||El Yunque",
               "attivita|Foresta pluviale||El Yunque"
             ]
@@ -716,7 +748,7 @@
           {
             "t": "Ponce",
             "a": [
-              "transfer|In auto fino a Ponce||Ponce",
+              "transfer|In auto fino a Ponce|Circa 2 ore.|Ponce",
               "alloggio|Hotel||Ponce",
               "attivita|Parque de Bombas||Ponce"
             ]
@@ -730,7 +762,7 @@
           {
             "t": "Rincón",
             "a": [
-              "transfer|In auto fino a Rincón||Rincón",
+              "transfer|In auto fino a Rincón|Circa 1 ora e mezza.|Rincón",
               "alloggio|Hotel sul mare||Rincón",
               "attivita|Surf e tramonti||Rincón"
             ]
@@ -750,10 +782,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 2 ore e mezza fino a San Juan.|",
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Porto Rico è territorio degli Stati Uniti: ESTA obbligatorio.",
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "Balene a Rincón circa da gennaio a marzo."
         ]
       },
       {
@@ -816,14 +853,14 @@
           {
             "t": "Crociera",
             "a": [
-              "traghetto|Navigazione e sbarco||San Juan"
+              "crociera|Navigazione verso San Juan||"
             ]
           },
           {
-            "t": "Partenza",
+            "t": "Sbarco e partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Sbarco al mattino e transfer in aeroporto|Circa 20 minuti.|",
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
         ]
@@ -899,7 +936,7 @@
           {
             "t": "Arrivo a Barbados",
             "a": [
-              "volo|Volo per Bridgetown||",
+              "volo|Volo per Bridgetown|Volo con uno scalo (di solito via Londra), si arriva in giornata.|",
               "transfer|Transfer in hotel||Barbados",
               "alloggio|Hotel sulla costa ovest||Barbados",
               "attivita|Spiaggia||Barbados"
@@ -951,9 +988,12 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre."
         ]
       },
       {
@@ -965,7 +1005,7 @@
           {
             "t": "Arrivo a Barbados",
             "a": [
-              "volo|Volo per Bridgetown||",
+              "volo|Volo per Bridgetown|Volo con uno scalo (di solito via Londra), si arriva in giornata.|",
               "transfer|Transfer in hotel||Barbados",
               "alloggio|Hotel||Barbados",
               "attivita|Spiaggia||Barbados"
@@ -998,7 +1038,7 @@
           {
             "t": "Bequia",
             "a": [
-              "volo|Trasferimento a Bequia||Bequia",
+              "volo|Trasferimento a Bequia|Volo di circa 1 ora con scalo a Saint Vincent, o charter.|Bequia",
               "alloggio|Hotel a Bequia||Bequia",
               "attivita|Port Elizabeth||Bequia"
             ]
@@ -1012,7 +1052,7 @@
           {
             "t": "Bequia",
             "a": [
-              "traghetto|Tobago Cays con tartarughe||Bequia"
+              "traghetto|Tobago Cays con tartarughe|Gita in barca di giornata, circa 1 ora e mezza per tratta.|Tobago Cays"
             ]
           },
           {
@@ -1031,9 +1071,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "Il volo di rientro da Bequia passa da Saint Vincent o Barbados: lasciare margine."
         ]
       },
       {
@@ -1045,7 +1089,7 @@
           {
             "t": "Arrivo a Barbados",
             "a": [
-              "volo|Volo per Bridgetown||",
+              "volo|Volo per Bridgetown|Volo con uno scalo (di solito via Londra), si arriva in giornata.|",
               "transfer|Transfer in hotel||Barbados",
               "alloggio|Hotel sulla costa ovest||Barbados",
               "attivita|Spiaggia||Barbados"
@@ -1078,7 +1122,7 @@
           {
             "t": "Bathsheba",
             "a": [
-              "transfer|Trasferimento a Bathsheba||Bathsheba",
+              "transfer|Trasferimento a Bathsheba|Circa 45 minuti.|Bathsheba",
               "alloggio|Guesthouse a Bathsheba||Bathsheba",
               "attivita|Costa atlantica||Bathsheba"
             ]
@@ -1099,9 +1143,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "Sulla costa est il mare è forte: non adatto al bagno."
         ]
       }
     ],
@@ -1165,7 +1213,7 @@
           {
             "t": "Arrivo a Trinidad",
             "a": [
-              "volo|Volo per Port of Spain||",
+              "volo|Volo per Port of Spain|Volo con uno scalo (di solito via Londra o un hub americano), si arriva in giornata.|",
               "transfer|Transfer in hotel||Trinidad",
               "alloggio|Hotel||Trinidad",
               "attivita|Queen's Park Savannah||Trinidad"
@@ -1186,7 +1234,7 @@
           {
             "t": "Tobago",
             "a": [
-              "volo|Trasferimento a Tobago||Tobago",
+              "volo|Trasferimento a Tobago|Volo di circa 25 minuti (o traghetto di circa 3 ore).|Tobago",
               "alloggio|Hotel a Tobago||Tobago",
               "attivita|Pigeon Point||Tobago"
             ]
@@ -1225,9 +1273,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca gennaio-maggio; Trinidad e Tobago di solito fuori dalla rotta degli uragani.",
+          "Consultare Viaggiare Sicuri per Trinidad."
         ]
       },
       {
@@ -1239,7 +1291,7 @@
           {
             "t": "Arrivo a Port of Spain",
             "a": [
-              "volo|Volo per Port of Spain||",
+              "volo|Volo per Port of Spain|Volo con uno scalo (di solito via Londra o un hub americano), si arriva in giornata.|",
               "transfer|Transfer in hotel||Port of Spain",
               "alloggio|Hotel||Port of Spain",
               "attivita|Panyard e steelband||Port of Spain"
@@ -1279,9 +1331,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Carnevale il lunedì e martedì prima delle Ceneri: hotel e costumi da prenotare con molti mesi di anticipo, prezzi molto alti.",
+          "Consultare Viaggiare Sicuri per Trinidad."
         ]
       },
       {
@@ -1293,7 +1349,7 @@
           {
             "t": "Arrivo a Tobago",
             "a": [
-              "volo|Volo per Tobago via Port of Spain||",
+              "volo|Volo per Tobago via Port of Spain|Volo con scalo, poi volo interno di circa 25 minuti.|",
               "transfer|Transfer in hotel||Tobago",
               "alloggio|Hotel||Tobago",
               "attivita|Pigeon Point||Tobago"
@@ -1339,9 +1395,12 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Tartarughe che depongono circa da marzo ad agosto. Stagione secca gennaio-maggio."
         ]
       }
     ],
@@ -1430,7 +1489,7 @@
           {
             "t": "Arrivo a Aruba",
             "a": [
-              "volo|Volo per Aruba||",
+              "volo|Volo per Aruba|Volo con uno scalo (via Amsterdam o un hub americano), si arriva in giornata.|",
               "transfer|Transfer in hotel||Aruba",
               "alloggio|Hotel a Eagle Beach o Palm Beach||Aruba",
               "attivita|Spiaggia||Aruba"
@@ -1482,9 +1541,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Fuori dalla fascia degli uragani: si va bene tutto l'anno; alisei costanti.",
+          "ED card online prima dell'arrivo e tassa ambientale di 20 USD. Flamingo Beach solo per gli ospiti del Renaissance o con pass giornaliero limitato."
         ]
       },
       {
@@ -1496,7 +1559,7 @@
           {
             "t": "Arrivo a Aruba",
             "a": [
-              "volo|Volo per Aruba||",
+              "volo|Volo per Aruba|Volo con uno scalo (via Amsterdam o un hub americano), si arriva in giornata.|",
               "transfer|Transfer in hotel||Aruba",
               "alloggio|Hotel a Palm Beach||Aruba",
               "attivita|Spiaggia||Aruba"
@@ -1529,7 +1592,7 @@
           {
             "t": "Curaçao",
             "a": [
-              "volo|Trasferimento a Curaçao||Curaçao",
+              "volo|Trasferimento a Curaçao|Volo di circa 30 minuti.|Curaçao",
               "alloggio|Hotel a Willemstad||Curaçao",
               "attivita|Punda e Otrobanda||Curaçao"
             ]
@@ -1543,7 +1606,7 @@
           {
             "t": "Curaçao",
             "a": [
-              "attivita|Klein Curaçao||Curaçao"
+              "attivita|Klein Curaçao|Barca di circa 1 ora e mezza-2 ore per tratta; salta con mare mosso.|Curaçao"
             ]
           },
           {
@@ -1568,9 +1631,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Fuori dalla fascia degli uragani: si va bene tutto l'anno; alisei costanti.",
+          "Aruba: ED card online; Curaçao: Digital Immigration Card online."
         ]
       },
       {
@@ -1582,7 +1649,7 @@
           {
             "t": "Arrivo a Aruba",
             "a": [
-              "volo|Volo per Aruba||",
+              "volo|Volo per Aruba|Volo con uno scalo (via Amsterdam o un hub americano), si arriva in giornata.|",
               "transfer|Transfer in hotel||Aruba",
               "alloggio|Resort per famiglie a Palm Beach||Aruba",
               "attivita|Spiaggia||Aruba"
@@ -1634,9 +1701,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Fuori dalla fascia degli uragani: si va bene tutto l'anno; alisei costanti.",
+          "ED card online prima dell'arrivo."
         ]
       }
     ],
@@ -1700,7 +1771,7 @@
           {
             "t": "Arrivo a Willemstad",
             "a": [
-              "volo|Volo per Curaçao||",
+              "volo|Volo per Curaçao|Volo con uno scalo (via Amsterdam), si arriva in giornata.|",
               "transfer|Transfer in hotel||Willemstad",
               "alloggio|Hotel a Willemstad||Willemstad",
               "attivita|Punda e Otrobanda UNESCO||Willemstad"
@@ -1715,13 +1786,13 @@
           {
             "t": "Willemstad",
             "a": [
-              "attivita|Klein Curaçao in barca||Willemstad"
+              "attivita|Klein Curaçao in barca|Barca di circa 1 ora e mezza-2 ore per tratta.|Willemstad"
             ]
           },
           {
             "t": "Westpunt",
             "a": [
-              "transfer|Trasferimento a Westpunt||Westpunt",
+              "transfer|Trasferimento a Westpunt|Circa 50 minuti.|Westpunt",
               "alloggio|Hotel||Westpunt",
               "attivita|Playa Kenepa||Westpunt"
             ]
@@ -1754,9 +1825,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Fuori dalla fascia degli uragani: si va bene tutto l'anno; alisei costanti.",
+          "Digital Immigration Card online prima dell'arrivo."
         ]
       },
       {
@@ -1768,7 +1843,7 @@
           {
             "t": "Arrivo a Willemstad",
             "a": [
-              "volo|Volo per Curaçao||",
+              "volo|Volo per Curaçao|Volo con uno scalo (via Amsterdam), si arriva in giornata.|",
               "transfer|Transfer in hotel||Willemstad",
               "alloggio|Hotel||Willemstad",
               "attivita|Punda||Willemstad"
@@ -1816,21 +1891,25 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Fuori dalla fascia degli uragani: si va bene tutto l'anno; alisei costanti.",
+          "Niente volo nelle 24 ore dopo l'ultima immersione."
         ]
       },
       {
         "title": "ABC tra Curaçao e Bonaire",
         "days": 12,
-        "route": "Curaçao (5) → Bonaire (5)",
+        "route": "Curaçao (5) → Bonaire (6)",
         "description": "Città coloniale e snorkeling a Curaçao, poi Bonaire per sub, fenicotteri e kitesurf.",
         "plan": [
           {
             "t": "Arrivo a Willemstad",
             "a": [
-              "volo|Volo per Curaçao||",
+              "volo|Volo per Curaçao|Volo con uno scalo (via Amsterdam), si arriva in giornata.|",
               "transfer|Transfer in hotel||Willemstad",
               "alloggio|Hotel||Willemstad",
               "attivita|Punda||Willemstad"
@@ -1863,7 +1942,7 @@
           {
             "t": "Bonaire",
             "a": [
-              "volo|Trasferimento a Bonaire||Bonaire",
+              "volo|Trasferimento a Bonaire|Volo di circa 30 minuti.|Bonaire",
               "alloggio|Dive resort||Bonaire",
               "attivita|Kralendijk||Bonaire"
             ]
@@ -1902,9 +1981,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Fuori dalla fascia degli uragani: si va bene tutto l'anno; alisei costanti.",
+          "Bonaire: tassa natura obbligatoria (più alta per chi si immerge). Niente volo nelle 24 ore dopo l'ultima immersione."
         ]
       }
     ],
@@ -1963,7 +2046,7 @@
           {
             "t": "Arrivo a New York",
             "a": [
-              "volo|Volo per New York||",
+              "volo|Volo per New York|Volo con uno scalo (diretto o via un hub europeo), si arriva in giornata.|",
               "transfer|Transfer in hotel||New York",
               "alloggio|Hotel a Manhattan||New York",
               "attivita|Times Square||New York"
@@ -1990,7 +2073,7 @@
           {
             "t": "Bermuda",
             "a": [
-              "volo|Trasferimento a Bermuda||Bermuda",
+              "volo|Trasferimento a Bermuda|Volo di circa 2 ore.|Bermuda",
               "alloggio|Hotel sul mare||Bermuda",
               "attivita|Horseshoe Bay||Bermuda"
             ]
@@ -2023,9 +2106,12 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stati Uniti: ESTA obbligatorio. Bermuda ha il mare caldo da maggio a ottobre; uragani possibili agosto-ottobre."
         ]
       },
       {
@@ -2037,7 +2123,7 @@
           {
             "t": "Arrivo a Bermuda",
             "a": [
-              "volo|Volo per Bermuda via Londra o New York||",
+              "volo|Volo per Bermuda via Londra o New York|Volo via Londra (diretto da Londra) o New York, si arriva in giornata.|",
               "transfer|Transfer in hotel||Bermuda",
               "alloggio|Hotel||Bermuda",
               "attivita|Spiaggia rosa||Bermuda"
@@ -2083,9 +2169,12 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Mare caldo da maggio a ottobre; d'inverno fresco. Uragani possibili agosto-ottobre. Niente auto a noleggio: scooter elettrici, taxi e traghetti."
         ]
       },
       {
@@ -2097,7 +2186,7 @@
           {
             "t": "Arrivo a Boston",
             "a": [
-              "volo|Volo per Boston||",
+              "volo|Volo per Boston|Volo con uno scalo (diretto o via un hub europeo), si arriva in giornata.|",
               "transfer|Transfer in hotel||Boston",
               "alloggio|Hotel||Boston",
               "attivita|Freedom Trail||Boston"
@@ -2118,7 +2207,7 @@
           {
             "t": "Bermuda",
             "a": [
-              "volo|Trasferimento a Bermuda||Bermuda",
+              "volo|Trasferimento a Bermuda|Volo di circa 2 ore.|Bermuda",
               "alloggio|Hotel||Bermuda",
               "attivita|Horseshoe Bay||Bermuda"
             ]
@@ -2151,9 +2240,12 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stati Uniti: ESTA obbligatorio. Balene da Boston circa da aprile a ottobre."
         ]
       }
     ],
@@ -2212,7 +2304,7 @@
           {
             "t": "Arrivo a Grand Cayman",
             "a": [
-              "volo|Volo per Grand Cayman via Miami||",
+              "volo|Volo per Grand Cayman via Miami|Volo con uno scalo (via Miami), si arriva in giornata.|",
               "transfer|Transfer in hotel||Grand Cayman",
               "alloggio|Resort a Seven Mile Beach||Grand Cayman",
               "attivita|Spiaggia||Grand Cayman"
@@ -2258,9 +2350,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "Con scalo negli Stati Uniti serve l'ESTA anche solo in transito."
         ]
       },
       {
@@ -2272,7 +2368,7 @@
           {
             "t": "Arrivo a Grand Cayman",
             "a": [
-              "volo|Volo per Grand Cayman||",
+              "volo|Volo per Grand Cayman|Volo con uno scalo (via Miami), si arriva in giornata.|",
               "transfer|Transfer in hotel||Grand Cayman",
               "alloggio|Dive resort||Grand Cayman",
               "attivita|Spiaggia||Grand Cayman"
@@ -2299,7 +2395,7 @@
           {
             "t": "Little Cayman",
             "a": [
-              "volo|Trasferimento a Little Cayman||Little Cayman",
+              "volo|Trasferimento a Little Cayman|Volo di circa 40 minuti su aereo piccolo, bagaglio limitato.|Little Cayman",
               "alloggio|Dive lodge||Little Cayman",
               "attivita|Isola||Little Cayman"
             ]
@@ -2313,16 +2409,21 @@
           {
             "t": "Little Cayman",
             "a": [
-              "attivita|Immersioni||Little Cayman"
+              "attivita|Snorkeling e relax|Niente immersioni il giorno prima del volo.|Little Cayman"
             ]
           },
           {
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo per Grand Cayman e coincidenza; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "Con scalo negli Stati Uniti serve l'ESTA anche solo in transito.",
+          "Niente volo nelle 24 ore dopo l'ultima immersione."
         ]
       },
       {
@@ -2334,7 +2435,7 @@
           {
             "t": "Arrivo a Miami",
             "a": [
-              "volo|Volo per Miami||",
+              "volo|Volo per Miami|Volo con uno scalo (via un hub europeo), si arriva in giornata.|",
               "transfer|Transfer in hotel||Miami",
               "alloggio|Hotel a South Beach||Miami",
               "attivita|Ocean Drive||Miami"
@@ -2355,7 +2456,7 @@
           {
             "t": "Grand Cayman",
             "a": [
-              "volo|Trasferimento a Grand Cayman||Grand Cayman",
+              "volo|Trasferimento a Grand Cayman|Volo di circa 1 ora e 15.|Grand Cayman",
               "alloggio|Resort||Grand Cayman",
               "attivita|Seven Mile Beach||Grand Cayman"
             ]
@@ -2394,9 +2495,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "Stati Uniti: ESTA obbligatorio."
         ]
       }
     ],
@@ -2449,13 +2554,13 @@
       {
         "title": "Turks e Caicos",
         "days": 8,
-        "route": "Providenciales (8)",
+        "route": "Providenciales (7)",
         "description": "Da dicembre ad aprile.",
         "plan": [
           {
             "t": "Arrivo a Providenciales",
             "a": [
-              "volo|Volo per Providenciales via Miami o Londra||",
+              "volo|Volo per Providenciales via Miami o Londra|Volo con uno scalo (via Miami o Londra), si arriva in giornata.|",
               "transfer|Transfer in hotel||Providenciales",
               "alloggio|Resort a Grace Bay||Providenciales",
               "attivita|Grace Bay||Providenciales"
@@ -2501,21 +2606,25 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "Con scalo negli Stati Uniti serve l'ESTA anche solo in transito."
         ]
       },
       {
         "title": "Turks e Caicos in famiglia",
         "days": 8,
-        "route": "Grace Bay (8)",
+        "route": "Grace Bay (7)",
         "description": "Acqua bassa e cristallina, resort con kids club e snorkeling a Smith's Reef.",
         "plan": [
           {
             "t": "Arrivo a Providenciales",
             "a": [
-              "volo|Volo per Providenciales||",
+              "volo|Volo per Providenciales|Volo con uno scalo (via Miami o Londra), si arriva in giornata.|",
               "transfer|Transfer in hotel||Providenciales",
               "alloggio|Resort per famiglie||Providenciales",
               "attivita|Grace Bay||Providenciales"
@@ -2561,9 +2670,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "Con scalo negli Stati Uniti serve l'ESTA anche solo in transito."
         ]
       },
       {
@@ -2575,7 +2688,7 @@
           {
             "t": "Arrivo a Providenciales",
             "a": [
-              "volo|Volo per Providenciales||",
+              "volo|Volo per Providenciales|Volo con uno scalo (via Miami o Londra), si arriva in giornata.|",
               "transfer|Transfer in hotel||Providenciales",
               "alloggio|Resort||Providenciales",
               "attivita|Grace Bay||Providenciales"
@@ -2602,7 +2715,7 @@
           {
             "t": "Middle Caicos",
             "a": [
-              "traghetto|Trasferimento a Middle Caicos||Middle Caicos",
+              "traghetto|Trasferimento a Middle Caicos|Traghetto di circa 30 minuti per North Caicos, poi circa 30 minuti d'auto sulla diga.|Middle Caicos",
               "alloggio|Lodge||Middle Caicos",
               "attivita|Mudjin Harbour||Middle Caicos"
             ]
@@ -2616,7 +2729,7 @@
           {
             "t": "Grand Turk",
             "a": [
-              "volo|Trasferimento a Grand Turk||Grand Turk",
+              "volo|Trasferimento a Grand Turk|Rientro a Providenciales e volo di circa 30 minuti.|Grand Turk",
               "alloggio|Hotel||Grand Turk",
               "attivita|Cockburn Town||Grand Turk"
             ]
@@ -2637,9 +2750,14 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo per Providenciales e coincidenza; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "Con scalo negli Stati Uniti serve l'ESTA anche solo in transito.",
+          "Megattere al largo di Grand Turk circa da gennaio ad aprile."
         ]
       }
     ],
@@ -2695,13 +2813,13 @@
       {
         "title": "Vela alle BVI",
         "days": 9,
-        "route": "Tortola → crociera di 7 notti tra le isole",
+        "route": "Crociera in catamarano tra le isole (7) → Tortola (1)",
         "description": "Da dicembre ad aprile.",
         "plan": [
           {
             "t": "Arrivo a Tortola",
             "a": [
-              "volo|Volo per Tortola via Antigua o Porto Rico||",
+              "volo|Volo per Tortola via Antigua o Porto Rico|Volo con scalo, poi volo regionale da Antigua, San Juan o St. Thomas (con traghetto).|",
               "transfer|Transfer in hotel||Tortola",
               "alloggio|Imbarco sul catamarano||Tortola",
               "attivita|Road Town||Tortola"
@@ -2722,7 +2840,7 @@
           {
             "t": "Anegada",
             "a": [
-              "traghetto|Anegada e aragoste||Anegada"
+              "traghetto|Anegada e aragoste|Navigazione di circa 3 ore, solo con vento favorevole.|Anegada"
             ]
           },
           {
@@ -2746,16 +2864,21 @@
           {
             "t": "Tortola",
             "a": [
-              "traghetto|Sbarco||Tortola"
+              "traghetto|Sbarco||Tortola",
+              "alloggio|Hotel a Tortola||Tortola"
             ]
           },
           {
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "Catamarano con skipper o in autonomia (serve patente nautica e esperienza)."
         ]
       },
       {
@@ -2767,7 +2890,7 @@
           {
             "t": "Arrivo a Tortola",
             "a": [
-              "volo|Volo per Tortola||",
+              "volo|Volo per Tortola|Volo con scalo, poi volo regionale da Antigua o San Juan.|",
               "transfer|Transfer in hotel||Tortola",
               "alloggio|Hotel||Tortola"
             ]
@@ -2775,7 +2898,7 @@
           {
             "t": "Virgin Gorda",
             "a": [
-              "traghetto|Trasferimento a Virgin Gorda||Virgin Gorda",
+              "traghetto|Trasferimento a Virgin Gorda|Traghetto di circa 30 minuti.|Virgin Gorda",
               "alloggio|Resort a Virgin Gorda||Virgin Gorda",
               "attivita|Spiaggia||Virgin Gorda"
             ]
@@ -2795,7 +2918,7 @@
           {
             "t": "Virgin Gorda",
             "a": [
-              "traghetto|Anegada||Virgin Gorda"
+              "traghetto|Anegada|Traghetto di circa 1 ora e mezza, non tutti i giorni.|Virgin Gorda"
             ]
           },
           {
@@ -2814,9 +2937,12 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre."
         ]
       },
       {
@@ -2828,7 +2954,7 @@
           {
             "t": "Arrivo a St. Thomas",
             "a": [
-              "volo|Volo per St. Thomas via Miami||",
+              "volo|Volo per St. Thomas via Miami|Volo con uno scalo (via Miami), si arriva in giornata.|",
               "transfer|Transfer in hotel||St. Thomas",
               "alloggio|Hotel||St. Thomas",
               "attivita|Charlotte Amalie||St. Thomas"
@@ -2843,7 +2969,7 @@
           {
             "t": "St. John",
             "a": [
-              "traghetto|Trasferimento a St. John||St. John",
+              "traghetto|Trasferimento a St. John|Traghetto di circa 20 minuti.|St. John",
               "alloggio|Hotel||St. John",
               "attivita|Trunk Bay||St. John"
             ]
@@ -2863,7 +2989,7 @@
           {
             "t": "Tortola",
             "a": [
-              "traghetto|Trasferimento a Tortola||Tortola",
+              "traghetto|Trasferimento a Tortola|Traghetto di circa 30 minuti con la dogana.|Tortola",
               "alloggio|Hotel||Tortola",
               "attivita|Cane Garden Bay||Tortola"
             ]
@@ -2871,7 +2997,7 @@
           {
             "t": "Jost Van Dyke",
             "a": [
-              "traghetto|Trasferimento a Jost Van Dyke||Jost Van Dyke",
+              "traghetto|Trasferimento a Jost Van Dyke|Traghetto di circa 30 minuti.|Jost Van Dyke",
               "alloggio|Guesthouse||Jost Van Dyke",
               "attivita|White Bay||Jost Van Dyke"
             ]
@@ -2891,10 +3017,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Traghetto per St. Thomas circa 45 minuti-1 ora con la dogana.|",
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "Isole Vergini americane: ESTA obbligatorio; per le britanniche serve il passaporto."
         ]
       }
     ],
@@ -2953,7 +3083,7 @@
           {
             "t": "Arrivo a St. Thomas",
             "a": [
-              "volo|Volo per St. Thomas||",
+              "volo|Volo per St. Thomas|Volo con uno scalo (via Miami o San Juan), si arriva in giornata.|",
               "transfer|Transfer in hotel||St. Thomas",
               "alloggio|Hotel||St. Thomas",
               "attivita|Charlotte Amalie||St. Thomas"
@@ -2968,7 +3098,7 @@
           {
             "t": "St. John",
             "a": [
-              "traghetto|Trasferimento a St. John||St. John",
+              "traghetto|Trasferimento a St. John|Traghetto di circa 20 minuti.|St. John",
               "alloggio|Hotel||St. John",
               "attivita|Trunk Bay||St. John"
             ]
@@ -2994,7 +3124,7 @@
           {
             "t": "Jost Van Dyke",
             "a": [
-              "traghetto|Trasferimento a Jost Van Dyke||Jost Van Dyke",
+              "traghetto|Trasferimento a Jost Van Dyke|Traghetto di circa 45 minuti con la dogana.|Jost Van Dyke",
               "alloggio|Guesthouse alle BVI||Jost Van Dyke",
               "attivita|White Bay||Jost Van Dyke"
             ]
@@ -3008,10 +3138,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Traghetto per St. Thomas circa 45 minuti-1 ora.|",
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "ESTA obbligatorio; per le Isole Vergini britanniche serve il passaporto."
         ]
       },
       {
@@ -3023,7 +3157,7 @@
           {
             "t": "Arrivo a St. Croix",
             "a": [
-              "volo|Volo per St. Croix||",
+              "volo|Volo per St. Croix|Volo con uno scalo (via Miami o San Juan), si arriva in giornata.|",
               "transfer|Transfer in hotel||St. Croix",
               "alloggio|Hotel a Christiansted||St. Croix",
               "attivita|Città danese||St. Croix"
@@ -3069,9 +3203,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "ESTA obbligatorio."
         ]
       },
       {
@@ -3083,7 +3221,7 @@
           {
             "t": "Arrivo a St. Thomas",
             "a": [
-              "volo|Volo per St. Thomas||",
+              "volo|Volo per St. Thomas|Volo con uno scalo (via Miami o San Juan), si arriva in giornata.|",
               "transfer|Transfer in hotel||St. Thomas",
               "alloggio|Imbarco sul catamarano||St. Thomas"
             ]
@@ -3134,9 +3272,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "ESTA obbligatorio. Entrando nelle acque britanniche servono le pratiche di dogana."
         ]
       }
     ],
@@ -3198,7 +3340,7 @@
           {
             "t": "Arrivo a Antigua",
             "a": [
-              "volo|Volo per Antigua||",
+              "volo|Volo per Antigua|Volo con uno scalo (di solito via Londra), si arriva in giornata.|",
               "transfer|Transfer in hotel||Antigua",
               "alloggio|Resort||Antigua",
               "attivita|Una delle 365 spiagge||Antigua"
@@ -3237,16 +3379,19 @@
           {
             "t": "Barbuda",
             "a": [
-              "traghetto|Barbuda in giornata: rosa della Pink Beach e fregate||Barbuda"
+              "traghetto|Barbuda in giornata: rosa della Pink Beach e fregate|Traghetto veloce di circa 1 ora e mezza (non tutti i giorni) o volo di 20 minuti.|Barbuda"
             ]
           },
           {
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre."
         ]
       },
       {
@@ -3258,7 +3403,7 @@
           {
             "t": "Arrivo a Antigua",
             "a": [
-              "volo|Volo per Antigua||",
+              "volo|Volo per Antigua|Volo con uno scalo (di solito via Londra), si arriva in giornata.|",
               "transfer|Transfer in hotel||Antigua",
               "alloggio|Resort||Antigua",
               "attivita|Spiaggia||Antigua"
@@ -3297,7 +3442,7 @@
           {
             "t": "Barbuda",
             "a": [
-              "traghetto|Trasferimento a Barbuda||Barbuda",
+              "traghetto|Trasferimento a Barbuda|Traghetto veloce di circa 1 ora e mezza (non tutti i giorni) o volo di 20 minuti.|Barbuda",
               "alloggio|Lodge a Barbuda||Barbuda",
               "attivita|Pink Sand Beach||Barbuda"
             ]
@@ -3318,9 +3463,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Rientro ad Antigua e volo notturno con scalo; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "Barbuda: strutture poche e semplici dopo l'uragano del 2017."
         ]
       },
       {
@@ -3332,7 +3481,7 @@
           {
             "t": "Arrivo a Antigua",
             "a": [
-              "volo|Volo per Antigua||",
+              "volo|Volo per Antigua|Volo con uno scalo (di solito via Londra), si arriva in giornata.|",
               "transfer|Transfer in hotel||Antigua",
               "alloggio|Hotel a English Harbour||Antigua",
               "attivita|Nelson's Dockyard||Antigua"
@@ -3384,9 +3533,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "Rotta della barca soggetta a vento e mare."
         ]
       }
     ],
@@ -3449,8 +3602,8 @@
           {
             "t": "Arrivo a Soufrière",
             "a": [
-              "volo|Volo per Saint Lucia||",
-              "transfer|Transfer in hotel||Soufrière",
+              "volo|Volo per Saint Lucia|Volo con uno scalo (di solito via Londra), si arriva in giornata.|",
+              "transfer|Transfer in hotel|Circa 1 ora dall'aeroporto di Hewanorra.|Soufrière",
               "alloggio|Resort con vista sui Pitons||Soufrière",
               "attivita|Pitons||Soufrière"
             ]
@@ -3482,7 +3635,7 @@
           {
             "t": "Rodney Bay",
             "a": [
-              "transfer|Trasferimento a Rodney Bay||Rodney Bay",
+              "transfer|Trasferimento a Rodney Bay|Circa 1 ora e mezza.|Rodney Bay",
               "alloggio|Resort a Rodney Bay||Rodney Bay",
               "attivita|Spiaggia||Rodney Bay"
             ]
@@ -3508,10 +3661,13 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 1 ora e mezza fino all'aeroporto di Hewanorra.|",
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre."
         ]
       },
       {
@@ -3523,8 +3679,8 @@
           {
             "t": "Arrivo a Soufrière",
             "a": [
-              "volo|Volo per Saint Lucia||",
-              "transfer|Transfer in hotel||Soufrière",
+              "volo|Volo per Saint Lucia|Volo con uno scalo (di solito via Londra), si arriva in giornata.|",
+              "transfer|Transfer in hotel|Circa 1 ora dall'aeroporto di Hewanorra.|Soufrière",
               "alloggio|Hotel||Soufrière",
               "attivita|Pitons||Soufrière"
             ]
@@ -3532,7 +3688,7 @@
           {
             "t": "Soufrière",
             "a": [
-              "attivita|Gros Piton in trekking||Soufrière"
+              "attivita|Gros Piton in trekking|Circa 4-5 ore andata e ritorno con guida obbligatoria; partenza al mattino presto.|Soufrière"
             ]
           },
           {
@@ -3569,9 +3725,12 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre."
         ]
       },
       {
@@ -3583,7 +3742,7 @@
           {
             "t": "Arrivo a Martinica",
             "a": [
-              "volo|Volo per Fort-de-France via Parigi||",
+              "volo|Volo per Fort-de-France via Parigi|Volo via Parigi (diretto da Parigi Orly), si arriva in giornata.|",
               "transfer|Transfer in hotel||Martinica",
               "alloggio|Hotel a Les Trois-Îlets||Martinica",
               "attivita|Spiaggia||Martinica"
@@ -3610,7 +3769,7 @@
           {
             "t": "Saint Lucia",
             "a": [
-              "traghetto|Trasferimento a Saint Lucia||Saint Lucia",
+              "traghetto|Trasferimento a Saint Lucia|Traghetto Fort-de-France-Castries di circa 1 ora e mezza (non tutti i giorni), poi circa 1 ora e mezza fino a Soufrière.|Saint Lucia",
               "alloggio|Resort a Soufrière||Saint Lucia",
               "attivita|Pitons||Saint Lucia"
             ]
@@ -3649,9 +3808,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "Martinica è Francia (UE, euro): basta la carta d'identità; per Saint Lucia serve il passaporto."
         ]
       }
     ],
@@ -3710,7 +3873,7 @@
           {
             "t": "Arrivo a Grenada",
             "a": [
-              "volo|Volo per Grenada||",
+              "volo|Volo per Grenada|Volo con uno scalo (di solito via Londra), si arriva in giornata.|",
               "transfer|Transfer in hotel||Grenada",
               "alloggio|Hotel a Grand Anse||Grenada",
               "attivita|Spiaggia||Grenada"
@@ -3749,7 +3912,7 @@
           {
             "t": "Carriacou",
             "a": [
-              "traghetto|Trasferimento a Carriacou||Carriacou",
+              "traghetto|Trasferimento a Carriacou|Traghetto veloce di circa 2 ore o volo di 20 minuti.|Carriacou",
               "alloggio|Guesthouse||Carriacou",
               "attivita|Paradise Beach||Carriacou"
             ]
@@ -3770,9 +3933,12 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo o traghetto per Grenada e volo notturno con scalo; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca gennaio-maggio; Grenada è al margine sud della fascia degli uragani."
         ]
       },
       {
@@ -3784,7 +3950,7 @@
           {
             "t": "Arrivo a Grenada",
             "a": [
-              "volo|Volo per Grenada||",
+              "volo|Volo per Grenada|Volo con uno scalo (di solito via Londra), si arriva in giornata.|",
               "transfer|Transfer in hotel||Grenada",
               "alloggio|Hotel a Grand Anse||Grenada",
               "attivita|Spiaggia||Grenada"
@@ -3830,9 +3996,12 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca gennaio-maggio. Relitto Bianca C solo per subacquei esperti (circa 50 m)."
         ]
       },
       {
@@ -3844,7 +4013,7 @@
           {
             "t": "Arrivo a Grenada",
             "a": [
-              "volo|Volo per Grenada||",
+              "volo|Volo per Grenada|Volo con uno scalo (di solito via Londra), si arriva in giornata.|",
               "transfer|Transfer in hotel||Grenada",
               "alloggio|Hotel||Grenada",
               "attivita|Grand Anse||Grenada"
@@ -3902,9 +4071,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo da Union Island per Grenada o Barbados e coincidenza; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Si passa da Grenada a Saint Vincent e Grenadine: pratiche doganali a Carriacou e Union Island.",
+          "Rotta soggetta a vento e mare; stagione dicembre-maggio."
         ]
       }
     ],
@@ -3967,7 +4140,7 @@
           {
             "t": "Arrivo a Roseau",
             "a": [
-              "volo|Volo per Dominica via Antigua o Barbados||",
+              "volo|Volo per Dominica via Antigua o Barbados|Volo con scalo, poi volo regionale da Antigua o Barbados (aeroporto a circa 1 ora da Roseau).|",
               "transfer|Transfer in hotel||Roseau",
               "alloggio|Eco-lodge vicino a Roseau||Roseau",
               "attivita|Roseau||Roseau"
@@ -3982,13 +4155,13 @@
           {
             "t": "Roseau",
             "a": [
-              "attivita|Boiling Lake in trekking||Roseau"
+              "attivita|Boiling Lake in trekking|Circa 6-7 ore andata e ritorno, sentiero faticoso e fangoso, con guida.|Roseau"
             ]
           },
           {
             "t": "Portsmouth",
             "a": [
-              "transfer|Trasferimento a Portsmouth||Portsmouth",
+              "transfer|Trasferimento a Portsmouth|Circa 1 ora.|Portsmouth",
               "alloggio|Lodge||Portsmouth",
               "attivita|Costa nord||Portsmouth"
             ]
@@ -4015,9 +4188,12 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca febbraio-maggio; piogge forti e uragani possibili da giugno a novembre."
         ]
       },
       {
@@ -4029,7 +4205,7 @@
           {
             "t": "Arrivo a Guadalupa",
             "a": [
-              "volo|Volo per Pointe-à-Pitre via Parigi||",
+              "volo|Volo per Pointe-à-Pitre via Parigi|Volo via Parigi (diretto da Parigi Orly), si arriva in giornata.|",
               "transfer|Transfer in hotel||Guadalupa",
               "alloggio|Hotel a Sainte-Anne||Guadalupa",
               "attivita|Spiaggia||Guadalupa"
@@ -4056,7 +4232,7 @@
           {
             "t": "Dominica",
             "a": [
-              "traghetto|Trasferimento a Dominica||Dominica",
+              "traghetto|Trasferimento a Dominica|Traghetto di circa 2 ore, non tutti i giorni.|Dominica",
               "alloggio|Eco-lodge||Dominica",
               "attivita|Roseau||Dominica"
             ]
@@ -4095,9 +4271,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Guadalupa è Francia (UE, euro); per Dominica serve il passaporto.",
+          "Stagione secca febbraio-maggio."
         ]
       },
       {
@@ -4109,7 +4289,7 @@
           {
             "t": "Arrivo a Roseau",
             "a": [
-              "volo|Volo per Dominica||",
+              "volo|Volo per Dominica|Volo con scalo, poi volo regionale da Antigua o Barbados.|",
               "transfer|Transfer in hotel||Roseau",
               "alloggio|Dive resort||Roseau",
               "attivita|Roseau||Roseau"
@@ -4155,9 +4335,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Capodogli tutto l'anno, più facili da novembre a marzo; uscite con regole di avvicinamento rigide.",
+          "Niente volo nelle 24 ore dopo l'ultima immersione."
         ]
       }
     ],
@@ -4215,7 +4399,7 @@
           {
             "t": "Arrivo a St. Kitts",
             "a": [
-              "volo|Volo per St. Kitts via Antigua||",
+              "volo|Volo per St. Kitts via Antigua|Volo con scalo, poi volo regionale da Antigua (o diretto da Londra o dagli Stati Uniti).|",
               "transfer|Transfer in hotel||St. Kitts",
               "alloggio|Hotel||St. Kitts",
               "attivita|Basseterre||St. Kitts"
@@ -4230,7 +4414,7 @@
           {
             "t": "St. Kitts",
             "a": [
-              "attivita|Treno panoramico di St. Kitts||St. Kitts"
+              "attivita|Treno panoramico di St. Kitts|Parte soprattutto quando in porto ci sono navi da crociera (circa dicembre-aprile): verificare.|St. Kitts"
             ]
           },
           {
@@ -4242,7 +4426,7 @@
           {
             "t": "Nevis",
             "a": [
-              "traghetto|Trasferimento a Nevis||Nevis",
+              "traghetto|Trasferimento a Nevis|Traghetto di circa 45 minuti o water taxi di 15 minuti.|Nevis",
               "alloggio|Inn in una piantagione||Nevis",
               "attivita|Pinney's Beach||Nevis"
             ]
@@ -4269,9 +4453,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "Nevis Peak: 4-5 ore con guida, sentiero ripido."
         ]
       },
       {
@@ -4283,7 +4471,7 @@
           {
             "t": "Arrivo a St. Kitts",
             "a": [
-              "volo|Volo per St. Kitts||",
+              "volo|Volo per St. Kitts|Volo con scalo (diretto da Londra o dagli Stati Uniti).|",
               "transfer|Transfer in hotel||St. Kitts",
               "alloggio|Hotel||St. Kitts",
               "attivita|Basseterre||St. Kitts"
@@ -4310,7 +4498,7 @@
           {
             "t": "Antigua",
             "a": [
-              "volo|Trasferimento a Antigua||Antigua",
+              "volo|Trasferimento a Antigua|Volo di circa 25 minuti.|Antigua",
               "alloggio|Resort||Antigua",
               "attivita|Spiaggia||Antigua"
             ]
@@ -4343,9 +4531,12 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre."
         ]
       },
       {
@@ -4357,7 +4548,7 @@
           {
             "t": "Arrivo a Nevis",
             "a": [
-              "volo|Volo per St. Kitts e traghetto||",
+              "volo|Volo per St. Kitts e traghetto|Volo con scalo per St. Kitts, poi traghetto di circa 45 minuti.|",
               "transfer|Transfer in hotel||Nevis",
               "alloggio|Villa a Nevis||Nevis",
               "attivita|Pinney's Beach||Nevis"
@@ -4403,9 +4594,12 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre."
         ]
       }
     ],
@@ -4459,13 +4653,13 @@
       {
         "title": "Vela nelle Grenadine",
         "days": 9,
-        "route": "St. Vincent → crociera di 7 notti (Bequia, Mustique, Tobago Cays, Union)",
+        "route": "Crociera in catamarano tra Bequia, Mustique, Tobago Cays e Union (7) → St. Vincent (1)",
         "description": "Da dicembre a maggio.",
         "plan": [
           {
             "t": "Arrivo a St. Vincent",
             "a": [
-              "volo|Volo per St. Vincent via Barbados||",
+              "volo|Volo per St. Vincent via Barbados|Volo con scalo, poi volo di circa 45 minuti da Barbados.|",
               "transfer|Transfer in hotel||St. Vincent",
               "alloggio|Imbarco sul catamarano||St. Vincent",
               "attivita|Blue Lagoon||St. Vincent"
@@ -4510,16 +4704,21 @@
           {
             "t": "St. Vincent",
             "a": [
-              "traghetto|Sbarco||St. Vincent"
+              "traghetto|Sbarco||St. Vincent",
+              "alloggio|Hotel a St. Vincent||St. Vincent"
             ]
           },
           {
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "Rotta soggetta a vento e mare; Tobago Cays con tassa del parco."
         ]
       },
       {
@@ -4531,7 +4730,7 @@
           {
             "t": "Arrivo a St. Vincent",
             "a": [
-              "volo|Volo per St. Vincent via Barbados||",
+              "volo|Volo per St. Vincent via Barbados|Volo con scalo, poi volo di circa 45 minuti da Barbados.|",
               "transfer|Transfer in hotel||St. Vincent",
               "alloggio|Hotel||St. Vincent",
               "attivita|Kingstown||St. Vincent"
@@ -4540,7 +4739,7 @@
           {
             "t": "St. Vincent",
             "a": [
-              "attivita|Vulcano La Soufrière||St. Vincent"
+              "attivita|Vulcano La Soufrière|Salita di 3-4 ore andata e ritorno con guida; verificare l'accesso dopo l'eruzione del 2021.|St. Vincent"
             ]
           },
           {
@@ -4552,7 +4751,7 @@
           {
             "t": "Bequia",
             "a": [
-              "traghetto|Trasferimento a Bequia||Bequia",
+              "traghetto|Trasferimento a Bequia|Traghetto di circa 1 ora.|Bequia",
               "alloggio|Hotel||Bequia",
               "attivita|Princess Margaret Beach||Bequia"
             ]
@@ -4560,7 +4759,7 @@
           {
             "t": "Bequia",
             "a": [
-              "traghetto|Tobago Cays||Bequia"
+              "traghetto|Tobago Cays|Gita in barca di giornata, circa 1 ora e mezza per tratta.|Bequia"
             ]
           },
           {
@@ -4585,9 +4784,12 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Traghetto o volo per St. Vincent o Barbados e coincidenza; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre."
         ]
       },
       {
@@ -4599,7 +4801,7 @@
           {
             "t": "Arrivo a Barbados",
             "a": [
-              "volo|Volo per Barbados||",
+              "volo|Volo per Barbados|Volo con scalo (spesso via Londra), si arriva in giornata.|",
               "transfer|Transfer in hotel||Barbados",
               "alloggio|Hotel||Barbados"
             ]
@@ -4607,7 +4809,7 @@
           {
             "t": "Mustique",
             "a": [
-              "volo|Trasferimento a Mustique||Mustique",
+              "volo|Trasferimento a Mustique|Volo di circa 50 minuti su aereo piccolo.|Mustique",
               "alloggio|Villa o Cotton House||Mustique",
               "attivita|Macaroni Beach||Mustique"
             ]
@@ -4633,7 +4835,7 @@
           {
             "t": "Canouan",
             "a": [
-              "volo|Trasferimento a Canouan||Canouan",
+              "volo|Trasferimento a Canouan|Volo di circa 15 minuti.|Canouan",
               "alloggio|Resort||Canouan",
               "attivita|Spiaggia||Canouan"
             ]
@@ -4654,9 +4856,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo per Barbados e coincidenza; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "Mustique: isola privata, si soggiorna solo in ville o alla Cotton House."
         ]
       }
     ],
@@ -4705,7 +4911,7 @@
           {
             "t": "Arrivo a St. Martin",
             "a": [
-              "volo|Volo per St. Martin via Parigi||",
+              "volo|Volo per St. Martin via Parigi|Volo via Parigi (diretto da Parigi), si arriva in giornata.|",
               "transfer|Transfer in hotel||St. Martin",
               "alloggio|Hotel||St. Martin",
               "attivita|Maho Beach||St. Martin"
@@ -4720,7 +4926,7 @@
           {
             "t": "St. Barth",
             "a": [
-              "volo|Trasferimento a St. Barth||St. Barth",
+              "volo|Trasferimento a St. Barth|Volo di circa 15 minuti o traghetto di circa 45 minuti-1 ora.|St. Barth",
               "alloggio|Hotel a St. Barth||St. Barth",
               "attivita|Gustavia||St. Barth"
             ]
@@ -4759,9 +4965,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo o traghetto per St. Martin e volo notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "St. Martin francese e St. Barth sono Francia (euro, carta d'identità); Sint Maarten e Anguilla richiedono il passaporto."
         ]
       },
       {
@@ -4773,7 +4983,7 @@
           {
             "t": "Arrivo a St. Martin",
             "a": [
-              "volo|Volo per St. Martin||",
+              "volo|Volo per St. Martin|Volo via Parigi (diretto da Parigi), si arriva in giornata.|",
               "transfer|Transfer in hotel||St. Martin",
               "alloggio|Hotel||St. Martin"
             ]
@@ -4781,7 +4991,7 @@
           {
             "t": "St. Barth",
             "a": [
-              "traghetto|Trasferimento a St. Barth||St. Barth",
+              "traghetto|Trasferimento a St. Barth|Traghetto di circa 45 minuti-1 ora.|St. Barth",
               "alloggio|Hotel||St. Barth",
               "attivita|Gustavia||St. Barth"
             ]
@@ -4826,9 +5036,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "St. Martin francese e St. Barth sono Francia (euro, carta d'identità); Sint Maarten e Anguilla richiedono il passaporto."
         ]
       },
       {
@@ -4840,7 +5054,7 @@
           {
             "t": "Arrivo a St. Barth",
             "a": [
-              "volo|Volo per St. Martin e volo interno||",
+              "volo|Volo per St. Martin e volo interno|Volo via Parigi per St. Martin, poi volo di circa 15 minuti.|",
               "transfer|Transfer in hotel||St. Barth",
               "alloggio|Hotel||St. Barth",
               "attivita|Gustavia||St. Barth"
@@ -4886,9 +5100,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo per St. Martin e volo notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "Hotel e ville molto cari a Natale e Capodanno, con soggiorni minimi."
         ]
       }
     ],
@@ -4951,7 +5169,7 @@
           {
             "t": "Arrivo a St. Martin",
             "a": [
-              "volo|Volo per St. Martin||",
+              "volo|Volo per St. Martin|Volo via Parigi o Amsterdam, si arriva in giornata.|",
               "transfer|Transfer in hotel||St. Martin",
               "alloggio|Hotel a Orient Bay||St. Martin",
               "attivita|Spiaggia||St. Martin"
@@ -4990,7 +5208,7 @@
           {
             "t": "Anguilla",
             "a": [
-              "traghetto|Trasferimento a Anguilla||Anguilla",
+              "traghetto|Trasferimento a Anguilla|Traghetto di circa 25 minuti da Marigot, con dogana.|Anguilla",
               "alloggio|Hotel||Anguilla",
               "attivita|Shoal Bay||Anguilla"
             ]
@@ -5011,9 +5229,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Traghetto per St. Martin e volo notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "St. Martin francese e St. Barth sono Francia (euro, carta d'identità); Sint Maarten e Anguilla richiedono il passaporto."
         ]
       },
       {
@@ -5025,7 +5247,7 @@
           {
             "t": "Arrivo a Sint Maarten",
             "a": [
-              "volo|Volo per Sint Maarten||",
+              "volo|Volo per Sint Maarten|Volo via Parigi o Amsterdam, si arriva in giornata.|",
               "transfer|Transfer in hotel||Sint Maarten",
               "alloggio|Resort a Simpson Bay||Sint Maarten",
               "attivita|Spiaggia||Sint Maarten"
@@ -5071,21 +5293,25 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "St. Martin francese e St. Barth sono Francia (euro, carta d'identità); Sint Maarten e Anguilla richiedono il passaporto."
         ]
       },
       {
         "title": "Crociera dai Caraibi",
         "days": 9,
-        "route": "Sint Maarten (2) → crociera di 7 notti",
+        "route": "Sint Maarten (1) → crociera (7)",
         "description": "Porto di molte crociere nei Caraibi orientali: due notti prima della partenza.",
         "plan": [
           {
             "t": "Arrivo a Sint Maarten",
             "a": [
-              "volo|Volo per Sint Maarten||",
+              "volo|Volo per Sint Maarten|Volo via Parigi o Amsterdam, si arriva in giornata.|",
               "transfer|Transfer in hotel||Sint Maarten",
               "alloggio|Hotel||Sint Maarten",
               "attivita|Maho Beach||Sint Maarten"
@@ -5130,16 +5356,20 @@
           {
             "t": "Crociera",
             "a": [
-              "traghetto|Sbarco||Philipsburg"
+              "crociera|Navigazione verso Philipsburg||"
             ]
           },
           {
-            "t": "Partenza",
+            "t": "Sbarco e partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Sbarco al mattino e transfer in aeroporto|Circa 20 minuti.|",
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "Scali e itinerario cambiano secondo la nave e la data: usare quelli della crociera scelta."
         ]
       }
     ],
@@ -5188,7 +5418,7 @@
           {
             "t": "Arrivo a Anguilla",
             "a": [
-              "volo|Volo per St. Martin e traghetto||",
+              "volo|Volo per St. Martin e traghetto|Volo via Parigi o Amsterdam per St. Martin, poi traghetto di circa 25 minuti.|",
               "transfer|Transfer in hotel||Anguilla",
               "alloggio|Hotel||Anguilla",
               "attivita|Shoal Bay||Anguilla"
@@ -5234,9 +5464,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Traghetto per St. Martin e volo notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "Anguilla: passaporto; tassa d'uscita e trasferimenti in traghetto da prenotare."
         ]
       },
       {
@@ -5248,7 +5482,7 @@
           {
             "t": "Arrivo a St. Martin",
             "a": [
-              "volo|Volo per St. Martin||",
+              "volo|Volo per St. Martin|Volo via Parigi o Amsterdam, si arriva in giornata.|",
               "transfer|Transfer in hotel||St. Martin",
               "alloggio|Hotel||St. Martin"
             ]
@@ -5256,7 +5490,7 @@
           {
             "t": "Anguilla",
             "a": [
-              "traghetto|Trasferimento a Anguilla||Anguilla",
+              "traghetto|Trasferimento a Anguilla|Traghetto di circa 25 minuti con dogana.|Anguilla",
               "alloggio|Hotel||Anguilla",
               "attivita|Shoal Bay||Anguilla"
             ]
@@ -5288,7 +5522,7 @@
           {
             "t": "St. Barth",
             "a": [
-              "volo|Trasferimento a St. Barth||St. Barth",
+              "volo|Trasferimento a St. Barth|Volo charter o rientro a St. Martin e volo di 15 minuti.|St. Barth",
               "alloggio|Hotel||St. Barth",
               "attivita|Gustavia||St. Barth"
             ]
@@ -5309,9 +5543,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo per St. Martin e volo notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "St. Martin francese e St. Barth sono Francia (euro, carta d'identità); Sint Maarten e Anguilla richiedono il passaporto."
         ]
       },
       {
@@ -5323,7 +5561,7 @@
           {
             "t": "Arrivo a Miami",
             "a": [
-              "volo|Volo per Miami||",
+              "volo|Volo per Miami|Volo con uno scalo (via un hub europeo), si arriva in giornata.|",
               "transfer|Transfer in hotel||Miami",
               "alloggio|Hotel a South Beach||Miami",
               "attivita|Ocean Drive||Miami"
@@ -5344,7 +5582,7 @@
           {
             "t": "Anguilla",
             "a": [
-              "volo|Trasferimento a Anguilla||Anguilla",
+              "volo|Trasferimento a Anguilla|Volo diretto da Miami in stagione (circa 2 ore e mezza) o via St. Martin.|Anguilla",
               "alloggio|Hotel||Anguilla",
               "attivita|Shoal Bay||Anguilla"
             ]
@@ -5389,9 +5627,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno con scalo, arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore dicembre-aprile; uragani possibili da giugno a novembre, soprattutto agosto-ottobre.",
+          "Stati Uniti: ESTA obbligatorio."
         ]
       }
     ],

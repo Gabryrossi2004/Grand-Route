@@ -64,7 +64,7 @@
           {
             "t": "Arrival in Nassau",
             "a": [
-              "volo|Flight to Nassau via Miami||",
+              "volo|Flight to Nassau via Miami|Flight with one connection (via Miami or a European hub), arriving the same day.|",
               "transfer|Hotel transfer||Nassau",
               "alloggio|Hotel on Cable Beach||Nassau",
               "attivita|Beach||Nassau"
@@ -85,7 +85,7 @@
           {
             "t": "Exuma",
             "a": [
-              "volo|Transfer to Exuma||Exuma",
+              "volo|Transfer to Exuma|Flight of about 35 minutes.|Exuma",
               "alloggio|Resort on Great Exuma||Exuma",
               "attivita|Beach||Exuma"
             ]
@@ -93,7 +93,7 @@
           {
             "t": "Exuma",
             "a": [
-              "traghetto|Swimming pigs, nurse sharks at Compass Cay and Thunderball Grotto|The most famous trip in the Bahamas.|Exuma"
+              "traghetto|Swimming pigs, nurse sharks at Compass Cay and Thunderball Grotto|Full day by speedboat, about 1 hour to reach the cays.|Exuma"
             ]
           },
           {
@@ -118,9 +118,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "With a connection in the United States an ESTA is needed even just for transit."
         ]
       },
       {
@@ -132,7 +136,7 @@
           {
             "t": "Arrival in Miami",
             "a": [
-              "volo|Flight to Miami||",
+              "volo|Flight to Miami|Flight with one connection (usually via a European hub), arriving the same day.|",
               "transfer|Hotel transfer||Miami",
               "alloggio|Hotel in South Beach||Miami",
               "attivita|Art Deco Ocean Drive||Miami"
@@ -153,7 +157,7 @@
           {
             "t": "Nassau",
             "a": [
-              "volo|Transfer to Nassau||Nassau",
+              "volo|Transfer to Nassau|Flight of about 1 hour.|Nassau",
               "alloggio|Resort in Nassau or Exuma||Nassau",
               "attivita|Beach||Nassau"
             ]
@@ -161,7 +165,7 @@
           {
             "t": "Bahamas",
             "a": [
-              "traghetto|Exuma's swimming pigs||Exuma"
+              "traghetto|Exuma's swimming pigs|From Nassau a flight to Exuma or a day trip by speedboat (about 2 hours each way).|Exuma"
             ]
           },
           {
@@ -192,9 +196,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "United States: ESTA required."
         ]
       },
       {
@@ -206,7 +214,7 @@
           {
             "t": "Arrival in Nassau",
             "a": [
-              "volo|Flight to Nassau||",
+              "volo|Flight to Nassau|Flight with one connection (via Miami or a European hub), arriving the same day.|",
               "transfer|Hotel transfer||Nassau",
               "alloggio|Hotel||Nassau"
             ]
@@ -258,9 +266,14 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "With a connection in the United States an ESTA is needed even just for transit.",
+          "Boat programme subject to wind and weather."
         ]
       }
     ],
@@ -349,7 +362,7 @@
           {
             "t": "Arrival in Montego Bay",
             "a": [
-              "volo|Flight to Montego Bay||",
+              "volo|Flight to Montego Bay|Flight with one connection (or seasonal direct flight from Italy), arriving the same day.|",
               "transfer|Hotel transfer||Montego Bay",
               "alloggio|Hotel||Montego Bay"
             ]
@@ -357,7 +370,7 @@
           {
             "t": "Ocho Rios",
             "a": [
-              "transfer|Transfer to Ocho Rios||Ocho Rios",
+              "transfer|Transfer to Ocho Rios|About 1h45.|Ocho Rios",
               "alloggio|Resort in Ocho Rios||Ocho Rios",
               "attivita|Beach||Ocho Rios"
             ]
@@ -377,7 +390,7 @@
           {
             "t": "Negril",
             "a": [
-              "transfer|Transfer to Negril||Negril",
+              "transfer|Transfer to Negril|About 3 hours.|Negril",
               "alloggio|Resort on Seven Mile Beach||Negril",
               "attivita|Beach||Negril"
             ]
@@ -391,7 +404,8 @@
           {
             "t": "Negril",
             "a": [
-              "attivita|YS Falls and Black River||Negril"
+              "attivita|YS Falls and Black River||Negril",
+              "info|YS Falls and Black River about 1.5-2 hours from Negril||"
             ]
           },
           {
@@ -410,9 +424,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "Check the travel advisory for areas to avoid."
         ]
       },
       {
@@ -424,7 +442,7 @@
           {
             "t": "Arrival in Kingston",
             "a": [
-              "volo|Flight to Kingston||",
+              "volo|Flight to Kingston|Flight with one connection (usually via a European or US hub), arriving the same day.|",
               "transfer|Hotel transfer||Kingston",
               "alloggio|Hotel||Kingston",
               "attivita|Bob Marley Museum||Kingston"
@@ -439,7 +457,7 @@
           {
             "t": "Blue Mountains",
             "a": [
-              "transfer|Transfer to the Blue Mountains||Blue Mountains",
+              "transfer|Transfer to the Blue Mountains|About 1.5 hours on mountain roads.|Blue Mountains",
               "alloggio|Lodge among the coffee plantations||Blue Mountains",
               "attivita|Blue Mountain coffee plantation||Blue Mountains"
             ]
@@ -447,13 +465,13 @@
           {
             "t": "Blue Mountains",
             "a": [
-              "attivita|Sunrise on Blue Mountain Peak||Blue Mountains"
+              "attivita|Sunrise on Blue Mountain Peak|Start around 2 am, 3-4 hours' climb with a guide.|Blue Mountains"
             ]
           },
           {
             "t": "Port Antonio",
             "a": [
-              "transfer|Transfer to Port Antonio||Port Antonio",
+              "transfer|Transfer to Port Antonio|About 2.5 hours.|Port Antonio",
               "alloggio|Villa||Port Antonio",
               "attivita|Frenchman's Cove||Port Antonio"
             ]
@@ -467,7 +485,7 @@
           {
             "t": "Treasure Beach",
             "a": [
-              "transfer|Transfer to Treasure Beach||Treasure Beach",
+              "transfer|Transfer to Treasure Beach|About 4.5-5 hours: a travel day.|Treasure Beach",
               "alloggio|Guesthouse||Treasure Beach",
               "attivita|Beach||Treasure Beach"
             ]
@@ -487,10 +505,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 2.5 hours to Montego Bay or 3 hours to Kingston.|",
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "Check the travel advisory: some Kingston neighbourhoods should be avoided."
         ]
       },
       {
@@ -502,7 +524,7 @@
           {
             "t": "Arrival in Montego Bay",
             "a": [
-              "volo|Flight to Montego Bay||",
+              "volo|Flight to Montego Bay|Flight with one connection (or seasonal direct flight from Italy), arriving the same day.|",
               "transfer|Hotel transfer||Montego Bay",
               "alloggio|All-inclusive resort||Montego Bay",
               "attivita|Beach||Montego Bay"
@@ -548,9 +570,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "Dunn's River Falls is about 1h45 from Montego Bay."
         ]
       }
     ],
@@ -622,7 +648,7 @@
           {
             "t": "Arrival in San Juan",
             "a": [
-              "volo|Flight to San Juan||",
+              "volo|Flight to San Juan|Flight with one connection (via Madrid or a US city), arriving the same day.|",
               "transfer|Hotel transfer||San Juan",
               "alloggio|Hotel in Old San Juan||San Juan",
               "attivita|Old San Juan||San Juan"
@@ -652,7 +678,7 @@
           {
             "t": "Vieques",
             "a": [
-              "traghetto|Transfer to Vieques||Vieques",
+              "traghetto|Transfer to Vieques|Ferry from Ceiba about 45 minutes (limited seats, unreliable schedules) or a 10-minute flight.|Vieques",
               "alloggio|Hotel on Vieques||Vieques",
               "attivita|Wild beaches||Vieques"
             ]
@@ -666,16 +692,22 @@
           {
             "t": "Culebra",
             "a": [
-              "attivita|Flamenco Beach||Culebra"
+              "attivita|Flamenco Beach|Few links between Vieques and Culebra: organised boat trip or small plane; check.|Culebra"
             ]
           },
           {
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|",
+              "info|Back to San Juan by ferry and car or small plane before the flight||"
             ]
           }
+        ],
+        "notes": [
+          "Puerto Rico is US territory: ESTA required.",
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "Bioluminescent bays are best on moonless nights."
         ]
       },
       {
@@ -687,7 +719,7 @@
           {
             "t": "Arrival in San Juan",
             "a": [
-              "volo|Flight to San Juan||",
+              "volo|Flight to San Juan|Flight with one connection (via Madrid or a US city), arriving the same day.|",
               "transfer|Hotel transfer||San Juan",
               "alloggio|Hotel in Old San Juan||San Juan",
               "attivita|Old San Juan||San Juan"
@@ -708,7 +740,7 @@
           {
             "t": "El Yunque",
             "a": [
-              "transfer|Drive to El Yunque||El Yunque",
+              "transfer|Drive to El Yunque|About 1 hour.|El Yunque",
               "alloggio|Hotel||El Yunque",
               "attivita|Rainforest||El Yunque"
             ]
@@ -716,7 +748,7 @@
           {
             "t": "Ponce",
             "a": [
-              "transfer|Drive to Ponce||Ponce",
+              "transfer|Drive to Ponce|About 2 hours.|Ponce",
               "alloggio|Hotel||Ponce",
               "attivita|Parque de Bombas||Ponce"
             ]
@@ -730,7 +762,7 @@
           {
             "t": "Rincón",
             "a": [
-              "transfer|Drive to Rincón||Rincón",
+              "transfer|Drive to Rincón|About 1.5 hours.|Rincón",
               "alloggio|Seafront hotel||Rincón",
               "attivita|Surfing and sunsets||Rincón"
             ]
@@ -750,10 +782,15 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 2.5 hours to San Juan.|",
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Puerto Rico is US territory: ESTA required.",
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "Whales off Rincón roughly January-March."
         ]
       },
       {
@@ -816,14 +853,14 @@
           {
             "t": "Cruise",
             "a": [
-              "traghetto|At sea and disembarkation||San Juan"
+              "crociera|Sailing back to San Juan||"
             ]
           },
           {
-            "t": "Departure",
+            "t": "Disembarkation and departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Morning disembarkation and airport transfer|About 20 minutes.|",
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
         ]
@@ -899,7 +936,7 @@
           {
             "t": "Arrival in Barbados",
             "a": [
-              "volo|Flight to Bridgetown||",
+              "volo|Flight to Bridgetown|Flight with one connection (usually via London), arriving the same day.|",
               "transfer|Hotel transfer||Barbados",
               "alloggio|Hotel on the west coast||Barbados",
               "attivita|Beach||Barbados"
@@ -951,9 +988,12 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October."
         ]
       },
       {
@@ -965,7 +1005,7 @@
           {
             "t": "Arrival in Barbados",
             "a": [
-              "volo|Flight to Bridgetown||",
+              "volo|Flight to Bridgetown|Flight with one connection (usually via London), arriving the same day.|",
               "transfer|Hotel transfer||Barbados",
               "alloggio|Hotel||Barbados",
               "attivita|Beach||Barbados"
@@ -998,7 +1038,7 @@
           {
             "t": "Bequia",
             "a": [
-              "volo|Transfer to Bequia||Bequia",
+              "volo|Transfer to Bequia|Flight of about 1 hour via Saint Vincent, or a charter.|Bequia",
               "alloggio|Hotel on Bequia||Bequia",
               "attivita|Port Elizabeth||Bequia"
             ]
@@ -1012,7 +1052,7 @@
           {
             "t": "Bequia",
             "a": [
-              "traghetto|Tobago Cays with turtles||Bequia"
+              "traghetto|Tobago Cays with turtles|Day trip by boat, about 1.5 hours each way.|Tobago Cays"
             ]
           },
           {
@@ -1031,9 +1071,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "The return flight from Bequia goes via Saint Vincent or Barbados: leave a margin."
         ]
       },
       {
@@ -1045,7 +1089,7 @@
           {
             "t": "Arrival in Barbados",
             "a": [
-              "volo|Flight to Bridgetown||",
+              "volo|Flight to Bridgetown|Flight with one connection (usually via London), arriving the same day.|",
               "transfer|Hotel transfer||Barbados",
               "alloggio|Hotel on the west coast||Barbados",
               "attivita|Beach||Barbados"
@@ -1078,7 +1122,7 @@
           {
             "t": "Bathsheba",
             "a": [
-              "transfer|Transfer to Bathsheba||Bathsheba",
+              "transfer|Transfer to Bathsheba|About 45 minutes.|Bathsheba",
               "alloggio|Guesthouse in Bathsheba||Bathsheba",
               "attivita|Atlantic coast||Bathsheba"
             ]
@@ -1099,9 +1143,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "The sea on the east coast is rough: not suitable for swimming."
         ]
       }
     ],
@@ -1165,7 +1213,7 @@
           {
             "t": "Arrival in Trinidad",
             "a": [
-              "volo|Flight to Port of Spain||",
+              "volo|Flight to Port of Spain|Flight with one connection (usually via London or a US hub), arriving the same day.|",
               "transfer|Hotel transfer||Trinidad",
               "alloggio|Hotel||Trinidad",
               "attivita|Queen's Park Savannah||Trinidad"
@@ -1186,7 +1234,7 @@
           {
             "t": "Tobago",
             "a": [
-              "volo|Transfer to Tobago||Tobago",
+              "volo|Transfer to Tobago|Flight of about 25 minutes (or a ferry of about 3 hours).|Tobago",
               "alloggio|Hotel on Tobago||Tobago",
               "attivita|Pigeon Point||Tobago"
             ]
@@ -1225,9 +1273,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season January-May; Trinidad and Tobago are usually south of the hurricane track.",
+          "Check the travel advisory for Trinidad."
         ]
       },
       {
@@ -1239,7 +1291,7 @@
           {
             "t": "Arrival in Port of Spain",
             "a": [
-              "volo|Flight to Port of Spain||",
+              "volo|Flight to Port of Spain|Flight with one connection (usually via London or a US hub), arriving the same day.|",
               "transfer|Hotel transfer||Port of Spain",
               "alloggio|Hotel||Port of Spain",
               "attivita|Panyards and steelbands||Port of Spain"
@@ -1279,9 +1331,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Carnival on the Monday and Tuesday before Ash Wednesday: book hotels and costumes many months ahead, very high prices.",
+          "Check the travel advisory for Trinidad."
         ]
       },
       {
@@ -1293,7 +1349,7 @@
           {
             "t": "Arrival in Tobago",
             "a": [
-              "volo|Flight to Tobago via Port of Spain||",
+              "volo|Flight to Tobago via Port of Spain|Flight with a connection, then a domestic flight of about 25 minutes.|",
               "transfer|Hotel transfer||Tobago",
               "alloggio|Hotel||Tobago",
               "attivita|Pigeon Point||Tobago"
@@ -1339,9 +1395,12 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Turtles nesting roughly March-August. Dry season January-May."
         ]
       }
     ],
@@ -1430,7 +1489,7 @@
           {
             "t": "Arrival in Aruba",
             "a": [
-              "volo|Flight to Aruba||",
+              "volo|Flight to Aruba|Flight with one connection (via Amsterdam or a US hub), arriving the same day.|",
               "transfer|Hotel transfer||Aruba",
               "alloggio|Hotel on Eagle Beach or Palm Beach||Aruba",
               "attivita|Beach||Aruba"
@@ -1482,9 +1541,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Outside the hurricane belt: good all year; steady trade winds.",
+          "Online ED card before arrival and a USD 20 sustainability fee. Flamingo Beach only for Renaissance guests or with a limited day pass."
         ]
       },
       {
@@ -1496,7 +1559,7 @@
           {
             "t": "Arrival in Aruba",
             "a": [
-              "volo|Flight to Aruba||",
+              "volo|Flight to Aruba|Flight with one connection (via Amsterdam or a US hub), arriving the same day.|",
               "transfer|Hotel transfer||Aruba",
               "alloggio|Hotel on Palm Beach||Aruba",
               "attivita|Beach||Aruba"
@@ -1529,7 +1592,7 @@
           {
             "t": "Curaçao",
             "a": [
-              "volo|Transfer to Curaçao||Curaçao",
+              "volo|Transfer to Curaçao|Flight of about 30 minutes.|Curaçao",
               "alloggio|Hotel in Willemstad||Curaçao",
               "attivita|Punda and Otrobanda||Curaçao"
             ]
@@ -1543,7 +1606,7 @@
           {
             "t": "Curaçao",
             "a": [
-              "attivita|Klein Curaçao||Curaçao"
+              "attivita|Klein Curaçao|Boat of about 1.5-2 hours each way; cancelled in rough seas.|Curaçao"
             ]
           },
           {
@@ -1568,9 +1631,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Outside the hurricane belt: good all year; steady trade winds.",
+          "Aruba: online ED card; Curaçao: online Digital Immigration Card."
         ]
       },
       {
@@ -1582,7 +1649,7 @@
           {
             "t": "Arrival in Aruba",
             "a": [
-              "volo|Flight to Aruba||",
+              "volo|Flight to Aruba|Flight with one connection (via Amsterdam or a US hub), arriving the same day.|",
               "transfer|Hotel transfer||Aruba",
               "alloggio|Family resort on Palm Beach||Aruba",
               "attivita|Beach||Aruba"
@@ -1634,9 +1701,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Outside the hurricane belt: good all year; steady trade winds.",
+          "Online ED card before arrival."
         ]
       }
     ],
@@ -1700,7 +1771,7 @@
           {
             "t": "Arrival in Willemstad",
             "a": [
-              "volo|Flight to Curaçao||",
+              "volo|Flight to Curaçao|Flight with one connection (via Amsterdam), arriving the same day.|",
               "transfer|Hotel transfer||Willemstad",
               "alloggio|Hotel in Willemstad||Willemstad",
               "attivita|UNESCO-listed Punda and Otrobanda||Willemstad"
@@ -1715,13 +1786,13 @@
           {
             "t": "Willemstad",
             "a": [
-              "attivita|Klein Curaçao by boat||Willemstad"
+              "attivita|Klein Curaçao by boat|Boat of about 1.5-2 hours each way.|Willemstad"
             ]
           },
           {
             "t": "Westpunt",
             "a": [
-              "transfer|Transfer to Westpunt||Westpunt",
+              "transfer|Transfer to Westpunt|About 50 minutes.|Westpunt",
               "alloggio|Hotel||Westpunt",
               "attivita|Playa Kenepa||Westpunt"
             ]
@@ -1754,9 +1825,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Outside the hurricane belt: good all year; steady trade winds.",
+          "Online Digital Immigration Card before arrival."
         ]
       },
       {
@@ -1768,7 +1843,7 @@
           {
             "t": "Arrival in Willemstad",
             "a": [
-              "volo|Flight to Curaçao||",
+              "volo|Flight to Curaçao|Flight with one connection (via Amsterdam), arriving the same day.|",
               "transfer|Hotel transfer||Willemstad",
               "alloggio|Hotel||Willemstad",
               "attivita|Punda||Willemstad"
@@ -1816,21 +1891,25 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Outside the hurricane belt: good all year; steady trade winds.",
+          "No flying within 24 hours of the last dive."
         ]
       },
       {
         "title": "ABC: Curaçao and Bonaire",
         "days": 12,
-        "route": "Curaçao (5) → Bonaire (5)",
+        "route": "Curaçao (5) → Bonaire (6)",
         "description": "A colonial town and snorkelling on Curaçao, then Bonaire for diving, flamingos and kitesurfing.",
         "plan": [
           {
             "t": "Arrival in Willemstad",
             "a": [
-              "volo|Flight to Curaçao||",
+              "volo|Flight to Curaçao|Flight with one connection (via Amsterdam), arriving the same day.|",
               "transfer|Hotel transfer||Willemstad",
               "alloggio|Hotel||Willemstad",
               "attivita|Punda||Willemstad"
@@ -1863,7 +1942,7 @@
           {
             "t": "Bonaire",
             "a": [
-              "volo|Transfer to Bonaire||Bonaire",
+              "volo|Transfer to Bonaire|Flight of about 30 minutes.|Bonaire",
               "alloggio|Dive resort||Bonaire",
               "attivita|Kralendijk||Bonaire"
             ]
@@ -1902,9 +1981,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Outside the hurricane belt: good all year; steady trade winds.",
+          "Bonaire: mandatory nature fee (higher for divers). No flying within 24 hours of the last dive."
         ]
       }
     ],
@@ -1963,7 +2046,7 @@
           {
             "t": "Arrival in New York",
             "a": [
-              "volo|Flight to New York||",
+              "volo|Flight to New York|Flight with one connection (direct or via a European hub), arriving the same day.|",
               "transfer|Hotel transfer||New York",
               "alloggio|Hotel in Manhattan||New York",
               "attivita|Times Square||New York"
@@ -1990,7 +2073,7 @@
           {
             "t": "Bermuda",
             "a": [
-              "volo|Transfer to Bermuda||Bermuda",
+              "volo|Transfer to Bermuda|Flight of about 2 hours.|Bermuda",
               "alloggio|Seafront hotel||Bermuda",
               "attivita|Horseshoe Bay||Bermuda"
             ]
@@ -2023,9 +2106,12 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "United States: ESTA required. Bermuda's sea is warm from May to October; hurricanes possible August-October."
         ]
       },
       {
@@ -2037,7 +2123,7 @@
           {
             "t": "Arrival in Bermuda",
             "a": [
-              "volo|Flight to Bermuda via London or New York||",
+              "volo|Flight to Bermuda via London or New York|Flight via London (direct from London) or New York, arriving the same day.|",
               "transfer|Hotel transfer||Bermuda",
               "alloggio|Hotel||Bermuda",
               "attivita|Pink beach||Bermuda"
@@ -2083,9 +2169,12 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Warm sea from May to October; cool in winter. Hurricanes possible August-October. No hire cars: electric mini-cars, taxis and ferries."
         ]
       },
       {
@@ -2097,7 +2186,7 @@
           {
             "t": "Arrival in Boston",
             "a": [
-              "volo|Flight to Boston||",
+              "volo|Flight to Boston|Flight with one connection (direct or via a European hub), arriving the same day.|",
               "transfer|Hotel transfer||Boston",
               "alloggio|Hotel||Boston",
               "attivita|Freedom Trail||Boston"
@@ -2118,7 +2207,7 @@
           {
             "t": "Bermuda",
             "a": [
-              "volo|Transfer to Bermuda||Bermuda",
+              "volo|Transfer to Bermuda|Flight of about 2 hours.|Bermuda",
               "alloggio|Hotel||Bermuda",
               "attivita|Horseshoe Bay||Bermuda"
             ]
@@ -2151,9 +2240,12 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "United States: ESTA required. Whale watching from Boston roughly April-October."
         ]
       }
     ],
@@ -2212,7 +2304,7 @@
           {
             "t": "Arrival in Grand Cayman",
             "a": [
-              "volo|Flight to Grand Cayman via Miami||",
+              "volo|Flight to Grand Cayman via Miami|Flight with one connection (via Miami), arriving the same day.|",
               "transfer|Hotel transfer||Grand Cayman",
               "alloggio|Resort on Seven Mile Beach||Grand Cayman",
               "attivita|Beach||Grand Cayman"
@@ -2258,9 +2350,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "With a connection in the United States an ESTA is needed even just for transit."
         ]
       },
       {
@@ -2272,7 +2368,7 @@
           {
             "t": "Arrival in Grand Cayman",
             "a": [
-              "volo|Flight to Grand Cayman||",
+              "volo|Flight to Grand Cayman|Flight with one connection (via Miami), arriving the same day.|",
               "transfer|Hotel transfer||Grand Cayman",
               "alloggio|Dive resort||Grand Cayman",
               "attivita|Beach||Grand Cayman"
@@ -2299,7 +2395,7 @@
           {
             "t": "Little Cayman",
             "a": [
-              "volo|Transfer to Little Cayman||Little Cayman",
+              "volo|Transfer to Little Cayman|Flight of about 40 minutes on a small plane, limited luggage.|Little Cayman",
               "alloggio|Dive lodge||Little Cayman",
               "attivita|The island||Little Cayman"
             ]
@@ -2313,16 +2409,21 @@
           {
             "t": "Little Cayman",
             "a": [
-              "attivita|Diving||Little Cayman"
+              "attivita|Snorkelling and relaxing|No diving the day before the flight.|Little Cayman"
             ]
           },
           {
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Flight to Grand Cayman and connection; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "With a connection in the United States an ESTA is needed even just for transit.",
+          "No flying within 24 hours of the last dive."
         ]
       },
       {
@@ -2334,7 +2435,7 @@
           {
             "t": "Arrival in Miami",
             "a": [
-              "volo|Flight to Miami||",
+              "volo|Flight to Miami|Flight with one connection (via a European hub), arriving the same day.|",
               "transfer|Hotel transfer||Miami",
               "alloggio|Hotel in South Beach||Miami",
               "attivita|Ocean Drive||Miami"
@@ -2355,7 +2456,7 @@
           {
             "t": "Grand Cayman",
             "a": [
-              "volo|Transfer to Grand Cayman||Grand Cayman",
+              "volo|Transfer to Grand Cayman|Flight of about 1h15.|Grand Cayman",
               "alloggio|Resort||Grand Cayman",
               "attivita|Seven Mile Beach||Grand Cayman"
             ]
@@ -2394,9 +2495,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "United States: ESTA required."
         ]
       }
     ],
@@ -2449,13 +2554,13 @@
       {
         "title": "Turks and Caicos",
         "days": 8,
-        "route": "Providenciales (8)",
+        "route": "Providenciales (7)",
         "description": "December to April.",
         "plan": [
           {
             "t": "Arrival in Providenciales",
             "a": [
-              "volo|Flight to Providenciales via Miami or London||",
+              "volo|Flight to Providenciales via Miami or London|Flight with one connection (via Miami or London), arriving the same day.|",
               "transfer|Hotel transfer||Providenciales",
               "alloggio|Resort on Grace Bay||Providenciales",
               "attivita|Grace Bay||Providenciales"
@@ -2501,21 +2606,25 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "With a connection in the United States an ESTA is needed even just for transit."
         ]
       },
       {
         "title": "Turks and Caicos for families",
         "days": 8,
-        "route": "Grace Bay (8)",
+        "route": "Grace Bay (7)",
         "description": "Shallow, crystal-clear water, resorts with kids' clubs and snorkelling at Smith's Reef.",
         "plan": [
           {
             "t": "Arrival in Providenciales",
             "a": [
-              "volo|Flight to Providenciales||",
+              "volo|Flight to Providenciales|Flight with one connection (via Miami or London), arriving the same day.|",
               "transfer|Hotel transfer||Providenciales",
               "alloggio|Family resort||Providenciales",
               "attivita|Grace Bay||Providenciales"
@@ -2561,9 +2670,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "With a connection in the United States an ESTA is needed even just for transit."
         ]
       },
       {
@@ -2575,7 +2688,7 @@
           {
             "t": "Arrival in Providenciales",
             "a": [
-              "volo|Flight to Providenciales||",
+              "volo|Flight to Providenciales|Flight with one connection (via Miami or London), arriving the same day.|",
               "transfer|Hotel transfer||Providenciales",
               "alloggio|Resort||Providenciales",
               "attivita|Grace Bay||Providenciales"
@@ -2602,7 +2715,7 @@
           {
             "t": "Middle Caicos",
             "a": [
-              "traghetto|Transfer to Middle Caicos||Middle Caicos",
+              "traghetto|Transfer to Middle Caicos|Ferry of about 30 minutes to North Caicos, then about 30 minutes by car over the causeway.|Middle Caicos",
               "alloggio|Lodge||Middle Caicos",
               "attivita|Mudjin Harbour||Middle Caicos"
             ]
@@ -2616,7 +2729,7 @@
           {
             "t": "Grand Turk",
             "a": [
-              "volo|Transfer to Grand Turk||Grand Turk",
+              "volo|Transfer to Grand Turk|Back to Providenciales and a flight of about 30 minutes.|Grand Turk",
               "alloggio|Hotel||Grand Turk",
               "attivita|Cockburn Town||Grand Turk"
             ]
@@ -2637,9 +2750,14 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Flight to Providenciales and connection; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "With a connection in the United States an ESTA is needed even just for transit.",
+          "Humpback whales off Grand Turk roughly January-April."
         ]
       }
     ],
@@ -2695,13 +2813,13 @@
       {
         "title": "Sailing in the BVI",
         "days": 9,
-        "route": "Tortola → 7-night cruise among the islands",
+        "route": "Catamaran cruise among the islands (7) → Tortola (1)",
         "description": "December to April.",
         "plan": [
           {
             "t": "Arrival in Tortola",
             "a": [
-              "volo|Flight to Tortola via Antigua or Puerto Rico||",
+              "volo|Flight to Tortola via Antigua or Puerto Rico|Flight with a connection, then a regional flight from Antigua, San Juan or St. Thomas (with ferry).|",
               "transfer|Hotel transfer||Tortola",
               "alloggio|Boarding the catamaran||Tortola",
               "attivita|Road Town||Tortola"
@@ -2722,7 +2840,7 @@
           {
             "t": "Anegada",
             "a": [
-              "traghetto|Anegada and lobsters||Anegada"
+              "traghetto|Anegada and lobsters|Sail of about 3 hours, only with favourable wind.|Anegada"
             ]
           },
           {
@@ -2746,16 +2864,21 @@
           {
             "t": "Tortola",
             "a": [
-              "traghetto|Disembarkation||Tortola"
+              "traghetto|Disembarkation||Tortola",
+              "alloggio|Hotel in Tortola||Tortola"
             ]
           },
           {
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "Catamaran with a skipper or bareboat (licence and experience needed)."
         ]
       },
       {
@@ -2767,7 +2890,7 @@
           {
             "t": "Arrival in Tortola",
             "a": [
-              "volo|Flight to Tortola||",
+              "volo|Flight to Tortola|Flight with a connection, then a regional flight from Antigua or San Juan.|",
               "transfer|Hotel transfer||Tortola",
               "alloggio|Hotel||Tortola"
             ]
@@ -2775,7 +2898,7 @@
           {
             "t": "Virgin Gorda",
             "a": [
-              "traghetto|Transfer to Virgin Gorda||Virgin Gorda",
+              "traghetto|Transfer to Virgin Gorda|Ferry of about 30 minutes.|Virgin Gorda",
               "alloggio|Resort on Virgin Gorda||Virgin Gorda",
               "attivita|Beach||Virgin Gorda"
             ]
@@ -2795,7 +2918,7 @@
           {
             "t": "Virgin Gorda",
             "a": [
-              "traghetto|Anegada||Virgin Gorda"
+              "traghetto|Anegada|Ferry of about 1.5 hours, not daily.|Virgin Gorda"
             ]
           },
           {
@@ -2814,9 +2937,12 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October."
         ]
       },
       {
@@ -2828,7 +2954,7 @@
           {
             "t": "Arrival in St. Thomas",
             "a": [
-              "volo|Flight to St. Thomas via Miami||",
+              "volo|Flight to St. Thomas via Miami|Flight with one connection (via Miami), arriving the same day.|",
               "transfer|Hotel transfer||St. Thomas",
               "alloggio|Hotel||St. Thomas",
               "attivita|Charlotte Amalie||St. Thomas"
@@ -2843,7 +2969,7 @@
           {
             "t": "St. John",
             "a": [
-              "traghetto|Transfer to St. John||St. John",
+              "traghetto|Transfer to St. John|Ferry of about 20 minutes.|St. John",
               "alloggio|Hotel||St. John",
               "attivita|Trunk Bay||St. John"
             ]
@@ -2863,7 +2989,7 @@
           {
             "t": "Tortola",
             "a": [
-              "traghetto|Transfer to Tortola||Tortola",
+              "traghetto|Transfer to Tortola|Ferry of about 30 minutes including customs.|Tortola",
               "alloggio|Hotel||Tortola",
               "attivita|Cane Garden Bay||Tortola"
             ]
@@ -2871,7 +2997,7 @@
           {
             "t": "Jost Van Dyke",
             "a": [
-              "traghetto|Transfer to Jost Van Dyke||Jost Van Dyke",
+              "traghetto|Transfer to Jost Van Dyke|Ferry of about 30 minutes.|Jost Van Dyke",
               "alloggio|Guesthouse||Jost Van Dyke",
               "attivita|White Bay||Jost Van Dyke"
             ]
@@ -2891,10 +3017,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|Ferry to St. Thomas about 45 minutes-1 hour including customs.|",
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "US Virgin Islands: ESTA required; passport for the British ones."
         ]
       }
     ],
@@ -2953,7 +3083,7 @@
           {
             "t": "Arrival in St. Thomas",
             "a": [
-              "volo|Flight to St. Thomas||",
+              "volo|Flight to St. Thomas|Flight with one connection (via Miami or San Juan), arriving the same day.|",
               "transfer|Hotel transfer||St. Thomas",
               "alloggio|Hotel||St. Thomas",
               "attivita|Charlotte Amalie||St. Thomas"
@@ -2968,7 +3098,7 @@
           {
             "t": "St. John",
             "a": [
-              "traghetto|Transfer to St. John||St. John",
+              "traghetto|Transfer to St. John|Ferry of about 20 minutes.|St. John",
               "alloggio|Hotel||St. John",
               "attivita|Trunk Bay||St. John"
             ]
@@ -2994,7 +3124,7 @@
           {
             "t": "Jost Van Dyke",
             "a": [
-              "traghetto|Transfer to Jost Van Dyke||Jost Van Dyke",
+              "traghetto|Transfer to Jost Van Dyke|Ferry of about 45 minutes including customs.|Jost Van Dyke",
               "alloggio|Guesthouse in the BVI||Jost Van Dyke",
               "attivita|White Bay||Jost Van Dyke"
             ]
@@ -3008,10 +3138,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|Ferry to St. Thomas about 45 minutes-1 hour.|",
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "ESTA required; passport for the British Virgin Islands."
         ]
       },
       {
@@ -3023,7 +3157,7 @@
           {
             "t": "Arrival in St. Croix",
             "a": [
-              "volo|Flight to St. Croix||",
+              "volo|Flight to St. Croix|Flight with one connection (via Miami or San Juan), arriving the same day.|",
               "transfer|Hotel transfer||St. Croix",
               "alloggio|Hotel in Christiansted||St. Croix",
               "attivita|Danish town||St. Croix"
@@ -3069,9 +3203,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "ESTA required."
         ]
       },
       {
@@ -3083,7 +3221,7 @@
           {
             "t": "Arrival in St. Thomas",
             "a": [
-              "volo|Flight to St. Thomas||",
+              "volo|Flight to St. Thomas|Flight with one connection (via Miami or San Juan), arriving the same day.|",
               "transfer|Hotel transfer||St. Thomas",
               "alloggio|Boarding the catamaran||St. Thomas"
             ]
@@ -3134,9 +3272,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "ESTA required. Entering British waters requires customs clearance."
         ]
       }
     ],
@@ -3198,7 +3340,7 @@
           {
             "t": "Arrival in Antigua",
             "a": [
-              "volo|Flight to Antigua||",
+              "volo|Flight to Antigua|Flight with one connection (usually via London), arriving the same day.|",
               "transfer|Hotel transfer||Antigua",
               "alloggio|Resort||Antigua",
               "attivita|One of the 365 beaches||Antigua"
@@ -3237,16 +3379,19 @@
           {
             "t": "Barbuda",
             "a": [
-              "traghetto|Day trip to Barbuda: Pink Beach and frigatebirds||Barbuda"
+              "traghetto|Day trip to Barbuda: Pink Beach and frigatebirds|Fast ferry of about 1.5 hours (not daily) or a 20-minute flight.|Barbuda"
             ]
           },
           {
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October."
         ]
       },
       {
@@ -3258,7 +3403,7 @@
           {
             "t": "Arrival in Antigua",
             "a": [
-              "volo|Flight to Antigua||",
+              "volo|Flight to Antigua|Flight with one connection (usually via London), arriving the same day.|",
               "transfer|Hotel transfer||Antigua",
               "alloggio|Resort||Antigua",
               "attivita|Beach||Antigua"
@@ -3297,7 +3442,7 @@
           {
             "t": "Barbuda",
             "a": [
-              "traghetto|Transfer to Barbuda||Barbuda",
+              "traghetto|Transfer to Barbuda|Fast ferry of about 1.5 hours (not daily) or a 20-minute flight.|Barbuda",
               "alloggio|Lodge on Barbuda||Barbuda",
               "attivita|Pink Sand Beach||Barbuda"
             ]
@@ -3318,9 +3463,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Back to Antigua and overnight flight with a connection; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "Barbuda: few, simple places to stay since the 2017 hurricane."
         ]
       },
       {
@@ -3332,7 +3481,7 @@
           {
             "t": "Arrival in Antigua",
             "a": [
-              "volo|Flight to Antigua||",
+              "volo|Flight to Antigua|Flight with one connection (usually via London), arriving the same day.|",
               "transfer|Hotel transfer||Antigua",
               "alloggio|Hotel in English Harbour||Antigua",
               "attivita|Nelson's Dockyard||Antigua"
@@ -3384,9 +3533,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "Boat route subject to wind and sea."
         ]
       }
     ],
@@ -3449,8 +3602,8 @@
           {
             "t": "Arrival in Soufrière",
             "a": [
-              "volo|Flight to Saint Lucia||",
-              "transfer|Hotel transfer||Soufrière",
+              "volo|Flight to Saint Lucia|Flight with one connection (usually via London), arriving the same day.|",
+              "transfer|Hotel transfer|About 1 hour from Hewanorra airport.|Soufrière",
               "alloggio|Resort with views of the Pitons||Soufrière",
               "attivita|Pitons||Soufrière"
             ]
@@ -3482,7 +3635,7 @@
           {
             "t": "Rodney Bay",
             "a": [
-              "transfer|Transfer to Rodney Bay||Rodney Bay",
+              "transfer|Transfer to Rodney Bay|About 1.5 hours.|Rodney Bay",
               "alloggio|Resort in Rodney Bay||Rodney Bay",
               "attivita|Beach||Rodney Bay"
             ]
@@ -3508,10 +3661,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Airport transfer|About 1.5 hours to Hewanorra airport.|",
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October."
         ]
       },
       {
@@ -3523,8 +3679,8 @@
           {
             "t": "Arrival in Soufrière",
             "a": [
-              "volo|Flight to Saint Lucia||",
-              "transfer|Hotel transfer||Soufrière",
+              "volo|Flight to Saint Lucia|Flight with one connection (usually via London), arriving the same day.|",
+              "transfer|Hotel transfer|About 1 hour from Hewanorra airport.|Soufrière",
               "alloggio|Hotel||Soufrière",
               "attivita|Pitons||Soufrière"
             ]
@@ -3532,7 +3688,7 @@
           {
             "t": "Soufrière",
             "a": [
-              "attivita|Gros Piton trek||Soufrière"
+              "attivita|Gros Piton hike|About 4-5 hours return with a mandatory guide; early-morning start.|Soufrière"
             ]
           },
           {
@@ -3569,9 +3725,12 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October."
         ]
       },
       {
@@ -3583,7 +3742,7 @@
           {
             "t": "Arrival in Martinique",
             "a": [
-              "volo|Flight to Fort-de-France via Paris||",
+              "volo|Flight to Fort-de-France via Paris|Flight via Paris (direct from Paris Orly), arriving the same day.|",
               "transfer|Hotel transfer||Martinique",
               "alloggio|Hotel in Les Trois-Îlets||Martinique",
               "attivita|Beach||Martinique"
@@ -3610,7 +3769,7 @@
           {
             "t": "Saint Lucia",
             "a": [
-              "traghetto|Transfer to Saint Lucia||Saint Lucia",
+              "traghetto|Transfer to Saint Lucia|Fort-de-France-Castries ferry of about 1.5 hours (not daily), then about 1.5 hours to Soufrière.|Saint Lucia",
               "alloggio|Resort in Soufrière||Saint Lucia",
               "attivita|Pitons||Saint Lucia"
             ]
@@ -3649,9 +3808,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "Martinique is France (EU, euro): an ID card is enough; Saint Lucia requires a passport."
         ]
       }
     ],
@@ -3710,7 +3873,7 @@
           {
             "t": "Arrival in Grenada",
             "a": [
-              "volo|Flight to Grenada||",
+              "volo|Flight to Grenada|Flight with one connection (usually via London), arriving the same day.|",
               "transfer|Hotel transfer||Grenada",
               "alloggio|Hotel on Grand Anse||Grenada",
               "attivita|Beach||Grenada"
@@ -3749,7 +3912,7 @@
           {
             "t": "Carriacou",
             "a": [
-              "traghetto|Transfer to Carriacou||Carriacou",
+              "traghetto|Transfer to Carriacou|Fast ferry of about 2 hours or a 20-minute flight.|Carriacou",
               "alloggio|Guesthouse||Carriacou",
               "attivita|Paradise Beach||Carriacou"
             ]
@@ -3770,9 +3933,12 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Flight or ferry to Grenada and overnight flight with a connection; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season January-May; Grenada lies at the southern edge of the hurricane belt."
         ]
       },
       {
@@ -3784,7 +3950,7 @@
           {
             "t": "Arrival in Grenada",
             "a": [
-              "volo|Flight to Grenada||",
+              "volo|Flight to Grenada|Flight with one connection (usually via London), arriving the same day.|",
               "transfer|Hotel transfer||Grenada",
               "alloggio|Hotel on Grand Anse||Grenada",
               "attivita|Beach||Grenada"
@@ -3830,9 +3996,12 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season January-May. Bianca C wreck only for experienced divers (about 50 m)."
         ]
       },
       {
@@ -3844,7 +4013,7 @@
           {
             "t": "Arrival in Grenada",
             "a": [
-              "volo|Flight to Grenada||",
+              "volo|Flight to Grenada|Flight with one connection (usually via London), arriving the same day.|",
               "transfer|Hotel transfer||Grenada",
               "alloggio|Hotel||Grenada",
               "attivita|Grand Anse||Grenada"
@@ -3902,9 +4071,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Flight from Union Island to Grenada or Barbados and connection; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "You cross from Grenada to Saint Vincent and the Grenadines: customs at Carriacou and Union Island.",
+          "Route subject to wind and sea; season December-May."
         ]
       }
     ],
@@ -3967,7 +4140,7 @@
           {
             "t": "Arrival in Roseau",
             "a": [
-              "volo|Flight to Dominica via Antigua or Barbados||",
+              "volo|Flight to Dominica via Antigua or Barbados|Flight with a connection, then a regional flight from Antigua or Barbados (airport about 1 hour from Roseau).|",
               "transfer|Hotel transfer||Roseau",
               "alloggio|Eco-lodge near Roseau||Roseau",
               "attivita|Roseau||Roseau"
@@ -3982,13 +4155,13 @@
           {
             "t": "Roseau",
             "a": [
-              "attivita|Trek to the Boiling Lake||Roseau"
+              "attivita|Boiling Lake hike|About 6-7 hours return, a tough and muddy trail, with a guide.|Roseau"
             ]
           },
           {
             "t": "Portsmouth",
             "a": [
-              "transfer|Transfer to Portsmouth||Portsmouth",
+              "transfer|Transfer to Portsmouth|About 1 hour.|Portsmouth",
               "alloggio|Lodge||Portsmouth",
               "attivita|North coast||Portsmouth"
             ]
@@ -4015,9 +4188,12 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season February-May; heavy rain and hurricanes possible from June to November."
         ]
       },
       {
@@ -4029,7 +4205,7 @@
           {
             "t": "Arrival in Guadeloupe",
             "a": [
-              "volo|Flight to Pointe-à-Pitre via Paris||",
+              "volo|Flight to Pointe-à-Pitre via Paris|Flight via Paris (direct from Paris Orly), arriving the same day.|",
               "transfer|Hotel transfer||Guadeloupe",
               "alloggio|Hotel in Sainte-Anne||Guadeloupe",
               "attivita|Beach||Guadeloupe"
@@ -4056,7 +4232,7 @@
           {
             "t": "Dominica",
             "a": [
-              "traghetto|Transfer to Dominica||Dominica",
+              "traghetto|Transfer to Dominica|Ferry of about 2 hours, not daily.|Dominica",
               "alloggio|Eco-lodge||Dominica",
               "attivita|Roseau||Dominica"
             ]
@@ -4095,9 +4271,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Guadeloupe is France (EU, euro); Dominica requires a passport.",
+          "Dry season February-May."
         ]
       },
       {
@@ -4109,7 +4289,7 @@
           {
             "t": "Arrival in Roseau",
             "a": [
-              "volo|Flight to Dominica||",
+              "volo|Flight to Dominica|Flight with a connection, then a regional flight from Antigua or Barbados.|",
               "transfer|Hotel transfer||Roseau",
               "alloggio|Dive resort||Roseau",
               "attivita|Roseau||Roseau"
@@ -4155,9 +4335,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Sperm whales all year, easiest November-March; trips follow strict approach rules.",
+          "No flying within 24 hours of the last dive."
         ]
       }
     ],
@@ -4215,7 +4399,7 @@
           {
             "t": "Arrival in St. Kitts",
             "a": [
-              "volo|Flight to St. Kitts via Antigua||",
+              "volo|Flight to St. Kitts via Antigua|Flight with a connection, then a regional flight from Antigua (or direct from London or the US).|",
               "transfer|Hotel transfer||St. Kitts",
               "alloggio|Hotel||St. Kitts",
               "attivita|Basseterre||St. Kitts"
@@ -4230,7 +4414,7 @@
           {
             "t": "St. Kitts",
             "a": [
-              "attivita|St. Kitts scenic train||St. Kitts"
+              "attivita|St. Kitts scenic railway|Runs mainly when cruise ships are in port (roughly December-April): check.|St. Kitts"
             ]
           },
           {
@@ -4242,7 +4426,7 @@
           {
             "t": "Nevis",
             "a": [
-              "traghetto|Transfer to Nevis||Nevis",
+              "traghetto|Transfer to Nevis|Ferry of about 45 minutes or 15-minute water taxi.|Nevis",
               "alloggio|Plantation inn||Nevis",
               "attivita|Pinney's Beach||Nevis"
             ]
@@ -4269,9 +4453,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "Nevis Peak: 4-5 hours with a guide, steep trail."
         ]
       },
       {
@@ -4283,7 +4471,7 @@
           {
             "t": "Arrival in St. Kitts",
             "a": [
-              "volo|Flight to St. Kitts||",
+              "volo|Flight to St. Kitts|Flight with a connection (direct from London or the US).|",
               "transfer|Hotel transfer||St. Kitts",
               "alloggio|Hotel||St. Kitts",
               "attivita|Basseterre||St. Kitts"
@@ -4310,7 +4498,7 @@
           {
             "t": "Antigua",
             "a": [
-              "volo|Transfer to Antigua||Antigua",
+              "volo|Transfer to Antigua|Flight of about 25 minutes.|Antigua",
               "alloggio|Resort||Antigua",
               "attivita|Beach||Antigua"
             ]
@@ -4343,9 +4531,12 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October."
         ]
       },
       {
@@ -4357,7 +4548,7 @@
           {
             "t": "Arrival in Nevis",
             "a": [
-              "volo|Flight to St. Kitts and ferry||",
+              "volo|Flight to St. Kitts and ferry|Flight with a connection to St. Kitts, then a ferry of about 45 minutes.|",
               "transfer|Hotel transfer||Nevis",
               "alloggio|Villa on Nevis||Nevis",
               "attivita|Pinney's Beach||Nevis"
@@ -4403,9 +4594,12 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October."
         ]
       }
     ],
@@ -4459,13 +4653,13 @@
       {
         "title": "Sailing the Grenadines",
         "days": 9,
-        "route": "St. Vincent → 7-night cruise (Bequia, Mustique, Tobago Cays, Union)",
+        "route": "Catamaran cruise via Bequia, Mustique, Tobago Cays and Union (7) → St. Vincent (1)",
         "description": "December to May.",
         "plan": [
           {
             "t": "Arrival in St. Vincent",
             "a": [
-              "volo|Flight to St. Vincent via Barbados||",
+              "volo|Flight to St. Vincent via Barbados|Flight with a connection, then a flight of about 45 minutes from Barbados.|",
               "transfer|Hotel transfer||St. Vincent",
               "alloggio|Boarding the catamaran||St. Vincent",
               "attivita|Blue Lagoon||St. Vincent"
@@ -4510,16 +4704,21 @@
           {
             "t": "St. Vincent",
             "a": [
-              "traghetto|Disembarkation||St. Vincent"
+              "traghetto|Disembarkation||St. Vincent",
+              "alloggio|Hotel in St. Vincent||St. Vincent"
             ]
           },
           {
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "Route subject to wind and sea; Tobago Cays park fee."
         ]
       },
       {
@@ -4531,7 +4730,7 @@
           {
             "t": "Arrival in St. Vincent",
             "a": [
-              "volo|Flight to St. Vincent via Barbados||",
+              "volo|Flight to St. Vincent via Barbados|Flight with a connection, then a flight of about 45 minutes from Barbados.|",
               "transfer|Hotel transfer||St. Vincent",
               "alloggio|Hotel||St. Vincent",
               "attivita|Kingstown||St. Vincent"
@@ -4540,7 +4739,7 @@
           {
             "t": "St. Vincent",
             "a": [
-              "attivita|La Soufrière volcano||St. Vincent"
+              "attivita|La Soufrière volcano|3-4 hour return climb with a guide; check access after the 2021 eruption.|St. Vincent"
             ]
           },
           {
@@ -4552,7 +4751,7 @@
           {
             "t": "Bequia",
             "a": [
-              "traghetto|Transfer to Bequia||Bequia",
+              "traghetto|Transfer to Bequia|Ferry of about 1 hour.|Bequia",
               "alloggio|Hotel||Bequia",
               "attivita|Princess Margaret Beach||Bequia"
             ]
@@ -4560,7 +4759,7 @@
           {
             "t": "Bequia",
             "a": [
-              "traghetto|Tobago Cays||Bequia"
+              "traghetto|Tobago Cays|Day trip by boat, about 1.5 hours each way.|Bequia"
             ]
           },
           {
@@ -4585,9 +4784,12 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Ferry or flight to St. Vincent or Barbados and connection; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October."
         ]
       },
       {
@@ -4599,7 +4801,7 @@
           {
             "t": "Arrival in Barbados",
             "a": [
-              "volo|Flight to Barbados||",
+              "volo|Flight to Barbados|Flight with a connection (often via London), arriving the same day.|",
               "transfer|Hotel transfer||Barbados",
               "alloggio|Hotel||Barbados"
             ]
@@ -4607,7 +4809,7 @@
           {
             "t": "Mustique",
             "a": [
-              "volo|Transfer to Mustique||Mustique",
+              "volo|Transfer to Mustique|Flight of about 50 minutes on a small plane.|Mustique",
               "alloggio|Villa or Cotton House||Mustique",
               "attivita|Macaroni Beach||Mustique"
             ]
@@ -4633,7 +4835,7 @@
           {
             "t": "Canouan",
             "a": [
-              "volo|Transfer to Canouan||Canouan",
+              "volo|Transfer to Canouan|Flight of about 15 minutes.|Canouan",
               "alloggio|Resort||Canouan",
               "attivita|Beach||Canouan"
             ]
@@ -4654,9 +4856,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Flight to Barbados and connection; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "Mustique: private island, stays only in villas or at the Cotton House."
         ]
       }
     ],
@@ -4705,7 +4911,7 @@
           {
             "t": "Arrival in St. Martin",
             "a": [
-              "volo|Flight to St. Martin via Paris||",
+              "volo|Flight to St. Martin via Paris|Flight via Paris (direct from Paris), arriving the same day.|",
               "transfer|Hotel transfer||St. Martin",
               "alloggio|Hotel||St. Martin",
               "attivita|Maho Beach||St. Martin"
@@ -4720,7 +4926,7 @@
           {
             "t": "St. Barth",
             "a": [
-              "volo|Transfer to St. Barth||St. Barth",
+              "volo|Transfer to St. Barth|Flight of about 15 minutes or ferry of about 45 minutes-1 hour.|St. Barth",
               "alloggio|Hotel on St. Barth||St. Barth",
               "attivita|Gustavia||St. Barth"
             ]
@@ -4759,9 +4965,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Flight or ferry to St. Martin and overnight flight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "French St. Martin and St. Barth are France (euro, ID card); Sint Maarten and Anguilla require a passport."
         ]
       },
       {
@@ -4773,7 +4983,7 @@
           {
             "t": "Arrival in St. Martin",
             "a": [
-              "volo|Flight to St. Martin||",
+              "volo|Flight to St. Martin|Flight via Paris (direct from Paris), arriving the same day.|",
               "transfer|Hotel transfer||St. Martin",
               "alloggio|Hotel||St. Martin"
             ]
@@ -4781,7 +4991,7 @@
           {
             "t": "St. Barth",
             "a": [
-              "traghetto|Transfer to St. Barth||St. Barth",
+              "traghetto|Transfer to St. Barth|Ferry of about 45 minutes-1 hour.|St. Barth",
               "alloggio|Hotel||St. Barth",
               "attivita|Gustavia||St. Barth"
             ]
@@ -4826,9 +5036,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "French St. Martin and St. Barth are France (euro, ID card); Sint Maarten and Anguilla require a passport."
         ]
       },
       {
@@ -4840,7 +5054,7 @@
           {
             "t": "Arrival in St. Barth",
             "a": [
-              "volo|Flight to St. Martin and domestic flight||",
+              "volo|Flight to St. Martin and domestic flight|Flight via Paris to St. Martin, then a flight of about 15 minutes.|",
               "transfer|Hotel transfer||St. Barth",
               "alloggio|Hotel||St. Barth",
               "attivita|Gustavia||St. Barth"
@@ -4886,9 +5100,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Flight to St. Martin and overnight flight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "Hotels and villas very expensive at Christmas and New Year, with minimum stays."
         ]
       }
     ],
@@ -4951,7 +5169,7 @@
           {
             "t": "Arrival in St. Martin",
             "a": [
-              "volo|Flight to St. Martin||",
+              "volo|Flight to St. Martin|Flight via Paris or Amsterdam, arriving the same day.|",
               "transfer|Hotel transfer||St. Martin",
               "alloggio|Hotel in Orient Bay||St. Martin",
               "attivita|Beach||St. Martin"
@@ -4990,7 +5208,7 @@
           {
             "t": "Anguilla",
             "a": [
-              "traghetto|Transfer to Anguilla||Anguilla",
+              "traghetto|Transfer to Anguilla|Ferry of about 25 minutes from Marigot, with customs.|Anguilla",
               "alloggio|Hotel||Anguilla",
               "attivita|Shoal Bay||Anguilla"
             ]
@@ -5011,9 +5229,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Ferry to St. Martin and overnight flight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "French St. Martin and St. Barth are France (euro, ID card); Sint Maarten and Anguilla require a passport."
         ]
       },
       {
@@ -5025,7 +5247,7 @@
           {
             "t": "Arrival in Sint Maarten",
             "a": [
-              "volo|Flight to Sint Maarten||",
+              "volo|Flight to Sint Maarten|Flight via Paris or Amsterdam, arriving the same day.|",
               "transfer|Hotel transfer||Sint Maarten",
               "alloggio|Resort in Simpson Bay||Sint Maarten",
               "attivita|Beach||Sint Maarten"
@@ -5071,21 +5293,25 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "French St. Martin and St. Barth are France (euro, ID card); Sint Maarten and Anguilla require a passport."
         ]
       },
       {
         "title": "Caribbean cruise",
         "days": 9,
-        "route": "Sint Maarten (2) → 7-night cruise",
+        "route": "Sint Maarten (1) → cruise (7)",
         "description": "Home port for many Eastern Caribbean cruises: two nights before departure.",
         "plan": [
           {
             "t": "Arrival in Sint Maarten",
             "a": [
-              "volo|Flight to Sint Maarten||",
+              "volo|Flight to Sint Maarten|Flight via Paris or Amsterdam, arriving the same day.|",
               "transfer|Hotel transfer||Sint Maarten",
               "alloggio|Hotel||Sint Maarten",
               "attivita|Maho Beach||Sint Maarten"
@@ -5130,16 +5356,20 @@
           {
             "t": "Cruise",
             "a": [
-              "traghetto|Disembarkation||Philipsburg"
+              "crociera|Sailing back to Philipsburg||"
             ]
           },
           {
-            "t": "Departure",
+            "t": "Disembarkation and departure",
             "a": [
-              "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "transfer|Morning disembarkation and airport transfer|About 20 minutes.|",
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "Ports and itinerary change with the ship and date: use those of the chosen cruise."
         ]
       }
     ],
@@ -5188,7 +5418,7 @@
           {
             "t": "Arrival in Anguilla",
             "a": [
-              "volo|Flight to St. Martin and ferry||",
+              "volo|Flight to St. Martin and ferry|Flight via Paris or Amsterdam to St. Martin, then a ferry of about 25 minutes.|",
               "transfer|Hotel transfer||Anguilla",
               "alloggio|Hotel||Anguilla",
               "attivita|Shoal Bay||Anguilla"
@@ -5234,9 +5464,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Ferry to St. Martin and overnight flight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "Anguilla: passport; departure tax and ferry transfers to be booked."
         ]
       },
       {
@@ -5248,7 +5482,7 @@
           {
             "t": "Arrival in St. Martin",
             "a": [
-              "volo|Flight to St. Martin||",
+              "volo|Flight to St. Martin|Flight via Paris or Amsterdam, arriving the same day.|",
               "transfer|Hotel transfer||St. Martin",
               "alloggio|Hotel||St. Martin"
             ]
@@ -5256,7 +5490,7 @@
           {
             "t": "Anguilla",
             "a": [
-              "traghetto|Transfer to Anguilla||Anguilla",
+              "traghetto|Transfer to Anguilla|Ferry of about 25 minutes with customs.|Anguilla",
               "alloggio|Hotel||Anguilla",
               "attivita|Shoal Bay||Anguilla"
             ]
@@ -5288,7 +5522,7 @@
           {
             "t": "St. Barth",
             "a": [
-              "volo|Transfer to St. Barth||St. Barth",
+              "volo|Transfer to St. Barth|Charter flight or back to St. Martin and a 15-minute flight.|St. Barth",
               "alloggio|Hotel||St. Barth",
               "attivita|Gustavia||St. Barth"
             ]
@@ -5309,9 +5543,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Flight to St. Martin and overnight flight; arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "French St. Martin and St. Barth are France (euro, ID card); Sint Maarten and Anguilla require a passport."
         ]
       },
       {
@@ -5323,7 +5561,7 @@
           {
             "t": "Arrival in Miami",
             "a": [
-              "volo|Flight to Miami||",
+              "volo|Flight to Miami|Flight with one connection (via a European hub), arriving the same day.|",
               "transfer|Hotel transfer||Miami",
               "alloggio|Hotel in South Beach||Miami",
               "attivita|Ocean Drive||Miami"
@@ -5344,7 +5582,7 @@
           {
             "t": "Anguilla",
             "a": [
-              "volo|Transfer to Anguilla||Anguilla",
+              "volo|Transfer to Anguilla|Seasonal direct flight from Miami (about 2.5 hours) or via St. Martin.|Anguilla",
               "alloggio|Hotel||Anguilla",
               "attivita|Shoal Bay||Anguilla"
             ]
@@ -5389,9 +5627,13 @@
             "t": "Departure",
             "a": [
               "transfer|Airport transfer||",
-              "volo|Return flight to Italy||"
+              "volo|Return flight to Italy|Overnight flight with a connection, arriving in Italy the next day.|"
             ]
           }
+        ],
+        "notes": [
+          "Best season December-April; hurricanes possible from June to November, especially August-October.",
+          "United States: ESTA required."
         ]
       }
     ],
