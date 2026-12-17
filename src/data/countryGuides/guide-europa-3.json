@@ -108,10 +108,13 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer a Barcellona||",
+              "transfer|Transfer a Barcellona|Circa 3 ore fino all'aeroporto di Barcellona (o di Tolosa).|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Stagione sciistica circa da dicembre ad aprile. Andorra fuori dall'UE: tenere il documento; limiti per gli acquisti tax-free al rientro."
         ]
       },
       {
@@ -145,7 +148,7 @@
           {
             "t": "Andorra",
             "a": [
-              "transfer|Trasferimento in Andorra||Andorra",
+              "transfer|Trasferimento in Andorra|Circa 3 ore.|Andorra",
               "alloggio|Hotel ad Andorra la Vella||Andorra",
               "attivita|Terme di Caldea||Andorra la Vella"
             ]
@@ -159,10 +162,13 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro a Barcellona||",
+              "transfer|Rientro a Barcellona|Circa 3 ore fino all'aeroporto di Barcellona.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Sagrada Família e Park Güell con biglietto a orario da prenotare."
         ]
       },
       {
@@ -182,7 +188,7 @@
           {
             "t": "Andorra",
             "a": [
-              "transfer|Trasferimento in Andorra||Andorra",
+              "transfer|Trasferimento in Andorra|Circa 3 ore.|Andorra",
               "alloggio|Hotel ad Andorra la Vella||Andorra",
               "attivita|Centro e chiese romaniche||Andorra la Vella"
             ]
@@ -208,10 +214,13 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro a Barcellona||",
+              "transfer|Rientro a Barcellona|Circa 3 ore fino all'aeroporto di Barcellona.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Sentieri d'alta quota da giugno a ottobre."
         ]
       }
     ],
@@ -286,7 +295,8 @@
               "attivita|Biblioteca dell'Abbazia di San Gallo UNESCO||San Gallo",
               "transfer|Trasferimento a Vaduz||Vaduz",
               "alloggio|Hotel a Vaduz||Vaduz",
-              "attivita|Castello e Kunstmuseum||Vaduz"
+              "attivita|Castello e Kunstmuseum||Vaduz",
+              "info|Zurigo-San Gallo circa 1 ora, San Gallo-Vaduz circa 1 ora||"
             ]
           },
           {
@@ -299,10 +309,13 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Circa 1 ora e mezza fino all'aeroporto di Zurigo.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Funivia dell'Ebenalp e rifugio Aescher circa da maggio a ottobre. Si paga in franchi."
         ]
       },
       {
@@ -314,7 +327,7 @@
           {
             "t": "Vaduz",
             "a": [
-              "transfer|Arrivo a Vaduz in auto||Vaduz",
+              "transfer|Arrivo a Vaduz in auto|Circa 3 ore e mezza da Milano.|Vaduz",
               "alloggio|Hotel a Vaduz||Vaduz",
               "attivita|Centro e cantina del Principe||Vaduz"
             ]
@@ -322,7 +335,7 @@
           {
             "t": "Bregenz",
             "a": [
-              "transfer|Trasferimento a Bregenz||Bregenz",
+              "transfer|Trasferimento a Bregenz|Circa 45 minuti.|Bregenz",
               "alloggio|Hotel a Bregenz||Bregenz",
               "attivita|Palco sul lago e funivia del Pfänder||Bregenz"
             ]
@@ -331,16 +344,19 @@
             "t": "Lindau e Costanza",
             "a": [
               "attivita|Isola di Lindau||Lindau",
-              "traghetto|Battello sul lago fino a Costanza e Isola di Mainau||Costanza",
+              "traghetto|Battello sul lago fino a Costanza e Isola di Mainau|Circa 3 ore, solo in stagione (circa aprile-ottobre).|Costanza",
               "alloggio|Hotel a Costanza||Costanza"
             ]
           },
           {
             "t": "Rientro",
             "a": [
-              "transfer|Rientro in auto||"
+              "transfer|Rientro in auto|Circa 4 ore e mezza fino a Milano.|"
             ]
           }
+        ],
+        "notes": [
+          "Festival di Bregenz sul lago a luglio-agosto: biglietti e hotel da prenotare presto."
         ]
       },
       {
@@ -360,7 +376,7 @@
           {
             "t": "Malbun",
             "a": [
-              "transfer|Trasferimento a Malbun||Malbun",
+              "transfer|Trasferimento a Malbun|Circa 30 minuti.|Malbun",
               "alloggio|Hotel a Malbun||Malbun",
               "attivita|Sentiero dei Drei Schwestern||Malbun"
             ]
@@ -371,6 +387,9 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Sentieri d'alta quota da giugno a ottobre."
         ]
       }
     ],
@@ -428,7 +447,7 @@
       {
         "title": "Riviera e Montefeltro",
         "days": 4,
-        "route": "Rimini (2) → San Marino (1) → San Leo e Urbino (1)",
+        "route": "Rimini (2) → San Marino (1), con San Leo e Urbino",
         "description": "Mare, storia e borghi.",
         "plan": [
           {
@@ -448,7 +467,7 @@
           {
             "t": "San Marino",
             "a": [
-              "transfer|Trasferimento a San Marino||San Marino",
+              "transfer|Trasferimento a San Marino|Circa 40 minuti.|San Marino",
               "alloggio|Hotel nel centro storico||San Marino",
               "attivita|Tre Torri e Palazzo Pubblico||San Marino"
             ]
@@ -458,9 +477,13 @@
             "a": [
               "attivita|Fortezza di San Leo||San Leo",
               "attivita|Palazzo Ducale di Urbino||Urbino",
-              "transfer|Rientro||"
+              "transfer|Rientro||",
+              "info|San Marino-San Leo circa 40 minuti, San Leo-Urbino circa 1 ora||"
             ]
           }
+        ],
+        "notes": [
+          "Mare a Rimini da giugno a settembre."
         ]
       },
       {
@@ -491,6 +514,9 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Centro storico in salita e a piedi: scarpe comode."
         ]
       },
       {
@@ -510,7 +536,7 @@
           {
             "t": "Urbino",
             "a": [
-              "transfer|Trasferimento a Urbino||Urbino",
+              "transfer|Trasferimento a Urbino|Circa 1 ora.|Urbino",
               "alloggio|Hotel a Urbino||Urbino",
               "attivita|Palazzo Ducale||Urbino"
             ]
@@ -524,7 +550,7 @@
           {
             "t": "Gradara",
             "a": [
-              "transfer|Trasferimento a Gradara||Gradara",
+              "transfer|Trasferimento a Gradara|Circa 1 ora.|Gradara",
               "alloggio|Hotel a Gradara||Gradara",
               "attivita|Rocca di Paolo e Francesca||Gradara"
             ]
@@ -532,7 +558,7 @@
           {
             "t": "Rimini",
             "a": [
-              "transfer|Trasferimento a Rimini||Rimini",
+              "transfer|Trasferimento a Rimini|Circa 30 minuti.|Rimini",
               "alloggio|Hotel a Rimini||Rimini",
               "attivita|Centro storico e mare||Rimini"
             ]
@@ -543,6 +569,9 @@
               "transfer|Rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Palazzo Ducale di Urbino chiuso il lunedì pomeriggio (verificare)."
         ]
       }
     ],
@@ -647,7 +676,7 @@
           {
             "t": "Arrivo a Kotor",
             "a": [
-              "volo|Volo per Podgorica o Tivat||",
+              "volo|Volo per Podgorica o Tivat|Tivat è a 15 minuti da Kotor, Podgorica a circa 1 ora e mezza.|",
               "alloggio|Hotel a Kotor||Kotor",
               "attivita|Città vecchia di Kotor||Kotor"
             ]
@@ -662,7 +691,7 @@
           {
             "t": "Budva",
             "a": [
-              "transfer|Trasferimento a Budva||Budva",
+              "transfer|Trasferimento a Budva|Circa 30 minuti.|Budva",
               "alloggio|Hotel a Budva||Budva",
               "attivita|Città vecchia e spiagge||Budva"
             ]
@@ -676,7 +705,7 @@
           {
             "t": "Lago di Scutari",
             "a": [
-              "transfer|Trasferimento al lago di Scutari||Scutari",
+              "transfer|Trasferimento al lago di Scutari|Circa 45 minuti.|Scutari",
               "traghetto|Barca tra le ninfee e i villaggi||Virpazar",
               "alloggio|Guesthouse sul lago||Virpazar"
             ]
@@ -684,7 +713,7 @@
           {
             "t": "Durmitor",
             "a": [
-              "transfer|Canyon della Tara e ponte di Đurđevića||Tara",
+              "transfer|Canyon della Tara e ponte di Đurđevića|Circa 4 ore con le soste: giornata di viaggio.|Tara",
               "alloggio|Hotel a Žabljak||Žabljak"
             ]
           },
@@ -697,10 +726,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Circa 3 ore fino a Podgorica.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Paese fuori dall'UE: per gli italiani basta di solito la carta d'identità valida per l'espatrio (verificare); auto a noleggio con carta verde per passare i confini.",
+          "Durmitor e rafting sulla Tara da maggio a settembre; mare da giugno a settembre."
         ]
       },
       {
@@ -726,7 +759,7 @@
           {
             "t": "Kotor",
             "a": [
-              "transfer|Trasferimento a Kotor|Frontiera di Debeli Brijeg.|Kotor",
+              "transfer|Trasferimento a Kotor|Circa 2 ore, d'estate code alla frontiera.|Kotor",
               "alloggio|Hotel a Kotor||Kotor",
               "attivita|Città vecchia||Kotor"
             ]
@@ -740,7 +773,7 @@
           {
             "t": "Budva",
             "a": [
-              "transfer|Trasferimento a Budva||Budva",
+              "transfer|Trasferimento a Budva|Circa 30 minuti.|Budva",
               "alloggio|Hotel a Budva||Budva",
               "attivita|Città vecchia e spiaggia||Budva"
             ]
@@ -754,10 +787,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Tivat a 20 minuti o Dubrovnik a circa 2 ore e mezza.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Paese fuori dall'UE: per gli italiani basta di solito la carta d'identità valida per l'espatrio (verificare); auto a noleggio con carta verde per passare i confini.",
+          "Mura di Dubrovnik da fare al mattino presto o la sera, quando arrivano meno crociere."
         ]
       },
       {
@@ -769,7 +806,7 @@
           {
             "t": "Arrivo a Budva",
             "a": [
-              "volo|Volo per Tivat||",
+              "volo|Volo per Tivat|Circa 30 minuti da Tivat a Budva.|",
               "alloggio|Hotel a Budva||Budva",
               "attivita|Città vecchia||Budva"
             ]
@@ -803,7 +840,7 @@
           {
             "t": "Ulcinj",
             "a": [
-              "transfer|Trasferimento a Ulcinj||Ulcinj",
+              "transfer|Trasferimento a Ulcinj|Circa 1 ora e mezza.|Ulcinj",
               "alloggio|Hotel a Ulcinj||Ulcinj",
               "attivita|Città vecchia||Ulcinj"
             ]
@@ -817,10 +854,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer all'aeroporto di Podgorica||",
+              "transfer|Transfer all'aeroporto di Podgorica|Circa 1 ora e mezza.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Paese fuori dall'UE: per gli italiani basta di solito la carta d'identità valida per l'espatrio (verificare); auto a noleggio con carta verde per passare i confini.",
+          "L'isola di Sveti Stefan è un resort chiuso al pubblico; spiagge vicine accessibili."
         ]
       }
     ],
@@ -945,7 +986,7 @@
             "t": "Kruja e Berat",
             "a": [
               "attivita|Castello e bazar di Kruja||Kruja",
-              "transfer|Trasferimento a Berat||Berat",
+              "transfer|Trasferimento a Berat|Tirana-Kruja circa 45 minuti, poi circa 2 ore e mezza fino a Berat.|Berat",
               "alloggio|Hotel nel quartiere di Mangalem||Berat",
               "attivita|La città dalle mille finestre||Berat"
             ]
@@ -953,7 +994,7 @@
           {
             "t": "Argirocastro",
             "a": [
-              "transfer|Trasferimento ad Argirocastro||Argirocastro",
+              "transfer|Trasferimento ad Argirocastro|Circa 3 ore.|Argirocastro",
               "alloggio|Hotel nel centro storico||Argirocastro",
               "attivita|Castello e casa Skenduli||Argirocastro"
             ]
@@ -963,7 +1004,8 @@
             "a": [
               "attivita|Occhio Blu||Muzinë",
               "attivita|Parco archeologico di Butrinto||Butrinto",
-              "alloggio|Hotel a Ksamil||Ksamil"
+              "alloggio|Hotel a Ksamil||Ksamil",
+              "info|Argirocastro-Occhio Blu circa 1 ora, poi circa 1 ora fino a Butrinto||"
             ]
           },
           {
@@ -975,7 +1017,7 @@
           {
             "t": "Himara",
             "a": [
-              "transfer|Riviera fino a Himara||Himara",
+              "transfer|Riviera fino a Himara|Circa 2 ore lungo la costa.|Himara",
               "alloggio|Hotel a Himara||Himara",
               "attivita|Porto Palermo e castello di Ali Pascià||Himara"
             ]
@@ -989,7 +1031,7 @@
           {
             "t": "Valona",
             "a": [
-              "transfer|Passo del Llogara verso Valona||Valona",
+              "transfer|Passo del Llogara verso Valona|Circa 1 ora e mezza.|Valona",
               "alloggio|Hotel a Valona||Valona",
               "attivita|Lungomare||Valona"
             ]
@@ -997,10 +1039,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Circa 2 ore fino all'aeroporto di Tirana.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Paese fuori dall'UE: per gli italiani basta di solito la carta d'identità valida per l'espatrio (verificare); auto a noleggio con carta verde per passare i confini.",
+          "Periodi migliori maggio-giugno e settembre; luglio-agosto Ksamil e la riviera molto affollate."
         ]
       },
       {
@@ -1012,7 +1058,7 @@
           {
             "t": "Arrivo a Saranda",
             "a": [
-              "volo|Volo per Corfù o Tirana e trasferimento||",
+              "volo|Volo per Corfù o Tirana e trasferimento|Da Corfù traghetto di 30-70 minuti per Saranda; da Tirana circa 4 ore e mezza.|",
               "alloggio|Hotel a Ksamil o Saranda||Ksamil",
               "attivita|Lungomare di Saranda||Saranda"
             ]
@@ -1038,7 +1084,7 @@
           {
             "t": "Himara",
             "a": [
-              "transfer|Trasferimento a Himara o Dhërmi||Himara",
+              "transfer|Trasferimento a Himara o Dhërmi|Circa 1 ora e mezza.|Himara",
               "alloggio|Hotel a Dhërmi||Dhërmi",
               "attivita|Spiaggia||Dhërmi"
             ]
@@ -1058,10 +1104,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Circa 3 ore e mezza fino a Tirana, o rientro a Saranda e traghetto per Corfù.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Paese fuori dall'UE: per gli italiani basta di solito la carta d'identità valida per l'espatrio (verificare); auto a noleggio con carta verde per passare i confini.",
+          "Mare da giugno a settembre; luglio-agosto molto affollato."
         ]
       },
       {
@@ -1081,7 +1131,7 @@
           {
             "t": "Scutari",
             "a": [
-              "transfer|Trasferimento a Scutari||Scutari",
+              "transfer|Trasferimento a Scutari|Circa 2 ore.|Scutari",
               "alloggio|Hotel a Scutari||Scutari",
               "attivita|Castello di Rozafa||Scutari"
             ]
@@ -1089,7 +1139,7 @@
           {
             "t": "Lago di Koman",
             "a": [
-              "traghetto|Traghetto sul lago di Koman|Uno dei viaggi in barca più belli d'Europa.|Koman",
+              "traghetto|Traghetto sul lago di Koman|Partenza all'alba da Scutari (circa 1 ora e mezza fino alla diga), traghetto di circa 2 ore e mezza; solo circa da maggio a ottobre.|Koman",
               "transfer|Trasferimento a Valbona||Valbona",
               "alloggio|Guesthouse a Valbona||Valbona"
             ]
@@ -1103,7 +1153,7 @@
           {
             "t": "Theth",
             "a": [
-              "attivita|Trekking Valbona–Theth|Circa 7 ore con guida e trasporto bagagli a mulo.|Theth",
+              "attivita|Trekking Valbona-Theth|Circa 6-8 ore e 1.000 m di dislivello, solo da giugno a settembre; bagagli trasferiti a parte (giro lungo in auto).|Theth",
               "alloggio|Guesthouse a Theth||Theth"
             ]
           },
@@ -1116,10 +1166,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro a Tirana in fuoristrada||",
+              "transfer|Rientro a Tirana in fuoristrada|Circa 3-4 ore: la strada per Theth ora è asfaltata.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Paese fuori dall'UE: per gli italiani basta di solito la carta d'identità valida per l'espatrio (verificare); auto a noleggio con carta verde per passare i confini.",
+          "Periodo giugno-settembre; guesthouse semplici, contanti in lek o euro."
         ]
       }
     ],
@@ -1238,7 +1292,7 @@
           {
             "t": "Jajce",
             "a": [
-              "transfer|Trasferimento a Jajce||Jajce",
+              "transfer|Trasferimento a Jajce|Circa 2 ore e mezza.|Jajce",
               "alloggio|Hotel a Jajce||Jajce",
               "attivita|Cascata e mulini di Pliva||Jajce"
             ]
@@ -1246,7 +1300,7 @@
           {
             "t": "Mostar",
             "a": [
-              "transfer|Trasferimento a Mostar||Mostar",
+              "transfer|Trasferimento a Mostar|Circa 2 ore e mezza-3 ore.|Mostar",
               "alloggio|Hotel nel centro storico||Mostar",
               "attivita|Stari Most e tuffatori||Mostar"
             ]
@@ -1261,10 +1315,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro via Sarajevo o Dubrovnik||",
+              "transfer|Rientro via Sarajevo o Dubrovnik|Circa 2 ore e mezza fino a Sarajevo o Dubrovnik.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Paese fuori dall'UE: per gli italiani basta di solito la carta d'identità valida per l'espatrio (verificare); auto a noleggio con carta verde per passare i confini.",
+          "Periodi migliori maggio-giugno e settembre; bagno alle cascate di Kravica solo d'estate."
         ]
       },
       {
@@ -1277,7 +1335,7 @@
             "t": "Arrivo e Medjugorje",
             "a": [
               "volo|Volo per Spalato o Dubrovnik||",
-              "transfer|Trasferimento a Medjugorje||Medjugorje",
+              "transfer|Trasferimento a Medjugorje|Circa 2 ore e mezza da Spalato o 2 ore da Dubrovnik, con la frontiera.|Medjugorje",
               "alloggio|Pensione a Medjugorje||Medjugorje"
             ]
           },
@@ -1302,6 +1360,9 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Paese fuori dall'UE: per gli italiani basta di solito la carta d'identità valida per l'espatrio (verificare); auto a noleggio con carta verde per passare i confini."
         ]
       },
       {
@@ -1322,7 +1383,7 @@
           {
             "t": "Mostar",
             "a": [
-              "transfer|Trasferimento a Mostar con Kravica||Mostar",
+              "transfer|Trasferimento a Mostar con Kravica|Circa 2 ore e mezza con la sosta a Kravica.|Mostar",
               "alloggio|Hotel a Mostar||Mostar",
               "attivita|Stari Most||Mostar"
             ]
@@ -1336,7 +1397,7 @@
           {
             "t": "Sarajevo",
             "a": [
-              "transfer|Trasferimento a Sarajevo||Sarajevo",
+              "transfer|Trasferimento a Sarajevo|Circa 2 ore e mezza.|Sarajevo",
               "alloggio|Hotel a Sarajevo||Sarajevo",
               "attivita|Baščaršija||Sarajevo"
             ]
@@ -1350,7 +1411,7 @@
           {
             "t": "Višegrad",
             "a": [
-              "transfer|Trasferimento a Višegrad||Višegrad",
+              "transfer|Trasferimento a Višegrad|Circa 2 ore.|Višegrad",
               "alloggio|Hotel a Višegrad||Višegrad",
               "attivita|Ponte sulla Drina UNESCO||Višegrad"
             ]
@@ -1358,7 +1419,7 @@
           {
             "t": "Kotor",
             "a": [
-              "transfer|Trasferimento a Kotor||Kotor",
+              "transfer|Trasferimento a Kotor|Circa 5 ore via Foča e il lago di Piva: giornata di viaggio.|Kotor",
               "alloggio|Hotel a Kotor||Kotor"
             ]
           },
@@ -1371,7 +1432,7 @@
           {
             "t": "Dubrovnik",
             "a": [
-              "transfer|Rientro a Dubrovnik||Dubrovnik",
+              "transfer|Rientro a Dubrovnik|Circa 2 ore.|Dubrovnik",
               "alloggio|Hotel a Dubrovnik||Dubrovnik"
             ]
           },
@@ -1382,6 +1443,10 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Paese fuori dall'UE: per gli italiani basta di solito la carta d'identità valida per l'espatrio (verificare); auto a noleggio con carta verde per passare i confini.",
+          "Riconsegna dell'auto a Dubrovnik: verificare che il noleggio permetta Bosnia e Montenegro."
         ]
       }
     ],
@@ -1506,7 +1571,7 @@
           {
             "t": "Novi Sad",
             "a": [
-              "transfer|Trasferimento a Novi Sad||Novi Sad",
+              "transfer|Trasferimento a Novi Sad|Treno veloce di circa 35 minuti.|Novi Sad",
               "alloggio|Hotel a Novi Sad||Novi Sad",
               "attivita|Fortezza di Petrovaradin e monasteri della Fruška Gora||Novi Sad"
             ]
@@ -1514,7 +1579,7 @@
           {
             "t": "Danubio",
             "a": [
-              "transfer|Lungo il Danubio fino a Golubac||Golubac",
+              "transfer|Lungo il Danubio fino a Golubac|Circa 3 ore e mezza.|Golubac",
               "attivita|Fortezza di Golubac e Porte di Ferro||Golubac",
               "alloggio|Hotel sul Danubio||Golubac"
             ]
@@ -1522,7 +1587,7 @@
           {
             "t": "Zlatibor",
             "a": [
-              "transfer|Trasferimento a Zlatibor||Zlatibor",
+              "transfer|Trasferimento a Zlatibor|Circa 5 ore: giornata di viaggio.|Zlatibor",
               "alloggio|Hotel a Zlatibor||Zlatibor",
               "attivita|Villaggio etno di Sirogojno||Zlatibor"
             ]
@@ -1530,16 +1595,19 @@
           {
             "t": "Zlatibor",
             "a": [
-              "treno|Treno a vapore Šargan Eight||Mokra Gora"
+              "treno|Treno a vapore Šargan Eight|Circa 2 ore e mezza, circa da aprile a ottobre.|Mokra Gora"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Circa 3 ore e mezza fino a Belgrado.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Paese fuori dall'UE: per gli italiani basta di solito la carta d'identità valida per l'espatrio (verificare); auto a noleggio con carta verde per passare i confini."
         ]
       },
       {
@@ -1576,12 +1644,15 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Paese fuori dall'UE: per gli italiani basta di solito la carta d'identità valida per l'espatrio (verificare); auto a noleggio con carta verde per passare i confini."
         ]
       },
       {
         "title": "Serbia dei monasteri",
         "days": 8,
-        "route": "Belgrado (2) → Studenica (1) → Kopaonik (2) → Niš (1)",
+        "route": "Belgrado (2) → Studenica (1) → Kopaonik (2) → Niš (2)",
         "description": "Monasteri medievali UNESCO e montagne, chiudendo nella città di Costantino.",
         "plan": [
           {
@@ -1601,7 +1672,7 @@
           {
             "t": "Studenica",
             "a": [
-              "transfer|Trasferimento con sosta a Žiča||Studenica",
+              "transfer|Trasferimento con sosta a Žiča|Circa 2 ore e mezza fino a Žiča, poi circa 1 ora.|Studenica",
               "attivita|Monastero di Studenica UNESCO||Studenica",
               "alloggio|Hotel vicino al monastero||Studenica"
             ]
@@ -1609,7 +1680,7 @@
           {
             "t": "Kopaonik",
             "a": [
-              "transfer|Trasferimento a Kopaonik||Kopaonik",
+              "transfer|Trasferimento a Kopaonik|Circa 1 ora e mezza.|Kopaonik",
               "alloggio|Hotel a Kopaonik||Kopaonik",
               "attivita|Escursioni o sci||Kopaonik"
             ]
@@ -1623,7 +1694,7 @@
           {
             "t": "Niš",
             "a": [
-              "transfer|Trasferimento a Niš||Niš",
+              "transfer|Trasferimento a Niš|Circa 2 ore e mezza.|Niš",
               "alloggio|Hotel a Niš||Niš",
               "attivita|Fortezza e Torre dei Teschi||Niš"
             ]
@@ -1637,10 +1708,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Pochi voli da Niš; Belgrado a circa 2 ore e mezza.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Paese fuori dall'UE: per gli italiani basta di solito la carta d'identità valida per l'espatrio (verificare); auto a noleggio con carta verde per passare i confini.",
+          "Monasteri: abbigliamento coprente. Sci a Kopaonik da dicembre a marzo."
         ]
       }
     ],
@@ -1743,7 +1818,7 @@
           {
             "t": "Ocrida",
             "a": [
-              "transfer|Trasferimento a Ocrida||Ocrida",
+              "transfer|Trasferimento a Ocrida|Circa 3 ore.|Ocrida",
               "alloggio|Hotel sul lago||Ocrida",
               "attivita|San Giovanni Kaneo e Samuele||Ocrida"
             ]
@@ -1763,7 +1838,7 @@
           {
             "t": "Berat",
             "a": [
-              "transfer|Trasferimento in Albania a Berat||Berat",
+              "transfer|Trasferimento in Albania a Berat|Circa 4 ore con la frontiera.|Berat",
               "alloggio|Hotel a Berat||Berat",
               "attivita|Città dalle mille finestre||Berat"
             ]
@@ -1771,7 +1846,7 @@
           {
             "t": "Tirana",
             "a": [
-              "transfer|Trasferimento a Tirana||Tirana",
+              "transfer|Trasferimento a Tirana|Circa 2 ore.|Tirana",
               "alloggio|Hotel a Tirana||Tirana",
               "attivita|Centro di Tirana||Tirana"
             ]
@@ -1783,6 +1858,10 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Paese fuori dall'UE: per gli italiani basta di solito la carta d'identità valida per l'espatrio (verificare); auto a noleggio con carta verde per passare i confini.",
+          "Periodo migliore maggio-settembre."
         ]
       },
       {
@@ -1794,7 +1873,7 @@
           {
             "t": "Arrivo a Ocrida",
             "a": [
-              "volo|Volo per Ocrida o Skopje||",
+              "volo|Volo per Ocrida o Skopje|Voli per Ocrida pochi e stagionali; da Skopje circa 3 ore.|",
               "alloggio|Hotel sul lago||Ocrida",
               "attivita|Città vecchia||Ocrida"
             ]
@@ -1808,7 +1887,7 @@
           {
             "t": "San Naum",
             "a": [
-              "traghetto|Barca a San Naum e sorgenti del Drin Nero||San Naum"
+              "traghetto|Barca a San Naum e sorgenti del Drin Nero|Circa 1 ora di barca.|San Naum"
             ]
           },
           {
@@ -1824,12 +1903,16 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Paese fuori dall'UE: per gli italiani basta di solito la carta d'identità valida per l'espatrio (verificare); auto a noleggio con carta verde per passare i confini.",
+          "Lago al meglio da giugno a settembre."
         ]
       },
       {
         "title": "Macedonia classica",
         "days": 7,
-        "route": "Skopje (2) → Matka (1) → Bitola e Heraclea (1) → Ocrida (3)",
+        "route": "Skopje (3), con Matka → Bitola e Heraclea (1) → Ocrida (2)",
         "description": "Capitale, canyon e città antiche, chiudendo sul lago di Ocrida.",
         "plan": [
           {
@@ -1856,7 +1939,7 @@
           {
             "t": "Bitola",
             "a": [
-              "transfer|Trasferimento a Bitola||Bitola",
+              "transfer|Trasferimento a Bitola|Circa 2 ore e mezza.|Bitola",
               "alloggio|Hotel a Bitola||Bitola",
               "attivita|Heraclea Lyncestis e Širok Sokak||Bitola"
             ]
@@ -1864,7 +1947,7 @@
           {
             "t": "Ocrida",
             "a": [
-              "transfer|Trasferimento a Ocrida||Ocrida",
+              "transfer|Trasferimento a Ocrida|Circa 1 ora e 15.|Ocrida",
               "alloggio|Hotel a Ocrida||Ocrida",
               "attivita|Città vecchia||Ocrida"
             ]
@@ -1878,10 +1961,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Aeroporto di Ocrida (pochi voli) o Skopje a circa 3 ore.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Paese fuori dall'UE: per gli italiani basta di solito la carta d'identità valida per l'espatrio (verificare); auto a noleggio con carta verde per passare i confini.",
+          "Matka a circa 30 minuti da Skopje."
         ]
       }
     ],
@@ -1970,7 +2057,7 @@
           {
             "t": "Prizren",
             "a": [
-              "transfer|Trasferimento a Prizren||Prizren",
+              "transfer|Trasferimento a Prizren|Circa 3 ore.|Prizren",
               "alloggio|Hotel a Prizren||Prizren",
               "attivita|Fortezza e ponte ottomano||Prizren"
             ]
@@ -1984,7 +2071,7 @@
           {
             "t": "Peć",
             "a": [
-              "transfer|Trasferimento a Peć||Peć",
+              "transfer|Trasferimento a Peć|Circa 1 ora e mezza.|Peć",
               "alloggio|Hotel a Peć||Peć",
               "attivita|Patriarcato di Peć UNESCO||Peć"
             ]
@@ -1992,7 +2079,7 @@
           {
             "t": "Pristina",
             "a": [
-              "transfer|Trasferimento a Pristina con Dečani||Pristina",
+              "transfer|Trasferimento a Pristina con Dečani|Circa 2 ore con la sosta a Dečani.|Pristina",
               "alloggio|Hotel a Pristina||Pristina",
               "attivita|Monumento Newborn||Pristina"
             ]
@@ -2000,7 +2087,7 @@
           {
             "t": "Skopje",
             "a": [
-              "transfer|Trasferimento a Skopje||Skopje",
+              "transfer|Trasferimento a Skopje|Circa 1 ora e mezza con la frontiera.|Skopje",
               "alloggio|Hotel a Skopje||Skopje",
               "attivita|Vecchio bazar||Skopje"
             ]
@@ -2018,6 +2105,10 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Paese fuori dall'UE: per gli italiani basta di solito la carta d'identità valida per l'espatrio (verificare); auto a noleggio con carta verde per passare i confini.",
+          "Kosovo usa l'euro. Per Visoki Dečani serve il documento al posto di controllo KFOR."
         ]
       },
       {
@@ -2043,7 +2134,7 @@
           {
             "t": "Prizren",
             "a": [
-              "transfer|Trasferimento a Prizren||Prizren",
+              "transfer|Trasferimento a Prizren|Circa 1 ora e mezza.|Prizren",
               "alloggio|Hotel a Prizren||Prizren",
               "attivita|Fortezza e centro ottomano||Prizren"
             ]
@@ -2051,10 +2142,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro a Pristina||",
+              "transfer|Rientro a Pristina|Circa 1 ora e mezza fino all'aeroporto di Pristina.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Paese fuori dall'UE: per gli italiani basta di solito la carta d'identità valida per l'espatrio (verificare); auto a noleggio con carta verde per passare i confini.",
+          "Chi entra in Kosovo da un altro paese può avere problemi a passare poi in Serbia: verificare."
         ]
       },
       {
@@ -2079,7 +2174,7 @@
           {
             "t": "Peć",
             "a": [
-              "transfer|Trasferimento a Peć||Peć",
+              "transfer|Trasferimento a Peć|Circa 1 ora e mezza.|Peć",
               "attivita|Monastero di Visoki Dečani UNESCO||Dečani",
               "alloggio|Hotel a Peć||Peć"
             ]
@@ -2100,7 +2195,7 @@
           {
             "t": "Prizren",
             "a": [
-              "transfer|Trasferimento a Prizren||Prizren",
+              "transfer|Trasferimento a Prizren|Circa 1 ora e mezza.|Prizren",
               "alloggio|Hotel a Prizren||Prizren",
               "attivita|Centro storico||Prizren"
             ]
@@ -2108,10 +2203,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro a Pristina||",
+              "transfer|Rientro a Pristina|Circa 1 ora e mezza fino all'aeroporto di Pristina.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Paese fuori dall'UE: per gli italiani basta di solito la carta d'identità valida per l'espatrio (verificare); auto a noleggio con carta verde per passare i confini.",
+          "Rugova e i laghi d'alta quota da giugno a settembre."
         ]
       }
     ],
@@ -2201,6 +2300,9 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Consultare Viaggiare Sicuri: Transnistria sconsigliata. Passaporto consigliato. Cantine di Cricova e Mileștii Mici solo con visita prenotata."
         ]
       },
       {
@@ -2220,7 +2322,7 @@
           {
             "t": "Chișinău",
             "a": [
-              "transfer|Trasferimento a Chișinău||Chișinău",
+              "transfer|Trasferimento a Chișinău|Circa 3 ore con la frontiera.|Chișinău",
               "alloggio|Hotel a Chișinău||Chișinău",
               "attivita|Centro della città||Chișinău"
             ]
@@ -2240,7 +2342,7 @@
           {
             "t": "Soroca",
             "a": [
-              "transfer|Trasferimento a Soroca||Soroca",
+              "transfer|Trasferimento a Soroca|Circa 2 ore e mezza.|Soroca",
               "alloggio|Hotel a Soroca||Soroca",
               "attivita|Fortezza sul Nistru||Soroca"
             ]
@@ -2248,7 +2350,7 @@
           {
             "t": "Bucovina",
             "a": [
-              "transfer|Trasferimento in Bucovina||Bucovina",
+              "transfer|Trasferimento in Bucovina|Circa 4-5 ore con la frontiera: giornata di viaggio.|Bucovina",
               "alloggio|Pensione in Bucovina||Bucovina"
             ]
           },
@@ -2269,10 +2371,13 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Volo da Suceava.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Consultare Viaggiare Sicuri: Transnistria sconsigliata. Passaporto consigliato per il doppio passaggio di frontiera."
         ]
       },
       {
@@ -2297,7 +2402,7 @@
           {
             "t": "Orheiul Vechi",
             "a": [
-              "transfer|Trasferimento a Orheiul Vechi||Orheiul Vechi",
+              "transfer|Trasferimento a Orheiul Vechi|Circa 1 ora.|Orheiul Vechi",
               "alloggio|Guesthouse||Orheiul Vechi",
               "attivita|Monastero nella roccia||Orheiul Vechi"
             ]
@@ -2306,7 +2411,7 @@
             "t": "Saharna e Țipova",
             "a": [
               "attivita|Monasteri di Saharna e Țipova sul Nistru||Saharna",
-              "transfer|Rientro a Chișinău||Chișinău"
+              "transfer|Rientro a Chișinău|Circa 2 ore.|Chișinău"
             ]
           },
           {
@@ -2316,6 +2421,9 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Consultare Viaggiare Sicuri. Periodo migliore maggio-ottobre (vendemmia a settembre)."
         ]
       }
     ],
@@ -2428,7 +2536,7 @@
           {
             "t": "Białowieża",
             "a": [
-              "transfer|Trasferimento a Białowieża||Białowieża",
+              "transfer|Trasferimento a Białowieża|Circa 3 ore e mezza.|Białowieża",
               "alloggio|Hotel a Białowieża||Białowieża",
               "attivita|Riserva dei bisonti europei||Białowieża"
             ]
@@ -2442,10 +2550,13 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro a Varsavia||",
+              "transfer|Rientro a Varsavia|Circa 3 ore e mezza fino all'aeroporto di Varsavia.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Alternativa tutta in Polonia: la riserva integrale si visita solo con guida."
         ]
       },
       {
@@ -2486,12 +2597,15 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Al momento la Farnesina sconsiglia qualsiasi viaggio in Bielorussia e non ci sono voli diretti dall'UE: non proporre finché resta così."
         ]
       },
       {
         "title": "Brest e Białowieża",
         "days": 5,
-        "route": "Varsavia (1) → Brest (2) → Białowieża (2)",
+        "route": "Varsavia (1) → Brest (2) → Białowieża (1)",
         "description": "La foresta primaria con i bisonti europei e la fortezza di Brest; da proporre solo con viaggi consentiti verso la Bielorussia.",
         "plan": [
           {
@@ -2531,6 +2645,9 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Al momento la Farnesina sconsiglia qualsiasi viaggio in Bielorussia e i valichi con la Polonia sono spesso chiusi: non proporre finché resta così."
         ]
       }
     ],
@@ -2674,7 +2791,7 @@
           {
             "t": "Ilulissat",
             "a": [
-              "volo|Volo per Ilulissat||Ilulissat",
+              "volo|Volo per Ilulissat|Volo di circa 1 ora.|Ilulissat",
               "alloggio|Hotel a Ilulissat||Ilulissat",
               "attivita|Sentiero dell'Icefjord UNESCO||Ilulissat"
             ]
@@ -2700,7 +2817,7 @@
           {
             "t": "Nuuk",
             "a": [
-              "volo|Volo per Nuuk||Nuuk",
+              "volo|Volo per Nuuk|Volo di circa 1 ora e 15.|Nuuk",
               "alloggio|Hotel a Nuuk||Nuuk",
               "attivita|Museo nazionale e mummie di Qilakitsoq||Nuuk"
             ]
@@ -2711,6 +2828,10 @@
               "volo|Volo di rientro via Copenaghen||"
             ]
           }
+        ],
+        "notes": [
+          "Stagione giugno-agosto, sole di mezzanotte. Voli interni spesso fermi per meteo: tenere un giorno di margine.",
+          "Dal 2024 i voli da Copenaghen arrivano soprattutto a Nuuk, ed è previsto un aeroporto internazionale a Ilulissat: verificare la rotta migliore per le date."
         ]
       },
       {
@@ -2729,7 +2850,7 @@
           {
             "t": "Kulusuk",
             "a": [
-              "volo|Volo per Kulusuk||Kulusuk",
+              "volo|Volo per Kulusuk|Volo di circa 2 ore dall'aeroporto cittadino di Reykjavík.|Kulusuk",
               "alloggio|Hotel a Kulusuk||Kulusuk",
               "attivita|Villaggio inuit||Kulusuk"
             ]
@@ -2737,7 +2858,7 @@
           {
             "t": "Tasiilaq",
             "a": [
-              "transfer|Elicottero o barca per Tasiilaq||Tasiilaq",
+              "transfer|Elicottero o barca per Tasiilaq|Elicottero di circa 10 minuti o barca, secondo i ghiacci.|Tasiilaq",
               "alloggio|Hotel a Tasiilaq||Tasiilaq",
               "attivita|Valle dei Fiori||Tasiilaq"
             ]
@@ -2766,12 +2887,15 @@
               "volo|Volo per Reykjavík e rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Stagione giugno-settembre; voli e barche dipendono dal meteo e dai ghiacci: tenere un giorno di margine."
         ]
       },
       {
         "title": "Crociera di spedizione",
         "days": 12,
-        "route": "Reykjavík → crociera lungo la costa ovest (10) → Kangerlussuaq",
+        "route": "Reykjavík (1) → crociera di spedizione (10) → Kangerlussuaq",
         "description": "Il modo più comodo per vedere fiordi e ghiacciai: navi piccole con sbarchi in gommone.",
         "plan": [
           {
@@ -2844,9 +2968,12 @@
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo di rientro via Copenaghen||"
+              "volo|Volo di rientro via Copenaghen|Di solito volo charter della compagnia di crociera.|"
             ]
           }
+        ],
+        "notes": [
+          "Crociere solo in estate (luglio-settembre); programma e sbarchi dipendono da meteo e ghiacci."
         ]
       }
     ],
@@ -2921,7 +3048,7 @@
       {
         "title": "Fær Øer in auto",
         "days": 5,
-        "route": "Vágar (1) → Tórshavn (2) → Eysturoy (1) → Kalsoy (1)",
+        "route": "Vágar (1) → Tórshavn (2) → Eysturoy (1), con Kalsoy",
         "description": "Fly & drive da maggio a settembre.",
         "plan": [
           {
@@ -2936,7 +3063,7 @@
           {
             "t": "Tórshavn",
             "a": [
-              "transfer|Trasferimento a Tórshavn||Tórshavn",
+              "transfer|Trasferimento a Tórshavn|Circa 45 minuti nel tunnel sottomarino.|Tórshavn",
               "alloggio|Hotel a Tórshavn||Tórshavn",
               "attivita|Tinganes, il parlamento più antico||Tórshavn"
             ]
@@ -2950,7 +3077,7 @@
           {
             "t": "Eysturoy",
             "a": [
-              "transfer|Trasferimento a Eysturoy||Eysturoy",
+              "transfer|Trasferimento a Eysturoy|Circa 1 ora.|Eysturoy",
               "alloggio|Guesthouse a Gjógv||Gjógv",
               "attivita|Gjógv e Slættaratindur||Eysturoy"
             ]
@@ -2958,10 +3085,14 @@
           {
             "t": "Kalsoy",
             "a": [
-              "traghetto|Traghetto per Kalsoy e faro di Kallur||Kalsoy",
-              "transfer|Rientro all'aeroporto||Vágar"
+              "traghetto|Traghetto per Kalsoy e faro di Kallur|Traghetto da Klaksvík circa 20 minuti; il sentiero del faro di Kallur è a pagamento e a volte chiuso.|Kalsoy",
+              "transfer|Rientro all'aeroporto|Circa 1 ora e mezza con il traghetto: serve un volo serale.|Vágar"
             ]
           }
+        ],
+        "notes": [
+          "Molti sentieri sono su terreni privati e a pagamento. Tempo molto variabile: periodo migliore giugno-agosto.",
+          "Fær Øer fuori dall'UE: si paga in corone; passaporto consigliato."
         ]
       },
       {
@@ -2993,7 +3124,7 @@
           {
             "t": "Fær Øer",
             "a": [
-              "volo|Volo per Vágar||Vágar",
+              "volo|Volo per Vágar|Volo di circa 1 ora e 15, non tutti i giorni.|Vágar",
               "alloggio|Hotel a Tórshavn||Tórshavn",
               "attivita|Tinganes||Tórshavn"
             ]
@@ -3007,7 +3138,7 @@
           {
             "t": "Mykines",
             "a": [
-              "traghetto|Barca per Mykines e i puffin||Mykines",
+              "traghetto|Barca per Mykines e i puffin|Barca di circa 45 minuti da Sørvágur, da prenotare; salta con mare grosso.|Mykines",
               "alloggio|Guesthouse a Mykines||Mykines"
             ]
           },
@@ -3024,6 +3155,10 @@
               "volo|Volo di rientro via Copenaghen||"
             ]
           }
+        ],
+        "notes": [
+          "Pulcinella di mare a Mykines circa da maggio ad agosto; ingresso all'isola a pagamento.",
+          "Tempo molto variabile: tenere i giorni flessibili."
         ]
       },
       {
@@ -3035,7 +3170,7 @@
           {
             "t": "Arrivo a Tórshavn",
             "a": [
-              "volo|Volo per Vágar||",
+              "volo|Volo per Vágar|Volo con scalo a Copenaghen, poi circa 45 minuti fino a Tórshavn.|",
               "alloggio|Hotel a Tórshavn||Tórshavn",
               "attivita|Tinganes||Tórshavn"
             ]
@@ -3049,7 +3184,7 @@
           {
             "t": "Mykines",
             "a": [
-              "traghetto|Barca per Mykines||Mykines",
+              "traghetto|Barca per Mykines|Barca di circa 45 minuti da Sørvágur, da prenotare; salta con mare grosso.|Mykines",
               "alloggio|Guesthouse||Mykines",
               "attivita|Sentiero del faro e puffin||Mykines"
             ]
@@ -3082,6 +3217,9 @@
               "volo|Volo di rientro via Copenaghen||"
             ]
           }
+        ],
+        "notes": [
+          "Molti sentieri sono a pagamento e con guida obbligatoria in alcuni tratti. Periodo giugno-agosto."
         ]
       }
     ],
