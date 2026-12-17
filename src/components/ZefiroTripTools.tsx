@@ -14,10 +14,12 @@ import {
   applyActivityPhotos,
   applyChecklist,
   applyDescriptions,
+  applyHotels,
   applySuggestions,
   proposeActivityPhotos,
   proposeChecklist,
   proposeDescriptions,
+  proposeHotels,
   proposeSuggestions,
   type DescribeProposal,
   type PhotoProposal,
@@ -26,7 +28,7 @@ import { thumbOf } from "@/lib/photoSrc";
 import { useTexts } from "@/components/I18nProvider";
 import { ZEFIRO_TRIP_TEXTS } from "./zefiroTrip.texts";
 
-type Tool = "describe" | "checklist" | "suggest" | "photos" | null;
+type Tool = "describe" | "checklist" | "suggest" | "photos" | "hotels" | null;
 
 const btnPrimary = "rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-50";
 const btnGhost = "rounded-md px-3 py-1.5 text-sm font-medium text-slate-500 hover:bg-slate-50 disabled:opacity-60";
@@ -56,6 +58,7 @@ export default function ZefiroTripTools({
       else if (d === "trip-checklist") setTool("checklist");
       else if (d === "trip-suggest") setTool("suggest");
       else if (d === "trip-photos") setTool("photos");
+      else if (d === "trip-hotels") setTool("hotels");
     };
     window.addEventListener(ZEFIRO_ACTION_EVENT, onAction);
     return () => window.removeEventListener(ZEFIRO_ACTION_EVENT, onAction);
@@ -66,6 +69,7 @@ export default function ZefiroTripTools({
   if (tool === "describe") return <DescribeModal tripId={tripId} mode={mode} promptStyles={promptStyles} missing={missingDescriptions} onClose={close} />;
   if (tool === "checklist") return <ChecklistModal tripId={tripId} onClose={close} />;
   if (tool === "photos") return <PhotosModal tripId={tripId} onClose={close} />;
+  if (tool === "hotels") return <HotelsModal tripId={tripId} onClose={close} />;
   return <SuggestModal tripId={tripId} mode={mode} days={days} promptStyles={promptStyles} onClose={close} />;
 }
 
@@ -310,6 +314,92 @@ function ChecklistModal({ tripId, onClose }: { tripId: string; onClose: () => vo
             </button>
             <button type="button" onClick={run} disabled={busy} className={btnPrimary}>
               {busy ? t("oneMoment") : t("prepareChecklist")}
+            </button>
+          </div>
+        </div>
+      )}
+    </Modal>
+  );
+}
+
+// ── Strutture ricettive ──────────────────────────────────────────────────
+
+function HotelsModal({ tripId, onClose }: { tripId: string; onClose: () => void }) {
+  const t = useTexts(ZEFIRO_TRIP_TEXTS);
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [note, setNote] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
+
+  async function run() {
+    setBusy(true);
+    setError(null);
+    try {
+      const r = await proposeHotels(tripId);
+      if ("error" in r) setError(r.error);
+      else setNote(r.note);
+    } catch {
+      setError(t("connectionLost"));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function save() {
+    if (!note) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const r = await applyHotels(tripId, note);
+      if ("error" in r) setError(r.error);
+      else {
+        setSaved(true);
+        router.refresh();
+      }
+    } catch {
+      setError(t("connectionLost"));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Modal title={t("hotelsTitle")} icon={<AssistantIcon size={26} />} onClose={() => !busy && onClose()}>
+      {saved ? (
+        <div className="flex flex-col gap-4">
+          <p className="text-sm text-slate-700">{t("hotelsSaved")}</p>
+          <div className="flex justify-end">
+            <button type="button" onClick={onClose} className={btnPrimary}>
+              {t("close")}
+            </button>
+          </div>
+        </div>
+      ) : note ? (
+        <div className="flex flex-col gap-3">
+          <p className="-mt-2 text-sm text-slate-500">{t("hotelsReview")}</p>
+          <pre className="max-h-[50vh] overflow-y-auto whitespace-pre-wrap rounded-lg border border-slate-200 bg-white p-3 font-sans text-sm text-slate-800">{note}</pre>
+          {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
+          <div className="flex items-center justify-between gap-2">
+            <button type="button" onClick={() => setNote(null)} disabled={busy} className={btnGhost}>
+              {t("back")}
+            </button>
+            <button type="button" onClick={save} disabled={busy} className={btnPrimary}>
+              {busy ? t("oneMoment") : t("hotelsSave")}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="flex flex-col gap-3">
+          <p className="-mt-2 text-sm text-slate-500">{t("hotelsIntro", { name: ASSISTANT_NAME })}</p>
+          {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
+          {busy && <ZefiroThinking title={t("hotelsSearching", { name: ASSISTANT_NAME })} hint={t("hotelsSearchingHint")} />}
+          <div className="flex justify-end gap-2">
+            <button type="button" onClick={onClose} disabled={busy} className={btnGhost}>
+              {t("cancel")}
+            </button>
+            <button type="button" onClick={run} disabled={busy} className={btnPrimary}>
+              {busy ? t("oneMoment") : t("hotelsSearch")}
             </button>
           </div>
         </div>
