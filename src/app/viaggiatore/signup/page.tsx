@@ -41,13 +41,13 @@ export default function TravelerSignupPage() {
           <label htmlFor="fullName" className="mb-1 block text-sm font-medium text-slate-700">
             Nome e cognome
           </label>
-          <input id="fullName" name="fullName" type="text" required className={field} />
+          <input key={`n-${state?.fullName ?? ""}`} id="fullName" name="fullName" type="text" required defaultValue={state?.fullName ?? ""} className={field} />
         </div>
         <div>
           <label htmlFor="email" className="mb-1 block text-sm font-medium text-slate-700">
             Email
           </label>
-          <input id="email" name="email" type="email" required className={field} />
+          <input key={`e-${state?.email ?? ""}`} id="email" name="email" type="email" required defaultValue={state?.email ?? ""} className={field} />
         </div>
         <div>
           <label htmlFor="password" className="mb-1 block text-sm font-medium text-slate-700">
@@ -68,7 +68,17 @@ export default function TravelerSignupPage() {
             </Link>
           </span>
         </label>
-        {state?.error && <p className="text-sm text-red-600">{state.error}</p>}
+        {state?.error && (
+          <p className="text-sm text-red-600">
+            {state.error}
+            {state.emailTaken && (
+              <>
+                {" "}
+                <Link href="/forgot-password?area=clienti" className="font-semibold underline">Password dimenticata?</Link>
+              </>
+            )}
+          </p>
+        )}
         <button type="submit" disabled={pending} className="mt-2 rounded-lg bg-gr-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-gr-line transition hover:bg-gr-primary-dark disabled:opacity-60">
           {pending ? "Registrazione…" : "Registrati"}
         </button>
