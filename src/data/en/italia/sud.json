@@ -246,12 +246,17 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Campo Imperatore road closed in winter beyond the cable car (to be checked).",
+          "High trails and passes open roughly June-September; lifts run on seasonal calendars.",
+          "A car is needed: public transport is limited."
         ]
       },
       {
         "title": "Trabocchi Coast by bike",
         "days": 4,
-        "route": "Ortona (1) → San Vito and Fossacesia (2) → Vasto (1)",
+        "route": "Ortona (1) → San Vito and Fossacesia (2) → Vasto",
         "description": "Cycle path on the old railway line among trabocchi, coves and seafood dinners.",
         "plan": [
           {
@@ -284,6 +289,10 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Trabocco restaurants open mainly May-September: book ahead.",
+          "Bike hire along the cycle path; luggage transfer to arrange."
         ]
       },
       {
@@ -330,6 +339,9 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Ski season roughly December-April; book early for Christmas and February."
         ]
       }
     ]
@@ -491,7 +503,7 @@
             "t": "Saepinum and Termoli",
             "a": [
               "attivita|Saepinum archaeological site|An intact Roman town in the middle of the fields.|Sepino",
-              "transfer|Transfer to Termoli||Termoli",
+              "transfer|Transfer to Termoli|About 1.5 hours from Sepino.|Termoli",
               "alloggio|Hotel in Termoli||Termoli",
               "attivita|Old village and Swabian castle||Termoli"
             ]
@@ -503,12 +515,15 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "A car is needed: public transport is limited."
         ]
       },
       {
         "title": "Samnite Molise",
         "days": 4,
-        "route": "Isernia (1) → Pietrabbondante → Agnone (2) → Castel San Vincenzo (1)",
+        "route": "Isernia (1) → Pietrabbondante → Agnone (2) → Castel San Vincenzo",
         "description": "A Samnite theatre, pontifical bells and the lake beneath the Mainarde.",
         "plan": [
           {
@@ -541,12 +556,16 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Marinelli foundry: visits at set times, to be checked.",
+          "A car is needed: public transport is limited."
         ]
       },
       {
         "title": "Molise and Abruzzo",
         "days": 6,
-        "route": "Termoli (2) → Agnone (1) → Scanno (1) → Sulmona (2)",
+        "route": "Termoli (2) → Agnone (1) → Scanno (1) → Sulmona (1)",
         "description": "Sea, mountains and Sulmona's sugared almonds in a two-region tour.",
         "plan": [
           {
@@ -560,13 +579,13 @@
           {
             "t": "Termoli and the Tremiti Islands",
             "a": [
-              "traghetto|Excursion to the Tremiti Islands||Tremiti"
+              "traghetto|Excursion to the Tremiti Islands|Ferry or hydrofoil of about 1-2 hours, frequent only in summer.|Tremiti"
             ]
           },
           {
             "t": "Agnone",
             "a": [
-              "transfer|Transfer to Agnone||Agnone",
+              "transfer|Transfer to Agnone|About 1.5 hours.|Agnone",
               "alloggio|Hotel in Agnone||Agnone",
               "attivita|Bell foundry||Agnone"
             ]
@@ -574,7 +593,7 @@
           {
             "t": "Scanno",
             "a": [
-              "transfer|Transfer to Scanno||Scanno",
+              "transfer|Transfer to Scanno|About 2 hours.|Scanno",
               "alloggio|Hotel in Scanno||Scanno",
               "attivita|Lake Scanno and the village||Scanno"
             ]
@@ -582,7 +601,7 @@
           {
             "t": "Sulmona",
             "a": [
-              "transfer|Transfer to Sulmona||Sulmona",
+              "transfer|Transfer to Sulmona|About 45 minutes.|Sulmona",
               "alloggio|Hotel in Sulmona||Sulmona",
               "attivita|Sulmona sugared almonds and the medieval aqueduct||Sulmona"
             ]
@@ -594,6 +613,10 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "A car is needed: public transport is limited.",
+          "Boats and hydrofoils frequent only June-September; reduced timetables off-season (to be checked)."
         ]
       }
     ]
@@ -947,14 +970,14 @@
             "t": "Pompeii and Sorrento",
             "a": [
               "attivita|Guided tour of the Pompeii excavations||Pompeii",
-              "transfer|Transfer to Sorrento||Sorrento",
+              "transfer|Transfer to Sorrento|About 40 minutes.|Sorrento",
               "alloggio|Hotel in Sorrento||Sorrento"
             ]
           },
           {
             "t": "Capri",
             "a": [
-              "traghetto|Hydrofoil to Capri||Capri",
+              "traghetto|Hydrofoil to Capri|Hydrofoil of about 25 minutes from Sorrento.|Capri",
               "attivita|Blue Grotto and boat trip around the island||Capri",
               "attivita|Anacapri and the Monte Solaro chairlift||Anacapri"
             ]
@@ -987,6 +1010,11 @@
               "transfer|Return journey via Naples||"
             ]
           }
+        ],
+        "notes": [
+          "Pompeii and Sansevero Chapel: book ahead. Blue Grotto only in calm seas.",
+          "Amalfi Coast in summer: traffic and alternate-plate rules for non-residents at times (to be checked); ferries or a driver are better.",
+          "Best April-June and September-October; August hot and crowded."
         ]
       },
       {
@@ -998,7 +1026,7 @@
           {
             "t": "Ischia",
             "a": [
-              "traghetto|Hydrofoil from Naples to Ischia||Ischia",
+              "traghetto|Hydrofoil from Naples to Ischia|Hydrofoil of about 1 hour from Naples.|Ischia",
               "alloggio|Spa hotel on Ischia||Ischia",
               "attivita|Aragonese Castle||Ischia"
             ]
@@ -1018,7 +1046,7 @@
           {
             "t": "Procida",
             "a": [
-              "traghetto|Ferry to Procida||Procida",
+              "traghetto|Ferry to Procida|About 20 minutes.|Procida",
               "alloggio|Hotel on Procida||Procida",
               "attivita|Marina Corricella and Terra Murata||Procida"
             ]
@@ -1026,7 +1054,7 @@
           {
             "t": "Capri",
             "a": [
-              "traghetto|Hydrofoil to Capri||Capri",
+              "traghetto|Hydrofoil to Capri|Direct link only in summer, otherwise via Naples.|Capri",
               "alloggio|Hotel on Capri||Capri",
               "attivita|Piazzetta, Gardens of Augustus and Via Krupp||Capri"
             ]
@@ -1043,6 +1071,10 @@
               "traghetto|Hydrofoil to Naples and return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Boats and hydrofoils frequent only June-September; reduced timetables off-season (to be checked).",
+          "Capri: very crowded in August, better May-June and September."
         ]
       },
       {
@@ -1069,7 +1101,7 @@
           {
             "t": "Castellabate",
             "a": [
-              "transfer|Transfer to Castellabate||Castellabate",
+              "transfer|Transfer to Castellabate|About 45 minutes.|Castellabate",
               "alloggio|Hotel in Santa Maria di Castellabate||Castellabate",
               "attivita|Castellabate village||Castellabate"
             ]
@@ -1083,7 +1115,7 @@
           {
             "t": "Palinuro",
             "a": [
-              "transfer|Transfer to Palinuro||Palinuro",
+              "transfer|Transfer to Palinuro|About 1h15.|Palinuro",
               "alloggio|Hotel in Palinuro||Palinuro",
               "traghetto|Blue Grotto and Buondormire beach by boat||Palinuro"
             ]
@@ -1100,6 +1132,10 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Beach season June-September; boats at Palinuro mainly in summer.",
+          "A car is needed: public transport is limited."
         ]
       }
     ]
@@ -1389,7 +1425,7 @@
       {
         "title": "Itria Valley and Salento",
         "days": 8,
-        "route": "Bari (1) → Alberobello and Ostuni (3) → Lecce (2) → Otranto (2)",
+        "route": "Bari (1) → Alberobello and Ostuni (3) → Lecce (2) → Otranto (1)",
         "description": "Trulli, white towns, Baroque and the sea: the most complete tour, with a hire car.",
         "plan": [
           {
@@ -1404,7 +1440,7 @@
             "t": "Polignano and Alberobello",
             "a": [
               "attivita|Polignano a Mare||Polignano",
-              "transfer|Transfer to the Itria Valley||Itria Valley",
+              "transfer|Transfer to the Itria Valley|About 1 hour from Bari with the Polignano stop.|Itria Valley",
               "alloggio|Masseria or trullo||Itria Valley",
               "attivita|UNESCO trulli of Alberobello||Alberobello"
             ]
@@ -1426,7 +1462,7 @@
           {
             "t": "Lecce",
             "a": [
-              "transfer|Transfer to Lecce||Lecce",
+              "transfer|Transfer to Lecce|About 1.5 hours.|Lecce",
               "alloggio|Hotel in the centre||Lecce",
               "attivita|Santa Croce and Piazza del Duomo|Lecce Baroque.|Lecce"
             ]
@@ -1441,7 +1477,7 @@
           {
             "t": "Otranto",
             "a": [
-              "transfer|Transfer to Otranto||Otranto",
+              "transfer|Transfer to Otranto|About 45 minutes.|Otranto",
               "alloggio|Hotel in Otranto||Otranto",
               "attivita|Cathedral with its mosaic and the castle||Otranto"
             ]
@@ -1450,15 +1486,19 @@
             "t": "Salento",
             "a": [
               "attivita|Grotta della Poesia and Santa Maria di Leuca||Salento",
-              "transfer|Departure from Brindisi or Bari||"
+              "transfer|Departure from Brindisi or Bari|From Leuca about 1h45 to Brindisi, about 3 hours to Bari: afternoon or evening flight.|"
             ]
           }
+        ],
+        "notes": [
+          "Best May-June and September; August very crowded.",
+          "A car is needed: public transport is limited."
         ]
       },
       {
         "title": "Puglia and Matera",
         "days": 5,
-        "route": "Bari (1) → Matera (2) → Alberobello (1) → Polignano (1)",
+        "route": "Bari (1) → Matera (2) → Alberobello (1) → Polignano",
         "description": "The Sassi of Matera, trulli and the seaside town of Polignano.",
         "plan": [
           {
@@ -1487,7 +1527,7 @@
           {
             "t": "Alberobello",
             "a": [
-              "transfer|Transfer to Alberobello||Alberobello",
+              "transfer|Transfer to Alberobello|About 1 hour.|Alberobello",
               "alloggio|Trullo in Alberobello||Alberobello",
               "attivita|Rione Monti and the Trullo Sovrano||Alberobello"
             ]
@@ -1496,9 +1536,13 @@
             "t": "Polignano and departure",
             "a": [
               "attivita|Polignano a Mare and Lama Monachile||Polignano",
-              "transfer|Departure from Bari||"
+              "transfer|Departure from Bari|About 40 minutes from Polignano to Bari airport.|"
             ]
           }
+        ],
+        "notes": [
+          "Best April-June and September-October; August hot and crowded.",
+          "A car is needed: public transport is limited."
         ]
       },
       {
@@ -1536,7 +1580,7 @@
           {
             "t": "Tremiti",
             "a": [
-              "traghetto|Ferry to the Tremiti Islands||Tremiti",
+              "traghetto|Ferry to the Tremiti Islands|Ferry or hydrofoil of about 1-1.5 hours, frequent only in summer.|Tremiti",
               "alloggio|Hotel on San Domino||Tremiti",
               "attivita|Abbey of San Nicola and snorkelling||Tremiti"
             ]
@@ -1555,6 +1599,10 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Boats and hydrofoils frequent only June-September; reduced timetables off-season (to be checked).",
+          "A car is needed: public transport is limited."
         ]
       }
     ]
@@ -1754,7 +1802,7 @@
       {
         "title": "Matera and the Lucanian Dolomites",
         "days": 4,
-        "route": "Matera (2) → Castelmezzano and Pietrapertosa (1) → Craco (1)",
+        "route": "Matera (2) → Castelmezzano and Pietrapertosa (1) → Craco",
         "description": "The Sassi and rock churches, the Flight of the Angel between two villages and the ghost town of Craco.",
         "plan": [
           {
@@ -1775,7 +1823,7 @@
           {
             "t": "Lucanian Dolomites",
             "a": [
-              "transfer|Transfer to Castelmezzano||Castelmezzano",
+              "transfer|Transfer to Castelmezzano|About 1h15.|Castelmezzano",
               "attivita|Flight of the Angel between Castelmezzano and Pietrapertosa||Castelmezzano",
               "alloggio|Hotel in the village||Pietrapertosa"
             ]
@@ -1784,9 +1832,13 @@
             "t": "Craco and departure",
             "a": [
               "attivita|Craco, the ghost town||Craco",
-              "transfer|Return journey||"
+              "transfer|Return journey|Craco is about 1h15 away; then about 1.5 hours to Bari airport.|"
             ]
           }
+        ],
+        "notes": [
+          "Volo dell'Angelo open roughly April-October (to be checked); Craco only with a guided visit.",
+          "A car is needed: public transport is limited."
         ]
       },
       {
@@ -1824,7 +1876,7 @@
           {
             "t": "Pollino",
             "a": [
-              "transfer|Transfer to the Pollino Park||Pollino",
+              "transfer|Transfer to the Pollino Park|About 1.5 hours.|Pollino",
               "alloggio|Farm stay in the Pollino||Pollino",
               "attivita|Arbëreshë villages of San Paolo Albanese||Pollino"
             ]
@@ -1841,6 +1893,10 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Beach season June-September; Pollino best May-October.",
+          "A car is needed: public transport is limited."
         ]
       },
       {
@@ -1866,7 +1922,7 @@
           {
             "t": "Matera",
             "a": [
-              "transfer|Transfer to Matera||Matera",
+              "transfer|Transfer to Matera|About 45 minutes.|Matera",
               "alloggio|Hotel in the Sassi||Matera",
               "attivita|Sassi of Matera||Matera"
             ]
@@ -1880,7 +1936,7 @@
           {
             "t": "Vulture",
             "a": [
-              "transfer|Transfer to Venosa||Venosa",
+              "transfer|Transfer to Venosa|About 2 hours.|Venosa",
               "attivita|Venosa and the Incompiuta abbey||Venosa",
               "attivita|Aglianico del Vulture tasting and the Monticchio lakes||Vulture",
               "alloggio|Hotel in the Vulture area||Vulture"
@@ -1889,7 +1945,7 @@
           {
             "t": "Maratea",
             "a": [
-              "transfer|Transfer to Maratea||Maratea",
+              "transfer|Transfer to Maratea|About 2.5 hours.|Maratea",
               "alloggio|Hotel in Maratea||Maratea",
               "attivita|Christ the Redeemer||Maratea"
             ]
@@ -1906,6 +1962,10 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "A car is needed: public transport is limited.",
+          "Best April-June and September-October; August hot and crowded."
         ]
       }
     ]
@@ -2156,7 +2216,7 @@
           {
             "t": "Tropea",
             "a": [
-              "transfer|Arrival in Lamezia and transfer to Tropea||Tropea",
+              "transfer|Arrival in Lamezia and transfer to Tropea|About 1 hour from Lamezia.|Tropea",
               "alloggio|Hotel in Tropea||Tropea",
               "attivita|Santa Maria dell'Isola and the old town||Tropea"
             ]
@@ -2188,7 +2248,7 @@
           {
             "t": "Pizzo",
             "a": [
-              "transfer|Transfer to Pizzo||Pizzo",
+              "transfer|Transfer to Pizzo|About 40 minutes.|Pizzo",
               "alloggio|Hotel in Pizzo||Pizzo",
               "attivita|Piedigrotta church and Pizzo tartufo||Pizzo"
             ]
@@ -2196,7 +2256,7 @@
           {
             "t": "Capo Vaticano",
             "a": [
-              "transfer|Transfer to Capo Vaticano||Capo Vaticano",
+              "transfer|Transfer to Capo Vaticano|About 50 minutes.|Capo Vaticano",
               "alloggio|Hotel in Capo Vaticano||Capo Vaticano",
               "attivita|Grotticelle and sunset at the lighthouse||Capo Vaticano"
             ]
@@ -2204,21 +2264,25 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Departure from Lamezia||"
+              "transfer|Departure from Lamezia|About 1 hour to Lamezia airport.|"
             ]
           }
+        ],
+        "notes": [
+          "Aeolian trips from Tropea only in summer (roughly June-September).",
+          "Beach season June-September."
         ]
       },
       {
         "title": "Calabria between two seas",
         "days": 8,
-        "route": "Lamezia → Scilla (2) → Reggio and the Bronzes (1) → Gerace (1) → Le Castella (2)",
+        "route": "Lamezia → Scilla (2) → Reggio and the Bronzes (1) → Gerace (1) → Le Castella (3)",
         "description": "Tyrrhenian and Ionian, perched villages and the Aragonese castle on the sea.",
         "plan": [
           {
             "t": "Scilla",
             "a": [
-              "transfer|Arrival in Lamezia and transfer to Scilla||Scilla",
+              "transfer|Arrival in Lamezia and transfer to Scilla|About 1h15 from Lamezia.|Scilla",
               "alloggio|Hotel in Chianalea||Scilla",
               "attivita|Chianalea, the fishing quarter||Scilla"
             ]
@@ -2233,7 +2297,7 @@
           {
             "t": "Reggio Calabria",
             "a": [
-              "transfer|Transfer to Reggio||Reggio Calabria",
+              "transfer|Transfer to Reggio|About 30 minutes.|Reggio Calabria",
               "alloggio|Seafront hotel||Reggio Calabria",
               "attivita|Riace Bronzes at the National Museum||Reggio Calabria"
             ]
@@ -2241,7 +2305,7 @@
           {
             "t": "Gerace",
             "a": [
-              "transfer|Transfer to the Ionian coast||Gerace",
+              "transfer|Transfer to the Ionian coast|About 1.5 hours.|Gerace",
               "alloggio|Hotel in Gerace or Locri||Gerace",
               "attivita|Gerace and the Norman cathedral||Gerace"
             ]
@@ -2249,7 +2313,7 @@
           {
             "t": "Le Castella",
             "a": [
-              "transfer|Transfer to Le Castella||Le Castella",
+              "transfer|Transfer to Le Castella|About 2.5 hours.|Le Castella",
               "alloggio|Hotel in Isola di Capo Rizzuto||Le Castella",
               "attivita|Aragonese castle on the sea||Le Castella"
             ]
@@ -2269,9 +2333,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Departure from Crotone or Lamezia||"
+              "transfer|Departure from Crotone or Lamezia|About 30 minutes to Crotone (few flights), about 1h15 to Lamezia.|"
             ]
           }
+        ],
+        "notes": [
+          "Bronzes museum: book in high season.",
+          "A car is needed: public transport is limited."
         ]
       },
       {
@@ -2283,7 +2351,7 @@
           {
             "t": "Camigliatello",
             "a": [
-              "transfer|Arrival in the Sila||Camigliatello",
+              "transfer|Arrival in the Sila|About 1 hour from Cosenza (Lamezia airport about 1.5 hours).|Camigliatello",
               "alloggio|Hotel in Camigliatello||Camigliatello",
               "attivita|Giants of the Sila|Centuries-old Calabrian pines.|Croce di Magara"
             ]
@@ -2305,7 +2373,7 @@
           {
             "t": "Ionian Sea",
             "a": [
-              "transfer|Transfer to Le Castella or Soverato||Soverato",
+              "transfer|Transfer to Le Castella or Soverato|About 2 hours.|Soverato",
               "alloggio|Seafront hotel||Soverato",
               "attivita|Beach||Soverato"
             ]
@@ -2328,6 +2396,10 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Sila cool in summer; in winter snow at Camigliatello and Lorica.",
+          "A car is needed: public transport is limited."
         ]
       }
     ]

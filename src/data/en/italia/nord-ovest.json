@@ -295,6 +295,10 @@
               "transfer|Return journey|From Alba to Turin or Milan by car (1-2 hours).|"
             ]
           }
+        ],
+        "notes": [
+          "Alba white truffle fair roughly October to early December; harvest September-October.",
+          "Egyptian Museum and wineries: book ahead."
         ]
       },
       {
@@ -334,6 +338,10 @@
               "transfer|Return journey|Milan and Malpensa airport are about 1 hour away.|"
             ]
           }
+        ],
+        "notes": [
+          "Boats to the Borromean Islands roughly March-October; palaces and gardens closed in winter.",
+          "Mottarone cable car: check whether it is running."
         ]
       },
       {
@@ -389,6 +397,11 @@
               "transfer|Return journey|Turin is about 1 hour away.|"
             ]
           }
+        ],
+        "notes": [
+          "Infernot: visits by appointment.",
+          "Best April-June and September-October; August hot and crowded.",
+          "A car is needed: public transport is limited."
         ]
       }
     ]
@@ -633,7 +646,7 @@
       {
         "title": "Castles and Mont Blanc",
         "days": 4,
-        "route": "Aosta (1) → Fénis, Issogne and Bard (1) → Courmayeur and Skyway (2)",
+        "route": "Aosta (1) → Fénis, Issogne and Bard → Courmayeur and Skyway (2)",
         "description": "A long weekend taking in Roman Aosta, the castles of the central valley and the panoramic cable car up Mont Blanc, with a spa stop at Pré-Saint-Didier.",
         "plan": [
           {
@@ -649,7 +662,7 @@
             "a": [
               "attivita|Fénis Castle|The fairy-tale castle with Gothic frescoes.|Fénis",
               "attivita|Issogne Castle|Courtyard with the pomegranate fountain.|Issogne",
-              "attivita|Fort Bard and the Museum of the Alps|19th-century fortress on a rocky spur.|Bard",
+              "attivita|Fort Bard and the Museum of the Alps|Bard is towards Turin, Courmayeur towards Mont Blanc: about 2.5 hours' driving in all.|Bard",
               "alloggio|Hotel in Courmayeur||Courmayeur"
             ]
           },
@@ -668,6 +681,10 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Skyway: runs suspended in bad weather and during some maintenance periods (to be checked).",
+          "High trails and passes open roughly June-September; lifts run on seasonal calendars."
         ]
       },
       {
@@ -726,6 +743,10 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Ski season roughly December-April; book early for Christmas and February.",
+          "Cervinia connects with Zermatt: separate international ski pass."
         ]
       },
       {
@@ -778,6 +799,10 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "High trails and passes open roughly June-September; lifts run on seasonal calendars.",
+          "Ibex easiest to see in early summer."
         ]
       }
     ]
@@ -1119,6 +1144,10 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Last Supper: book far ahead (limited places, timed entry).",
+          "Lake boats more frequent April-October; villas open seasonally."
         ]
       },
       {
@@ -1162,7 +1191,7 @@
           {
             "t": "Mantua",
             "a": [
-              "transfer|Transfer to Mantua||Mantua",
+              "transfer|Transfer to Mantua|About 1.5 hours from Brescia.|Mantua",
               "alloggio|Hotel in the centre||Mantua",
               "attivita|Ducal Palace and Mantegna's Camera degli Sposi||Mantua"
             ]
@@ -1181,6 +1210,10 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Last Supper and Camera degli Sposi: book ahead.",
+          "Franciacorta and Sabbioneta are reached by car."
         ]
       },
       {
@@ -1202,7 +1235,7 @@
             "a": [
               "treno|Bernina Express from Tirano to St. Moritz|The UNESCO red train among glaciers and viaducts.|Tirano",
               "attivita|St. Moritz and back|Lakeside walk, return to Tirano by train.|St. Moritz",
-              "transfer|Transfer to Bormio||Bormio",
+              "transfer|Transfer to Bormio|About 1 hour from Tirano.|Bormio",
               "alloggio|Hotel in Bormio||Bormio"
             ]
           },
@@ -1231,6 +1264,10 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Bernina Express: seat reservation compulsory; ID needed for Switzerland.",
+          "Stelvio Pass open roughly late May to early November."
         ]
       }
     ]
@@ -1523,12 +1560,17 @@
               "treno|Return by train||"
             ]
           }
+        ],
+        "notes": [
+          "Cinque Terre: Card for trails and trains; sections of the Sentiero Azzurro closed by landslides (to be checked).",
+          "Boats roughly April-October, suspended in rough seas. Driving not recommended.",
+          "Best April-June and September-October; August hot and crowded."
         ]
       },
       {
         "title": "Genoa and the Riviera",
         "days": 4,
-        "route": "Genoa (2) → Camogli and San Fruttuoso (1) → Portofino (1)",
+        "route": "Genoa (2) → Camogli and San Fruttuoso (1) → Portofino",
         "description": "The Palazzi dei Rolli, the Aquarium and focaccia, then by boat to San Fruttuoso Abbey.",
         "plan": [
           {
@@ -1550,7 +1592,7 @@
           {
             "t": "Camogli and San Fruttuoso",
             "a": [
-              "treno|Train to Camogli||Camogli",
+              "treno|Train to Camogli|Train of about 30 minutes.|Camogli",
               "attivita|Camogli and boat to San Fruttuoso|Abbey and the Christ of the Abyss.|San Fruttuoso",
               "alloggio|Hotel in Camogli||Camogli"
             ]
@@ -1562,6 +1604,10 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Boats to San Fruttuoso mainly April-October; trail from Camogli about 2.5 hours.",
+          "Best April-June and September-October; August hot and crowded."
         ]
       },
       {
@@ -1600,7 +1646,7 @@
           {
             "t": "Alassio",
             "a": [
-              "transfer|Transfer to Alassio||Alassio",
+              "transfer|Transfer to Alassio|About 30 minutes.|Alassio",
               "alloggio|Hotel on the budello lane||Alassio",
               "attivita|Alassio's Muretto and beach||Alassio"
             ]
@@ -1617,6 +1663,9 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Climbing and biking best in spring and autumn; hot in summer."
         ]
       }
     ]

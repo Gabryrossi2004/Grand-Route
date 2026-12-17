@@ -293,7 +293,7 @@
           {
             "t": "Val di Funes",
             "a": [
-              "transfer|Transfer to Val di Funes||Val di Funes",
+              "transfer|Transfer to Val di Funes|About 50 minutes.|Val di Funes",
               "attivita|Church of San Giovanni in Ranui and the Odle|One of the Dolomites' postcard views.|Val di Funes",
               "alloggio|Farmstead or hotel in the valley||Val di Funes"
             ]
@@ -301,7 +301,7 @@
           {
             "t": "Val Gardena",
             "a": [
-              "transfer|Transfer to Val Gardena||Val Gardena",
+              "transfer|Transfer to Val Gardena|About 1 hour.|Val Gardena",
               "alloggio|Hotel in Ortisei or Selva||Val Gardena",
               "attivita|Alpe di Siusi|Europe's largest high pasture, by cable car.|Alpe di Siusi"
             ]
@@ -316,7 +316,7 @@
           {
             "t": "Cortina",
             "a": [
-              "transfer|Transfer to Cortina via the Falzarego Pass||Cortina",
+              "transfer|Transfer to Cortina via the Falzarego Pass|About 1.5 hours over the passes (Gardena and Falzarego).|Cortina",
               "alloggio|Hotel in Cortina||Cortina",
               "attivita|Cinque Torri and Lagazuoi|Open-air museums of the Great War.|Cortina"
             ]
@@ -324,7 +324,7 @@
           {
             "t": "Tre Cime and Braies",
             "a": [
-              "attivita|Tre Cime di Lavaredo|Loop walk from the Auronzo hut (toll road).|Tre Cime",
+              "attivita|Tre Cime di Lavaredo|Toll road to the Tre Cime; Braies parking to be booked in summer.|Tre Cime",
               "attivita|Lake Braies|Regulated access in summer: book parking or a shuttle.|Braies",
               "alloggio|Hotel in the Puster Valley||Braies"
             ]
@@ -335,6 +335,10 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "High trails and passes open roughly June-September; lifts run on seasonal calendars.",
+          "Lake Braies: in summer car access limited and by booking (to be checked)."
         ]
       },
       {
@@ -355,7 +359,7 @@
           {
             "t": "Bolzano",
             "a": [
-              "treno|Train to Bolzano||Bolzano",
+              "treno|Train to Bolzano|Train of about 30-40 minutes.|Bolzano",
               "alloggio|Hotel in Bolzano||Bolzano",
               "attivita|Piazza Walther market|Italy's most famous Christmas market.|Bolzano",
               "attivita|Renon and the Renon train|Snowy landscape above the city.|Renon"
@@ -364,7 +368,7 @@
           {
             "t": "Merano",
             "a": [
-              "treno|Train to Merano||Merano",
+              "treno|Train to Merano|Train of about 40 minutes.|Merano",
               "alloggio|Hotel with spa in Merano||Merano",
               "attivita|Market along the Passirio and Merano spa||Merano"
             ]
@@ -376,6 +380,10 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Markets roughly from late November to 6 January (dates to be checked for each town).",
+          "December weekends very crowded: weekdays are better."
         ]
       },
       {
@@ -409,7 +417,7 @@
           {
             "t": "Madonna di Campiglio",
             "a": [
-              "transfer|Transfer to Madonna di Campiglio||Madonna di Campiglio",
+              "transfer|Transfer to Madonna di Campiglio|About 1 hour.|Madonna di Campiglio",
               "alloggio|Hotel in Campiglio||Madonna di Campiglio",
               "attivita|Lake Nambino and a stroll through the village||Madonna di Campiglio"
             ]
@@ -427,6 +435,10 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Lake: wind and water sports best May-September.",
+          "High trails and passes open roughly June-September; lifts run on seasonal calendars."
         ]
       }
     ]
@@ -747,6 +759,10 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Venice: access fee for day visitors on some days (check the calendar); hotel guests are exempt.",
+          "Basilica and Doge's Palace: book in high season."
         ]
       },
       {
@@ -781,7 +797,7 @@
           {
             "t": "Vicenza",
             "a": [
-              "treno|Train to Vicenza||Vicenza",
+              "treno|Train to Vicenza|Train of about 15-20 minutes.|Vicenza",
               "alloggio|Hotel in Vicenza||Vicenza",
               "attivita|Teatro Olimpico and Basilica Palladiana|Palladio's city, UNESCO-listed.|Vicenza",
               "attivita|Villa La Rotonda||Vicenza"
@@ -790,7 +806,7 @@
           {
             "t": "Verona",
             "a": [
-              "treno|Train to Verona||Verona",
+              "treno|Train to Verona|Train of about 30 minutes.|Verona",
               "alloggio|Hotel in the centre||Verona",
               "attivita|Arena, Juliet's House and Piazza delle Erbe||Verona"
             ]
@@ -806,7 +822,7 @@
           {
             "t": "Lake Garda",
             "a": [
-              "transfer|Transfer to Sirmione||Sirmione",
+              "transfer|Transfer to Sirmione|About 40 minutes by car or bus.|Sirmione",
               "alloggio|Lakeside hotel||Lake Garda",
               "attivita|Sirmione and the Grottoes of Catullus||Sirmione"
             ]
@@ -817,6 +833,11 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Scrovegni Chapel: timed 15-20 minute slots, booking compulsory.",
+          "Opera at the Arena roughly June-September.",
+          "By train to Verona, then car or bus to Lake Garda."
         ]
       },
       {
@@ -837,7 +858,7 @@
           {
             "t": "Prosecco Hills",
             "a": [
-              "transfer|Transfer to Valdobbiadene||Valdobbiadene",
+              "transfer|Transfer to Valdobbiadene|About 1 hour.|Valdobbiadene",
               "alloggio|Farm stay in the hills||Valdobbiadene",
               "attivita|Prosecco Superiore DOCG tasting|Including Cartizze, the most prized cru.|Valdobbiadene"
             ]
@@ -852,7 +873,7 @@
           {
             "t": "Cortina",
             "a": [
-              "transfer|Transfer to Cortina d'Ampezzo||Cortina",
+              "transfer|Transfer to Cortina d'Ampezzo|About 1h45.|Cortina",
               "alloggio|Hotel in Cortina||Cortina",
               "attivita|Corso Italia and the Tofane by cable car||Cortina"
             ]
@@ -869,6 +890,10 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Prosecco harvest in September; hills at their best April-October.",
+          "High trails and passes open roughly June-September; lifts run on seasonal calendars."
         ]
       }
     ]
@@ -1154,6 +1179,10 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Osmize open in rotation: check which are open on the travel dates.",
+          "Bora wind possible in winter: strong gusts in town."
         ]
       },
       {
@@ -1181,7 +1210,7 @@
           {
             "t": "Cividale",
             "a": [
-              "transfer|Transfer to Cividale del Friuli||Cividale",
+              "transfer|Transfer to Cividale del Friuli|About 25 minutes.|Cividale",
               "alloggio|Hotel in Cividale||Cividale",
               "attivita|Longobard Temple and the Devil's Bridge|UNESCO World Heritage.|Cividale"
             ]
@@ -1197,7 +1226,7 @@
           {
             "t": "Aquileia and Grado",
             "a": [
-              "transfer|Transfer to Aquileia||Aquileia",
+              "transfer|Transfer to Aquileia|About 45 minutes, then 15 minutes to Grado.|Aquileia",
               "attivita|Basilica of Aquileia and its early Christian mosaics||Aquileia",
               "alloggio|Hotel in Grado||Grado"
             ]
@@ -1215,6 +1244,10 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Harvest in September; wineries by appointment.",
+          "A car is needed: public transport is limited."
         ]
       },
       {
@@ -1255,7 +1288,7 @@
           {
             "t": "Bled",
             "a": [
-              "transfer|Transfer to Bled||Bled",
+              "transfer|Transfer to Bled|About 45 minutes.|Bled",
               "alloggio|Lakeside hotel||Bled",
               "attivita|Bled Island by pletna boat and the castle|With the famous cream cake.|Bled",
               "attivita|Vintgar Gorge||Bled"
@@ -1264,7 +1297,7 @@
           {
             "t": "Piran",
             "a": [
-              "transfer|Transfer to Piran||Piran",
+              "transfer|Transfer to Piran|About 2 hours.|Piran",
               "alloggio|Hotel in Piran||Piran",
               "attivita|Tartini Square and the Venetian walls||Piran"
             ]
@@ -1272,9 +1305,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Return journey via Trieste||"
+              "transfer|Return journey via Trieste|About 45 minutes to Trieste.|"
             ]
           }
+        ],
+        "notes": [
+          "Slovenia: electronic motorway vignette compulsory; ask the car hire for cross-border permission.",
+          "Vintgar Gorge open roughly April-November, with timed tickets (to be checked)."
         ]
       }
     ]
@@ -1551,7 +1588,7 @@
           {
             "t": "Parma",
             "a": [
-              "treno|Train to Parma||Parma",
+              "treno|Train to Parma|Train of about 30 minutes.|Parma",
               "alloggio|Hotel in Parma||Parma",
               "attivita|Parmigiano Reggiano dairy in the morning|Watch a wheel being made.|Parma",
               "attivita|Cathedral, Baptistery and Teatro Farnese||Parma"
@@ -1570,6 +1607,10 @@
               "treno|Return by train||"
             ]
           }
+        ],
+        "notes": [
+          "Cheese dairies: production can be seen only early morning, by booking.",
+          "Langhirano and Torrechiara are reached by car (about 40 minutes from Parma)."
         ]
       },
       {
@@ -1598,7 +1639,7 @@
           {
             "t": "Ravenna",
             "a": [
-              "treno|Train to Ravenna||Ravenna",
+              "treno|Train to Ravenna|Train of about 1 hour (direct or via Ferrara).|Ravenna",
               "alloggio|Hotel in Ravenna||Ravenna",
               "attivita|San Vitale and the Mausoleum of Galla Placidia|The UNESCO Byzantine mosaics.|Ravenna"
             ]
@@ -1616,6 +1657,10 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Ravenna mosaics: combined ticket for several monuments.",
+          "Best April-June and September-October; August hot and crowded."
         ]
       },
       {
@@ -1659,7 +1704,7 @@
           {
             "t": "Motor Valley",
             "a": [
-              "transfer|Transfer towards Modena||Maranello",
+              "transfer|Transfer towards Modena|About 2 hours.|Maranello",
               "attivita|Ferrari Museum in Maranello||Maranello",
               "attivita|Lamborghini Museum or Enzo Ferrari Museum||Modena",
               "alloggio|Hotel in Modena||Modena"
@@ -1671,6 +1716,10 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Riviera and theme parks open roughly June-September.",
+          "Ferrari and Lamborghini museums: book factory tours (limited places)."
         ]
       }
     ]

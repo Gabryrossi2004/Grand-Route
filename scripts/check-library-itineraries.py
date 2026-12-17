@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Controllo degli itinerari della libreria (src/data/countryGuides e la versione inglese).
+"""Controllo degli itinerari della libreria (src/data/countryGuides, src/data/italia e le versioni inglesi).
 
 Segnala: programmi con un numero di giorni diverso dalla durata, notti del percorso
 (i numeri tra parentesi) che non tornano con i giorni, tipi di attività sconosciuti.
@@ -13,9 +13,12 @@ TYPES = {"volo", "alloggio", "transfer", "treno", "traghetto", "crociera", "rist
 OVERNIGHT = {"Partenza dall'Italia", "Departure from Italy"}
 IN_FLIGHT = {"In volo", "In flight"}
 problems = 0
-for path in sorted(glob.glob("src/data/countryGuides/*.json") + glob.glob("src/data/en/countryGuides/*.json")):
+for path in sorted(glob.glob("src/data/countryGuides/*.json") + glob.glob("src/data/en/countryGuides/*.json")
+                   + glob.glob("src/data/italia/*.json") + glob.glob("src/data/en/italia/*.json")):
     data = json.load(open(path))
     for code, country in data.items():
+        if not isinstance(country, dict):
+            continue
         for it in country.get("itineraries", []):
             plan = it.get("plan") or []
             if not plan:

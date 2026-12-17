@@ -244,6 +244,16 @@ export default function ItalyPanel({
                           </p>
                           <p className="mt-0.5 text-[13px] text-gr-primary">{it.route}</p>
                           <p className="mt-1 text-slate-600">{it.description}</p>
+                          {view.region && (it.notes?.length ?? 0) > 0 && (
+                            <details className="mt-2 text-xs text-slate-600 print:hidden">
+                              <summary className="cursor-pointer font-medium text-gr-primary">{t("itineraryNotes")}</summary>
+                              <ul className="mt-1 list-disc space-y-1 pl-4">
+                                {it.notes!.map((note) => (
+                                  <li key={note}>{note}</li>
+                                ))}
+                              </ul>
+                            </details>
+                          )}
                           {view.region && <UseItineraryButton kind="italy" code={view.region} label={region.name} itinerary={it} />}
                         </li>
                       ))}

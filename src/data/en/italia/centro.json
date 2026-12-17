@@ -382,7 +382,7 @@
       {
         "title": "Florence and the hills",
         "days": 6,
-        "route": "Florence (3) → Chianti (1) → Siena (1) → San Gimignano (1)",
+        "route": "Florence (3) → Chianti (1) → Siena (1) → San Gimignano",
         "description": "Renaissance art, wine and medieval villages: the region's best-selling tour, easy with a hire car from the second day.",
         "plan": [
           {
@@ -422,7 +422,7 @@
           {
             "t": "Siena",
             "a": [
-              "transfer|Transfer to Siena||Siena",
+              "transfer|Transfer to Siena|About 45 minutes.|Siena",
               "attivita|Piazza del Campo, the cathedral and Torre del Mangia||Siena",
               "alloggio|Hotel in Siena||Siena"
             ]
@@ -432,15 +432,20 @@
             "a": [
               "attivita|San Gimignano and its towers|With Vernaccia and award-winning gelato.|San Gimignano",
               "attivita|Monteriggioni||Monteriggioni",
-              "transfer|Return journey||"
+              "transfer|Return journey|About 1 hour to Florence; return the car.|"
             ]
           }
+        ],
+        "notes": [
+          "Uffizi, Accademia and Brunelleschi's dome: timed bookings, weeks ahead in high season.",
+          "Historic centres have restricted traffic zones (ZTL): do not drive in without the hotel's permit (automatic fines).",
+          "Best April-June and September-October; August hot and crowded."
         ]
       },
       {
         "title": "Val d'Orcia and hot springs",
         "days": 5,
-        "route": "Pienza (2) → Montalcino (1) → Bagno Vignoni or Saturnia (2)",
+        "route": "Pienza (2) → Montalcino (1) → Bagno Vignoni or Saturnia (1)",
         "description": "Postcard cypresses and hills, Brunello and thermal baths, ideal for couples.",
         "plan": [
           {
@@ -461,7 +466,7 @@
           {
             "t": "Montalcino",
             "a": [
-              "transfer|Transfer to Montalcino||Montalcino",
+              "transfer|Transfer to Montalcino|About 40 minutes.|Montalcino",
               "attivita|Brunello tasting at a winery||Montalcino",
               "attivita|Abbey of Sant'Antimo|The monks' Gregorian chant.|Castelnuovo dell'Abate",
               "alloggio|Hotel in Montalcino||Montalcino"
@@ -470,7 +475,7 @@
           {
             "t": "Hot springs",
             "a": [
-              "transfer|Transfer to Bagno Vignoni or Saturnia||Saturnia",
+              "transfer|Transfer to Bagno Vignoni or Saturnia|About 20 minutes to Bagno Vignoni, about 1.5 hours to Saturnia.|Saturnia",
               "alloggio|Spa hotel||Saturnia",
               "attivita|Cascate del Mulino at Saturnia or the Bagno Vignoni pool||Saturnia"
             ]
@@ -482,6 +487,10 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Brunello and Nobile wineries: visits by appointment.",
+          "Best April-June and September-October; August hot and crowded."
         ]
       },
       {
@@ -541,9 +550,13 @@
           {
             "t": "Departure",
             "a": [
-              "traghetto|Ferry to Piombino and return journey||"
+              "traghetto|Ferry to Piombino and return journey|Ferry of about 1 hour from Portoferraio to Piombino; in summer book the car on board.|"
             ]
           }
+        ],
+        "notes": [
+          "Beach season June-September; August very crowded.",
+          "Elba ferries to be booked ahead in July and August."
         ]
       }
     ]
@@ -809,7 +822,7 @@
           {
             "t": "Perugia",
             "a": [
-              "transfer|Transfer to Perugia||Perugia",
+              "transfer|Transfer to Perugia|About 30 minutes.|Perugia",
               "alloggio|Hotel in the centre||Perugia",
               "attivita|Corso Vannucci, the National Gallery and the Rocca Paolina||Perugia",
               "attivita|Perugina House of Chocolate||Perugia"
@@ -818,7 +831,7 @@
           {
             "t": "Gubbio",
             "a": [
-              "transfer|Transfer to Gubbio||Gubbio",
+              "transfer|Transfer to Gubbio|About 45 minutes.|Gubbio",
               "alloggio|Hotel in Gubbio||Gubbio",
               "attivita|Palazzo dei Consoli and the Monte Ingino cable car||Gubbio"
             ]
@@ -826,7 +839,7 @@
           {
             "t": "Spoleto and Montefalco",
             "a": [
-              "transfer|Transfer to Spoleto||Spoleto",
+              "transfer|Transfer to Spoleto|About 1h15.|Spoleto",
               "attivita|Ponte delle Torri and the cathedral||Spoleto",
               "attivita|Sagrantino tasting in Montefalco||Montefalco",
               "alloggio|Hotel in Spoleto||Spoleto"
@@ -835,7 +848,7 @@
           {
             "t": "Orvieto",
             "a": [
-              "transfer|Transfer to Orvieto||Orvieto",
+              "transfer|Transfer to Orvieto|About 1h15.|Orvieto",
               "attivita|Orvieto Cathedral, St Patrick's Well and underground Orvieto||Orvieto",
               "alloggio|Hotel in Orvieto||Orvieto"
             ]
@@ -843,9 +856,14 @@
           {
             "t": "Departure",
             "a": [
-              "treno|Train from Orvieto to Rome or Florence||"
+              "treno|Train from Orvieto to Rome or Florence|About 1 hour to Rome, about 1.5 hours to Florence.|"
             ]
           }
+        ],
+        "notes": [
+          "Spello flower carpets in June (Corpus Domini): date to be checked.",
+          "Historic centres have restricted traffic zones (ZTL): do not drive in without the hotel's permit (automatic fines).",
+          "Best April-June and September-October; August hot and crowded."
         ]
       },
       {
@@ -889,6 +907,10 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Walking stages of about 20 km: fitness and hiking shoes needed; luggage transfer to arrange.",
+          "Best April-June and September-October."
         ]
       },
       {
@@ -916,7 +938,7 @@
             "t": "Valnerina and Marmore",
             "a": [
               "attivita|Rafting on the Corno river or Valnerina villages||Valnerina",
-              "attivita|Marmore Falls|Check the times when the water is released.|Terni",
+              "attivita|Marmore Falls|The waterfall's flow is released only at set times: check the schedule.|Terni",
               "alloggio|Hotel near the falls||Marmore"
             ]
           },
@@ -926,6 +948,11 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Castelluccio bloom roughly late June to mid-July.",
+          "Norcia and the Valnerina still rebuilding after the 2016 earthquake: some monuments closed (to be checked).",
+          "Black truffle: main season November-March."
         ]
       }
     ]
@@ -1222,12 +1249,16 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Boats to Due Sorelle only in summer (roughly June-September).",
+          "Frasassi caves: timed guided tours, book ahead."
         ]
       },
       {
         "title": "Urbino and Montefeltro",
         "days": 4,
-        "route": "Urbino (2) → Gradara (1) → Pesaro (1)",
+        "route": "Urbino (2) → Gradara (1) → Pesaro",
         "description": "Federico da Montefeltro's Ducal Palace, the castle of Paolo and Francesca and Rossini's city.",
         "plan": [
           {
@@ -1248,7 +1279,7 @@
           {
             "t": "Gradara",
             "a": [
-              "transfer|Transfer to Gradara||Gradara",
+              "transfer|Transfer to Gradara|About 1 hour (San Leo is about 1 hour from Urbino).|Gradara",
               "alloggio|Hotel in Gradara||Gradara",
               "attivita|Gradara Fortress, the castle of Paolo and Francesca||Gradara"
             ]
@@ -1257,9 +1288,13 @@
             "t": "Pesaro and departure",
             "a": [
               "attivita|Pesaro, Rossini's city|Seafront and Pomodoro's Sphere.|Pesaro",
-              "transfer|Return journey||"
+              "transfer|Return journey|Pesaro is about 20 minutes from Gradara.|"
             ]
           }
+        ],
+        "notes": [
+          "Best April-June and September-October; August hot and crowded.",
+          "Historic centres have restricted traffic zones (ZTL): do not drive in without the hotel's permit (automatic fines)."
         ]
       },
       {
@@ -1312,6 +1347,10 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Sibillini hit by the 2016 earthquake: check open trails and roads; Lake Pilato has water mainly in early summer.",
+          "High trails and passes open roughly June-September; lifts run on seasonal calendars."
         ]
       }
     ]
@@ -1601,6 +1640,11 @@
               "transfer|Transfer to the airport or station||"
             ]
           }
+        ],
+        "notes": [
+          "Colosseum, Vatican Museums and Borghese Gallery: timed bookings; the Pantheon charges entry.",
+          "Vatican Museums closed on Sundays (except the last one of the month) and some holidays.",
+          "Best April-June and September-October; August hot and crowded."
         ]
       },
       {
@@ -1641,7 +1685,7 @@
           {
             "t": "Castelli Romani",
             "a": [
-              "attivita|Frascati and wine tasting||Frascati",
+              "attivita|Frascati and wine tasting|About 45 minutes from Tivoli.|Frascati",
               "attivita|Lake Nemi and Castel Gandolfo||Castelli Romani",
               "ristorante|Ariccia porchetta in a fraschetta||Ariccia",
               "alloggio|Hotel in the Castelli||Castelli Romani"
@@ -1650,7 +1694,7 @@
           {
             "t": "Civita di Bagnoregio",
             "a": [
-              "transfer|Transfer to the Tuscia||Tuscia",
+              "transfer|Transfer to the Tuscia|About 1.5 hours.|Tuscia",
               "attivita|Civita di Bagnoregio, the dying town||Civita di Bagnoregio",
               "alloggio|Hotel in the Tuscia||Viterbo"
             ]
@@ -1662,6 +1706,10 @@
               "transfer|Return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Colosseum and Vatican Museums: timed bookings. Civita di Bagnoregio: bridge ticket.",
+          "A car is needed from day 4 (pick up on leaving Rome)."
         ]
       },
       {
@@ -1688,7 +1736,7 @@
           {
             "t": "Gaeta",
             "a": [
-              "transfer|Transfer to Gaeta||Gaeta",
+              "transfer|Transfer to Gaeta|About 30 minutes.|Gaeta",
               "alloggio|Hotel in Gaeta||Gaeta",
               "attivita|Montagna Spaccata and the medieval quarter||Gaeta",
               "ristorante|Tiella of Gaeta||Gaeta"
@@ -1697,7 +1745,7 @@
           {
             "t": "Ponza",
             "a": [
-              "traghetto|Hydrofoil from Formia or Terracina to Ponza||Ponza",
+              "traghetto|Hydrofoil from Formia or Terracina to Ponza|Hydrofoil of about 1h10 from Formia (about 20 minutes from Gaeta).|Ponza",
               "alloggio|Hotel in Ponza||Ponza",
               "attivita|The harbour and Chiaia di Luna||Ponza"
             ]
@@ -1720,6 +1768,10 @@
               "traghetto|Hydrofoil and return journey||"
             ]
           }
+        ],
+        "notes": [
+          "Boats and hydrofoils frequent only June-September; reduced timetables off-season (to be checked).",
+          "On Ponza in summer non-residents' cars are restricted: leave the car in Formia."
         ]
       }
     ]

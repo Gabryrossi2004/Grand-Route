@@ -333,6 +333,7 @@ export const ITALY_TEXTS = defineTexts({
   landmarks: { it: "Luoghi simbolo", en: "Landmarks" },
   itineraries: { it: "Itinerari proposti", en: "Suggested itineraries" },
   days: { it: "{n} giorni", en: "{n} days" },
+  itineraryNotes: { it: "Da sapere per l'agente (stagione, trasferimenti)", en: "Agent notes (season, transfers)" },
   otherZones: { it: "Altre zone di {region}", en: "Other areas of {region}" },
   libraryNote: {
     it: "Scheda della libreria Grand Route. Orari, aperture e regole di accesso (parchi, spiagge a numero chiuso, ZTL) cambiano: verificali prima di confermare i servizi.",

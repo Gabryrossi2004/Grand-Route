@@ -31,7 +31,7 @@ export type ItalyRegion = {
   tips: string[];
   zones: ItalyZone[];
   // Itinerari proposti per la regione (notti tra parentesi nel percorso)
-  itineraries?: { title: string; days: number; route: string; description: string }[];
+  itineraries?: { title: string; days: number; route: string; description: string; notes?: string[] }[];
 };
 
 export const ITALY_REGIONS = { ...nordOvest, ...nordEst, ...centro, ...sud, ...isole } as unknown as Record<string, ItalyRegion>;
