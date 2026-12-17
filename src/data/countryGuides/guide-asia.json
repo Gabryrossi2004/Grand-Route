@@ -1975,12 +1975,17 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Giornate dure tra Bromo e Ijen: sveglia nella notte per l'alba sul Bromo e per il fuoco blu dell'Ijen. Bromo e Ijen possono chiudere per attività vulcanica: verificare prima di partire.",
+          "Stagione secca da aprile a ottobre; piogge da novembre a marzo. A Bali il giorno di Nyepi (marzo) tutto è chiuso, aeroporto compreso.",
+          "Volo per Yogyakarta con scalo a Giacarta o Singapore: verifica le coincidenze."
         ]
       },
       {
         "title": "Bali e Gili",
         "days": 12,
-        "route": "Ubud (4) → Sidemen o Amed (2) → Gili Air (3) → Uluwatu o Seminyak (3)",
+        "route": "Ubud (4) → Sidemen o Amed (2) → Gili Air (3) → Uluwatu o Seminyak (2)",
         "description": "Ideale per viaggi di nozze e coppie: risaie, ville con piscina, isole senza auto e tramonti sulla scogliera.",
         "plan": [
           {
@@ -2062,6 +2067,10 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Barche veloci Bali-Gili cancellate con mare mosso: non mettere il trasferimento il giorno del volo di rientro.",
+          "Stagione secca da aprile a ottobre. Nyepi (marzo): un giorno di chiusura totale a Bali, aeroporto compreso."
         ]
       },
       {
@@ -2161,6 +2170,10 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Crociere a Komodo migliori da aprile a novembre; da gennaio a marzo mare più mosso e possibili cancellazioni.",
+          "Volo Labuan Bajo → Bali il giorno dello sbarco: tenere un margine di qualche ora."
         ]
       }
     ],
@@ -2735,6 +2748,12 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Come i tour operator: base a Dambulla o Sigiriya per 3 notti nel triangolo culturale, poi Kandy e le colline del tè.",
+          "Treno panoramico Nanu Oya (Nuwara Eliya) → Ella: circa 3 ore, posti riservati da prenotare presto.",
+          "Stagione: da dicembre ad aprile per la costa sud e ovest (monsone da maggio a settembre). Yala può chiudere in parte a settembre-ottobre: verificare.",
+          "Balene a Mirissa da novembre ad aprile. ETA dello Sri Lanka online prima della partenza."
         ]
       },
       {
@@ -2821,6 +2840,10 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "D'estate il mare giusto è la costa est (Trincomalee, Pasikudah), da maggio a settembre; d'inverno lì arriva il monsone.",
+          "Kandy → Trincomalee: circa 5 ore di strada."
         ]
       },
       {
@@ -2921,6 +2944,10 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Galle → aeroporto di Colombo circa 2 ore e mezza in autostrada: prendere un volo per Malé al mattino, perché gli idrovolanti volano solo di giorno.",
+          "Maldive migliori da dicembre ad aprile; mante e squali balena dipendono dall'atollo e dal mese."
         ]
       }
     ],

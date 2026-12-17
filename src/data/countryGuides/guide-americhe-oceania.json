@@ -2631,7 +2631,7 @@
       {
         "title": "Perù classico",
         "days": 13,
-        "route": "Lima (2) → Arequipa (2) → Colca (1) → Puno e Titicaca (2) → Cusco (2) → Valle Sacra (2) → Machu Picchu (1)",
+        "route": "Lima (2) → Arequipa (2) → Colca (1) → Puno (2) → Cusco (2) → Valle Sacra (1) → Aguas Calientes (1) → Cusco (1)",
         "description": "Il grande tour con salita graduale di quota, da aprile a ottobre.",
         "plan": [
           {
@@ -2652,7 +2652,7 @@
           {
             "t": "Arequipa",
             "a": [
-              "volo|Volo per Arequipa||Arequipa",
+              "volo|Volo per Arequipa|Circa 1 ora e mezza.|Arequipa",
               "alloggio|Hotel nel centro||Arequipa",
               "attivita|Monastero di Santa Catalina||Arequipa"
             ]
@@ -2660,13 +2660,13 @@
           {
             "t": "Arequipa",
             "a": [
-              "attivita|Plaza de Armas e museo della mummia Juanita||Arequipa"
+              "attivita|Plaza de Armas e museo della mummia Juanita|Giornata tranquilla a 2.300 m, utile per abituarsi alla quota.|Arequipa"
             ]
           },
           {
             "t": "Canyon del Colca",
             "a": [
-              "transfer|Strada attraverso la riserva di Salinas e Aguada Blanca||Colca",
+              "transfer|Strada attraverso la riserva di Salinas e Aguada Blanca|Si sale oltre i 4.800 m del passo: soste brevi e acqua.|Colca",
               "alloggio|Lodge nel Colca||Colca",
               "attivita|Terme di Chivay||Colca"
             ]
@@ -2674,21 +2674,21 @@
           {
             "t": "Verso Puno",
             "a": [
-              "attivita|Cruz del Cóndor all'alba||Colca",
-              "transfer|Trasferimento a Puno||Puno",
+              "attivita|Cruz del Cóndor al mattino||Colca",
+              "transfer|Trasferimento a Puno|Lunga tappa sull'altopiano, con soste.|Puno",
               "alloggio|Hotel sul lago Titicaca||Puno"
             ]
           },
           {
             "t": "Lago Titicaca",
             "a": [
-              "attivita|Isole galleggianti degli Uros e Taquile||Titicaca"
+              "traghetto|Isole galleggianti degli Uros e Taquile||Titicaca"
             ]
           },
           {
             "t": "Verso Cusco",
             "a": [
-              "transfer|Bus panoramico o treno Titicaca fino a Cusco||Cusco",
+              "transfer|Bus turistico con soste o treno Titicaca fino a Cusco|Tutta la giornata, circa 10 ore.|Cusco",
               "alloggio|Hotel a Cusco||Cusco"
             ]
           },
@@ -2701,30 +2701,38 @@
           {
             "t": "Valle Sacra",
             "a": [
-              "transfer|Pisac e il suo mercato||Pisac",
-              "alloggio|Hotel in Valle Sacra||Valle Sacra"
+              "attivita|Pisac e il suo mercato||Pisac",
+              "alloggio|Hotel in Valle Sacra|Più in basso di Cusco, si dorme meglio.|Valle Sacra"
             ]
           },
           {
-            "t": "Valle Sacra",
+            "t": "Verso Machu Picchu",
             "a": [
-              "attivita|Moray, saline di Maras e Ollantaytambo||Valle Sacra"
+              "attivita|Moray e saline di Maras||Valle Sacra",
+              "treno|Treno da Ollantaytambo ad Aguas Calientes|Circa 1 ora e mezza.|Aguas Calientes",
+              "alloggio|Hotel ad Aguas Calientes||Aguas Calientes"
             ]
           },
           {
             "t": "Machu Picchu",
             "a": [
-              "treno|Treno per Aguas Calientes||Aguas Calientes",
-              "attivita|Visita guidata di Machu Picchu|Biglietti a numero chiuso, da prenotare con molto anticipo.|Machu Picchu",
-              "alloggio|Hotel ad Aguas Calientes||Aguas Calientes"
+              "attivita|Visita guidata di Machu Picchu|Al mattino. Biglietti a numero chiuso, da prenotare con molto anticipo.|Machu Picchu",
+              "treno|Treno e trasferimento a Cusco||Cusco",
+              "alloggio|Hotel a Cusco||Cusco"
             ]
           },
           {
-            "t": "Rientro",
+            "t": "Partenza",
             "a": [
-              "treno|Treno e trasferimento a Cusco, volo per Lima e coincidenza per l'Italia||"
+              "volo|Volo Cusco → Lima e coincidenza per l'Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Come i tour operator: si sale di quota poco alla volta (Arequipa 2.300 m, Colca 3.600 m, Puno 3.800 m) e dopo Machu Picchu si rientra a Cusco.",
+          "Puno → Cusco: bus turistico con soste o treno Titicaca, tutta la giornata (circa 10 ore). In alternativa volo da Juliaca (circa 1 ora).",
+          "Stagione secca da maggio a settembre; piogge da dicembre a marzo. Il Cammino Inca chiude a febbraio.",
+          "Biglietti di Machu Picchu e treni a numero chiuso: prenotare con molto anticipo."
         ]
       },
       {
@@ -2795,77 +2803,89 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Si dorme prima in Valle Sacra (circa 2.800 m) e poi a Cusco (3.400 m): acclimatazione più facile.",
+          "Biglietti di Machu Picchu a orario e numero chiuso: prenotare con molto anticipo. Stagione secca da maggio a settembre."
         ]
       },
       {
         "title": "Perù e Amazzonia",
         "days": 14,
-        "route": "Lima (2) → Paracas (1) → Cusco e Valle Sacra (5) → Machu Picchu (1) → Tambopata (3)",
+        "route": "Lima (1) → Paracas (1) → Lima (1) → Valle Sacra (2) → Aguas Calientes (1) → Cusco (3) → Tambopata (3) → Lima (1)",
         "description": "Ande, costa e foresta.",
         "plan": [
           {
             "t": "Arrivo a Lima",
             "a": [
               "volo|Volo per Lima||",
+              "transfer|Transfer in hotel||Lima",
               "alloggio|Hotel a Miraflores||Lima"
-            ]
-          },
-          {
-            "t": "Lima",
-            "a": [
-              "attivita|Centro storico e Barranco||Lima"
             ]
           },
           {
             "t": "Paracas",
             "a": [
-              "transfer|Trasferimento a Paracas||Paracas",
-              "attivita|Isole Ballestas|Leoni marini e pinguini di Humboldt.|Paracas",
-              "alloggio|Resort a Paracas||Paracas"
+              "transfer|Trasferimento a Paracas|Circa 4 ore lungo la costa.|Paracas",
+              "alloggio|Resort a Paracas||Paracas",
+              "attivita|Riserva di Paracas al tramonto||Paracas"
             ]
           },
           {
-            "t": "Cusco",
+            "t": "Isole Ballestas e ritorno a Lima",
             "a": [
-              "volo|Volo per Cusco||Cusco",
+              "traghetto|Isole Ballestas in barca|Al mattino: leoni marini e pinguini di Humboldt.|Paracas",
+              "transfer|Rientro a Lima|Circa 4 ore.|Lima",
+              "alloggio|Hotel a Miraflores o Barranco||Lima"
+            ]
+          },
+          {
+            "t": "Volo per Cusco e Valle Sacra",
+            "a": [
+              "volo|Volo per Cusco|Circa 1 ora e 20.|Cusco",
+              "transfer|Trasferimento in Valle Sacra|Si scende di quota per acclimatarsi meglio.|Valle Sacra",
+              "alloggio|Hotel in Valle Sacra||Valle Sacra"
+            ]
+          },
+          {
+            "t": "Valle Sacra",
+            "a": [
+              "attivita|Pisac, Moray e saline di Maras||Valle Sacra"
+            ]
+          },
+          {
+            "t": "Verso Machu Picchu",
+            "a": [
+              "attivita|Fortezza di Ollantaytambo||Ollantaytambo",
+              "treno|Treno per Aguas Calientes|Circa 1 ora e mezza.|Aguas Calientes",
+              "alloggio|Hotel ad Aguas Calientes||Aguas Calientes"
+            ]
+          },
+          {
+            "t": "Machu Picchu",
+            "a": [
+              "attivita|Visita guidata di Machu Picchu|Al mattino, biglietti da prenotare con molto anticipo.|Machu Picchu",
+              "treno|Treno e trasferimento a Cusco||Cusco",
               "alloggio|Hotel a Cusco||Cusco"
             ]
           },
           {
             "t": "Cusco",
             "a": [
-              "attivita|Centro storico e Sacsayhuamán||Cusco"
-            ]
-          },
-          {
-            "t": "Valle Sacra",
-            "a": [
-              "attivita|Pisac, Moray e Maras||Valle Sacra"
-            ]
-          },
-          {
-            "t": "Valle Sacra",
-            "a": [
-              "attivita|Ollantaytambo||Valle Sacra"
+              "attivita|Centro storico, Qorikancha e Sacsayhuamán||Cusco"
             ]
           },
           {
             "t": "Cusco",
             "a": [
-              "attivita|Giornata libera o Montagna dei Sette Colori||Cusco"
-            ]
-          },
-          {
-            "t": "Machu Picchu",
-            "a": [
-              "treno|Treno e visita di Machu Picchu||Machu Picchu",
-              "alloggio|Hotel ad Aguas Calientes||Aguas Calientes"
+              "attivita|Giornata libera o Montagna dei Sette Colori|Escursione lunga, sopra i 5.000 m.|Cusco"
             ]
           },
           {
             "t": "Tambopata",
             "a": [
-              "volo|Volo per Puerto Maldonado e barca fino al lodge||Tambopata",
+              "volo|Volo per Puerto Maldonado||Puerto Maldonado",
+              "traghetto|Barca sul fiume fino al lodge||Tambopata",
               "alloggio|Lodge nella foresta||Tambopata"
             ]
           },
@@ -2882,17 +2902,24 @@
             ]
           },
           {
-            "t": "Rientro",
+            "t": "Rientro a Lima",
             "a": [
-              "volo|Volo per Lima||Lima"
+              "volo|Volo per Lima||Lima",
+              "alloggio|Hotel vicino all'aeroporto o a Miraflores||Lima"
             ]
           },
           {
             "t": "Partenza",
             "a": [
+              "transfer|Transfer in aeroporto||Lima",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Paracas: le barche per le isole Ballestas partono al mattino, quindi si dorme a Paracas e si rientra a Lima il giorno dopo (circa 4 ore).",
+          "Volo Cusco → Puerto Maldonado: diretto, da verificare. Amazzonia migliore da maggio a ottobre (meno pioggia).",
+          "Biglietti di Machu Picchu e treni da prenotare con molto anticipo."
         ]
       }
     ],
