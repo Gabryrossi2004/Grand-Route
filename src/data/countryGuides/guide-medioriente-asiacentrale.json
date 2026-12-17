@@ -107,7 +107,7 @@
           {
             "t": "Arrivo a Tbilisi",
             "a": [
-              "volo|Volo dall'Italia||",
+              "volo|Volo dall'Italia|Volo diretto (circa 4 ore) o con scalo; molti voli arrivano di notte.|",
               "alloggio|Hotel nella città vecchia||Tbilisi",
               "attivita|Tbilisi di sera dal ponte della Pace||Tbilisi"
             ]
@@ -129,7 +129,7 @@
             "t": "Kazbegi",
             "a": [
               "attivita|Mtskheta UNESCO e Jvari||Mtskheta",
-              "transfer|Strada Militare Georgiana con Ananuri||Kazbegi",
+              "transfer|Strada Militare Georgiana con Ananuri|Circa 3 ore con le soste a Mtskheta e Ananuri.|Kazbegi",
               "alloggio|Hotel a Stepantsminda||Kazbegi"
             ]
           },
@@ -142,7 +142,7 @@
           {
             "t": "Kakheti",
             "a": [
-              "transfer|Trasferimento in Kakheti||Kakheti",
+              "transfer|Trasferimento in Kakheti|Circa 4-5 ore passando da Tbilisi.|Kakheti",
               "alloggio|Chateau tra le vigne||Kakheti",
               "attivita|Vino in anfora qvevri||Kakheti"
             ]
@@ -156,7 +156,7 @@
           {
             "t": "Tbilisi",
             "a": [
-              "transfer|Rientro a Tbilisi con David Gareja (facoltativo)||Tbilisi",
+              "transfer|Rientro a Tbilisi con David Gareja (facoltativo)|Circa 2 ore; David Gareja aggiunge circa 3 ore, vicino al confine con l'Azerbaigian.|Tbilisi",
               "alloggio|Hotel a Tbilisi||Tbilisi"
             ]
           },
@@ -167,6 +167,11 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore maggio-ottobre; d'inverno strade di montagna e passi a volte chiusi per neve.",
+          "Georgia: niente visto per gli italiani, basta il passaporto (carta d'identità: verificare).",
+          "Vendemmia in Kakheti a fine settembre-ottobre."
         ]
       },
       {
@@ -178,7 +183,7 @@
           {
             "t": "Arrivo a Tbilisi",
             "a": [
-              "volo|Volo dall'Italia||",
+              "volo|Volo dall'Italia|Volo diretto (circa 4 ore) o con scalo; molti voli arrivano di notte.|",
               "alloggio|Hotel a Tbilisi||Tbilisi"
             ]
           },
@@ -197,7 +202,7 @@
           {
             "t": "Kazbegi",
             "a": [
-              "transfer|Strada Militare Georgiana||Kazbegi",
+              "transfer|Strada Militare Georgiana|Circa 3 ore.|Kazbegi",
               "alloggio|Hotel a Kazbegi||Kazbegi"
             ]
           },
@@ -210,7 +215,7 @@
           {
             "t": "Kakheti",
             "a": [
-              "transfer|Trasferimento in Kakheti||Kakheti",
+              "transfer|Trasferimento in Kakheti|Circa 4-5 ore passando da Tbilisi.|Kakheti",
               "alloggio|Chateau||Kakheti",
               "attivita|Cantine qvevri||Kakheti"
             ]
@@ -224,7 +229,7 @@
           {
             "t": "Borjomi",
             "a": [
-              "transfer|Trasferimento a Borjomi||Borjomi",
+              "transfer|Trasferimento a Borjomi|Circa 4-5 ore.|Borjomi",
               "alloggio|Hotel a Borjomi||Borjomi",
               "attivita|Parco delle acque minerali||Borjomi"
             ]
@@ -232,13 +237,13 @@
           {
             "t": "Vardzia",
             "a": [
-              "attivita|Città rupestre di Vardzia||Vardzia"
+              "attivita|Città rupestre di Vardzia|Circa 1 ora e mezza da Borjomi.|Vardzia"
             ]
           },
           {
             "t": "Kutaisi",
             "a": [
-              "transfer|Trasferimento a Kutaisi||Kutaisi",
+              "transfer|Trasferimento a Kutaisi|Circa 3 ore da Borjomi.|Kutaisi",
               "alloggio|Hotel a Kutaisi||Kutaisi",
               "attivita|Gelati e Bagrati||Kutaisi"
             ]
@@ -246,7 +251,7 @@
           {
             "t": "Svaneti",
             "a": [
-              "transfer|Trasferimento a Mestia||Mestia",
+              "transfer|Trasferimento a Mestia|Circa 5-6 ore su strada di montagna.|Mestia",
               "alloggio|Hotel a Mestia||Mestia"
             ]
           },
@@ -259,16 +264,21 @@
           {
             "t": "Svaneti",
             "a": [
-              "attivita|Villaggio di Ushguli UNESCO||Ushguli"
+              "attivita|Villaggio di Ushguli UNESCO|Circa 2 ore per tratta in 4x4.|Ushguli"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro via Kutaisi||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Rientro via Kutaisi|Circa 5-6 ore fino all'aeroporto di Kutaisi: volo nel pomeriggio o sera.|",
+              "volo|Volo di rientro in Italia|Volo da Kutaisi (diretto per l'Italia, verificare i giorni) o da Tbilisi.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore maggio-ottobre; d'inverno strade di montagna e passi a volte chiusi per neve.",
+          "Georgia: niente visto per gli italiani, basta il passaporto (carta d'identità: verificare).",
+          "Svaneti e Ushguli al meglio da giugno a settembre."
         ]
       },
       {
@@ -280,7 +290,7 @@
           {
             "t": "Arrivo a Tbilisi",
             "a": [
-              "volo|Volo dall'Italia||",
+              "volo|Volo dall'Italia|Volo diretto (circa 4 ore) o con scalo; molti voli arrivano di notte.|",
               "alloggio|Hotel a Tbilisi||Tbilisi"
             ]
           },
@@ -299,7 +309,7 @@
           {
             "t": "Kazbegi",
             "a": [
-              "transfer|Strada Militare Georgiana||Kazbegi",
+              "transfer|Strada Militare Georgiana|Circa 3 ore.|Kazbegi",
               "alloggio|Hotel a Kazbegi||Kazbegi",
               "attivita|Gergeti||Kazbegi"
             ]
@@ -307,7 +317,7 @@
           {
             "t": "Kakheti",
             "a": [
-              "transfer|Trasferimento in Kakheti||Kakheti",
+              "transfer|Trasferimento in Kakheti|Circa 4-5 ore passando da Tbilisi.|Kakheti",
               "alloggio|Chateau||Kakheti"
             ]
           },
@@ -320,7 +330,7 @@
           {
             "t": "Erevan",
             "a": [
-              "transfer|Frontiera di Sadakhlo e monasteri di Haghpat e Sanahin||Armenia",
+              "transfer|Frontiera di Sadakhlo e monasteri di Haghpat e Sanahin|Circa 7-8 ore con la frontiera e le visite: giornata lunga.|Armenia",
               "alloggio|Hotel a Erevan||Erevan"
             ]
           },
@@ -339,7 +349,7 @@
           {
             "t": "Sevan",
             "a": [
-              "transfer|Trasferimento al lago Sevan||Sevan",
+              "transfer|Trasferimento al lago Sevan|Circa 1 ora.|Sevan",
               "alloggio|Hotel a Dilijan||Dilijan",
               "attivita|Sevanavank||Sevan"
             ]
@@ -353,10 +363,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro a Erevan||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Rientro a Erevan|Circa 1 ora e 45 minuti fino all'aeroporto.|",
+              "volo|Volo di rientro in Italia|Volo con scalo o diretto stagionale (circa 4 ore e mezza); molti arrivi di notte (verificare).|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore maggio-ottobre; d'inverno strade di montagna e passi a volte chiusi per neve.",
+          "Georgia: niente visto per gli italiani, basta il passaporto (carta d'identità: verificare).",
+          "Armenia: niente visto per gli italiani fino a 180 giorni (verificare)."
         ]
       }
     ],
@@ -458,7 +473,7 @@
           {
             "t": "Arrivo a Erevan",
             "a": [
-              "volo|Volo dall'Italia||",
+              "volo|Volo dall'Italia|Volo con scalo o diretto stagionale (circa 4 ore e mezza); molti arrivi di notte (verificare).|",
               "alloggio|Hotel a Erevan||Erevan",
               "attivita|Piazza della Repubblica e fontane cantanti||Erevan"
             ]
@@ -487,7 +502,7 @@
           {
             "t": "Noravank e Tatev",
             "a": [
-              "attivita|Noravank tra le rocce rosse||Noravank",
+              "attivita|Noravank tra le rocce rosse|Circa 3 ore e mezza da Dilijan; poi circa 2 ore fino a Tatev: giornata lunga.|Noravank",
               "attivita|Funivia di Tatev||Tatev",
               "alloggio|Hotel a Goris||Goris"
             ]
@@ -495,7 +510,7 @@
           {
             "t": "Erevan",
             "a": [
-              "transfer|Rientro a Erevan con Khor Virap e l'Ararat||Erevan",
+              "transfer|Rientro a Erevan con Khor Virap e l'Ararat|Circa 4 ore con la sosta a Khor Virap.|Erevan",
               "alloggio|Hotel a Erevan||Erevan"
             ]
           },
@@ -506,18 +521,23 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore maggio-ottobre; d'inverno strade di montagna e passi a volte chiusi per neve.",
+          "Armenia: niente visto per gli italiani fino a 180 giorni (verificare).",
+          "Syunik (Tatev, Goris) è vicino al confine con l'Azerbaigian: verificare Viaggiare Sicuri."
         ]
       },
       {
         "title": "Armenia e Georgia",
         "days": 11,
-        "route": "Tbilisi (3) → Kakheti (1) → Dilijan (1) → Sevan → Erevan (3) → Garni e Geghard → Khor Virap (1)",
+        "route": "Tbilisi (3) → Kakheti (1) → Dilijan (1) → Sevan → Erevan (4) → Garni e Geghard → Areni (1)",
         "description": "Il Caucaso cristiano in un unico viaggio, con passaggio di frontiera via terra: monasteri, vino e cucina.",
         "plan": [
           {
             "t": "Arrivo a Tbilisi",
             "a": [
-              "volo|Volo dall'Italia||",
+              "volo|Volo dall'Italia|Volo diretto (circa 4 ore) o con scalo; molti voli arrivano di notte.|",
               "alloggio|Hotel a Tbilisi||Tbilisi"
             ]
           },
@@ -536,7 +556,7 @@
           {
             "t": "Kakheti",
             "a": [
-              "transfer|Trasferimento in Kakheti||Kakheti",
+              "transfer|Trasferimento in Kakheti|Circa 2 ore.|Kakheti",
               "alloggio|Chateau||Kakheti",
               "attivita|Cantine e Sighnaghi||Kakheti"
             ]
@@ -544,7 +564,7 @@
           {
             "t": "Dilijan",
             "a": [
-              "transfer|Frontiera e trasferimento a Dilijan||Dilijan",
+              "transfer|Frontiera e trasferimento a Dilijan|Circa 5-6 ore con la frontiera di Bagratashen.|Dilijan",
               "alloggio|Hotel a Dilijan||Dilijan"
             ]
           },
@@ -583,10 +603,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro a Erevan||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Rientro a Erevan|Circa 1 ora e mezza fino all'aeroporto di Erevan.|",
+              "volo|Volo di rientro in Italia|Volo con scalo o diretto stagionale (circa 4 ore e mezza); molti arrivi di notte (verificare).|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore maggio-ottobre; d'inverno strade di montagna e passi a volte chiusi per neve.",
+          "Georgia: niente visto per gli italiani, basta il passaporto (carta d'identità: verificare).",
+          "Armenia: niente visto per gli italiani fino a 180 giorni (verificare)."
         ]
       },
       {
@@ -598,7 +623,7 @@
           {
             "t": "Arrivo a Erevan",
             "a": [
-              "volo|Volo dall'Italia||",
+              "volo|Volo dall'Italia|Volo con scalo o diretto stagionale (circa 4 ore e mezza); molti arrivi di notte (verificare).|",
               "alloggio|Hotel a Erevan||Erevan"
             ]
           },
@@ -619,7 +644,7 @@
           {
             "t": "Jermuk",
             "a": [
-              "transfer|Trasferimento a Jermuk||Jermuk",
+              "transfer|Trasferimento a Jermuk|Circa 1 ora e mezza.|Jermuk",
               "alloggio|Hotel termale||Jermuk",
               "attivita|Cascata e terme||Jermuk"
             ]
@@ -627,7 +652,7 @@
           {
             "t": "Tatev",
             "a": [
-              "transfer|Trasferimento a Tatev||Tatev",
+              "transfer|Trasferimento a Tatev|Circa 2 ore.|Tatev",
               "attivita|Funivia Wings of Tatev||Tatev",
               "alloggio|Hotel a Goris||Goris"
             ]
@@ -641,14 +666,14 @@
           {
             "t": "Sevan",
             "a": [
-              "transfer|Caravanserraglio di Selim e lago Sevan||Sevan",
+              "transfer|Caravanserraglio di Selim e lago Sevan|Circa 5 ore con le soste.|Sevan",
               "alloggio|Hotel sul lago||Sevan"
             ]
           },
           {
             "t": "Erevan",
             "a": [
-              "transfer|Rientro a Erevan||Erevan",
+              "transfer|Rientro a Erevan|Circa 1 ora.|Erevan",
               "alloggio|Hotel||Erevan"
             ]
           },
@@ -659,6 +684,11 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore maggio-ottobre; d'inverno strade di montagna e passi a volte chiusi per neve.",
+          "Armenia: niente visto per gli italiani fino a 180 giorni (verificare).",
+          "Syunik (Tatev, Goris) è vicino al confine con l'Azerbaigian: verificare Viaggiare Sicuri."
         ]
       }
     ],
@@ -739,7 +769,7 @@
           {
             "t": "Arrivo a Baku",
             "a": [
-              "volo|Volo dall'Italia||",
+              "volo|Volo dall'Italia|Volo diretto da Milano (circa 4 ore e mezza) o con scalo a Istanbul.|",
               "alloggio|Hotel a Baku||Baku",
               "attivita|Flame Towers e lungomare||Baku"
             ]
@@ -761,7 +791,8 @@
             "a": [
               "attivita|Petroglifi di Gobustan e vulcani di fango||Gobustan",
               "attivita|Moschea di Shamakhi||Shamakhi",
-              "alloggio|Caravanserraglio a Sheki||Sheki"
+              "alloggio|Caravanserraglio a Sheki||Sheki",
+              "info|Giornata lunga|Gobustan è a sud di Baku, Sheki a nord-ovest: circa 7-8 ore di strada in tutto.|"
             ]
           },
           {
@@ -773,10 +804,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro a Baku||",
+              "transfer|Rientro a Baku|Circa 5 ore fino all'aeroporto di Baku.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Azerbaigian: e-visa ASAN obbligatorio. Frontiere terrestri chiuse dal 2020 con proroghe: verificare; se ancora chiuse, si entra e si esce solo in aereo.",
+          "Periodo migliore aprile-giugno e settembre-ottobre.",
+          "Chi ha visitato il Nagorno-Karabakh senza permesso di Baku può essere respinto: verificare."
         ]
       },
       {
@@ -788,7 +824,7 @@
           {
             "t": "Arrivo a Baku",
             "a": [
-              "volo|Volo dall'Italia||",
+              "volo|Volo dall'Italia|Volo diretto da Milano (circa 4 ore e mezza) o con scalo a Istanbul.|",
               "alloggio|Hotel a Baku||Baku",
               "attivita|Lungomare||Baku"
             ]
@@ -808,7 +844,7 @@
           {
             "t": "Gabala",
             "a": [
-              "transfer|Trasferimento a Gabala||Gabala",
+              "transfer|Trasferimento a Gabala|Circa 3 ore e mezza.|Gabala",
               "alloggio|Resort a Gabala||Gabala",
               "attivita|Funivia di Tufandag||Gabala"
             ]
@@ -822,10 +858,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro a Baku||",
+              "transfer|Rientro a Baku|Circa 3 ore e mezza fino all'aeroporto di Baku.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Azerbaigian: e-visa ASAN obbligatorio. Frontiere terrestri chiuse dal 2020 con proroghe: verificare; se ancora chiuse, si entra e si esce solo in aereo.",
+          "Neve a Tufandag da dicembre a marzo."
         ]
       },
       {
@@ -837,7 +877,7 @@
           {
             "t": "Arrivo a Baku",
             "a": [
-              "volo|Volo dall'Italia||",
+              "volo|Volo dall'Italia|Volo diretto da Milano (circa 4 ore e mezza) o con scalo a Istanbul.|",
               "alloggio|Hotel a Baku||Baku"
             ]
           },
@@ -856,7 +896,7 @@
           {
             "t": "Sheki",
             "a": [
-              "transfer|Trasferimento a Sheki||Sheki",
+              "transfer|Trasferimento a Sheki|Circa 5 ore.|Sheki",
               "alloggio|Caravanserraglio||Sheki"
             ]
           },
@@ -869,7 +909,7 @@
           {
             "t": "Kakheti",
             "a": [
-              "transfer|Frontiera di Lagodekhi e Kakheti||Kakheti",
+              "transfer|Frontiera di Lagodekhi e Kakheti|Circa 2 ore fino alla frontiera, poi 1 ora in Kakheti: SOLO se la frontiera terrestre è aperta (altrimenti volo Baku-Tbilisi).|Kakheti",
               "alloggio|Chateau||Kakheti"
             ]
           },
@@ -882,7 +922,7 @@
           {
             "t": "Tbilisi",
             "a": [
-              "transfer|Trasferimento a Tbilisi||Tbilisi",
+              "transfer|Trasferimento a Tbilisi|Circa 2 ore.|Tbilisi",
               "alloggio|Hotel a Tbilisi||Tbilisi"
             ]
           },
@@ -901,7 +941,7 @@
           {
             "t": "Kazbegi",
             "a": [
-              "transfer|Strada Militare Georgiana||Kazbegi",
+              "transfer|Strada Militare Georgiana|Circa 3 ore.|Kazbegi",
               "alloggio|Hotel a Kazbegi||Kazbegi",
               "attivita|Gergeti||Kazbegi"
             ]
@@ -909,10 +949,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro a Tbilisi||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Rientro a Tbilisi|Circa 3 ore fino all'aeroporto di Tbilisi.|",
+              "volo|Volo di rientro in Italia|Volo diretto (circa 4 ore) o con scalo; molti voli arrivano di notte.|"
             ]
           }
+        ],
+        "notes": [
+          "Azerbaigian: e-visa ASAN obbligatorio. Frontiere terrestri chiuse dal 2020 con proroghe: verificare; se ancora chiuse, si entra e si esce solo in aereo.",
+          "Georgia: niente visto per gli italiani, basta il passaporto (carta d'identità: verificare).",
+          "Stagione migliore maggio-ottobre; d'inverno strade di montagna e passi a volte chiusi per neve."
         ]
       }
     ],
@@ -971,13 +1016,13 @@
       {
         "title": "Stopover a Doha",
         "days": 3,
-        "route": "Doha (2–3)",
+        "route": "Doha (2)",
         "description": "Combinato con voli Qatar Airways verso Asia e Oceano Indiano.",
         "plan": [
           {
             "t": "Arrivo a Doha",
             "a": [
-              "volo|Volo con Qatar Airways||",
+              "volo|Volo con Qatar Airways|Volo diretto o con scalo, circa 5-6 ore.|",
               "alloggio|Hotel a Doha||Doha",
               "attivita|Souq Waqif la sera||Doha"
             ]
@@ -996,6 +1041,10 @@
               "volo|Volo di prosecuzione||"
             ]
           }
+        ],
+        "notes": [
+          "Periodo migliore ottobre-aprile; da maggio a settembre caldo estremo (oltre 40 gradi).",
+          "Niente visto per gli italiani per soggiorni brevi (verificare). Stopover a prezzo ridotto con Qatar Airways."
         ]
       },
       {
@@ -1007,7 +1056,7 @@
           {
             "t": "Arrivo a Doha",
             "a": [
-              "volo|Volo per Doha||",
+              "volo|Volo per Doha|Volo diretto o con scalo, circa 5-6 ore.|",
               "alloggio|Hotel a Doha||Doha",
               "attivita|Souq Waqif||Doha"
             ]
@@ -1021,7 +1070,7 @@
           {
             "t": "Maldive",
             "a": [
-              "volo|Volo per Malé e idrovolante||Maldive",
+              "volo|Volo per Malé e idrovolante|Volo di circa 4 ore e mezza; l'idrovolante vola solo di giorno: con arrivo serale si dorme vicino a Malé.|Maldive",
               "alloggio|Resort alle Maldive||Maldive"
             ]
           },
@@ -1064,9 +1113,13 @@
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo di rientro via Doha||"
+              "volo|Volo di rientro via Doha|Volo via Doha, spesso notturno; arrivo in Italia il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Maldive: stagione secca dicembre-aprile.",
+          "Periodo migliore ottobre-aprile; da maggio a settembre caldo estremo (oltre 40 gradi)."
         ]
       },
       {
@@ -1078,7 +1131,7 @@
           {
             "t": "Arrivo a Doha",
             "a": [
-              "volo|Volo per Doha||",
+              "volo|Volo per Doha|Volo diretto o con scalo, circa 5-6 ore.|",
               "alloggio|Hotel a Doha||Doha",
               "attivita|Corniche||Doha"
             ]
@@ -1098,7 +1151,7 @@
           {
             "t": "Khor Al Adaid",
             "a": [
-              "transfer|Safari in 4x4 tra le dune||Khor Al Adaid",
+              "transfer|Safari in 4x4 tra le dune|Circa 1 ora e mezza da Doha, l'ultimo tratto sulle dune.|Khor Al Adaid",
               "alloggio|Campo nel deserto||Khor Al Adaid",
               "attivita|Mare interno al tramonto||Khor Al Adaid"
             ]
@@ -1110,6 +1163,9 @@
               "volo|Volo di rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Periodo migliore ottobre-aprile; da maggio a settembre caldo estremo (oltre 40 gradi)."
         ]
       }
     ],
@@ -1191,7 +1247,7 @@
           {
             "t": "Arrivo a Riad",
             "a": [
-              "volo|Volo per Riad||",
+              "volo|Volo per Riad|Volo diretto o con scalo, circa 5-6 ore.|",
               "info|Visto elettronico turistico||",
               "alloggio|Hotel a Riad||Riad"
             ]
@@ -1206,7 +1262,7 @@
           {
             "t": "AlUla",
             "a": [
-              "volo|Volo per AlUla||AlUla",
+              "volo|Volo per AlUla|Volo di circa 1 ora e mezza.|AlUla",
               "alloggio|Resort nel deserto||AlUla",
               "attivita|Città vecchia di AlUla||AlUla"
             ]
@@ -1214,7 +1270,7 @@
           {
             "t": "Hegra",
             "a": [
-              "attivita|Hegra, tombe nabatee UNESCO||AlUla"
+              "attivita|Hegra, tombe nabatee UNESCO|Biglietti per Hegra a orario, da prenotare.|AlUla"
             ]
           },
           {
@@ -1226,7 +1282,7 @@
           {
             "t": "Jeddah",
             "a": [
-              "volo|Volo per Jeddah||Jeddah",
+              "volo|Volo per Jeddah|Volo di circa 1 ora e 15 minuti.|Jeddah",
               "alloggio|Hotel a Jeddah||Jeddah",
               "attivita|Al-Balad, la città storica||Jeddah"
             ]
@@ -1243,6 +1299,10 @@
               "volo|Volo di rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Periodo migliore ottobre-aprile; da maggio a settembre caldo estremo (oltre 40 gradi).",
+          "E-visa turistico obbligatorio. Abbigliamento coprente in pubblico; alcol vietato."
         ]
       },
       {
@@ -1254,7 +1314,7 @@
           {
             "t": "Arrivo a Jeddah",
             "a": [
-              "volo|Volo per Jeddah||",
+              "volo|Volo per Jeddah|Volo diretto o con scalo, circa 5-6 ore.|",
               "alloggio|Hotel a Jeddah||Jeddah"
             ]
           },
@@ -1267,7 +1327,7 @@
           {
             "t": "Red Sea",
             "a": [
-              "volo|Volo o idrovolante per il resort del Red Sea Global||Red Sea",
+              "volo|Volo o idrovolante per il resort del Red Sea Global|Volo per l'aeroporto Red Sea International, poi barca o idrovolante fino al resort.|Red Sea",
               "alloggio|Resort di lusso su isola||Red Sea"
             ]
           },
@@ -1295,6 +1355,10 @@
               "volo|Volo di rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Mare tutto l'anno; estate molto calda.",
+          "E-visa turistico obbligatorio."
         ]
       },
       {
@@ -1306,7 +1370,7 @@
           {
             "t": "Arrivo a Riad",
             "a": [
-              "volo|Volo per Riad||",
+              "volo|Volo per Riad|Volo diretto o con scalo, circa 5-6 ore.|",
               "alloggio|Hotel a Riad||Riad"
             ]
           },
@@ -1319,7 +1383,7 @@
           {
             "t": "Abha",
             "a": [
-              "volo|Volo per Abha||Abha",
+              "volo|Volo per Abha|Volo di circa 1 ora e 45 minuti.|Abha",
               "alloggio|Hotel ad Abha||Abha",
               "attivita|Monti Asir in funivia||Abha"
             ]
@@ -1339,7 +1403,7 @@
           {
             "t": "Najran",
             "a": [
-              "transfer|Trasferimento a Najran||Najran",
+              "transfer|Trasferimento a Najran|Circa 3 ore.|Najran",
               "alloggio|Hotel a Najran||Najran",
               "attivita|Forte e case di fango||Najran"
             ]
@@ -1356,6 +1420,11 @@
               "volo|Volo di rientro via Riad||"
             ]
           }
+        ],
+        "notes": [
+          "Najran è vicino al confine con lo Yemen: verificare Viaggiare Sicuri prima di vendere; in alternativa seconda tappa a Taif o Al Baha.",
+          "Abha è fresca anche d'estate (oltre 2.000 m).",
+          "E-visa turistico obbligatorio."
         ]
       }
     ],
@@ -1420,7 +1489,7 @@
           {
             "t": "Arrivo a Manama",
             "a": [
-              "volo|Volo per il Bahrein||",
+              "volo|Volo per il Bahrein|Volo diretto o con scalo, circa 5-6 ore.|",
               "alloggio|Hotel a Manama||Manama",
               "attivita|Bab al-Bahrain e souk||Manama"
             ]
@@ -1438,6 +1507,10 @@
               "volo|Volo di rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Periodo migliore ottobre-aprile; da maggio a settembre caldo estremo (oltre 40 gradi).",
+          "E-visa o visto all'arrivo (verificare)."
         ]
       },
       {
@@ -1449,7 +1522,7 @@
           {
             "t": "Arrivo a Manama",
             "a": [
-              "volo|Volo per il Bahrein||",
+              "volo|Volo per il Bahrein|Volo diretto o con scalo, circa 5-6 ore.|",
               "alloggio|Hotel a Manama||Manama",
               "attivita|Souk||Manama"
             ]
@@ -1472,6 +1545,10 @@
               "volo|Volo di rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Data del Gran Premio da verificare ogni anno (di solito a inizio stagione); hotel e biglietti da prenotare mesi prima.",
+          "E-visa o visto all'arrivo (verificare)."
         ]
       },
       {
@@ -1483,7 +1560,7 @@
           {
             "t": "Arrivo a Manama",
             "a": [
-              "volo|Volo per il Bahrein||",
+              "volo|Volo per il Bahrein|Volo diretto o con scalo, circa 5-6 ore.|",
               "alloggio|Hotel a Manama||Manama"
             ]
           },
@@ -1496,7 +1573,7 @@
           {
             "t": "Al-Ahsa",
             "a": [
-              "transfer|Ponte di re Fahd verso l'Arabia||Al-Ahsa",
+              "transfer|Ponte di re Fahd verso l'Arabia|Circa 1-2 ore con la frontiera sul ponte, poi circa 1 ora e mezza fino ad Al-Ahsa.|Al-Ahsa",
               "alloggio|Hotel ad Al-Ahsa||Al-Ahsa",
               "attivita|Oasi di Al-Ahsa UNESCO||Al-Ahsa"
             ]
@@ -1510,7 +1587,7 @@
           {
             "t": "Riad",
             "a": [
-              "treno|Treno per Riad||Riad",
+              "treno|Treno per Riad|Treno di circa 3 ore.|Riad",
               "alloggio|Hotel a Riad||Riad"
             ]
           },
@@ -1523,7 +1600,7 @@
           {
             "t": "Riad",
             "a": [
-              "attivita|Edge of the World||Riad"
+              "attivita|Edge of the World|Circa 1 ora e mezza da Riad; chiuso in alcune giornate, verificare.|Riad"
             ]
           },
           {
@@ -1532,6 +1609,10 @@
               "volo|Volo di rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Periodo migliore ottobre-aprile; da maggio a settembre caldo estremo (oltre 40 gradi).",
+          "E-visa saudita obbligatorio."
         ]
       }
     ],
@@ -1589,7 +1670,7 @@
           {
             "t": "Arrivo a Kuwait City",
             "a": [
-              "volo|Volo per Kuwait City||",
+              "volo|Volo per Kuwait City|Volo diretto o con scalo, circa 5-6 ore.|",
               "alloggio|Hotel a Kuwait City||Kuwait City",
               "attivita|Kuwait Towers||Kuwait City"
             ]
@@ -1607,6 +1688,10 @@
               "volo|Volo di rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Periodo migliore ottobre-aprile; da maggio a settembre caldo estremo (oltre 40 gradi).",
+          "Visto elettronico o all'arrivo (verificare). Alcol vietato."
         ]
       },
       {
@@ -1618,7 +1703,7 @@
           {
             "t": "Arrivo a Kuwait City",
             "a": [
-              "volo|Volo per Kuwait City||",
+              "volo|Volo per Kuwait City|Volo diretto o con scalo, circa 5-6 ore.|",
               "alloggio|Hotel||Kuwait City",
               "attivita|Kuwait Towers||Kuwait City"
             ]
@@ -1632,7 +1717,7 @@
           {
             "t": "Bahrein",
             "a": [
-              "volo|Volo per Manama||Manama",
+              "volo|Volo per Manama|Volo di circa 1 ora e 15 minuti.|Manama",
               "alloggio|Hotel a Manama||Manama"
             ]
           },
@@ -1654,6 +1739,10 @@
               "volo|Volo di rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Periodo migliore ottobre-aprile; da maggio a settembre caldo estremo (oltre 40 gradi).",
+          "Visti di Kuwait e Bahrein: elettronici o all'arrivo (verificare)."
         ]
       },
       {
@@ -1665,7 +1754,7 @@
           {
             "t": "Arrivo a Kuwait City",
             "a": [
-              "volo|Volo per Kuwait City||",
+              "volo|Volo per Kuwait City|Volo diretto o con scalo, circa 5-6 ore.|",
               "alloggio|Hotel||Kuwait City",
               "attivita|Kuwait Towers e souk||Kuwait City"
             ]
@@ -1677,6 +1766,9 @@
               "volo|Volo di prosecuzione||"
             ]
           }
+        ],
+        "notes": [
+          "Periodo migliore ottobre-aprile; da maggio a settembre caldo estremo (oltre 40 gradi)."
         ]
       }
     ],
@@ -1773,7 +1865,7 @@
             "t": "Byblos e Qadisha",
             "a": [
               "attivita|Byblos fenicia||Byblos",
-              "transfer|Valle di Qadisha||Qadisha",
+              "transfer|Valle di Qadisha|Circa 2 ore da Byblos.|Qadisha",
               "alloggio|Hotel nella valle||Qadisha"
             ]
           },
@@ -1787,10 +1879,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro a Beirut||",
+              "transfer|Rientro a Beirut|Circa 2 ore fino a Beirut.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Verificare Viaggiare Sicuri: dal 2024 la Farnesina sconsiglia i viaggi in Libano; sud e valle della Bekaa (Baalbek) le zone più a rischio. Proporre solo se l'avviso è stato tolto.",
+          "Il passo tra Qadisha e Bekaa (Cedri) può chiudere per neve d'inverno."
         ]
       },
       {
@@ -1816,7 +1912,7 @@
           {
             "t": "Byblos",
             "a": [
-              "transfer|Trasferimento a Byblos||Byblos",
+              "transfer|Trasferimento a Byblos|Circa 45 minuti.|Byblos",
               "alloggio|Hotel a Byblos||Byblos",
               "attivita|Porto fenicio||Byblos"
             ]
@@ -1824,7 +1920,7 @@
           {
             "t": "Cedri",
             "a": [
-              "transfer|Trasferimento ai Cedri di Dio||Cedri",
+              "transfer|Trasferimento ai Cedri di Dio|Circa 2 ore e mezza.|Cedri",
               "alloggio|Hotel ai Cedri||Cedri",
               "attivita|Foresta dei cedri millenari||Cedri"
             ]
@@ -1832,7 +1928,7 @@
           {
             "t": "Sidone e Tiro",
             "a": [
-              "transfer|Trasferimento a sud||Sidone",
+              "transfer|Trasferimento a sud|Circa 4 ore.|Sidone",
               "attivita|Castello del Mare di Sidone||Sidone",
               "alloggio|Hotel a Tiro||Tiro"
             ]
@@ -1846,10 +1942,13 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro a Beirut||",
+              "transfer|Rientro a Beirut|Circa 1 ora e mezza-2 ore.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Verificare Viaggiare Sicuri: dal 2024 la Farnesina sconsiglia i viaggi in Libano; il sud (Sidone, Tiro) è tra le zone più a rischio. Proporre solo se l'avviso è stato tolto."
         ]
       },
       {
@@ -1882,10 +1981,13 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro a Beirut||",
+              "transfer|Rientro a Beirut|Circa 2 ore.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Verificare Viaggiare Sicuri: dal 2024 la Farnesina sconsiglia i viaggi in Libano; la Bekaa è tra le zone più a rischio. Proporre solo se l'avviso è stato tolto."
         ]
       }
     ],
@@ -1966,7 +2068,7 @@
           {
             "t": "Betlemme",
             "a": [
-              "transfer|Trasferimento a Betlemme||Betlemme",
+              "transfer|Trasferimento a Betlemme|Circa 30 minuti con il posto di controllo.|Betlemme",
               "attivita|Basilica della Natività e Campo dei Pastori||Betlemme",
               "alloggio|Hotel a Betlemme||Betlemme"
             ]
@@ -1982,7 +2084,7 @@
           {
             "t": "Galilea",
             "a": [
-              "transfer|Trasferimento in Galilea||Galilea",
+              "transfer|Trasferimento in Galilea|Circa 2 ore e mezza-3 ore lungo la valle del Giordano.|Galilea",
               "alloggio|Hotel a Nazareth o Tiberiade||Nazareth",
               "attivita|Basilica dell'Annunciazione||Nazareth"
             ]
@@ -1996,10 +2098,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer a Tel Aviv||",
+              "transfer|Transfer a Tel Aviv|Circa 2 ore fino all'aeroporto di Tel Aviv.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Verificare sempre Viaggiare Sicuri: situazione legata al conflitto, Cisgiordania (Betlemme, Gerico) con possibili restrizioni.",
+          "Israele: autorizzazione elettronica ETA-IL obbligatoria dal 2025 (verificare).",
+          "Evitare le grandi feste se si cercano luoghi tranquilli; Pasqua e Natale da prenotare presto."
         ]
       },
       {
@@ -2037,10 +2144,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer a Tel Aviv||",
+              "transfer|Transfer a Tel Aviv|Circa 1 ora fino all'aeroporto di Tel Aviv, più i controlli.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Verificare sempre Viaggiare Sicuri: Betlemme è in Cisgiordania, possibili restrizioni.",
+          "Israele: autorizzazione elettronica ETA-IL obbligatoria dal 2025 (verificare)."
         ]
       },
       {
@@ -2061,7 +2172,7 @@
             "t": "Monte Nebo e Petra",
             "a": [
               "attivita|Monte Nebo e mosaici di Madaba||Madaba",
-              "transfer|Strada dei Re fino a Petra||Petra",
+              "transfer|Strada dei Re fino a Petra|Circa 5-6 ore con le soste a Madaba e al Monte Nebo.|Petra",
               "alloggio|Hotel a Petra||Petra"
             ]
           },
@@ -2074,7 +2185,7 @@
           {
             "t": "Gerusalemme",
             "a": [
-              "transfer|Ponte di Allenby e trasferimento a Gerusalemme||Gerusalemme",
+              "transfer|Ponte di Allenby e trasferimento a Gerusalemme|Circa 4 ore fino al ponte di Allenby più 1-3 ore di frontiera: giornata lunga; il ponte a volte chiude, verificare.|Gerusalemme",
               "alloggio|Hotel a Gerusalemme||Gerusalemme"
             ]
           },
@@ -2100,7 +2211,7 @@
           {
             "t": "Galilea",
             "a": [
-              "transfer|Trasferimento in Galilea||Galilea",
+              "transfer|Trasferimento in Galilea|Circa 2 ore e mezza.|Galilea",
               "alloggio|Hotel a Tiberiade||Tiberiade"
             ]
           },
@@ -2117,6 +2228,10 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Verificare sempre Viaggiare Sicuri per Giordania, Israele e Cisgiordania.",
+          "Giordania: Jordan Pass (visto e ingressi) se si dormono almeno 3 notti (verificare). Israele: ETA-IL obbligatoria dal 2025 (verificare)."
         ]
       }
     ],
@@ -2416,7 +2531,7 @@
           {
             "t": "Arrivo ad Almaty",
             "a": [
-              "volo|Volo dall'Italia||",
+              "volo|Volo dall'Italia|Volo con scalo (di solito Istanbul), spesso con arrivo di notte o all'alba.|",
               "alloggio|Hotel ad Almaty||Almaty",
               "attivita|Bazar verde e cattedrale Zenkov||Almaty"
             ]
@@ -2436,20 +2551,20 @@
           {
             "t": "Charyn e Kolsai",
             "a": [
-              "attivita|Canyon di Charyn||Charyn",
+              "attivita|Canyon di Charyn|Circa 3 ore da Almaty, poi circa 1 ora e mezza fino a Saty.|Charyn",
               "alloggio|Guesthouse a Saty||Saty"
             ]
           },
           {
             "t": "Kolsai e Kaindy",
             "a": [
-              "attivita|Laghi Kolsai e foresta sommersa di Kaindy||Kolsai"
+              "attivita|Laghi Kolsai e foresta sommersa di Kaindy|Kaindy si raggiunge in fuoristrada.|Kolsai"
             ]
           },
           {
             "t": "Almaty",
             "a": [
-              "transfer|Rientro ad Almaty||Almaty",
+              "transfer|Rientro ad Almaty|Circa 5 ore.|Almaty",
               "alloggio|Hotel||Almaty"
             ]
           },
@@ -2457,9 +2572,13 @@
             "t": "Partenza",
             "a": [
               "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso in partenza di notte o all'alba; arrivo in Italia in giornata.|"
             ]
           }
+        ],
+        "notes": [
+          "Periodo migliore maggio-settembre.",
+          "Kirghizistan e Kazakistan: niente visto per gli italiani per soggiorni brevi (verificare)."
         ]
       },
       {
@@ -2471,7 +2590,7 @@
           {
             "t": "Arrivo ad Almaty",
             "a": [
-              "volo|Volo dall'Italia||",
+              "volo|Volo dall'Italia|Volo con scalo (di solito Istanbul), spesso con arrivo di notte o all'alba.|",
               "alloggio|Hotel ad Almaty||Almaty"
             ]
           },
@@ -2484,13 +2603,13 @@
           {
             "t": "Almaty",
             "a": [
-              "attivita|Canyon di Charyn||Charyn"
+              "attivita|Canyon di Charyn|Circa 3 ore per tratta da Almaty.|Charyn"
             ]
           },
           {
             "t": "Issyk-Kul",
             "a": [
-              "transfer|Frontiera e trasferimento sull'Issyk-Kul||Issyk-Kul",
+              "transfer|Frontiera e trasferimento sull'Issyk-Kul|Circa 6-7 ore: frontiera di Karkara aperta solo d'estate (verificare), altrimenti via Bishkek.|Issyk-Kul",
               "alloggio|Hotel o yurta sul lago||Issyk-Kul"
             ]
           },
@@ -2509,7 +2628,7 @@
           {
             "t": "Bishkek",
             "a": [
-              "transfer|Trasferimento a Bishkek||Bishkek",
+              "transfer|Trasferimento a Bishkek|Circa 4-5 ore.|Bishkek",
               "alloggio|Hotel a Bishkek||Bishkek",
               "attivita|Bazar Osh||Bishkek"
             ]
@@ -2517,7 +2636,7 @@
           {
             "t": "Uzbekistan",
             "a": [
-              "volo|Volo per Tashkent e treno per Samarcanda||Samarcanda",
+              "volo|Volo per Tashkent e treno per Samarcanda|Volo di circa 1 ora e 15 minuti, poi treno veloce di circa 2 ore.|Samarcanda",
               "alloggio|Hotel a Samarcanda||Samarcanda"
             ]
           },
@@ -2530,7 +2649,7 @@
           {
             "t": "Bukhara",
             "a": [
-              "treno|Treno per Bukhara||Bukhara",
+              "treno|Treno per Bukhara|Treno veloce di circa 1 ora e 40 minuti.|Bukhara",
               "alloggio|Hotel a Bukhara||Bukhara"
             ]
           },
@@ -2543,10 +2662,15 @@
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo da Bukhara o Tashkent||",
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo da Bukhara o Tashkent|Volo di circa 1 ora e 15 minuti per Tashkent (o treno di circa 4 ore).|",
+              "volo|Volo di rientro in Italia|Volo con scalo, spesso in partenza di notte o all'alba; arrivo in Italia in giornata.|"
             ]
           }
+        ],
+        "notes": [
+          "Periodo migliore maggio-giugno e settembre; luglio-agosto molto caldo in Uzbekistan.",
+          "Kirghizistan e Kazakistan: niente visto per gli italiani per soggiorni brevi (verificare).",
+          "Uzbekistan: niente visto per gli italiani fino a 30 giorni (verificare)."
         ]
       },
       {
@@ -2558,7 +2682,7 @@
           {
             "t": "Arrivo ad Astana",
             "a": [
-              "volo|Volo per Astana||",
+              "volo|Volo per Astana|Volo con scalo (di solito Istanbul), spesso con arrivo di notte o all'alba.|",
               "alloggio|Hotel ad Astana||Astana",
               "attivita|Bayterek e Nur Alem||Astana"
             ]
@@ -2578,7 +2702,7 @@
           {
             "t": "Burabay",
             "a": [
-              "transfer|Trasferimento a Burabay||Burabay",
+              "transfer|Trasferimento a Burabay|Circa 3 ore.|Burabay",
               "alloggio|Resort a Burabay||Burabay",
               "attivita|Lago e rocce||Burabay"
             ]
@@ -2592,10 +2716,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro ad Astana||",
-              "volo|Volo di rientro||"
+              "transfer|Rientro ad Astana|Circa 3 ore fino all'aeroporto di Astana.|",
+              "volo|Volo di rientro|Volo con scalo, spesso in partenza di notte o all'alba; arrivo in Italia in giornata.|"
             ]
           }
+        ],
+        "notes": [
+          "Periodo migliore giugno-settembre; inverno fino a -30 gradi.",
+          "Kirghizistan e Kazakistan: niente visto per gli italiani per soggiorni brevi (verificare)."
         ]
       }
     ],
@@ -2675,7 +2803,7 @@
           {
             "t": "Arrivo a Bishkek",
             "a": [
-              "volo|Volo per Bishkek||",
+              "volo|Volo per Bishkek|Volo con scalo (di solito Istanbul), spesso con arrivo di notte o all'alba.|",
               "alloggio|Hotel a Bishkek||Bishkek",
               "attivita|Bazar Osh||Bishkek"
             ]
@@ -2683,7 +2811,7 @@
           {
             "t": "Issyk-Kul",
             "a": [
-              "transfer|Trasferimento sulla sponda sud dell'Issyk-Kul||Issyk-Kul",
+              "transfer|Trasferimento sulla sponda sud dell'Issyk-Kul|Circa 4 ore.|Issyk-Kul",
               "alloggio|Yurta sul lago||Issyk-Kul",
               "attivita|Canyon di Skazka||Issyk-Kul"
             ]
@@ -2697,7 +2825,7 @@
           {
             "t": "Karakol",
             "a": [
-              "transfer|Trasferimento a Karakol||Karakol",
+              "transfer|Trasferimento a Karakol|Circa 2 ore e mezza.|Karakol",
               "alloggio|Guesthouse a Karakol||Karakol",
               "attivita|Moschea dungan e cattedrale di legno||Karakol"
             ]
@@ -2711,7 +2839,7 @@
           {
             "t": "Song-Kul",
             "a": [
-              "transfer|Trasferimento a Kochkor e Song-Kul||Song-Kul",
+              "transfer|Trasferimento a Kochkor e Song-Kul|Circa 7-8 ore con la sosta a Kochkor: giornata lunga.|Song-Kul",
               "alloggio|Campo di yurte||Song-Kul",
               "attivita|Feltro shyrdak a Kochkor||Kochkor"
             ]
@@ -2725,16 +2853,20 @@
           {
             "t": "Bishkek",
             "a": [
-              "transfer|Rientro a Bishkek con la torre di Burana||Bishkek",
+              "transfer|Rientro a Bishkek con la torre di Burana|Circa 6 ore con la sosta a Burana.|Bishkek",
               "alloggio|Hotel||Bishkek"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo di rientro||"
+              "volo|Volo di rientro|Volo con scalo, spesso in partenza di notte o all'alba; arrivo in Italia in giornata.|"
             ]
           }
+        ],
+        "notes": [
+          "Song-Kul e campi di yurte solo da giugno a settembre.",
+          "Kirghizistan e Kazakistan: niente visto per gli italiani per soggiorni brevi (verificare)."
         ]
       },
       {
@@ -2746,14 +2878,14 @@
           {
             "t": "Arrivo a Bishkek",
             "a": [
-              "volo|Volo per Bishkek||",
+              "volo|Volo per Bishkek|Volo con scalo (di solito Istanbul), spesso con arrivo di notte o all'alba.|",
               "alloggio|Hotel a Bishkek||Bishkek"
             ]
           },
           {
             "t": "Song-Kul",
             "a": [
-              "transfer|Trasferimento a Song-Kul||Song-Kul",
+              "transfer|Trasferimento a Song-Kul|Circa 6 ore.|Song-Kul",
               "alloggio|Campo di yurte||Song-Kul"
             ]
           },
@@ -2766,7 +2898,7 @@
           {
             "t": "Osh",
             "a": [
-              "volo|Volo per Osh||Osh",
+              "volo|Volo per Osh|Circa 5-6 ore fino a Bishkek, poi volo di circa 1 ora: giornata lunga.|Osh",
               "alloggio|Hotel a Osh||Osh",
               "attivita|Monte Sulaiman UNESCO||Osh"
             ]
@@ -2780,7 +2912,7 @@
           {
             "t": "Fergana",
             "a": [
-              "transfer|Frontiera e valle di Fergana||Fergana",
+              "transfer|Frontiera e valle di Fergana|Circa 2-3 ore con la frontiera di Dostuk.|Fergana",
               "alloggio|Hotel a Fergana||Fergana",
               "attivita|Seta di Margilan||Fergana"
             ]
@@ -2788,14 +2920,14 @@
           {
             "t": "Tashkent",
             "a": [
-              "treno|Treno per Tashkent||Tashkent",
+              "treno|Treno per Tashkent|Treno di circa 5 ore.|Tashkent",
               "alloggio|Hotel a Tashkent||Tashkent"
             ]
           },
           {
             "t": "Samarcanda",
             "a": [
-              "treno|Treno per Samarcanda||Samarcanda",
+              "treno|Treno per Samarcanda|Treno veloce di circa 2 ore.|Samarcanda",
               "alloggio|Hotel a Samarcanda||Samarcanda",
               "attivita|Registan||Samarcanda"
             ]
@@ -2809,7 +2941,7 @@
           {
             "t": "Bukhara",
             "a": [
-              "treno|Treno per Bukhara||Bukhara",
+              "treno|Treno per Bukhara|Treno veloce di circa 1 ora e 40 minuti.|Bukhara",
               "alloggio|Hotel a Bukhara||Bukhara"
             ]
           },
@@ -2822,9 +2954,14 @@
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo di rientro||"
+              "volo|Volo di rientro|Volo con scalo, spesso in partenza di notte o all'alba; arrivo in Italia in giornata.|"
             ]
           }
+        ],
+        "notes": [
+          "Song-Kul solo da giugno a settembre.",
+          "Kirghizistan e Kazakistan: niente visto per gli italiani per soggiorni brevi (verificare).",
+          "Uzbekistan: niente visto per gli italiani fino a 30 giorni (verificare)."
         ]
       },
       {
@@ -2836,14 +2973,14 @@
           {
             "t": "Arrivo a Bishkek",
             "a": [
-              "volo|Volo per Bishkek||",
+              "volo|Volo per Bishkek|Volo con scalo (di solito Istanbul), spesso con arrivo di notte o all'alba.|",
               "alloggio|Hotel a Bishkek||Bishkek"
             ]
           },
           {
             "t": "Karakol",
             "a": [
-              "transfer|Trasferimento a Karakol||Karakol",
+              "transfer|Trasferimento a Karakol|Circa 6-7 ore lungo la sponda nord dell'Issyk-Kul.|Karakol",
               "alloggio|Guesthouse||Karakol"
             ]
           },
@@ -2878,10 +3015,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro a Bishkek||",
-              "volo|Volo di rientro||"
+              "transfer|Rientro a Bishkek|Circa 6-7 ore fino a Bishkek: volo la sera o la notte.|",
+              "volo|Volo di rientro|Volo con scalo, spesso in partenza di notte o all'alba; arrivo in Italia in giornata.|"
             ]
           }
+        ],
+        "notes": [
+          "Trekking solo da luglio a settembre; passo a circa 3.900 m, serve allenamento.",
+          "Guida e portatori consigliati.",
+          "Kirghizistan e Kazakistan: niente visto per gli italiani per soggiorni brevi (verificare)."
         ]
       }
     ],
@@ -2937,13 +3079,13 @@
       {
         "title": "Pamir Highway",
         "days": 10,
-        "route": "Dušanbe (1) → Khorog (2) → Wakhan (3) → Murghab (1) → Karakul → Osh in Kirghizistan (1)",
+        "route": "Dušanbe (1) → Khorog (2) → Wakhan (3) → Murghab (1) → Karakul (1) → Osh (1)",
         "description": "Spedizione in 4x4, da giugno a settembre.",
         "plan": [
           {
             "t": "Arrivo a Dušanbe",
             "a": [
-              "volo|Volo per Dušanbe||",
+              "volo|Volo per Dušanbe|Volo con scalo (di solito Istanbul), spesso con arrivo di notte o all'alba.|",
               "info|Permesso GBAO per il Pamir||",
               "alloggio|Hotel a Dušanbe||Dušanbe"
             ]
@@ -2951,7 +3093,7 @@
           {
             "t": "Verso Khorog",
             "a": [
-              "transfer|Lungo il Panj al confine afghano||Khorog",
+              "transfer|Lungo il Panj al confine afghano|Circa 12-14 ore su strada (il volo per Khorog è raro e dipende dal meteo).|Khorog",
               "alloggio|Guesthouse a Khorog||Khorog"
             ]
           },
@@ -2984,29 +3126,36 @@
           {
             "t": "Murghab",
             "a": [
-              "transfer|Altopiano del Pamir||Murghab",
+              "transfer|Altopiano del Pamir|Circa 7-8 ore.|Murghab",
               "alloggio|Homestay a Murghab||Murghab"
             ]
           },
           {
             "t": "Karakul",
             "a": [
-              "transfer|Lago Karakul e passo Kyzyl-Art verso Osh||Karakul"
+              "transfer|Lago Karakul e passo Kyzyl-Art verso Osh|Circa 3-4 ore.|Karakul",
+              "alloggio|Homestay a Karakul|Semplice, a circa 3.900 m.|Karakul"
             ]
           },
           {
             "t": "Osh",
             "a": [
-              "transfer|Arrivo a Osh in Kirghizistan||Osh",
+              "transfer|Arrivo a Osh in Kirghizistan|Circa 6-7 ore con la frontiera di Kyzyl-Art.|Osh",
               "alloggio|Hotel a Osh||Osh"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo di rientro da Osh||"
+              "volo|Volo di rientro da Osh|Volo con scalo, spesso in partenza di notte o all'alba; arrivo in Italia in giornata.|"
             ]
           }
+        ],
+        "notes": [
+          "Solo da giugno a settembre. Permesso GBAO da chiedere con l'e-visa.",
+          "Strada lungo il confine afghano: verificare Viaggiare Sicuri.",
+          "Quote sopra i 4.000 m: fuoristrada con autista e homestay semplici.",
+          "Kirghizistan e Kazakistan: niente visto per gli italiani per soggiorni brevi (verificare)."
         ]
       },
       {
@@ -3018,14 +3167,14 @@
           {
             "t": "Arrivo a Dušanbe",
             "a": [
-              "volo|Volo per Dušanbe||",
+              "volo|Volo per Dušanbe|Volo con scalo (di solito Istanbul), spesso con arrivo di notte o all'alba.|",
               "alloggio|Hotel a Dušanbe||Dušanbe"
             ]
           },
           {
             "t": "Iskanderkul",
             "a": [
-              "transfer|Trasferimento al lago Iskanderkul||Iskanderkul",
+              "transfer|Trasferimento al lago Iskanderkul|Circa 3-4 ore con il tunnel di Anzob.|Iskanderkul",
               "alloggio|Guesthouse||Iskanderkul",
               "attivita|Lago e cascata||Iskanderkul"
             ]
@@ -3039,7 +3188,7 @@
           {
             "t": "Monti Fann",
             "a": [
-              "transfer|Trasferimento nei Monti Fann||Fann",
+              "transfer|Trasferimento nei Monti Fann|Circa 3 ore.|Fann",
               "alloggio|Campo||Fann"
             ]
           },
@@ -3058,10 +3207,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro a Dušanbe||",
-              "volo|Volo di rientro||"
+              "transfer|Rientro a Dušanbe|Circa 4-5 ore fino a Dušanbe.|",
+              "volo|Volo di rientro|Volo con scalo, spesso in partenza di notte o all'alba; arrivo in Italia in giornata.|"
             ]
           }
+        ],
+        "notes": [
+          "Solo da giugno a settembre.",
+          "Tagikistan: e-visa (verificare)."
         ]
       },
       {
@@ -3073,7 +3226,7 @@
           {
             "t": "Arrivo a Samarcanda",
             "a": [
-              "volo|Volo dall'Italia||",
+              "volo|Volo dall'Italia|Volo con scalo (o diretto stagionale) per Samarcanda.|",
               "alloggio|Hotel a Samarcanda||Samarcanda"
             ]
           },
@@ -3086,7 +3239,7 @@
           {
             "t": "Penjikent",
             "a": [
-              "transfer|Frontiera e Penjikent||Penjikent",
+              "transfer|Frontiera e Penjikent|Circa 1 ora più la frontiera.|Penjikent",
               "alloggio|Guesthouse||Penjikent",
               "attivita|Antica Panjakent sogdiana||Penjikent"
             ]
@@ -3094,7 +3247,7 @@
           {
             "t": "Sette Laghi",
             "a": [
-              "transfer|Valle dei Sette Laghi di Marguzor||Sette Laghi",
+              "transfer|Valle dei Sette Laghi di Marguzor|Circa 2 ore.|Sette Laghi",
               "alloggio|Homestay||Sette Laghi"
             ]
           },
@@ -3107,7 +3260,7 @@
           {
             "t": "Dušanbe",
             "a": [
-              "transfer|Trasferimento a Dušanbe||Dušanbe",
+              "transfer|Trasferimento a Dušanbe|Circa 5-6 ore.|Dušanbe",
               "alloggio|Hotel a Dušanbe||Dušanbe"
             ]
           },
@@ -3120,7 +3273,7 @@
           {
             "t": "Khujand",
             "a": [
-              "transfer|Trasferimento a Khujand||Khujand",
+              "transfer|Trasferimento a Khujand|Circa 5-6 ore con il tunnel di Shahristan.|Khujand",
               "alloggio|Hotel a Khujand||Khujand",
               "attivita|Fortezza e bazar Panjshanbe||Khujand"
             ]
@@ -3128,9 +3281,14 @@
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo di rientro||"
+              "volo|Volo di rientro|Circa 2 ore e mezza fino a Tashkent con la frontiera di Oybek, poi volo con scalo.|"
             ]
           }
+        ],
+        "notes": [
+          "Periodo migliore maggio-giugno e settembre-ottobre.",
+          "Uzbekistan: niente visto per gli italiani fino a 30 giorni (verificare).",
+          "Tagikistan: e-visa (verificare)."
         ]
       }
     ],
@@ -3196,7 +3354,7 @@
           {
             "t": "Arrivo ad Ashgabat",
             "a": [
-              "volo|Volo per Ashgabat||",
+              "volo|Volo per Ashgabat|Volo con scalo (di solito Istanbul), spesso con arrivo di notte o all'alba.|",
               "info|Lettera d'invito per il visto||",
               "alloggio|Hotel ad Ashgabat||Ashgabat"
             ]
@@ -3210,7 +3368,7 @@
           {
             "t": "Darvaza",
             "a": [
-              "transfer|Deserto del Karakum||Darvaza",
+              "transfer|Deserto del Karakum|Circa 4 ore.|Darvaza",
               "alloggio|Campo tendato||Darvaza",
               "attivita|Porta dell'Inferno di notte||Darvaza"
             ]
@@ -3219,7 +3377,7 @@
             "t": "Kunya-Urgench e Khiva",
             "a": [
               "attivita|Kunya-Urgench UNESCO||Kunya-Urgench",
-              "transfer|Frontiera e trasferimento a Khiva||Khiva",
+              "transfer|Frontiera e trasferimento a Khiva|Circa 8-9 ore in tutto con Kunya-Urgench e la frontiera di Dashoguz: giornata lunga.|Khiva",
               "alloggio|Hotel a Khiva||Khiva"
             ]
           },
@@ -3232,7 +3390,7 @@
           {
             "t": "Bukhara",
             "a": [
-              "transfer|Trasferimento a Bukhara||Bukhara",
+              "transfer|Trasferimento a Bukhara|Circa 6-7 ore su strada (o treno).|Bukhara",
               "alloggio|Hotel a Bukhara||Bukhara"
             ]
           },
@@ -3245,7 +3403,7 @@
           {
             "t": "Samarcanda",
             "a": [
-              "treno|Treno per Samarcanda||Samarcanda",
+              "treno|Treno per Samarcanda|Treno veloce di circa 1 ora e 40 minuti.|Samarcanda",
               "alloggio|Hotel a Samarcanda||Samarcanda"
             ]
           },
@@ -3258,9 +3416,15 @@
           {
             "t": "Partenza",
             "a": [
-              "treno|Treno per Tashkent e volo di rientro||"
+              "treno|Treno per Tashkent e volo di rientro|Treno veloce di circa 2 ore per Tashkent, poi volo con scalo.|"
             ]
           }
+        ],
+        "notes": [
+          "Visto turistico con lettera d'invito tramite agenzia locale; guida obbligatoria.",
+          "Fiamme del cratere di Darvaza in calo: verificare prima di vendere.",
+          "Periodo migliore aprile-maggio e settembre-ottobre.",
+          "Uzbekistan: niente visto per gli italiani fino a 30 giorni (verificare)."
         ]
       },
       {
@@ -3272,7 +3436,7 @@
           {
             "t": "Arrivo ad Ashgabat",
             "a": [
-              "volo|Volo per Ashgabat||",
+              "volo|Volo per Ashgabat|Volo con scalo (di solito Istanbul), spesso con arrivo di notte o all'alba.|",
               "alloggio|Hotel ad Ashgabat||Ashgabat"
             ]
           },
@@ -3285,7 +3449,7 @@
           {
             "t": "Darvaza",
             "a": [
-              "transfer|Deserto del Karakum||Darvaza",
+              "transfer|Deserto del Karakum|Circa 4 ore.|Darvaza",
               "alloggio|Campo tendato||Darvaza",
               "attivita|Porta dell'Inferno||Darvaza"
             ]
@@ -3293,10 +3457,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro ad Ashgabat||",
-              "volo|Volo di rientro||"
+              "transfer|Rientro ad Ashgabat|Circa 4 ore fino ad Ashgabat.|",
+              "volo|Volo di rientro|Volo con scalo, spesso in partenza di notte o all'alba; arrivo in Italia in giornata.|"
             ]
           }
+        ],
+        "notes": [
+          "Visto turistico con lettera d'invito tramite agenzia locale; guida obbligatoria.",
+          "Fiamme del cratere di Darvaza in calo: verificare prima di vendere."
         ]
       },
       {
@@ -3308,7 +3476,7 @@
           {
             "t": "Arrivo ad Ashgabat",
             "a": [
-              "volo|Volo per Ashgabat||",
+              "volo|Volo per Ashgabat|Volo con scalo (di solito Istanbul), spesso con arrivo di notte o all'alba.|",
               "alloggio|Hotel ad Ashgabat||Ashgabat"
             ]
           },
@@ -3321,7 +3489,7 @@
           {
             "t": "Merv",
             "a": [
-              "volo|Volo per Mary||Mary",
+              "volo|Volo per Mary|Volo di circa 1 ora.|Mary",
               "alloggio|Hotel a Mary||Mary",
               "attivita|Antica Merv UNESCO||Merv"
             ]
@@ -3335,7 +3503,7 @@
           {
             "t": "Darvaza",
             "a": [
-              "transfer|Trasferimento a Darvaza||Darvaza",
+              "transfer|Trasferimento a Darvaza|Circa 7-8 ore passando da Ashgabat: giornata di viaggio.|Darvaza",
               "alloggio|Campo tendato||Darvaza",
               "attivita|Porta dell'Inferno||Darvaza"
             ]
@@ -3343,16 +3511,20 @@
           {
             "t": "Dashoguz",
             "a": [
-              "transfer|Trasferimento a Dashoguz con Kunya-Urgench||Dashoguz",
+              "transfer|Trasferimento a Dashoguz con Kunya-Urgench|Circa 5-6 ore con Kunya-Urgench.|Dashoguz",
               "alloggio|Hotel a Dashoguz||Dashoguz"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "transfer|Frontiera verso Khiva o volo di rientro||"
+              "transfer|Frontiera verso Khiva o volo di rientro|Volo Dashoguz-Ashgabat (circa 1 ora) e coincidenza, oppure frontiera per Khiva (circa 1 ora e mezza).|"
             ]
           }
+        ],
+        "notes": [
+          "Visto turistico con lettera d'invito tramite agenzia locale; guida obbligatoria.",
+          "Fiamme del cratere di Darvaza in calo: verificare prima di vendere."
         ]
       }
     ],
