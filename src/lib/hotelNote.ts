@@ -55,10 +55,28 @@ export function parseHotelBlock(lines: string[]): HotelBlock {
   return { title, stays };
 }
 
-// Link di ricerca su Booking.com per nome e zona: è una ricerca, non una pagina promessa della struttura.
-export function bookingSearchUrl(option: { name: string; area: string }, stayLocation: string | null): string {
-  const query = [option.name, option.area || stayLocation].filter(Boolean).join(" ");
-  return `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(query)}`;
+// Link «Booking»: la pagina della struttura su Booking se la ricerca l'ha trovata; altrimenti una ricerca
+// Google limitata a booking.com con «Mi sento fortunato» (porta di solito dritto alla pagina dell'hotel;
+// la ricerca interna di Booking per nome apriva solo la città).
+export function bookingSearchUrl(option: { name: string; area: string; bookingUrl?: string | null }, stayLocation: string | null): string {
+  if (option.bookingUrl) return option.bookingUrl;
+  // Solo la prima parte della zona (es. «Condesa» da «Condesa, Città del Messico»): le pagine Booking possono essere in un'altra lingua.
+  const place = (option.area || stayLocation || "").split(",")[0].trim();
+  const query = [`"${option.name}"`, place, "site:booking.com/hotel"].filter(Boolean).join(" ");
+  return `https://www.google.com/search?q=${encodeURIComponent(query)}&btnI=1`;
+}
+
+// Tiene solo una vera pagina di struttura su booking.com (senza parametri di tracciamento).
+export function bookingHotelPageOrNull(value: string | null | undefined): string | null {
+  if (!value) return null;
+  try {
+    const url = new URL(value.trim());
+    const host = url.hostname.toLowerCase();
+    if (url.protocol !== "https:" || !(host === "booking.com" || host.endsWith(".booking.com")) || !url.pathname.startsWith("/hotel/")) return null;
+    return `https://www.booking.com${url.pathname}`;
+  } catch {
+    return null;
+  }
 }
 
 // ── Sito ufficiale ──────────────────────────────────────────────────────

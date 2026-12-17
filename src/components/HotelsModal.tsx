@@ -159,7 +159,13 @@ export default function HotelsModal({ tripId, onClose }: { tripId: string; onClo
                             </span>
                             <span className="min-w-0">
                               <span className="block text-sm font-medium text-slate-900">{option.name}</span>
-                              {option.area && <span className="block text-xs text-slate-500">{option.area}</span>}
+                              {(option.area || option.rating) && (
+                                <span className="block text-xs text-slate-500">
+                                  {option.area}
+                                  {option.area && option.rating && " · "}
+                                  {option.rating && <span className="font-medium text-amber-700">★ {option.rating}</span>}
+                                </span>
+                              )}
                               {option.why && <span className="mt-0.5 block text-xs text-slate-600">{option.why}</span>}
                             </span>
                           </button>
