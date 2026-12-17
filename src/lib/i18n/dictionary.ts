@@ -404,6 +404,8 @@ export const entries = {
   "auth.agencyLogin": { it: "Accedi qui", en: "Log in here" },
   "auth.agencySignup": { it: "Registrati qui", en: "Sign up here" },
   "auth.wrongCredentials": { it: "Email o password non corrette.", en: "Incorrect email or password." },
+  "auth.clientEntryIntro": { it: "Il tuo viaggio in un posto solo: itinerario, documenti e messaggi.", en: "Your trip in one place: itinerary, documents and messages." },
+  "auth.haveAccountLogin": { it: "Hai già un account? Entra con email e password.", en: "Already have an account? Log in with your email and password." },
   "auth.firstTimeCreate": { it: "È la prima volta? Prima va creato l'account:", en: "First time here? Create your account first:" },
   "auth.createAccountCta": { it: "Crea l'account", en: "Create your account" },
   "auth.emailTaken": {
