@@ -11,7 +11,8 @@ import { DAY_BLOCK_TITLE, parseMode } from "@/lib/itineraryMode";
 import { SuggestionSchema, buildChecklist, describeActivities, photoQueries, pickBestPhotos, suggestForDay, type DescribeInput, type PhotoPickInput, type PhotoQueryInput, type Suggestion } from "@/lib/tripToolsAi";
 import { candidatePhotos, hasUnsplash, libraryPhotos, photoFinder, placeKey, supabasePhotoCache, trackUnsplash, unsplashLimited, type FoundPhoto, type LibraryPhoto } from "@/lib/activityPhotoSearch";
 import { companyIdOf } from "@/lib/team";
-import { MAX_STAYS, searchHotels, type HotelOptionFound, type HotelStayInput } from "@/lib/hotelSuggestAi";
+import { MAX_HOTEL_RULES_CHARS, MAX_STAYS, placesForStays, searchHotels, textKey, type HotelOptionFound, type HotelStayInput } from "@/lib/hotelSuggestAi";
+import { createHash } from "node:crypto";
 import { HotelPrefsSchema, type HotelPrefs } from "@/lib/hotelPrefs";
 
 type Act = {
@@ -488,16 +489,49 @@ export async function applyActivityPhotos(tripId: string, picks: { id: string; p
 
 // ── Strutture ricettive (viaggio già creato) ────────────────────────────
 
-export type HotelProposalStay = { activityId: string; day: number; title: string; location: string | null; options: HotelOptionFound[] };
+export type HotelSource = "web" | "archive" | "memory";
+export type HotelProposalStay = {
+  activityId: string;
+  day: number;
+  title: string;
+  location: string | null;
+  place: string;
+  source: HotelSource;
+  options: HotelOptionFound[];
+};
 
-// Cerca sul web 2-3 strutture per ogni attività «Alloggio» del viaggio. Le proposte si mostrano
-// nella finestra di Zefiro: l'agenzia sceglie e applyHotelChoices le mette nelle attività.
-export async function proposeHotels(tripId: string, prefsInput?: HotelPrefs | null): Promise<{ error: string } | { searchedOn: string; stays: HotelProposalStay[] }> {
+const HotelOptionsSchema = z.array(
+  z.object({ name: z.string(), area: z.string(), why: z.string(), url: z.string().nullable(), bookingUrl: z.string().nullish(), rating: z.string().optional() }),
+);
+const CACHE_DAYS = 7;
+
+// Regole fisse dell'agenzia per gli hotel (profiles.ai_preferences.hotel_rules): si scrivono nella finestra delle strutture.
+export async function getHotelRules(): Promise<string> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return "";
+  const { data } = await supabase.from("profiles").select("ai_preferences").eq("id", await companyIdOf(user.id)).maybeSingle();
+  const prefs = (data?.ai_preferences as Record<string, string> | null) ?? {};
+  return typeof prefs.hotel_rules === "string" ? prefs.hotel_rules : "";
+}
+
+// Cerca le 3 strutture migliori per ogni località del viaggio. Prima l'archivio degli hotel già scelti
+// dall'agenzia e le ricerche degli ultimi 7 giorni (gratis), poi una sola ricerca web per le località rimaste.
+export async function proposeHotels(
+  tripId: string,
+  prefsInput?: HotelPrefs | null,
+  optsInput?: { rules?: string | null; useMemory?: boolean },
+): Promise<{ error: string } | { searchedOn: string; stays: HotelProposalStay[] }> {
   const prefsParsed = HotelPrefsSchema.nullish().safeParse(prefsInput);
-  if (!prefsParsed.success) return { error: await serverErr("I dati non sono validi. Riprova.") };
+  const optsParsed = z.object({ rules: z.string().max(MAX_HOTEL_RULES_CHARS).nullish(), useMemory: z.boolean().default(true) }).safeParse(optsInput ?? {});
+  if (!prefsParsed.success || !optsParsed.success) return { error: await serverErr("I dati non sono validi. Riprova.") };
+  const prefs = prefsParsed.data ?? null;
+  const { useMemory } = optsParsed.data;
   const loaded = await load(tripId);
   if ("error" in loaded) return { error: await serverErr(loaded.error as string) };
-  const { supabase, trip, days } = loaded;
+  const { supabase, user, trip, days } = loaded;
   if (parseMode(trip.itinerary_mode) === "days") return { error: await serverErr("Nel viaggio per giornata intera le sistemazioni sono dentro il testo del giorno: aggiungile come attività «Alloggio» e poi chiedimi le strutture.") };
 
   const found: (HotelStayInput & { activityId: string })[] = [];
@@ -509,16 +543,102 @@ export async function proposeHotels(tripId: string, prefsInput?: HotelPrefs | nu
   });
   if (found.length === 0) return { error: await serverErr("Nel viaggio non ci sono sistemazioni: aggiungi prima almeno un'attività «Alloggio».") };
 
+  // Regole fisse: se l'agenzia le ha cambiate nella finestra si salvano, altrimenti si usano quelle salvate.
+  const companyId = await companyIdOf(user.id);
+  let agencyRules = "";
+  {
+    const { data } = await supabase.from("profiles").select("ai_preferences").eq("id", companyId).maybeSingle();
+    const saved = (data?.ai_preferences as Record<string, string> | null) ?? {};
+    agencyRules = typeof saved.hotel_rules === "string" ? saved.hotel_rules : "";
+    const wanted = optsParsed.data.rules;
+    if (wanted !== undefined && wanted !== null && wanted.trim() !== agencyRules.trim()) {
+      agencyRules = wanted.trim();
+      await supabase.from("profiles").update({ ai_preferences: { ...saved, hotel_rules: agencyRules } }).eq("id", companyId);
+    }
+  }
+
   const quota = await reserveAiCall("itinerary", { record: false });
   if (!quota.ok) return { error: await serverErr(quota.error) };
   try {
-    const brief = `${summarize(trip, days)}\n${await travellerContext(supabase, { id: tripId, client_request_notes: trip.client_request_notes })}`;
-    const result = await searchHotels({ brief, stays: found, prefs: prefsParsed.data });
-    const byN = new Map(result.stays.map((s) => [s.n, s.options]));
-    return {
-      searchedOn: result.searchedOn,
-      stays: found.map((f) => ({ activityId: f.activityId, day: f.day, title: f.title, location: f.location, options: byN.get(f.n) ?? [] })),
-    };
+    const tripText = summarize(trip, days);
+    // 1. località di ogni sistemazione (Haiku, quasi gratis); se non riesce si usa il luogo scritto nell'attività
+    const placeOf = await placesForStays(found, tripText).catch((error) => {
+      console.error("[proposeHotels] località:", (error as Error).message);
+      return new Map<number, string>();
+    });
+    const groups = new Map<string, { place: string; stays: typeof found }>();
+    for (const stay of found) {
+      const place = placeOf.get(stay.n) || stay.location || stay.title;
+      const key = textKey(place) || `stay-${stay.n}`;
+      const group = groups.get(key) ?? { place, stays: [] };
+      group.stays.push(stay);
+      groups.set(key, group);
+    }
+
+    // 2. archivio e memoria (se le tabelle della migrazione 0105 non ci sono ancora, si passa oltre)
+    const optionsOf = new Map<string, { source: HotelSource; options: HotelOptionFound[] }>();
+    const fingerprint = (key: string) => `h:${createHash("sha1").update(JSON.stringify([key, prefs, agencyRules.trim()])).digest("hex")}`;
+    if (useMemory) {
+      for (const key of groups.keys()) {
+        try {
+          let query = supabase.from("hotel_library").select("name, area, why, rating, booking_url").eq("place_key", key);
+          if (prefs?.budget) query = query.or(`budget.is.null,budget.eq.${prefs.budget}`);
+          const { data: archived } = await query.order("times_chosen", { ascending: false }).order("last_chosen_at", { ascending: false }).limit(3);
+          if (archived && archived.length >= 3) {
+            optionsOf.set(key, {
+              source: "archive",
+              options: archived.map((h) => ({ name: h.name, area: h.area ?? "", why: h.why ?? "", url: null, bookingUrl: h.booking_url ?? null, rating: h.rating ?? "" })),
+            });
+            continue;
+          }
+          const { data: cached } = await supabase
+            .from("hotel_search_cache")
+            .select("results")
+            .eq("cache_key", fingerprint(key))
+            .gte("created_at", new Date(Date.now() - CACHE_DAYS * 86_400_000).toISOString())
+            .maybeSingle();
+          const parsed = HotelOptionsSchema.safeParse(cached?.results);
+          if (parsed.success && parsed.data.length > 0) optionsOf.set(key, { source: "memory", options: parsed.data });
+        } catch {
+          // niente archivio né memoria: si cerca sul web
+        }
+      }
+    }
+
+    // 3. una sola ricerca web per tutte le località rimaste (una o due ricerche per località)
+    const toSearch = [...groups.entries()].filter(([key]) => !optionsOf.has(key));
+    let searchedOn = new Date().toLocaleDateString("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "long", year: "numeric" });
+    if (toSearch.length > 0) {
+      const brief = `${tripText}\n${await travellerContext(supabase, { id: tripId, client_request_notes: trip.client_request_notes })}`;
+      const inputs: HotelStayInput[] = toSearch.map(([, group], index) => ({
+        n: index + 1,
+        day: group.stays[0].day,
+        title: group.place,
+        location: null,
+        description: group.stays.map((st) => `giorno ${st.day}: ${st.title}`).join("; "),
+      }));
+      const result = await searchHotels({ brief, stays: inputs, prefs, agencyRules });
+      searchedOn = result.searchedOn;
+      const byN = new Map(result.stays.map((st) => [st.n, st.options]));
+      for (const [index, [key]] of toSearch.entries()) {
+        const options = byN.get(index + 1) ?? [];
+        optionsOf.set(key, { source: "web", options });
+        if (options.length > 0) {
+          // senza la tabella (0105) l'errore torna nel risultato e si ignora
+          await supabase.from("hotel_search_cache").upsert({ cache_key: fingerprint(key), results: options, created_at: new Date().toISOString() }, { onConflict: "company_id,cache_key" });
+        }
+      }
+    }
+
+    const stays: HotelProposalStay[] = [];
+    for (const [key, group] of groups) {
+      const got = optionsOf.get(key) ?? { source: "web" as const, options: [] };
+      for (const stay of group.stays) {
+        stays.push({ activityId: stay.activityId, day: stay.day, title: stay.title, location: stay.location, place: group.place, source: got.source, options: got.options });
+      }
+    }
+    stays.sort((a, b) => a.day - b.day);
+    return { searchedOn, stays };
   } catch (error) {
     const detail = (error as Error).message ?? "";
     console.error("[proposeHotels]", detail);
@@ -532,13 +652,21 @@ const HotelChoiceSchema = z.object({
   name: z.string().trim().min(1).max(160),
   area: z.string().trim().max(200).default(""),
   why: z.string().trim().max(400).default(""),
+  place: z.string().trim().max(160).default(""),
+  rating: z.string().trim().max(40).default(""),
+  bookingUrl: z.string().trim().max(300).nullish(),
 });
 
 // La struttura scelta diventa l'attività «Alloggio»: titolo = nome, luogo = nome e zona (per la mappa),
-// descrizione = il perché, solo se l'attività non ne aveva già una.
-export async function applyHotelChoices(tripId: string, input: z.input<typeof HotelChoiceSchema>[]): Promise<{ ok: true; applied: number } | { error: string }> {
+// descrizione = il perché, solo se l'attività non ne aveva già una. E finisce nell'archivio dell'agenzia.
+export async function applyHotelChoices(
+  tripId: string,
+  input: z.input<typeof HotelChoiceSchema>[],
+  budgetInput?: string | null,
+): Promise<{ ok: true; applied: number } | { error: string }> {
   const parsed = z.array(HotelChoiceSchema).min(1).max(MAX_STAYS).safeParse(input);
   if (!parsed.success) return { error: await serverErr("I dati non sono validi. Riprova.") };
+  const budget = HotelPrefsSchema.shape.budget.safeParse(budgetInput).data ?? null;
   const loaded = await load(tripId);
   if ("error" in loaded) return { error: await serverErr(loaded.error as string) };
   const { supabase, days } = loaded;
@@ -554,11 +682,26 @@ export async function applyHotelChoices(tripId: string, input: z.input<typeof Ho
     };
     if (choice.why && strip(act.description).length < 3) update.description = choice.why;
     const { error } = await supabase.from("activities").update(update).eq("id", act.id);
-    if (!error) applied++;
+    if (error) continue;
+    applied++;
+    if (choice.place) await rememberHotel(supabase, choice, budget).catch(() => undefined);
   }
   if (applied === 0) return { error: await serverErr("Non è stato possibile salvare le strutture. Riprova.") };
   revalidatePath(`/dashboard/trips/${tripId}`);
   return { ok: true, applied };
+}
+
+// Archivio degli hotel scelti (0105): +1 se c'era già, altrimenti nuovo. Senza la tabella non fa nulla.
+async function rememberHotel(supabase: Awaited<ReturnType<typeof createClient>>, choice: z.output<typeof HotelChoiceSchema>, budget: string | null) {
+  const placeKeyText = textKey(choice.place);
+  const nameKey = textKey(choice.name);
+  if (!placeKeyText || !nameKey) return;
+  const bookingUrl = choice.bookingUrl && choice.bookingUrl.startsWith("https://www.booking.com/hotel/") ? choice.bookingUrl : null;
+  const { data: existing, error } = await supabase.from("hotel_library").select("id, times_chosen").eq("place_key", placeKeyText).eq("name_key", nameKey).maybeSingle();
+  if (error) return;
+  const fields = { name: choice.name, area: choice.area, why: choice.why, rating: choice.rating, booking_url: bookingUrl, budget, last_chosen_at: new Date().toISOString() };
+  if (existing) await supabase.from("hotel_library").update({ ...fields, times_chosen: (existing.times_chosen ?? 1) + 1 }).eq("id", existing.id);
+  else await supabase.from("hotel_library").insert({ ...fields, place_key: placeKeyText, place: choice.place, name_key: nameKey });
 }
 
 function plainIncludes(haystack: string, needle: string) {

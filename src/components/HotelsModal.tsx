@@ -10,7 +10,7 @@ import HotelPrefsForm from "@/components/HotelPrefsForm";
 import { ASSISTANT_NAME } from "@/lib/assistant";
 import { EMPTY_HOTEL_PREFS, type HotelPrefs } from "@/lib/hotelPrefs";
 import { bookingSearchUrl, siteSearchUrl } from "@/lib/hotelNote";
-import { applyHotelChoices, proposeHotels, type HotelProposalStay } from "@/lib/actions/zefiroTools";
+import { applyHotelChoices, getHotelRules, proposeHotels, type HotelProposalStay } from "@/lib/actions/zefiroTools";
 import { useTexts } from "@/components/I18nProvider";
 import { fill } from "@/lib/i18n/texts";
 import { ZEFIRO_TRIP_TEXTS } from "./zefiroTrip.texts";
@@ -57,18 +57,23 @@ export default function HotelsModal({ tripId, onClose }: { tripId: string; onClo
   const [found, setFound] = useState<Found | null>(null);
   const [picked, setPicked] = useState<Record<string, number>>({});
   const [applied, setApplied] = useState<number | null>(null);
+  const [rules, setRules] = useState("");
+  const [useMemory, setUseMemory] = useState(true);
 
   useEffect(() => {
     const saved = readSaved(tripId);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage si legge solo nel browser, dopo il montaggio
     if (saved) setFound(saved);
+    getHotelRules()
+      .then((text) => setRules((current) => current || text))
+      .catch(() => undefined);
   }, [tripId]);
 
   async function run() {
     setBusy(true);
     setError(null);
     try {
-      const r = await proposeHotels(tripId, prefs);
+      const r = await proposeHotels(tripId, prefs, { rules, useMemory });
       if ("error" in r) setError(r.error);
       else {
         setFound(r);
@@ -86,7 +91,9 @@ export default function HotelsModal({ tripId, onClose }: { tripId: string; onClo
     ? found.stays.flatMap((stay) => {
         const index = picked[stay.activityId];
         const option = index === undefined ? null : stay.options[index];
-        return option ? [{ activityId: stay.activityId, name: option.name, area: option.area, why: option.why }] : [];
+        return option
+          ? [{ activityId: stay.activityId, name: option.name, area: option.area, why: option.why, place: stay.place ?? "", rating: option.rating ?? "", bookingUrl: option.bookingUrl ?? null }]
+          : [];
       })
     : [];
 
@@ -95,7 +102,7 @@ export default function HotelsModal({ tripId, onClose }: { tripId: string; onClo
     setBusy(true);
     setError(null);
     try {
-      const r = await applyHotelChoices(tripId, choices);
+      const r = await applyHotelChoices(tripId, choices, prefs.budget ?? null);
       if ("error" in r) setError(r.error);
       else {
         setApplied(r.applied);
@@ -135,7 +142,9 @@ export default function HotelsModal({ tripId, onClose }: { tripId: string; onClo
               <section key={stay.activityId} className="rounded-xl border border-slate-200 bg-slate-50 p-3">
                 <p className="text-sm font-semibold text-slate-800">
                   {fill(t("hotelsDay"), { n: stay.day })} · {stay.title}
-                  {stay.location && <span className="font-normal text-slate-500"> · {stay.location}</span>}
+                  {stay.place && <span className="font-normal text-slate-500"> · {stay.place}</span>}
+                  {stay.source === "archive" && <span className="ml-2 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700">{t("hotelsFromArchive")}</span>}
+                  {stay.source === "memory" && <span className="ml-2 rounded-full bg-sky-50 px-2 py-0.5 text-[11px] font-medium text-sky-700">{t("hotelsFromMemory")}</span>}
                 </p>
                 {stay.options.length === 0 ? (
                   <p className="mt-1 text-xs text-slate-500">{t("hotelsNone")}</p>
@@ -213,7 +222,30 @@ export default function HotelsModal({ tripId, onClose }: { tripId: string; onClo
       ) : (
         <div className="flex flex-col gap-3">
           <p className="-mt-2 text-sm text-slate-500">{t("hotelsIntro", { name: ASSISTANT_NAME })}</p>
-          {!busy && <HotelPrefsForm value={prefs} onChange={setPrefs} />}
+          {!busy && (
+            <>
+              <HotelPrefsForm value={prefs} onChange={setPrefs} />
+              <label className="flex flex-col gap-1 text-xs font-semibold text-slate-700">
+                {t("hotelsRules")}
+                <textarea
+                  value={rules}
+                  maxLength={1000}
+                  rows={2}
+                  onChange={(e) => setRules(e.target.value)}
+                  placeholder={t("hotelsRulesPlaceholder")}
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-normal text-slate-800"
+                />
+                <span className="font-normal text-slate-500">{t("hotelsRulesHint")}</span>
+              </label>
+              <label className="flex items-start gap-2 text-sm text-slate-700">
+                <input type="checkbox" checked={useMemory} onChange={(e) => setUseMemory(e.target.checked)} className="mt-0.5" />
+                <span>
+                  {t("hotelsUseMemory")}
+                  <span className="block text-xs text-slate-500">{t("hotelsUseMemoryHint")}</span>
+                </span>
+              </label>
+            </>
+          )}
           {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
           {busy && <ZefiroThinking title={t("hotelsSearching", { name: ASSISTANT_NAME })} hint={t("hotelsSearchingHint")} />}
           <div className="flex justify-end gap-2">
