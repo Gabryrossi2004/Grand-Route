@@ -6,7 +6,7 @@ type Db = SupabaseClient;
 // stesse colonne ma con i campi interni dell'agenzia vuoti (note per Zefiro, budget, costo netto e commissione se
 // non sono mostrati…). Finché la 0102 non è eseguita la funzione non c'è e si legge la tabella come prima.
 const missingFunction = (error: { code?: string; message?: string } | null) =>
-  Boolean(error && (error.code === "PGRST202" || error.code === "42883" || /client_trips|my_client_records|pro_directory/.test(error.message ?? "")));
+  Boolean(error && (error.code === "PGRST202" || error.code === "42883" || /client_trips|my_client_records|pro_directory|my_agency_profiles/.test(error.message ?? "")));
 
 // I viaggi delle schede cliente indicate (area clienti), dal più recente.
 export async function clientTripRows<T>(supabase: Db, columns: string, clientIds: string[]): Promise<T[]> {
@@ -44,4 +44,16 @@ export async function proNames(supabase: Db, ids: string[]): Promise<ProName[]> 
   if (!missingFunction(viaRpc.error)) return ((viaRpc.data ?? []) as ProName[]);
   const { data } = await supabase.from("profiles").select("id, full_name, agency_name, logo_url").in("id", ids);
   return ((data ?? []) as ProName[]);
+}
+
+// Dalla 0104 il cliente legge il profilo della sua agenzia con my_agency_profiles(): stesse colonne, piene solo quelle
+// che servono all'area clienti (nome, logo, colori, condizioni, telefono d'emergenza, preferenze dello Zefiro cliente).
+// Prima della 0104 si legge la tabella come prima.
+export async function agencyProfiles<T>(supabase: Db, ids: string[], columns = "*"): Promise<T[]> {
+  const unique = [...new Set(ids.filter(Boolean))];
+  if (unique.length === 0) return [];
+  const viaRpc = await supabase.rpc("my_agency_profiles").select(columns).in("id", unique);
+  if (!missingFunction(viaRpc.error)) return ((viaRpc.data ?? []) as T[]);
+  const { data } = await supabase.from("profiles").select(columns).in("id", unique);
+  return ((data ?? []) as T[]);
 }

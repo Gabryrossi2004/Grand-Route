@@ -29,7 +29,12 @@ begin
   perform ttest.expect(r = '1', 'Professionista: legge il proprio profilo intero come prima (' || r || ')');
   r := ttest.as_user(D, 'aal1', format($q$select count(*)::text from public.pro_directory(array[%L::uuid])$q$, E));
   perform ttest.expect(r = '0', 'Viaggiatore: non legge i professionisti dalla directory (' || r || ')');
-  r := ttest.as_user(C, 'aal2', format($q$select count(*)::text from public.profiles where id = %L$q$, A));
+  -- dalla 0104 il cliente legge l'agenzia con my_agency_profiles() (client_agency_checks.sql)
+  if to_regprocedure('public.my_agency_profiles()') is not null then
+    r := ttest.as_user(C, 'aal2', format($q$select count(*)::text from public.my_agency_profiles() where id = %L$q$, A));
+  else
+    r := ttest.as_user(C, 'aal2', format($q$select count(*)::text from public.profiles where id = %L$q$, A));
+  end if;
   perform ttest.expect(r = '1', 'Cliente: legge ancora nome e logo della sua agenzia (' || r || ')');
 
   update public.clients set notes = null, passport_number = null where id = CL;

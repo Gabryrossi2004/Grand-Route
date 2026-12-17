@@ -12,7 +12,7 @@ import { detectNearbyCategory, fetchNearby, formatNearby } from "@/lib/nearbyPla
 import { guideFor, resolveTopics } from "@/lib/zefiroTopics";
 import { localAnswer, type FaqItem } from "@/lib/zefiroLocal";
 import type { Activity, Trip, TripDay, TripPayment } from "@/lib/types";
-import { tripForViewer } from "@/lib/clientTrips";
+import { agencyProfiles, tripForViewer } from "@/lib/clientTrips";
 
 // Zefiro risponde alle domande dei clienti sul loro viaggio. Si usa il modello
 // più economico (le domande sono semplici e molte); se per qualche motivo non
@@ -137,11 +137,7 @@ export async function askZefiroAboutTrip(
         .eq("trip_id", tripId)
         .order("day_order", { ascending: true }),
       supabase.from("trip_payments").select("*").eq("trip_id", tripId).eq("direction", "incasso"),
-      supabase
-        .from("profiles")
-        .select("agency_name, emergency_phone, ai_preferences")
-        .eq("id", (trip as Trip).owner_id)
-        .maybeSingle(),
+      agencyProfiles(supabase, [(trip as Trip).owner_id], "agency_name, emergency_phone, ai_preferences").then((rows) => ({ data: rows[0] ?? null })),
     ]);
 
     const orderedDays = ((days as (TripDay & { activities: Activity[] })[]) ?? []).map((day) => ({

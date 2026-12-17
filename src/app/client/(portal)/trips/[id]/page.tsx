@@ -19,7 +19,7 @@ import ClientDocuments, { type ClientDoc } from "@/components/ClientDocuments";
 import ClientTripChat, { ActivityChangeButton, ApprovalBanner } from "@/components/ClientTripChat";
 import TripItineraryView from "@/components/TripItineraryView";
 import EmergencyButton from "@/components/EmergencyButton";
-import { myClientRows as readMyClients, tripForViewer } from "@/lib/clientTrips";
+import { agencyProfiles, myClientRows as readMyClients, tripForViewer } from "@/lib/clientTrips";
 
 // Promemoria documenti: mostrato solo se la partenza è vicina e non c'è
 // ancora nessun documento d'identità a sistema (né carta d'identità né
@@ -61,7 +61,7 @@ export default async function ClientTripPage({
 
   const [{ data: days }, { data: owner }, { data: incomingPayments }, { data: tripMessages }, { data: sharedDocuments }, { data: zefiroStatus }] = await Promise.all([
     loadTripDays(supabase, trip.id),
-    supabase.from("profiles").select("*").eq("id", trip.owner_id).single(),
+    agencyProfiles<Profile>(supabase, [trip.owner_id]).then((rows) => ({ data: rows[0] ?? null })),
     supabase.from("trip_payments").select("*").eq("trip_id", trip.id).eq("direction", "incasso"),
     supabase.from("trip_messages").select("*").eq("trip_id", trip.id).order("created_at", { ascending: true }),
     // Solo i documenti che l'agenzia ha reso visibili (lo garantisce il database)
