@@ -13,6 +13,7 @@ import { draftFilesFrom, readDraftFiles } from "@/lib/draftFiles";
 import { GeneratedItinerarySchema, generateItineraryFromDraft, type DraftImage, type GeneratedItinerary } from "@/lib/itineraryAi";
 import { generateProposalItinerary, planTripFromBrief } from "@/lib/tripBriefAi";
 import { suggestHotelsNote, withHotelNote } from "@/lib/hotelSuggestAi";
+import { HotelPrefsSchema, type HotelPrefs } from "@/lib/hotelPrefs";
 import { addDaysIso, insertGeneratedItinerary } from "@/lib/itineraryInsert";
 import { parseMode, type ItineraryMode } from "@/lib/itineraryMode";
 import { companyIdOf } from "@/lib/team";
@@ -193,16 +194,17 @@ export async function generateProposal(input: {
 export async function addHotelSuggestions(input: {
   brief: string;
   itinerary: GeneratedItinerary;
+  prefs?: HotelPrefs | null;
 }): Promise<{ itinerary: GeneratedItinerary; found: boolean } | { error: string }> {
   const parsed = z
-    .object({ brief: z.string().max(MAX_BRIEF_CHARS + 6000), itinerary: GeneratedItinerarySchema })
+    .object({ brief: z.string().max(MAX_BRIEF_CHARS + 6000), itinerary: GeneratedItinerarySchema, prefs: HotelPrefsSchema.nullish() })
     .safeParse(input);
   if (!parsed.success) return { error: await serverErr("Richiesta non valida.") };
   if (await getIsTraveler()) return { itinerary: parsed.data.itinerary, found: false };
   const quota = await reserveAiCall("itinerary", { record: false });
   if (!quota.ok) return { error: await serverErr(quota.error) };
   try {
-    const note = await suggestHotelsNote({ brief: parsed.data.brief, itinerary: parsed.data.itinerary });
+    const note = await suggestHotelsNote({ brief: parsed.data.brief, itinerary: parsed.data.itinerary, prefs: parsed.data.prefs });
     if (!note) return { itinerary: parsed.data.itinerary, found: false };
     return { itinerary: withHotelNote(parsed.data.itinerary, note), found: true };
   } catch (error) {
