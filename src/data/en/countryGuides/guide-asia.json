@@ -1975,12 +1975,17 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Hard days between Bromo and Ijen: night-time wake-ups for sunrise on Bromo and Ijen's blue fire. Bromo and Ijen may close because of volcanic activity: check before leaving.",
+          "Dry season from April to October; rain from November to March. On Bali's Nyepi day (March) everything closes, including the airport.",
+          "Flight to Yogyakarta via Jakarta or Singapore: check the connections."
         ]
       },
       {
         "title": "Bali and the Gilis",
         "days": 12,
-        "route": "Ubud (4) → Sidemen or Amed (2) → Gili Air (3) → Uluwatu or Seminyak (3)",
+        "route": "Ubud (4) → Sidemen or Amed (2) → Gili Air (3) → Uluwatu or Seminyak (2)",
         "description": "Ideal for honeymoons and couples: rice fields, villas with pools, car-free islands and clifftop sunsets.",
         "plan": [
           {
@@ -2062,6 +2067,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Fast boats Bali-Gili are cancelled in rough seas: never schedule the transfer on the day of the flight home.",
+          "Dry season from April to October. Nyepi (March): a day of total shutdown on Bali, airport included."
         ]
       },
       {
@@ -2161,6 +2170,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Komodo cruises are best from April to November; from January to March rougher seas and possible cancellations.",
+          "Flight Labuan Bajo → Bali on the day you disembark: keep a few hours' margin."
         ]
       }
     ],
@@ -2735,6 +2748,12 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "As tour operators do it: a 3-night base in Dambulla or Sigiriya for the cultural triangle, then Kandy and the tea hills.",
+          "Scenic train Nanu Oya (Nuwara Eliya) → Ella: about 3 hours, reserved seats to be booked early.",
+          "Season: December to April for the south and west coasts (monsoon from May to September). Yala may partly close in September-October: check.",
+          "Whales at Mirissa from November to April. Sri Lanka ETA online before departure."
         ]
       },
       {
@@ -2821,6 +2840,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "In summer the right sea is the east coast (Trincomalee, Pasikudah), from May to September; in winter the monsoon arrives there.",
+          "Kandy → Trincomalee: about 5 hours by road."
         ]
       },
       {
@@ -2921,6 +2944,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Galle → Colombo airport about 2 and a half hours on the expressway: take a morning flight to Malé, since seaplanes fly only in daylight.",
+          "The Maldives are best from December to April; mantas and whale sharks depend on the atoll and the month."
         ]
       }
     ],

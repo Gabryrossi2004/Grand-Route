@@ -2126,6 +2126,11 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Masai Mara: volo da Nairobi (il modo più comodo) oppure strada, circa 5-6 ore. Migrazione nel Mara da luglio a ottobre.",
+          "Piogge lunghe da marzo a maggio e corte a novembre-dicembre: strade dei parchi più difficili e mare meno bello. Sulla costa il periodo migliore è dicembre-marzo.",
+          "ETA del Kenya da richiedere online prima della partenza."
         ]
       },
       {
@@ -2202,6 +2207,11 @@
               "volo|Volo per Nairobi e coincidenza per l'Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Trasferimenti lunghi su strada (Nairobi-Samburu circa 6 ore, Nakuru-Masai Mara circa 320 km): con budget più alto si usano i voli interni tra i parchi.",
+          "Stagione: luglio-ottobre per la migrazione nel Mara, gennaio-febbraio secco e caldo. Evitare aprile-maggio (piogge lunghe).",
+          "ETA del Kenya online prima della partenza."
         ]
       },
       {
@@ -2268,6 +2278,10 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Tsavo Est è a più di 120 km da Watamu, su strade lente: 2 giorni e 1-2 notti nel parco, come le formule dei tour operator.",
+          "Mare migliore da dicembre a marzo; piogge lunghe da aprile a giugno."
         ]
       }
     ],
@@ -2478,6 +2492,11 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Percorso a senso unico: Tarangire, Ngorongoro, Serengeti e volo dal Serengeti a Zanzibar, senza tornare ad Arusha.",
+          "La migrazione cambia zona con i mesi: dicembre-marzo nel sud (Ndutu), giugno-settembre verso nord. Piogge lunghe ad aprile-maggio: molti campi chiudono, Zanzibar piovosa.",
+          "Visto della Tanzania da richiedere online prima della partenza."
         ]
       },
       {
@@ -2544,6 +2563,10 @@
               "volo|Volo per Arusha e rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Pensato per gennaio-marzo, quando gli gnu partoriscono nell'area di Ndutu. In altri mesi la migrazione è altrove: va cambiato il percorso.",
+          "Rientro con volo dal Serengeti ad Arusha o Kilimanjaro: verifica le coincidenze con il volo intercontinentale."
         ]
       },
       {
@@ -2609,6 +2632,10 @@
               "volo|Volo per Dar es Salaam e rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Stagione migliore giugno-ottobre (secco, animali vicini all'acqua). Molti campi chiudono ad aprile e maggio.",
+          "Solo voli interni su piccoli aerei: bagaglio morbido e con peso limitato, da verificare con la compagnia."
         ]
       }
     ],
@@ -2864,6 +2891,12 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Hermanus → Knysna è la tappa più lunga (circa 400 km, quasi 5 ore): partire presto.",
+          "Volo da Gqeberha (ex Port Elizabeth) all'aeroporto del Kruger: diretto o via Johannesburg, da verificare.",
+          "Stagione: Città del Capo migliore da novembre a marzo (inverno piovoso giugno-agosto); Kruger migliore da maggio a ottobre (secco). Balene a Hermanus da giugno a novembre.",
+          "Kruger e Sabi Sand sono zona a basso rischio malaria: chiedere al medico."
         ]
       },
       {
@@ -2937,6 +2970,10 @@
               "volo|Volo di rientro via Johannesburg||"
             ]
           }
+        ],
+        "notes": [
+          "Cascate Vittoria: più acqua e spruzzi da marzo a maggio, poca acqua a ottobre-novembre (dal lato Zambia quasi asciutte).",
+          "Kruger migliore da maggio a ottobre; zona a basso rischio malaria. Visto per lo Zimbabwe o la Zambia: verificare."
         ]
       },
       {
@@ -3021,6 +3058,10 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Città del Capo → Plettenberg Bay: circa 6-7 ore di strada, meglio spezzarla con una notte a Hermanus o Oudtshoorn se ci sono bambini piccoli.",
+          "Eastern Cape (Addo, Shamwari) è zona senza malaria. Stagione migliore da ottobre ad aprile."
         ]
       }
     ],

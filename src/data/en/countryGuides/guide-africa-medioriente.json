@@ -2126,6 +2126,11 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Masai Mara: fly from Nairobi (the easiest way) or drive, about 5-6 hours. The migration is in the Mara from July to October.",
+          "Long rains from March to May and short rains in November-December: harder park roads and a less attractive sea. On the coast the best period is December-March.",
+          "Kenya ETA to be requested online before departure."
         ]
       },
       {
@@ -2202,6 +2207,11 @@
               "volo|Flight to Nairobi and connection to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Long road transfers (Nairobi-Samburu about 6 hours, Nakuru-Masai Mara about 320 km): with a bigger budget, domestic flights between the parks.",
+          "Season: July-October for the migration in the Mara, January-February dry and hot. Avoid April-May (long rains).",
+          "Kenya ETA online before departure."
         ]
       },
       {
@@ -2268,6 +2278,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Tsavo East is more than 120 km from Watamu, on slow roads: 2 days and 1-2 nights in the park, as in tour operators' packages.",
+          "Best sea from December to March; long rains from April to June."
         ]
       }
     ],
@@ -2478,6 +2492,11 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "One-way route: Tarangire, Ngorongoro, Serengeti and a flight from the Serengeti to Zanzibar, without going back to Arusha.",
+          "The migration moves with the months: December-March in the south (Ndutu), June-September heading north. Long rains in April-May: many camps close, Zanzibar is rainy.",
+          "Tanzania visa to be requested online before departure."
         ]
       },
       {
@@ -2544,6 +2563,10 @@
               "volo|Flight to Arusha and return to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Designed for January-March, when the wildebeest calve around Ndutu. In other months the migration is elsewhere: the route must change.",
+          "Return flight from the Serengeti to Arusha or Kilimanjaro: check the connection with the international flight."
         ]
       },
       {
@@ -2609,6 +2632,10 @@
               "volo|Flight to Dar es Salaam and return to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Best season June-October (dry, animals near water). Many camps close in April and May.",
+          "Only domestic flights on small planes: soft bags with a weight limit, to be checked with the airline."
         ]
       }
     ],
@@ -2864,6 +2891,12 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Hermanus → Knysna is the longest leg (about 400 km, almost 5 hours): leave early.",
+          "Flight from Gqeberha (formerly Port Elizabeth) to Kruger airport: direct or via Johannesburg, to be checked.",
+          "Season: Cape Town best from November to March (rainy winter June-August); Kruger best from May to October (dry). Whales at Hermanus from June to November.",
+          "Kruger and Sabi Sand are a low-risk malaria area: ask a doctor."
         ]
       },
       {
@@ -2937,6 +2970,10 @@
               "volo|Return flight via Johannesburg||"
             ]
           }
+        ],
+        "notes": [
+          "Victoria Falls: most water and spray from March to May, little water in October-November (almost dry on the Zambian side).",
+          "Kruger best from May to October; low-risk malaria area. Visa for Zimbabwe or Zambia: to be checked."
         ]
       },
       {
@@ -3021,6 +3058,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Cape Town → Plettenberg Bay: about 6-7 hours by road, better split with a night in Hermanus or Oudtshoorn with small children.",
+          "The Eastern Cape (Addo, Shamwari) is malaria-free. Best season from October to April."
         ]
       }
     ],

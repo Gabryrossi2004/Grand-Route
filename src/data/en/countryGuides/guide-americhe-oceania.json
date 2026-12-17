@@ -2631,7 +2631,7 @@
       {
         "title": "Classic Peru",
         "days": 13,
-        "route": "Lima (2) → Arequipa (2) → Colca (1) → Puno and Titicaca (2) → Cusco (2) → Sacred Valley (2) → Machu Picchu (1)",
+        "route": "Lima (2) → Arequipa (2) → Colca (1) → Puno (2) → Cusco (2) → Sacred Valley (1) → Aguas Calientes (1) → Cusco (1)",
         "description": "The grand tour with a gradual ascent in altitude, from April to October.",
         "plan": [
           {
@@ -2652,7 +2652,7 @@
           {
             "t": "Arequipa",
             "a": [
-              "volo|Flight to Arequipa||Arequipa",
+              "volo|Flight to Arequipa|About 1 and a half hours.|Arequipa",
               "alloggio|Hotel in the centre||Arequipa",
               "attivita|Santa Catalina Monastery||Arequipa"
             ]
@@ -2660,13 +2660,13 @@
           {
             "t": "Arequipa",
             "a": [
-              "attivita|Plaza de Armas and the Juanita mummy museum||Arequipa"
+              "attivita|Plaza de Armas and the Juanita mummy museum|An easy day at 2,300 m, useful to get used to the altitude.|Arequipa"
             ]
           },
           {
             "t": "Colca Canyon",
             "a": [
-              "transfer|Road through the Salinas y Aguada Blanca reserve||Colca",
+              "transfer|Road through the Salinas y Aguada Blanca reserve|The pass is above 4,800 m: short stops and plenty of water.|Colca",
               "alloggio|Lodge in the Colca||Colca",
               "attivita|Chivay hot springs||Colca"
             ]
@@ -2674,21 +2674,21 @@
           {
             "t": "To Puno",
             "a": [
-              "attivita|Cruz del Cóndor at dawn||Colca",
-              "transfer|Transfer to Puno||Puno",
+              "attivita|Cruz del Cóndor in the morning||Colca",
+              "transfer|Transfer to Puno|A long leg across the high plateau, with stops.|Puno",
               "alloggio|Hotel on Lake Titicaca||Puno"
             ]
           },
           {
             "t": "Lake Titicaca",
             "a": [
-              "attivita|Floating islands of the Uros and Taquile||Titicaca"
+              "traghetto|Floating islands of the Uros and Taquile||Titicaca"
             ]
           },
           {
             "t": "To Cusco",
             "a": [
-              "transfer|Scenic bus or Titicaca train to Cusco||Cusco",
+              "transfer|Tourist bus with stops or Titicaca train to Cusco|A full day, about 10 hours.|Cusco",
               "alloggio|Hotel in Cusco||Cusco"
             ]
           },
@@ -2701,30 +2701,38 @@
           {
             "t": "Sacred Valley",
             "a": [
-              "transfer|Pisac and its market||Pisac",
-              "alloggio|Hotel in the Sacred Valley||Sacred Valley"
+              "attivita|Pisac and its market||Pisac",
+              "alloggio|Hotel in the Sacred Valley|Lower than Cusco, for better sleep.|Sacred Valley"
             ]
           },
           {
-            "t": "Sacred Valley",
+            "t": "To Machu Picchu",
             "a": [
-              "attivita|Moray, the Maras salt pans and Ollantaytambo||Sacred Valley"
+              "attivita|Moray and the Maras salt pans||Sacred Valley",
+              "treno|Train from Ollantaytambo to Aguas Calientes|About 1 and a half hours.|Aguas Calientes",
+              "alloggio|Hotel in Aguas Calientes||Aguas Calientes"
             ]
           },
           {
             "t": "Machu Picchu",
             "a": [
-              "treno|Train to Aguas Calientes||Aguas Calientes",
-              "attivita|Guided visit of Machu Picchu|Limited-number tickets, to be booked well in advance.|Machu Picchu",
-              "alloggio|Hotel in Aguas Calientes||Aguas Calientes"
+              "attivita|Guided visit of Machu Picchu|In the morning. Limited-number tickets, to be booked well in advance.|Machu Picchu",
+              "treno|Train and transfer to Cusco||Cusco",
+              "alloggio|Hotel in Cusco||Cusco"
             ]
           },
           {
-            "t": "Return",
+            "t": "Departure",
             "a": [
-              "treno|Train and transfer to Cusco, flight to Lima and connection to Italy||"
+              "volo|Flight Cusco → Lima and connection to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "As tour operators do it: altitude rises gradually (Arequipa 2,300 m, Colca 3,600 m, Puno 3,800 m) and after Machu Picchu you go back to Cusco.",
+          "Puno → Cusco: tourist bus with stops or Titicaca train, a full day (about 10 hours). Alternatively fly from Juliaca (about 1 hour).",
+          "Dry season from May to September; rain from December to March. The Inca Trail closes in February.",
+          "Machu Picchu tickets and trains are limited: book well ahead."
         ]
       },
       {
@@ -2795,78 +2803,90 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "You sleep first in the Sacred Valley (about 2,800 m) and then in Cusco (3,400 m): easier acclimatisation.",
+          "Machu Picchu tickets are timed and limited: book well ahead. Dry season from May to September."
         ]
       },
       {
         "title": "Peru and the Amazon",
         "days": 14,
-        "route": "Lima (2) → Paracas (1) → Cusco and the Sacred Valley (5) → Machu Picchu (1) → Tambopata (3)",
+        "route": "Lima (1) → Paracas (1) → Lima (1) → Sacred Valley (2) → Aguas Calientes (1) → Cusco (3) → Tambopata (3) → Lima (1)",
         "description": "The Andes, the coast and the forest.",
         "plan": [
           {
             "t": "Arrival in Lima",
             "a": [
               "volo|Flight to Lima||",
+              "transfer|Transfer to the hotel||Lima",
               "alloggio|Hotel in Miraflores||Lima"
-            ]
-          },
-          {
-            "t": "Lima",
-            "a": [
-              "attivita|Historic centre and Barranco||Lima"
             ]
           },
           {
             "t": "Paracas",
             "a": [
-              "transfer|Transfer to Paracas||Paracas",
-              "attivita|Ballestas Islands|Sea lions and Humboldt penguins.|Paracas",
-              "alloggio|Resort in Paracas||Paracas"
+              "transfer|Transfer to Paracas|About 4 hours along the coast.|Paracas",
+              "alloggio|Resort in Paracas||Paracas",
+              "attivita|Paracas reserve at sunset||Paracas"
             ]
           },
           {
-            "t": "Cusco",
+            "t": "Ballestas Islands and back to Lima",
             "a": [
-              "volo|Flight to Cusco||Cusco",
+              "traghetto|Ballestas Islands by boat|In the morning: sea lions and Humboldt penguins.|Paracas",
+              "transfer|Back to Lima|About 4 hours.|Lima",
+              "alloggio|Hotel in Miraflores or Barranco||Lima"
+            ]
+          },
+          {
+            "t": "Flight to Cusco and the Sacred Valley",
+            "a": [
+              "volo|Flight to Cusco|About 1 hour 20.|Cusco",
+              "transfer|Transfer to the Sacred Valley|Going down in altitude helps acclimatisation.|Sacred Valley",
+              "alloggio|Hotel in the Sacred Valley||Sacred Valley"
+            ]
+          },
+          {
+            "t": "Sacred Valley",
+            "a": [
+              "attivita|Pisac, Moray and the Maras salt pans||Sacred Valley"
+            ]
+          },
+          {
+            "t": "To Machu Picchu",
+            "a": [
+              "attivita|Ollantaytambo fortress||Ollantaytambo",
+              "treno|Train to Aguas Calientes|About 1 and a half hours.|Aguas Calientes",
+              "alloggio|Hotel in Aguas Calientes||Aguas Calientes"
+            ]
+          },
+          {
+            "t": "Machu Picchu",
+            "a": [
+              "attivita|Guided visit of Machu Picchu|In the morning, tickets to be booked well ahead.|Machu Picchu",
+              "treno|Train and transfer to Cusco||Cusco",
               "alloggio|Hotel in Cusco||Cusco"
             ]
           },
           {
             "t": "Cusco",
             "a": [
-              "attivita|Historic centre and Sacsayhuamán||Cusco"
-            ]
-          },
-          {
-            "t": "Sacred Valley",
-            "a": [
-              "attivita|Pisac, Moray and Maras||Sacred Valley"
-            ]
-          },
-          {
-            "t": "Sacred Valley",
-            "a": [
-              "attivita|Ollantaytambo||Sacred Valley"
+              "attivita|Historic centre, Qorikancha and Sacsayhuamán||Cusco"
             ]
           },
           {
             "t": "Cusco",
             "a": [
-              "attivita|Free day or Rainbow Mountain||Cusco"
-            ]
-          },
-          {
-            "t": "Machu Picchu",
-            "a": [
-              "treno|Train and visit of Machu Picchu||Machu Picchu",
-              "alloggio|Hotel in Aguas Calientes||Aguas Calientes"
+              "attivita|Free day or Rainbow Mountain|A long hike above 5,000 m.|Cusco"
             ]
           },
           {
             "t": "Tambopata",
             "a": [
-              "volo|Flight to Puerto Maldonado and boat to the lodge||Tambopata",
-              "alloggio|Lodge in the forest||Tambopata"
+              "volo|Flight to Puerto Maldonado||Puerto Maldonado",
+              "traghetto|River boat to the lodge||Tambopata",
+              "alloggio|Rainforest lodge||Tambopata"
             ]
           },
           {
@@ -2882,17 +2902,24 @@
             ]
           },
           {
-            "t": "Return",
+            "t": "Back to Lima",
             "a": [
-              "volo|Flight to Lima||Lima"
+              "volo|Flight to Lima||Lima",
+              "alloggio|Hotel near the airport or in Miraflores||Lima"
             ]
           },
           {
             "t": "Departure",
             "a": [
-              "volo|Return flight to Italy||"
+              "transfer|Transfer to the airport||Lima",
+              "volo|Flight back to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Paracas: boats to the Ballestas Islands leave in the morning, so you sleep in Paracas and drive back to Lima the next day (about 4 hours).",
+          "Flight Cusco → Puerto Maldonado: direct, to be checked. The Amazon is best from May to October (less rain).",
+          "Machu Picchu tickets and trains to be booked well ahead."
         ]
       }
     ],
