@@ -100,7 +100,7 @@
           {
             "t": "Arrival in Quito",
             "a": [
-              "volo|Flight to Quito||",
+              "volo|Flight to Quito|Flight with a connection (Madrid or Amsterdam), about 14-16 hours.|",
               "transfer|Transfer to the hotel||Quito",
               "alloggio|Hotel in the historic centre||Quito",
               "attivita|UNESCO-listed historic centre|La Compañía and Plaza Grande.|Quito"
@@ -115,7 +115,7 @@
           {
             "t": "Otavalo",
             "a": [
-              "transfer|Transfer to Otavalo||Otavalo",
+              "transfer|Transfer to Otavalo|About 2 hours.|Otavalo",
               "alloggio|Hacienda in Otavalo||Otavalo",
               "attivita|Otavalo craft market|The largest in the Andes, on Saturdays.|Otavalo"
             ]
@@ -123,7 +123,7 @@
           {
             "t": "Cotopaxi",
             "a": [
-              "transfer|Transfer to Cotopaxi||Cotopaxi",
+              "transfer|Transfer to Cotopaxi|About 3 hours.|Cotopaxi",
               "alloggio|Hacienda at the foot of the volcano||Cotopaxi",
               "attivita|Limpiopungo Lagoon and the Cotopaxi refuge||Cotopaxi"
             ]
@@ -131,8 +131,8 @@
           {
             "t": "Galápagos",
             "a": [
-              "volo|Flight to Baltra||",
-              "transfer|Transfer to Puerto Ayora||Santa Cruz",
+              "volo|Flight to Baltra|About 2 hours to Quito airport; flight via Guayaquil about 3 hours.|",
+              "transfer|Transfer to Puerto Ayora|Bus, small ferry across the Itabaca channel and about 45 minutes to Puerto Ayora.|Santa Cruz",
               "alloggio|Hotel on Santa Cruz||Santa Cruz",
               "attivita|Giant tortoises at the El Chato reserve||Santa Cruz"
             ]
@@ -152,7 +152,7 @@
           {
             "t": "Isabela",
             "a": [
-              "traghetto|Transfer to Isabela||Isabela",
+              "traghetto|Transfer to Isabela|Speedboat of 2-2.5 hours, often in rough sea.|Isabela",
               "alloggio|Hotel in Puerto Villamil||Isabela",
               "attivita|Flamingos and lagoon||Isabela"
             ]
@@ -172,7 +172,7 @@
           {
             "t": "Back to Quito",
             "a": [
-              "volo|Flight to Quito||Quito",
+              "volo|Flight to Quito|Dawn speedboat to Santa Cruz (or small plane) and flight from Baltra.|Quito",
               "alloggio|Hotel||Quito"
             ]
           },
@@ -183,6 +183,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Galápagos: park fee (200 dollars) and transit card paid on arrival; luggage checked for alien species. December-May calmer, warmer sea; June-November cooler and rougher, with more marine life.",
+          "Quito is at 2,850 m: an easy first day."
         ]
       },
       {
@@ -194,7 +198,7 @@
           {
             "t": "Arrival in Quito",
             "a": [
-              "volo|Flight to Quito||",
+              "volo|Flight to Quito|Flight with a connection, about 14-16 hours.|",
               "transfer|Transfer to the hotel||Quito",
               "alloggio|Hotel in the historic centre||Quito",
               "attivita|Historic centre||Quito"
@@ -203,7 +207,7 @@
           {
             "t": "Santa Cruz",
             "a": [
-              "volo|Flight to Baltra||",
+              "volo|Flight to Baltra|Quito-Baltra flight about 2.5-3 hours, then bus, small ferry and 45 minutes to Puerto Ayora.|",
               "alloggio|Hotel in Puerto Ayora||Santa Cruz",
               "attivita|Giant tortoises at El Chato||Santa Cruz"
             ]
@@ -223,7 +227,7 @@
           {
             "t": "Isabela",
             "a": [
-              "traghetto|Transfer to Isabela||Isabela",
+              "traghetto|Transfer to Isabela|Speedboat of 2-2.5 hours.|Isabela",
               "alloggio|Hotel||Isabela",
               "attivita|Flamingos||Isabela"
             ]
@@ -237,7 +241,7 @@
           {
             "t": "San Cristóbal",
             "a": [
-              "traghetto|Transfer to San Cristóbal||San Cristóbal",
+              "traghetto|Transfer to San Cristóbal|There is no direct link: Isabela-Santa Cruz and Santa Cruz-San Cristóbal, about 2 hours each. A travel day.|San Cristóbal",
               "alloggio|Hotel||San Cristóbal",
               "attivita|Sea lions on the seafront||San Cristóbal"
             ]
@@ -251,9 +255,13 @@
           {
             "t": "Departure",
             "a": [
-              "volo|Flight to Quito or Guayaquil and return to Italy||"
+              "volo|Flight to Quito or Guayaquil and return to Italy|Flight from San Cristóbal; the connection to Europe must be checked, sometimes a night in Quito or Guayaquil is needed.|"
             ]
           }
+        ],
+        "notes": [
+          "Galápagos: park fee (200 dollars) and transit card paid on arrival; luggage checked for alien species. December-May calmer, warmer sea; June-November cooler and rougher, with more marine life.",
+          "For those prone to seasickness: speedboats between islands are fast and bumpy; small-plane inter-island flights exist."
         ]
       },
       {
@@ -265,7 +273,7 @@
           {
             "t": "Arrival in Quito",
             "a": [
-              "volo|Flight to Quito||",
+              "volo|Flight to Quito|Flight with a connection, about 14-16 hours.|",
               "transfer|Transfer to the hotel||Quito",
               "alloggio|Hotel||Quito",
               "attivita|Historic centre||Quito"
@@ -280,7 +288,7 @@
           {
             "t": "Mindo",
             "a": [
-              "transfer|Transfer to Mindo||Mindo",
+              "transfer|Transfer to Mindo|About 2 hours.|Mindo",
               "alloggio|Lodge in the cloud forest||Mindo",
               "attivita|Hummingbirds and butterflies||Mindo"
             ]
@@ -294,7 +302,7 @@
           {
             "t": "Baños",
             "a": [
-              "transfer|Transfer to Baños||Baños",
+              "transfer|Transfer to Baños|A long day: about 5 hours back through Quito.|Baños",
               "alloggio|Hotel||Baños",
               "attivita|Hot springs||Baños"
             ]
@@ -308,7 +316,7 @@
           {
             "t": "Tena",
             "a": [
-              "transfer|Transfer to Tena||Tena",
+              "transfer|Transfer to Tena|About 3 hours.|Tena",
               "alloggio|Lodge in the Amazon||Tena",
               "attivita|Napo River||Tena"
             ]
@@ -328,10 +336,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 4 hours to Quito airport via Papallacta: evening flight.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Quito is at 2,850 m: an easy first day.",
+          "Amazon: yellow fever vaccine recommended, ask a travel clinic."
         ]
       }
     ],
@@ -420,13 +432,13 @@
       {
         "title": "Classic Bolivia",
         "days": 12,
-        "route": "La Paz (2) → Titicaca (2) → Sucre (2) → Potosí (1) → Uyuni and Sud Lípez (3) → San Pedro de Atacama",
+        "route": "La Paz (2) → Titicaca (2) → Sucre (2) → Potosí (1) → Uyuni and Sud Lípez (3) → San Pedro de Atacama (1)",
         "description": "From May to October, ending in Chile.",
         "plan": [
           {
             "t": "Arrival in La Paz",
             "a": [
-              "volo|Flight to La Paz||",
+              "volo|Flight to La Paz|Flight with a connection (Madrid, Lima or São Paulo); usually lands at dawn.|",
               "transfer|Transfer to the hotel||La Paz",
               "alloggio|Hotel in La Paz||La Paz",
               "attivita|Rest for the altitude||La Paz"
@@ -441,7 +453,7 @@
           {
             "t": "Copacabana",
             "a": [
-              "transfer|Transfer to Copacabana||Copacabana",
+              "transfer|Transfer to Copacabana|About 3.5 hours with the ferry across the Tiquina strait.|Copacabana",
               "alloggio|Hotel on the lake||Copacabana",
               "attivita|Lake Titicaca||Copacabana"
             ]
@@ -449,13 +461,13 @@
           {
             "t": "Titicaca",
             "a": [
-              "traghetto|Isla del Sol and the Inca trail||Isla del Sol"
+              "traghetto|Isla del Sol and the Inca trail|Boat of about 1.5 hours from Copacabana.|Isla del Sol"
             ]
           },
           {
             "t": "Sucre",
             "a": [
-              "volo|Transfer to Sucre||Sucre",
+              "volo|Transfer to Sucre|About 3.5 hours to La Paz airport, then a 45-minute flight.|Sucre",
               "alloggio|Colonial hotel||Sucre",
               "attivita|UNESCO-listed white city||Sucre"
             ]
@@ -469,7 +481,7 @@
           {
             "t": "Potosí",
             "a": [
-              "transfer|Transfer to Potosí||Potosí",
+              "transfer|Transfer to Potosí|About 3 hours.|Potosí",
               "alloggio|Hotel||Potosí",
               "attivita|Cerro Rico mines and the Casa de la Moneda||Potosí"
             ]
@@ -477,7 +489,7 @@
           {
             "t": "Uyuni",
             "a": [
-              "transfer|Transfer to Uyuni||Uyuni",
+              "transfer|Transfer to Uyuni|About 3.5-4 hours.|Uyuni",
               "alloggio|Salt hotel||Uyuni",
               "attivita|Train cemetery and the Salar de Uyuni at sunset||Uyuni"
             ]
@@ -497,17 +509,21 @@
           {
             "t": "San Pedro de Atacama",
             "a": [
-              "transfer|Sol de Mañana geysers, Laguna Verde and the Chilean border||Sud Lípez",
+              "transfer|Sol de Mañana geysers, Laguna Verde and the Chilean border|By 4x4 from Sud Lípez to the Hito Cajón border, then 1 hour to San Pedro.|Sud Lípez",
               "alloggio|Hotel in San Pedro||San Pedro de Atacama"
             ]
           },
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to Calama||",
+              "transfer|Transfer to Calama|About 1.5 hours to Calama.|",
               "volo|Flight via Santiago to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Altitude: La Paz is above 3,600 m and in Sud Lípez you sleep above 4,000 m in simple, cold refuges. Discuss with a doctor before departure.",
+          "The salt flat is dry and drivable from May to November; the mirror effect is from January to March, but some Sud Lípez tracks may close."
         ]
       },
       {
@@ -519,7 +535,7 @@
           {
             "t": "Arrival in Cusco",
             "a": [
-              "volo|Flight to Cusco via Lima||",
+              "volo|Flight to Cusco via Lima|Overnight flight to Lima and connection to Cusco (1h20): you land the morning after leaving.|",
               "transfer|Transfer to the hotel||Cusco",
               "alloggio|Hotel in Cusco||Cusco",
               "attivita|Plaza de Armas||Cusco"
@@ -540,7 +556,7 @@
           {
             "t": "Machu Picchu",
             "a": [
-              "treno|Train to Aguas Calientes||Aguas Calientes",
+              "treno|Train to Aguas Calientes|Train from Ollantaytambo about 1.5 hours; Machu Picchu entries are timed by circuit, book early.|Aguas Calientes",
               "attivita|Visit of Machu Picchu||Machu Picchu",
               "alloggio|Hotel in Aguas Calientes||Aguas Calientes"
             ]
@@ -555,7 +571,7 @@
           {
             "t": "Puno",
             "a": [
-              "transfer|Transfer to Puno||Puno",
+              "transfer|Transfer to Puno|Full day (about 10 hours) by tourist bus with stops or on the Titicaca train.|Puno",
               "alloggio|Hotel on Titicaca||Puno",
               "attivita|Floating islands of the Uros||Puno"
             ]
@@ -563,7 +579,7 @@
           {
             "t": "Isla del Sol",
             "a": [
-              "traghetto|Transfer to the Isla del Sol||Isla del Sol",
+              "traghetto|Transfer to the Isla del Sol|About 3 hours to Copacabana with the border, then a 1.5-hour boat.|Isla del Sol",
               "alloggio|Ecolodge on the island||Isla del Sol",
               "attivita|Via Copacabana and the border||Isla del Sol"
             ]
@@ -571,7 +587,7 @@
           {
             "t": "La Paz",
             "a": [
-              "transfer|Transfer to La Paz||La Paz",
+              "transfer|Transfer to La Paz|Boat to Copacabana and about 3.5 hours to La Paz.|La Paz",
               "alloggio|Hotel||La Paz",
               "attivita|Cable cars||La Paz"
             ]
@@ -585,7 +601,7 @@
           {
             "t": "Uyuni",
             "a": [
-              "volo|Transfer to Uyuni||Uyuni",
+              "volo|Transfer to Uyuni|Flight of about 1 hour.|Uyuni",
               "alloggio|Salt hotel||Uyuni",
               "attivita|The Salar at sunset||Uyuni"
             ]
@@ -605,15 +621,20 @@
           {
             "t": "Departure",
             "a": [
-              "volo|Flight to La Paz or Lima and return to Italy||"
+              "volo|Flight to La Paz or Lima and return to Italy|Uyuni-La Paz and connection: leave a margin, Uyuni flights often change.|"
             ]
           }
+        ],
+        "notes": [
+          "Better to sleep the first days in the Sacred Valley (2,800 m) and then in Cusco (3,400 m).",
+          "Altitude: La Paz is above 3,600 m and in Sud Lípez you sleep above 4,000 m in simple, cold refuges. Discuss with a doctor before departure.",
+          "The salt flat is dry and drivable from May to November; the mirror effect is from January to March, but some Sud Lípez tracks may close."
         ]
       },
       {
         "title": "Amazonian Bolivia",
         "days": 9,
-        "route": "La Paz (2) → Rurrenabaque (1) → Madidi (3) → Pampas (2)",
+        "route": "La Paz (2) → Rurrenabaque (1) → Madidi (2) → Pampas (2) → La Paz (1)",
         "description": "For those who have already seen the altiplano: community lodges in Madidi, pink river dolphins and caimans in the pampas.",
         "plan": [
           {
@@ -634,7 +655,7 @@
           {
             "t": "Rurrenabaque",
             "a": [
-              "volo|Transfer to Rurrenabaque||Rurrenabaque",
+              "volo|Transfer to Rurrenabaque|About 40 minutes, small planes with limited luggage.|Rurrenabaque",
               "alloggio|Hotel||Rurrenabaque",
               "attivita|Beni River||Rurrenabaque"
             ]
@@ -642,42 +663,48 @@
           {
             "t": "Madidi",
             "a": [
-              "traghetto|Canoe up the river to the lodge||Madidi",
+              "traghetto|Canoe up the river to the lodge|About 3-4 hours by motor canoe upriver.|Madidi",
               "alloggio|Ecolodge in Madidi||Madidi"
             ]
           },
           {
             "t": "Madidi",
             "a": [
-              "attivita|Forest trails and the parrot clay lick||Madidi"
-            ]
-          },
-          {
-            "t": "Madidi",
-            "a": [
-              "attivita|Night walk||Madidi"
+              "attivita|Forest trails, parrot clay lick and a night walk||Madidi"
             ]
           },
           {
             "t": "Pampas",
             "a": [
-              "transfer|Transfer to the Pampas||Pampas",
-              "alloggio|Lodge in the Pampas||Pampas",
-              "attivita|Pink river dolphins of the Yacuma River||Pampas"
+              "transfer|Madidi to the Pampas|Boat to Rurrenabaque (2-3 hours), about 3 hours by jeep to Santa Rosa and a boat to the lodge: a travel day.|Pampas",
+              "alloggio|Lodge in the Pampas||Pampas"
             ]
           },
           {
             "t": "Pampas",
             "a": [
-              "attivita|Caimans, capybaras and anacondas||Pampas"
+              "attivita|Pink dolphins, caimans and capybaras on the Yacuma river||Pampas"
+            ]
+          },
+          {
+            "t": "Back to La Paz",
+            "a": [
+              "transfer|Back to Rurrenabaque|Boat and about 3 hours by jeep.|Rurrenabaque",
+              "volo|Flight to La Paz|About 40 minutes; flights often delayed by weather.|La Paz",
+              "alloggio|Hotel in La Paz||La Paz"
             ]
           },
           {
             "t": "Departure",
             "a": [
-              "volo|Flight to La Paz and return to Italy||"
+              "volo|Flight to La Paz and return to Italy|A night in La Paz before the international flight: Rurrenabaque flights are unreliable.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season May-October, the best for the Pampas and trails; from December to March tracks and flights are often disrupted.",
+          "Yellow fever vaccine recommended for the Amazon.",
+          "Altitude: La Paz is above 3,600 m and in Sud Lípez you sleep above 4,000 m in simple, cold refuges. Discuss with a doctor before departure."
         ]
       }
     ],
@@ -763,7 +790,7 @@
           {
             "t": "Arrival in Panama City",
             "a": [
-              "volo|Flight to Panama City||",
+              "volo|Flight to Panama City|Flight with a connection (Madrid or Amsterdam), about 13-15 hours.|",
               "transfer|Transfer to the hotel||Panama City",
               "alloggio|Hotel in the Casco Viejo||Panama City",
               "attivita|UNESCO-listed Casco Viejo||Panama City"
@@ -785,7 +812,7 @@
           {
             "t": "San Blas",
             "a": [
-              "transfer|Transfer to San Blas||San Blas",
+              "transfer|Transfer to San Blas|About 2.5-3 hours by 4x4 to Cartí port, then a boat to the island.|San Blas",
               "alloggio|Hut on a Guna island||San Blas",
               "attivita|Caribbean islands||San Blas"
             ]
@@ -805,7 +832,7 @@
           {
             "t": "Boquete",
             "a": [
-              "volo|Transfer to Boquete||Boquete",
+              "volo|Transfer to Boquete|Boat and 4x4 to Panama City, flight to David (1 hour) and 45 minutes to Boquete: a travel day.|Boquete",
               "alloggio|Lodge among the coffee plantations||Boquete",
               "attivita|Flight to David||Boquete"
             ]
@@ -819,7 +846,7 @@
           {
             "t": "Panama City",
             "a": [
-              "volo|Transfer to Panama City||Panama City",
+              "volo|Transfer to Panama City|David-Panama City flight about 1 hour.|Panama City",
               "alloggio|Hotel||Panama City",
               "attivita|Last evening||Panama City"
             ]
@@ -831,6 +858,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Dry season from December to April; afternoon rain from May to November. San Blas: Guna fees paid in cash on entry.",
+          "On the San Blas islands the huts are simple (shared bathrooms, little electricity): explain this to the client."
         ]
       },
       {
@@ -842,7 +873,7 @@
           {
             "t": "Arrival in San José",
             "a": [
-              "volo|Flight to San José||",
+              "volo|Flight to San José|Arrive in San José, leave from Panama City (open jaw).|",
               "transfer|Transfer to the hotel||San José",
               "alloggio|Hotel||San José"
             ]
@@ -892,7 +923,7 @@
           {
             "t": "Puerto Viejo",
             "a": [
-              "transfer|Transfer to Puerto Viejo||Puerto Viejo",
+              "transfer|Transfer to Puerto Viejo|A long day from Monteverde, about 6-7 hours: can be split with a night in San José.|Puerto Viejo",
               "alloggio|Hotel on the Caribbean||Puerto Viejo",
               "attivita|Beach||Puerto Viejo"
             ]
@@ -906,7 +937,7 @@
           {
             "t": "Bocas del Toro",
             "a": [
-              "traghetto|Transfer to Bocas del Toro||Bocas del Toro",
+              "traghetto|Transfer to Bocas del Toro|Shuttle to the Sixaola border, then a boat from Almirante: about 4-5 hours in all.|Bocas del Toro",
               "alloggio|Overwater hotel||Bocas del Toro",
               "attivita|Isla Colón||Bocas del Toro"
             ]
@@ -932,9 +963,13 @@
           {
             "t": "Departure",
             "a": [
-              "volo|Flight to Panama City and return to Italy||"
+              "volo|Flight to Panama City and return to Italy|Bocas-Panama City flight about 1 hour, then an evening flight to Europe.|"
             ]
           }
+        ],
+        "notes": [
+          "Dry season from December to April; afternoon rain from May to November. San Blas: Guna fees paid in cash on entry.",
+          "Bocas del Toro and Costa Rica's Caribbean coast have the best weather in September-October and February-March."
         ]
       },
       {
@@ -946,7 +981,7 @@
           {
             "t": "Arrival in Panama City",
             "a": [
-              "volo|Flight to Panama City||",
+              "volo|Flight to Panama City|Flight with a connection, about 13-15 hours.|",
               "transfer|Transfer to the hotel||Panama City",
               "alloggio|Hotel in the Casco Viejo||Panama City",
               "attivita|Casco Viejo||Panama City"
@@ -961,7 +996,7 @@
           {
             "t": "Bocas del Toro",
             "a": [
-              "volo|Transfer to Bocas del Toro||Bocas del Toro",
+              "volo|Transfer to Bocas del Toro|Flight of about 1 hour.|Bocas del Toro",
               "alloggio|Overwater hotel||Bocas del Toro",
               "attivita|Isla Colón||Bocas del Toro"
             ]
@@ -981,7 +1016,7 @@
           {
             "t": "San Blas",
             "a": [
-              "volo|Transfer to San Blas||San Blas",
+              "volo|Transfer to San Blas|Bocas-Panama City flight and about 3 hours by 4x4 plus a boat: a travel day.|San Blas",
               "alloggio|Island hut||San Blas",
               "attivita|Islands||San Blas"
             ]
@@ -1001,10 +1036,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Early-morning departure from the islands, about 3 hours to the airport: evening flight.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Dry season from December to April; afternoon rain from May to November. San Blas: Guna fees paid in cash on entry."
         ]
       }
     ],
@@ -1087,15 +1125,15 @@
       {
         "title": "Classic Guatemala",
         "days": 10,
-        "route": "Guatemala City → Antigua (3) → Atitlán (2) → Chichicastenango → flight → Flores and Tikal (2)",
+        "route": "Antigua (3) → Atitlán (2) → Chichicastenango → Guatemala City (1) → flight → Flores and Tikal (3)",
         "description": "From November to April.",
         "plan": [
           {
             "t": "Arrival in Guatemala City",
             "a": [
-              "volo|Flight to Guatemala City||",
-              "transfer|Transfer to the hotel||Guatemala City",
-              "alloggio|Transfer to Antigua||Guatemala City",
+              "volo|Flight to Guatemala City|Flight with a connection (Madrid or the United States).|",
+              "transfer|Transfer to Antigua|About 1 hour from the airport.|Antigua",
+              "alloggio|Hotel in Antigua||Antigua",
               "attivita|Antigua Guatemala||Guatemala City"
             ]
           },
@@ -1115,7 +1153,7 @@
           {
             "t": "Atitlán",
             "a": [
-              "transfer|Transfer to Atitlán||Atitlán",
+              "transfer|Transfer to Atitlán|About 2.5-3 hours to Panajachel.|Atitlán",
               "alloggio|Hotel on the lake||Atitlán",
               "attivita|The lake between three volcanoes||Atitlán"
             ]
@@ -1130,14 +1168,14 @@
             "t": "Chichicastenango",
             "a": [
               "attivita|Chichicastenango market (Thursdays and Sundays)||Chichicastenango",
-              "transfer|Return to the city||Guatemala City",
+              "transfer|Return to the city|About 1.5 hours from Panajachel to Chichicastenango, then 3 hours to the city.|Guatemala City",
               "alloggio|Hotel||Guatemala City"
             ]
           },
           {
             "t": "Flores",
             "a": [
-              "volo|Transfer to Flores||Flores",
+              "volo|Transfer to Flores|Morning flight of about 1 hour.|Flores",
               "alloggio|Hotel on the island of Flores||Flores",
               "attivita|Sunset over Lake Petén Itzá||Flores"
             ]
@@ -1145,7 +1183,7 @@
           {
             "t": "Tikal",
             "a": [
-              "attivita|Tikal at dawn among the pyramids in the jungle||Tikal"
+              "attivita|Tikal at dawn among the pyramids in the jungle|About 1h15 from Flores; for sunrise sleep near the site or leave at 4 am.|Tikal"
             ]
           },
           {
@@ -1157,22 +1195,26 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Flores-Guatemala City flight and connection to Europe.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-April; afternoon rain from May to October. Holy Week in Antigua needs bookings well ahead.",
+          "Chichicastenango market only on Thursdays and Sundays: day 6 must fall on one of them."
         ]
       },
       {
         "title": "The Mayan world",
         "days": 14,
-        "route": "Riviera Maya (3) → Belize (3) → Tikal (2) → Antigua (3) → Atitlán (2)",
+        "route": "Riviera Maya (3) → Bacalar (1) → Belize, San Ignacio (2) → Flores and Tikal (2) → Antigua (3) → Atitlán (2)",
         "description": "Mexico, Belize and Guatemala.",
         "plan": [
           {
             "t": "Arrival in Cancún",
             "a": [
-              "volo|Flight to Cancún||",
+              "volo|Flight to Cancún|Direct flights to Cancún about 11 hours; return from Guatemala (open jaw).|",
               "transfer|Transfer to the hotel||Cancún",
               "alloggio|Hotel in Tulum||Cancún",
               "attivita|Beach||Cancún"
@@ -1187,35 +1229,36 @@
           {
             "t": "Chichén Itzá",
             "a": [
-              "attivita|Chichén Itzá and Ik Kil cenote||Chichén Itzá"
+              "attivita|Chichén Itzá and Ik Kil cenote|About 2 hours each way from Tulum.|Chichén Itzá"
+            ]
+          },
+          {
+            "t": "Bacalar",
+            "a": [
+              "transfer|Drive to Bacalar|About 2.5 hours from Tulum.|Bacalar",
+              "alloggio|Hotel on the lagoon||Bacalar",
+              "attivita|Lagoon of seven colours||Bacalar"
             ]
           },
           {
             "t": "San Ignacio",
             "a": [
-              "transfer|Transfer to San Ignacio||San Ignacio",
-              "alloggio|Jungle lodge||San Ignacio",
-              "attivita|Via Bacalar and the border||San Ignacio"
+              "transfer|Border and Belize|About 4 hours with the Chetumal border.|San Ignacio",
+              "alloggio|Jungle lodge||San Ignacio"
             ]
           },
           {
             "t": "Belize",
             "a": [
-              "attivita|ATM Cave||San Ignacio"
-            ]
-          },
-          {
-            "t": "Belize",
-            "a": [
-              "attivita|Xunantunich||San Ignacio"
+              "attivita|ATM cave with a licensed guide|Full day, walking and swimming in the cave.|San Ignacio"
             ]
           },
           {
             "t": "Flores",
             "a": [
-              "transfer|Transfer to Flores||Flores",
-              "alloggio|Hotel||Flores",
-              "attivita|Lake Petén Itzá||Flores"
+              "attivita|Xunantunich||San Ignacio",
+              "transfer|Border and Flores|About 2.5 hours with the Benque Viejo border.|Flores",
+              "alloggio|Hotel in Flores||Flores"
             ]
           },
           {
@@ -1227,7 +1270,7 @@
           {
             "t": "Antigua",
             "a": [
-              "volo|Transfer to Antigua||Antigua",
+              "volo|Transfer to Antigua|Flores-Guatemala City flight (1 hour) and 1 hour to Antigua.|Antigua",
               "alloggio|Hotel||Antigua",
               "attivita|Antigua||Antigua"
             ]
@@ -1247,7 +1290,7 @@
           {
             "t": "Atitlán",
             "a": [
-              "transfer|Transfer to Atitlán||Atitlán",
+              "transfer|Transfer to Atitlán|About 2.5-3 hours.|Atitlán",
               "alloggio|Hotel on the lake||Atitlán",
               "attivita|The lake||Atitlán"
             ]
@@ -1261,10 +1304,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 3.5-4 hours to Guatemala City airport.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Three borders (Mexico, Belize, Guatemala): exit fees paid in cash, to be checked.",
+          "Dry season November-April; afternoon rain from May to October. Holy Week in Antigua needs bookings well ahead."
         ]
       },
       {
@@ -1276,8 +1323,8 @@
           {
             "t": "Arrival in Guatemala City",
             "a": [
-              "volo|Flight to Guatemala City||",
-              "transfer|Transfer to the hotel||Guatemala City",
+              "volo|Flight to Guatemala City|Flight with a connection; return from Belize City (open jaw, usually via the United States with an ESTA).|",
+              "transfer|Transfer to Antigua|About 1 hour from the airport.|Antigua",
               "alloggio|Hotel in Antigua||Guatemala City",
               "attivita|Antigua||Guatemala City"
             ]
@@ -1297,7 +1344,7 @@
           {
             "t": "Atitlán",
             "a": [
-              "transfer|Transfer to Atitlán||Atitlán",
+              "transfer|Transfer to Atitlán|About 2.5-3 hours.|Atitlán",
               "alloggio|Hotel on the lake||Atitlán",
               "attivita|The lake||Atitlán"
             ]
@@ -1317,7 +1364,7 @@
           {
             "t": "Flores",
             "a": [
-              "volo|Transfer to Flores||Flores",
+              "volo|Transfer to Flores|About 3 hours to Guatemala City airport and a 1-hour flight.|Flores",
               "alloggio|Hotel||Flores",
               "attivita|The lake||Flores"
             ]
@@ -1331,7 +1378,7 @@
           {
             "t": "Caye Caulker",
             "a": [
-              "traghetto|Transfer to Caye Caulker||Caye Caulker",
+              "traghetto|Transfer to Caye Caulker|About 5 hours by bus with the border to Belize City, then a 45-minute water taxi: a travel day.|Caye Caulker",
               "alloggio|Beachfront hotel||Caye Caulker",
               "attivita|Via Belize City||Caye Caulker"
             ]
@@ -1351,10 +1398,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Water taxi to Belize City and a flight with a connection.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Dry season November-April; afternoon rain from May to October. Holy Week in Antigua needs bookings well ahead.",
+          "Belize: best sea from February to May; hurricanes possible from August to October."
         ]
       }
     ],
@@ -1428,8 +1479,8 @@
           {
             "t": "Arrival in San Ignacio",
             "a": [
-              "volo|Flight to Belize City||",
-              "transfer|Transfer to the hotel||San Ignacio",
+              "volo|Flight to Belize City|Flight with a connection in the United States or Mexico.|",
+              "transfer|Transfer to the hotel|About 2 hours from Belize City airport.|San Ignacio",
               "alloggio|Jungle lodge||San Ignacio",
               "attivita|San Ignacio||San Ignacio"
             ]
@@ -1449,7 +1500,7 @@
           {
             "t": "Caye Caulker",
             "a": [
-              "traghetto|Transfer to Caye Caulker||Caye Caulker",
+              "traghetto|Transfer to Caye Caulker|About 2 hours to Belize City, then a 45-minute water taxi.|Caye Caulker",
               "alloggio|Beachfront hotel||Caye Caulker",
               "attivita|Go slow||Caye Caulker"
             ]
@@ -1463,7 +1514,7 @@
           {
             "t": "Caye Caulker",
             "a": [
-              "attivita|Blue Hole by boat or by air||Caye Caulker"
+              "attivita|Blue Hole by boat or plane|By boat about 2 hours each way, a full day; the scenic flight takes about 1 hour.|Caye Caulker"
             ]
           },
           {
@@ -1481,10 +1532,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Water taxi to Belize City (or a 15-minute flight from the island airstrip) and a flight with a connection.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Belize: best sea from February to May; hurricanes possible from August to October. No direct flights from Italy: usually via the United States (ESTA needed)."
         ]
       },
       {
@@ -1496,7 +1550,7 @@
           {
             "t": "Arrival on Ambergris Caye",
             "a": [
-              "volo|Flight to Belize City and domestic flight||",
+              "volo|Flight to Belize City and domestic flight|Flight with a connection to Belize City, then a 15-20 minute domestic flight to San Pedro.|",
               "transfer|Transfer to the hotel||Ambergris Caye",
               "alloggio|Resort in San Pedro||Ambergris Caye",
               "attivita|Beach||Ambergris Caye"
@@ -1511,7 +1565,7 @@
           {
             "t": "Ambergris",
             "a": [
-              "traghetto|Great Blue Hole and Lighthouse Reef||Blue Hole"
+              "traghetto|Great Blue Hole and Lighthouse Reef|About 2-2.5 hours by boat each way; the Blue Hole dive goes to 40 m, advanced divers only.|Blue Hole"
             ]
           },
           {
@@ -1545,6 +1599,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Belize: best sea from February to May; hurricanes possible from August to October. No direct flights from Italy: usually via the United States (ESTA needed).",
+          "No flying within 24 hours of the last dive: no diving on the last day."
         ]
       },
       {
@@ -1556,7 +1614,7 @@
           {
             "t": "Arrival in Cancún",
             "a": [
-              "volo|Flight to Cancún||",
+              "volo|Flight to Cancún|Direct flights to Cancún about 11 hours; return from Belize City (open jaw).|",
               "transfer|Transfer to the hotel||Cancún",
               "alloggio|Hotel||Cancún"
             ]
@@ -1564,7 +1622,7 @@
           {
             "t": "Tulum",
             "a": [
-              "transfer|Transfer to Tulum||Tulum",
+              "transfer|Transfer to Tulum|About 1.5-2 hours.|Tulum",
               "alloggio|Hotel||Tulum",
               "attivita|Ruins by the sea||Tulum"
             ]
@@ -1584,7 +1642,7 @@
           {
             "t": "Bacalar",
             "a": [
-              "transfer|Transfer to Bacalar||Bacalar",
+              "transfer|Transfer to Bacalar|About 2.5 hours.|Bacalar",
               "alloggio|Hotel on the lagoon||Bacalar",
               "attivita|Lagoon of seven colours||Bacalar"
             ]
@@ -1592,7 +1650,7 @@
           {
             "t": "San Ignacio",
             "a": [
-              "transfer|Transfer to San Ignacio||San Ignacio",
+              "transfer|Transfer to San Ignacio|About 4 hours with the Chetumal border.|San Ignacio",
               "alloggio|Jungle lodge||San Ignacio",
               "attivita|Border crossing||San Ignacio"
             ]
@@ -1612,7 +1670,7 @@
           {
             "t": "Caye Caulker",
             "a": [
-              "traghetto|Transfer to Caye Caulker||Caye Caulker",
+              "traghetto|Transfer to Caye Caulker|About 2 hours to Belize City, then a 45-minute water taxi.|Caye Caulker",
               "alloggio|Hotel||Caye Caulker",
               "attivita|Sea||Caye Caulker"
             ]
@@ -1632,10 +1690,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Water taxi and a flight with a connection from Belize City.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Belize: best sea from February to May; hurricanes possible from August to October. No direct flights from Italy: usually via the United States (ESTA needed).",
+          "Mexico-Belize border: Mexican exit fee if not included in the ticket, to be checked."
         ]
       }
     ],
@@ -1702,7 +1764,7 @@
           {
             "t": "Copán",
             "a": [
-              "transfer|Transfer to Copán||Copán",
+              "transfer|Transfer to Copán|About 3-3.5 hours.|Copán",
               "alloggio|Hotel in Copán Ruinas||Copán",
               "attivita|The town||Copán"
             ]
@@ -1717,7 +1779,7 @@
           {
             "t": "Roatán",
             "a": [
-              "volo|Transfer to Roatán||Roatán",
+              "volo|Transfer to Roatán|About 3.5 hours back to San Pedro Sula, then a 40-minute flight; alternatively La Ceiba and the ferry.|Roatán",
               "alloggio|Resort in West Bay||Roatán",
               "attivita|Beach||Roatán"
             ]
@@ -1743,10 +1805,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Flight from Roatán, usually via the United States.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Honduras: check the Italian travel advice, especially for San Pedro Sula and the cities; the Bay Islands are quieter. Flights from Europe via the United States or Madrid.",
+          "Dry season from November to April; afternoon rain from May to October."
         ]
       },
       {
@@ -1758,7 +1824,7 @@
           {
             "t": "Arrival in La Ceiba",
             "a": [
-              "volo|Flight to San Pedro Sula and transfer||",
+              "volo|Flight to San Pedro Sula and transfer|Flight with a connection to San Pedro Sula, then about 3 hours to La Ceiba.|",
               "transfer|Transfer to the hotel||La Ceiba",
               "alloggio|Hotel in La Ceiba||La Ceiba"
             ]
@@ -1766,7 +1832,7 @@
           {
             "t": "Pico Bonito",
             "a": [
-              "transfer|Transfer to Pico Bonito||Pico Bonito",
+              "transfer|Transfer to Pico Bonito|About 30 minutes.|Pico Bonito",
               "alloggio|Lodge in the forest||Pico Bonito",
               "attivita|River||Pico Bonito"
             ]
@@ -1780,7 +1846,7 @@
           {
             "t": "Utila",
             "a": [
-              "traghetto|Transfer to Utila||Utila",
+              "traghetto|Transfer to Utila|Ferry of about 1 hour from La Ceiba.|Utila",
               "alloggio|Hotel on Utila||Utila",
               "attivita|The divers' island||Utila"
             ]
@@ -1788,7 +1854,7 @@
           {
             "t": "Utila",
             "a": [
-              "attivita|Whale sharks (seasonal)||Utila"
+              "attivita|Whale sharks (seasonal)|Sightings possible all year but not guaranteed.|Utila"
             ]
           },
           {
@@ -1812,10 +1878,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Dawn ferry, about 3 hours to San Pedro Sula and the flight: leave a margin.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Honduras: check the Italian travel advice, especially for San Pedro Sula and the cities; the Bay Islands are quieter. Flights from Europe via the United States or Madrid.",
+          "Dry season from November to April; afternoon rain from May to October."
         ]
       },
       {
@@ -1827,7 +1897,7 @@
           {
             "t": "Arrival in Roatán",
             "a": [
-              "volo|Flight to Roatán||",
+              "volo|Flight to Roatán|Flight with a connection in the United States or via San Pedro Sula.|",
               "transfer|Transfer to the hotel||Roatán",
               "alloggio|Resort in West Bay||Roatán",
               "attivita|Beach||Roatán"
@@ -1876,6 +1946,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Honduras: check the Italian travel advice, especially for San Pedro Sula and the cities; the Bay Islands are quieter. Flights from Europe via the United States or Madrid.",
+          "No flying within 24 hours of the last dive."
         ]
       }
     ],
@@ -1944,7 +2018,7 @@
           {
             "t": "Arrival in San Salvador",
             "a": [
-              "volo|Flight to San Salvador||",
+              "volo|Flight to San Salvador|Flight with a connection (Madrid or the United States).|",
               "transfer|Transfer to the hotel||San Salvador",
               "alloggio|Hotel||San Salvador"
             ]
@@ -1952,7 +2026,7 @@
           {
             "t": "Ruta de las Flores",
             "a": [
-              "transfer|Transfer to the Ruta de las Flores||Ruta de las Flores",
+              "transfer|Transfer to the Ruta de las Flores|About 1.5-2 hours.|Ruta de las Flores",
               "alloggio|Hotel in Juayúa||Ruta de las Flores",
               "attivita|Colourful villages||Ruta de las Flores"
             ]
@@ -1960,13 +2034,13 @@
           {
             "t": "Ruta de las Flores",
             "a": [
-              "attivita|Waterfalls and the food festival||Juayúa"
+              "attivita|Waterfalls and the food festival|Juayúa food festival at weekends.|Juayúa"
             ]
           },
           {
             "t": "Santa Ana",
             "a": [
-              "transfer|Transfer to Santa Ana||Santa Ana",
+              "transfer|Transfer to Santa Ana|About 1 hour; volcano climb with a guide, about 2 hours' walk, morning start.|Santa Ana",
               "alloggio|Hotel||Santa Ana",
               "attivita|Santa Ana volcano||Santa Ana"
             ]
@@ -1974,7 +2048,7 @@
           {
             "t": "El Tunco",
             "a": [
-              "transfer|Transfer to El Tunco||El Tunco",
+              "transfer|Transfer to El Tunco|About 1.5-2 hours.|El Tunco",
               "alloggio|Beachfront hotel||El Tunco",
               "attivita|Surfing||El Tunco"
             ]
@@ -1994,10 +2068,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|The airport is 30-40 minutes from the coast.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Check the Italian travel advice before confirming. Best surf waves from March to October.",
+          "Dry season from November to April; afternoon rain from May to October."
         ]
       },
       {
@@ -2017,7 +2095,7 @@
           {
             "t": "El Tunco",
             "a": [
-              "transfer|Transfer to El Tunco||El Tunco",
+              "transfer|Transfer to El Tunco|About 40 minutes from the airport.|El Tunco",
               "alloggio|Surf hotel||El Tunco",
               "attivita|Beach||El Tunco"
             ]
@@ -2037,7 +2115,7 @@
           {
             "t": "El Zonte",
             "a": [
-              "transfer|Transfer to El Zonte||El Zonte",
+              "transfer|Transfer to El Zonte|About 15 minutes: you can also stay in the same hotel.|El Zonte",
               "alloggio|Hotel||El Zonte",
               "attivita|Bitcoin Beach||El Zonte"
             ]
@@ -2061,6 +2139,9 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Check the Italian travel advice before confirming. Best surf waves from March to October."
         ]
       },
       {
@@ -2073,7 +2154,7 @@
             "t": "Arrival in Guatemala City",
             "a": [
               "volo|Flight to Guatemala City||",
-              "transfer|Transfer to the hotel||Guatemala City",
+              "transfer|Transfer to the hotel|About 1 hour to Antigua; return from San Salvador (open jaw).|Guatemala City",
               "alloggio|Hotel in Antigua||Guatemala City",
               "attivita|Antigua||Guatemala City"
             ]
@@ -2093,7 +2174,7 @@
           {
             "t": "Atitlán",
             "a": [
-              "transfer|Transfer to Atitlán||Atitlán",
+              "transfer|Transfer to Atitlán|About 2.5-3 hours.|Atitlán",
               "alloggio|Hotel||Atitlán",
               "attivita|The lake||Atitlán"
             ]
@@ -2107,7 +2188,7 @@
           {
             "t": "Ruta de las Flores",
             "a": [
-              "transfer|Transfer to the Ruta de las Flores||Ruta de las Flores",
+              "transfer|Transfer to the Ruta de las Flores|A long day: about 5-6 hours with the border.|Ruta de las Flores",
               "alloggio|Hotel||Ruta de las Flores",
               "attivita|Border crossing||Ruta de las Flores"
             ]
@@ -2121,7 +2202,7 @@
           {
             "t": "El Tunco",
             "a": [
-              "transfer|Transfer to El Tunco||El Tunco",
+              "transfer|Transfer to El Tunco|About 1.5-2 hours.|El Tunco",
               "alloggio|Hotel||El Tunco",
               "attivita|Surfing||El Tunco"
             ]
@@ -2145,6 +2226,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Check the Italian travel advice before confirming. Best surf waves from March to October.",
+          "Dry season from November to April; afternoon rain from May to October."
         ]
       }
     ],
@@ -2225,7 +2310,7 @@
             "t": "Arrival in Granada",
             "a": [
               "volo|Flight to Managua||",
-              "transfer|Transfer to the hotel||Granada",
+              "transfer|Transfer to the hotel|About 45 minutes from Managua.|Granada",
               "alloggio|Colonial hotel in Granada||Granada",
               "attivita|Granada||Granada"
             ]
@@ -2245,7 +2330,7 @@
           {
             "t": "Ometepe",
             "a": [
-              "traghetto|Transfer to Ometepe||Ometepe",
+              "traghetto|Transfer to Ometepe|About 1.5 hours to San Jorge, then a 1-hour ferry.|Ometepe",
               "alloggio|Island hotel||Ometepe",
               "attivita|The island with two volcanoes||Ometepe"
             ]
@@ -2259,7 +2344,7 @@
           {
             "t": "San Juan del Sur",
             "a": [
-              "transfer|Transfer to San Juan del Sur||San Juan del Sur",
+              "transfer|Transfer to San Juan del Sur|Ferry and about 40 minutes by road.|San Juan del Sur",
               "alloggio|Hotel||San Juan del Sur",
               "attivita|Beach||San Juan del Sur"
             ]
@@ -2273,7 +2358,7 @@
           {
             "t": "León",
             "a": [
-              "transfer|Transfer to León||León",
+              "transfer|Transfer to León|About 3.5 hours.|León",
               "alloggio|Hotel||León",
               "attivita|Cathedral||León"
             ]
@@ -2287,10 +2372,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 1.5-2 hours to Managua airport.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Nicaragua: check the Italian travel advice and entry rules, which have changed several times in recent years.",
+          "Dry season from November to April; afternoon rain from May to October."
         ]
       },
       {
@@ -2310,7 +2399,7 @@
           {
             "t": "Granada",
             "a": [
-              "transfer|Transfer to Granada||Granada",
+              "transfer|Transfer to Granada|About 45 minutes.|Granada",
               "alloggio|Hotel||Granada",
               "attivita|Colonial city||Granada"
             ]
@@ -2324,7 +2413,7 @@
           {
             "t": "Corn Islands",
             "a": [
-              "volo|Transfer to the Corn Islands||Corn Islands",
+              "volo|Transfer to the Corn Islands|Flight to Big Corn about 1h15, small planes.|Corn Islands",
               "alloggio|Hotel||Corn Islands",
               "attivita|Big Corn||Corn Islands"
             ]
@@ -2332,7 +2421,7 @@
           {
             "t": "Little Corn",
             "a": [
-              "traghetto|Transfer to Little Corn||Little Corn",
+              "traghetto|Transfer to Little Corn|Panga of 30-45 minutes, often in rough sea.|Little Corn",
               "alloggio|Hotel||Little Corn",
               "attivita|Little Corn||Little Corn"
             ]
@@ -2358,10 +2447,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Panga, flight to Managua and the international flight the same day: better a night in Managua or Granada first.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Nicaragua: check the Italian travel advice and entry rules, which have changed several times in recent years.",
+          "Dry season from November to April; afternoon rain from May to October."
         ]
       },
       {
@@ -2373,7 +2466,7 @@
           {
             "t": "Arrival in San José",
             "a": [
-              "volo|Flight to San José||",
+              "volo|Flight to San José|Arrive in San José; return from Managua or Liberia (Costa Rica).|",
               "transfer|Transfer to the hotel||San José",
               "alloggio|Hotel||San José"
             ]
@@ -2381,7 +2474,7 @@
           {
             "t": "Arenal",
             "a": [
-              "transfer|Transfer to Arenal||Arenal",
+              "transfer|Transfer to Arenal|About 3 hours.|Arenal",
               "alloggio|Hotel||Arenal",
               "attivita|Hot springs||Arenal"
             ]
@@ -2395,7 +2488,7 @@
           {
             "t": "Granada",
             "a": [
-              "transfer|Transfer to Granada||Granada",
+              "transfer|Transfer to Granada|A long day: about 5-6 hours with the Peñas Blancas border.|Granada",
               "alloggio|Hotel||Granada",
               "attivita|Peñas Blancas border crossing||Granada"
             ]
@@ -2415,7 +2508,7 @@
           {
             "t": "Ometepe",
             "a": [
-              "traghetto|Transfer to Ometepe||Ometepe",
+              "traghetto|Transfer to Ometepe|About 1.5 hours to San Jorge, then a 1-hour ferry.|Ometepe",
               "alloggio|Hotel||Ometepe",
               "attivita|Volcanoes||Ometepe"
             ]
@@ -2429,7 +2522,7 @@
           {
             "t": "San Juan del Sur",
             "a": [
-              "transfer|Transfer to San Juan del Sur||San Juan del Sur",
+              "transfer|Transfer to San Juan del Sur|Ferry and about 40 minutes by road.|San Juan del Sur",
               "alloggio|Hotel||San Juan del Sur",
               "attivita|Beach||San Juan del Sur"
             ]
@@ -2449,10 +2542,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 2.5 hours to Managua, or about 2 hours plus the border to Liberia.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Nicaragua: check the Italian travel advice and entry rules, which have changed several times in recent years.",
+          "Dry season from November to April; afternoon rain from May to October."
         ]
       }
     ],
@@ -2525,7 +2622,7 @@
           {
             "t": "Arrival in Buenos Aires",
             "a": [
-              "volo|Flight to Buenos Aires||",
+              "volo|Flight to Buenos Aires|Overnight flight from Italy, about 13 hours: arriving in the morning. Return from Montevideo (open jaw).|",
               "transfer|Transfer to the hotel||Buenos Aires",
               "alloggio|Hotel in Palermo||Buenos Aires",
               "attivita|Plaza de Mayo||Buenos Aires"
@@ -2546,7 +2643,7 @@
           {
             "t": "Colonia",
             "a": [
-              "traghetto|Transfer to Colonia||Colonia",
+              "traghetto|Transfer to Colonia|Fast ferry of about 1h15 from Buenos Aires port.|Colonia",
               "alloggio|Hotel||Colonia",
               "attivita|UNESCO-listed Barrio Histórico||Colonia"
             ]
@@ -2554,7 +2651,7 @@
           {
             "t": "Montevideo",
             "a": [
-              "transfer|Transfer to Montevideo||Montevideo",
+              "transfer|Transfer to Montevideo|About 2.5 hours.|Montevideo",
               "alloggio|Hotel||Montevideo",
               "attivita|Ciudad Vieja and the Mercado del Puerto||Montevideo"
             ]
@@ -2568,7 +2665,7 @@
           {
             "t": "Punta del Este",
             "a": [
-              "transfer|Transfer to Punta del Este||Punta del Este",
+              "transfer|Transfer to Punta del Este|About 2 hours.|Punta del Este",
               "alloggio|Hotel||Punta del Este",
               "attivita|La Mano||Punta del Este"
             ]
@@ -2582,10 +2679,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 1.5 hours to Montevideo airport.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Southern summer December-March is beach season; in January Punta del Este is crowded and expensive, from April to November many coastal places close."
         ]
       },
       {
@@ -2597,7 +2697,7 @@
           {
             "t": "Arrival in Montevideo",
             "a": [
-              "volo|Flight to Montevideo||",
+              "volo|Flight to Montevideo|Designed as an extension of a trip to Argentina, or a flight with a connection to Montevideo.|",
               "transfer|Transfer to the hotel||Montevideo",
               "alloggio|Hotel||Montevideo",
               "attivita|Ciudad Vieja||Montevideo"
@@ -2612,7 +2712,7 @@
           {
             "t": "Carmelo",
             "a": [
-              "transfer|Transfer to Carmelo||Carmelo",
+              "transfer|Transfer to Carmelo|About 3 hours.|Carmelo",
               "alloggio|Hotel among the vineyards||Carmelo",
               "attivita|Vineyards||Carmelo"
             ]
@@ -2626,7 +2726,7 @@
           {
             "t": "Colonia",
             "a": [
-              "transfer|Transfer to Colonia||Colonia",
+              "transfer|Transfer to Colonia|About 1 hour.|Colonia",
               "alloggio|Hotel||Colonia",
               "attivita|Barrio Histórico||Colonia"
             ]
@@ -2634,10 +2734,14 @@
           {
             "t": "Departure",
             "a": [
-              "traghetto|Ferry to Buenos Aires||",
+              "traghetto|Ferry to Buenos Aires|Ferry to Buenos Aires about 1h15, then about 1 hour to Ezeiza: evening flight.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Grape harvest in February-March; wineries are visited by appointment.",
+          "Southern summer December-March is beach season; in January Punta del Este is crowded and expensive, from April to November many coastal places close."
         ]
       },
       {
@@ -2664,7 +2768,7 @@
           {
             "t": "Punta del Este",
             "a": [
-              "transfer|Transfer to Punta del Este||Punta del Este",
+              "transfer|Transfer to Punta del Este|About 2 hours.|Punta del Este",
               "alloggio|Hotel||Punta del Este",
               "attivita|La Mano||Punta del Este"
             ]
@@ -2678,13 +2782,13 @@
           {
             "t": "Punta del Este",
             "a": [
-              "attivita|Isla de Lobos||Punta del Este"
+              "attivita|Isla de Lobos|Boat to Isla de Lobos from the port, about 2 hours in all.|Punta del Este"
             ]
           },
           {
             "t": "José Ignacio",
             "a": [
-              "transfer|Transfer to José Ignacio||José Ignacio",
+              "transfer|Transfer to José Ignacio|About 40 minutes.|José Ignacio",
               "alloggio|Posada||José Ignacio",
               "attivita|Lighthouse||José Ignacio"
             ]
@@ -2692,7 +2796,7 @@
           {
             "t": "Cabo Polonio",
             "a": [
-              "transfer|Transfer to Cabo Polonio||Cabo Polonio",
+              "transfer|Transfer to Cabo Polonio|About 2 hours to the park entrance, then a 4x4 truck over the dunes (no private cars).|Cabo Polonio",
               "alloggio|Posada without electricity||Cabo Polonio",
               "attivita|Sea lions and dunes||Cabo Polonio"
             ]
@@ -2700,10 +2804,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 3.5-4 hours to Montevideo airport.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Southern summer December-March is beach season; in January Punta del Este is crowded and expensive, from April to November many coastal places close.",
+          "Cabo Polonio has no mains electricity: simple posadas, explain this to the client."
         ]
       }
     ],
@@ -2770,7 +2878,7 @@
           {
             "t": "Arrival in Iguazú",
             "a": [
-              "volo|Flight to Iguazú||",
+              "volo|Flight to Iguazú|Flight with a connection to Iguazú (Argentine or Brazilian side); also designed as an extension of a trip to Argentina.|",
               "transfer|Transfer to the hotel||Iguazú",
               "alloggio|Hotel||Iguazú",
               "attivita|Argentine side||Iguazú"
@@ -2785,7 +2893,7 @@
           {
             "t": "Encarnación",
             "a": [
-              "transfer|Transfer to Encarnación||Encarnación",
+              "transfer|Transfer to Encarnación|About 4-5 hours with the Posadas-Encarnación border.|Encarnación",
               "alloggio|Hotel||Encarnación",
               "attivita|UNESCO-listed Jesuit missions of Trinidad and Jesús||Encarnación"
             ]
@@ -2799,7 +2907,7 @@
           {
             "t": "Asunción",
             "a": [
-              "transfer|Transfer to Asunción||Asunción",
+              "transfer|Transfer to Asunción|A long day: about 5 hours (370 km).|Asunción",
               "alloggio|Hotel||Asunción",
               "attivita|Historic centre||Asunción"
             ]
@@ -2807,10 +2915,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Flights to Europe via Madrid or São Paulo.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Very hot climate from November to March, especially in the Chaco; best period May-September."
         ]
       },
       {
@@ -2837,7 +2948,7 @@
           {
             "t": "Chaco",
             "a": [
-              "transfer|Transfer to the Chaco||Chaco",
+              "transfer|Transfer to the Chaco|About 6-7 hours on the Trans-Chaco road to the Mennonite colonies.|Chaco",
               "alloggio|Estancia in the Chaco||Chaco",
               "attivita|Mennonite colonies||Chaco"
             ]
@@ -2851,7 +2962,7 @@
           {
             "t": "Chaco",
             "a": [
-              "attivita|Defensores del Chaco National Park||Chaco"
+              "attivita|Private reserve near the colonies|Defensores del Chaco park is many hours away on dirt tracks and needs a dedicated expedition.|Chaco"
             ]
           },
           {
@@ -2863,10 +2974,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 6-7 hours to Asunción airport: dawn departure and an evening flight.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Very hot climate from November to March, especially in the Chaco; best period May-September.",
+          "Chaco roads become impassable after rain."
         ]
       },
       {
@@ -2893,7 +3008,7 @@
           {
             "t": "Asunción",
             "a": [
-              "transfer|Transfer to Asunción||Asunción",
+              "transfer|Transfer to Asunción|About 5-6 hours via Ciudad del Este, with the border.|Asunción",
               "alloggio|Hotel||Asunción",
               "attivita|The city||Asunción"
             ]
@@ -2901,7 +3016,7 @@
           {
             "t": "Pantanal",
             "a": [
-              "volo|Transfer to the Pantanal||Pantanal",
+              "volo|Transfer to the Pantanal|Flight to Campo Grande with a connection (usually São Paulo) and 3-4 hours by road: a travel day.|Pantanal",
               "alloggio|Fazenda||Pantanal",
               "attivita|Pantanal||Pantanal"
             ]
@@ -2909,7 +3024,7 @@
           {
             "t": "Pantanal",
             "a": [
-              "attivita|Jaguars||Pantanal"
+              "attivita|Boat and horseback safari||Pantanal"
             ]
           },
           {
@@ -2933,10 +3048,15 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 3-4 hours to Campo Grande and a flight with a connection.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Simpler to combine Iguazú and the Pantanal from Foz do Iguaçu, without Asunción.",
+          "The Pantanal is dry and full of wildlife from July to October; for jaguars you need the northern Pantanal.",
+          "Very hot climate from November to March, especially in the Chaco; best period May-September."
         ]
       }
     ],
@@ -3033,7 +3153,7 @@
           {
             "t": "Arrival in Georgetown",
             "a": [
-              "volo|Flight to Georgetown||",
+              "volo|Flight to Georgetown|Flight with a connection (United States, Caribbean or Brazil).|",
               "transfer|Transfer to the hotel||Georgetown",
               "alloggio|Hotel||Georgetown",
               "attivita|Stabroek Market||Georgetown"
@@ -3042,8 +3162,8 @@
           {
             "t": "Kaieteur and Iwokrama",
             "a": [
-              "volo|Flight over Kaieteur Falls||Kaieteur",
-              "transfer|Continue into the forest||Iwokrama",
+              "volo|Flight over Kaieteur Falls|Charter flight on a small plane, about 1 hour; only flies in good weather.|Kaieteur",
+              "transfer|Continue into the forest|Flight to the Annai or Fairview airstrip, then road to the lodge: to be arranged with the local partner.|Iwokrama",
               "alloggio|Lodge at Iwokrama||Iwokrama"
             ]
           },
@@ -3062,7 +3182,7 @@
           {
             "t": "Rupununi",
             "a": [
-              "transfer|Transfer to the Rupununi||Rupununi",
+              "transfer|Transfer to the Rupununi|About 3-4 hours on dirt tracks.|Rupununi",
               "alloggio|Savannah ranch||Rupununi",
               "attivita|Savannah||Rupununi"
             ]
@@ -3082,7 +3202,7 @@
           {
             "t": "Georgetown",
             "a": [
-              "volo|Transfer to Georgetown||Georgetown",
+              "volo|Transfer to Georgetown|Flight from Annai or Lethem, about 1.5 hours.|Georgetown",
               "alloggio|Hotel||Georgetown",
               "attivita|The city||Georgetown"
             ]
@@ -3094,6 +3214,9 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Two rainy seasons (May-August and December-January): the driest periods are September-November and February-April. Domestic flights on small planes with limited luggage (often 9-10 kg). Yellow fever vaccine to be checked."
         ]
       },
       {
@@ -3105,7 +3228,7 @@
           {
             "t": "Arrival in Georgetown",
             "a": [
-              "volo|Flight to Georgetown||",
+              "volo|Flight to Georgetown|Flight with a connection; return from Paramaribo (open jaw, direct flights to Amsterdam).|",
               "transfer|Transfer to the hotel||Georgetown",
               "alloggio|Hotel||Georgetown",
               "attivita|The city||Georgetown"
@@ -3114,14 +3237,14 @@
           {
             "t": "Kaieteur",
             "a": [
-              "volo|Flight over Kaieteur||Kaieteur",
+              "volo|Flight over Kaieteur|Charter flight of about 1 hour, back to Georgetown the same day.|Kaieteur",
               "alloggio|Hotel||Georgetown"
             ]
           },
           {
             "t": "Rupununi",
             "a": [
-              "volo|Transfer to the Rupununi||Rupununi",
+              "volo|Transfer to the Rupununi|Flight to Annai or Lethem, about 1.5 hours.|Rupununi",
               "alloggio|Ranch||Rupununi",
               "attivita|Savannah||Rupununi"
             ]
@@ -3141,7 +3264,7 @@
           {
             "t": "Paramaribo",
             "a": [
-              "volo|Transfer to Paramaribo||Paramaribo",
+              "volo|Transfer to Paramaribo|Back to Georgetown and a flight to Paramaribo (about 1 hour): a travel day. Overland it is 8-9 hours with the Corentyne ferry.|Paramaribo",
               "alloggio|Hotel||Paramaribo",
               "attivita|UNESCO-listed centre||Paramaribo"
             ]
@@ -3161,7 +3284,7 @@
           {
             "t": "Brownsberg",
             "a": [
-              "transfer|Transfer to Brownsberg||Brownsberg",
+              "transfer|Transfer to Brownsberg|About 2-2.5 hours.|Brownsberg",
               "alloggio|Lodge||Brownsberg",
               "attivita|Forest||Brownsberg"
             ]
@@ -3179,6 +3302,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Two rainy seasons (May-August and December-January): the driest periods are September-November and February-April. Domestic flights on small planes with limited luggage (often 9-10 kg). Yellow fever vaccine to be checked.",
+          "Dry seasons August-November and February-April. Direct flights from Amsterdam. Check Suriname's visa or tourist card; yellow fever vaccine recommended for the interior."
         ]
       },
       {
@@ -3199,7 +3326,7 @@
           {
             "t": "Kaieteur",
             "a": [
-              "attivita|Flight over Kaieteur Falls||Kaieteur"
+              "attivita|Flight to Kaieteur Falls|Charter flight of about 1 hour each way; only flies in good weather with a minimum of passengers: keep day 3 as a back-up.|Kaieteur"
             ]
           },
           {
@@ -3215,6 +3342,9 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Two rainy seasons (May-August and December-January): the driest periods are September-November and February-April. Domestic flights on small planes with limited luggage (often 9-10 kg). Yellow fever vaccine to be checked."
         ]
       }
     ],
@@ -3273,7 +3403,7 @@
           {
             "t": "Arrival in Paramaribo",
             "a": [
-              "volo|Flight to Paramaribo||",
+              "volo|Flight to Paramaribo|Direct flights from Amsterdam, about 9 hours.|",
               "transfer|Transfer to the hotel||Paramaribo",
               "alloggio|Hotel||Paramaribo",
               "attivita|UNESCO-listed centre||Paramaribo"
@@ -3294,7 +3424,7 @@
           {
             "t": "Commewijne",
             "a": [
-              "transfer|Transfer to Commewijne||Commewijne",
+              "transfer|Transfer to Commewijne|About 30-45 minutes, across the Suriname river bridge.|Commewijne",
               "alloggio|Plantation hotel||Commewijne",
               "attivita|Dolphins||Commewijne"
             ]
@@ -3302,7 +3432,7 @@
           {
             "t": "The interior",
             "a": [
-              "volo|Transfer to the interior||Interior",
+              "volo|Transfer to the interior|Small plane (about 1 hour) or road to Atjoni and a boat: to be arranged with the lodge.|Interior",
               "alloggio|Lodge in the interior||Interior",
               "attivita|River||Interior"
             ]
@@ -3322,10 +3452,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Morning flight from the interior and an evening flight to Amsterdam.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Dry seasons August-November and February-April. Direct flights from Amsterdam. Check Suriname's visa or tourist card; yellow fever vaccine recommended for the interior."
         ]
       },
       {
@@ -3358,7 +3491,7 @@
           {
             "t": "Cayenne",
             "a": [
-              "transfer|Transfer to Cayenne||Cayenne",
+              "transfer|Transfer to Cayenne|About 2.5 hours to Albina, ferry across the Maroni and about 3 hours to Cayenne: a travel day with the border.|Cayenne",
               "alloggio|Hotel||Cayenne",
               "attivita|The city||Cayenne"
             ]
@@ -3372,7 +3505,7 @@
           {
             "t": "Kourou",
             "a": [
-              "transfer|Transfer to Kourou||Kourou",
+              "transfer|Transfer to Kourou|About 1 hour.|Kourou",
               "alloggio|Hotel||Kourou",
               "attivita|Space centre||Kourou"
             ]
@@ -3380,16 +3513,21 @@
           {
             "t": "Îles du Salut",
             "a": [
-              "traghetto|The Îles du Salut and the penal colony||Îles du Salut"
+              "traghetto|The Îles du Salut and the penal colony|Catamaran of about 1 hour from Kourou.|Îles du Salut"
             ]
           },
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Return from Cayenne (flights to Paris), about 1 hour from Kourou.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "French Guiana is France: euro and EU rules. Open jaw: arrive in Paramaribo, leave from Cayenne.",
+          "Kourou launches: space centre visits are booked in advance and change on launch days.",
+          "Dry seasons August-November and February-April. Direct flights from Amsterdam. Check Suriname's visa or tourist card; yellow fever vaccine recommended for the interior."
         ]
       },
       {
@@ -3416,7 +3554,7 @@
           {
             "t": "Brownsberg",
             "a": [
-              "transfer|Transfer to Brownsberg||Brownsberg",
+              "transfer|Transfer to Brownsberg|About 2-2.5 hours.|Brownsberg",
               "alloggio|Lodge||Brownsberg",
               "attivita|Monkeys||Brownsberg"
             ]
@@ -3424,7 +3562,7 @@
           {
             "t": "Brokopondo",
             "a": [
-              "transfer|Transfer to Brokopondo||Brokopondo",
+              "transfer|Transfer to Brokopondo|About 1 hour.|Brokopondo",
               "alloggio|Lodge||Brokopondo",
               "attivita|The lake||Brokopondo"
             ]
@@ -3432,7 +3570,7 @@
           {
             "t": "Danpaati",
             "a": [
-              "volo|Transfer to Danpaati||Danpaati",
+              "volo|Transfer to Danpaati|Road to Atjoni and about 1 hour by boat, or a small plane.|Danpaati",
               "alloggio|Riverside lodge||Danpaati",
               "attivita|Maroon villages||Danpaati"
             ]
@@ -3446,10 +3584,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Boat and about 4 hours by road to the airport: evening flight.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Dry seasons August-November and February-April. Direct flights from Amsterdam. Check Suriname's visa or tourist card; yellow fever vaccine recommended for the interior."
         ]
       }
     ],
