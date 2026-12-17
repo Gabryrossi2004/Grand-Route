@@ -170,8 +170,8 @@ export default function HotelsModal({ tripId, onClose }: { tripId: string; onClo
                             </span>
                           </button>
                           <div className="flex shrink-0 flex-wrap gap-1.5">
-                            <a href={option.url ?? siteSearchUrl(option.name, option.area || stay.location)} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                              {option.url ? t("hotelsSite") : t("hotelsFindSite")} <ExternalLink size={11} />
+                            <a href={siteSearchUrl(option.name)} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                              {t("hotelsFindSite")} <ExternalLink size={11} />
                             </a>
                             <a href={bookingSearchUrl(option, stay.location)} target="_blank" rel="noopener noreferrer" className={linkClass}>
                               {t("hotelsBooking")} <ExternalLink size={11} />
