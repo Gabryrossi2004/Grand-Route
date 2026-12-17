@@ -14,7 +14,6 @@ import {
   applyActivityPhotos,
   applyChecklist,
   applyDescriptions,
-  applyHotels,
   applySuggestions,
   proposeActivityPhotos,
   proposeChecklist,
@@ -28,6 +27,7 @@ import { thumbOf } from "@/lib/photoSrc";
 import { useTexts } from "@/components/I18nProvider";
 import { ZEFIRO_TRIP_TEXTS } from "./zefiroTrip.texts";
 import HotelPrefsForm from "@/components/HotelPrefsForm";
+import HotelNoteView from "@/components/HotelNoteView";
 import { EMPTY_HOTEL_PREFS, type HotelPrefs } from "@/lib/hotelPrefs";
 
 type Tool = "describe" | "checklist" | "suggest" | "photos" | "hotels" | null;
@@ -341,22 +341,8 @@ function HotelsModal({ tripId, onClose }: { tripId: string; onClose: () => void 
     try {
       const r = await proposeHotels(tripId, prefs);
       if ("error" in r) setError(r.error);
-      else setNote(r.note);
-    } catch {
-      setError(t("connectionLost"));
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function save() {
-    if (!note) return;
-    setBusy(true);
-    setError(null);
-    try {
-      const r = await applyHotels(tripId, note);
-      if ("error" in r) setError(r.error);
       else {
+        setNote(r.note);
         setSaved(true);
         router.refresh();
       }
@@ -372,23 +358,10 @@ function HotelsModal({ tripId, onClose }: { tripId: string; onClose: () => void 
       {saved ? (
         <div className="flex flex-col gap-4">
           <p className="text-sm text-slate-700">{t("hotelsSaved")}</p>
+          {note && <div className="max-h-[55vh] overflow-y-auto"><HotelNoteView lines={note.split("\n")} /></div>}
           <div className="flex justify-end">
             <button type="button" onClick={onClose} className={btnPrimary}>
               {t("close")}
-            </button>
-          </div>
-        </div>
-      ) : note ? (
-        <div className="flex flex-col gap-3">
-          <p className="-mt-2 text-sm text-slate-500">{t("hotelsReview")}</p>
-          <pre className="max-h-[50vh] overflow-y-auto whitespace-pre-wrap rounded-lg border border-slate-200 bg-white p-3 font-sans text-sm text-slate-800">{note}</pre>
-          {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
-          <div className="flex items-center justify-between gap-2">
-            <button type="button" onClick={() => setNote(null)} disabled={busy} className={btnGhost}>
-              {t("back")}
-            </button>
-            <button type="button" onClick={save} disabled={busy} className={btnPrimary}>
-              {busy ? t("oneMoment") : t("hotelsSave")}
             </button>
           </div>
         </div>
