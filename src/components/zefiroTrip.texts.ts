@@ -73,7 +73,7 @@ export const ZEFIRO_TRIP_TEXTS = defineTexts({
   hotelsSearch: { it: "Cerca le strutture", en: "Find places to stay" },
   hotelsReview: { it: "Ecco cosa ho trovato. Se lo salvi, finisce nelle note di Zefiro del viaggio (sostituisce una ricerca precedente).", en: "Here is what I found. If you save it, it goes into the trip's Zefiro notes (replacing any earlier search)." },
   hotelsSave: { it: "Salva nelle note", en: "Save to the notes" },
-  hotelsSaved: { it: "Fatto: le strutture sono nelle note di Zefiro, in alto nella pagina del viaggio.", en: "Done: the places are in the Zefiro notes, at the top of the trip page." },
+  hotelsSaved: { it: "Fatto: ho salvato le strutture nelle note di Zefiro, in alto nella pagina del viaggio (le puoi nascondere con la X). Ecco cosa ho trovato:", en: "Done: I saved the places in the Zefiro notes, at the top of the trip page (you can hide them with the X). Here is what I found:" },
   checklistTitle: { it: "Checklist del viaggio", en: "Trip checklist" },
   checkDoneOne: { it: "Fatto: 1 voce aggiunta ai promemoria del viaggio.", en: "Done: 1 item added to the trip reminders." },
   checkDoneMany: { it: "Fatto: {n} voci aggiunte ai promemoria del viaggio.", en: "Done: {n} items added to the trip reminders." },

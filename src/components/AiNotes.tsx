@@ -8,6 +8,8 @@ import { ASSISTANT_NAME } from "@/lib/assistant";
 import AssistantIcon from "@/components/AssistantIcon";
 import { useTexts } from "@/components/I18nProvider";
 import { TRIP_FORMS_TEXTS } from "@/components/tripForms.texts";
+import HotelNoteView from "@/components/HotelNoteView";
+import { isHotelNoteLine } from "@/lib/hotelNote";
 
 // Note lasciate dall'AI dopo la generazione dell'itinerario (ipotesi fatte,
 // dubbi, tragitti da verificare). Si leggono e poi si nascondono.
@@ -17,10 +19,16 @@ export default function AiNotes({ tripId, notes }: { tripId: string; notes: stri
   const router = useRouter();
   if (hidden) return null;
 
-  const lines = notes
-    .split("\n")
-    .map((line) => line.replace(/^•\s*/, "").trim())
-    .filter(Boolean);
+  // Ogni nota inizia con «• »; il blocco delle strutture occupa più righe e si impagina a parte.
+  const items: ({ kind: "text"; text: string } | { kind: "hotels"; lines: string[] })[] = [];
+  for (const raw of notes.split("\n")) {
+    if (!raw.trim()) continue;
+    const last = items[items.length - 1];
+    if (raw.startsWith("• ") || !last) {
+      items.push(isHotelNoteLine(raw) ? { kind: "hotels", lines: [raw] } : { kind: "text", text: raw.replace(/^•\s*/, "").trim() });
+    } else if (last.kind === "hotels") last.lines.push(raw);
+    else last.text += ` ${raw.trim()}`;
+  }
 
   async function dismiss() {
     setHidden(true);
@@ -45,10 +53,9 @@ export default function AiNotes({ tripId, notes }: { tripId: string; notes: stri
         </button>
       </div>
       <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-amber-950">
-        {lines.map((line, index) => (
-          <li key={index}>{line}</li>
-        ))}
+        {items.map((item, index) => (item.kind === "text" ? <li key={index}>{item.text}</li> : null))}
       </ul>
+      {items.map((item, index) => (item.kind === "hotels" ? <div key={index} className="mt-3"><HotelNoteView lines={item.lines} /></div> : null))}
       <p className="mt-2 text-xs text-amber-800">
         {t("aiNotesWarning")}
       </p>

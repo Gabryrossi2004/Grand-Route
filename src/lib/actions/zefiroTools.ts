@@ -519,6 +519,10 @@ export async function proposeHotels(tripId: string, prefsInput?: HotelPrefs | nu
     const brief = `${summarize(trip, days).split("\n")[0]}\n${await travellerContext(supabase, { id: tripId, client_request_notes: trip.client_request_notes })}`;
     const note = await suggestHotelsNote({ brief, itinerary, prefs: prefsParsed.data });
     if (!note) return { error: await serverErr("Non ho trovato sistemazioni da cercare.") };
+    // Si salva subito nelle note di Zefiro del viaggio: la ricerca costa, non va persa se si ricarica la pagina.
+    const { error: saveError } = await supabase.from("trips").update({ ai_notes: mergeHotelAiNotes((trip.ai_notes as string | null) ?? null, note) }).eq("id", tripId);
+    if (saveError) return { error: await serverErr("Ho trovato le strutture ma non sono riuscito a salvarle nelle note. Riprova.") };
+    revalidatePath(`/dashboard/trips/${tripId}`);
     return { note };
   } catch (error) {
     const detail = (error as Error).message ?? "";
@@ -526,16 +530,4 @@ export async function proposeHotels(tripId: string, prefsInput?: HotelPrefs | nu
     // Dettaglio tecnico visibile all'agenzia finché la funzione è nuova (aiuta a capire cosa non va).
     return { error: `${await serverErr("Non sono riuscito a cercare le strutture. Riprova tra poco.")} (${detail.replace(/\s+/g, " ").slice(0, 260)})` };
   }
-}
-
-export async function applyHotels(tripId: string, note: string): Promise<{ ok: true } | { error: string }> {
-  const parsed = z.string().trim().min(10).max(6000).startsWith("Strutture consigliate da Zefiro").safeParse(note);
-  if (!parsed.success) return { error: await serverErr("I dati non sono validi. Riprova.") };
-  const loaded = await load(tripId);
-  if ("error" in loaded) return { error: await serverErr(loaded.error as string) };
-  const { supabase, trip } = loaded;
-  const { error } = await supabase.from("trips").update({ ai_notes: mergeHotelAiNotes((trip.ai_notes as string | null) ?? null, parsed.data) }).eq("id", tripId);
-  if (error) return { error: await serverErr("Non è stato possibile salvare le note.") };
-  revalidatePath(`/dashboard/trips/${tripId}`);
-  return { ok: true };
 }
