@@ -518,8 +518,10 @@ export async function proposeHotels(tripId: string): Promise<{ error: string } |
     if (!note) return { error: await serverErr("Non ho trovato sistemazioni da cercare.") };
     return { note };
   } catch (error) {
-    console.error("[proposeHotels]", (error as Error).message);
-    return { error: await serverErr("Non sono riuscito a cercare le strutture. Riprova tra poco.") };
+    const detail = (error as Error).message ?? "";
+    console.error("[proposeHotels]", detail);
+    // Dettaglio tecnico visibile all'agenzia finché la funzione è nuova (aiuta a capire cosa non va).
+    return { error: `${await serverErr("Non sono riuscito a cercare le strutture. Riprova tra poco.")} (${detail.replace(/\s+/g, " ").slice(0, 260)})` };
   }
 }
 

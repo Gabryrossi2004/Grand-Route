@@ -20,20 +20,21 @@ const MODEL = "claude-haiku-5-5";
 
 type Stay = { n: number; day: number; title: string; location: string | null; description: string | null };
 
+// Lenient: the model sometimes sends more than 3 options, numbers as text or nulls; fix it up instead of failing.
 const HotelAnswerSchema = z.object({
   stays: z.array(
     z.object({
-      n: z.number().int(),
+      n: z.coerce.number().int(),
       options: z
         .array(
           z.object({
-            name: z.string().min(1).max(160),
-            area: z.string().max(160).nullish(),
-            why: z.string().max(300).nullish(),
-            url: z.string().max(500).nullish(),
+            name: z.string().min(1),
+            area: z.string().nullish(),
+            why: z.string().nullish(),
+            url: z.string().nullish(),
           }),
         )
-        .max(3),
+        .default([]),
     }),
   ),
 });
@@ -102,16 +103,33 @@ export async function suggestHotelsNote(params: { brief: string; itinerary: Gene
 
   const client = new Anthropic();
   let finalText = "";
+  // Prima la ricerca web con filtri (nuova); se l'API la rifiuta (400) si riprova con quella base.
+  let toolKind: "new" | "basic" = "new";
+  const toolFor = (kind: "new" | "basic"): Anthropic.Messages.ToolUnion =>
+    kind === "new"
+      ? { type: "web_search_20260318", name: "web_search", max_uses: stays.length + 1, allowed_callers: ["direct"] }
+      : { type: "web_search_20250305", name: "web_search", max_uses: stays.length + 1 };
   // La ricerca web può fermarsi a metà («pause_turn»): si rimanda la risposta così com'è, al massimo 3 volte.
   for (let round = 0; round < 4; round++) {
-    const response = await client.messages.create({
-      model: MODEL,
-      max_tokens: 4000,
-      system: systemPrompt(today),
-      messages,
-      tools: [{ type: "web_search_20260318", name: "web_search", max_uses: stays.length + 1, allowed_callers: ["direct"] }],
-      output_config: { effort: "low" },
-    });
+    let response: Anthropic.Message;
+    try {
+      response = await client.messages.create({
+        model: MODEL,
+        max_tokens: 4000,
+        system: systemPrompt(today),
+        messages,
+        tools: [toolFor(toolKind)],
+        output_config: { effort: "low" },
+      });
+    } catch (error) {
+      if (toolKind === "new" && error instanceof Anthropic.APIError && error.status === 400) {
+        console.error("[suggestHotelsNote] ricerca web con filtri rifiutata, riprovo con quella base:", error.message);
+        toolKind = "basic";
+        round--;
+        continue;
+      }
+      throw error;
+    }
     await recordAiCost("itinerary", response.usage, "haiku");
     finalText = response.content
       .filter((block): block is Anthropic.TextBlock => block.type === "text")
@@ -122,11 +140,11 @@ export async function suggestHotelsNote(params: { brief: string; itinerary: Gene
   }
 
   const parsed = HotelAnswerSchema.safeParse(extractJson(finalText));
-  if (!parsed.success) throw new Error("risposta strutture non valida");
+  if (!parsed.success) throw new Error(`risposta non valida: ${finalText.slice(0, 160).replace(/\s+/g, " ")}`);
 
   const byStay = new Map(parsed.data.stays.map((s) => [s.n, s.options]));
   const lines = stays.map((stay) => {
-    const options = byStay.get(stay.n) ?? [];
+    const options = (byStay.get(stay.n) ?? []).slice(0, 3);
     const head = `Giorno ${stay.day} – ${stay.title}${stay.location ? ` (${stay.location})` : ""}:`;
     if (options.length === 0) return `${head} nessuna struttura trovata, da cercare.`;
     const items = options.map((o) => {
