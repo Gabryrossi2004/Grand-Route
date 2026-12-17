@@ -55,15 +55,25 @@ export function parseHotelBlock(lines: string[]): HotelBlock {
   return { title, stays };
 }
 
-// Link «Booking»: la pagina della struttura su Booking se la ricerca l'ha trovata; altrimenti una ricerca
-// Google limitata a booking.com con «Mi sento fortunato» (porta di solito dritto alla pagina dell'hotel;
-// la ricerca interna di Booking per nome apriva solo la città).
+// Link «Booking»: la pagina della struttura su Booking solo se è comparsa davvero nei risultati della
+// ricerca (verificata dal server). Altrimenti una ricerca Google del nome su booking.com: l'agente clicca
+// il risultato giusto. Niente «Mi sento fortunato» né ricerca interna di Booking: davano pagine vuote o la città.
 export function bookingSearchUrl(option: { name: string; area: string; bookingUrl?: string | null }, stayLocation: string | null): string {
   if (option.bookingUrl) return option.bookingUrl;
-  // Solo la prima parte della zona (es. «Condesa» da «Condesa, Città del Messico»): le pagine Booking possono essere in un'altra lingua.
   const place = (option.area || stayLocation || "").split(",")[0].trim();
-  const query = [`"${option.name}"`, place, "site:booking.com/hotel"].filter(Boolean).join(" ");
-  return `https://www.google.com/search?q=${encodeURIComponent(query)}&btnI=1`;
+  const query = [option.name, place, "booking.com"].filter(Boolean).join(" ");
+  return `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+}
+
+// Chiave per confrontare due indirizzi Booking della stessa struttura (senza lingua né parametri).
+export function bookingPageKey(value: string): string | null {
+  try {
+    const url = new URL(value);
+    if (!url.hostname.toLowerCase().endsWith("booking.com") || !url.pathname.startsWith("/hotel/")) return null;
+    return url.pathname.toLowerCase().replace(/\.[a-z]{2}(-[a-z]{2})?\.html$/, ".html");
+  } catch {
+    return null;
+  }
 }
 
 // Tiene solo una vera pagina di struttura su booking.com (senza parametri di tracciamento).
@@ -136,8 +146,7 @@ export function officialSiteOrNull(value: string | null | undefined, hotelName: 
   return ok ? url.toString() : null;
 }
 
-// Ricerca del sito su Google, quando il sito ufficiale non è tra i risultati.
-export function siteSearchUrl(name: string, area: string | null): string {
-  const query = [name, area, "sito ufficiale"].filter(Boolean).join(" ");
-  return `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+// «Cerca il sito»: ricerca Google del solo nome della struttura (Gabriele, 17/12: l'agente sceglie il sito che vuole).
+export function siteSearchUrl(name: string): string {
+  return `https://www.google.com/search?q=${encodeURIComponent(name)}`;
 }

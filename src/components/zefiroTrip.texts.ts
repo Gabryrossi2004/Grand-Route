@@ -78,7 +78,6 @@ export const ZEFIRO_TRIP_TEXTS = defineTexts({
   hotelsDay: { it: "Giorno {n}", en: "Day {n}" },
   hotelsNone: { it: "Nessuna struttura adatta trovata: cercala a mano.", en: "No suitable place found: search by hand." },
   hotelsKeep: { it: "Lascia com'è", en: "Leave as it is" },
-  hotelsSite: { it: "Sito ufficiale", en: "Official website" },
   hotelsFindSite: { it: "Cerca il sito", en: "Find website" },
   hotelsBooking: { it: "Booking", en: "Booking" },
   hotelsNewSearch: { it: "Nuova ricerca", en: "New search" },
