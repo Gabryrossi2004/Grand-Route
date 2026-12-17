@@ -576,13 +576,13 @@
       {
         "title": "Canada dell'Ovest",
         "days": 13,
-        "route": "Vancouver (3) → Kamloops (1) → Jasper (2) → Icefields Parkway → Lake Louise (1) → Banff (3) → Calgary (1)",
+        "route": "Vancouver (3) → Kamloops (1) → Jasper (2) → Icefields Parkway → Lake Louise (2) → Banff (3) → Calgary (1)",
         "description": "Fly & drive delle Rocciose, da giugno a settembre.",
         "plan": [
           {
             "t": "Arrivo a Vancouver",
             "a": [
-              "volo|Volo per Vancouver||",
+              "volo|Volo per Vancouver|Volo con scalo (o diretto stagionale), circa 10-11 ore di volo.|",
               "transfer|Transfer in hotel||Vancouver",
               "alloggio|Hotel a Downtown||Vancouver",
               "attivita|Gastown|Il quartiere storico con l'orologio a vapore.|Vancouver"
@@ -604,7 +604,7 @@
           {
             "t": "Kamloops",
             "a": [
-              "transfer|In auto fino a Kamloops||Kamloops",
+              "transfer|In auto fino a Kamloops|Circa 4 ore e mezza-5 ore lungo il Fraser Canyon (più veloce sulla Coquihalla, circa 4 ore).|Kamloops",
               "alloggio|Hotel a Kamloops||Kamloops",
               "attivita|Lungo il Fraser Canyon||Kamloops"
             ]
@@ -612,7 +612,7 @@
           {
             "t": "Jasper",
             "a": [
-              "transfer|In auto fino a Jasper||Jasper",
+              "transfer|In auto fino a Jasper|Circa 4 ore e mezza (440 km).|Jasper",
               "alloggio|Lodge a Jasper||Jasper",
               "attivita|Monte Robson lungo la strada||Jasper"
             ]
@@ -626,7 +626,7 @@
           {
             "t": "Icefields Parkway",
             "a": [
-              "transfer|Icefields Parkway, la strada più bella del Canada||Icefields Parkway",
+              "transfer|Icefields Parkway, la strada più bella del Canada|230 km, circa 3 ore e mezza di guida più le soste: giornata intera.|Icefields Parkway",
               "attivita|Ghiacciaio Athabasca in Ice Explorer||Columbia Icefield",
               "alloggio|Lodge a Lake Louise||Lake Louise"
             ]
@@ -640,7 +640,7 @@
           {
             "t": "Banff",
             "a": [
-              "transfer|In auto fino a Banff||Banff",
+              "transfer|In auto fino a Banff|Circa 45 minuti.|Banff",
               "alloggio|Hotel a Banff||Banff",
               "attivita|Banff Avenue||Banff"
             ]
@@ -660,7 +660,7 @@
           {
             "t": "Calgary",
             "a": [
-              "transfer|In auto fino a Calgary||Calgary",
+              "transfer|In auto fino a Calgary|Circa 1 ora e mezza.|Calgary",
               "alloggio|Hotel a Calgary||Calgary",
               "attivita|Calgary Tower||Calgary"
             ]
@@ -672,18 +672,23 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Stagione: metà giugno-metà settembre (laghi sgelati, strade aperte); hotel delle Rocciose da prenotare con molti mesi di anticipo. Moraine Lake: strada chiusa alle auto private, solo navetta Parks Canada o bus privati da prenotare.",
+          "Per entrare in Canada in aereo serve l'eTA, da richiedere online prima della partenza.",
+          "Si può anche partire da Calgary il giorno 12 senza dormire in città, se l'orario del volo lo permette."
         ]
       },
       {
         "title": "Canada dell'Est",
         "days": 11,
-        "route": "Toronto (2) → Niagara (1) → Mille Isole → Ottawa (1) → Montréal (2) → Québec City (2) → Tadoussac (1)",
+        "route": "Toronto (2) → Niagara (1) → Mille Isole (1) → Ottawa (1) → Montréal (2) → Québec City (2) → Tadoussac (1)",
         "description": "Città, cascate e foliage, ideale a fine settembre.",
         "plan": [
           {
             "t": "Arrivo a Toronto",
             "a": [
-              "volo|Volo per Toronto||",
+              "volo|Volo per Toronto|Voli diretti dall'Italia circa 9 ore.|",
               "transfer|Transfer in hotel||Toronto",
               "alloggio|Hotel in centro||Toronto",
               "attivita|CN Tower||Toronto"
@@ -698,29 +703,31 @@
           {
             "t": "Niagara",
             "a": [
-              "transfer|In auto fino a Niagara||Niagara",
+              "transfer|In auto fino a Niagara|Circa 1 ora e mezza.|Niagara",
               "alloggio|Hotel con vista sulle cascate||Niagara",
               "attivita|Battello Niagara City Cruises fin sotto le cascate||Niagara"
             ]
           },
           {
-            "t": "Mille Isole e Ottawa",
+            "t": "Mille Isole",
             "a": [
-              "traghetto|Crociera nelle Mille Isole||Mille Isole",
-              "transfer|Proseguimento per Ottawa||Ottawa",
-              "alloggio|Hotel a Ottawa||Ottawa"
+              "transfer|Da Niagara alle Mille Isole|Circa 4 ore e mezza fino a Gananoque.|Mille Isole",
+              "traghetto|Crociera nelle Mille Isole|Circa 1 ora.|Mille Isole",
+              "alloggio|Hotel a Gananoque o Kingston||Mille Isole"
             ]
           },
           {
             "t": "Ottawa",
             "a": [
-              "attivita|Parlament Hill e Museo della Civiltà||Ottawa"
+              "transfer|In auto fino a Ottawa|Circa 2 ore.|Ottawa",
+              "alloggio|Hotel a Ottawa||Ottawa",
+              "attivita|Parliament Hill e Museo canadese della storia||Ottawa"
             ]
           },
           {
             "t": "Montréal",
             "a": [
-              "transfer|In auto fino a Montréal||Montréal",
+              "transfer|In auto fino a Montréal|Circa 2 ore.|Montréal",
               "alloggio|Hotel a Montréal||Montréal",
               "attivita|Vieux-Montréal e Notre-Dame||Montréal"
             ]
@@ -734,7 +741,7 @@
           {
             "t": "Québec City",
             "a": [
-              "transfer|In auto fino a Québec City||Québec City",
+              "transfer|In auto fino a Québec City|Circa 3 ore.|Québec City",
               "alloggio|Hotel in città vecchia||Québec City",
               "attivita|Château Frontenac e quartiere Petit-Champlain||Québec City"
             ]
@@ -748,7 +755,7 @@
           {
             "t": "Tadoussac",
             "a": [
-              "transfer|In auto fino a Tadoussac||Tadoussac",
+              "transfer|In auto fino a Tadoussac|Circa 3 ore (220 km) con il traghetto gratuito sul fiordo a Baie-Sainte-Catherine.|Tadoussac",
               "alloggio|Hotel a Tadoussac||Tadoussac",
               "attivita|Balene nel fiordo del Saguenay|Da giugno a ottobre.|Tadoussac"
             ]
@@ -756,10 +763,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Circa 3 ore fino all'aeroporto di Québec o 5 ore fino a Montréal, dove partono più voli per l'Europa.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Stagione: giugno-ottobre; foliage da fine settembre a metà ottobre. Balene a Tadoussac da giugno a ottobre.",
+          "Per entrare in Canada in aereo serve l'eTA, da richiedere online prima della partenza."
         ]
       },
       {
@@ -771,7 +782,7 @@
           {
             "t": "Arrivo a Toronto",
             "a": [
-              "volo|Volo per Toronto||",
+              "volo|Volo per Toronto|Voli diretti dall'Italia circa 9 ore; rientro da Calgary (open jaw).|",
               "transfer|Transfer in hotel||Toronto",
               "alloggio|Hotel||Toronto",
               "attivita|CN Tower||Toronto"
@@ -786,7 +797,7 @@
           {
             "t": "Niagara",
             "a": [
-              "transfer|In auto fino a Niagara||Niagara",
+              "transfer|In auto fino a Niagara|Circa 1 ora e mezza.|Niagara",
               "alloggio|Hotel||Niagara",
               "attivita|Cascate in battello||Niagara"
             ]
@@ -794,7 +805,7 @@
           {
             "t": "Montréal",
             "a": [
-              "treno|Trasferimento a Montréal||Montréal",
+              "treno|Trasferimento a Montréal|Niagara-Toronto e treno VIA Rail per Montréal: circa 7 ore in tutto. In alternativa volo Toronto-Montréal.|Montréal",
               "alloggio|Hotel a Montréal||Montréal",
               "attivita|Vieux-Montréal||Montréal"
             ]
@@ -808,7 +819,7 @@
           {
             "t": "Vancouver",
             "a": [
-              "volo|Trasferimento a Vancouver||Vancouver",
+              "volo|Trasferimento a Vancouver|Volo Montréal-Vancouver circa 5 ore e mezza.|Vancouver",
               "alloggio|Hotel a Vancouver||Vancouver",
               "attivita|Gastown||Vancouver"
             ]
@@ -828,7 +839,7 @@
           {
             "t": "Jasper",
             "a": [
-              "volo|Trasferimento a Jasper||Jasper",
+              "volo|Trasferimento a Jasper|Volo Vancouver-Edmonton circa 1 ora e mezza, poi circa 4 ore in auto fino a Jasper.|Jasper",
               "alloggio|Lodge a Jasper||Jasper",
               "attivita|Volo per Edmonton e auto fino a Jasper||Jasper"
             ]
@@ -842,7 +853,7 @@
           {
             "t": "Icefields Parkway",
             "a": [
-              "transfer|Icefields Parkway||Icefields",
+              "transfer|Icefields Parkway|230 km, giornata intera con le soste.|Icefields",
               "attivita|Ghiacciaio Athabasca||Columbia Icefield",
               "alloggio|Lodge a Lake Louise||Lake Louise"
             ]
@@ -870,10 +881,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Circa 1 ora e mezza fino all'aeroporto di Calgary.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Stagione: metà giugno-metà settembre (laghi sgelati, strade aperte); hotel delle Rocciose da prenotare con molti mesi di anticipo. Moraine Lake: strada chiusa alle auto private, solo navetta Parks Canada o bus privati da prenotare.",
+          "Alternativa più lenta e scenografica tra Vancouver e Jasper: treno Rocky Mountaineer in 2 giorni.",
+          "Per entrare in Canada in aereo serve l'eTA, da richiedere online prima della partenza."
         ]
       }
     ],
@@ -1517,7 +1533,7 @@
           {
             "t": "Arrivo a L'Avana",
             "a": [
-              "volo|Volo per L'Avana||",
+              "volo|Volo per L'Avana|Voli diretti dall'Italia circa 10-11 ore.|",
               "transfer|Transfer in hotel||L'Avana",
               "alloggio|Casa particular o hotel all'Avana Vieja||L'Avana",
               "attivita|Avana Vieja e le sue quattro piazze||L'Avana"
@@ -1539,7 +1555,7 @@
           {
             "t": "Viñales",
             "a": [
-              "transfer|Trasferimento a Viñales||Viñales",
+              "transfer|Trasferimento a Viñales|Circa 2 ore e mezza-3 ore.|Viñales",
               "alloggio|Casa particular a Viñales||Viñales",
               "attivita|Valle di Viñales|Mogotes e piantagioni di tabacco UNESCO.|Viñales"
             ]
@@ -1553,7 +1569,7 @@
           {
             "t": "Cienfuegos",
             "a": [
-              "transfer|Trasferimento a Cienfuegos||Cienfuegos",
+              "transfer|Trasferimento a Cienfuegos|Giornata lunga: circa 5 ore e mezza-6 ore sull'autostrada.|Cienfuegos",
               "alloggio|Hotel a Cienfuegos||Cienfuegos",
               "attivita|Teatro Tomás Terry e Punta Gorda||Cienfuegos"
             ]
@@ -1561,7 +1577,7 @@
           {
             "t": "Trinidad",
             "a": [
-              "transfer|Trasferimento a Trinidad||Trinidad",
+              "transfer|Trasferimento a Trinidad|Circa 1 ora e mezza.|Trinidad",
               "alloggio|Casa particular a Trinidad||Trinidad",
               "attivita|Plaza Mayor e Casa de la Música||Trinidad"
             ]
@@ -1575,7 +1591,7 @@
           {
             "t": "Cayo Santa María",
             "a": [
-              "transfer|Trasferimento a Cayo Santa María||Cayo Santa María",
+              "transfer|Trasferimento a Cayo Santa María|Circa 4 ore via Santa Clara e la strada sul mare (pedraplén).|Cayo Santa María",
               "alloggio|Resort all inclusive||Cayo Santa María",
               "attivita|Spiaggia|Via Santa Clara e il mausoleo del Che.|Cayo Santa María"
             ]
@@ -1601,10 +1617,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Circa 2 ore fino all'aeroporto di Santa Clara o 5 ore fino all'Avana, secondo il volo.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Negli ultimi anni a Cuba ci sono blackout frequenti e carenza di carburante: verificare la situazione con il corrispondente e su Viaggiare Sicuri. Ingresso con visto turistico (tarjeta) e modulo online D'Viajeros.",
+          "Periodo migliore novembre-aprile (secco). Da giugno a novembre caldo umido e stagione degli uragani.",
+          "Per spezzare Viñales-Cienfuegos si può dormire una notte all'Avana o a Playa Larga (Baia dei Porci)."
         ]
       },
       {
@@ -1631,7 +1652,7 @@
           {
             "t": "Varadero",
             "a": [
-              "transfer|Trasferimento a Varadero||Varadero",
+              "transfer|Trasferimento a Varadero|Circa 2 ore.|Varadero",
               "alloggio|Resort all inclusive||Varadero",
               "attivita|Spiaggia||Varadero"
             ]
@@ -1669,16 +1690,21 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Dall'aeroporto di Varadero (voli charter) o dell'Avana, circa 2 ore.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Cayo Largo si raggiunge con un volo interno dall'Avana o con voli charter diretti stagionali: verificare.",
+          "Negli ultimi anni a Cuba ci sono blackout frequenti e carenza di carburante: verificare la situazione con il corrispondente e su Viaggiare Sicuri. Ingresso con visto turistico (tarjeta) e modulo online D'Viajeros.",
+          "Periodo migliore novembre-aprile (secco). Da giugno a novembre caldo umido e stagione degli uragani."
         ]
       },
       {
         "title": "Cuba orientale",
         "days": 11,
-        "route": "L'Avana (2) → Camagüey (1) → Santiago de Cuba (2) → Baracoa (3) → Guardalavaca (2)",
+        "route": "L'Avana (2) → Santa Clara (1) → Camagüey (1) → Santiago de Cuba (2) → Baracoa (2) → Guardalavaca (2)",
         "description": "Per chi ha già visto L'Avana e Trinidad: la Cuba più africana e autentica, con Baracoa e la Sierra Maestra.",
         "plan": [
           {
@@ -1697,18 +1723,26 @@
             ]
           },
           {
+            "t": "Santa Clara",
+            "a": [
+              "transfer|In auto fino a Santa Clara|Circa 3 ore e mezza.|Santa Clara",
+              "alloggio|Hotel a Santa Clara||Santa Clara",
+              "attivita|Mausoleo del Che e centro||Santa Clara"
+            ]
+          },
+          {
             "t": "Camagüey",
             "a": [
-              "volo|Trasferimento a Camagüey||Camagüey",
-              "alloggio|Hotel||Camagüey",
-              "attivita|Città dei tinajones||Camagüey"
+              "transfer|In auto fino a Camagüey|Circa 4 ore, con sosta a Sancti Spíritus.|Camagüey",
+              "alloggio|Hotel a Camagüey||Camagüey",
+              "attivita|Città dei tinajones in bicitaxi||Camagüey"
             ]
           },
           {
             "t": "Santiago de Cuba",
             "a": [
-              "transfer|Trasferimento a Santiago de Cuba||Santiago de Cuba",
-              "alloggio|Hotel||Santiago de Cuba",
+              "transfer|In auto fino a Santiago de Cuba|Circa 5 ore (330 km).|Santiago de Cuba",
+              "alloggio|Hotel a Santiago de Cuba||Santiago de Cuba",
               "attivita|Casa de la Trova||Santiago de Cuba"
             ]
           },
@@ -1721,29 +1755,21 @@
           {
             "t": "Baracoa",
             "a": [
-              "transfer|Trasferimento a Baracoa||Baracoa",
-              "alloggio|Casa particular||Baracoa",
-              "attivita|La Farola||Baracoa"
+              "transfer|In auto fino a Baracoa|Circa 4 ore e mezza-5 ore sulla strada panoramica La Farola.|Baracoa",
+              "alloggio|Casa particular a Baracoa||Baracoa"
             ]
           },
           {
             "t": "Baracoa",
             "a": [
-              "attivita|El Yunque e cacao||Baracoa"
-            ]
-          },
-          {
-            "t": "Baracoa",
-            "a": [
-              "attivita|Playa Maguana||Baracoa"
+              "attivita|El Yunque, piantagione di cacao e Playa Maguana||Baracoa"
             ]
           },
           {
             "t": "Guardalavaca",
             "a": [
-              "transfer|Trasferimento a Guardalavaca||Guardalavaca",
-              "alloggio|Resort||Guardalavaca",
-              "attivita|Spiaggia||Guardalavaca"
+              "transfer|In auto fino a Guardalavaca|Strada Baracoa-Moa in cattive condizioni: circa 5-6 ore, da verificare con il corrispondente.|Guardalavaca",
+              "alloggio|Resort sul mare||Guardalavaca"
             ]
           },
           {
@@ -1755,9 +1781,14 @@
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo da Holguín per l'Italia||"
+              "volo|Volo da Holguín per l'Italia|Aeroporto di Holguín a circa 1 ora: voli per l'Italia via L'Avana o charter stagionali, da verificare.|"
             ]
           }
+        ],
+        "notes": [
+          "I voli interni cubani sono pochi e poco affidabili: il percorso è tutto su strada, con tappe di 3-5 ore.",
+          "Negli ultimi anni a Cuba ci sono blackout frequenti e carenza di carburante: verificare la situazione con il corrispondente e su Viaggiare Sicuri. Ingresso con visto turistico (tarjeta) e modulo online D'Viajeros.",
+          "Periodo migliore novembre-aprile (secco). Da giugno a novembre caldo umido e stagione degli uragani."
         ]
       }
     ],
@@ -1892,7 +1923,7 @@
             "t": "Arrivo a Punta Cana",
             "a": [
               "volo|Volo per Punta Cana||",
-              "transfer|Transfer in hotel||Punta Cana",
+              "transfer|Transfer in hotel|Circa 20-30 minuti fino a Bávaro, circa 1 ora fino a Bayahibe.|Punta Cana",
               "alloggio|Resort all inclusive a Bávaro o Bayahibe||Punta Cana",
               "attivita|Spiaggia||Punta Cana"
             ]
@@ -1906,7 +1937,7 @@
           {
             "t": "Saona",
             "a": [
-              "traghetto|Isola Saona in catamarano e piscina naturale||Saona"
+              "traghetto|Isola Saona in catamarano e piscina naturale|Partenza da Bayahibe: da Bávaro circa 1 ora e mezza di pullman prima della barca.|Saona"
             ]
           },
           {
@@ -1940,6 +1971,10 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Periodo migliore dicembre-aprile. Uragani possibili da agosto a ottobre; sargassi sulla costa est soprattutto da aprile a ottobre.",
+          "E-Ticket obbligatorio online per l'ingresso e l'uscita dal paese."
         ]
       },
       {
@@ -1951,7 +1986,7 @@
           {
             "t": "Arrivo a Santo Domingo",
             "a": [
-              "volo|Volo per Santo Domingo||",
+              "volo|Volo per Santo Domingo|Voli per Santo Domingo con scalo (diretti soprattutto per Punta Cana): rientro da Punta Cana.|",
               "transfer|Transfer in hotel||Santo Domingo",
               "alloggio|Hotel nella Zona Colonial||Santo Domingo",
               "attivita|Zona Colonial UNESCO||Santo Domingo"
@@ -1960,7 +1995,7 @@
           {
             "t": "Samaná",
             "a": [
-              "transfer|Trasferimento a Samaná||Samaná",
+              "transfer|Trasferimento a Samaná|Circa 2 ore e mezza sull'autostrada del Nordeste.|Samaná",
               "alloggio|Hotel a Las Terrenas o Samaná||Samaná",
               "attivita|Spiagge||Samaná"
             ]
@@ -1968,7 +2003,7 @@
           {
             "t": "Samaná",
             "a": [
-              "traghetto|Balene megattere (gennaio-marzo)||Samaná"
+              "traghetto|Balene megattere (gennaio-marzo)|Balene megattere da metà gennaio a metà marzo: uscite con operatori autorizzati.|Samaná"
             ]
           },
           {
@@ -1980,7 +2015,7 @@
           {
             "t": "Punta Cana",
             "a": [
-              "transfer|Trasferimento a Punta Cana||Punta Cana",
+              "transfer|Trasferimento a Punta Cana|Circa 4 ore su strada.|Punta Cana",
               "alloggio|Resort||Punta Cana",
               "attivita|Spiaggia||Punta Cana"
             ]
@@ -2022,6 +2057,10 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Periodo migliore dicembre-aprile. Uragani possibili da agosto a ottobre; sargassi sulla costa est soprattutto da aprile a ottobre.",
+          "E-Ticket obbligatorio online per l'ingresso e l'uscita dal paese."
         ]
       },
       {
@@ -2048,7 +2087,7 @@
           {
             "t": "Jarabacoa",
             "a": [
-              "transfer|Trasferimento a Jarabacoa||Jarabacoa",
+              "transfer|Trasferimento a Jarabacoa|Circa 2 ore e mezza.|Jarabacoa",
               "alloggio|Lodge in montagna||Jarabacoa",
               "attivita|Cascata di Jimenoa||Jarabacoa"
             ]
@@ -2062,7 +2101,7 @@
           {
             "t": "Puerto Plata",
             "a": [
-              "transfer|Trasferimento a Puerto Plata||Puerto Plata",
+              "transfer|Trasferimento a Puerto Plata|Circa 2 ore e mezza.|Puerto Plata",
               "alloggio|Hotel||Puerto Plata",
               "attivita|Funivia e Fortezza||Puerto Plata"
             ]
@@ -2076,7 +2115,7 @@
           {
             "t": "Las Terrenas",
             "a": [
-              "transfer|Trasferimento a Las Terrenas||Las Terrenas",
+              "transfer|Trasferimento a Las Terrenas|Circa 3 ore lungo la costa nord.|Las Terrenas",
               "alloggio|Hotel sul mare||Las Terrenas",
               "attivita|Playa Bonita||Las Terrenas"
             ]
@@ -2096,10 +2135,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Aeroporto di El Catey (Samaná) a circa 30 minuti, oppure Santo Domingo a circa 2 ore e mezza.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Periodo migliore dicembre-aprile. Uragani possibili da agosto a ottobre; sargassi sulla costa est soprattutto da aprile a ottobre.",
+          "E-Ticket obbligatorio online per l'ingresso e l'uscita dal paese."
         ]
       }
     ],
@@ -2242,7 +2285,7 @@
           {
             "t": "Arrivo a San José",
             "a": [
-              "volo|Volo per San José||",
+              "volo|Volo per San José|Volo con scalo (Madrid, Amsterdam o Stati Uniti), circa 13-15 ore.|",
               "transfer|Transfer in hotel||San José",
               "alloggio|Hotel a San José||San José"
             ]
@@ -2250,7 +2293,7 @@
           {
             "t": "Tortuguero",
             "a": [
-              "transfer|Trasferimento a Tortuguero||Tortuguero",
+              "transfer|Trasferimento a Tortuguero|Circa 2 ore e mezza-3 ore di strada fino all'imbarcadero, poi 1 ora-1 ora e mezza di barca.|Tortuguero",
               "alloggio|Lodge sul canale||Tortuguero",
               "attivita|Canali in barca|Via Braulio Carrillo.|Tortuguero"
             ]
@@ -2258,13 +2301,13 @@
           {
             "t": "Tortuguero",
             "a": [
-              "traghetto|Canali all'alba e tartarughe (luglio-ottobre)||Tortuguero"
+              "traghetto|Canali all'alba e tartarughe (luglio-ottobre)|Tartarughe verdi da luglio a ottobre, solo con guida autorizzata.|Tortuguero"
             ]
           },
           {
             "t": "Arenal",
             "a": [
-              "transfer|Trasferimento a Arenal||Arenal",
+              "transfer|Trasferimento a Arenal|Barca fino all'imbarcadero e circa 4 ore di strada.|Arenal",
               "alloggio|Hotel con vista sul vulcano||Arenal",
               "attivita|Terme||Arenal"
             ]
@@ -2284,7 +2327,7 @@
           {
             "t": "Monteverde",
             "a": [
-              "transfer|Trasferimento a Monteverde||Monteverde",
+              "transfer|Trasferimento a Monteverde|Jeep-barca-jeep sul lago Arenal, circa 3 ore, o circa 3 ore e mezza-4 ore su strada.|Monteverde",
               "alloggio|Lodge nella foresta nebulosa||Monteverde",
               "attivita|Escursione notturna||Monteverde"
             ]
@@ -2298,7 +2341,7 @@
           {
             "t": "Manuel Antonio",
             "a": [
-              "transfer|Trasferimento a Manuel Antonio||Manuel Antonio",
+              "transfer|Trasferimento a Manuel Antonio|Circa 4 ore.|Manuel Antonio",
               "alloggio|Hotel sul mare||Manuel Antonio",
               "attivita|Spiaggia||Manuel Antonio"
             ]
@@ -2318,7 +2361,7 @@
           {
             "t": "San José",
             "a": [
-              "transfer|Trasferimento a San José||San José",
+              "transfer|Trasferimento a San José|Circa 3 ore.|San José",
               "alloggio|Hotel||San José"
             ]
           },
@@ -2329,6 +2372,10 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca dicembre-aprile sul Pacifico e nel centro; da maggio a novembre piogge pomeridiane (stagione verde), sul Caribe il tempo è diverso: settembre-ottobre spesso i mesi migliori a Tortuguero.",
+          "Parco Manuel Antonio chiuso il martedì; ingressi a numero chiuso da prenotare online."
         ]
       },
       {
@@ -2340,7 +2387,7 @@
           {
             "t": "Arrivo a Liberia",
             "a": [
-              "volo|Volo per Liberia||",
+              "volo|Volo per Liberia|Volo con scalo per Liberia (Guanacaste), anche via Stati Uniti.|",
               "transfer|Transfer in hotel||Liberia",
               "alloggio|Hotel||Liberia"
             ]
@@ -2348,7 +2395,7 @@
           {
             "t": "Rincón de la Vieja",
             "a": [
-              "transfer|Trasferimento a Rincón de la Vieja||Rincón de la Vieja",
+              "transfer|Trasferimento a Rincón de la Vieja|Circa 45 minuti.|Rincón de la Vieja",
               "alloggio|Lodge||Rincón de la Vieja",
               "attivita|Fumarole||Rincón de la Vieja"
             ]
@@ -2362,7 +2409,7 @@
           {
             "t": "Arenal",
             "a": [
-              "transfer|Trasferimento a Arenal||Arenal",
+              "transfer|Trasferimento a Arenal|Circa 3 ore.|Arenal",
               "alloggio|Hotel||Arenal",
               "attivita|Terme||Arenal"
             ]
@@ -2376,13 +2423,13 @@
           {
             "t": "Arenal",
             "a": [
-              "attivita|Rio Celeste||Arenal"
+              "attivita|Rio Celeste|Circa 1 ora e mezza per tratta fino al Parco Tenorio.|Arenal"
             ]
           },
           {
             "t": "Tamarindo",
             "a": [
-              "transfer|Trasferimento a Tamarindo||Tamarindo",
+              "transfer|Trasferimento a Tamarindo|Circa 3 ore e mezza-4 ore.|Tamarindo",
               "alloggio|Hotel sul mare||Tamarindo",
               "attivita|Surf||Tamarindo"
             ]
@@ -2408,22 +2455,25 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Circa 1 ora e 15 fino all'aeroporto di Liberia.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca dicembre-aprile sul Pacifico e nel centro; da maggio a novembre piogge pomeridiane (stagione verde), sul Caribe il tempo è diverso: settembre-ottobre spesso i mesi migliori a Tortuguero."
         ]
       },
       {
         "title": "Costa Rica in famiglia",
         "days": 10,
-        "route": "San José (1) → Arenal (3) → Monteverde (2) → Guanacaste (4)",
+        "route": "San José (1) → Arenal (3) → Monteverde (2) → Guanacaste (3)",
         "description": "Ritmo lento con spostamenti brevi: ponti sospesi, zipline, vulcano e spiagge del Pacifico.",
         "plan": [
           {
             "t": "Arrivo a San José",
             "a": [
-              "volo|Volo per San José||",
+              "volo|Volo per San José|Volo con scalo; rientro da Liberia (open jaw) per evitare il ritorno a San José.|",
               "transfer|Transfer in hotel||San José",
               "alloggio|Hotel||San José"
             ]
@@ -2431,7 +2481,7 @@
           {
             "t": "Arenal",
             "a": [
-              "transfer|Trasferimento a Arenal||Arenal",
+              "transfer|Trasferimento a Arenal|Circa 3 ore.|Arenal",
               "alloggio|Hotel per famiglie||Arenal",
               "attivita|Terme||Arenal"
             ]
@@ -2451,7 +2501,7 @@
           {
             "t": "Monteverde",
             "a": [
-              "transfer|Trasferimento a Monteverde||Monteverde",
+              "transfer|Trasferimento a Monteverde|Jeep-barca-jeep sul lago, circa 3 ore: piace ai bambini.|Monteverde",
               "alloggio|Lodge||Monteverde",
               "attivita|Escursione notturna||Monteverde"
             ]
@@ -2465,7 +2515,7 @@
           {
             "t": "Guanacaste",
             "a": [
-              "transfer|Trasferimento a Guanacaste||Guanacaste",
+              "transfer|Trasferimento a Guanacaste|Circa 3 ore.|Guanacaste",
               "alloggio|Resort per famiglie||Guanacaste",
               "attivita|Spiaggia||Guanacaste"
             ]
@@ -2485,10 +2535,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Circa 1 ora fino all'aeroporto di Liberia.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca dicembre-aprile sul Pacifico e nel centro; da maggio a novembre piogge pomeridiane (stagione verde), sul Caribe il tempo è diverso: settembre-ottobre spesso i mesi migliori a Tortuguero.",
+          "Zip line: età e altezza minime variano per operatore, da verificare per i bambini."
         ]
       }
     ],
@@ -3080,7 +3134,7 @@
           {
             "t": "Arrivo a Buenos Aires",
             "a": [
-              "volo|Volo per Buenos Aires||",
+              "volo|Volo per Buenos Aires|Volo notturno dall'Italia (circa 13 ore, diretto o con scalo): si parte la sera prima e si arriva a Buenos Aires al mattino.|",
               "transfer|Transfer in hotel||Buenos Aires",
               "alloggio|Hotel a Palermo o Recoleta||Buenos Aires",
               "attivita|Plaza de Mayo e Casa Rosada||Buenos Aires"
@@ -3102,7 +3156,7 @@
           {
             "t": "Iguazú",
             "a": [
-              "volo|Trasferimento a Iguazú||Iguazú",
+              "volo|Trasferimento a Iguazú|Volo di circa 1 ora e 50 dall'aeroporto Aeroparque.|Iguazú",
               "alloggio|Hotel nel parco||Iguazú",
               "attivita|Garganta del Diablo||Iguazú"
             ]
@@ -3116,7 +3170,7 @@
           {
             "t": "El Calafate",
             "a": [
-              "volo|Trasferimento a El Calafate||El Calafate",
+              "volo|Trasferimento a El Calafate|Diretto Iguazú-El Calafate solo in alcuni giorni, altrimenti via Buenos Aires: giornata di viaggio.|El Calafate",
               "alloggio|Hotel a El Calafate||El Calafate",
               "attivita|Lago Argentino||El Calafate"
             ]
@@ -3136,7 +3190,7 @@
           {
             "t": "El Chaltén",
             "a": [
-              "transfer|Trasferimento a El Chaltén||El Chaltén",
+              "transfer|Trasferimento a El Chaltén|Circa 3 ore (215 km).|El Chaltén",
               "alloggio|Hotel a El Chaltén||El Chaltén",
               "attivita|Mirador de los Cóndores||El Chaltén"
             ]
@@ -3150,7 +3204,7 @@
           {
             "t": "Buenos Aires",
             "a": [
-              "volo|Trasferimento a Buenos Aires||Buenos Aires",
+              "volo|Trasferimento a Buenos Aires|Circa 3 ore fino all'aeroporto di El Calafate, poi 3 ore e 15 di volo.|Buenos Aires",
               "alloggio|Hotel||Buenos Aires",
               "attivita|Puerto Madero||Buenos Aires"
             ]
@@ -3158,10 +3212,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Voli per l'Europa da Ezeiza: dal centro circa 45-60 minuti.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Patagonia: stagione da ottobre ad aprile; a El Chaltén molti servizi chiudono da maggio a settembre. Vento forte tutto l'anno.",
+          "Minitrekking sul Perito Moreno: età 8-65 anni, posti limitati da prenotare presto.",
+          "Lato brasiliano di Iguazú: si passa la frontiera con il passaporto."
         ]
       },
       {
@@ -3173,7 +3232,7 @@
           {
             "t": "Arrivo a Buenos Aires",
             "a": [
-              "volo|Volo per Buenos Aires||",
+              "volo|Volo per Buenos Aires|Volo notturno dall'Italia (circa 13 ore, diretto o con scalo): si parte la sera prima e si arriva a Buenos Aires al mattino.|",
               "transfer|Transfer in hotel||Buenos Aires",
               "alloggio|Hotel||Buenos Aires",
               "attivita|Plaza de Mayo||Buenos Aires"
@@ -3188,7 +3247,7 @@
           {
             "t": "Penisola Valdés",
             "a": [
-              "volo|Trasferimento a Penisola Valdés||Penisola Valdés",
+              "volo|Trasferimento a Penisola Valdés|Volo per Trelew circa 2 ore, poi circa 1 ora fino a Puerto Madryn.|Penisola Valdés",
               "alloggio|Estancia a Puerto Madryn||Penisola Valdés",
               "attivita|Puerto Madryn||Penisola Valdés"
             ]
@@ -3196,19 +3255,19 @@
           {
             "t": "Penisola Valdés",
             "a": [
-              "traghetto|Balene franche (giugno-dicembre)||Penisola Valdés"
+              "traghetto|Balene franche (giugno-dicembre)|Balene franche australi da giugno a dicembre (meglio settembre-ottobre), uscite da Puerto Pirámides.|Penisola Valdés"
             ]
           },
           {
             "t": "Penisola Valdés",
             "a": [
-              "attivita|Pinguini di Punta Tombo||Punta Tombo"
+              "attivita|Pinguini di Punta Tombo|Pinguini da settembre ad aprile; circa 2 ore e mezza per tratta da Puerto Madryn.|Punta Tombo"
             ]
           },
           {
             "t": "El Calafate",
             "a": [
-              "volo|Trasferimento a El Calafate||El Calafate",
+              "volo|Trasferimento a El Calafate|Trelew-El Calafate: spesso via Buenos Aires, giornata di viaggio. Verificare i voli diretti stagionali.|El Calafate",
               "alloggio|Hotel||El Calafate",
               "attivita|Lago Argentino||El Calafate"
             ]
@@ -3228,7 +3287,7 @@
           {
             "t": "El Chaltén",
             "a": [
-              "transfer|Trasferimento a El Chaltén||El Chaltén",
+              "transfer|Trasferimento a El Chaltén|Circa 3 ore (215 km).|El Chaltén",
               "alloggio|Hotel||El Chaltén",
               "attivita|Fitz Roy||El Chaltén"
             ]
@@ -3248,7 +3307,7 @@
           {
             "t": "Ushuaia",
             "a": [
-              "volo|Trasferimento a Ushuaia||Ushuaia",
+              "volo|Trasferimento a Ushuaia|Circa 3 ore fino all'aeroporto di El Calafate, poi circa 1 ora e 15 di volo per Ushuaia.|Ushuaia",
               "alloggio|Hotel||Ushuaia",
               "attivita|Città alla fine del mondo||Ushuaia"
             ]
@@ -3268,10 +3327,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Ushuaia-Buenos Aires circa 3 ore e mezza; si arriva ad Aeroparque e si riparte da Ezeiza (circa 1 ora di transfer): lasciare margine.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Periodo ideale ottobre-novembre: balene ancora presenti a Valdés, pinguini arrivati, Patagonia aperta.",
+          "Patagonia: stagione da ottobre ad aprile; a El Chaltén molti servizi chiudono da maggio a settembre. Vento forte tutto l'anno."
         ]
       },
       {
@@ -3283,7 +3346,7 @@
           {
             "t": "Arrivo a Buenos Aires",
             "a": [
-              "volo|Volo per Buenos Aires||",
+              "volo|Volo per Buenos Aires|Volo notturno dall'Italia (circa 13 ore, diretto o con scalo): si parte la sera prima e si arriva a Buenos Aires al mattino.|",
               "transfer|Transfer in hotel||Buenos Aires",
               "alloggio|Hotel||Buenos Aires",
               "attivita|Plaza de Mayo||Buenos Aires"
@@ -3304,7 +3367,7 @@
           {
             "t": "Salta",
             "a": [
-              "volo|Trasferimento a Salta||Salta",
+              "volo|Trasferimento a Salta|Volo di circa 2 ore.|Salta",
               "alloggio|Hotel a Salta||Salta",
               "attivita|Centro coloniale||Salta"
             ]
@@ -3318,7 +3381,7 @@
           {
             "t": "Purmamarca",
             "a": [
-              "transfer|In auto fino a Purmamarca||Purmamarca",
+              "transfer|In auto fino a Purmamarca|Circa 3 ore via San Salvador de Jujuy.|Purmamarca",
               "alloggio|Hotel||Purmamarca",
               "attivita|Cerro de los Siete Colores||Purmamarca"
             ]
@@ -3332,7 +3395,7 @@
           {
             "t": "Cafayate",
             "a": [
-              "transfer|In auto fino a Cafayate||Cafayate",
+              "transfer|In auto fino a Cafayate|Giornata lunga: circa 6 ore ripassando da Salta e attraversando la Quebrada de las Conchas.|Cafayate",
               "alloggio|Bodega hotel||Cafayate",
               "attivita|Quebrada de las Conchas||Cafayate"
             ]
@@ -3346,7 +3409,7 @@
           {
             "t": "Mendoza",
             "a": [
-              "volo|Trasferimento a Mendoza||Mendoza",
+              "volo|Trasferimento a Mendoza|Circa 4 ore fino all'aeroporto di Salta, poi volo per Mendoza (spesso via Buenos Aires): giornata di viaggio.|Mendoza",
               "alloggio|Hotel||Mendoza",
               "attivita|Città||Mendoza"
             ]
@@ -3360,10 +3423,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Mendoza-Buenos Aires e volo serale per l'Italia, oppure via Santiago del Cile.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Nord-ovest migliore da aprile a novembre; a gennaio-febbraio le piogge possono chiudere strade. Serranía del Hornocal a 4.350 m: attenzione all'altitudine.",
+          "Vendemmia a Mendoza a marzo (Fiesta de la Vendimia)."
         ]
       }
     ],
@@ -3501,13 +3568,13 @@
       {
         "title": "Cile classico",
         "days": 13,
-        "route": "Santiago (2) → Valparaíso (1) → San Pedro de Atacama (4) → Punta Arenas → Torres del Paine (4) → Santiago (1)",
+        "route": "Santiago (2) → Valparaíso (1) → San Pedro de Atacama (4) → Puerto Natales (1) → Torres del Paine (3) → Santiago (1)",
         "description": "Deserto e Patagonia con voli interni, da ottobre ad aprile.",
         "plan": [
           {
             "t": "Arrivo a Santiago",
             "a": [
-              "volo|Volo per Santiago||",
+              "volo|Volo per Santiago|Volo notturno dall'Italia (circa 15 ore, diretto o con scalo): si parte la sera prima e si arriva a Santiago al mattino.|",
               "transfer|Transfer in hotel||Santiago",
               "alloggio|Hotel a Lastarria||Santiago",
               "attivita|Cerro Santa Lucía||Santiago"
@@ -3522,7 +3589,7 @@
           {
             "t": "Valparaíso",
             "a": [
-              "transfer|Trasferimento a Valparaíso||Valparaíso",
+              "transfer|Trasferimento a Valparaíso|Circa 1 ora e mezza.|Valparaíso",
               "alloggio|Hotel sul cerro||Valparaíso",
               "attivita|Murales e funicolari||Valparaíso"
             ]
@@ -3530,7 +3597,7 @@
           {
             "t": "San Pedro de Atacama",
             "a": [
-              "volo|Trasferimento a San Pedro de Atacama||San Pedro de Atacama",
+              "volo|Trasferimento a San Pedro de Atacama|Circa 1 ora e mezza fino all'aeroporto di Santiago, volo per Calama di 2 ore, poi 1 ora e mezza di strada.|San Pedro de Atacama",
               "alloggio|Hotel||San Pedro de Atacama",
               "attivita|Valle della Luna al tramonto||San Pedro de Atacama"
             ]
@@ -3554,36 +3621,37 @@
             ]
           },
           {
+            "t": "Verso la Patagonia",
+            "a": [
+              "volo|Calama-Santiago-Puerto Natales|Circa 1 ora e 30 fino a Calama, poi due voli (circa 2 e 3 ore e mezza). Puerto Natales ha voli solo in stagione; altrimenti Punta Arenas e 3 ore di strada.|Puerto Natales",
+              "alloggio|Hotel a Puerto Natales||Puerto Natales"
+            ]
+          },
+          {
             "t": "Torres del Paine",
             "a": [
-              "volo|Trasferimento a Torres del Paine||Torres del Paine",
+              "transfer|Ingresso nel parco|Circa 2 ore da Puerto Natales.|Torres del Paine",
               "alloggio|Lodge nel parco||Torres del Paine",
-              "attivita|Volo per Punta Arenas e trasferimento||Torres del Paine"
+              "attivita|Lago Pehoé e navigazione al ghiacciaio Grey||Torres del Paine"
             ]
           },
           {
             "t": "Torres del Paine",
             "a": [
-              "attivita|Base delle Torri||Torres del Paine"
+              "attivita|Base delle Torri|8-10 ore di cammino, con guida.|Torres del Paine"
             ]
           },
           {
             "t": "Torres del Paine",
             "a": [
-              "attivita|Ghiacciaio Grey||Torres del Paine"
-            ]
-          },
-          {
-            "t": "Torres del Paine",
-            "a": [
-              "attivita|Valle del Francés||Torres del Paine"
+              "attivita|Valle del Francés o giornata più facile tra cascate e laghi||Torres del Paine"
             ]
           },
           {
             "t": "Santiago",
             "a": [
-              "volo|Trasferimento a Santiago||Santiago",
-              "alloggio|Hotel||Santiago"
+              "volo|Rientro a Santiago|Transfer all'aeroporto di Puerto Natales o Punta Arenas e volo di circa 3 ore e mezza.|Santiago",
+              "alloggio|Hotel a Santiago||Santiago"
             ]
           },
           {
@@ -3593,18 +3661,23 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Atacama a 2.400 m e escursioni oltre i 4.000 m (geyser del Tatio): primo giorno tranquillo, bere molto.",
+          "Patagonia: stagione da ottobre ad aprile; a El Chaltén molti servizi chiudono da maggio a settembre. Vento forte tutto l'anno.",
+          "Lodge e rifugi di Torres del Paine da prenotare con molti mesi di anticipo per dicembre-febbraio."
         ]
       },
       {
         "title": "Cile e Isola di Pasqua",
         "days": 11,
-        "route": "Santiago (2) → Atacama (4) → Isola di Pasqua (4)",
+        "route": "Santiago (2) → Atacama (3) → Santiago (1) → Isola di Pasqua (4)",
         "description": "Per chi vuole i due luoghi più iconici.",
         "plan": [
           {
             "t": "Arrivo a Santiago",
             "a": [
-              "volo|Volo per Santiago||",
+              "volo|Volo per Santiago|Volo notturno dall'Italia (circa 15 ore, diretto o con scalo): si parte la sera prima e si arriva a Santiago al mattino.|",
               "transfer|Transfer in hotel||Santiago",
               "alloggio|Hotel||Santiago"
             ]
@@ -3618,7 +3691,7 @@
           {
             "t": "Atacama",
             "a": [
-              "volo|Trasferimento a Atacama||Atacama",
+              "volo|Trasferimento a Atacama|Volo Santiago-Calama circa 2 ore, poi 1 ora e mezza di strada.|Atacama",
               "alloggio|Hotel||Atacama",
               "attivita|Valle della Luna||Atacama"
             ]
@@ -3636,15 +3709,17 @@
             ]
           },
           {
-            "t": "Atacama",
+            "t": "Ritorno a Santiago",
             "a": [
-              "attivita|Stelle||Atacama"
+              "attivita|Osservazione delle stelle la sera prima, mattina libera||Atacama",
+              "volo|Calama-Santiago|Circa 1 ora e mezza fino a Calama, poi 2 ore di volo.|Santiago",
+              "alloggio|Hotel vicino all'aeroporto o in centro||Santiago"
             ]
           },
           {
             "t": "Isola di Pasqua",
             "a": [
-              "volo|Trasferimento a Isola di Pasqua||Isola di Pasqua",
+              "volo|Trasferimento a Isola di Pasqua|Circa 5 ore e mezza di volo dal mattino; 2 ore di fuso in meno.|Isola di Pasqua",
               "alloggio|Hotel a Hanga Roa||Isola di Pasqua",
               "attivita|Moai al tramonto||Isola di Pasqua"
             ]
@@ -3670,9 +3745,13 @@
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo per Santiago e rientro in Italia||"
+              "volo|Volo per Santiago e rientro in Italia|Rapa Nui-Santiago arriva la sera: coincidenza per l'Europa da verificare, altrimenti una notte a Santiago.|"
             ]
           }
+        ],
+        "notes": [
+          "Rapa Nui: biglietto del parco nazionale obbligatorio e visita dei siti solo con guida locale autorizzata; Rano Raraku e Orongo con un solo ingresso ciascuno.",
+          "Atacama a 2.400 m e escursioni oltre i 4.000 m (geyser del Tatio): primo giorno tranquillo, bere molto."
         ]
       },
       {
@@ -3684,16 +3763,16 @@
           {
             "t": "Arrivo a Punta Arenas",
             "a": [
-              "volo|Volo per Punta Arenas via Santiago||",
+              "volo|Volo per Punta Arenas via Santiago|Volo per Santiago (circa 15 ore con scalo) e coincidenza per Punta Arenas (circa 3 ore e mezza): viaggio molto lungo, si parte la sera prima.|",
               "transfer|Transfer in hotel||Punta Arenas",
               "alloggio|Hotel||Punta Arenas",
-              "attivita|Pinguini di Magdalena (stagionale)||Punta Arenas"
+              "attivita|Pinguini di Magdalena (stagionale)|Isola Magdalena: barche da novembre a marzo.|Punta Arenas"
             ]
           },
           {
             "t": "Torres del Paine",
             "a": [
-              "transfer|Trasferimento a Torres del Paine||Torres del Paine",
+              "transfer|Trasferimento a Torres del Paine|Circa 5 ore via Puerto Natales.|Torres del Paine",
               "alloggio|Lodge nel parco||Torres del Paine",
               "attivita|Lago Pehoé||Torres del Paine"
             ]
@@ -3719,7 +3798,7 @@
           {
             "t": "El Calafate",
             "a": [
-              "transfer|Trasferimento a El Calafate||El Calafate",
+              "transfer|Trasferimento a El Calafate|Circa 5-6 ore con la frontiera di Cerro Castillo.|El Calafate",
               "alloggio|Hotel||El Calafate",
               "attivita|Frontiera di Cerro Castillo||El Calafate"
             ]
@@ -3739,7 +3818,7 @@
           {
             "t": "El Chaltén",
             "a": [
-              "transfer|Trasferimento a El Chaltén||El Chaltén",
+              "transfer|Trasferimento a El Chaltén|Circa 3 ore (215 km).|El Chaltén",
               "alloggio|Hotel||El Chaltén",
               "attivita|Fitz Roy||El Chaltén"
             ]
@@ -3759,7 +3838,7 @@
           {
             "t": "Buenos Aires",
             "a": [
-              "volo|Trasferimento a Buenos Aires||Buenos Aires",
+              "volo|Trasferimento a Buenos Aires|Circa 3 ore fino all'aeroporto di El Calafate, poi 3 ore e 15 di volo.|Buenos Aires",
               "alloggio|Hotel||Buenos Aires",
               "attivita|Tango||Buenos Aires"
             ]
@@ -3771,6 +3850,10 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Patagonia: stagione da ottobre ad aprile; a El Chaltén molti servizi chiudono da maggio a settembre. Vento forte tutto l'anno.",
+          "Lodge e rifugi di Torres del Paine da prenotare con molti mesi di anticipo."
         ]
       }
     ],
@@ -3932,7 +4015,7 @@
           {
             "t": "Arrivo a Rio de Janeiro",
             "a": [
-              "volo|Volo per Rio de Janeiro||",
+              "volo|Volo per Rio de Janeiro|Volo notturno dall'Italia (circa 12 ore, diretto o con scalo): si parte la sera prima e si arriva a Rio al mattino.|",
               "transfer|Transfer in hotel||Rio de Janeiro",
               "alloggio|Hotel a Copacabana o Ipanema||Rio de Janeiro",
               "attivita|Spiaggia||Rio de Janeiro"
@@ -3960,7 +4043,7 @@
           {
             "t": "Iguaçu",
             "a": [
-              "volo|Trasferimento a Iguaçu||Iguaçu",
+              "volo|Trasferimento a Iguaçu|Volo di circa 2 ore.|Iguaçu",
               "alloggio|Hotel||Iguaçu",
               "attivita|Lato brasiliano delle cascate||Iguaçu"
             ]
@@ -3968,13 +4051,13 @@
           {
             "t": "Iguaçu",
             "a": [
-              "attivita|Lato argentino e Garganta del Diablo||Iguaçu"
+              "attivita|Lato argentino e Garganta del Diablo|Lato argentino: frontiera con il passaporto, circa 30 minuti dagli hotel di Foz.|Iguaçu"
             ]
           },
           {
             "t": "Salvador",
             "a": [
-              "volo|Trasferimento a Salvador||Salvador",
+              "volo|Trasferimento a Salvador|Di solito via San Paolo: circa 5 ore in tutto.|Salvador",
               "alloggio|Hotel nel Pelourinho||Salvador",
               "attivita|Pelourinho UNESCO||Salvador"
             ]
@@ -3988,7 +4071,7 @@
           {
             "t": "Morro de São Paulo",
             "a": [
-              "traghetto|Trasferimento a Morro de São Paulo||Morro de São Paulo",
+              "traghetto|Trasferimento a Morro de São Paulo|Catamarano da Salvador circa 2-2 ore e mezza (mare a volte mosso) o piccolo aereo di 20 minuti.|Morro de São Paulo",
               "alloggio|Pousada sul mare||Morro de São Paulo",
               "attivita|Spiaggia||Morro de São Paulo"
             ]
@@ -4014,22 +4097,26 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Catamarano o aereo per Salvador, poi volo per l'Italia con scalo: partire presto.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Bahia: piogge più frequenti da aprile a giugno. Rio piacevole tutto l'anno, molto calda da dicembre a marzo.",
+          "Carnevale (febbraio o marzo): prezzi e minimi di notti più alti a Rio e Salvador."
         ]
       },
       {
         "title": "Nordeste delle dune",
         "days": 14,
-        "route": "Fortaleza (1) → Jericoacoara (3) → Rota das Emoções → Lençóis Maranhenses (3) → Natal e Pipa (5)",
+        "route": "Fortaleza (1) → Jericoacoara (3) → Parnaíba (1) → Lençóis Maranhenses (3) → Natal (1) → Pipa (4)",
         "description": "Spiagge e dune, ideale da luglio a dicembre.",
         "plan": [
           {
             "t": "Arrivo a Fortaleza",
             "a": [
-              "volo|Volo per Fortaleza||",
+              "volo|Volo per Fortaleza|Volo con scalo (di solito Lisbona); rientro da Natal (open jaw).|",
               "transfer|Transfer in hotel||Fortaleza",
               "alloggio|Hotel sul lungomare||Fortaleza"
             ]
@@ -4037,7 +4124,7 @@
           {
             "t": "Jericoacoara",
             "a": [
-              "transfer|Trasferimento a Jericoacoara||Jericoacoara",
+              "transfer|Trasferimento a Jericoacoara|Circa 4-5 ore, l'ultimo tratto in 4x4 sulle dune.|Jericoacoara",
               "alloggio|Pousada a Jeri||Jericoacoara",
               "attivita|Duna del tramonto||Jericoacoara"
             ]
@@ -4057,14 +4144,14 @@
           {
             "t": "Rota das Emoções",
             "a": [
-              "transfer|Rota das Emoções in 4x4 e delta del Parnaíba||Parnaíba",
+              "transfer|Rota das Emoções in 4x4 e delta del Parnaíba|Circa 4-5 ore in 4x4 con le soste.|Parnaíba",
               "alloggio|Pousada||Parnaíba"
             ]
           },
           {
             "t": "Lençóis Maranhenses",
             "a": [
-              "transfer|Trasferimento a Lençóis Maranhenses||Lençóis Maranhenses",
+              "transfer|Trasferimento a Lençóis Maranhenses|Circa 3-4 ore fino a Barreirinhas.|Lençóis Maranhenses",
               "alloggio|Pousada a Barreirinhas||Lençóis Maranhenses",
               "attivita|Lagune tra le dune (luglio-settembre)||Lençóis Maranhenses"
             ]
@@ -4084,7 +4171,7 @@
           {
             "t": "Natal",
             "a": [
-              "volo|Trasferimento a Natal||Natal",
+              "volo|Trasferimento a Natal|Giornata di viaggio: circa 4 ore fino a São Luís e volo per Natal, spesso con scalo.|Natal",
               "alloggio|Hotel||Natal",
               "attivita|Dune di Genipabu||Natal"
             ]
@@ -4092,7 +4179,7 @@
           {
             "t": "Pipa",
             "a": [
-              "transfer|Trasferimento a Pipa||Pipa",
+              "transfer|Trasferimento a Pipa|Circa 1 ora e mezza.|Pipa",
               "alloggio|Pousada a Pipa||Pipa",
               "attivita|Baia dos Golfinhos||Pipa"
             ]
@@ -4118,10 +4205,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Circa 1 ora e mezza fino all'aeroporto di Natal.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Lagune dei Lençóis piene da giugno a settembre (meglio luglio-agosto); da ottobre a dicembre si asciugano.",
+          "Vento per il kite da luglio a dicembre."
         ]
       },
       {
@@ -4133,7 +4224,7 @@
           {
             "t": "Arrivo a Rio de Janeiro",
             "a": [
-              "volo|Volo per Rio||",
+              "volo|Volo per Rio|Volo notturno dall'Italia (circa 12 ore, diretto o con scalo): si parte la sera prima e si arriva a Rio al mattino.|",
               "transfer|Transfer in hotel||Rio de Janeiro",
               "alloggio|Hotel a Copacabana||Rio de Janeiro"
             ]
@@ -4153,15 +4244,14 @@
           {
             "t": "Pantanal",
             "a": [
-              "volo|Trasferimento a Pantanal||Pantanal",
-              "alloggio|Fazenda nel Pantanal||Pantanal",
-              "attivita|Volo per Cuiabá||Pantanal"
+              "volo|Volo per Campo Grande|Circa 2 ore (a volte con scalo), poi circa 3-4 ore di strada fino alla fazenda.|Pantanal",
+              "alloggio|Fazenda nel Pantanal sud||Pantanal"
             ]
           },
           {
             "t": "Pantanal",
             "a": [
-              "attivita|Giaguari in barca (luglio-ottobre)||Pantanal"
+              "attivita|Safari in barca, a cavallo e notturno||Pantanal"
             ]
           },
           {
@@ -4173,7 +4263,7 @@
           {
             "t": "Bonito",
             "a": [
-              "volo|Trasferimento a Bonito||Bonito",
+              "volo|Trasferimento a Bonito|Circa 2-3 ore di strada.|Bonito",
               "alloggio|Pousada||Bonito",
               "attivita|Grotta azzurra||Bonito"
             ]
@@ -4187,7 +4277,7 @@
           {
             "t": "Iguaçu",
             "a": [
-              "volo|Trasferimento a Iguaçu||Iguaçu",
+              "volo|Trasferimento a Iguaçu|Volo da Bonito via Campinas, oppure 4 ore fino a Campo Grande e volo con scalo: giornata di viaggio.|Iguaçu",
               "alloggio|Hotel||Iguaçu",
               "attivita|Cascate||Iguaçu"
             ]
@@ -4205,6 +4295,10 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca luglio-ottobre, la migliore per gli animali. Per vedere i giaguari serve il Pantanal nord (Porto Jofre, via Cuiabá): più lontano da Bonito.",
+          "A Bonito ogni attività ha posti limitati e si prenota tramite agenzia locale."
         ]
       }
     ],
@@ -4349,7 +4443,7 @@
           {
             "t": "Arrivo a Bogotá",
             "a": [
-              "volo|Volo per Bogotá||",
+              "volo|Volo per Bogotá|Volo con scalo (o diretto da Madrid), circa 13-15 ore.|",
               "transfer|Transfer in hotel||Bogotá",
               "alloggio|Hotel a La Candelaria||Bogotá",
               "attivita|La Candelaria||Bogotá"
@@ -4364,7 +4458,7 @@
           {
             "t": "Medellín",
             "a": [
-              "volo|Trasferimento a Medellín||Medellín",
+              "volo|Trasferimento a Medellín|Volo di circa 1 ora.|Medellín",
               "alloggio|Hotel a El Poblado||Medellín",
               "attivita|Metrocable||Medellín"
             ]
@@ -4384,7 +4478,7 @@
           {
             "t": "Zona del caffè",
             "a": [
-              "volo|Trasferimento a Zona del caffè||Zona del caffè",
+              "volo|Trasferimento a Zona del caffè|Volo Medellín-Pereira o Armenia circa 40 minuti, poi 1 ora fino alla hacienda (su strada 5-6 ore).|Zona del caffè",
               "alloggio|Hacienda del caffè||Zona del caffè",
               "attivita|Piantagione||Zona del caffè"
             ]
@@ -4404,7 +4498,7 @@
           {
             "t": "Cartagena",
             "a": [
-              "volo|Trasferimento a Cartagena||Cartagena",
+              "volo|Trasferimento a Cartagena|Diretto da Pereira solo in alcuni giorni, altrimenti via Bogotá o Medellín.|Cartagena",
               "alloggio|Hotel nella città murata||Cartagena",
               "attivita|Città vecchia||Cartagena"
             ]
@@ -4424,7 +4518,7 @@
           {
             "t": "Isole del Rosario",
             "a": [
-              "traghetto|Trasferimento a Isole del Rosario||Isole del Rosario",
+              "traghetto|Trasferimento a Isole del Rosario|Barca di circa 1 ora dal molo della Bodeguita.|Isole del Rosario",
               "alloggio|Hotel sull'isola||Isole del Rosario",
               "attivita|Snorkeling||Isole del Rosario"
             ]
@@ -4432,22 +4526,27 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Barca per Cartagena al mattino e volo con scalo.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Bogotá è a 2.600 m: primo giorno tranquillo.",
+          "Periodi più secchi dicembre-marzo e luglio-agosto; il Caribe è caldo tutto l'anno, con più piogge in ottobre-novembre.",
+          "Modulo Check-MIG online prima del volo. Controllare Viaggiare Sicuri per le zone da evitare."
         ]
       },
       {
         "title": "Caribe colombiano",
         "days": 10,
-        "route": "Cartagena (3) → Santa Marta (1) → Tayrona e Palomino (3) → Isole del Rosario (2)",
+        "route": "Cartagena (3) → Santa Marta (1) → Tayrona (2) → Cartagena (1) → Isole del Rosario (2)",
         "description": "Mare, giungla e città coloniale.",
         "plan": [
           {
             "t": "Arrivo a Cartagena",
             "a": [
-              "volo|Volo per Cartagena||",
+              "volo|Volo per Cartagena|Volo con scalo (Bogotá, Madrid o Stati Uniti).|",
               "transfer|Transfer in hotel||Cartagena",
               "alloggio|Hotel nella città murata||Cartagena",
               "attivita|Città vecchia||Cartagena"
@@ -4468,7 +4567,7 @@
           {
             "t": "Santa Marta",
             "a": [
-              "transfer|Trasferimento a Santa Marta||Santa Marta",
+              "transfer|Trasferimento a Santa Marta|Circa 4 ore e mezza-5 ore.|Santa Marta",
               "alloggio|Hotel||Santa Marta",
               "attivita|Centro||Santa Marta"
             ]
@@ -4476,7 +4575,7 @@
           {
             "t": "Tayrona",
             "a": [
-              "transfer|Trasferimento a Tayrona||Tayrona",
+              "transfer|Trasferimento a Tayrona|Circa 1 ora fino all'ingresso di El Zaino, poi a piedi o a cavallo.|Tayrona",
               "alloggio|Eco-habs nel parco||Tayrona",
               "attivita|Spiagge del Tayrona||Tayrona"
             ]
@@ -4488,16 +4587,17 @@
             ]
           },
           {
-            "t": "Palomino",
+            "t": "Ritorno a Cartagena",
             "a": [
-              "attivita|Tubing sul fiume||Palomino"
+              "transfer|Da Tayrona a Cartagena|Circa 5 ore via Santa Marta e Barranquilla.|Cartagena",
+              "alloggio|Hotel a Cartagena||Cartagena"
             ]
           },
           {
             "t": "Isole del Rosario",
             "a": [
-              "traghetto|Trasferimento a Isole del Rosario||Isole del Rosario",
-              "alloggio|Hotel||Isole del Rosario",
+              "traghetto|Barca per le Isole del Rosario|Circa 1 ora.|Isole del Rosario",
+              "alloggio|Hotel sull'isola||Isole del Rosario",
               "attivita|Snorkeling||Isole del Rosario"
             ]
           },
@@ -4510,10 +4610,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Barca per Cartagena al mattino, poi volo con scalo.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Il Parco Tayrona chiude ogni anno per alcune settimane (di solito a febbraio, giugno e ottobre-novembre): verificare le date.",
+          "Periodi più secchi dicembre-marzo e luglio-agosto; il Caribe è caldo tutto l'anno, con più piogge in ottobre-novembre.",
+          "Modulo Check-MIG online prima del volo. Controllare Viaggiare Sicuri per le zone da evitare."
         ]
       },
       {
@@ -4525,7 +4630,7 @@
           {
             "t": "Arrivo a Bogotá",
             "a": [
-              "volo|Volo per Bogotá||",
+              "volo|Volo per Bogotá|Volo con scalo (o diretto da Madrid), circa 13-15 ore.|",
               "transfer|Transfer in hotel||Bogotá",
               "alloggio|Hotel||Bogotá"
             ]
@@ -4539,7 +4644,7 @@
           {
             "t": "Leticia",
             "a": [
-              "volo|Trasferimento a Leticia||Leticia",
+              "volo|Trasferimento a Leticia|Volo Bogotá-Leticia circa 2 ore, poi barca fino al lodge.|Leticia",
               "alloggio|Lodge nella foresta||Leticia",
               "attivita|Amazzonia||Leticia"
             ]
@@ -4559,7 +4664,7 @@
           {
             "t": "Cartagena",
             "a": [
-              "volo|Trasferimento a Cartagena||Cartagena",
+              "volo|Trasferimento a Cartagena|Leticia ha voli solo per Bogotá: Leticia-Bogotá-Cartagena, giornata di viaggio.|Cartagena",
               "alloggio|Hotel||Cartagena",
               "attivita|Città vecchia||Cartagena"
             ]
@@ -4579,7 +4684,7 @@
           {
             "t": "San Andrés",
             "a": [
-              "volo|Trasferimento a San Andrés||San Andrés",
+              "volo|Trasferimento a San Andrés|Volo di circa 1 ora e 15; tassa d'ingresso dell'isola da pagare all'arrivo.|San Andrés",
               "alloggio|Hotel||San Andrés",
               "attivita|Mare dei sette colori||San Andrés"
             ]
@@ -4593,10 +4698,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|San Andrés-Bogotá e volo per l'Europa.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Amazzonia: vaccino contro la febbre gialla raccomandato (in alcuni periodi richiesto): verificare con l'ASL.",
+          "Periodi più secchi dicembre-marzo e luglio-agosto; il Caribe è caldo tutto l'anno, con più piogge in ottobre-novembre.",
+          "Modulo Check-MIG online prima del volo. Controllare Viaggiare Sicuri per le zone da evitare."
         ]
       }
     ],
@@ -4752,14 +4862,19 @@
       {
         "title": "Australia classica",
         "days": 16,
-        "route": "Sydney (4) → Uluru (3) → Cairns e Port Douglas (4) → Melbourne (2) → Great Ocean Road (2)",
+        "route": "Sydney (3) → Uluru (2) → Port Douglas (4) → Melbourne (2) → Great Ocean Road (2) → Melbourne (1)",
         "description": "I grandi simboli con voli interni, ideale in primavera o autunno australe.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Volo con scalo, si arriva dopo più di 20 ore di viaggio.|"
+            ]
+          },
+          {
             "t": "Arrivo a Sydney",
             "a": [
-              "volo|Volo per Sydney con uno scalo||",
-              "transfer|Transfer in hotel||Sydney",
+              "transfer|Transfer in hotel|Circa 30 minuti.|Sydney",
               "alloggio|Hotel a The Rocks o Circular Quay||Sydney",
               "attivita|Opera House e Harbour Bridge||Sydney"
             ]
@@ -4768,53 +4883,41 @@
             "t": "Sydney",
             "a": [
               "attivita|Traghetto per Manly||Sydney",
-              "attivita|Bondi Beach e coastal walk fino a Coogee||Sydney"
+              "attivita|Coastal walk da Bondi a Coogee||Sydney"
             ]
           },
           {
-            "t": "Sydney",
+            "t": "Blue Mountains",
             "a": [
-              "attivita|Blue Mountains e Three Sisters||Blue Mountains"
-            ]
-          },
-          {
-            "t": "Sydney",
-            "a": [
-              "attivita|Taronga Zoo e Darling Harbour||Sydney"
+              "attivita|Blue Mountains e Three Sisters|Circa 2 ore per tratta.|Blue Mountains"
             ]
           },
           {
             "t": "Uluru",
             "a": [
-              "volo|Trasferimento a Uluru||Uluru",
+              "volo|Volo per Uluru|Circa 3 ore e 15.|Uluru",
               "alloggio|Resort ad Ayers Rock||Uluru",
               "attivita|Tramonto su Uluru||Uluru"
             ]
           },
           {
-            "t": "Uluru",
+            "t": "Uluru e Kata Tjuta",
             "a": [
-              "attivita|Alba e giro della base di Uluru||Uluru"
-            ]
-          },
-          {
-            "t": "Uluru",
-            "a": [
+              "attivita|Alba e giro della base di Uluru||Uluru",
               "attivita|Kata Tjuta e Field of Light||Uluru"
             ]
           },
           {
             "t": "Port Douglas",
             "a": [
-              "volo|Trasferimento a Port Douglas||Port Douglas",
-              "alloggio|Resort a Port Douglas||Port Douglas",
-              "attivita|Four Mile Beach||Port Douglas"
+              "volo|Volo per Cairns|Diretto in alcuni giorni (circa 3 ore), altrimenti via Sydney o Brisbane; poi 1 ora e 15 di strada.|Port Douglas",
+              "alloggio|Resort a Port Douglas||Port Douglas"
             ]
           },
           {
             "t": "Grande Barriera",
             "a": [
-              "traghetto|Grande Barriera Corallina in catamarano||Grande Barriera"
+              "traghetto|Grande Barriera Corallina in catamarano|Giornata intera, circa 1 ora e mezza di navigazione per tratta.|Grande Barriera"
             ]
           },
           {
@@ -4824,7 +4927,7 @@
             ]
           },
           {
-            "t": "Port Douglas",
+            "t": "Kuranda",
             "a": [
               "attivita|Kuranda Scenic Railway e Skyrail||Kuranda"
             ]
@@ -4832,8 +4935,8 @@
           {
             "t": "Melbourne",
             "a": [
-              "volo|Trasferimento a Melbourne||Melbourne",
-              "alloggio|Hotel||Melbourne",
+              "volo|Volo per Melbourne|Circa 3 ore e mezza da Cairns.|Melbourne",
+              "alloggio|Hotel a Melbourne||Melbourne",
               "attivita|Laneways e street art||Melbourne"
             ]
           },
@@ -4846,38 +4949,55 @@
           {
             "t": "Great Ocean Road",
             "a": [
-              "transfer|In auto fino a Great Ocean Road||Great Ocean Road",
+              "transfer|In auto sulla Great Ocean Road|Circa 2 ore e mezza fino a Lorne o Apollo Bay. Guida a sinistra.|Great Ocean Road",
               "alloggio|Hotel a Lorne o Apollo Bay||Great Ocean Road",
               "attivita|Koala a Kennett River||Great Ocean Road"
             ]
           },
           {
-            "t": "Great Ocean Road",
+            "t": "Dodici Apostoli",
             "a": [
-              "attivita|Dodici Apostoli||Great Ocean Road"
+              "attivita|Dodici Apostoli e Loch Ard Gorge||Great Ocean Road",
+              "alloggio|Hotel a Port Campbell o Apollo Bay||Great Ocean Road"
+            ]
+          },
+          {
+            "t": "Ritorno a Melbourne",
+            "a": [
+              "transfer|Rientro a Melbourne per l'interno|Circa 3 ore.|Melbourne",
+              "alloggio|Hotel a Melbourne||Melbourne"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 30 minuti.|",
+              "volo|Volo di rientro in Italia|Con uno scalo, oltre 22 ore.|"
             ]
           }
+        ],
+        "notes": [
+          "Visto eVisitor (gratuito) da richiedere online. Stagioni: sud (Sydney, Melbourne) migliore settembre-novembre e marzo-maggio; nord tropicale maggio-ottobre (secco); Uluru aprile-settembre (d'estate oltre 40 °C).",
+          "Da novembre a maggio nel Queensland tropicale ci sono le meduse: bagno solo nelle aree protette o con la muta."
         ]
       },
       {
         "title": "Australia e Nuova Zelanda",
         "days": 22,
-        "route": "Sydney (4) → Uluru (2) → Cairns (3) → Auckland → Rotorua → Queenstown (10)",
+        "route": "Sydney (3) → Uluru (2) → Cairns (3) → Auckland (2) → Rotorua (3) → Queenstown (4) → Wanaka (3)",
         "description": "Il viaggio di nozze per eccellenza in Oceania.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Volo con scalo, si arriva dopo più di 20 ore di viaggio.|"
+            ]
+          },
+          {
             "t": "Arrivo a Sydney",
             "a": [
-              "volo|Volo per Sydney||",
-              "transfer|Transfer in hotel||Sydney",
-              "alloggio|Hotel||Sydney",
+              "transfer|Transfer in hotel|Circa 30 minuti.|Sydney",
+              "alloggio|Hotel a Sydney||Sydney",
               "attivita|Opera House||Sydney"
             ]
           },
@@ -4888,149 +5008,153 @@
             ]
           },
           {
-            "t": "Sydney",
+            "t": "Blue Mountains",
             "a": [
-              "attivita|Blue Mountains||Sydney"
-            ]
-          },
-          {
-            "t": "Sydney",
-            "a": [
-              "attivita|Harbour Bridge||Sydney"
+              "attivita|Blue Mountains|Circa 2 ore per tratta.|Blue Mountains"
             ]
           },
           {
             "t": "Uluru",
             "a": [
-              "volo|Trasferimento a Uluru||Uluru",
-              "alloggio|Resort||Uluru",
+              "volo|Volo per Uluru|Circa 3 ore e 15.|Uluru",
+              "alloggio|Resort ad Ayers Rock||Uluru",
               "attivita|Tramonto||Uluru"
             ]
           },
           {
             "t": "Uluru",
             "a": [
-              "attivita|Kata Tjuta||Uluru"
+              "attivita|Alba, base di Uluru e Kata Tjuta||Uluru"
             ]
           },
           {
             "t": "Cairns",
             "a": [
-              "volo|Trasferimento a Cairns||Cairns",
-              "alloggio|Hotel||Cairns",
-              "attivita|Esplanade||Cairns"
+              "volo|Volo per Cairns|Diretto in alcuni giorni (circa 3 ore), altrimenti con scalo.|Cairns",
+              "alloggio|Hotel a Cairns||Cairns"
             ]
           },
           {
             "t": "Grande Barriera",
             "a": [
-              "traghetto|Grande Barriera||Cairns"
+              "traghetto|Grande Barriera in catamarano|Giornata intera.|Cairns"
             ]
           },
           {
             "t": "Daintree",
             "a": [
-              "attivita|Foresta pluviale||Daintree"
+              "attivita|Foresta pluviale del Daintree||Daintree"
             ]
           },
           {
             "t": "Auckland",
             "a": [
-              "volo|Trasferimento a Auckland||Auckland",
-              "alloggio|Hotel||Auckland",
-              "attivita|Sky Tower||Auckland"
+              "volo|Volo per Auckland|Di solito via Brisbane o Sydney: giornata di viaggio, 2-3 ore di fuso in più.|Auckland",
+              "alloggio|Hotel ad Auckland||Auckland"
             ]
           },
           {
             "t": "Auckland",
             "a": [
-              "attivita|Waiheke||Auckland"
+              "attivita|Sky Tower e Waiheke in traghetto||Auckland"
             ]
           },
           {
             "t": "Waitomo e Rotorua",
             "a": [
-              "attivita|Grotte delle lucciole di Waitomo||Waitomo",
+              "transfer|In auto verso Waitomo e Rotorua|Circa 2 ore e mezza fino a Waitomo, poi 2 ore fino a Rotorua.|Rotorua",
+              "attivita|Grotte delle lucciole||Waitomo",
               "alloggio|Hotel a Rotorua||Rotorua"
             ]
           },
           {
             "t": "Rotorua",
             "a": [
-              "attivita|Te Puia e cultura maori||Rotorua"
+              "attivita|Te Puia e serata maori||Rotorua"
             ]
           },
           {
-            "t": "Rotorua",
+            "t": "Hobbiton",
             "a": [
-              "attivita|Hobbiton||Matamata"
-            ]
-          },
-          {
-            "t": "Queenstown",
-            "a": [
-              "volo|Trasferimento a Queenstown||Queenstown",
-              "alloggio|Hotel||Queenstown",
-              "attivita|Skyline||Queenstown"
+              "attivita|Hobbiton|Circa 1 ora da Rotorua, visita su prenotazione.|Matamata"
             ]
           },
           {
             "t": "Queenstown",
             "a": [
-              "attivita|Jet boat e bungy||Queenstown"
+              "volo|Volo per Queenstown|Rotorua-Queenstown con scalo ad Auckland o Christchurch.|Queenstown",
+              "alloggio|Hotel a Queenstown||Queenstown"
+            ]
+          },
+          {
+            "t": "Queenstown",
+            "a": [
+              "attivita|Skyline e jet boat||Queenstown"
             ]
           },
           {
             "t": "Milford Sound",
             "a": [
-              "attivita|Crociera a Milford Sound||Milford Sound"
+              "attivita|Crociera a Milford Sound|Pullman di giornata intera (circa 12 ore) o volo panoramico.|Milford Sound"
             ]
           },
           {
-            "t": "Queenstown",
+            "t": "Arrowtown e Glenorchy",
             "a": [
-              "attivita|Arrowtown||Queenstown"
+              "attivita|Arrowtown e la strada per Glenorchy||Queenstown"
             ]
           },
           {
             "t": "Wanaka",
             "a": [
-              "attivita|Wanaka e Roys Peak||Wanaka"
+              "transfer|In auto fino a Wanaka|Circa 1 ora sulla Crown Range.|Wanaka",
+              "alloggio|Hotel a Wanaka||Wanaka",
+              "attivita|That Wanaka Tree||Wanaka"
             ]
           },
           {
-            "t": "Queenstown",
+            "t": "Wanaka",
             "a": [
-              "attivita|Glenorchy||Queenstown"
+              "attivita|Roys Peak o Rob Roy Glacier||Wanaka"
             ]
           },
           {
-            "t": "Queenstown",
+            "t": "Wanaka",
             "a": [
-              "attivita|Giornata libera||Queenstown"
+              "attivita|Lago e giornata libera||Wanaka"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer all'aeroporto di Queenstown|Circa 1 ora.|",
+              "volo|Volo di rientro in Italia|Con due scali.|"
             ]
           }
+        ],
+        "notes": [
+          "Visti: eVisitor per l'Australia, NZeTA e tassa IVL per la Nuova Zelanda, tutti online.",
+          "Visto eVisitor (gratuito) da richiedere online. Stagioni: sud (Sydney, Melbourne) migliore settembre-novembre e marzo-maggio; nord tropicale maggio-ottobre (secco); Uluru aprile-settembre (d'estate oltre 40 °C).",
+          "NZeTA e tassa turistica (IVL) da pagare online prima della partenza. Guida a sinistra. Stagione migliore novembre-aprile; d'inverno alcuni passi possono chiudere per neve."
         ]
       },
       {
         "title": "Australia on the road",
         "days": 15,
-        "route": "Sydney (3) → costa est in auto → Byron Bay (2) → Brisbane → Fraser Coast (2) → Whitsunday (3) → Cairns (3)",
+        "route": "Sydney (3) → Port Macquarie (1) → Byron Bay (2) → Fraser Coast (2) → Whitsunday (2) → Cairns (3)",
         "description": "Fly & drive lungo la costa, da maggio a ottobre.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Volo con scalo, si arriva dopo più di 20 ore di viaggio.|"
+            ]
+          },
+          {
             "t": "Arrivo a Sydney",
             "a": [
-              "volo|Volo per Sydney||",
-              "transfer|Transfer in hotel||Sydney",
-              "alloggio|Hotel||Sydney",
+              "transfer|Transfer in hotel|Circa 30 minuti.|Sydney",
+              "alloggio|Hotel a Sydney||Sydney",
               "attivita|Opera House||Sydney"
             ]
           },
@@ -5041,23 +5165,23 @@
             ]
           },
           {
-            "t": "Sydney",
+            "t": "Blue Mountains",
             "a": [
-              "attivita|Blue Mountains||Sydney"
+              "attivita|Blue Mountains|Circa 2 ore per tratta.|Blue Mountains"
             ]
           },
           {
             "t": "Costa est",
             "a": [
-              "transfer|In auto lungo la costa del Nuovo Galles del Sud||Port Macquarie",
-              "alloggio|Motel||Port Macquarie"
+              "transfer|Ritiro dell'auto e costa del Nuovo Galles del Sud|Circa 4 ore e mezza (390 km) fino a Port Macquarie.|Port Macquarie",
+              "alloggio|Motel a Port Macquarie||Port Macquarie"
             ]
           },
           {
             "t": "Byron Bay",
             "a": [
-              "transfer|In auto fino a Byron Bay||Byron Bay",
-              "alloggio|Hotel||Byron Bay",
+              "transfer|In auto fino a Byron Bay|Circa 4 ore e mezza (390 km).|Byron Bay",
+              "alloggio|Hotel a Byron Bay||Byron Bay",
               "attivita|Faro di Cape Byron||Byron Bay"
             ]
           },
@@ -5070,64 +5194,60 @@
           {
             "t": "Fraser Coast",
             "a": [
-              "transfer|In auto fino a Fraser Coast||Fraser Coast",
-              "alloggio|Resort||Fraser Coast",
-              "attivita|Via Brisbane e Noosa||Fraser Coast"
+              "transfer|In auto fino a Hervey Bay|Circa 5 ore via Brisbane, con sosta a Noosa.|Fraser Coast",
+              "alloggio|Resort a Hervey Bay||Fraser Coast"
             ]
           },
           {
             "t": "K'gari",
             "a": [
-              "attivita|Isola di Fraser in 4x4||K'gari"
+              "attivita|Isola di K'gari (Fraser) in 4x4 con guida|Traghetto e giornata intera; balene a Hervey Bay da luglio a ottobre.|K'gari"
             ]
           },
           {
             "t": "Whitsunday",
             "a": [
-              "volo|Trasferimento a Whitsunday||Whitsunday",
-              "alloggio|Resort ad Airlie Beach||Whitsunday",
-              "attivita|Lungomare||Whitsunday"
+              "volo|Volo per le Whitsunday|Riconsegna dell'auto, volo Hervey Bay-Brisbane-Proserpine e 40 minuti fino ad Airlie Beach: giornata di viaggio.|Whitsunday",
+              "alloggio|Resort ad Airlie Beach||Whitsunday"
             ]
           },
           {
-            "t": "Whitsunday",
+            "t": "Whitehaven",
             "a": [
-              "traghetto|Whitehaven Beach e Hill Inlet||Whitsunday"
-            ]
-          },
-          {
-            "t": "Whitsunday",
-            "a": [
-              "attivita|Relax||Whitsunday"
+              "traghetto|Whitehaven Beach e Hill Inlet|Giornata in barca.|Whitsunday"
             ]
           },
           {
             "t": "Cairns",
             "a": [
-              "volo|Trasferimento a Cairns||Cairns",
-              "alloggio|Hotel||Cairns",
-              "attivita|Esplanade||Cairns"
+              "volo|Volo per Cairns|Di solito con scalo a Brisbane (oppure circa 8 ore di strada): giornata di viaggio.|Cairns",
+              "alloggio|Hotel a Cairns||Cairns"
             ]
           },
           {
             "t": "Grande Barriera",
             "a": [
-              "traghetto|Grande Barriera||Cairns"
+              "traghetto|Grande Barriera in catamarano|Giornata intera.|Cairns"
             ]
           },
           {
             "t": "Daintree",
             "a": [
-              "attivita|Foresta pluviale||Daintree"
+              "attivita|Foresta pluviale del Daintree||Daintree"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Transfer in aeroporto|Circa 15 minuti.|",
+              "volo|Volo di rientro in Italia|Con scalo in Asia o via Sydney.|"
             ]
           }
+        ],
+        "notes": [
+          "Noleggio di sola andata Sydney-Hervey Bay: supplemento da verificare. Guida a sinistra, attenzione ai canguri al tramonto.",
+          "Visto eVisitor (gratuito) da richiedere online. Stagioni: sud (Sydney, Melbourne) migliore settembre-novembre e marzo-maggio; nord tropicale maggio-ottobre (secco); Uluru aprile-settembre (d'estate oltre 40 °C).",
+          "Da novembre a maggio nel Queensland tropicale ci sono le meduse: bagno solo nelle aree protette o con la muta."
         ]
       }
     ],
@@ -5270,66 +5390,77 @@
       {
         "title": "Nuova Zelanda in self-drive",
         "days": 19,
-        "route": "Auckland (2) → Waitomo → Rotorua (2) → Tongariro (1) → Wellington (1) → traghetto → Abel Tasman (2) → Punakaiki → Franz Josef (2) → Wanaka (1) → Queenstown (3) → Milford Sound (1) → Tekapo (1) → Christchurch (1)",
+        "route": "Auckland (2) → Waitomo → Rotorua (2) → Tongariro (2) → Wellington (1) → traghetto → Abel Tasman (2) → Punakaiki (1) → Franz Josef (2) → Wanaka (1) → Queenstown (3)",
         "description": "Il giro completo delle due isole in auto o camper, da novembre ad aprile.",
         "plan": [
           {
-            "t": "Arrivo a Auckland",
+            "t": "Partenza dall'Italia",
             "a": [
-              "volo|Volo per Auckland||",
-              "transfer|Transfer in hotel||Auckland",
-              "alloggio|Hotel||Auckland",
-              "attivita|Sky Tower||Auckland"
+              "volo|Volo dall'Italia|Volo con scalo, si arriva dopo più di 20 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo e passaggio della linea del cambio di data|Si perde un giorno di calendario.|"
+            ]
+          },
+          {
+            "t": "Arrivo ad Auckland",
+            "a": [
+              "transfer|Transfer in hotel|Circa 40 minuti.|Auckland",
+              "alloggio|Hotel ad Auckland||Auckland",
+              "attivita|Sky Tower e porto||Auckland"
             ]
           },
           {
             "t": "Auckland",
             "a": [
-              "attivita|Waiheke e vigneti||Auckland"
+              "attivita|Waiheke e vigneti|Traghetto di 40 minuti.|Auckland"
             ]
           },
           {
             "t": "Waitomo e Rotorua",
             "a": [
-              "attivita|Grotte delle lucciole di Waitomo||Waitomo",
-              "transfer|Proseguimento per Rotorua||Rotorua",
+              "transfer|Ritiro dell'auto e partenza|Circa 2 ore e mezza fino a Waitomo, poi 2 ore fino a Rotorua.|Rotorua",
+              "attivita|Grotte delle lucciole||Waitomo",
               "alloggio|Hotel a Rotorua||Rotorua"
             ]
           },
           {
             "t": "Rotorua",
             "a": [
+              "attivita|Hobbiton al mattino (1 ora da Rotorua)||Matamata",
               "attivita|Te Puia, geyser e serata hangi maori||Rotorua"
             ]
           },
           {
             "t": "Tongariro",
             "a": [
-              "transfer|In auto fino a Tongariro||Tongariro",
-              "alloggio|Lodge||Tongariro",
-              "attivita|Hobbiton lungo la strada||Tongariro"
+              "transfer|In auto fino al Tongariro|Circa 2 ore e mezza con le Huka Falls a Taupo.|Tongariro",
+              "alloggio|Lodge al Tongariro||Tongariro"
             ]
           },
           {
             "t": "Tongariro",
             "a": [
-              "attivita|Tongariro Alpine Crossing|Uno dei trekking giornalieri più belli del mondo.|Tongariro"
+              "attivita|Tongariro Alpine Crossing|19 km, 7-8 ore, navetta da prenotare; si fa solo con il bel tempo.|Tongariro"
             ]
           },
           {
             "t": "Wellington",
             "a": [
-              "transfer|In auto fino a Wellington||Wellington",
-              "alloggio|Hotel||Wellington",
+              "transfer|In auto fino a Wellington|Circa 4 ore e mezza (330 km).|Wellington",
+              "alloggio|Hotel a Wellington||Wellington",
               "attivita|Museo Te Papa||Wellington"
             ]
           },
           {
-            "t": "Traghetto",
+            "t": "Traghetto e Abel Tasman",
             "a": [
-              "traghetto|Interislander per Picton||Picton",
-              "transfer|Proseguimento per Abel Tasman||Abel Tasman",
-              "alloggio|Lodge||Abel Tasman"
+              "traghetto|Interislander per Picton|Circa 3 ore e mezza; di solito si cambia auto a Picton.|Picton",
+              "transfer|Proseguimento per Abel Tasman|Circa 2 ore e mezza.|Abel Tasman",
+              "alloggio|Lodge a Kaiteriteri o Marahau||Abel Tasman"
             ]
           },
           {
@@ -5341,198 +5472,195 @@
           {
             "t": "Punakaiki",
             "a": [
-              "transfer|In auto fino a Punakaiki||Punakaiki",
-              "alloggio|Hotel||Punakaiki",
+              "transfer|In auto fino a Punakaiki|Circa 4 ore.|Punakaiki",
+              "alloggio|Hotel a Punakaiki||Punakaiki",
               "attivita|Pancake Rocks||Punakaiki"
             ]
           },
           {
             "t": "Franz Josef",
             "a": [
-              "transfer|In auto fino a Franz Josef||Franz Josef",
-              "alloggio|Hotel||Franz Josef",
-              "attivita|Ghiacciaio||Franz Josef"
+              "transfer|In auto fino a Franz Josef|Circa 3 ore lungo la costa ovest.|Franz Josef",
+              "alloggio|Hotel a Franz Josef||Franz Josef",
+              "attivita|Sentiero fino alla vista sul ghiacciaio||Franz Josef"
             ]
           },
           {
             "t": "Franz Josef",
             "a": [
-              "attivita|Heli-hike sul ghiacciaio||Franz Josef"
+              "attivita|Heli-hike sul ghiacciaio|Dipende dal meteo: tenere la mattina dopo come riserva.|Franz Josef"
             ]
           },
           {
             "t": "Wanaka",
             "a": [
-              "transfer|In auto fino a Wanaka||Wanaka",
-              "alloggio|Hotel||Wanaka",
+              "transfer|In auto fino a Wanaka|Circa 4 ore sull'Haast Pass.|Wanaka",
+              "alloggio|Hotel a Wanaka||Wanaka",
               "attivita|That Wanaka Tree||Wanaka"
             ]
           },
           {
             "t": "Queenstown",
             "a": [
-              "transfer|In auto fino a Queenstown||Queenstown",
-              "alloggio|Hotel||Queenstown",
+              "transfer|In auto fino a Queenstown|Circa 1 ora sulla Crown Range.|Queenstown",
+              "alloggio|Hotel a Queenstown||Queenstown",
               "attivita|Skyline||Queenstown"
-            ]
-          },
-          {
-            "t": "Queenstown",
-            "a": [
-              "attivita|Jet boat||Queenstown"
             ]
           },
           {
             "t": "Milford Sound",
             "a": [
-              "attivita|Crociera a Milford Sound||Milford Sound"
+              "attivita|Crociera a Milford Sound|Pullman di giornata intera (circa 12 ore) o volo panoramico, meglio che guidare.|Milford Sound"
             ]
           },
           {
-            "t": "Tekapo",
+            "t": "Queenstown",
             "a": [
-              "transfer|In auto fino a Tekapo||Tekapo",
-              "alloggio|Hotel||Tekapo",
-              "attivita|Chiesa del Buon Pastore e stelle||Tekapo"
-            ]
-          },
-          {
-            "t": "Christchurch",
-            "a": [
-              "transfer|In auto fino a Christchurch||Christchurch",
-              "alloggio|Hotel||Christchurch",
-              "attivita|Centro||Christchurch"
+              "attivita|Jet boat e Arrowtown||Queenstown"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Riconsegna dell'auto all'aeroporto|Circa 15 minuti.|",
+              "volo|Volo di rientro in Italia|Via Auckland o Sydney e uno scalo in Asia o Medio Oriente.|"
             ]
           }
+        ],
+        "notes": [
+          "Per aggiungere Tekapo e Christchurch servono 2 giorni in più (Queenstown-Tekapo circa 3 ore, Tekapo-Christchurch 3 ore).",
+          "Dall'Italia si arriva il terzo giorno di calendario: il volo dura oltre 24 ore e si passa la linea del cambio di data.",
+          "NZeTA e tassa turistica (IVL) da pagare online prima della partenza. Guida a sinistra. Stagione migliore novembre-aprile; d'inverno alcuni passi possono chiudere per neve."
         ]
       },
       {
         "title": "Isola del Sud",
         "days": 12,
-        "route": "Christchurch (1) → Kaikōura (1) → Abel Tasman (2) → Franz Josef (2) → Wanaka (1) → Queenstown (3) → Tekapo (1)",
+        "route": "Christchurch (1) → Kaikōura (1) → Abel Tasman (2) → Punakaiki (1) → Franz Josef (1) → Wanaka (1) → Queenstown (2)",
         "description": "Per chi vuole concentrarsi sulle montagne e i fiordi.",
         "plan": [
           {
+            "t": "Partenza dall'Italia",
+            "a": [
+              "volo|Volo dall'Italia|Volo con scalo, si arriva dopo più di 20 ore di viaggio.|"
+            ]
+          },
+          {
+            "t": "In volo",
+            "a": [
+              "info|In volo e passaggio della linea del cambio di data|Si perde un giorno di calendario.|"
+            ]
+          },
+          {
             "t": "Arrivo a Christchurch",
             "a": [
-              "volo|Volo per Christchurch||",
-              "transfer|Transfer in hotel||Christchurch",
-              "alloggio|Hotel||Christchurch"
+              "volo|Arrivo con scalo ad Auckland, Sydney o in Asia||Christchurch",
+              "alloggio|Hotel a Christchurch||Christchurch"
             ]
           },
           {
             "t": "Kaikōura",
             "a": [
-              "transfer|In auto fino a Kaikōura||Kaikōura",
-              "alloggio|Hotel||Kaikōura",
-              "attivita|Balene in barca||Kaikōura"
+              "transfer|In auto fino a Kaikōura|Circa 2 ore e mezza.|Kaikōura",
+              "alloggio|Hotel a Kaikōura||Kaikōura",
+              "attivita|Balene in barca|Uscite che dipendono dal mare.|Kaikōura"
             ]
           },
           {
             "t": "Abel Tasman",
             "a": [
-              "transfer|In auto fino a Abel Tasman||Abel Tasman",
-              "alloggio|Lodge||Abel Tasman",
-              "attivita|Spiaggia||Abel Tasman"
+              "transfer|In auto fino ad Abel Tasman|Circa 4 ore e mezza-5 ore via Blenheim e Nelson.|Abel Tasman",
+              "alloggio|Lodge a Kaiteriteri o Marahau||Abel Tasman"
             ]
           },
           {
             "t": "Abel Tasman",
             "a": [
-              "traghetto|Kayak||Abel Tasman"
+              "traghetto|Kayak e sentiero costiero||Abel Tasman"
+            ]
+          },
+          {
+            "t": "Punakaiki",
+            "a": [
+              "transfer|In auto fino a Punakaiki|Circa 4 ore.|Punakaiki",
+              "alloggio|Hotel a Punakaiki||Punakaiki",
+              "attivita|Pancake Rocks||Punakaiki"
             ]
           },
           {
             "t": "Franz Josef",
             "a": [
-              "transfer|In auto fino a Franz Josef||Franz Josef",
-              "alloggio|Hotel||Franz Josef",
-              "attivita|Pancake Rocks lungo la strada||Franz Josef"
-            ]
-          },
-          {
-            "t": "Franz Josef",
-            "a": [
-              "attivita|Ghiacciaio||Franz Josef"
+              "transfer|In auto fino a Franz Josef|Circa 3 ore.|Franz Josef",
+              "alloggio|Hotel a Franz Josef||Franz Josef",
+              "attivita|Ghiacciaio a piedi o heli-hike|L'elicottero dipende dal meteo.|Franz Josef"
             ]
           },
           {
             "t": "Wanaka",
             "a": [
-              "transfer|In auto fino a Wanaka||Wanaka",
-              "alloggio|Hotel||Wanaka",
+              "transfer|In auto fino a Wanaka|Circa 4 ore sull'Haast Pass.|Wanaka",
+              "alloggio|Hotel a Wanaka||Wanaka",
               "attivita|Lago||Wanaka"
             ]
           },
           {
             "t": "Queenstown",
             "a": [
-              "transfer|In auto fino a Queenstown||Queenstown",
-              "alloggio|Hotel||Queenstown",
-              "attivita|Skyline||Queenstown"
+              "transfer|In auto fino a Queenstown|Circa 1 ora.|Queenstown",
+              "alloggio|Hotel a Queenstown||Queenstown",
+              "attivita|Skyline e Arrowtown||Queenstown"
             ]
           },
           {
             "t": "Milford Sound",
             "a": [
-              "attivita|Milford Sound||Milford Sound"
-            ]
-          },
-          {
-            "t": "Queenstown",
-            "a": [
-              "attivita|Arrowtown||Queenstown"
-            ]
-          },
-          {
-            "t": "Tekapo",
-            "a": [
-              "transfer|In auto fino a Tekapo||Tekapo",
-              "alloggio|Hotel||Tekapo",
-              "attivita|Stelle||Tekapo"
+              "attivita|Crociera a Milford Sound|Pullman di giornata intera o volo panoramico.|Milford Sound"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Riconsegna dell'auto all'aeroporto|Circa 15 minuti.|",
+              "volo|Volo di rientro in Italia|Con due scali.|"
             ]
           }
+        ],
+        "notes": [
+          "Volo aperto: arrivo a Christchurch, partenza da Queenstown; noleggio di sola andata con supplemento.",
+          "Lago Tekapo (stelle) richiede un giorno in più: Christchurch-Tekapo 3 ore, Tekapo-Queenstown 3 ore.",
+          "NZeTA e tassa turistica (IVL) da pagare online prima della partenza. Guida a sinistra. Stagione migliore novembre-aprile; d'inverno alcuni passi possono chiudere per neve."
         ]
       },
       {
         "title": "Isola del Nord",
         "days": 10,
-        "route": "Auckland (2) → Bay of Islands (2) → Waitomo → Rotorua (2) → Taupo (1) → Wellington (2)",
+        "route": "Auckland (1) → Bay of Islands (2) → Auckland (1) → Waitomo → Rotorua (2) → Taupo (1)",
         "description": "Vulcani, cultura maori e grotte luminose, per chi ha meno tempo o torna in Nuova Zelanda.",
         "plan": [
           {
-            "t": "Arrivo a Auckland",
+            "t": "Partenza dall'Italia",
             "a": [
-              "volo|Volo per Auckland||",
-              "transfer|Transfer in hotel||Auckland",
-              "alloggio|Hotel||Auckland",
-              "attivita|Sky Tower||Auckland"
+              "volo|Volo dall'Italia|Volo con scalo, si arriva dopo più di 20 ore di viaggio.|"
             ]
           },
           {
-            "t": "Auckland",
+            "t": "In volo",
             "a": [
-              "attivita|Waiheke||Auckland"
+              "info|In volo e passaggio della linea del cambio di data|Si perde un giorno di calendario.|"
+            ]
+          },
+          {
+            "t": "Arrivo ad Auckland",
+            "a": [
+              "transfer|Transfer in hotel|Circa 40 minuti.|Auckland",
+              "alloggio|Hotel ad Auckland||Auckland",
+              "attivita|Sky Tower||Auckland"
             ]
           },
           {
             "t": "Bay of Islands",
             "a": [
-              "transfer|In auto fino a Bay of Islands||Bay of Islands",
+              "transfer|In auto fino a Paihia|Circa 3 ore e mezza.|Bay of Islands",
               "alloggio|Hotel a Paihia||Bay of Islands",
               "attivita|Waitangi||Bay of Islands"
             ]
@@ -5544,8 +5672,17 @@
             ]
           },
           {
+            "t": "Auckland",
+            "a": [
+              "transfer|Rientro ad Auckland|Circa 3 ore e mezza.|Auckland",
+              "alloggio|Hotel ad Auckland||Auckland",
+              "attivita|Ponsonby e porto||Auckland"
+            ]
+          },
+          {
             "t": "Waitomo e Rotorua",
             "a": [
+              "transfer|In auto verso Rotorua|Circa 2 ore e mezza fino a Waitomo, poi 2 ore fino a Rotorua.|Rotorua",
               "attivita|Grotte di Waitomo||Waitomo",
               "alloggio|Hotel a Rotorua||Rotorua"
             ]
@@ -5553,38 +5690,28 @@
           {
             "t": "Rotorua",
             "a": [
-              "attivita|Te Puia e Hobbiton||Rotorua"
+              "attivita|Te Puia e Hobbiton|Hobbiton è a 1 ora da Rotorua.|Rotorua"
             ]
           },
           {
             "t": "Taupo",
             "a": [
-              "transfer|In auto fino a Taupo||Taupo",
-              "alloggio|Hotel||Taupo",
-              "attivita|Huka Falls||Taupo"
-            ]
-          },
-          {
-            "t": "Wellington",
-            "a": [
-              "transfer|In auto fino a Wellington||Wellington",
-              "alloggio|Hotel||Wellington",
-              "attivita|Te Papa||Wellington"
-            ]
-          },
-          {
-            "t": "Wellington",
-            "a": [
-              "attivita|Cuba Street e funicolare||Wellington"
+              "transfer|In auto fino a Taupo|Circa 1 ora.|Taupo",
+              "alloggio|Hotel a Taupo||Taupo",
+              "attivita|Huka Falls e lago||Taupo"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Rientro all'aeroporto di Auckland|Circa 3 ore e mezza: volo serale.|",
+              "volo|Volo di rientro in Italia|Con uno o due scali.|"
             ]
           }
+        ],
+        "notes": [
+          "Wellington è a 4 ore e mezza da Taupo: per includerla servono 2 giorni in più e il volo di rientro da Wellington.",
+          "NZeTA e tassa turistica (IVL) da pagare online prima della partenza. Guida a sinistra. Stagione migliore novembre-aprile; d'inverno alcuni passi possono chiudere per neve."
         ]
       }
     ],
@@ -5702,13 +5829,13 @@
       {
         "title": "Viaggio di nozze classico",
         "days": 11,
-        "route": "Tahiti (1) → Moorea (3) → Bora Bora (5)",
+        "route": "Tahiti (1) → Moorea (3) → Bora Bora (5) → Tahiti (1)",
         "description": "La combinazione più venduta, con voli interni e bungalow sull'acqua.",
         "plan": [
           {
             "t": "Arrivo a Tahiti",
             "a": [
-              "volo|Volo per Papeete via Parigi o Los Angeles||",
+              "volo|Volo per Papeete via Parigi o Los Angeles|Via Parigi e Los Angeles (o Seattle): si parte al mattino e si arriva la sera dello stesso giorno, con 11-12 ore di fuso.|",
               "transfer|Transfer in hotel||Tahiti",
               "alloggio|Hotel a Tahiti||Tahiti",
               "attivita|Collana di fiori all'arrivo||Tahiti"
@@ -5717,7 +5844,7 @@
           {
             "t": "Moorea",
             "a": [
-              "traghetto|Trasferimento a Moorea||Moorea",
+              "traghetto|Trasferimento a Moorea|Traghetto di 30-45 minuti da Papeete.|Moorea",
               "alloggio|Bungalow sull'acqua a Moorea||Moorea",
               "attivita|Laguna||Moorea"
             ]
@@ -5737,7 +5864,7 @@
           {
             "t": "Bora Bora",
             "a": [
-              "volo|Trasferimento a Bora Bora||Bora Bora",
+              "volo|Trasferimento a Bora Bora|Volo Air Tahiti Moorea-Bora Bora circa 50 minuti (a volte via Tahiti), poi barca del resort.|Bora Bora",
               "alloggio|Overwater bungalow a Bora Bora||Bora Bora",
               "attivita|Tramonto sul monte Otemanu||Bora Bora"
             ]
@@ -5769,29 +5896,33 @@
           {
             "t": "Rientro a Tahiti",
             "a": [
-              "volo|Volo per Tahiti||Tahiti",
+              "volo|Volo per Tahiti|Circa 50 minuti; il volo per l'Europa parte di notte.|Tahiti",
               "alloggio|Hotel o day use||Tahiti"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "transfer|Transfer in aeroporto||",
+              "transfer|Transfer in aeroporto|Si arriva in Italia due giorni dopo.|",
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca maggio-ottobre; da novembre ad aprile più caldo e piovoso. Voli interni Air Tahiti con franchigia bagaglio ridotta (spesso 23 kg).",
+          "Transito negli Stati Uniti: serve l'ESTA anche solo per lo scalo."
         ]
       },
       {
         "title": "Isole e atolli",
         "days": 14,
-        "route": "Tahiti (1) → Moorea (3) → Huahine (2) → Bora Bora (3) → Rangiroa o Tikehau (3)",
+        "route": "Tahiti (1) → Moorea (3) → Huahine (2) → Bora Bora (3) → Rangiroa (3) → Tahiti (1)",
         "description": "Isole alte e atolli, con la Polinesia più autentica.",
         "plan": [
           {
             "t": "Arrivo a Tahiti",
             "a": [
-              "volo|Volo per Papeete||",
+              "volo|Volo per Papeete|Via Parigi e Los Angeles: si arriva la sera dello stesso giorno.|",
               "transfer|Transfer in hotel||Tahiti",
               "alloggio|Hotel||Tahiti"
             ]
@@ -5799,7 +5930,7 @@
           {
             "t": "Moorea",
             "a": [
-              "traghetto|Trasferimento a Moorea||Moorea",
+              "traghetto|Trasferimento a Moorea|Traghetto di 30-45 minuti.|Moorea",
               "alloggio|Bungalow||Moorea",
               "attivita|Laguna||Moorea"
             ]
@@ -5819,7 +5950,7 @@
           {
             "t": "Huahine",
             "a": [
-              "volo|Trasferimento a Huahine||Huahine",
+              "volo|Trasferimento a Huahine|Volo Air Tahiti circa 40 minuti.|Huahine",
               "alloggio|Pensione||Huahine",
               "attivita|Isola autentica||Huahine"
             ]
@@ -5833,7 +5964,7 @@
           {
             "t": "Bora Bora",
             "a": [
-              "volo|Trasferimento a Bora Bora||Bora Bora",
+              "volo|Trasferimento a Bora Bora|Volo di circa 20 minuti.|Bora Bora",
               "alloggio|Overwater bungalow||Bora Bora",
               "attivita|Tramonto||Bora Bora"
             ]
@@ -5853,7 +5984,7 @@
           {
             "t": "Rangiroa",
             "a": [
-              "volo|Trasferimento a Rangiroa||Rangiroa",
+              "volo|Trasferimento a Rangiroa|Diretto Bora Bora-Rangiroa solo alcuni giorni a settimana, altrimenti via Tahiti.|Rangiroa",
               "alloggio|Pensione sull'atollo||Rangiroa",
               "attivita|Laguna blu||Rangiroa"
             ]
@@ -5873,7 +6004,8 @@
           {
             "t": "Rientro a Tahiti",
             "a": [
-              "volo|Volo per Tahiti||Tahiti"
+              "volo|Volo per Tahiti|Circa 1 ora.|Tahiti",
+              "alloggio|Hotel vicino all'aeroporto di Papeete||Tahiti"
             ]
           },
           {
@@ -5883,18 +6015,22 @@
               "volo|Volo di rientro in Italia||"
             ]
           }
+        ],
+        "notes": [
+          "Air Tahiti Pass: conviene per più isole, ma impone l'ordine dei voli. Costruire le date intorno ai giorni dei voli tra le isole.",
+          "Stagione secca maggio-ottobre; da novembre ad aprile più caldo e piovoso. Voli interni Air Tahiti con franchigia bagaglio ridotta (spesso 23 kg)."
         ]
       },
       {
         "title": "Giro del mondo nel Pacifico",
         "days": 18,
-        "route": "Los Angeles (2) → Polinesia (9) → Nuova Zelanda o Isole Cook (5)",
+        "route": "Los Angeles (2) → Tahiti (1) → Moorea (3) → Bora Bora (5) → Rarotonga (2) → Aitutaki (4)",
         "description": "Combinato con biglietto intorno al mondo.",
         "plan": [
           {
             "t": "Arrivo a Los Angeles",
             "a": [
-              "volo|Volo per Los Angeles||",
+              "volo|Volo per Los Angeles|Diretto o con scalo, circa 13 ore; ESTA obbligatorio.|",
               "transfer|Transfer in hotel||Los Angeles",
               "alloggio|Hotel a Santa Monica||Los Angeles",
               "attivita|Molo||Los Angeles"
@@ -5909,7 +6045,7 @@
           {
             "t": "Tahiti",
             "a": [
-              "volo|Trasferimento a Tahiti||Tahiti",
+              "volo|Trasferimento a Tahiti|Los Angeles-Papeete circa 8 ore e mezza.|Tahiti",
               "alloggio|Hotel||Tahiti",
               "attivita|Arrivo in Polinesia||Tahiti"
             ]
@@ -5917,7 +6053,7 @@
           {
             "t": "Moorea",
             "a": [
-              "traghetto|Trasferimento a Moorea||Moorea",
+              "traghetto|Trasferimento a Moorea|Traghetto di 30-45 minuti.|Moorea",
               "alloggio|Bungalow||Moorea",
               "attivita|Laguna||Moorea"
             ]
@@ -5937,7 +6073,7 @@
           {
             "t": "Bora Bora",
             "a": [
-              "volo|Trasferimento a Bora Bora||Bora Bora",
+              "volo|Trasferimento a Bora Bora|Volo di circa 50 minuti.|Bora Bora",
               "alloggio|Overwater bungalow||Bora Bora",
               "attivita|Tramonto||Bora Bora"
             ]
@@ -5969,7 +6105,7 @@
           {
             "t": "Rarotonga",
             "a": [
-              "volo|Trasferimento a Rarotonga||Rarotonga",
+              "volo|Trasferimento a Rarotonga|Bora Bora-Papeete e Papeete-Rarotonga: il volo per Rarotonga è uno a settimana, il programma va costruito su quel giorno.|Rarotonga",
               "alloggio|Resort||Rarotonga",
               "attivita|Isole Cook||Rarotonga"
             ]
@@ -5983,7 +6119,7 @@
           {
             "t": "Aitutaki",
             "a": [
-              "volo|Trasferimento a Aitutaki||Aitutaki",
+              "volo|Trasferimento a Aitutaki|Volo di circa 50 minuti.|Aitutaki",
               "alloggio|Resort||Aitutaki",
               "attivita|Laguna||Aitutaki"
             ]
@@ -6009,9 +6145,13 @@
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo di rientro via Auckland||"
+              "volo|Volo di rientro via Auckland|Aitutaki-Rarotonga-Auckland e coincidenza per l'Europa: si passa la linea del cambio di data.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione secca maggio-ottobre; da novembre ad aprile più caldo e piovoso. Voli interni Air Tahiti con franchigia bagaglio ridotta (spesso 23 kg).",
+          "Isole Cook: stagione secca da maggio a ottobre."
         ]
       }
     ],
