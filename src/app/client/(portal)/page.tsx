@@ -12,7 +12,7 @@ import ClientTodoCard from "@/components/ClientTodoCard";
 import { buildClientTodo, type TodoClient, type TodoTrip } from "@/lib/clientTodo";
 import { decryptField } from "@/lib/encryption";
 import { clientStepKeys, progressOf, shouldShowWelcome, type OnboardingStatus, type OnboardingStep } from "@/lib/onboarding";
-import { clientTripRows, myClientRows as readMyClients } from "@/lib/clientTrips";
+import { agencyProfiles, clientTripRows, myClientRows as readMyClients } from "@/lib/clientTrips";
 
 export default async function ClientHomePage({ searchParams }: { searchParams: Promise<{ iniziare?: string }> }) {
   const { t, locale } = await getT();
@@ -39,7 +39,19 @@ export default async function ClientHomePage({ searchParams }: { searchParams: P
 
   const clientIds = (myClientRows || []).map((row) => row.id);
 
-  const trips = await clientTripRows<TripWithAgency>(supabase, "*, profiles(agency_name, logo_url, brand_color)", clientIds);
+  // Il profilo dell'agenzia si legge a parte (my_agency_profiles, migrazione 0104): niente lettura diretta della tabella
+  const tripRows = await clientTripRows<TripWithAgency>(supabase, "*", clientIds);
+  const agencies = new Map(
+    (await agencyProfiles<{ id: string; agency_name: string | null; logo_url: string | null; brand_color: string | null }>(
+      supabase,
+      tripRows.map((trip) => trip.owner_id),
+      "id, agency_name, logo_url, brand_color",
+    )).map((agency) => [agency.id, agency]),
+  );
+  const trips = tripRows.map((trip) => {
+    const agency = agencies.get(trip.owner_id);
+    return { ...trip, profiles: agency ? { agency_name: agency.agency_name, logo_url: agency.logo_url, brand_color: agency.brand_color } : null };
+  });
 
   // Se tutti i viaggi sono della stessa agenzia, il riquadro di benvenuto
   // prende il colore del suo brand e ne mostra nome e logo.

@@ -70,7 +70,9 @@ async function runFile(db, f) {
   const has0102 = (await neu.query("select to_regprocedure('public.client_trips()') is not null as ok")).rows[0].ok;
   // 0103: il cliente legge le sue schede con my_client_records(); degli altri professionisti si leggono solo nome e logo
   const has0103 = (await neu.query("select to_regprocedure('public.my_client_records()') is not null as ok")).rows[0].ok;
-  const CLIENT = [...(has0102 ? ["public.trips"] : []), ...(has0103 ? ["public.clients"] : [])];
+  // 0104: il cliente legge il profilo della sua agenzia con my_agency_profiles(), non più dalla tabella
+  const has0104 = (await neu.query("select to_regprocedure('public.my_agency_profiles()') is not null as ok")).rows[0].ok;
+  const CLIENT = [...(has0102 ? ["public.trips"] : []), ...(has0103 ? ["public.clients"] : []), ...(has0104 ? ["public.profiles"] : [])];
   const PRO = has0103 ? ["public.profiles"] : [];
   const none = async (desc, role, claims) => {
     const before = withData(await visible(old, role, claims)).length;
@@ -118,6 +120,10 @@ async function runFile(db, f) {
   if (has0103) {
     console.log("== Note della scheda cliente e profili dei professionisti (0103)");
     await runFile(neu, "private_data_checks.sql");
+  }
+  if (has0104) {
+    console.log("== Profilo dell'agenzia visto dal cliente (0104)");
+    await runFile(neu, "client_agency_checks.sql");
   }
   console.log(fails ? `${fails} controlli NON superati.` : "Fatto: tutti i test superati.");
   process.exit(fails ? 1 : 0);

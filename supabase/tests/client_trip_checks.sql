@@ -33,7 +33,12 @@ begin
 
   r := ttest.as_user(C, 'aal2', $q$select string_agg(direction, ',') from public.trip_payments$q$);
   perform ttest.expect(r = 'incasso', 'Cliente: vede la scadenza di incasso, non il pagamento al fornitore (' || r || ')');
-  r := ttest.as_user(C, 'aal2', format($q$select count(*)::text from public.profiles where id = %L$q$, A));
+  -- dalla 0104 il cliente legge l'agenzia con my_agency_profiles() (client_agency_checks.sql)
+  if to_regprocedure('public.my_agency_profiles()') is not null then
+    r := ttest.as_user(C, 'aal2', format($q$select count(*)::text from public.my_agency_profiles() where id = %L$q$, A));
+  else
+    r := ttest.as_user(C, 'aal2', format($q$select count(*)::text from public.profiles where id = %L$q$, A));
+  end if;
   perform ttest.expect(r = '1', 'Cliente: legge ancora nome e logo della sua agenzia (' || r || ')');
   r := ttest.as_user(C, 'aal2', format($q$select count(*)::text from public.trip_days where trip_id = %L$q$, T1));
   perform ttest.expect(r = '1', 'Cliente: legge ancora i giorni del suo viaggio (' || r || ')');
