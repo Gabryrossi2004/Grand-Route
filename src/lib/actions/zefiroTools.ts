@@ -12,6 +12,7 @@ import { SuggestionSchema, buildChecklist, describeActivities, photoQueries, pic
 import { candidatePhotos, hasUnsplash, libraryPhotos, photoFinder, placeKey, supabasePhotoCache, trackUnsplash, unsplashLimited, type FoundPhoto, type LibraryPhoto } from "@/lib/activityPhotoSearch";
 import { companyIdOf } from "@/lib/team";
 import { mergeHotelAiNotes, suggestHotelsNote } from "@/lib/hotelSuggestAi";
+import { HotelPrefsSchema, type HotelPrefs } from "@/lib/hotelPrefs";
 import type { GeneratedItinerary } from "@/lib/itineraryAi";
 
 type Act = {
@@ -490,7 +491,9 @@ export async function applyActivityPhotos(tripId: string, picks: { id: string; p
 
 // Cerca sul web 2-3 strutture per ogni sistemazione del viaggio. Il testo si rivede e poi si salva
 // nelle note di Zefiro del viaggio (solo agenzia, mai il cliente).
-export async function proposeHotels(tripId: string): Promise<{ error: string } | { note: string }> {
+export async function proposeHotels(tripId: string, prefsInput?: HotelPrefs | null): Promise<{ error: string } | { note: string }> {
+  const prefsParsed = HotelPrefsSchema.nullish().safeParse(prefsInput);
+  if (!prefsParsed.success) return { error: await serverErr("I dati non sono validi. Riprova.") };
   const loaded = await load(tripId);
   if ("error" in loaded) return { error: await serverErr(loaded.error as string) };
   const { supabase, trip, days } = loaded;
@@ -514,7 +517,7 @@ export async function proposeHotels(tripId: string): Promise<{ error: string } |
   if (!quota.ok) return { error: await serverErr(quota.error) };
   try {
     const brief = `${summarize(trip, days).split("\n")[0]}\n${await travellerContext(supabase, { id: tripId, client_request_notes: trip.client_request_notes })}`;
-    const note = await suggestHotelsNote({ brief, itinerary });
+    const note = await suggestHotelsNote({ brief, itinerary, prefs: prefsParsed.data });
     if (!note) return { error: await serverErr("Non ho trovato sistemazioni da cercare.") };
     return { note };
   } catch (error) {

@@ -15,6 +15,8 @@ import { ZefiroThinking } from "@/components/Zefiro";
 import ItineraryModePicker from "@/components/ItineraryModePicker";
 import type { ItineraryMode } from "@/lib/itineraryMode";
 import { ZEFIRO_ACTION_EVENT } from "@/components/ZefiroFloating";
+import HotelPrefsForm from "@/components/HotelPrefsForm";
+import { EMPTY_HOTEL_PREFS, type HotelPrefs } from "@/lib/hotelPrefs";
 import { addHotelSuggestions, applyProposalsToTrip, consultProposals, createTripFromProposals, generateProposal, planTripWithZefiro, type PlanOk } from "./zefiroActions";
 import { destinationOptions, listAgencyItineraries, type DestinationOption } from "@/lib/actions/agencyItineraries";
 import { useTexts } from "@/components/I18nProvider";
@@ -87,6 +89,7 @@ export default function GenerateWithZefiro({
   const [saving, setSaving] = useState(false);
   // «Segnalami le strutture ricettive»: ricerca sul web al momento del salvataggio (solo agenzie)
   const [wantHotels, setWantHotels] = useState(false);
+  const [hotelPrefs, setHotelPrefs] = useState<HotelPrefs>(EMPTY_HOTEL_PREFS);
   const [searchingHotels, setSearchingHotels] = useState(false);
   const briefRef = useRef<HTMLTextAreaElement>(null);
   const lastForm = useRef<FormData | null>(null);
@@ -141,6 +144,7 @@ export default function GenerateWithZefiro({
     setPlan(null);
     setProposals([]);
     setWantHotels(false);
+    setHotelPrefs(EMPTY_HOTEL_PREFS);
   }
 
   function openChooser() {
@@ -293,7 +297,7 @@ export default function GenerateWithZefiro({
       const results = await Promise.all(
         list.map(async (p) => {
           if (p.hotelsDone || !p.itinerary) return p;
-          const result = await addHotelSuggestions({ brief: brief || title, itinerary: p.itinerary }).catch(() => null);
+          const result = await addHotelSuggestions({ brief: brief || title, itinerary: p.itinerary, prefs: hotelPrefs }).catch(() => null);
           if (!result || "error" in result) return p;
           return { ...p, itinerary: result.itinerary, hotelsDone: true };
         }),
@@ -485,6 +489,7 @@ export default function GenerateWithZefiro({
                   </span>
                 </label>
               )}
+              {!traveler && wantHotels && <HotelPrefsForm value={hotelPrefs} onChange={setHotelPrefs} />}
               {!traveler && promptStyles.length > 0 && (
                 <div>
                   <label htmlFor="gen_style" className={labelClass}>
