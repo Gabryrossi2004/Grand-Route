@@ -6,14 +6,14 @@ import { createClient, getCachedUser } from "@/lib/supabase/server";
 import { generatePublicSlug } from "@/lib/slug";
 import { addDaysIso } from "@/lib/itineraryInsert";
 
-type FormState = { error?: string; success?: boolean; email?: string } | undefined;
+type FormState = { error?: string; success?: boolean; email?: string; fullName?: string; emailTaken?: boolean } | undefined;
 
 export async function travelerSignup(_prev: FormState, formData: FormData): Promise<FormState> {
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
   const fullName = String(formData.get("fullName") ?? "").trim();
-  if (password.length < 8) return { error: "La password deve avere almeno 8 caratteri." };
-  if (!formData.get("acceptTerms")) return { error: "Devi accettare i Termini di Servizio e l'Informativa sulla Privacy." };
+  if (password.length < 8) return { error: "La password deve avere almeno 8 caratteri.", email, fullName };
+  if (!formData.get("acceptTerms")) return { error: "Devi accettare i Termini di Servizio e l'Informativa sulla Privacy.", email, fullName };
 
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
@@ -22,10 +22,10 @@ export async function travelerSignup(_prev: FormState, formData: FormData): Prom
     // «account_kind» dice al database che è un viaggiatore (migrazione 0058)
     options: { data: { full_name: fullName, account_kind: "traveler" } },
   });
-  if (error) return { error: error.message };
+  if (error) return { error: error.message, email, fullName };
   // Email già registrata: Supabase non dà errore e non cambia la password (utente senza identità)
   if (data.user && (data.user.identities ?? []).length === 0) {
-    return { error: "Con questa email c'è già un account. Accedi con la tua password, oppure usa «Password dimenticata?» se non la ricordi." };
+    return { error: "Con questa email c'è già un account. Accedi con la tua password, oppure usa «Password dimenticata?» se non la ricordi.", email, fullName, emailTaken: true };
   }
   // Senza conferma email c'è già una sessione: si entra subito
   if (data.session) redirect("/viaggiatore");
