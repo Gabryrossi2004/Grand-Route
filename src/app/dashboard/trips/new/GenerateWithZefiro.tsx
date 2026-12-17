@@ -14,10 +14,8 @@ import AssistantIcon from "@/components/AssistantIcon";
 import { ZefiroThinking } from "@/components/Zefiro";
 import ItineraryModePicker from "@/components/ItineraryModePicker";
 import type { ItineraryMode } from "@/lib/itineraryMode";
-import { ZEFIRO_ACTION_EVENT } from "@/components/ZefiroFloating";
-import HotelPrefsForm from "@/components/HotelPrefsForm";
-import { EMPTY_HOTEL_PREFS, type HotelPrefs } from "@/lib/hotelPrefs";
-import { addHotelSuggestions, applyProposalsToTrip, consultProposals, createTripFromProposals, generateProposal, planTripWithZefiro, type PlanOk } from "./zefiroActions";
+import { ZEFIRO_ACTION_EVENT, triggerZefiroAction } from "@/components/ZefiroFloating";
+import { applyProposalsToTrip, consultProposals, createTripFromProposals, generateProposal, planTripWithZefiro, type PlanOk } from "./zefiroActions";
 import { destinationOptions, listAgencyItineraries, type DestinationOption } from "@/lib/actions/agencyItineraries";
 import { useTexts } from "@/components/I18nProvider";
 import { fill } from "@/lib/i18n/texts";
@@ -36,7 +34,6 @@ type Proposal = {
   keep: boolean;
   agency?: boolean;
   // strutture già cercate sul web per questa proposta (non si ripete la ricerca)
-  hotelsDone?: boolean;
 };
 
 function isRedirect(error: unknown) {
@@ -89,8 +86,6 @@ export default function GenerateWithZefiro({
   const [saving, setSaving] = useState(false);
   // «Segnalami le strutture ricettive»: ricerca sul web al momento del salvataggio (solo agenzie)
   const [wantHotels, setWantHotels] = useState(false);
-  const [hotelPrefs, setHotelPrefs] = useState<HotelPrefs>(EMPTY_HOTEL_PREFS);
-  const [searchingHotels, setSearchingHotels] = useState(false);
   const briefRef = useRef<HTMLTextAreaElement>(null);
   const lastForm = useRef<FormData | null>(null);
 
@@ -144,7 +139,6 @@ export default function GenerateWithZefiro({
     setPlan(null);
     setProposals([]);
     setWantHotels(false);
-    setHotelPrefs(EMPTY_HOTEL_PREFS);
   }
 
   function openChooser() {
@@ -285,36 +279,14 @@ export default function GenerateWithZefiro({
   const unusable = selected.some((p) => p.status === "error");
   const canSave = selected.length > 0 && !waiting && !unusable && (trip ? true : title.trim().length > 0) && !saving;
 
-  // Prima di salvare: strutture consigliate per ogni sistemazione delle proposte scelte (in parallelo).
-  // Se la ricerca non riesce si salva lo stesso, senza strutture.
-  async function withHotels(list: Proposal[]): Promise<Proposal[]> {
-    if (!wantHotels || traveler) return list;
-    const brief = plan?.brief ?? String(lastForm.current?.get("brief") ?? "").trim();
-    const todo = list.filter((p) => !p.hotelsDone && p.itinerary);
-    if (todo.length === 0) return list;
-    setSearchingHotels(true);
-    try {
-      const results = await Promise.all(
-        list.map(async (p) => {
-          if (p.hotelsDone || !p.itinerary) return p;
-          const result = await addHotelSuggestions({ brief: brief || title, itinerary: p.itinerary, prefs: hotelPrefs }).catch(() => null);
-          if (!result || "error" in result) return p;
-          return { ...p, itinerary: result.itinerary, hotelsDone: true };
-        }),
-      );
-      setProposals((prev) => prev.map((p) => results.find((r) => r.name === p.name && r.route === p.route) ?? p));
-      return results;
-    } finally {
-      setSearchingHotels(false);
-    }
-  }
-
   async function save() {
     if (!canSave) return;
     setSaving(true);
     setError(null);
     try {
-      const chosen = await withHotels(selected);
+      const chosen = selected;
+      // «Segnalami le strutture»: dopo il salvataggio si apre la finestra delle strutture nel viaggio.
+      const openHotels = wantHotels && !traveler && itineraryMode !== "days";
       if (trip) {
         const applied = await applyProposalsToTrip({
           tripId: trip.id,
@@ -335,6 +307,10 @@ export default function GenerateWithZefiro({
         );
         setPhase("done");
         router.refresh();
+        if (openHotels) {
+          setOpen(false);
+          window.setTimeout(() => triggerZefiroAction("trip-hotels"), 400);
+        }
         return;
       }
       const result = await createTripFromProposals({
@@ -344,6 +320,7 @@ export default function GenerateWithZefiro({
         startDate: startDate || null,
         itineraryMode,
         proposals: chosen.map((p) => ({ name: p.name || title, itinerary: p.itinerary as GeneratedItinerary })),
+        openHotels,
       });
       if (result?.error) setError(result.error);
     } catch (caught) {
@@ -489,7 +466,6 @@ export default function GenerateWithZefiro({
                   </span>
                 </label>
               )}
-              {!traveler && wantHotels && <HotelPrefsForm value={hotelPrefs} onChange={setHotelPrefs} />}
               {!traveler && promptStyles.length > 0 && (
                 <div>
                   <label htmlFor="gen_style" className={labelClass}>
@@ -663,9 +639,7 @@ export default function GenerateWithZefiro({
                   {waiting && <span className="text-xs text-slate-500">{t("stillWriting")}</span>}
                   <button type="button" onClick={save} disabled={!canSave} className="rounded-md bg-gr-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gr-primary-dark disabled:opacity-50">
                     {saving
-                      ? searchingHotels
-                        ? t("searchingHotels")
-                        : t("saving")
+                      ? t("saving")
                       : trip
                         ? selected.length > 1
                           ? fill(t("useN"), { n: selected.length })

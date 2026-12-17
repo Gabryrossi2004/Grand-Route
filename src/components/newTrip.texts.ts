@@ -148,10 +148,9 @@ export const NEW_TRIP_TEXTS = defineTexts({
   writingStyle: { it: "Stile di scrittura (opzionale)", en: "Writing style (optional)" },
   hotelsOption: { it: "Segnalami le strutture ricettive per ogni sistemazione", en: "Suggest accommodation for each stay" },
   hotelsOptionHint: {
-    it: "Quando salvi, Zefiro cerca sul web 2-3 strutture per ogni tappa e le mette nelle note interne del viaggio (il cliente non le vede). Costa qualche centesimo in più e richiede circa mezzo minuto.",
-    en: "When you save, Zefiro searches the web for 2-3 places to stay at each stop and adds them to the trip's internal notes (the client can't see them). It costs a few cents more and takes about half a minute.",
+    it: "Dopo il salvataggio si apre la finestra delle strutture: rispondi a poche domande, Zefiro cerca sul web 2-3 strutture per ogni tappa e tu scegli quale inserire nell'itinerario. Costa qualche centesimo in più.",
+    en: "After saving, the accommodation window opens: answer a few questions, Zefiro searches the web for 2-3 places for each stop and you choose which one goes into the itinerary. It costs a few cents more.",
   },
-  searchingHotels: { it: "Zefiro cerca le strutture…", en: "Zefiro is looking for accommodation…" },
   noStyle: { it: "Nessuno in particolare", en: "None in particular" },
   draftUpload: {
     it: "Hai già una bozza? Allega uno o più file: foto, PDF, Word, Excel o testo",
