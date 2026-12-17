@@ -59,7 +59,7 @@
       {
         "title": "Deserto di Djanet",
         "days": 8,
-        "route": "Algeri (1) → Djanet (6, trekking nel Tassili)",
+        "route": "Algeri (1) → Tassili e Tadrart (6)",
         "description": "Da ottobre ad aprile, con agenzia locale.",
         "plan": [
           {
@@ -73,7 +73,7 @@
           {
             "t": "Djanet",
             "a": [
-              "volo|Volo per Djanet||Djanet",
+              "volo|Volo per Djanet|Volo di circa 2 ore e mezza, pochi a settimana.|Djanet",
               "alloggio|Campo tendato||Tassili",
               "attivita|Oasi di Djanet||Djanet"
             ]
@@ -111,9 +111,13 @@
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo per Algeri e rientro in Italia||"
+              "volo|Volo per Algeri e rientro in Italia|Volo per Algeri e coincidenza: verificare che gli orari si colleghino, altrimenti una notte ad Algeri.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione ottobre-aprile; d'inverno notti fredde nel deserto. Visto e agenzia locale autorizzata obbligatori.",
+          "Consultare Viaggiare Sicuri per le zone di confine del sud."
         ]
       },
       {
@@ -140,7 +144,7 @@
           {
             "t": "Costantina",
             "a": [
-              "volo|Volo per Costantina||Costantina",
+              "volo|Volo per Costantina|Volo di circa 1 ora.|Costantina",
               "alloggio|Hotel a Costantina||Costantina",
               "attivita|Città dei ponti sospesi||Costantina"
             ]
@@ -148,20 +152,22 @@
           {
             "t": "Djemila",
             "a": [
-              "attivita|Djemila romana UNESCO||Djemila"
+              "attivita|Djemila romana UNESCO||Djemila",
+              "info|Djemila a circa 1 ora e mezza da Costantina||"
             ]
           },
           {
             "t": "Timgad",
             "a": [
               "attivita|Timgad, la Pompei d'Africa||Timgad",
-              "alloggio|Hotel a Batna||Batna"
+              "alloggio|Hotel a Batna||Batna",
+              "info|Costantina-Timgad circa 2 ore||"
             ]
           },
           {
             "t": "Ghardaïa",
             "a": [
-              "volo|Volo per Ghardaïa||Ghardaïa",
+              "volo|Volo per Ghardaïa|Volo via Algeri o circa 7-8 ore di strada: giornata di viaggio.|Ghardaïa",
               "alloggio|Hotel a Ghardaïa||Ghardaïa",
               "attivita|Valle dello M'zab UNESCO||Ghardaïa"
             ]
@@ -178,6 +184,9 @@
               "volo|Volo per Algeri e rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Visto obbligatorio. Periodi migliori marzo-maggio e ottobre-novembre."
         ]
       },
       {
@@ -196,7 +205,7 @@
           {
             "t": "Timimoun",
             "a": [
-              "volo|Volo per Timimoun||Timimoun",
+              "volo|Volo per Timimoun|Volo di circa 2 ore, pochi a settimana.|Timimoun",
               "alloggio|Hotel in stile sudanese||Timimoun",
               "attivita|Città rossa e foggara||Timimoun"
             ]
@@ -231,6 +240,9 @@
               "volo|Volo per Algeri e rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Stagione novembre-marzo. Visto e agenzia locale obbligatori."
         ]
       }
     ],
@@ -359,7 +371,7 @@
           {
             "t": "Arrivo ad Addis Abeba",
             "a": [
-              "volo|Volo per Addis Abeba||",
+              "volo|Volo per Addis Abeba|Volo notturno con scalo (o diretto Ethiopian da Roma o Milano): si parte la sera prima e si arriva al mattino.|",
               "info|E-visa etiope||",
               "alloggio|Hotel ad Addis Abeba||Addis Abeba",
               "attivita|Museo nazionale e Lucy||Addis Abeba"
@@ -368,7 +380,7 @@
           {
             "t": "Bahir Dar",
             "a": [
-              "volo|Volo per Bahir Dar||Bahir Dar",
+              "volo|Volo per Bahir Dar|Volo di circa 1 ora.|Bahir Dar",
               "alloggio|Hotel sul lago Tana||Bahir Dar",
               "traghetto|Monasteri del lago Tana||Lago Tana"
             ]
@@ -382,7 +394,7 @@
           {
             "t": "Gondar",
             "a": [
-              "transfer|Trasferimento a Gondar||Gondar",
+              "transfer|Trasferimento a Gondar|Circa 3 ore.|Gondar",
               "alloggio|Hotel a Gondar||Gondar",
               "attivita|Castelli di Fasil Ghebbi e Debre Berhan Selassie||Gondar"
             ]
@@ -390,7 +402,7 @@
           {
             "t": "Simien",
             "a": [
-              "transfer|Trasferimento nei Monti Simien||Simien",
+              "transfer|Trasferimento nei Monti Simien|Circa 3 ore.|Simien",
               "alloggio|Simien Lodge||Simien",
               "attivita|Babbuini gelada||Simien"
             ]
@@ -404,7 +416,7 @@
           {
             "t": "Axum",
             "a": [
-              "volo|Volo per Axum||Axum",
+              "volo|Volo per Axum|Circa 3 ore fino all'aeroporto di Gondar, poi volo (spesso via Addis Abeba): giornata di viaggio.|Axum",
               "alloggio|Hotel ad Axum||Axum",
               "attivita|Stele e chiesa di Santa Maria di Sion||Axum"
             ]
@@ -412,7 +424,7 @@
           {
             "t": "Lalibela",
             "a": [
-              "volo|Volo per Lalibela||Lalibela",
+              "volo|Volo per Lalibela|Volo di circa 40 minuti.|Lalibela",
               "alloggio|Hotel a Lalibela||Lalibela",
               "attivita|Chiese scavate nella roccia, gruppo nord||Lalibela"
             ]
@@ -426,28 +438,32 @@
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo per Addis Abeba e rientro in Italia||"
+              "volo|Volo per Addis Abeba e rientro in Italia|Volo notturno, arrivo in Italia il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Al momento Viaggiare Sicuri sconsiglia l'Amhara (Bahir Dar, Gondar, Simien, Lalibela) e parte del Tigray: verificare prima di vendere questo itinerario.",
+          "E-visa online. Stagione secca ottobre-marzo; Timkat (gennaio) e Meskel (settembre) con hotel pieni."
         ]
       },
       {
         "title": "Valle dell'Omo",
         "days": 9,
-        "route": "Addis Abeba (1) → Arba Minch (1) → Jinka (2) → Turmi (3) → Addis Abeba",
+        "route": "Addis Abeba (1) → Arba Minch (1) → Jinka (2) → Turmi (3) → Addis Abeba (1)",
         "description": "Popoli del sud con fuoristrada.",
         "plan": [
           {
             "t": "Arrivo ad Addis Abeba",
             "a": [
-              "volo|Volo per Addis Abeba||",
+              "volo|Volo per Addis Abeba|Volo notturno con scalo (o diretto Ethiopian da Roma o Milano): si parte la sera prima e si arriva al mattino.|",
               "alloggio|Hotel||Addis Abeba"
             ]
           },
           {
             "t": "Arba Minch",
             "a": [
-              "volo|Volo per Arba Minch||Arba Minch",
+              "volo|Volo per Arba Minch|Volo di circa 1 ora.|Arba Minch",
               "alloggio|Lodge||Arba Minch",
               "traghetto|Coccodrilli del lago Chamo||Arba Minch"
             ]
@@ -455,7 +471,7 @@
           {
             "t": "Jinka",
             "a": [
-              "transfer|Trasferimento a Jinka con i villaggi konso||Jinka",
+              "transfer|Trasferimento a Jinka con i villaggi konso|Circa 5 ore con la sosta a Konso.|Jinka",
               "alloggio|Lodge a Jinka||Jinka"
             ]
           },
@@ -468,7 +484,7 @@
           {
             "t": "Turmi",
             "a": [
-              "transfer|Trasferimento a Turmi||Turmi",
+              "transfer|Trasferimento a Turmi|Circa 3 ore.|Turmi",
               "alloggio|Lodge a Turmi||Turmi",
               "attivita|Mercato hamer||Turmi"
             ]
@@ -488,16 +504,21 @@
           {
             "t": "Rientro",
             "a": [
-              "transfer|Rientro ad Arba Minch e volo per Addis Abeba||Addis Abeba",
+              "transfer|Rientro ad Arba Minch e volo per Addis Abeba|Circa 6 ore fino ad Arba Minch, poi volo: giornata di viaggio.|Addis Abeba",
               "alloggio|Hotel||Addis Abeba"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno, arrivo in Italia il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "E-visa online. Stagioni migliori ottobre-febbraio e giugno-agosto; strade difficili con le piogge di aprile-maggio.",
+          "Foto ai villaggi a pagamento e da concordare; mercati in giorni fissi (verificare il calendario).",
+          "Consultare Viaggiare Sicuri prima di vendere."
         ]
       },
       {
@@ -509,21 +530,21 @@
           {
             "t": "Arrivo ad Addis Abeba",
             "a": [
-              "volo|Volo per Addis Abeba||",
+              "volo|Volo per Addis Abeba|Volo notturno con scalo (o diretto Ethiopian da Roma o Milano): si parte la sera prima e si arriva al mattino.|",
               "alloggio|Hotel||Addis Abeba"
             ]
           },
           {
             "t": "Macallè",
             "a": [
-              "volo|Volo per Macallè||Macallè",
+              "volo|Volo per Macallè|Volo di circa 1 ora e 15.|Macallè",
               "alloggio|Hotel a Macallè||Macallè"
             ]
           },
           {
             "t": "Dallol",
             "a": [
-              "transfer|Discesa in Dancalia||Dancalia",
+              "transfer|Discesa in Dancalia|Circa 4 ore.|Dancalia",
               "attivita|Carovane del sale al lago Assale||Dancalia",
               "alloggio|Campo semplice||Hamed Ela"
             ]
@@ -537,7 +558,7 @@
           {
             "t": "Erta Ale",
             "a": [
-              "transfer|Trasferimento al vulcano||Erta Ale",
+              "transfer|Trasferimento al vulcano|Circa 4-5 ore di pista, poi salita notturna di circa 3 ore.|Erta Ale",
               "attivita|Salita notturna al lago di lava||Erta Ale",
               "alloggio|Bivacco sul cratere||Erta Ale"
             ]
@@ -545,10 +566,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro a Macallè e volo per Addis Abeba||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Rientro a Macallè e volo per Addis Abeba|Circa 6-8 ore fino a Macallè e volo: la coincidenza per l'Italia deve essere in tarda serata.|",
+              "volo|Volo di rientro in Italia|Volo notturno, arrivo in Italia il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Solo da novembre a marzo (oltre 45 °C il resto dell'anno). Verificare con Viaggiare Sicuri la situazione in Afar e Tigray.",
+          "Il lago di lava dell'Erta Ale non è sempre visibile: l'attività cambia."
         ]
       }
     ],
@@ -622,20 +647,20 @@
       {
         "title": "Primati e safari",
         "days": 10,
-        "route": "Entebbe (1) → Kibale (2) → Queen Elizabeth (2) → Bwindi (2) → Lago Bunyonyi (1) → Entebbe",
+        "route": "Entebbe (1) → Kibale (2) → Queen Elizabeth (2) → Bwindi (2) → Lago Bunyonyi (1) → Entebbe (1)",
         "description": "Gorilla, scimpanzé e savana.",
         "plan": [
           {
             "t": "Arrivo a Entebbe",
             "a": [
-              "volo|Volo per Entebbe||",
+              "volo|Volo per Entebbe|Volo notturno con scalo (via Istanbul, Doha, Dubai o Bruxelles): si parte la sera prima e si arriva al mattino.|",
               "alloggio|Hotel sul lago Vittoria||Entebbe"
             ]
           },
           {
             "t": "Kibale",
             "a": [
-              "transfer|Trasferimento a Kibale||Kibale",
+              "transfer|Trasferimento a Kibale|Circa 6 ore (o volo di 1 ora per Kasese).|Kibale",
               "alloggio|Lodge nella foresta||Kibale"
             ]
           },
@@ -649,7 +674,7 @@
           {
             "t": "Queen Elizabeth",
             "a": [
-              "transfer|Trasferimento nel Queen Elizabeth||Queen Elizabeth",
+              "transfer|Trasferimento nel Queen Elizabeth|Circa 3 ore.|Queen Elizabeth",
               "alloggio|Lodge||Queen Elizabeth",
               "traghetto|Canale di Kazinga in barca||Queen Elizabeth"
             ]
@@ -663,7 +688,7 @@
           {
             "t": "Bwindi",
             "a": [
-              "transfer|Trasferimento a Bwindi||Bwindi",
+              "transfer|Trasferimento a Bwindi|Circa 3 ore passando da Ishasha.|Bwindi",
               "alloggio|Lodge a Bwindi||Bwindi"
             ]
           },
@@ -676,7 +701,7 @@
           {
             "t": "Lago Bunyonyi",
             "a": [
-              "transfer|Trasferimento al lago Bunyonyi||Bunyonyi",
+              "transfer|Trasferimento al lago Bunyonyi|Circa 2 ore e mezza.|Bunyonyi",
               "alloggio|Lodge sul lago||Bunyonyi",
               "traghetto|Canoa tra le isole||Bunyonyi"
             ]
@@ -684,35 +709,40 @@
           {
             "t": "Rientro",
             "a": [
-              "transfer|Rientro verso Entebbe o volo da Kisoro||Entebbe",
+              "transfer|Rientro verso Entebbe o volo da Kisoro|Circa 8 ore su strada oppure volo da Kisoro di circa 1 ora e mezza.|Entebbe",
               "alloggio|Hotel a Entebbe||Entebbe"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno, arrivo in Italia il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Permessi per i gorilla limitati: prenotarli per primi, con mesi di anticipo (Ruanda 1.500 USD, Uganda circa 800 USD, prezzi da verificare). Età minima 15 anni.",
+          "Stagioni secche giugno-settembre e dicembre-febbraio, le migliori per i trekking.",
+          "Certificato di vaccinazione contro la febbre gialla richiesto; profilassi antimalarica da valutare col medico."
         ]
       },
       {
         "title": "Gorilla express",
         "days": 5,
-        "route": "Kigali → Bwindi o Mgahinga (3) → Kigali",
+        "route": "Kigali (1) → Bwindi o Mgahinga (3)",
         "description": "Dal Ruanda, con trasferimento via terra.",
         "plan": [
           {
             "t": "Arrivo a Kigali",
             "a": [
-              "volo|Volo per Kigali||",
+              "volo|Volo per Kigali|Volo notturno con scalo (via Bruxelles, Istanbul o Doha): si parte la sera prima e si arriva al mattino.|",
               "alloggio|Hotel a Kigali||Kigali"
             ]
           },
           {
             "t": "Bwindi",
             "a": [
-              "transfer|Trasferimento a Bwindi o Mgahinga||Bwindi",
+              "transfer|Trasferimento a Bwindi o Mgahinga|Circa 4-5 ore con la frontiera ruandese-ugandese.|Bwindi",
               "alloggio|Lodge||Bwindi"
             ]
           },
@@ -731,10 +761,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro a Kigali||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Rientro a Kigali|Circa 5 ore: volo serale.|",
+              "volo|Volo di rientro in Italia|Volo notturno, arrivo in Italia il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Permessi per i gorilla limitati: prenotarli per primi, con mesi di anticipo (Ruanda 1.500 USD, Uganda circa 800 USD, prezzi da verificare). Età minima 15 anni.",
+          "Visto per l'Uganda (East Africa Tourist Visa se si passa anche dal Ruanda).",
+          "Certificato di vaccinazione contro la febbre gialla richiesto; profilassi antimalarica da valutare col medico."
         ]
       },
       {
@@ -746,14 +781,14 @@
           {
             "t": "Arrivo a Entebbe",
             "a": [
-              "volo|Volo per Entebbe||",
+              "volo|Volo per Entebbe|Volo notturno con scalo (via Istanbul, Doha, Dubai o Bruxelles): si parte la sera prima e si arriva al mattino.|",
               "alloggio|Hotel||Entebbe"
             ]
           },
           {
             "t": "Ziwa",
             "a": [
-              "transfer|Trasferimento al santuario di Ziwa||Ziwa",
+              "transfer|Trasferimento al santuario di Ziwa|Circa 4 ore.|Ziwa",
               "alloggio|Lodge a Ziwa||Ziwa",
               "attivita|Rinoceronti bianchi a piedi||Ziwa"
             ]
@@ -761,7 +796,7 @@
           {
             "t": "Murchison",
             "a": [
-              "transfer|Trasferimento al Murchison Falls||Murchison",
+              "transfer|Trasferimento al Murchison Falls|Circa 3 ore.|Murchison",
               "alloggio|Lodge sul Nilo||Murchison",
               "attivita|Cima delle cascate||Murchison"
             ]
@@ -782,7 +817,7 @@
           {
             "t": "Kibale",
             "a": [
-              "transfer|Trasferimento a Kibale||Kibale",
+              "transfer|Trasferimento a Kibale|Circa 6-7 ore: giornata di viaggio.|Kibale",
               "alloggio|Lodge||Kibale"
             ]
           },
@@ -795,10 +830,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro a Entebbe||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Rientro a Entebbe|Circa 6 ore (o volo da Kasese): volo serale.|",
+              "volo|Volo di rientro in Italia|Volo notturno, arrivo in Italia il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Permesso per gli scimpanzé di Kibale da prenotare presto.",
+          "Stagioni secche giugno-settembre e dicembre-febbraio, le migliori per i trekking.",
+          "Certificato di vaccinazione contro la febbre gialla richiesto; profilassi antimalarica da valutare col medico."
         ]
       }
     ],
@@ -887,7 +927,7 @@
           {
             "t": "Arrivo a Kigali",
             "a": [
-              "volo|Volo per Kigali||",
+              "volo|Volo per Kigali|Volo notturno con scalo (via Bruxelles, Istanbul o Doha): si parte la sera prima e si arriva al mattino.|",
               "alloggio|Hotel a Kigali||Kigali",
               "attivita|Memoriale del genocidio||Kigali"
             ]
@@ -895,7 +935,7 @@
           {
             "t": "Akagera",
             "a": [
-              "transfer|Trasferimento ad Akagera||Akagera",
+              "transfer|Trasferimento ad Akagera|Circa 2 ore e mezza.|Akagera",
               "alloggio|Lodge||Akagera",
               "traghetto|Barca sul lago Ihema||Akagera"
             ]
@@ -909,7 +949,7 @@
           {
             "t": "Nyungwe",
             "a": [
-              "transfer|Trasferimento a Nyungwe||Nyungwe",
+              "transfer|Trasferimento a Nyungwe|Circa 7 ore: giornata di viaggio.|Nyungwe",
               "alloggio|Lodge nella foresta||Nyungwe",
               "attivita|Passerella sospesa||Nyungwe"
             ]
@@ -923,7 +963,7 @@
           {
             "t": "Lago Kivu",
             "a": [
-              "transfer|Trasferimento sul lago Kivu||Kivu",
+              "transfer|Trasferimento sul lago Kivu|Circa 3-4 ore.|Kivu",
               "alloggio|Hotel sul lago||Kivu",
               "traghetto|Barca sul lago||Kivu"
             ]
@@ -931,7 +971,7 @@
           {
             "t": "Vulcani",
             "a": [
-              "transfer|Trasferimento a Musanze||Vulcani",
+              "transfer|Trasferimento a Musanze|Circa 3 ore lungo il lago.|Vulcani",
               "alloggio|Lodge||Vulcani",
               "attivita|Scimmie dorate||Vulcani"
             ]
@@ -945,10 +985,15 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro a Kigali||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Rientro a Kigali|Circa 2 ore e mezza: volo serale.|",
+              "volo|Volo di rientro in Italia|Volo notturno, arrivo in Italia il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Permessi per i gorilla limitati: prenotarli per primi, con mesi di anticipo (Ruanda 1.500 USD, Uganda circa 800 USD, prezzi da verificare). Età minima 15 anni.",
+          "Stagioni secche giugno-settembre e dicembre-febbraio, le migliori per i trekking.",
+          "Visto all'arrivo o online."
         ]
       },
       {
@@ -960,7 +1005,7 @@
           {
             "t": "Arrivo a Kigali",
             "a": [
-              "volo|Volo per Kigali||",
+              "volo|Volo per Kigali|Volo notturno con scalo (via Bruxelles, Istanbul o Doha): si parte la sera prima e si arriva al mattino.|",
               "alloggio|Hotel||Kigali",
               "attivita|Memoriale del genocidio||Kigali"
             ]
@@ -968,7 +1013,7 @@
           {
             "t": "Vulcani",
             "a": [
-              "transfer|Trasferimento al parco dei Vulcani||Vulcani",
+              "transfer|Trasferimento al parco dei Vulcani|Circa 2 ore e mezza.|Vulcani",
               "alloggio|Lodge||Vulcani",
               "attivita|Scimmie dorate||Vulcani"
             ]
@@ -982,10 +1027,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro a Kigali||",
-              "volo|Volo di rientro in Italia||"
+              "transfer|Rientro a Kigali|Circa 2 ore e mezza: volo serale.|",
+              "volo|Volo di rientro in Italia|Volo notturno, arrivo in Italia il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Permessi per i gorilla limitati: prenotarli per primi, con mesi di anticipo (Ruanda 1.500 USD, Uganda circa 800 USD, prezzi da verificare). Età minima 15 anni.",
+          "Stagioni secche giugno-settembre e dicembre-febbraio, le migliori per i trekking."
         ]
       },
       {
@@ -997,14 +1046,14 @@
           {
             "t": "Arrivo a Kigali",
             "a": [
-              "volo|Volo per Kigali||",
+              "volo|Volo per Kigali|Volo notturno con scalo (via Bruxelles, Istanbul o Doha): si parte la sera prima e si arriva al mattino.|",
               "alloggio|Hotel||Kigali"
             ]
           },
           {
             "t": "Vulcani",
             "a": [
-              "transfer|Trasferimento al parco dei Vulcani||Vulcani",
+              "transfer|Trasferimento al parco dei Vulcani|Circa 2 ore e mezza.|Vulcani",
               "alloggio|Lodge||Vulcani"
             ]
           },
@@ -1017,7 +1066,7 @@
           {
             "t": "Serengeti",
             "a": [
-              "volo|Volo per il Serengeti via Kilimanjaro||Serengeti",
+              "volo|Volo per il Serengeti via Kilimanjaro|Rientro a Kigali, volo per il Kilimanjaro (circa 1 ora e mezza) e volo per il Serengeti: giornata di viaggio.|Serengeti",
               "alloggio|Campo tendato||Serengeti"
             ]
           },
@@ -1042,7 +1091,7 @@
           {
             "t": "Ngorongoro",
             "a": [
-              "transfer|Trasferimento al cratere||Ngorongoro",
+              "transfer|Trasferimento al cratere|Circa 3-4 ore.|Ngorongoro",
               "alloggio|Lodge sul bordo||Ngorongoro",
               "attivita|Discesa nel cratere||Ngorongoro"
             ]
@@ -1050,7 +1099,7 @@
           {
             "t": "Zanzibar",
             "a": [
-              "volo|Volo per Zanzibar||Zanzibar",
+              "volo|Volo per Zanzibar|Strada fino a Manyara o Arusha, poi volo di circa 1 ora e mezza.|Zanzibar",
               "alloggio|Resort||Zanzibar"
             ]
           },
@@ -1069,9 +1118,14 @@
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo di rientro in Italia||"
+              "volo|Volo di rientro in Italia|Volo notturno, arrivo in Italia il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Permessi per i gorilla limitati: prenotarli per primi, con mesi di anticipo (Ruanda 1.500 USD, Uganda circa 800 USD, prezzi da verificare). Età minima 15 anni.",
+          "Grande migrazione nel Serengeti: posizione diversa secondo il mese, scegliere il campo di conseguenza.",
+          "Certificato di vaccinazione contro la febbre gialla richiesto; profilassi antimalarica da valutare col medico."
         ]
       }
     ],
@@ -1126,7 +1180,7 @@
           {
             "t": "Arrivo a Bujumbura",
             "a": [
-              "volo|Volo per Bujumbura||",
+              "volo|Volo per Bujumbura|Volo notturno con scalo (via Addis Abeba, Istanbul o Nairobi): si parte la sera prima e si arriva al mattino.|",
               "info|Solo con operatore locale e verifiche di sicurezza||",
               "alloggio|Hotel sul lago Tanganica||Bujumbura"
             ]
@@ -1140,7 +1194,7 @@
           {
             "t": "Gitega",
             "a": [
-              "transfer|Trasferimento a Gitega||Gitega",
+              "transfer|Trasferimento a Gitega|Circa 1 ora e mezza-2 ore.|Gitega",
               "alloggio|Hotel a Gitega||Gitega",
               "attivita|Museo nazionale||Gitega"
             ]
@@ -1154,29 +1208,33 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro a Bujumbura||",
-              "volo|Volo di rientro||"
+              "transfer|Rientro a Bujumbura|Circa 2 ore.|",
+              "volo|Volo di rientro|Volo notturno, arrivo in Italia il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Consultare Viaggiare Sicuri: alcune zone, soprattutto verso il Congo, sono sconsigliate. Visto obbligatorio.",
+          "I tamburini di Gishora suonano su prenotazione."
         ]
       },
       {
         "title": "Burundi e Ruanda",
         "days": 9,
-        "route": "Kigali (1) → Nyungwe (2) → Bujumbura (2) → Lago Tanganica (2) → Kigali",
+        "route": "Kigali (1) → Nyungwe (2) → Bujumbura (2) → Lago Tanganica (2) → Kigali (1)",
         "description": "Natura dei Grandi Laghi in due paesi: scimpanzé a Nyungwe, spiagge sul Tanganica; solo con operatore locale.",
         "plan": [
           {
             "t": "Arrivo a Kigali",
             "a": [
-              "volo|Volo per Kigali||",
+              "volo|Volo per Kigali|Volo notturno con scalo (via Bruxelles, Istanbul o Doha): si parte la sera prima e si arriva al mattino.|",
               "alloggio|Hotel||Kigali"
             ]
           },
           {
             "t": "Nyungwe",
             "a": [
-              "transfer|Trasferimento a Nyungwe||Nyungwe",
+              "transfer|Trasferimento a Nyungwe|Circa 5-6 ore.|Nyungwe",
               "alloggio|Lodge||Nyungwe"
             ]
           },
@@ -1189,7 +1247,7 @@
           {
             "t": "Bujumbura",
             "a": [
-              "transfer|Frontiera e Bujumbura||Bujumbura",
+              "transfer|Frontiera e Bujumbura|Circa 3-4 ore con la frontiera.|Bujumbura",
               "alloggio|Hotel sul lago||Bujumbura"
             ]
           },
@@ -1215,16 +1273,20 @@
           {
             "t": "Kigali",
             "a": [
-              "transfer|Rientro a Kigali||Kigali",
+              "transfer|Rientro a Kigali|Circa 6 ore con la frontiera, o volo.|Kigali",
               "alloggio|Hotel||Kigali"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo di rientro||"
+              "volo|Volo di rientro|Volo notturno, arrivo in Italia il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "La frontiera terrestre tra Ruanda e Burundi è stata chiusa da gennaio 2024: verificare se è riaperta, altrimenti l'itinerario va fatto in aereo o non è fattibile.",
+          "Consultare Viaggiare Sicuri per il Burundi."
         ]
       },
       {
@@ -1236,7 +1298,7 @@
           {
             "t": "Arrivo a Bujumbura",
             "a": [
-              "volo|Volo per Bujumbura||",
+              "volo|Volo per Bujumbura|Volo notturno con scalo (via Addis Abeba, Istanbul o Nairobi): si parte la sera prima e si arriva al mattino.|",
               "alloggio|Hotel||Bujumbura"
             ]
           },
@@ -1270,10 +1332,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro a Bujumbura||",
-              "volo|Volo di rientro||"
+              "transfer|Rientro a Bujumbura|Circa 2-3 ore.|",
+              "volo|Volo di rientro|Volo notturno, arrivo in Italia il mattino dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Consultare Viaggiare Sicuri: alcune zone, soprattutto verso il Congo, sono sconsigliate.",
+          "Stagione secca giugno-agosto."
         ]
       }
     ],
@@ -1332,7 +1398,7 @@
           {
             "t": "Arrivo ad Asmara",
             "a": [
-              "volo|Volo per Asmara||",
+              "volo|Volo per Asmara|Volo con scalo (via Istanbul, Il Cairo o Dubai), spesso notturno.|",
               "info|Visto e permessi di viaggio interni||",
               "alloggio|Hotel ad Asmara||Asmara"
             ]
@@ -1352,7 +1418,7 @@
           {
             "t": "Massaua",
             "a": [
-              "transfer|Discesa verso il Mar Rosso||Massaua",
+              "transfer|Discesa verso il Mar Rosso|Circa 3 ore di tornanti, da 2.300 m al livello del mare.|Massaua",
               "alloggio|Hotel a Massaua||Massaua",
               "attivita|Città vecchia ottomana||Massaua"
             ]
@@ -1366,10 +1432,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro ad Asmara||",
-              "volo|Volo di rientro||"
+              "transfer|Rientro ad Asmara|Circa 3 ore.|",
+              "volo|Volo di rientro|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Visto da richiedere prima e permessi per uscire da Asmara (li ottiene l'agenzia locale). Consultare Viaggiare Sicuri: zone di confine sconsigliate.",
+          "Asmara mite tutto l'anno; Massaua al meglio da ottobre ad aprile (molto calda d'estate)."
         ]
       },
       {
@@ -1381,7 +1451,7 @@
           {
             "t": "Arrivo ad Asmara",
             "a": [
-              "volo|Volo per Asmara||",
+              "volo|Volo per Asmara|Volo con scalo (via Istanbul, Il Cairo o Dubai), spesso notturno.|",
               "alloggio|Hotel||Asmara"
             ]
           },
@@ -1394,7 +1464,7 @@
           {
             "t": "Keren",
             "a": [
-              "transfer|Trasferimento a Keren||Keren",
+              "transfer|Trasferimento a Keren|Circa 2 ore.|Keren",
               "alloggio|Hotel a Keren||Keren",
               "attivita|Mercato del lunedì e cimitero italiano||Keren"
             ]
@@ -1402,7 +1472,7 @@
           {
             "t": "Massaua",
             "a": [
-              "transfer|Trasferimento a Massaua||Massaua",
+              "transfer|Trasferimento a Massaua|Circa 3 ore.|Massaua",
               "alloggio|Hotel||Massaua"
             ]
           },
@@ -1415,7 +1485,7 @@
           {
             "t": "Dahlak",
             "a": [
-              "traghetto|Arcipelago Dahlak||Dahlak",
+              "traghetto|Arcipelago Dahlak|Barca di circa 2 ore; permessi speciali e costi alti.|Dahlak",
               "alloggio|Campo sull'isola||Dahlak"
             ]
           },
@@ -1428,10 +1498,14 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro ad Asmara||",
-              "volo|Volo di rientro||"
+              "transfer|Rientro ad Asmara|Circa 3 ore.|",
+              "volo|Volo di rientro|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Visto da richiedere prima e permessi per uscire da Asmara (li ottiene l'agenzia locale). Consultare Viaggiare Sicuri: zone di confine sconsigliate.",
+          "Mercato del bestiame di Keren il lunedì."
         ]
       },
       {
@@ -1443,7 +1517,7 @@
           {
             "t": "Arrivo ad Asmara",
             "a": [
-              "volo|Volo per Asmara||",
+              "volo|Volo per Asmara|Volo con scalo (via Istanbul, Il Cairo o Dubai), spesso notturno.|",
               "alloggio|Hotel||Asmara"
             ]
           },
@@ -1469,9 +1543,13 @@
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo di rientro||"
+              "volo|Volo di rientro|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Visto da richiedere prima e permessi per uscire da Asmara (li ottiene l'agenzia locale). Consultare Viaggiare Sicuri: zone di confine sconsigliate.",
+          "Treno a vapore solo su richiesta per gruppi, con costi alti: confermare prima di vendere."
         ]
       }
     ],
@@ -1529,7 +1607,7 @@
           {
             "t": "Arrivo a Gibuti",
             "a": [
-              "volo|Volo per Gibuti||",
+              "volo|Volo per Gibuti|Volo con scalo (via Parigi, Istanbul o Addis Abeba), spesso notturno.|",
               "alloggio|Hotel a Gibuti||Gibuti"
             ]
           },
@@ -1542,7 +1620,7 @@
           {
             "t": "Lago Assal",
             "a": [
-              "transfer|Trasferimento al lago Assal||Assal",
+              "transfer|Trasferimento al lago Assal|Circa 2 ore.|Assal",
               "attivita|Lago salato più basso d'Africa||Assal",
               "alloggio|Campo||Assal"
             ]
@@ -1550,14 +1628,14 @@
           {
             "t": "Lago Abbe",
             "a": [
-              "transfer|Camini calcarei del lago Abbe||Abbe",
+              "transfer|Camini calcarei del lago Abbe|Circa 4 ore di pista.|Abbe",
               "alloggio|Campo||Abbe"
             ]
           },
           {
             "t": "Tadjoura",
             "a": [
-              "transfer|Trasferimento a Tadjoura||Tadjoura",
+              "transfer|Trasferimento a Tadjoura|Circa 5 ore: giornata di viaggio.|Tadjoura",
               "alloggio|Hotel||Tadjoura",
               "attivita|Città bianca sul golfo||Tadjoura"
             ]
@@ -1565,10 +1643,13 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro a Gibuti||",
-              "volo|Volo di rientro||"
+              "transfer|Rientro a Gibuti|Traghetto di circa 2 ore o circa 3 ore di strada.|",
+              "volo|Volo di rientro|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Stagione novembre-febbraio; da maggio a settembre oltre 40 °C. Visto elettronico."
         ]
       },
       {
@@ -1580,7 +1661,7 @@
           {
             "t": "Arrivo a Gibuti",
             "a": [
-              "volo|Volo per Gibuti||",
+              "volo|Volo per Gibuti|Volo con scalo (via Parigi, Istanbul o Addis Abeba), spesso notturno.|",
               "alloggio|Hotel||Gibuti"
             ]
           },
@@ -1606,9 +1687,12 @@
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo di rientro||"
+              "volo|Volo di rientro|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Squali balena circa da novembre a gennaio (a volte fino a febbraio)."
         ]
       },
       {
@@ -1620,7 +1704,7 @@
           {
             "t": "Arrivo a Gibuti",
             "a": [
-              "volo|Volo per Gibuti||",
+              "volo|Volo per Gibuti|Volo con scalo (via Parigi, Istanbul o Addis Abeba), spesso notturno.|",
               "alloggio|Hotel||Gibuti"
             ]
           },
@@ -1639,14 +1723,14 @@
           {
             "t": "Treno",
             "a": [
-              "treno|Treno per Dire Dawa||Dire Dawa",
+              "treno|Treno per Dire Dawa|Treno Gibuti-Etiopia con orari poco regolari, circa 6-8 ore: confermare prima.|Dire Dawa",
               "alloggio|Hotel a Dire Dawa||Dire Dawa"
             ]
           },
           {
             "t": "Harar",
             "a": [
-              "transfer|Trasferimento a Harar||Harar",
+              "transfer|Trasferimento a Harar|Circa 1 ora.|Harar",
               "alloggio|Hotel a Harar||Harar",
               "attivita|Città murata UNESCO||Harar"
             ]
@@ -1660,7 +1744,7 @@
           {
             "t": "Addis Abeba",
             "a": [
-              "volo|Volo per Addis Abeba||Addis Abeba",
+              "volo|Volo per Addis Abeba|Rientro a Dire Dawa e volo di circa 1 ora.|Addis Abeba",
               "alloggio|Hotel||Addis Abeba"
             ]
           },
@@ -1673,9 +1757,13 @@
           {
             "t": "Partenza",
             "a": [
-              "volo|Volo di rientro||"
+              "volo|Volo di rientro|Volo con scalo, spesso notturno; arrivo in Italia il giorno dopo.|"
             ]
           }
+        ],
+        "notes": [
+          "Etiopia: e-visa online. Consultare Viaggiare Sicuri per la zona di Dire Dawa e Harar.",
+          "Stagione novembre-febbraio."
         ]
       }
     ],
@@ -1713,14 +1801,14 @@
           {
             "t": "Arrivo ad Atar",
             "a": [
-              "volo|Volo charter per Atar (stagione invernale)||",
+              "volo|Volo charter per Atar (stagione invernale)|Voli charter da Parigi solo in alcuni mesi invernali; altrimenti via Nouakchott e circa 6 ore di strada.|",
               "alloggio|Auberge ad Atar||Atar"
             ]
           },
           {
             "t": "Chinguetti",
             "a": [
-              "transfer|Trasferimento a Chinguetti||Chinguetti",
+              "transfer|Trasferimento a Chinguetti|Circa 2 ore.|Chinguetti",
               "alloggio|Auberge||Chinguetti",
               "attivita|Biblioteche di manoscritti||Chinguetti"
             ]
@@ -1734,7 +1822,7 @@
           {
             "t": "Ouadane",
             "a": [
-              "transfer|Trasferimento a Ouadane||Ouadane",
+              "transfer|Trasferimento a Ouadane|Circa 3 ore di pista.|Ouadane",
               "alloggio|Auberge||Ouadane",
               "attivita|Ksar in rovina UNESCO||Ouadane"
             ]
@@ -1748,17 +1836,20 @@
           {
             "t": "Terjit",
             "a": [
-              "transfer|Oasi di Terjit||Terjit",
+              "transfer|Oasi di Terjit|Circa 5 ore: giornata di viaggio.|Terjit",
               "alloggio|Campo nell'oasi||Terjit"
             ]
           },
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro ad Atar||",
+              "transfer|Rientro ad Atar|Circa 1 ora e mezza.|",
               "volo|Volo di rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Stagione novembre-marzo. Visto all'arrivo o elettronico. Consultare Viaggiare Sicuri: l'Adrar è visitabile con operatore locale, altre zone del nord e dell'est sono sconsigliate."
         ]
       },
       {
@@ -1778,7 +1869,7 @@
           {
             "t": "Banc d'Arguin",
             "a": [
-              "transfer|Trasferimento lungo la spiaggia||Banc d'Arguin",
+              "transfer|Trasferimento lungo la spiaggia|Circa 4-5 ore lungo la spiaggia, con la bassa marea.|Banc d'Arguin",
               "alloggio|Campo tendato||Banc d'Arguin"
             ]
           },
@@ -1797,7 +1888,7 @@
           {
             "t": "Nouadhibou",
             "a": [
-              "transfer|Trasferimento a Nouadhibou||Nouadhibou",
+              "transfer|Trasferimento a Nouadhibou|Circa 3 ore.|Nouadhibou",
               "alloggio|Hotel||Nouadhibou"
             ]
           },
@@ -1807,12 +1898,15 @@
               "volo|Volo di rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Uccelli migratori al meglio da ottobre a marzo. Pochi voli da Nouadhibou: verificare il rientro."
         ]
       },
       {
         "title": "Treno del ferro",
         "days": 7,
-        "route": "Nouadhibou (1) → treno del ferro → Choum → Atar (2) → Chinguetti (2)",
+        "route": "Nouadhibou (1) → treno del ferro (1) → Choum → Atar (2) → Chinguetti (2)",
         "description": "Avventura sul treno più lungo del mondo e le città carovaniere del deserto.",
         "plan": [
           {
@@ -1825,13 +1919,13 @@
           {
             "t": "Treno del ferro",
             "a": [
-              "treno|Treno del ferro fino a Choum|Esperienza spartana, con guida.|Choum"
+              "treno|Treno del ferro fino a Choum|Si parte nel pomeriggio e si arriva a Choum di notte o all'alba (12-16 ore), sui vagoni del minerale o nella carrozza passeggeri; esperienza spartana, con guida.|Choum"
             ]
           },
           {
             "t": "Atar",
             "a": [
-              "transfer|Trasferimento ad Atar||Atar",
+              "transfer|Trasferimento ad Atar|Circa 2 ore da Choum.|Atar",
               "alloggio|Auberge||Atar"
             ]
           },
@@ -1844,7 +1938,7 @@
           {
             "t": "Chinguetti",
             "a": [
-              "transfer|Trasferimento a Chinguetti||Chinguetti",
+              "transfer|Trasferimento a Chinguetti|Circa 2 ore.|Chinguetti",
               "alloggio|Auberge||Chinguetti"
             ]
           },
@@ -1857,10 +1951,13 @@
           {
             "t": "Partenza",
             "a": [
-              "transfer|Rientro ad Atar||",
+              "transfer|Rientro ad Atar|Circa 2 ore; voli da Atar solo charter in inverno, altrimenti via Nouakchott.|",
               "volo|Volo di rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Stagione novembre-febbraio; di notte sul treno fa freddo. Consultare Viaggiare Sicuri."
         ]
       }
     ],
@@ -1977,7 +2074,7 @@
           {
             "t": "Verso l'Ennedi",
             "a": [
-              "volo|Volo charter o lunga pista verso Fada||Ennedi",
+              "volo|Volo charter o lunga pista verso Fada|Volo charter di circa 2 ore o 2-3 giorni di pista.|Ennedi",
               "alloggio|Campo mobile||Ennedi"
             ]
           },
@@ -2044,6 +2141,9 @@
               "volo|Volo di rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Solo spedizioni organizzate, novembre-febbraio. Consultare Viaggiare Sicuri: gran parte del Ciad è sconsigliata."
         ]
       },
       {
@@ -2062,7 +2162,7 @@
           {
             "t": "Zakouma",
             "a": [
-              "volo|Volo charter per Zakouma||Zakouma",
+              "volo|Volo charter per Zakouma|Volo charter di circa 2 ore.|Zakouma",
               "alloggio|Camp Nomade o Tinga||Zakouma"
             ]
           },
@@ -2096,6 +2196,9 @@
               "volo|Volo per N'Djamena e rientro||"
             ]
           }
+        ],
+        "notes": [
+          "Zakouma aperto circa da dicembre a giugno, chiuso nella stagione delle piogge. Consultare Viaggiare Sicuri."
         ]
       },
       {
@@ -2157,6 +2260,9 @@
               "volo|Volo di rientro||"
             ]
           }
+        ],
+        "notes": [
+          "La zona del lago Ciad è fortemente sconsigliata per terrorismo: non proporre finché resta così. Il Guera va verificato con Viaggiare Sicuri."
         ]
       }
     ],
