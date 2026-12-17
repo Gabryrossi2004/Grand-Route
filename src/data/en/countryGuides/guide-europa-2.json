@@ -138,7 +138,7 @@
           {
             "t": "Lucerne",
             "a": [
-              "treno|Train to Lucerne||Lucerne",
+              "treno|Train to Lucerne|About 50 minutes.|Lucerne",
               "alloggio|Lakeside hotel||Lucerne",
               "attivita|Chapel Bridge and Lion Monument||Lucerne"
             ]
@@ -153,7 +153,7 @@
           {
             "t": "Interlaken",
             "a": [
-              "treno|Luzern–Interlaken Express scenic train||Interlaken",
+              "treno|Luzern–Interlaken Express scenic train|About 1h50.|Interlaken",
               "alloggio|Hotel in Interlaken||Interlaken",
               "attivita|Lake Brienz and Harder Kulm||Interlaken"
             ]
@@ -161,14 +161,14 @@
           {
             "t": "Jungfraujoch",
             "a": [
-              "treno|Jungfraujoch, the Top of Europe|Mountain railway up to 3,454 metres.|Jungfrau",
+              "treno|Jungfraujoch, the Top of Europe|About 2h20 each way from Interlaken; only worth it in good weather.|Jungfrau",
               "attivita|Lauterbrunnen and its waterfalls||Lauterbrunnen"
             ]
           },
           {
             "t": "Zermatt",
             "a": [
-              "treno|Train to Zermatt||Zermatt",
+              "treno|Train to Zermatt|About 2h15 via Spiez and Visp.|Zermatt",
               "alloggio|Hotel in Zermatt||Zermatt",
               "attivita|Car-free village and Matterhorn views||Zermatt"
             ]
@@ -182,16 +182,20 @@
           {
             "t": "Glacier Express",
             "a": [
-              "treno|Glacier Express Zermatt–St. Moritz|8-hour scenic journey, seats must be reserved.|Glacier Express",
+              "treno|Glacier Express Zermatt–St. Moritz|About 8 hours; seats to be booked. Closed for maintenance from late October to early December.|Glacier Express",
               "alloggio|Hotel in St. Moritz||St. Moritz"
             ]
           },
           {
             "t": "Departure",
             "a": [
-              "treno|Bernina Express to Tirano and return to Italy||Tirano"
+              "treno|Bernina Express to Tirano and return to Italy|About 2.5 hours to Tirano.|Tirano"
             ]
           }
+        ],
+        "notes": [
+          "Switzerland is outside the EU but in Schengen: an ID card is enough; payment in francs. Swiss Travel Pass: covers trains and boats, discounts on cable cars; Glacier and Bernina Express seats with a supplement to be booked.",
+          "Best period June-September; Jungfraujoch and Gornergrat are very expensive: check prices and weather the day before."
         ]
       },
       {
@@ -203,7 +207,7 @@
           {
             "t": "Tirano and the Bernina Express",
             "a": [
-              "treno|Bernina Express Tirano–St. Moritz|Brusio spiral viaduct and the Bernina glaciers.|Tirano",
+              "treno|Bernina Express Tirano–St. Moritz|About 2.5 hours; panoramic seats to be booked.|Tirano",
               "alloggio|Hotel in St. Moritz||St. Moritz"
             ]
           },
@@ -217,15 +221,18 @@
           {
             "t": "Return",
             "a": [
-              "treno|Train to Tirano||"
+              "treno|Train to Tirano|About 2.5 hours (regional train on the same line, no supplement).|"
             ]
           }
+        ],
+        "notes": [
+          "Switzerland is outside the EU but in Schengen: an ID card is enough; payment in francs. Swiss Travel Pass: covers trains and boats, discounts on cable cars; Glacier and Bernina Express seats with a supplement to be booked."
         ]
       },
       {
         "title": "Geneva and Lake Geneva",
         "days": 5,
-        "route": "Geneva (2) → Lausanne and Lavaux (1) → Montreux (2)",
+        "route": "Geneva (2) → Lausanne and Lavaux (1) → Montreux (1)",
         "description": "Terraced vineyards, Chillon Castle and the jazz festival in July; great by train too.",
         "plan": [
           {
@@ -245,7 +252,7 @@
           {
             "t": "Lausanne and Lavaux",
             "a": [
-              "treno|Train to Lausanne||Lausanne",
+              "treno|Train to Lausanne|About 40 minutes.|Lausanne",
               "attivita|Cathedral and Olympic Museum||Lausanne",
               "attivita|UNESCO-listed Lavaux terraced vineyards||Lavaux",
               "alloggio|Hotel in Lausanne||Lausanne"
@@ -254,7 +261,7 @@
           {
             "t": "Montreux",
             "a": [
-              "traghetto|Lake boat to Montreux||Montreux",
+              "traghetto|Lake boat to Montreux|About 1.5 hours, April-October (otherwise train, 20 minutes).|Montreux",
               "alloggio|Hotel in Montreux||Montreux",
               "attivita|Chillon Castle||Montreux"
             ]
@@ -263,10 +270,14 @@
             "t": "Departure",
             "a": [
               "attivita|Rochers-de-Naye or Gruyères||Montreux",
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 1h15 by train to Geneva airport.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Switzerland is outside the EU but in Schengen: an ID card is enough; payment in francs. Swiss Travel Pass: covers trains and boats, discounts on cable cars; Glacier and Bernina Express seats with a supplement to be booked.",
+          "CERN: free visits to be booked online in advance."
         ]
       },
       {
@@ -285,7 +296,7 @@
           {
             "t": "St. Moritz",
             "a": [
-              "treno|Train to St. Moritz||St. Moritz",
+              "treno|Train to St. Moritz|About 3h20 with a change in Chur.|St. Moritz",
               "alloggio|Hotel in St. Moritz||St. Moritz",
               "attivita|Frozen lake||St. Moritz"
             ]
@@ -305,7 +316,7 @@
           {
             "t": "Zermatt",
             "a": [
-              "treno|Glacier Express to Zermatt||Zermatt",
+              "treno|Glacier Express to Zermatt|About 8 hours; seats to be booked.|Zermatt",
               "alloggio|Hotel in Zermatt||Zermatt"
             ]
           },
@@ -324,10 +335,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 3.5 hours to Zurich, Geneva or Milan.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Switzerland is outside the EU but in Schengen: an ID card is enough; payment in francs. Swiss Travel Pass: covers trains and boats, discounts on cable cars; Glacier and Bernina Express seats with a supplement to be booked.",
+          "Ski season roughly December-April; skiing down to Cervinia needs the international ski pass."
         ]
       }
     ],
@@ -443,7 +458,7 @@
           {
             "t": "Bruges",
             "a": [
-              "treno|Train to Bruges||Bruges",
+              "treno|Train to Bruges|About 1 hour.|Bruges",
               "alloggio|Hotel in Bruges||Bruges",
               "attivita|Canals and the Markt||Bruges"
             ]
@@ -451,7 +466,7 @@
           {
             "t": "Ghent",
             "a": [
-              "treno|Train to Ghent||Ghent",
+              "treno|Train to Ghent|About 25 minutes.|Ghent",
               "alloggio|Hotel in Ghent||Ghent",
               "attivita|Ghent Altarpiece (Mystic Lamb)||Ghent"
             ]
@@ -459,7 +474,7 @@
           {
             "t": "Antwerp",
             "a": [
-              "treno|Train to Antwerp||Antwerp",
+              "treno|Train to Antwerp|About 50 minutes.|Antwerp",
               "alloggio|Hotel in Antwerp||Antwerp",
               "attivita|Rubens House and Central Station||Antwerp"
             ]
@@ -467,10 +482,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 30 minutes by train to Brussels airport.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Most museums closed on Mondays. Best period April-September; Christmas markets in December."
         ]
       },
       {
@@ -496,7 +514,7 @@
           {
             "t": "Bruges",
             "a": [
-              "treno|Train to Bruges||Bruges",
+              "treno|Train to Bruges|About 1 hour.|Bruges",
               "alloggio|Hotel in Bruges||Bruges",
               "attivita|Canal boat trip||Bruges"
             ]
@@ -504,7 +522,7 @@
           {
             "t": "Ghent",
             "a": [
-              "treno|Train to Ghent||Ghent",
+              "treno|Train to Ghent|About 25 minutes.|Ghent",
               "alloggio|Hotel in Ghent||Ghent",
               "attivita|Castle of the Counts||Ghent"
             ]
@@ -512,7 +530,7 @@
           {
             "t": "Antwerp",
             "a": [
-              "treno|Train to Antwerp||Antwerp",
+              "treno|Train to Antwerp|About 50 minutes.|Antwerp",
               "alloggio|Hotel in Antwerp||Antwerp",
               "attivita|Diamond Quarter||Antwerp"
             ]
@@ -520,7 +538,7 @@
           {
             "t": "Amsterdam",
             "a": [
-              "treno|Train to Amsterdam||Amsterdam",
+              "treno|Train to Amsterdam|About 1h15 by high-speed train, 2 hours by Eurocity.|Amsterdam",
               "alloggio|Hotel in Amsterdam||Amsterdam",
               "attivita|Canal cruise||Amsterdam"
             ]
@@ -544,6 +562,9 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Most museums closed on Mondays. Anne Frank House in Amsterdam: online tickets about 6 weeks ahead."
         ]
       },
       {
@@ -563,7 +584,7 @@
           {
             "t": "Bruges",
             "a": [
-              "treno|Train to Bruges||Bruges",
+              "treno|Train to Bruges|About 1 hour.|Bruges",
               "alloggio|Hotel in Bruges||Bruges",
               "attivita|De Halve Maan brewery||Bruges"
             ]
@@ -578,7 +599,7 @@
           {
             "t": "Ghent",
             "a": [
-              "treno|Train to Ghent||Ghent",
+              "treno|Train to Ghent|About 25 minutes.|Ghent",
               "alloggio|Hotel in Ghent||Ghent",
               "attivita|Graslei and Korenlei||Ghent"
             ]
@@ -586,7 +607,7 @@
           {
             "t": "Antwerp",
             "a": [
-              "treno|Train to Antwerp||Antwerp",
+              "treno|Train to Antwerp|About 50 minutes.|Antwerp",
               "alloggio|Hotel in Antwerp||Antwerp",
               "attivita|Rubens House and Cathedral||Antwerp"
             ]
@@ -598,6 +619,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Westvleteren: about 1 hour by car from Bruges; the abbey beer can only be bought by reservation, at the In de Vrede café you can drink it without one.",
+          "Most museums closed on Mondays."
         ]
       }
     ],
@@ -712,7 +737,8 @@
             "t": "Castles of Zealand",
             "a": [
               "attivita|Kronborg Castle in Helsingør||Helsingør",
-              "attivita|Frederiksborg Castle||Hillerød"
+              "attivita|Frederiksborg Castle||Hillerød",
+              "info|Helsingør about 45 minutes by train, Hillerød about 40||"
             ]
           },
           {
@@ -723,6 +749,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Denmark, Sweden and Norway have their own currencies; cards accepted almost everywhere, little cash used.",
+          "Tivoli open in season (roughly April-September) and for Halloween and Christmas."
         ]
       },
       {
@@ -754,7 +784,7 @@
           {
             "t": "Stockholm",
             "a": [
-              "treno|Train or flight to Stockholm||Stockholm",
+              "treno|Train or flight to Stockholm|Train of about 5h15 or flight of about 1h10.|Stockholm",
               "alloggio|Hotel in Gamla Stan||Stockholm",
               "attivita|Gamla Stan||Stockholm"
             ]
@@ -768,13 +798,13 @@
           {
             "t": "Stockholm",
             "a": [
-              "traghetto|Stockholm archipelago||Stockholm"
+              "traghetto|Stockholm archipelago|Frequent boats from June to August, reduced the rest of the year.|Stockholm"
             ]
           },
           {
             "t": "Oslo",
             "a": [
-              "volo|Flight to Oslo||Oslo",
+              "volo|Flight to Oslo|Flight of about 1 hour.|Oslo",
               "alloggio|Hotel in Oslo||Oslo",
               "attivita|Opera House and Aker Brygge||Oslo"
             ]
@@ -792,6 +822,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Denmark, Sweden and Norway have their own currencies; cards accepted almost everywhere, little cash used.",
+          "Best period May-September."
         ]
       },
       {
@@ -823,7 +857,7 @@
           {
             "t": "Billund",
             "a": [
-              "treno|Train to Billund||Billund",
+              "treno|Train to Billund|About 2 hours to Vejle, then a bus of about 30 minutes.|Billund",
               "alloggio|Legoland hotel||Billund",
               "attivita|Legoland||Billund"
             ]
@@ -837,10 +871,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Flight from Billund or back to Copenhagen (about 3 hours).|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Denmark, Sweden and Norway have their own currencies; cards accepted almost everywhere, little cash used.",
+          "Legoland open roughly April-October (closed in winter): check the dates."
         ]
       }
     ],
@@ -968,7 +1006,7 @@
           {
             "t": "Archipelago",
             "a": [
-              "traghetto|Archipelago and Vaxholm||Vaxholm",
+              "traghetto|Archipelago and Vaxholm|Boat of about 1 hour.|Vaxholm",
               "attivita|Fika and Södermalm||Stockholm"
             ]
           },
@@ -980,6 +1018,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Denmark, Sweden and Norway have their own currencies; cards accepted almost everywhere, little cash used.",
+          "Best period May-September."
         ]
       },
       {
@@ -991,14 +1033,14 @@
           {
             "t": "Arrival in Kiruna",
             "a": [
-              "volo|Flight to Kiruna via Stockholm||",
+              "volo|Flight to Kiruna via Stockholm|Flight via Stockholm, about 1h35 from Stockholm.|",
               "alloggio|Hotel in Kiruna||Kiruna"
             ]
           },
           {
             "t": "Icehotel",
             "a": [
-              "transfer|Transfer to Jukkasjärvi||Jukkasjärvi",
+              "transfer|Transfer to Jukkasjärvi|About 20 minutes.|Jukkasjärvi",
               "alloggio|Night at the Icehotel||Jukkasjärvi",
               "attivita|Icehotel and Icebar||Jukkasjärvi"
             ]
@@ -1012,7 +1054,7 @@
           {
             "t": "Abisko",
             "a": [
-              "transfer|Transfer to Abisko||Abisko",
+              "transfer|Transfer to Abisko|About 1h15 by car or train.|Abisko",
               "alloggio|Lodge in Abisko||Abisko",
               "attivita|Aurora Sky Station||Abisko"
             ]
@@ -1029,6 +1071,9 @@
               "volo|Return flight from Kiruna||"
             ]
           }
+        ],
+        "notes": [
+          "Icehotel ice rooms roughly December-April. Northern lights from September to March, never guaranteed; Abisko has some of the clearest skies."
         ]
       },
       {
@@ -1060,7 +1105,7 @@
           {
             "t": "Dalarna",
             "a": [
-              "treno|Train to Dalarna||Dalarna",
+              "treno|Train to Dalarna|About 3h45 to Mora.|Dalarna",
               "alloggio|Hotel on Lake Siljan||Dalarna",
               "attivita|Dala horses and Midsommar||Dalarna"
             ]
@@ -1074,7 +1119,7 @@
           {
             "t": "Gothenburg",
             "a": [
-              "treno|Train to Gothenburg||Gothenburg",
+              "treno|Train to Gothenburg|About 6 hours with changes: a travel day.|Gothenburg",
               "alloggio|Hotel in Gothenburg||Gothenburg",
               "attivita|Haga and Liseberg||Gothenburg"
             ]
@@ -1092,6 +1137,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Denmark, Sweden and Norway have their own currencies; cards accepted almost everywhere, little cash used.",
+          "Midsummer on the weekend nearest 21 June: book Dalarna hotels very early. Liseberg open in season."
         ]
       }
     ],
@@ -1216,7 +1265,8 @@
             "t": "Auschwitz",
             "a": [
               "attivita|Guided visit to Auschwitz-Birkenau|Booking required.|Oświęcim",
-              "attivita|Kazimierz, the Jewish quarter||Kraków"
+              "attivita|Kazimierz, the Jewish quarter||Kraków",
+              "info|Auschwitz is about 1h15 from Kraków; guided visit to be booked months ahead||"
             ]
           },
           {
@@ -1233,6 +1283,9 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Poland is in the EU but uses the złoty. Wieliczka is about 30 minutes away."
         ]
       },
       {
@@ -1258,7 +1311,7 @@
           {
             "t": "Gdańsk",
             "a": [
-              "treno|Train to Gdańsk||Gdańsk",
+              "treno|Train to Gdańsk|About 2h45.|Gdańsk",
               "alloggio|Hotel in Gdańsk||Gdańsk",
               "attivita|Long Street and Neptune's Fountain||Gdańsk"
             ]
@@ -1272,7 +1325,7 @@
           {
             "t": "Wrocław",
             "a": [
-              "volo|Flight or train to Wrocław||Wrocław",
+              "volo|Flight or train to Wrocław|Flight of about 1 hour or train of about 5.5 hours.|Wrocław",
               "alloggio|Hotel in Wrocław||Wrocław",
               "attivita|Market Square and the dwarfs||Wrocław"
             ]
@@ -1280,7 +1333,7 @@
           {
             "t": "Kraków",
             "a": [
-              "treno|Train to Kraków||Kraków",
+              "treno|Train to Kraków|About 3 hours.|Kraków",
               "alloggio|Hotel in Kraków||Kraków",
               "attivita|Rynek and Kazimierz||Kraków"
             ]
@@ -1304,12 +1357,15 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Auschwitz with a guide to be booked months ahead. Best period May-September."
         ]
       },
       {
         "title": "Gdańsk and the Baltic",
         "days": 5,
-        "route": "Gdańsk (3) → Malbork (1) → Sopot (1)",
+        "route": "Gdańsk (3) → Malbork (1), with Sopot",
         "description": "A Hanseatic city, the castle of the Teutonic Knights and the beaches of Sopot.",
         "plan": [
           {
@@ -1343,10 +1399,13 @@
             "t": "Sopot and departure",
             "a": [
               "attivita|Sopot Pier||Sopot",
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Malbork-Sopot about 1 hour, then about 30 minutes to Gdańsk airport.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "The Baltic is cool even in summer; best period June-August."
         ]
       }
     ],
@@ -1491,6 +1550,9 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Hungary is in the EU but uses the forint. Danube Bend as a day trip by car or tour; boats in season only."
         ]
       },
       {
@@ -1522,7 +1584,7 @@
           {
             "t": "Bratislava",
             "a": [
-              "traghetto|Danube boat to Bratislava||Bratislava",
+              "traghetto|Danube boat to Bratislava|About 1h15, April-October (otherwise train, 1 hour).|Bratislava",
               "alloggio|Hotel in Bratislava||Bratislava",
               "attivita|Castle and old town||Bratislava"
             ]
@@ -1530,7 +1592,7 @@
           {
             "t": "Budapest",
             "a": [
-              "treno|Train to Budapest||Budapest",
+              "treno|Train to Budapest|About 2h40.|Budapest",
               "alloggio|Hotel in Budapest||Budapest",
               "traghetto|The Danube by night||Budapest"
             ]
@@ -1554,6 +1616,9 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Best period April-October; in December Christmas markets in all three cities."
         ]
       },
       {
@@ -1584,7 +1649,7 @@
           {
             "t": "Balaton",
             "a": [
-              "transfer|Transfer to Lake Balaton||Balaton",
+              "transfer|Transfer to Lake Balaton|About 2 hours.|Balaton",
               "alloggio|Lakeside hotel||Balaton",
               "attivita|Tihany and its abbey||Tihany"
             ]
@@ -1604,10 +1669,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 2 hours to Budapest airport.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Balaton is best from June to August; Hévíz also works in winter."
         ]
       }
     ],
@@ -1725,7 +1793,7 @@
       {
         "title": "Transylvania and Bucovina",
         "days": 9,
-        "route": "Bucharest (1) → Sinaia (1) → Brașov (2) → Sighișoara (1) → Bucovina (2) → Cluj (1) → Bucharest",
+        "route": "Bucharest (1) → Sinaia (1) → Brașov (2) → Sighișoara (1) → Bucovina (2) → Cluj (1)",
         "description": "The classic tour, from May to October.",
         "plan": [
           {
@@ -1739,7 +1807,7 @@
           {
             "t": "Sinaia",
             "a": [
-              "transfer|Transfer to Sinaia||Sinaia",
+              "transfer|Transfer to Sinaia|About 2.5 hours, depending on traffic.|Sinaia",
               "alloggio|Hotel in Sinaia||Sinaia",
               "attivita|Peleș Castle||Sinaia"
             ]
@@ -1749,7 +1817,8 @@
             "a": [
               "attivita|Bran Castle||Bran",
               "alloggio|Hotel in Brașov||Brașov",
-              "attivita|Black Church||Brașov"
+              "attivita|Black Church||Brașov",
+              "info|Sinaia-Bran about 1 hour, Bran-Brașov about 30 minutes||"
             ]
           },
           {
@@ -1761,7 +1830,7 @@
           {
             "t": "Sighișoara",
             "a": [
-              "transfer|Transfer to Sighișoara||Sighișoara",
+              "transfer|Transfer to Sighișoara|About 2 hours.|Sighișoara",
               "alloggio|Hotel in the citadel||Sighișoara",
               "attivita|Medieval citadel||Sighișoara"
             ]
@@ -1769,7 +1838,7 @@
           {
             "t": "Bucovina",
             "a": [
-              "transfer|Through the Bicaz Gorges||Bucovina",
+              "transfer|Through the Bicaz Gorges|About 6-7 hours: a travel day.|Bucovina",
               "alloggio|Guesthouse in Bucovina||Bucovina"
             ]
           },
@@ -1782,7 +1851,7 @@
           {
             "t": "Cluj",
             "a": [
-              "transfer|Transfer to Cluj||Cluj",
+              "transfer|Transfer to Cluj|About 5 hours with the stop at Turda.|Cluj",
               "alloggio|Hotel in Cluj||Cluj",
               "attivita|Turda Salt Mine||Turda"
             ]
@@ -1790,10 +1859,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Flight from Cluj (direct flights to Italy).|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Peleș Castle closed on Mondays (check Tuesdays too). Best period May-September.",
+          "Arrive in Bucharest and leave from Cluj: one-way car hire or a driver."
         ]
       },
       {
@@ -1814,7 +1887,8 @@
             "a": [
               "attivita|Peleș Castle||Sinaia",
               "alloggio|Hotel in Brașov||Brașov",
-              "attivita|Brașov town centre||Brașov"
+              "attivita|Brașov town centre||Brașov",
+              "info|Bucharest-Sinaia about 2.5 hours, then about 1 hour to Brașov||"
             ]
           },
           {
@@ -1827,23 +1901,28 @@
             "t": "Sighișoara",
             "a": [
               "attivita|Sighișoara citadel||Sighișoara",
-              "alloggio|Hotel in Sighișoara||Sighișoara"
+              "alloggio|Hotel in Sighișoara||Sighișoara",
+              "info|Brașov-Sighișoara about 2 hours||"
             ]
           },
           {
             "t": "Sibiu",
             "a": [
               "attivita|Sibiu's Large Square||Sibiu",
-              "alloggio|Hotel in Sibiu||Sibiu"
+              "alloggio|Hotel in Sibiu||Sibiu",
+              "info|Sighișoara-Sibiu about 1h45||"
             ]
           },
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Flight from Sibiu (flights to Italy) or about 4.5 hours to Bucharest.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Peleș Castle closed on Mondays. Best period May-September."
         ]
       },
       {
@@ -1863,7 +1942,7 @@
           {
             "t": "Tulcea",
             "a": [
-              "transfer|Transfer to Tulcea||Tulcea",
+              "transfer|Transfer to Tulcea|About 4.5 hours.|Tulcea",
               "alloggio|Hotel in Tulcea||Tulcea",
               "attivita|Delta Museum||Tulcea"
             ]
@@ -1871,7 +1950,7 @@
           {
             "t": "Delta",
             "a": [
-              "traghetto|Boat trip in the Danube Delta||Delta",
+              "traghetto|Boat trip in the Danube Delta|About 2 hours by boat to the lodge.|Delta",
               "alloggio|Lodge in the Delta||Delta"
             ]
           },
@@ -1890,10 +1969,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Return to Bucharest||",
+              "transfer|Return to Bucharest|Boat and about 4.5 hours by road: evening flight.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Birds are best in May-June and September; mosquitoes in summer.",
+          "Delta boats and lodges open roughly April-October."
         ]
       }
     ],
@@ -2019,13 +2102,14 @@
             "t": "Rila",
             "a": [
               "attivita|Rila Monastery||Rila",
-              "alloggio|Hotel in Rila||Rila"
+              "alloggio|Hotel in Rila||Rila",
+              "info|Sofia-Rila about 2 hours||"
             ]
           },
           {
             "t": "Plovdiv",
             "a": [
-              "transfer|Transfer to Plovdiv||Plovdiv",
+              "transfer|Transfer to Plovdiv|About 2.5 hours.|Plovdiv",
               "alloggio|Hotel in Plovdiv||Plovdiv",
               "attivita|Roman theatre and old town||Plovdiv"
             ]
@@ -2040,23 +2124,28 @@
             "t": "Kazanlak",
             "a": [
               "attivita|Valley of the Roses and Thracian tomb||Kazanlak",
-              "alloggio|Hotel in Kazanlak||Kazanlak"
+              "alloggio|Hotel in Kazanlak||Kazanlak",
+              "info|Plovdiv-Kazanlak about 2 hours||"
             ]
           },
           {
             "t": "Veliko Tarnovo",
             "a": [
               "attivita|Tsarevets fortress||Veliko Tarnovo",
-              "alloggio|Hotel in Veliko Tarnovo||Veliko Tarnovo"
+              "alloggio|Hotel in Veliko Tarnovo||Veliko Tarnovo",
+              "info|Kazanlak-Veliko Tărnovo about 2 hours via the Shipka pass||"
             ]
           },
           {
             "t": "Departure",
             "a": [
-              "transfer|Return to Sofia||",
+              "transfer|Return to Sofia|About 3 hours.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Rose harvest from mid-May to mid-June, festival in Kazanlak in early June. Bulgaria in Schengen since 2025."
         ]
       },
       {
@@ -2075,7 +2164,7 @@
           {
             "t": "Nessebar",
             "a": [
-              "transfer|Transfer to Nessebar or Sozopol||Nessebar",
+              "transfer|Transfer to Nessebar or Sozopol|About 1.5 hours to Nesebar, 2.5 hours to Sozopol.|Nessebar",
               "alloggio|Seafront hotel||Nessebar",
               "attivita|UNESCO-listed old town||Nessebar"
             ]
@@ -2113,10 +2202,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Burgas airport (closer) or Varna.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Sea from June to September; July-August very crowded."
         ]
       },
       {
@@ -2136,7 +2228,7 @@
           {
             "t": "Bansko",
             "a": [
-              "transfer|Transfer to Bansko||Bansko",
+              "transfer|Transfer to Bansko|About 2.5 hours.|Bansko",
               "alloggio|Hotel in Bansko||Bansko"
             ]
           },
@@ -2167,10 +2259,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Return to Sofia||",
+              "transfer|Return to Sofia|About 2.5 hours to Sofia airport.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Ski season roughly mid-December to early April."
         ]
       }
     ],
@@ -2265,7 +2360,7 @@
       {
         "title": "Slovenia in 5 days",
         "days": 5,
-        "route": "Ljubljana (2) → Bled and Bohinj (2) → Postojna → Piran (1)",
+        "route": "Ljubljana (2) → Bled (1) → Bohinj and Postojna → Piran (1)",
         "description": "Road trip from May to October.",
         "plan": [
           {
@@ -2285,7 +2380,7 @@
           {
             "t": "Bled",
             "a": [
-              "transfer|Transfer to Bled||Bled",
+              "transfer|Transfer to Bled|About 40 minutes.|Bled",
               "alloggio|Hotel in Bled||Bled",
               "attivita|Bled Island by pletna boat||Bled"
             ]
@@ -2295,16 +2390,20 @@
             "a": [
               "attivita|Lake Bohinj||Bohinj",
               "attivita|Postojna Cave||Postojna",
-              "alloggio|Hotel in Piran||Piran"
+              "alloggio|Hotel in Piran||Piran",
+              "info|Full day by car: Bled-Bohinj about 30 minutes, Bohinj-Postojna about 1.5 hours, Postojna-Piran about 1 hour||"
             ]
           },
           {
             "t": "Departure",
             "a": [
               "attivita|Piran||Piran",
-              "transfer|Return journey||"
+              "transfer|Return journey|About 1h45 to Trieste.|"
             ]
           }
+        ],
+        "notes": [
+          "Postojna Cave with timed tours. Slovenian motorway vignette (digital) required. Best period May-September."
         ]
       },
       {
@@ -2329,7 +2428,7 @@
           {
             "t": "Bled",
             "a": [
-              "transfer|Transfer to Bled||Bled",
+              "transfer|Transfer to Bled|About 40 minutes.|Bled",
               "alloggio|Hotel in Bled||Bled",
               "attivita|Lake Bled||Bled"
             ]
@@ -2350,7 +2449,7 @@
           {
             "t": "Rovinj",
             "a": [
-              "transfer|Transfer to Rovinj||Rovinj",
+              "transfer|Transfer to Rovinj|About 1.5 hours.|Rovinj",
               "alloggio|Hotel in Rovinj||Rovinj",
               "attivita|Old town||Rovinj"
             ]
@@ -2358,9 +2457,12 @@
           {
             "t": "Return",
             "a": [
-              "transfer|Return journey||"
+              "transfer|Return journey|About 1.5 hours to Trieste.|"
             ]
           }
+        ],
+        "notes": [
+          "Slovenian motorway vignette required. Vintgar Gorge with online ticket, open roughly April-November."
         ]
       },
       {
@@ -2372,7 +2474,7 @@
           {
             "t": "Bovec",
             "a": [
-              "transfer|Arrival in Bovec||Bovec",
+              "transfer|Arrival in Bovec|About 1.5 hours from Udine or Tarvisio.|Bovec",
               "alloggio|Hotel in Bovec||Bovec",
               "attivita|Rafting on the Soča||Bovec"
             ]
@@ -2393,9 +2495,12 @@
           {
             "t": "Return",
             "a": [
-              "transfer|Return journey||"
+              "transfer|Return journey|About 1.5 hours to Udine.|"
             ]
           }
+        ],
+        "notes": [
+          "Rafting and kayaking roughly May-September."
         ]
       }
     ],
@@ -2508,7 +2613,7 @@
           {
             "t": "Bojnice",
             "a": [
-              "transfer|Transfer to Bojnice||Bojnice",
+              "transfer|Transfer to Bojnice|About 2.5 hours.|Bojnice",
               "alloggio|Hotel in Bojnice||Bojnice",
               "attivita|Bojnice Castle||Bojnice"
             ]
@@ -2516,7 +2621,7 @@
           {
             "t": "High Tatras",
             "a": [
-              "transfer|Transfer to the High Tatras||Tatras",
+              "transfer|Transfer to the High Tatras|About 3 hours.|Tatras",
               "alloggio|Hotel in the High Tatras||Tatras",
               "attivita|Štrbské Pleso lake||Tatras"
             ]
@@ -2543,10 +2648,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 1h15 to Košice or about 3 hours to Kraków (more flights to Italy).|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Best period June-September; high Tatra trails open roughly mid-June to late October.",
+          "Slovak motorway vignette (digital) required."
         ]
       },
       {
@@ -2572,7 +2681,7 @@
           {
             "t": "Bratislava",
             "a": [
-              "traghetto|Boat on the Danube||Bratislava",
+              "traghetto|Boat on the Danube|About 1h15, April-October (otherwise train, 1 hour).|Bratislava",
               "alloggio|Hotel in Bratislava||Bratislava",
               "attivita|Castle and centre||Bratislava"
             ]
@@ -2580,10 +2689,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Bratislava or Vienna airport (about 1 hour).|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Arrive in Vienna and leave from Bratislava or Vienna."
         ]
       },
       {
@@ -2595,7 +2707,7 @@
           {
             "t": "Arrival in Poprad",
             "a": [
-              "volo|Flight to Poprad or Kraków||",
+              "volo|Flight to Poprad or Kraków|Few flights to Poprad; from Kraków about 2.5-3 hours by road.|",
               "alloggio|Hotel in Poprad||Poprad"
             ]
           },
@@ -2632,6 +2744,9 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Ski season roughly December-March."
         ]
       }
     ],
@@ -2762,7 +2877,7 @@
           {
             "t": "Troodos",
             "a": [
-              "transfer|Transfer to the Troodos||Troodos",
+              "transfer|Transfer to the Troodos|About 1.5 hours.|Troodos",
               "alloggio|Hotel in the Troodos||Troodos",
               "attivita|UNESCO-listed painted churches||Troodos"
             ]
@@ -2770,7 +2885,7 @@
           {
             "t": "Limassol",
             "a": [
-              "transfer|Transfer to Limassol||Limassol",
+              "transfer|Transfer to Limassol|About 1 hour.|Limassol",
               "alloggio|Hotel in Limassol||Limassol",
               "attivita|Kourion||Limassol"
             ]
@@ -2778,7 +2893,7 @@
           {
             "t": "Ayia Napa",
             "a": [
-              "transfer|Transfer to Ayia Napa||Ayia Napa",
+              "transfer|Transfer to Ayia Napa|About 1h15.|Ayia Napa",
               "alloggio|Hotel in Ayia Napa||Ayia Napa",
               "attivita|Nissi Beach||Ayia Napa"
             ]
@@ -2792,10 +2907,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 45 minutes to Larnaca airport.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Arrive in Paphos and leave from Larnaca. Driving on the left. Sea from May to October; July-August very hot."
         ]
       },
       {
@@ -2815,7 +2933,7 @@
           {
             "t": "Nicosia",
             "a": [
-              "transfer|Transfer to Nicosia||Nicosia",
+              "transfer|Transfer to Nicosia|About 45 minutes.|Nicosia",
               "alloggio|Hotel in Nicosia||Nicosia",
               "attivita|Green Line and old town||Nicosia"
             ]
@@ -2829,7 +2947,7 @@
           {
             "t": "Kyrenia",
             "a": [
-              "transfer|Transfer to Kyrenia||Kyrenia",
+              "transfer|Transfer to Kyrenia|About 30 minutes including the Green Line crossing.|Kyrenia",
               "alloggio|Hotel in Kyrenia||Kyrenia",
               "attivita|Harbour and castle||Kyrenia"
             ]
@@ -2843,7 +2961,7 @@
           {
             "t": "Paphos",
             "a": [
-              "transfer|Transfer to Paphos||Paphos",
+              "transfer|Transfer to Paphos|About 2.5 hours including the Green Line crossing.|Paphos",
               "alloggio|Hotel in Paphos||Paphos",
               "attivita|Paphos mosaics||Paphos"
             ]
@@ -2857,10 +2975,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Paphos or Larnaca airport (about 1h30).|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Crossing to the north requires your ID at the checkpoints; insurance on cars hired in the south usually does not cover the north and is bought at the border."
         ]
       },
       {
@@ -2873,7 +2994,7 @@
             "t": "Arrival in Larnaca",
             "a": [
               "volo|Flight from Italy||",
-              "transfer|Transfer to Protaras||Protaras",
+              "transfer|Transfer to Protaras|About 45 minutes.|Protaras",
               "alloggio|Family hotel||Protaras"
             ]
           },
@@ -2920,6 +3041,9 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Sea from May to October."
         ]
       }
     ],
@@ -3028,7 +3152,8 @@
             "a": [
               "attivita|Hill of Crosses||Šiauliai",
               "attivita|Rundāle Palace||Rundāle",
-              "alloggio|Hotel in Riga||Riga"
+              "alloggio|Hotel in Riga||Riga",
+              "info|Long day: Vilnius-Hill of Crosses about 2.5 hours, then Rundāle about 1 hour and Riga about 1h15||"
             ]
           },
           {
@@ -3046,7 +3171,7 @@
           {
             "t": "Tallinn",
             "a": [
-              "transfer|Transfer to Tallinn||Tallinn",
+              "transfer|Transfer to Tallinn|About 4.5 hours by bus or car.|Tallinn",
               "alloggio|Hotel in Tallinn||Tallinn",
               "attivita|Old town||Tallinn"
             ]
@@ -3064,6 +3189,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Baltic states are in the EU, euro and Schengen: an ID card is enough. Best period May-September; cold, dark winter.",
+          "Arrive in Vilnius and leave from Tallinn."
         ]
       },
       {
@@ -3095,7 +3224,7 @@
           {
             "t": "Helsinki",
             "a": [
-              "traghetto|Ferry to Helsinki|2 hours.|Helsinki",
+              "traghetto|Ferry to Helsinki|About 2 hours.|Helsinki",
               "alloggio|Hotel in Helsinki||Helsinki",
               "attivita|Suomenlinna||Helsinki"
             ]
@@ -3103,10 +3232,13 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Helsinki airport, about 30 minutes.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Baltic states are in the EU, euro and Schengen: an ID card is enough. Best period May-September; cold, dark winter."
         ]
       },
       {
@@ -3131,7 +3263,7 @@
           {
             "t": "Lahemaa",
             "a": [
-              "transfer|Transfer to Lahemaa||Lahemaa",
+              "transfer|Transfer to Lahemaa|About 1 hour.|Lahemaa",
               "alloggio|Manor house in Lahemaa||Lahemaa",
               "attivita|Viru Bog||Lahemaa"
             ]
@@ -3139,7 +3271,7 @@
           {
             "t": "Tartu",
             "a": [
-              "transfer|Transfer to Tartu||Tartu",
+              "transfer|Transfer to Tartu|About 2.5 hours.|Tartu",
               "alloggio|Hotel in Tartu||Tartu",
               "attivita|The university city||Tartu"
             ]
@@ -3147,7 +3279,7 @@
           {
             "t": "Saaremaa",
             "a": [
-              "transfer|Ferry to Saaremaa||Saaremaa",
+              "transfer|Ferry to Saaremaa|About 3 hours to Virtsu, 30-minute ferry and 1 hour to Kuressaare: a travel day.|Saaremaa",
               "alloggio|Hotel in Kuressaare||Saaremaa",
               "attivita|Kuressaare Castle||Saaremaa"
             ]
@@ -3161,10 +3293,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Return to Tallinn||",
+              "transfer|Return to Tallinn|About 3.5 hours including the ferry.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Baltic states are in the EU, euro and Schengen: an ID card is enough. Best period May-September; cold, dark winter.",
+          "Saaremaa ferry to be booked in summer."
         ]
       }
     ],
@@ -3247,7 +3383,7 @@
       {
         "title": "Riga and surroundings",
         "days": 5,
-        "route": "Riga (3) → Sigulda (1) → Rundāle (1)",
+        "route": "Riga (3) → Sigulda (1), with Rundāle",
         "description": "An extended city break.",
         "plan": [
           {
@@ -3273,7 +3409,7 @@
           {
             "t": "Sigulda",
             "a": [
-              "transfer|Transfer to Sigulda||Sigulda",
+              "transfer|Transfer to Sigulda|About 1 hour.|Sigulda",
               "alloggio|Hotel in Sigulda||Sigulda",
               "attivita|Turaida Castle||Sigulda"
             ]
@@ -3282,9 +3418,12 @@
             "t": "Rundāle",
             "a": [
               "attivita|Rundāle Palace||Rundāle",
-              "transfer|Return journey||"
+              "transfer|Return journey|Sigulda-Rundāle about 2 hours, then about 1h15 to Riga airport.|"
             ]
           }
+        ],
+        "notes": [
+          "Baltic states are in the EU, euro and Schengen: an ID card is enough. Best period May-September; cold, dark winter."
         ]
       },
       {
@@ -3310,7 +3449,7 @@
           {
             "t": "Jūrmala",
             "a": [
-              "transfer|Transfer to Jūrmala||Jūrmala",
+              "transfer|Transfer to Jūrmala|About 30 minutes.|Jūrmala",
               "alloggio|Spa hotel in Jūrmala||Jūrmala",
               "attivita|Beach and wooden villas||Jūrmala"
             ]
@@ -3322,6 +3461,9 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Baltic states are in the EU, euro and Schengen: an ID card is enough. Best period May-September; cold, dark winter."
         ]
       },
       {
@@ -3346,7 +3488,7 @@
           {
             "t": "Gauja",
             "a": [
-              "transfer|Transfer to Gauja National Park||Gauja",
+              "transfer|Transfer to Gauja National Park|About 1.5 hours.|Gauja",
               "alloggio|Hotel in Cēsis||Cēsis",
               "attivita|Cēsis Castle||Cēsis"
             ]
@@ -3360,7 +3502,7 @@
           {
             "t": "Kuldīga",
             "a": [
-              "transfer|Transfer to Kuldīga||Kuldīga",
+              "transfer|Transfer to Kuldīga|About 4 hours: a travel day.|Kuldīga",
               "alloggio|Hotel in Kuldīga||Kuldīga",
               "attivita|Venta Rapid waterfall||Kuldīga"
             ]
@@ -3368,7 +3510,7 @@
           {
             "t": "Ventspils",
             "a": [
-              "transfer|Transfer to Ventspils||Ventspils",
+              "transfer|Transfer to Ventspils|About 1 hour.|Ventspils",
               "alloggio|Hotel in Ventspils||Ventspils",
               "attivita|Beach and castle||Ventspils"
             ]
@@ -3376,10 +3518,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Return to Riga||",
+              "transfer|Return to Riga|About 2.5 hours to Riga airport.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Baltic states are in the EU, euro and Schengen: an ID card is enough. Best period May-September; cold, dark winter.",
+          "Canoeing on the Gauja from May to September."
         ]
       }
     ],
@@ -3484,14 +3630,15 @@
             "t": "Trakai and Kaunas",
             "a": [
               "attivita|Trakai Castle||Trakai",
-              "alloggio|Hotel in Kaunas||Kaunas"
+              "alloggio|Hotel in Kaunas||Kaunas",
+              "info|Vilnius-Trakai about 30 minutes, Trakai-Kaunas about 1 hour||"
             ]
           },
           {
             "t": "Hill of Crosses",
             "a": [
               "attivita|Hill of Crosses||Šiauliai",
-              "transfer|Transfer to Nida||Nida",
+              "transfer|Transfer to Nida|Kaunas-Hill of Crosses about 2 hours, then about 2.5 hours to Klaipėda, ferry and 1 hour to Nida: a travel day.|Nida",
               "alloggio|Hotel in Nida||Nida"
             ]
           },
@@ -3504,10 +3651,14 @@
           {
             "t": "Departure",
             "a": [
-              "transfer|Transfer to Palanga airport||",
+              "transfer|Transfer to Palanga airport|About 1.5 hours including the ferry; few flights from Palanga, otherwise about 4 hours to Vilnius.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Baltic states are in the EU, euro and Schengen: an ID card is enough. Best period May-September; cold, dark winter.",
+          "Curonian Spit: entry fee for cars. Nida is best from June to August."
         ]
       },
       {
@@ -3543,6 +3694,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Baltic states are in the EU, euro and Schengen: an ID card is enough. Best period May-September; cold, dark winter.",
+          "Trakai is about 30 minutes away."
         ]
       },
       {
@@ -3568,7 +3723,7 @@
           {
             "t": "Curonian Spit",
             "a": [
-              "transfer|Transfer to Nida||Nida",
+              "transfer|Transfer to Nida|About 4.5 hours including the ferry from Klaipėda.|Nida",
               "alloggio|Hotel in Nida||Nida",
               "attivita|The dunes||Nida"
             ]
@@ -3582,7 +3737,7 @@
           {
             "t": "Riga",
             "a": [
-              "transfer|Transfer to Riga||Riga",
+              "transfer|Transfer to Riga|About 4 hours.|Riga",
               "alloggio|Hotel in Riga||Riga"
             ]
           },
@@ -3595,7 +3750,7 @@
           {
             "t": "Pärnu",
             "a": [
-              "transfer|Transfer to Pärnu||Pärnu",
+              "transfer|Transfer to Pärnu|About 2.5 hours.|Pärnu",
               "alloggio|Hotel in Pärnu||Pärnu",
               "attivita|Beach||Pärnu"
             ]
@@ -3603,7 +3758,7 @@
           {
             "t": "Tallinn",
             "a": [
-              "transfer|Transfer to Tallinn||Tallinn",
+              "transfer|Transfer to Tallinn|About 2 hours.|Tallinn",
               "alloggio|Hotel in Tallinn||Tallinn"
             ]
           },
@@ -3620,6 +3775,10 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Baltic states are in the EU, euro and Schengen: an ID card is enough. Best period May-September; cold, dark winter.",
+          "Car hired in Vilnius and dropped in Tallinn: international one-way fee."
         ]
       }
     ],
@@ -3695,7 +3854,7 @@
       {
         "title": "Luxembourg",
         "days": 3,
-        "route": "Luxembourg City (2) → Vianden and Mullerthal (1)",
+        "route": "Luxembourg City (2), with Vianden and Mullerthal",
         "description": "A long weekend, also combined with Belgium or the German Moselle.",
         "plan": [
           {
@@ -3717,10 +3876,13 @@
             "a": [
               "attivita|Vianden Castle||Vianden",
               "attivita|Mullerthal, Little Switzerland||Mullerthal",
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|Vianden about 50 minutes from the city, Mullerthal about 40; airport about 30 minutes.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Public transport is free nationwide. Best period May-September."
         ]
       },
       {
@@ -3745,7 +3907,7 @@
           {
             "t": "Brussels",
             "a": [
-              "treno|Train to Brussels||Brussels",
+              "treno|Train to Brussels|About 3 hours.|Brussels",
               "alloggio|Hotel in Brussels||Brussels",
               "attivita|Grand-Place||Brussels"
             ]
@@ -3759,7 +3921,7 @@
           {
             "t": "Bruges",
             "a": [
-              "treno|Train to Bruges||Bruges",
+              "treno|Train to Bruges|About 1 hour.|Bruges",
               "alloggio|Hotel in Bruges||Bruges",
               "attivita|Canals||Bruges"
             ]
@@ -3767,7 +3929,7 @@
           {
             "t": "Amsterdam",
             "a": [
-              "treno|Train to Amsterdam||Amsterdam",
+              "treno|Train to Amsterdam|About 3 hours with a change in Antwerp or Brussels.|Amsterdam",
               "alloggio|Hotel in Amsterdam||Amsterdam"
             ]
           },
@@ -3784,6 +3946,9 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Most Belgian museums closed on Mondays."
         ]
       },
       {
@@ -3808,7 +3973,7 @@
           {
             "t": "Moselle",
             "a": [
-              "transfer|Transfer to the Moselle Valley||Moselle",
+              "transfer|Transfer to the Moselle Valley|About 30 minutes.|Moselle",
               "alloggio|Hotel in the Moselle||Moselle",
               "attivita|Crémant tasting||Moselle"
             ]
@@ -3820,6 +3985,9 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Harvest and wine festivals in September-October."
         ]
       }
     ],
@@ -3903,17 +4071,21 @@
             "a": [
               "attivita|Èze||Èze",
               "alloggio|Hotel in Monaco||Monaco",
-              "attivita|Prince's Palace and Casino||Monaco"
+              "attivita|Prince's Palace and Casino||Monaco",
+              "info|Nice-Èze about 30 minutes by bus, Èze-Monaco about 20||"
             ]
           },
           {
             "t": "Departure",
             "a": [
               "attivita|Oceanographic Museum||Monaco",
-              "transfer|Transfer to the airport||",
+              "transfer|Transfer to the airport|About 40 minutes to Nice airport.|",
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Hotels in Monaco are very expensive: alternatively stay in Nice or Menton."
         ]
       },
       {
@@ -3933,7 +4105,7 @@
           {
             "t": "Monaco",
             "a": [
-              "treno|Train to Monaco||Monaco",
+              "treno|Train to Monaco|About 20 minutes.|Monaco",
               "alloggio|Hotel in Monaco or Menton||Monaco",
               "attivita|Grand Prix practice sessions||Monaco"
             ]
@@ -3951,6 +4123,9 @@
               "volo|Return flight to Italy||"
             ]
           }
+        ],
+        "notes": [
+          "Grand Prix between late May and early June: check the date; tickets and hotels to be booked many months ahead, very high prices."
         ]
       },
       {
@@ -3970,7 +4145,7 @@
           {
             "t": "Menton",
             "a": [
-              "treno|Train to Menton||Menton",
+              "treno|Train to Menton|About 40 minutes with a change in Ventimiglia.|Menton",
               "alloggio|Hotel in Menton||Menton",
               "attivita|Old town and gardens||Menton"
             ]
@@ -3978,7 +4153,7 @@
           {
             "t": "Monaco",
             "a": [
-              "treno|Train to Monaco||Monaco",
+              "treno|Train to Monaco|About 10 minutes.|Monaco",
               "alloggio|Hotel in Monaco||Monaco",
               "attivita|Palace and Casino||Monaco"
             ]
@@ -3986,7 +4161,7 @@
           {
             "t": "Nice",
             "a": [
-              "treno|Train to Nice||Nice",
+              "treno|Train to Nice|About 20 minutes.|Nice",
               "alloggio|Hotel in Nice||Nice",
               "attivita|Cours Saleya flower market||Nice"
             ]
@@ -4003,6 +4178,9 @@
               "treno|Return by train||"
             ]
           }
+        ],
+        "notes": [
+          "Frequent regional trains between Ventimiglia and Nice; strikes possible in France."
         ]
       }
     ],
