@@ -1,6 +1,8 @@
 import type { Activity, Trip, TripDay } from "@/lib/types";
 import { ENTRY_REQUIREMENTS, ID_CARD_OK } from "@/data/entryRequirements";
 import { defineTexts, makeT, type TFn } from "@/lib/i18n/texts";
+import { CHECK_OUT_DATE_KEY } from "@/lib/activityTypes";
+import { countryBestPeriod } from "@/lib/tripSeason";
 
 const TEXTS = defineTexts({
   noDays: { it: "L'itinerario non ha ancora nessun giorno.", en: "The itinerary doesn't have any days yet." },
@@ -37,7 +39,22 @@ const TEXTS = defineTexts({
   noDestination: { it: "Manca la destinazione: il cliente non vedrà il meteo del viaggio.", en: "The destination is missing: the client won't see the weather for the trip." },
   noPayments: { it: "Nessun pagamento pianificato: il cliente non vedrà scadenze.", en: "No payments scheduled: the client won't see any due dates." },
   noCover: { it: "Manca la foto di copertina.", en: "The cover photo is missing." },
+  duringTransport: {
+    it: "Giorno {n}: «{a}» alle {time}, ma «{b}» arriva alle {arrival}.",
+    en: "Day {n}: “{a}” at {time}, but “{b}” arrives at {arrival}.",
+  },
+  nightsUncovered: {
+    it: "Nessun alloggio per la notte dopo il {list}. Se è voluto (volo o treno notturno, notte libera) ignora l'avviso.",
+    en: "No accommodation for the night after {list}. If intended (overnight flight or train, free night), ignore this.",
+  },
+  offSeason: {
+    it: "{country}: il viaggio è a {months}, fuori dal periodo consigliato dalla Libreria ({best}). Controlla clima e stagione con il cliente.",
+    en: "{country}: the trip is in {months}, outside the recommended period in the Library ({best}). Check weather and season with the client.",
+  },
 });
+
+const TRANSPORT = new Set(["volo", "treno", "traghetto", "transfer"]);
+const hhmm = (v: string | null | undefined) => (v && /^\d{1,2}:\d{2}/.test(v) ? v.slice(0, 5).padStart(5, "0") : null);
 
 // Controllo prima di mandare l'itinerario al cliente: cose che di solito si
 // dimenticano. Si calcola dai dati del viaggio, senza AI (quindi gratis e
@@ -109,6 +126,74 @@ export function checkTripBeforeSend(params: {
       }
     }
   });
+
+  // Attività che cadono mentre il cliente è in viaggio (tra partenza e arrivo di un volo, treno, traghetto o transfer).
+  days.forEach((day, index) => {
+    for (const tr of day.activities) {
+      if (!TRANSPORT.has(tr.activity_type)) continue;
+      const dep = hhmm(tr.start_time);
+      const arr = hhmm(tr.details?.orario_arrivo);
+      if (!dep || !arr || dep === arr) continue;
+      const overnight = arr < dep;
+      const clash = (n: number, a: Activity, time: string) =>
+        issues.push({ level: "attenzione", text: t("duringTransport", { n, a: a.title, time, b: tr.title, arrival: arr }) });
+      for (const other of day.activities) {
+        const time = hhmm(other.start_time);
+        if (other === tr || !time || NO_TIME_NEEDED.has(other.activity_type) || other.activity_type === "alloggio") continue;
+        if (overnight ? time > dep : time > dep && time < arr) clash(index + 1, other, time);
+      }
+      const next = days[index + 1];
+      if (overnight && next) {
+        for (const other of next.activities) {
+          const time = hhmm(other.start_time);
+          if (!time || NO_TIME_NEEDED.has(other.activity_type) || other.activity_type === "alloggio") continue;
+          if (time < arr) clash(index + 2, other, time);
+        }
+      }
+    }
+  });
+
+  // Notti senza alloggio: un alloggio copre le notti fino alla data di check-out (se c'è) o fino al
+  // prossimo alloggio; anche crociere e viaggi notturni (arrivo il giorno dopo) coprono la notte.
+  if (days.length >= 2 && all.some((a) => a.activity_type === "alloggio")) {
+    const covered = new Array<boolean>(days.length - 1).fill(false);
+    let openUntil: { night: number; checkOut: string | null } | null = null;
+    days.forEach((day, index) => {
+      for (const a of day.activities) {
+        if (a.activity_type === "alloggio" || a.activity_type === "crociera") {
+          const checkOut = a.activity_type === "alloggio" ? (a.details?.[CHECK_OUT_DATE_KEY] || null) : null;
+          openUntil = { night: index, checkOut };
+        }
+        const dep = hhmm(a.start_time);
+        const arr = hhmm(a.details?.orario_arrivo);
+        if (TRANSPORT.has(a.activity_type) && dep && arr && arr < dep && index < covered.length) covered[index] = true;
+      }
+      if (index >= covered.length || !openUntil) return;
+      const date = day.day_date?.slice(0, 10);
+      if (!openUntil.checkOut || !date || date < openUntil.checkOut.slice(0, 10)) covered[index] = true;
+    });
+    const missing = covered.flatMap((ok, i) => (ok ? [] : [t("dayLower", { n: i + 1 })]));
+    if (missing.length > 0) issues.push({ level: "attenzione", text: t("nightsUncovered", { list: list(missing, t) }) });
+  }
+
+  // Stagione: mesi del viaggio fuori dal periodo migliore della Libreria Grand Route per quel paese.
+  const tripMonths = new Set(
+    days.flatMap((d) => (d.day_date ? [Number(d.day_date.slice(5, 7))] : [])).concat(
+      days.some((d) => d.day_date) ? [] : [trip.start_date, trip.end_date].flatMap((v) => (v ? [Number(v.slice(5, 7))] : [])),
+    ),
+  );
+  if (tripMonths.size > 0) {
+    const monthName = new Intl.DateTimeFormat(lang, { month: "long" });
+    const monthsText = [...tripMonths].map((m) => monthName.format(new Date(Date.UTC(2026, m - 1, 15)))).join(", ");
+    // L'Italia no: è il mercato di casa e la Libreria non distingue tra mare, città e montagna.
+    for (const code of new Set(params.countries ?? [])) {
+      if (code === "IT") continue;
+      const best = countryBestPeriod(code, lang);
+      if (best && ![...tripMonths].some((m) => best.months.has(m))) {
+        issues.push({ level: "nota", text: t("offSeason", { country: regionName.of(code) ?? code, months: monthsText, best: best.text }) });
+      }
+    }
+  }
 
   const noTime = all.filter((a) => !a.start_time && !NO_TIME_NEEDED.has(a.activity_type));
   if (noTime.length > 0) {

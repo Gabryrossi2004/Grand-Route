@@ -179,6 +179,9 @@ export default async function TripDetailPage({
     activities: (day.activities || []).sort((a, b) => a.activity_order - b.activity_order),
   }));
 
+  // Controlli automatici senza AI (gratis): prima di inviare al cliente e in «I suggerimenti di Zefiro».
+  const preflight = checkTripBeforeSend({ trip, days: orderedDays, paymentsCount: ((tripPayments as TripPayment[]) || []).length, countries: [...((trip as Trip & { countries?: string[] | null }).countries ?? []), ...((trip as Trip & { auto_countries?: string[] | null }).auto_countries ?? [])], lang });
+
   const hasContent = !orderedDays.every((day) => (day.activities?.length ?? 0) === 0);
   const missingDescriptions = orderedDays.reduce(
     (sum, day) => sum + (day.activities ?? []).filter((a) => (a.description ?? "").replace(/<[^>]+>/g, "").trim().length < 3).length,
@@ -299,7 +302,7 @@ export default async function TripDetailPage({
               agencyLabel={t("you")}
               currentUserId={team?.userId}
               authorNames={Object.fromEntries(people.map((p) => [p.id, p.name.split(" ")[0] || p.name]))}
-              preflight={checkTripBeforeSend({ trip, days: orderedDays, paymentsCount: ((tripPayments as TripPayment[]) || []).length, countries: [...((trip as Trip & { countries?: string[] | null }).countries ?? []), ...((trip as Trip & { auto_countries?: string[] | null }).auto_countries ?? [])], lang })}
+              preflight={preflight}
               stage={trip.itinerary_stage === "finale" ? "finale" : "preliminare"}
               extra={
                 <ClientZefiroTripSetting
@@ -378,7 +381,7 @@ export default async function TripDetailPage({
             promptStyles={(promptStyles as PromptStyle[]) || []}
             missingDescriptions={missingDescriptions}
           />
-          <TripReview tripId={id} showButton={false} />
+          <TripReview tripId={id} showButton={false} checks={preflight} />
         </div>
         {trip.ai_notes && <AiNotes tripId={id} notes={trip.ai_notes} />}
         {orderedDays.length > 0 && (

@@ -11,6 +11,7 @@ import Zefiro, { ZefiroThinking } from "@/components/Zefiro";
 import { ZEFIRO_ACTION_EVENT } from "@/components/ZefiroFloating";
 import { useTexts } from "@/components/I18nProvider";
 import { REVIEW_TEXTS } from "./TripReview.texts";
+import type { PreflightIssue } from "@/lib/tripPreflight";
 
 type Stage = "intro" | "loading-questions" | "questions" | "loading-suggestions" | "results";
 type Question = { question: string; why: string | null };
@@ -24,7 +25,7 @@ const priorityMeta = {
 
 // "Suggerimenti": l'AI rilegge il viaggio, chiede se serve un po' di contesto
 // e propone correzioni e miglioramenti. Sono solo proposte da leggere.
-export default function TripReview({ tripId, showButton = true }: { tripId: string; showButton?: boolean }) {
+export default function TripReview({ tripId, showButton = true, checks = [] }: { tripId: string; showButton?: boolean; checks?: PreflightIssue[] }) {
   const t = useTexts(REVIEW_TEXTS);
   const [isOpen, setIsOpen] = useState(false);
   const [stage, setStage] = useState<Stage>("intro");
@@ -119,6 +120,19 @@ export default function TripReview({ tripId, showButton = true }: { tripId: stri
               <p className="text-sm text-slate-600">
                 {t("introB1")}<strong>{t("introB2")}</strong>{t("introB3")}<strong>{t("introB4")}</strong>{t("introB5")}
               </p>
+              {checks.length > 0 && (
+                <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+                  <p className="mb-1.5 font-semibold">{t("autoChecksTitle")}</p>
+                  <ul className="flex flex-col gap-1">
+                    {checks.map((issue, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <span className="mt-0.5 shrink-0" aria-hidden>{issue.level === "problema" ? "⛔" : issue.level === "attenzione" ? "⚠️" : "ℹ️"}</span>
+                        <span>{issue.text}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               {error && (
                 <p className="text-sm text-red-600" role="alert">
                   {error}

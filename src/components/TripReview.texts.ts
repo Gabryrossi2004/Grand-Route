@@ -26,6 +26,7 @@ export const REVIEW_TEXTS = defineTexts({
   },
   introB4: { it: "Non modifica nulla", en: "It doesn't change anything" },
   introB5: { it: ": sono proposte, decidi tu.", en: ": they're suggestions, and you decide." },
+  autoChecksTitle: { it: "Controlli automatici (gratis, senza AI):", en: "Automatic checks (free, no AI):" },
   cancel: { it: "Annulla", en: "Cancel" },
   analyse: { it: "Analizza il viaggio", en: "Analyse the trip" },
   rereading: { it: "{name} sta rileggendo il viaggio…", en: "{name} is reading through the trip…" },

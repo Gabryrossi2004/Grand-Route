@@ -498,7 +498,9 @@ export const sections: Section[] = [
         body: (
           <>
             Tocca Zefiro nella scheda del viaggio: <strong>Controlla il viaggio</strong> rilegge il programma e segnala
-            dimenticanze e incoerenze, <strong>Suggerisci attività</strong> propone
+            dimenticanze e incoerenze (prima mostra, gratis e senza AI, i controlli automatici: attività che cadono
+            durante un volo o un treno, notti senza alloggio, mesi fuori dal periodo consigliato per il paese, documenti
+            d&apos;ingresso), <strong>Suggerisci attività</strong> propone
             idee per un giorno, scrive le descrizioni che mancano e prepara la <strong>Checklist del viaggio</strong>{" "}
             da dare al cliente. Può anche modificare l&apos;itinerario seguendo una tua richiesta scritta e tradurlo
             in un&apos;altra lingua.
