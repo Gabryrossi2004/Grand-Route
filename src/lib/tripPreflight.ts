@@ -35,8 +35,8 @@ const TEXTS = defineTexts({
     en: "{country}: {doc} is required ({how}; rules for Italian citizens). Remind the client at least {days} days beforehand.",
   },
   passport: {
-    it: "Serve il passaporto, di solito valido almeno 6 mesi dopo il rientro: verifica la scadenza nell'anagrafica del cliente.",
-    en: "A passport is needed, usually valid for at least 6 months after return: check the expiry date in the client's details.",
+    it: "Serve il passaporto: controlla la validità del passaporto per questo viaggio (scadenza nell'anagrafica del cliente).",
+    en: "A passport is needed: check that the passport is valid for this trip (expiry date in the client's details).",
   },
   noDestination: { it: "Manca la destinazione: il cliente non vedrà il meteo del viaggio.", en: "The destination is missing: the client won't see the weather for the trip." },
   noPayments: { it: "Nessun pagamento pianificato: il cliente non vedrà scadenze.", en: "No payments scheduled: the client won't see any due dates." },

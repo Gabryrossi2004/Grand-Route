@@ -78,14 +78,14 @@ export function buildClientTodo(clients: TodoClient[], trips: TodoTrip[], today:
     const hasId = Boolean(client.passport_number || client.id_card_number);
     const returnDate = trip.end_date ?? trip.start_date;
 
-    // Passaporto in scadenza (di solito serve una validità di 6 mesi oltre il rientro)
+    // Passaporto in scadenza: promemoria neutro, senza citare regole (scelta di Gabriele 18/12)
     if (needsPassport && client.passport_expiry && client.passport_expiry.slice(0, 10) < addMonths(returnDate, 6)) {
       items.push({
         id: `pass-${trip.id}`,
         tone: "alert",
         text: it
-          ? `Il tuo passaporto scade il ${longDate(client.passport_expiry, lang)}: per «${trip.title}» di solito serve una validità di almeno 6 mesi dopo il rientro. Parlane con la tua agenzia.`
-          : `Your passport expires on ${longDate(client.passport_expiry, lang)}: for “${trip.title}” it usually needs to be valid for at least 6 months after your return. Talk to your agency.`,
+          ? `Il tuo passaporto scade il ${longDate(client.passport_expiry, lang)}: verifica con la tua agenzia che sia valido per «${trip.title}».`
+          : `Your passport expires on ${longDate(client.passport_expiry, lang)}: check with your agency that it is valid for “${trip.title}”.`,
         href: docsHref,
         score: 95 - daysToStart / 10,
       });
