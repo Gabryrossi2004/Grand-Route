@@ -42,6 +42,22 @@ export const ZEFIRO_TRIP_TEXTS = defineTexts({
     it: "Controlla le descrizioni e togli la spunta a quelle che non vuoi. Potrai sempre modificarle.",
     en: "Check the descriptions and untick any you don't want. You can always edit them later.",
   },
+  descFromArchive: {
+    it: "Dal tuo archivio",
+    en: "From your archive",
+  },
+  descFromLibrary: {
+    it: "Dalla Libreria",
+    en: "From the Library",
+  },
+  descSummary: {
+    it: "{a} già scritte nel tuo archivio o nella Libreria (gratis, senza AI) · {b} scritte ora da Zefiro.",
+    en: "{a} already written in your archive or the Library (free, no AI) · {b} written now by Zefiro.",
+  },
+  descAiFailed: {
+    it: "Per le altre attività Zefiro non è riuscito a scrivere: {error}",
+    en: "Zefiro couldn't write the other activities: {error}",
+  },
   descCapped: {
     it: "Ho scritto le prime 60 attività: per le altre ripeti l'operazione.",
     en: "I've written the first 60 activities: repeat the process for the rest.",
@@ -57,8 +73,8 @@ export const ZEFIRO_TRIP_TEXTS = defineTexts({
   descAllDone: { it: "Tutte le attività di questo viaggio hanno già una descrizione.", en: "Every activity in this trip already has a description." },
   descIntroA: { it: "{name} scrive la descrizione delle ", en: "{name} writes descriptions for the " },
   descIntroB: {
-    it: " attività che ancora non ne hanno una, nel tuo stile. Non inventa prezzi, orari di apertura o nomi di locali.",
-    en: " activities that don't have one yet, in your style. It doesn't make up prices, opening hours or venue names.",
+    it: " attività che ancora non ne hanno una, nel tuo stile. Non inventa prezzi, orari di apertura o nomi di locali. Prima cerca nel tuo archivio (Libreria attività e altri tuoi viaggi) e nella Libreria paesi: le descrizioni già scritte si riusano gratis, senza AI.",
+    en: " activities that don't have one yet, in your style. It doesn't make up prices, opening hours or venue names. It first looks in your archive (activity Library and your other trips) and in the country Library: descriptions already written are reused for free, with no AI.",
   },
   writing: { it: "{name} sta scrivendo…", en: "{name} is writing…" },
   writingHint: { it: "Può richiedere un po': circa mezzo minuto.", en: "This can take a little while: about half a minute." },

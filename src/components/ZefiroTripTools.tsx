@@ -102,6 +102,7 @@ function DescribeModal({ tripId, mode, promptStyles, missing, onClose }: { tripI
   const [error, setError] = useState<string | null>(null);
   const [items, setItems] = useState<(DescribeProposal & { keep: boolean })[] | null>(null);
   const [capped, setCapped] = useState(false);
+  const [aiError, setAiError] = useState<string | null>(null);
   const [done, setDone] = useState<number | null>(null);
 
   async function run() {
@@ -113,6 +114,7 @@ function DescribeModal({ tripId, mode, promptStyles, missing, onClose }: { tripI
       else {
         setItems(r.items.map((i) => ({ ...i, keep: true })));
         setCapped(r.capped);
+        setAiError(r.aiError ?? null);
       }
     } catch {
       setError(t("connectionLost"));
@@ -155,6 +157,10 @@ function DescribeModal({ tripId, mode, promptStyles, missing, onClose }: { tripI
       ) : items ? (
         <div className="flex flex-col gap-3">
           <p className="-mt-2 text-sm text-slate-500">{t("descReview")}</p>
+          {items.some((i) => i.source !== "ai") && (
+            <p className="text-xs text-emerald-700">{t("descSummary", { a: items.filter((i) => i.source !== "ai").length, b: items.filter((i) => i.source === "ai").length })}</p>
+          )}
+          {aiError && <p className="text-xs text-amber-700">{t("descAiFailed", { error: aiError })}</p>}
           {capped && <p className="text-xs text-amber-700">{t("descCapped")}</p>}
           <ul className="flex max-h-[50vh] flex-col gap-2 overflow-y-auto pr-1">
             {items.map((i) => (
@@ -164,6 +170,9 @@ function DescribeModal({ tripId, mode, promptStyles, missing, onClose }: { tripI
                   <span className="min-w-0 text-sm text-slate-800">
                     <span className="block text-xs font-semibold text-slate-500">
                       {t("dayTitle", { n: i.day, title: i.title })}
+                      {i.source !== "ai" && (
+                        <span className="ml-1.5 rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700">{i.source === "libreria" ? t("descFromLibrary") : t("descFromArchive")}</span>
+                      )}
                     </span>
                     {i.description}
                   </span>
