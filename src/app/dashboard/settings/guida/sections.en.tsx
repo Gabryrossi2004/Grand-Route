@@ -480,7 +480,9 @@ export const sections: Section[] = [
         body: (
           <>
             Tap Zefiro on the trip page: <strong>Check the trip</strong> reads through the programme and flags anything forgotten
-            or inconsistent, <strong>Suggest activities</strong> offers ideas for a day, it writes missing descriptions and
+            or inconsistent (first it shows the free automatic checks, with no AI: activities that fall during a flight or
+            train, nights without accommodation, months outside the recommended period for the country, entry documents),{" "}
+            <strong>Suggest activities</strong> offers ideas for a day, it writes missing descriptions and
             prepares the <strong>Trip checklist</strong> to give your client. It can also change the itinerary following a
             written request and translate it into another language.
           </>
