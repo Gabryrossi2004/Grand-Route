@@ -108,7 +108,11 @@ export const sections: Section[] = [
           <>
             From <strong>Trips → New trip</strong> a title is all you need to start. If you also enter the start and end dates,
             the software automatically creates every day of the itinerary, ready to be filled with activities (you can still add
-            more later with “+ Add”).
+            more later with “+ Add”). With <strong>Start from a request</strong> you paste the email from the client or another
+            agency (in English too): Zefiro analyses it for free, without AI, and shows dates, stops with nights, travellers, budget,
+            requested experiences and hotels, then the critical points (nights that don’t add up, public holidays, museums closed
+            that day, long transfers, stops that are too close, cars and ZTL…) and what to ask the client. “Use this data” fills in
+            the trip; for photos and PDFs, or a finer reading, there is “Read with AI”.
           </>
         ),
         images: [{ src: "/guide/04-nuovo-viaggio.png", caption: "The form for creating a new trip." }],
@@ -443,7 +447,8 @@ export const sections: Section[] = [
             messages, reminders to do, the departures calendar and <strong>Who to contact today</strong>: birthdays, travel
             anniversaries, clients close to a loyalty level and referred friends, with a button to write to them straight away.
             At the top is <strong>Zefiro’s briefing</strong>, in two columns: <strong>Trips</strong> (departures, itineraries
-            still preliminary, documents and entry permits, reconfirmations, supplier orders to confirm) and{" "}
+            still preliminary, documents and entry permits, reconfirmations, supplier orders to confirm and, for trips departing
+            in the next 3 weeks, the critical points from the automatic checks) and{" "}
             <strong>Accounts</strong> (trip payments in and out, supplier invoices to pay, unpaid invoices issued, services to
             invoice, drafts and price changes). Urgent items are in red; tap a line to go where you need to.
           </>
