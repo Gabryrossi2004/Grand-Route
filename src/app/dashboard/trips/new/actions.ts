@@ -12,6 +12,9 @@ import {
 } from "@/lib/clientRequestAi";
 import { draftFilesFrom, readDraftFiles } from "@/lib/draftFiles";
 import { parseMode } from "@/lib/itineraryMode";
+import { analyzeRequest, requestNotes, type RequestAnalysis } from "@/lib/requestAnalysis";
+import { romeToday } from "@/lib/destinationInfo";
+import { getProLang } from "@/lib/i18n/server";
 import { companyIdOf, getTeamContext } from "@/lib/team";
 
 const MAX_AUTO_DAYS = 90;
@@ -157,6 +160,35 @@ export async function createTrip(
 // Legge la mail/richiesta di un cliente (testo e/o foto) e la fa
 // interpretare dall'AI, restituendo i dati suggeriti SENZA creare nulla:
 // l'agente li rivede e corregge nel form prima di creare il viaggio.
+// Lettura della richiesta SENZA AI (gratis): dati, punti critici e cose da chiedere.
+// Foto e PDF non si leggono senza AI: in quel caso si propone la lettura con l'AI.
+export async function analyzeClientRequestLocal(
+  formData: FormData,
+): Promise<{ analysis: RequestAnalysis; data: ClientRequest; attachmentsSkipped: boolean } | { needsAi: true } | { error: string }> {
+  const read = await readDraftFiles(draftFilesFrom(formData, "file"), String(formData.get("text") ?? "").trim());
+  if ("error" in read) return { error: await serverErr(read.error) };
+  const { text, images } = read;
+  if (!text && images.length === 0) {
+    return { error: await serverErr("Incolla il testo della mail, oppure carica una foto o un file di testo.") };
+  }
+  if (!text) return { needsAi: true };
+  if (text.length > MAX_DRAFT_CHARS) return { error: await serverErr(tooLongMessage(MAX_DRAFT_CHARS)) };
+  const lang = (await getProLang()) === "en" ? "en" : "it";
+  const analysis = analyzeRequest(text, { today: romeToday(), lang });
+  return {
+    analysis,
+    attachmentsSkipped: images.length > 0,
+    data: {
+      suggested_title: analysis.title,
+      destination: analysis.destination,
+      start_date: analysis.startDate,
+      end_date: analysis.endDate,
+      client_name: analysis.clientName,
+      notes: requestNotes(analysis, text, lang),
+    },
+  };
+}
+
 export async function extractClientRequest(
   formData: FormData,
 ): Promise<{ data: ClientRequest } | { error: string }> {

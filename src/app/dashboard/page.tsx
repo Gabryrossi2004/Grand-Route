@@ -7,6 +7,7 @@ import DepartureCalendar from "@/components/DepartureCalendar";
 import { buildAccountingBriefing, buildBriefing, buildSetupBriefing, type AccountingBriefingData, type SetupData } from "@/lib/agencyBriefing";
 import { riconfermaDays } from "@/lib/opsSheet";
 import { romeToday } from "@/lib/destinationInfo";
+import { preflightBriefing } from "@/lib/briefingPreflight";
 import { Plane, Users } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { getTeamContext, getTeamPeople } from "@/lib/team";
@@ -158,6 +159,8 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
       }[] | null) ?? [],
   });
   briefing.push(...buildAccountingBriefing(accounting as AccountingBriefingData | null, romeToday(), lang));
+  // Controlli automatici (gratis) sui viaggi che partono nelle prossime 3 settimane
+  briefing.push(...(await preflightBriefing(supabase, focusTrips, romeToday(), lang === "en" ? "en" : "it").catch(() => [])));
   briefing.push(...buildSetupBriefing(setup as SetupData | null, lang));
   const romeHour = Number(new Date().toLocaleString("en-GB", { hour: "2-digit", hour12: false, timeZone: "Europe/Rome" }));
 

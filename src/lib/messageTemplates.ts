@@ -50,7 +50,7 @@ export function buildTemplate(kind: TemplateKind, ctx: Ctx): string {
       const rows: string[] = [];
       rows.push(
         needsPassport
-          ? `• Passaporto valido almeno 6 mesi oltre la data di rientro${trip.end_date ? ` (quindi oltre il ${longDate(addMonths(trip.end_date, 6))})` : ""}.`
+          ? "• Passaporto valido per questo viaggio (verificheremo insieme la scadenza)."
           : "• Carta d'identità valida per l'espatrio o passaporto.",
       );
       for (const c of countries) {
@@ -104,8 +104,3 @@ export function buildTemplate(kind: TemplateKind, ctx: Ctx): string {
   }
 }
 
-function addMonths(iso: string, months: number) {
-  const d = new Date(`${iso.slice(0, 10)}T12:00:00Z`);
-  d.setUTCMonth(d.getUTCMonth() + months);
-  return d.toISOString().slice(0, 10);
-}

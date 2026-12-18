@@ -110,7 +110,12 @@ export const sections: Section[] = [
           <>
             Da <strong>Viaggi → Nuovo viaggio</strong> basta un titolo per iniziare. Se indichi anche le date di
             inizio e fine, il gestionale crea in automatico tutti i giorni dell&apos;itinerario, pronti da
-            riempire con le attività (puoi comunque aggiungerne altri dopo con &quot;+ Aggiungi&quot;).
+            riempire con le attività (puoi comunque aggiungerne altri dopo con &quot;+ Aggiungi&quot;).{" "}
+            Con <strong>Parti da una richiesta</strong> incolli la mail del cliente o dell&apos;agenzia (anche in inglese):
+            Zefiro la analizza gratis, senza AI, e ti mostra date, tappe con le notti, persone, budget, esperienze e hotel
+            richiesti, poi i punti critici (notti che non tornano, festività, musei chiusi quel giorno, trasferimenti lunghi,
+            tappe troppo vicine, auto e ZTL…) e cosa chiedere al cliente. Con «Usa questi dati» compila il viaggio; per foto e
+            PDF, o per una lettura più fine, c&apos;è «Leggi con l&apos;AI».
           </>
         ),
         images: [{ src: "/guide/04-nuovo-viaggio.png", caption: "Form di creazione di un nuovo viaggio." }],
@@ -461,7 +466,8 @@ export const sections: Section[] = [
             <strong>Chi contattare oggi</strong>: compleanni, anniversari di viaggio, clienti vicini a un livello
             del programma fedeltà e amici presentati, con un tasto per scrivere subito. In alto c&apos;è il{" "}
             <strong>briefing di Zefiro</strong>, diviso in due colonne: <strong>Viaggi</strong> (partenze, itinerari
-            ancora preliminari, documenti e permessi d&apos;ingresso, riconferme, ordini ai fornitori da confermare) e{" "}
+            ancora preliminari, documenti e permessi d&apos;ingresso, riconferme, ordini ai fornitori da confermare e, per i
+            viaggi che partono nelle prossime 3 settimane, i punti critici dei controlli automatici) e{" "}
             <strong>Contabilità</strong> (incassi e pagamenti dei viaggi, fatture dei fornitori da pagare, fatture emesse
             non pagate, servizi da fatturare, bozze e variazioni di prezzo). Le cose urgenti sono in rosso; tocca una
             riga per andare dove serve.

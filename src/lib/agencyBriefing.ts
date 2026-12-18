@@ -143,17 +143,17 @@ export function buildBriefing(input: {
       });
     }
 
-    // Passaporto: serve fuori dai paesi in cui basta la carta d'identità, valido 6 mesi oltre il rientro
+    // Passaporto: promemoria neutro (scelta di Gabriele 18/12): solo «controlla la validità», nessuna regola citata
     const needsPassport = codes.some((c) => !ID_CARD_OK.has(c));
     if (client && needsPassport && daysToStart <= 120) {
       const returnDate = trip.end_date ?? trip.start_date;
       if (client.passport_expiry && client.passport_expiry.slice(0, 10) < addMonths(returnDate, 6)) {
         items.push({
           id: `pass-${trip.id}`,
-          tone: "alert",
+          tone: "warn",
           text: en
-            ? `${client.full_name}’s passport expires on ${shortDate(client.passport_expiry, lang)}: “${trip.title}” usually needs at least 6 months’ validity after the return date.`
-            : `Il passaporto di ${client.full_name} scade il ${shortDate(client.passport_expiry, lang)}: per «${trip.title}» di solito serve una validità di almeno 6 mesi dopo il rientro.`,
+            ? `${client.full_name}’s passport expires on ${shortDate(client.passport_expiry, lang)}: check that it is valid for “${trip.title}”.`
+            : `Il passaporto di ${client.full_name} scade il ${shortDate(client.passport_expiry, lang)}: controlla la validità del passaporto per «${trip.title}».`,
           href: link(trip.id),
           score: 92 - daysToStart / 10,
         });
