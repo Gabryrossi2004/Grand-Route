@@ -501,7 +501,7 @@ export const sections: Section[] = [
             dimenticanze e incoerenze (prima mostra, gratis e senza AI, i controlli automatici: attività che cadono
             durante un volo o un treno, notti senza alloggio, giornate troppo piene, festività e Ramadan nel paese, chiusure settimanali
             dei luoghi più visitati, mesi fuori dal periodo consigliato, documenti d&apos;ingresso), <strong>Suggerisci attività</strong> propone
-            idee per un giorno, scrive le descrizioni che mancano e prepara la <strong>Checklist del viaggio</strong>{" "}
+            idee per un giorno, scrive le descrizioni che mancano (prima riusa gratis quelle già scritte per la stessa attività nella tua Libreria attività, nei tuoi altri viaggi o nella Libreria paesi; l&apos;AI solo per le altre) e prepara la <strong>Checklist del viaggio</strong>{" "}
             da dare al cliente. Può anche modificare l&apos;itinerario seguendo una tua richiesta scritta e tradurlo
             in un&apos;altra lingua.
           </>

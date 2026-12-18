@@ -14,6 +14,9 @@ import { companyIdOf } from "@/lib/team";
 import { MAX_HOTEL_RULES_CHARS, MAX_STAYS, placesForStays, searchHotels, textKey, type HotelOptionFound, type HotelStayInput } from "@/lib/hotelSuggestAi";
 import { createHash } from "node:crypto";
 import { HotelPrefsSchema, type HotelPrefs } from "@/lib/hotelPrefs";
+import { findArchivedDescriptions, libraryCandidates, type ArchiveCandidate, type ArchiveSource } from "@/lib/descriptionArchive";
+import { librarySheet } from "@/lib/countrySheetLibrary";
+import { getProLang } from "@/lib/i18n/server";
 
 type Act = {
   id: string;
@@ -88,12 +91,43 @@ async function travellerContext(
 
 // ── Completa le descrizioni ─────────────────────────────────────────────
 
-export type DescribeProposal = { id: string; day: number; title: string; description: string };
+// source: da dove viene la descrizione — "ai" se l'ha scritta Zefiro, altrimenti l'archivio (gratis)
+export type DescribeProposal = { id: string; day: number; title: string; description: string; source: ArchiveSource | "ai" };
 
-export async function proposeDescriptions(tripId: string, styleId?: string | null): Promise<{ error: string } | { items: DescribeProposal[]; capped: boolean }> {
+// Descrizioni già scritte che si possono riusare: Libreria attività dell'agenzia, altri viaggi
+// dell'agenzia (i più recenti), luoghi ed esperienze della Libreria paesi dei paesi del viaggio.
+async function archiveCandidates(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  companyId: string,
+  tripId: string,
+  countries: string[],
+): Promise<ArchiveCandidate[]> {
+  const [templates, past] = await Promise.all([
+    supabase.from("activity_templates").select("title, location, activity_type, description").eq("owner_id", companyId).not("description", "is", null).limit(1000),
+    supabase
+      .from("activities")
+      .select("title, location, activity_type, description, trip_days!inner(trip_id, trips!inner(owner_id))")
+      .eq("trip_days.trips.owner_id", companyId)
+      .neq("trip_days.trip_id", tripId)
+      .not("description", "is", null)
+      .order("created_at", { ascending: false })
+      .limit(2000),
+  ]);
+  type Row = { title: string; location: string | null; activity_type: string; description: string | null };
+  const out: ArchiveCandidate[] = [];
+  for (const r of (templates.data ?? []) as Row[]) out.push({ title: r.title, location: r.location, type: r.activity_type, description: r.description ?? "", source: "modello" });
+  for (const r of (past.data ?? []) as unknown as Row[]) out.push({ title: r.title, location: r.location, type: r.activity_type, description: r.description ?? "", source: "agenzia" });
+  if (past.error) console.error("[archiveCandidates]", past.error.message);
+  const lang = await getProLang();
+  const sheets = [...new Set(countries)].map((c) => librarySheet(c, lang === "en" ? "en" : "it")?.content).filter((c) => !!c);
+  out.push(...libraryCandidates(sheets as Parameters<typeof libraryCandidates>[0]));
+  return out;
+}
+
+export async function proposeDescriptions(tripId: string, styleId?: string | null): Promise<{ error: string } | { items: DescribeProposal[]; capped: boolean; aiError?: string }> {
   const loaded = await load(tripId);
   if ("error" in loaded) return { error: await serverErr(loaded.error as string) };
-  const { supabase, trip, days } = loaded;
+  const { supabase, user, trip, days } = loaded;
   if (parseMode(trip.itinerary_mode) === "days") return { error: await serverErr("Nel viaggio per giornata intera il programma è un unico blocco di testo: qui non ci sono descrizioni singole.") };
 
   const missing: (DescribeInput & { order: number })[] = [];
@@ -105,11 +139,27 @@ export async function proposeDescriptions(tripId: string, styleId?: string | nul
       }),
   );
   if (missing.length === 0) return { error: await serverErr("Tutte le attività hanno già una descrizione.") };
-  const capped = missing.length > 60;
-  const batch = missing.slice(0, 60);
+
+  // 1) Archivio, gratis: descrizioni già scritte per la stessa attività
+  const countries = [...((trip.countries as string[] | null) ?? []), ...((trip.auto_countries as string[] | null) ?? [])];
+  let archived = new Map<string, { description: string; source: ArchiveSource }>();
+  try {
+    archived = findArchivedDescriptions(missing, await archiveCandidates(supabase, await companyIdOf(user.id), tripId, countries));
+  } catch (error) {
+    console.error("[proposeDescriptions archive]", (error as Error).message);
+  }
+  const fromArchive: DescribeProposal[] = missing
+    .filter((m) => archived.has(m.id))
+    .map((m) => ({ id: m.id, day: m.day, title: m.title, description: archived.get(m.id)!.description, source: archived.get(m.id)!.source }));
+
+  // 2) Solo le attività rimaste vanno all'AI
+  const rest = missing.filter((m) => !archived.has(m.id));
+  const capped = rest.length > 60;
+  const batch = rest.slice(0, 60);
+  if (batch.length === 0) return { items: fromArchive, capped: false };
 
   const quota = await reserveAiCall("itinerary");
-  if (!quota.ok) return { error: await serverErr(quota.error) };
+  if (!quota.ok) return fromArchive.length ? { items: fromArchive, capped: false, aiError: await serverErr(quota.error) } : { error: await serverErr(quota.error) };
   const rules = await loadAiRules();
   const styleInstructions = await loadStyle(supabase, styleId);
 
@@ -129,18 +179,26 @@ export async function proposeDescriptions(tripId: string, styleId?: string | nul
       ),
     );
     const byId = new Map(batch.map((m) => [m.id, m]));
-    const items: DescribeProposal[] = [];
+    const fromAi: DescribeProposal[] = [];
     for (const r of results.flat()) {
       const m = byId.get(r.id);
       const text = r.description.trim();
-      if (m && text) items.push({ id: m.id, day: m.day, title: m.title, description: text.slice(0, 600) });
+      if (m && text) fromAi.push({ id: m.id, day: m.day, title: m.title, description: text.slice(0, 600), source: "ai" });
     }
+    const items = sortByPlace(missing, [...fromArchive, ...fromAi]);
     if (items.length === 0) return { error: await serverErr("Non ho trovato nulla di utile da scrivere. Aggiungi qualche dettaglio ai titoli e riprova.") };
     return { items, capped };
   } catch (error) {
     console.error("[proposeDescriptions]", (error as Error).message);
+    if (fromArchive.length) return { items: fromArchive, capped: false, aiError: await serverErr("Non è stato possibile scrivere le descrizioni. Riprova tra poco.") };
     return { error: await serverErr("Non è stato possibile scrivere le descrizioni. Riprova tra poco.") };
   }
+}
+
+// Le proposte nell'ordine del programma (giorno, poi posizione nel giorno)
+function sortByPlace(order: { id: string }[], items: DescribeProposal[]) {
+  const pos = new Map(order.map((m, i) => [m.id, i]));
+  return [...items].sort((a, b) => (pos.get(a.id) ?? 0) - (pos.get(b.id) ?? 0));
 }
 
 export async function applyDescriptions(tripId: string, items: { id: string; description: string }[]): Promise<{ ok: true; applied: number } | { error: string }> {

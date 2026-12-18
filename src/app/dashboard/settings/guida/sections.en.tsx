@@ -483,7 +483,7 @@ export const sections: Section[] = [
             or inconsistent (first it shows the free automatic checks, with no AI: activities that fall during a flight or
             train, nights without accommodation, days that are too full, public holidays and Ramadan, weekly closures of the most
             visited sights, months outside the recommended period, entry documents),{" "}
-            <strong>Suggest activities</strong> offers ideas for a day, it writes missing descriptions and
+            <strong>Suggest activities</strong> offers ideas for a day, it writes missing descriptions (first it reuses, for free, those already written for the same activity in your activity Library, your other trips or the country Library; AI only for the rest) and
             prepares the <strong>Trip checklist</strong> to give your client. It can also change the itinerary following a
             written request and translate it into another language.
           </>
