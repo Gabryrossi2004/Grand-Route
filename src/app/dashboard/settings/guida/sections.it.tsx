@@ -229,7 +229,7 @@ export const sections: Section[] = [
           <>
             Scegli il tipo, scrivi un titolo e, se vuoi, una descrizione e i dettagli specifici. Per i voli puoi
             cercare automaticamente orari e aeroporti inserendo solo il numero di volo. Puoi modificare
-            un&apos;attività già creata con un doppio click ovunque sulla sua card; per cambiare solo il titolo basta un clic sul titolo.
+            un&apos;attività già creata con un doppio click sulla sua card o con la matita; con un doppio clic sul titolo cambi solo il titolo, in un campo che lo mostra per intero.
           </>
         ),
         images: [{ src: "/guide/08-nuova-attivita.png", caption: "Il modulo per aggiungere una nuova attività (es. un volo)." }],
