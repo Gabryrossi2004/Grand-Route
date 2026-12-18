@@ -481,7 +481,8 @@ export const sections: Section[] = [
           <>
             Tap Zefiro on the trip page: <strong>Check the trip</strong> reads through the programme and flags anything forgotten
             or inconsistent (first it shows the free automatic checks, with no AI: activities that fall during a flight or
-            train, nights without accommodation, months outside the recommended period for the country, entry documents),{" "}
+            train, nights without accommodation, days that are too full, public holidays and Ramadan, weekly closures of the most
+            visited sights, months outside the recommended period, entry documents),{" "}
             <strong>Suggest activities</strong> offers ideas for a day, it writes missing descriptions and
             prepares the <strong>Trip checklist</strong> to give your client. It can also change the itinerary following a
             written request and translate it into another language.

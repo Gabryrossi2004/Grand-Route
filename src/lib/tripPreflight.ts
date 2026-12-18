@@ -3,6 +3,8 @@ import { ENTRY_REQUIREMENTS, ID_CARD_OK } from "@/data/entryRequirements";
 import { defineTexts, makeT, type TFn } from "@/lib/i18n/texts";
 import { CHECK_OUT_DATE_KEY } from "@/lib/activityTypes";
 import { countryBestPeriod } from "@/lib/tripSeason";
+import { holidaysCover, holidaysOn, ramadanDuring } from "@/lib/holidays";
+import { SITE_CLOSURES, SITE_PARTIAL, type SiteClosure } from "@/data/siteClosures";
 
 const TEXTS = defineTexts({
   noDays: { it: "L'itinerario non ha ancora nessun giorno.", en: "The itinerary doesn't have any days yet." },
@@ -51,9 +53,49 @@ const TEXTS = defineTexts({
     it: "{country}: il viaggio è a {months}, fuori dal periodo consigliato dalla Libreria ({best}). Controlla clima e stagione con il cliente.",
     en: "{country}: the trip is in {months}, outside the recommended period in the Library ({best}). Check weather and season with the client.",
   },
+  holidays: {
+    it: "{country}, giorni festivi durante il viaggio: {list}. Uffici, banche e alcuni negozi, musei o servizi possono essere chiusi o con orari ridotti, e i luoghi più visitati più affollati: verifica gli orari.",
+    en: "{country}, public holidays during the trip: {list}. Offices, banks and some shops, museums or services may be closed or have reduced hours, and the most visited places may be busier: check opening times.",
+  },
+  holidayItem: { it: "{date} {name} (giorno {n})", en: "{date} {name} (day {n})" },
+  holidayRun: { it: "{from} – {to} {name} (giorni {a}–{b})", en: "{from} – {to} {name} (days {a}–{b})" },
+  ramadan: {
+    it: "{country}: il viaggio cade durante il Ramadan (circa dal {start} al {end}, date indicative). Di giorno alcuni ristoranti possono restare chiusi e gli orari di musei, negozi e servizi cambiare; la sera le città sono più animate.",
+    en: "{country}: the trip falls during Ramadan (roughly {start} to {end}, approximate dates). During the day some restaurants may be closed and opening times of museums, shops and services may change; evenings are livelier.",
+  },
+  busyDay: {
+    it: "Giorno {n}: giornata molto piena ({what}). Valuta di alleggerirla o di spostare qualcosa.",
+    en: "Day {n}: a very full day ({what}). Consider lightening it or moving something.",
+  },
+  busyVisits: { it: "{n} visite o attività", en: "{n} visits or activities" },
+  busyTravel: { it: "circa {h} ore di spostamenti", en: "about {h} hours of travel" },
+  busyHours: { it: "circa {h} ore tra visite e spostamenti", en: "about {h} hours of visits and travel" },
+  siteClosed: {
+    it: "Giorno {n} ({weekday}): «{activity}», ma {site} ha la chiusura settimanale di {weekday}.{note} Orari verificati sulla fonte ufficiale a dicembre 2026.",
+    en: "Day {n} ({weekday}): “{activity}”, but {site} is closed every {weekday}.{note} Opening times checked on the official source in December 2026.",
+  },
+  sitePartial: {
+    it: "Giorno {n} ({weekday}): «{activity}»: {site}, {text}.",
+    en: "Day {n} ({weekday}): “{activity}”: {site}, {text}.",
+  },
+  busyAfterNight: { it: "dopo una notte in viaggio", en: "after a night travelling" },
 });
 
 const TRANSPORT = new Set(["volo", "treno", "traghetto", "transfer"]);
+const minutes = (v: string) => Number(v.slice(0, 2)) * 60 + Number(v.slice(3, 5));
+
+// Durata di una visita scritta a mano nel campo «Durata»: "2 ore", "1h30", "90 minuti", "mezza giornata", "giornata intera".
+function durationHours(text: string | null | undefined): number | null {
+  const s = (text ?? "").toLowerCase();
+  if (!s.trim()) return null;
+  if (/giornata intera|intera giornata|full day|whole day|tutto il giorno/.test(s)) return 8;
+  if (/mezza giornata|half day|half-day/.test(s)) return 4;
+  const h = s.match(/(\d+(?:[.,]\d+)?)\s*(?:h|ore|ora|hours?|hrs?)\b\s*(\d{1,2})?/);
+  if (h) return Number(h[1].replace(",", ".")) + (h[2] ? Number(h[2]) / 60 : 0);
+  const m = s.match(/(\d+)\s*(?:min|minuti|minutes)/);
+  return m ? Number(m[1]) / 60 : null;
+}
+
 const hhmm = (v: string | null | undefined) => (v && /^\d{1,2}:\d{2}/.test(v) ? v.slice(0, 5).padStart(5, "0") : null);
 
 // Controllo prima di mandare l'itinerario al cliente: cose che di solito si
@@ -174,6 +216,102 @@ export function checkTripBeforeSend(params: {
     });
     const missing = covered.flatMap((ok, i) => (ok ? [] : [t("dayLower", { n: i + 1 })]));
     if (missing.length > 0) issues.push({ level: "attenzione", text: t("nightsUncovered", { list: list(missing, t) }) });
+  }
+
+  // Giornate troppo piene: visite (durata scritta, altrimenti circa 2 ore l'una) più ore di spostamento.
+  days.forEach((day, index) => {
+    const visits = day.activities.filter((a) => a.activity_type === "attivita");
+    let travel = 0;
+    for (const a of day.activities) {
+      const dep = hhmm(a.start_time);
+      const arr = hhmm(a.details?.orario_arrivo);
+      if (!TRANSPORT.has(a.activity_type) || !dep || !arr) continue;
+      travel += arr > dep ? (minutes(arr) - minutes(dep)) / 60 : (24 * 60 - minutes(dep)) / 60; // notturno: conta fino a mezzanotte
+    }
+    const visitHours = visits.reduce((sum, a) => sum + (durationHours(a.details?.durata) ?? 2), 0);
+    const prev = days[index - 1];
+    const afterNight = !!prev?.activities.some((a) => {
+      const dep = hhmm(a.start_time);
+      const arr = hhmm(a.details?.orario_arrivo);
+      return TRANSPORT.has(a.activity_type) && dep && arr && arr < dep;
+    });
+    const total = visitHours + travel;
+    const reasons: string[] = [];
+    if (visits.length >= 5) reasons.push(t("busyVisits", { n: visits.length }));
+    if (travel >= 5 && visits.length >= 2) reasons.push(t("busyTravel", { h: Math.round(travel) }));
+    if (total >= 11 && reasons.length === 0) reasons.push(t("busyHours", { h: Math.round(total) }));
+    if (afterNight && visits.length >= 3) reasons.push(`${t("busyVisits", { n: visits.length })} ${t("busyAfterNight")}`);
+    if (reasons.length > 0) issues.push({ level: "attenzione", text: t("busyDay", { n: index + 1, what: [...new Set(reasons)].join(", ") }) });
+  });
+
+  // Chiusure settimanali dei luoghi più visitati (src/data/siteClosures.ts, verificate sulle fonti ufficiali).
+  {
+    const tripCountries = new Set(params.countries ?? []);
+    const plain = (v: string | null | undefined) => (v ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ");
+    const matches = (site: Pick<SiteClosure, "countries" | "match" | "not">, text: string) =>
+      (tripCountries.size === 0 || site.countries.some((c) => tripCountries.has(c))) &&
+      site.match.every((group) => group.some((word) => text.includes(word))) &&
+      !(site.not ?? []).some((word) => text.includes(word));
+    const weekdayName = new Intl.DateTimeFormat(lang, { weekday: "long", timeZone: "UTC" });
+    const isHoliday = (site: SiteClosure, date: string) => site.countries.some((c) => holidaysOn(c, [date]).length > 0);
+    days.forEach((day, index) => {
+      if (!day.day_date) return;
+      const date = day.day_date.slice(0, 10);
+      const at = new Date(`${date}T12:00:00Z`);
+      const weekday = at.getUTCDay();
+      const prevDate = new Date(at.getTime() - 86400000).toISOString().slice(0, 10);
+      const seen = new Set<string>();
+      for (const activity of day.activities) {
+        if (activity.activity_type === "info" || activity.activity_type === "alloggio") continue;
+        const text = ` ${plain(activity.title)} ${plain(activity.location)} `;
+        for (const site of SITE_CLOSURES) {
+          if (seen.has(site.id) || !matches(site, text)) continue;
+          let closed = site.closed.includes(weekday);
+          if (closed && site.openLastSunday && weekday === 0 && at.getUTCMonth() !== new Date(at.getTime() + 7 * 86400000).getUTCMonth()) closed = false;
+          if (closed && site.openOnHoliday && isHoliday(site, date)) closed = false;
+          // Tokyo: se il lunedì è festivo il museo apre e chiude il martedì
+          if (!closed && site.shiftAfterHoliday && weekday === 2 && isHoliday(site, prevDate)) closed = true;
+          if (!closed) continue;
+          seen.add(site.id);
+          const note = site.note ? ` ${site.note[lang]}` : "";
+          issues.push({ level: "attenzione", text: t("siteClosed", { n: index + 1, weekday: weekdayName.format(at), activity: activity.title, site: site.name[lang], note }) });
+        }
+        for (const site of SITE_PARTIAL) {
+          if (seen.has(site.id) || weekday !== site.day || !matches(site, text)) continue;
+          seen.add(site.id);
+          issues.push({ level: "nota", text: t("sitePartial", { n: index + 1, weekday: weekdayName.format(at), activity: activity.title, site: site.name[lang], text: site.text[lang] }) });
+        }
+      }
+    });
+  }
+
+  // Festività nazionali e Ramadan nei paesi del viaggio (dati senza AI, src/lib/holidays.ts).
+  const dated = days.flatMap((d, i) => (d.day_date ? [{ date: d.day_date.slice(0, 10), n: i + 1 }] : []));
+  if (dated.length > 0 && dated.some((d) => holidaysCover(d.date))) {
+    const dayFormat = new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", timeZone: "UTC" });
+    const fmt = (date: string) => dayFormat.format(new Date(`${date}T12:00:00Z`));
+    const dayOf = new Map(dated.map((d) => [d.date, d.n]));
+    for (const code of new Set(params.countries ?? [])) {
+      const found = holidaysOn(code, dated.map((d) => d.date), lang);
+      if (found.length > 0) {
+        // Giorni consecutivi con la stessa festa in una voce sola («13–15 aprile Songkran (giorni 2–4)»)
+        const runs: { from: string; to: string; name: string }[] = [];
+        for (const h of found) {
+          const last = runs[runs.length - 1];
+          const next = last && new Date(Date.parse(`${last.to}T12:00:00Z`) + 86400000).toISOString().slice(0, 10);
+          if (last && last.name === h.name && next === h.date) last.to = h.date;
+          else runs.push({ from: h.date, to: h.date, name: h.name });
+        }
+        const items = runs.map((r) =>
+          r.from === r.to
+            ? t("holidayItem", { date: fmt(r.from), name: r.name, n: dayOf.get(r.from) ?? "?" })
+            : t("holidayRun", { from: fmt(r.from), to: fmt(r.to), name: r.name, a: dayOf.get(r.from) ?? "?", b: dayOf.get(r.to) ?? "?" }),
+        );
+        issues.push({ level: "attenzione", text: t("holidays", { country: regionName.of(code) ?? code, list: list(items, t, 5) }) });
+      }
+      const ramadan = ramadanDuring(code, dated[0].date, dated[dated.length - 1].date);
+      if (ramadan) issues.push({ level: "attenzione", text: t("ramadan", { country: regionName.of(code) ?? code, start: fmt(ramadan.start), end: fmt(ramadan.end) }) });
+    }
   }
 
   // Stagione: mesi del viaggio fuori dal periodo migliore della Libreria Grand Route per quel paese.
