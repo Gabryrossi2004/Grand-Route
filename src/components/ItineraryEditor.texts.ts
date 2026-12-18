@@ -22,6 +22,8 @@ export const ITINERARY_TEXTS = defineTexts({
     it: "Doppio click per impostare la data di partenza: sposta tutte le date dell'itinerario di conseguenza",
     en: "Double-click to set the departure date: all the itinerary dates move accordingly",
   },
+  toggleDetails: { it: "Apri o chiudi i dettagli", en: "Show or hide details" },
+  clickEditActivityTitle: { it: "Clicca per modificare il titolo", en: "Click to edit the title" },
   clickEditDayTitle: { it: "Clicca per modificare il titolo del giorno", en: "Click to edit the day title" },
   addTitle: { it: "+ aggiungi titolo", en: "+ add title" },
   collapseAll: { it: "Chiudi tutte", en: "Collapse all" },

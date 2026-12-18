@@ -65,6 +65,7 @@ import {
   moveDayContent,
   updateActivity,
   updateDayTitle,
+  renameActivity,
   saveDayBlock,
   uploadActivityPhoto,
   uploadDocument,
@@ -990,6 +991,86 @@ function SortableActivityRow(props: RowProps) {
   );
 }
 
+// Titolo dell'attività modificabile con un clic (come il titolo del giorno): Invio o clic fuori salva, Esc annulla
+function ActivityTitle({ tripId, activityId, title, hint }: { tripId: string; activityId: string; title: string; hint: string }) {
+  const [editing, setEditing] = useState(false);
+  const [value, setValue] = useState(title);
+  const [shown, setShown] = useState(title);
+  const [lastTitle, setLastTitle] = useState(title);
+  const inputRef = useRef<HTMLInputElement>(null);
+  // il titolo è cambiato da un'altra parte (finestra di modifica, Zefiro): si riallinea
+  if (title !== lastTitle) {
+    setLastTitle(title);
+    setShown(title);
+    if (!editing) setValue(title);
+  }
+
+  useEffect(() => {
+    if (editing) inputRef.current?.select();
+  }, [editing]);
+
+  async function save() {
+    setEditing(false);
+    const clean = value.trim();
+    if (!clean || clean === shown) {
+      setValue(shown);
+      return;
+    }
+    const before = shown;
+    setShown(clean);
+    const r = await renameActivity(tripId, activityId, clean).catch(() => ({ error: "x" }));
+    if ("error" in r) {
+      setShown(before);
+      setValue(before);
+    }
+  }
+
+  if (editing)
+    return (
+      <input
+        ref={inputRef}
+        value={value}
+        maxLength={200}
+        onChange={(e) => setValue(e.target.value)}
+        onBlur={save}
+        onPointerDown={(e) => e.stopPropagation()}
+        onMouseDown={(e) => e.stopPropagation()}
+        onTouchStart={(e) => e.stopPropagation()}
+        onDoubleClick={(e) => e.stopPropagation()}
+        onKeyDown={(e) => {
+          e.stopPropagation();
+          if (e.key === "Enter") {
+            e.preventDefault();
+            save();
+          }
+          if (e.key === "Escape") {
+            setValue(shown);
+            setEditing(false);
+          }
+        }}
+        className="w-full min-w-0 select-text rounded border border-gr-accent-soft bg-white px-1.5 py-0.5 text-base font-normal outline-none sm:w-auto sm:min-w-[18rem]"
+      />
+    );
+  return (
+    <span
+      role="button"
+      tabIndex={0}
+      title={hint}
+      onClick={(e) => {
+        e.stopPropagation();
+        setEditing(true);
+      }}
+      onDoubleClick={(e) => e.stopPropagation()}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") setEditing(true);
+      }}
+      className="cursor-text rounded hover:bg-white/70"
+    >
+      {shown}
+    </span>
+  );
+}
+
 type RowBodyProps = RowProps & {
   attributes: ReturnType<typeof useSortable>["attributes"];
   pointerListeners: Record<string, unknown>;
@@ -1035,33 +1116,31 @@ const ActivityRowBody = memo(function ActivityRowBody({
         >
           <GripVertical size={16} />
         </button>
-        <button
-          type="button"
-          onClick={onToggleExpand}
-          className="flex w-full min-w-0 items-center gap-2 py-1.5 text-left"
-        >
+        <button type="button" onClick={onToggleExpand} aria-label={t("toggleDetails")} className="shrink-0 py-1.5">
           <span
             style={{ backgroundColor: meta.color, boxShadow: `0 2px 8px -1px ${meta.color}66` }}
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white"
           >
             <Icon size={17} strokeWidth={1.75} />
           </span>
-          <span className="min-w-0 flex-1 font-[family-name:var(--font-display)] text-lg font-medium text-slate-900">
-            {activity.start_time && (
-              <span className="mr-2 font-[family-name:var(--font-sans)] text-[15px] text-slate-500">
-                {activity.start_time.slice(0, 5)}
-              </span>
-            )}
-            {activity.title}
-            {hasTimeClash && (
-              <span title={t("timeClash")} className="ml-1.5 inline-block align-middle">
-                <AlertTriangle size={13} className="text-amber-500" />
-              </span>
-            )}
-          </span>
+        </button>
+        <div className="min-w-0 flex-1 py-1.5 pl-1 font-[family-name:var(--font-display)] text-lg font-medium text-slate-900">
+          {activity.start_time && (
+            <span className="mr-2 font-[family-name:var(--font-sans)] text-[15px] text-slate-500">
+              {activity.start_time.slice(0, 5)}
+            </span>
+          )}
+          <ActivityTitle tripId={tripId} activityId={activity.id} title={activity.title} hint={t("clickEditActivityTitle")} />
+          {hasTimeClash && (
+            <span title={t("timeClash")} className="ml-1.5 inline-block align-middle">
+              <AlertTriangle size={13} className="text-amber-500" />
+            </span>
+          )}
+        </div>
+        <button type="button" onClick={onToggleExpand} aria-label={t("toggleDetails")} className="shrink-0 self-stretch px-2">
           <ChevronDown
             size={16}
-            className={`shrink-0 text-slate-500 transition-transform ${isExpanded ? "rotate-180" : ""}`}
+            className={`text-slate-500 transition-transform ${isExpanded ? "rotate-180" : ""}`}
           />
         </button>
       </div>

@@ -222,7 +222,7 @@ export const sections: Section[] = [
           <>
             Choose the type, write a title and, if you like, a description and the specific details. For flights you can look up
             times and airports automatically just by entering the flight number. You can edit an existing activity by
-            double-clicking anywhere on its card.
+            double-clicking anywhere on its card; to change just the title, click on the title.
           </>
         ),
         images: [{ src: "/guide/08-nuova-attivita.png", caption: "The form for adding a new activity (e.g. a flight)." }],

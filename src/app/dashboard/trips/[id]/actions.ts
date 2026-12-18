@@ -623,6 +623,21 @@ export async function addActivity(tripId: string, dayId: string, formData: FormD
   return { ok: true };
 }
 
+// Cambia solo il titolo di un'attività (clic sul titolo nella scheda)
+export async function renameActivity(tripId: string, activityId: string, title: string): Promise<{ ok: true } | { error: string }> {
+  const clean = title.trim().slice(0, 200);
+  if (!clean) return { error: await serverErr("Scrivi il titolo dell'attività.") };
+  const supabase = await createClient();
+  const { data: updated, error } = await supabase.from("activities").update({ title: clean }).eq("id", activityId).select("id");
+  if (error) {
+    console.error("[renameActivity]", error.message);
+    return { error: await serverErr("Non è stato possibile salvare le modifiche. Riprova; se continua, ricarica la pagina.") };
+  }
+  if (!updated || updated.length === 0) return { error: await serverErr("Questa attività non esiste più (forse è stata eliminata). Ricarica la pagina.") };
+  revalidatePath(`/dashboard/trips/${tripId}`);
+  return { ok: true };
+}
+
 export async function updateActivity(tripId: string, activityId: string, formData: FormData): Promise<{ ok: true } | { error: string }> {
   const supabase = await createClient();
   const title = String(formData.get("title") ?? "").trim();
