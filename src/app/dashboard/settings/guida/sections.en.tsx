@@ -174,7 +174,7 @@ export const sections: Section[] = [
           <>
             In the top bar, type what you need (it also opens with <strong>Ctrl/⌘+K</strong>). Without AI, and free of
             charge, it finds pages, clients, suppliers, trips and the day of a trip, and answers about departures, document
-            expiry dates, birthdays, quotes (“quotes to follow up”), services to confirm, payments and messages. It can also do things for you (new client,
+            expiry dates, birthdays, quotes (“quotes to follow up”), services to confirm, payments and messages, and questions about countries and places already in the country pages (“How much do people tip in the USA?”). It can also do things for you (new client,
             confirmed service, copy of a trip) but <strong>only after you confirm</strong>. If your question is open-ended, it
             answers with AI and flags this with the <strong>star</strong>: in that case Zefiro only receives the name, phone
             and email of clients and suppliers and the trip data needed for the answer; tax codes, documents, dates of birth
@@ -572,8 +572,10 @@ export const sections: Section[] = [
             photos, practical information (documents, currency, time zone, plugs, flights from Italy), places to visit, getting
             around, typical dishes, experiences and recommended itineraries. For agents there’s more: the{" "}
             <strong>month-by-month calendar for each area</strong> of the country (excellent, good, not recommended) and advice
-            on what to sell to whom. Italy is divided into regions and areas, with its own itineraries. The country page content
-            is currently written in Italian.
+            on what to sell to whom. Italy is divided into regions and areas, with its own itineraries. The most requested
+            countries also have a <strong>Practical guide</strong>: packing, customs, what’s not allowed, water, health, safety and
+            scams, emergency numbers, internet, tipping, shopping, opening hours, children, useful phrases, what to book ahead and
+            mistakes to avoid. Clients see it too, if you share the page.
           </>
         ),
       },
@@ -583,7 +585,9 @@ export const sections: Section[] = [
         body: (
           <>
             On the Atlas page there’s a field where you can type a question (for example “When is the best time to go to
-            Phuket?”): the answer comes from the country pages, free of charge whenever possible. On each country page you also
+            Phuket?”): the answer comes from the country pages, free of charge whenever possible. You can also ask about a
+            city, a place or something practical (“What to see in Kyoto?”, “What should I pack for Morocco?”), here or in the “What
+            would you like to do?” bar. On each country page you also
             see <strong>your suppliers</strong> in that country, and you can share the page with a client.
           </>
         ),

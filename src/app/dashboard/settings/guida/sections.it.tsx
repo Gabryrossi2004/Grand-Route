@@ -177,7 +177,7 @@ export const sections: Section[] = [
           <>
             Nella barra in alto scrivi cosa ti serve (si apre anche con <strong>Ctrl/⌘+K</strong>). Senza AI e gratis
             trova pagine, clienti, fornitori, viaggi e il giorno di un viaggio, e risponde su partenze, scadenze di
-            documenti, compleanni, preventivi («preventivi da richiamare»), servizi da confermare, pagamenti e messaggi. Può anche fare qualcosa per te (nuovo
+            documenti, compleanni, preventivi («preventivi da richiamare»), servizi da confermare, pagamenti e messaggi, e alle domande su paesi e luoghi già nelle schede («Che mance si lasciano negli Stati Uniti?»). Può anche fare qualcosa per te (nuovo
             cliente, servizio confermato, copia di un viaggio) ma <strong>solo dopo la tua conferma</strong>. Se la
             domanda è libera, risponde con l&apos;AI e lo segnala con la <strong>stellina</strong>: in quel caso a
             Zefiro arrivano solo nome, telefono ed email dei clienti e dei fornitori e i dati dei viaggi che servono
@@ -591,7 +591,10 @@ export const sections: Section[] = [
             dati pratici (documenti, moneta, fuso, prese, volo dall&apos;Italia), luoghi da visitare, come muoversi,
             piatti tipici, esperienze e itinerari consigliati. Per l&apos;agente c&apos;è di più: il{" "}
             <strong>calendario mese per mese di ogni zona</strong> del paese (ottimo, buono, sconsigliato) e i
-            consigli su cosa vendere a chi. L&apos;Italia è divisa in regioni e zone, con itinerari propri.
+            consigli su cosa vendere a chi. L&apos;Italia è divisa in regioni e zone, con itinerari propri. Per i paesi
+            più richiesti c&apos;è anche la <strong>Guida pratica</strong>: valigia, usanze, divieti, acqua, salute,
+            sicurezza e truffe, numeri di emergenza, internet, mance, acquisti, orari, bambini, frasi utili, cosa
+            prenotare prima ed errori da evitare. La vede anche il cliente, se condividi la scheda.
           </>
         ),
       },
@@ -601,7 +604,9 @@ export const sections: Section[] = [
         body: (
           <>
             Nella pagina dell&apos;Atlante trovi un campo dove scrivere una domanda (per esempio &quot;Quando conviene
-            andare a Phuket?&quot;): la risposta arriva dalle schede, senza costi quando possibile. Nella scheda di
+            andare a Phuket?&quot;): la risposta arriva dalle schede, senza costi quando possibile. Puoi chiedere anche di
+            una città, di un luogo o di una cosa pratica («Cosa vedere a Kyoto?», «Cosa mettere in valigia per il
+            Marocco?»), qui o nella barra «Cosa vuoi fare?». Nella scheda di
             ogni paese vedi anche i <strong>tuoi fornitori</strong> di quel paese, e puoi condividere la scheda con
             un cliente.
           </>

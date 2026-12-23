@@ -15,7 +15,7 @@ export const ENTRY_REQUIREMENTS: Record<string, EntryRequirement> = {
   AU: { doc: "eVisitor", how: "visto elettronico gratuito da richiedere online", days: 21, docEn: "an eVisitor visa", howEn: "free electronic visa, applied for online" },
   NZ: { doc: "NZeTA + tassa IVL", how: "autorizzazione online con tassa turistica", days: 21, docEn: "an NZeTA plus the IVL levy", howEn: "online authorisation with a tourist levy" },
   KE: { doc: "eTA del Kenya", how: "autorizzazione elettronica online", days: 14, docEn: "a Kenya eTA", howEn: "online electronic authorisation" },
-  TZ: { doc: "e-Visa", how: "visto online (per Zanzibar anche l'assicurazione obbligatoria)", days: 21, docEn: "an e-Visa", howEn: "online visa (Zanzibar also requires compulsory insurance)" },
+  TZ: { doc: "e-Visa", how: "visto online, più l'assicurazione di viaggio obbligatoria del governo", days: 21, docEn: "an e-Visa", howEn: "online visa, plus the government's compulsory travel insurance" },
   UG: { doc: "e-Visa", how: "visto online; serve il certificato di febbre gialla", days: 21, docEn: "an e-Visa", howEn: "online visa; a yellow fever certificate is required" },
   RW: { doc: "visto", how: "online o all'arrivo", days: 14, docEn: "a visa", howEn: "online or on arrival" },
   ET: { doc: "e-Visa", how: "visto online", days: 21, docEn: "an e-Visa", howEn: "online visa" },

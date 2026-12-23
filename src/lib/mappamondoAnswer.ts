@@ -131,3 +131,12 @@ export function answerAgencyQuestion(question: string, extra: { faqs: FaqItem[];
   if (remembered) return { answer: remembered.answer, source: "memoria" };
   return null;
 }
+
+// Parole che indicano una domanda sul lavoro dell'agenzia (clienti, viaggi, incassi), non sul paese
+const OWN_WORK = /\b(client\w*|viaggi|preventiv\w*|fattur\w*|incass\w*|guadagn\w*|pagament\w*|part(e|ono|iti|iranno)|vendut\w*|fornitor\w*|passegger\w*|abbiamo|ho|nostr\w*|mi[ao]|miei|mie|quotes?|invoices?|customers?|trips|suppliers?|our|my|we|i)\b/;
+
+// Per la barra di Zefiro: risponde solo se la domanda nomina un paese o un luogo e non parla del lavoro dell'agenzia
+export function countryAnswer(question: string, lang: "it" | "en" = "it"): string | null {
+  if (OWN_WORK.test(normalize(question))) return null;
+  return answerAgencyQuestion(question, { faqs: [], memory: [] }, lang)?.answer ?? null;
+}

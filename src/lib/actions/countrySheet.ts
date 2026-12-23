@@ -11,6 +11,7 @@ import {
   CountrySheetStoredSchema,
   type CountrySheetContent,
 } from "@/lib/countrySheetAi";
+import { practicalRows, type PracticalRow } from "@/data/practical";
 import { SHEET_SECTIONS } from "@/lib/countrySheetShared";
 import { findCountryPhotos, type SheetPhoto } from "@/lib/countryPhotos";
 import { nameItOfCode } from "@/lib/geo/countryCodes";
@@ -43,6 +44,12 @@ async function ownsTrips(userId: string) {
   const supabase = await createClient();
   const { count } = await supabase.from("trips").select("id", { count: "exact", head: true }).eq("owner_id", userId);
   return (count ?? 0) > 0;
+}
+
+/** La guida pratica del paese (valigia, usanze, emergenze...): uguale per tutti, anche con la scheda personalizzata. */
+export async function getPracticalGuide(code: string): Promise<PracticalRow[]> {
+  if (!validCode(code) || !(await agencyUser())) return [];
+  return practicalRows(code, await getProLang());
 }
 
 export async function getCountrySheet(code: string): Promise<Result> {

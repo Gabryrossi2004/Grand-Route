@@ -5,7 +5,8 @@ import { headers } from "next/headers";
 import { areaHosts, areaHref } from "@/lib/areas";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 import { companyIdOf } from "@/lib/team";
-import { getProTexts } from "@/lib/i18n/server";
+import { getProLang, getProTexts } from "@/lib/i18n/server";
+import { countryAnswer } from "@/lib/mappamondoAnswer";
 import { decryptField } from "@/lib/encryption";
 import { romeToday } from "@/lib/destinationInfo";
 import { countryNameIn, nameItOfCode } from "@/lib/geo/countryCodes";
@@ -294,6 +295,10 @@ export async function runZefiroCommand(text: string, currentTripId: string | nul
 
       default: {
         const result = await basic(intent, supabase, companyId, currentTripId);
+        if (result.kind === "none" && result.reason !== "signedOut" && result.reason !== "error") {
+          const guide = countryAnswer(text, await getProLang());
+          if (guide) return { kind: "answer", text: guide };
+        }
         // frase lunga che non corrisponde a nulla: meglio provare con l'AI che rispondere «non trovo»
         if (result.kind === "none" && (result.reason === "noMatch" || result.reason === "noPerson" || result.reason === "noTrip") && text.trim().split(/\s+/).length >= 4) {
           return await askAi(ctx, text.trim().slice(0, 500), today);
@@ -310,6 +315,9 @@ export async function runZefiroCommand(text: string, currentTripId: string | nul
 }
 
 async function askAi(ctx: QueryCtx, question: string, today: string): Promise<CommandResult> {
+  // domande su un paese o un luogo: rispondono le schede, gratis
+  const guide = countryAnswer(question, await getProLang());
+  if (guide) return { kind: "answer", text: guide };
   const res = await askZefiroAgent(ctx, question, today);
   if (!res.ok) return { kind: "none", reason: res.reason === "error" ? "error" : res.reason, message: res.reason === "error" ? ctx.t("aiNoAnswer") : undefined };
   return { kind: "answer", text: res.text, rows: res.rows.length ? res.rows : undefined, ai: true };

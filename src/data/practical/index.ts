@@ -1,0 +1,27 @@
+// Guida pratica dei paesi: brevi consigli per argomento (valigia, usanze, divieti, acqua, emergenze...), in italiano e
+// in inglese. Testi scritti da noi: fonti, metodo e punti verificati sono in docs/GUIDA-PAESI.md. Controlli: npx tsx scripts/check-practical.ts
+import gruppo1 from "./gruppo-1.json";
+
+export const PRACTICAL_TOPICS = [
+  "valigia", "usanze", "divieti", "acqua", "salute", "sicurezza", "emergenze", "internet",
+  "mance", "acquisti", "orari", "bambini", "frasi", "prenotare", "errori",
+] as const;
+export type PracticalTopic = (typeof PRACTICAL_TOPICS)[number];
+export type PracticalText = { it: string; en: string };
+export type PracticalSheet = Partial<Record<PracticalTopic, PracticalText>>;
+
+const FILES = [gruppo1] as unknown as Record<string, PracticalSheet>[];
+export const PRACTICAL = Object.assign({}, ...FILES) as Record<string, PracticalSheet>;
+
+export function practicalText(code: string, topic: PracticalTopic, lang: "it" | "en" = "it"): string | null {
+  return PRACTICAL[code]?.[topic]?.[lang] ?? null;
+}
+
+// Per la scheda paese: solo gli argomenti presenti, nell'ordine di lettura
+export type PracticalRow = { topic: PracticalTopic; text: string };
+export function practicalRows(code: string, lang: "it" | "en" = "it"): PracticalRow[] {
+  return PRACTICAL_TOPICS.flatMap((topic) => {
+    const text = practicalText(code, topic, lang);
+    return text ? [{ topic, text }] : [];
+  });
+}
