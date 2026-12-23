@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { Activity, ActivityPhoto, Profile, TripDay } from "@/lib/types";
 import PrintButton from "@/components/PrintButton";
 import AutoPrint from "@/components/AutoPrint";
+import { getProLang } from "@/lib/i18n/server";
 import TripItineraryView from "@/components/TripItineraryView";
 
 type ActivityWithPhotos = Activity & { activity_photos: ActivityPhoto[] };
@@ -33,6 +34,7 @@ export default async function TripPreviewPage({
 
   const logoShape = await fetchLogoShape(supabase, trip.owner_id);
 
+  const lang = await getProLang();
   const orderedDays = ((days as DayWithActivities[]) || []).map((day) => ({
     ...day,
     activities: (day.activities || []).sort((a, b) => a.activity_order - b.activity_order),
@@ -49,7 +51,7 @@ export default async function TripPreviewPage({
       brandColor={(owner as Profile | null)?.brand_color}
       headerExtra={
         <div className="flex justify-center bg-gr-cream px-4 py-3 print:hidden">
-          <PrintButton />
+          <PrintButton label={lang === "en" ? "Print / Save as PDF" : "Stampa / Salva come PDF"} />
           {pdf === "1" && <AutoPrint />}
         </div>
       }

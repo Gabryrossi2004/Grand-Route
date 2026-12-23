@@ -210,8 +210,7 @@ export async function extractClientRequest(
     return { data };
   } catch {
     return {
-      error:
-        "Non sono riuscito a interpretare la richiesta. Riprova, o compila il viaggio a mano.",
+      error: await serverErr("Non sono riuscito a interpretare la richiesta. Riprova, o compila il viaggio a mano."),
     };
   }
 }

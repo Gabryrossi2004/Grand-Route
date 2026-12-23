@@ -22,7 +22,7 @@ export default async function ClientPortalLayout({ children }: { children: React
         <div className="absolute bottom-[-15%] right-[-8%] h-96 w-96 rounded-full bg-gr-accent/20 blur-3xl" />
       </div>
       <HeaderAutoHide className="bg-gr-cream/80 backdrop-blur">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-4 sm:py-4">
+        <div className="mx-auto flex max-w-3xl items-center lg:max-w-4xl justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-4 sm:py-4">
           <Link href="/client" className="flex shrink-0 items-center gap-2 whitespace-nowrap text-gr-primary">
             <span className="h-2.5 w-2.5 rounded-full bg-gr-accent" />
             <span className="font-[family-name:var(--font-display)] text-base font-semibold tracking-wide sm:text-xl">
@@ -32,9 +32,9 @@ export default async function ClientPortalLayout({ children }: { children: React
           <ClientSignOutForm
             action={clientSignOut}
             label={t("common.logout")}
-            className="rounded-full border border-gr-line bg-white px-3 py-1.5 text-[13px] font-medium text-gr-muted transition hover:text-gr-primary sm:hidden"
+            className="rounded-full border border-gr-line bg-white px-3 py-1.5 text-[13px] font-medium text-gr-muted transition hover:text-gr-primary lg:hidden"
           />
-          <nav className="hidden shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-gr-line bg-white p-1 text-sm sm:flex">
+          <nav className="hidden shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-gr-line bg-white p-1 text-sm lg:flex">
             <Link
               href="/client"
               className="rounded-full px-2.5 py-1.5 font-medium sm:px-3.5 text-gr-muted-2 transition hover:bg-gr-cream hover:text-gr-primary"
@@ -77,6 +77,7 @@ export default async function ClientPortalLayout({ children }: { children: React
       </HeaderAutoHide>
       <RegisterServiceWorker />
       <MobileTabBar
+        hideFrom="lg"
         items={[
           { href: "/client", label: t("portal.nav.trips"), icon: <Luggage size={19} />, exact: true, also: ["/client/trips", "/client/diario"] },
           { href: "/client/mappamondo", label: "Mappamondo", icon: <Globe2 size={19} /> },
@@ -85,7 +86,7 @@ export default async function ClientPortalLayout({ children }: { children: React
           { href: "/client/account", label: t("portal.nav.account"), icon: <UserRound size={19} /> },
         ]}
       />
-      <main className="mx-auto max-w-3xl px-4 pb-28 pt-4 sm:pb-12">
+      <main className="mx-auto max-w-3xl px-4 pb-28 pt-4 lg:pb-12">
         <div className="mb-3 flex justify-end print:hidden">
           <LanguageSwitch />
         </div>

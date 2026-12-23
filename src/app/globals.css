@@ -205,6 +205,15 @@ html:has([data-ui="client"]) {
    Sta nel livello "base": se un pulsante ha già i suoi effetti (classi hover:…), valgono quelli.
    Per escludere un elemento: data-nofx. */
 @layer base {
+  /* Una griglia senza colonne dichiarate non si allarga oltre lo schermo per colpa di un testo lungo su una riga sola
+     (sui telefoni le schede della Home uscivano dal bordo). Le classi grid-cols-… hanno sempre la precedenza. */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* le icone non si schiacciano quando il testo accanto va a capo */
+  svg.lucide {
+    flex-shrink: 0;
+  }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
   summary,

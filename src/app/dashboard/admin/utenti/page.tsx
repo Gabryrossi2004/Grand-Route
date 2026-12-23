@@ -51,14 +51,14 @@ export default async function AdminUsers({ searchParams }: { searchParams: Promi
           <article key={u.id} className={`rounded-2xl border bg-white p-4 shadow-sm ${u.suspended_at ? "border-[#b0413e]/50" : "border-gr-line"}`}>
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="min-w-0">
-                <p className="truncate text-base font-semibold text-gr-primary">
+                <p className="break-words text-base font-semibold text-gr-primary">
                   {u.agency_name || u.full_name || u.email}
                   {u.is_admin && <span className="ml-2 rounded-full bg-gr-primary px-2 py-0.5 text-xs font-medium text-white">{t("uAdmin")}</span>}
                   {u.email.endsWith("@demo.grandroute.invalid") && <span className="ml-2 rounded-full bg-gr-accent-strong px-2 py-0.5 text-xs font-medium text-white">{t("uTest")}</span>}
                   {u.suspended_at && <span className="ml-2 rounded-full bg-[#b0413e] px-2 py-0.5 text-xs font-medium text-white">{t("aSuspended")}</span>}
                   {u.mfa_on && <span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800">{t("aTwoStep")}</span>}
                 </p>
-                <p className="truncate text-sm text-slate-600">{u.email}</p>
+                <p className="break-all text-sm text-slate-600">{u.email}</p>
               </div>
               <p className="text-right text-xs text-slate-500">
                 {label(u.kind)}

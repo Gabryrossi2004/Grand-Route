@@ -4,7 +4,7 @@ import { I18nProvider } from "@/components/I18nProvider";
 import HtmlLang from "@/components/HtmlLang";
 import { getProLang } from "@/lib/i18n/server";
 import { redirect } from "next/navigation";
-import { createClient, getCachedUser } from "@/lib/supabase/server";
+import { createClient, getCachedUser, getIsClientOnly } from "@/lib/supabase/server";
 import { signOut } from "@/lib/actions/auth";
 import type { Profile } from "@/lib/types";
 import HeaderAutoHide from "@/components/HeaderAutoHide";
@@ -89,6 +89,8 @@ export default async function DashboardLayout({
   }
   // Account sospeso dall'amministrazione (anche l'agenzia di cui si fa parte)
   if ((profile as { suspended_at?: string | null } | null)?.suspended_at || own?.suspended_at) redirect("/sospeso");
+  // I clienti di un'agenzia hanno la loro area (il gestionale è solo per i professionisti)
+  if (await getIsClientOnly()) redirect("/client");
   // I viaggiatori privati hanno la loro area
   if ((profile as { is_traveler?: boolean } | null)?.is_traveler || own?.is_traveler) redirect("/viaggiatore");
   // I fornitori (guide, autisti, strutture...) usano solo la sezione Partner: entrano dalla loro Home

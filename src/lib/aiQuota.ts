@@ -1,4 +1,4 @@
-import { createClient, getCachedUser } from "@/lib/supabase/server";
+import { createClient, getCachedUser, getIsClientOnly } from "@/lib/supabase/server";
 import { companyIdOf, getTeamPeople } from "@/lib/team";
 import { costInEuro, formatEuro, parseAiPlan, planById, type AiPlanId, type AiUsageTokens, type PricedModel } from "@/lib/aiPricing";
 import { effectivePlan, welcomeBonus, type WelcomeBonus } from "@/lib/welcomeBonus";
@@ -161,6 +161,7 @@ export async function reserveAiCall(
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   const user = await getCachedUser();
   if (!user) return { ok: false, error: "Sessione scaduta: accedi di nuovo." };
+  if (await getIsClientOnly()) return { ok: false, error: "Questa funzione è riservata ai professionisti." };
 
   try {
     const supabase = await createClient();

@@ -125,6 +125,10 @@ async function runFile(db, f) {
     console.log("== Profilo dell'agenzia visto dal cliente (0104)");
     await runFile(neu, "client_agency_checks.sql");
   }
+  if ((await neu.query("select to_regprocedure('public.profiles_account_guard()') is not null as ok")).rows[0].ok) {
+    console.log("== Il tipo di account non si cambia da soli (0106)");
+    await runFile(neu, "account_guard_checks.sql");
+  }
   console.log(fails ? `${fails} controlli NON superati.` : "Fatto: tutti i test superati.");
   process.exit(fails ? 1 : 0);
 })();

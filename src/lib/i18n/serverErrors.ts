@@ -3,6 +3,18 @@ import { getProLang } from "./server";
 // Messaggi d'errore delle azioni del gestionale: il testo italiano è la chiave, qui c'è l'inglese.
 // serverErr("…") restituisce il messaggio nella lingua del gestionale scelta dall'utente.
 const EN: Record<string, string> = {
+  "Non sono riuscito a spostare il giorno. Ricarica la pagina e controlla.": "I couldn’t move the day. Reload the page and check.",
+  // Foto e strutture proposte da Zefiro
+  "Tutte le attività hanno già delle foto.": "All activities already have photos.",
+  "Non ho trovato foto adatte. Riprova tra poco.": "I couldn’t find suitable photos. Please try again shortly.",
+  "Non è stato possibile cercare le foto. Riprova tra poco.": "The photo search didn’t work. Please try again shortly.",
+  "Scegli almeno una foto.": "Choose at least one photo.",
+  "Non è stato possibile salvare le foto.": "The photos couldn’t be saved.",
+  "Nel viaggio per giornata intera le sistemazioni sono dentro il testo del giorno: aggiungile come attività «Alloggio» e poi chiedimi le strutture.":
+    "In a full-day itinerary the accommodation is inside the day’s text: add it as “Accommodation” activities, then ask me for places to stay.",
+  "Nel viaggio non ci sono sistemazioni: aggiungi prima almeno un'attività «Alloggio».": "This trip has no accommodation yet: add at least one “Accommodation” activity first.",
+  "Non sono riuscito a cercare le strutture. Riprova tra poco.": "I couldn’t search for places to stay. Please try again shortly.",
+  "Non è stato possibile salvare le strutture. Riprova.": "The places to stay couldn’t be saved. Please try again.",
   "Non sono riuscito a spostare l'attività. Riprova.": "I couldn’t move the activity. Please try again.",
   "Non sono riuscito a cercare le strutture. La proposta si salva lo stesso.": "I couldn’t search for accommodation. The proposal will be saved anyway.",
   // Allegati della bozza (Zefiro)
@@ -17,6 +29,7 @@ const EN: Record<string, string> = {
   "«%»: formato non supportato. Puoi allegare foto, PDF, Word (.docx), Excel (.xlsx), CSV o testo.": "“%”: unsupported format. You can attach photos, PDF, Word (.docx), Excel (.xlsx), CSV or text.",
   "Non riesco a leggere «%»: controlla che il file non sia danneggiato.": "I can’t read “%”: check the file isn’t damaged.",
   "Non sono riuscito a leggere dei giorni dagli allegati. Prova con una foto più nitida o aggiungi due righe di descrizione.": "I couldn’t read any days from the attachments. Try a sharper photo or add a couple of lines of description.",
+  "Questa funzione è riservata ai professionisti.": "This feature is for travel professionals only.",
   "Accedi di nuovo.": "Please sign in again.",
   "Accesso non valido.": "Invalid access.",
   "Agenzia non valida.": "Invalid agency.",

@@ -59,18 +59,18 @@ export default async function NetworkLayout({ children }: { children: React.Reac
         <div className="absolute bottom-[-15%] right-[-8%] h-96 w-96 rounded-full bg-gr-accent/20 blur-3xl" />
       </div>
       <HeaderAutoHide className="bg-gr-cream/80 backdrop-blur print:hidden">
-        <div className={`mx-auto flex items-center justify-between gap-2 px-3 py-3 sm:px-4 sm:py-4 ${trade ? "max-w-4xl" : "max-w-6xl"}`}>
+        <div className={`mx-auto flex items-center justify-between gap-2 px-3 py-3 sm:px-4 sm:py-4 ${trade ? "max-w-5xl" : "max-w-6xl"}`}>
           <Link href={trade ? "/rete" : "/rete/home"} className="flex shrink-0 items-center gap-2 text-gr-primary">
             <span className="h-2.5 w-2.5 rounded-full bg-gr-accent" />
             <span className="font-[family-name:var(--font-display)] text-base font-semibold tracking-wide sm:text-xl">{tx("brand")}</span>
           </Link>
-          <form action={signOut} className={trade ? "sm:hidden" : "lg:hidden"}>
+          <form action={signOut} className="lg:hidden">
             <button type="submit" className="rounded-full border border-gr-line bg-white px-3 py-1.5 text-[13px] font-medium text-gr-muted">
               {tx("logout")}
             </button>
           </form>
           <PartnerNav
-            showFrom={trade ? "sm" : "lg"}
+            showFrom="lg"
             items={
               trade
                 ? [
@@ -101,7 +101,7 @@ export default async function NetworkLayout({ children }: { children: React.Reac
         </div>
       </HeaderAutoHide>
       <MobileTabBar
-        hideFrom={trade ? "sm" : "lg"}
+        hideFrom="lg"
         items={
           trade
             ? [
@@ -122,7 +122,7 @@ export default async function NetworkLayout({ children }: { children: React.Reac
               ]
         }
       />
-      <main className={`mx-auto px-4 pb-28 pt-4 print:max-w-none print:px-0 print:pb-0 print:pt-0 ${trade ? "max-w-4xl sm:pb-12" : "max-w-4xl lg:pb-12"}`}>{children}</main>
+      <main className={`mx-auto px-4 pb-28 pt-4 print:max-w-none print:px-0 print:pb-0 print:pt-0 max-w-4xl lg:pb-12`}>{children}</main>
     </div>
     </I18nProvider>
   );
