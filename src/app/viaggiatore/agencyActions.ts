@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
@@ -33,9 +34,9 @@ const RequestInput = z.object({
 // Le regole (esclusiva di 7 giorni, al massimo 3 agenzie per destinazione) le controlla il database.
 export async function sendAgencyRequest(input: z.input<typeof RequestInput>): Promise<Result> {
   const parsed = RequestInput.safeParse(input);
-  if (!parsed.success) return { ok: false, error: "Controlla i dati: servono un contatto (email o telefono) e il consenso." };
+  if (!parsed.success) return { ok: false, error: await serverErr("Controlla i dati: servono un contatto (email o telefono) e il consenso.") };
   const user = await getCachedUser();
-  if (!user) return { ok: false, error: "Sessione scaduta: accedi di nuovo." };
+  if (!user) return { ok: false, error: await serverErr("Sessione scaduta: accedi di nuovo.") };
   const d = parsed.data;
   const db = await createClient();
   const { data: leadId, error } = await db.rpc("submit_agency_request", {
@@ -50,9 +51,9 @@ export async function sendAgencyRequest(input: z.input<typeof RequestInput>): Pr
     p_exclusive: d.exclusive,
   });
   if (error) {
-    if (notReady(error.code)) return { ok: false, error: NOT_READY };
-    // i messaggi scritti nella funzione del database sono già in italiano e pensati per chi li legge
-    return { ok: false, error: error.code === "P0001" && error.message && error.message.length < 240 ? error.message : "Non sono riuscito a mandare la richiesta. Riprova." };
+    if (notReady(error.code)) return { ok: false, error: await serverErr(NOT_READY) };
+    // i messaggi scritti nella funzione del database sono già pensati per chi li legge (serverErr li mette in inglese se serve)
+    return { ok: false, error: await serverErr(error.code === "P0001" && error.message && error.message.length < 240 ? error.message : "Non sono riuscito a mandare la richiesta. Riprova.") };
   }
 
   // Avviso sul telefono all'agenzia (se non arriva, la richiesta c'è comunque tra le «Nuove richieste»)
@@ -80,10 +81,10 @@ export async function sendAgencyRequest(input: z.input<typeof RequestInput>): Pr
 
 // Il viaggiatore ritira una richiesta: l'agenzia non la vede più e, se era in esclusiva, può scrivere ad altre
 export async function withdrawAgencyRequest(id: string): Promise<Result> {
-  if (!z.string().uuid().safeParse(id).success) return { ok: false, error: "Richiesta non trovata." };
+  if (!z.string().uuid().safeParse(id).success) return { ok: false, error: await serverErr("Richiesta non trovata.") };
   const db = await createClient();
   const { error } = await db.rpc("withdraw_traveler_request", { p_id: id });
-  if (error) return { ok: false, error: notReady(error.code) ? NOT_READY : "Non sono riuscito a ritirare la richiesta. Riprova." };
+  if (error) return { ok: false, error: await serverErr(notReady(error.code) ? NOT_READY : "Non sono riuscito a ritirare la richiesta. Riprova.") };
   revalidatePath("/viaggiatore/agenzie", "layout");
   revalidatePath("/viaggiatore/viaggi", "layout");
   return { ok: true };

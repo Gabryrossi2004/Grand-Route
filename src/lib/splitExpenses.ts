@@ -52,4 +52,4 @@ export function settle(rows: { id: string; balance: number }[]): Settlement[] {
   return out;
 }
 
-export const euroFromCents = (cents: number) => (cents / 100).toLocaleString("it-IT", { style: "currency", currency: "EUR" });
+export const euroFromCents = (cents: number, locale = "it-IT") => (cents / 100).toLocaleString(locale, { style: "currency", currency: "EUR" });

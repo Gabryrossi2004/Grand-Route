@@ -8,7 +8,7 @@ import { afterVerifyPath } from "@/lib/verifyDest";
 import VerifyForm from "./VerifyForm";
 import { I18nProvider } from "@/components/I18nProvider";
 import { AUTH_TEXTS } from "@/components/auth.texts";
-import { getLang, getProLang } from "@/lib/i18n/server";
+import { getProLang } from "@/lib/i18n/server";
 import { makeT } from "@/lib/i18n/texts";
 
 export async function generateMetadata() {
@@ -27,8 +27,7 @@ export default async function VerifyPage({ searchParams }: { searchParams: Promi
   // niente da verificare (non ha attivato il secondo passaggio, o l'ha già superato): si va avanti
   const dest = await afterVerifyPath(next, porta);
   if (!needsSecondStep(aal)) redirect(dest);
-  // l'area clienti segue la sua lingua, i professionisti quella del gestionale
-  const lang = porta === "client" ? await getLang() : await getProLang();
+  const lang = await getProLang();
   const t = makeT(AUTH_TEXTS, lang);
 
   return (

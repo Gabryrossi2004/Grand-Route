@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { getT } from "@/lib/i18n/server";
+import { getProT } from "@/lib/i18n/server";
 import { finishLogin } from "@/lib/loginFinish";
 import { MFA_PATH, needsSecondStep } from "@/lib/mfa";
 import { forgetAccount, rememberAccount } from "@/lib/knownAccount";
@@ -16,7 +16,7 @@ export async function clientsLogin(_prev: ClientLoginState, formData: FormData):
   const password = String(formData.get("password") ?? "");
   const next = String(formData.get("next") ?? "");
 
-  const { t } = await getT();
+  const { t } = await getProT();
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signInWithPassword({ email, password });
   if (error && (error.code === "email_not_confirmed" || /not confirmed/i.test(error.message))) {

@@ -1,9 +1,13 @@
 import { notFound } from "next/navigation";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 import TripHeader from "../TripHeader";
+import { TRAVELER_TEXTS } from "@/app/viaggiatore/traveler.texts";
+import { getProTexts } from "@/lib/i18n/server";
 import ExpensesPanel, { type ExpenseRow, type PersonRow } from "./ExpensesPanel";
 
-export const metadata = { title: "Spese" };
+export async function generateMetadata() {
+  return { title: (await getProTexts(TRAVELER_TEXTS)).t("tabExpenses") };
+}
 
 export default async function ExpensesPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

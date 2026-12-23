@@ -4,13 +4,17 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { ShieldCheck } from "lucide-react";
 import { withdrawAgencyRequest } from "@/app/viaggiatore/agencyActions";
-import { REQUEST_STATUS, exclusiveActive, type MyAgencyRequest } from "@/lib/travelerAgencies";
-import { flagOf, nameItOfCode } from "@/lib/geo/countryCodes";
-
-const day = (iso: string) => new Date(iso).toLocaleDateString("it-IT", { day: "numeric", month: "short", timeZone: "Europe/Rome" });
+import { exclusiveActive, type MyAgencyRequest } from "@/lib/travelerAgencies";
+import { countryNameIn, flagOf } from "@/lib/geo/countryCodes";
+import { useI18n, useTexts } from "@/components/I18nProvider";
+import { MY_REQUESTS_TEXTS } from "@/components/travelerAgency.texts";
 
 // Le richieste mandate alle agenzie: stato, esclusiva e «Ritira»
-export default function MyAgencyRequests({ requests, title = "Le tue richieste" }: { requests: MyAgencyRequest[]; title?: string }) {
+export default function MyAgencyRequests({ requests, title }: { requests: MyAgencyRequest[]; title?: string }) {
+  const t = useTexts(MY_REQUESTS_TEXTS);
+  const { lang, locale } = useI18n();
+  const day = (iso: string) => new Date(iso).toLocaleDateString(locale, { day: "numeric", month: "short", timeZone: "Europe/Rome" });
+  const statusLabel = (s: string) => (`status.${s}` in MY_REQUESTS_TEXTS ? t(`status.${s}` as keyof typeof MY_REQUESTS_TEXTS) : s);
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
@@ -20,7 +24,7 @@ export default function MyAgencyRequests({ requests, title = "Le tue richieste" 
 
   function withdraw(r: MyAgencyRequest) {
     const excl = exclusiveActive(r, now);
-    if (!window.confirm(`Ritirare la richiesta a «${r.agency_name}»?${excl ? " L'esclusiva finisce e potrai scrivere ad altre agenzie." : ""}`)) return;
+    if (!window.confirm(t(excl ? "confirmExclusive" : "confirm", { name: r.agency_name }))) return;
     setError(null);
     setBusy(r.id);
     start(async () => {
@@ -33,7 +37,7 @@ export default function MyAgencyRequests({ requests, title = "Le tue richieste" 
 
   return (
     <section className="rounded-2xl border border-gr-line bg-white p-4">
-      <h2 className="mb-2 font-semibold text-gr-primary">{title}</h2>
+      <h2 className="mb-2 font-semibold text-gr-primary">{title ?? t("title")}</h2>
       <ul className="divide-y divide-[#f4ecdb] text-sm">
         {requests.map((r) => {
           const excl = exclusiveActive(r, now);
@@ -45,21 +49,21 @@ export default function MyAgencyRequests({ requests, title = "Le tue richieste" 
                   {r.agency_name}
                   {r.country && (
                     <span className="ml-1.5 font-normal text-slate-500">
-                      · {flagOf(r.country)} {nameItOfCode(r.country)}
+                      · {flagOf(r.country)} {countryNameIn(r.country, lang)}
                     </span>
                   )}
                 </p>
                 {r.summary && <p className="text-xs text-slate-500">{r.summary}</p>}
                 <p className="mt-0.5 text-xs text-slate-500">
-                  {REQUEST_STATUS[r.status] ?? r.status} · {day(r.created_at)}
+                  {statusLabel(r.status)} · {day(r.created_at)}
                 </p>
                 {excl && r.exclusive_until && (
                   <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-800">
-                    <ShieldCheck size={12} /> In esclusiva fino al {day(r.exclusive_until)}
+                    <ShieldCheck size={12} /> {t("exclusiveUntil", { date: day(r.exclusive_until) })}
                   </p>
                 )}
                 {r.status === "archiviata" && r.exclusive_until && (
-                  <p className="mt-0.5 text-xs text-slate-500">Puoi scrivere ad altre agenzie per questa destinazione.</p>
+                  <p className="mt-0.5 text-xs text-slate-500">{t("canWrite")}</p>
                 )}
               </div>
               {open && (
@@ -69,7 +73,7 @@ export default function MyAgencyRequests({ requests, title = "Le tue richieste" 
                   onClick={() => withdraw(r)}
                   className="shrink-0 rounded-full border border-slate-300 px-3 py-1 text-xs font-medium text-slate-600 hover:border-red-300 hover:text-red-700 disabled:opacity-50"
                 >
-                  {busy === r.id ? "Ritiro…" : "Ritira"}
+                  {busy === r.id ? t("withdrawing") : t("withdraw")}
                 </button>
               )}
             </li>

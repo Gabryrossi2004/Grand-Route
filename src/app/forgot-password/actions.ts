@@ -2,14 +2,14 @@
 
 import { headers } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
-import { getT } from "@/lib/i18n/server";
+import { getProT } from "@/lib/i18n/server";
 
 export async function requestPasswordReset(
   _prevState: { error?: string; success?: boolean } | undefined,
   formData: FormData,
 ) {
   const email = String(formData.get("email") ?? "").trim();
-  const { t } = await getT();
+  const { t } = await getProT();
   if (!email) return { error: t("auth.enterEmail") };
 
   const host = (await headers()).get("host");

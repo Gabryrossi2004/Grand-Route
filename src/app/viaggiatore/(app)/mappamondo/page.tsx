@@ -4,12 +4,17 @@ import { loadGlobeTrips } from "@/lib/globeTrips";
 import GlobeLoader from "@/components/GlobeLoader";
 import { countPhotosByCountry, latestPhotoByCountry } from "@/lib/actions/clientPhotos";
 import { countJournalByPlace } from "@/lib/actions/clientJournal";
+import { TRAVELER_TEXTS } from "@/app/viaggiatore/traveler.texts";
+import { getProTexts } from "@/lib/i18n/server";
 
-export const metadata = { title: "Il tuo mappamondo" };
+export async function generateMetadata() {
+  return { title: (await getProTexts(TRAVELER_TEXTS)).t("globeTitle") };
+}
 // Le località si cercano in rete (in cache per 30 giorni): con molti viaggi serve qualche secondo
 export const maxDuration = 60;
 
 export default async function TravelerGlobePage() {
+  const { t } = await getProTexts(TRAVELER_TEXTS);
   const supabase = await createClient();
   const user = await getCachedUser();
   const { data: tripRows } = await supabase
@@ -27,16 +32,16 @@ export default async function TravelerGlobePage() {
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <h1 className="text-3xl font-medium tracking-tight text-gr-primary">Il tuo mappamondo</h1>
+        <h1 className="text-3xl font-medium tracking-tight text-gr-primary">{t("globeTitle")}</h1>
         <p className="mt-1 max-w-xl text-sm text-slate-600">
-          I paesi dei tuoi viaggi diventano d&apos;oro e una linea segue il percorso. Tocca un paese o un luogo: si apre la bacheca dei ricordi, con le tue foto e il tuo diario di viaggio. Foto e note sono private.
+          {t("globeIntro")}
         </p>
       </div>
       {trips.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-gr-line bg-white/70 p-6 text-sm text-slate-600">
-          Qui comparirà il mappamondo non appena un tuo viaggio avrà delle località (per esempio dalle proposte pronte).{" "}
+          {t("globeEmpty")}{" "}
           <Link href="/viaggiatore/nuovo" className="font-medium text-gr-primary underline">
-            Crea un viaggio
+            {t("createTrip")}
           </Link>
         </div>
       ) : (

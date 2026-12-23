@@ -1,17 +1,20 @@
 import Link from "next/link";
 import { MapPin, Navigation, ShieldCheck } from "lucide-react";
-import { flagOf, nameItOfCode } from "@/lib/geo/countryCodes";
+import { countryNameIn, flagOf } from "@/lib/geo/countryCodes";
+import { getProTexts } from "@/lib/i18n/server";
+import { SHOWCASE_TEXTS } from "@/components/travelerAgency.texts";
 import { mapsLink, type ShowcaseAgency } from "@/lib/travelerAgencies";
 
 // Riquadro di un'agenzia nell'elenco della vetrina per i viaggiatori
-export function ShowcaseAgencyCard({ agency: a, href, country }: { agency: ShowcaseAgency; href: string; country: string | null }) {
+export async function ShowcaseAgencyCard({ agency: a, href, country }: { agency: ShowcaseAgency; href: string; country: string | null }) {
+  const { t, lang } = await getProTexts(SHOWCASE_TEXTS);
   const specialist = country && a.countries.includes(country);
   return (
     <Link href={href} className="block overflow-hidden rounded-2xl border border-gr-line bg-white shadow-sm transition hover:border-gr-accent hover:shadow-md">
       <div className="relative h-32 bg-cover bg-center" style={a.cover ? { backgroundImage: `url("${a.cover}")` } : { background: `linear-gradient(135deg, ${a.color}, #17283f)` }}>
         {specialist && (
           <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-emerald-800 shadow-sm">
-            <ShieldCheck size={13} /> Specialista {nameItOfCode(country)}
+            <ShieldCheck size={13} /> {t("specialist", { country: countryNameIn(country, lang) })}
           </span>
         )}
       </div>
@@ -34,14 +37,15 @@ export function ShowcaseAgencyCard({ agency: a, href, country }: { agency: Showc
         )}
         {a.blurb && <p className="line-clamp-3 text-sm text-slate-600">{a.blurb}</p>}
         {a.countries.length > 0 && <p className="break-words text-sm">{a.countries.slice(0, 12).map((c) => flagOf(c)).join(" ")}</p>}
-        <span className="mt-1 text-sm font-semibold text-gr-primary">Scopri e chiedi un preventivo →</span>
+        <span className="mt-1 text-sm font-semibold text-gr-primary">{t("discover")}</span>
       </div>
     </Link>
   );
 }
 
 // Scheda completa: copertina, logo, presentazione, dove si trova, specialità e foto
-export function ShowcaseAgencyProfile({ agency, country }: { agency: ShowcaseAgency; country: string | null }) {
+export async function ShowcaseAgencyProfile({ agency, country }: { agency: ShowcaseAgency; country: string | null }) {
+  const { t, lang } = await getProTexts(SHOWCASE_TEXTS);
   return (
     <section className="overflow-hidden rounded-2xl border border-gr-line bg-white shadow-sm">
       <div
@@ -72,7 +76,7 @@ export function ShowcaseAgencyProfile({ agency, country }: { agency: ShowcaseAge
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 rounded-full border border-gr-primary/40 px-3 py-1 text-xs font-semibold text-gr-primary hover:bg-[#eef2f8]"
               >
-                <Navigation size={12} /> Come arrivare
+                <Navigation size={12} /> {t("directions")}
               </a>
             )}
           </div>
@@ -80,11 +84,11 @@ export function ShowcaseAgencyProfile({ agency, country }: { agency: ShowcaseAge
         {agency.blurb && <p className="whitespace-pre-line text-sm leading-relaxed text-slate-700">{agency.blurb}</p>}
         {agency.countries.length > 0 && (
           <div>
-            <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-gr-accent-text">Specializzata in</p>
+            <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-gr-accent-text">{t("specialisesIn")}</p>
             <ul className="flex flex-wrap gap-1.5">
               {agency.countries.map((c) => (
                 <li key={c} className={`rounded-full border px-2.5 py-1 text-xs ${c === country ? "border-emerald-600 bg-emerald-50 text-emerald-800" : "border-gr-line bg-gr-cream text-gr-primary"}`}>
-                  {flagOf(c)} {nameItOfCode(c)}
+                  {flagOf(c)} {countryNameIn(c, lang)}
                 </li>
               ))}
             </ul>
@@ -92,7 +96,7 @@ export function ShowcaseAgencyProfile({ agency, country }: { agency: ShowcaseAge
         )}
       </div>
       {agency.gallery.length > 0 && (
-        <ul className="flex snap-x gap-2 overflow-x-auto px-4 pb-4 sm:px-6 sm:pb-6" aria-label="Foto">
+        <ul className="flex snap-x gap-2 overflow-x-auto px-4 pb-4 sm:px-6 sm:pb-6" aria-label={t("photos")}>
           {agency.gallery.map((src, i) => (
             <li key={i} className="shrink-0 snap-start">
               {/* eslint-disable-next-line @next/next/no-img-element */}

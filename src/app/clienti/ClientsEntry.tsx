@@ -35,7 +35,7 @@ function ClientsLogin({ knownEmail }: { knownEmail: string }) {
   return (
     <AuthShell>
       <AuthBrandHeader area="client" label={t("auth.travellersLabel")} />
-      <div className="mb-3 flex justify-end"><LanguageSwitch /></div>
+      <div className="mb-3 flex justify-end"><LanguageSwitch pro /></div>
       <h1 className="mb-1 text-xl font-semibold text-slate-900">{t("auth.clientArea")}</h1>
       <p className="mb-5 text-sm text-slate-500">{knownEmail && !showSignup ? t("auth.welcomeBackLogin") : t("auth.clientEntryIntro")}</p>
 

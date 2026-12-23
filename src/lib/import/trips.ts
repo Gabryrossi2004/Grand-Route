@@ -1,3 +1,4 @@
+import { toAmount } from "@/lib/toAmount";
 import type { ActivityType } from "@/lib/types";
 import { isBullet, type DocumentText } from "@/lib/import/documents";
 import { fixCaps } from "@/lib/import/clients";
@@ -450,16 +451,6 @@ export function toTime(raw: string): string | null {
   let h = Number(m[1]);
   if (m[3]) h = (h % 12) + (/^p/i.test(m[3]) ? 12 : 0);
   return h < 24 && Number(m[2] ?? 0) < 60 ? `${String(h).padStart(2, "0")}:${m[2] ?? "00"}` : null;
-}
-
-/** «3.500,00 €», «1,234.50», «€ 2500» */
-export function toAmount(raw: string): number | null {
-  let s = raw.replace(/[^\d.,-]/g, "");
-  if (!/\d/.test(s) || s.startsWith("-")) return null;
-  const dec = s.match(/[.,](\d{1,2})$/);
-  s = dec ? `${s.slice(0, -dec[0].length).replace(/[.,]/g, "")}.${dec[1]}` : s.replace(/[.,]/g, "");
-  const n = Number(s);
-  return Number.isFinite(n) && n > 0 && n < 10_000_000 ? Math.round(n * 100) / 100 : null;
 }
 
 // ── Elenchi (Excel, CSV) ────────────────────────────────────────────────────

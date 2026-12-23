@@ -6,11 +6,14 @@ import ItineraryEditor from "@/components/ItineraryEditor";
 import type { Activity, ActivityPhoto, TripDay } from "@/lib/types";
 import DeleteTravelerTrip from "./DeleteTravelerTrip";
 import TripHeader from "./TripHeader";
+import { TRAVELER_TEXTS } from "@/app/viaggiatore/traveler.texts";
+import { getProTexts } from "@/lib/i18n/server";
 
 type DayWithActivities = TripDay & { activities: (Activity & { activity_photos: ActivityPhoto[] })[] };
 
 export default async function TravelerTripPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  const { t } = await getProTexts(TRAVELER_TEXTS);
   const user = await getCachedUser();
   const supabase = await createClient();
   const [{ data: trip }, { data: days, error }] = await Promise.all([
@@ -28,12 +31,12 @@ export default async function TravelerTripPage({ params }: { params: Promise<{ i
       <TripHeader trip={trip} active="itinerario" />
 
       {error ? (
-        <p className="rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-800">Non sono riuscito a caricare l&apos;itinerario. Ricarica la pagina.</p>
+        <p className="rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-800">{t("loadFail")}</p>
       ) : (
         <section className="overflow-hidden rounded-2xl border border-gr-line bg-white shadow-md shadow-gr-line/30">
           <div className="bg-gradient-to-r from-gr-primary via-[#333d4a] to-gr-primary-dark px-5 py-3">
-            <h2 className="text-lg font-semibold text-white">Itinerario</h2>
-            <p className="text-xs text-[#cbd1d8]">Giorno per giorno: aggiungi, sposta e cambia le attività come vuoi.</p>
+            <h2 className="text-lg font-semibold text-white">{t("tabItinerary")}</h2>
+            <p className="text-xs text-[#cbd1d8]">{t("itineraryHint")}</p>
           </div>
           <div className="bg-gradient-to-b from-white to-[#fbf7ec] p-2 sm:p-5">
             <ItineraryEditor tripId={trip.id} days={ordered} templates={[]} documentsByActivity={{}} mode={trip.itinerary_mode === "days" ? "days" : "activities"} />
@@ -42,11 +45,11 @@ export default async function TravelerTripPage({ params }: { params: Promise<{ i
       )}
 
       <Link href={`/viaggiatore/viaggi/${trip.id}/agenzia`} className="rounded-2xl border border-gr-primary/40 bg-white px-4 py-3 text-sm text-slate-700 transition hover:border-gr-primary">
-        <strong className="text-gr-primary">Vuoi che sia un&apos;agenzia a prenotare e seguirti?</strong> Fallo preparare da un&apos;agenzia: le mandi questo itinerario e ti risponde →
+        <strong className="text-gr-primary">{t("agencyBanner")}</strong> {t("agencyBannerText")}
       </Link>
 
       <Link href="/viaggiatore/mappamondo" className="rounded-2xl border border-gr-line bg-white px-4 py-3 text-sm text-slate-700 transition hover:border-gr-accent">
-        <strong className="text-gr-primary">Diario e foto</strong> di questo viaggio: aprili dal mappamondo, toccando il paese o il luogo →
+        <strong className="text-gr-primary">{t("diaryBanner")}</strong> {t("diaryBannerText")}
       </Link>
 
       <div className="flex justify-end">

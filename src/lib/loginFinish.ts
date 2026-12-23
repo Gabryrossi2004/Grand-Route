@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { serverErr } from "@/lib/i18n/serverErrors";
-import { getT } from "@/lib/i18n/server";
+import { getProT } from "@/lib/i18n/server";
 import { LANG_COOKIE } from "@/lib/i18n";
 import { decideAccess, safeNext } from "@/lib/areas";
 import { TEAM_INVITE_PATH } from "@/lib/teamInvite";
@@ -53,7 +53,7 @@ async function finishPro(supabase: SupabaseClient, next: string | null | undefin
 
 // Clienti e viaggiatori: collega le schede cliente con la stessa email, poi ognuno nella sua area.
 async function finishClient(supabase: SupabaseClient, next: string | null | undefined): Promise<LoginOutcome> {
-  const { t } = await getT();
+  const { t } = await getProT();
   const { data: auth } = await supabase.auth.getUser();
   const user = auth.user;
   if (!user) return { error: t("auth.wrongCredentials") };
@@ -61,7 +61,7 @@ async function finishClient(supabase: SupabaseClient, next: string | null | unde
   // così, anche se l'agenzia ha aggiunto il viaggio dopo la registrazione, lo vedi appena accedi.
   await supabase.rpc("claim_client_profiles");
   const [{ data: profile }, { data: link }] = await Promise.all([
-    supabase.from("profiles").select("is_professional, is_traveler").eq("id", user.id).maybeSingle(),
+    supabase.from("profiles").select("is_professional, is_traveler, ai_preferences").eq("id", user.id).maybeSingle(),
     myClientRows<{ id: string }>(supabase, user.id, "id").then((rows) => ({ data: rows[0] ?? null })),
   ]);
   const flags = profile as Flags;
@@ -70,6 +70,9 @@ async function finishClient(supabase: SupabaseClient, next: string | null | unde
     await supabase.auth.signOut();
     return { error: t("auth.wrongAreaPro"), otherDoor: true };
   }
+  // Lingua scelta dal viaggiatore: torna anche su un telefono nuovo
+  const lang = flags?.is_traveler ? parsePersonalLayout(flags.ai_preferences).lang : null;
+  if (lang) (await cookies()).set(LANG_COOKIE, lang, { maxAge: 60 * 60 * 24 * 365, path: "/", sameSite: "lax" });
   return { to: safeNext("client", next) ?? decision.to };
 }
 

@@ -7,6 +7,9 @@ import { flagOf } from "@/lib/geo/countryCodes";
 import type { MyAgencyRequest, ShowcaseAgency } from "@/lib/travelerAgencies";
 import AgencyRequestForm, { type RequestTrip } from "@/components/AgencyRequestForm";
 import MyAgencyRequests from "@/components/MyAgencyRequests";
+import { useTexts } from "@/components/I18nProvider";
+import Bold from "@/lib/i18n/Bold";
+import { AGENCY_REQUEST_TEXTS } from "./AgencyRequest.texts";
 
 // «Fallo preparare da un'agenzia»: si sceglie un'agenzia della vetrina e le si manda una copia di questo viaggio
 export default function AgencyRequest({
@@ -20,6 +23,7 @@ export default function AgencyRequest({
   requests: MyAgencyRequest[];
   defaultContact: string;
 }) {
+  const t = useTexts(AGENCY_REQUEST_TEXTS);
   const [chosen, setChosen] = useState<string | null>(null);
   const formRef = useRef<HTMLElement>(null);
 
@@ -29,24 +33,23 @@ export default function AgencyRequest({
   }, [chosen]);
 
   if (agencies === null) {
-    return <p className="rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-800">Per usare questa funzione serve l&apos;aggiornamento del database (migrazione 0093, Supabase → SQL Editor).</p>;
+    return <p className="rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-800">{t("notReady")}</p>;
   }
   const agency = agencies.find((a) => a.id === chosen) ?? null;
 
   return (
     <div className="flex flex-col gap-5">
       <section className="rounded-2xl border border-gr-line bg-white p-5">
-        <h2 className="mb-1 font-semibold text-gr-primary">Fallo preparare da un&apos;agenzia</h2>
+        <h2 className="mb-1 font-semibold text-gr-primary">{t("title")}</h2>
         <p className="text-sm text-slate-600">
-          Un&apos;agenzia di viaggi può completare il tuo itinerario, prenotare voli e hotel e starti vicino durante il viaggio (assistenza, numero per le emergenze,
-          tutele del pacchetto turistico). Le mandiamo una <strong>copia</strong> di questo itinerario: resta tuo e puoi continuare a modificarlo.
+          <Bold text={t("intro")} />
         </p>
       </section>
 
-      <MyAgencyRequests requests={requests} title="Le tue richieste per questa destinazione" />
+      <MyAgencyRequests requests={requests} title={t("yourRequests")} />
 
       {agencies.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-gr-line bg-white/70 p-6 text-sm text-slate-600">Nessuna agenzia è ancora presente nell&apos;elenco. Ne arriveranno presto: riprova più avanti.</p>
+        <p className="rounded-2xl border border-dashed border-gr-line bg-white/70 p-6 text-sm text-slate-600">{t("none")}</p>
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2">
           {agencies.map((a) => {
@@ -65,7 +68,7 @@ export default function AgencyRequest({
                   )}
                   <div className="min-w-0">
                     <p className="truncate font-semibold text-gr-primary-ink">{a.name}</p>
-                    {match && <p className="text-xs font-medium text-emerald-700">Specialista in questa destinazione</p>}
+                    {match && <p className="text-xs font-medium text-emerald-700">{t("specialist")}</p>}
                     {a.city && (
                       <p className="flex items-center gap-1 text-xs text-slate-500">
                         <MapPin size={12} /> {a.city}
@@ -81,10 +84,10 @@ export default function AgencyRequest({
                     onClick={() => setChosen(on ? null : a.id)}
                     className="w-fit rounded-full border border-gr-primary px-4 py-1.5 text-sm font-semibold text-gr-primary hover:bg-gr-primary hover:text-white"
                   >
-                    {on ? "Annulla" : "Scegli questa agenzia"}
+                    {on ? t("cancel") : t("choose")}
                   </button>
                   <Link href={`/viaggiatore/agenzie/${a.id}`} className="text-xs font-medium text-slate-500 hover:text-gr-primary hover:underline">
-                    Foto e dettagli
+                    {t("details")}
                   </Link>
                 </div>
               </li>
@@ -95,7 +98,7 @@ export default function AgencyRequest({
 
       {agency && (
         <section ref={formRef} className="flex scroll-mt-20 flex-col gap-3 rounded-2xl border-2 border-gr-primary bg-white p-4 sm:p-5">
-          <h3 className="font-semibold text-gr-primary">Mandare il viaggio a {agency.name}</h3>
+          <h3 className="font-semibold text-gr-primary">{t("sendTo", { name: agency.name })}</h3>
           <AgencyRequestForm key={agency.id} agency={{ id: agency.id, name: agency.name }} trips={[trip]} fixedTripId={trip.id} defaultContact={defaultContact} />
         </section>
       )}

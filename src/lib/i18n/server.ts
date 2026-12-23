@@ -15,13 +15,19 @@ export async function getT() {
   return { lang, locale: localeFor(lang), t: (key: TKey, vars?: Vars) => translate(lang, key, vars) };
 }
 
-// Lingua del gestionale (agenzie, tour operator, fornitori): la scelta personale salvata nel cookie
+// Lingua del gestionale (agenzie, tour operator, fornitori) e dell'area viaggiatori: la scelta personale salvata nel cookie
 // (Impostazioni → Il tuo gestionale → Lingua, ripristinata a ogni accesso), altrimenti la lingua del browser.
 export async function getProLang(): Promise<Lang> {
   if (!PRO_ENGLISH_ENABLED) return "it";
   const saved = normalizeLang((await cookies()).get(LANG_COOKIE)?.value);
   if (saved) return saved;
   return langFromAcceptLanguage((await headers()).get("accept-language"));
+}
+
+/** Come getT, ma nella lingua scelta dal visitatore anche se l'area clienti è solo in italiano: per l'accesso, comune a clienti e viaggiatori. */
+export async function getProT() {
+  const lang = await getProLang();
+  return { lang, locale: localeFor(lang), t: (key: TKey, vars?: Vars) => translate(lang, key, vars) };
 }
 
 /** Testi di una pagina del gestionale lato server: const { t, lang, locale } = await getProTexts(TEXTS). */

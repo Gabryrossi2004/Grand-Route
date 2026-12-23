@@ -7,10 +7,14 @@ import AuthBrandHeader from "@/components/AuthBrandHeader";
 import AuthShell from "@/components/AuthShell";
 import { travelerSignup } from "../actions";
 import ResendConfirm from "@/components/ResendConfirm";
+import LanguageSwitch from "@/components/LanguageSwitch";
+import { useTexts } from "@/components/I18nProvider";
+import { TRAVELER_SIGNUP_TEXTS } from "./signup.texts";
 
 const field = "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-gr-accent focus:ring-2 focus:ring-gr-sand";
 
 export default function TravelerSignupPage() {
+  const t = useTexts(TRAVELER_SIGNUP_TEXTS);
   const [state, formAction, pending] = useActionState(travelerSignup, undefined);
 
   if (state?.success) {
@@ -18,11 +22,11 @@ export default function TravelerSignupPage() {
       <AuthShell>
         <div className="text-center">
           <AuthBrandHeader />
-          <h1 className="mb-2 text-xl font-semibold text-slate-900">Controlla la tua email</h1>
-          <p className="text-sm text-slate-500">Ti abbiamo mandato un link per confermare l&apos;indirizzo: aprilo e poi accedi. Se non lo trovi, guarda anche nello spam.</p>
+          <h1 className="mb-2 text-xl font-semibold text-slate-900">{t("checkEmail")}</h1>
+          <p className="text-sm text-slate-500">{t("checkEmailText")}</p>
           <ResendConfirm email={state.email ?? ""} />
           <Link href="/clienti" className="mt-6 inline-block text-sm font-medium text-gr-primary hover:underline">
-            Vai all&apos;accesso
+            {t("goLogin")}
           </Link>
         </div>
       </AuthShell>
@@ -32,39 +36,40 @@ export default function TravelerSignupPage() {
   return (
     <AuthShell>
       <AuthBrandHeader />
-      <h1 className="mb-1 text-xl font-semibold text-slate-900">Organizza il tuo viaggio</h1>
+      <div className="mb-3 flex justify-end"><LanguageSwitch pro /></div>
+      <h1 className="mb-1 text-xl font-semibold text-slate-900">{t("title")}</h1>
       <p className="mb-6 text-sm text-slate-500">
-        Crea itinerari, tieni valigia e spese, ricorda i viaggi sul mappamondo. Se vuoi, fai preparare il viaggio da un&apos;agenzia.
+        {t("intro")}
       </p>
       <form action={formAction} className="flex flex-col gap-4">
         <div>
           <label htmlFor="fullName" className="mb-1 block text-sm font-medium text-slate-700">
-            Nome e cognome
+            {t("fullName")}
           </label>
           <input key={`n-${state?.fullName ?? ""}`} id="fullName" name="fullName" type="text" required defaultValue={state?.fullName ?? ""} className={field} />
         </div>
         <div>
           <label htmlFor="email" className="mb-1 block text-sm font-medium text-slate-700">
-            Email
+            {t("email")}
           </label>
           <input key={`e-${state?.email ?? ""}`} id="email" name="email" type="email" required defaultValue={state?.email ?? ""} className={field} />
         </div>
         <div>
           <label htmlFor="password" className="mb-1 block text-sm font-medium text-slate-700">
-            Password
+            {t("password")}
           </label>
           <input id="password" name="password" type="password" required minLength={8} className={field} />
         </div>
         <label className="flex items-start gap-2 text-xs text-slate-500">
           <input type="checkbox" name="acceptTerms" required className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-gr-primary focus:ring-gr-accent" />
           <span>
-            Accetto i{" "}
+            {t("accept1")}{" "}
             <Link href="/termini" target="_blank" className="font-medium text-gr-primary hover:underline">
-              Termini di Servizio
+              {t("terms")}
             </Link>{" "}
-            e l&apos;
+            {t("accept2")}
             <Link href="/privacy" target="_blank" className="font-medium text-gr-primary hover:underline">
-              Informativa sulla Privacy
+              {t("privacy")}
             </Link>
           </span>
         </label>
@@ -74,29 +79,29 @@ export default function TravelerSignupPage() {
             {state.emailTaken && (
               <>
                 {" "}
-                <Link href="/forgot-password?area=clienti" className="font-semibold underline">Password dimenticata?</Link>
+                <Link href="/forgot-password?area=clienti" className="font-semibold underline">{t("forgot")}</Link>
               </>
             )}
           </p>
         )}
         <button type="submit" disabled={pending} className="mt-2 rounded-lg bg-gr-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-gr-line transition hover:bg-gr-primary-dark disabled:opacity-60">
-          {pending ? "Registrazione…" : "Registrati"}
+          {pending ? t("signingUp") : t("signUp")}
         </button>
       </form>
       <p className="mt-6 text-center text-sm text-slate-500">
-        Hai già un account?{" "}
+        {t("haveAccount")}{" "}
         <Link href="/clienti" className="font-medium text-gr-primary hover:underline">
-          Accedi
+          {t("login")}
         </Link>
       </p>
       <p className="mt-2 text-center text-xs text-slate-500">
-        Ti ha invitato la tua agenzia?{" "}
+        {t("invitedByAgency")}{" "}
         <Link href="/client/signup" className="font-medium text-slate-500 hover:underline">
-          Area clienti
+          {t("clientArea")}
         </Link>
         {" · "}
         <a href={areaHref("pro", PRO_LOGIN)} className="font-medium text-slate-500 hover:underline">
-          Sono un professionista
+          {t("imPro")}
         </a>
       </p>
     </AuthShell>

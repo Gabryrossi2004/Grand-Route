@@ -7,13 +7,15 @@ import JournalPanel from "@/components/JournalPanel";
 import { shrinkImage } from "@/lib/shrinkImage";
 import { addCountryPhoto, deleteCountryPhoto, listCountryPhotos, setPhotoCaption, type CountryPhoto } from "@/lib/actions/clientPhotos";
 import { saveFile, shareFile } from "@/lib/nativeShare";
+import { usePathname } from "next/navigation";
+import { useI18n, useTexts } from "@/components/I18nProvider";
+import { BOARD_TEXTS } from "@/components/memories.texts";
 
 export type BoardTrip = { id: string; title: string; from: string | null; status: "done" | "current" | "upcoming" };
 
-const STATUS_LABEL = { done: "Fatto", current: "In corso", upcoming: "In programma" } as const;
 const MAX_FILES = 12;
 
-const monthYear = (iso: string | null) => (iso ? new Date(`${iso}T00:00:00`).toLocaleDateString("it-IT", { month: "long", year: "numeric" }) : "");
+const monthYear = (iso: string | null, locale: string) => (iso ? new Date(`${iso}T00:00:00`).toLocaleDateString(locale, { month: "long", year: "numeric" }) : "");
 const slug = (text: string) =>
   text
     .normalize("NFD")
@@ -40,6 +42,10 @@ export default function CountryBoard({
   onClose: () => void;
   onCountChange: (count: number) => void;
 }) {
+  const tx = useTexts(BOARD_TEXTS);
+  const { locale } = useI18n();
+  // la bacheca si apre sia nell'area clienti sia in quella dei viaggiatori: il link porta al viaggio nella stessa area
+  const tripBase = usePathname().startsWith("/viaggiatore") ? "/viaggiatore/viaggi" : "/client/trips";
   const [photos, setPhotos] = useState<CountryPhoto[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
@@ -97,50 +103,50 @@ export default function CountryBoard({
     let failed = 0;
     let lastError = "";
     for (let i = 0; i < files.length; i++) {
-      setBusy(`Carico la foto ${i + 1} di ${files.length}…`);
+      setBusy(tx("uploading", { n: i + 1, total: files.length }));
       try {
-        if (!files[i].type.startsWith("image/")) throw new Error("Questo file non è una foto.");
+        if (!files[i].type.startsWith("image/")) throw new Error(tx("notPhoto"));
         const blob = await shrinkImage(files[i]);
         const path = `${userId}/${slug(country)}/${crypto.randomUUID()}.jpg`;
         const up = await supabase.storage.from("client-photos").upload(path, blob, { contentType: "image/jpeg", upsert: false });
-        if (up.error) throw new Error("Caricamento non riuscito. Controlla la connessione e riprova.");
+        if (up.error) throw new Error(tx("uploadFail"));
         const saved = await addCountryPhoto({ country, path, tripId: tripId || null, caption: null });
         if (!saved.ok) throw new Error(saved.error);
       } catch (err) {
         failed++;
-        lastError = err instanceof Error && err.message !== "formato" && err.message !== "canvas" ? err.message : "Non riesco a leggere questa foto: prova con un'altra.";
+        lastError = err instanceof Error && err.message !== "formato" && err.message !== "canvas" ? err.message : tx("cantRead");
       }
     }
     setBusy(null);
-    if (failed > 0) setError(failed === files.length ? lastError : `${failed} foto su ${files.length} non sono state caricate. ${lastError}`);
+    if (failed > 0) setError(failed === files.length ? lastError : tx("someFailed", { failed, total: files.length, reason: lastError }));
     await load();
   }
 
   const current = open !== null && photos ? photos[open] : null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-label={`Bacheca: ${nameIt}`}>
-      <button type="button" aria-label="Chiudi" onClick={onClose} className="absolute inset-0 bg-[#0b1626]/70 backdrop-blur-sm" />
+    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-label={tx("boardOf", { country: nameIt })}>
+      <button type="button" aria-label={tx("close")} onClick={onClose} className="absolute inset-0 bg-[#0b1626]/70 backdrop-blur-sm" />
       <div className="relative flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl bg-gr-cream text-gr-primary-ink shadow-2xl sm:rounded-3xl">
         <div className="flex items-start gap-3 border-b border-gr-line px-5 pb-3 pt-4">
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-semibold uppercase tracking-wide text-gr-accent-text">Bacheca dei ricordi</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-gr-accent-text">{tx("kicker")}</p>
             <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold leading-tight text-gr-primary">{nameIt}</h2>
             {trips.length > 0 && (
               <p className="mt-1 text-sm text-slate-600">
                 {trips.map((t, i) => (
                   <span key={t.id}>
                     {i > 0 && " · "}
-                    <a href={`/client/trips/${t.id}`} className="underline decoration-gr-accent-strong underline-offset-2 hover:text-gr-primary">
+                    <a href={`${tripBase}/${t.id}`} className="underline decoration-gr-accent-strong underline-offset-2 hover:text-gr-primary">
                       {t.title}
                     </a>
-                    <span className="text-slate-500"> ({STATUS_LABEL[t.status].toLowerCase()}{t.from ? `, ${monthYear(t.from)}` : ""})</span>
+                    <span className="text-slate-500"> ({tx(`status.${t.status}`)}{t.from ? `, ${monthYear(t.from, locale)}` : ""})</span>
                   </span>
                 ))}
               </p>
             )}
           </div>
-          <button type="button" onClick={onClose} aria-label="Chiudi la bacheca" className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-slate-500 hover:bg-black/5">
+          <button type="button" onClick={onClose} aria-label={tx("closeBoard")} className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-slate-500 hover:bg-black/5">
             <X size={20} />
           </button>
         </div>
@@ -148,8 +154,8 @@ export default function CountryBoard({
         <div className="flex gap-1 border-b border-gr-line px-5 pt-2">
           {(
             [
-              ["photos", `Foto${photos ? ` (${photos.length})` : ""}`],
-              ["diary", `Diario${diaryCount ? ` (${diaryCount})` : ""}`],
+              ["photos", `${tx("photos")}${photos ? ` (${photos.length})` : ""}`],
+              ["diary", `${tx("diary")}${diaryCount ? ` (${diaryCount})` : ""}`],
             ] as const
           ).map(([key, label]) => (
             <button
@@ -178,17 +184,17 @@ export default function CountryBoard({
               className="flex items-center gap-2 rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gr-primary-strong disabled:opacity-60"
             >
               {busy ? <Loader2 size={16} className="animate-spin" /> : <ImagePlus size={16} />}
-              {busy ?? "Aggiungi foto"}
+              {busy ?? tx("addPhotos")}
             </button>
             <input ref={fileInput} type="file" accept="image/*" multiple className="hidden" onChange={onPick} />
             {trips.length > 1 && (
               <select
                 value={tripId}
                 onChange={(e) => setTripId(e.target.value)}
-                aria-label="A quale viaggio appartengono le foto"
+                aria-label={tx("whichTrip")}
                 className="rounded-full border border-gr-line bg-white px-3 py-2 text-sm"
               >
-                <option value="">Nessun viaggio in particolare</option>
+                <option value="">{tx("noTrip")}</option>
                 {trips.map((t) => (
                   <option key={t.id} value={t.id}>
                     {t.title}
@@ -201,13 +207,13 @@ export default function CountryBoard({
 
           {photos === null ? (
             <p className="flex items-center gap-2 py-8 text-sm text-slate-500">
-              <Loader2 size={16} className="animate-spin" /> Carico le foto…
+              <Loader2 size={16} className="animate-spin" /> {tx("loading")}
             </p>
           ) : photos.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-gr-line bg-white/70 p-6 text-center text-sm text-slate-600">
-              Qui puoi raccogliere le foto più belle di questo paese e condividerle con chi vuoi.
+              {tx("empty")}
               <br />
-              Sono private: le vedi solo tu.
+              {tx("private")}
             </div>
           ) : (
             <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4">
@@ -215,13 +221,13 @@ export default function CountryBoard({
                 <li key={p.id}>
                   <button type="button" onClick={() => setOpen(i)} className="group relative block aspect-square w-full overflow-hidden rounded-xl bg-[#efe3c8]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p.url} alt={p.caption || `Foto: ${nameIt}`} loading="lazy" className="h-full w-full object-cover transition group-hover:scale-105" />
+                    <img src={p.url} alt={p.caption || tx("photoOf", { country: nameIt })} loading="lazy" className="h-full w-full object-cover transition group-hover:scale-105" />
                   </button>
                 </li>
               ))}
             </ul>
           )}
-          <p className="mt-4 text-xs text-slate-500">Le foto vengono ridotte e salvate nel tuo spazio personale. Dal telefono puoi condividerle su Instagram e sugli altri social.</p>
+          <p className="mt-4 text-xs text-slate-500">{tx("footer")}</p>
         </div>
       </div>
 
@@ -267,6 +273,7 @@ function Lightbox({
   onDeleted: () => void;
   onCaption: (text: string) => void;
 }) {
+  const tx = useTexts(BOARD_TEXTS);
   const [caption, setCaption] = useState(photo.caption ?? "");
   const [note, setNote] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -312,7 +319,7 @@ function Lightbox({
   async function download() {
     const file = await getFile();
     if (!file) {
-      setNote("Non riesco a scaricare la foto. Riprova.");
+      setNote(tx("cantDownload"));
       return;
     }
     await saveFile(file, file.name);
@@ -322,7 +329,7 @@ function Lightbox({
     setNote(null);
     const file = await getFile();
     if (!file) {
-      setNote("Non riesco a preparare la foto. Riprova.");
+      setNote(tx("cantPrepare"));
       return;
     }
     const text = caption.trim() || nameIt;
@@ -330,7 +337,7 @@ function Lightbox({
     if (res !== "unsupported") return; // condivisa, o ha chiuso lui la finestra di condivisione
     // Computer o browser senza condivisione di file: si scarica la foto, da caricare poi sul social
     await download();
-    setNote("Su questo dispositivo non posso aprire direttamente Instagram: ho scaricato la foto, caricala dal social che preferisci. Dal telefono la condivisione è diretta.");
+    setNote(tx("noShare"));
   }
 
   async function saveCaption() {
@@ -350,24 +357,24 @@ function Lightbox({
   }
 
   return (
-    <div className="fixed inset-0 z-[60] flex flex-col bg-[#0b1626]/95" role="dialog" aria-modal="true" aria-label="Foto">
+    <div className="fixed inset-0 z-[60] flex flex-col bg-[#0b1626]/95" role="dialog" aria-modal="true" aria-label={tx("photo")}>
       <div className="flex items-center justify-between px-4 py-3 text-white/80">
         <span className="text-sm">
           {index + 1} / {total}
         </span>
-        <button type="button" onClick={onClose} aria-label="Chiudi la foto" className="grid h-9 w-9 place-items-center rounded-full hover:bg-white/10">
+        <button type="button" onClick={onClose} aria-label={tx("closePhoto")} className="grid h-9 w-9 place-items-center rounded-full hover:bg-white/10">
           <X size={20} />
         </button>
       </div>
       <div className="relative flex min-h-0 flex-1 items-center justify-center px-2">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={photo.url} alt={photo.caption || `Foto: ${nameIt}`} className="max-h-full max-w-full rounded-lg object-contain" />
+        <img src={photo.url} alt={photo.caption || tx("photoOf", { country: nameIt })} className="max-h-full max-w-full rounded-lg object-contain" />
         {total > 1 && (
           <>
-            <button type="button" onClick={onPrev} aria-label="Foto precedente" className="absolute left-2 grid h-10 w-10 place-items-center rounded-full bg-black/40 text-white hover:bg-black/60">
+            <button type="button" onClick={onPrev} aria-label={tx("prev")} className="absolute left-2 grid h-10 w-10 place-items-center rounded-full bg-black/40 text-white hover:bg-black/60">
               <ChevronLeft size={22} />
             </button>
-            <button type="button" onClick={onNext} aria-label="Foto successiva" className="absolute right-2 grid h-10 w-10 place-items-center rounded-full bg-black/40 text-white hover:bg-black/60">
+            <button type="button" onClick={onNext} aria-label={tx("next")} className="absolute right-2 grid h-10 w-10 place-items-center rounded-full bg-black/40 text-white hover:bg-black/60">
               <ChevronRight size={22} />
             </button>
           </>
@@ -379,29 +386,29 @@ function Lightbox({
           onChange={(e) => setCaption(e.target.value)}
           onBlur={saveCaption}
           maxLength={300}
-          placeholder="Scrivi una didascalia (la userai quando condividi)"
+          placeholder={tx("captionPh")}
           className="w-full rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm text-white placeholder:text-white/50 focus:border-gr-accent-strong focus:outline-none"
         />
         <div className="flex flex-wrap items-center gap-2">
           <button type="button" onClick={share} className="flex items-center gap-2 rounded-full bg-gr-accent-strong px-4 py-2 text-sm font-semibold text-[#14233a] hover:bg-[#d49a35]">
-            <Share2 size={16} /> Condividi
+            <Share2 size={16} /> {tx("share")}
           </button>
           <button type="button" onClick={download} className="flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-sm font-medium text-white hover:bg-white/10">
-            <Download size={16} /> Scarica
+            <Download size={16} /> {tx("download")}
           </button>
           <span className="flex-1" />
           {confirmDelete ? (
             <span className="flex items-center gap-2 text-sm text-white">
-              Eliminare?
+              {tx("deleteQ")}
               <button type="button" onClick={remove} disabled={busy} className="rounded-full bg-red-600 px-3 py-1.5 text-sm font-semibold hover:bg-red-700 disabled:opacity-60">
-                Sì, elimina
+                {tx("deleteYes")}
               </button>
               <button type="button" onClick={() => setConfirmDelete(false)} className="rounded-full border border-white/25 px-3 py-1.5 text-sm hover:bg-white/10">
-                No
+                {tx("no")}
               </button>
             </span>
           ) : (
-            <button type="button" onClick={() => setConfirmDelete(true)} aria-label="Elimina la foto" className="grid h-9 w-9 place-items-center rounded-full text-white/70 hover:bg-white/10 hover:text-white">
+            <button type="button" onClick={() => setConfirmDelete(true)} aria-label={tx("deletePhoto")} className="grid h-9 w-9 place-items-center rounded-full text-white/70 hover:bg-white/10 hover:text-white">
               <Trash2 size={18} />
             </button>
           )}

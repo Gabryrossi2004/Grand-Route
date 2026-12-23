@@ -73,13 +73,5 @@ export async function loadMyAgencyRequests(db: Db): Promise<MyAgencyRequest[]> {
 export const exclusiveActive = (r: MyAgencyRequest, now = Date.now()) =>
   Boolean(r.exclusive_until && new Date(r.exclusive_until).getTime() > now && (r.status === "nuova" || r.status === "contattata"));
 
-export const REQUEST_STATUS: Record<string, string> = {
-  nuova: "Inviata, in attesa di risposta",
-  contattata: "L'agenzia ti ha contattato",
-  cliente: "Sei diventato cliente",
-  archiviata: "Chiusa dall'agenzia",
-  ritirata: "Ritirata da te",
-};
-
 export const mapsLink = (address: string, city: string | null) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([address, city].filter(Boolean).join(", "))}`;
