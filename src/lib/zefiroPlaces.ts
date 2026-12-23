@@ -36,7 +36,7 @@ const ENTRANCE = /\b(ingresso|entrata|entra|entro|entriamo|entrance|entry)\b/;
 // Parole della domanda che non sono il nome di un luogo
 const GENERIC = new Set(
   keywords(
-    "google maps mappa earth navigatore portami portaci indicazioni come arrivo arriviamo arriva arrivare raggiungo raggiungiamo raggiungere vado andiamo andare dove dov'è trova trovano troviamo trovo incontriamo vediamo devo dobbiamo punto luogo incontro ritrovo imbarco partenza parte parto partiamo raccolta ingresso entrata entra entro entriamo indirizzo esatto preciso apri aprimi mostrami fammi vedere vorrei sapere dimmi zefiro oggi domani dopodomani stasera mattina sera prossimo prossima nostro nostra vostro mio mia gita visita tour escursione attività guida gruppo aeroporto volo voli aereo stazione treno binario traghetto aliscafo crociera nave porto molo hotel albergo alloggio struttura ristorante cena pranzo transfer autista navetta imbarchiamo imbarcarci imbarcarmi appuntamento directions take navigate where what how the get reach our your meeting point meet address exact map show open please today tomorrow tonight next airport flight plane station train ferry cruise ship pier port harbour boarding accommodation restaurant dinner lunch driver shuttle pick entrance entry tour visit guide does should can for and with from",
+    "google maps mappa earth navigatore portami portaci indicazioni come arrivo arriviamo arriva arrivare raggiungo raggiungiamo raggiungere vado andiamo andare dove dov'è trova trovano troviamo trovo incontriamo vediamo devo dobbiamo punto luogo incontro ritrovo imbarco partenza parte parto partiamo raccolta ingresso entrata entra entro entriamo indirizzo esatto preciso apri aprimi mostrami fammi vedere vorrei sapere dimmi zefiro oggi domani dopodomani stasera mattina sera prossimo prossima nostro nostra vostro mio mia gita visita tour escursione attività guida gruppo aeroporto volo voli aereo stazione treno binario traghetto aliscafo crociera nave porto molo hotel albergo alloggio struttura ristorante cena pranzo transfer autista navetta imbarchiamo imbarcarci imbarcarmi appuntamento directions take there here navigate where what how the get reach our your meeting point meet address exact map show open please today tomorrow tonight next airport flight plane station train ferry cruise ship pier port harbour boarding accommodation restaurant dinner lunch driver shuttle pick entrance entry tour visit guide does should can for and with from",
   ),
 );
 
@@ -63,6 +63,8 @@ const TEXT = {
     ask: "Guarda il voucher oppure chiedilo all'agenzia.",
     flight: "Terminal e gate possono cambiare: controlla la carta d'imbarco e i monitor dell'aeroporto.",
     preliminary: "L'itinerario è ancora preliminare: questi dettagli possono cambiare.",
+    there: "Ecco {name}: tocca «Portami lì» per le indicazioni da dove ti trovi.",
+    which: "Questi sono i posti di cui parlavamo: tocca «Portami lì» sotto quello che ti serve.",
     at: "ore",
   },
   en: {
@@ -77,6 +79,8 @@ const TEXT = {
     ask: "Check your voucher or ask the agency.",
     flight: "Terminal and gate may change: check your boarding pass and the airport screens.",
     preliminary: "Your itinerary is still preliminary: these details may change.",
+    there: "Here is {name}: tap “Take me there” for directions from where you are.",
+    which: "These are the places we were talking about: tap “Take me there” under the one you need.",
     at: "at",
   },
 } as const;
@@ -110,7 +114,8 @@ function items({ trip, days }: Ctx): Item[] {
 
 const unique = (places: PlaceLink[]) => places.filter((p, i) => places.findIndex((o) => (o.url ?? o.query) === (p.url ?? p.query)) === i);
 
-export function placeAnswer(question: string, ctx: Ctx, lang: Lang): PlaceAnswer | null {
+/** previous: l'ultima risposta di Zefiro, per capire «portami lì» e «come ci arrivo?» */
+export function placeAnswer(question: string, ctx: Ctx, lang: Lang, previous?: string): PlaceAnswer | null {
   if (ctx.trip.itinerary_mode === "days") return null; // giornate scritte a testo unico: non ci sono luoghi separati
   const q = normalize(question);
   if (q.length > 160 || !INTENT.test(q)) return null;
@@ -140,7 +145,9 @@ export function placeAnswer(question: string, ctx: Ctx, lang: Lang): PlaceAnswer
   } else if (day) {
     found = all.filter((item) => item.places.some((p) => p.exact));
   } else {
-    return null; // «come ci arrivo?» senza altro: serve il contesto della conversazione
+    // «Portami lì», «come ci arrivo?»: è il posto dell'ultima risposta; se non si capisce quale, decide l'AI
+    const places = previous ? placesInAnswer(previous, ctx) : [];
+    return places.length > 0 ? { answer: places.length === 1 ? fill(t.there, { name: places[0].name }) : t.which, places, needsAgency: false } : null;
   }
 
   if (day) {
@@ -204,11 +211,20 @@ export function placeAnswer(question: string, ctx: Ctx, lang: Lang): PlaceAnswer
 export function placesInAnswer(answer: string, ctx: Ctx): PlaceLink[] {
   if (ctx.trip.itinerary_mode === "days") return [];
   const text = ` ${normalize(answer)} `;
-  const named = (value: string | null | undefined) => {
-    const v = normalize(value ?? "");
-    return v.length >= 6 && text.includes(` ${v} `);
-  };
-  const hits = items(ctx).flatMap((item) =>
+  const all = items(ctx);
+  // Vince il nome più lungo: «Visita al tempio Senso-ji» non chiama in causa un'altra «Visita al tempio»
+  const names = [...new Set(all.flatMap((item) => [item.activity.title, ...item.places.map((p) => p.name)]).map(normalize))]
+    .filter((v) => v.length >= 6)
+    .sort((a, b) => b.length - a.length);
+  const said = new Set<string>();
+  let rest = text;
+  for (const name of names) {
+    if (!rest.includes(` ${name} `)) continue;
+    said.add(name);
+    rest = rest.replaceAll(` ${name} `, " | ");
+  }
+  const named = (value: string) => said.has(normalize(value));
+  const hits = all.flatMap((item) =>
     item.places.filter((p) => p.exact && (named(p.name) || (named(item.activity.title) && p.role !== "to"))),
   );
   const list = unique(hits);

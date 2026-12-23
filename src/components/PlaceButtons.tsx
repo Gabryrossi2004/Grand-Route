@@ -5,7 +5,7 @@ import { earthUrl, mapsGoUrl, mapsRouteUrl, mapsSearchUrl, type PlaceLink, type 
 type T = (key: TKey, vars?: Vars) => string;
 
 const chip =
-  "inline-flex min-h-9 items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium transition hover:-translate-y-px hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2";
+  "inline-flex min-h-9 items-center gap-1 rounded-full border px-2 py-1 sm:px-3 text-xs font-medium transition hover:-translate-y-px hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2";
 
 function Chip({ href, label, aria, className, children }: { href: string; label: string; aria: string; className: string; children: React.ReactNode }) {
   return (
@@ -50,7 +50,7 @@ export default function PlaceButtons({
                 {named && place.name}
               </p>
             )}
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-1 sm:gap-1.5">
               <Chip href={place.url ?? mapsSearchUrl(place.query)} label={t(place.exact ? "map.open" : "map.area")} aria={t(place.exact ? "map.openAria" : "map.areaAria", at)} className={chipClassName}>
                 <MapPin size={14} aria-hidden />
               </Chip>

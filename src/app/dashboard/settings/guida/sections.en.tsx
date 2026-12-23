@@ -639,7 +639,7 @@ export const sections: Section[] = [
         title: "Google Maps and Google Earth in the itinerary",
         body: (
           <>
-            Under each stop the client finds <strong>Maps</strong> (Google Maps), <strong>Take me there</strong> (directions from
+            Under each stop the client finds <strong>Map</strong> (the place on Google Maps), <strong>Take me there</strong> (directions from
             where they are) and <strong>Earth</strong> (Google Earth). Zefiro offers them too when the client asks “Where is the meeting
             point?”, “Where do I board?” or “Take me to the hotel”: it answers for free, using what you wrote. To open the right
             spot, fill in <strong>Meeting point</strong>, airport, station or port and, in the place field, write name and city

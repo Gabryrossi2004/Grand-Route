@@ -302,7 +302,7 @@ export const entries = {
   },
 
   // ── Luoghi del programma su Google Maps e Google Earth ──
-  "map.open": { it: "Maps", en: "Maps" },
+  "map.open": { it: "Mappa", en: "Map" },
   "map.openAria": { it: "Apri {place} in Google Maps", en: "Open {place} in Google Maps" },
   "map.go": { it: "Portami lì", en: "Take me there" },
   "map.goAria": { it: "Indicazioni per {place} con Google Maps", en: "Directions to {place} with Google Maps" },

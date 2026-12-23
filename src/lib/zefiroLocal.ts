@@ -110,6 +110,18 @@ function whereSleep(days: DayWithActivities[], day: { iso: string; label: string
   return null;
 }
 
+// Prima della partenza «Dove dormo?» vuol dire tutti gli alloggi del viaggio
+function allStays(days: DayWithActivities[]): string | null {
+  const rows = ordered(days).flatMap((d) =>
+    sortedActs(d)
+      .filter((a) => a.activity_type === "alloggio" && !/check[\s-]?out/i.test(a.title))
+      .map((a) => ({ date: d.day_date?.slice(0, 10) ?? "", name: `${a.title}${a.location && !a.title.includes(a.location) ? `, ${a.location}` : ""}` })),
+  );
+  const changes = rows.filter((r, i) => i === 0 || r.name !== rows[i - 1].name);
+  if (changes.length === 0 || changes.length > 12) return null;
+  return `${changes.length === 1 ? "Il tuo alloggio" : "I tuoi alloggi"}:\n${changes.map((r) => `• ${r.date ? `dal ${longDate(r.date)}: ` : ""}${r.name}`).join("\n")}`;
+}
+
 function flights(days: DayWithActivities[], today: string): string | null {
   const rows: string[] = [];
   for (const d of ordered(days)) {
@@ -174,6 +186,7 @@ export function answerFromTrip(
 
   const day = whichDay(q, ctx.today);
   if (/\b(dove (dormo|dormiamo|alloggio|alloggiamo|pernotto|pernottiamo|sto|stiamo)|quale (hotel|albergo)|che (hotel|albergo)|il (mio|nostro) (hotel|albergo))/.test(q)) {
+    if (!day && ctx.trip.start_date && ctx.today < ctx.trip.start_date.slice(0, 10)) return allStays(ctx.days);
     return whereSleep(ctx.days, day ?? { iso: ctx.today, label: "oggi" });
   }
 

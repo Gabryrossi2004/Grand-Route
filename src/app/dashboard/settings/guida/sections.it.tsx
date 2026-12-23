@@ -659,7 +659,7 @@ export const sections: Section[] = [
         title: "Google Maps e Google Earth nel programma",
         body: (
           <>
-            Sotto ogni tappa il cliente trova <strong>Maps</strong> (Google Maps), <strong>Portami lì</strong> (indicazioni da dove si
+            Sotto ogni tappa il cliente trova <strong>Mappa</strong> (il posto su Google Maps), <strong>Portami lì</strong> (indicazioni da dove si
             trova) e <strong>Earth</strong> (Google Earth). Anche Zefiro li propone quando il cliente chiede «Dov&apos;è il punto di
             incontro?», «Dov&apos;è l&apos;imbarco?» o «Portami in hotel»: risponde gratis, con quello che hai scritto tu. Perché
             si apra il punto giusto compila <strong>Punto di incontro</strong>, aeroporto, stazione o porto e, nel luogo, scrivi
