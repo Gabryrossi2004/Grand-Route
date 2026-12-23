@@ -44,7 +44,8 @@ CONF
 nohup "$E2E_DIR/postgrest" "$E2E_DIR/postgrest.conf" >"$E2E_DIR/postgrest.log" 2>&1 & echo $! >"$E2E_DIR/postgrest.pid"
 nohup node e2e/stack/gateway.cjs >"$E2E_DIR/gateway.log" 2>&1 & echo $! >"$E2E_DIR/gateway.pid"
 for _ in $(seq 50); do
-  curl -fs "$NEXT_PUBLIC_SUPABASE_URL/rest/v1/" -o /dev/null && { echo "Copia di prova accesa."; exit 0; }
+  # si chiede direttamente a PostgREST: passando dal ponte, l'attesa finirebbe nell'elenco degli errori
+  curl -fs "http://127.0.0.1:$E2E_REST_PORT/" -o /dev/null && curl -fs "$NEXT_PUBLIC_SUPABASE_URL/__errors" -o /dev/null && { echo "Copia di prova accesa."; exit 0; }
   sleep 0.2
 done
 echo "La copia di prova non risponde."; tail -5 "$E2E_DIR/postgrest.log" "$E2E_DIR/gateway.log"; exit 1

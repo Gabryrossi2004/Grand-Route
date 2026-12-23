@@ -1,4 +1,4 @@
-import { expect, statoDi, test } from "../utenti";
+import { expect, salvando, statoDi, test } from "../utenti";
 
 // con la seconda agenzia: le pagine della prima si controllano nello stesso momento e non devono cambiare
 test.use({ storageState: statoDi("agenzia2") });
@@ -14,19 +14,19 @@ test("creare un viaggio, aggiungere giorni e attività, cambiarle, eliminarle", 
 
   const giorni = page.getByRole("complementary").getByRole("button", { name: /^Giorno \d/ });
   const prima = await giorni.count();
-  await page.getByRole("button", { name: "+ Aggiungi giorno" }).click();
+  await salvando(page, () => page.getByRole("button", { name: "+ Aggiungi giorno" }).click());
   await expect(giorni).toHaveCount(prima + 1);
 
   await page.getByRole("button", { name: "Attività", exact: true }).click();
   await page.getByPlaceholder(/^Titolo attività/).fill("Visita della medina");
-  await page.getByRole("button", { name: "Aggiungi attività" }).click();
+  await salvando(page, () => page.getByRole("button", { name: "Aggiungi attività" }).click());
   await expect(page.getByRole("button", { name: "Visita della medina", exact: true })).toBeVisible();
 
   // doppio click: il titolo si cambia sul posto
   await page.getByRole("button", { name: "Visita della medina", exact: true }).dblclick();
   const titolo = page.getByRole("list").locator("textarea, input[type=text]").first();
   await titolo.fill("Visita della medina di Fès");
-  await titolo.press("Enter");
+  await salvando(page, () => titolo.press("Enter"));
   await expect(page.getByRole("button", { name: "Visita della medina di Fès", exact: true })).toBeVisible();
 
   // resta tutto anche dopo aver ricaricato la pagina
@@ -40,7 +40,7 @@ test("creare un viaggio, aggiungere giorni e attività, cambiarle, eliminarle", 
   await anteprima.close();
 
   page.on("dialog", (d) => d.accept());
-  await page.getByRole("button", { name: "Elimina", exact: true }).click();
+  await salvando(page, () => page.getByRole("button", { name: "Elimina", exact: true }).click());
   await expect(page.getByRole("button", { name: "Visita della medina di Fès", exact: true })).toHaveCount(0);
   await page.reload();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Prova Marocco");

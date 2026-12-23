@@ -36,6 +36,16 @@ export const test = base.extend<{ erroriPagina: string[] }>({
   ],
 });
 
+// Fa una modifica e aspetta che il sito l'abbia salvata: l'itinerario mostra subito il risultato, mentre il salvataggio è ancora in
+// viaggio. Ricaricare in quell'istante la interromperebbe, e la prova fallirebbe una volta ogni tanto.
+export async function salvando(page: Page, azione: () => Promise<unknown>) {
+  const saved = page.waitForResponse((r) => r.request().method() === "POST" && new URL(r.url()).hostname === "localhost");
+  await azione();
+  const answer = await saved;
+  expect(answer.status(), "salvataggio").toBeLessThan(400);
+  await answer.finished();
+}
+
 // Una seconda persona nella stessa prova (es. l'agenzia scrive, il cliente legge)
 export async function paginaDi(browser: Browser, u: Utente) {
   const context = await browser.newContext({ storageState: statoDi(u), baseURL: process.env.E2E_SITE_URL, locale: "it-IT" });
