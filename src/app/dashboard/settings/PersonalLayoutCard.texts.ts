@@ -46,6 +46,7 @@ export const PERSONAL_TEXTS = defineTexts({
   // pagine di partenza
   "start./dashboard": { it: "Home (panoramica)", en: "Home (overview)" },
   "start./dashboard/trips": { it: "Viaggi", en: "Trips" },
+  "start./dashboard/preventivi": { it: "Preventivi", en: "Quotes" },
   "start./dashboard/operativo": { it: "Operativo", en: "Operations" },
   "start./dashboard/messages": { it: "Messaggi dei clienti", en: "Client messages" },
   "start./dashboard/clients": { it: "Clienti", en: "Clients" },

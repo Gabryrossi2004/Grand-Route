@@ -9,11 +9,12 @@
 export type PageKey =
   | "home" | "trips" | "newTrip" | "ops" | "messages" | "mail" | "clients" | "newClient" | "suppliers" | "orders"
   | "atlas" | "library" | "partners" | "board" | "settings" | "look" | "team" | "departments" | "discount"
-  | "invite" | "guide" | "security" | "questions" | "calendar" | "stats" | "changeLog";
+  | "invite" | "guide" | "security" | "questions" | "calendar" | "stats" | "changeLog" | "quotes";
 
 export const PAGES: { key: PageKey; href: string; aliases: string[] }[] = [
   { key: "home", href: "/dashboard", aliases: ["home", "pagina iniziale", "inizio", "dashboard", "start"] },
   { key: "trips", href: "/dashboard/trips", aliases: ["viaggi", "i miei viaggi", "elenco viaggi", "trips", "my trips", "all trips"] },
+  { key: "quotes", href: "/dashboard/preventivi", aliases: ["preventivi", "i miei preventivi", "elenco preventivi", "vendite", "fasi di vendita", "quotes", "my quotes", "sales", "pipeline"] },
   { key: "newTrip", href: "/dashboard/trips/new", aliases: ["nuovo viaggio", "crea viaggio", "creare viaggio", "new trip", "create trip", "create a trip"] },
   { key: "ops", href: "/dashboard/operativo", aliases: ["operativo", "operazioni", "operations", "ops"] },
   { key: "messages", href: "/dashboard/messages", aliases: ["messaggi", "messaggi clienti", "messages", "client messages"] },
@@ -47,8 +48,10 @@ export type EntityHint = "client" | "supplier" | "trip" | null;
 export type Period = "today" | "tomorrow" | "week" | "month" | "nextMonth" | "upcoming" | "overdue";
 export type QueryKey =
   | "departures" | "tripsDraft" | "tripsNoPrice" | "tripsPending" | "tripsChanges" | "tripFact" | "tripActs"
-  | "birthdays" | "docExpiry" | "ops" | "opsToConfirm" | "servicesToBook" | "payments" | "unreadMessages";
+  | "birthdays" | "docExpiry" | "ops" | "opsToConfirm" | "servicesToBook" | "payments" | "unreadMessages" | "quotes";
 export type TripFactField = "start" | "end" | "duration" | "price" | "assigned" | "code";
+/** Quali preventivi: una fase, tutti quelli aperti, o quelli fermi da richiamare. */
+export type QuotesAsk = "da_inviare" | "inviato" | "trattativa" | "vinto" | "perso" | "aperti" | "richiamare";
 export type ActKind = "volo" | "alloggio" | "transfer" | "treno" | "traghetto" | "crociera" | "ristorante";
 export type TripTool = "trip-translate" | "trip-review" | "trip-suggest" | "trip-checklist" | "trip-describe" | "trip-edit" | "trip-photos" | "trip-hotels";
 
@@ -66,6 +69,7 @@ export type Intent =
       months?: number;
       docs?: "passport" | "idcard" | "all";
       direction?: "incasso" | "pagamento" | null;
+      quotes?: QuotesAsk;
     }
   | { kind: "newClient"; name: string; phone: string | null; email: string | null }
   | { kind: "duplicate"; tripQuery: string }
@@ -325,6 +329,18 @@ const PERIOD_STOP = new Set(
   "oggi today domani tomorrow questa questo settimana settimane week mese mesi month months prossimo prossima prossimi prossime next upcoming entro within scaduti scaduto scadute scadono overdue late ritardo".split(" "),
 );
 
+function quotesAsk(n: string, tokens: string[]): QuotesAsk | null {
+  if (!has(tokens, "preventivo", "preventivi", "quote", "quotes")) return null;
+  if (has(tokens, "richiamare", "ricontattare", "sollecitare", "fermi", "fermo", "stale", "stuck") || hasPhrase(n, "follow up", "chase")) return "richiamare";
+  if (hasPhrase(n, "da inviare", "da mandare", "non inviati", "to send", "not sent", "unsent")) return "da_inviare";
+  if (has(tokens, "trattativa", "trattative", "discussion", "negotiation")) return "trattativa";
+  if (has(tokens, "vinti", "vinto", "accettati", "confermati", "won", "accepted")) return "vinto";
+  if (has(tokens, "persi", "perso", "rifiutati", "lost", "rejected")) return "perso";
+  if (has(tokens, "inviati", "mandati", "sent") || hasPhrase(n, "in attesa", "senza risposta", "awaiting", "waiting", "no reply")) return "inviato";
+  if (has(tokens, "aperti", "aperto", "attivi", "open", "active") || hasPhrase(n, "in corso", "quanti preventivi", "how many quotes")) return "aperti";
+  return null;
+}
+
 function detectPeriod(n: string, tokens: string[]): Period | null {
   if (hasPhrase(n, "prossimo mese", "mese prossimo", "next month")) return "nextMonth";
   if (hasPhrase(n, "questa settimana", "this week", "settimana") || has(tokens, "week")) return "week";
@@ -407,6 +423,8 @@ export function parseCommand(text: string): Intent {
   }
 
   // — Elenchi e ricerche sui dati (senza AI) —
+  const quotes = quotesAsk(n, tokens);
+  if (quotes) return { kind: "query", q: "quotes", period: null, tripQuery: "", quotes };
   const period = detectPeriod(n, tokens);
   const departWords = has(tokens, "parte", "partono", "partenza", "partenze", "partiranno", "parto", "depart", "departs", "departing", "departure", "departures", "leaving", "leave", "leaves");
   const core = base();

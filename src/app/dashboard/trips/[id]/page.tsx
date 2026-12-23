@@ -3,6 +3,9 @@ import { headers } from "next/headers";
 import { loadTripDays } from "@/lib/tripDays";
 import { createClient } from "@/lib/supabase/server";
 import { getTeamContext, getTeamPeople } from "@/lib/team";
+import TripPhase from "@/components/sales/TripPhase";
+import { daysSince, firstIncomes, phaseNow, type SalesRow, type SalesTrip } from "@/lib/salesPhase";
+import { romeToday } from "@/lib/destinationInfo";
 import TripAssignee from "@/components/team/TripAssignee";
 import type {
   ApprovalStatus,
@@ -127,6 +130,7 @@ export default async function TripDetailPage({
     { data: promptStyles },
     { data: variantTrips },
     { data: tripMessages },
+    { data: salesRow },
   ] = await Promise.all([
     loadTripDays(supabase, id),
     supabase.from("activity_templates").select("*").order("title", { ascending: true }),
@@ -156,7 +160,13 @@ export default async function TripDetailPage({
     trip.client_id
       ? supabase.from("trip_messages").select("*").eq("trip_id", id).order("created_at", { ascending: true })
       : Promise.resolve({ data: [] as TripMessage[] }),
+    // fase del preventivo scelta a mano (vuoto se la migrazione 0108 non c'è ancora)
+    supabase.from("trip_sales").select("*").eq("trip_id", id).maybeSingle(),
   ]);
+
+  const paidIncome = ((tripPayments as TripPayment[]) || []).filter((p) => p.direction === "incasso" && p.paid_date).map((p) => ({ trip_id: id, paid_date: p.paid_date as string }));
+  const sales = phaseNow(trip as SalesTrip, salesRow as SalesRow | null, firstIncomes(paidIncome).get(id) ?? null);
+  const salesDays = daysSince(sales.since ?? trip.created_at, romeToday());
 
   // Ordini ai fornitori della Rete collegati ai servizi di questo viaggio (vuoto se la migrazione 0065 non c'è ancora)
   const serviceIds = ((tripServices as TripService[]) || []).map((s) => s.id);
@@ -256,14 +266,17 @@ export default async function TripDetailPage({
         networkOrders={(networkOrders as NetworkServiceOrder[] | null) ?? []}
         networkPartners={(networkPartners as OrderPartner[] | null) ?? []}
       />
-      {team && people.length > 0 && (
-        <TripAssignee
-          tripId={id}
-          assignedTo={(trip as Trip).assigned_to ?? null}
-          people={people.map((p) => ({ id: p.id, name: p.name }))}
-          currentUserId={team.userId}
-        />
-      )}
+      <div className="flex flex-wrap items-start gap-3">
+        <TripPhase tripId={id} title={trip.title} now={sales} days={salesDays} />
+        {team && people.length > 0 && (
+          <TripAssignee
+            tripId={id}
+            assignedTo={(trip as Trip).assigned_to ?? null}
+            people={people.map((p) => ({ id: p.id, name: p.name }))}
+            currentUserId={team.userId}
+          />
+        )}
+      </div>
       <div data-tour="trip-details" className="flex flex-wrap items-start gap-4">
         <TripInfoForm trip={trip} />
 

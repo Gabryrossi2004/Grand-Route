@@ -11,6 +11,7 @@ export const statoDi = (u: Utente) => `${process.env.E2E_DIR}/stato/${u}.json`;
 export const VIAGGIO = "71717171-0000-0000-0000-000000000001"; // Giappone, dell'agenzia «Viaggi Alfa», cliente Mario Rossi
 export const VIAGGIO_ALTRUI = "71717171-0000-0000-0000-000000000002"; // Perù, dell'altra agenzia
 export const VIAGGIO_VIAGGIATORE = "71717171-0000-0000-0000-000000000009"; // Weekend a Lisbona
+export const PREVENTIVO = "71717171-0000-0000-0000-000000000004"; // Isole greche, dell'agenzia «Viaggi Alfa» per Mario Rossi
 export const CLIENTE = "c1c1c1c1-0000-0000-0000-000000000001"; // Mario Rossi
 export const CLIENTE_ALTRUI = "c1c1c1c1-0000-0000-0000-000000000002"; // Anna Bianchi, dell'altra agenzia
 

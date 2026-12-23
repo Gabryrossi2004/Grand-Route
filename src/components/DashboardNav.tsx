@@ -15,7 +15,7 @@ type NavItem = NavLink | NavGroup;
 
 const navItems: NavItem[] = [
   { href: "/dashboard", label: "home", id: "home" },
-  { href: "/dashboard/trips", label: "trips", id: "viaggi" },
+  { href: "/dashboard/trips", label: "trips", id: "viaggi", also: ["/dashboard/preventivi"] },
   { href: "/dashboard/operativo", label: "ops", id: "operativo" },
   {
     label: "messages",
@@ -255,7 +255,7 @@ export default function DashboardNav({
               </div>
             );
           }
-          const active = isActive(pathname, item.href);
+          const active = linkActive(pathname, item);
           return (
             <Link
               key={item.href}
@@ -330,7 +330,7 @@ export default function DashboardNav({
                 </div>
               );
             }
-            const active = isActive(pathname, item.href);
+            const active = linkActive(pathname, item);
             return (
               <Link
                 key={item.href}

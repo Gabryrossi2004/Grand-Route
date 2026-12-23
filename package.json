@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "prove": "bash e2e/run.sh",
-    "prove:regole": "tsx scripts/check-import.ts && tsx scripts/check-import-trips.ts && tsx scripts/check-place-links.ts"
+    "prove:regole": "tsx scripts/check-import.ts && tsx scripts/check-import-trips.ts && tsx scripts/check-place-links.ts && tsx scripts/check-sales.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",

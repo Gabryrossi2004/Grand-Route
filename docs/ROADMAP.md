@@ -167,7 +167,12 @@ Da riproporre al termine di ogni passo. Ultimo aggiornamento: 23/12/2026. Il det
 
 ### B. Strumenti per l'agenzia
 - ~~**Mappa interattiva del percorso**~~ (fatta 11/12: tasto «Mappa del percorso» nel gestionale, nell'area clienti e nella pagina pubblica; tappe dai titoli dei giorni e dai luoghi delle attività). Da fare dopo: spostamenti (voli, treni) disegnati per tipo.
-- **Fasi della vendita:** richiesta → preventivo → confermato → partito.
+- **Fasi della vendita (23/12, scelte da Gabriele tra i lavori pesanti) — FATTO (migrazione 0108):** pagina **Viaggi → Preventivi** con da inviare, inviati, in trattativa, vinti e persi; la stessa fase nella scheda del viaggio. Regole in `src/lib/salesPhase.ts`, controlli in `scripts/check-sales.ts`.
+  - La fase si ricava da sola dai dati del viaggio: cliente collegato, invio per email o in approvazione, modifiche chieste, approvazione, primo incasso, itinerario finale. Nella tabella `trip_sales` si salva solo la scelta fatta a mano, che vale finché non succede qualcosa di nuovo («vinto» a mano resta sempre).
+  - È una tabella a parte perché il cliente legge il suo viaggio: fase, motivo e nota non li deve vedere.
+  - Le varianti di un viaggio sono un preventivo solo. Fuori elenco: viaggi senza cliente e viaggi già partiti quando sono stati inseriti (storico importato).
+  - Inviati o in trattativa fermi da 5 giorni: «Da richiamare», anche nel riepilogo in Home e nelle domande a Zefiro («preventivi da richiamare»). Tutto senza AI.
+  - Possibili passi dopo: data di richiamo scelta dall'agenzia, numeri per collega.
 - **Widget per il sito dell'agenzia** e «reel» video del viaggio per i social.
 - **Casella email per le riconferme (1f):** i fornitori rispondono a Grand Route, Zefiro legge e aggiorna lo stato (lavoro lungo).
 - **Zefiro usa la ricerca voli** quando propone un itinerario con voli.

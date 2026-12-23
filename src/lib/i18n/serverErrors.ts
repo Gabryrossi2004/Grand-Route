@@ -3,6 +3,7 @@ import { getProLang } from "./server";
 // Messaggi d'errore delle azioni del gestionale: il testo italiano è la chiave, qui c'è l'inglese.
 // serverErr("…") restituisce il messaggio nella lingua del gestionale scelta dall'utente.
 const EN: Record<string, string> = {
+  "Per cambiare la fase a mano serve l'aggiornamento del database (migrazione 0108).": "To change the stage by hand the database needs updating (migration 0108).",
   // Importazione da altri programmi
   "Il file è troppo grande: dividilo in più parti.": "The file is too large: split it into parts.",
   "Non sono riuscito a leggere i tuoi viaggi. Riprova.": "I couldn’t read your trips. Please try again.",
