@@ -24,7 +24,8 @@ Numeri di emergenza, divieti (sigarette elettroniche, droni, alcol), tasse e ass
 ## Paesi
 - **Gruppo 1 (23/12/2026):** Giappone, Thailandia, Egitto, Stati Uniti, Messico, Maldive, Marocco, Indonesia, Vietnam, India, Emirati, Tanzania, Kenya, Sudafrica, Perù, Grecia, Spagna, Portogallo, Turchia, Francia, Regno Unito.
 - **Gruppo 2 (23/12/2026):** Italia, Islanda, Norvegia, Finlandia, Cuba, Repubblica Dominicana, Brasile, Argentina, Cile, Costa Rica, Australia, Nuova Zelanda, Mauritius, Seychelles, Giordania, Oman, Sri Lanka, Nepal, Cambogia, Singapore. Leggi e sicurezza confrontate con le pagine britanniche; quelle pagine non dicono nulla, tra l'altro, su: droni in Costa Rica e Cambogia, sigarette elettroniche in Cambogia e Mauritius, età minime delle attrazioni.
+- **Gruppo 3 (23/12/2026):** Malesia, Filippine, Corea del Sud, Cina, Polinesia Francese, Namibia, Botswana, Madagascar, Tunisia, Colombia, Canada, Croazia, Germania, Austria, Svizzera, Paesi Bassi, Irlanda, Repubblica Ceca, Ungheria, Danimarca. Leggi e sicurezza confrontate con le pagine britanniche; multe dei mezzi di Praga dal sito dell'azienda dei trasporti, età minima alle terme di Budapest dal sito delle terme.
 - **Mancano:** tutti gli altri.
 
 ## Situazioni da ricontrollare spesso
-Cuba (mancanza di corrente e carburante: il governo britannico sconsiglia i viaggi non essenziali), confine tra Cambogia e Thailandia, Giordania e Oman (tensioni nella regione).
+Cuba (mancanza di corrente e carburante: il governo britannico sconsiglia i viaggi non essenziali), confine tra Cambogia e Thailandia, Giordania e Oman (tensioni nella regione), Madagascar (situazione politica).

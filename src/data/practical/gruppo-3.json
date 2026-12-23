@@ -1,0 +1,1242 @@
+{
+ "MY": {
+  "valigia": {
+   "it": "Abiti leggeri, un golfino per l'aria condizionata, qualcosa che copra spalle e ginocchia per le moschee, impermeabile, repellente, scarpe per la giungla e costume. Adattatore inglese (tipo G).",
+   "en": "Light clothes, a cardigan for air conditioning, something covering shoulders and knees for mosques, a raincoat, repellent, jungle shoes and a swimsuit. A UK-style adapter (type G)."
+  },
+  "usanze": {
+   "it": "Paese a maggioranza musulmana, con comunità cinesi e indiane. Si porge e si mangia con la mano destra, si indica con il pollice e non con l'indice. Scarpe fuori da case e templi. Fuori dalle spiagge vestirsi con discrezione.",
+   "en": "A mostly Muslim country with Chinese and Indian communities. Give and eat with your right hand, and point with your thumb, not your finger. Take off your shoes in homes and temples. Dress modestly away from the beach."
+  },
+  "divieti": {
+   "it": "Per il traffico di droga si rischia la pena di morte, e il carcere anche per la cannabis. I rapporti omosessuali sono reato. Il durian è vietato in molti hotel e sui mezzi. Sigarette elettroniche: regole diverse da stato a stato, verificare prima. Il passaporto va portato sempre con sé.",
+   "en": "Drug trafficking can bring the death penalty, and even cannabis means prison. Same-sex relations are a crime. Durian is banned in many hotels and on public transport. E-cigarettes: rules vary by state, so check first. Always carry your passport."
+  },
+  "acqua": {
+   "it": "Meglio acqua in bottiglia o filtrata. In città il ghiaccio dei locali è in genere industriale e sicuro.",
+   "en": "Bottled or filtered water is better. In cities the ice in restaurants is generally factory-made and safe."
+  },
+  "salute": {
+   "it": "Con il medico valuta epatite A e tifo; malaria possibile in alcune zone del Borneo. Dengue presente ovunque: repellente anche di giorno. Buoni ospedali privati nelle città, assicurazione consigliata.",
+   "en": "Discuss hepatitis A and typhoid with your doctor; malaria is possible in parts of Borneo. Dengue is present everywhere: use repellent by day too. Good private hospitals in cities; insurance is advised."
+  },
+  "sicurezza": {
+   "it": "Paese tranquillo, con scippi dal motorino a Kuala Lumpur: borsa dal lato interno. Usare l'app Grab per i taxi. Non lasciare il bicchiere incustodito. Nel Sabah orientale, vicino alle isole di confine, c'è rischio di rapimenti: controllare viaggiaresicuri.it.",
+   "en": "A calm country, with bag snatching from motorbikes in Kuala Lumpur: keep your bag on the inside. Use the Grab app for taxis. Never leave your drink unattended. In eastern Sabah, near the border islands, there is a kidnapping risk: check your government's travel advice."
+  },
+  "emergenze": {
+   "it": "Polizia e ambulanza 999 (dal cellulare anche 112), vigili del fuoco 994.",
+   "en": "Police and ambulance 999 (also 112 from a mobile), fire 994."
+  },
+  "internet": {
+   "it": "SIM turistica in aeroporto o eSIM, molto economiche. Rete ottima in città, debole nella giungla del Borneo. Il roaming europeo non vale.",
+   "en": "Tourist SIM at the airport or an eSIM, very cheap. Excellent network in cities, weak in the Borneo jungle. EU roaming does not apply."
+  },
+  "mance": {
+   "it": "Non sono attese. Hotel e ristoranti di livello aggiungono già il 10% di servizio. Per una guida nella giungla un piccolo extra è gradito.",
+   "en": "Not expected. Better hotels and restaurants already add a 10% service charge. A small extra is welcome for a jungle guide."
+  },
+  "acquisti": {
+   "it": "Batik, peltro, spezie, caffè bianco di Ipoh, artigianato del Borneo. Nei mercati si contratta, nei centri commerciali no. Non comprare oggetti fatti con animali protetti.",
+   "en": "Batik, pewter, spices, Ipoh white coffee, Borneo crafts. Bargain in markets, not in malls. Do not buy items made from protected animals."
+  },
+  "orari": {
+   "it": "Negozi e centri commerciali dalle 10 alle 22, bancarelle serali fino a tardi. In alcuni stati il fine settimana è venerdì e sabato. Durante il Ramadan i mercati serali sono molto vivaci.",
+   "en": "Shops and malls 10:00 to 22:00, night stalls until late. In some states the weekend is Friday and Saturday. During Ramadan the evening markets are very lively."
+  },
+  "bambini": {
+   "it": "Meta comoda: hotel con piscina, parchi, oranghi a Sepilok, spiagge a Langkawi. Cibo poco piccante su richiesta: «tak pedas». Attenzione alle meduse in alcuni periodi.",
+   "en": "An easy destination: hotels with pools, parks, orang-utans at Sepilok, beaches in Langkawi. Ask for mild food: \"tak pedas\". Watch for jellyfish at certain times."
+  },
+  "frasi": {
+   "it": "Ciao, come va?: apa khabar? Grazie: terima kasih. Quanto costa?: berapa? Non piccante: tak pedas. L'inglese è molto diffuso.",
+   "en": "Hello, how are you?: apa khabar? Thank you: terima kasih. How much?: berapa? Not spicy: tak pedas. English is widely spoken."
+  },
+  "prenotare": {
+   "it": "Isole Perhentian e Redang (aperte circa da marzo a ottobre), permessi per le immersioni a Sipadan, salita al Monte Kinabalu, Petronas Towers con orario. Compilare online la carta di arrivo digitale nei 3 giorni prima.",
+   "en": "The Perhentian and Redang islands (open roughly March to October), Sipadan diving permits, the Mount Kinabalu climb, timed tickets for the Petronas Towers. Fill in the digital arrival card online within the 3 days before."
+  },
+  "errori": {
+   "it": "Scegliere la costa est tra novembre e febbraio, quando il monsone chiude le isole; considerare Kuala Lumpur solo uno scalo; mettere penisola e Borneo in una settimana.",
+   "en": "Choosing the east coast between November and February, when the monsoon closes the islands; treating Kuala Lumpur as just a stopover; fitting the peninsula and Borneo into one week."
+  }
+ },
+ "PH": {
+  "valigia": {
+   "it": "Abiti leggeri, costume, scarpette da scoglio, maglietta anti-sole, borsa impermeabile per le barche, repellente, crema solare compatibile con i coralli. Bagaglio leggero: sui voli interni i limiti sono stretti.",
+   "en": "Light clothes, swimsuit, water shoes, sun-protection top, a dry bag for boats, repellent, reef-safe sunscreen. Pack light: domestic flights have strict limits."
+  },
+  "usanze": {
+   "it": "I filippini sono cordiali e sorridono molto; perdere la calma è malvisto. Agli anziani si dà del «po» in segno di rispetto. In chiesa abiti coperti. Le effusioni in pubblico possono creare problemi.",
+   "en": "Filipinos are friendly and smile a lot; losing your temper is frowned upon. Adding \"po\" shows respect to elders. Dress modestly in church. Public displays of affection can cause trouble."
+  },
+  "divieti": {
+   "it": "Carcere obbligatorio anche per piccole quantità di droga. Vietato raccogliere o esportare coralli, conchiglie protette e sabbia. In molti parchi marini sono proibite la plastica usa e getta e le creme non adatte ai coralli. A Boracay non si beve e non si fuma in spiaggia.",
+   "en": "Prison is mandatory even for small amounts of drugs. Collecting or exporting coral, protected shells or sand is forbidden. Many marine parks ban single-use plastic and sunscreens that harm coral. In Boracay drinking and smoking on the beach are not allowed."
+  },
+  "acqua": {
+   "it": "Non bere dal rubinetto. Acqua in bottiglia o dai distributori filtrati degli hotel; attenzione al ghiaccio nelle isole piccole.",
+   "en": "Do not drink tap water. Use bottled water or hotels' filtered dispensers; be careful with ice on small islands."
+  },
+  "salute": {
+   "it": "Con il medico valuta epatite A, tifo e rabbia. Dengue diffusa: repellente anche di giorno. Nelle isole piccole ci sono solo ambulatori: assicurazione con trasferimento. Dopo un'immersione aspettare 24 ore prima di volare.",
+   "en": "Discuss hepatitis A, typhoid and rabies with your doctor. Dengue is widespread: use repellent by day too. Small islands only have clinics: get insurance with evacuation. After diving wait 24 hours before flying."
+  },
+  "sicurezza": {
+   "it": "Palawan, Bohol, Cebu e Boracay sono abituate ai turisti. Evitare gran parte di Mindanao e le isole Sulu. A Manila usare l'app Grab. Non salire su barche sovraccariche o con mare mosso. Tifoni soprattutto da giugno a dicembre.",
+   "en": "Palawan, Bohol, Cebu and Boracay are used to tourists. Avoid most of Mindanao and the Sulu islands. In Manila use the Grab app. Do not board overloaded boats or sail in rough seas. Typhoons mostly from June to December."
+  },
+  "emergenze": {
+   "it": "Numero unico 911 per polizia, ambulanza e vigili del fuoco.",
+   "en": "One number: 911 for police, ambulance and fire."
+  },
+  "internet": {
+   "it": "SIM Globe o Smart in aeroporto con il passaporto, oppure eSIM. Rete lenta o assente nelle isole piccole e a El Nido nelle ore di punta. Il roaming europeo non vale.",
+   "en": "Globe or Smart SIM at the airport with your passport, or an eSIM. The network is slow or absent on small islands and in El Nido at busy times. EU roaming does not apply."
+  },
+  "mance": {
+   "it": "Gradite ma non obbligatorie: 5-10% al ristorante se il servizio non è incluso, qualcosa all'equipaggio delle gite in barca e alla guida.",
+   "en": "Welcome but not compulsory: 5-10% in restaurants if service is not included, something for boat crews and guides."
+  },
+  "acquisti": {
+   "it": "Perle con certificato, mango essiccato, rum, oggetti in fibra di ananas e in legno. Nei mercati si contratta con il sorriso. Contanti indispensabili nelle isole: i bancomat sono pochi e si svuotano.",
+   "en": "Pearls with a certificate, dried mango, rum, pineapple-fibre and wooden items. Bargain with a smile in markets. Cash is essential on the islands: ATMs are few and run out."
+  },
+  "orari": {
+   "it": "Le gite in barca partono verso le 8-9 e tornano entro le 16-17. Centri commerciali dalle 10 alle 21. La Settimana Santa ferma quasi tutto, voli e hotel sono pieni.",
+   "en": "Boat trips leave around 8:00-9:00 and return by 16:00-17:00. Malls 10:00 to 21:00. Holy Week stops almost everything, and flights and hotels are full."
+  },
+  "bambini": {
+   "it": "I bambini sono al centro di tutto. Bohol e Boracay sono le più semplici in famiglia. Contare i trasferimenti: due voli e una barca in un giorno sono tanti. Giubbotto della misura giusta da chiedere prima.",
+   "en": "Children are the centre of everything. Bohol and Boracay are the easiest for families. Count the transfers: two flights and a boat in one day is a lot. Ask in advance for a life jacket in the right size."
+  },
+  "frasi": {
+   "it": "Ciao, come va?: kumusta? Grazie: salamat po. Quanto costa?: magkano? Sì: oo. L'inglese è parlato quasi ovunque.",
+   "en": "Hello, how are you?: kumusta? Thank you: salamat po. How much?: magkano? Yes: oo. English is spoken almost everywhere."
+  },
+  "prenotare": {
+   "it": "Voli interni, hotel a El Nido e Coron da dicembre ad aprile, permesso per il fiume sotterraneo di Puerto Princesa. Registrazione online eTravel nei 3 giorni prima dell'arrivo.",
+   "en": "Domestic flights, hotels in El Nido and Coron from December to April, the permit for the Puerto Princesa underground river. The eTravel online registration within 3 days before arrival."
+  },
+  "errori": {
+   "it": "Voler vedere quattro isole in dieci giorni, mettere una coincidenza stretta tra volo interno e internazionale a Manila, viaggiare in piena stagione dei tifoni senza margine e scegliere operatori che danno da mangiare agli squali balena.",
+   "en": "Trying to see four islands in ten days, planning a tight connection in Manila between domestic and international flights, travelling in typhoon season with no margin, and choosing operators that feed whale sharks."
+  }
+ },
+ "KR": {
+  "valigia": {
+   "it": "Scarpe comode e facili da togliere, calzini in ordine, strati. Inverni freddi e secchi, estati calde con piogge a luglio. Mascherina per i giorni di polveri sottili in primavera. Le prese sono come le nostre a due poli tondi (C e F).",
+   "en": "Comfortable shoes that slip off easily, decent socks, layers. Winters are cold and dry, summers hot with rain in July. A mask for fine-dust days in spring. Sockets are the European round two-pin type (C and F)."
+  },
+  "usanze": {
+   "it": "Si dà e si riceve con due mani, soprattutto dagli anziani. Scarpe fuori da case e da molti ristoranti tradizionali. Non versarsi da bere da soli: lo fa un altro. Sui mezzi voce bassa e posti riservati liberi. Non infilare le bacchette nel riso.",
+   "en": "Give and receive with both hands, especially with older people. Take off your shoes in homes and many traditional restaurants. Do not pour your own drink: someone else does. On public transport speak softly and leave priority seats free. Do not stick chopsticks upright in rice."
+  },
+  "divieti": {
+   "it": "Tolleranza zero per la droga, cannabis compresa: possono fare controlli anche su consumi avvenuti all'estero. Alcuni farmaci, come quelli per l'ADHD o i sonniferi, richiedono un'autorizzazione. Si fuma solo nelle aree segnate. Agli stranieri è vietata l'attività politica. Droni vietati in gran parte di Seul.",
+   "en": "Zero tolerance for drugs, cannabis included: tests may cover use abroad. Some medicines, such as ADHD drugs or sleeping pills, need authorisation. Smoke only in marked areas. Foreigners may not take part in political activity. Drones are banned over much of Seoul."
+  },
+  "acqua": {
+   "it": "L'acqua del rubinetto è potabile; i coreani bevono spesso quella filtrata, offerta gratis nei ristoranti.",
+   "en": "Tap water is safe; Koreans often drink filtered water, which restaurants offer free."
+  },
+  "salute": {
+   "it": "Nessuna vaccinazione obbligatoria per chi arriva dall'Italia. Cure ottime ma a pagamento: assicurazione consigliata. Molte farmacie hanno personale che parla inglese nelle zone turistiche.",
+   "en": "No vaccinations are compulsory from Italy. Care is excellent but paid for: insurance is advised. In tourist areas many pharmacies have English-speaking staff."
+  },
+  "sicurezza": {
+   "it": "Paese molto tranquillo. Per i taxi mostrare l'indirizzo scritto in coreano o usare l'app Kakao T. Attraversando attenzione alle auto che svoltano e ai motorini sui marciapiedi. Le esercitazioni con sirene sono normali. La zona smilitarizzata si visita solo con tour autorizzati.",
+   "en": "A very calm country. Show taxi drivers the address in Korean or use the Kakao T app. When crossing watch for turning cars and for scooters on pavements. Siren drills are normal. The demilitarised zone can only be visited on authorised tours."
+  },
+  "emergenze": {
+   "it": "Polizia 112, ambulanza e vigili del fuoco 119. Assistenza turistica 1330, in più lingue.",
+   "en": "Police 112, ambulance and fire 119. Tourist helpline 1330, in several languages."
+  },
+  "internet": {
+   "it": "Rete velocissima e Wi-Fi gratuito quasi ovunque. SIM, eSIM o router in aeroporto. Google Maps non dà bene i percorsi: usare Naver Map o KakaoMap. Il roaming europeo non vale.",
+   "en": "Very fast network and free Wi-Fi almost everywhere. SIM, eSIM or router at the airport. Google Maps is poor for directions: use Naver Map or KakaoMap. EU roaming does not apply."
+  },
+  "mance": {
+   "it": "Non si lasciano: possono creare imbarazzo. Il prezzo è quello esposto.",
+   "en": "Not customary: they can cause embarrassment. The price shown is what you pay."
+  },
+  "acquisti": {
+   "it": "Cosmetici, tè, ginseng, ceramiche, prodotti K-pop. Rimborso delle tasse spesso immediato in negozio con il passaporto. Una tessera T-money ricaricabile serve per metro, bus e piccoli acquisti: si ricarica in contanti.",
+   "en": "Cosmetics, tea, ginseng, ceramics, K-pop items. Tax refunds are often immediate in shops with your passport. A rechargeable T-money card works for metro, buses and small purchases: top it up with cash."
+  },
+  "orari": {
+   "it": "Negozi dalle 10-11 alle 22, mercati notturni fino a tardi. Molti palazzi di Seul chiudono il lunedì o il martedì. Per il Capodanno lunare e Chuseok il paese viaggia e molti locali chiudono.",
+   "en": "Shops from 10:00-11:00 to 22:00, night markets until late. Many Seoul palaces close on Monday or Tuesday. For Lunar New Year and Chuseok the whole country travels and many places close."
+  },
+  "bambini": {
+   "it": "Città pulite e sicure, sale allattamento ovunque, parchi divertimento e musei interattivi. Alcuni caffè sono «no kids»: controllare all'ingresso. Chiedere piatti senza peperoncino.",
+   "en": "Clean, safe cities, nursing rooms everywhere, theme parks and interactive museums. Some cafés are \"no kids\": check at the door. Ask for dishes without chilli."
+  },
+  "frasi": {
+   "it": "Buongiorno: annyeonghaseyo. Grazie: gamsahamnida. Quanto costa?: eolmayeyo? Non piccante, per favore: an maepge haejuseyo.",
+   "en": "Hello: annyeonghaseyo. Thank you: gamsahamnida. How much?: eolmayeyo? Not spicy, please: an maepge haejuseyo."
+  },
+  "prenotare": {
+   "it": "Treno veloce KTX per Busan nei fine settimana e nelle feste, tour della zona smilitarizzata con passaporto, hotel per la fioritura dei ciliegi (inizio aprile) e per l'autunno. Verificare se serve l'autorizzazione K-ETA.",
+   "en": "The KTX high-speed train to Busan at weekends and holidays, demilitarised zone tours with your passport, hotels for the cherry blossom (early April) and autumn. Check whether you need the K-ETA authorisation."
+  },
+  "errori": {
+   "it": "Vedere solo Seul e saltare Gyeongju e Busan, viaggiare durante Chuseok senza prenotazioni, usare Google Maps a piedi e ordinare per una persona piatti pensati per due.",
+   "en": "Seeing only Seoul and skipping Gyeongju and Busan, travelling during Chuseok without bookings, relying on Google Maps on foot, and ordering dishes meant for two when alone."
+  }
+ },
+ "CN": {
+  "valigia": {
+   "it": "Scarpe comode, strati: Pechino è gelida d'inverno e rovente d'estate. Fazzoletti e gel per le mani, perché molti bagni non hanno carta. Farmaci abituali con la ricetta in inglese. Batterie esterne con marchio leggibile: sui voli interni controllano.",
+   "en": "Comfortable shoes and layers: Beijing is freezing in winter and scorching in summer. Tissues and hand gel, as many toilets have no paper. Your usual medicines with an English prescription. Power banks with readable markings: domestic flights check them."
+  },
+  "usanze": {
+   "it": "Biglietti da visita e regali si porgono con due mani. Non infilare le bacchette nel riso. Al tavolo ci si serve dai piatti comuni e chi invita paga. Parlare con prudenza di politica, Tibet, Xinjiang e Taiwan.",
+   "en": "Offer business cards and gifts with both hands. Do not stick chopsticks upright in rice. People share dishes, and the host pays. Be careful when talking about politics, Tibet, Xinjiang and Taiwan."
+  },
+  "divieti": {
+   "it": "Passaporto originale sempre con sé: la copia non basta. Pene severissime per la droga, con test anche all'arrivo. Vietato fotografare militari e zone sensibili. Droni da registrare e molto limitati. Chi dorme in case private deve registrarsi alla polizia entro 24 ore; negli hotel ci pensa la reception.",
+   "en": "Always carry your original passport: a copy is not enough. Extremely severe drug penalties, with tests even on arrival. Do not photograph the military or sensitive areas. Drones must be registered and are tightly restricted. If you stay in a private home you must register with the police within 24 hours; hotels do it for you."
+  },
+  "acqua": {
+   "it": "Non bere dal rubinetto. Bollitore in ogni camera, acqua calda gratuita in stazioni e treni: comoda una borraccia termica.",
+   "en": "Do not drink tap water. Every room has a kettle, and stations and trains offer free hot water: a flask is handy."
+  },
+  "salute": {
+   "it": "Nessuna vaccinazione obbligatoria per chi arriva dall'Italia; con il medico valuta l'epatite A. Smog in alcune città e altitudine in Tibet e Yunnan. Gli ospedali chiedono il pagamento anticipato: assicurazione consigliata.",
+   "en": "No vaccinations are compulsory from Italy; discuss hepatitis A with your doctor. Smog in some cities and altitude in Tibet and Yunnan. Hospitals ask for payment in advance: insurance is advised."
+  },
+  "sicurezza": {
+   "it": "Reati contro i turisti rari. Truffa classica: giovani gentili invitano a una cerimonia del tè e arriva un conto altissimo. Taxi solo con tassametro o tramite app DiDi. Attraversando attenzione agli scooter elettrici silenziosi. Controllare viaggiaresicuri.it per le regioni di confine.",
+   "en": "Crime against tourists is rare. Classic scam: friendly young people invite you to a tea ceremony and a huge bill arrives. Taxis only with a meter or through the DiDi app. When crossing watch for silent electric scooters. Check your government's travel advice for border regions."
+  },
+  "emergenze": {
+   "it": "Polizia 110, ambulanza 120, vigili del fuoco 119.",
+   "en": "Police 110, ambulance 120, fire 119."
+  },
+  "internet": {
+   "it": "Google, WhatsApp, Facebook e Instagram sono bloccati sulla rete locale. Con una eSIM o un roaming straniero di solito funzionano: prepararli prima di partire. Installare in anticipo Alipay o WeChat, una mappa e un traduttore.",
+   "en": "Google, WhatsApp, Facebook and Instagram are blocked on local networks. With a foreign eSIM or roaming they usually work: set this up before leaving. Install Alipay or WeChat, a map and a translator in advance."
+  },
+  "mance": {
+   "it": "Non si usano. Fanno eccezione le guide e gli autisti dei tour organizzati per stranieri.",
+   "en": "Not customary. The exception is guides and drivers on tours organised for foreigners."
+  },
+  "acquisti": {
+   "it": "Tè, seta, porcellana, giada solo con certificato. Si paga con il telefono quasi ovunque: collegare la carta ad Alipay o WeChat Pay prima della partenza e tenere un po' di contanti. Nei mercati si contratta molto.",
+   "en": "Tea, silk, porcelain, jade only with a certificate. People pay by phone almost everywhere: link your card to Alipay or WeChat Pay before leaving and keep some cash. Bargain hard in markets."
+  },
+  "orari": {
+   "it": "Un solo fuso orario per tutto il paese. Si pranza alle 11:30 e si cena dalle 17:30. Molti musei chiudono il lunedì, Città Proibita compresa. Da evitare la prima settimana di ottobre, il Capodanno cinese e i ponti di maggio.",
+   "en": "One time zone for the whole country. Lunch is at 11:30 and dinner from 17:30. Many museums close on Mondays, the Forbidden City included. Avoid the first week of October, Chinese New Year and the May holiday."
+  },
+  "bambini": {
+   "it": "I bambini stranieri attirano sorrisi e foto. Panda a Chengdu, treni veloci e acrobati piacciono molto. Bagni spesso alla turca: portare fazzoletti. Sconti sui biglietti in base all'altezza o all'età.",
+   "en": "Foreign children attract smiles and photos. Pandas in Chengdu, fast trains and acrobats are favourites. Many toilets are the squat type: bring tissues. Ticket discounts depend on height or age."
+  },
+  "frasi": {
+   "it": "Ciao: nǐ hǎo. Grazie: xièxie. Quanto costa?: duōshao qián? Non piccante: bú là. Tenere l'indirizzo dell'hotel scritto in cinese.",
+   "en": "Hello: nǐ hǎo. Thank you: xièxie. How much?: duōshao qián? Not spicy: bú là. Keep your hotel's address written in Chinese."
+  },
+  "prenotare": {
+   "it": "Città Proibita con passaporto, circa una settimana prima; treni veloci dall'apertura delle vendite, circa 15 giorni prima; esercito di Xi'an; permesso per il Tibet tramite agenzia. Verificare le regole del visto poco prima di partire: cambiano spesso.",
+   "en": "The Forbidden City with your passport, about a week ahead; fast trains when sales open, about 15 days ahead; the Xi'an warriors; the Tibet permit through an agency. Check visa rules shortly before leaving: they change often."
+  },
+  "errori": {
+   "it": "Partire senza un modo di pagare con il telefono, contare su Google Maps, vedere la Grande Muraglia a Badaling nel fine settimana (Mutianyu è più tranquilla) e arrivare in stazione all'ultimo: ci sono controlli come in aeroporto.",
+   "en": "Leaving without a way to pay by phone, relying on Google Maps, visiting the Great Wall at Badaling at the weekend (Mutianyu is calmer), and reaching the station at the last minute: there are airport-style checks."
+  }
+ },
+ "PF": {
+  "valigia": {
+   "it": "Abiti leggeri, costumi, scarpette da scoglio, maschera, crema solare compatibile con i coralli, repellente, impermeabile. Bagaglio leggero: sui voli tra le isole il limite può essere di 23 kg o meno. Le prese sono come le nostre (C ed E).",
+   "en": "Light clothes, swimsuits, water shoes, a mask, reef-safe sunscreen, repellent, a raincoat. Pack light: flights between islands may allow 23 kg or less. Sockets are the European type (C and E)."
+  },
+  "usanze": {
+   "it": "Accoglienza con fiori di tiare: dietro l'orecchio destro se si è liberi, sinistro se impegnati. I marae sono luoghi sacri: non salire sulle pietre. La domenica si va a messa, con canti bellissimi: abiti sobri.",
+   "en": "You are welcomed with tiare flowers: behind the right ear if single, the left if taken. Marae are sacred places: do not climb on the stones. On Sundays people go to church, with beautiful singing: dress modestly."
+  },
+  "divieti": {
+   "it": "Vietato toccare o portare via coralli e avvicinarsi troppo alle balene: serve un operatore autorizzato. Le spiagge davanti alle case sono spesso private di fatto: chiedere. Pene severe per la droga. Controlli su frutta e piante tra un'isola e l'altra.",
+   "en": "Touching or taking coral and getting too close to whales are forbidden: use an authorised operator. Beaches in front of homes are often private in practice: ask. Severe drug penalties. There are checks on fruit and plants between islands."
+  },
+  "acqua": {
+   "it": "Potabile a Papeete e in parte di Bora Bora; altrove meglio in bottiglia. Negli atolli si usa acqua piovana: chiedere all'alloggio e consumarne poca.",
+   "en": "Safe in Papeete and parts of Bora Bora; elsewhere bottled water is better. Atolls use rainwater: ask your accommodation and use little."
+  },
+  "salute": {
+   "it": "Nessuna vaccinazione obbligatoria per chi arriva dall'Italia. Dengue e altre malattie da zanzara presenti. Attenzione al pesce pietra e ai tagli da corallo: disinfettare subito. Ospedale principale a Papeete: assicurazione con trasferimento.",
+   "en": "No vaccinations are compulsory from Italy. Dengue and other mosquito-borne diseases are present. Beware of stonefish and coral cuts: disinfect at once. The main hospital is in Papeete: get insurance with evacuation."
+  },
+  "sicurezza": {
+   "it": "Isole molto tranquille, con qualche furto a Papeete e nelle auto. Il pericolo è nei passaggi della barriera, dove la corrente è forte. Cani randagi in alcuni villaggi. Cicloni rari, possibili da novembre ad aprile.",
+   "en": "Very calm islands, with some theft in Papeete and from cars. The danger is in the reef passes, where currents are strong. Stray dogs in some villages. Cyclones are rare, possible from November to April."
+  },
+  "emergenze": {
+   "it": "Ambulanza 15, polizia e gendarmeria 17, vigili del fuoco 18.",
+   "en": "Ambulance 15, police and gendarmerie 17, fire 18."
+  },
+  "internet": {
+   "it": "SIM Vini o eSIM a Papeete; il roaming europeo di solito non vale: chiedere al proprio operatore. Rete lenta negli atolli.",
+   "en": "Vini SIM or eSIM in Papeete; EU roaming usually does not apply: ask your operator. The network is slow on the atolls."
+  },
+  "mance": {
+   "it": "Non fanno parte della cultura locale. Un grazie, mauruuru, è più che sufficiente; nei resort di lusso si può lasciare qualcosa.",
+   "en": "Not part of local culture. A thank you, mauruuru, is more than enough; in luxury resorts you may leave something."
+  },
+  "acquisti": {
+   "it": "Perle nere con certificato, olio monoi, vaniglia di Taha'a, pareo dipinti a mano. Prezzi alti: per risparmiare supermercati e roulottes, i furgoncini con cucina. La moneta è il franco CFP, con cambio fisso rispetto all'euro.",
+   "en": "Black pearls with a certificate, monoi oil, Taha'a vanilla, hand-painted pareos. Prices are high: to save, use supermarkets and roulottes, the food trucks. The currency is the CFP franc, with a fixed rate to the euro."
+  },
+  "orari": {
+   "it": "Si vive presto: mercato di Papeete dalle 5-6, cena alle 18:30. Domenica pomeriggio quasi tutto chiuso. Il fuso è di 11-12 ore indietro: attenzione alla data nei voli.",
+   "en": "Days start early: Papeete market from 5:00-6:00, dinner at 18:30. Almost everything closes on Sunday afternoon. The time zone is 11-12 hours behind Italy: mind the date on flights."
+  },
+  "bambini": {
+   "it": "Lagune basse e tranquille, soprattutto a Moorea. Il viaggio è di oltre 20 ore: prevedere una sosta. Alcuni resort accettano bambini solo da una certa età nelle ville sull'acqua.",
+   "en": "Shallow, calm lagoons, especially in Moorea. The journey takes over 20 hours: plan a stopover. Some resorts accept children in overwater villas only from a certain age."
+  },
+  "frasi": {
+   "it": "Ciao: ia ora na. Grazie: mauruuru. Arrivederci: nana. Tutti parlano francese, molti inglese nei resort.",
+   "en": "Hello: ia ora na. Thank you: mauruuru. Goodbye: nana. Everyone speaks French, and many speak English in resorts."
+  },
+  "prenotare": {
+   "it": "Pass aereo per più isole, resort a Bora Bora, balene a Moorea e Rurutu (da agosto a ottobre circa), immersioni a Rangiroa e Fakarava, pensioni familiari.",
+   "en": "A multi-island air pass, resorts in Bora Bora, whales in Moorea and Rurutu (about August to October), diving in Rangiroa and Fakarava, family guesthouses."
+  },
+  "errori": {
+   "it": "Vedere solo Bora Bora, cambiare isola ogni due giorni, dimenticare l'autorizzazione di transito se si passa dagli Stati Uniti o dal Canada e non prevedere una notte a Tahiti prima del volo di ritorno.",
+   "en": "Seeing only Bora Bora, changing island every two days, forgetting the transit authorisation if you fly via the United States or Canada, and not planning a night in Tahiti before the flight home."
+  }
+ },
+ "NA": {
+  "valigia": {
+   "it": "Strati: giorni caldi e notti fredde, sotto zero nel deserto da giugno ad agosto. Colori neutri per i safari, cappello, crema solare, scarpe chiuse, foulard per la polvere, torcia, binocolo. Borsa morbida se si vola tra i lodge. Prese di tipo D e M.",
+   "en": "Layers: hot days and cold nights, below zero in the desert from June to August. Neutral colours for safaris, hat, sunscreen, closed shoes, a scarf for dust, a torch, binoculars. A soft bag if you fly between lodges. Type D and M sockets."
+  },
+  "usanze": {
+   "it": "Salutare sempre e chiedere «come sta?» prima di ogni domanda. Con gli Himba si va con una guida, si chiede prima di fotografare e si comprano i loro oggetti invece di dare soldi o dolci ai bambini.",
+   "en": "Always greet and ask \"how are you?\" before any question. Visit the Himba with a guide, ask before photographing, and buy their crafts instead of giving money or sweets to children."
+  },
+  "divieti": {
+   "it": "Vietato comprare avorio, corno e altri prodotti di animali protetti. Non raccogliere diamanti e non entrare nelle aree minerarie chiuse. Non si fotografano la residenza del presidente e le zone militari. Nei parchi non si scende dall'auto e non si guida dopo il tramonto. Droni solo con permesso.",
+   "en": "Buying ivory, horn or other products of protected animals is illegal. Do not pick up diamonds or enter closed mining areas. Do not photograph the president's residence or military areas. In parks stay in the car and do not drive after sunset. Drones only with a permit."
+  },
+  "acqua": {
+   "it": "Nelle città è in genere potabile; nei lodge chiedere. In auto portare sempre almeno 5 litri a testa.",
+   "en": "Generally safe in towns; ask at lodges. In the car always carry at least 5 litres per person."
+  },
+  "salute": {
+   "it": "Malaria al nord, Etosha e Caprivi compresi, soprattutto da novembre a giugno: parla con il medico. Certificato di febbre gialla se si arriva da un paese a rischio. Distanze enormi dagli ospedali: assicurazione con soccorso aereo.",
+   "en": "Malaria in the north, Etosha and Caprivi included, mainly from November to June: talk to your doctor. A yellow fever certificate if you come from a risk country. Hospitals are very far apart: get insurance with air rescue."
+  },
+  "sicurezza": {
+   "it": "Le strade sono il rischio vero: sulla ghiaia massimo 80 km all'ora, mai di notte, cinture sempre. A Windhoek attenzione a furti e rapine, niente passeggiate con il buio. Ai distributori non lasciare l'auto incustodita. Prima di partire controllare la doppia ruota di scorta.",
+   "en": "Roads are the real risk: on gravel no more than 80 km an hour, never at night, seat belts always. In Windhoek beware of theft and mugging, and do not walk after dark. Never leave the car unattended at fuel stations. Check you have two spare wheels before setting off."
+  },
+  "emergenze": {
+   "it": "Polizia e soccorsi 10111, oppure 112 dal cellulare.",
+   "en": "Police and emergency services 10111, or 112 from a mobile."
+  },
+  "internet": {
+   "it": "SIM MTC in aeroporto con il passaporto. Copertura solo vicino ai centri: scaricare le mappe e avvisare il lodge dell'orario di arrivo. Il roaming europeo non vale.",
+   "en": "MTC SIM at the airport with your passport. Coverage only near towns: download maps and tell the lodge when you expect to arrive. EU roaming does not apply."
+  },
+  "mance": {
+   "it": "Circa il 10% al ristorante. Per la guida di safari una somma al giorno; nei lodge spesso c'è una cassetta comune per il personale. Qualche moneta a chi controlla l'auto parcheggiata.",
+   "en": "About 10% in restaurants. A daily sum for safari guides; lodges often have a shared staff box. A few coins for car guards."
+  },
+  "acquisti": {
+   "it": "Artigianato in legno e perline, pelle, pietre dure, cesti. Meglio nei centri comunitari. Contanti per i villaggi e i piccoli distributori; il rand sudafricano è accettato.",
+   "en": "Wood and bead crafts, leather, semi-precious stones, baskets. Community centres are the best places. Cash for villages and small fuel stations; South African rand is accepted."
+  },
+  "orari": {
+   "it": "Tutto segue il sole: a Sossusvlei si entra all'alba e si dorme vicino al cancello. I negozi chiudono verso le 17-18, il sabato all'ora di pranzo. La domenica non si vende alcol nei negozi.",
+   "en": "Everything follows the sun: enter Sossusvlei at dawn and sleep near the gate. Shops close around 17:00-18:00, at lunchtime on Saturdays. Shops do not sell alcohol on Sundays."
+  },
+  "bambini": {
+   "it": "Adatto dai 6-7 anni, con tappe da massimo 4-5 ore di guida e lodge con piscina. Alcuni lodge hanno un'età minima. Scegliere riserve senza malaria se possibile.",
+   "en": "Suitable from age 6-7, with drives of no more than 4-5 hours and lodges with pools. Some lodges have a minimum age. Choose malaria-free reserves if possible."
+  },
+  "frasi": {
+   "it": "L'inglese è la lingua ufficiale. In oshiwambo: buongiorno, wa lalapo; grazie, tangi. In afrikaans: grazie, dankie.",
+   "en": "English is the official language. In Oshiwambo: good morning, wa lalapo; thank you, tangi. In Afrikaans: thank you, dankie."
+  },
+  "prenotare": {
+   "it": "Lodge dentro o vicino a Sossusvlei ed Etosha, 4x4 da giugno a ottobre anche 8-10 mesi prima, permesso per Sandwich Harbour con guida, visto (verificare le regole aggiornate).",
+   "en": "Lodges in or near Sossusvlei and Etosha, a 4x4 from June to October even 8-10 months ahead, a guided trip to Sandwich Harbour, the visa (check the current rules)."
+  },
+  "errori": {
+   "it": "Correre sulla ghiaia, fare tappe da 600 km al giorno, viaggiare con mezzo serbatoio (si riempie a ogni distributore), arrivare dopo il tramonto e dormire una sola notte in ogni posto.",
+   "en": "Driving fast on gravel, planning 600 km a day, travelling on half a tank (fill up at every station), arriving after sunset, and staying only one night everywhere."
+  }
+ },
+ "BW": {
+  "valigia": {
+   "it": "Colori neutri (non blu scuro né nero, che attirano le mosche tse-tse, e niente mimetico), strati per i safari all'alba, cappello, crema solare, repellente, binocolo. Borsa morbida: sui piccoli aerei il limite è di solito 15-20 kg. Prese di tipo G e M.",
+   "en": "Neutral colours (no dark blue or black, which attract tsetse flies, and no camouflage), layers for dawn safaris, hat, sunscreen, repellent, binoculars. A soft bag: small planes usually allow 15-20 kg. Type G and M sockets."
+  },
+  "usanze": {
+   "it": "Si saluta con «dumela» prima di parlare; si dà e si riceve toccandosi l'avambraccio destro con la mano sinistra. Chiedere prima di fotografare le persone. Durante il safari voce bassa.",
+   "en": "Greet with \"dumela\" before talking; give and receive while touching your right forearm with your left hand. Ask before photographing people. Speak softly on safari."
+  },
+  "divieti": {
+   "it": "Pene severe per chi compra o trasporta prodotti di animali protetti. Vietato fotografare edifici militari e governativi. Pene pesanti per la droga. Controlli veterinari sulle strade: carne e latticini freschi non passano. Droni nei parchi solo con autorizzazione.",
+   "en": "Severe penalties for buying or carrying products of protected animals. Photographing military or government buildings is illegal. Heavy drug penalties. Veterinary checks on roads: fresh meat and dairy are not allowed through. Drones in parks only with authorisation."
+  },
+  "acqua": {
+   "it": "Potabile nelle città, ma per i visitatori è meglio in bottiglia. I campi forniscono acqua filtrata.",
+   "en": "Safe in towns, but bottled is better for visitors. Camps provide filtered water."
+  },
+  "salute": {
+   "it": "Malaria nel nord, delta dell'Okavango e Chobe compresi, soprattutto da novembre a giugno: parla con il medico. Non fare il bagno in fiumi e laghi, per coccodrilli, ippopotami e malattie. Serve un'assicurazione con evacuazione aerea.",
+   "en": "Malaria in the north, the Okavango Delta and Chobe included, mainly from November to June: talk to your doctor. Do not swim in rivers or lakes because of crocodiles, hippos and disease. Get insurance with air evacuation."
+  },
+  "sicurezza": {
+   "it": "Uno dei paesi più stabili d'Africa. Nei campi non recintati mai camminare da soli di notte: ci si fa accompagnare. Non guidare con il buio: animali sulla strada ovunque. In città le normali attenzioni ai furti.",
+   "en": "One of Africa's most stable countries. In unfenced camps never walk alone at night: ask for an escort. Do not drive after dark: there are animals on every road. In towns take normal care against theft."
+  },
+  "emergenze": {
+   "it": "Polizia 999, ambulanza 997, vigili del fuoco 998. In safari avvisare subito guida o campo, collegati con il soccorso aereo.",
+   "en": "Police 999, ambulance 997, fire 998. On safari alert your guide or camp at once, as they are linked to air rescue."
+  },
+  "internet": {
+   "it": "SIM Mascom o Orange nelle città con il passaporto. Nel delta non c'è rete e molti campi hanno solo un Wi-Fi limitato. Il roaming europeo non vale.",
+   "en": "Mascom or Orange SIM in towns with your passport. There is no network in the delta, and many camps have only limited Wi-Fi. EU roaming does not apply."
+  },
+  "mance": {
+   "it": "Molto importanti nei safari: una somma al giorno per la guida e una per il personale del campo, chiedendo prima al tour operator le cifre consigliate. Al ristorante circa il 10%.",
+   "en": "Very important on safari: a daily sum for the guide and one for camp staff; ask your tour operator for suggested amounts. In restaurants about 10%."
+  },
+  "acquisti": {
+   "it": "Cesti intrecciati del delta, tra i più belli d'Africa, tessuti, oggetti in legno. Comprare nelle cooperative di Maun ed Etsha.",
+   "en": "Woven baskets from the delta, among the finest in Africa, textiles, wooden items. Buy from the cooperatives in Maun and Etsha."
+  },
+  "orari": {
+   "it": "Safari all'alba e nel tardo pomeriggio, riposo nelle ore calde. Negozi dalle 8 alle 17-18, il sabato fino alle 13.",
+   "en": "Safaris at dawn and in late afternoon, rest during the hot hours. Shops 8:00 to 17:00-18:00, Saturday until 13:00."
+  },
+  "bambini": {
+   "it": "Molti campi accettano bambini solo dai 6, 8 o 12 anni, e le uscite in canoa mokoro hanno limiti propri. Esistono campi per famiglie con guide dedicate.",
+   "en": "Many camps accept children only from age 6, 8 or 12, and mokoro canoe trips have their own limits. Some family camps have dedicated guides."
+  },
+  "frasi": {
+   "it": "Buongiorno: dumela rra (a un uomo), dumela mma (a una donna). Grazie: ke a leboga. L'inglese è diffuso.",
+   "en": "Hello: dumela rra (to a man), dumela mma (to a woman). Thank you: ke a leboga. English is widely spoken."
+  },
+  "prenotare": {
+   "it": "Campi nel delta da giugno a ottobre con quasi un anno di anticipo, voli interni con piccoli aerei, campeggi nei parchi (Moremi, Chobe, Savuti) che hanno pochissimi posti.",
+   "en": "Delta camps from June to October almost a year ahead, light-aircraft transfers, park campsites (Moremi, Chobe, Savuti), which have very few places."
+  },
+  "errori": {
+   "it": "Pensare a un safari economico: il paese punta su pochi visitatori e prezzi alti. Portare una valigia rigida. Aspettarsi il delta pieno d'acqua a dicembre: la piena arriva di solito tra maggio e agosto.",
+   "en": "Expecting a cheap safari: the country aims for few visitors and high prices. Bringing a hard suitcase. Expecting the delta to be full in December: the flood usually comes between May and August."
+  }
+ },
+ "MG": {
+  "valigia": {
+   "it": "Abiti leggeri, una felpa e un impermeabile per gli altopiani, scarponcini, sandali, torcia frontale, repellente, farmaci personali per tutto il viaggio. Contanti in euro da cambiare. Prese come le nostre (C ed E).",
+   "en": "Light clothes, a sweatshirt and raincoat for the highlands, hiking boots, sandals, a head torch, repellent, personal medicines for the whole trip. Cash in euros to exchange. Sockets are the European type (C and E)."
+  },
+  "usanze": {
+   "it": "I «fady», divieti tradizionali, cambiano da villaggio a villaggio: chiedere sempre alla guida cosa non si può fare. Non indicare le tombe con il dito teso. Pazienza: «mora mora», piano piano, è un modo di vivere.",
+   "en": "\"Fady\", traditional taboos, change from village to village: always ask your guide what is not allowed. Do not point at tombs with a straight finger. Be patient: \"mora mora\", slowly slowly, is a way of life."
+  },
+  "divieti": {
+   "it": "Vietato comprare o esportare animali, piante, palissandro, gusci e pelli protette. Nei parchi si entra solo con una guida autorizzata. Non toccare e non nutrire i lemuri. Pene severe per la droga e per lo sfruttamento sessuale. Vaniglia, pietre e artigianato hanno limiti di esportazione: farsi dare la ricevuta.",
+   "en": "Buying or exporting protected animals, plants, rosewood, shells or skins is illegal. Parks admit visitors only with an authorised guide. Do not touch or feed lemurs. Severe penalties for drugs and sexual exploitation. Vanilla, stones and crafts have export limits: get a receipt."
+  },
+  "acqua": {
+   "it": "Non bere dal rubinetto. Bottiglie sigillate, niente ghiaccio e verdure crude fuori dagli hotel migliori.",
+   "en": "Do not drink tap water. Sealed bottles only, and no ice or raw vegetables outside the better hotels."
+  },
+  "salute": {
+   "it": "Malaria in tutto il paese, soprattutto sulle coste: serve la profilassi, parlane con il medico insieme a epatite A, tifo e rabbia. Casi di peste possibili in alcune zone. Strutture sanitarie limitate: assicurazione con evacuazione.",
+   "en": "Malaria across the country, especially on the coasts: you need preventive tablets, so talk to your doctor, also about hepatitis A, typhoid and rabies. Plague cases are possible in some areas. Medical facilities are limited: get insurance with evacuation."
+  },
+  "sicurezza": {
+   "it": "Viaggiare sempre con autista e solo di giorno. Ad Antananarivo non camminare con il buio e tenere nascosti gli oggetti di valore. Rapine possibili anche sulle spiagge isolate di Nosy Be. Situazione politica instabile: evitare assembramenti e controllare viaggiaresicuri.it.",
+   "en": "Always travel with a driver and only by day. In Antananarivo do not walk after dark, and keep valuables hidden. Robberies are possible even on isolated beaches in Nosy Be. The political situation is unstable: avoid gatherings and check your government's travel advice."
+  },
+  "emergenze": {
+   "it": "Polizia e ambulanza 17 (dal cellulare 117), vigili del fuoco 18 (dal cellulare 118). Fuori dalle città affidarsi a guida e hotel.",
+   "en": "Police and ambulance 17 (117 from a mobile), fire 18 (118 from a mobile). Outside cities rely on your guide and hotel."
+  },
+  "internet": {
+   "it": "SIM Telma o Orange in aeroporto con il passaporto, economica. Copertura buona nei centri, assente nei parchi. Il roaming europeo non vale.",
+   "en": "Telma or Orange SIM at the airport with your passport, inexpensive. Good coverage in towns, none in parks. EU roaming does not apply."
+  },
+  "mance": {
+   "it": "Gradite e importanti per guide, autisti e portabagagli. Al ristorante qualche migliaio di ariary. Tenere banconote piccole.",
+   "en": "Welcome and important for guides, drivers and porters. In restaurants a few thousand ariary. Keep small notes."
+  },
+  "acquisti": {
+   "it": "Vaniglia, cacao, rafia, seta selvatica, modellini, spezie di Nosy Be. Si contratta. Carte accettate in pochi hotel: servono contanti.",
+   "en": "Vanilla, cocoa, raffia, wild silk, models, spices from Nosy Be. Bargaining is normal. Few hotels accept cards: you need cash."
+  },
+  "orari": {
+   "it": "Alba verso le 5:30, buio verso le 18: si viaggia presto. Negozi chiusi a pranzo e la domenica. I voli interni cambiano orario spesso.",
+   "en": "Sunrise around 5:30, dark around 18:00: travel early. Shops close at lunchtime and on Sundays. Domestic flights often change times."
+  },
+  "bambini": {
+   "it": "Nosy Be è la scelta semplice, con mare calmo. Il giro via terra ha giornate di 7-9 ore in auto: meglio con ragazzi già grandi. Valutare con il pediatra la profilassi antimalarica.",
+   "en": "Nosy Be is the easy choice, with a calm sea. The overland route has days of 7-9 hours by car: better with older children. Discuss malaria tablets with your paediatrician."
+  },
+  "frasi": {
+   "it": "Ciao: salama, a Nosy Be mbola tsara. Grazie: misaotra. Piano piano: mora mora. Il francese è diffuso.",
+   "en": "Hello: salama, in Nosy Be mbola tsara. Thank you: misaotra. Slowly: mora mora. French is widely spoken."
+  },
+  "prenotare": {
+   "it": "Auto con autista, voli interni, Tsingy di Bemaraha (accessibili circa da maggio a novembre), balene a Sainte-Marie da luglio a settembre, lodge vicino ai parchi.",
+   "en": "Car with driver, domestic flights, the Tsingy de Bemaraha (accessible roughly May to November), whales in Sainte-Marie from July to September, lodges near the parks."
+  },
+  "errori": {
+   "it": "Fidarsi delle distanze sulla carta, unire Nosy Be, il sud e gli Tsingy in dieci giorni, volare in Italia il giorno dopo un volo interno e viaggiare via terra tra gennaio e marzo, stagione di piogge e cicloni.",
+   "en": "Trusting distances on the map, combining Nosy Be, the south and the Tsingy in ten days, flying home the day after a domestic flight, and travelling overland between January and March, the season of rain and cyclones."
+  }
+ },
+ "TN": {
+  "valigia": {
+   "it": "Abiti leggeri che coprano spalle e ginocchia fuori dalla spiaggia, foulard, scarpe chiuse per il deserto, crema solare, una giacca calda per le notti nel Sahara e per l'inverno. Prese come le nostre (C ed E).",
+   "en": "Light clothes covering shoulders and knees away from the beach, a scarf, closed shoes for the desert, sunscreen, a warm jacket for Sahara nights and for winter. Sockets are the European type (C and E)."
+  },
+  "usanze": {
+   "it": "Paese musulmano, tra i più aperti della regione. Si saluta con calma e si mangia con la mano destra. Nelle moschee i non musulmani di solito visitano solo il cortile. Durante il Ramadan di giorno non mangiare, bere o fumare per strada.",
+   "en": "A Muslim country, among the most open in the region. Greet without hurry and eat with your right hand. In mosques non-Muslims usually visit only the courtyard. During Ramadan do not eat, drink or smoke in the street by day."
+  },
+  "divieti": {
+   "it": "Droni vietati senza autorizzazione: vengono sequestrati in dogana. Pene severe per ogni droga. I rapporti omosessuali sono reato. Non fotografare polizia, militari ed edifici pubblici. Reperti antichi e fossili non si portano via. I dinari non si possono esportare.",
+   "en": "Drones are banned without authorisation and seized at customs. Severe penalties for any drug. Same-sex relations are a crime. Do not photograph police, military or public buildings. Antiquities may not be taken away. Dinars may not be exported."
+  },
+  "acqua": {
+   "it": "Nelle città è trattata, ma per i visitatori è meglio in bottiglia sigillata, soprattutto al sud.",
+   "en": "Treated in cities, but sealed bottled water is better for visitors, especially in the south."
+  },
+  "salute": {
+   "it": "Nessuna vaccinazione obbligatoria per chi arriva dall'Italia; con il medico valuta l'epatite A. Non accarezzare cani e gatti: la rabbia è presente. Caldo forte al sud da giugno a settembre. Assicurazione sanitaria consigliata.",
+   "en": "No vaccinations are compulsory from Italy; discuss hepatitis A with your doctor. Do not stroke dogs or cats: rabies is present. Very hot in the south from June to September. Health insurance is advised."
+  },
+  "sicurezza": {
+   "it": "Zone turistiche sorvegliate. Evitare i confini con Libia e Algeria e il sud militare: controllare viaggiaresicuri.it. Nel deserto solo con guide autorizzate. Nelle medine attenzione a chi ti accompagna «per caso» in un negozio. Taxi gialli con tassametro.",
+   "en": "Tourist areas are guarded. Avoid the borders with Libya and Algeria and the military south: check your government's travel advice. Visit the desert only with authorised guides. In medinas beware of people who \"happen\" to walk you to a shop. Use yellow taxis with a meter."
+  },
+  "emergenze": {
+   "it": "Polizia 197, ambulanza 190, vigili del fuoco 198, guardia nazionale (fuori città) 193.",
+   "en": "Police 197, ambulance 190, fire 198, national guard (outside towns) 193."
+  },
+  "internet": {
+   "it": "SIM locale in aeroporto con il passaporto, molto economica. Copertura buona ovunque tranne nel deserto profondo. Il roaming europeo non vale.",
+   "en": "Local SIM at the airport with your passport, very cheap. Good coverage everywhere except the deep desert. EU roaming does not apply."
+  },
+  "mance": {
+   "it": "Circa il 10% al ristorante, pochi dinari a chi porta i bagagli e pulisce la camera, una somma a fine tour per guida e autista.",
+   "en": "About 10% in restaurants, a few dinars for porters and room cleaners, and a sum at the end of the tour for the guide and driver."
+  },
+  "acquisti": {
+   "it": "Ceramiche di Nabeul, tappeti di Kairouan con bollino di garanzia, olio d'oliva, datteri, harissa, gabbiette di Sidi Bou Said. Nei souk si contratta: partire da circa metà prezzo.",
+   "en": "Nabeul ceramics, Kairouan rugs with a guarantee label, olive oil, dates, harissa, Sidi Bou Said birdcages. Bargain in the souks: start at about half the price."
+  },
+  "orari": {
+   "it": "In estate molti uffici lavorano solo al mattino. I supermercati non vendono alcol il venerdì. Molti musei chiudono il lunedì, i souk di Tunisi la domenica. Durante il Ramadan orari ridotti.",
+   "en": "In summer many offices work only in the morning. Supermarkets do not sell alcohol on Fridays. Many museums close on Mondays, the Tunis souks on Sundays. Hours are shorter during Ramadan."
+  },
+  "bambini": {
+   "it": "Djerba, Hammamet e Mahdia hanno spiagge basse e villaggi con miniclub. I set di Star Wars e una notte in tenda piacciono ai ragazzi. Volo breve, circa un'ora e mezza.",
+   "en": "Djerba, Hammamet and Mahdia have shallow beaches and resorts with kids' clubs. Older children love the Star Wars sets and a night in a tent. The flight is short, about an hour and a half."
+  },
+  "frasi": {
+   "it": "Ciao: aslema. Grazie: barcha shukran. Quanto costa?: qaddesh? Arrivederci: beslema. Il francese è diffuso, l'italiano capito da molti.",
+   "en": "Hello: aslema. Thank you: shukran barcha. How much?: qaddesh? Goodbye: beslema. French is widely spoken."
+  },
+  "prenotare": {
+   "it": "Tour nel sud con notte a Douz o Ksar Ghilane tra ottobre e aprile, hotel a Djerba in agosto, traghetto con auto dall'Italia in estate.",
+   "en": "Tours of the south with a night in Douz or Ksar Ghilane from October to April, Djerba hotels in August, the car ferry from Italy in summer."
+  },
+  "errori": {
+   "it": "Restare solo in spiaggia e saltare Dougga, El Jem e Kairouan; andare nel Sahara a luglio; cambiare troppo denaro, che poi non si può portare via (tenere le ricevute per ricambiarlo).",
+   "en": "Staying only on the beach and missing Dougga, El Jem and Kairouan; going to the Sahara in July; changing too much money, which you cannot take home (keep the receipts to change it back)."
+  }
+ },
+ "CO": {
+  "valigia": {
+   "it": "Strati: Bogotá è fresca tutto l'anno, Cartagena calda e umida, la zona del caffè mite. Impermeabile, scarpe comode, costume, repellente, crema solare. Oggetti di valore a casa. Adattatore per prese americane.",
+   "en": "Layers: Bogotá is cool all year, Cartagena hot and humid, the coffee region mild. Raincoat, comfortable shoes, swimsuit, repellent, sunscreen. Leave valuables at home. An adapter for American sockets."
+  },
+  "usanze": {
+   "it": "Saluti cordiali e modi formali: «con mucho gusto» si sente ovunque. Meglio non scherzare su droga e narcotrafficanti: è un tema doloroso. Il paese si scrive Colombia, non Columbia.",
+   "en": "Warm greetings and polite manners: you will hear \"con mucho gusto\" everywhere. Do not joke about drugs or drug lords: it is a painful subject. The country is spelled Colombia, not Columbia."
+  },
+  "divieti": {
+   "it": "Vietato bere alcol nei luoghi pubblici. Pene severe per la droga. Non fotografare militari e strutture strategiche. Vietato comprare o esportare corallo, animali e reperti antichi. Il parco Tayrona vieta alcol e plastica usa e getta e chiude in alcuni periodi dell'anno.",
+   "en": "Drinking alcohol in public places is illegal. Severe drug penalties. Do not photograph the military or strategic sites. Buying or exporting coral, animals or antiquities is forbidden. Tayrona park bans alcohol and single-use plastic and closes at certain times of year."
+  },
+  "acqua": {
+   "it": "A Bogotá e Medellín si beve dal rubinetto. A Cartagena, sulla costa e nei villaggi meglio in bottiglia.",
+   "en": "You can drink tap water in Bogotá and Medellín. In Cartagena, on the coast and in villages choose bottled water."
+  },
+  "salute": {
+   "it": "Vaccinazione contro la febbre gialla consigliata per Tayrona, Amazzonia e altre zone, e a volte richiesta: parlane con il medico almeno 10 giorni prima. Dengue sulla costa. Bogotá è a 2.600 metri: il primo giorno con calma.",
+   "en": "Yellow fever vaccination is recommended for Tayrona, the Amazon and other areas, and sometimes required: talk to your doctor at least 10 days ahead. Dengue on the coast. Bogotá is at 2,600 metres: take the first day slowly."
+  },
+  "sicurezza": {
+   "it": "Serve attenzione. «No dar papaya»: non mettere in mostra telefono e gioielli. Taxi solo tramite app o hotel. Mai accettare cibo, bevande, sigarette o volantini da estranei: possono contenere scopolamina. Evitare zone rurali di confine. Controllare viaggiaresicuri.it.",
+   "en": "Take care. \"No dar papaya\": do not show off phones or jewellery. Taxis only through apps or your hotel. Never accept food, drinks, cigarettes or leaflets from strangers: they may contain scopolamine. Avoid rural border areas. Check your government's travel advice."
+  },
+  "emergenze": {
+   "it": "Polizia e ambulanza 123, vigili del fuoco 119.",
+   "en": "Police and ambulance 123, fire 119."
+  },
+  "internet": {
+   "it": "SIM Claro o eSIM. Buona copertura in città e nella zona del caffè, assente in Amazzonia e in parte del Tayrona. Il roaming europeo non vale.",
+   "en": "Claro SIM or an eSIM. Good coverage in cities and the coffee region, none in the Amazon and parts of Tayrona. EU roaming does not apply."
+  },
+  "mance": {
+   "it": "Al ristorante chiedono se includere il servizio, di solito il 10%: si può dire di sì o di no. Ai taxi non si usa. Guide: una mancia a fine visita, anche nei tour gratuiti.",
+   "en": "Restaurants ask whether to include service, usually 10%: you may say yes or no. Not customary in taxis. Guides: tip at the end, also on free tours."
+  },
+  "acquisti": {
+   "it": "Caffè in grani, smeraldi solo in gioielleria con certificato, borse wayuu, cappello vueltiao. Cambiare denaro solo in banca o in uffici autorizzati. Nei mercati si contratta poco e con garbo.",
+   "en": "Coffee beans, emeralds only from jewellers with a certificate, wayuu bags, the vueltiao hat. Change money only at banks or authorised offices. Bargain a little and politely in markets."
+  },
+  "orari": {
+   "it": "Alba verso le 6 e tramonto verso le 18 tutto l'anno. Il pranzo è il pasto principale, con il «menú del día» economico. Molti musei di Bogotá chiudono il lunedì. La domenica molte strade sono riservate alle bici.",
+   "en": "Sunrise around 6:00 and sunset around 18:00 all year. Lunch is the main meal, with a cheap \"menú del día\". Many Bogotá museums close on Mondays. On Sundays many streets are reserved for bikes."
+  },
+  "bambini": {
+   "it": "Popolo affettuoso con i bambini. Zona del caffè, Cartagena e Medellín sono le tappe più semplici. Voli interni brevi al posto di lunghe strade di montagna.",
+   "en": "People are affectionate with children. The coffee region, Cartagena and Medellín are the easiest stops. Take short domestic flights instead of long mountain roads."
+  },
+  "frasi": {
+   "it": "Buongiorno: buenos días. Grazie: gracias. Prego: con mucho gusto. Un caffè nero: un tinto. Forte!: ¡qué chévere!",
+   "en": "Good morning: buenos días. Thank you: gracias. You're welcome: con mucho gusto. A black coffee: un tinto. Great!: ¡qué chévere!"
+  },
+  "prenotare": {
+   "it": "Voli interni, Cartagena tra dicembre e gennaio, trekking della Ciudad Perdida, Caño Cristales (di solito da giugno a novembre), ingresso al Tayrona. Compilare online il modulo Check-Mig prima del volo.",
+   "en": "Domestic flights, Cartagena in December and January, the Ciudad Perdida trek, Caño Cristales (usually June to November), Tayrona entry. Fill in the Check-Mig form online before your flight."
+  },
+  "errori": {
+   "it": "Spostarsi in autobus di notte, vedere Bogotá, Medellín e Cartagena in cinque giorni, pensare che «estate» voglia dire luglio (le stagioni secche sono di solito dicembre-marzo e luglio-agosto) e fermare taxi per strada.",
+   "en": "Taking night buses, seeing Bogotá, Medellín and Cartagena in five days, thinking \"summer\" means July (the dry seasons are usually December-March and July-August), and hailing taxis in the street."
+  }
+ },
+ "CA": {
+  "valigia": {
+   "it": "Strati per ogni stagione. D'estate giacca leggera e repellente, molto utile nei parchi. D'inverno piumino, guanti, berretto e scarponi: si va facilmente sotto i −20 °C. Costume per le terme e le piscine. Adattatore per prese americane.",
+   "en": "Layers in every season. In summer a light jacket and repellent, very useful in parks. In winter a down jacket, gloves, hat and boots: it easily drops below −20 °C. A swimsuit for hot springs and pools. An adapter for American sockets."
+  },
+  "usanze": {
+   "it": "Cortesia e file ordinate. In casa ci si toglie le scarpe. In Québec si comincia in francese, anche solo con «bonjour». Rispettare i luoghi delle Prime Nazioni e chiedere prima di fotografare le cerimonie.",
+   "en": "Politeness and orderly queues. Take off your shoes in homes. In Québec start in French, even just \"bonjour\". Respect First Nations sites and ask before photographing ceremonies."
+  },
+  "divieti": {
+   "it": "Cannabis legale ma con regole diverse in ogni provincia, e mai attraverso la frontiera. Alcol dai 19 anni, 18 in Alberta, Manitoba e Québec, e di solito non per strada. Nei parchi vietato avvicinarsi agli animali e dar loro da mangiare. Carne, latticini, frutta e piante vanno dichiarati in dogana.",
+   "en": "Cannabis is legal but with different rules in each province, and never across the border. Alcohol from age 19, or 18 in Alberta, Manitoba and Québec, and usually not in the street. In parks approaching or feeding animals is forbidden. Meat, dairy, fruit and plants must be declared at customs."
+  },
+  "acqua": {
+   "it": "L'acqua del rubinetto è potabile e buona. In natura va bollita o filtrata.",
+   "en": "Tap water is safe and good. In the wild boil or filter it."
+  },
+  "salute": {
+   "it": "Nessuna vaccinazione richiesta per chi arriva dall'Italia. Cure ottime ma carissime per gli stranieri: serve un'assicurazione con massimale alto. In estate attenzione alle zecche nell'est.",
+   "en": "No vaccinations are required from Italy. Care is excellent but extremely expensive for foreigners: get insurance with a high limit. In summer watch for ticks in the east."
+  },
+  "sicurezza": {
+   "it": "Paese molto sicuro. Nei parchi restare a 100 metri da orsi e lupi e a 30 dagli altri animali, tenere il cibo chiuso e portare lo spray per gli orsi. In estate controllare gli incendi, in inverno neve e valanghe: gomme invernali obbligatorie in Québec e su molte strade delle Rockies.",
+   "en": "A very safe country. In parks stay 100 metres from bears and wolves and 30 from other animals, keep food locked away and carry bear spray. In summer check wildfires, in winter snow and avalanches: winter tyres are compulsory in Québec and on many Rockies roads."
+  },
+  "emergenze": {
+   "it": "Numero unico 911 per polizia, ambulanza e vigili del fuoco.",
+   "en": "One number: 911 for police, ambulance and fire."
+  },
+  "internet": {
+   "it": "Rete ottima in città, assente su lunghi tratti di strada e in molti parchi: scaricare le mappe. eSIM comoda, piani locali cari. Il roaming europeo non vale.",
+   "en": "Excellent network in cities, absent on long stretches of road and in many parks: download maps. eSIMs are handy, local plans expensive. EU roaming does not apply."
+  },
+  "mance": {
+   "it": "Attese: 15-20% al ristorante, 10-15% ai taxi, 1-2 dollari per bevanda o valigia. Il terminale della carta propone le percentuali.",
+   "en": "Expected: 15-20% in restaurants, 10-15% in taxis, 1-2 dollars per drink or bag. The card terminal suggests percentages."
+  },
+  "acquisti": {
+   "it": "Sciroppo d'acero, salmone affumicato, arte inuit e delle Prime Nazioni con marchio di autenticità, abbigliamento tecnico. I prezzi esposti sono senza tasse: si aggiunge dal 5 al 15%.",
+   "en": "Maple syrup, smoked salmon, Inuit and First Nations art with an authenticity label, outdoor clothing. Prices shown exclude tax: add 5 to 15%."
+  },
+  "orari": {
+   "it": "Negozi dalle 10 alle 18-21, domenica orario ridotto. Si cena presto, dalle 17:30. Sei fusi orari. Molte strutture dei parchi aprono solo da metà maggio a inizio ottobre.",
+   "en": "Shops from 10:00 to 18:00-21:00, shorter on Sundays. Dinner is early, from 17:30. Six time zones. Many park facilities open only from mid-May to early October."
+  },
+  "bambini": {
+   "it": "Paese ideale: parchi, musei interattivi, balene, laghi. In auto seggiolino obbligatorio. Per i minori che viaggiano con un solo genitore è consigliata una lettera di consenso dell'altro.",
+   "en": "An ideal country: parks, interactive museums, whales, lakes. Child seats are compulsory in cars. For minors travelling with one parent, a consent letter from the other is recommended."
+  },
+  "frasi": {
+   "it": "Inglese quasi ovunque, francese in Québec. Bonjour: buongiorno. Merci: grazie. L'addition, s'il vous plaît: il conto, per favore.",
+   "en": "English almost everywhere, French in Québec. Bonjour: hello. Merci: thank you. L'addition, s'il vous plaît: the bill, please."
+  },
+  "prenotare": {
+   "it": "Hotel e navette di Banff, Lake Louise e Jasper per l'estate molti mesi prima, treno panoramico Rocky Mountaineer, orsi polari a Churchill (ottobre-novembre), autorizzazione eTA online.",
+   "en": "Hotels and shuttles in Banff, Lake Louise and Jasper for summer many months ahead, the Rocky Mountaineer scenic train, polar bears in Churchill (October-November), the eTA online."
+  },
+  "errori": {
+   "it": "Unire est e ovest in dieci giorni, arrivare a Moraine Lake con l'auto privata (ci vanno solo navette e bus autorizzati), pensare che il treno attraversi il paese in poco tempo (servono 4-5 giorni) e guidare all'alba senza badare agli alci.",
+   "en": "Combining east and west in ten days, driving your own car to Moraine Lake (only shuttles and authorised buses may go), thinking the train crosses the country quickly (it takes 4-5 days), and driving at dawn without watching for moose."
+  }
+ },
+ "HR": {
+  "valigia": {
+   "it": "Scarpette per gli scogli, costume, cappello, crema solare e scarpe con suola che non scivola per le pietre lisce di Dubrovnik e Spalato. Una giacca leggera per la bora e per Plitvice.",
+   "en": "Water shoes for the rocks, a swimsuit, hat, sunscreen and non-slip shoes for the smooth stones of Dubrovnik and Split. A light jacket for the bora wind and for Plitvice."
+  },
+  "usanze": {
+   "it": "Ritmo tranquillo: il caffè dura a lungo. Le guerre degli anni Novanta sono un ricordo vivo: parlarne con tatto. In chiesa spalle e ginocchia coperte.",
+   "en": "A relaxed pace: coffee takes its time. The wars of the 1990s are a living memory: speak of them with tact. Cover shoulders and knees in church."
+  },
+  "divieti": {
+   "it": "Multa immediata per chi gira in città a torso nudo o in costume, per esempio a Spalato, Dubrovnik e Hvar, e per chi beve in strada o sale sui monumenti. Vietato il campeggio libero e raccogliere datteri di mare. A Plitvice non si fa il bagno.",
+   "en": "On-the-spot fines for walking in towns shirtless or in swimwear, for example in Split, Dubrovnik and Hvar, and for street drinking or climbing monuments. Wild camping and collecting date mussels are forbidden. Swimming is not allowed at Plitvice."
+  },
+  "acqua": {
+   "it": "L'acqua del rubinetto è potabile. Su alcune isole è scarsa d'estate: usarne poca.",
+   "en": "Tap water is safe. On some islands it is scarce in summer: use little."
+  },
+  "salute": {
+   "it": "Portare la tessera sanitaria europea (TEAM). Ricci di mare sugli scogli. Zecche nei boschi dell'interno, da primavera ad autunno.",
+   "en": "Bring your EHIC. Sea urchins on the rocks. Ticks in inland woods from spring to autumn."
+  },
+  "sicurezza": {
+   "it": "Paese molto sicuro. In alcune zone interne restano mine segnalate da cartelli: non lasciare i sentieri. Conti gonfiati in certi locali notturni: guardare i prezzi. D'estate possibili incendi e vento forte improvviso in mare.",
+   "en": "A very safe country. Some inland areas still have mines, marked by signs: do not leave the paths. Certain nightclubs inflate bills: check the prices. In summer there may be fires and sudden strong winds at sea."
+  },
+  "emergenze": {
+   "it": "Numero unico europeo 112. In mare 195.",
+   "en": "European emergency number 112. At sea 195."
+  },
+  "internet": {
+   "it": "Vale il roaming europeo. Buona copertura anche sulle isole. Vicino a Bosnia e Montenegro controllare a quale rete si aggancia il telefono.",
+   "en": "EU roaming applies. Good coverage on the islands too. Near Bosnia and Montenegro check which network your phone picks up."
+  },
+  "mance": {
+   "it": "Non obbligatorie: si arrotonda o si lascia il 5-10% al ristorante se si è contenti.",
+   "en": "Not compulsory: round up or leave 5-10% in restaurants if you are happy."
+  },
+  "acquisti": {
+   "it": "Lavanda di Hvar, olio e tartufi dell'Istria, vino, pizzo di Pago, formaggio di Pag. La moneta è l'euro.",
+   "en": "Hvar lavender, Istrian oil and truffles, wine, Pag lace and cheese. The currency is the euro."
+  },
+  "orari": {
+   "it": "D'estate negozi fino alle 20-21, ma la domenica molti sono chiusi. A Dubrovnik le mura si visitano meglio all'apertura o verso il tramonto, quando i crocieristi sono pochi.",
+   "en": "In summer shops open until 20:00-21:00, but many close on Sundays. In Dubrovnik visit the walls at opening time or near sunset, when there are few cruise passengers."
+  },
+  "bambini": {
+   "it": "Mare pulito e calmo, ma quasi sempre con ciottoli o scogli. Spiagge di sabbia a Lopar, sull'isola di Rab, e a Nin.",
+   "en": "Clean, calm sea, but almost always with pebbles or rocks. Sandy beaches at Lopar, on Rab island, and in Nin."
+  },
+  "frasi": {
+   "it": "Buongiorno: dobar dan. Grazie: hvala. Per favore: molim. Ciao: bok. In Istria e Dalmazia molti capiscono l'italiano.",
+   "en": "Good day: dobar dan. Thank you: hvala. Please: molim. Hi: bok. English is widely spoken."
+  },
+  "prenotare": {
+   "it": "Traghetti con auto per le isole in luglio e agosto, ingresso a orario ai laghi di Plitvice, hotel e mura di Dubrovnik.",
+   "en": "Car ferries to the islands in July and August, timed entry to the Plitvice Lakes, Dubrovnik hotels and walls."
+  },
+  "errori": {
+   "it": "Vedere tutta la costa in una settimana, arrivare al porto all'ultimo con l'auto, lasciare Dubrovnik per la metà giornata più affollata e aspettarsi spiagge di sabbia.",
+   "en": "Seeing the whole coast in one week, reaching the port at the last minute with a car, visiting Dubrovnik at the busiest time of day, and expecting sandy beaches."
+  }
+ },
+ "DE": {
+  "valigia": {
+   "it": "Strati e giacca impermeabile in ogni stagione, scarpe comode. D'inverno capi caldi per i mercatini all'aperto. Una borsa riutilizzabile per la spesa.",
+   "en": "Layers and a waterproof jacket in every season, comfortable shoes. In winter warm clothes for the outdoor markets. A reusable shopping bag."
+  },
+  "usanze": {
+   "it": "Puntualità sul serio. Si attraversa solo con il verde, soprattutto davanti ai bambini. Non camminare sulla pista ciclabile. Quando si brinda ci si guarda negli occhi. La domenica niente rumori.",
+   "en": "Punctuality matters. Cross only on green, especially in front of children. Do not walk on cycle paths. Look each other in the eye when toasting. Keep quiet on Sundays."
+  },
+  "divieti": {
+   "it": "Simboli e saluti nazisti sono reato. In molti centri le auto devono avere il bollino ambientale. Vietato portare coltelli in molte stazioni e feste. La cannabis ha regole strette e non si può portare oltre confine. Biglietto da timbrare prima di salire: multa di 60 euro.",
+   "en": "Nazi symbols and salutes are a crime. In many city centres cars need the environmental sticker. Knives are banned at many stations and festivals. Cannabis has strict rules and may not be taken across borders. Stamp your ticket before boarding: the fine is 60 euros."
+  },
+  "acqua": {
+   "it": "L'acqua del rubinetto è ottima. Al ristorante si porta quella in bottiglia, a pagamento.",
+   "en": "Tap water is excellent. Restaurants serve bottled water, which you pay for."
+  },
+  "salute": {
+   "it": "Portare la tessera sanitaria europea (TEAM). Farmacie di turno indicate sulla porta. Zecche nel sud e nei boschi: con il medico valuta la vaccinazione se fai molte escursioni.",
+   "en": "Bring your EHIC. The duty pharmacy is shown on every pharmacy door. Ticks in the south and in woods: ask your doctor about vaccination if you hike a lot."
+  },
+  "sicurezza": {
+   "it": "Paese sicuro. Borseggi nelle grandi stazioni, ai mercatini e all'Oktoberfest. In autostrada lasciare libera la corsia di sinistra e, in coda, il corridoio al centro per i soccorsi.",
+   "en": "A safe country. Pickpockets at big stations, Christmas markets and Oktoberfest. On motorways keep the left lane free and, in a traffic jam, leave the central corridor for rescue vehicles."
+  },
+  "emergenze": {
+   "it": "Ambulanza e vigili del fuoco 112, polizia 110. Medico di turno non urgente 116 117.",
+   "en": "Ambulance and fire 112, police 110. Non-urgent doctor on call 116 117."
+  },
+  "internet": {
+   "it": "Vale il roaming europeo. Buona copertura, con qualche vuoto in campagna e sui treni.",
+   "en": "EU roaming applies. Good coverage, with some gaps in the countryside and on trains."
+  },
+  "mance": {
+   "it": "Si arrotonda o si lascia il 5-10%, dicendo la cifra totale mentre si paga e non lasciandola sul tavolo.",
+   "en": "Round up or leave 5-10%, saying the total as you pay instead of leaving it on the table."
+  },
+  "acquisti": {
+   "it": "Birra, coltelli di Solingen, giocattoli in legno, decorazioni natalizie, orologi a cucù. Molti locali preferiscono i contanti. Le bottiglie hanno una cauzione che si recupera al supermercato.",
+   "en": "Beer, Solingen knives, wooden toys, Christmas decorations, cuckoo clocks. Many places prefer cash. Bottles carry a deposit you get back at the supermarket."
+  },
+  "orari": {
+   "it": "La domenica negozi e supermercati sono chiusi, tranne nelle stazioni. Si cena dalle 18. Mercatini di Natale di solito dalla fine di novembre al 23-24 dicembre.",
+   "en": "Shops and supermarkets close on Sundays, except at stations. Dinner from 18:00. Christmas markets usually run from late November to 23-24 December."
+  },
+  "bambini": {
+   "it": "Parchi divertimento, musei tecnici, castelli e parchi gioco ottimi. In auto seggiolino fino a 12 anni o 150 cm. Sui treni i bambini viaggiano spesso gratis con un genitore.",
+   "en": "Theme parks, science museums, castles and excellent playgrounds. Car seats up to age 12 or 150 cm. Children often travel free on trains with a parent."
+  },
+  "frasi": {
+   "it": "Buongiorno: guten Tag. Grazie: danke. Per favore: bitte. Il conto, per favore: die Rechnung, bitte.",
+   "en": "Good day: guten Tag. Thank you: danke. Please: bitte. The bill, please: die Rechnung, bitte."
+  },
+  "prenotare": {
+   "it": "Castello di Neuschwanstein, hotel per l'Oktoberfest (da metà settembre a inizio ottobre) con quasi un anno di anticipo, mercatini di Natale nei fine settimana, cupola del Reichstag, gratuita ma su prenotazione.",
+   "en": "Neuschwanstein Castle, hotels for Oktoberfest (mid-September to early October) almost a year ahead, Christmas markets at weekends, the Reichstag dome, which is free but needs booking."
+  },
+  "errori": {
+   "it": "Arrivare di domenica senza aver fatto la spesa, girare con sole carte, contare su coincidenze strette in treno e pensare che tutte le autostrade siano senza limiti.",
+   "en": "Arriving on a Sunday without food, carrying only cards, relying on tight train connections, and thinking all motorways have no speed limit."
+  }
+ },
+ "AT": {
+  "valigia": {
+   "it": "Strati, scarponcini, giacca impermeabile e costume per laghi e terme. D'inverno abiti da neve. Un vestito elegante se si va all'opera o a un ballo.",
+   "en": "Layers, hiking boots, a waterproof jacket and a swimsuit for lakes and spas. Snow clothes in winter. Something smart for the opera or a ball."
+  },
+  "usanze": {
+   "it": "Si saluta entrando nei negozi e nei rifugi: «Grüß Gott». Sui titoli e le buone maniere si tiene molto. Nei caffè di Vienna si può restare ore con una sola consumazione. Nelle saune di solito si entra senza costume.",
+   "en": "Greet people in shops and mountain huts: \"Grüß Gott\". Titles and manners matter. In Viennese cafés you can stay for hours with one order. Saunas are usually without swimsuits."
+  },
+  "divieti": {
+   "it": "In autostrada serve il contrassegno, anche digitale: chi non ce l'ha paga una multa. Coprirsi il volto in pubblico è vietato, con multe fino a 150 €. Gomme invernali obbligatorie con neve o ghiaccio da novembre a metà aprile. Biglietti dei mezzi da timbrare. Simboli nazisti vietati.",
+   "en": "Motorways need a vignette, digital or on the windscreen, or you pay a fine. Covering your face in public is illegal, with fines of up to €150. Winter tyres are compulsory with snow or ice from November to mid-April. Stamp public transport tickets. Nazi symbols are banned."
+  },
+  "acqua": {
+   "it": "L'acqua del rubinetto è ottima: a Vienna arriva dalle Alpi.",
+   "en": "Tap water is excellent: Vienna's comes from the Alps."
+  },
+  "salute": {
+   "it": "Portare la tessera sanitaria europea (TEAM). Il soccorso in elicottero sulle piste spesso non è coperto: serve un'assicurazione. Zecche nei boschi: con il medico valuta la vaccinazione.",
+   "en": "Bring your EHIC. Helicopter rescue on the slopes is often not covered: get insurance. Ticks in the woods: ask your doctor about vaccination."
+  },
+  "sicurezza": {
+   "it": "Paese molto sicuro. Borseggi nelle stazioni e ai mercatini di Vienna. In montagna controllare meteo e bollettino valanghe e non uscire dalle piste senza guida.",
+   "en": "A very safe country. Pickpockets at stations and Christmas markets in Vienna. In the mountains check the weather and avalanche report, and do not leave the slopes without a guide."
+  },
+  "emergenze": {
+   "it": "Numero unico europeo 112. Ambulanza 144, polizia 133, vigili del fuoco 122, soccorso alpino 140.",
+   "en": "European emergency number 112. Ambulance 144, police 133, fire 122, mountain rescue 140."
+  },
+  "internet": {
+   "it": "Vale il roaming europeo. Copertura buona anche in molte valli.",
+   "en": "EU roaming applies. Coverage is good even in many valleys."
+  },
+  "mance": {
+   "it": "Si arrotonda o si lascia il 5-10%, dicendo la cifra al cameriere quando si paga.",
+   "en": "Round up or leave 5-10%, telling the waiter the amount when you pay."
+  },
+  "acquisti": {
+   "it": "Palle di Mozart, torta Sacher, cristalli, abiti in loden, vino. Tenere un po' di contanti per rifugi e piccoli locali.",
+   "en": "Mozart chocolates, Sachertorte, crystal, loden clothing, wine. Keep some cash for huts and small places."
+  },
+  "orari": {
+   "it": "Domenica e festivi negozi chiusi. Nei paesi molti ristoranti hanno un giorno di riposo e fuori stagione chiudono per settimane. Mercatini da metà novembre a fine dicembre circa.",
+   "en": "Shops close on Sundays and public holidays. In villages many restaurants have a rest day and close for weeks out of season. Christmas markets run from about mid-November to late December."
+  },
+  "bambini": {
+   "it": "Sentieri a tema, laghi balneabili, scuole di sci per i piccoli, zoo di Schönbrunn. Le tessere turistiche regionali includono spesso funivie e musei.",
+   "en": "Themed trails, swimming lakes, ski schools for little ones, Schönbrunn zoo. Regional guest cards often include cable cars and museums."
+  },
+  "frasi": {
+   "it": "Buongiorno: Grüß Gott. Ciao: servus. Grazie: danke. Il conto, per favore: zahlen, bitte.",
+   "en": "Good day: Grüß Gott. Hi: servus. Thank you: danke. The bill, please: zahlen, bitte."
+  },
+  "prenotare": {
+   "it": "Schönbrunn con orario, Opera di Vienna e Concerto di Capodanno, festival di Salisburgo (luglio-agosto), settimane bianche a Natale e Carnevale.",
+   "en": "Timed entry to Schönbrunn, the Vienna Opera and New Year's Concert, the Salzburg Festival (July-August), ski weeks at Christmas and in February."
+  },
+  "errori": {
+   "it": "Fermarsi a Hallstatt a mezzogiorno in agosto, entrare in autostrada senza contrassegno, salire in quota con scarpe da città e trovarsi senza cena la domenica sera in un paesino.",
+   "en": "Visiting Hallstatt at midday in August, entering the motorway without a vignette, going up the mountains in city shoes, and finding no dinner on a Sunday evening in a village."
+  }
+ },
+ "CH": {
+  "valigia": {
+   "it": "Strati e giacca impermeabile anche d'estate, scarponcini, occhiali e crema solare per l'alta quota. Le prese sono di tipo J: la spina sottile a due poli entra, le altre richiedono un adattatore.",
+   "en": "Layers and a waterproof jacket even in summer, hiking boots, sunglasses and sunscreen for high altitude. Sockets are type J: thin two-pin plugs fit, others need an adapter."
+  },
+  "usanze": {
+   "it": "Puntualità e silenzio, soprattutto la sera e la domenica. Si saluta entrando nei negozi e sui sentieri. Si separano con cura i rifiuti: fuori posto si rischia una multa.",
+   "en": "Punctuality and quiet, especially in the evening and on Sundays. Greet people in shops and on trails. Rubbish is carefully sorted: putting it in the wrong place can mean a fine."
+  },
+  "divieti": {
+   "it": "In autostrada serve il contrassegno annuale, senza si paga una multa. Coprirsi il volto in pubblico è vietato. Multe per velocità molto alte. Limiti alla dogana su carne, formaggi e vino. Senza biglietto sui mezzi si paga subito.",
+   "en": "Motorways need the annual vignette, or you pay a fine. Covering your face in public is illegal. Speeding fines are very high. Customs limits apply to meat, cheese and wine. Travelling without a ticket means paying a fine at once."
+  },
+  "acqua": {
+   "it": "L'acqua del rubinetto e delle fontane è ottima, tranne dove c'è scritto «non potabile».",
+   "en": "Tap and fountain water is excellent, except where marked as not drinkable."
+  },
+  "salute": {
+   "it": "Portare la tessera sanitaria europea (TEAM), valida anche qui, ma con una parte da pagare. Il soccorso in montagna non è compreso: serve un'assicurazione. Oltre i 3.000 metri salire con calma, per esempio allo Jungfraujoch.",
+   "en": "Bring your EHIC, which is valid here, though you pay part of the cost. Mountain rescue is not included: get insurance. Above 3,000 metres, as at Jungfraujoch, take it slowly."
+  },
+  "sicurezza": {
+   "it": "Paese molto sicuro. Attenzione ai furti di bagagli sui treni da e per l'aeroporto di Ginevra. In montagna controllare meteo, frane e valanghe, e restare sui sentieri segnati.",
+   "en": "A very safe country. Watch your luggage on trains to and from Geneva airport. In the mountains check weather, rockfall and avalanche risk, and stay on marked trails."
+  },
+  "emergenze": {
+   "it": "Numero unico 112. Polizia 117, vigili del fuoco 118, ambulanza 144, soccorso aereo Rega 1414.",
+   "en": "One number: 112. Police 117, fire 118, ambulance 144, Rega air rescue 1414."
+  },
+  "internet": {
+   "it": "La Svizzera non è nell'Unione europea: il roaming può costare molto. Controllare il proprio piano o usare una eSIM. Copertura ottima anche in quota.",
+   "en": "Switzerland is not in the EU: roaming can be costly. Check your plan or use an eSIM. Coverage is excellent even at altitude."
+  },
+  "mance": {
+   "it": "Servizio incluso per legge. Si arrotonda se si è contenti.",
+   "en": "Service is included by law. Round up if you are happy."
+  },
+  "acquisti": {
+   "it": "Cioccolato, formaggi, coltellini (solo nel bagaglio da stiva), orologi. La moneta è il franco: gli euro sono accettati in molti posti ma con un cambio sfavorevole. Per risparmiare, i supermercati Migros e Coop.",
+   "en": "Chocolate, cheese, pocket knives (checked luggage only), watches. The currency is the franc: many places take euros but at a poor rate. To save money use Migros and Coop supermarkets."
+  },
+  "orari": {
+   "it": "Negozi chiusi la domenica, tranne nelle stazioni. Cucine spesso chiuse dalle 14 alle 18. Gli impianti di montagna si fermano per manutenzione in aprile-maggio e novembre.",
+   "en": "Shops close on Sundays, except at stations. Kitchens often close from 14:00 to 18:00. Mountain lifts stop for maintenance in April-May and November."
+  },
+  "bambini": {
+   "it": "Con la Family Card i figli sotto i 16 anni viaggiano gratis con un genitore che ha lo Swiss Travel Pass. Sentieri con giochi, battelli e trenini.",
+   "en": "With the Family Card, children under 16 travel free with a parent holding a Swiss Travel Pass. Play trails, boats and little trains."
+  },
+  "frasi": {
+   "it": "Quattro lingue: grüezi (tedesco), bonjour (francese), buongiorno (italiano), allegra (romancio). Grazie in svizzero tedesco: merci.",
+   "en": "Four languages: grüezi (German), bonjour (French), buongiorno (Italian), allegra (Romansh). Thank you in Swiss German: merci."
+  },
+  "prenotare": {
+   "it": "Posti sul Bernina Express e sul Glacier Express (obbligatori oltre al biglietto), Jungfraujoch in estate, hotel a Zermatt e St. Moritz in alta stagione. Valutare Swiss Travel Pass o tessera metà prezzo.",
+   "en": "Seats on the Bernina Express and Glacier Express (compulsory on top of the ticket), Jungfraujoch in summer, hotels in Zermatt and St. Moritz in high season. Consider the Swiss Travel Pass or the Half Fare Card."
+  },
+  "errori": {
+   "it": "Andare a Zermatt in auto (ci si ferma a Täsch), salire in vetta senza guardare la webcam, sottovalutare i prezzi dei ristoranti e pagare ogni treno a tariffa piena.",
+   "en": "Driving to Zermatt (you must stop at Täsch), going up a peak without checking the webcam, underestimating restaurant prices, and paying full fare for every train."
+  }
+ },
+ "NL": {
+  "valigia": {
+   "it": "Giacca antivento e impermeabile tutto l'anno, scarpe comode, strati. L'ombrello serve poco con il vento.",
+   "en": "A windproof, waterproof jacket all year, comfortable shoes, layers. Umbrellas are of little use in the wind."
+  },
+  "usanze": {
+   "it": "Modi diretti ma cordiali. Mai camminare o fermarsi sulla pista ciclabile. Le persone nelle vetrine del quartiere a luci rosse non si fotografano. Si divide il conto senza imbarazzo.",
+   "en": "People are direct but friendly. Never walk or stop on the cycle path. Do not photograph people in the windows of the red light district. Splitting the bill is normal."
+  },
+  "divieti": {
+   "it": "Dai 14 anni bisogna avere con sé un documento: multa per chi non ce l'ha. La cannabis si tollera solo nei locali autorizzati; ad Amsterdam è vietato fumarla in parte del centro. Vietato bere alcol in molte strade, fare il bagno nei canali e usare il telefono in bici.",
+   "en": "From age 14 you must carry ID, or risk a fine. Cannabis is tolerated only in licensed premises; in Amsterdam smoking it is banned in part of the centre. Street drinking is banned in many areas, as are swimming in the canals and using your phone while cycling."
+  },
+  "acqua": {
+   "it": "L'acqua del rubinetto è ottima. Fontanelle in molte città.",
+   "en": "Tap water is excellent. Many cities have fountains."
+  },
+  "salute": {
+   "it": "Portare la tessera sanitaria europea (TEAM). Per problemi non urgenti si va dal medico di base, non al pronto soccorso.",
+   "en": "Bring your EHIC. For non-urgent problems people see a family doctor, not the emergency department."
+  },
+  "sicurezza": {
+   "it": "Paese sicuro. Borseggi ad Amsterdam in stazione, sui tram e nel quartiere a luci rosse. Finti poliziotti che chiedono contanti o carte: rifiutare. Guardare sempre le bici prima di attraversare. Non comprare nulla da spacciatori per strada.",
+   "en": "A safe country. Pickpockets in Amsterdam at the station, on trams and in the red light district. Fake police ask for cash or cards: refuse. Always look for bikes before crossing. Never buy anything from street dealers."
+  },
+  "emergenze": {
+   "it": "Numero unico europeo 112. Polizia non urgente 0900 8844.",
+   "en": "European emergency number 112. Non-urgent police 0900 8844."
+  },
+  "internet": {
+   "it": "Vale il roaming europeo. Copertura ottima e Wi-Fi quasi ovunque, treni compresi.",
+   "en": "EU roaming applies. Excellent coverage and Wi-Fi almost everywhere, trains included."
+  },
+  "mance": {
+   "it": "Non obbligatorie: si arrotonda o si lascia il 5-10% per un buon servizio.",
+   "en": "Not compulsory: round up or leave 5-10% for good service."
+  },
+  "acquisti": {
+   "it": "Formaggi, stroopwafel, ceramica di Delft, bulbi di tulipano con certificato. Alcuni supermercati e locali non accettano contanti, altri non accettano carte di credito: tenere anche una carta di debito.",
+   "en": "Cheese, stroopwafels, Delft pottery, tulip bulbs with a certificate. Some supermarkets and cafés refuse cash, others refuse credit cards: carry a debit card too."
+  },
+  "orari": {
+   "it": "Si pranza leggero e si cena presto, dalle 18. Negozi aperti anche la domenica in città, spesso solo dal mezzogiorno. Il 27 aprile, Giorno del Re, Amsterdam è una festa in strada: trasporti e hotel pieni.",
+   "en": "Lunch is light and dinner early, from 18:00. City shops also open on Sundays, often only from midday. On 27 April, King's Day, Amsterdam is one big street party: transport and hotels are full."
+  },
+  "bambini": {
+   "it": "Tante bici con cassone, musei interattivi come NEMO, parchi come Efteling. I musei sono spesso gratuiti fino a 18 anni.",
+   "en": "Plenty of cargo bikes, interactive museums such as NEMO, parks such as Efteling. Museums are often free up to age 18."
+  },
+  "frasi": {
+   "it": "Ciao: hallo. Grazie: dank je wel. Per favore: alstublieft. Quasi tutti parlano inglese.",
+   "en": "Hello: hallo. Thank you: dank je wel. Please: alstublieft. Almost everyone speaks English."
+  },
+  "prenotare": {
+   "it": "Casa di Anna Frank: i biglietti escono online circa sei settimane prima e finiscono subito. Museo Van Gogh e Rijksmuseum con orario. Keukenhof, aperto solo da fine marzo a metà maggio circa.",
+   "en": "Anne Frank House: tickets go online about six weeks ahead and sell out at once. Timed entry for the Van Gogh Museum and Rijksmuseum. Keukenhof, open only from about late March to mid-May."
+  },
+  "errori": {
+   "it": "Presentarsi alla Casa di Anna Frank senza biglietto, aspettarsi i tulipani a giugno, girare Amsterdam in auto e noleggiare una bici in centro senza averla mai usata nel traffico.",
+   "en": "Turning up at the Anne Frank House without a ticket, expecting tulips in June, driving around Amsterdam, and hiring a bike in the centre without experience in traffic."
+  }
+ },
+ "IE": {
+  "valigia": {
+   "it": "Giacca impermeabile e strati in ogni stagione, scarpe che tengano l'acqua. L'ombrello serve poco sulla costa. Adattatore inglese (tipo G).",
+   "en": "A waterproof jacket and layers in every season, waterproof shoes. Umbrellas are of little use on the coast. A UK-style adapter (type G)."
+  },
+  "usanze": {
+   "it": "Al pub si ordina al banco e si offre a turno un giro a testa. Conversazione e battute sono la regola. In strada in campagna gli automobilisti si salutano alzando un dito dal volante. Non chiamarla Gran Bretagna.",
+   "en": "In pubs order at the bar and take turns buying a round. Chatting and joking are the rule. On country roads drivers greet each other by lifting a finger from the wheel. Do not call it Britain."
+  },
+  "divieti": {
+   "it": "Vietato fumare nei locali chiusi e nei luoghi di lavoro. Bere alcol in strada è vietato in molte città. Pene severe per la droga. Molti prati e sentieri sono privati: chiudere i cancelli e tenere lontani i cani dalle pecore.",
+   "en": "Smoking is banned indoors and in workplaces. Street drinking is banned in many towns. Severe drug penalties. Many fields and paths are private: close the gates and keep dogs away from sheep."
+  },
+  "acqua": {
+   "it": "L'acqua del rubinetto è potabile; in qualche zona rurale possono esserci avvisi temporanei di bollirla.",
+   "en": "Tap water is safe; some rural areas may have temporary notices to boil it."
+  },
+  "salute": {
+   "it": "Portare la tessera sanitaria europea (TEAM). Le visite dal medico possono essere a pagamento: utile un'assicurazione.",
+   "en": "Bring your EHIC. Doctor's visits may be charged: insurance is useful."
+  },
+  "sicurezza": {
+   "it": "Paese molto sicuro; a Dublino attenzione a borse e telefoni. Si guida a sinistra su strade strette: noleggiare un'auto piccola. Alle scogliere restare dietro le protezioni, il vento è forte.",
+   "en": "A very safe country; in Dublin watch your bag and phone. Drive on the left on narrow roads: hire a small car. At the cliffs stay behind the barriers, as the wind is strong."
+  },
+  "emergenze": {
+   "it": "Numero 112 oppure 999 per tutti i soccorsi, guardia costiera compresa.",
+   "en": "Call 112 or 999 for all services, coastguard included."
+  },
+  "internet": {
+   "it": "Vale il roaming europeo. Attenzione vicino all'Irlanda del Nord: il telefono può agganciare una rete britannica.",
+   "en": "EU roaming applies. Be careful near Northern Ireland: your phone may pick up a UK network."
+  },
+  "mance": {
+   "it": "Al ristorante il 10-12% se il servizio non è incluso. Al pub non si usa.",
+   "en": "In restaurants 10-12% if service is not included. Not customary in pubs."
+  },
+  "acquisti": {
+   "it": "Maglioni delle Aran, tweed del Donegal, whiskey, cristalli, musica tradizionale. Euro in Irlanda, sterline in Irlanda del Nord.",
+   "en": "Aran jumpers, Donegal tweed, whiskey, crystal, traditional music. Euros in Ireland, pounds in Northern Ireland."
+  },
+  "orari": {
+   "it": "I pub servono cibo di solito fino alle 21. Bar fino alle 23:30-00:30. Fuori dalle città molti siti riducono gli orari da novembre a marzo. A Natale tutto chiuso.",
+   "en": "Pubs usually serve food until 21:00. Bars open until 23:30-00:30. Outside cities many sites shorten their hours from November to March. Everything closes at Christmas."
+  },
+  "bambini": {
+   "it": "I bambini possono stare nei pub di giorno, di solito fino alle 21. Fattorie, castelli e spiagge ampie. Mare freddo: muta per i piccoli.",
+   "en": "Children may stay in pubs by day, usually until 21:00. Farms, castles and wide beaches. The sea is cold: bring wetsuits for little ones."
+  },
+  "frasi": {
+   "it": "Si parla inglese. In irlandese: buongiorno, dia dhuit; grazie, go raibh maith agat; salute!, sláinte!",
+   "en": "English is spoken. In Irish: hello, dia dhuit; thank you, go raibh maith agat; cheers!, sláinte!"
+  },
+  "prenotare": {
+   "it": "Auto con cambio automatico, isole Skellig (solo da maggio a settembre, posti pochissimi), Newgrange, Guinness Storehouse e Libro di Kells con orario, hotel a Dublino per San Patrizio.",
+   "en": "An automatic car, the Skellig islands (May to September only, very few places), Newgrange, timed entry for the Guinness Storehouse and Book of Kells, Dublin hotels for St Patrick's Day."
+  },
+  "errori": {
+   "it": "Fare il giro dell'isola in cinque giorni, dimenticare di pagare online il pedaggio M50 intorno a Dublino, attraversare in Irlanda del Nord senza verificare documenti e copertura dell'auto.",
+   "en": "Touring the whole island in five days, forgetting to pay the M50 toll around Dublin online, and crossing into Northern Ireland without checking documents and car cover."
+  }
+ },
+ "CZ": {
+  "valigia": {
+   "it": "Scarpe comode per il selciato di Praga, strati, giacca impermeabile. Inverni freddi: berretto e guanti per i mercatini. Costume per le terme di Karlovy Vary.",
+   "en": "Comfortable shoes for Prague's cobbles, layers, a waterproof jacket. Winters are cold: hat and gloves for the markets. A swimsuit for the Karlovy Vary spas."
+  },
+  "usanze": {
+   "it": "Si saluta entrando e uscendo dai negozi. A tavola si aspetta il brindisi guardandosi negli occhi. In casa ci si toglie le scarpe. I cechi preferiscono dire Europa centrale, non dell'est.",
+   "en": "Greet people when entering and leaving shops. At the table wait for the toast and look each other in the eye. Take off your shoes in homes. Czechs say Central Europe, not Eastern."
+  },
+  "divieti": {
+   "it": "Il biglietto dei mezzi va timbrato: a Praga la multa è di 1.200 corone sul posto, fino a 2.000 dopo. Tolleranza zero per alcol alla guida. In molte vie del centro di Praga non si beve alcol per strada. Multa anche per chi attraversa con il rosso. In autostrada serve il contrassegno elettronico.",
+   "en": "Stamp your public transport ticket: in Prague the fine is 1,200 koruna on the spot, up to 2,000 later. Zero tolerance for drink-driving. Street drinking is banned in many streets of central Prague. Crossing on red also brings a fine. Motorways need an electronic vignette."
+  },
+  "acqua": {
+   "it": "L'acqua del rubinetto è potabile. Al ristorante costa spesso più della birra.",
+   "en": "Tap water is safe. In restaurants water often costs more than beer."
+  },
+  "salute": {
+   "it": "Portare la tessera sanitaria europea (TEAM). Zecche nei boschi: con il medico valuta la vaccinazione se fai escursioni.",
+   "en": "Bring your EHIC. Ticks in the woods: ask your doctor about vaccination if you hike."
+  },
+  "sicurezza": {
+   "it": "Paese sicuro. Borseggi sul Ponte Carlo e sul tram 22. Non cambiare soldi per strada né con chi si avvicina: si ricevono banconote false o fuori corso. Taxi con le app. Finti poliziotti chiedono di vedere il denaro: rifiutare.",
+   "en": "A safe country. Pickpockets on Charles Bridge and tram 22. Never change money in the street or with people who approach you: you get fake or withdrawn notes. Use taxi apps. Fake police ask to see your money: refuse."
+  },
+  "emergenze": {
+   "it": "Numero unico europeo 112. Ambulanza 155, polizia 158, vigili del fuoco 150.",
+   "en": "European emergency number 112. Ambulance 155, police 158, fire 150."
+  },
+  "internet": {
+   "it": "Vale il roaming europeo. Copertura ottima, Wi-Fi diffuso.",
+   "en": "EU roaming applies. Excellent coverage and plenty of Wi-Fi."
+  },
+  "mance": {
+   "it": "Circa il 10% al ristorante, dicendo il totale mentre si paga. Controllare che il servizio non sia già nel conto.",
+   "en": "About 10% in restaurants, saying the total as you pay. Check that service is not already on the bill."
+  },
+  "acquisti": {
+   "it": "Cristallo di Boemia, granati con certificato, marionette, birra, cosmetici alla birra. La moneta è la corona: chi accetta euro applica un cambio svantaggioso. Agli sportelli rifiutare la conversione automatica in euro.",
+   "en": "Bohemian crystal, garnets with a certificate, puppets, beer, beer cosmetics. The currency is the koruna: places taking euros use a poor rate. At ATMs refuse the automatic conversion into euros."
+  },
+  "orari": {
+   "it": "Pranzo dalle 11:30, cena dalle 18. Cucine spesso chiuse alle 22. Molti castelli fuori Praga chiudono il lunedì e da novembre a marzo.",
+   "en": "Lunch from 11:30, dinner from 18:00. Kitchens often close at 22:00. Many castles outside Prague close on Mondays and from November to March."
+  },
+  "bambini": {
+   "it": "Zoo di Praga, funicolare di Petřín, giri in battello e marionette. Il selciato mette alla prova i passeggini.",
+   "en": "Prague Zoo, the Petřín funicular, boat trips and puppets. The cobbles are hard on pushchairs."
+  },
+  "frasi": {
+   "it": "Buongiorno: dobrý den. Grazie: děkuji. Ciao: ahoj. Per favore: prosím. Salute!: na zdraví!",
+   "en": "Good day: dobrý den. Thank you: děkuji. Hi: ahoj. Please: prosím. Cheers!: na zdraví!"
+  },
+  "prenotare": {
+   "it": "Castello di Praga e quartiere ebraico, posti sui treni internazionali, hotel per i mercatini di dicembre e per la Primavera di Praga (maggio-giugno).",
+   "en": "Prague Castle and the Jewish Quarter, seats on international trains, hotels for the December markets and the Prague Spring festival (May-June)."
+  },
+  "errori": {
+   "it": "Vedere solo Praga in mezza giornata, mangiare in piazza della Città Vecchia senza guardare i prezzi, cambiare soldi in aeroporto e saltare Český Krumlov.",
+   "en": "Seeing only Prague in half a day, eating in Old Town Square without checking prices, changing money at the airport, and skipping Český Krumlov."
+  }
+ },
+ "HU": {
+  "valigia": {
+   "it": "Costume, ciabatte e cuffia per le terme, scarpe comode, strati. Inverni freddi, estati calde. Un capo elegante per l'Opera.",
+   "en": "Swimsuit, flip-flops and cap for the baths, comfortable shoes, layers. Cold winters, hot summers. Something smart for the Opera."
+  },
+  "usanze": {
+   "it": "Il cognome viene prima del nome. A tavola ci si augura «jó étvágyat» prima di mangiare. Tradizione vuole che non si brindi facendo toccare i bicchieri di birra, anche se oggi molti lo fanno.",
+   "en": "The surname comes before the first name. At the table people say \"jó étvágyat\" before eating. By tradition beer glasses are not clinked, though many now do it."
+  },
+  "divieti": {
+   "it": "Tolleranza zero: nemmeno un bicchiere prima di guidare. Biglietti da timbrare all'ingresso della metro e appena saliti su bus e tram: i controlli sono frequenti. In molte zone non si beve per strada. In autostrada serve il contrassegno elettronico. Pene severe per la droga.",
+   "en": "Zero tolerance: not even one drink before driving. Stamp tickets at the metro entrance and right after boarding buses and trams: checks are frequent. Street drinking is banned in many areas. Motorways need an e-vignette. Severe drug penalties."
+  },
+  "acqua": {
+   "it": "L'acqua del rubinetto è potabile.",
+   "en": "Tap water is safe."
+  },
+  "salute": {
+   "it": "Portare la tessera sanitaria europea (TEAM). Alle terme non restare troppo a lungo nell'acqua calda, soprattutto con problemi di cuore. Zecche nei boschi.",
+   "en": "Bring your EHIC. At the baths do not stay too long in hot water, especially with heart problems. Ticks in the woods."
+  },
+  "sicurezza": {
+   "it": "Paese sicuro. A Budapest attenzione ai locali dove si viene invitati da sconosciuti: conti enormi. Taxi solo tramite app o telefono. Cambiare soldi in banca, mai per strada. Non lasciare il bicchiere incustodito.",
+   "en": "A safe country. In Budapest beware of bars where strangers invite you: bills are huge. Taxis only by app or phone. Change money at banks, never in the street. Never leave your drink unattended."
+  },
+  "emergenze": {
+   "it": "Numero unico europeo 112. Ambulanza 104, polizia 107, vigili del fuoco 105.",
+   "en": "European emergency number 112. Ambulance 104, police 107, fire 105."
+  },
+  "internet": {
+   "it": "Vale il roaming europeo. Copertura ottima, Wi-Fi in quasi tutti i locali.",
+   "en": "EU roaming applies. Excellent coverage, Wi-Fi in almost every café."
+  },
+  "mance": {
+   "it": "Circa il 10%. Spesso il servizio, 10-15%, è già sul conto: controllare la voce «szervizdíj».",
+   "en": "About 10%. Service of 10-15% is often already on the bill: look for \"szervizdíj\"."
+  },
+  "acquisti": {
+   "it": "Paprika, vino Tokaj, porcellana di Herend, ricami, palinka. La moneta è il fiorino: conviene pagare con la carta in fiorini e non in euro.",
+   "en": "Paprika, Tokaj wine, Herend porcelain, embroidery, pálinka. The currency is the forint: pay by card in forints, not in euros."
+  },
+  "orari": {
+   "it": "Si cena dalle 18-19. Mercato centrale di Budapest chiuso la domenica. Molti musei chiudono il lunedì. Il 20 agosto è festa nazionale, con fuochi sul Danubio.",
+   "en": "Dinner from 18:00-19:00. Budapest's Central Market closes on Sundays. Many museums close on Mondays. 20 August is the national holiday, with fireworks over the Danube."
+  },
+  "bambini": {
+   "it": "Parchi giochi, zoo, ferrovia dei bambini sulle colline di Buda. A Budapest le terme Széchenyi, Rudas e Lukács non ammettono sotto i 14 anni; per le famiglie ci sono Palatinus e Paskál. Il lago Balaton è basso e caldo.",
+   "en": "Playgrounds, the zoo, the Children's Railway in the Buda hills. In Budapest the Széchenyi, Rudas and Lukács baths do not admit under-14s; families can go to Palatinus and Paskál. Lake Balaton is shallow and warm."
+  },
+  "frasi": {
+   "it": "Buongiorno: jó napot. Grazie: köszönöm. Ciao: szia. Salute!: egészségedre!",
+   "en": "Good day: jó napot. Thank you: köszönöm. Hi: szia. Cheers!: egészségedre!"
+  },
+  "prenotare": {
+   "it": "Parlamento di Budapest con visita guidata, terme nei fine settimana, crociera sul Danubio al tramonto, hotel per il Gran Premio (luglio) e lo Sziget Festival (agosto).",
+   "en": "The Budapest Parliament guided tour, the baths at weekends, a sunset Danube cruise, hotels for the Grand Prix (July) and Sziget Festival (August)."
+  },
+  "errori": {
+   "it": "Cambiare euro in aeroporto, salire sulla metro senza timbrare, seguire un invito in un bar vicino a Váci utca e dedicare a Budapest un solo giorno.",
+   "en": "Changing euros at the airport, boarding the metro without stamping, following an invitation to a bar near Váci utca, and giving Budapest only one day."
+  }
+ },
+ "DK": {
+  "valigia": {
+   "it": "Giacca antivento e impermeabile tutto l'anno, strati, scarpe comode per pedalare. Costume per i bagni del porto di Copenaghen.",
+   "en": "A windproof, waterproof jacket all year, layers, comfortable shoes for cycling. A swimsuit for Copenhagen's harbour baths."
+  },
+  "usanze": {
+   "it": "Modi semplici e informali. In bici si segnala con la mano prima di girare o fermarsi e si tiene la destra. Si aspetta il verde a piedi. «Hygge» è il piacere di stare insieme senza fretta.",
+   "en": "Simple, informal manners. When cycling signal by hand before turning or stopping and keep right. Pedestrians wait for green. \"Hygge\" is the pleasure of being together without hurry."
+  },
+  "divieti": {
+   "it": "Coprirsi il volto in pubblico è vietato, multa di 1.000 corone. Pene severe per la droga, cannabis compresa, anche a Christiania. Regole strette sui coltelli: lasciarli a casa. Monopattino e bici dopo aver bevuto: multa.",
+   "en": "Covering your face in public is illegal, with a 1,000-krone fine. Severe drug penalties, cannabis included, even in Christiania. Strict knife rules: leave them at home. Riding a scooter or bike after drinking brings a fine."
+  },
+  "acqua": {
+   "it": "L'acqua del rubinetto è ottima.",
+   "en": "Tap water is excellent."
+  },
+  "salute": {
+   "it": "Portare la tessera sanitaria europea (TEAM). In Groenlandia e alle Fær Øer servono coperture diverse: verificare e fare un'assicurazione con trasferimento.",
+   "en": "Bring your EHIC. Greenland and the Faroe Islands have different cover: check, and get insurance with evacuation."
+  },
+  "sicurezza": {
+   "it": "Paese molto sicuro. Borseggi a Copenaghen in stazione, sullo Strøget e a Nyhavn. Guardare a destra e a sinistra prima di attraversare la pista ciclabile. Sulle spiagge della costa ovest correnti forti.",
+   "en": "A very safe country. Pickpockets in Copenhagen at the station, on Strøget and in Nyhavn. Look both ways before crossing the cycle path. Strong currents on west coast beaches."
+  },
+  "emergenze": {
+   "it": "Numero unico europeo 112. Polizia non urgente 114.",
+   "en": "European emergency number 112. Non-urgent police 114."
+  },
+  "internet": {
+   "it": "Vale il roaming europeo in Danimarca. Fær Øer e Groenlandia sono escluse: controllare i costi prima di partire.",
+   "en": "EU roaming applies in Denmark. The Faroe Islands and Greenland are excluded: check the costs before leaving."
+  },
+  "mance": {
+   "it": "Il servizio è incluso. Si arrotonda solo se si vuole.",
+   "en": "Service is included. Round up only if you wish."
+  },
+  "acquisti": {
+   "it": "Design, porcellana Royal Copenhagen, LEGO, ambra, liquirizia. La moneta è la corona; si paga con la carta quasi ovunque e alcuni locali non prendono contanti.",
+   "en": "Design, Royal Copenhagen porcelain, LEGO, amber, liquorice. The currency is the krone; cards work almost everywhere and some places refuse cash."
+  },
+  "orari": {
+   "it": "Si cena presto, dalle 18. Molti negozi chiudono alle 18 e la domenica hanno orari ridotti. A giugno fa buio dopo le 22, a dicembre già alle 15:30-16.",
+   "en": "Dinner is early, from 18:00. Many shops close at 18:00 and have shorter Sunday hours. In June it gets dark after 22:00, in December by 15:30-16:00."
+  },
+  "bambini": {
+   "it": "Paese perfetto per i bambini: LEGOLAND a Billund, Tivoli, parchi gioco, bici con cassone. Musei spesso gratuiti fino a 18 anni.",
+   "en": "A perfect country for children: LEGOLAND in Billund, Tivoli, playgrounds, cargo bikes. Museums are often free up to age 18."
+  },
+  "frasi": {
+   "it": "Ciao: hej. Grazie: tak. Buongiorno: godmorgen. Arrivederci: farvel. Quasi tutti parlano inglese.",
+   "en": "Hello: hej. Thank you: tak. Good morning: godmorgen. Goodbye: farvel. Almost everyone speaks English."
+  },
+  "prenotare": {
+   "it": "LEGOLAND e il suo hotel nelle vacanze, ristoranti famosi di Copenaghen mesi prima, traghetti per Bornholm in estate, voli e alloggi per le Fær Øer.",
+   "en": "LEGOLAND and its hotel in school holidays, Copenhagen's famous restaurants months ahead, summer ferries to Bornholm, flights and stays in the Faroe Islands."
+  },
+  "errori": {
+   "it": "Camminare sulla pista ciclabile, andare a Tivoli senza controllare i periodi di chiusura, aspettarsi molto dalla Sirenetta, che è piccola, e non mettere in conto i prezzi alti.",
+   "en": "Walking on the cycle path, going to Tivoli without checking its closed periods, expecting too much of the Little Mermaid, which is small, and not allowing for high prices."
+  }
+ }
+}
