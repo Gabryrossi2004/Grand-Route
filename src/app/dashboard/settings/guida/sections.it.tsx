@@ -111,6 +111,23 @@ export const sections: Section[] = [
           </>
         ),
       },
+      {
+        id: "importa-viaggi",
+        title: "Importare i viaggi da un altro programma",
+        body: (
+          <>
+            Vai su <strong>Viaggi → Importa da file</strong>. Puoi scegliere <strong>programmi Word o PDF</strong> (fino a 20
+            insieme): Zefiro riconosce i giorni («Giorno 1», «12 aprile»), le date, il cliente e cosa comprende la quota, e
+            lascia il testo come l&apos;hai scritto. Oppure un <strong>elenco Excel o CSV</strong> con una riga per viaggio, o
+            una riga per ogni volo, hotel e visita. Oppure un <strong>calendario .ics</strong>. Prima di salvare vedi
+            l&apos;anteprima: puoi correggere titolo, destinazione, partenza e cliente, e i viaggi che hai già sono segnalati. I
+            clienti che mancano si creano in rubrica, se vuoi. I viaggi importati sono <strong>bozze</strong>: nessun link è
+            pubblico e nessun messaggio parte. Chi usa già l&apos;area clienti però vede lì i suoi viaggi. Fornitori, numeri di
+            pratica e note finiscono in <strong>Note dal file importato</strong>, che vede solo l&apos;agenzia. Con{" "}
+            <strong>Annulla l&apos;importazione</strong> torni indietro. È gratis e senza AI. Non si leggono le scansioni e le foto.
+          </>
+        ),
+      },
     ],
   },
   {
@@ -634,6 +651,21 @@ export const sections: Section[] = [
             cuoricino, e restano solo sul suo telefono. Dalla scheda del cliente puoi vedere tutto con{" "}
             <strong>Vedi come questo cliente</strong>. Il cliente può anche eliminare il suo account da «Il mio account»: la tua
             scheda cliente resta, scollegata.
+          </>
+        ),
+      },
+      {
+        id: "mappe-cliente",
+        title: "Google Maps e Google Earth nel programma",
+        body: (
+          <>
+            Sotto ogni tappa il cliente trova <strong>Maps</strong> (Google Maps), <strong>Portami lì</strong> (indicazioni da dove si
+            trova) e <strong>Earth</strong> (Google Earth). Anche Zefiro li propone quando il cliente chiede «Dov&apos;è il punto di
+            incontro?», «Dov&apos;è l&apos;imbarco?» o «Portami in hotel»: risponde gratis, con quello che hai scritto tu. Perché
+            si apra il punto giusto compila <strong>Punto di incontro</strong>, aeroporto, stazione o porto e, nel luogo, scrivi
+            nome e città («Museo del Prado, Madrid»). Nel punto di incontro puoi anche incollare un{" "}
+            <strong>link di Google Maps</strong>: il cliente apre esattamente quello. Se c&apos;è solo una città compare{" "}
+            <strong>Vedi la zona</strong>, e se manca il punto preciso Zefiro lo dice e invita a guardare il voucher o a scriverti.
           </>
         ),
       },

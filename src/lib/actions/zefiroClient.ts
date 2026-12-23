@@ -11,6 +11,8 @@ import { loadTripStops, romeToday, type DayInput } from "@/lib/destinationInfo";
 import { detectNearbyCategory, fetchNearby, formatNearby } from "@/lib/nearbyPlaces";
 import { guideFor, resolveTopics } from "@/lib/zefiroTopics";
 import { localAnswer, type FaqItem } from "@/lib/zefiroLocal";
+import { placeAnswer, placesInAnswer } from "@/lib/zefiroPlaces";
+import type { PlaceLink } from "@/lib/placeUrls";
 import type { Activity, Trip, TripDay, TripPayment } from "@/lib/types";
 import { agencyProfiles, tripForViewer } from "@/lib/clientTrips";
 
@@ -42,7 +44,7 @@ const AnswerSchema = z.object({
 
 export type ZefiroTurn = { role: "user" | "assistant"; content: string };
 export type ZefiroReply =
-  | { answer: string; needsAgency: boolean; free?: boolean }
+  | { answer: string; needsAgency: boolean; free?: boolean; places?: PlaceLink[] }
   | { error: string; suggestAgency?: boolean };
 
 type Db = Awaited<ReturnType<typeof createClient>>;
@@ -165,6 +167,14 @@ export async function askZefiroAboutTrip(
     const tripRow = trip as Trip & { countries?: string[] | null; auto_countries?: string[] | null };
     const countries = [...new Set([...(tripRow.countries ?? []), ...(tripRow.auto_countries ?? [])])];
     const agencyPhone = (trip as Trip).show_emergency_button ? (ownerRow?.emergency_phone ?? null) : null;
+    const placeCtx = { trip: tripRow, days: orderedDays, today };
+    // Dov'è l'imbarco, il ritrovo, l'hotel? Si risponde (in italiano e in inglese) con i luoghi scritti nel programma
+    const place = placeAnswer(text, placeCtx, lang);
+    if (place) {
+      const { error: freeError } = await supabase.rpc("client_zefiro_free", { p_trip_id: tripId, p_source: "viaggio", p_memory_id: null });
+      if (freeError && !/function|does not exist|schema cache/i.test(freeError.message)) console.error("[askZefiro] gratis", freeError.message);
+      return { answer: place.answer, needsAgency: place.needsAgency, free: true, places: place.places };
+    }
     if (lang === "it") {
       const local = localAnswer(text, {
         trip: trip as Trip,
@@ -182,7 +192,7 @@ export async function askZefiroAboutTrip(
         const memoryId = local.source === "memoria" ? memory.find((m) => m.answer === local.answer)?.id ?? null : null;
         const { error: freeError } = await supabase.rpc("client_zefiro_free", { p_trip_id: tripId, p_source: local.source, p_memory_id: memoryId });
         if (freeError && !/function|does not exist|schema cache/i.test(freeError.message)) console.error("[askZefiro] gratis", freeError.message);
-        return { answer: local.answer, needsAgency: false, free: true };
+        return { answer: local.answer, needsAgency: false, free: true, places: local.source === "viaggio" ? placesInAnswer(local.answer, placeCtx) : [] };
       }
     }
 
@@ -269,7 +279,7 @@ export async function askZefiroAboutTrip(
       const { error: memError } = await supabase.rpc("client_zefiro_remember", { p_trip_id: tripId, p_call_id: callId, p_question: text, p_answer: out.answer });
       if (memError && !/function|does not exist|schema cache/i.test(memError.message)) console.error("[askZefiro] memoria", memError.message);
     }
-    return { answer: out.answer, needsAgency: out.needs_agency };
+    return { answer: out.answer, needsAgency: out.needs_agency, places: placesInAnswer(out.answer, placeCtx) };
   } catch (error) {
     console.error("[askZefiro]", (error as Error).message);
     return { error: t("zefiro.err.fail"), suggestAgency: true };

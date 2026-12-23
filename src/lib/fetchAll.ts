@@ -24,3 +24,39 @@ export async function agencyClients<T>(supabase: SupabaseClient, companyId: stri
     return { data: [] };
   }
 }
+
+/** Tutti i viaggi dell'agenzia, anche oltre i 1.000 (dal più recente). In caso di errore restituisce un elenco vuoto. */
+export async function agencyTrips<T>(supabase: SupabaseClient, companyId: string, columns: string): Promise<{ data: T[] }> {
+  try {
+    return {
+      data: await fetchAll<T>((from, to) => supabase.from("trips").select(columns).eq("owner_id", companyId).order("created_at", { ascending: false }).order("id").range(from, to)),
+    };
+  } catch (error) {
+    console.error("[viaggi] lettura", error);
+    return { data: [] };
+  }
+}
+
+/**
+ * Incassi registrati su tutti i viaggi dell'agenzia. Si filtra dal viaggio collegato e non con l'elenco degli id:
+ * con centinaia di viaggi l'indirizzo della richiesta diventerebbe troppo lungo.
+ */
+export async function agencyIncome(supabase: SupabaseClient, companyId: string): Promise<{ data: { trip_id: string; amount: number; paid_date: string }[] }> {
+  try {
+    return {
+      data: await fetchAll((from, to) =>
+        supabase
+          .from("trip_payments")
+          .select("trip_id, amount, paid_date, trips!inner(owner_id)")
+          .eq("trips.owner_id", companyId)
+          .eq("direction", "incasso")
+          .not("paid_date", "is", null)
+          .order("id")
+          .range(from, to),
+      ),
+    };
+  } catch (error) {
+    console.error("[incassi] lettura", error);
+    return { data: [] };
+  }
+}

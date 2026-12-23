@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { fetchAll } from "@/lib/fetchAll";
+import { agencyIncome, agencyTrips, fetchAll } from "@/lib/fetchAll";
 import ZefiroBriefing from "@/components/ZefiroBriefing";
 import { redirect } from "next/navigation";
 import ContactTodayCard from "@/components/ContactTodayCard";
@@ -38,7 +38,7 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
   if (sp.iniziare) redirect("/dashboard?giro=1");
 
   const [{ data: trips }, { count: clientsCount }, { data: companyPrefs }] = await Promise.all([
-    supabase.from("trips").select("*").eq("owner_id", companyId),
+    agencyTrips<Trip>(supabase, companyId, "*"),
     supabase
       .from("clients")
       .select("id", { count: "exact", head: true })
@@ -50,7 +50,7 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
   const opsOn = isModuleOn(prefs, "operativo");
   const partnerOn = isModuleOn(prefs, "partner");
 
-  const allTrips = (trips as Trip[]) || [];
+  const allTrips = trips;
   // Con un team il briefing di Zefiro può guardare solo i viaggi che segui tu («I miei viaggi») oppure tutti.
   // Di base: i colleghi vedono i propri, i titolari tutti.
   const teamPeople = await getTeamPeople();
@@ -58,44 +58,38 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
   const briefingView: "miei" | "tutti" = !hasTeam ? "tutti" : sp.vista === "tutti" ? "tutti" : sp.vista === "miei" ? "miei" : team?.isTitolare ? "tutti" : "miei";
   const focusTrips = hasTeam && briefingView === "miei" ? allTrips.filter((trip) => trip.assigned_to === team?.userId) : allTrips;
   const focusIds = new Set(focusTrips.map((trip) => trip.id));
-  const tripIds = allTrips.map((trip) => trip.id);
 
   // Riconferme ai fornitori ancora aperte (scheda operativa; niente se la tabella non c'è ancora):
   // parte insieme alle altre richieste, non dopo, per non allungare l'attesa.
   const reconfirmDays = riconfermaDays(romeToday());
   const [{ data: pendingItems }, { data: paidIncome }, { data: unreadClientMessages }, { data: dueIncome }, { data: briefingClients }, { data: openReconfirm }, { data: accounting }, { data: me }, { data: rotta }, { data: setup }] = await Promise.all([
-    tripIds.length
+    allTrips.length
       ? supabase
           .from("trip_checklist_items")
-          .select("*, trips(title)")
-          .in("trip_id", tripIds)
+          .select("*, trips!inner(title, owner_id)")
+          .eq("trips.owner_id", companyId)
           .eq("done", false)
           .order("created_at", { ascending: true })
           .limit(8)
       : Promise.resolve({ data: [] }),
-    tripIds.length
-      ? supabase
-          .from("trip_payments")
-          .select("amount")
-          .in("trip_id", tripIds)
-          .eq("direction", "incasso")
-          .not("paid_date", "is", null)
+    allTrips.length
+      ? agencyIncome(supabase, companyId)
       : Promise.resolve({ data: [] }),
     // Messaggi dei clienti non ancora letti (se la tabella non c'è, resta vuoto)
-    tripIds.length
+    allTrips.length
       ? supabase
           .from("trip_messages")
-          .select("trip_id")
-          .in("trip_id", tripIds)
+          .select("trip_id, trips!inner(owner_id)")
+          .eq("trips.owner_id", companyId)
           .eq("author_role", "client")
           .is("read_at", null)
       : Promise.resolve({ data: [] }),
     // Pagamenti da incassare, per il briefing di Zefiro
-    tripIds.length
+    allTrips.length
       ? supabase
           .from("trip_payments")
-          .select("trip_id, amount, due_date, paid_date, direction")
-          .in("trip_id", tripIds)
+          .select("trip_id, amount, due_date, paid_date, direction, trips!inner(owner_id)")
+          .eq("trips.owner_id", companyId)
           .is("paid_date", null)
           .not("due_date", "is", null)
       : Promise.resolve({ data: [] }),

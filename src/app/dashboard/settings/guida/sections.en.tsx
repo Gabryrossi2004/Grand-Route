@@ -110,6 +110,23 @@ export const sections: Section[] = [
           </>
         ),
       },
+      {
+        id: "importa-viaggi",
+        title: "Importing trips from another program",
+        body: (
+          <>
+            Go to <strong>Trips → Import from file</strong>. You can choose <strong>Word or PDF programmes</strong> (up to 20
+            at once): Zefiro recognises the days (“Day 1”, “12 April”), the dates, the client and what the price includes, and
+            leaves your text as you wrote it. Or an <strong>Excel or CSV list</strong> with one row per trip, or one row per
+            flight, hotel and visit. Or an <strong>.ics calendar</strong>. Before saving you see a preview: you can correct
+            the title, destination, departure and client, and trips you already have are flagged. Missing clients can be added
+            to your address book. Imported trips are <strong>drafts</strong>: no link is public and no message is sent.
+            However, clients who already use their client area will see their trips there. Suppliers, booking numbers and notes
+            go to <strong>Notes from the imported file</strong>, which only the agency sees. Use{" "}
+            <strong>Undo the import</strong> to go back. It&apos;s free and uses no AI. Scans and photos can&apos;t be read.
+          </>
+        ),
+      },
     ],
   },
   {
@@ -614,6 +631,21 @@ export const sections: Section[] = [
             dream of are saved with the heart and stay on their phone only. From the client record you can see it all with{" "}
             <strong>View as this client</strong>. Clients can also delete their account from “My account”: your client record
             stays, unlinked.
+          </>
+        ),
+      },
+      {
+        id: "mappe-cliente",
+        title: "Google Maps and Google Earth in the itinerary",
+        body: (
+          <>
+            Under each stop the client finds <strong>Maps</strong> (Google Maps), <strong>Take me there</strong> (directions from
+            where they are) and <strong>Earth</strong> (Google Earth). Zefiro offers them too when the client asks “Where is the meeting
+            point?”, “Where do I board?” or “Take me to the hotel”: it answers for free, using what you wrote. To open the right
+            spot, fill in <strong>Meeting point</strong>, airport, station or port and, in the place field, write name and city
+            (“Prado Museum, Madrid”). You can also paste a <strong>Google Maps link</strong> as the meeting point: the client
+            opens exactly that. If there is only a city, <strong>See the area</strong> appears, and when the exact spot is missing
+            Zefiro says so and suggests checking the voucher or writing to you.
           </>
         ),
       },

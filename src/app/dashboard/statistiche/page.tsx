@@ -1,4 +1,4 @@
-import { agencyClients } from "@/lib/fetchAll";
+import { agencyClients, agencyIncome, agencyTrips } from "@/lib/fetchAll";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
@@ -46,16 +46,9 @@ export default async function StatsPage() {
   const supabase = await createClient();
   // Dati dell'agenzia (per un collaboratore: quelli dell'agenzia in cui lavora)
   const companyId = (await getTeamContext())?.companyId ?? "";
-  const { data: tripsData } = await supabase
-    .from("trips")
-    .select("id, title, start_date, end_date, client_id, countries, auto_countries")
-    .eq("owner_id", companyId);
-  const trips = (tripsData as TripRow[] | null) ?? [];
-  const ids = trips.map((tr) => tr.id);
+  const { data: trips } = await agencyTrips<TripRow>(supabase, companyId, "id, title, start_date, end_date, client_id, countries, auto_countries");
   const [{ data: paidData }, { data: clientsData }] = await Promise.all([
-    ids.length
-      ? supabase.from("trip_payments").select("trip_id, amount, paid_date").in("trip_id", ids).eq("direction", "incasso").not("paid_date", "is", null)
-      : Promise.resolve({ data: [] }),
+    agencyIncome(supabase, companyId),
     agencyClients(supabase, companyId, "id, full_name"),
   ]);
   const paid = (paidData as { trip_id: string; amount: number; paid_date: string }[] | null) ?? [];

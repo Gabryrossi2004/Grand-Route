@@ -8,6 +8,9 @@ import TripCard from "@/components/TripCard";
 import { useTexts } from "@/components/I18nProvider";
 import { TRIPS_TEXTS } from "@/app/dashboard/trips/trips.texts";
 
+// con centinaia di viaggi le schede si mostrano a gruppi
+const PAGE = 60;
+
 type StatusFilter = "tutti" | "pubblicati" | "bozze";
 
 // Mostra un'unica card per ogni gruppo di varianti (la più vecchia, di
@@ -29,6 +32,7 @@ export default function TripsList({
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<StatusFilter>("tutti");
   const [mine, setMine] = useState(false);
+  const [shown, setShown] = useState(PAGE);
 
   const displayTrips = useMemo((): (Trip & { variantCount?: number })[] => {
     const representatives: (Trip & { variantCount?: number })[] = [];
@@ -125,8 +129,9 @@ export default function TripsList({
           {mine ? t("noneMine") : t("noMatch")}
         </p>
       ) : (
+        <>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredTrips.map((trip) => (
+          {filteredTrips.slice(0, shown).map((trip) => (
             <TripCard
               key={trip.id}
               trip={trip}
@@ -135,6 +140,12 @@ export default function TripsList({
             />
           ))}
         </div>
+        {filteredTrips.length > shown && (
+          <button type="button" onClick={() => setShown((n) => n + PAGE)} className="mx-auto mt-6 block rounded-lg border border-gr-line bg-white px-5 py-2.5 text-sm font-medium text-gr-primary hover:bg-gr-cream">
+            {t("showMore", { n: filteredTrips.length - shown })}
+          </button>
+        )}
+        </>
       )}
     </div>
   );

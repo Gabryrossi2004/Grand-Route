@@ -1,4 +1,4 @@
-import { agencyClients } from "@/lib/fetchAll";
+import { agencyClients, agencyIncome } from "@/lib/fetchAll";
 import Link from "next/link";
 import { Cake, Gift, MessageCircleHeart, Plane, Tag, UserPlus } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
@@ -32,16 +32,13 @@ export default async function ContactTodayCard({ ownerId, trips }: { ownerId: st
   const { t } = await getProTexts(CONTACT_TODAY_TEXTS);
   const when = (n: number) => (n === 0 ? t("today") : n === 1 ? t("tomorrow") : t("inDays", { n }));
   const today = romeToday();
-  const tripIds = trips.map((t) => t.id);
   const [{ data: clientRows }, loyaltyRes, adjRes, leadsRes, offersRes, paidRes] = await Promise.all([
     agencyClients(supabase, ownerId, "id, full_name, date_of_birth"),
     supabase.from("agency_loyalty").select("enabled, euros_per_point, levels").eq("owner_id", ownerId).maybeSingle(),
     supabase.from("loyalty_adjustments").select("client_id, points").eq("owner_id", ownerId).limit(5000),
     supabase.from("agency_leads").select("id, name").eq("owner_id", ownerId).eq("status", "nuova").limit(20),
     supabase.from("agency_offers").select("id, title, valid_until").eq("owner_id", ownerId).eq("active", true).not("valid_until", "is", null).limit(50),
-    tripIds.length
-      ? supabase.from("trip_payments").select("trip_id, amount").in("trip_id", tripIds).eq("direction", "incasso").not("paid_date", "is", null)
-      : Promise.resolve({ data: [] as { trip_id: string; amount: number }[] }),
+    agencyIncome(supabase, ownerId),
   ]);
   const clients = (clientRows as { id: string; full_name: string; date_of_birth: string | null }[] | null) ?? [];
   const name = new Map(clients.map((c) => [c.id, c.full_name]));
@@ -80,7 +77,7 @@ export default async function ContactTodayCard({ ownerId, trips }: { ownerId: st
     const levels = parseLevels(loyalty.levels);
     const clientOfTrip = new Map(trips.map((t) => [t.id, t.client_id]));
     const paid = new Map<string, number>();
-    for (const p of (paidRes.data as { trip_id: string; amount: number }[] | null) ?? []) {
+    for (const p of paidRes.data) {
       const c = clientOfTrip.get(p.trip_id);
       if (c) paid.set(c, (paid.get(c) ?? 0) + Number(p.amount || 0));
     }

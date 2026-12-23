@@ -2,21 +2,24 @@
 
 import { useEffect, useRef, useState } from "react";
 import { MapPin, MessageCircle, Send } from "lucide-react";
+import ChatText from "@/components/ChatText";
+import PlaceButtons from "@/components/PlaceButtons";
 import Zefiro from "@/components/Zefiro";
 import { useI18n } from "@/components/I18nProvider";
 import type { TKey } from "@/lib/i18n";
+import type { PlaceLink } from "@/lib/placeUrls";
 import { askZefiroAboutTrip, type ZefiroLocation, type ZefiroReply, type ZefiroTurn } from "@/lib/actions/zefiroClient";
 
-type Bubble = { role: "user" | "assistant"; content: string; needsAgency?: boolean; question?: string };
+type Bubble = { role: "user" | "assistant"; content: string; needsAgency?: boolean; question?: string; places?: PlaceLink[] };
 
 // Le domande suggerite dipendono dagli argomenti che l'agenzia ha attivato
 function startersFor(topics: string[]): TKey[] {
-  const list: TKey[] = ["zefiro.s.today", "zefiro.s.sleep"];
+  const list: TKey[] = ["zefiro.s.today", "zefiro.s.sleep", "zefiro.s.meet"];
   if (topics.includes("consigli")) list.push("zefiro.s.eat", "zefiro.s.free");
   if (topics.includes("servizi")) list.push("zefiro.s.pharmacy");
   if (topics.includes("paese")) list.push("zefiro.s.pack");
   if (list.length < 4) list.push("zefiro.s.payments");
-  return list.slice(0, 6);
+  return list.slice(0, 7);
 }
 
 function readPosition(): Promise<ZefiroLocation | null> {
@@ -101,7 +104,7 @@ export default function ZefiroClientChat({
       } else {
         setBubbles((current) => [
           ...current,
-          { role: "assistant", content: reply.answer, needsAgency: reply.needsAgency, question },
+          { role: "assistant", content: reply.answer, needsAgency: reply.needsAgency, question, places: reply.places },
         ]);
         setMood("happy");
         setTimeout(() => setMood("idle"), 1600);
@@ -143,14 +146,17 @@ export default function ZefiroClientChat({
           </div>
         )}
         {bubbles.map((b, i) => (
-          <div key={i} className={`flex max-w-[88%] flex-col gap-1 ${b.role === "user" ? "items-end self-end" : "items-start self-start"}`}>
+          <div key={i} className={`flex max-w-full flex-col gap-1 ${b.role === "user" ? "items-end self-end" : "items-start self-start"}`}>
             <div
-              className={`whitespace-pre-line break-words rounded-2xl px-3.5 py-2 text-sm ${
+              className={`max-w-[88%] whitespace-pre-line break-words rounded-2xl px-3.5 py-2 text-sm ${
                 b.role === "user" ? "bg-gr-primary text-white" : "bg-white text-slate-800 shadow-sm"
               }`}
             >
-              {b.content}
+              {b.role === "assistant" ? <ChatText text={b.content} t={t} /> : b.content}
             </div>
+            {b.role === "assistant" && !!b.places?.length && (
+              <PlaceButtons places={b.places} t={t} shownText={b.places.length === 1 ? b.content : undefined} className="py-1 text-slate-700" chipClassName="border-gr-line bg-white text-gr-primary" />
+            )}
             {b.role === "assistant" && b.needsAgency && (
               <button
                 type="button"

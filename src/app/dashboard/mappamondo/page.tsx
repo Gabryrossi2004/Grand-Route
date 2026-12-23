@@ -1,3 +1,4 @@
+import { fetchAll } from "@/lib/fetchAll";
 import AskMappamondo from "@/components/AskMappamondo";
 import { redirect } from "next/navigation";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
@@ -39,15 +40,19 @@ export default async function AgencyGlobePage() {
   const { t } = await getProTexts(ATLAS_TEXTS);
   const supabase = await createClient();
 
-  const { data, error } = await supabase
-    .from("trips")
-    .select("id, title, destination, start_date, end_date, countries, auto_countries, itinerary_stage, approval_status, clients(full_name)")
-    .eq("owner_id", companyId)
-    .order("start_date", { ascending: false, nullsFirst: false })
-    .limit(2000);
-
-  if (error) {
-    console.error("[mappamondo agenzia]", error.message);
+  let rows: TripRow[];
+  try {
+    rows = await fetchAll<TripRow>((from, to) =>
+      supabase
+        .from("trips")
+        .select("id, title, destination, start_date, end_date, countries, auto_countries, itinerary_stage, approval_status, clients(full_name)")
+        .eq("owner_id", companyId)
+        .order("start_date", { ascending: false, nullsFirst: false })
+        .order("id")
+        .range(from, to),
+    );
+  } catch (error) {
+    console.error("[mappamondo agenzia]", (error as Error).message);
     return (
       <div className="flex flex-col gap-3">
         <h1 className="text-3xl font-medium tracking-tight text-gr-primary">{t("title")}</h1>
@@ -57,7 +62,6 @@ export default async function AgencyGlobePage() {
       </div>
     );
   }
-  const rows = (data ?? []) as unknown as TripRow[];
 
   // Paesi ricavati dall'itinerario: si calcolano solo quelli mancanti (poi restano salvati
   // e si azzerano da soli quando l'itinerario cambia)

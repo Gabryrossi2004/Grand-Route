@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { getTeamContext, getTeamPeople } from "@/lib/team";
+import { agencyTrips } from "@/lib/fetchAll";
+import { FileUp } from "lucide-react";
+import { IMPORT_TEXTS } from "@/components/import/import.texts";
 import type { Trip, TripGroup } from "@/lib/types";
 import TripsList from "@/components/TripsList";
 import { getProTexts } from "@/lib/i18n/server";
@@ -9,6 +12,7 @@ import { TRIPS_TEXTS } from "./trips.texts";
 export default async function TripsPage() {
   const supabase = await createClient();
   const { t } = await getProTexts(TRIPS_TEXTS);
+  const { t: ti } = await getProTexts(IMPORT_TEXTS);
   // Dati dell'agenzia (per un collaboratore: quelli dell'agenzia in cui lavora)
   const team = await getTeamContext();
   const companyId = team?.companyId ?? "";
@@ -16,11 +20,7 @@ export default async function TripsPage() {
   const people = await getTeamPeople();
 
   const [{ data: trips }, { data: groups }] = await Promise.all([
-    supabase
-      .from("trips")
-      .select("*, trip_days(count)")
-      .eq("owner_id", companyId)
-      .order("created_at", { ascending: false }),
+    agencyTrips<Trip & { trip_days?: { count: number }[] }>(supabase, companyId, "*, trip_days(count)"),
     supabase
       .from("trip_groups")
       .select("*")
@@ -28,21 +28,26 @@ export default async function TripsPage() {
       .order("created_at", { ascending: false }),
   ]);
 
-  const tripsWithDayCount = ((trips as (Trip & { trip_days?: { count: number }[] })[]) || []).map(({ trip_days, ...trip }) => ({
+  const tripsWithDayCount = trips.map(({ trip_days, ...trip }) => ({
     ...trip,
     day_count: trip_days?.[0]?.count ?? undefined,
   })) as Trip[];
 
   return (
     <div>
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-3xl font-medium tracking-tight text-gr-primary">{t("title")}</h1>
-        <Link
-          href="/dashboard/trips/new"
-          className="rounded-lg bg-gr-primary px-6 py-3 text-base font-semibold text-white shadow-sm shadow-gr-line transition hover:bg-gr-primary-dark"
-        >
-          {t("newTrip")}
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link href="/dashboard/importa?cosa=viaggi" className="inline-flex items-center gap-1.5 rounded-lg border border-gr-line bg-white px-4 py-3 text-sm font-medium text-gr-primary hover:bg-gr-cream">
+            <FileUp size={15} aria-hidden /> {ti("importBtn")}
+          </Link>
+          <Link
+            href="/dashboard/trips/new"
+            className="rounded-lg bg-gr-primary px-6 py-3 text-base font-semibold text-white shadow-sm shadow-gr-line transition hover:bg-gr-primary-dark"
+          >
+            {t("newTrip")}
+          </Link>
+        </div>
       </div>
 
       <TripsList

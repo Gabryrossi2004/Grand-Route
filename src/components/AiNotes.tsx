@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { X } from "lucide-react";
+import { FileUp, X } from "lucide-react";
 import { clearAiNotes } from "@/app/dashboard/trips/[id]/actions";
 import { ASSISTANT_NAME } from "@/lib/assistant";
 import AssistantIcon from "@/components/AssistantIcon";
@@ -10,6 +10,7 @@ import { useTexts } from "@/components/I18nProvider";
 import { TRIP_FORMS_TEXTS } from "@/components/tripForms.texts";
 import HotelNoteView from "@/components/HotelNoteView";
 import { isHotelNoteLine } from "@/lib/hotelNote";
+import { importedNotes } from "@/lib/import/notes";
 
 // Note lasciate dall'AI dopo la generazione dell'itinerario (ipotesi fatte,
 // dubbi, tragitti da verificare). Si leggono e poi si nascondono.
@@ -30,7 +31,11 @@ export default function AiNotes({ tripId, notes }: { tripId: string; notes: stri
     else last.text += ` ${raw.trim()}`;
   }
 
+  const imported = importedNotes(notes);
+
   async function dismiss() {
+    // le note del vecchio programma (codici, condizioni) non si perdono con un clic distratto
+    if (imported && !window.confirm(t("importedNotesAsk"))) return;
     setHidden(true);
     await clearAiNotes(tripId);
     router.refresh();
@@ -40,7 +45,7 @@ export default function AiNotes({ tripId, notes }: { tripId: string; notes: stri
     <div className="mx-5 mt-5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3">
       <div className="flex items-start justify-between gap-3">
         <p className="flex items-center gap-2 text-sm font-semibold text-amber-900">
-          <AssistantIcon size={20} /> {t("aiNotesTitle", { name: ASSISTANT_NAME })}
+          {imported ? <FileUp size={17} aria-hidden /> : <AssistantIcon size={20} />} {imported ? t("importedNotesTitle") : t("aiNotesTitle", { name: ASSISTANT_NAME })}
         </p>
         <button
           type="button"
@@ -52,12 +57,12 @@ export default function AiNotes({ tripId, notes }: { tripId: string; notes: stri
           <X size={15} />
         </button>
       </div>
-      <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-amber-950">
+      <ul className={`mt-2 list-disc space-y-1 pl-5 text-sm text-amber-950 ${imported ? "max-h-72 overflow-y-auto" : ""}`}>
         {items.map((item, index) => (item.kind === "text" ? <li key={index}>{item.text}</li> : null))}
       </ul>
       {items.map((item, index) => (item.kind === "hotels" ? <div key={index} className="mt-3"><HotelNoteView lines={item.lines} /></div> : null))}
       <p className="mt-2 text-xs text-amber-800">
-        {t("aiNotesWarning")}
+        {t(imported ? "importedNotesHint" : "aiNotesWarning")}
       </p>
     </div>
   );

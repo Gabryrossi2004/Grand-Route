@@ -1,4 +1,4 @@
-import { agencyClients } from "@/lib/fetchAll";
+import { agencyClients, agencyTrips } from "@/lib/fetchAll";
 import type { createClient } from "@/lib/supabase/server";
 import { decryptField } from "@/lib/encryption";
 import { romeToday } from "@/lib/destinationInfo";
@@ -78,11 +78,11 @@ export async function pickTrip(ctx: QueryCtx, tripQuery: string): Promise<{ trip
     return data ? { trip: data as TripRow } : { none: true };
   }
   const [{ data: trips }, { data: clients }] = await Promise.all([
-    ctx.supabase.from("trips").select("*").eq("owner_id", ctx.companyId).order("created_at", { ascending: false }).limit(1500),
+    agencyTrips<TripRow>(ctx.supabase, ctx.companyId, "*"),
     agencyClients(ctx.supabase, ctx.companyId, "id, full_name"),
   ]);
   const names = new Map(((clients as { id: string; full_name: string }[]) ?? []).map((c) => [c.id, c.full_name]));
-  const ranked = ((trips as TripRow[]) ?? [])
+  const ranked = trips
     .map((trip) => ({ trip: { ...trip, clientName: trip.client_id ? names.get(trip.client_id) ?? "" : "" }, ...matchScore(tripQuery, `${trip.title} ${trip.destination ?? ""} ${trip.client_id ? names.get(trip.client_id) ?? "" : ""}`) }))
     .filter((r) => r.full)
     .sort((a, b) => b.score - a.score);
