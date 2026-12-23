@@ -508,7 +508,7 @@ export const sections: Section[] = [
             durante un volo o un treno, notti senza alloggio, giornate troppo piene, festività e Ramadan nel paese, chiusure settimanali
             di oltre 100 luoghi molto visitati, musei chiusi per lavori, mesi fuori dal periodo consigliato, documenti d&apos;ingresso), <strong>Suggerisci attività</strong> propone
             idee per un giorno, scrive le descrizioni che mancano (prima riusa gratis quelle già scritte per la stessa attività nella tua Libreria attività, nei tuoi altri viaggi o nella Libreria paesi; l&apos;AI solo per le altre) e prepara la <strong>Checklist del viaggio</strong>{" "}
-            da dare al cliente. Può anche modificare l&apos;itinerario seguendo una tua richiesta scritta e tradurlo
+            per te (gratis e senza AI: documenti da controllare, prenotazioni non confermate, pagamenti aperti; altre idee con l&apos;AI solo se le chiedi). Può anche modificare l&apos;itinerario seguendo una tua richiesta scritta e tradurlo
             in un&apos;altra lingua.
           </>
         ),
