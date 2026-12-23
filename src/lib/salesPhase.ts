@@ -1,4 +1,5 @@
 // Fasi di vendita dei preventivi: da inviare → inviato → in trattativa → vinto o perso.
+// A schermo si leggono «Confermato» e «Non confermato» (scelta di Gabriele): «vinto» e «perso» sono solo i nomi nel codice e nel database.
 // La fase si ricava da sola da quello che succede nel viaggio (nessuna AI, nessun lavoro in più per l'agenzia);
 // quella scelta a mano sta nella tabella trip_sales (migrazione 0108) e vale finché non succede qualcosa di nuovo.
 // Puro e senza dipendenze dal server: lo usano le pagine, il riepilogo in Home, Zefiro e le prove.

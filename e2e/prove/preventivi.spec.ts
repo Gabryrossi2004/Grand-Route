@@ -5,7 +5,7 @@ const fase = (page: import("@playwright/test").Page, nome: string) => page.getBy
 test.describe("seconda agenzia", () => {
   test.use({ storageState: statoDi("agenzia2") });
 
-  test("un preventivo si sposta di fase, si perde con un motivo e torna automatico", async ({ page }, info) => {
+  test("un preventivo si sposta di fase, si chiude con un motivo e torna automatico", async ({ page }, info) => {
     const titolo = `Preventivo Canada ${info.repeatEachIndex}-${Date.now() % 1e6}`; // un titolo diverso a ogni ripetizione
     await page.goto("/dashboard/trips/new");
     await page.getByLabel("Titolo del viaggio *").fill(titolo);
@@ -24,11 +24,11 @@ test.describe("seconda agenzia", () => {
     await scelta.selectOption("perso");
     await page.getByLabel("Prezzo troppo alto").check();
     await page.getByLabel("Nota (facoltativa)").fill("Voleva spendere meno");
-    await salvando(page, () => page.getByRole("button", { name: "Segna come perso" }).click());
+    await salvando(page, () => page.getByRole("button", { name: "Segna come non confermato" }).click());
     await page.reload(); // resta anche dopo aver ricaricato la pagina
-    const persi = fase(page, "Persi");
-    await expect(persi.getByRole("link", { name: titolo })).toBeVisible();
-    await expect(persi.getByText("«Voleva spendere meno»").first()).toBeVisible();
+    const chiusi = fase(page, "Non confermati");
+    await expect(chiusi.getByRole("link", { name: titolo })).toBeVisible();
+    await expect(chiusi.getByText("«Voleva spendere meno»").first()).toBeVisible();
 
     await page.goto(scheda);
     await expect(page.getByLabel("Fase del preventivo")).toHaveValue("perso");
@@ -53,7 +53,7 @@ test.describe("seconda agenzia", () => {
   });
 });
 
-test("il cliente approva e il preventivo è vinto; lui non vede la fase", async ({ browser }) => {
+test("il cliente approva e il preventivo è confermato; lui non vede la fase", async ({ browser }) => {
   const agenzia = await paginaDi(browser, "agenzia");
   await agenzia.goto(`/dashboard/trips/${PREVENTIVO}?chat=1`);
   const scelta = agenzia.getByLabel("Fase del preventivo");
@@ -70,7 +70,7 @@ test("il cliente approva e il preventivo è vinto; lui non vede la fase", async 
   expect(await cliente.content()).not.toMatch(/Fase del preventivo|trip_sales|lost_reason/);
 
   await agenzia.goto("/dashboard/preventivi");
-  await expect(fase(agenzia, "Vinti").getByRole("link", { name: "Isole greche" })).toBeVisible();
+  await expect(fase(agenzia, "Confermati").getByRole("link", { name: "Isole greche" })).toBeVisible();
   await agenzia.context().close();
   await cliente.context().close();
 });

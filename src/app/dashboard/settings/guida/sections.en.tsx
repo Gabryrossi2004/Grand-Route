@@ -197,16 +197,16 @@ export const sections: Section[] = [
       },
       {
         id: "preventivi",
-        title: "Quotes: to send, sent, in discussion, won and lost",
+        title: "Quotes: to send, sent, in discussion, confirmed and not confirmed",
         body: (
           <>
             In <strong>Trips → Quotes</strong> you see where each quote stands. The stage changes by itself:{" "}
             <strong>To send</strong> when you link a client to the trip, <strong>Sent</strong> when you send it by email or for
-            approval, <strong>In discussion</strong> when the client requests changes, <strong>Won</strong> when they approve it,
+            approval, <strong>In discussion</strong> when the client requests changes, <strong>Confirmed</strong> when they approve it,
             when you record the first payment or when you mark the itinerary as final. If you send it on WhatsApp or get a reply
             by phone, choose the stage yourself from the list or the trip page: it stays until something new happens, and{" "}
-            <strong>Back to automatic</strong> lets it change by itself again. For <strong>lost</strong> quotes you can give the
-            reason: the page shows why quotes are lost and how many you win. Those with no news for 5 days or more are{" "}
+            <strong>Back to automatic</strong> lets it change by itself again. For quotes that were <strong>not confirmed</strong> you can give the
+            reason: the page shows the most frequent reasons and your confirmation rate. Those with no news for 5 days or more are{" "}
             <strong>To follow up</strong> and also appear in the Home briefing. Variants of the same trip count as one quote. The
             client never sees the stage, the reason or the note. It&apos;s free and uses no AI.
           </>

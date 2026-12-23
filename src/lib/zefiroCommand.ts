@@ -334,8 +334,9 @@ function quotesAsk(n: string, tokens: string[]): QuotesAsk | null {
   if (has(tokens, "richiamare", "ricontattare", "sollecitare", "fermi", "fermo", "stale", "stuck") || hasPhrase(n, "follow up", "chase")) return "richiamare";
   if (hasPhrase(n, "da inviare", "da mandare", "non inviati", "to send", "not sent", "unsent")) return "da_inviare";
   if (has(tokens, "trattativa", "trattative", "discussion", "negotiation")) return "trattativa";
-  if (has(tokens, "vinti", "vinto", "accettati", "confermati", "won", "accepted")) return "vinto";
-  if (has(tokens, "persi", "perso", "rifiutati", "lost", "rejected")) return "perso";
+  // «non confermati» prima di «confermati»
+  if (has(tokens, "persi", "perso", "rifiutati", "lost", "rejected", "unconfirmed") || hasPhrase(n, "non confermat", "non accettat", "not confirmed", "not accepted")) return "perso";
+  if (has(tokens, "vinti", "vinto", "accettati", "confermati", "won", "accepted", "confirmed")) return "vinto";
   if (has(tokens, "inviati", "mandati", "sent") || hasPhrase(n, "in attesa", "senza risposta", "awaiting", "waiting", "no reply")) return "inviato";
   if (has(tokens, "aperti", "aperto", "attivi", "open", "active") || hasPhrase(n, "in corso", "quanti preventivi", "how many quotes")) return "aperti";
   return null;

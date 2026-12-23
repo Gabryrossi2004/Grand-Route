@@ -167,8 +167,8 @@ Da riproporre al termine di ogni passo. Ultimo aggiornamento: 23/12/2026. Il det
 
 ### B. Strumenti per l'agenzia
 - ~~**Mappa interattiva del percorso**~~ (fatta 11/12: tasto «Mappa del percorso» nel gestionale, nell'area clienti e nella pagina pubblica; tappe dai titoli dei giorni e dai luoghi delle attività). Da fare dopo: spostamenti (voli, treni) disegnati per tipo.
-- **Fasi della vendita (23/12, scelte da Gabriele tra i lavori pesanti) — FATTO (migrazione 0108):** pagina **Viaggi → Preventivi** con da inviare, inviati, in trattativa, vinti e persi; la stessa fase nella scheda del viaggio. Regole in `src/lib/salesPhase.ts`, controlli in `scripts/check-sales.ts`.
-  - La fase si ricava da sola dai dati del viaggio: cliente collegato, invio per email o in approvazione, modifiche chieste, approvazione, primo incasso, itinerario finale. Nella tabella `trip_sales` si salva solo la scelta fatta a mano, che vale finché non succede qualcosa di nuovo («vinto» a mano resta sempre).
+- **Fasi della vendita (23/12, scelte da Gabriele tra i lavori pesanti) — FATTO (migrazione 0108):** pagina **Viaggi → Preventivi** con da inviare, inviati, in trattativa, confermati e non confermati (nel codice «vinto» e «perso»; Gabriele non voleva quelle parole a schermo); la stessa fase nella scheda del viaggio. Regole in `src/lib/salesPhase.ts`, controlli in `scripts/check-sales.ts`.
+  - La fase si ricava da sola dai dati del viaggio: cliente collegato, invio per email o in approvazione, modifiche chieste, approvazione, primo incasso, itinerario finale. Nella tabella `trip_sales` si salva solo la scelta fatta a mano, che vale finché non succede qualcosa di nuovo («confermato» a mano resta sempre).
   - È una tabella a parte perché il cliente legge il suo viaggio: fase, motivo e nota non li deve vedere.
   - Le varianti di un viaggio sono un preventivo solo. Fuori elenco: viaggi senza cliente e viaggi già partiti quando sono stati inseriti (storico importato).
   - Inviati o in trattativa fermi da 5 giorni: «Da richiamare», anche nel riepilogo in Home e nelle domande a Zefiro («preventivi da richiamare»). Tutto senza AI.

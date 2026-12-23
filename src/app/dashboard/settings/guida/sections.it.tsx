@@ -201,16 +201,16 @@ export const sections: Section[] = [
       },
       {
         id: "preventivi",
-        title: "I preventivi: da inviare, inviati, in trattativa, vinti e persi",
+        title: "I preventivi: da inviare, inviati, in trattativa, confermati e non",
         body: (
           <>
             In <strong>Viaggi → Preventivi</strong> vedi a che punto è ogni preventivo. La fase cambia da sola:{" "}
             <strong>Da inviare</strong> quando colleghi un cliente al viaggio, <strong>Inviato</strong> quando glielo mandi per
-            email o per l&apos;approvazione, <strong>In trattativa</strong> quando chiede modifiche, <strong>Vinto</strong> quando
+            email o per l&apos;approvazione, <strong>In trattativa</strong> quando chiede modifiche, <strong>Confermato</strong> quando
             approva, quando registri il primo incasso o quando segni l&apos;itinerario come finale. Se lo mandi con WhatsApp o ti
             risponde al telefono, scegli tu la fase dalla lista o dalla scheda del viaggio: vale finché non succede qualcosa di
             nuovo, e con <strong>Torna automatica</strong> riprende a cambiare da sola. Per i preventivi{" "}
-            <strong>persi</strong> puoi indicare il motivo: la pagina ti mostra perché si perdono e quanti ne vinci. Quelli fermi
+            <strong>non confermati</strong> puoi indicare il motivo: la pagina ti mostra i motivi più frequenti e la percentuale di conferme. Quelli fermi
             da 5 giorni o più sono <strong>Da richiamare</strong> e compaiono anche nel riepilogo in Home. Le varianti dello stesso
             viaggio contano come un preventivo solo. Il cliente non vede mai la fase, il motivo o la nota. È gratis e senza AI.
           </>

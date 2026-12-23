@@ -92,7 +92,7 @@ const ask = (text: string) => {
 };
 for (const [text, want] of [
   ["preventivi", "quotes"], ["vai ai preventivi", "quotes"], ["open quotes", "quotes:aperti"], ["preventivi da richiamare", "quotes:richiamare"], ["quali preventivi sono fermi?", "quotes:richiamare"],
-  ["preventivi in trattativa", "quotes:trattativa"], ["preventivi in attesa di risposta", "quotes:inviato"], ["preventivi da inviare", "quotes:da_inviare"], ["preventivi persi", "quotes:perso"],
+  ["preventivi in trattativa", "quotes:trattativa"], ["preventivi in attesa di risposta", "quotes:inviato"], ["preventivi da inviare", "quotes:da_inviare"], ["preventivi confermati", "quotes:vinto"], ["preventivi non confermati", "quotes:perso"], ["quotes not confirmed", "quotes:perso"], ["preventivi persi", "quotes:perso"],
   ["quanti preventivi ho aperti", "quotes:aperti"], ["quotes to follow up", "quotes:richiamare"], ["viaggi in attesa di approvazione", "tripsPending"], ["viaggi", "trips"],
 ] as const) check(`Zefiro: «${text}»`, ask(text), want);
 
