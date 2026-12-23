@@ -1,7 +1,7 @@
 // Zefiro come guida: racconta un luogo o elenca cosa vedere in una città, con quello che c'è già nelle schede paese
 // e negli itinerari della libreria. Nessuna AI: se il luogo non è nelle schede, si passa oltre.
 
-import { librarySheet } from "@/lib/countrySheetLibrary";
+import { LIBRARY_CODES, librarySheet } from "@/lib/countrySheetLibrary";
 import { ITALY_REGIONS } from "@/lib/italyLibrary";
 import { ITALY_REGIONS_EN } from "@/data/en/italia";
 import type { LibraryItinerary } from "@/lib/libraryItinerary";
@@ -111,7 +111,7 @@ const TODO = /\b(cosa (c'e da |ce da |posso |possiamo |si puo |mi consigli\w* di
 const NOT_A_PLACE = /\b(hotel|albergo|alloggio|camera|volo|voli|treno|transfer|guida|ristorant\w*|quanto costa|prezz\w*|bigliett\w*|orari\w*|distanza|quanto dista|quanto tempo|come (arriv\w*|si arriva|raggiung\w*)|room|flight|train|price|tickets?|how (much|far|long|do)|restaurants?|opening)\b/;
 
 const W = {
-  it: { todo: (c: string) => `Cosa vedere e fare a ${c}` },
+  it: { todo: (c: string) => `Cosa vedere e fare ${/^a/i.test(c) ? "ad" : "a"} ${c}` },
   en: { todo: (c: string) => `What to see and do in ${c}` },
 };
 
@@ -146,6 +146,48 @@ export function answerAboutPlace(question: string, codes: string[], lang: Lang =
     if (lines.length) return { answer: lines.join("\n\n"), topic: "consigli" };
   }
   return null;
+}
+
+// In quale paese è la città o il luogo della domanda («Cosa vedere a Kyoto?» → JP). Se il nome è in più paesi
+// (Bangkok è una tappa anche negli itinerari della Cambogia) vale HOME, poi il paese che ne parla almeno il doppio; se no, nessuno.
+const HOME: Record<string, string> = Object.fromEntries(
+  Object.entries({
+    IS: "circolo d'oro,golden circle,blue lagoon", NO: "oslo", NL: "amsterdam", IT: "catania,modica,sanremo,san leo", HR: "dubrovnik", MC: "monaco",
+    BE: "bruxelles,brussels", CH: "zurigo,zurich", LT: "vilnius,siauliai", LV: "rundale", EE: "parnu", AL: "tirana", MK: "matka", AM: "sevan",
+    JO: "amman", TZ: "ngorongoro,serengeti,zanzibar", MG: "nosy be", SN: "dakar,sine saloum,joal fadiouth", ET: "addis abeba,addis ababa",
+    ZA: "kruger", MZ: "maputo", BJ: "cotonou", SL: "freetown", ZM: "south luangwa", SA: "riad,riyadh",
+    TH: "bangkok,krabi", KH: "angkor", ID: "bali,uluwatu", NP: "kathmandu", PH: "el nido", MY: "kuala lumpur,kuching", UZ: "samarcanda,samarkand", KG: "issyk kul,bishkek",
+    US: "los angeles,miami", MX: "tulum,bacalar", CU: "trinidad", CR: "monteverde", PE: "cusco", AR: "el calafate,el chalten", BR: "pantanal",
+    GT: "antigua,citta del guatemala,guatemala city", SR: "paramaribo,brownsberg", CW: "curacao",
+    AU: "sydney,uluru,daintree,brisbane", NZ: "auckland,waitomo,rotorua,matamata,queenstown,wanaka", PF: "bora bora", ES: "granada",
+  }).flatMap(([code, names]) => names.split(",").map((name) => [name, code])),
+);
+let WHERE: Map<string, string | null> | null = null;
+export function countryOfPlace(question: string): { code: string; key: string } | null {
+  if (!WHERE) {
+    const weights = new Map<string, Map<string, number>>();
+    for (const code of LIBRARY_CODES) {
+      for (const lang of ["it", "en"] as const) {
+        const idx = indexOf(code, lang);
+        if (!idx) continue;
+        const add = (key: string, weight: number) => {
+          if (key.length < 4 || weight === 0) return;
+          const by = weights.get(key) ?? new Map<string, number>();
+          by.set(code, (by.get(code) ?? 0) + weight);
+          weights.set(key, by);
+        };
+        for (const [key, city] of idx.cities) add(key, city.todo.length);
+        for (const [key, list] of idx.entries) add(key, list.filter((e) => e.kind === "place").length);
+      }
+    }
+    WHERE = new Map([...weights].map(([key, by]) => {
+      const [first, second] = [...by].sort((a, b) => b[1] - a[1]);
+      return [key, HOME[key] ?? (!second || first[1] >= second[1] * 2 ? first[0] : null)];
+    }));
+  }
+  const key = longestKey(normalize(question), WHERE.keys());
+  const code = key && WHERE.get(key);
+  return code ? { code, key } : null;
 }
 
 // Il periodo giusto per una zona precisa: «Quando andare a Phuket?»

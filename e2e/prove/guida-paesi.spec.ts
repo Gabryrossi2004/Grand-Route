@@ -16,9 +16,11 @@ test.describe("agenzia", () => {
     await page.goto("/dashboard/mappamondo");
     await page.getByPlaceholder("Es. Quando conviene andare a Phuket?").fill("Cosa vedere a Kyoto?");
     await page.getByRole("button", { name: "Chiedi", exact: true }).click();
-    await expect(page.getByText(/Kyoto/).first()).toBeVisible();
-    await page.locator("canvas").first().waitFor();
-    await page.getByRole("button", { name: /Giappone/ }).first().click();
+    await expect(page.getByText(/Cosa vedere e fare a Kyoto/)).toBeVisible();
+    await page.getByRole("button", { name: "Cerca un paese" }).click();
+    await page.getByRole("textbox", { name: "Cerca un paese" }).fill("Giappone");
+    await page.keyboard.press("Enter");
+    await page.getByRole("button", { name: "Scheda paese", exact: true }).click();
     await expect(page.getByRole("heading", { name: "Guida pratica" })).toBeVisible();
     await expect(page.getByText(/Polizia 110/)).toBeVisible();
   });

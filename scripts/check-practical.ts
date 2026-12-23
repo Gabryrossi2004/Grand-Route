@@ -104,6 +104,18 @@ has("mappamondo inglese", map("Is it safe in South Africa?", "en"), "South Afric
 // La barra di Zefiro: solo domande sul paese, non sul lavoro dell'agenzia
 has("barra valigia", countryAnswer("cosa mettere in valigia per il Marocco"), "giacca calda");
 has("barra svapo", countryAnswer("Si può portare la sigaretta elettronica in Thailandia?"), "vietate");
+has("barra città", countryAnswer("Cosa vedere a Kyoto?"), "Kyoto");
+has("barra città EN", countryAnswer("What to see in Kyoto?", "en"), "Kyoto");
+has("barra Bangkok", countryAnswer("Cosa vedere a Bangkok?"), "Thailandia");
+has("barra Cusco", countryAnswer("Cosa vedere a Cusco?"), "Perù");
+has("barra New York", countryAnswer("Cosa vedere a New York?"), "Stati Uniti");
+has("barra Roma EN", countryAnswer("What to see in Rome?", "en"), "Rome");
+none("barra nome città", countryAnswer("Bianchi Firenze"));
+has("barra apostrofo", countryAnswer("Ho bisogno del visto per l'India?"), "India");
+has("barra USA", countryAnswer("mance USA"), "Stati Uniti");
+none("barra si usa", countryAnswer("Come si usa la mancia?"));
+has("barra EN io", countryAnswer("What should I pack for Morocco?", "en"), "Morocco");
+none("barra partenza", countryAnswer("Quando parte Rossi per il Giappone?"));
 none("barra clienti", countryAnswer("Quali clienti hanno comprato un tour in Egitto?"));
 none("barra incassi", countryAnswer("Quanto abbiamo incassato con il Giappone?"));
 none("barra nome", countryAnswer("Rossi Giappone"));
