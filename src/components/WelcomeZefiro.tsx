@@ -8,39 +8,7 @@ import { ArrowRight, CheckCircle2, Circle, Pointer, Sparkles, X } from "lucide-r
 import Zefiro from "@/components/Zefiro";
 import { markOnboardingSeen } from "@/lib/actions/onboarding";
 import { progressOf, type OnboardingStep } from "@/lib/onboarding";
-
-export type WelcomeLabels = {
-  hello: string; // saluto (già con il nome)
-  intro: string; // «Sono Zefiro…»
-  explain: string; // spiega il pulsante
-  cta: string; // testo del pulsante
-  listDone: string; // dopo il clic sul pulsante
-  listAgain: string; // lista riaperta dal menu
-  skip: string;
-  close: string;
-};
-
-export const defaultWelcomeLabels = (name?: string): WelcomeLabels => ({
-  hello: name ? `Ciao ${name}!` : "Ciao!",
-  intro: "Sono Zefiro, il tuo assistente di viaggio.",
-  explain: "Premi il pulsante: ti faccio vedere i primi passi uno alla volta, e li spunto io appena li hai fatti.",
-  cta: "Per iniziare",
-  listDone: "Da qui si parte. Tocca un passo e ti porto nel posto giusto.",
-  listAgain: "Ecco i tuoi primi passi. Tocca un passo per andarci.",
-  skip: "Più tardi",
-  close: "Chiudi",
-});
-
-export const englishWelcomeLabels = (name?: string): WelcomeLabels => ({
-  hello: name ? `Hi ${name}!` : "Hi!",
-  intro: "I’m Zefiro, your assistant.",
-  explain: "Press the button: I’ll show you the first steps one at a time, and tick them off as soon as you’ve done them.",
-  cta: "Get started",
-  listDone: "This is where you start. Tap a step and I’ll take you to the right place.",
-  listAgain: "Here are your first steps. Tap one to go there.",
-  skip: "Later",
-  close: "Close",
-});
+import { defaultWelcomeLabels, type WelcomeLabels } from "@/lib/welcomeLabels";
 
 // Scrive il testo lettera per lettera, come se Zefiro stesse parlando (subito intero se si preferiscono meno animazioni)
 function Typed({ text, speed = 26 }: { text: string; speed?: number }) {

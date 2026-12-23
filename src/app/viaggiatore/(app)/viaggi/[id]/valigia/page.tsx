@@ -4,11 +4,16 @@ import { matchLibrary } from "@/lib/libraryProposals";
 import { librarySheet } from "@/lib/countrySheetLibrary";
 import TripHeader from "../TripHeader";
 import PackingList, { type PackRow } from "./PackingList";
+import { TRAVELER_TEXTS } from "@/app/viaggiatore/traveler.texts";
+import { getProTexts } from "@/lib/i18n/server";
 
-export const metadata = { title: "Valigia" };
+export async function generateMetadata() {
+  return { title: (await getProTexts(TRAVELER_TEXTS)).t("tabPacking") };
+}
 
 export default async function PackingPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  const { lang } = await getProTexts(TRAVELER_TEXTS);
   const user = await getCachedUser();
   const supabase = await createClient();
   const [{ data: trip }, { count: days }, itemsRes] = await Promise.all([
@@ -20,9 +25,9 @@ export default async function PackingPage({ params }: { params: Promise<{ id: st
 
   // Cose da sapere sul paese (dalla libreria Grand Route): prese, documenti, moneta, fuso
   let country: { name: string; plugs: string; documents: string; currency: string; timezone: string } | null = null;
-  const match = trip.destination ? matchLibrary(trip.destination) : null;
+  const match = trip.destination ? matchLibrary(trip.destination, lang) : null;
   if (match?.kind === "country") {
-    const facts = librarySheet(match.key)?.content.facts;
+    const facts = librarySheet(match.key, lang)?.content.facts;
     if (facts) country = { name: match.label, plugs: facts.plugs, documents: facts.documents, currency: facts.currency, timezone: facts.timezone };
   }
 

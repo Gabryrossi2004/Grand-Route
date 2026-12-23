@@ -13,3 +13,12 @@ test.describe("Rete, dall'agenzia", () => {
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   });
 });
+
+test.describe("Rete, dal fornitore in inglese", () => {
+  test.use({ storageState: statoDi("guida") });
+  test("i primi passi con Zefiro si aprono", async ({ page }) => {
+    await page.context().addCookies([{ name: "gr_lang", value: "en", url: process.env.E2E_SITE_URL! }]);
+    await page.goto("/rete/home?iniziare=1");
+    await expect(page.getByRole("dialog", { name: "Get started" })).toBeVisible();
+  });
+});

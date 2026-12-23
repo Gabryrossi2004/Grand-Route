@@ -3,13 +3,17 @@ import { CalendarDays, MapPin, Plus, Store } from "lucide-react";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 import { getTravelerAllowance } from "@/lib/travelerAi";
 import WelcomeZefiro from "@/components/WelcomeZefiro";
-import { progressOf, shouldShowWelcome, travelerSteps, type OnboardingStatus } from "@/lib/onboarding";
+import { englishWelcomeLabels } from "@/lib/welcomeLabels";
+import Bold from "@/lib/i18n/Bold";
+import { TRAVELER_TEXTS } from "@/app/viaggiatore/traveler.texts";
+import { getProTexts } from "@/lib/i18n/server";
+import { progressOf, shouldShowWelcome, travelerStepsIn, type OnboardingStatus } from "@/lib/onboarding";
 
 type TripRow = { id: string; title: string; destination: string | null; start_date: string | null; end_date: string | null };
 
-const dateIt = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString("it-IT", { day: "numeric", month: "short", year: "numeric" });
-
 export default async function TravelerHomePage({ searchParams }: { searchParams: Promise<{ iniziare?: string }> }) {
+  const { t: tx, lang, locale } = await getProTexts(TRAVELER_TEXTS);
+  const shortDate = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
   const user = await getCachedUser();
   const supabase = await createClient();
   const reopenStart = Boolean((await searchParams).iniziare);
@@ -20,6 +24,8 @@ export default async function TravelerHomePage({ searchParams }: { searchParams:
     supabase.rpc("onboarding_status"),
   ]);
   const ob = (onboarding as OnboardingStatus | null) ?? null;
+  const steps = ob ? travelerStepsIn(ob, lang) : [];
+  const showWelcome = ob ? shouldShowWelcome(ob, steps, reopenStart) : false;
   const trips = (data as TripRow[] | null) ?? [];
   const first = String(profile?.full_name ?? "").split(" ")[0];
 
@@ -27,27 +33,27 @@ export default async function TravelerHomePage({ searchParams }: { searchParams:
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-medium tracking-tight text-gr-primary">{first ? `Ciao ${first}!` : "I tuoi viaggi"}</h1>
-          <p className="mt-1 text-sm text-slate-600">Dove andiamo?</p>
+          <h1 className="text-3xl font-medium tracking-tight text-gr-primary">{first ? tx("hello", { name: first }) : tx("yourTrips")}</h1>
+          <p className="mt-1 text-sm text-slate-600">{tx("whereTo")}</p>
         </div>
         <Link href="/viaggiatore/nuovo" className="flex items-center gap-1.5 rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-gr-primary-dark">
-          <Plus size={16} /> Nuovo viaggio
+          <Plus size={16} /> {tx("newTrip")}
         </Link>
       </div>
 
-      {ob && shouldShowWelcome(ob, travelerSteps(ob), reopenStart) && <WelcomeZefiro steps={travelerSteps(ob)} name={first || undefined} reopen={reopenStart} />}
-      {ob && !shouldShowWelcome(ob, travelerSteps(ob), reopenStart) && !progressOf(travelerSteps(ob)).complete && (
-        <Link href="/viaggiatore?iniziare=1" className="text-xs font-medium text-gr-muted hover:text-gr-primary hover:underline">Rivedi i primi passi con Zefiro</Link>
+      {showWelcome && <WelcomeZefiro steps={steps} name={first || undefined} reopen={reopenStart} labels={lang === "en" ? englishWelcomeLabels(first || undefined) : undefined} />}
+      {ob && !showWelcome && !progressOf(steps).complete && (
+        <Link href="/viaggiatore?iniziare=1" className="text-xs font-medium text-gr-muted hover:text-gr-primary hover:underline">{tx("reviewSteps")}</Link>
       )}
 
       {trips.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-gr-line bg-white/70 p-8 text-center">
-          <p className="text-lg font-semibold text-gr-primary">Il tuo primo viaggio</p>
+          <p className="text-lg font-semibold text-gr-primary">{tx("firstTrip")}</p>
           <p className="mx-auto mt-1 max-w-md text-sm text-slate-600">
-            Scegli un itinerario pronto per il paese che ti piace, oppure racconta a Zefiro cosa vuoi fare: poi lo modifichi come vuoi.
+            {tx("firstTripText")}
           </p>
           <Link href="/viaggiatore/nuovo" className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-gr-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-gr-primary-dark">
-            <Plus size={16} /> Crea il primo viaggio
+            <Plus size={16} /> {tx("createFirst")}
           </Link>
         </div>
       ) : (
@@ -63,7 +69,7 @@ export default async function TravelerHomePage({ searchParams }: { searchParams:
                 )}
                 <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500">
                   <CalendarDays size={14} className="text-gr-accent-strong" />
-                  {t.start_date ? `${dateIt(t.start_date)}${t.end_date ? ` – ${dateIt(t.end_date)}` : ""}` : "Date da decidere"}
+                  {t.start_date ? `${shortDate(t.start_date)}${t.end_date ? ` – ${shortDate(t.end_date)}` : ""}` : tx("datesTbd")}
                 </p>
               </Link>
             </li>
@@ -80,14 +86,14 @@ export default async function TravelerHomePage({ searchParams }: { searchParams:
           <Store size={19} />
         </span>
         <span className="min-w-0 text-sm text-slate-700">
-          <strong className="block text-gr-primary">Pronto per la tua prossima avventura?</strong>
-          Scopri le agenzie di Grand Route, sfoglia foto e specialità e chiedi un preventivo: un esperto disegna il viaggio su misura per te e resta al tuo fianco anche mentre sei via →
+          <strong className="block text-gr-primary">{tx("adventure")}</strong>
+          {tx("adventureText")}
         </span>
       </Link>
 
       {allowance.traveler && allowance.available && (
         <p className="rounded-2xl border border-gr-line bg-white/70 px-4 py-3 text-xs text-slate-600">
-          Zefiro, questo mese: <strong>{allowance.left}</strong> itinerari con l&apos;AI su {allowance.total}. Le proposte pronte sono sempre gratis. Con un&apos;agenzia non ci sono limiti.
+          <Bold text={tx("allowance", { left: allowance.left, total: allowance.total })} />
         </p>
       )}
     </div>

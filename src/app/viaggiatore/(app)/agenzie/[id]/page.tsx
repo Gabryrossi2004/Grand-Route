@@ -8,13 +8,18 @@ import { matchLibrary } from "@/lib/libraryProposals";
 import { namesOf } from "@/lib/geo/countryCodes";
 import AgencyRequestForm, { type RequestTrip } from "@/components/AgencyRequestForm";
 import MyAgencyRequests from "@/components/MyAgencyRequests";
+import { TRAVELER_TEXTS } from "@/app/viaggiatore/traveler.texts";
+import { getProTexts } from "@/lib/i18n/server";
 
-export const metadata = { title: "Agenzia di viaggio" };
+export async function generateMetadata() {
+  return { title: (await getProTexts(TRAVELER_TEXTS)).t("metaAgency") };
+}
 
 // Scheda di un'agenzia della vetrina: foto, presentazione, dove si trova e richiesta di preventivo
 export default async function TravelerAgencyPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ paese?: string }> }) {
   const [{ id }, sp] = await Promise.all([params, searchParams]);
   const country = sp.paese && /^[A-Za-z]{2}$/.test(sp.paese) && namesOf(sp.paese).length ? sp.paese.toUpperCase() : null;
+  const { t: tx } = await getProTexts(TRAVELER_TEXTS);
   const user = await getCachedUser();
   const supabase = await createClient();
   const [agencies, requests, { data: tripRows }] = await Promise.all([
@@ -34,16 +39,16 @@ export default async function TravelerAgencyPage({ params, searchParams }: { par
   return (
     <div className="flex flex-col gap-5">
       <Link href={`/viaggiatore/agenzie${country ? `?paese=${country}` : ""}`} className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-gr-primary">
-        <ArrowLeft size={14} /> Tutte le agenzie
+        <ArrowLeft size={14} /> {tx("allAgencies")}
       </Link>
 
       <ShowcaseAgencyProfile agency={agency} country={country} />
 
-      <MyAgencyRequests requests={mine} title="Le tue richieste a questa agenzia" />
+      <MyAgencyRequests requests={mine} title={tx("requestsToAgency")} />
 
       <section className="rounded-2xl border-2 border-gr-primary bg-white p-4 sm:p-6">
-        <h2 className="mb-1 text-lg font-semibold text-gr-primary">Chiedi un preventivo</h2>
-        <p className="mb-4 text-sm text-slate-600">Raccontale il viaggio che hai in mente: ti risponde al contatto che indichi. Non serve aver già preparato un itinerario.</p>
+        <h2 className="mb-1 text-lg font-semibold text-gr-primary">{tx("askQuote")}</h2>
+        <p className="mb-4 text-sm text-slate-600">{tx("askQuoteText")}</p>
         <AgencyRequestForm agency={{ id: agency.id, name: agency.name }} trips={trips} defaultCountry={country} defaultContact={user?.email ?? ""} />
       </section>
     </div>

@@ -57,6 +57,17 @@ export const travelerSteps = (s: OnboardingStatus): OnboardingStep[] => [
   { key: "ai", label: "Prova Zefiro", hint: "Un itinerario su misura, fino a 5 al mese.", href: "/viaggiatore/nuovo", done: s.ai },
 ];
 
+// Primi passi del viaggiatore in inglese (stesse chiavi e link)
+const TRAVELER_STEPS_EN: Record<string, { label: string; hint: string }> = {
+  trip: { label: "Create your first trip", hint: "Choose a ready-made itinerary or describe it to Zefiro." },
+  packing: { label: "Get your packing list ready", hint: "Automatic ideas based on climate and trip length, to tick off." },
+  expenses: { label: "Add an expense", hint: "Grand Route works out who owes whom." },
+  ai: { label: "Try Zefiro", hint: "A made-to-measure itinerary, up to 5 a month." },
+};
+
+export const travelerStepsIn = (s: OnboardingStatus, lang: "it" | "en"): OnboardingStep[] =>
+  lang === "en" ? travelerSteps(s).map((x) => ({ ...x, ...(TRAVELER_STEPS_EN[x.key] ?? {}) })) : travelerSteps(s);
+
 // Area clienti: i testi sono tradotti nella pagina (chiavi portal.start.*)
 export const clientStepKeys = (s: OnboardingStatus): { key: "details" | "trip" | "globe"; done: boolean | null; href: string }[] => [
   { key: "details", done: s.client_details, href: "/client/documenti" },

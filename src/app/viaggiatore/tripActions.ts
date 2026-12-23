@@ -1,5 +1,6 @@
 "use server";
 
+import { serverErr } from "@/lib/i18n/serverErrors";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
@@ -20,7 +21,7 @@ async function ownedTrip(tripId: string): Promise<{ db: Db; userId: string } | n
 }
 
 const missing = (error: { code?: string } | null) => error?.code === "42P01" || error?.code === "PGRST205";
-const fail = (error: { code?: string } | null, text: string): Result => ({ ok: false, error: missing(error) ? NOT_READY : text });
+const fail = async (error: { code?: string } | null, text: string): Promise<Result> => ({ ok: false, error: await serverErr(missing(error) ? NOT_READY : text) });
 const refresh = (tripId: string) => {
   revalidatePath(`/viaggiatore/viaggi/${tripId}/valigia`);
   revalidatePath(`/viaggiatore/viaggi/${tripId}/spese`);
@@ -32,7 +33,7 @@ const ItemsInput = z.array(z.object({ text: z.string().trim().min(1).max(120), c
 export async function addPackingItems(tripId: string, items: { text: string; category: string }[]): Promise<Result> {
   const parsed = ItemsInput.safeParse(items);
   const own = await ownedTrip(tripId);
-  if (!parsed.success || !own) return { ok: false, error: "Dati non validi." };
+  if (!parsed.success || !own) return { ok: false, error: await serverErr("Dati non validi.") };
   const { data: existing, error: readError } = await own.db.from("trip_packing_items").select("text, item_order").eq("trip_id", tripId);
   if (readError) return fail(readError, "Non sono riuscito a leggere la lista.");
   const have = new Set((existing ?? []).map((r) => String(r.text).toLowerCase()));
@@ -41,7 +42,7 @@ export async function addPackingItems(tripId: string, items: { text: string; cat
     .filter((it) => !have.has(it.text.toLowerCase()))
     .map((it) => ({ trip_id: tripId, text: it.text, category: it.category, item_order: order++ }));
   if (rows.length === 0) return { ok: true };
-  if ((existing?.length ?? 0) + rows.length > 300) return { ok: false, error: "La lista è già molto lunga: togli qualcosa prima." };
+  if ((existing?.length ?? 0) + rows.length > 300) return { ok: false, error: await serverErr("La lista è già molto lunga: togli qualcosa prima.") };
   const { error } = await own.db.from("trip_packing_items").insert(rows);
   if (error) return fail(error, "Non sono riuscito a salvare.");
   refresh(tripId);
@@ -50,14 +51,14 @@ export async function addPackingItems(tripId: string, items: { text: string; cat
 
 export async function togglePackingItem(tripId: string, id: string, done: boolean): Promise<Result> {
   const own = await ownedTrip(tripId);
-  if (!own || !z.string().uuid().safeParse(id).success) return { ok: false, error: "Dati non validi." };
+  if (!own || !z.string().uuid().safeParse(id).success) return { ok: false, error: await serverErr("Dati non validi.") };
   const { error } = await own.db.from("trip_packing_items").update({ done }).eq("id", id).eq("trip_id", tripId);
   return error ? fail(error, "Non sono riuscito a salvare.") : { ok: true };
 }
 
 export async function deletePackingItem(tripId: string, id: string): Promise<Result> {
   const own = await ownedTrip(tripId);
-  if (!own || !z.string().uuid().safeParse(id).success) return { ok: false, error: "Dati non validi." };
+  if (!own || !z.string().uuid().safeParse(id).success) return { ok: false, error: await serverErr("Dati non validi.") };
   const { error } = await own.db.from("trip_packing_items").delete().eq("id", id).eq("trip_id", tripId);
   if (error) return fail(error, "Non sono riuscito a eliminare.");
   refresh(tripId);
@@ -66,7 +67,7 @@ export async function deletePackingItem(tripId: string, id: string): Promise<Res
 
 export async function resetPackingChecks(tripId: string): Promise<Result> {
   const own = await ownedTrip(tripId);
-  if (!own) return { ok: false, error: "Dati non validi." };
+  if (!own) return { ok: false, error: await serverErr("Dati non validi.") };
   const { error } = await own.db.from("trip_packing_items").update({ done: false }).eq("trip_id", tripId);
   if (error) return fail(error, "Non sono riuscito a salvare.");
   refresh(tripId);
@@ -77,21 +78,21 @@ export async function resetPackingChecks(tripId: string): Promise<Result> {
 export async function addTripPerson(tripId: string, name: string): Promise<Result> {
   const parsed = z.string().trim().min(1).max(40).safeParse(name);
   const own = await ownedTrip(tripId);
-  if (!parsed.success || !own) return { ok: false, error: "Scrivi un nome (massimo 40 lettere)." };
+  if (!parsed.success || !own) return { ok: false, error: await serverErr("Scrivi un nome (massimo 40 lettere).") };
   const { count } = await own.db.from("trip_people").select("id", { count: "exact", head: true }).eq("trip_id", tripId);
-  if ((count ?? 0) >= 20) return { ok: false, error: "Massimo 20 persone per viaggio." };
+  if ((count ?? 0) >= 20) return { ok: false, error: await serverErr("Massimo 20 persone per viaggio.") };
   const { error } = await own.db.from("trip_people").insert({ trip_id: tripId, name: parsed.data });
-  if (error) return error.code === "23505" ? { ok: false, error: "C'è già una persona con questo nome." } : fail(error, "Non sono riuscito a salvare.");
+  if (error) return error.code === "23505" ? { ok: false, error: await serverErr("C'è già una persona con questo nome.") } : fail(error, "Non sono riuscito a salvare.");
   refresh(tripId);
   return { ok: true };
 }
 
 export async function removeTripPerson(tripId: string, personId: string): Promise<Result> {
   const own = await ownedTrip(tripId);
-  if (!own || !z.string().uuid().safeParse(personId).success) return { ok: false, error: "Dati non validi." };
+  if (!own || !z.string().uuid().safeParse(personId).success) return { ok: false, error: await serverErr("Dati non validi.") };
   const { data: expenses } = await own.db.from("trip_expenses").select("paid_by, shared_with").eq("trip_id", tripId);
   const used = (expenses ?? []).some((e) => e.paid_by === personId || ((e.shared_with as string[] | null) ?? []).includes(personId));
-  if (used) return { ok: false, error: "Questa persona compare in alcune spese: eliminale prima." };
+  if (used) return { ok: false, error: await serverErr("Questa persona compare in alcune spese: eliminale prima.") };
   const { error } = await own.db.from("trip_people").delete().eq("id", personId).eq("trip_id", tripId);
   if (error) return fail(error, "Non sono riuscito a eliminare.");
   refresh(tripId);
@@ -110,12 +111,12 @@ const ExpenseInput = z.object({
 export async function addTripExpense(tripId: string, input: z.input<typeof ExpenseInput>): Promise<Result> {
   const parsed = ExpenseInput.safeParse(input);
   const own = await ownedTrip(tripId);
-  if (!parsed.success || !own) return { ok: false, error: "Controlla descrizione, importo e persone." };
+  if (!parsed.success || !own) return { ok: false, error: await serverErr("Controlla descrizione, importo e persone.") };
   const { description, amount, category, paidBy, sharedWith, date } = parsed.data;
   // Le persone devono essere di questo viaggio
   const { data: people } = await own.db.from("trip_people").select("id").eq("trip_id", tripId);
   const ids = new Set((people ?? []).map((p) => p.id as string));
-  if (!ids.has(paidBy) || sharedWith.some((id) => !ids.has(id))) return { ok: false, error: "Persone non valide." };
+  if (!ids.has(paidBy) || sharedWith.some((id) => !ids.has(id))) return { ok: false, error: await serverErr("Persone non valide.") };
   const { error } = await own.db.from("trip_expenses").insert({
     trip_id: tripId,
     description,
@@ -132,7 +133,7 @@ export async function addTripExpense(tripId: string, input: z.input<typeof Expen
 
 export async function deleteTripExpense(tripId: string, id: string): Promise<Result> {
   const own = await ownedTrip(tripId);
-  if (!own || !z.string().uuid().safeParse(id).success) return { ok: false, error: "Dati non validi." };
+  if (!own || !z.string().uuid().safeParse(id).success) return { ok: false, error: await serverErr("Dati non validi.") };
   const { error } = await own.db.from("trip_expenses").delete().eq("id", id).eq("trip_id", tripId);
   if (error) return fail(error, "Non sono riuscito a eliminare.");
   refresh(tripId);
@@ -142,7 +143,7 @@ export async function deleteTripExpense(tripId: string, id: string): Promise<Res
 export async function setTripBudget(tripId: string, amount: number | null): Promise<Result> {
   const parsed = z.number().min(0).max(10_000_000).nullable().safeParse(amount);
   const own = await ownedTrip(tripId);
-  if (!parsed.success || !own) return { ok: false, error: "Importo non valido." };
+  if (!parsed.success || !own) return { ok: false, error: await serverErr("Importo non valido.") };
   const { error } = await own.db.from("trips").update({ budget_eur: parsed.data }).eq("id", tripId).eq("owner_id", own.userId);
   if (error) return fail(error, "Non sono riuscito a salvare il budget.");
   refresh(tripId);
@@ -153,9 +154,9 @@ export async function setTripBudget(tripId: string, amount: number | null): Prom
 // Il link pubblico del viaggio (/t/…) mostra solo il programma: niente spese né valigia.
 export async function setTripShare(tripId: string, on: boolean): Promise<Result> {
   const own = await ownedTrip(tripId);
-  if (!own) return { ok: false, error: "Dati non validi." };
+  if (!own) return { ok: false, error: await serverErr("Dati non validi.") };
   const { error } = await own.db.from("trips").update({ is_published: Boolean(on) }).eq("id", tripId).eq("owner_id", own.userId);
-  if (error) return { ok: false, error: "Non sono riuscito a salvare. Riprova." };
+  if (error) return { ok: false, error: await serverErr("Non sono riuscito a salvare. Riprova.") };
   revalidatePath(`/viaggiatore/viaggi/${tripId}/condividi`);
   return { ok: true };
 }

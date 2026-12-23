@@ -1,6 +1,7 @@
 // Idee per la lista della valigia, senza AI: una base per tutti i viaggi e gruppi da aggiungere
 // in base a come sarà il viaggio. Le quantità dei vestiti seguono la durata.
 
+// Nel database resta sempre il testo italiano: così la lista cambia lingua con chi la guarda e un'idea già presente non si aggiunge due volte.
 export type PackItem = { text: string; category: string };
 
 export const TRIP_KINDS: { id: string; label: string }[] = [
@@ -112,4 +113,85 @@ export function kindList(kind: string, days: number): PackItem[] {
     default:
       return [];
   }
+}
+
+// Come si leggono in inglese le voci qui sopra (tipi di viaggio, categorie, idee)
+const EN: Record<string, string> = {
+  "Caldo": "Hot weather",
+  "Freddo": "Cold weather",
+  "Pioggia": "Rain",
+  "Mare": "Beach",
+  "Trekking": "Hiking",
+  "Città": "City",
+  "Neve": "Snow",
+  "Auto a noleggio": "Rental car",
+  "Con bambini": "With children",
+  "Documenti e soldi": "Documents and money",
+  "Salute e igiene": "Health and toiletries",
+  "Elettronica": "Electronics",
+  "Vestiti": "Clothes",
+  "Scarpe": "Shoes",
+  "Attività": "Activities",
+  "Altro": "Other",
+  "Passaporto o carta d'identità": "Passport or identity card",
+  "Assicurazione di viaggio": "Travel insurance",
+  "Biglietti e prenotazioni (anche offline)": "Tickets and bookings (saved offline too)",
+  "Carte di pagamento e un po' di contanti": "Payment cards and some cash",
+  "Medicine personali": "Personal medicines",
+  "Kit primo soccorso (cerotti, antidolorifici)": "First-aid kit (plasters, painkillers)",
+  "Beauty case": "Toiletry bag",
+  "Caricabatterie e power bank": "Chargers and power bank",
+  "Cuffie": "Headphones",
+  "Pigiama": "Pyjamas",
+  "Felpa o maglione leggero": "Sweatshirt or light jumper",
+  "Scarpe comode": "Comfortable shoes",
+  "Crema solare": "Sun cream",
+  "Cappello e occhiali da sole": "Hat and sunglasses",
+  "Borraccia": "Water bottle",
+  "Giacca pesante": "Heavy coat",
+  "Strati termici": "Thermal layers",
+  "Cappello, sciarpa e guanti": "Hat, scarf and gloves",
+  "Calze calde": "Warm socks",
+  "Giacca impermeabile": "Waterproof jacket",
+  "Ombrello piccolo": "Small umbrella",
+  "Sacchetti impermeabili per i dispositivi": "Waterproof pouches for your devices",
+  "Costume (almeno 2)": "Swimwear (at least 2)",
+  "Telo mare": "Beach towel",
+  "Ciabatte": "Flip-flops",
+  "Maschera e boccaglio": "Mask and snorkel",
+  "Scarponi già usati": "Broken-in walking boots",
+  "Zaino da giornata": "Daypack",
+  "Giacca antivento": "Windproof jacket",
+  "Torcia frontale": "Head torch",
+  "Bastoncini": "Walking poles",
+  "Zainetto o borsa a tracolla antiborseggio": "Anti-theft backpack or crossbody bag",
+  "Scarpe comode per camminare": "Comfortable walking shoes",
+  "Un abito un po' più elegante": "A slightly smarter outfit",
+  "Giacca da sci": "Ski jacket",
+  "Pantaloni da neve": "Snow trousers",
+  "Guanti impermeabili": "Waterproof gloves",
+  "Occhiali o maschera da sci": "Ski goggles or sunglasses",
+  "Stivali da neve": "Snow boots",
+  "Patente (e permesso internazionale se serve)": "Driving licence (and international permit if needed)",
+  "Carta di credito per la cauzione": "Credit card for the deposit",
+  "Supporto per il telefono e cavo auto": "Phone holder and car cable",
+  "Mappe offline scaricate": "Downloaded offline maps",
+  "Documenti dei bambini": "Children’s documents",
+  "Medicine e termometro per bambini": "Children’s medicines and thermometer",
+  "Giochi e libri per il viaggio": "Games and books for the journey",
+  "Snack per il viaggio": "Snacks for the journey",
+  "Cambi extra per ogni giorno": "Extra changes of clothes for each day",
+};
+const EN_COUNTED: [RegExp, string][] = [
+  [/^(\d+) magliette$/, "$1 T-shirts"],
+  [/^(\d+) cambi di biancheria e calze$/, "$1 changes of underwear and socks"],
+  [/^(\d+) pantaloncini o gonne leggere$/, "$1 pairs of shorts or light skirts"],
+];
+
+/** Una voce della valigia nella lingua di chi guarda; quello che ha scritto il viaggiatore resta com'è. */
+export function packTextIn(text: string, lang: "it" | "en"): string {
+  if (lang === "it") return text;
+  if (Object.hasOwn(EN, text)) return EN[text];
+  const counted = EN_COUNTED.find(([re]) => re.test(text));
+  return counted ? text.replace(counted[0], counted[1]) : text;
 }

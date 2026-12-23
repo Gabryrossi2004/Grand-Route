@@ -4,8 +4,12 @@ import { matchLibrary } from "@/lib/libraryProposals";
 import { loadMyAgencyRequests, loadShowcaseAgencies } from "@/lib/travelerAgencies";
 import TripHeader from "../TripHeader";
 import AgencyRequest from "./AgencyRequest";
+import { TRAVELER_TEXTS } from "@/app/viaggiatore/traveler.texts";
+import { getProTexts } from "@/lib/i18n/server";
 
-export const metadata = { title: "Fallo preparare da un'agenzia" };
+export async function generateMetadata() {
+  return { title: (await getProTexts(TRAVELER_TEXTS)).t("metaAskAgency") };
+}
 
 export default async function AgencyPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

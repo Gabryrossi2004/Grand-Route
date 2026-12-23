@@ -27,8 +27,8 @@ export default async function SecurityPage({ searchParams }: { searchParams: Pro
   if (!claims?.sub) redirect(PRO_LOGIN + "?next=/sicurezza");
   const meta = (claims.user_metadata ?? {}) as { account_kind?: string; business_kind?: string };
   const isPro = meta.account_kind !== "traveler" && Boolean(meta.business_kind);
-  // i professionisti nella lingua del gestionale, clienti e viaggiatori nella loro
-  const lang = isPro ? await getProLang() : await getLang();
+  // professionisti e viaggiatori nella lingua che hanno scelto, i clienti in quella della loro area
+  const lang = isPro || meta.account_kind === "traveler" ? await getProLang() : await getLang();
   const t = makeT(AUTH_TEXTS, lang);
 
   const { data: sess } = await supabase.auth.getSession();

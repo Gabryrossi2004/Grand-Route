@@ -1,7 +1,8 @@
 // Controlli sulla lettura dei viaggi da file (nessun database): npx tsx scripts/check-import-trips.ts
 import { readDocumentFile } from "../src/lib/import/documents";
 import { decodeText, readTableFile } from "../src/lib/import/table";
-import { buildTrips, countriesIn, guessTripColumns, guessType, isTripHeader, moveTrip, parseIcs, parseProgramme, toAmount, toTime, type ImportTrip } from "../src/lib/import/trips";
+import { buildTrips, countriesIn, guessTripColumns, guessType, isTripHeader, moveTrip, parseIcs, parseProgramme, toTime, type ImportTrip } from "../src/lib/import/trips";
+import { toAmount } from "../src/lib/toAmount";
 
 let fails = 0;
 const eq = (name: string, got: unknown, want: unknown) => {
