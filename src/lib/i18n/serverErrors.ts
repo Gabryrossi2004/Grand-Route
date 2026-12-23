@@ -3,6 +3,12 @@ import { getProLang } from "./server";
 // Messaggi d'errore delle azioni del gestionale: il testo italiano è la chiave, qui c'è l'inglese.
 // serverErr("…") restituisce il messaggio nella lingua del gestionale scelta dall'utente.
 const EN: Record<string, string> = {
+  // Importazione da altri programmi
+  "Il file è troppo grande: dividilo in più parti.": "The file is too large: split it into parts.",
+  "Non sono riuscito a leggere la rubrica. Riprova.": "I couldn’t read your address book. Please try again.",
+  "Non è stato possibile salvare i clienti. Riprova.": "The clients couldn’t be saved. Please try again.",
+  "Non è stato possibile completare i clienti già in rubrica. Riprova.": "The clients already saved couldn’t be updated. Please try again.",
+  "Non è stato possibile annullare tutto. Riprova.": "The import couldn’t be fully undone. Please try again.",
   "Non sono riuscito a spostare il giorno. Ricarica la pagina e controlla.": "I couldn’t move the day. Reload the page and check.",
   // Foto e strutture proposte da Zefiro
   "Tutte le attività hanno già delle foto.": "All activities already have photos.",

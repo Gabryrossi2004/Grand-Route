@@ -41,5 +41,6 @@ echo "== Note della scheda cliente e profili dei professionisti (0103)"
 psql -d grnew -q -v ON_ERROR_STOP=1 -f private_data_checks.sql 2>&1 | sed 's/^psql:[^ ]* NOTICE:  //' | grep -v '^$'
 psql -d grnew -q -v ON_ERROR_STOP=1 -f client_agency_checks.sql 2>&1 | sed 's/^psql:[^ ]* NOTICE:  //' | grep -v '^$'
 psql -d grnew -q -v ON_ERROR_STOP=1 -f account_guard_checks.sql 2>&1 | sed 's/^psql:[^ ]* NOTICE:  //' | grep -v '^$'
+psql -d grnew -q -v ON_ERROR_STOP=1 -f claim_client_checks.sql 2>&1 | sed 's/^psql:[^ ]* NOTICE:  //' | grep -v '^$'
 psql -qc "drop database grold" -c "drop database grnew" >/dev/null
 echo "Fatto: tutti i test superati."

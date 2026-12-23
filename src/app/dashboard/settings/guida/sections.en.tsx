@@ -94,6 +94,22 @@ export const sections: Section[] = [
         ),
         images: [{ src: "/guide/03-nuovo-cliente.png", caption: "The form for creating a new client." }],
       },
+      {
+        id: "importa-clienti",
+        title: "Importing clients from another program",
+        body: (
+          <>
+            If you already have your clients in another system or an Excel sheet, there&apos;s no need to retype them. Export
+            them as Excel (.xlsx) or CSV, then go to <strong>Clients → Import from file</strong>. Zefiro recognises the columns
+            (name, phone, email, birth details, tax code, documents, address), in Italian or English: check they&apos;re right
+            and correct any that aren&apos;t. Before saving you see the full list, showing who is{" "}
+            <strong>already saved</strong>, who is repeated in the file and who only has the <strong>same name</strong> (you
+            decide). For existing clients you can fill in just the missing details: what you wrote doesn&apos;t change. If
+            something&apos;s wrong, use <strong>Undo the import</strong> straight afterwards. It&apos;s free, uses no AI, and
+            handles up to 3,000 clients per file.
+          </>
+        ),
+      },
     ],
   },
   {

@@ -1,3 +1,4 @@
+import { agencyClients } from "@/lib/fetchAll";
 import Link from "next/link";
 import { Cake, Gift, MessageCircleHeart, Plane, Tag, UserPlus } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
@@ -33,7 +34,7 @@ export default async function ContactTodayCard({ ownerId, trips }: { ownerId: st
   const today = romeToday();
   const tripIds = trips.map((t) => t.id);
   const [{ data: clientRows }, loyaltyRes, adjRes, leadsRes, offersRes, paidRes] = await Promise.all([
-    supabase.from("clients").select("id, full_name, date_of_birth").eq("owner_id", ownerId),
+    agencyClients(supabase, ownerId, "id, full_name, date_of_birth"),
     supabase.from("agency_loyalty").select("enabled, euros_per_point, levels").eq("owner_id", ownerId).maybeSingle(),
     supabase.from("loyalty_adjustments").select("client_id, points").eq("owner_id", ownerId).limit(5000),
     supabase.from("agency_leads").select("id, name").eq("owner_id", ownerId).eq("status", "nuova").limit(20),

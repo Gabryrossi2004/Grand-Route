@@ -1,3 +1,4 @@
+import { agencyClients } from "@/lib/fetchAll";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
@@ -55,7 +56,7 @@ export default async function StatsPage() {
     ids.length
       ? supabase.from("trip_payments").select("trip_id, amount, paid_date").in("trip_id", ids).eq("direction", "incasso").not("paid_date", "is", null)
       : Promise.resolve({ data: [] }),
-    supabase.from("clients").select("id, full_name").eq("owner_id", companyId),
+    agencyClients(supabase, companyId, "id, full_name"),
   ]);
   const paid = (paidData as { trip_id: string; amount: number; paid_date: string }[] | null) ?? [];
   const clientName = new Map(((clientsData as { id: string; full_name: string }[] | null) ?? []).map((c) => [c.id, c.full_name]));

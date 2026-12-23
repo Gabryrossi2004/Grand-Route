@@ -1,3 +1,4 @@
+import { agencyClients } from "@/lib/fetchAll";
 import Anthropic from "@anthropic-ai/sdk";
 import { aiLanguageNote } from "@/lib/aiLanguage";
 import { recordAiCost, reserveAiCall } from "@/lib/aiQuota";
@@ -178,7 +179,7 @@ export async function askZefiroAgent(ctx: QueryCtx, question: string, today: str
       }
       case "client_trip_stats": {
         const [{ data: clients }, { data: trips }] = await Promise.all([
-          supabase.from("clients").select("id, full_name").eq("owner_id", companyId).limit(5000),
+          agencyClients(supabase, companyId, "id, full_name"),
           supabase.from("trips").select("client_id, start_date, end_date").eq("owner_id", companyId).not("client_id", "is", null).limit(8000),
         ]);
         const stats = new Map<string, { n: number; last: string | null }>();

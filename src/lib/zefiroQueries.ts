@@ -1,3 +1,4 @@
+import { agencyClients } from "@/lib/fetchAll";
 import type { createClient } from "@/lib/supabase/server";
 import { decryptField } from "@/lib/encryption";
 import { romeToday } from "@/lib/destinationInfo";
@@ -78,7 +79,7 @@ export async function pickTrip(ctx: QueryCtx, tripQuery: string): Promise<{ trip
   }
   const [{ data: trips }, { data: clients }] = await Promise.all([
     ctx.supabase.from("trips").select("*").eq("owner_id", ctx.companyId).order("created_at", { ascending: false }).limit(1500),
-    ctx.supabase.from("clients").select("id, full_name").eq("owner_id", ctx.companyId).limit(5000),
+    agencyClients(ctx.supabase, ctx.companyId, "id, full_name"),
   ]);
   const names = new Map(((clients as { id: string; full_name: string }[]) ?? []).map((c) => [c.id, c.full_name]));
   const ranked = ((trips as TripRow[]) ?? [])
@@ -200,7 +201,7 @@ const safeDecrypt = (v: string | null) => {
   }
 };
 async function loadClientDates(ctx: QueryCtx): Promise<ClientDates[]> {
-  const { data } = await ctx.supabase.from("clients").select("id, full_name, date_of_birth, passport_expiry, id_card_expiry").eq("owner_id", ctx.companyId).limit(5000);
+  const { data } = await agencyClients(ctx.supabase, ctx.companyId, "id, full_name, date_of_birth, passport_expiry, id_card_expiry");
   return ((data as ClientDates[]) ?? []).map((c) => ({ ...c, date_of_birth: safeDecrypt(c.date_of_birth), passport_expiry: safeDecrypt(c.passport_expiry), id_card_expiry: safeDecrypt(c.id_card_expiry) }));
 }
 

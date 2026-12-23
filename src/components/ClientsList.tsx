@@ -7,7 +7,12 @@ import type { Client } from "@/lib/types";
 import { useTexts } from "@/components/I18nProvider";
 import { CLIENTS_TEXTS } from "@/components/clients.texts";
 
-export default function ClientsList({ clients }: { clients: Client[] }) {
+export type ClientListItem = Pick<Client, "id" | "full_name" | "email" | "phone">;
+
+// con migliaia di clienti l'elenco intero rallenterebbe la pagina: si mostrano i primi e si cerca
+const SHOWN = 200;
+
+export default function ClientsList({ clients }: { clients: ClientListItem[] }) {
   const t = useTexts(CLIENTS_TEXTS);
   const [query, setQuery] = useState("");
 
@@ -41,12 +46,16 @@ export default function ClientsList({ clients }: { clients: Client[] }) {
           <Link href="/dashboard/clients/new" className="mt-3 inline-block text-sm font-medium text-gr-primary hover:underline">
             {t("addFirst")}
           </Link>
+          <Link href="/dashboard/importa" className="mt-2 block text-sm font-medium text-gr-primary hover:underline">
+            {t("importFirst")}
+          </Link>
         </div>
       ) : filtered.length === 0 ? (
         <p className="text-sm text-slate-500">{t("noMatch")}</p>
       ) : (
+        <>
         <div className="divide-y divide-slate-200 overflow-hidden rounded-xl border border-gr-line bg-white">
-          {filtered.map((client) => (
+          {filtered.slice(0, SHOWN).map((client) => (
             <Link
               key={client.id}
               href={`/dashboard/clients/${client.id}`}
@@ -65,6 +74,10 @@ export default function ClientsList({ clients }: { clients: Client[] }) {
             </Link>
           ))}
         </div>
+        {filtered.length > SHOWN && (
+          <p className="mt-3 text-sm text-slate-500">{t("showingFirst", { n: SHOWN, total: filtered.length })}</p>
+        )}
+        </>
       )}
     </div>
   );

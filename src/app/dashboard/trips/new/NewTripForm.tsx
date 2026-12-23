@@ -19,7 +19,7 @@ export default function NewTripForm({
   promptStyles,
   defaultMode = "activities",
 }: {
-  clients: Client[];
+  clients: Pick<Client, "id" | "full_name" | "email">[];
   promptStyles: PromptStyle[];
   // come l'agenzia organizza di solito gli itinerari (Impostazioni → Funzioni del gestionale)
   defaultMode?: ItineraryMode;
