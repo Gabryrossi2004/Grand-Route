@@ -1,0 +1,17 @@
+-- Dati in più per la copia di prova del sito (dopo supabase/tests/seed_mfa.sql): tutto inventato.
+-- Nessun giro guidato all'apertura: coprirebbe le pagine (lo vede solo chi si registra durante le prove).
+update public.profiles set onboarding_seen = true;
+update public.profiles set agency_name='Viaggi Alfa', full_name='Giulia Verdi', terms_and_conditions='Condizioni di prova' where id='aaaaaaaa-0000-0000-0000-000000000001';
+update public.profiles set full_name='Mario Rossi' where id='cccccccc-0000-0000-0000-000000000001';
+update public.profiles set full_name='Lia Neri' where id='dddddddd-0000-0000-0000-000000000001';
+insert into public.trip_days (id,trip_id,day_order,day_date,title) select ('d2d2d2d2-0000-0000-0000-00000000000'||g)::uuid,'71717171-0000-0000-0000-000000000001',g,current_date+30+g-1,(array['Tokyo','Tokyo e Asakusa','Verso Kyoto','Kyoto, templi e giardini','Nara e rientro a Kyoto'])[g] from generate_series(2,5) g;
+insert into public.activities (trip_day_id,title,description,location,activity_order,activity_type,start_time,details) 
+select ('d2d2d2d2-0000-0000-0000-00000000000'||g)::uuid, t, '<p>Descrizione di prova abbastanza lunga da occupare più righe, con <strong>grassetto</strong> e un elenco di cose da vedere lungo il percorso della giornata.</p>', l, o, ty, st::time, '{}'::jsonb from generate_series(2,5) g, (values ('Volo ITA Airways Roma Fiumicino – Tokyo Haneda con scalo a Francoforte','Tokyo',0,'volo','09:30'),('Visita guidata al tempio','Asakusa, Tokyo',1,'attivita','11:00'),('Hotel Gracery Shinjuku','Shinjuku, Tokyo',2,'alloggio','15:00'),('Cena kaiseki','Gion, Kyoto',3,'ristorante','20:00')) v(t,l,o,ty,st);
+insert into public.trip_payments (trip_id,direction,amount,due_date) values ('71717171-0000-0000-0000-000000000001','incasso',1250.50,current_date+3) ;
+insert into public.trip_services (trip_id,title,status,net_cost,sell_price) values ('71717171-0000-0000-0000-000000000001','Hotel Gracery Shinjuku','da_prenotare',800,1100);
+insert into public.trip_checklist_items (trip_id,label) values ('71717171-0000-0000-0000-000000000001','Chiedere al cliente le preferenze sul posto in aereo e il numero della carta frequent flyer');
+insert into public.trips (id,owner_id,public_slug,title,destination,start_date,end_date) values ('71717171-0000-0000-0000-000000000009','dddddddd-0000-0000-0000-000000000001','lisbona-test','Weekend a Lisbona','Portogallo',current_date+20,current_date+23);
+insert into public.trip_days (trip_id,day_order,day_date,title) select '71717171-0000-0000-0000-000000000009',g,current_date+19+g,'Lisbona '||g from generate_series(1,3) g;
+-- un viaggio dell'agenzia senza cliente, così nella scheda del cliente compare «Collega un viaggio»
+insert into public.trips (owner_id,public_slug,title,destination) values ('aaaaaaaa-0000-0000-0000-000000000001','islanda-test','Islanda da assegnare','Islanda');
+notify pgrst,'reload schema';

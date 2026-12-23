@@ -8,14 +8,18 @@ const supabaseHost = (() => {
     return "*.supabase.co";
   }
 })();
+// Sempre https, tranne nella copia di prova su questo stesso computer (npm run prove)
+const local = supabaseHost.startsWith("127.0.0.1:");
+const supabaseHttp = `${local ? "http" : "https"}://${supabaseHost}`;
+const supabaseWs = `${local ? "ws" : "wss"}://${supabaseHost}`;
 
 const contentSecurityPolicy = [
   `default-src 'self'`,
   `script-src 'self' 'unsafe-inline'`,
   `style-src 'self' 'unsafe-inline'`,
-  `img-src 'self' data: blob: https://${supabaseHost} https://gibs.earthdata.nasa.gov https://upload.wikimedia.org https://thumb.wikimedia.org https://images.unsplash.com https://images.pexels.com`,
+  `img-src 'self' data: blob: ${supabaseHttp} https://gibs.earthdata.nasa.gov https://upload.wikimedia.org https://thumb.wikimedia.org https://images.unsplash.com https://images.pexels.com`,
   `font-src 'self' data:`,
-  `connect-src 'self' https://${supabaseHost} wss://${supabaseHost} https://*.ingest.sentry.io https://*.ingest.us.sentry.io https://*.ingest.de.sentry.io`,
+  `connect-src 'self' ${supabaseHttp} ${supabaseWs} https://*.ingest.sentry.io https://*.ingest.us.sentry.io https://*.ingest.de.sentry.io`,
   `frame-ancestors 'none'`,
   `object-src 'none'`,
   `base-uri 'self'`,

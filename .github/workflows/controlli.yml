@@ -1,0 +1,87 @@
+# Controlli automatici del sito: partono da soli su ogni proposta di modifica (pull request) e a ogni pubblicazione su main.
+# Usano solo dati inventati e una copia di prova del database: non toccano il sito vero e non leggono nessuna chiave.
+# Che cosa controllano e cosa fare se diventano rossi: docs/CONTROLLI.md
+name: Controlli del sito
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+# Una modifica nuova ferma i controlli di quella vecchia: si risparmiano minuti
+concurrency:
+  group: controlli-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  codice:
+    name: Codice
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Tipi
+        run: npx next typegen && npx tsc --noEmit && npx tsc --noEmit -p e2e
+      - name: Regole del codice
+        run: npx eslint --quiet src/app src/components src/lib scripts e2e
+      - name: Lettura dei file importati, posti e mappe
+        run: npm run prove:regole
+
+  database:
+    name: Database
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: PostgreSQL dentro Node
+        run: npm i --no-audit --no-fund --prefix "$RUNNER_TEMP/pglite" @electric-sql/pglite@0.6.3
+      - name: Tutte le migrazioni e chi può vedere cosa
+        run: PGLITE="$RUNNER_TEMP/pglite/node_modules/@electric-sql/pglite" node supabase/tests/run-pglite.cjs
+
+  sito:
+    name: Sito
+    runs-on: ubuntu-24.04 # ha già PostgreSQL 16
+    timeout-minutes: 15
+    env:
+      E2E_DIR: /tmp/gr-e2e
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/.cache/gr-e2e
+            .next/cache
+          key: prove-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          restore-keys: prove-${{ hashFiles('package-lock.json') }}-
+      - run: npm ci
+      - name: Browser per le prove
+        run: npx playwright install --with-deps --only-shell chromium
+      - name: Accende la copia di prova e apre tutto il sito
+        run: npm run prove
+      # Se qualcosa non va: fotografie delle pagine e spiegazione, da scaricare in fondo alla pagina della corsa
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: prove-non-riuscite
+          path: |
+            /tmp/gr-e2e/rapporto
+            /tmp/gr-e2e/*.log
+          retention-days: 7
+          if-no-files-found: ignore
