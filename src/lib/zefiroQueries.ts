@@ -5,9 +5,13 @@ import { romeToday } from "@/lib/destinationInfo";
 import { formatEuro, getDisplayPrice } from "@/lib/price";
 import { getTeamPeople } from "@/lib/team";
 import type { Trip } from "@/lib/types";
-import type { TFn } from "@/lib/i18n/texts";
+import { closedLastYear, sortQuotes, STALE_DAYS, type Quote } from "@/lib/salesPhase";
+import { loadQuotes } from "@/lib/salesData";
+import { SALES_TEXTS } from "@/components/sales/sales.texts";
+import { whyText } from "@/components/sales/whyText";
+import { makeT, type TFn } from "@/lib/i18n/texts";
 import type { ZCMD_TEXTS } from "@/components/zefiroCommand.texts";
-import { matchScore, type ActKind, type DayRef, type Intent, type Period } from "@/lib/zefiroCommand";
+import { matchScore, type ActKind, type DayRef, type Intent, type Period, type QuotesAsk } from "@/lib/zefiroCommand";
 import type { Choice, CommandResult, ListRow } from "@/lib/zefiroTypes";
 
 // Le domande della barra di Zefiro che si risolvono leggendo i dati dell'agenzia: nessuna AI, costo zero.
@@ -190,6 +194,28 @@ async function tripList(ctx: QueryCtx, title: string, filter: (q: ReturnType<Sb[
   return { kind: "list", title, rows: out, more: Math.max(0, rows.length - MAX_ROWS) };
 }
 
+// ——— preventivi per fase ———
+async function quotesList(ctx: QueryCtx, ask: QuotesAsk, today: string): Promise<CommandResult> {
+  const { quotes } = await loadQuotes(ctx.supabase, ctx.companyId, today);
+  const live = quotes.filter((q) => !q.departed);
+  const isOpen = (q: Quote) => q.phase !== "vinto" && q.phase !== "perso";
+  const list =
+    ask === "aperti" ? live.filter(isOpen) : ask === "richiamare" ? live.filter((q) => q.stale) : (ask === "vinto" || ask === "perso" ? closedLastYear(quotes, today) : live).filter((q) => q.phase === ask);
+  const rows = sortQuotes(ask === "vinto" || ask === "perso" || ask === "da_inviare" ? ask : "inviato", list);
+  const st = makeT(SALES_TEXTS, ctx.lang);
+  return {
+    kind: "list",
+    title: ctx.t(`tQuotes_${ask}`, { n: STALE_DAYS }),
+    rows: rows.slice(0, MAX_ROWS).map((q) => ({
+      label: q.title,
+      sub: [q.client, ask === "aperti" || ask === "richiamare" ? st(q.phase) : null, q.price === null ? null : formatEuro(q.price, ctx.locale), whyText(st, q, q.days)].filter(Boolean).join(" · "),
+      href: tripHref(q.id),
+      tone: q.stale ? ("alert" as const) : undefined,
+    })),
+    more: Math.max(0, rows.length - MAX_ROWS),
+  };
+}
+
 // ——— persone: compleanni e scadenze dei documenti ———
 type ClientDates = { id: string; full_name: string; date_of_birth: string | null; passport_expiry: string | null; id_card_expiry: string | null };
 const safeDecrypt = (v: string | null) => {
@@ -293,6 +319,8 @@ export async function runQuery(ctx: QueryCtx, intent: Extract<Intent, { kind: "q
       return tripList(ctx, t("tPending"), (q) => (q as never as { eq: (c: string, v: string) => { order: (c: string, o: object) => { limit: (n: number) => unknown } } }).eq("approval_status", "pending").order("start_date", { ascending: true }).limit(60), today);
     case "tripsChanges":
       return tripList(ctx, t("tChanges"), (q) => (q as never as { eq: (c: string, v: string) => { order: (c: string, o: object) => { limit: (n: number) => unknown } } }).eq("approval_status", "changes_requested").order("start_date", { ascending: true }).limit(60), today);
+    case "quotes":
+      return quotesList(ctx, intent.quotes ?? "aperti", today);
     case "birthdays":
       return birthdays(ctx, intent.period ?? "month", today);
     case "docExpiry":

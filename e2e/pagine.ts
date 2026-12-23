@@ -5,7 +5,7 @@ import { CLIENTE, VIAGGIO, VIAGGIO_VIAGGIATORE, type Utente } from "./utenti";
 export const PAGINE: Record<Utente | "visitatore", string[]> = {
   visitatore: ["/", "/professionisti", "/clienti", "/signup", "/signup?tipo=agenzia", "/login", "/client/login", "/client/signup", "/viaggiatore/login", "/viaggiatore/signup", "/forgot-password", "/privacy", "/termini", "/t/giappone-test"],
   agenzia: [
-    "/dashboard", "/dashboard/trips", "/dashboard/trips/new", `/dashboard/trips/${VIAGGIO}`, `/trips/${VIAGGIO}/preview`,
+    "/dashboard", "/dashboard/trips", "/dashboard/trips/new", "/dashboard/preventivi", `/dashboard/trips/${VIAGGIO}`, `/trips/${VIAGGIO}/preview`,
     "/dashboard/clients", "/dashboard/clients/new", `/dashboard/clients/${CLIENTE}`, `/dashboard/clients/${CLIENTE}/preview`, `/dashboard/clients/${CLIENTE}/preview/trips/${VIAGGIO}`,
     "/dashboard/importa", "/dashboard/importa?cosa=viaggi", "/dashboard/calendar", "/dashboard/operativo", "/dashboard/suppliers", "/dashboard/library", "/dashboard/mappamondo",
     "/dashboard/messages", "/dashboard/posta", "/dashboard/posta/nuovo", "/dashboard/ordini", "/dashboard/community", "/dashboard/community/groups",
@@ -16,7 +16,7 @@ export const PAGINE: Record<Utente | "visitatore", string[]> = {
     "/dashboard/admin/registro", "/dashboard/admin/rete", "/dashboard/admin/segnalazioni", "/dashboard/admin/utenti",
     "/sicurezza", "/rete", "/rete/agenda", "/rete/documenti", "/rete/statistiche",
   ],
-  agenzia2: ["/dashboard", "/dashboard/trips", "/dashboard/clients", "/dashboard/settings"],
+  agenzia2: ["/dashboard", "/dashboard/trips", "/dashboard/preventivi", "/dashboard/clients", "/dashboard/settings"],
   guida: [
     "/rete/home", "/rete", "/rete/agenda", "/rete/giorno", "/rete/lavori", "/rete/fatture", "/rete/fatture/impostazioni", "/rete/documenti", "/rete/posta", "/rete/posta/nuovo",
     "/rete/profilo", "/rete/statistiche", "/rete/invita", "/rete/messaggi",

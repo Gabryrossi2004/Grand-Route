@@ -14,6 +14,9 @@ import { createClient } from "@/lib/supabase/server";
 import { getTeamContext, getTeamPeople } from "@/lib/team";
 import type { Trip, TripChecklistItem } from "@/lib/types";
 import { formatEuro, getDisplayPrice } from "@/lib/price";
+import { agencySales } from "@/lib/salesData";
+import { buildQuotes } from "@/lib/salesPhase";
+import { quotesBriefing } from "@/lib/quotesBriefing";
 import RottaCard from "@/components/RottaCard";
 import { isModuleOn } from "@/lib/modules";
 import WelcomeBonusBanner from "@/components/WelcomeBonusBanner";
@@ -62,7 +65,7 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
   // Riconferme ai fornitori ancora aperte (scheda operativa; niente se la tabella non c'è ancora):
   // parte insieme alle altre richieste, non dopo, per non allungare l'attesa.
   const reconfirmDays = riconfermaDays(romeToday());
-  const [{ data: pendingItems }, { data: paidIncome }, { data: unreadClientMessages }, { data: dueIncome }, { data: briefingClients }, { data: openReconfirm }, { data: accounting }, { data: me }, { data: rotta }, { data: setup }] = await Promise.all([
+  const [{ data: pendingItems }, { data: paidIncome }, { data: unreadClientMessages }, { data: dueIncome }, { data: briefingClients }, { data: openReconfirm }, { data: accounting }, { data: me }, { data: rotta }, { data: setup }, sales] = await Promise.all([
     allTrips.length
       ? supabase
           .from("trip_checklist_items")
@@ -122,6 +125,8 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
     team && !team.isTitolare ? Promise.resolve({ data: null }) : supabase.rpc("rotta_summary"),
     // Impostazioni dell'agenzia ancora da completare (logo, termini, numero SOS): le ricorda il briefing al titolare
     isMember ? Promise.resolve({ data: null }) : supabase.from("profiles").select("logo_url, terms_and_conditions, emergency_phone").eq("id", companyId).maybeSingle(),
+    // Fasi dei preventivi scelte a mano (vuoto se la migrazione 0108 non c'è ancora)
+    agencySales(supabase, companyId),
   ]);
   const rottaSummary = (rotta as RottaSummary | null) ?? null;
   // Il bonus di benvenuto è dell'agenzia: un collaboratore non lo vede
@@ -160,6 +165,13 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
   briefing.push(...buildAccountingBriefing(accounting as AccountingBriefingData | null, romeToday(), lang));
   // Controlli automatici (gratis) sui viaggi che partono nelle prossime 3 settimane
   briefing.push(...(await preflightBriefing(supabase, focusTrips, romeToday(), lang === "en" ? "en" : "it").catch(() => [])));
+  // Preventivi inviati o in trattativa, fermi da qualche giorno
+  briefing.push(
+    ...quotesBriefing(
+      buildQuotes({ trips: focusTrips, sales, income: (paidIncome as { trip_id: string; paid_date: string }[] | null) ?? [], clients: new Map(((briefingClients as { id: string; full_name: string }[] | null) ?? []).map((c) => [c.id, c.full_name])), today: romeToday() }).quotes,
+      lang === "en" ? "en" : "it",
+    ),
+  );
   briefing.push(...buildSetupBriefing(setup as SetupData | null, lang));
   const romeHour = Number(new Date().toLocaleString("en-GB", { hour: "2-digit", hour12: false, timeZone: "Europe/Rome" }));
 

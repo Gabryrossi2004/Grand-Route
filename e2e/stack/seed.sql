@@ -14,4 +14,11 @@ insert into public.trips (id,owner_id,public_slug,title,destination,start_date,e
 insert into public.trip_days (trip_id,day_order,day_date,title) select '71717171-0000-0000-0000-000000000009',g,current_date+19+g,'Lisbona '||g from generate_series(1,3) g;
 -- un viaggio dell'agenzia senza cliente, così nella scheda del cliente compare «Collega un viaggio»
 insert into public.trips (owner_id,public_slug,title,destination) values ('aaaaaaaa-0000-0000-0000-000000000001','islanda-test','Islanda da assegnare','Islanda');
+-- preventivi: uno inviato e fermo da 9 giorni (seconda agenzia), uno che il cliente approva durante le prove (prima agenzia)
+insert into public.trips (id,owner_id,client_id,public_slug,title,destination,start_date,end_date,created_at,client_notified_at,price_mode,price_amount) values
+ ('71717171-0000-0000-0000-000000000003','eeeeeeee-0000-0000-0000-000000000001','c1c1c1c1-0000-0000-0000-000000000002','norvegia-test','Norvegia in inverno','Norvegia',current_date+90,current_date+97,now()-interval '20 days',now()-interval '9 days','lordo',2400);
+insert into public.trips (id,owner_id,client_id,public_slug,title,destination,start_date,end_date,price_mode,price_amount) values
+ ('71717171-0000-0000-0000-000000000004','aaaaaaaa-0000-0000-0000-000000000001','c1c1c1c1-0000-0000-0000-000000000001','grecia-test','Isole greche','Grecia',current_date+150,current_date+160,'lordo',3100);
+insert into public.trip_days (id,trip_id,day_order,day_date,title) select ('d4d4d4d4-0000-0000-0000-00000000000'||g)::uuid,'71717171-0000-0000-0000-000000000004',g,current_date+149+g,'Isole greche '||g from generate_series(1,3) g;
+insert into public.activities (trip_day_id,title,location,activity_order) select ('d4d4d4d4-0000-0000-0000-00000000000'||g)::uuid,'Mare e taverne '||g,'Naxos',1 from generate_series(1,3) g;
 notify pgrst,'reload schema';

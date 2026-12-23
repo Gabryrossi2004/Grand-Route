@@ -26,6 +26,7 @@ export const DEFAULT_MENU: MenuKey[] = MENU_ENTRIES.map((e) => e.key);
 export const START_PAGES = [
   { href: "/dashboard", label: "Home (panoramica)" },
   { href: "/dashboard/trips", label: "Viaggi" },
+  { href: "/dashboard/preventivi", label: "Preventivi" },
   { href: "/dashboard/operativo", label: "Operativo" },
   { href: "/dashboard/messages", label: "Messaggi dei clienti" },
   { href: "/dashboard/clients", label: "Clienti" },

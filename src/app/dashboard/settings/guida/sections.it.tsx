@@ -46,7 +46,7 @@ export const sections: Section[] = [
             Da <strong>Account → Colori e il tuo gestionale</strong> (o da Impostazioni) ognuno sceglie per sé, senza cambiare nulla
             per i colleghi: la <strong>vista compatta</strong> (meno spazio vuoto, più righe per schermata: la vedi subito in anteprima),
             l&apos;<strong>ordine del menu</strong> in alto (con le frecce; Account resta in fondo) e la <strong>pagina di partenza</strong>,
-            cioè quella che si apre dopo l&apos;accesso (Home, Viaggi, Operativo, Messaggi, Clienti o Posta). Qui scegli anche la{" "}
+            cioè quella che si apre dopo l&apos;accesso (Home, Viaggi, Preventivi, Operativo, Messaggi, Clienti o Posta). Qui scegli anche la{" "}
             <strong>lingua</strong> del gestionale, italiano o inglese: vale solo per te e ti segue anche su un altro computer; in
             inglese ricevi anche le email e le notifiche automatiche. I viaggi e i documenti per i clienti restano nella loro lingua.
             Premi <strong>Salva le mie scelte</strong>.
@@ -177,7 +177,7 @@ export const sections: Section[] = [
           <>
             Nella barra in alto scrivi cosa ti serve (si apre anche con <strong>Ctrl/⌘+K</strong>). Senza AI e gratis
             trova pagine, clienti, fornitori, viaggi e il giorno di un viaggio, e risponde su partenze, scadenze di
-            documenti, compleanni, servizi da confermare, pagamenti e messaggi. Può anche fare qualcosa per te (nuovo
+            documenti, compleanni, preventivi («preventivi da richiamare»), servizi da confermare, pagamenti e messaggi. Può anche fare qualcosa per te (nuovo
             cliente, servizio confermato, copia di un viaggio) ma <strong>solo dopo la tua conferma</strong>. Se la
             domanda è libera, risponde con l&apos;AI e lo segnala con la <strong>stellina</strong>: in quel caso a
             Zefiro arrivano solo nome, telefono ed email dei clienti e dei fornitori e i dati dei viaggi che servono
@@ -198,6 +198,23 @@ export const sections: Section[] = [
           </>
         ),
         images: [{ src: "/guide/05-scheda-viaggio.png", caption: "La testata della scheda viaggio con i pulsanti principali." }],
+      },
+      {
+        id: "preventivi",
+        title: "I preventivi: da inviare, inviati, in trattativa, confermati e non",
+        body: (
+          <>
+            In <strong>Viaggi → Preventivi</strong> vedi a che punto è ogni preventivo. La fase cambia da sola:{" "}
+            <strong>Da inviare</strong> quando colleghi un cliente al viaggio, <strong>Inviato</strong> quando glielo mandi per
+            email o per l&apos;approvazione, <strong>In trattativa</strong> quando chiede modifiche, <strong>Confermato</strong> quando
+            approva, quando registri il primo incasso o quando segni l&apos;itinerario come finale. Se lo mandi con WhatsApp o ti
+            risponde al telefono, scegli tu la fase dalla lista o dalla scheda del viaggio: vale finché non succede qualcosa di
+            nuovo, e con <strong>Torna automatica</strong> riprende a cambiare da sola. Per i preventivi{" "}
+            <strong>non confermati</strong> puoi indicare il motivo: la pagina ti mostra i motivi più frequenti e la percentuale di conferme. Quelli fermi
+            da 5 giorni o più sono <strong>Da richiamare</strong> e compaiono anche nel riepilogo in Home. Le varianti dello stesso
+            viaggio contano come un preventivo solo. Il cliente non vede mai la fase, il motivo o la nota. È gratis e senza AI.
+          </>
+        ),
       },
       {
         id: "informazioni",
@@ -498,7 +515,7 @@ export const sections: Section[] = [
             <strong>Chi contattare oggi</strong>: compleanni, anniversari di viaggio, clienti vicini a un livello
             del programma fedeltà e amici presentati, con un tasto per scrivere subito. In alto c&apos;è il{" "}
             <strong>briefing di Zefiro</strong>, diviso in due colonne: <strong>Viaggi</strong> (partenze, itinerari
-            ancora preliminari, documenti e permessi d&apos;ingresso, riconferme, ordini ai fornitori da confermare e, per i
+            ancora preliminari, documenti e permessi d&apos;ingresso, riconferme, preventivi fermi da richiamare, ordini ai fornitori da confermare e, per i
             viaggi che partono nelle prossime 3 settimane, i punti critici dei controlli automatici) e{" "}
             <strong>Contabilità</strong> (incassi e pagamenti dei viaggi, fatture dei fornitori da pagare, fatture emesse
             non pagate, servizi da fatturare, bozze e variazioni di prezzo). Le cose urgenti sono in rosso; tocca una

@@ -45,7 +45,7 @@ export const sections: Section[] = [
             In <strong>Account → Colours and your workspace</strong> (or from Settings) everyone chooses for themselves, without
             changing anything for colleagues: the <strong>compact view</strong> (less white space, more rows per screen: you see it
             straight away in the preview), the <strong>order of the menu</strong> at the top (with the arrows; Account stays at the
-            end) and the <strong>start page</strong>, the one that opens after you sign in (Home, Trips, Operations, Messages,
+            end) and the <strong>start page</strong>, the one that opens after you sign in (Home, Trips, Quotes, Operations, Messages,
             Clients or Mail). Here you also choose the <strong>language</strong> of the workspace, Italian or English: it only
             applies to you and follows you to another computer; in English you also get the automatic emails and notifications in
             English. Trips and client documents keep their own language. Press <strong>Save my settings</strong>.
@@ -174,7 +174,7 @@ export const sections: Section[] = [
           <>
             In the top bar, type what you need (it also opens with <strong>Ctrl/⌘+K</strong>). Without AI, and free of
             charge, it finds pages, clients, suppliers, trips and the day of a trip, and answers about departures, document
-            expiry dates, birthdays, services to confirm, payments and messages. It can also do things for you (new client,
+            expiry dates, birthdays, quotes (“quotes to follow up”), services to confirm, payments and messages. It can also do things for you (new client,
             confirmed service, copy of a trip) but <strong>only after you confirm</strong>. If your question is open-ended, it
             answers with AI and flags this with the <strong>star</strong>: in that case Zefiro only receives the name, phone
             and email of clients and suppliers and the trip data needed for the answer; tax codes, documents, dates of birth
@@ -194,6 +194,23 @@ export const sections: Section[] = [
           </>
         ),
         images: [{ src: "/guide/05-scheda-viaggio.png", caption: "The top of the trip page with the main buttons." }],
+      },
+      {
+        id: "preventivi",
+        title: "Quotes: to send, sent, in discussion, confirmed and not confirmed",
+        body: (
+          <>
+            In <strong>Trips → Quotes</strong> you see where each quote stands. The stage changes by itself:{" "}
+            <strong>To send</strong> when you link a client to the trip, <strong>Sent</strong> when you send it by email or for
+            approval, <strong>In discussion</strong> when the client requests changes, <strong>Confirmed</strong> when they approve it,
+            when you record the first payment or when you mark the itinerary as final. If you send it on WhatsApp or get a reply
+            by phone, choose the stage yourself from the list or the trip page: it stays until something new happens, and{" "}
+            <strong>Back to automatic</strong> lets it change by itself again. For quotes that were <strong>not confirmed</strong> you can give the
+            reason: the page shows the most frequent reasons and your confirmation rate. Those with no news for 5 days or more are{" "}
+            <strong>To follow up</strong> and also appear in the Home briefing. Variants of the same trip count as one quote. The
+            client never sees the stage, the reason or the note. It&apos;s free and uses no AI.
+          </>
+        ),
       },
       {
         id: "informazioni",
@@ -480,7 +497,7 @@ export const sections: Section[] = [
             messages, reminders to do, the departures calendar and <strong>Who to contact today</strong>: birthdays, travel
             anniversaries, clients close to a loyalty level and referred friends, with a button to write to them straight away.
             At the top is <strong>Zefiro’s briefing</strong>, in two columns: <strong>Trips</strong> (departures, itineraries
-            still preliminary, documents and entry permits, reconfirmations, supplier orders to confirm and, for trips departing
+            still preliminary, documents and entry permits, reconfirmations, quotes to follow up, supplier orders to confirm and, for trips departing
             in the next 3 weeks, the critical points from the automatic checks) and{" "}
             <strong>Accounts</strong> (trip payments in and out, supplier invoices to pay, unpaid invoices issued, services to
             invoice, drafts and price changes). Urgent items are in red; tap a line to go where you need to.

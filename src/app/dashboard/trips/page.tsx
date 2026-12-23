@@ -6,6 +6,7 @@ import { FileUp } from "lucide-react";
 import { IMPORT_TEXTS } from "@/components/import/import.texts";
 import type { Trip, TripGroup } from "@/lib/types";
 import TripsList from "@/components/TripsList";
+import TripsTabs from "@/components/sales/TripsTabs";
 import { getProTexts } from "@/lib/i18n/server";
 import { TRIPS_TEXTS } from "./trips.texts";
 
@@ -35,7 +36,7 @@ export default async function TripsPage() {
 
   return (
     <div>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-3xl font-medium tracking-tight text-gr-primary">{t("title")}</h1>
         <div className="flex flex-wrap items-center gap-2">
           <Link href="/dashboard/importa?cosa=viaggi" className="inline-flex items-center gap-1.5 rounded-lg border border-gr-line bg-white px-4 py-3 text-sm font-medium text-gr-primary hover:bg-gr-cream">
@@ -49,6 +50,8 @@ export default async function TripsPage() {
           </Link>
         </div>
       </div>
+
+      <TripsTabs current="trips" />
 
       <TripsList
         trips={tripsWithDayCount}
