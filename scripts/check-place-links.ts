@@ -1,6 +1,7 @@
 // Controlli sui luoghi del programma (Google Maps, Google Earth) e sulle risposte di Zefiro: npx tsx scripts/check-place-links.ts
 import { activityPlaces, tripPlaces, type PlaceContext } from "../src/lib/placeLinks";
 import { mapsGoUrl, mapsRouteUrl } from "../src/lib/placeUrls";
+import { answerFromTrip } from "../src/lib/zefiroLocal";
 import { placeAnswer, placesInAnswer } from "../src/lib/zefiroPlaces";
 import type { Activity, ActivityType, Trip, TripDay } from "../src/lib/types";
 
@@ -72,7 +73,24 @@ check("punto mancante", ask("Dov'è la stazione?"), { first: "Per «Treno per Na
 check("inglese", ask("Where is the meeting point tomorrow?", "2027-04-10", "en")?.first, "Meeting point for “Visita al Colosseo” (Sunday 11 April at 09:15): Largo Gaetana Agnesi, davanti alla metro.");
 // Domande diverse: non le deve prendere
 for (const q of ["Dove posso mangiare bene?", "Dov'è la farmacia più vicina?", "Quanto costa il biglietto d'ingresso al Colosseo?", "Dove dormo?", "Che tempo fa a Roma?", "Come arrivo a Pompei?", "Serve il visto per l'ingresso nel paese?", "Cosa faccio oggi?", "come ci arrivo?"]) check(q, ask(q), null);
+// «Portami lì» dopo una risposta: riprende il posto di cui si parlava
+const after = (q: string, previous?: string, lang: "it" | "en" = "it") => {
+  const r = placeAnswer(q, { trip, days, today: "2027-04-11" }, lang, previous);
+  return r && { answer: r.answer, places: r.places.map((p) => p.query) };
+};
+const said = "Il tuo alloggio (sabato 10 aprile): Hotel Artemide.";
+const there = { answer: "Ecco Hotel Artemide: tocca «Portami lì» per le indicazioni da dove ti trovi.", places: ["Hotel Artemide, Via Nazionale 22, Roma"] };
+for (const q of ["portami lì", "Portami li", "come ci arrivo?", "indicazioni", "apri google maps"]) check(`${q} dopo una risposta`, after(q, said), there);
+check("take me there", after("take me there", said, "en")?.places, there.places);
+check("portami lì senza un posto prima", after("portami lì", "Oggi è una giornata libera."), null);
+check("un posto detto chiaramente vince", after("portami al colosseo", said)?.places, ["Largo Gaetana Agnesi, Roma"]);
 check("luoghi nominati nella risposta", placesInAnswer("Dopo la Visita al Colosseo cenate a Trastevere.", { trip, days, today: "2027-04-11" }).map((p) => p.query), ["Largo Gaetana Agnesi, Roma"]);
+
+check("titoli simili: vince il più lungo", placesInAnswer("Punto di incontro per «Visita al tempio Senso-ji»", { trip, today: "2027-04-11", days: [day(1, [act("attivita", "Visita al tempio", "Asakusa, Tokyo"), act("attivita", "Visita al tempio Senso-ji", "Kaminarimon, Tokyo")])] }).map((p) => p.query), ["Kaminarimon, Tokyo"]);
+// «Dove dormo?» prima della partenza: tutti gli alloggi, senza AI
+const sleep = (today: string) => answerFromTrip("Dove dormo?", { trip, days, payments: [], today, agencyPhone: null, agencyName: "Agenzia" });
+check("dove dormo prima di partire", sleep("2027-03-01"), "Il tuo alloggio:\n• dal sabato 10 aprile: Check-in Hotel Artemide, Via Nazionale 22, Roma");
+check("dove dormo in viaggio", sleep("2027-04-11")?.split("\n")[0], "Stanotte dormi a: Check-in Hotel Artemide, Via Nazionale 22, Roma.");
 
 console.log(failed ? `${failed} controlli non superati` : "Tutti i controlli superati");
 process.exit(failed ? 1 : 0);

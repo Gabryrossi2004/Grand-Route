@@ -169,7 +169,7 @@ export async function askZefiroAboutTrip(
     const agencyPhone = (trip as Trip).show_emergency_button ? (ownerRow?.emergency_phone ?? null) : null;
     const placeCtx = { trip: tripRow, days: orderedDays, today };
     // Dov'è l'imbarco, il ritrovo, l'hotel? Si risponde (in italiano e in inglese) con i luoghi scritti nel programma
-    const place = placeAnswer(text, placeCtx, lang);
+    const place = placeAnswer(text, placeCtx, lang, cleanHistory(history).at(-1)?.content);
     if (place) {
       const { error: freeError } = await supabase.rpc("client_zefiro_free", { p_trip_id: tripId, p_source: "viaggio", p_memory_id: null });
       if (freeError && !/function|does not exist|schema cache/i.test(freeError.message)) console.error("[askZefiro] gratis", freeError.message);
