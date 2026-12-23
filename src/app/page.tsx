@@ -9,9 +9,9 @@ export default function Home() {
     <div className="flex min-h-screen flex-col bg-gr-cream">
       <header className="flex items-center justify-center gap-2.5 border-b border-gr-line bg-gr-cream px-4 py-5">
         <Image src="/grand-route-logo.jpg" alt="Grand Route" width={36} height={36} className="rounded-lg shadow-sm" />
-        <span className="font-[family-name:var(--font-display)] text-lg font-semibold tracking-wide text-gr-primary">
+        <h1 className="font-[family-name:var(--font-display)] text-lg font-semibold tracking-wide text-gr-primary">
           Grand Route
-        </span>
+        </h1>
       </header>
 
       <main className="grid flex-1 grid-cols-1 bg-gradient-to-b from-gr-sand via-gr-accent to-gr-primary md:grid-cols-2 md:bg-gradient-to-r">

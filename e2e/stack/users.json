@@ -1,0 +1,7 @@
+{
+  "agenzia": { "email": "admin@test.it", "password": "prova-agenzia-1", "secondStep": true },
+  "agenzia2": { "email": "agenzia2@test.it", "password": "prova-agenzia-2", "secondStep": false },
+  "guida": { "email": "demo-guida-roma@demo.grandroute.invalid", "password": "prova-guida-1", "secondStep": false },
+  "cliente": { "email": "cliente@test.it", "password": "prova-cliente-1", "secondStep": true },
+  "viaggiatore": { "email": "viaggiatore@test.it", "password": "prova-viaggio-1", "secondStep": false }
+}
