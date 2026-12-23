@@ -21,4 +21,6 @@ insert into public.trips (id,owner_id,client_id,public_slug,title,destination,st
  ('71717171-0000-0000-0000-000000000004','aaaaaaaa-0000-0000-0000-000000000001','c1c1c1c1-0000-0000-0000-000000000001','grecia-test','Isole greche','Grecia',current_date+150,current_date+160,'lordo',3100);
 insert into public.trip_days (id,trip_id,day_order,day_date,title) select ('d4d4d4d4-0000-0000-0000-00000000000'||g)::uuid,'71717171-0000-0000-0000-000000000004',g,current_date+149+g,'Isole greche '||g from generate_series(1,3) g;
 insert into public.activities (trip_day_id,title,location,activity_order) select ('d4d4d4d4-0000-0000-0000-00000000000'||g)::uuid,'Mare e taverne '||g,'Naxos',1 from generate_series(1,3) g;
+-- la scheda paese del Giappone condivisa con un link
+insert into public.sheet_shares (owner_id,country_code,token) values ('aaaaaaaa-0000-0000-0000-000000000001','JP','scheda-giappone-di-prova');
 notify pgrst,'reload schema';

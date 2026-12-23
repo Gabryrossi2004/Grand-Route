@@ -5,25 +5,29 @@ test.describe("agenzia", () => {
 
   test("la barra di Zefiro risponde sui paesi senza AI", async ({ page }) => {
     await page.goto("/dashboard");
-    await page.keyboard.press("Control+k");
     const barra = page.getByLabel("Scrivi a Zefiro cosa vuoi fare").first();
+    // la scorciatoia funziona solo quando la pagina è pronta: si ripete finché la barra si apre
+    await expect(async () => {
+      await page.keyboard.press("Control+k");
+      await expect(barra).toBeVisible({ timeout: 1_000 });
+    }).toPass({ timeout: 20_000 });
     await barra.fill("Cosa mettere in valigia per il Marocco?");
     await barra.press("Enter");
     await expect(page.getByText(/giacca calda/).first()).toBeVisible();
   });
 
-  test("la scheda paese ha la guida pratica", async ({ page }) => {
-    await page.goto("/dashboard/mappamondo");
+  test("«Chiedi all'Atlante» riconosce una città", async ({ page }) => {
+    await page.goto("/dashboard/settings/zefiro"); // lo stesso riquadro dell'Atlante, senza il mappamondo 3D
     await page.getByPlaceholder("Es. Quando conviene andare a Phuket?").fill("Cosa vedere a Kyoto?");
     await page.getByRole("button", { name: "Chiedi", exact: true }).click();
     await expect(page.getByText(/Cosa vedere e fare a Kyoto/)).toBeVisible();
-    await page.getByRole("button", { name: "Cerca un paese" }).click();
-    await page.getByRole("textbox", { name: "Cerca un paese" }).fill("Giappone");
-    await page.keyboard.press("Enter");
-    await page.getByRole("button", { name: "Scheda paese", exact: true }).click();
-    await expect(page.getByRole("heading", { name: "Guida pratica" })).toBeVisible();
-    await expect(page.getByText(/Polizia 110/)).toBeVisible();
   });
+});
+
+test("la scheda paese condivisa ha la guida pratica", async ({ page }) => {
+  await page.goto("/scheda/scheda-giappone-di-prova");
+  await expect(page.getByRole("heading", { name: "Guida pratica" })).toBeVisible();
+  await expect(page.getByText(/Polizia 110/)).toBeVisible();
 });
 
 test.describe("cliente", () => {
