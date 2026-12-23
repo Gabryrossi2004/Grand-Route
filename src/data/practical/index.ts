@@ -3,6 +3,7 @@
 import gruppo1 from "./gruppo-1.json";
 import gruppo2 from "./gruppo-2.json";
 import gruppo3 from "./gruppo-3.json";
+import gruppo4 from "./gruppo-4.json";
 
 export const PRACTICAL_TOPICS = [
   "valigia", "usanze", "divieti", "acqua", "salute", "sicurezza", "emergenze", "internet",
@@ -12,7 +13,7 @@ export type PracticalTopic = (typeof PRACTICAL_TOPICS)[number];
 export type PracticalText = { it: string; en: string };
 export type PracticalSheet = Partial<Record<PracticalTopic, PracticalText>>;
 
-const FILES = [gruppo1, gruppo2, gruppo3] as unknown as Record<string, PracticalSheet>[];
+const FILES = [gruppo1, gruppo2, gruppo3, gruppo4] as unknown as Record<string, PracticalSheet>[];
 export const PRACTICAL = Object.assign({}, ...FILES) as Record<string, PracticalSheet>;
 
 export function practicalText(code: string, topic: PracticalTopic, lang: "it" | "en" = "it"): string | null {
