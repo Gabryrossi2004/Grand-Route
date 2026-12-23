@@ -4,7 +4,8 @@ import { defineTexts, makeT, type TFn } from "@/lib/i18n/texts";
 import { CHECK_OUT_DATE_KEY } from "@/lib/activityTypes";
 import { countryBestPeriod } from "@/lib/tripSeason";
 import { holidaysCover, holidaysOn, ramadanDuring } from "@/lib/holidays";
-import { SITE_CLOSURES, SITE_PARTIAL, type SiteClosure } from "@/data/siteClosures";
+import { SITE_CLOSURES, SITE_PARTIAL, SITE_WORKS } from "@/data/siteClosures";
+import { siteClosedOn, siteMatches, siteText } from "@/lib/siteClosed";
 
 const TEXTS = defineTexts({
   noDays: { it: "L'itinerario non ha ancora nessun giorno.", en: "The itinerary doesn't have any days yet." },
@@ -71,8 +72,16 @@ const TEXTS = defineTexts({
   busyTravel: { it: "circa {h} ore di spostamenti", en: "about {h} hours of travel" },
   busyHours: { it: "circa {h} ore tra visite e spostamenti", en: "about {h} hours of visits and travel" },
   siteClosed: {
-    it: "Giorno {n} ({weekday}): «{activity}», ma {site} ha la chiusura settimanale di {weekday}.{note} Orari verificati sulla fonte ufficiale a dicembre 2026.",
-    en: "Day {n} ({weekday}): “{activity}”, but {site} is closed every {weekday}.{note} Opening times checked on the official source in December 2026.",
+    it: "Giorno {n} ({weekday}): «{activity}», ma è il giorno di chiusura settimanale per {site}.{note} Orari verificati sulla fonte ufficiale a dicembre 2026.",
+    en: "Day {n} ({weekday}): “{activity}”, but this is the weekly closing day for {site}.{note} Opening times checked on the official source in December 2026.",
+  },
+  siteShift: {
+    it: "Giorno {n} ({weekday}): «{activity}», ma {site} dovrebbe essere chiuso: il giorno di chiusura cadeva in un festivo e si sposta al giorno dopo.{note}",
+    en: "Day {n} ({weekday}): “{activity}”, but {site} is probably closed: its closing day fell on a public holiday and moves to the next day.{note}",
+  },
+  siteWorks: {
+    it: "Giorno {n}: «{activity}», ma {site} è chiuso per lavori: {text}.",
+    en: "Day {n}: “{activity}”, but {site} is closed for renovation: {text}.",
   },
   sitePartial: {
     it: "Giorno {n} ({weekday}): «{activity}»: {site}, {text}.",
@@ -247,37 +256,29 @@ export function checkTripBeforeSend(params: {
   // Chiusure settimanali dei luoghi più visitati (src/data/siteClosures.ts, verificate sulle fonti ufficiali).
   {
     const tripCountries = new Set(params.countries ?? []);
-    const plain = (v: string | null | undefined) => (v ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ");
-    const matches = (site: Pick<SiteClosure, "countries" | "match" | "not">, text: string) =>
-      (tripCountries.size === 0 || site.countries.some((c) => tripCountries.has(c))) &&
-      site.match.every((group) => group.some((word) => text.includes(word))) &&
-      !(site.not ?? []).some((word) => text.includes(word));
     const weekdayName = new Intl.DateTimeFormat(lang, { weekday: "long", timeZone: "UTC" });
-    const isHoliday = (site: SiteClosure, date: string) => site.countries.some((c) => holidaysOn(c, [date]).length > 0);
     days.forEach((day, index) => {
       if (!day.day_date) return;
       const date = day.day_date.slice(0, 10);
       const at = new Date(`${date}T12:00:00Z`);
       const weekday = at.getUTCDay();
-      const prevDate = new Date(at.getTime() - 86400000).toISOString().slice(0, 10);
       const seen = new Set<string>();
       for (const activity of day.activities) {
         if (activity.activity_type === "info" || activity.activity_type === "alloggio") continue;
-        const text = ` ${plain(activity.title)} ${plain(activity.location)} `;
+        const text = siteText(activity.title, activity.location);
         for (const site of SITE_CLOSURES) {
-          if (seen.has(site.id) || !matches(site, text)) continue;
-          let closed = site.closed.includes(weekday);
-          if (closed && site.openLastSunday && weekday === 0 && at.getUTCMonth() !== new Date(at.getTime() + 7 * 86400000).getUTCMonth()) closed = false;
-          if (closed && site.openOnHoliday && isHoliday(site, date)) closed = false;
-          // Tokyo: se il lunedì è festivo il museo apre e chiude il martedì
-          if (!closed && site.shiftAfterHoliday && weekday === 2 && isHoliday(site, prevDate)) closed = true;
-          if (!closed) continue;
+          if (seen.has(site.id) || !siteMatches(site, text, tripCountries) || !siteClosedOn(site, date)) continue;
           seen.add(site.id);
           const note = site.note ? ` ${site.note[lang]}` : "";
-          issues.push({ level: "attenzione", text: t("siteClosed", { n: index + 1, weekday: weekdayName.format(at), activity: activity.title, site: site.name[lang], note }) });
+          issues.push({ level: "attenzione", text: t(site.closed.includes(weekday) ? "siteClosed" : "siteShift", { n: index + 1, weekday: weekdayName.format(at), activity: activity.title, site: site.name[lang], note }) });
+        }
+        for (const site of SITE_WORKS) {
+          if (seen.has(site.id) || date > site.until || !siteMatches(site, text, tripCountries)) continue;
+          seen.add(site.id);
+          issues.push({ level: "attenzione", text: t("siteWorks", { n: index + 1, activity: activity.title, site: site.name[lang], text: site.text[lang] }) });
         }
         for (const site of SITE_PARTIAL) {
-          if (seen.has(site.id) || weekday !== site.day || !matches(site, text)) continue;
+          if (seen.has(site.id) || weekday !== site.day || !siteMatches(site, text, tripCountries)) continue;
           seen.add(site.id);
           issues.push({ level: "nota", text: t("sitePartial", { n: index + 1, weekday: weekdayName.format(at), activity: activity.title, site: site.name[lang], text: site.text[lang] }) });
         }

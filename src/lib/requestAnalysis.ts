@@ -5,7 +5,8 @@
 // Il risultato si rivede sempre: l'agente può anche farla rileggere all'AI.
 
 import { GAZETTEER, SITE_CITY, type GazetteerPlace } from "@/data/placesGazetteer";
-import { SITE_CLOSURES } from "@/data/siteClosures";
+import { SITE_CLOSURES, SITE_WORKS } from "@/data/siteClosures";
+import { siteClosedOn, siteMatches, siteText } from "@/lib/siteClosed";
 import { holidaysOn, ramadanDuring } from "@/lib/holidays";
 import { countryBestPeriod } from "@/lib/tripSeason";
 import { defineTexts, makeT } from "@/lib/i18n/texts";
@@ -105,7 +106,8 @@ const TEXTS = defineTexts({
   expBusy: { it: "{stop}: {n} esperienze richieste per {days} {daysWord}. Valuta di unirle (es. degustazione insieme al tour) o di allungare la tappa.", en: "{stop}: {n} experiences requested for {days} {daysWord}. Consider combining them (e.g. tasting with the tour) or extending the stop." },
   dayWord: { it: "giorno pieno", en: "full day" },
   daysWord: { it: "giorni pieni", en: "full days" },
-  siteMentioned: { it: "{site} è chiuso il {days}: non programmarlo in quel giorno.{note}", en: "{site} is closed on {days}: don't schedule it on that day.{note}" },
+  siteWorks: { it: "{site} è chiuso per lavori: {text}. Proponi un'alternativa.", en: "{site} is closed for renovation: {text}. Suggest an alternative." },
+  siteMentioned: { it: "{site}: chiusura il {days}, da non mettere in programma quel giorno.{note}", en: "{site}: closed on {days}, don't schedule it on that day.{note}" },
   honeymoonTip: { it: "Viaggio di nozze: segnalalo a hotel e fornitori quando prenoti e chiedi se prevedono attenzioni per gli sposi.", en: "Honeymoon: tell hotels and suppliers when booking and ask whether they offer anything for newlyweds." },
   hotelsCheck: { it: "Strutture richieste: {list}. Verifica disponibilità e prezzo per quelle date prima di proporre alternative.", en: "Requested properties: {list}. Check availability and price for those dates before offering alternatives." },
   budgetNight: { it: "Budget: circa {perNight} {cur} a notte per {who}, tutto compreso ({total} {cur} per {nights} notti). Confrontalo con il costo delle strutture richieste e delle esperienze.", en: "Budget: about {perNight} {cur} per night for {who}, all included ({total} {cur} for {nights} nights). Compare it with the requested properties and experiences." },
@@ -547,8 +549,7 @@ export function analyzeRequest(input: string, opts: { today: string; lang: Lang 
     const sites = SITE_CLOSURES.filter((site) => SITE_CITY[site.id] === s.key);
     if (!sites.length) continue;
     for (let d = s.from!; d < s.to!; d = isoAdd(d, 1)) {
-      const wd = new Date(`${d}T12:00:00Z`).getUTCDay();
-      const closed = sites.filter((site) => site.closed.includes(wd) && !(site.openOnHoliday && s.country && holidaysOn(s.country, [d]).length));
+      const closed = sites.filter((site) => siteClosedOn(site, d));
       if (closed.length)
         add("nota", t("closures", { city: s.place, weekday: weekdayLong(d), date: fmtShort(d), sites: closed.map((x) => x.name[lang]).join(", "), weekdayShort: weekdayLong(d) }));
     }
@@ -556,14 +557,16 @@ export function analyzeRequest(input: string, opts: { today: string; lang: Lang 
 
   // luoghi citati nel testo che chiudono un giorno della settimana che cade nel viaggio
   if (startDate && endDate && endDate >= startDate) {
-    const plain = ` ${low.replace(/[^a-z0-9' ]+/g, " ")} `;
-    const weekdays = new Set<number>();
-    for (let d = startDate; d <= endDate; d = isoAdd(d, 1)) weekdays.add(new Date(`${d}T12:00:00Z`).getUTCDay());
-    for (const site of SITE_CLOSURES) {
-      if (!site.countries.some((cc) => countries.includes(cc))) continue;
-      if (!site.match.every((group) => group.some((w) => plain.includes(norm(w))))) continue;
-      if (site.not?.some((w) => plain.includes(norm(w)))) continue;
-      const days = site.closed.filter((wd) => weekdays.has(wd));
+    const plain = siteText(text);
+    const cc = new Set(countries);
+    const tripDates: string[] = [];
+    for (let d = startDate; d <= endDate; d = isoAdd(d, 1)) tripDates.push(d);
+    for (const site of cc.size ? SITE_WORKS : []) {
+      if (startDate <= site.until && siteMatches(site, plain, cc)) add("attenzione", t("siteWorks", { site: site.name[lang], text: site.text[lang] }));
+    }
+    for (const site of cc.size ? SITE_CLOSURES : []) {
+      if (!siteMatches(site, plain, cc)) continue;
+      const days = [...new Set(tripDates.filter((d) => siteClosedOn(site, d)).map((d) => new Date(`${d}T12:00:00Z`).getUTCDay()))];
       if (!days.length) continue;
       const names = days.map((wd) => new Date(Date.UTC(2027, 0, 3 + wd, 12)).toLocaleDateString(locale, { weekday: "long", timeZone: "UTC" }));
       add("nota", t("siteMentioned", { site: site.name[lang], days: names.join(lang === "en" ? " and " : " e "), note: site.note ? ` ${site.note[lang]}` : "" }));
