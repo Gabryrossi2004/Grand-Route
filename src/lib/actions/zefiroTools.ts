@@ -17,6 +17,8 @@ import { HotelPrefsSchema, type HotelPrefs } from "@/lib/hotelPrefs";
 import { findArchivedDescriptions, libraryCandidates, type ArchiveCandidate, type ArchiveSource } from "@/lib/descriptionArchive";
 import { librarySheet } from "@/lib/countrySheetLibrary";
 import { getProLang } from "@/lib/i18n/server";
+import { buildRuleChecklist } from "@/lib/tripChecklist";
+import { romeToday } from "@/lib/destinationInfo";
 
 type Act = {
   id: string;
@@ -230,8 +232,44 @@ export async function proposeChecklist(tripId: string): Promise<{ error: string 
   const { supabase, trip, days } = loaded;
   if (days.every((d) => d.activities.length === 0)) return { error: await serverErr("L'itinerario è ancora vuoto: scrivi prima qualche giorno, poi preparo la checklist.") };
 
+  const [{ data: existingRows }, { data: details }, { data: services }, { data: payments }, lang] = await Promise.all([
+    supabase.from("trip_checklist_items").select("label").eq("trip_id", tripId),
+    supabase.from("activities").select("id, details, trip_days!inner(trip_id)").eq("trip_days.trip_id", tripId),
+    supabase.from("trip_services").select("activity_id, status").eq("trip_id", tripId),
+    supabase.from("trip_payments").select("direction, amount, due_date, paid_date").eq("trip_id", tripId),
+    getProLang(),
+  ]);
+  const detailsOf = new Map((details ?? []).map((a) => [String(a.id), a.details as Record<string, unknown> | null]));
+  // Confermata solo se tutti i servizi collegati (non cancellati) lo sono
+  const statuses = new Map<string, string[]>();
+  for (const s of services ?? []) if (s.activity_id && s.status !== "cancellato") statuses.set(s.activity_id, [...(statuses.get(s.activity_id) ?? []), String(s.status)]);
+
+  const items = buildRuleChecklist({
+    days: days.map((d) => ({
+      day_date: d.day_date,
+      activities: [...d.activities]
+        .sort((a, b) => a.activity_order - b.activity_order)
+        .map((a) => ({ ...a, details: detailsOf.get(a.id) ?? null, confirmed: statuses.get(a.id)?.every((s) => s === "confermato") ?? false })),
+    })),
+    payments: (payments ?? []).map((p) => ({ direction: String(p.direction), amount: Number(p.amount) || 0, due_date: p.due_date, paid_date: p.paid_date })),
+    countries: [...((trip.countries as string[] | null) ?? []), ...((trip.auto_countries as string[] | null) ?? [])],
+    startDate: trip.start_date,
+    today: romeToday(),
+    existing: (existingRows ?? []).map((r) => String(r.label)),
+    lang,
+  });
+  return { items };
+}
+
+/** Altre idee per la checklist scritte dall'AI, solo se l'agente le chiede. «current»: le voci già proposte. */
+export async function proposeMoreChecklist(tripId: string, current: string[]): Promise<{ error: string } | { items: string[] }> {
+  const shown = z.array(z.string().max(300)).max(100).safeParse(current);
+  if (!shown.success) return { error: await serverErr("I dati non sono validi. Riprova.") };
+  const loaded = await load(tripId);
+  if ("error" in loaded) return { error: await serverErr(loaded.error as string) };
+  const { supabase, trip, days } = loaded;
   const { data: existingRows } = await supabase.from("trip_checklist_items").select("label").eq("trip_id", tripId);
-  const existing = (existingRows ?? []).map((r) => String(r.label));
+  const existing = [...(existingRows ?? []).map((r) => String(r.label)), ...shown.data];
 
   const quota = await reserveAiCall("itinerary");
   if (!quota.ok) return { error: await serverErr(quota.error) };
@@ -243,13 +281,13 @@ export async function proposeChecklist(tripId: string): Promise<{ error: string 
     if (fresh.length === 0) return { error: await serverErr("La checklist è già completa: non ho altro da aggiungere.") };
     return { items: fresh };
   } catch (error) {
-    console.error("[proposeChecklist]", (error as Error).message);
+    console.error("[proposeMoreChecklist]", (error as Error).message);
     return { error: await serverErr("Non è stato possibile preparare la checklist. Riprova tra poco.") };
   }
 }
 
 export async function applyChecklist(tripId: string, labels: string[]): Promise<{ ok: true; added: number } | { error: string }> {
-  const parsed = z.array(z.string().trim().min(1).max(200)).min(1).max(30).safeParse(labels);
+  const parsed = z.array(z.string().trim().min(1).max(200)).min(1).max(80).safeParse(labels);
   if (!parsed.success) return { error: await serverErr("I dati non sono validi. Riprova.") };
   const loaded = await load(tripId);
   if ("error" in loaded) return { error: await serverErr(loaded.error as string) };

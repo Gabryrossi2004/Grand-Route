@@ -17,6 +17,7 @@ import {
   applySuggestions,
   proposeActivityPhotos,
   proposeChecklist,
+  proposeMoreChecklist,
   proposeDescriptions,
   proposeSuggestions,
   type DescribeProposal,
@@ -238,7 +239,9 @@ function ChecklistModal({ tripId, onClose }: { tripId: string; onClose: () => vo
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [items, setItems] = useState<{ label: string; keep: boolean }[] | null>(null);
+  const [items, setItems] = useState<{ label: string; keep: boolean; ai?: boolean }[] | null>(null);
+  const [thinking, setThinking] = useState(false);
+  const [askedMore, setAskedMore] = useState(false);
   const [done, setDone] = useState<number | null>(null);
 
   async function run() {
@@ -252,6 +255,26 @@ function ChecklistModal({ tripId, onClose }: { tripId: string; onClose: () => vo
       setError(t("connectionLost"));
     } finally {
       setBusy(false);
+    }
+  }
+
+  // Solo su richiesta: altre voci scritte dall'AI, aggiunte in fondo all'elenco
+  async function askMore() {
+    setBusy(true);
+    setThinking(true);
+    setError(null);
+    try {
+      const r = await proposeMoreChecklist(tripId, (items ?? []).map((i) => i.label));
+      if ("error" in r) setError(r.error);
+      else {
+        setItems((prev) => [...(prev ?? []), ...r.items.map((label) => ({ label, keep: true, ai: true }))]);
+        setAskedMore(true);
+      }
+    } catch {
+      setError(t("connectionLost"));
+    } finally {
+      setBusy(false);
+      setThinking(false);
     }
   }
 
@@ -288,24 +311,45 @@ function ChecklistModal({ tripId, onClose }: { tripId: string; onClose: () => vo
         </div>
       ) : items ? (
         <div className="flex flex-col gap-3">
-          <p className="-mt-2 text-sm text-slate-500">{t("checkReview")}</p>
+          <p className="-mt-2 text-sm text-slate-500">{items.length > 0 ? t("checkReview") : t("checkNothingNew")}</p>
           <ul className="flex max-h-[50vh] flex-col gap-1.5 overflow-y-auto pr-1">
             {items.map((i, index) => (
               <li key={index}>
                 <label className={`flex cursor-pointer items-start gap-2.5 rounded-lg border px-3 py-2 ${i.keep ? "border-gr-accent bg-gr-cream/60" : "border-slate-200 opacity-70"}`}>
                   <input type="checkbox" checked={i.keep} onChange={(e) => setItems((prev) => prev?.map((x, j) => (j === index ? { ...x, keep: e.target.checked } : x)) ?? null)} className="mt-0.5 h-4 w-4 shrink-0" />
-                  <span className="text-sm text-slate-800">{i.label}</span>
+                  <span className="min-w-0 break-words text-sm text-slate-800">
+                    {i.label}
+                    {i.ai && <span className="ml-1.5 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-500">AI</span>}
+                  </span>
                 </label>
               </li>
             ))}
           </ul>
+          {thinking ? (
+            <ZefiroThinking title={t("preparingChecklist", { name: ASSISTANT_NAME })} hint={t("fewSeconds")} />
+          ) : (
+            !askedMore && (
+              <button type="button" onClick={askMore} disabled={busy} className="self-start text-sm font-semibold text-gr-primary underline-offset-2 hover:underline disabled:opacity-60">
+                {t("checkMoreAi")}
+              </button>
+            )
+          )}
           {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
           <div className="flex items-center justify-between gap-2">
-            <button type="button" onClick={() => setItems(null)} disabled={busy} className={btnGhost}>
+            <button
+              type="button"
+              onClick={() => {
+                setItems(null);
+                setAskedMore(false);
+                setError(null);
+              }}
+              disabled={busy}
+              className={btnGhost}
+            >
               {t("back")}
             </button>
             <button type="button" onClick={apply} disabled={busy || chosenCount === 0} className={btnPrimary}>
-              {busy ? t("adding") : chosenCount === 1 ? t("addItemOne") : t("addItemMany", { n: chosenCount })}
+              {busy && !thinking ? t("adding") : chosenCount === 1 ? t("addItemOne") : t("addItemMany", { n: chosenCount })}
             </button>
           </div>
         </div>
@@ -315,7 +359,6 @@ function ChecklistModal({ tripId, onClose }: { tripId: string; onClose: () => vo
             {t("checkIntro", { name: ASSISTANT_NAME })}
           </p>
           {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
-          {busy && <ZefiroThinking title={t("preparingChecklist", { name: ASSISTANT_NAME })} hint={t("fewSeconds")} />}
           <div className="flex justify-end gap-2">
             <button type="button" onClick={onClose} disabled={busy} className={btnGhost}>
               {t("cancel")}

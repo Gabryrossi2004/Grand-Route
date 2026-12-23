@@ -76,7 +76,7 @@ export default function TripChecklist({ tripId, items: initialItems }: { tripId:
           {sorted.map((item) => (
             <li
               key={item.id}
-              className="group flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-slate-50"
+              className="group flex items-start gap-2 rounded-lg px-2 py-1.5 hover:bg-slate-50"
             >
               <button
                 type="button"
@@ -88,7 +88,7 @@ export default function TripChecklist({ tripId, items: initialItems }: { tripId:
                 {item.done ? <CheckSquare size={18} className="text-green-600" /> : <Square size={18} />}
               </button>
               <span
-                className={`min-w-0 flex-1 truncate text-sm ${
+                className={`min-w-0 flex-1 break-words text-sm ${
                   item.done ? "text-slate-500 line-through" : "text-slate-700"
                 }`}
               >
