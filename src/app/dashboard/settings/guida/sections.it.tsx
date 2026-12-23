@@ -96,6 +96,21 @@ export const sections: Section[] = [
         ),
         images: [{ src: "/guide/03-nuovo-cliente.png", caption: "Form di creazione di un nuovo cliente." }],
       },
+      {
+        id: "importa-clienti",
+        title: "Importare i clienti da un altro programma",
+        body: (
+          <>
+            Se hai già i clienti in un altro gestionale o in un foglio Excel non serve riscriverli. Esportali in Excel
+            (.xlsx) o CSV, poi vai su <strong>Clienti → Importa da file</strong>. Zefiro riconosce da solo le colonne (nome,
+            telefono, email, nascita, codice fiscale, documenti, indirizzo), in italiano o in inglese: controlla che siano
+            giuste e correggi quelle che non lo sono. Prima di salvare vedi l&apos;elenco completo, con chi è{" "}
+            <strong>già in rubrica</strong>, chi è ripetuto nel file e chi ha solo lo <strong>stesso nome</strong> (decidi tu).
+            Per chi c&apos;è già puoi completare solo i dati che mancano: quelli scritti da te non cambiano. Se qualcosa non
+            va, subito dopo c&apos;è <strong>Annulla l&apos;importazione</strong>. È gratis, senza AI, fino a 3.000 clienti per file.
+          </>
+        ),
+      },
     ],
   },
   {

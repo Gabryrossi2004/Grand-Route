@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { getTeamContext } from "@/lib/team";
+import { fetchAll } from "@/lib/fetchAll";
 import type { Client, PromptStyle } from "@/lib/types";
 import NewTripForm from "./NewTripForm";
 import { defaultItineraryMode } from "@/lib/modules";
@@ -14,8 +15,10 @@ export default async function NewTripPage() {
   const supabase = await createClient();
   // Dati dell'agenzia (per un collaboratore: quelli dell'agenzia in cui lavora)
   const companyId = (await getTeamContext())?.companyId ?? "";
-  const [{ data: clients }, { data: promptStyles }, { data: company }] = await Promise.all([
-    supabase.from("clients").select("*").order("full_name", { ascending: true }),
+  const [clients, { data: promptStyles }, { data: company }] = await Promise.all([
+    fetchAll<Pick<Client, "id" | "full_name" | "email">>((from, to) =>
+      supabase.from("clients").select("id, full_name, email").eq("owner_id", companyId).order("full_name", { ascending: true }).order("id").range(from, to),
+    ),
     supabase.from("prompt_styles").select("*").eq("owner_id", companyId).order("created_at", { ascending: true }),
     supabase.from("profiles").select("ai_preferences").eq("id", companyId).maybeSingle(),
   ]);
@@ -24,7 +27,7 @@ export default async function NewTripPage() {
     <div className="mx-auto max-w-lg">
       <h1 className="mb-6 text-3xl font-medium tracking-tight text-gr-primary">{t("pageTitle")}</h1>
       <NewTripForm
-        clients={(clients as Client[]) || []}
+        clients={clients}
         promptStyles={(promptStyles as PromptStyle[]) || []}
         defaultMode={defaultItineraryMode((company as { ai_preferences?: unknown } | null)?.ai_preferences)}
       />

@@ -129,6 +129,10 @@ async function runFile(db, f) {
     console.log("== Il tipo di account non si cambia da soli (0106)");
     await runFile(neu, "account_guard_checks.sql");
   }
+  if (fs.readdirSync(MIG).some((f) => f.startsWith("0107"))) {
+    console.log("== Due schede cliente con la stessa email (0107)");
+    await runFile(neu, "claim_client_checks.sql");
+  }
   console.log(fails ? `${fails} controlli NON superati.` : "Fatto: tutti i test superati.");
   process.exit(fails ? 1 : 0);
 })();

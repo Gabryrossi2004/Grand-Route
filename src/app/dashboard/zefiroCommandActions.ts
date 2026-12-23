@@ -9,6 +9,7 @@ import { getProTexts } from "@/lib/i18n/server";
 import { decryptField } from "@/lib/encryption";
 import { romeToday } from "@/lib/destinationInfo";
 import { countryNameIn, nameItOfCode } from "@/lib/geo/countryCodes";
+import { agencyClients } from "@/lib/fetchAll";
 import { ZCMD_TEXTS } from "@/components/zefiroCommand.texts";
 import type { Choice, CommandResult, ConfirmPayload, PersonCard } from "@/lib/zefiroTypes";
 import { APPROX_MIN, matchScore, parseCommand, type ContactField, type EntityHint, type Intent } from "@/lib/zefiroCommand";
@@ -40,7 +41,7 @@ const ALL_FIELDS: ContactField[] = ["phone", "email", "address", "birth", "fisca
 async function loadTrips(supabase: Awaited<ReturnType<typeof createClient>>, companyId: string) {
   const [{ data: trips }, { data: clients }] = await Promise.all([
     supabase.from("trips").select("id, title, destination, start_date, client_id").eq("owner_id", companyId).order("created_at", { ascending: false }).limit(1500),
-    supabase.from("clients").select("id, full_name").eq("owner_id", companyId).limit(5000),
+    agencyClients(supabase, companyId, "id, full_name"),
   ]);
   const clientName = new Map(((clients as { id: string; full_name: string }[]) ?? []).map((c) => [c.id, c.full_name]));
   return { trips: ((trips as TripRow[]) ?? []).map((t) => ({ ...t, clientName: t.client_id ? clientName.get(t.client_id) ?? "" : "" })) };
@@ -109,11 +110,7 @@ async function basic(intent: Intent, supabase: Supa, companyId: string, currentT
       const wanted: ContactField[] = intent.field === "all" ? ALL_FIELDS : intent.field ? [intent.field] : ["phone", "email"];
       const [{ data: clientRows }, { data: supplierRows }] = await Promise.all([
         intent.hint !== "supplier"
-          ? supabase
-              .from("clients")
-              .select("id, full_name, phone, email, residence_address, date_of_birth, fiscal_code, passport_number, id_card_number, notes")
-              .eq("owner_id", companyId)
-              .limit(5000)
+          ? agencyClients(supabase, companyId, "id, full_name, phone, email, residence_address, date_of_birth, fiscal_code, passport_number, id_card_number, notes")
           : Promise.resolve({ data: [] }),
         intent.hint !== "client" ? supabase.from("suppliers").select("id, full_name, phone, email, notes").eq("owner_id", companyId).limit(3000) : Promise.resolve({ data: [] }),
       ]);
@@ -150,7 +147,7 @@ async function basic(intent: Intent, supabase: Supa, companyId: string, currentT
       const hint: EntityHint = intent.hint;
       const tripData = hint !== "client" && hint !== "supplier" ? (await loadTrips(supabase, companyId)).trips : [];
       const [{ data: clientRows }, { data: supplierRows }] = await Promise.all([
-        hint !== "trip" && hint !== "supplier" ? supabase.from("clients").select("id, full_name, phone, email").eq("owner_id", companyId).limit(5000) : Promise.resolve({ data: [] }),
+        hint !== "trip" && hint !== "supplier" ? agencyClients(supabase, companyId, "id, full_name, phone, email") : Promise.resolve({ data: [] }),
         hint !== "trip" && hint !== "client"
           ? supabase.from("suppliers").select("id, full_name, phone, email, category, countries").eq("owner_id", companyId).limit(3000)
           : Promise.resolve({ data: [] }),
@@ -227,7 +224,7 @@ export async function runZefiroCommand(text: string, currentTripId: string | nul
       case "newClient": {
         const name = intent.name.trim();
         if (!name) return { kind: "none", reason: "noMatch" };
-        const { data } = await supabase.from("clients").select("id, full_name").eq("owner_id", companyId).limit(5000);
+        const { data } = await agencyClients(supabase, companyId, "id, full_name");
         const similar = ((data as { id: string; full_name: string }[]) ?? [])
           .map((c) => ({ c, ...matchScore(name, c.full_name) }))
           .filter((r) => r.full)

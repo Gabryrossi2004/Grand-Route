@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { fetchAll } from "@/lib/fetchAll";
 import ZefiroBriefing from "@/components/ZefiroBriefing";
 import { redirect } from "next/navigation";
 import ContactTodayCard from "@/components/ContactTodayCard";
@@ -100,10 +101,14 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
       : Promise.resolve({ data: [] }),
     // Clienti dei viaggi (per sapere se mancano i documenti d'identità)
     allTrips.some((trip) => trip.client_id)
-      ? supabase
-          .from("clients")
-          .select("id, full_name, id_card_number, passport_number, passport_expiry, date_of_birth")
-          .eq("owner_id", companyId)
+      ? fetchAll((from, to) =>
+          supabase
+            .from("clients")
+            .select("id, full_name, id_card_number, passport_number, passport_expiry, date_of_birth")
+            .eq("owner_id", companyId)
+            .order("id")
+            .range(from, to),
+        ).then((data) => ({ data }), () => ({ data: [] }))
       : Promise.resolve({ data: [] }),
     opsOn
       ? supabase

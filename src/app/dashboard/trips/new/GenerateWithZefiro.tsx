@@ -51,7 +51,7 @@ export default function GenerateWithZefiro({
   traveler = null,
   defaultMode,
 }: {
-  clients: Client[];
+  clients: Pick<Client, "id" | "full_name" | "email">[];
   promptStyles: PromptStyle[];
   // Dentro un viaggio già creato: le proposte vanno qui (se vuoto) o diventano varianti
   trip?: { id: string; hasContent: boolean; startDate: string | null; mode?: ItineraryMode };

@@ -9,6 +9,8 @@ export const CLIENTS_TEXTS = defineTexts({
   searchPh: { it: "Cerca per nome, email o telefono…", en: "Search by name, email or phone…" },
   noClients: { it: "Non hai ancora nessun cliente in rubrica.", en: "You don't have any clients in your address book yet." },
   addFirst: { it: "Aggiungi il primo cliente", en: "Add your first client" },
+  importFirst: { it: "oppure importali da Excel o CSV", en: "or import them from Excel or CSV" },
+  showingFirst: { it: "Mostro i primi {n} su {total}: usa la ricerca per trovare gli altri.", en: "Showing the first {n} of {total}: use the search to find the others." },
   noMatch: { it: "Nessun cliente corrisponde alla ricerca.", en: "No clients match your search." },
 
   // Nuovo cliente e scheda
