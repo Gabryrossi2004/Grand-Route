@@ -120,6 +120,11 @@ none("barra clienti", countryAnswer("Quali clienti hanno comprato un tour in Egi
 none("barra incassi", countryAnswer("Quanto abbiamo incassato con il Giappone?"));
 none("barra nome", countryAnswer("Rossi Giappone"));
 
+const australia = (q: string, lang: "it" | "en" = "it") => answerFromCountries(q, ["AU"], undefined, lang);
+has("dogana cibo", australia("Devo dichiarare il cibo in dogana?"), "Dogana severissima");
+has("dogana cibo EN", australia("Can I bring food through customs?", "en"), "strict customs");
+has("cucina resta", australia("Cosa si mangia?"), "Da assaggiare");
+
 // Il programma per data o numero di giorno
 const act = (title: string, location: string, activity_order: number) => ({ id: title, title, location, activity_order, activity_type: "attivita", start_time: null, details: {} });
 const day = (n: number, date: string, title: string, ...activities: unknown[]) => ({ id: `d${n}`, day_order: n, day_date: date, title, activities });
