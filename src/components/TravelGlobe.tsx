@@ -1307,14 +1307,19 @@ export default function TravelGlobe({
             else tag.el.style.opacity = "0";
           };
           // paesi dell'agenzia: il numero dei viaggi sta nel tondo chiaro del segnaposto
+          const numbers: Box[] = [];
           const count = ({ pin, tag }: Badge) => {
             spot(pin, tag, false);
             if (pin.fade < 1 || !pin.landed(t)) return;
             pin.eye.getWorldPosition(v).project(camera);
-            const y = (-v.y * 0.5 + 0.5) * h;
-            tag.el.style.opacity = "1";
-            tag.el.style.zIndex = String(Math.round(y));
-            tag.el.style.transform = `translate(${((v.x * 0.5 + 0.5) * w).toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`;
+            const x = (v.x * 0.5 + 0.5) * w,
+              y = (-v.y * 0.5 + 0.5) * h;
+            // da lontano i paesi piccoli si toccano: si legge il numero più alto, gli altri compaiono ingrandendo
+            const box: Box = [x - tag.w / 2, y - tag.h / 2, x + tag.w / 2, y + tag.h / 2];
+            const covered = numbers.some((b) => box[2] > b[0] + 1 && box[0] < b[2] - 1 && box[3] > b[1] + 1 && box[1] < b[3] - 1);
+            tag.el.style.opacity = covered ? "0" : "1";
+            if (!covered) numbers.push(box);
+            tag.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`;
           };
           // chi ha la precedenza: la mia posizione, il viaggio scelto, poi gli altri
           if (me) spot(me.pin, me.tag, true);
