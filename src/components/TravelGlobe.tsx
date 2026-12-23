@@ -10,6 +10,7 @@ import { GLOBE_TEXTS } from "@/components/atlas.texts";
 import { countryNameIt } from "@/lib/geo/countryNames";
 import { buildOceanLabels } from "@/lib/geo/oceanLabels";
 import { Q, areaAt, countryAt, decode, inRing, type Country, type Rings } from "@/lib/geo/countryData";
+import { CityLabels } from "@/lib/geo/cityLabels";
 import { SatelliteTiles } from "@/lib/geo/satelliteTiles";
 import { PIN_HALF_WIDTH, PIN_HEIGHT, pinFactory, pinScaleAt, placeTag, type Box, type GlobePin, type TagState } from "@/lib/geo/globePins";
 import type * as THREE_NS from "three";
@@ -262,6 +263,7 @@ export default function TravelGlobe({
   const agencyRef = useRef(agency);
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const citiesRef = useRef<HTMLCanvasElement>(null);
   const labelsRef = useRef<HTMLDivElement>(null);
   const api = useRef<{
     zoom: (factor: number) => void;
@@ -724,9 +726,20 @@ export default function TravelGlobe({
         st.yaw = s0.yaw;
         st.pitch = s0.pitch;
 
+        // Nomi delle città: arrivano dopo il globo, che si vede subito
+        const cities = citiesRef.current ? new CityLabels(citiesRef.current, getComputedStyle(document.body).fontFamily || "sans-serif") : null;
+        cities?.setStyle(styleRef.current);
+        import("@/lib/geo/cities.json").then(
+          (m) => {
+            if (!disposed) cities?.load(m.default ?? m, sceneText.current.lang);
+          },
+          () => {}, // senza connessione il mappamondo resta com'è
+        );
+
         const resize = () => {
           const w = stage.clientWidth,
             h = stage.clientHeight;
+          cities?.resize(w, h, Math.min(window.devicePixelRatio || 1, 2));
           renderer.setSize(w, h, false);
           camera.aspect = w / h;
           camera.updateProjectionMatrix();
@@ -928,6 +941,7 @@ export default function TravelGlobe({
           const real = next === "physical" ? phys : null;
           globe.material = real ? real.mat : antiqueMat;
           oceanLabels.visible = !real;
+          cities?.setStyle(next);
           if (phys) {
             phys.marks.visible = !!real;
             phys.glow.visible = !!real;
@@ -1353,10 +1367,10 @@ export default function TravelGlobe({
               }
             }
             // 2. i nomi si sistemano uno alla volta dove non coprono pallini né altri nomi
-            const taken: number[][] = shown.map((s) => [s.x - 12, s.y - 12, s.x + 12, s.y + 12]);
+            const zoneBoxes: number[][] = shown.map((s) => [s.x - 12, s.y - 12, s.x + 12, s.y + 12]);
             // i nomi non finiscono sotto la scheda del paese
-            taken.push(...uiBoxes);
-            const free = (b: number[]) => b[0] >= 2 && b[1] >= 2 && b[2] <= w - 2 && b[3] <= h - 2 && taken.every((t) => b[2] <= t[0] || b[0] >= t[2] || b[3] <= t[1] || b[1] >= t[3]);
+            zoneBoxes.push(...uiBoxes);
+            const free = (b: number[]) => b[0] >= 2 && b[1] >= 2 && b[2] <= w - 2 && b[3] <= h - 2 && zoneBoxes.every((t) => b[2] <= t[0] || b[0] >= t[2] || b[3] <= t[1] || b[1] >= t[3]);
             for (const s of shown) {
               const { z } = s;
               let best: number[] | null = null;
@@ -1378,7 +1392,7 @@ export default function TravelGlobe({
                 if (best) break;
               }
               if (best) {
-                taken.push(best.slice(2));
+                zoneBoxes.push(best.slice(2));
                 const [cx, cy] = best;
                 z.label.style.opacity = "1";
                 z.label.style.pointerEvents = "auto";
@@ -1393,7 +1407,9 @@ export default function TravelGlobe({
                 z.line.style.opacity = "0";
               }
             }
+            taken.push(...(zoneBoxes as Box[]));
           }
+          cities?.draw({ world: yawG.matrixWorld.elements, camera: st.dist, pxPerUnit, offsetY: lift * h, w, h, dt }, taken);
         };
         // all'apertura le tappe cadono un viaggio dopo l'altro
         {
@@ -1496,6 +1512,7 @@ export default function TravelGlobe({
         aria-label={t("globeAria")}
       >
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full cursor-grab touch-none" aria-label={t("canvasAria")} />
+        <canvas ref={citiesRef} aria-hidden className="pointer-events-none absolute inset-0 h-full w-full" />
         <div ref={labelsRef} className="pointer-events-none absolute inset-0 overflow-hidden" />
         {!ready && !failed && (
           <div className="absolute inset-0 z-10 grid place-items-center text-sm text-white/80">
