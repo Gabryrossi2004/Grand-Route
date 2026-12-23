@@ -38,6 +38,7 @@ export const ENTRY_REQUIREMENTS: Record<string, EntryRequirement> = {
   CU: { doc: "carta turistica e modulo D'Viajeros", how: "carta turistica dal tour operator o online, modulo online; assicurazione sanitaria obbligatoria", days: 14, docEn: "a tourist card and the D'Viajeros form", howEn: "tourist card from the tour operator or online, form online; health insurance is compulsory" },
   DO: { doc: "e-Ticket", how: "modulo online per ingresso e uscita", days: 3, docEn: "an e-Ticket", howEn: "online form for entry and exit" },
   CO: { doc: "modulo Check-MIG", how: "registrazione online prima dell'arrivo", days: 3, docEn: "the Check-MIG form", howEn: "online registration before arrival" },
+  GE: { doc: "assicurazione sanitaria e infortuni", how: "obbligatoria dal 2026, almeno 30.000 lari, polizza in inglese o georgiano", days: 7, docEn: "health and accident insurance", howEn: "compulsory since 2026, at least 30,000 lari, policy in English or Georgian" },
   AZ: { doc: "e-Visa (ASAN)", how: "visto elettronico online", days: 14, docEn: "an e-Visa (ASAN)", howEn: "online electronic visa" },
   SA: { doc: "e-Visa", how: "visto turistico online", days: 14, docEn: "an e-Visa", howEn: "online tourist visa" },
   BH: { doc: "visto", how: "elettronico o all'arrivo", days: 7, docEn: "a visa", howEn: "electronic or on arrival" },
