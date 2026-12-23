@@ -61,6 +61,7 @@ MISSING = [
 
 
 def clean(p):
+    p = {k: re.sub(r"[\u200b-\u200f\ufeff]", "", v) if isinstance(v, str) else v for k, v in p.items()}
     name = re.sub(r"\s+", " ", p["NAME"]).strip()
     name = {"St. Petersburg": "Saint Petersburg", "Washington, D.C.": "Washington", "Ft. Worth": "Fort Worth", "Ōsaka": "Osaka", "Kyōto": "Kyoto"}.get(name, name)
     en = (p["NAME_EN"] or name).split(",")[0].strip()

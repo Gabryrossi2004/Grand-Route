@@ -105,7 +105,8 @@
   "Nur-Sultan": "Astana",
   "Astana": "Astana",
   "St. John's": "Saint John's",
-  "Kazan": "Kazan'"
+  "Kazan": "Kazan'",
+  "Castello": "Castellón"
  },
  "en": {
   "København": "Copenhagen",
@@ -113,6 +114,7 @@
   "Göteborg": "Gothenburg",
   "Nur-Sultan": "Astana",
   "Astana": "Astana",
-  "Québec": "Quebec City"
+  "Québec": "Quebec City",
+  "Castello": "Castellón"
  }
 }
