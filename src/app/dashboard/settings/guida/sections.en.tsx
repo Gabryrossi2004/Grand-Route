@@ -635,6 +635,21 @@ export const sections: Section[] = [
         ),
       },
       {
+        id: "mappe-cliente",
+        title: "Google Maps and Google Earth in the itinerary",
+        body: (
+          <>
+            Under each stop the client finds <strong>Maps</strong> (Google Maps), <strong>Take me there</strong> (directions from
+            where they are) and <strong>Earth</strong> (Google Earth). Zefiro offers them too when the client asks “Where is the meeting
+            point?”, “Where do I board?” or “Take me to the hotel”: it answers for free, using what you wrote. To open the right
+            spot, fill in <strong>Meeting point</strong>, airport, station or port and, in the place field, write name and city
+            (“Prado Museum, Madrid”). You can also paste a <strong>Google Maps link</strong> as the meeting point: the client
+            opens exactly that. If there is only a city, <strong>See the area</strong> appears, and when the exact spot is missing
+            Zefiro says so and suggests checking the voucher or writing to you.
+          </>
+        ),
+      },
+      {
         id: "messaggi",
         title: "Messages and notifications",
         body: (

@@ -655,6 +655,21 @@ export const sections: Section[] = [
         ),
       },
       {
+        id: "mappe-cliente",
+        title: "Google Maps e Google Earth nel programma",
+        body: (
+          <>
+            Sotto ogni tappa il cliente trova <strong>Maps</strong> (Google Maps), <strong>Portami lì</strong> (indicazioni da dove si
+            trova) e <strong>Earth</strong> (Google Earth). Anche Zefiro li propone quando il cliente chiede «Dov&apos;è il punto di
+            incontro?», «Dov&apos;è l&apos;imbarco?» o «Portami in hotel»: risponde gratis, con quello che hai scritto tu. Perché
+            si apra il punto giusto compila <strong>Punto di incontro</strong>, aeroporto, stazione o porto e, nel luogo, scrivi
+            nome e città («Museo del Prado, Madrid»). Nel punto di incontro puoi anche incollare un{" "}
+            <strong>link di Google Maps</strong>: il cliente apre esattamente quello. Se c&apos;è solo una città compare{" "}
+            <strong>Vedi la zona</strong>, e se manca il punto preciso Zefiro lo dice e invita a guardare il voucher o a scriverti.
+          </>
+        ),
+      },
+      {
         id: "messaggi",
         title: "Messaggi e notifiche",
         body: (

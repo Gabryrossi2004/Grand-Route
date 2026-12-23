@@ -9,9 +9,12 @@ import { themeFontVariables } from "@/lib/themeFonts";
 import PhotoGallery from "@/components/PhotoGallery";
 import { darkenForWhiteText, sanitizeHex } from "@/lib/brandColor";
 import Image from "next/image";
+import ChatText from "@/components/ChatText";
+import PlaceButtons from "@/components/PlaceButtons";
 import PrintButton from "@/components/PrintButton";
 import TripRouteMap from "@/components/routeMap/TripRouteMap";
 import { getT } from "@/lib/i18n/server";
+import { tripPlaces } from "@/lib/placeLinks";
 import { activityLabel, detailLabel, type Lang, type TKey, type Vars } from "@/lib/i18n";
 
 type ActivityWithPhotos = Activity & { activity_photos: ActivityPhoto[] };
@@ -72,6 +75,8 @@ export default async function TripItineraryView({
   // Itinerario "per giornata intera": ogni giorno è un solo blocco di testo
   const daysMode = trip.itinerary_mode === "days";
   const price = getDisplayPrice(trip);
+  // Google Maps e Google Earth: solo i luoghi scritti dall'agenzia
+  const places = daysMode ? null : tripPlaces(days, trip);
 
   const dateRange =
     trip.start_date && trip.end_date
@@ -203,8 +208,10 @@ export default async function TripItineraryView({
                     const meta = activityTypes[activity.activity_type];
                     const Icon = meta.icon;
                     const detailEntries = visibleDetailEntries(activity.details);
+                    const spots = places?.get(activity.id);
                     const hasBody =
                       activity.location ||
+                      !!spots?.places.length ||
                       activity.description ||
                       detailEntries.length > 0 ||
                       (activity.activity_photos && activity.activity_photos.length > 0);
@@ -261,10 +268,18 @@ export default async function TripItineraryView({
                                 {detailEntries.map(([key, value]) => (
                                   <div key={key} className="flex gap-1">
                                     <dt className="font-medium">{detailLabel(lang, activity.activity_type, key, detailFieldLabel(activity.activity_type, key))}:</dt>
-                                    <dd>{value}</dd>
+                                    <dd className="min-w-0 break-words"><ChatText text={value} t={t} linkClassName="font-medium underline underline-offset-2" /></dd>
                                   </div>
                                 ))}
                               </dl>
+                            )}
+                            {spots && (
+                              <PlaceButtons
+                                {...spots}
+                                t={t}
+                                className="mt-3"
+                                shownText={[activity.title, activity.location, ...detailEntries.map(([, value]) => value)].join("\n")}
+                              />
                             )}
                             {activity.activity_photos && activity.activity_photos.length > 0 && (
                               <PhotoGallery photos={activity.activity_photos} />

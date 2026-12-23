@@ -301,6 +301,25 @@ export const entries = {
     en: "Notifications could not be turned on for this device.",
   },
 
+  // ── Luoghi del programma su Google Maps e Google Earth ──
+  "map.open": { it: "Maps", en: "Maps" },
+  "map.openAria": { it: "Apri {place} in Google Maps", en: "Open {place} in Google Maps" },
+  "map.go": { it: "Portami lì", en: "Take me there" },
+  "map.goAria": { it: "Indicazioni per {place} con Google Maps", en: "Directions to {place} with Google Maps" },
+  "map.earth": { it: "Earth", en: "Earth" },
+  "map.earthAria": { it: "Apri {place} in Google Earth", en: "Open {place} in Google Earth" },
+  "map.area": { it: "Vedi la zona", en: "See the area" },
+  "map.areaAria": { it: "Vedi la zona di {place} in Google Maps", en: "See the {place} area in Google Maps" },
+  "map.route": { it: "Vedi il percorso", en: "See the route" },
+  "map.routeAria": { it: "Vedi il percorso da {from} a {to} in Google Maps", en: "See the route from {from} to {to} in Google Maps" },
+  "map.role.meet": { it: "Punto di incontro", en: "Meeting point" },
+  "map.role.from": { it: "Partenza", en: "Departure" },
+  "map.role.to": { it: "Arrivo", en: "Arrival" },
+  "map.role.stay": { it: "Alloggio", en: "Accommodation" },
+  "map.role.place": { it: "Luogo", en: "Place" },
+  "map.google": { it: "Apri in Google Maps", en: "Open in Google Maps" },
+  "map.link": { it: "Apri il link", en: "Open the link" },
+
   // ── Zefiro per il cliente ──
   "zefiro.floatingAria": { it: "Chiedi a Zefiro", en: "Ask Zefiro" },
   "zefiro.hint": { it: "Ciao, sono Zefiro! Chiedimi del tuo viaggio.", en: "Hi, I'm Zefiro! Ask me about your trip." },
@@ -317,6 +336,7 @@ export const entries = {
   },
   "zefiro.s.today": { it: "Cosa faccio oggi?", en: "What am I doing today?" },
   "zefiro.s.sleep": { it: "Dove dormo?", en: "Where am I sleeping?" },
+  "zefiro.s.meet": { it: "Dov'è il prossimo punto di incontro?", en: "Where is the next meeting point?" },
   "zefiro.s.eat": { it: "Dove posso mangiare bene?", en: "Where can I eat well?" },
   "zefiro.s.free": { it: "Cosa faccio nel tempo libero?", en: "What can I do in my free time?" },
   "zefiro.s.pharmacy": { it: "Qual è la farmacia più vicina?", en: "Where is the nearest pharmacy?" },
