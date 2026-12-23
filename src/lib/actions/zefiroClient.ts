@@ -10,7 +10,7 @@ import { buildClientSystemPrompt, buildClientTripDigest, toneInstructions } from
 import { loadTripStops, romeToday, type DayInput } from "@/lib/destinationInfo";
 import { detectNearbyCategory, fetchNearby, formatNearby } from "@/lib/nearbyPlaces";
 import { guideFor, resolveTopics } from "@/lib/zefiroTopics";
-import { localAnswer, type FaqItem } from "@/lib/zefiroLocal";
+import { answerFromCountries, localAnswer, type FaqItem } from "@/lib/zefiroLocal";
 import { placeAnswer, placesInAnswer } from "@/lib/zefiroPlaces";
 import type { PlaceLink } from "@/lib/placeUrls";
 import type { Activity, Trip, TripDay, TripPayment } from "@/lib/types";
@@ -159,7 +159,7 @@ export async function askZefiroAboutTrip(
     const guide = guideFor(ownerRow?.ai_preferences, plan);
 
     // 3b. L'archivio: risposta gratuita dal viaggio, dalle domande frequenti dell'agenzia, dalle schede
-    //     paese o dalle risposte già date. Le schede e le regole sono in italiano: per le altre lingue l'AI.
+    //     paese o dalle risposte già date. Le regole sul viaggio sono in italiano: per le altre lingue l'AI.
     const { data: knowledge } = await supabase.rpc("client_zefiro_knowledge", { p_trip_id: tripId });
     const kb = (knowledge ?? {}) as { faqs?: FaqItem[]; memory?: (FaqItem & { id: string })[] };
     const faqs = Array.isArray(kb.faqs) ? kb.faqs : [];
@@ -193,6 +193,16 @@ export async function askZefiroAboutTrip(
         const { error: freeError } = await supabase.rpc("client_zefiro_free", { p_trip_id: tripId, p_source: local.source, p_memory_id: memoryId });
         if (freeError && !/function|does not exist|schema cache/i.test(freeError.message)) console.error("[askZefiro] gratis", freeError.message);
         return { answer: local.answer, needsAgency: false, free: true, places: local.source === "viaggio" ? placesInAnswer(local.answer, placeCtx) : [] };
+      }
+    }
+
+    // In inglese le schede paese rispondono lo stesso (ci sono in due lingue); il resto passa all'AI
+    if (lang === "en") {
+      const answer = answerFromCountries(text, countries, topics, "en");
+      if (answer) {
+        const { error: freeError } = await supabase.rpc("client_zefiro_free", { p_trip_id: tripId, p_source: "paese", p_memory_id: null });
+        if (freeError && !/function|does not exist|schema cache/i.test(freeError.message)) console.error("[askZefiro] gratis", freeError.message);
+        return { answer, needsAgency: false, free: true, places: [] };
       }
     }
 

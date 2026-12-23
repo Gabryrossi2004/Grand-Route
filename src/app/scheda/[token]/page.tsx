@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { CountrySheetStoredSchema } from "@/lib/countrySheetAi";
+import { practicalRows } from "@/data/practical";
 import { librarySheet } from "@/lib/countrySheetLibrary";
 import type { SheetPhoto } from "@/lib/countryPhotos";
 import { fetchLogoShape, type LogoShape } from "@/lib/logoShape";
@@ -68,6 +69,7 @@ export default async function SharedSheetPage({ params }: { params: Promise<{ to
           content={content}
           photos={photos}
           showAgentTips={false}
+          practical={practicalRows(shared.country_code)}
           note="Informazioni di carattere generale: prima della partenza verifica sempre documenti, requisiti di ingresso e indicazioni di sicurezza su viaggiaresicuri.it."
         />
       </div>

@@ -7,6 +7,8 @@ import type { CountrySheetContent } from "@/lib/countrySheetAi";
 import type { SheetPhoto } from "@/lib/countryPhotos";
 import { photoSrc } from "@/lib/photoSrc";
 import CountryGuideSections from "@/components/CountryGuideSections";
+import PracticalGuide from "@/components/PracticalGuide";
+import type { PracticalRow } from "@/data/practical";
 
 const FACTS = ["capital", "languages", "currency", "timezone", "flight", "bestPeriod", "climate", "plugs", "driving", "documents"] as const satisfies readonly (keyof CountrySheetContent["facts"])[];
 
@@ -19,6 +21,7 @@ export default function CountrySheetView({
   extra,
   showAgentTips = true,
   useItinerary,
+  practical = [],
 }: {
   content: CountrySheetContent;
   photos: SheetPhoto[];
@@ -26,6 +29,8 @@ export default function CountrySheetView({
   extra?: ReactNode;
   showAgentTips?: boolean;
   useItinerary?: { code: string; label: string };
+  // Guida pratica: valigia, usanze, acqua, emergenze... (vuota per i paesi che non ce l'hanno ancora)
+  practical?: PracticalRow[];
 }) {
   const t = useTexts(SHEET_TEXTS);
   return (
@@ -123,8 +128,8 @@ export default function CountrySheetView({
         {note && <p className="text-xs text-slate-500">{note}</p>}
       </section>
     </div>
+    <PracticalGuide rows={practical} />
     <CountryGuideSections content={content} hideAgentTips={!showAgentTips} useItinerary={useItinerary} />
-
     </>
   );
 }

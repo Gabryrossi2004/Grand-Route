@@ -3,6 +3,7 @@
 
 import { LIBRARY_CODES, librarySheet } from "@/lib/countrySheetLibrary";
 import { MONTHS_LONG } from "@/lib/countrySheetShared";
+import { countryOfPlace } from "@/lib/zefiroGuide";
 import { answerFromCountries, bestMatch, normalize, type FaqItem } from "@/lib/zefiroLocal";
 
 const itNames = new Intl.DisplayNames(["it"], { type: "region" });
@@ -57,8 +58,14 @@ function index() {
 }
 
 export function findPlace(question: string): Hit | null {
-  const q = ` ${normalize(question)} `;
-  for (const { key, hit } of index()) if (q.includes(` ${key} `)) return hit;
+  const words = (text: string) => ` ${text.replace(/'/g, " ")} `; // «l'India» contiene «India»
+  const q = words(normalize(question));
+  const known = index().find(({ key }) => q.includes(words(key)));
+  const place = countryOfPlace(question);
+  // vince il nome più lungo: «New York» non è lo York inglese
+  if (known && (!place || known.key.length >= place.key.length)) return known.hit;
+  if (place) return { code: place.code };
+  if (/\bU\.?S\.?A\b/.test(question)) return { code: "US" }; // solo maiuscolo: «si usa» è un'altra cosa
   return null;
 }
 
@@ -130,4 +137,13 @@ export function answerAgencyQuestion(question: string, extra: { faqs: FaqItem[];
   const remembered = bestMatch(question, extra.memory, 0.75);
   if (remembered) return { answer: remembered.answer, source: "memoria" };
   return null;
+}
+
+// Parole che indicano una domanda sul lavoro dell'agenzia (clienti, viaggi, incassi), non sul paese
+const OWN_WORK = /\b(chi|who|client\w*|viaggi|viaggio (di|del|della|dei)|leav(e|es|ing)|depart\w*|preventiv\w*|fattur\w*|incass\w*|guadagn\w*|pagament\w*|part(e|ono|iti|iranno)|vendut\w*|fornitor\w*|passegger\w*|abbiamo|nostr\w*|mi[ao]|miei|mie|quotes?|invoices?|customers?|trips|suppliers?|our|my)\b/;
+
+// Per la barra di Zefiro: risponde solo se la domanda nomina un paese o un luogo e non parla del lavoro dell'agenzia
+export function countryAnswer(question: string, lang: "it" | "en" = "it"): string | null {
+  if (OWN_WORK.test(normalize(question))) return null;
+  return answerAgencyQuestion(question, { faqs: [], memory: [] }, lang)?.answer ?? null;
 }

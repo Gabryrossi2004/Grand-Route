@@ -9,6 +9,7 @@ import { Check, Link2, Loader2, Pencil, Printer, Sparkles, X } from "lucide-reac
 import {
   generateCountrySheet,
   getCountrySheet,
+  getPracticalGuide,
   previewCustomCountrySheet,
   resetCountrySheet,
   saveCountrySheet,
@@ -19,6 +20,7 @@ import type { CustomizeOptions } from "@/lib/countrySheetShared";
 import CountrySheetCustomize from "@/components/CountrySheetCustomize";
 import CountrySheetEditor from "@/components/CountrySheetEditor";
 import CountrySheetView from "@/components/CountrySheetView";
+import type { PracticalRow } from "@/data/practical";
 import AgencyItinerariesSection from "@/components/AgencyItinerariesSection";
 import CountrySuppliers from "@/components/CountrySuppliers";
 import ShareSheetBar from "@/components/ShareSheetBar";
@@ -40,6 +42,7 @@ export default function CountrySheetPanel({
   const t = useTexts(SHEET_TEXTS);
   const { lang, locale } = useI18n();
   const [sheet, setSheet] = useState<CountrySheet | null>(initial ?? null);
+  const [practical, setPractical] = useState<PracticalRow[]>([]);
   const [loading, setLoading] = useState(!initial);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -59,6 +62,9 @@ export default function CountrySheetPanel({
         else setError(res.error);
         setLoading(false);
       });
+    getPracticalGuide(code)
+      .then((rows) => alive && setPractical(rows))
+      .catch(() => {}); // senza guida pratica la scheda resta completa
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
     return () => {
@@ -311,6 +317,7 @@ export default function CountrySheetPanel({
               content={c!}
               photos={sheet.photos}
               showAgentTips
+              practical={practical}
               useItinerary={mode === "view" ? { code, label: countryNameIn(code, lang) } : undefined}
               note={t("noteUpdated", {
                 what: mode === "proposal" ? t("noteProposal") : sheet.fromLibrary ? t("noteLibrary") : t("noteCustom"),
