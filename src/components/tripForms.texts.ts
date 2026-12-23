@@ -64,6 +64,9 @@ export const TRIP_FORMS_TEXTS = defineTexts({
   },
   saved: { it: "Salvato", en: "Saved" },
   // AiNotes
+  importedNotesTitle: { it: "Note dal file importato", en: "Notes from the imported file" },
+  importedNotesHint: { it: "Le vede solo l'agenzia.", en: "Only the agency can see them." },
+  importedNotesAsk: { it: "Tolgo queste note dal viaggio? Non si potranno recuperare.", en: "Remove these notes from the trip? They can't be recovered." },
   aiNotesTitle: { it: "Note di {name} da verificare", en: "{name}'s notes to check" },
   hideNotes: { it: "Nascondi le note", en: "Hide the notes" },
   readHide: { it: "Ho letto, nascondi", en: "Got it, hide" },

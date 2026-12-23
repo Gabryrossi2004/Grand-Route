@@ -180,7 +180,7 @@ export async function readTableFile(file: File, recognised: (header: string) => 
 
 // ── Date ────────────────────────────────────────────────────────────────────
 
-const MONTHS: Record<string, number> = {};
+export const MONTHS: Record<string, number> = {};
 [
   ["gennaio", "gen", "january", "jan"],
   ["febbraio", "feb", "february"],

@@ -36,8 +36,12 @@ export async function getSuppliersForPlace(country: string, region?: string): Pr
       .limit(500);
     const tripIds = ((trips as { id: string }[] | null) ?? []).map((t) => t.id);
     if (tripIds.length) {
-      const { data: services } = await supabase.from("trip_services").select("supplier_id").in("trip_id", tripIds).not("supplier_id", "is", null).limit(2000);
-      const ids = [...new Set(((services as { supplier_id: string }[] | null) ?? []).map((s) => s.supplier_id))].filter((id) => !taggedRows.some((t) => t.id === id));
+      // a gruppi: con centinaia di viaggi l'indirizzo della richiesta diventerebbe troppo lungo
+      const parts: string[][] = [];
+      for (let i = 0; i < tripIds.length; i += 100) parts.push(tripIds.slice(i, i + 100));
+      const found = await Promise.all(parts.map((part) => supabase.from("trip_services").select("supplier_id").in("trip_id", part).not("supplier_id", "is", null).limit(1000)));
+      const services = found.flatMap((f) => (f.data as { supplier_id: string }[] | null) ?? []);
+      const ids = [...new Set(services.map((s) => s.supplier_id))].filter((id) => !taggedRows.some((t) => t.id === id));
       if (ids.length) {
         const { data } = await supabase.from("suppliers").select(COLS).eq("owner_id", companyId).in("id", ids).order("full_name");
         usedRows = (data as PlaceSupplier[] | null) ?? [];

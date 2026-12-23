@@ -111,6 +111,23 @@ export const sections: Section[] = [
           </>
         ),
       },
+      {
+        id: "importa-viaggi",
+        title: "Importare i viaggi da un altro programma",
+        body: (
+          <>
+            Vai su <strong>Viaggi → Importa da file</strong>. Puoi scegliere <strong>programmi Word o PDF</strong> (fino a 20
+            insieme): Zefiro riconosce i giorni («Giorno 1», «12 aprile»), le date, il cliente e cosa comprende la quota, e
+            lascia il testo come l&apos;hai scritto. Oppure un <strong>elenco Excel o CSV</strong> con una riga per viaggio, o
+            una riga per ogni volo, hotel e visita. Oppure un <strong>calendario .ics</strong>. Prima di salvare vedi
+            l&apos;anteprima: puoi correggere titolo, destinazione, partenza e cliente, e i viaggi che hai già sono segnalati. I
+            clienti che mancano si creano in rubrica, se vuoi. I viaggi importati sono <strong>bozze</strong>: nessun link è
+            pubblico e nessun messaggio parte. Chi usa già l&apos;area clienti però vede lì i suoi viaggi. Fornitori, numeri di
+            pratica e note finiscono in <strong>Note dal file importato</strong>, che vede solo l&apos;agenzia. Con{" "}
+            <strong>Annulla l&apos;importazione</strong> torni indietro. È gratis e senza AI. Non si leggono le scansioni e le foto.
+          </>
+        ),
+      },
     ],
   },
   {

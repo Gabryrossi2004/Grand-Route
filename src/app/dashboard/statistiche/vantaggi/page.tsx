@@ -1,3 +1,4 @@
+import { agencyIncome, agencyTrips } from "@/lib/fetchAll";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
@@ -59,7 +60,7 @@ export default async function BenefitsStatsPage() {
   const [{ data: loyalty, error: loyaltyError }, clientsRes, { data: tripRows }, adjRes, leadsRes, offersRes] = await Promise.all([
     supabase.from("agency_loyalty").select("*").eq("owner_id", uid).maybeSingle(),
     supabase.from("clients").select("id, full_name, referred_by_client_id").eq("owner_id", uid),
-    supabase.from("trips").select("id, client_id").eq("owner_id", uid).not("client_id", "is", null),
+    agencyTrips<Trip>(supabase, uid, "id, client_id"),
     supabase.from("loyalty_adjustments").select("client_id, points, reason, created_at").eq("owner_id", uid).limit(5000),
     supabase.from("agency_leads").select("id, referrer_client_id, source, status, created_at").eq("owner_id", uid).limit(5000),
     supabase.from("agency_offers").select("id, kind, active, valid_until").eq("owner_id", uid),
@@ -72,7 +73,7 @@ export default async function BenefitsStatsPage() {
     const { data } = await supabase.from("clients").select("id, full_name").eq("owner_id", uid);
     clients = (data as Client[] | null) ?? [];
   }
-  const trips = (tripRows as Trip[] | null) ?? [];
+  const trips = tripRows.filter((tr) => tr.client_id);
   const adjustments = adjRes.error ? [] : ((adjRes.data as Adjustment[] | null) ?? []);
   const leads = leadsRes.error ? [] : ((leadsRes.data as Lead[] | null) ?? []);
   const offers = offersRes.error ? [] : ((offersRes.data as Offer[] | null) ?? []);
@@ -82,12 +83,9 @@ export default async function BenefitsStatsPage() {
   const levels = loyalty ? parseLevels(loyalty.levels) : lang === "en" ? DEFAULT_LEVELS_EN : DEFAULT_LEVELS;
 
   // incassi per viaggio (pagamenti dei clienti registrati come pagati)
-  const tripIds = trips.map((tr) => tr.id);
-  const { data: paidRows } = tripIds.length
-    ? await supabase.from("trip_payments").select("trip_id, amount").in("trip_id", tripIds).eq("direction", "incasso").not("paid_date", "is", null)
-    : { data: [] };
+  const { data: paidRows } = await agencyIncome(supabase, uid);
   const paidByTrip = new Map<string, number>();
-  for (const p of (paidRows as { trip_id: string; amount: number }[] | null) ?? []) paidByTrip.set(p.trip_id, (paidByTrip.get(p.trip_id) ?? 0) + Number(p.amount || 0));
+  for (const p of paidRows) paidByTrip.set(p.trip_id, (paidByTrip.get(p.trip_id) ?? 0) + Number(p.amount || 0));
 
   const nameOf = new Map(clients.map((c) => [c.id, c.full_name]));
   const stat = new Map<string, { trips: number; paid: number; bonus: number }>();

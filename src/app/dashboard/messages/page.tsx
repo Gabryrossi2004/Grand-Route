@@ -2,6 +2,7 @@ import Link from "next/link";
 import { MessageCircle } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { getTeamContext } from "@/lib/team";
+import { agencyTrips } from "@/lib/fetchAll";
 import { getProTexts } from "@/lib/i18n/server";
 import { defineTexts } from "@/lib/i18n/texts";
 import type { TripMessage } from "@/lib/types";
@@ -37,22 +38,11 @@ export default async function MessagesPage() {
   // Dati dell'agenzia (per un collaboratore: quelli dell'agenzia in cui lavora)
   const companyId = (await getTeamContext())?.companyId ?? "";
 
-  const { data: trips } = await supabase
-    .from("trips")
-    .select("id, title, clients(full_name)")
-    .eq("owner_id", companyId)
-    .not("client_id", "is", null);
-  const tripRows = (trips as TripRow[] | null) ?? [];
-  const ids = tripRows.map((t) => t.id);
-
-  const { data: messages } = ids.length
-    ? await supabase
-        .from("trip_messages")
-        .select("*")
-        .in("trip_id", ids)
-        .order("created_at", { ascending: false })
-        .limit(400)
-    : { data: [] as TripMessage[] };
+  const [{ data: trips }, { data: messages }] = await Promise.all([
+    agencyTrips<TripRow & { client_id: string | null }>(supabase, companyId, "id, title, client_id, clients(full_name)"),
+    supabase.from("trip_messages").select("*, trips!inner(owner_id)").eq("trips.owner_id", companyId).order("created_at", { ascending: false }).limit(400),
+  ]);
+  const tripRows = trips.filter((t) => t.client_id);
 
   const byTrip = new Map<string, { last: TripMessage; unread: number }>();
   for (const m of (messages as TripMessage[] | null) ?? []) {

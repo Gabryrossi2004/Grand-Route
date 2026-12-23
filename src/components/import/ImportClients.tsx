@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AlertTriangle, CheckCircle2, FileSpreadsheet, Loader2, Undo2 } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Loader2, Undo2 } from "lucide-react";
 import { useI18n, useTexts } from "@/components/I18nProvider";
 import { IMPORT_TEXTS } from "@/components/import/import.texts";
+import { btnGhost, btnPrimary, card, ColumnPicker, dateHint, DateOrderChoice, FileDrop } from "@/components/import/parts";
 import { checkClientRows, completeClientRows, importClientRows, refreshClients, undoClientImport } from "@/app/dashboard/importa/actions";
 import {
   buildClients,
@@ -18,7 +19,7 @@ import {
   type Match,
   type ParsedClient,
 } from "@/lib/import/clients";
-import { guessDateOrder, MAX_IMPORT_ROWS, parseDate, readTableFile, type DateOrder, type Table } from "@/lib/import/table";
+import { MAX_IMPORT_ROWS, readTableFile, type DateOrder, type Table } from "@/lib/import/table";
 import { saveFile } from "@/lib/nativeShare";
 
 type Status = "new" | "same" | "twice" | "maybe" | "shared";
@@ -40,18 +41,12 @@ const STATUS_STYLE: Record<Status, string> = {
   shared: "bg-emerald-100 text-emerald-800",
 };
 
-const btnPrimary = "inline-flex items-center justify-center gap-2 rounded-lg bg-gr-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-gr-primary-dark disabled:opacity-60";
-const btnGhost = "inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-gr-cream disabled:opacity-60";
-const card = "rounded-2xl border border-gr-line bg-white p-4 shadow-sm sm:p-6";
-
 export default function ImportClients() {
   const t = useTexts(IMPORT_TEXTS);
   const { lang, locale } = useI18n();
   const router = useRouter();
-  const inputRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState<null | "read" | "check" | "save" | "undo">(null);
   const [error, setError] = useState<string | null>(null);
-  const [over, setOver] = useState(false);
   const [file, setFile] = useState("");
   const [table, setTable] = useState<Table | null>(null);
   const [targets, setTargets] = useState<ColumnTarget[]>([]);
@@ -78,10 +73,7 @@ export default function ImportClients() {
   const dates = useMemo(() => {
     if (!table) return null;
     const cols = targets.flatMap((f, i) => (DATE_FIELDS.includes(f as ClientField) ? [i] : []));
-    const values = table.rows.flatMap((r) => cols.map((c) => r[c])).filter(Boolean);
-    const guess = guessDateOrder(values, "dmy");
-    const sample = values.find((v) => /^\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}/.test(v)) ?? "";
-    return { ...guess, sample };
+    return dateHint(table, cols);
   }, [table, targets]);
   const dateOrder: DateOrder = order ?? dates?.order ?? "dmy";
 
@@ -97,14 +89,12 @@ export default function ImportClients() {
     setOnlyProblems(false);
   }
 
-  async function open(files: FileList | null) {
-    const chosen = files?.[0];
+  async function open(chosen: File | undefined) {
     if (!chosen || busy) return;
     reset();
     setBusy("read");
     const res = await readTableFile(chosen, isClientHeader);
     setBusy(null);
-    if (inputRef.current) inputRef.current.value = "";
     if ("error" in res) return setError(t(`err_${res.error}`, { n: MAX_IMPORT_ROWS.toLocaleString(locale) }));
     setFile(chosen.name);
     setTable(res);
@@ -358,7 +348,6 @@ export default function ImportClients() {
   // ── 2. Le colonne ─────────────────────────────────────────────────────────
   if (table) {
     const recognised = targets.some((f) => f !== "ignore");
-    const converted = dates?.sample ? parseDate(dates.sample, dateOrder, "birth") : null;
     return (
       <section className={card}>
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -369,54 +358,8 @@ export default function ImportClients() {
         </div>
         <p className="mt-1 break-words text-sm text-slate-600">{recognised ? t("found", { file, n: table.rows.length.toLocaleString(locale) }) : t("noHeader")}</p>
 
-        <ul className="mt-4 divide-y divide-gr-sand-2 overflow-hidden rounded-xl border border-gr-line">
-          {table.headers.map((h, c) => {
-            const label = h || t("column", { n: c + 1 });
-            const samples = [...new Set(table.rows.map((r) => r[c]).filter(Boolean))].slice(0, 3);
-            const off = targets[c] === "ignore";
-            return (
-              <li key={c} className={`grid gap-2 px-3 py-3 sm:grid-cols-[minmax(0,1fr)_16rem] sm:items-center sm:px-4 ${off ? "bg-slate-50" : ""}`}>
-                <div className="min-w-0">
-                  <p className={`break-words text-sm font-medium ${off ? "text-slate-500" : "text-slate-900"}`}>{label}</p>
-                  <p className="truncate text-xs text-slate-500">{samples.join(" · ")}</p>
-                </div>
-                <select
-                  value={targets[c]}
-                  aria-label={t("goesTo", { col: label })}
-                  onChange={(e) => setTargets((prev) => prev.map((x, i) => (i === c ? (e.target.value as ColumnTarget) : x)))}
-                  className={`w-full rounded-lg border bg-white px-3 py-2 text-sm outline-none focus:border-gr-accent focus:ring-2 focus:ring-gr-sand ${off ? "border-slate-300 text-slate-500" : "border-gr-accent text-slate-900"}`}
-                >
-                  <option value="ignore">{t("f_ignore")}</option>
-                  <option value="extra">{t("f_extra")}</option>
-                  {GROUPS.map((g) => (
-                    <optgroup key={g.label} label={t(g.label)}>
-                      {g.fields.map((f) => (
-                        <option key={f} value={f}>
-                          {t(`f_${f}`)}
-                        </option>
-                      ))}
-                    </optgroup>
-                  ))}
-                </select>
-              </li>
-            );
-          })}
-        </ul>
-
-        {dates?.numeric && (
-          <fieldset className={`mt-4 rounded-xl border p-4 ${dates.sure ? "border-gr-line" : "border-amber-300 bg-amber-50"}`}>
-            <legend className="px-1 text-sm font-medium text-slate-800">{t("dateOrder")}</legend>
-            {!dates.sure && <p className="mb-2 text-sm text-amber-900">{t("dateUnsure")}</p>}
-            <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-700">
-              {(["dmy", "mdy"] as const).map((o) => (
-                <label key={o} className="flex cursor-pointer items-center gap-2">
-                  <input type="radio" name="date-order" checked={dateOrder === o} onChange={() => setOrder(o)} /> {t(o)}
-                </label>
-              ))}
-            </div>
-            {converted && <p className="mt-2 text-xs text-slate-600">{t("dateExample", { raw: dates.sample, date: showDate(converted) })}</p>}
-          </fieldset>
-        )}
+        <ColumnPicker table={table} targets={targets} onChange={setTargets} groups={GROUPS.map((g) => ({ label: t(g.label), fields: g.fields.map((f) => ({ value: f, label: t(`f_${f}`) })) }))} />
+        {dates && <DateOrderChoice dates={dates} order={dateOrder} onChange={setOrder} />}
         <label className="mt-4 flex cursor-pointer items-start gap-2.5 text-sm text-slate-700">
           <input type="checkbox" checked={caps} onChange={(e) => setCaps(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0" />
           {t("caps")}
@@ -439,27 +382,13 @@ export default function ImportClients() {
     <section className={card}>
       <h2 className="text-xl font-medium text-gr-primary">{t("clientsTitle")}</h2>
       <p className="mt-1 text-sm leading-relaxed text-slate-600">{t("howTo")}</p>
-      <button
-        type="button"
-        onClick={() => inputRef.current?.click()}
-        onDragOver={(e) => {
-          e.preventDefault();
-          setOver(true);
-        }}
-        onDragLeave={() => setOver(false)}
-        onDrop={(e) => {
-          e.preventDefault();
-          setOver(false);
-          open(e.dataTransfer.files);
-        }}
-        disabled={busy !== null}
-        className={`mt-4 flex w-full flex-col items-center gap-1.5 rounded-xl border-2 border-dashed px-4 py-10 text-center transition ${over ? "border-gr-accent bg-gr-cream" : "border-slate-300 bg-slate-50 hover:border-gr-accent hover:bg-gr-cream/60"}`}
-      >
-        {busy === "read" ? <Loader2 size={26} className="animate-spin text-gr-primary" aria-hidden /> : <FileSpreadsheet size={26} className="text-gr-primary" aria-hidden />}
-        <span className="text-sm font-semibold text-gr-primary">{busy === "read" ? t("reading") : t("pick")}</span>
-        <span className="text-xs text-slate-500">{t("pickHint", { n: MAX_IMPORT_ROWS.toLocaleString(locale) })}</span>
-      </button>
-      <input ref={inputRef} type="file" aria-label={t("pick")} accept=".xlsx,.xlsm,.xls,.csv,.tsv,.txt" className="hidden" onChange={(e) => open(e.target.files)} />
+      <FileDrop
+        busy={busy !== null}
+        label={busy === "read" ? t("reading") : t("pick")}
+        hint={t("pickHint", { n: MAX_IMPORT_ROWS.toLocaleString(locale) })}
+        accept=".xlsx,.xlsm,.xls,.csv,.tsv,.txt"
+        onFiles={(files) => open(files[0])}
+      />
       {errorBox}
       <p className="mt-4 text-xs leading-relaxed text-slate-500">{t("privacy")}</p>
       <button type="button" onClick={template} className="mt-3 text-sm font-medium text-gr-primary underline-offset-2 hover:underline">

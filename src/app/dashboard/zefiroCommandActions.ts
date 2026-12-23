@@ -9,7 +9,7 @@ import { getProTexts } from "@/lib/i18n/server";
 import { decryptField } from "@/lib/encryption";
 import { romeToday } from "@/lib/destinationInfo";
 import { countryNameIn, nameItOfCode } from "@/lib/geo/countryCodes";
-import { agencyClients } from "@/lib/fetchAll";
+import { agencyClients, agencyTrips } from "@/lib/fetchAll";
 import { ZCMD_TEXTS } from "@/components/zefiroCommand.texts";
 import type { Choice, CommandResult, ConfirmPayload, PersonCard } from "@/lib/zefiroTypes";
 import { APPROX_MIN, matchScore, parseCommand, type ContactField, type EntityHint, type Intent } from "@/lib/zefiroCommand";
@@ -40,11 +40,11 @@ const ALL_FIELDS: ContactField[] = ["phone", "email", "address", "birth", "fisca
 
 async function loadTrips(supabase: Awaited<ReturnType<typeof createClient>>, companyId: string) {
   const [{ data: trips }, { data: clients }] = await Promise.all([
-    supabase.from("trips").select("id, title, destination, start_date, client_id").eq("owner_id", companyId).order("created_at", { ascending: false }).limit(1500),
+    agencyTrips<TripRow>(supabase, companyId, "id, title, destination, start_date, client_id"),
     agencyClients(supabase, companyId, "id, full_name"),
   ]);
   const clientName = new Map(((clients as { id: string; full_name: string }[]) ?? []).map((c) => [c.id, c.full_name]));
-  return { trips: ((trips as TripRow[]) ?? []).map((t) => ({ ...t, clientName: t.client_id ? clientName.get(t.client_id) ?? "" : "" })) };
+  return { trips: trips.map((t) => ({ ...t, clientName: t.client_id ? clientName.get(t.client_id) ?? "" : "" })) };
 }
 
 // I campi sensibili dei clienti sono cifrati nel database: si leggono sempre decifrati (e mai nella parte AI).

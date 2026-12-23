@@ -5,6 +5,8 @@ import { getProLang } from "./server";
 const EN: Record<string, string> = {
   // Importazione da altri programmi
   "Il file è troppo grande: dividilo in più parti.": "The file is too large: split it into parts.",
+  "Non sono riuscito a leggere i tuoi viaggi. Riprova.": "I couldn’t read your trips. Please try again.",
+  "Non è stato possibile salvare i viaggi. Riprova.": "The trips couldn’t be saved. Please try again.",
   "Non sono riuscito a leggere la rubrica. Riprova.": "I couldn’t read your address book. Please try again.",
   "Non è stato possibile salvare i clienti. Riprova.": "The clients couldn’t be saved. Please try again.",
   "Non è stato possibile completare i clienti già in rubrica. Riprova.": "The clients already saved couldn’t be updated. Please try again.",

@@ -18,6 +18,7 @@ export const TRIPS_TEXTS = defineTexts({
     it: "Nessun viaggio assegnato a te: chiedi al titolare o assegnatelo dalla pagina del viaggio.",
     en: "No trips assigned to you: ask the owner, or assign one to yourself from the trip page.",
   },
+  showMore: { it: "Mostra altri viaggi ({n})", en: "Show more trips ({n})" },
   noMatch: { it: "Nessun viaggio corrisponde alla ricerca.", en: "No trips match your search." },
   // TripCard
   datesTbc: { it: "Date da definire", en: "Dates to be confirmed" },
