@@ -39,11 +39,11 @@ export const test = base.extend<{ erroriPagina: string[] }>({
 // Fa una modifica e aspetta che il sito l'abbia salvata: l'itinerario mostra subito il risultato, mentre il salvataggio è ancora in
 // viaggio. Ricaricare in quell'istante la interromperebbe, e la prova fallirebbe una volta ogni tanto.
 export async function salvando(page: Page, azione: () => Promise<unknown>) {
-  const saved = page.waitForResponse((r) => r.request().method() === "POST" && new URL(r.url()).hostname === "localhost");
+  const sent = page.waitForRequest((r) => r.method() === "POST" && "next-action" in r.headers());
   await azione();
-  const answer = await saved;
-  expect(answer.status(), "salvataggio").toBeLessThan(400);
-  await answer.finished();
+  // Il sito comincia a rispondere solo a salvataggio finito: basta l'inizio della risposta (aspettarne la fine a volte non finisce mai)
+  const answer = await (await sent).response();
+  expect(answer?.status(), "salvataggio").toBeLessThan(400);
 }
 
 // Una seconda persona nella stessa prova (es. l'agenzia scrive, il cliente legge)
