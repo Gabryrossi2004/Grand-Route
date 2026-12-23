@@ -33,12 +33,12 @@ export default async function TravelerLayout({ children }: { children: React.Rea
             <span className="h-2.5 w-2.5 rounded-full bg-gr-accent" />
             <span className="font-[family-name:var(--font-display)] text-base font-semibold tracking-wide sm:text-xl">Grand Route</span>
           </Link>
-          <form action={travelerSignOut} className="sm:hidden">
+          <form action={travelerSignOut} className="lg:hidden">
             <button type="submit" className="rounded-full border border-gr-line bg-white px-3 py-1.5 text-[13px] font-medium text-gr-muted hover:text-gr-primary">
               Esci
             </button>
           </form>
-          <nav className="hidden shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-gr-line bg-white p-1 text-sm sm:flex">
+          <nav className="hidden shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-gr-line bg-white p-1 text-sm lg:flex">
             <Link href="/viaggiatore" className={link}>
               Viaggi
             </Link>
@@ -63,6 +63,7 @@ export default async function TravelerLayout({ children }: { children: React.Rea
         </div>
       </HeaderAutoHide>
       <MobileTabBar
+        hideFrom="lg"
         items={[
           { href: "/viaggiatore", label: "Viaggi", icon: <Luggage size={19} />, exact: true, also: ["/viaggiatore/viaggi"] },
           { href: "/viaggiatore/agenzie", label: "Agenzie", icon: <Store size={19} /> },
@@ -71,7 +72,7 @@ export default async function TravelerLayout({ children }: { children: React.Rea
           { href: "/viaggiatore/account", label: "Account", icon: <UserRound size={19} /> },
         ]}
       />
-      <main className="relative mx-auto max-w-4xl px-3 pb-28 pt-4 sm:px-4 sm:pb-16">
+      <main className="relative mx-auto max-w-4xl px-3 pb-28 pt-4 sm:px-4 lg:pb-16">
         {children}
         <p className="mt-10 text-center text-xs text-slate-400 print:hidden">
           <Link href="/sicurezza" className="underline underline-offset-2 hover:text-gr-primary">Sicurezza dell&apos;account: verifica in due passaggi</Link>

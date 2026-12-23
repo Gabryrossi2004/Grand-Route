@@ -67,7 +67,7 @@ export default async function RottaPage() {
                 <p className="text-xs text-slate-500">{t("statVerified")}</p>
               </div>
               <div>
-                <p className="font-[family-name:var(--font-display)] text-3xl font-medium text-gr-primary">−{s.discount}%</p>
+                <p className="font-[family-name:var(--font-display)] text-3xl font-medium text-gr-primary">{s.discount > 0 ? `−${s.discount}%` : "0%"}</p>
                 <p className="text-xs text-slate-500">{t("statDiscount")}</p>
               </div>
               <div>

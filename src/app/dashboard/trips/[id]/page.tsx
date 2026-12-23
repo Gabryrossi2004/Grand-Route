@@ -497,7 +497,7 @@ async function CoverHero({
           <div data-no-cover-edit className="w-fit max-w-full">
             <TripTitleEditor tripId={trip.id} title={trip.title} destination={trip.destination} color={trip.title_color} />
           </div>
-          <div className="mt-2 flex flex-wrap items-center gap-4 text-sm text-white/90">
+          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 pr-9 text-sm text-white/90 md:pr-0">
             {trip.destination && (
               <span className="flex items-center gap-1">
                 <MapPin size={14} /> {trip.destination}

@@ -20,7 +20,7 @@ export default function CreateGroupForm() {
       <h2 className="text-sm font-semibold text-slate-900">{t("createTitle")}</h2>
       <input type="text" name="name" required maxLength={80} placeholder={t("groupNamePh")} className={inputClass} />
       <textarea name="description" placeholder={t("groupDescPh")} rows={2} className={inputClass} />
-      <select name="category" defaultValue="altro" className={inputClass}>
+      <select name="category" aria-label={t("categoryLabel")} defaultValue="altro" className={inputClass}>
         {COMMUNITY_CATEGORIES.map((c) => (
           <option key={c.value} value={c.value}>
             {t(`cat_${c.value}`)}

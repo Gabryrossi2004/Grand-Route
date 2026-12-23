@@ -1,7 +1,7 @@
 "use server";
 
 import { serverErr } from "@/lib/i18n/serverErrors";
-import { getCachedUser } from "@/lib/supabase/server";
+import { getCachedUser, getIsClientOnly } from "@/lib/supabase/server";
 import { CITY_EN, airportCode } from "@/lib/airports";
 
 export type FlightLookupResult = {
@@ -62,6 +62,7 @@ export async function searchFlight(
   // Solo per utenti collegati: ogni ricerca consuma il piano a pagamento della ricerca voli
   const user = await getCachedUser();
   if (!user) return { error: await serverErr("Sessione scaduta: ricarica la pagina e accedi di nuovo.") };
+  if (await getIsClientOnly()) return { error: await serverErr("Questa funzione è riservata ai professionisti.") };
 
   const apiKey = process.env.AERODATABOX_API_KEY;
   if (!apiKey) {
@@ -241,6 +242,7 @@ export async function findConnections(input: {
 }): Promise<{ data?: ConnectionOption[]; error?: string }> {
   const user = await getCachedUser();
   if (!user) return { error: await serverErr("Sessione scaduta: ricarica la pagina e accedi di nuovo.") };
+  if (await getIsClientOnly()) return { error: await serverErr("Questa funzione è riservata ai professionisti.") };
   const apiKey = process.env.AERODATABOX_API_KEY;
   if (!apiKey) return { error: await serverErr("La ricerca voli non è configurata (manca la chiave API).") };
 
@@ -329,6 +331,7 @@ export async function searchRoute(input: {
 }): Promise<{ data?: FlightLookupResult[]; error?: string; fromCode?: string }> {
   const user = await getCachedUser();
   if (!user) return { error: await serverErr("Sessione scaduta: ricarica la pagina e accedi di nuovo.") };
+  if (await getIsClientOnly()) return { error: await serverErr("Questa funzione è riservata ai professionisti.") };
   const apiKey = process.env.AERODATABOX_API_KEY;
   if (!apiKey) return { error: await serverErr("La ricerca voli non è configurata (manca la chiave API).") };
 

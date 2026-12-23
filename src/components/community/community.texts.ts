@@ -2,6 +2,7 @@ import { defineTexts } from "@/lib/i18n/texts";
 
 // Community dei professionisti: vetrina, gruppi, post, commenti, inviti, segnalazioni
 export const COMMUNITY_TEXTS = defineTexts({
+  categoryLabel: { it: "Argomento del gruppo", en: "Group topic" },
   title: { it: "Community", en: "Community" },
   intro: {
     it: "La vetrina dei professionisti del viaggio: entra nei gruppi, leggi le recensioni dei colleghi su hotel, tour e fornitori, fai domande.",

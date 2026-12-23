@@ -50,3 +50,14 @@ export const getIsTraveler = cache(async (): Promise<boolean> => {
   if (error) return false; // senza la migrazione 0058 nessuno è un viaggiatore
   return Boolean((data as { is_traveler?: boolean } | null)?.is_traveler);
 });
+
+// Account registrato solo come cliente di un'agenzia (né professionista né viaggiatore)? Il gestionale, l'AI a carico
+// dell'agenzia e la ricerca voli non sono per lui. Un solo controllo per richiesta.
+export const getIsClientOnly = cache(async (): Promise<boolean> => {
+  const user = await getCachedUser();
+  if (!user) return false;
+  const supabase = await createClient();
+  const { data } = await supabase.from("profiles").select("is_professional, is_traveler").eq("id", user.id).maybeSingle();
+  const row = data as { is_professional?: boolean | null; is_traveler?: boolean | null } | null;
+  return row?.is_professional === false && !row.is_traveler;
+});

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { cloneElement, isValidElement, useId, useMemo, useState } from "react";
 import { X } from "lucide-react";
 import { countryOptionsIn } from "@/lib/geo/countryCodes";
 import { useI18n, useTexts } from "@/components/I18nProvider";
@@ -19,13 +19,17 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? (v[0] ?? "
 const many = (v: string | string[] | undefined) => (Array.isArray(v) ? v : v ? [v] : []);
 
 function Field({ label, error, help, required, children }: { label: string; error?: string; help?: string; required?: boolean; children: React.ReactNode }) {
+  // il nome è legato al campo: si legge con i lettori di schermo e toccandolo si entra nel campo
+  const autoId = useId();
+  const isInput = isValidElement<{ id?: string }>(children) && typeof children.type === "string" && ["input", "select", "textarea"].includes(children.type);
+  const id = isInput ? (children.props.id ?? autoId) : undefined;
   return (
     <div>
-      <label className="mb-1 block text-sm font-medium text-slate-700">
+      <label htmlFor={id} className="mb-1 block text-sm font-medium text-slate-700">
         {label}
         {required && <span className="text-[#c0392b]"> *</span>}
       </label>
-      {children}
+      {isInput ? cloneElement(children, { id }) : children}
       {help && !error && <p className="mt-1 text-xs text-slate-500">{help}</p>}
       {error && <p className="mt-1 text-xs font-medium text-[#c0392b]">{error}</p>}
     </div>

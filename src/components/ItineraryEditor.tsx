@@ -1202,7 +1202,7 @@ const ActivityRowBody = memo(function ActivityRowBody({
               )}
             </div>
 
-            <div className="flex w-full items-center justify-between gap-2 border-t border-black/5 pt-2 sm:ml-auto sm:w-auto sm:shrink-0 sm:flex-col sm:items-end sm:gap-1 sm:border-0 sm:pt-0">
+            <div className="flex w-full flex-wrap items-center justify-between gap-2 border-t border-black/5 pt-2 sm:ml-auto sm:w-auto sm:shrink-0 sm:flex-col sm:flex-nowrap sm:items-end sm:gap-1 sm:border-0 sm:pt-0">
               <div className="flex items-center gap-1 sm:flex-wrap sm:justify-end">
                 <form action={saveActivityToLibrary.bind(null, tripId, activity.id)}>
                   <button
@@ -1239,7 +1239,7 @@ const ActivityRowBody = memo(function ActivityRowBody({
                   <Trash2 size={18} />
                 </button>
               </div>
-              <div className="flex gap-1">
+              <div className="ml-auto flex gap-1 sm:ml-0">
                 {moveTargets.length > 0 && (
                   <select
                     value=""

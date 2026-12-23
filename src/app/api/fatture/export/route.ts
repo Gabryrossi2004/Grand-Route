@@ -1,16 +1,20 @@
 import { NextResponse } from "next/server";
-import { createClient, getCachedUser } from "@/lib/supabase/server";
+import { createClient } from "@/lib/supabase/server";
+import { getNetworkUser } from "@/lib/team";
 import type { InvoiceDoc } from "@/lib/invoicing/engine";
 
 // Elenco delle fatture in CSV (separatore «;», virgola per i decimali: si apre bene in Excel italiano)
 const num = (n: number | string | null) => (n == null ? "" : Number(n).toFixed(2).replace(".", ","));
 const cell = (v: string | null | undefined) => {
-  const s = (v ?? "").replace(/\r?\n/g, " ");
+  const text = (v ?? "").replace(/\r?\n/g, " ");
+  // un nome che inizia con = + - @ in Excel diventerebbe una formula: l'apostrofo lo lascia testo
+  const s = /^[=+\-@\t]/.test(text) ? `'${text}` : text;
   return /[;"]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 
 export async function GET(req: Request) {
-  const user = await getCachedUser();
+  // per un collaboratore: le fatture dell'agenzia in cui lavora
+  const user = await getNetworkUser();
   if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const role = new URL(req.url).searchParams.get("ruolo") === "buyer" ? "buyer" : "seller";
   const supabase = await createClient();

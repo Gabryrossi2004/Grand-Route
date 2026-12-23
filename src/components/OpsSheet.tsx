@@ -1712,7 +1712,7 @@ function ColResizer({ label, width, onResize, onReset }: { label: string; width:
     <span
       role="separator"
       aria-orientation="vertical"
-      aria-label={`Larghezza della colonna ${label}`}
+      aria-label={t("colWidth", { label })}
       tabIndex={0}
       title={t("colWidthHint")}
       className="ops-noprint group/rz absolute -right-1.5 top-0 z-40 flex h-full w-3 cursor-col-resize touch-none select-none items-stretch justify-center outline-none"
