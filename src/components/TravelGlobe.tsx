@@ -11,6 +11,7 @@ import { countryNameIt } from "@/lib/geo/countryNames";
 import { buildOceanLabels } from "@/lib/geo/oceanLabels";
 import { Q, areaAt, countryAt, decode, inRing, type Country, type Rings } from "@/lib/geo/countryData";
 import { SatelliteTiles } from "@/lib/geo/satelliteTiles";
+import { PIN_HALF_WIDTH, PIN_HEIGHT, pinFactory, pinScaleAt, placeTag, type Box, type GlobePin, type TagState } from "@/lib/geo/globePins";
 import type * as THREE_NS from "three";
 
 export type GlobePlace = { name: string; lat: number; lon: number };
@@ -546,39 +547,28 @@ export default function TravelGlobe({
           overlayTex.needsUpdate = true;
         };
 
-        // Puntini
-        type Marker = { group: THREE_NS.Group; head: THREE_NS.Mesh; hit: THREE_NS.Mesh; tripId: string; country: string | null; label: HTMLDivElement };
+        // Segnaposto (a goccia, come nei Reel) ed etichette
+        const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const pinMaker = pinFactory(T, yawG, ll2v, still);
+        type Marker = { pin: GlobePin; hit: THREE_NS.Mesh; tripId: string; country: string | null; tag: TagState; main: boolean; text: HTMLSpanElement; names: [string, string] };
         const markers: Marker[] = [];
         const labels = labelsRef.current!;
         labels.innerHTML = "";
-        const makePin = (lat: number, lon: number, color: number, scale = 1) => {
-          const n = ll2v(lat, lon, 1.0003);
-          const g = new T.Group();
-          g.position.copy(n);
-          g.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), n);
-          const stemH = 0.05 * scale;
-          const stem = new T.Mesh(new T.CylinderGeometry(0.0035 * scale, 0.0035 * scale, stemH, 8), new T.MeshBasicMaterial({ color: 0xf3e2bd }));
-          stem.position.y = stemH / 2;
-          g.add(stem);
-          const head = new T.Mesh(new T.SphereGeometry(0.02 * scale, 20, 16), new T.MeshBasicMaterial({ color }));
-          head.position.y = stemH + 0.011 * scale;
-          g.add(head);
-          const hit = new T.Mesh(new T.SphereGeometry(0.085, 8, 8), new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
-          hit.position.y = stemH;
-          g.add(hit);
-          yawG.add(g);
-          return { g, head, hit };
-        };
+        const tagOf = (el: HTMLElement): TagState => ({ el, w: el.offsetWidth, h: el.offsetHeight, side: 0 });
+        const clock = () => performance.now() / 1000;
         const seenTrip = new Set<string>();
         const photoShown = new Set<string>();
         for (const { trip, place, country: pinCountry } of pinsData) {
-          const color = trip.status === "upcoming" ? 0xffe9b8 : 0xfff3d4;
-          const { g, head, hit } = makePin(place.lat, place.lon, color);
+          const pin = pinMaker.add(place.lat, place.lon);
           const first = !seenTrip.has(trip.id);
           seenTrip.add(trip.id);
           const label = document.createElement("div");
           label.className = "tg-tag";
-          label.textContent = first ? trip.destination || trip.title : place.name;
+          // da lontano il nome del viaggio, quando il viaggio è scelto quello della tappa
+          const names: [string, string] = [first ? trip.destination || trip.title : place.name, place.name];
+          const text = document.createElement("span");
+          text.textContent = names[0];
+          label.append(text);
           // Bollino con l'ultima foto del paese, sull'etichetta del primo luogo di quel paese
           const thumb = pinCountry ? photoThumbsRef.current[pinCountry] : undefined;
           if (thumb && pinCountry && !photoShown.has(pinCountry)) {
@@ -590,70 +580,108 @@ export default function TravelGlobe({
             label.prepend(img);
             label.classList.add("tg-has-ph");
           }
-          label.dataset.main = first ? "1" : "0";
           labels.appendChild(label);
-          markers.push({ group: g, head, hit, tripId: trip.id, country: pinCountry, label });
+          markers.push({ pin, hit: pin.hit, tripId: trip.id, country: pinCountry, tag: tagOf(label), main: first, text, names });
         }
 
-        // Percorso di ogni viaggio: linea tratteggiata ad arco da una tappa all'altra
-        const routeMat = new LineMaterial({ color: 0xd2462f, linewidth: 3.2, transparent: true, opacity: 1, worldUnits: false });
-        routeMat.resolution.set(stage.clientWidth || 1, stage.clientHeight || 1);
-        lineMats.push(routeMat);
+        // Percorso di ogni viaggio: una linea d'oro ad arco da una tappa all'altra, con la sua ombra, che si disegna in avanti
+        type Route = { tripId: string; geoms: { instanceCount: number }[]; legs: number[]; start: number };
+        const routes: Route[] = [];
+        const routeMats = [
+          new LineMaterial({ color: 0x3a2408, linewidth: 6.4, transparent: true, opacity: 0.32, depthWrite: false }),
+          new LineMaterial({ color: 0xd9982c, linewidth: 4.6, transparent: true, depthWrite: false }),
+          new LineMaterial({ color: 0xf6cf78, linewidth: 1.8, transparent: true, depthWrite: false }),
+        ];
+        for (const m of routeMats) {
+          m.resolution.set(stage.clientWidth || 1, stage.clientHeight || 1);
+          lineMats.push(m);
+        }
         for (const trip of trips) {
           if (trip.places.length < 2) continue;
           const pos: number[] = [];
+          const legs: number[] = []; // segmenti disegnati alla fine di ogni tratto
           for (let i = 0; i < trip.places.length - 1; i++) {
             const a = ll2v(trip.places[i].lat, trip.places[i].lon, 1);
             const b = ll2v(trip.places[i + 1].lat, trip.places[i + 1].lon, 1);
             const ang = a.angleTo(b);
-            if (ang < 1e-4) continue;
-            const steps = Math.max(6, Math.ceil(ang / 0.006));
-            const rise = Math.min(0.04, ang * 0.25);
-            let prev = a.clone().multiplyScalar(1.0015);
-            for (let k = 1; k <= steps; k++) {
-              const t = k / steps;
-              const v = a
-                .clone()
-                .multiplyScalar(Math.sin((1 - t) * ang) / Math.sin(ang))
-                .addScaledVector(b, Math.sin(t * ang) / Math.sin(ang))
-                .normalize()
-                .multiplyScalar(1.0015 + rise * Math.sin(Math.PI * t));
-              // tratteggio: due tratti sì, uno no
-              if (k % 3 !== 0) pos.push(prev.x, prev.y, prev.z, v.x, v.y, v.z);
-              prev = v;
+            if (ang >= 1e-4) {
+              const steps = Math.max(10, Math.ceil(ang / 0.008));
+              const rise = Math.min(0.04, ang * 0.2);
+              let prev = a.clone().multiplyScalar(1.0008);
+              for (let k = 1; k <= steps; k++) {
+                const t = k / steps;
+                const v = a
+                  .clone()
+                  .multiplyScalar(Math.sin((1 - t) * ang) / Math.sin(ang))
+                  .addScaledVector(b, Math.sin(t * ang) / Math.sin(ang))
+                  .normalize()
+                  .multiplyScalar(1.0008 + rise * Math.sin(Math.PI * t));
+                pos.push(prev.x, prev.y, prev.z, v.x, v.y, v.z);
+                prev = v;
+              }
             }
+            legs.push(pos.length / 6);
           }
           if (pos.length === 0) continue;
-          const geom = new LineSegmentsGeometry();
-          geom.setPositions(pos);
-          const line = new LineSegments2(geom, routeMat);
-          line.frustumCulled = false;
-          line.renderOrder = 6;
-          yawG.add(line);
+          const geoms = routeMats.map((mat, i) => {
+            const geom = new LineSegmentsGeometry();
+            geom.setPositions(pos);
+            if (!still) geom.instanceCount = 0;
+            const line = new LineSegments2(geom, mat);
+            line.frustumCulled = false;
+            line.renderOrder = 5 + i * 0.1;
+            yawG.add(line);
+            return geom;
+          });
+          routes.push({ tripId: trip.id, geoms, legs, start: still ? -1e9 : 1e9 });
         }
+        // Le tappe di un viaggio cadono una dopo l'altra e la rotta le raggiunge
+        const STEP = 0.24;
+        const playTrip = (tripId: string, at: number, step = STEP) => {
+          if (still) return;
+          markers.filter((m) => m.tripId === tripId).forEach((m, i) => m.pin.play(at + i * step));
+          const route = routes.find((r) => r.tripId === tripId);
+          if (route) route.start = at + 0.3;
+        };
+        const updateRoutes = (now: number) => {
+          for (const r of routes) {
+            const total = r.legs[r.legs.length - 1];
+            const p = (now - r.start) / STEP; // un tratto per ogni tappa
+            const leg = Math.floor(p);
+            let n = total;
+            if (p <= 0) n = 0;
+            else if (leg < r.legs.length) {
+              const from = leg > 0 ? r.legs[leg - 1] : 0;
+              n = Math.round(from + (r.legs[leg] - from) * (p - leg));
+            }
+            for (const g of r.geoms) g.instanceCount = n;
+          }
+        };
 
         // "Sei qui" (solo sul telefono)
-        let me: { group: THREE_NS.Group; pulse: THREE_NS.Mesh; head: THREE_NS.Mesh; label: HTMLDivElement } | null = null;
+        let me: { pin: GlobePin; pulse: THREE_NS.Mesh; tag: TagState } | null = null;
         const setMe = (p: { lat: number; lon: number } | null) => {
           if (me) {
-            yawG.remove(me.group);
-            me.label.remove();
+            me.pin.remove();
+            me.tag.el.remove();
             me = null;
           }
           if (!p) return;
-          const { g, head } = makePin(p.lat, p.lon, 0xff4a3a, 1.1);
+          // blu, per non confonderlo con le tappe dei viaggi
+          const pin = pinMaker.add(p.lat, p.lon, 0x2a5f9e);
+          pin.play(clock() + 0.5);
           const pulse = new T.Mesh(
-            new T.RingGeometry(0.02, 0.026, 40),
-            new T.MeshBasicMaterial({ color: 0xff5a48, transparent: true, opacity: 0.9, side: T.DoubleSide, depthWrite: false }),
+            new T.RingGeometry(0.009, 0.0115, 40),
+            new T.MeshBasicMaterial({ color: 0x3f7fc9, transparent: true, opacity: 0.9, side: T.DoubleSide, depthWrite: false }),
           );
-          pulse.rotation.x = -Math.PI / 2;
-          pulse.position.y = 0.004;
-          g.add(pulse);
+          pulse.position.z = 0.001;
+          pulse.renderOrder = 7;
+          pin.group.add(pulse);
           const label = document.createElement("div");
           label.className = "tg-tag tg-me";
           label.textContent = sceneText.current.youAreHere;
           labels.appendChild(label);
-          me = { group: g, pulse, head, label };
+          me = { pin, pulse, tag: tagOf(label) };
         };
 
         // Controlli
@@ -745,6 +773,12 @@ export default function TravelGlobe({
           if (name !== "Italy" && regionCode) setRegion(null);
           selectedRef.current = tripId;
           countryRef.current = name;
+          for (const m of markers) {
+            const text = m.names[m.tripId === tripId ? 1 : 0];
+            if (m.text.textContent === text) continue;
+            m.text.textContent = text;
+            m.tag.w = m.tag.el.offsetWidth;
+          }
           setSelected(tripId);
           setCountry(name);
           setBoardOpen(mode === "client" && !!name && openBoard && (gold.has(name) || soft.has(name)));
@@ -971,10 +1005,14 @@ export default function TravelGlobe({
           centroidCache.set(name, best);
           return best;
         };
-        type Badge = { name: string; el: HTMLDivElement; pos: THREE_NS.Vector3 };
+        type Badge = { name: string; pin: GlobePin; tag: TagState; count: number };
         let badges: Badge[] = [];
         const buildBadges = () => {
-          for (const b of badges) b.el.remove();
+          const before = new Set(badges.map((b) => b.name));
+          for (const b of badges) {
+            b.pin.remove();
+            b.tag.el.remove();
+          }
           badges = [];
           if (mode !== "agency") return;
           for (const [name, stat] of Object.entries(agencyRef.current?.stats ?? {})) {
@@ -985,8 +1023,16 @@ export default function TravelGlobe({
             el.className = "tg-badge";
             el.textContent = String(stat.count);
             labels.appendChild(el);
-            badges.push({ name, el, pos: ll2v(c.lat, c.lon, 1.0006) });
+            const pin = pinMaker.add(c.lat, c.lon);
+            pin.size = 1.6;
+            badges.push({ name, pin, tag: tagOf(el), count: stat.count });
           }
+          // i paesi con più viaggi per primi: cadono prima e hanno la precedenza per il numero
+          badges.sort((a, b) => b.count - a.count);
+          const at = clock() + (before.size ? 0 : 0.5);
+          const step = Math.min(0.12, 1.8 / Math.max(1, badges.length));
+          let fresh = 0;
+          for (const b of badges) b.pin.play(before.has(b.name) ? -1e6 : at + step * fresh++);
         };
         buildBadges();
         const setHighlight = (data: AgencyGlobeData) => {
@@ -1091,6 +1137,7 @@ export default function TravelGlobe({
             const first = pinsData.find((d) => d.trip.id === tripId);
             if (!first) return;
             choose(first.country, tripId, false);
+            playTrip(tripId, clock() + 0.45);
             api.current?.focus(first.place.lat, first.place.lon);
           },
           openPlace: (index) => {
@@ -1128,6 +1175,21 @@ export default function TravelGlobe({
         const v = new T.Vector3();
         const toCam = new T.Vector3();
         let lastTiles = 0;
+        // comandi e scheda sopra il globo: le etichette non ci finiscono sotto e, se la scheda copre
+        // la parte bassa (telefono), la vista si alza per lasciare le tappe in vista
+        let uiBoxes: Box[] = [];
+        let uiAt = -1e9;
+        let cover = 0;
+        let lift = 0;
+        const measureUi = () => {
+          const sr = stage.getBoundingClientRect();
+          uiBoxes = [...stage.querySelectorAll<HTMLElement>("[data-globe-ui],[data-globe-card]")].map((el) => {
+            const r = el.getBoundingClientRect();
+            return [r.left - sr.left - 4, r.top - sr.top - 4, r.right - sr.left + 4, r.bottom - sr.top + 4];
+          });
+          const card = stage.querySelector<HTMLElement>("[data-globe-card]");
+          cover = card && card.offsetWidth > sr.width * 0.6 ? Math.min(0.5, card.offsetHeight / sr.height) : 0;
+        };
         const frame = (now: number) => {
           raf = requestAnimationFrame(frame);
           if (!visible) return;
@@ -1156,6 +1218,11 @@ export default function TravelGlobe({
             camera.far = st.dist + 2;
             camera.updateProjectionMatrix();
           }
+          if (Math.abs(cover * 0.42 - lift) > 0.0005) {
+            lift += (cover * 0.42 - lift) * (1 - Math.exp(-dt * 6));
+            const [vw, vh] = [stage.clientWidth || 1, stage.clientHeight || 1];
+            camera.setViewOffset(vw, vh, 0, lift * vh, vw, vh);
+          }
           yawG.rotation.y = st.yaw;
           pitchG.rotation.x = st.pitch;
 
@@ -1164,13 +1231,15 @@ export default function TravelGlobe({
             me.pulse.scale.setScalar(1 + p * 5);
             (me.pulse.material as THREE_NS.MeshBasicMaterial).opacity = 0.85 * (1 - p);
           }
-          // I puntini restano piccoli anche da vicino
-          const pinScale = Math.max(0.004, Math.min(1.1, (st.dist - 1) * 0.62));
+          // I segnaposto restano di grandezza simile a ogni zoom
+          const pinScale = pinScaleAt(st.dist - 1);
           for (const m of markers) {
-            m.group.scale.setScalar(pinScale);
-            m.head.scale.setScalar(selectedRef.current === m.tripId ? 1.5 : 1);
+            m.pin.size += ((selectedRef.current === m.tripId ? 1.25 : 1) - m.pin.size) * (1 - Math.exp(-dt * 10));
+            m.pin.update(t, pinScale);
           }
-          if (me) me.group.scale.setScalar(pinScale);
+          for (const b of badges) b.pin.update(t, regionCode ? 0.0001 : pinScale);
+          if (me) me.pin.update(t, pinScale);
+          updateRoutes(t);
           // Si disegnano solo i confini rivolti verso la camera (il resto del globo è nascosto comunque)
           yawG.updateWorldMatrix(true, false);
           const me_ = yawG.matrixWorld.elements;
@@ -1209,25 +1278,53 @@ export default function TravelGlobe({
           // Etichette
           const w = stage.clientWidth,
             h = stage.clientHeight;
-          const place = (el: HTMLDivElement, head: THREE_NS.Object3D, show: boolean) => {
-            head.getWorldPosition(v);
-            toCam.copy(camera.position).sub(v).normalize();
-            const facing = v.clone().normalize().dot(toCam);
-            v.project(camera);
-            el.style.opacity = show && facing > 0.28 ? "1" : "0";
-            el.style.transform = `translate(${((v.x * 0.5 + 0.5) * w).toFixed(1)}px,${((-v.y * 0.5 + 0.5) * h).toFixed(1)}px) translate(-50%,-135%)`;
-          };
-          for (const m of markers) place(m.label, m.head, m.label.dataset.main === "1" || selectedRef.current === m.tripId);
-          for (const b of badges) {
-            v.copy(b.pos).applyMatrix4(yawG.matrixWorld);
-            toCam.copy(camera.position).sub(v).normalize();
-            const facing = v.clone().normalize().dot(toCam);
-            v.project(camera);
-            // con una regione italiana scelta i numeri dei viaggi lasciano spazio a quelli delle zone
-            b.el.style.opacity = facing > 0.2 && !regionCode ? "1" : "0";
-            b.el.style.transform = `translate(${((v.x * 0.5 + 0.5) * w).toFixed(1)}px,${((-v.y * 0.5 + 0.5) * h).toFixed(1)}px) translate(-50%,-50%)`;
+          // segnaposto visibili: il posto che occupano sullo schermo resta libero dalle etichette
+          const pxPerUnit = h / (2 * Math.tan((camera.fov / 2) * D2R));
+          if (now - uiAt > 300) {
+            uiAt = now;
+            measureUi();
           }
-          if (me) place(me.label, me.head, true);
+          const taken: Box[] = [...uiBoxes];
+          const tags: { tag: TagState; x: number; y: number; pw: number; ph: number }[] = [];
+          const spot = (pin: GlobePin, tag: TagState, show: boolean) => {
+            pin.group.getWorldPosition(v);
+            toCam.copy(camera.position).sub(v);
+            const away = toCam.length();
+            const facing = v.clone().normalize().dot(toCam.normalize());
+            // dietro il bordo del globo il segnaposto sparisce, invece di spuntare nel vuoto
+            pin.fade = Math.min(1, Math.max(0, facing / 0.12));
+            if (facing <= 0.2 || !pin.landed(t)) {
+              tag.el.style.opacity = "0";
+              return;
+            }
+            v.project(camera);
+            const px = (pinScale * pin.size * pxPerUnit) / away;
+            const x = (v.x * 0.5 + 0.5) * w,
+              y = (-v.y * 0.5 + 0.5) * h;
+            const [pw, ph] = [PIN_HALF_WIDTH * px, PIN_HEIGHT * 0.95 * px];
+            taken.push([x - pw, y - ph, x + pw, y]);
+            if (show && facing > 0.28) tags.push({ tag, x, y, pw, ph });
+            else tag.el.style.opacity = "0";
+          };
+          // paesi dell'agenzia: il numero dei viaggi sta nel tondo chiaro del segnaposto
+          const count = ({ pin, tag }: Badge) => {
+            spot(pin, tag, false);
+            if (pin.fade < 1 || !pin.landed(t)) return;
+            pin.eye.getWorldPosition(v).project(camera);
+            const y = (-v.y * 0.5 + 0.5) * h;
+            tag.el.style.opacity = "1";
+            tag.el.style.zIndex = String(Math.round(y));
+            tag.el.style.transform = `translate(${((v.x * 0.5 + 0.5) * w).toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`;
+          };
+          // chi ha la precedenza: la mia posizione, il viaggio scelto, poi gli altri
+          if (me) spot(me.pin, me.tag, true);
+          for (const m of markers) if (selectedRef.current === m.tripId) spot(m.pin, m.tag, true);
+          for (const m of markers) if (selectedRef.current !== m.tripId) spot(m.pin, m.tag, m.main);
+          // con una regione italiana scelta i numeri dei viaggi lasciano spazio a quelli delle zone
+          for (const b of badges)
+            if (regionCode) b.tag.el.style.opacity = "0";
+            else count(b);
+          for (const l of tags) placeTag(l.tag, l.x, l.y, l.pw, l.ph, taken, w, h);
           if (zones.length) {
             // 1. posizione sullo schermo di ogni pallino
             const shown: { z: ZoneMark; x: number; y: number }[] = [];
@@ -1251,14 +1348,9 @@ export default function TravelGlobe({
               }
             }
             // 2. i nomi si sistemano uno alla volta dove non coprono pallini né altri nomi
-            const taken = shown.map((s) => [s.x - 12, s.y - 12, s.x + 12, s.y + 12]);
+            const taken: number[][] = shown.map((s) => [s.x - 12, s.y - 12, s.x + 12, s.y + 12]);
             // i nomi non finiscono sotto la scheda del paese
-            const card = stage.querySelector<HTMLElement>("[data-globe-card]");
-            if (card) {
-              const sr = stage.getBoundingClientRect(),
-                cr = card.getBoundingClientRect();
-              taken.push([cr.left - sr.left - 4, cr.top - sr.top - 4, cr.right - sr.left + 4, cr.bottom - sr.top + 4]);
-            }
+            taken.push(...uiBoxes);
             const free = (b: number[]) => b[0] >= 2 && b[1] >= 2 && b[2] <= w - 2 && b[3] <= h - 2 && taken.every((t) => b[2] <= t[0] || b[0] >= t[2] || b[3] <= t[1] || b[1] >= t[3]);
             for (const s of shown) {
               const { z } = s;
@@ -1298,6 +1390,12 @@ export default function TravelGlobe({
             }
           }
         };
+        // all'apertura le tappe cadono un viaggio dopo l'altro
+        {
+          const order = [...new Set(markers.map((m) => m.tripId))];
+          const gap = Math.min(0.35, 2.4 / Math.max(1, order.length));
+          order.forEach((id, i) => playTrip(id, clock() + 0.6 + i * gap));
+        }
         raf = requestAnimationFrame(frame);
         setReady(true);
 
@@ -1316,6 +1414,7 @@ export default function TravelGlobe({
             const mat = mesh.material as THREE_NS.Material | THREE_NS.Material[] | undefined;
             (Array.isArray(mat) ? mat : mat ? [mat] : []).forEach((m) => m.dispose());
           });
+          pinMaker.dispose();
           texture.dispose();
           overlayTex.dispose();
           tiles.dispose();
@@ -1413,6 +1512,7 @@ export default function TravelGlobe({
             type="button"
             onClick={locateMe}
             disabled={geoState === "asking"}
+            data-globe-ui
             className="absolute left-3 top-3 z-10 flex items-center gap-1.5 rounded-full border border-white/25 bg-black/45 px-3 py-1.5 text-xs font-medium text-white backdrop-blur hover:bg-black/60 disabled:opacity-60"
           >
             <Crosshair size={13} />
@@ -1420,7 +1520,7 @@ export default function TravelGlobe({
           </button>
         )}
         {ready && (
-          <div className="absolute left-3 top-12 z-10 flex overflow-hidden rounded-full border border-white/25 bg-black/45 text-xs font-medium text-white backdrop-blur" role="group" aria-label={t("styleAria")}>
+          <div data-globe-ui className="absolute left-3 top-12 z-10 flex overflow-hidden rounded-full border border-white/25 bg-black/45 text-xs font-medium text-white backdrop-blur" role="group" aria-label={t("styleAria")}>
             {(
               [
                 ["antique", t("antique")],
@@ -1441,7 +1541,7 @@ export default function TravelGlobe({
           </div>
         )}
         {ready && (
-          <div className="absolute right-3 top-3 z-10 flex flex-col overflow-hidden rounded-full border border-white/25 bg-black/45 backdrop-blur">
+          <div data-globe-ui className="absolute right-3 top-3 z-10 flex flex-col overflow-hidden rounded-full border border-white/25 bg-black/45 backdrop-blur">
             <button type="button" aria-label={t("zoomIn")} onClick={() => api.current?.zoom(0.6)} className="h-9 w-9 text-lg font-medium leading-none text-white hover:bg-black/60">
               +
             </button>
@@ -1451,7 +1551,7 @@ export default function TravelGlobe({
           </div>
         )}
         {ready && (
-          <div className="absolute right-3 top-[88px] z-20 flex justify-end">
+          <div data-globe-ui className="absolute right-3 top-[88px] z-20 flex justify-end">
             <GlobeSearch
               regions={regionNames}
               onPick={(item: GlobeSearchItem) => {
@@ -1555,7 +1655,7 @@ export default function TravelGlobe({
           </div>
         )}
         {country && mode === "client" && (
-          <div className="absolute inset-x-3 bottom-3 z-10 max-w-sm rounded-2xl bg-gr-cream/95 p-3.5 pr-10 text-gr-primary-ink shadow-xl">
+          <div data-globe-card className="absolute inset-x-3 bottom-3 z-10 max-w-sm rounded-2xl bg-gr-cream/95 p-3.5 pr-10 text-gr-primary-ink shadow-xl">
             <button
               type="button"
               onClick={() => api.current?.clear()}
@@ -1684,15 +1784,15 @@ export default function TravelGlobe({
       </div>
 
       <style>{`
-        .tg-tag { position: absolute; left: 0; top: 0; transform: translate(-50%, -135%); white-space: nowrap; font-size: 11.5px; font-weight: 600; line-height: 1; padding: 5px 8px; border-radius: 99px; background: rgba(10,18,32,.72); color: #fff; border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(4px); transition: opacity .2s; will-change: transform; }
-        .tg-me { background: #e24a3b; border-color: rgba(255,255,255,.5); }
+        .tg-tag { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 12px; font-weight: 600; line-height: 1; padding: 6px 10px; border-radius: 99px; background: #fffaf0; color: #1c2f4a; box-shadow: 0 4px 12px rgba(8,18,36,.38); transition: opacity .25s; will-change: transform; opacity: 0; }
+        .tg-me { background: #2a5f9e; color: #fff; }
         .tg-has-ph { display: flex; align-items: center; gap: 6px; padding: 3px 9px 3px 3px; }
         .tg-ph { width: 30px; height: 30px; border-radius: 99px; object-fit: cover; border: 2px solid #e3b04b; flex: none; }
         .tg-zone { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 11px; font-weight: 700; line-height: 1; padding: 5px 8px; border-radius: 99px; background: #faf3e6; color: #233c5e; border: 1.5px solid #c58f2d; box-shadow: 0 2px 6px rgba(0,0,0,.3); cursor: pointer; transition: opacity .15s; will-change: transform; opacity: 0; }
         .tg-zone:hover, .tg-zone-dot:hover { background: #c58f2d; color: #fff; }
         .tg-zone-dot { position: absolute; left: 0; top: 0; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 99px; background: #233c5e; color: #fff; font-size: 11px; font-weight: 800; border: 2px solid #e3c27a; box-shadow: 0 2px 6px rgba(0,0,0,.35); cursor: pointer; transition: opacity .15s; will-change: transform; opacity: 0; }
         .tg-zone-line { position: absolute; left: 0; top: 0; height: 1.5px; background: #c58f2d; transform-origin: 0 50%; opacity: 0; pointer-events: none; will-change: transform; }
-        .tg-badge { position: absolute; left: 0; top: 0; min-width: 26px; height: 26px; padding: 0 7px; display: grid; place-items: center; border-radius: 99px; background: #233c5e; color: #fff; font-size: 12.5px; font-weight: 700; border: 2px solid #e3c27a; box-shadow: 0 2px 6px rgba(0,0,0,.35); transition: opacity .2s; will-change: transform; pointer-events: none; }
+        .tg-badge { position: absolute; left: 0; top: 0; min-width: 18px; height: 18px; padding: 0 4px; display: grid; place-items: center; border-radius: 99px; background: #fffaf0; color: #1c2f4a; font-size: 11px; font-weight: 700; line-height: 1; transition: opacity .2s; will-change: transform; opacity: 0; pointer-events: none; }
       `}</style>
     </div>
   );
