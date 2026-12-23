@@ -158,6 +158,7 @@ Da riproporre al termine di ogni passo. Ultimo aggiornamento: 23/12/2026. Il det
 - **Cose per il cliente dall'elenco Stippl:** lista valigia da spuntare, budget e spese (con divisione tra amici), preferenze del cliente dopo la consegna.
 - **Diario e ricordi, parti restanti:** condividere con parenti e amici (link da revocare), film automatico dalle foto, fotolibro da stampare.
 - **Viaggi di gruppo.**
+- **Mappamondo, nomi delle città (23/12, richiesta di Gabriele) — FATTO (nessuna migrazione):** circa 5.600 città da Natural Earth (pubblico dominio) in `src/lib/geo/cities.json`, generate con `scripts/build-cities.py` (nomi italiani corretti in `scripts/cities-names.json`; le mete più amate compaiono prima). Da lontano solo le più grandi, avvicinandosi le altre; non coprono viaggi, segnaposto e comandi (`src/lib/geo/cityLabels.ts`). Valgono per agenzie, clienti e viaggiatori, nei due stili.
 - **Mappamondo:** condivisione social (fase B), cartolina con il logo, nomi dei paesi sul globo, anteprima «Vedi come questo cliente».
 
 ### B. Strumenti per l'agenzia
