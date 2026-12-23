@@ -29,7 +29,7 @@ export default async function TravelerGlobePage() {
       <div>
         <h1 className="text-3xl font-medium tracking-tight text-gr-primary">Il tuo mappamondo</h1>
         <p className="mt-1 max-w-xl text-sm text-slate-600">
-          I paesi dei tuoi viaggi diventano d&apos;oro e la linea tratteggiata segue il percorso. Tocca un paese o un luogo: si apre la bacheca dei ricordi, con le tue foto e il tuo diario di viaggio. Foto e note sono private.
+          I paesi dei tuoi viaggi diventano d&apos;oro e una linea segue il percorso. Tocca un paese o un luogo: si apre la bacheca dei ricordi, con le tue foto e il tuo diario di viaggio. Foto e note sono private.
         </p>
       </div>
       {trips.length === 0 ? (
