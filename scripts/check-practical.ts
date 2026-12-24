@@ -11,6 +11,8 @@ const fail = (text: string) => {
 };
 
 // ── I testi ─────────────────────────────────────────────────────────────────
+// Un paese sconsigliato ha una scheda corta: l'avviso e solo gli argomenti che servono a decidere e a stare al sicuro
+const SHORT = ["avviso", "usanze", "divieti", "acqua", "salute", "sicurezza", "emergenze", "internet", "acquisti"];
 const seen = new Map<string, string>();
 for (const [code, sheet] of Object.entries(PRACTICAL)) {
   if (!/^[A-Z]{2}$/.test(code)) fail(`${code}: codice paese non valido`);
@@ -18,6 +20,7 @@ for (const [code, sheet] of Object.entries(PRACTICAL)) {
   for (const topic of PRACTICAL_TOPICS) {
     const text = sheet[topic];
     if (!text) {
+      if (sheet.avviso ? !SHORT.includes(topic) : topic === "avviso") continue;
       fail(`${code} ${topic}: manca`);
       continue;
     }
@@ -75,6 +78,20 @@ has("due argomenti", ask("Che moneta c'è e si lasciano le mance?", "TH"), "Baht
 has("due paesi", ask("L'acqua del rubinetto si beve?", "KE", "TZ"), "Kenya:", "Tanzania:");
 has("inglese", answerFromCountries("Is tap water safe?", ["VN"], undefined, "en"), "Do not drink");
 has("inglese valigia", answerFromCountries("What should I pack?", ["JP"], undefined, "en"), "Pack light");
+
+// Un paese sconsigliato: l'avviso apre ogni risposta, una volta sola
+const occurrences = (text: string | null | undefined, part: string) => (text ?? "").split(part).length - 1;
+for (const [name, got] of [
+  ["avviso sicurezza", ask("È sicuro?", "SY")],
+  ["avviso cosa vedere", ask("Cosa vedere?", "SY")],
+  ["avviso luogo", ask("Cosa vedere a Damasco?", "SY")],
+  ["avviso barra", countryAnswer("Quando andare in Siria?")],
+  ["avviso barra emergenze", countryAnswer("Qual è il numero di emergenza in Siria?")],
+] as const) {
+  const n = occurrences(got, PRACTICAL.SY?.avviso?.it ?? "manca l'avviso della Siria");
+  if (n !== 1) fail(`${name}: avviso presente ${n} volte\n   avuto: ${got?.slice(0, 200)}`);
+}
+if (occurrences(ask("Che souvenir posso comprare?", "JO", "SY"), "Siria: ") !== 2) fail("avviso con due paesi: deve dire a quale paese si riferisce");
 
 // Un luogo preciso prima del paese intero
 has("città", ask("Cosa vedere a Kyoto?", "JP"), "Kyoto", "•");

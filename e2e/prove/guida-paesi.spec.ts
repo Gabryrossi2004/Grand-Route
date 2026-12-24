@@ -28,6 +28,17 @@ test("la scheda paese condivisa ha la guida pratica", async ({ page }) => {
   await page.goto("/scheda/scheda-giappone-di-prova");
   await expect(page.getByRole("heading", { name: "Guida pratica" })).toBeVisible();
   await expect(page.getByText(/Polizia 110/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Avviso di sicurezza" })).toHaveCount(0);
+});
+
+test("la scheda di un paese sconsigliato si apre con l'avviso di sicurezza", async ({ page }) => {
+  await page.goto("/scheda/scheda-siria-di-prova");
+  const avviso = page.getByRole("note").filter({ hasText: "Avviso di sicurezza" });
+  await expect(avviso).toBeVisible();
+  // prima della scheda tecnica, e non ripetuto nella guida pratica
+  const [sopra, sotto] = await Promise.all([avviso.boundingBox(), page.getByRole("heading", { name: "Scheda tecnica" }).boundingBox()]);
+  expect(sopra!.y).toBeLessThan(sotto!.y);
+  await expect(page.getByRole("heading", { name: "Avviso di sicurezza" })).toHaveCount(1);
 });
 
 test.describe("cliente", () => {

@@ -591,10 +591,12 @@ export const sections: Section[] = [
             dati pratici (documenti, moneta, fuso, prese, volo dall&apos;Italia), luoghi da visitare, come muoversi,
             piatti tipici, esperienze e itinerari consigliati. Per l&apos;agente c&apos;è di più: il{" "}
             <strong>calendario mese per mese di ogni zona</strong> del paese (ottimo, buono, sconsigliato) e i
-            consigli su cosa vendere a chi. L&apos;Italia è divisa in regioni e zone, con itinerari propri. Per i paesi
-            più richiesti c&apos;è anche la <strong>Guida pratica</strong>: valigia, usanze, divieti, acqua, salute,
+            consigli su cosa vendere a chi. L&apos;Italia è divisa in regioni e zone, con itinerari propri. C&apos;è
+            anche la <strong>Guida pratica</strong>: valigia, usanze, divieti, acqua, salute,
             sicurezza e truffe, numeri di emergenza, internet, mance, acquisti, orari, bambini, frasi utili, cosa
-            prenotare prima ed errori da evitare. La vede anche il cliente, se condividi la scheda.
+            prenotare prima ed errori da evitare. I paesi sconsigliati, del tutto o in parte, hanno in cima un{" "}
+            <strong>Avviso di sicurezza</strong> e una guida più corta; lo stesso avviso apre le risposte di Zefiro su
+            quel paese. La vede anche il cliente, se condividi la scheda.
           </>
         ),
       },

@@ -205,6 +205,8 @@ export const SHEET_TEXTS = defineTexts({
   // Guida pratica
   practical: { it: "Guida pratica", en: "Practical guide" },
   practicalHint: { it: "Consigli generali: regole, prezzi e orari possono cambiare, verificali prima della partenza.", en: "General advice: rules, prices and hours may change, so check before you travel." },
+  pr_avviso: { it: "Avviso di sicurezza", en: "Safety warning" },
+  warningCheck: { it: "Situazione a dicembre 2026: leggi gli aggiornamenti su viaggiaresicuri.it", en: "Situation in December 2026: read the latest updates on viaggiaresicuri.it" },
   pr_valigia: { it: "Cosa mettere in valigia", en: "What to pack" },
   pr_usanze: { it: "Usanze e buone maniere", en: "Customs and manners" },
   pr_divieti: { it: "Divieti e regole locali", en: "Local rules and bans" },

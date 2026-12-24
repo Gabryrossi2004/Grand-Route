@@ -4,7 +4,7 @@
 // Le regole sono volutamente prudenti: meglio passare all'AI che rispondere a una domanda diversa.
 
 import { CHECK_OUT_DATE_KEY, labelIn } from "@/lib/activityTypes";
-import { practicalText, type PracticalTopic } from "@/data/practical";
+import { practicalText, safetyWarning, type PracticalTopic } from "@/data/practical";
 import { librarySheet } from "@/lib/countrySheetLibrary";
 import { localeFor, type Lang } from "@/lib/i18n";
 import { makeT, type TFn } from "@/lib/i18n/texts";
@@ -328,6 +328,18 @@ function countryPart(code: string, intent: string, lang: "it" | "en"): string | 
   return null;
 }
 
+// Paesi sconsigliati, del tutto o in parte: l'avviso apre qualunque risposta sul paese, anche «cosa vedere»
+export function withSafetyWarning(answer: string, codes: string[], lang: "it" | "en" = "it"): string {
+  const warnings = codes.flatMap((c) => {
+    const text = safetyWarning(c, lang);
+    if (!text || answer.includes(text)) return [];
+    return [codes.length > 1 ? `${(lang === "en" ? regionNameEn : regionName).of(c) ?? c}: ${text}` : text];
+  });
+  if (!warnings.length) return answer;
+  const update = lang === "en" ? "Situation in December 2026: check viaggiaresicuri.it for updates before deciding." : "Situazione a dicembre 2026: prima di decidere controlla gli aggiornamenti su viaggiaresicuri.it.";
+  return [...warnings, update, answer].join("\n\n");
+}
+
 export function answerFromCountries(question: string, codes: string[], topics?: ZefiroTopicId[], lang: "it" | "en" = "it"): string | null {
   const q = normalize(question);
   if (q.length > 160 || codes.length === 0) return null;
@@ -336,13 +348,17 @@ export function answerFromCountries(question: string, codes: string[], topics?: 
 
   // Un luogo preciso (una città, un monumento, una zona) viene prima del paese intero
   if (allowed("consigli") && intents.every((i) => i.id === "vedere")) {
-    const place = answerAboutPlace(question, codes, lang);
-    if (place) return place.answer;
+    for (const code of codes.slice(0, 4)) {
+      const place = answerAboutPlace(question, [code], lang);
+      if (place) return withSafetyWarning(place.answer, [code], lang);
+    }
   }
   if (intents.length === 0 || intents.some((i) => !allowed(i.topic))) return null;
   if (intents.length === 1 && intents[0].id === "clima") {
-    const season = seasonOfPlace(question, codes, lang);
-    if (season) return season;
+    for (const code of codes.slice(0, 4)) {
+      const season = seasonOfPlace(question, [code], lang);
+      if (season) return withSafetyWarning(season, [code], lang);
+    }
   }
   const answers = intents.map((intent) => {
     const parts = codes
@@ -353,7 +369,7 @@ export function answerFromCountries(question: string, codes: string[], topics?: 
     return parts.map((p) => `${(lang === "en" ? regionNameEn : regionName).of(p.c) ?? p.c}: ${p.text}`).join("\n\n");
   });
   // se manca una delle due risposte, la domanda resterebbe a metà
-  return answers.every(Boolean) ? answers.join("\n\n") : null;
+  return answers.every(Boolean) ? withSafetyWarning(answers.join("\n\n"), codes.slice(0, 3), lang) : null;
 }
 
 // ── Domande frequenti dell'agenzia e risposte già date ──────────────────────

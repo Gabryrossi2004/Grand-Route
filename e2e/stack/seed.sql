@@ -23,4 +23,6 @@ insert into public.trip_days (id,trip_id,day_order,day_date,title) select ('d4d4
 insert into public.activities (trip_day_id,title,location,activity_order) select ('d4d4d4d4-0000-0000-0000-00000000000'||g)::uuid,'Mare e taverne '||g,'Naxos',1 from generate_series(1,3) g;
 -- la scheda paese del Giappone condivisa con un link
 insert into public.sheet_shares (owner_id,country_code,token) values ('aaaaaaaa-0000-0000-0000-000000000001','JP','scheda-giappone-di-prova');
+-- e quella di un paese sconsigliato, con l'avviso in cima
+insert into public.sheet_shares (owner_id,country_code,token) values ('aaaaaaaa-0000-0000-0000-000000000001','SY','scheda-siria-di-prova');
 notify pgrst,'reload schema';
