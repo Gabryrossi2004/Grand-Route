@@ -15,6 +15,7 @@ import { getTeamContext, getTeamPeople } from "@/lib/team";
 import type { Trip, TripChecklistItem } from "@/lib/types";
 import { formatEuro, getDisplayPrice } from "@/lib/price";
 import { agencySales } from "@/lib/salesData";
+import { repliesToRead } from "@/lib/reconfirm/unread";
 import { buildQuotes } from "@/lib/salesPhase";
 import { quotesBriefing } from "@/lib/quotesBriefing";
 import RottaCard from "@/components/RottaCard";
@@ -65,7 +66,7 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
   // Riconferme ai fornitori ancora aperte (scheda operativa; niente se la tabella non c'è ancora):
   // parte insieme alle altre richieste, non dopo, per non allungare l'attesa.
   const reconfirmDays = riconfermaDays(romeToday());
-  const [{ data: pendingItems }, { data: paidIncome }, { data: unreadClientMessages }, { data: dueIncome }, { data: briefingClients }, { data: openReconfirm }, { data: accounting }, { data: me }, { data: rotta }, { data: setup }, sales] = await Promise.all([
+  const [{ data: pendingItems }, { data: paidIncome }, { data: unreadClientMessages }, { data: dueIncome }, { data: briefingClients }, { data: openReconfirm }, { data: accounting }, { data: me }, { data: rotta }, { data: setup }, sales, supplierReplies] = await Promise.all([
     allTrips.length
       ? supabase
           .from("trip_checklist_items")
@@ -127,6 +128,8 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
     isMember ? Promise.resolve({ data: null }) : supabase.from("profiles").select("logo_url, terms_and_conditions, emergency_phone").eq("id", companyId).maybeSingle(),
     // Fasi dei preventivi scelte a mano (vuoto se la migrazione 0108 non c'è ancora)
     agencySales(supabase, companyId),
+    // Risposte dei fornitori alle riconferme che Zefiro ha lasciato da leggere
+    opsOn ? repliesToRead(supabase, companyId) : Promise.resolve(0),
   ]);
   const rottaSummary = (rotta as RottaSummary | null) ?? null;
   // Il bonus di benvenuto è dell'agenzia: un collaboratore non lo vede
@@ -148,6 +151,7 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
             ? "tomorrow"
             : "domani",
     },
+    supplierReplies,
     today: romeToday(),
     lang,
     trips: focusTrips,

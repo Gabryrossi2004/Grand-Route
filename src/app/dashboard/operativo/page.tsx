@@ -4,6 +4,7 @@ import OpsNavigator from "@/components/OpsNavigator";
 import { syncImportedRows } from "@/lib/opsImport";
 import { normalizeTripCode, opsRange, opsToday, TRIP_CODE_RE, type OpsRow, type OpsSource, type OpsTripRef, type OpsView } from "@/lib/opsSheet";
 import { companyIdOf } from "@/lib/team";
+import { repliesToRead } from "@/lib/reconfirm/unread";
 import { getProTexts } from "@/lib/i18n/server";
 import { fill } from "@/lib/i18n/texts";
 import { OPS_TEXTS } from "@/components/OpsSheet.texts";
@@ -31,7 +32,7 @@ export default async function OperativoPage({ searchParams }: { searchParams: Pr
   const today = opsToday();
   const supabase = await createClient();
 
-  const [{ data: profile }, { data: suppliers }, { data: clients }, { data: recent }, tripsRes] = await Promise.all([
+  const [{ data: profile }, { data: suppliers }, { data: clients }, { data: recent }, tripsRes, unread] = await Promise.all([
     supabase.from("profiles").select("ai_preferences, agency_name").eq("id", companyId).maybeSingle(),
     supabase.from("suppliers").select("full_name, phone, email").eq("owner_id", companyId).order("full_name").limit(2000),
     supabase.from("clients").select("full_name").eq("owner_id", companyId).order("full_name").limit(5000),
@@ -44,6 +45,7 @@ export default async function OperativoPage({ searchParams }: { searchParams: Pr
       .not("code", "is", null)
       .order("start_date", { ascending: false, nullsFirst: false })
       .limit(3000),
+    repliesToRead(supabase, companyId),
   ]);
   const trips: OpsTripRef[] = ((tripsRes.data ?? []) as unknown as TripRow[]).map((t) => ({
     id: t.id,
@@ -96,6 +98,7 @@ export default async function OperativoPage({ searchParams }: { searchParams: Pr
       key={`${view}-${from}-${trip?.id ?? ""}`}
       initial={{ view, anchor, from, to, rows }}
       openRiconferme={sp.riconferme === "1"}
+      repliesToRead={unread}
       agencyName={(profile?.agency_name as string | null) ?? ""}
       today={today}
       trip={trip ?? null}

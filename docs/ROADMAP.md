@@ -182,7 +182,7 @@ Da riproporre al termine di ogni passo. Ultimo aggiornamento: 23/12/2026. Il det
   - Inviati o in trattativa fermi da 5 giorni: «Da richiamare», anche nel riepilogo in Home e nelle domande a Zefiro («preventivi da richiamare»). Tutto senza AI.
   - Possibili passi dopo: data di richiamo scelta dall'agenzia, numeri per collega.
 - **Widget per il sito dell'agenzia** e «reel» video del viaggio per i social.
-- **Casella email per le riconferme (1f):** i fornitori rispondono a Grand Route, Zefiro legge e aggiorna lo stato (lavoro lungo).
+- **Risposte dei fornitori alle riconferme (1f, 24/12) — FATTO, da accendere (migrazione 0112 e impostazioni):** email inviata dal sito, risposta letta senza AI, servizi segnati solo se la conferma è chiara, copia all'agenzia, 20 invii al giorno per restare nel piano gratuito. Come funziona e come si accende: `docs/RISPOSTE-FORNITORI.md`. La lettura con l'AI (`src/lib/reconfirmAi.ts`) resta spenta. Non cambiano WhatsApp e l'email dei servizi dentro il viaggio.
 - **Zefiro usa la ricerca voli** quando propone un itinerario con voli.
 - **Vantaggi:** contare quante volte i clienti aprono le offerte.
 - **Atlante:** 4° e 5° itinerario per le 30 mete più vendute, itinerari per le singole zone d'Italia, schede regione condivisibili.

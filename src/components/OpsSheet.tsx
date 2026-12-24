@@ -61,6 +61,8 @@ type Props = {
   suppliers: { name: string; phone: string; email: string }[];
   agencyName: string;
   openRiconferme: boolean;
+  /** risposte dei fornitori che Zefiro ha lasciato da leggere */
+  repliesToRead: number;
   clientNames: string[];
   suggestions: { client: string[]; agent: string[]; supplier: string[]; responsible: string[] };
   // cambio di periodo senza ricaricare la pagina (vedi OpsNavigator)
@@ -120,7 +122,7 @@ const WIDTHS_KEY = "gr-ops-widths";
 type Widths = Record<string, number>;
 const defaultWidths = (): Widths => Object.fromEntries(OPS_COLUMNS.map((c) => [c.key, c.width]));
 
-export default function OpsSheet({ initialRows, view, anchor, from, to, today, trip, missingCode, trips, importEnabled, openRiconferme, suppliers, agencyName, clientNames, suggestions, onNavigate, busy = false }: Props) {
+export default function OpsSheet({ initialRows, view, anchor, from, to, today, trip, missingCode, trips, importEnabled, openRiconferme, repliesToRead, suppliers, agencyName, clientNames, suggestions, onNavigate, busy = false }: Props) {
   const t = useTexts(OPS_TEXTS);
   const { locale } = useI18n();
   const statusLabel = (id: string) => t(`st_${id as OpsStatus}` as const);
@@ -142,6 +144,7 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
   const [importMsg, setImportMsg] = useState<string | null>(null);
   const [exporting, setExporting] = useState(false);
   const [riconfermeOpen, setRiconfermeOpen] = useState(openRiconferme);
+  const [unreadReplies, setUnreadReplies] = useState(repliesToRead);
   const [changesFor, setChangesFor] = useState<{ id: string; x: number; y: number } | null>(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
   // larghezze delle colonne: si trascinano dal bordo dell'intestazione (doppio clic = larghezza di partenza) e si ricordano
@@ -571,6 +574,15 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
             className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#1f9d55] bg-white px-3 text-sm font-medium text-[#1f7a45] hover:bg-green-50"
           >
             <BellRing className="h-4 w-4" /> {t("reconfirmations")}
+            {unreadReplies > 0 && (
+              <span
+                className="rounded-full bg-amber-500 px-1.5 text-xs font-semibold text-white"
+                aria-label={unreadReplies === 1 ? t("replyBadgeOne") : fill(t("repliesBadge"), { n: unreadReplies })}
+                title={unreadReplies === 1 ? t("replyBadgeOne") : fill(t("repliesBadge"), { n: unreadReplies })}
+              >
+                {unreadReplies}
+              </span>
+            )}
           </button>
           <button
             type="button"
@@ -1070,6 +1082,7 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
           agencyName={agencyName}
           suppliers={suppliers}
           onClose={() => setRiconfermeOpen(false)}
+          onRepliesRead={(n) => setUnreadReplies((v) => Math.max(0, v - n))}
           onStatusChange={(ids, st) => setRows((prev) => prev.map((r) => (ids.includes(r.id) ? { ...r, status: st } : r)))}
         />
       )}
