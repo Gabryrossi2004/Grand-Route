@@ -594,9 +594,10 @@ export const sections: Section[] = [
             consigli su cosa vendere a chi. L&apos;Italia è divisa in regioni e zone, con itinerari propri. C&apos;è
             anche la <strong>Guida pratica</strong>: valigia, usanze, divieti, acqua, salute,
             sicurezza e truffe, numeri di emergenza, internet, mance, acquisti, orari, bambini, frasi utili, cosa
-            prenotare prima ed errori da evitare. I paesi sconsigliati, del tutto o in parte, hanno in cima un{" "}
-            <strong>Avviso di sicurezza</strong> e una guida più corta; lo stesso avviso apre le risposte di Zefiro su
-            quel paese. La vede anche il cliente, se condividi la scheda.
+            prenotare prima ed errori da evitare. I paesi sconsigliati, tutti o in gran parte, hanno in cima un{" "}
+            <strong>Avviso di sicurezza</strong> rosso, che apre anche le risposte di Zefiro su quel paese. Dove sono
+            sconsigliate solo alcune zone c&apos;è un riquadro giallo, <strong>Zone sconsigliate</strong>: Zefiro lo ricorda
+            quando chiedi della sicurezza o di uno di quei posti. La vede anche il cliente, se condividi la scheda.
           </>
         ),
       },

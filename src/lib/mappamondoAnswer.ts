@@ -84,7 +84,7 @@ export type MappamondoAnswer = { answer: string; source: "faq" | "paese" | "memo
 // Le risposte su un paese sconsigliato, del tutto o in parte, si aprono sempre con l'avviso di sicurezza
 export function answerAgencyQuestion(question: string, extra: { faqs: FaqItem[]; memory: FaqItem[] }, lang: "it" | "en" = "it"): MappamondoAnswer | null {
   const found = agencyAnswer(question, extra, lang);
-  return found?.country ? { ...found, answer: withSafetyWarning(found.answer, [found.country], lang) } : found;
+  return found?.country ? { ...found, answer: withSafetyWarning(found.answer, [found.country], lang, question) } : found;
 }
 
 function agencyAnswer(question: string, extra: { faqs: FaqItem[]; memory: FaqItem[] }, lang: "it" | "en" = "it"): MappamondoAnswer | null {

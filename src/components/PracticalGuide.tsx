@@ -10,6 +10,7 @@ import type { PracticalRow, PracticalTopic } from "@/data/practical";
 
 const ICONS: Record<PracticalTopic, LucideIcon> = {
   avviso: ShieldAlert,
+  zone: ShieldAlert,
   valigia: Luggage,
   usanze: HandHeart,
   divieti: Ban,
@@ -27,17 +28,18 @@ const ICONS: Record<PracticalTopic, LucideIcon> = {
   errori: AlertTriangle,
 };
 
-// Avviso dei paesi sconsigliati, del tutto o in parte: apre la scheda, prima di foto e luoghi da visitare
+// Avviso dei paesi sconsigliati: rosso se riguarda tutto il paese o quasi, giallo se riguarda solo alcune zone. Apre la scheda, prima di foto e luoghi da visitare
 export function SafetyWarning({ rows }: { rows: PracticalRow[] }) {
   const t = useTexts(SHEET_TEXTS);
-  const warning = rows.find((r) => r.topic === "avviso");
+  const warning = rows.find((r) => r.topic === "avviso" || r.topic === "zone");
   if (!warning) return null;
+  const color = warning.topic === "avviso" ? "border-red-200 bg-red-50 text-red-800" : "border-amber-200 bg-amber-50 text-amber-900";
   return (
     <section className="px-5 pt-5 sm:px-6">
-      <div role="note" className="flex gap-3 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 [break-inside:avoid]">
+      <div role="note" className={`flex gap-3 rounded-2xl border px-4 py-3 text-sm [break-inside:avoid] ${color}`}>
         <ShieldAlert size={22} className="mt-0.5 shrink-0" aria-hidden />
         <div>
-          <h3 className="font-semibold">{t("pr_avviso")}</h3>
+          <h3 className="font-semibold">{t(`pr_${warning.topic}`)}</h3>
           <p>{warning.text}</p>
           <a href="https://www.viaggiaresicuri.it" target="_blank" rel="noreferrer" className="mt-1 inline-block font-semibold underline">
             {t("warningCheck")}
@@ -51,7 +53,7 @@ export function SafetyWarning({ rows }: { rows: PracticalRow[] }) {
 // «Guida pratica» della scheda paese: le stesse risposte che Zefiro dà gratis al cliente
 export default function PracticalGuide({ rows: all }: { rows: PracticalRow[] }) {
   const t = useTexts(SHEET_TEXTS);
-  const rows = all.filter((r) => r.topic !== "avviso"); // sta in cima alla scheda: SafetyWarning
+  const rows = all.filter((r) => r.topic !== "avviso" && r.topic !== "zone"); // sta in cima alla scheda: SafetyWarning
   if (rows.length === 0) return null;
   return (
     <section className="border-t border-gr-line px-5 pb-6 pt-6 sm:px-6">

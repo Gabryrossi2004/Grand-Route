@@ -1,0 +1,230 @@
+{
+ "IL": {
+  "avviso": {
+   "it": "Sconsigliati Gaza, il nord vicino ai confini con Libano e Siria, il Golan settentrionale e gran parte della Cisgiordania. Gerusalemme e Tel Aviv sono fuori da queste zone, ma restano possibili attacchi con missili e droni e la chiusura dei voli.",
+   "en": "Gaza, the north near the borders with Lebanon and Syria, the northern Golan and most of the West Bank are advised against. Jerusalem and Tel Aviv are outside these areas, but missile and drone attacks and flight closures remain possible."
+  }
+ },
+ "ET": {
+  "avviso": {
+   "it": "Gran parte del paese è sconsigliata per combattimenti e rapimenti: Tigray, Amhara con Lalibela e Gondar, Gambela, Oromia occidentale e tutte le fasce di confine. In Dancalia e in molte altre zone solo per motivi indispensabili. Addis Abeba è fuori da queste zone.",
+   "en": "Most of the country is advised against because of fighting and kidnapping: Tigray, Amhara with Lalibela and Gondar, Gambela, western Oromia and all border strips. Danakil and many other areas are for essential travel only. Addis Ababa is outside these areas."
+  }
+ },
+ "SA": {
+  "avviso": {
+   "it": "Solo viaggi indispensabili in tutto il paese, per attacchi con missili e droni che hanno colpito anche Riad e Gedda. Sconsigliata del tutto la fascia di 10 km dal confine con lo Yemen. I voli possono fermarsi all'improvviso.",
+   "en": "Essential travel only in the whole country, because of missile and drone attacks that have hit Riyadh and Jeddah too. The strip within 10 km of the border with Yemen is advised against completely. Flights can stop suddenly."
+  }
+ },
+ "CU": {
+  "avviso": {
+   "it": "Solo viaggi indispensabili in tutto il paese: mancano carburante, luce, acqua e beni di base, con blackout generali e proteste. Diverse compagnie hanno sospeso i voli e le carte Visa e Mastercard non sono più accettate.",
+   "en": "Essential travel only in the whole country: fuel, power, water and basic goods are short, with nationwide blackouts and protests. Several airlines have suspended flights and Visa and Mastercard cards are no longer accepted."
+  }
+ },
+ "PK": {
+  "avviso": {
+   "it": "Sconsigliati il Balochistan, i confini con l'Afghanistan, gran parte del Khyber Pakhtunkhwa con Peshawar, Swat e le valli Kalash, la Karakoram Highway tra Mansehra e Chilas. Kashmir e nord del Sindh solo per motivi indispensabili. Islamabad, Lahore e Hunza sono fuori da queste zone.",
+   "en": "Balochistan, the borders with Afghanistan, most of Khyber Pakhtunkhwa with Peshawar, Swat and the Kalash valleys, and the Karakoram Highway between Mansehra and Chilas are advised against. Kashmir and northern Sindh are for essential travel only. Islamabad, Lahore and Hunza are outside these areas."
+  }
+ },
+ "JO": {
+  "zone": {
+   "it": "Sconsigliata solo la fascia di 3 km lungo il confine con la Siria. Petra, Wadi Rum, Amman e il Mar Morto sono fuori da questa zona.",
+   "en": "Only the strip within 3 km of the border with Syria is advised against. Petra, Wadi Rum, Amman and the Dead Sea are outside this area."
+  }
+ },
+ "EG": {
+  "zone": {
+   "it": "Sconsigliati il Sinai settentrionale e i 20 km dal confine con la Libia. Solo per motivi indispensabili l'interno del Sinai a nord della strada tra Santa Caterina e Nuweiba, l'area di Ismailia a est del Canale di Suez, Hala'ib e parte del deserto occidentale. Il Cairo, la valle del Nilo e le località del Mar Rosso sono fuori da queste zone.",
+   "en": "North Sinai and the 20 km from the border with Libya are advised against. Inland Sinai north of the road between St Catherine and Nuweiba, the Ismailia area east of the Suez Canal, Hala'ib and part of the Western Desert are for essential travel only. Cairo, the Nile valley and the Red Sea resorts are outside these areas."
+  }
+ },
+ "TN": {
+  "zone": {
+   "it": "Sconsigliati i monti Chaambi, l'estremo sud militare e la fascia lungo la Libia con Ben Guerdane. Kasserine, Sbeitla e la zona vicino all'Algeria solo per motivi indispensabili. Tunisi, Hammamet, Sousse e Djerba sono fuori da queste zone.",
+   "en": "The Chaambi mountains, the military far south and the strip along Libya with Ben Guerdane are advised against. Kasserine, Sbeitla and the area near Algeria are for essential travel only. Tunis, Hammamet, Sousse and Djerba are outside these areas."
+  }
+ },
+ "TR": {
+  "zone": {
+   "it": "Sconsigliata la fascia di 10 km lungo il confine con la Siria, per combattimenti e terrorismo. Istanbul, la Cappadocia e la costa sono lontane da questa zona.",
+   "en": "The strip within 10 km of the border with Syria is advised against, because of fighting and terrorism. Istanbul, Cappadocia and the coast are far from this area."
+  }
+ },
+ "DZ": {
+  "zone": {
+   "it": "Sconsigliati i 30 km dai confini con Libia, Niger, Mali e Mauritania e parte del confine con la Tunisia; il resto della fascia tunisina solo per motivi indispensabili.",
+   "en": "The 30 km from the borders with Libya, Niger, Mali and Mauritania and part of the border with Tunisia are advised against; the rest of the Tunisian strip is for essential travel only."
+  }
+ },
+ "KE": {
+  "zone": {
+   "it": "Sconsigliati Mandera, gran parte di Garissa e Wajir e la costa di Lamu, escluse le isole di Lamu e Manda, per il terrorismo dalla Somalia. La costa tra i fiumi Tana e Galana e la zona di Moyale solo per motivi indispensabili. I grandi parchi, Nairobi, Diani e Watamu sono fuori da queste zone.",
+   "en": "Mandera, most of Garissa and Wajir and mainland Lamu, except Lamu and Manda islands, are advised against because of terrorism from Somalia. The coast between the Tana and Galana rivers and the Moyale area are for essential travel only. The main parks, Nairobi, Diani and Watamu are outside these areas."
+  }
+ },
+ "TZ": {
+  "zone": {
+   "it": "Solo per motivi indispensabili i 20 km dal confine con il Mozambico, nel sud, per attacchi di gruppi armati. Serengeti, Ngorongoro, Kilimangiaro e Zanzibar sono lontani da questa zona.",
+   "en": "The 20 km from the border with Mozambique, in the south, are for essential travel only, because of attacks by armed groups. Serengeti, Ngorongoro, Kilimanjaro and Zanzibar are far from this area."
+  }
+ },
+ "RW": {
+  "zone": {
+   "it": "Solo per motivi indispensabili la parte del distretto di Rusizi entro 10 km dal Congo, con l'aeroporto di Kamembe e le isole ruandesi del lago Kivu. Kigali e il parco dei Vulcani sono fuori da questa zona.",
+   "en": "The part of Rusizi district within 10 km of Congo, with Kamembe airport and the Rwandan islands in Lake Kivu, is for essential travel only. Kigali and Volcanoes park are outside this area."
+  }
+ },
+ "MZ": {
+  "zone": {
+   "it": "Sconsigliati Cabo Delgado e alcuni distretti di Nampula e Niassa, per attacchi di gruppi armati; Pemba e Palma solo per motivi indispensabili. Maputo, Tofo, Vilankulo e l'arcipelago di Bazaruto sono fuori da queste zone.",
+   "en": "Cabo Delgado and some districts of Nampula and Niassa are advised against, because of attacks by armed groups; Pemba and Palma are for essential travel only. Maputo, Tofo, Vilankulo and the Bazaruto archipelago are outside these areas."
+  }
+ },
+ "GH": {
+  "zone": {
+   "it": "Solo per motivi indispensabili la zona di Bawku, nell'estremo nord-est, per scontri tra comunità. Accra, Cape Coast, Kumasi e il parco Mole sono fuori da questa zona.",
+   "en": "The Bawku area, in the far north-east, is for essential travel only because of clashes between communities. Accra, Cape Coast, Kumasi and Mole park are outside this area."
+  }
+ },
+ "BJ": {
+  "zone": {
+   "it": "Sconsigliati i parchi W e Pendjari e i confini con Burkina Faso e Niger, per attentati e rapimenti. Il resto di Alibori e Atacora, con Natitingou, e la fascia verso la Nigeria a nord di Tchaourou solo per motivi indispensabili. Cotonou, Ouidah e Abomey sono fuori da queste zone.",
+   "en": "The W and Pendjari parks and the borders with Burkina Faso and Niger are advised against, because of attacks and kidnapping. The rest of Alibori and Atacora, with Natitingou, and the strip towards Nigeria north of Tchaourou are for essential travel only. Cotonou, Ouidah and Abomey are outside these areas."
+  }
+ },
+ "TG": {
+  "zone": {
+   "it": "Sconsigliati i 30 km dal confine con il Burkina Faso, esclusa la città di Dapaong. Il resto delle Savane solo per motivi indispensabili. Lomé, Kpalimé e il Koutammakou sono fuori da queste zone.",
+   "en": "The 30 km from the border with Burkina Faso are advised against, except the town of Dapaong. The rest of the Savanes region is for essential travel only. Lomé, Kpalimé and Koutammakou are outside these areas."
+  }
+ },
+ "CI": {
+  "zone": {
+   "it": "Sconsigliati i 40 km dai confini con Mali e Burkina Faso, l'estremo nord e il parco della Comoé, per attentati e rapimenti. I 20 km dal confine con la Liberia solo per motivi indispensabili. Abidjan, Grand-Bassam e Yamoussoukro sono fuori da queste zone.",
+   "en": "The 40 km from the borders with Mali and Burkina Faso, the far north and Comoé park are advised against, because of attacks and kidnapping. The 20 km from the border with Liberia are for essential travel only. Abidjan, Grand-Bassam and Yamoussoukro are outside these areas."
+  }
+ },
+ "IN": {
+  "zone": {
+   "it": "Sconsigliati il Jammu e Kashmir, con Srinagar, Gulmarg e Pahalgam, e i 10 km dal confine con il Pakistan, escluso il passaggio di Wagah. Manipur solo per motivi indispensabili. Rajasthan, Agra, Kerala e Goa sono lontani dalle zone sconsigliate, salvo il tratto di deserto al confine.",
+   "en": "Jammu and Kashmir, with Srinagar, Gulmarg and Pahalgam, and the 10 km from the border with Pakistan, except the Wagah crossing, are advised against. Manipur is for essential travel only. Rajasthan, Agra, Kerala and Goa are far from these areas, except the desert strip at the border."
+  }
+ },
+ "TH": {
+  "zone": {
+   "it": "Solo per motivi indispensabili le province di Pattani, Yala e Narathiwat, il sud di Songkhla e i 20 km dal confine con la Cambogia, dove i passaggi via terra sono chiusi e restano mine. Bangkok, Chiang Mai, Phuket e Samui sono fuori da queste zone.",
+   "en": "The provinces of Pattani, Yala and Narathiwat, southern Songkhla and the 20 km from the border with Cambodia, where land crossings are closed and mines remain, are for essential travel only. Bangkok, Chiang Mai, Phuket and Samui are outside these areas."
+  }
+ },
+ "KH": {
+  "zone": {
+   "it": "Solo per motivi indispensabili i 20 km dal confine con la Thailandia: combattimenti nel 2025, mine e passaggi via terra chiusi, come il tempio di Preah Vihear. Siem Reap con Angkor, Phnom Penh e la costa sono fuori da questa zona.",
+   "en": "The 20 km from the border with Thailand are for essential travel only: fighting in 2025, mines and closed land crossings, like the temple of Preah Vihear. Siem Reap with Angkor, Phnom Penh and the coast are outside this area."
+  }
+ },
+ "MY": {
+  "zone": {
+   "it": "Solo per motivi indispensabili le isole e le immersioni al largo del Sabah orientale, da Sandakan a Tawau, comprese Sipadan, Mabul e Lankayan: rischio di rapimenti. La terraferma del Sabah e il resto del paese sono fuori da questa zona.",
+   "en": "The islands and dive sites off eastern Sabah, from Sandakan to Tawau, including Sipadan, Mabul and Lankayan, are for essential travel only: kidnapping risk. Mainland Sabah and the rest of the country are outside this area."
+  }
+ },
+ "PH": {
+  "zone": {
+   "it": "Sconsigliati Mindanao centrale e occidentale e l'arcipelago di Sulu, per terrorismo e scontri. Il resto di Mindanao solo per motivi indispensabili, escluse le isole di Siargao, Camiguin e Dinagat. Palawan, Cebu, Bohol e Boracay sono fuori da queste zone.",
+   "en": "Central and western Mindanao and the Sulu archipelago are advised against, because of terrorism and clashes. The rest of Mindanao is for essential travel only, except the islands of Siargao, Camiguin and Dinagat. Palawan, Cebu, Bohol and Boracay are outside these areas."
+  }
+ },
+ "LA": {
+  "zone": {
+   "it": "Solo per motivi indispensabili la provincia di Xaisomboun, per scontri armati. Luang Prabang, Vang Vieng, Vientiane e il sud sono fuori da questa zona.",
+   "en": "Xaisomboun province is for essential travel only, because of armed clashes. Luang Prabang, Vang Vieng, Vientiane and the south are outside this area."
+  }
+ },
+ "CO": {
+  "zone": {
+   "it": "Sconsigliati il Catatumbo e il confine con il Venezuela. Solo per motivi indispensabili gran parte del Chocó e della costa del Pacifico, Arauca, Cúcuta, il Cauca fuori da Popayán, Putumayo, il confine con l'Ecuador e parti di Guaviare e Meta. Bogotá, Medellín, Cartagena e la zona del caffè sono fuori da queste zone.",
+   "en": "Catatumbo and the border with Venezuela are advised against. Most of Chocó and the Pacific coast, Arauca, Cúcuta, Cauca outside Popayán, Putumayo, the border with Ecuador and parts of Guaviare and Meta are for essential travel only. Bogotá, Medellín, Cartagena and the coffee region are outside these areas."
+  }
+ },
+ "EC": {
+  "zone": {
+   "it": "Solo per motivi indispensabili le province della costa: Guayas con Guayaquil, Esmeraldas, Manabí, Santa Elena, El Oro, Los Ríos e Santo Domingo, oltre ai 20 km dal confine con la Colombia. Si può fare scalo nell'aeroporto di Guayaquil. Quito, le Ande e le Galápagos sono fuori da queste zone.",
+   "en": "The coastal provinces are for essential travel only: Guayas with Guayaquil, Esmeraldas, Manabí, Santa Elena, El Oro, Los Ríos and Santo Domingo, plus the 20 km from the border with Colombia. You can change planes at Guayaquil airport. Quito, the Andes and the Galápagos are outside these areas."
+  }
+ },
+ "PE": {
+  "zone": {
+   "it": "Solo per motivi indispensabili la zona dei fiumi Apurímac, Ene e Mantaro, detta VRAEM, e i 20 km a sud del fiume Putumayo, al confine con la Colombia. Lima, Cusco, Machu Picchu, Arequipa e il Titicaca sono fuori da queste zone.",
+   "en": "The area of the Apurímac, Ene and Mantaro rivers, known as VRAEM, and the 20 km south of the Putumayo river, at the border with Colombia, are for essential travel only. Lima, Cusco, Machu Picchu, Arequipa and Titicaca are outside these areas."
+  }
+ },
+ "BO": {
+  "zone": {
+   "it": "Solo per motivi indispensabili il Chapare, nella regione di Cochabamba, con Villa Tunari e le strade 4 e 24 che lo attraversano. La Paz, Uyuni, Sucre e il Titicaca sono fuori da questa zona.",
+   "en": "Chapare, in the Cochabamba region, with Villa Tunari and routes 4 and 24 that cross it, is for essential travel only. La Paz, Uyuni, Sucre and Titicaca are outside this area."
+  }
+ },
+ "MX": {
+  "zone": {
+   "it": "Solo per motivi indispensabili gran parte di Sinaloa, Chihuahua, Tamaulipas, Zacatecas, Michoacán, Colima e Guerrero, con Acapulco, parti di Guanajuato e Jalisco, Tijuana e, in Chiapas, la fascia verso il Guatemala e la strada 199 per Palenque. Yucatán, Riviera Maya, Città del Messico e Oaxaca sono fuori da queste zone.",
+   "en": "Most of Sinaloa, Chihuahua, Tamaulipas, Zacatecas, Michoacán, Colima and Guerrero, with Acapulco, parts of Guanajuato and Jalisco, Tijuana and, in Chiapas, the strip towards Guatemala and road 199 to Palenque are for essential travel only. Yucatán, Riviera Maya, Mexico City and Oaxaca are outside these areas."
+  }
+ },
+ "GT": {
+  "zone": {
+   "it": "Solo per motivi indispensabili i 5 km dal confine con il Messico, dalla costa del Pacifico fino al passaggio di Gracias a Dios, e alcuni paesi di Huehuetenango. Antigua, Atitlán e Tikal sono fuori da queste zone.",
+   "en": "The 5 km from the border with Mexico, from the Pacific coast to the Gracias a Dios crossing, and some towns in Huehuetenango are for essential travel only. Antigua, Atitlán and Tikal are outside these areas."
+  }
+ },
+ "BR": {
+  "zone": {
+   "it": "Solo per motivi indispensabili alcuni tratti dei fiumi dell'Amazonas: il Rio delle Amazzoni a ovest di Codajás, il Rio Negro oltre Barcelos, lo Japurá e l'Itaquaí. Manaus e i lodge vicini, Rio de Janeiro, Bahia e Iguaçu sono fuori da queste zone.",
+   "en": "Some river stretches in Amazonas state are for essential travel only: the Amazon west of Codajás, the Rio Negro beyond Barcelos, the Japurá and the Itaquaí. Manaus and nearby lodges, Rio de Janeiro, Bahia and Iguaçu are outside these areas."
+  }
+ },
+ "PG": {
+  "zone": {
+   "it": "Solo per motivi indispensabili le province di Hela e Southern Highlands e quasi tutta l'Enga, per scontri tra clan. In tutto il paese si viaggia comunque con operatore e transfer organizzati.",
+   "en": "Hela and Southern Highlands provinces and almost all of Enga are for essential travel only, because of tribal fighting. Everywhere in the country travel with an operator and arranged transfers."
+  }
+ },
+ "AZ": {
+  "zone": {
+   "it": "Sconsigliati i 5 km dal confine con l'Armenia. I distretti del sud-ovest, come Shusha, Lachin, Aghdam e Fuzuli, solo per motivi indispensabili: restano mine. Baku, Sheki e Gobustan sono fuori da queste zone.",
+   "en": "The 5 km from the border with Armenia are advised against. The south-western districts, such as Shusha, Lachin, Aghdam and Fuzuli, are for essential travel only: mines remain. Baku, Sheki and Gobustan are outside these areas."
+  }
+ },
+ "AM": {
+  "zone": {
+   "it": "Sconsigliati i 5 km dal confine orientale con l'Azerbaigian e la strada tra Ijevan e Noyemberyan. Erevan, Garni, Geghard e il lago Sevan sono fuori da queste zone.",
+   "en": "The 5 km from the eastern border with Azerbaijan and the road between Ijevan and Noyemberyan are advised against. Yerevan, Garni, Geghard and Lake Sevan are outside these areas."
+  }
+ },
+ "GE": {
+  "zone": {
+   "it": "Sconsigliate l'Abkhazia e l'Ossezia del Sud, occupate dalla Russia; accanto ai loro confini solo per motivi indispensabili. Tbilisi, Kazbegi, Svaneti, Kakheti e Batumi sono fuori da queste zone.",
+   "en": "Abkhazia and South Ossetia, occupied by Russia, are advised against; right beside their boundaries travel only for essential reasons. Tbilisi, Kazbegi, Svaneti, Kakheti and Batumi are outside these areas."
+  }
+ },
+ "MD": {
+  "zone": {
+   "it": "Sconsigliata la Transnistria, con Tiraspol: è fuori dal controllo del governo e vicina alla guerra in Ucraina. Chișinău, Orheiul Vechi e le cantine sono fuori da questa zona.",
+   "en": "Transnistria, with Tiraspol, is advised against: it is outside government control and close to the war in Ukraine. Chișinău, Orheiul Vechi and the wineries are outside this area."
+  }
+ },
+ "BD": {
+  "zone": {
+   "it": "Solo per motivi indispensabili le Chittagong Hill Tracts, cioè i distretti di Rangamati, Khagrachari e Bandarban. Dhaka, Sreemangal, Sundarbans e Cox's Bazar sono fuori da questa zona.",
+   "en": "The Chittagong Hill Tracts, meaning the districts of Rangamati, Khagrachari and Bandarban, are for essential travel only. Dhaka, Sreemangal, the Sundarbans and Cox's Bazar are outside this area."
+  }
+ },
+ "AO": {
+  "zone": {
+   "it": "Solo per motivi indispensabili la provincia di Cabinda, esclusa la città, per rapimenti, e il chilometro lungo il confine con il Congo nella Lunda Norte. Luanda, Kalandula, Lubango e il deserto del Namibe sono fuori da queste zone.",
+   "en": "Cabinda province, except the city, because of kidnapping, and the kilometre along the border with Congo in Lunda Norte are for essential travel only. Luanda, Kalandula, Lubango and the Namibe desert are outside these areas."
+  }
+ }
+}
