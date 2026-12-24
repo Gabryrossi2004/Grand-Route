@@ -16,14 +16,14 @@ const sqlOf = (f) => fs.readFileSync(f, "utf8").split("\n").filter((l) => !l.sta
 let fails = 0;
 const say = (ok, msg) => { console.log((ok ? "PASS  " : "FAIL  ") + msg); if (!ok) fails++; };
 
-async function build(last) {
+async function build(last, seed = true) {
   const db = await PGlite.create({ extensions: { pgcrypto } });
   await db.exec(sqlOf(path.join(dir, "supabase_stub.sql")));
   for (const f of fs.readdirSync(MIG).filter((f) => f.endsWith(".sql")).sort()) {
     if (f > last) continue;
     try { await db.exec(sqlOf(path.join(MIG, f))); } catch (e) { console.log("Migrazione fallita: " + f + " — " + e.message); process.exit(1); }
   }
-  await db.exec(sqlOf(path.join(dir, "seed_mfa.sql")));
+  if (seed) await db.exec(sqlOf(path.join(dir, "seed_mfa.sql")));
   return db;
 }
 const visible = async (db, role, claims) =>
@@ -140,6 +140,23 @@ async function runFile(db, f) {
   if (fs.readdirSync(MIG).some((f) => f.startsWith("0109"))) {
     console.log("== Lingua dei dispositivi per le notifiche (0109)");
     await runFile(neu, "push_langs_checks.sql");
+  }
+  if (fs.readdirSync(MIG).some((f) => f.startsWith("0110"))) {
+    console.log("== Database più veloce, stessi permessi (0110)");
+    const before = await build("0109_zzz", false), after = await build("0110_zzz", false);
+    // Le regole devono dire la stessa cosa: tolto «(select …)» attorno alle funzioni, il testo è identico
+    const FN = "(?:auth\\.uid|my_company|my_team_role|is_team_member|is_platform_admin|is_current_user_professional)\\(\\)";
+    const plain = (s) => (s ?? "").replace(new RegExp(`\\( ?SELECT (${FN}) AS \\w+\\)`, "gi"), "$1");
+    const rules = async (db, norm = plain) => (await db.query("select tablename || '.' || policyname as k, permissive, roles::text as roles, cmd, qual, with_check from pg_policies where schemaname = 'public' order by 1")).rows
+      .map((r) => [r.k, [r.permissive, r.roles, r.cmd, norm(r.qual), norm(r.with_check)].join(" | ")]);
+    const REWRITTEN = ["trip_payments.trip_payments_select_as_client", "documents.documents_select_as_client"];
+    const a = await rules(before), b = new Map(await rules(after));
+    const changed = a.filter(([k, v]) => b.get(k) !== v && !REWRITTEN.includes(k)).map(([k]) => k);
+    say(a.length === b.size && !changed.length, `Le ${a.length} regole di accesso dicono la stessa cosa di prima` + (changed.length ? ": cambiate " + changed.join(", ") : ""));
+    const once = JSON.stringify(await rules(after, (s) => s));
+    await after.exec(sqlOf(path.join(MIG, "0110_faster_database.sql")));
+    say(once === JSON.stringify(await rules(after, (s) => s)), "Eseguirla due volte non cambia nulla");
+    await runFile(neu, "database_speed_checks.sql");
   }
   console.log(fails ? `${fails} controlli NON superati.` : "Fatto: tutti i test superati.");
   process.exit(fails ? 1 : 0);
