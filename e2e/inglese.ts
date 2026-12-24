@@ -10,7 +10,7 @@ const ITALIANO = /(?<![\p{L}’'])(il|lo|gli|una|uno|di|del|della|dei|delle|che|
 
 // I testi scritti dalle persone (titoli dei viaggi, attività, condizioni dell'agenzia) non si traducono: si tolgono prima di cercare.
 const SCRITTI_DA_LORO =
-  /Viaggi Alfa|Weekend a Lisbona|Lisbona|Volo ITA Airways Roma Fiumicino – Tokyo Haneda con scalo a Francoforte|Descrizione di prova abbastanza lunga da occupare più righe, con grassetto e un elenco di cose da vedere lungo il percorso della giornata\.|Visita guidata [^\n]*|Tokyo e Asakusa|Verso Kyoto|Kyoto, templi e giardini|Nara e rientro a Kyoto|Condizioni di prova|A che ora è la colazione\?/g;
+  /Garante per la protezione dei dati personali|Sistema di Interscambio|Viaggi Alfa|Weekend a Lisbona|Lisbona|Volo ITA Airways Roma Fiumicino – Tokyo Haneda con scalo a Francoforte|Descrizione di prova abbastanza lunga da occupare più righe, con grassetto e un elenco di cose da vedere lungo il percorso della giornata\.|Visita guidata [^\n]*|Tokyo e Asakusa|Verso Kyoto|Kyoto, templi e giardini|Nara e rientro a Kyoto|Condizioni di prova|A che ora è la colazione\?/gi;
 
 export async function testiItaliani(page: Page) {
   await expect(page.locator("h1").first()).toBeVisible();

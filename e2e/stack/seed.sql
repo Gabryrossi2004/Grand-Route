@@ -27,4 +27,6 @@ insert into public.sheet_shares (owner_id,country_code,token) values ('aaaaaaaa-
 insert into public.sheet_shares (owner_id,country_code,token) values ('aaaaaaaa-0000-0000-0000-000000000001','SY','scheda-siria-di-prova');
 -- e quella di un paese con solo alcune zone sconsigliate
 insert into public.sheet_shares (owner_id,country_code,token) values ('aaaaaaaa-0000-0000-0000-000000000001','TH','scheda-thailandia-di-prova');
+-- il link «presenta un amico» di un cliente
+update public.clients set referral_code='a1b2c3d4e5f6' where id='c1c1c1c1-0000-0000-0000-000000000001';
 notify pgrst,'reload schema';

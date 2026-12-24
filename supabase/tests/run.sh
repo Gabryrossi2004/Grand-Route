@@ -44,5 +44,7 @@ psql -d grnew -q -v ON_ERROR_STOP=1 -f account_guard_checks.sql 2>&1 | sed 's/^p
 psql -d grnew -q -v ON_ERROR_STOP=1 -f claim_client_checks.sql 2>&1 | sed 's/^psql:[^ ]* NOTICE:  //' | grep -v '^$'
 echo "== Fasi di vendita dei preventivi (0108)"
 psql -d grnew -q -v ON_ERROR_STOP=1 -f trip_sales_checks.sql 2>&1 | sed 's/^psql:[^ ]* NOTICE:  //' | grep -v '^$'
+echo "== Lingua dei dispositivi per le notifiche (0109)"
+psql -d grnew -q -v ON_ERROR_STOP=1 -f push_langs_checks.sql 2>&1 | sed 's/^psql:[^ ]* NOTICE:  //' | grep -v '^$'
 psql -qc "drop database grold" -c "drop database grnew" >/dev/null
 echo "Fatto: tutti i test superati."

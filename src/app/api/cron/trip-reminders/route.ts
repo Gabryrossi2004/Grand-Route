@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { agencyDeparturePush, anniversaryPush, birthdayPush, dealsPush, tripMomentPush } from "@/lib/clientPush";
+import { pushLangs } from "@/lib/i18n/recipientLang";
 import { sendPushToTargets, type PushTarget } from "@/lib/webpush";
 import { decryptField } from "@/lib/encryption";
 import { sendInvoiceReminders } from "@/lib/invoicing/reminders";
@@ -27,11 +29,11 @@ export async function GET(request: Request) {
 
   const typedTargets = (targets as (PushTarget & { trip_title: string })[]) || [];
 
+  const agencyLang = await pushLangs(supabase, typedTargets, process.env.CRON_SECRET);
   await Promise.all(
     typedTargets.map((target) =>
       sendPushToTargets([target], {
-        title: "Partenza in arrivo",
-        body: `Il viaggio "${target.trip_title}" parte tra 3 giorni.`,
+        ...agencyDeparturePush(agencyLang(target), target.trip_title),
         url: "/dashboard#calendario",
       }),
     ),
@@ -46,15 +48,8 @@ export async function GET(request: Request) {
     console.error("[cron] messaggi automatici ai clienti:", clientError.message);
   } else {
     const rows = (clientTargets as (PushTarget & { kind: string; trip_id: string; trip_title: string; agency_name: string })[]) || [];
-    const text = (row: (typeof rows)[number]) => {
-      const sign = row.agency_name ? ` — ${row.agency_name}` : "";
-      if (row.kind === "partenza")
-        return { title: "Domani si parte! ✈️", body: `Il viaggio «${row.trip_title}» inizia domani: nella tua area trovi programma, voli e documenti.${sign}` };
-      if (row.kind === "benvenuto")
-        return { title: "Buon viaggio!", body: `Oggi inizia «${row.trip_title}». Per qualsiasi cosa scrivici dalla tua area: siamo qui.${sign}` };
-      return { title: "Bentornato!", body: `Speriamo che «${row.trip_title}» sia stato indimenticabile. Ci racconti com'è andata?${sign}` };
-    };
-    await Promise.all(rows.map((row) => sendPushToTargets([row], { ...text(row), url: `/client/trips/${row.trip_id}` })));
+    const lang = await pushLangs(supabase, rows, process.env.CRON_SECRET);
+    await Promise.all(rows.map((row) => sendPushToTargets([row], { ...tripMomentPush(lang(row), row.kind, row.trip_title, row.agency_name), url: `/client/trips/${row.trip_id}` })));
     clientSent = rows.length;
   }
 
@@ -69,8 +64,8 @@ export async function GET(request: Request) {
     type Greet = PushTarget & { kind: string; client_id: string; agency_name: string; dob: string | null; trip_id: string | null; trip_title: string | null };
     const rows = (greetRows as Greet[] | null) ?? [];
     const birthdayClients = new Set<string>();
+    const lang = await pushLangs(supabase, rows, process.env.CRON_SECRET);
     for (const row of rows) {
-      const sign = row.agency_name ? ` — ${row.agency_name}` : "";
       if (row.kind === "compleanno") {
         let dob: string | null = null;
         try {
@@ -79,13 +74,12 @@ export async function GET(request: Request) {
           dob = null;
         }
         if (!dob || dob.slice(5, 10) !== romeMd) continue;
-        await sendPushToTargets([row], { title: "Buon compleanno! 🎂", body: `Tanti auguri da tutti noi: ti aspettiamo per il prossimo viaggio.${sign}`, url: "/client/vantaggi" });
+        await sendPushToTargets([row], { ...birthdayPush(lang(row), row.agency_name), url: "/client/vantaggi" });
         birthdayClients.add(row.client_id);
         greetings++;
       } else if (row.kind === "anniversario" && row.trip_id) {
         await sendPushToTargets([row], {
-          title: "Ti ricordi questo viaggio?",
-          body: `Oggi è l'anniversario del rientro da «${row.trip_title}». Rivivi i ricordi nel tuo mappamondo.${sign}`,
+          ...anniversaryPush(lang(row), row.trip_title ?? "", row.agency_name),
           url: "/client/mappamondo",
         });
         greetings++;
@@ -103,11 +97,11 @@ export async function GET(request: Request) {
     console.error("[cron] convenzioni del giorno:", travelError.message);
   } else {
     type Travel = PushTarget & { trip_id: string; agency_name: string; place: string | null; deals: string[] | null };
-    for (const row of ((travelRows as Travel[] | null) ?? []).filter((r) => r.deals && r.deals.length)) {
-      const list = row.deals!;
+    const rows = ((travelRows as Travel[] | null) ?? []).filter((r) => r.deals && r.deals.length);
+    const lang = await pushLangs(supabase, rows, process.env.CRON_SECRET);
+    for (const row of rows) {
       await sendPushToTargets([row], {
-        title: row.place ? `Oggi a ${row.place}` : "Un vantaggio per te oggi",
-        body: list.length === 1 ? `Ricorda la convenzione della tua agenzia: ${list[0]}.` : `Hai ${list.length} convenzioni della tua agenzia in questo viaggio, tra cui: ${list[0]}.`,
+        ...dealsPush(lang(row), row.place, row.deals!),
         url: "/client",
       });
       deals++;

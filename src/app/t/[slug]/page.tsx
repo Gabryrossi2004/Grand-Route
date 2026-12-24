@@ -5,6 +5,9 @@ import { createClient } from "@/lib/supabase/server";
 import type { Activity, ActivityPhoto, Trip, TripDay } from "@/lib/types";
 import TripItineraryView from "@/components/TripItineraryView";
 import GetTheAppBanner from "@/components/GetTheAppBanner";
+import LanguageSwitch from "@/components/LanguageSwitch";
+import { getTexts } from "@/lib/i18n/server";
+import { SHARED_TRIP_TEXTS } from "../shared.texts";
 
 type ActivityWithPhotos = Activity & { activity_photos: ActivityPhoto[] };
 type DayWithActivities = TripDay & { activities: ActivityWithPhotos[] };
@@ -34,6 +37,7 @@ export default async function PublicTripPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const { t, lang } = await getTexts(SHARED_TRIP_TEXTS);
   const supabase = await createClient();
 
   // Il viaggio pubblicato e i dati dell'agenzia da mostrare arrivano dalla funzione public_trip (migrazione 0098):
@@ -57,7 +61,14 @@ export default async function PublicTripPage({
       <TripItineraryView
         trip={trip}
         days={orderedDays}
-        lang="it"
+        headerExtra={
+          <div className="flex justify-end bg-white/90 px-4 py-2 print:hidden">
+            <LanguageSwitch />
+          </div>
+        }
+        contentTop={
+          lang === "en" && <p className="mb-4 rounded-2xl border border-gr-line bg-gr-cream px-4 py-3 text-sm text-gr-primary print:hidden">{t("original")}</p>
+        }
         showPdfButton
         agencyName={agency?.agency_name}
         logoUrl={agency?.logo_url}

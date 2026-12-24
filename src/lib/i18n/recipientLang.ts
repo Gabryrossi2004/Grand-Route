@@ -23,6 +23,23 @@ export async function langOf(supabase: SupabaseClient, user: string | null | und
   return (await langsOf(supabase, [user], secret)).get(user) ?? "it";
 }
 
+// Lingua di chi riceve una notifica, dal suo dispositivo (migrazione 0109: prima, italiano). Le notifiche automatiche ai clienti
+// partono da elenchi di dispositivi, senza dire di chi sono.
+export async function pushLangs(supabase: SupabaseClient, targets: { endpoint: string }[], secret?: string): Promise<(target: { endpoint: string }) => Lang> {
+  const english = new Set<string>();
+  const endpoints = [...new Set(targets.map((t) => t.endpoint))];
+  for (let i = 0; i < endpoints.length; i += 500) {
+    try {
+      const { data, error } = await supabase.rpc("push_langs", { p_endpoints: endpoints.slice(i, i + 500), p_secret: secret ?? null });
+      if (error) break;
+      for (const r of (data ?? []) as { endpoint: string; lang: string }[]) if (r.lang === "en") english.add(r.endpoint);
+    } catch {
+      break; // italiano
+    }
+  }
+  return (target) => (english.has(target.endpoint) ? "en" : "it");
+}
+
 // L'altra parte di un ordine o di una fattura (utente collegato)
 export async function partyLang(supabase: SupabaseClient, ref: { order?: string; invoice?: string }): Promise<Lang> {
   try {

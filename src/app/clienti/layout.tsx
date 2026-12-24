@@ -1,3 +1,4 @@
+import HtmlLang from "@/components/HtmlLang";
 import { I18nProvider } from "@/components/I18nProvider";
 import { getProLang, getProT } from "@/lib/i18n/server";
 import { clientAppMetadata } from "@/lib/appIdentity";
@@ -12,6 +13,7 @@ export default async function ClientsLayout({ children }: { children: React.Reac
   const lang = await getProLang();
   return (
     <I18nProvider lang={lang}>
+      <HtmlLang lang={lang} />
       <div lang={lang}>{children}</div>
     </I18nProvider>
   );

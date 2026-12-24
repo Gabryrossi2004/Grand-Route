@@ -87,10 +87,3 @@ test("la registrazione del cliente è tutta in inglese", async ({ page }) => {
   await page.goto("/client/signup");
   expect(await testiItaliani(page)).toEqual([]);
 });
-
-test("il viaggio condiviso resta in italiano, come i testi dell'agenzia", async ({ page }) => {
-  await inInglese(page);
-  await page.goto("/t/giappone-test");
-  await expect(page.locator("html")).toHaveAttribute("lang", "it");
-  await expect(page.getByRole("button", { name: /PDF/ })).toHaveText(/Salva/);
-});

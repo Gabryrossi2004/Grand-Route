@@ -3,7 +3,7 @@ import { CLIENTE, VIAGGIO, VIAGGIO_VIAGGIATORE, type Utente } from "./utenti";
 // Tutte le pagine del sito, aperte con chi le usa davvero. Una pagina nuova va aggiunta qui (o in SENZA_PROVA con il motivo):
 // la prova «ogni pagina del sito è nell'elenco» lo ricorda.
 export const PAGINE: Record<Utente | "visitatore", string[]> = {
-  visitatore: ["/", "/professionisti", "/clienti", "/signup", "/signup?tipo=agenzia", "/login", "/client/login", "/client/signup", "/viaggiatore/login", "/viaggiatore/signup", "/forgot-password", "/privacy", "/termini", "/t/giappone-test", "/scheda/scheda-giappone-di-prova", "/scheda/scheda-siria-di-prova", "/scheda/scheda-thailandia-di-prova"],
+  visitatore: ["/", "/professionisti", "/clienti", "/signup", "/signup?tipo=agenzia", "/login", "/client/login", "/client/signup", "/viaggiatore/login", "/viaggiatore/signup", "/forgot-password", "/privacy", "/termini", "/t/giappone-test", "/scheda/scheda-giappone-di-prova", "/scheda/scheda-siria-di-prova", "/scheda/scheda-thailandia-di-prova", "/r/a1b2c3d4e5f6"],
   agenzia: [
     "/dashboard", "/dashboard/trips", "/dashboard/trips/new", "/dashboard/preventivi", `/dashboard/trips/${VIAGGIO}`, `/trips/${VIAGGIO}/preview`,
     "/dashboard/clients", "/dashboard/clients/new", `/dashboard/clients/${CLIENTE}`, `/dashboard/clients/${CLIENTE}/preview`, `/dashboard/clients/${CLIENTE}/preview/trips/${VIAGGIO}`,
@@ -33,7 +33,6 @@ export const SENZA_PROVA: Record<string, string> = {
   "/verifica": "provata con l'accesso (accessi.setup.ts)",
   "/reset-password": "si apre solo dal link ricevuto per email",
   "/sospeso": "si apre solo con un account sospeso",
-  "/r/[code]": "link d'invito personale",
   "/invito-squadra/[token]": "link d'invito personale",
   "/invito-team/[token]": "link d'invito personale",
   "/dashboard/community/groups/join/[token]": "link d'invito personale",

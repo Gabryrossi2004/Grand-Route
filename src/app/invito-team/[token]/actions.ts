@@ -1,5 +1,7 @@
 "use server";
 
+import { mailLangData } from "@/lib/i18n/mailLang";
+import { getProLang } from "@/lib/i18n/server";
 import { serverErr } from "@/lib/i18n/serverErrors";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -32,7 +34,7 @@ export async function joinTeamSignup(token: string, _prev: JoinState, formData: 
     email: info.email,
     password,
     // business_kind: per il sito è un account professionale; team_invite: il codice da usare al primo accesso
-    options: { data: { full_name: fullName, business_kind: "agenzia", team_invite: token } },
+    options: { data: { full_name: fullName, business_kind: "agenzia", team_invite: token, ...mailLangData(await getProLang()) } },
   });
   if (error) {
     if (/registered|exists/i.test(error.message)) {

@@ -1,5 +1,7 @@
 "use server";
 
+import { mailLangData } from "@/lib/i18n/mailLang";
+import { getProLang } from "@/lib/i18n/server";
 import { serverErr } from "@/lib/i18n/serverErrors";
 import { rememberAccount } from "@/lib/knownAccount";
 import { redirect } from "next/navigation";
@@ -22,7 +24,7 @@ export async function travelerSignup(_prev: FormState, formData: FormData): Prom
     email,
     password,
     // «account_kind» dice al database che è un viaggiatore (migrazione 0058)
-    options: { data: { full_name: fullName, account_kind: "traveler" } },
+    options: { data: { full_name: fullName, account_kind: "traveler", ...mailLangData(await getProLang()) } },
   });
   if (error) return { error: error.message, email, fullName };
   // Email già registrata: Supabase non dà errore e non cambia la password (utente senza identità)

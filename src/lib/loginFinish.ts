@@ -1,7 +1,8 @@
 import { cookies } from "next/headers";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { serverErr } from "@/lib/i18n/serverErrors";
-import { getProT } from "@/lib/i18n/server";
+import { syncMailLang } from "@/lib/i18n/mailLang";
+import { getProLang, getProT } from "@/lib/i18n/server";
 import { LANG_COOKIE } from "@/lib/i18n";
 import { decideAccess, safeNext } from "@/lib/areas";
 import { TEAM_INVITE_PATH } from "@/lib/teamInvite";
@@ -47,7 +48,10 @@ async function finishPro(supabase: SupabaseClient, next: string | null | undefin
   // Pagina di partenza scelta in Impostazioni → Il tuo gestionale (solo se si entra nel gestionale, senza un link preciso)
   const personal = parsePersonalLayout(flags?.ai_preferences);
   // Lingua scelta in Impostazioni → Il tuo gestionale: torna anche su un computer nuovo
-  if (personal.lang) (await cookies()).set(LANG_COOKIE, personal.lang, { maxAge: 60 * 60 * 24 * 365, path: "/", sameSite: "lax" });
+  if (personal.lang) {
+    (await cookies()).set(LANG_COOKIE, personal.lang, { maxAge: 60 * 60 * 24 * 365, path: "/", sameSite: "lax" });
+    await syncMailLang(supabase, user, personal.lang);
+  }
   return { to: safeNext("pro", next) ?? (decision.to === "/dashboard" ? personal.start : decision.to) };
 }
 
@@ -71,8 +75,14 @@ async function finishClient(supabase: SupabaseClient, next: string | null | unde
     return { error: t("auth.wrongAreaPro"), otherDoor: true };
   }
   // Lingua scelta dal cliente o dal viaggiatore: torna anche su un telefono nuovo
-  const lang = parsePersonalLayout(flags?.ai_preferences).lang;
-  if (lang) (await cookies()).set(LANG_COOKIE, lang, { maxAge: 60 * 60 * 24 * 365, path: "/", sameSite: "lax" });
+  const saved = parsePersonalLayout(flags?.ai_preferences).lang;
+  if (saved) (await cookies()).set(LANG_COOKIE, saved, { maxAge: 60 * 60 * 24 * 365, path: "/", sameSite: "lax" });
+  // Chi vede il sito in inglese perché ha il browser in inglese non ha mai toccato il pulsante IT | EN: si segna adesso,
+  // così anche notifiche ed email gli arrivano in inglese
+  const lang = saved ?? (await getProLang());
+  if (!saved && lang === "en")
+    await supabase.from("profiles").update({ ai_preferences: { ...((flags?.ai_preferences as object | null) ?? {}), ui_lang: "en" } }).eq("id", user.id);
+  await syncMailLang(supabase, user, lang);
   return { to: safeNext("client", next) ?? decision.to };
 }
 

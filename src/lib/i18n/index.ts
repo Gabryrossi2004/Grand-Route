@@ -3,7 +3,7 @@ import { entries, type TKey } from "./dictionary";
 export type { TKey };
 export type Lang = "it" | "en";
 // Inglese nell'area clienti: acceso (traduzione completa, 24/12). L'itinerario resta nella lingua in cui l'ha scritto
-// l'agenzia: nessuna traduzione con l'AI parte da sola. Il viaggio condiviso (/t/…) è ancora solo in italiano.
+// l'agenzia: nessuna traduzione con l'AI parte da sola. Vale anche per le pagine pubbliche /t/…, /r/… e /scheda/…
 // Per spegnerlo in fretta senza toccare il codice: variabile Vercel NEXT_PUBLIC_CLIENT_ENGLISH=0 e nuovo deploy.
 export const LANGUAGE_SWITCH_ENABLED = process.env.NEXT_PUBLIC_CLIENT_ENGLISH !== "0";
 

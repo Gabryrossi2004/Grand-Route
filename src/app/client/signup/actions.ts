@@ -2,6 +2,7 @@
 
 import { rememberAccount } from "@/lib/knownAccount";
 import { createClient } from "@/lib/supabase/server";
+import { mailLangData } from "@/lib/i18n/mailLang";
 import { getT } from "@/lib/i18n/server";
 
 export async function clientSignup(
@@ -12,7 +13,7 @@ export async function clientSignup(
   const password = String(formData.get("password") ?? "");
   const fullName = String(formData.get("fullName") ?? "");
 
-  const { t } = await getT();
+  const { t, lang } = await getT();
   if (password.length < 8) {
     return { error: t("auth.passwordShort"), email };
   }
@@ -26,7 +27,7 @@ export async function clientSignup(
     email,
     password,
     // account_kind: il database sa subito che è un cliente (non un professionista): serve anche alle registrazioni su invito
-    options: { data: { full_name: fullName, account_kind: "client" } },
+    options: { data: { full_name: fullName, account_kind: "client", ...mailLangData(lang) } },
   });
 
   if (error) {

@@ -1,3 +1,4 @@
+import HtmlLang from "@/components/HtmlLang";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
@@ -30,6 +31,7 @@ export default async function TravelerLayout({ children }: { children: React.Rea
   const link = "rounded-full px-3 py-1.5 font-medium text-gr-muted-2 transition hover:bg-gr-cream hover:text-gr-primary";
   return (
     <I18nProvider lang={lang}>
+      <HtmlLang lang={lang} />
     <div data-ui="client" lang={lang} className="relative min-h-screen bg-gradient-to-br from-gr-cream via-gr-bg-mid to-gr-bg-end">
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <div className="absolute -top-32 left-[-8%] h-96 w-96 rounded-full bg-gr-primary/10 blur-3xl" />

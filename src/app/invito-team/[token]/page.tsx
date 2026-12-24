@@ -1,3 +1,4 @@
+import HtmlLang from "@/components/HtmlLang";
 import Link from "next/link";
 import AuthShell from "@/components/AuthShell";
 import AuthBrandHeader from "@/components/AuthBrandHeader";
@@ -62,6 +63,7 @@ export default async function TeamInvitePage({ params, searchParams }: { params:
 
   return (
     <I18nProvider lang={lang}>
+      <HtmlLang lang={lang} />
     <AuthShell>
       <AuthBrandHeader />
       <h1 className="mb-1 text-xl font-semibold text-slate-900">{info ? t("invites", { agency: info.agency }) : t("title")}</h1>
