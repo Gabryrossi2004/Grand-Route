@@ -79,13 +79,37 @@ test.describe("viaggiatore già entrato", () => {
   });
 });
 
-for (const pagina of ["/clienti", "/viaggiatore/signup"]) {
+for (const pagina of ["/", "/professionisti", "/signup", "/forgot-password", "/clienti", "/viaggiatore/signup"]) {
   test(`${pagina} è tutta in inglese`, async ({ page }) => {
     await inInglese(page);
     await page.goto(pagina);
     expect(await testiItaliani(page)).toEqual([]);
   });
 }
+
+test("dalla pagina iniziale in inglese si arriva all'accesso in inglese", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Sono un viaggiatore" })).toBeVisible();
+  await page.getByRole("button", { name: "EN", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "I’m a traveller" })).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await page.getByRole("link", { name: "First time here? Create your account" }).click();
+  await expect(page).toHaveURL(/\/clienti$/);
+  expect(await testiItaliani(page)).toEqual([]);
+  await expect(page).toHaveTitle("Client area");
+});
+
+test("la lingua nell'indirizzo si salva e poi si può cambiare con il pulsante", async ({ page }) => {
+  await page.goto("/professionisti?lang=en&next=/dashboard/clients");
+  await expect(page).toHaveURL(/\/professionisti\?next=/); // il resto dell'indirizzo non si perde
+  await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "I’m a travel professional" })).toBeVisible();
+  await page.goto("/?lang=it");
+  await expect(page.getByRole("heading", { name: "Sono un professionista" })).toBeVisible();
+  await page.goto("/?lang=tedesco"); // una lingua che non c'è non cambia niente
+  await expect(page.getByRole("heading", { name: "Sono un professionista" })).toBeVisible();
+});
 
 test("chi si registra sceglie l'inglese e lo ritrova al nuovo accesso", async ({ page }) => {
   await page.goto("/viaggiatore/signup");

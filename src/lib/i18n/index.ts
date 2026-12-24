@@ -11,6 +11,8 @@ export const LANGS: { code: Lang; label: string; short: string }[] = [
   { code: "en", label: "English", short: "EN" },
 ];
 export const LANG_COOKIE = "gr_lang";
+// Lingua nell'indirizzo (es. grandroute.it/?lang=en): proxy.ts la salva nel cookie. Serve a passarla da un sito all'altro.
+export const LANG_PARAM = "lang";
 
 // Inglese nel gestionale di agenzie, tour operator e fornitori: acceso (traduzione completa, 09/12).
 // Per spegnerlo in fretta senza toccare il codice: variabile Vercel NEXT_PUBLIC_PRO_ENGLISH=0 e nuovo deploy.
