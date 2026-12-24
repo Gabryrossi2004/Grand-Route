@@ -1,0 +1,1422 @@
+{
+ "LY": {
+  "avviso": {
+   "it": "Viaggio sconsigliato in quasi tutto il paese, per scontri tra milizie, rapimenti e attentati. A Tripoli, Misurata e lungo la costa tra Bengasi e Derna si va solo per motivi indispensabili.",
+   "en": "Travel is advised against in almost the whole country, because of militia clashes, kidnapping and attacks. Tripoli, Misrata and the coast between Benghazi and Derna are for essential travel only."
+  },
+  "usanze": {
+   "it": "Paese musulmano molto conservatore: abiti coprenti per tutti, nessuna effusione in pubblico, mano destra per salutare e mangiare. Nel Ramadan non si mangia, beve o fuma in pubblico di giorno.",
+   "en": "A very conservative Muslim country: modest clothes for everyone, no affection in public, right hand to greet and eat. During Ramadan do not eat, drink or smoke in public in daytime."
+  },
+  "divieti": {
+   "it": "Alcol e droga vietati. Rapporti tra persone dello stesso sesso: fino a 5 anni di carcere. Vietato cercare di convertire i musulmani. Passaporto sempre con sé, è obbligatorio. Per fotografare vicino a strutture militari serve un permesso.",
+   "en": "Alcohol and drugs are illegal. Same-sex relations: up to 5 years in prison. Trying to convert Muslims is illegal. Always carry your passport, it is compulsory. You need permission to take photos near military sites."
+  },
+  "acqua": {
+   "it": "Solo in bottiglia sigillata.",
+   "en": "Only sealed bottles."
+  },
+  "salute": {
+   "it": "Ospedali con pochi mezzi e personale: polizza che copra anche le zone di conflitto e il rimpatrio sanitario. Portare tutti i farmaci abituali.",
+   "en": "Hospitals are short of equipment and staff: your policy must also cover conflict areas and medical repatriation. Bring all your usual medicines."
+  },
+  "sicurezza": {
+   "it": "Rapine e furti d'auto anche a Tripoli e Bengasi; molto rischiosa la strada costiera tra Zawiya e Tripoli. Mine e ordigni nelle zone dei combattimenti. L'aeroporto di Mitiga può chiudere all'improvviso. Muoversi solo con un'organizzazione di sicurezza.",
+   "en": "Robbery and carjacking even in Tripoli and Benghazi; the coast road between Zawiya and Tripoli is very risky. Mines and unexploded weapons in fighting areas. Mitiga airport can close suddenly. Travel only with a security organisation."
+  },
+  "emergenze": {
+   "it": "1415. La risposta non è garantita: tenere il numero di chi vi ospita.",
+   "en": "1415. A response is not guaranteed: keep your host's number."
+  },
+  "internet": {
+   "it": "SIM locale con passaporto, rete e corrente a tratti. Niente roaming europeo.",
+   "en": "Local SIM with your passport, patchy network and power. No EU roaming."
+  },
+  "acquisti": {
+   "it": "Dinari in contanti: le carte straniere di solito non funzionano. Cambiare solo negli uffici autorizzati. Reperti antichi: vietato portarli via.",
+   "en": "Dinars in cash: foreign cards usually do not work. Change money only at official offices. Antiquities must not be taken away."
+  }
+ },
+ "BI": {
+  "avviso": {
+   "it": "Sconsigliati il nord-ovest, il parco della Rusizi, la foresta di Kibira e parte di Bujumbura e dintorni: operano gruppi armati che arrivano dal Congo. La frontiera con il Ruanda è chiusa dal 2024.",
+   "en": "The north-west, Rusizi park, Kibira forest and parts of Bujumbura and its surroundings are advised against: armed groups from Congo operate there. The border with Rwanda has been closed since 2024."
+  },
+  "usanze": {
+   "it": "Saluti lunghi e calmi, stretta di mano. Chiedere sempre prima di fotografare. Non parlare di politica né di differenze tra hutu e tutsi.",
+   "en": "Long, calm greetings and a handshake. Always ask before taking photos. Do not talk about politics or about Hutu and Tutsi differences."
+  },
+  "divieti": {
+   "it": "Rapporti tra persone dello stesso sesso: da 3 mesi a 2 anni di carcere. Vietato fotografare militari, polizia ed edifici pubblici. Portare sempre un documento, serve ai posti di blocco.",
+   "en": "Same-sex relations: from 3 months to 2 years in prison. Photographing the military, police and public buildings is illegal. Always carry ID, needed at checkpoints."
+  },
+  "acqua": {
+   "it": "Solo in bottiglia sigillata o bollita.",
+   "en": "Only sealed bottles or boiled."
+  },
+  "salute": {
+   "it": "Febbre gialla: vaccino e certificato. Malaria tutto l'anno: profilassi. Non fare il bagno nel lago Tanganica: parassiti, coccodrilli e ippopotami. Ospedali modesti: polizza con evacuazione.",
+   "en": "Yellow fever: vaccine and certificate. Malaria all year: preventive medicine. Do not swim in Lake Tanganyika: parasites, crocodiles and hippos. Modest hospitals: a policy with evacuation."
+  },
+  "sicurezza": {
+   "it": "Rapine e attacchi con granate possibili anche a Bujumbura, l'ultima serie nel 2024. Niente spostamenti con il buio. Il carburante manca spesso: partire solo con il pieno assicurato. Piogge e frane da ottobre a maggio.",
+   "en": "Robbery and grenade attacks are possible even in Bujumbura, most recently in 2024. No travel after dark. Fuel is often short: leave only with a guaranteed full tank. Rain and landslides from October to May."
+  },
+  "emergenze": {
+   "it": "Polizia 112, Croce Rossa 109. Fuori Bujumbura gli aiuti arrivano di rado.",
+   "en": "Police 112, Red Cross 109. Outside Bujumbura help rarely arrives."
+  },
+  "internet": {
+   "it": "SIM locale con passaporto, copertura discreta in città. Niente roaming europeo.",
+   "en": "Local SIM with your passport, fair coverage in towns. No EU roaming."
+  },
+  "acquisti": {
+   "it": "Cesti intrecciati, caffè, tamburi in miniatura. Contanti: portare dollari stampati dopo il 2006 e ben tenuti, perché le carte quasi non servono.",
+   "en": "Woven baskets, coffee, miniature drums. Cash: bring dollars printed after 2006 and in good condition, because cards are almost useless."
+  }
+ },
+ "ER": {
+  "avviso": {
+   "it": "Sconsigliata la fascia di 25 km lungo tutti i confini di terra. Nel resto del paese, Asmara compresa, si va solo per motivi indispensabili: la tensione con l'Etiopia può salire in fretta.",
+   "en": "The 25 km strip along every land border is advised against. The rest of the country, Asmara included, is for essential travel only: tension with Ethiopia can rise quickly."
+  },
+  "usanze": {
+   "it": "Cristiani e musulmani convivono. Abiti sobri, scarpe tolte in chiese e moschee. Il caffè è una cerimonia lunga: andarsene prima della fine è scortese. Evitare discorsi sul governo.",
+   "en": "Christians and Muslims live side by side. Modest clothes, shoes off in churches and mosques. Coffee is a long ceremony: leaving before the end is rude. Avoid talking about the government."
+  },
+  "divieti": {
+   "it": "Per uscire da Asmara serve un permesso scritto, uno anche per il Tank Graveyard. Rapporti tra persone dello stesso sesso reato. Niente foto a militari, edifici pubblici e porti. Documento sempre con sé.",
+   "en": "You need a written permit to leave Asmara, and one for the Tank Graveyard too. Same-sex relations are a crime. No photos of the military, public buildings or ports. Always carry ID."
+  },
+  "acqua": {
+   "it": "Solo in bottiglia o bollita.",
+   "en": "Only bottled or boiled."
+  },
+  "salute": {
+   "it": "Malaria sotto i 2.200 metri, non ad Asmara. La capitale è a 2.300 metri: primi giorni tranquilli. Farmaci scarsi e ospedali modesti: scorta da casa e polizza con evacuazione.",
+   "en": "Malaria below 2,200 metres, not in Asmara. The capital is at 2,300 metres: take the first days easy. Few medicines and modest hospitals: bring supplies and a policy with evacuation."
+  },
+  "sicurezza": {
+   "it": "Criminalità bassa in città, ma mine lungo le vecchie linee del fronte: non lasciare mai le strade principali. I controlli sono frequenti e l'aiuto dei consolati fuori Asmara è limitato, perché anche i diplomatici devono chiedere il permesso.",
+   "en": "Low crime in town, but mines along the old front lines: never leave the main roads. Checks are frequent and consular help outside Asmara is limited, because diplomats need permits too."
+  },
+  "emergenze": {
+   "it": "Ambulanza 122244, vigili del fuoco 116, polizia 113 (numeri di Asmara).",
+   "en": "Ambulance 122244, fire brigade 116, police 113 (Asmara numbers)."
+  },
+  "internet": {
+   "it": "Le SIM straniere non funzionano e quella locale è difficile da avere. Internet quasi solo negli internet point, molto lento: avvisare a casa prima di partire.",
+   "en": "Foreign SIM cards do not work and a local one is hard to get. Internet is mostly in internet cafés and very slow: tell your family before leaving."
+  },
+  "acquisti": {
+   "it": "Solo contanti in nakfa: niente bancomat e carte. Dichiarare la valuta all'arrivo e cambiare solo negli uffici ufficiali, conservando le ricevute.",
+   "en": "Only cash in nakfa: no ATMs or cards. Declare currency on arrival and change it only at official offices, keeping the receipts."
+  }
+ },
+ "MR": {
+  "avviso": {
+   "it": "Sconsigliati l'est del paese e la fascia lungo il confine con il Mali, per terrorismo e rapimenti. Vicino al Sahara Occidentale e nelle regioni del sud-est solo per motivi indispensabili. Nouakchott, la costa e l'Adrar fino a Ouadane sono fuori da queste zone.",
+   "en": "The east of the country and the strip along the border with Mali are advised against, because of terrorism and kidnapping. Near Western Sahara and in the south-east only for essential reasons. Nouakchott, the coast and the Adrar as far as Ouadane are outside these areas."
+  },
+  "usanze": {
+   "it": "Repubblica islamica: abiti lunghi e larghi, per le donne un foulard a portata di mano. Il tè si beve in tre giri e rifiutare il primo è scortese. Non si entra nelle moschee se non musulmani.",
+   "en": "An Islamic republic: long, loose clothes, with a scarf at hand for women. Tea is drunk in three rounds and refusing the first is rude. Non-Muslims do not enter mosques."
+  },
+  "divieti": {
+   "it": "Alcol e carne di maiale vietati. Blasfemia e rapporti tra uomini possono portare alla pena di morte. Niente foto a militari, posti di blocco ed edifici pubblici. Non si può esportare valuta locale. Droga: carcere duro.",
+   "en": "Alcohol and pork are illegal. Blasphemy and sex between men can carry the death penalty. No photos of the military, checkpoints or public buildings. Local currency cannot be exported. Drugs: harsh prison terms."
+  },
+  "acqua": {
+   "it": "Solo in bottiglia sigillata, con una buona scorta nel deserto.",
+   "en": "Only sealed bottles, with a good supply in the desert."
+  },
+  "salute": {
+   "it": "Malaria soprattutto al sud, nella stagione delle piogge. Febbre gialla: vaccino consigliato per il sud, certificato se si arriva da un paese a rischio. Ospedali limitati fuori da Nouakchott: polizza con evacuazione.",
+   "en": "Malaria mainly in the south, in the rainy season. Yellow fever: vaccine advised for the south, certificate if arriving from a risk country. Limited hospitals outside Nouakchott: a policy with evacuation."
+  },
+  "sicurezza": {
+   "it": "Muoversi con un operatore locale e portare molte copie del passaporto per i posti di blocco. Nel deserto due veicoli, acqua e telefono satellitare. Treno del ferro: solo nella carrozza passeggeri, mai sui vagoni del minerale. Niente giri a piedi di notte a Nouakchott.",
+   "en": "Travel with a local operator and carry many copies of your passport for checkpoints. In the desert use two vehicles, water and a satellite phone. Iron ore train: only in the passenger carriage, never on the ore wagons. No walking at night in Nouakchott."
+  },
+  "emergenze": {
+   "it": "Ambulanza 101, vigili del fuoco 118, polizia 117. A volte non risponde nessuno.",
+   "en": "Ambulance 101, fire brigade 118, police 117. Sometimes nobody answers."
+  },
+  "internet": {
+   "it": "SIM Mauritel o Mattel con passaporto. Rete nelle città, assente nel deserto. Niente roaming europeo.",
+   "en": "Mauritel or Mattel SIM with your passport. Network in towns, none in the desert. No EU roaming."
+  },
+  "acquisti": {
+   "it": "Tessuti melhfa, argento, scatole di legno. Ouguiya in contanti: carte solo in pochi hotel della capitale. Niente manoscritti antichi né reperti preistorici.",
+   "en": "Melhfa cloth, silver, wooden boxes. Ouguiya in cash: cards only in a few hotels in the capital. No old manuscripts or prehistoric finds."
+  }
+ },
+ "ML": {
+  "avviso": {
+   "it": "Viaggio sconsigliato in tutto il paese: terrorismo, rapimenti di stranieri e blocchi armati sulle strade principali, anche attorno a Bamako. Carburante e voli possono mancare senza preavviso.",
+   "en": "Travel is advised against in the whole country: terrorism, kidnapping of foreigners and armed blockades on the main roads, even around Bamako. Fuel and flights can stop without warning."
+  },
+  "usanze": {
+   "it": "Paese in gran parte musulmano e molto ospitale: saluti lunghi, mano destra, abiti sobri. Nel Ramadan di giorno non si mangia, beve o fuma davanti agli altri. Permesso prima di ogni ritratto.",
+   "en": "A mostly Muslim and very hospitable country: long greetings, right hand, modest clothes. During Ramadan do not eat, drink or smoke in front of others in daytime. Ask before any portrait."
+  },
+  "divieti": {
+   "it": "Rapporti tra persone dello stesso sesso, anche solo la «promozione»: fino a 7 anni di carcere. Vietate le foto a militari ed edifici del governo. Passaporto originale sempre con sé: la copia crea problemi ai controlli.",
+   "en": "Same-sex relations, and even their \"promotion\": up to 7 years in prison. Photos of the military and government buildings are illegal. Always carry your original passport: a copy causes trouble at checks."
+  },
+  "acqua": {
+   "it": "Solo in bottiglia sigillata, niente ghiaccio.",
+   "en": "Only sealed bottles, no ice."
+  },
+  "salute": {
+   "it": "Febbre gialla: vaccino e certificato. Malaria in tutto il paese: profilassi. Strutture mediche limitate anche a Bamako: farmaci da casa e polizza valida nelle zone sconsigliate.",
+   "en": "Yellow fever: vaccine and certificate. Malaria in the whole country: preventive medicine. Limited medical care even in Bamako: bring medicines and a policy valid in areas advised against."
+  },
+  "sicurezza": {
+   "it": "Se si è già nel paese: restare a Bamako, cambiare spesso orari e percorsi, niente strade fuori città. In aeroporto salire solo sull'auto prenotata, perché girano falsi tassisti. Mine sulle strade del nord e dell'est. Piogge da giugno a ottobre.",
+   "en": "If you are already there: stay in Bamako, change times and routes often, avoid roads outside the city. At the airport take only your booked car, as there are fake taxi drivers. Mines on roads in the north and east. Rain from June to October."
+  },
+  "emergenze": {
+   "it": "Ambulanza 15, vigili del fuoco 18, polizia 17. Fuori Bamako non contarci.",
+   "en": "Ambulance 15, fire brigade 18, police 17. Do not rely on them outside Bamako."
+  },
+  "internet": {
+   "it": "SIM Orange o Malitel con passaporto. Interruzioni frequenti di rete e corrente. Niente roaming europeo.",
+   "en": "Orange or Malitel SIM with your passport. Frequent network and power cuts. No EU roaming."
+  },
+  "acquisti": {
+   "it": "Tessuti bogolan, argento tuareg, strumenti musicali. Franchi CFA in contanti; attenzione ai bancomat. Statuette e reperti antichi non possono uscire dal paese.",
+   "en": "Bogolan cloth, Tuareg silver, musical instruments. CFA francs in cash; take care at ATMs. Old statuettes and antiquities cannot leave the country."
+  }
+ },
+ "NE": {
+  "avviso": {
+   "it": "Viaggio sconsigliato in tutto il paese: attentati, rapimenti di stranieri e banditismo. Fuori Niamey gli stranieri possono muoversi solo con permesso e scorta militare.",
+   "en": "Travel is advised against in the whole country: attacks, kidnapping of foreigners and banditry. Outside Niamey foreigners may travel only with a permit and a military escort."
+  },
+  "usanze": {
+   "it": "Paese musulmano: vestirsi in modo sobrio, soprattutto nel Ramadan e vicino alle moschee. Ci si saluta a lungo e si offre con la mano destra.",
+   "en": "A Muslim country: dress modestly, especially during Ramadan and near mosques. Greetings are long and things are offered with the right hand."
+  },
+  "divieti": {
+   "it": "Rapporti tra persone dello stesso sesso: da 5 a 10 anni di carcere e multa. Niente foto a installazioni militari o del governo. Passaporto o permesso di soggiorno sempre a portata di mano.",
+   "en": "Same-sex relations: from 5 to 10 years in prison and a fine. No photos of military or government sites. Keep your passport or residence permit at hand."
+  },
+  "acqua": {
+   "it": "Solo in bottiglia sigillata. Caldo oltre 40 gradi in primavera: scorta abbondante.",
+   "en": "Only sealed bottles. Over 40 degrees in spring: carry plenty."
+  },
+  "salute": {
+   "it": "Febbre gialla: vaccino e certificato. Malaria: profilassi. Meningite nella stagione secca: chiedere al centro vaccinale. Cure limitate, casi seri evacuati all'estero.",
+   "en": "Yellow fever: vaccine and certificate. Malaria: preventive medicine. Meningitis in the dry season: ask your travel clinic. Limited care, serious cases evacuated abroad."
+  },
+  "sicurezza": {
+   "it": "A Niamey non attraversare a piedi i ponti sul Niger e non camminare da soli vicino al Museo nazionale e al Petit Marché. Bancomat solo dentro i grandi hotel e di giorno. Autobus assaltati tra Tahoua, Agadez e Arlit. Alluvioni da giugno a ottobre.",
+   "en": "In Niamey do not cross the Niger bridges on foot or walk alone near the National Museum and Petit Marché. Use ATMs only inside large hotels and by day. Buses have been attacked between Tahoua, Agadez and Arlit. Floods from June to October."
+  },
+  "emergenze": {
+   "it": "Ambulanza 15, vigili del fuoco 18, polizia 17, attivi soprattutto a Niamey.",
+   "en": "Ambulance 15, fire brigade 18, police 17, mostly working in Niamey."
+  },
+  "internet": {
+   "it": "SIM locale con passaporto, buona solo in città. Nel deserto nessun segnale. Niente roaming europeo.",
+   "en": "Local SIM with your passport, good only in towns. No signal in the desert. No EU roaming."
+  },
+  "acquisti": {
+   "it": "Croci d'argento tuareg, cuoio, coperte. Franchi CFA in contanti. Fossili, punte di freccia e reperti non si comprano e non si portano via.",
+   "en": "Tuareg silver crosses, leather, blankets. CFA francs in cash. Do not buy or take away fossils, arrowheads or ancient objects."
+  }
+ },
+ "TD": {
+  "avviso": {
+   "it": "Sconsigliate le zone lungo tutti i confini, il lago Ciad e il Tibesti: gruppi armati, rapimenti, mine. Nel resto del paese, N'Djamena ed Ennedi compresi, solo per motivi indispensabili.",
+   "en": "Areas along every border, Lake Chad and the Tibesti are advised against: armed groups, kidnapping, mines. The rest of the country, N'Djamena and Ennedi included, is for essential travel only."
+  },
+  "usanze": {
+   "it": "Nord musulmano, sud in gran parte cristiano. Abiti sobri ovunque. Nel deserto l'ospitalità passa dal tè: si accetta sempre. Chiedere al capo villaggio prima di fermarsi o fotografare.",
+   "en": "The north is Muslim, the south mostly Christian. Modest clothes everywhere. In the desert hospitality means tea: always accept it. Ask the village chief before stopping or taking photos."
+  },
+  "divieti": {
+   "it": "Per uscire da N'Djamena serve l'autorizzazione del ministero dell'Interno. Foto a militari, edifici pubblici e aeroporti solo con permesso. Rapporti tra persone dello stesso sesso: da 3 mesi a 2 anni di carcere. Copia autenticata del passaporto sempre con sé.",
+   "en": "You need authorisation from the Interior Ministry to leave N'Djamena. Photos of the military, public buildings and airports only with a permit. Same-sex relations: from 3 months to 2 years in prison. Always carry a certified copy of your passport."
+  },
+  "acqua": {
+   "it": "Solo in bottiglia; per il deserto scorta calcolata con l'operatore.",
+   "en": "Only bottled; for the desert plan the supply with your operator."
+  },
+  "salute": {
+   "it": "Febbre gialla: vaccino consigliato, certificato se si arriva da un paese a rischio. Malaria, soprattutto al sud. Cure molto limitate: polizza con evacuazione aerea e farmaci completi.",
+   "en": "Yellow fever: vaccine advised, certificate if arriving from a risk country. Malaria, mainly in the south. Very limited care: a policy with air evacuation and full medical supplies."
+  },
+  "sicurezza": {
+   "it": "Furti d'auto anche di giorno fuori dalla capitale: viaggiare in convoglio, mai con il buio, con carburante, cibo e acqua di riserva. A N'Djamena non camminare la sera e non fermarsi vicino al palazzo presidenziale. Strade spesso impraticabili da luglio a ottobre.",
+   "en": "Carjacking even by day outside the capital: travel in convoy, never after dark, with spare fuel, food and water. In N'Djamena do not walk in the evening or stop near the presidential palace. Roads are often impassable from July to October."
+  },
+  "emergenze": {
+   "it": "Ambulanza e vigili del fuoco 112 o 18, polizia 2020 o 117.",
+   "en": "Ambulance and fire brigade 112 or 18, police 2020 or 117."
+  },
+  "internet": {
+   "it": "SIM Airtel o Moov con passaporto. Rete lenta e a volte sospesa. Per l'Ennedi serve il satellitare dell'operatore. Niente roaming europeo.",
+   "en": "Airtel or Moov SIM with your passport. The network is slow and sometimes suspended. For Ennedi you need the operator's satellite phone. No EU roaming."
+  },
+  "acquisti": {
+   "it": "Coltelli, cuoio e cesti. Franchi CFA dell'Africa centrale in contanti: carte solo in pochi hotel della capitale. Niente reperti dal deserto.",
+   "en": "Knives, leather and baskets. Central African CFA francs in cash: cards only in a few hotels in the capital. No finds from the desert."
+  }
+ },
+ "SD": {
+  "avviso": {
+   "it": "Viaggio sconsigliato in tutto il paese: è in corso una guerra dal 2023, con bombardamenti, attacchi di droni anche agli aeroporti, saccheggi e arresti arbitrari.",
+   "en": "Travel is advised against in the whole country: a war has been under way since 2023, with shelling, drone strikes even on airports, looting and arbitrary arrests."
+  },
+  "usanze": {
+   "it": "Paese musulmano: abiti lunghi e sobri per tutti, il velo non è obbligatorio per le donne non musulmane. Rispetto particolare nel Ramadan. Saluti lunghi e tè offerto sempre.",
+   "en": "A Muslim country: long, modest clothes for everyone; a headscarf is not compulsory for non-Muslim women. Take special care during Ramadan. Long greetings and tea always offered."
+  },
+  "divieti": {
+   "it": "Vietate foto a edifici pubblici, militari, ponti, aeroporti e distributori di benzina. Rapporti tra persone dello stesso sesso e fuori dal matrimonio sono reato: le coppie non sposate non possono dividere la camera. Alcol: si rischia l'arresto. Per il satellitare può servire una licenza.",
+   "en": "Photos of public buildings, the military, bridges, airports and petrol stations are illegal. Same-sex and extramarital relations are crimes: unmarried couples cannot share a room. Alcohol: you risk arrest. A satellite phone may need a licence."
+  },
+  "acqua": {
+   "it": "Solo in bottiglia o trattata: epidemie di colera negli ultimi anni.",
+   "en": "Only bottled or treated: cholera outbreaks in recent years."
+  },
+  "salute": {
+   "it": "Il sistema sanitario è in gran parte fermo. Malaria, colera e dengue. Febbre gialla: vaccino consigliato fuori dal deserto, obbligo di certificato da verificare con il consolato.",
+   "en": "The health system has largely stopped working. Malaria, cholera and dengue. Yellow fever: vaccine advised outside the desert, certificate requirement to be checked with the consulate."
+  },
+  "sicurezza": {
+   "it": "Chi si trova nel paese resti al chiuso e lontano da caserme e aeroporti, valutando l'uscita solo se la strada è sicura. Ai posti di blocco chiedono denaro: non opporre resistenza. Alluvioni improvvise da luglio a ottobre.",
+   "en": "If you are in the country stay indoors, away from barracks and airports, and leave only if the route is safe. Checkpoints demand money: do not resist. Flash floods from July to October."
+  },
+  "emergenze": {
+   "it": "999, ma spesso non risponde. Registrarsi presso l'ambasciata italiana che segue il paese.",
+   "en": "999, but often there is no answer. Register with the Italian embassy covering the country."
+  },
+  "internet": {
+   "it": "Telefono e internet si interrompono per giorni senza preavviso: concordare prima come farsi sentire. Niente roaming europeo.",
+   "en": "Phone and internet stop for days without warning: agree beforehand on how to stay in touch. No EU roaming."
+  },
+  "acquisti": {
+   "it": "Carte e bancomat non funzionano: servono dollari stampati dal 2006 in poi. Cambiare solo in banca o negli uffici autorizzati.",
+   "en": "Cards and ATMs do not work: you need dollars printed from 2006 onwards. Change money only at banks or official offices."
+  }
+ },
+ "SS": {
+  "avviso": {
+   "it": "Viaggio sconsigliato in tutto il paese: scontri armati, violenza tra comunità, rapine e rapimenti, anche nella capitale Juba.",
+   "en": "Travel is advised against in the whole country: armed clashes, violence between communities, robbery and kidnapping, even in the capital Juba."
+  },
+  "usanze": {
+   "it": "Popoli e lingue diversissimi, con un forte rispetto per gli anziani e per il bestiame. Nei campi di pastori si entra solo accompagnati, dopo aver parlato con i capi.",
+   "en": "Very different peoples and languages, with strong respect for elders and for cattle. Enter cattle camps only with a guide, after speaking to the leaders."
+  },
+  "divieti": {
+   "it": "Rapporti tra uomini: fino a 14 anni di carcere. Droga: anche ergastolo o pena di morte. Niente foto a edifici pubblici, militari, ponti, aeroporti e distributori: girano agenti in borghese. Portare una copia a colori del passaporto.",
+   "en": "Sex between men: up to 14 years in prison. Drugs: even life imprisonment or the death penalty. No photos of public buildings, the military, bridges, airports or petrol stations: there are plain-clothes officers. Carry a colour copy of your passport."
+  },
+  "acqua": {
+   "it": "Solo in bottiglia sigillata; il colera è presente.",
+   "en": "Only sealed bottles; cholera is present."
+  },
+  "salute": {
+   "it": "Febbre gialla: vaccino e certificato. Malaria grave tutto l'anno: profilassi. Fuori Juba quasi nessuna cura: polizza con evacuazione valida anche nelle zone di conflitto.",
+   "en": "Yellow fever: vaccine and certificate. Severe malaria all year: preventive medicine. Almost no care outside Juba: a policy with evacuation, valid in conflict areas too."
+  },
+  "sicurezza": {
+   "it": "A Juba spostarsi solo in auto con autista di fiducia, mai di notte e mai in moto-taxi. Rapinatori in moto. Da aprile a novembre quasi tutte le strade fuori città sono impraticabili.",
+   "en": "In Juba move only by car with a trusted driver, never at night and never by motorbike taxi. There are robbers on motorbikes. From April to November almost all roads outside the city are impassable."
+  },
+  "emergenze": {
+   "it": "Non esiste un numero di emergenza affidabile: affidarsi all'organizzazione che ospita e all'assicurazione. Unità di Crisi della Farnesina: +39 06 36225.",
+   "en": "There is no reliable emergency number: rely on your host organisation and insurer. Italian Foreign Ministry Crisis Unit: +39 06 36225."
+  },
+  "internet": {
+   "it": "SIM locale a Juba, altrove spesso nulla. Portare una batteria grande. Niente roaming europeo.",
+   "en": "Local SIM in Juba, often nothing elsewhere. Bring a large power bank. No EU roaming."
+  },
+  "acquisti": {
+   "it": "Dollari in contanti di taglio grande, puliti e stampati dal 2017 in poi: quelli segnati vengono rifiutati. Carte e bancomat quasi inesistenti.",
+   "en": "Large dollar notes in cash, clean and printed from 2017 onwards: marked notes are refused. Cards and ATMs barely exist."
+  }
+ },
+ "SO": {
+  "avviso": {
+   "it": "Viaggio sconsigliato in quasi tutto il paese, Mogadiscio compresa: attentati, rapimenti e milizie armate. In Somaliland, a Hargeisa e Berbera, solo per motivi indispensabili.",
+   "en": "Travel is advised against in almost the whole country, Mogadishu included: attacks, kidnapping and armed militias. In Somaliland, Hargeisa and Berbera are for essential travel only."
+  },
+  "usanze": {
+   "it": "Società islamica molto conservatrice: donne con velo e abiti lunghi, uomini con pantaloni lunghi, nessun contatto tra uomini e donne in pubblico. Nel Ramadan tutto si ferma di giorno.",
+   "en": "A very conservative Islamic society: women wear a headscarf and long clothes, men long trousers, with no contact between men and women in public. During Ramadan everything stops by day."
+  },
+  "divieti": {
+   "it": "Alcol vietato, anche in vendita. Rapporti tra persone dello stesso sesso illegali. Vietato diffondere religioni diverse dall'Islam. Droga: carcere lungo, senza cauzione. Passaporto e visto sempre con sé.",
+   "en": "Alcohol is banned, including its sale. Same-sex relations are illegal. Promoting religions other than Islam is forbidden. Drugs: long prison terms without bail. Always carry your passport and visa."
+  },
+  "acqua": {
+   "it": "Solo in bottiglia sigillata, anche per i denti.",
+   "en": "Only sealed bottles, also for teeth."
+  },
+  "salute": {
+   "it": "Malaria: profilassi. Colera e poliomielite presenti: aggiornare i vaccini. Certificato di febbre gialla se si arriva da un paese a rischio. Quasi nessuna struttura adeguata: polizza con evacuazione.",
+   "en": "Malaria: preventive medicine. Cholera and polio are present: update your vaccines. Yellow fever certificate if arriving from a risk country. Almost no suitable care: a policy with evacuation."
+  },
+  "sicurezza": {
+   "it": "In Somaliland si viaggia fuori città con scorta e operatore locale. Evitare hotel e ristoranti molto frequentati da stranieri. Niente barche a vela al largo: pirateria nel golfo di Aden. Alluvioni da aprile a giugno e in autunno.",
+   "en": "In Somaliland travel outside towns with an escort and a local operator. Avoid hotels and restaurants popular with foreigners. No sailing offshore: piracy in the Gulf of Aden. Floods from April to June and in autumn."
+  },
+  "emergenze": {
+   "it": "Ambulanza 999, vigili del fuoco 555, polizia 888, Mezzaluna Rossa 446. Possono non funzionare.",
+   "en": "Ambulance 999, fire brigade 555, police 888, Red Crescent 446. They may not work."
+  },
+  "internet": {
+   "it": "SIM locale economica e veloce nelle città. Niente roaming europeo.",
+   "en": "A cheap and fast local SIM in towns. No EU roaming."
+  },
+  "acquisti": {
+   "it": "Dollari in contanti, anche di piccolo taglio. A Hargeisa qualche bancomat dà dollari con carte internazionali; altrove le carte non servono.",
+   "en": "Dollars in cash, small notes too. In Hargeisa some ATMs give dollars with international cards; elsewhere cards are useless."
+  }
+ },
+ "LB": {
+  "avviso": {
+   "it": "Sconsigliati il sud, Nabatieh, i sobborghi sud di Beirut, l'est e il nord della Beqaa, il confine con la Siria e i campi profughi, per il conflitto tra Israele e Hezbollah. In altre parti di Beirut, a Tripoli e nella Beqaa solo per motivi indispensabili.",
+   "en": "The south, Nabatieh, Beirut's southern suburbs, the east and north of the Beqaa, the Syrian border and refugee camps are advised against, because of the conflict between Israel and Hezbollah. Other parts of Beirut, Tripoli and the Beqaa are for essential travel only."
+  },
+  "usanze": {
+   "it": "Molte religioni vicine: chiese, moschee e santuari drusi, ognuno con le sue regole di abbigliamento. In città ci si veste liberamente, nei luoghi sacri coperti. Meglio non discutere di politica o religione.",
+   "en": "Many religions side by side: churches, mosques and Druze shrines, each with its own dress rules. In town dress is relaxed, at holy places cover up. Better not to discuss politics or religion."
+  },
+  "divieti": {
+   "it": "Rapporti tra persone dello stesso sesso: fino a 1 anno di carcere. Droga: carcere anche per piccole quantità. Fotografare solo i luoghi turistici, mai militari o quartieri di Hezbollah. Droni solo con permesso. Documento sempre con sé.",
+   "en": "Same-sex relations: up to 1 year in prison. Drugs: prison even for small amounts. Photograph only tourist places, never the military or Hezbollah districts. Drones only with a permit. Always carry ID."
+  },
+  "acqua": {
+   "it": "Solo in bottiglia sigillata.",
+   "en": "Sealed bottles only."
+  },
+  "salute": {
+   "it": "Buoni ospedali privati a Beirut, ma cari e in difficoltà per la crisi: spesso si paga in contanti e in anticipo. Farmaci non sempre disponibili.",
+   "en": "Good private hospitals in Beirut, but expensive and strained by the crisis: payment is often in cash and in advance. Medicines are not always available."
+  },
+  "sicurezza": {
+   "it": "Solo taxi chiamati dall'hotel: rapine sui taxi condivisi. La strada dell'aeroporto può chiudere all'improvviso: controllare il volo e partire presto. Mine e ordigni in campagna: restare sui sentieri battuti. Torcia per le strade buie.",
+   "en": "Only taxis called by your hotel: robberies happen in shared taxis. The airport road can close suddenly: check your flight and leave early. Mines and unexploded weapons in the countryside: stay on used paths. Carry a torch for dark streets."
+  },
+  "emergenze": {
+   "it": "Ambulanza (Croce Rossa) 140, vigili del fuoco 175, polizia 112.",
+   "en": "Ambulance (Red Cross) 140, fire brigade 175, police 112."
+  },
+  "internet": {
+   "it": "SIM Alfa o Touch con passaporto. La corrente salta spesso: batteria di riserva. Niente roaming europeo.",
+   "en": "Alfa or Touch SIM with your passport. Power cuts are frequent: bring a power bank. No EU roaming."
+  },
+  "acquisti": {
+   "it": "Vino della Beqaa, sapone di Tripoli, spezie. Portare abbastanza dollari in contanti per tutto il soggiorno: molti negozi non accettano carte. Niente reperti archeologici.",
+   "en": "Beqaa wine, Tripoli soap, spices. Bring enough dollars in cash for the whole stay: many shops do not take cards. No archaeological objects."
+  }
+ },
+ "PS": {
+  "avviso": {
+   "it": "Sconsigliata tutta Gaza e, in Cisgiordania, Jenin, Tulkarem e Tubas. Nel resto della Cisgiordania solo per motivi indispensabili, tranne Betlemme, Ramallah, Gerico e Gerusalemme Est. La situazione cambia in poche ore.",
+   "en": "All of Gaza is advised against and, in the West Bank, Jenin, Tulkarem and Tubas. The rest of the West Bank is for essential travel only, except Bethlehem, Ramallah, Jericho and East Jerusalem. The situation changes within hours."
+  },
+  "usanze": {
+   "it": "Ospitalità calorosa, il caffè non si rifiuta. Spalle, braccia e gambe coperte nei luoghi santi e nei paesi. A Betlemme convivono feste cristiane e musulmane; nel Ramadan niente cibo o fumo in pubblico di giorno, nemmeno in auto.",
+   "en": "Warm hospitality, coffee is not refused. Cover shoulders, arms and legs at holy places and in villages. In Bethlehem Christian and Muslim holidays live together; during Ramadan no food or smoking in public by day, not even in the car."
+  },
+  "divieti": {
+   "it": "Niente foto a soldati, polizia e posti di blocco. Droga: carcere. Rapporti tra persone dello stesso sesso legali in Cisgiordania ma poco accettati; a Gaza 10 anni di carcere. Portare passaporto e tagliando d'ingresso, servono ai controlli.",
+   "en": "No photos of soldiers, police or checkpoints. Drugs: prison. Same-sex relations are legal in the West Bank but not widely accepted; in Gaza 10 years in prison. Carry your passport and entry slip, needed at checks."
+  },
+  "acqua": {
+   "it": "Meglio in bottiglia; d'estate può mancare.",
+   "en": "Better bottled; it can run short in summer."
+  },
+  "salute": {
+   "it": "Ospedali discreti a Ramallah e Betlemme, distrutti o sovraccarichi a Gaza. Verificare che la polizza valga in Cisgiordania, perché alcune coprono solo Israele.",
+   "en": "Fair hospitals in Ramallah and Bethlehem, destroyed or overwhelmed in Gaza. Check that your policy is valid in the West Bank, because some cover only Israel."
+  },
+  "sicurezza": {
+   "it": "I varchi con Israele possono chiudere senza preavviso: margine largo prima del volo. Evitare manifestazioni, dintorni degli insediamenti e viaggi dopo il tramonto. Molte auto a noleggio israeliane non sono assicurate in Cisgiordania. Meglio una guida locale.",
+   "en": "Crossings with Israel can close without warning: leave plenty of time before flights. Avoid demonstrations, areas near settlements and travel after sunset. Many Israeli hire cars are not insured in the West Bank. A local guide is better."
+  },
+  "emergenze": {
+   "it": "Ambulanza 101, vigili del fuoco 102, polizia 100.",
+   "en": "Ambulance 101, fire brigade 102, police 100."
+  },
+  "internet": {
+   "it": "SIM Jawwal o Ooredoo, oppure israeliana con copertura parziale. Il telefono può agganciare reti diverse: niente roaming europeo.",
+   "en": "Jawwal or Ooredoo SIM, or an Israeli one with partial coverage. Your phone may switch networks: no EU roaming."
+  },
+  "acquisti": {
+   "it": "Legno d'ulivo di Betlemme, vetro e ceramiche di Hebron, kefiah. Si paga in shekel; contanti nei mercati, carte negli hotel.",
+   "en": "Olive wood from Bethlehem, glass and ceramics from Hebron, keffiyehs. You pay in shekels; cash in markets, cards in hotels."
+  }
+ },
+ "IQ": {
+  "avviso": {
+   "it": "Sconsigliati l'ovest di Anbar, Diyala, Kirkuk, Ninive, Salah al-Din e i confini. Nel resto del paese, Baghdad e Kurdistan compresi, solo per motivi indispensabili: terrorismo, milizie, razzi e droni.",
+   "en": "Western Anbar, Diyala, Kirkuk, Ninewa, Salah al-Din and the borders are advised against. The rest of the country, Baghdad and Kurdistan included, is for essential travel only: terrorism, militias, rockets and drones."
+  },
+  "usanze": {
+   "it": "Ospitalità generosa: il tè si accetta. Abiti lunghi per uomini e donne; nei santuari sciiti di Najaf e Kerbala le donne indossano l'abaya. Evitare le grandi processioni religiose.",
+   "en": "Generous hospitality: accept the tea. Long clothes for men and women; at the Shia shrines of Najaf and Karbala women wear an abaya. Avoid the large religious processions."
+  },
+  "divieti": {
+   "it": "Rapporti tra persone dello stesso sesso: da 10 a 15 anni di carcere, fino a 7 solo per la «promozione». Importare o vendere alcol: multe fino a 25 milioni di dinari. Traffico di droga: pena di morte. Niente foto a militari e posti di blocco. Documento sempre con sé.",
+   "en": "Same-sex relations: from 10 to 15 years in prison, up to 7 just for \"promotion\". Importing or selling alcohol: fines up to 25 million dinars. Drug trafficking: death penalty. No photos of the military or checkpoints. Always carry ID."
+  },
+  "acqua": {
+   "it": "Solo in bottiglia sigillata; estate oltre 45 gradi.",
+   "en": "Only sealed bottles; summers go over 45 degrees."
+  },
+  "salute": {
+   "it": "Ospedali limitati, migliori a Erbil. Colera e febbre emorragica del Congo segnalati negli ultimi anni: evitare il contatto con il bestiame. Polizza valida nelle zone sconsigliate.",
+   "en": "Limited hospitals, better in Erbil. Cholera and Crimean-Congo fever reported in recent years: avoid contact with livestock. A policy valid in areas advised against."
+  },
+  "sicurezza": {
+   "it": "Finti posti di blocco e furti d'auto: solo con operatore e autista locali, mai di notte. Gli aeroporti di Baghdad ed Erbil sono stati colpiti e lo spazio aereo può chiudere. Piene improvvise da novembre a marzo, tempeste di sabbia in primavera e d'estate.",
+   "en": "Fake checkpoints and carjacking: only with a local operator and driver, never at night. Baghdad and Erbil airports have been hit and the airspace can close. Flash floods from November to March, dust storms in spring and summer."
+  },
+  "emergenze": {
+   "it": "Ambulanza 122, vigili del fuoco 115, polizia 911.",
+   "en": "Ambulance 122, fire brigade 115, police 911."
+  },
+  "internet": {
+   "it": "SIM Zain, Asiacell o Korek con passaporto. A volte internet viene sospeso in tutto il paese. Niente roaming europeo.",
+   "en": "Zain, Asiacell or Korek SIM with your passport. Sometimes internet is suspended nationwide. No EU roaming."
+  },
+  "acquisti": {
+   "it": "Datteri, rame, tappeti curdi. Dinari in contanti, dollari puliti da cambiare; carte in pochi hotel. Portare fuori reperti antichi è un reato grave.",
+   "en": "Dates, copper, Kurdish carpets. Dinars in cash, clean dollars to exchange; cards in a few hotels. Taking out antiquities is a serious crime."
+  }
+ },
+ "IR": {
+  "avviso": {
+   "it": "Viaggio sconsigliato in tutto il paese: tensione militare e forte rischio di arresto arbitrario per gli stranieri, con accuse di spionaggio e lunghe detenzioni. Voli e frontiere possono chiudere all'improvviso.",
+   "en": "Travel is advised against in the whole country: military tension and a high risk of arbitrary arrest for foreigners, with spying charges and long detention. Flights and borders can close suddenly."
+  },
+  "usanze": {
+   "it": "Donne: capo coperto, tunica lunga fino a metà coscia con maniche lunghe, pantaloni o gonna lunga. Uomini: pantaloni lunghi. Il «taarof» è il rifiuto di cortesia: insistere sempre due o tre volte prima di accettare o non pagare.",
+   "en": "Women: covered head, a long-sleeved tunic to mid-thigh, trousers or a long skirt. Men: long trousers. \"Taarof\" is polite refusal: always insist two or three times before accepting or not paying."
+  },
+  "divieti": {
+   "it": "Alcol illegale. Rapporti tra persone dello stesso sesso e fuori dal matrimonio: anche pena di morte. Droga: condanne a morte eseguite anche su stranieri. Niente foto vicino a siti militari o pubblici, niente droni o satellitari senza permesso.",
+   "en": "Alcohol is illegal. Same-sex and extramarital relations: even the death penalty. Drugs: executions carried out on foreigners too. No photos near military or public sites, no drones or satellite phones without a permit."
+  },
+  "acqua": {
+   "it": "Meglio in bottiglia; a Teheran quella del rubinetto è trattata ma può mancare per la siccità.",
+   "en": "Better bottled; tap water in Tehran is treated but can run short in droughts."
+  },
+  "salute": {
+   "it": "Buoni medici nelle grandi città, ma alcuni farmaci mancano per le sanzioni: scorta da casa. Alcol clandestino al metanolo: anche poche gocce possono uccidere.",
+   "en": "Good doctors in large cities, but some medicines are missing because of sanctions: bring supplies. Bootleg alcohol with methanol: even small amounts can kill."
+  },
+  "sicurezza": {
+   "it": "Chi ha anche la cittadinanza iraniana viene trattato solo come iraniano. Falsi poliziotti in borghese: non consegnare documenti né salire in auto. Evitare ogni manifestazione e non commentare la politica sui social. Terremoti frequenti, traffico pericoloso.",
+   "en": "Anyone who also holds Iranian citizenship is treated only as Iranian. Fake plain-clothes police: do not hand over documents or get into a car. Avoid every demonstration and do not comment on politics online. Frequent earthquakes, dangerous traffic."
+  },
+  "emergenze": {
+   "it": "Ambulanza 115, vigili del fuoco 125, polizia 110.",
+   "en": "Ambulance 115, fire brigade 125, police 110."
+  },
+  "internet": {
+   "it": "Internet e telefoni possono essere spenti in tutto il paese senza preavviso. Molti social sono bloccati. Lasciare a casa l'itinerario preciso. Niente roaming europeo.",
+   "en": "Internet and phones can be shut down nationwide without warning. Many social networks are blocked. Leave your exact route with family. No EU roaming."
+  },
+  "acquisti": {
+   "it": "Tappeti, zafferano, pistacchi, smalti di Isfahan. Le carte straniere non funzionano: euro o dollari in contanti da cambiare solo negli uffici autorizzati, perché per strada è reato.",
+   "en": "Carpets, saffron, pistachios, Isfahan enamel. Foreign cards do not work: bring euros or dollars in cash and change them only at official offices, because street exchange is a crime."
+  }
+ },
+ "SY": {
+  "avviso": {
+   "it": "Viaggio sconsigliato in tutto il paese: attentati anche nel centro di Damasco nel 2026, scontri tra comunità, rapimenti e ordigni inesplosi dopo anni di guerra. L'assistenza dei consolati è minima.",
+   "en": "Travel is advised against in the whole country: attacks even in central Damascus in 2026, clashes between communities, kidnapping and unexploded weapons after years of war. Consular help is minimal."
+  },
+  "usanze": {
+   "it": "Mosaico di fedi: sunniti, alauiti, drusi, cristiani, curdi. Non chiedere mai la religione a chi si incontra. Abiti sobri, scarpe tolte e capo coperto per le donne nelle moschee.",
+   "en": "A mosaic of faiths: Sunnis, Alawites, Druze, Christians, Kurds. Never ask people about their religion. Modest clothes, shoes off and covered heads for women in mosques."
+  },
+  "divieti": {
+   "it": "Droga: ergastolo per il possesso, pena di morte per il traffico. Rapporti tra persone dello stesso sesso puniti con il carcere. Attività politica senza permesso vietata. Non riprendere militari e posti di blocco: telefoni e macchine fotografiche vengono sequestrati.",
+   "en": "Drugs: life imprisonment for possession, death penalty for trafficking. Same-sex relations are punished with prison. Political activity without a permit is illegal. Do not film the military or checkpoints: phones and cameras are seized."
+  },
+  "acqua": {
+   "it": "Solo in bottiglia sigillata: le reti idriche sono danneggiate.",
+   "en": "Only sealed bottles: water networks are damaged."
+  },
+  "salute": {
+   "it": "Molti ospedali sono distrutti o senza mezzi, casi di colera negli ultimi anni. Portare farmaci e materiale di primo soccorso; quasi nessuna polizza normale copre il paese.",
+   "en": "Many hospitals are destroyed or lack equipment, with cholera cases in recent years. Bring medicines and first aid supplies; almost no standard policy covers the country."
+  },
+  "sicurezza": {
+   "it": "Chi ci va per necessità usi autista e referente locale, mai di notte. Mine e bombe inesplose in campi, rovine e case abbandonate, siti archeologici compresi: restare sull'asfalto. Voli solo da Damasco e Aleppo, con chiusure improvvise. Zona sismica.",
+   "en": "If you must go, use a local driver and contact, never at night. Mines and unexploded bombs in fields, ruins and empty houses, archaeological sites included: stay on paved roads. Flights only from Damascus and Aleppo, with sudden closures. Earthquake zone."
+  },
+  "emergenze": {
+   "it": "I soccorsi sono limitati e senza un numero affidabile per tutto il paese. Unità di Crisi della Farnesina, sempre attiva: +39 06 36225.",
+   "en": "Emergency services are limited, with no reliable nationwide number. Italian Foreign Ministry Crisis Unit, always open: +39 06 36225."
+  },
+  "internet": {
+   "it": "Rete, internet e corrente vanno e vengono. SIM locale con passaporto. Niente roaming europeo.",
+   "en": "Network, internet and power come and go. Local SIM with your passport. No EU roaming."
+  },
+  "acquisti": {
+   "it": "Sapone di Aleppo, damaschi, legno intarsiato. Tutto in contanti: dollari puliti, pagamenti elettronici quasi assenti. Mai comprare monete o reperti: molti vengono da scavi clandestini.",
+   "en": "Aleppo soap, damask, inlaid wood. Everything in cash: clean dollars, electronic payments barely exist. Never buy coins or ancient objects: many come from illegal digs."
+  }
+ },
+ "YE": {
+  "avviso": {
+   "it": "Viaggio sconsigliato in tutto il paese, isola di Socotra compresa: guerra, terrorismo, rapimenti e detenzioni arbitrarie. Gli aiuti dall'esterno sono quasi impossibili.",
+   "en": "Travel is advised against in the whole country, Socotra island included: war, terrorism, kidnapping and arbitrary detention. Help from outside is almost impossible."
+  },
+  "usanze": {
+   "it": "Paese islamico molto tradizionale: abiti larghi oltre gomiti e ginocchia, velo per le donne. Pranzo con le mani dal piatto comune, solo la destra. Mai fotografare le donne.",
+   "en": "A very traditional Islamic country: loose clothes beyond elbows and knees, a headscarf for women. Lunch is eaten by hand from a shared dish, right hand only. Never photograph women."
+  },
+  "divieti": {
+   "it": "Rapporti tra persone dello stesso sesso: frustate, carcere e anche pena di morte. Fotografare siti militari porta all'arresto. Niente alcol in pubblico, niente scritte o simboli politici sui vestiti. Reperti e antichità non si esportano senza permesso.",
+   "en": "Same-sex relations: flogging, prison and even the death penalty. Photographing military sites leads to arrest. No alcohol in public, no political slogans or symbols on clothes. Antiquities cannot be exported without a permit."
+  },
+  "acqua": {
+   "it": "Solo in bottiglia sigillata; colera molto diffuso.",
+   "en": "Only sealed bottles; cholera is widespread."
+  },
+  "salute": {
+   "it": "Malaria sotto i 2.000 metri, dengue e una delle più gravi epidemie di colera al mondo. Strutture al collasso. A Socotra c'è solo un piccolo ospedale: evacuare può richiedere giorni.",
+   "en": "Malaria below 2,000 metres, dengue and one of the world's worst cholera epidemics. Health care is collapsing. Socotra has only a small hospital: evacuation can take days."
+  },
+  "sicurezza": {
+   "it": "Mine sulle strade, posti di blocco di gruppi diversi, carburante scarso. Pirateria e attacchi alle navi nel Mar Rosso e nel golfo di Aden: niente barche. I voli per Socotra possono fermarsi per settimane e lasciare bloccati i viaggiatori.",
+   "en": "Mines on roads, checkpoints run by different groups, scarce fuel. Piracy and attacks on ships in the Red Sea and Gulf of Aden: no boats. Flights to Socotra can stop for weeks and leave travellers stranded."
+  },
+  "emergenze": {
+   "it": "Ambulanza e vigili del fuoco 191, polizia 199 o 194. Molto inaffidabili.",
+   "en": "Ambulance and fire brigade 191, police 199 or 194. Very unreliable."
+  },
+  "internet": {
+   "it": "Rete lenta e spesso interrotta; a Socotra quasi assente. Niente roaming europeo.",
+   "en": "A slow and often interrupted network; almost none on Socotra. No EU roaming."
+  },
+  "acquisti": {
+   "it": "Miele, caffè, argento. Solo contanti, dollari recenti e puliti. Le resine e le piante di Socotra sono protette: non portarle via.",
+   "en": "Honey, coffee, silver. Cash only, recent clean dollars. Socotra's resins and plants are protected: do not take them away."
+  }
+ },
+ "AF": {
+  "avviso": {
+   "it": "Viaggio sconsigliato in tutto il paese: attentati, rapimenti e arresti senza processo di stranieri da parte dei talebani. Quasi nessuna ambasciata occidentale può aiutare sul posto.",
+   "en": "Travel is advised against in the whole country: attacks, kidnapping and detention of foreigners without trial by the Taliban. Almost no Western embassy can help on the ground."
+  },
+  "usanze": {
+   "it": "Donne coperte per intero, con velo anche sul viso; uomini senza canottiere o pantaloncini. Uomini e donne non si toccano né si danno la mano. Togliere le scarpe in casa e accettare il tè.",
+   "en": "Women fully covered, with a face veil too; men without vests or shorts. Men and women do not touch or shake hands. Take off your shoes indoors and accept the tea."
+  },
+  "divieti": {
+   "it": "Alcol, maiale e droga vietati. Le donne non possono fare più di 72 km senza un parente uomo. Rapporti tra persone dello stesso sesso illegali; vietato parlare di altre religioni per convertire. Foto a palazzi, militari e posti di blocco: arresto. Antichità solo con ricevuta.",
+   "en": "Alcohol, pork and drugs are banned. Women may not travel more than 72 km without a male relative. Same-sex relations are illegal; trying to convert people is forbidden. Photos of palaces, the military or checkpoints: arrest. Antiquities only with a receipt."
+  },
+  "acqua": {
+   "it": "Solo in bottiglia sigillata o bollita a lungo.",
+   "en": "Only sealed bottles or well boiled."
+  },
+  "salute": {
+   "it": "Malaria da maggio a novembre nelle zone basse. Poliomielite presente: può servire il certificato di vaccino. Ospedali poverissimi e senza donne medico in molte zone: polizza con evacuazione.",
+   "en": "Malaria from May to November in low areas. Polio is present: a vaccine certificate may be needed. Very poor hospitals, with no female doctors in many areas: a policy with evacuation."
+  },
+  "sicurezza": {
+   "it": "Rapine in casa e sequestri per riscatto in città. Strade di montagna pericolose, mine fuori dai percorsi battuti, valanghe in inverno e primavera. Terremoti forti. Le frontiere di terra chiudono all'improvviso.",
+   "en": "Home robberies and kidnapping for ransom in cities. Dangerous mountain roads, mines away from used routes, avalanches in winter and spring. Strong earthquakes. Land borders close suddenly."
+  },
+  "emergenze": {
+   "it": "Polizia 119. Per ambulanza e incendi non c'è un numero sicuro.",
+   "en": "Police 119. There is no reliable number for ambulance or fire."
+  },
+  "internet": {
+   "it": "I talebani possono spegnere internet e telefoni in tutto il paese. Portare mappe scaricate. Niente roaming europeo.",
+   "en": "The Taliban can shut down internet and phones nationwide. Bring downloaded maps. No EU roaming."
+  },
+  "acquisti": {
+   "it": "Tappeti e lapislazzuli lavorati. Contanti, ma non oltre 5.000 dollari in aeroporto e 500 alle frontiere di terra. Le carte straniere spesso non funzionano.",
+   "en": "Carpets and worked lapis lazuli. Cash, but no more than 5,000 dollars at airports and 500 at land borders. Foreign cards often do not work."
+  }
+ },
+ "MM": {
+  "avviso": {
+   "it": "Guerra civile dal 2021. Sconsigliate gran parte degli stati di confine, Sagaing, Magway, il Tanintharyi e il nord della regione di Mandalay e dello Shan. Anche a Yangon, Bagan e sul lago Inle la situazione può peggiorare senza preavviso.",
+   "en": "Civil war since 2021. Most border states, Sagaing, Magway, Tanintharyi and the north of Mandalay region and Shan are advised against. Even in Yangon, Bagan and Inle Lake things can get worse without warning."
+  },
+  "usanze": {
+   "it": "Scarpe e calze via già all'ingresso di pagode e monasteri, spalle e ginocchia coperte. Non toccare la testa né puntare i piedi. Le donne non toccano i monaci. Non parlare di politica: mette in pericolo chi ascolta.",
+   "en": "Shoes and socks off right at the entrance of pagodas and monasteries, shoulders and knees covered. Do not touch heads or point your feet. Women do not touch monks. Do not talk politics: it endangers those who listen."
+  },
+  "divieti": {
+   "it": "Offendere il Buddha, anche con tatuaggi o souvenir, è reato. Droga: almeno 15 anni o pena di morte per il traffico. Rapporti tra persone dello stesso sesso: anche ergastolo sulla carta. Niente foto a militari e proteste. Droni solo con permesso. Passaporto sempre con sé.",
+   "en": "Insulting the Buddha, even with tattoos or souvenirs, is a crime. Drugs: at least 15 years or the death penalty for trafficking. Same-sex relations: even life imprisonment on paper. No photos of the military or protests. Drones only with a permit. Always carry your passport."
+  },
+  "acqua": {
+   "it": "Solo in bottiglia sigillata, niente ghiaccio per strada.",
+   "en": "Only sealed bottles, no ice from street stalls."
+  },
+  "salute": {
+   "it": "Malaria nelle zone rurali, dengue ovunque. Non bagnarsi in acque dolci ferme. Ospedali privati discreti solo a Yangon; casi seri in Thailandia: polizza che copra il paese.",
+   "en": "Malaria in rural areas, dengue everywhere. Do not bathe in still fresh water. Fair private hospitals only in Yangon; serious cases go to Thailand: a policy that covers the country."
+  },
+  "sicurezza": {
+   "it": "Spostarsi in aereo e di giorno, non su strade secondarie: mine e posti di blocco. Danni ancora visibili del terremoto di marzo 2025. Monsone da maggio a ottobre, cicloni ad aprile, maggio, ottobre e novembre. Attenzione alle finte offerte di lavoro al confine con la Thailandia.",
+   "en": "Travel by air and by day, not on minor roads: mines and checkpoints. Damage from the March 2025 earthquake is still visible. Monsoon from May to October, cyclones in April, May, October and November. Beware of fake job offers near the Thai border."
+  },
+  "emergenze": {
+   "it": "Ambulanza 192, vigili del fuoco 191, polizia 199.",
+   "en": "Ambulance 192, fire brigade 191, police 199."
+  },
+  "internet": {
+   "it": "SIM locale con passaporto: quelle straniere funzionano male. Facebook e WhatsApp bloccati, rete spenta in alcune zone. Oltre i 30 giorni il telefono va registrato. Niente roaming europeo.",
+   "en": "Local SIM with your passport: foreign ones work badly. Facebook and WhatsApp are blocked, the network is off in some areas. Beyond 30 days your phone must be registered. No EU roaming."
+  },
+  "acquisti": {
+   "it": "Lacche di Bagan, tessuti di loto del lago Inle. Contanti: dollari nuovi e senza pieghe. Giada, rubini e oro solo con ricevuta e permesso di esportazione. Scegliere piccole botteghe familiari.",
+   "en": "Bagan lacquerware, Inle Lake lotus cloth. Cash: new, unfolded dollars. Jade, rubies and gold only with a receipt and export permit. Choose small family workshops."
+  }
+ },
+ "KP": {
+  "avviso": {
+   "it": "Solo viaggi indispensabili. Dal 2020 l'ingresso ai turisti è quasi sempre chiuso e cambia senza preavviso. Per errori minimi gli stranieri sono stati arrestati e condannati ai lavori forzati.",
+   "en": "Essential travel only. Since 2020 entry for tourists has almost always been closed and changes without warning. Foreigners have been arrested and sentenced to hard labour for minor mistakes."
+  },
+  "usanze": {
+   "it": "Si viaggia sempre con due guide che decidono tutto. Davanti alle statue dei leader ci si inchina, spesso con dei fiori. Le immagini dei leader non si piegano, non si buttano e non si tagliano nelle foto.",
+   "en": "You always travel with two guides who decide everything. You bow before the leaders' statues, often with flowers. Images of the leaders must not be folded, thrown away or cropped in photos."
+  },
+  "divieti": {
+   "it": "Ogni battuta sul governo o sui leader è un reato grave. Vietati libri religiosi e ogni forma di predicazione, come i media sudcoreani. Foto solo con il permesso della guida. Mai allontanarsi da soli, nemmeno a piedi fuori dall'hotel.",
+   "en": "Any joke about the government or leaders is a serious crime. Religious books and any preaching are banned, as is South Korean media. Photos only with the guide's permission. Never go off alone, not even on foot outside the hotel."
+  },
+  "acqua": {
+   "it": "Solo in bottiglia, anche in hotel.",
+   "en": "Only bottled, even in hotels."
+  },
+  "salute": {
+   "it": "Ospedali con pochi mezzi, a volte senza corrente e anestetici: polizza con evacuazione in Cina. Portare tutti i farmaci con ricetta in inglese.",
+   "en": "Hospitals with little equipment, sometimes without power or anaesthetics: a policy with evacuation to China. Bring all medicines with a prescription in English."
+  },
+  "sicurezza": {
+   "it": "La criminalità contro gli stranieri è rara: il vero rischio è l'arresto. L'agenzia deve spiegare le regole prima della partenza. Controllare che telefono e computer non contengano nulla di politico. Alluvioni a luglio e agosto.",
+   "en": "Crime against foreigners is rare: the real risk is arrest. The operator must explain the rules before departure. Check that phones and computers hold nothing political. Floods in July and August."
+  },
+  "emergenze": {
+   "it": "Nessun numero utile per gli stranieri: avvisare subito la guida. Unità di Crisi della Farnesina, attiva 24 ore su 24: +39 06 36225.",
+   "en": "No useful number for foreigners: tell your guide at once. Italian Foreign Ministry Crisis Unit, open 24 hours a day: +39 06 36225."
+  },
+  "internet": {
+   "it": "Nessun roaming e niente internet per i visitatori, salvo rare SIM speciali. Le chiamate dall'hotel sono care e ascoltate.",
+   "en": "No roaming and no internet for visitors, except rare special SIM cards. Calls from the hotel are expensive and monitored."
+  },
+  "acquisti": {
+   "it": "Francobolli, manifesti dipinti a mano, ginseng. Euro, dollari o yuan in contanti: nessun bancomat, nessuna carta. La valuta locale non si porta fuori.",
+   "en": "Stamps, hand-painted posters, ginseng. Euros, dollars or yuan in cash: no ATMs, no cards. Local currency must not leave the country."
+  }
+ },
+ "BF": {
+  "avviso": {
+   "it": "Viaggio sconsigliato in tutto il paese, Ouagadougou compresa: attacchi terroristici, rapimenti di stranieri e gruppi armati che controllano molte strade.",
+   "en": "Travel is advised against in the whole country, Ouagadougou included: terrorist attacks, kidnapping of foreigners and armed groups controlling many roads."
+  },
+  "usanze": {
+   "it": "Popolo molto cortese: ci si saluta prima di qualunque richiesta. Nei villaggi si chiede udienza al capo, togliendosi il cappello. Religioni diverse convivono in ogni famiglia.",
+   "en": "Very courteous people: greet before asking for anything. In villages you ask to see the chief, taking off your hat. Different religions live together in every family."
+  },
+  "divieti": {
+   "it": "Rapporti tra persone dello stesso sesso e loro «promozione»: fino a 5 anni di carcere. Niente foto a militari ed edifici del governo. Droga: multe alte e carcere lungo. Passaporto o permesso di soggiorno sempre con sé.",
+   "en": "Same-sex relations and their \"promotion\": up to 5 years in prison. No photos of the military or government buildings. Drugs: heavy fines and long prison terms. Always carry your passport or residence permit."
+  },
+  "acqua": {
+   "it": "Solo in bottiglia o in bustine sigillate di marca.",
+   "en": "Only bottled or branded sealed sachets."
+  },
+  "salute": {
+   "it": "Febbre gialla: vaccino e certificato. Malaria tutto l'anno, peggio da giugno a ottobre: profilassi. Meningite nella stagione secca. Poche strutture, tutte nella capitale: polizza con evacuazione.",
+   "en": "Yellow fever: vaccine and certificate. Malaria all year, worse from June to October: preventive medicine. Meningitis in the dry season. Few facilities, all in the capital: a policy with evacuation."
+  },
+  "sicurezza": {
+   "it": "Assalti ad auto e autobus fuori dalla capitale, ordigni sulle strade. In città furti vicino alla rotonda delle Nazioni Unite e al vecchio mercato centrale. Coprifuoco locali che cambiano spesso: chiedere ogni giorno all'hotel.",
+   "en": "Cars and buses are held up outside the capital, with explosive devices on roads. In town, theft near the United Nations roundabout and the old central market. Local curfews change often: ask your hotel every day."
+  },
+  "emergenze": {
+   "it": "A Ouagadougou vigili del fuoco e soccorso 18, polizia 17. Fuori città difficilmente qualcuno arriva.",
+   "en": "In Ouagadougou fire brigade and rescue 18, police 17. Outside the city help is unlikely to arrive."
+  },
+  "internet": {
+   "it": "SIM Orange o Telecel con passaporto. Rete scarsa fuori città: utile un satellitare. Niente roaming europeo.",
+   "en": "Orange or Telecel SIM with your passport. Poor network outside town: a satellite phone helps. No EU roaming."
+  },
+  "acquisti": {
+   "it": "Tessuto faso dan fani, bronzi, maschere nuove. Franchi CFA in contanti; i pochi bancomat della capitale prendono solo Visa. Per maschere e oggetti antichi la dogana chiede un permesso.",
+   "en": "Faso dan fani cloth, bronzes, new masks. CFA francs in cash; the few ATMs in the capital take only Visa. Customs require a permit for masks and old objects."
+  }
+ },
+ "NG": {
+  "avviso": {
+   "it": "Sconsigliati il nord-est, il nord-ovest e le zone fluviali del delta del Niger, per terrorismo, banditi e rapimenti. In molti stati del centro e del sud-est, Kano e Kaduna comprese, solo per motivi indispensabili. Lagos non è in queste zone, ma richiede prudenza.",
+   "en": "The north-east, the north-west and the river areas of the Niger Delta are advised against, because of terrorism, bandits and kidnapping. Many central and south-eastern states, Kano and Kaduna included, are for essential travel only. Lagos is outside these areas, but needs care."
+  },
+  "usanze": {
+   "it": "Rispetto forte per gli anziani, salutati per primi con un leggero inchino. Mano destra per dare e ricevere. Nord musulmano e conservatore, sud cristiano e più informale. L'eleganza conta.",
+   "en": "Strong respect for elders, greeted first with a slight bow. Right hand to give and receive. The north is Muslim and conservative, the south Christian and more relaxed. Dressing well matters."
+  },
+  "divieti": {
+   "it": "Rapporti tra persone dello stesso sesso: fino a 14 anni di carcere, pena di morte in alcuni stati del nord. Vietate foto a militari, aeroporti ed edifici del governo. Droga: pene severe. Niente mimetico. Antichità solo con permesso di esportazione.",
+   "en": "Same-sex relations: up to 14 years in prison, the death penalty in some northern states. Photos of the military, airports and government buildings are illegal. Drugs: severe penalties. No camouflage. Antiquities only with an export permit."
+  },
+  "acqua": {
+   "it": "Solo in bottiglia sigillata, controllando il tappo.",
+   "en": "Only sealed bottles, checking the cap."
+  },
+  "salute": {
+   "it": "Febbre gialla: vaccino consigliato, certificato se si arriva da un paese a rischio. Malaria tutto l'anno: profilassi. Febbre di Lassa nella stagione secca. Alcolici al metanolo: solo marche sigillate. Cliniche private a Lagos e Abuja, da pagare in anticipo.",
+   "en": "Yellow fever: vaccine advised, certificate if arriving from a risk country. Malaria all year: preventive medicine. Lassa fever in the dry season. Methanol in alcohol: only sealed brands. Private clinics in Lagos and Abuja, paid in advance."
+  },
+  "sicurezza": {
+   "it": "Transfer dell'aeroporto prenotato e identificato con una parola concordata. Auto chiuse, niente strade fuori città con il buio. Truffe online e finti incontri usati per rapire: mai andare da soli a un primo appuntamento. A Lagos evitare spiagge isolate e correnti.",
+   "en": "Book an airport transfer and identify it with an agreed code word. Keep car doors locked, no roads outside town after dark. Online scams and fake dates are used for kidnapping: never go alone to a first meeting. In Lagos avoid isolated beaches and currents."
+  },
+  "emergenze": {
+   "it": "112. Non esiste un servizio nazionale di ambulanze: tenere il numero di una clinica privata.",
+   "en": "112. There is no national ambulance service: keep the number of a private clinic."
+  },
+  "internet": {
+   "it": "La SIM locale va registrata con un numero di identità: farsi aiutare dal negozio ufficiale in aeroporto o usare una eSIM da viaggio. Niente roaming europeo.",
+   "en": "A local SIM must be registered with an identity number: get help at the official shop at the airport or use a travel eSIM. No EU roaming."
+  },
+  "acquisti": {
+   "it": "Tessuti adire e aso oke, perline, bronzi nuovi di Benin City. Naire in contanti e carta solo in hotel e centri commerciali, senza mai perderla di vista: la clonazione è comune.",
+   "en": "Adire and aso oke cloth, beads, new bronzes from Benin City. Naira in cash and cards only in hotels and malls, without ever losing sight of them: cloning is common."
+  }
+ },
+ "CM": {
+  "avviso": {
+   "it": "Sconsigliati il Nord-Ovest, il Sud-Ovest, l'Estremo Nord, la penisola di Bakassi e le fasce di confine con Nigeria, Ciad e Repubblica Centrafricana. Nel Nord e a Limbé solo per motivi indispensabili. Yaoundé, Douala, Kribi e Foumban sono fuori da queste zone.",
+   "en": "The North-West, South-West, Far North, the Bakassi peninsula and the border strips with Nigeria, Chad and the Central African Republic are advised against. The North and Limbé are for essential travel only. Yaoundé, Douala, Kribi and Foumban are outside these areas."
+  },
+  "usanze": {
+   "it": "Oltre 200 popoli: nelle chefferie dell'ovest si saluta il capo battendo le mani, senza porgere la destra. Abiti curati in città. Chiedere prima di fotografare persone e cerimonie.",
+   "en": "More than 200 peoples: in the western chiefdoms you greet the chief by clapping, without offering your hand. Smart clothes in town. Ask before photographing people and ceremonies."
+  },
+  "divieti": {
+   "it": "Rapporti tra persone dello stesso sesso: carcere fino a 5 anni. Vietati abiti mimetici. Niente foto a porti, aeroporti, militari ed edifici pubblici. Carne di animali selvatici, avorio e pappagalli: reato. Passaporto o copia autenticata sempre con sé.",
+   "en": "Same-sex relations: up to 5 years in prison. Camouflage clothing is illegal. No photos of ports, airports, the military or public buildings. Bushmeat, ivory and parrots: a crime. Always carry your passport or a certified copy."
+  },
+  "acqua": {
+   "it": "Solo in bottiglia sigillata o filtrata.",
+   "en": "Only sealed bottles or filtered."
+  },
+  "salute": {
+   "it": "Febbre gialla: vaccino e certificato. Malaria forte tutto l'anno: profilassi. Colera a ondate. Cliniche private a Douala e Yaoundé, che chiedono contanti prima di curare.",
+   "en": "Yellow fever: vaccine and certificate. High malaria risk all year: preventive medicine. Waves of cholera. Private clinics in Douala and Yaoundé, which ask for cash before treatment."
+  },
+  "sicurezza": {
+   "it": "Rapine sui taxi condivisi: chiamarne uno di fiducia e pagare il «dépôt», cioè la corsa privata. Niente autobus notturni né strade fuori città con il buio. Il lunedì nelle regioni anglofone tutto chiude per protesta. Mare forte a Kribi.",
+   "en": "Robbery in shared taxis: call a trusted one and pay the \"dépôt\", meaning a private ride. No night buses or roads outside town after dark. On Mondays everything closes in protest in the English-speaking regions. Rough sea at Kribi."
+  },
+  "emergenze": {
+   "it": "Ambulanza 112, vigili del fuoco 119, polizia 117.",
+   "en": "Ambulance 112, fire brigade 119, police 117."
+  },
+  "internet": {
+   "it": "SIM MTN o Orange con passaporto, buona nelle città. Niente roaming europeo.",
+   "en": "MTN or Orange SIM with your passport, good in towns. No EU roaming."
+  },
+  "acquisti": {
+   "it": "Bronzi e perle di Foumban, tessuto ndop, cacao. Franchi CFA in contanti e in piccoli tagli. Per maschere e statue farsi dare la ricevuta e chiedere il permesso di esportazione.",
+   "en": "Foumban bronzes and beads, ndop cloth, cocoa. CFA francs in cash and small notes. For masks and statues get a receipt and ask for an export permit."
+  }
+ },
+ "CF": {
+  "avviso": {
+   "it": "Viaggio sconsigliato in tutto il paese, per gruppi armati, rapine e rapimenti. Nella capitale Bangui solo per motivi indispensabili, evitando il quartiere PK5.",
+   "en": "Travel is advised against in the whole country, because of armed groups, robbery and kidnapping. The capital Bangui is for essential travel only, avoiding the PK5 district."
+  },
+  "usanze": {
+   "it": "Saluti con stretta di mano, a volte con uno schiocco finale delle dita. Con i pigmei aka della foresta si va solo con una guida e si concorda prima il compenso per il villaggio.",
+   "en": "Greetings with a handshake, sometimes ending with a finger snap. Visit the Aka people of the forest only with a guide, and agree the village fee beforehand."
+  },
+  "divieti": {
+   "it": "Senza un documento o una copia autenticata si finisce in stazione di polizia. Niente foto a militari ed edifici pubblici, né a bambini di strada o persone con disabilità: possono sequestrare la macchina. Diamanti solo da agenti autorizzati. Droga: carcere lungo.",
+   "en": "Without ID or a certified copy you end up at the police station. No photos of the military or public buildings, nor of street children or people with disabilities: they may seize your camera. Diamonds only from authorised agents. Drugs: long prison terms."
+  },
+  "acqua": {
+   "it": "Solo in bottiglia, anche per lavarsi i denti.",
+   "en": "Only bottled, also for brushing teeth."
+  },
+  "salute": {
+   "it": "Febbre gialla: vaccino e certificato. Malaria in tutto il paese: profilassi. Meningite e vaiolo delle scimmie presenti. Quasi nessun ospedale funzionante: polizza con evacuazione e farmacia completa.",
+   "en": "Yellow fever: vaccine and certificate. Malaria in the whole country: preventive medicine. Meningitis and mpox are present. Almost no working hospitals: a policy with evacuation and a full medical kit."
+  },
+  "sicurezza": {
+   "it": "A Dzanga-Sangha si arriva con piccoli aerei o dal fiume, sempre con l'operatore del parco, dopo aver verificato la situazione. Strade sterrate impraticabili da maggio a novembre. Non camminare mai da soli, neppure di giorno.",
+   "en": "Dzanga-Sangha is reached by small plane or river, always with the park operator and after checking the situation. Dirt roads are impassable from May to November. Never walk alone, not even by day."
+  },
+  "emergenze": {
+   "it": "117 per tutti, vigili del fuoco 118. Inaffidabili, e fuori Bangui di solito non arriva nessuno.",
+   "en": "117 for all, fire brigade 118. Unreliable, and outside Bangui help usually does not come."
+  },
+  "internet": {
+   "it": "SIM Orange o Telecel, copertura quasi solo a Bangui. Niente roaming europeo.",
+   "en": "Orange or Telecel SIM, coverage almost only in Bangui. No EU roaming."
+  },
+  "acquisti": {
+   "it": "Legno intagliato e quadri fatti con ali di farfalla, da evitare se di specie protette. Euro in contanti, più facili da cambiare dei dollari. Bancomat rarissimi, carte rifiutate anche in hotel.",
+   "en": "Carved wood and pictures made of butterfly wings, to be avoided if from protected species. Euros in cash, easier to change than dollars. ATMs are very rare, cards refused even in hotels."
+  }
+ },
+ "CD": {
+  "avviso": {
+   "it": "Sconsigliato tutto l'est, compresi Goma, Bukavu, i vulcani e i parchi dei gorilla: guerra con l'M23, gruppi armati ed ebola. Sconsigliati anche il confine con la Repubblica Centrafricana e la zona di Kwamouth. Prudenza a Kinshasa.",
+   "en": "The whole east is advised against, including Goma, Bukavu, the volcanoes and the gorilla parks: war with the M23, armed groups and Ebola. The border with the Central African Republic and the Kwamouth area are advised against too. Take care in Kinshasa."
+  },
+  "usanze": {
+   "it": "A Kinshasa musica ed eleganza sono una passione, con i «sapeurs». Saluti cordiali e lunghi. Chiedere sempre il permesso per le foto e concordare prima ogni compenso.",
+   "en": "In Kinshasa music and elegance are a passion, with the \"sapeurs\". Warm, long greetings. Always ask permission for photos and agree any payment first."
+  },
+  "divieti": {
+   "it": "Fotografare edifici pubblici, militari, frontiere, il fiume vicino ai porti può portare all'arresto. Niente abiti di stile militare. Rapporti tra persone dello stesso sesso non vietati, ma malvisti. Avorio, carne selvatica e minerali: reato senza permessi.",
+   "en": "Photographing public buildings, the military, borders or the river near ports can lead to arrest. No military-style clothes. Same-sex relations are not illegal, but frowned upon. Ivory, bushmeat and minerals: a crime without permits."
+  },
+  "acqua": {
+   "it": "Solo in bottiglia di marca, ben sigillata.",
+   "en": "Only branded bottles, well sealed."
+  },
+  "salute": {
+   "it": "Febbre gialla: vaccino e certificato. Epidemia di ebola in corso nell'est e casi di vaiolo delle scimmie: niente contatto con malati e animali. Malaria: profilassi. Per l'ambulanza si chiama direttamente una clinica privata.",
+   "en": "Yellow fever: vaccine and certificate. An Ebola outbreak is under way in the east, with mpox cases too: no contact with sick people or animals. Malaria: preventive medicine. For an ambulance call a private clinic directly."
+  },
+  "sicurezza": {
+   "it": "Finti poliziotti e sequestri lampo per prelevare ai bancomat: solo auto con autista, porte chiuse. Ai posti di blocco mostrare i documenti dal finestrino chiuso. Barche sul fiume sovraccariche. Piogge e alluvioni da settembre a maggio.",
+   "en": "Fake police and express kidnapping to withdraw cash at ATMs: only cars with a driver, doors locked. At roadblocks show documents through a closed window. River boats are overloaded. Rain and floods from September to May."
+  },
+  "emergenze": {
+   "it": "A Kinshasa vigili del fuoco 118, polizia 112. Nessun numero per le ambulanze.",
+   "en": "In Kinshasa fire brigade 118, police 112. No number for ambulances."
+  },
+  "internet": {
+   "it": "SIM Vodacom, Airtel o Orange con passaporto. Durante le proteste la rete può essere sospesa. Niente roaming europeo.",
+   "en": "Vodacom, Airtel or Orange SIM with your passport. The network can be suspended during protests. No EU roaming."
+  },
+  "acquisti": {
+   "it": "Tessuti kuba di rafia, quadri popolari di Kinshasa. Dollari in contanti, intatti e stampati dopo il 2001: anche un piccolo strappo li rende inutili. Carte solo nei grandi hotel.",
+   "en": "Kuba raffia cloth, popular paintings from Kinshasa. Dollars in cash, undamaged and printed after 2001: even a small tear makes them useless. Cards only in large hotels."
+  }
+ },
+ "VE": {
+  "avviso": {
+   "it": "Sconsigliati i confini con Colombia, Brasile e Guyana, lo stato di Amazonas e la zona mineraria di Bolívar, per gruppi armati e rapimenti. L'area di La Guaira è ancora colpita dal terremoto di giugno 2026. Nel resto del paese criminalità alta e situazione politica instabile.",
+   "en": "The borders with Colombia, Brazil and Guyana, Amazonas state and the mining area of Bolívar are advised against, because of armed groups and kidnapping. The La Guaira area is still affected by the June 2026 earthquake. Elsewhere crime is high and politics unstable."
+  },
+  "usanze": {
+   "it": "Allegri e diretti: un bacio sulla guancia tra conoscenti, il «tu» arriva subito. Non parlare di politica con sconosciuti. La puntualità è elastica.",
+   "en": "Cheerful and direct: a kiss on the cheek between acquaintances, informal from the start. Do not discuss politics with strangers. Punctuality is flexible."
+  },
+  "divieti": {
+   "it": "Droga: da 8 a 15 anni di carcere, mai portare pacchi di altri. Niente foto a militari, palazzo presidenziale e infrastrutture. Portare il documento o una copia: i controlli sono frequenti. Attenti a messaggi politici sul telefono.",
+   "en": "Drugs: from 8 to 15 years in prison, never carry packages for others. No photos of the military, presidential palace or infrastructure. Carry ID or a copy: checks are frequent. Beware of political messages on your phone."
+  },
+  "acqua": {
+   "it": "Solo in bottiglia; quella del rubinetto manca spesso.",
+   "en": "Only bottled; tap water is often cut off."
+  },
+  "salute": {
+   "it": "Ospedali pubblici senza farmaci, cliniche private a pagamento anticipato. Malaria a sud del fiume Orinoco, dengue ovunque. Febbre gialla: vaccino consigliato per la Gran Sabana, Canaima e il delta. Portare tutti i farmaci.",
+   "en": "Public hospitals lack medicines, private clinics want payment in advance. Malaria south of the Orinoco river, dengue everywhere. Yellow fever: vaccine advised for the Gran Sabana, Canaima and the delta. Bring all your medicines."
+  },
+  "sicurezza": {
+   "it": "La strada dell'aeroporto di Maiquetía è pericolosa di notte: arrivare di giorno con transfer verificato. A Caracas niente passeggiate con il buio, telefoni nascosti. Benzina, luce e acqua mancano a turno. Correnti forti sulle spiagge.",
+   "en": "The Maiquetía airport road is dangerous at night: arrive by day with a verified transfer. In Caracas no walks after dark, phones hidden. Petrol, power and water run short in turns. Strong currents on beaches."
+  },
+  "emergenze": {
+   "it": "911 per tutti i soccorsi, con tempi di arrivo lunghi.",
+   "en": "911 for all services, with long response times."
+  },
+  "internet": {
+   "it": "SIM Movistar o Digitel, spesso difficile per gli stranieri: comoda una eSIM. Vari siti e social bloccati a tratti. Niente roaming europeo.",
+   "en": "Movistar or Digitel SIM, often hard for foreigners to get: an eSIM is handy. Several sites and social networks are blocked at times. No EU roaming."
+  },
+  "acquisti": {
+   "it": "Cacao, rum, amache. Dollari in contanti di piccolo taglio, accettati quasi ovunque ma senza strappi: il resto è un problema. Carte straniere incerte. Mai cambiare per strada.",
+   "en": "Cocoa, rum, hammocks. Small dollar notes in cash, accepted almost everywhere but without tears: change is a problem. Foreign cards are unreliable. Never change money in the street."
+  }
+ },
+ "HT": {
+  "avviso": {
+   "it": "Viaggio sconsigliato in tutto il paese: bande armate controllano gran parte di Port-au-Prince e le strade principali, con rapimenti, sparatorie e aeroporti chiusi a tratti.",
+   "en": "Travel is advised against in the whole country: armed gangs control most of Port-au-Prince and the main roads, with kidnapping, shootings and airports closed at times."
+  },
+  "usanze": {
+   "it": "Ci si saluta sempre entrando in un luogo: «bonjou» al mattino, «bonswa» dal pomeriggio. Il vudù è una religione, non folclore: si assiste a una cerimonia solo su invito. Mai fotografare la povertà.",
+   "en": "Always greet people when entering a place: \"bonjou\" in the morning, \"bonswa\" from the afternoon. Vodou is a religion, not folklore: attend a ceremony only if invited. Never photograph poverty."
+  },
+  "divieti": {
+   "it": "Droga: pene severe e mesi di carcere prima del processo, in condizioni durissime. Portare sempre un documento e tenerne una copia a parte. Rapporti tra persone dello stesso sesso legali, ma con forte ostilità: discrezione.",
+   "en": "Drugs: severe penalties and months in prison before trial, in very harsh conditions. Always carry ID and keep a separate copy. Same-sex relations are legal, but hostility is strong: be discreet."
+  },
+  "acqua": {
+   "it": "Solo in bottiglia sigillata o trattata: il colera è tornato.",
+   "en": "Only sealed bottles or treated: cholera has returned."
+  },
+  "salute": {
+   "it": "Malaria in tutto il paese, dengue e colera. Molti ospedali della capitale sono chiusi: polizza con evacuazione, che però non sempre può partire.",
+   "en": "Malaria in the whole country, dengue and cholera. Many hospitals in the capital are closed: a policy with evacuation, which cannot always take off."
+  },
+  "sicurezza": {
+   "it": "Chi è già nel paese eviti strade fuori città, manifestazioni e spostamenti con il buio e tenga scorte di acqua e cibo. Non opporre resistenza a una rapina. Uragani da giugno a novembre, terremoti, frane. La frontiera con la Repubblica Dominicana chiude spesso.",
+   "en": "If you are already there, avoid roads outside town, demonstrations and travel after dark, and keep supplies of water and food. Do not resist a robbery. Hurricanes from June to November, earthquakes, landslides. The border with the Dominican Republic often closes."
+  },
+  "emergenze": {
+   "it": "Ambulanza 116, vigili del fuoco 115, polizia 122. Possono non riuscire ad arrivare.",
+   "en": "Ambulance 116, fire brigade 115, police 122. They may be unable to reach you."
+  },
+  "internet": {
+   "it": "SIM Digicel o Natcom con passaporto. Corrente scarsa: batteria di riserva. Niente roaming europeo.",
+   "en": "Digicel or Natcom SIM with your passport. Little power: bring a power bank. No EU roaming."
+  },
+  "acquisti": {
+   "it": "Quadri naïf, ferro battuto di Croix-des-Bouquets, rum. Gourde o dollari in contanti; prelevare solo dentro banche o hotel, mai per strada.",
+   "en": "Naïve paintings, Croix-des-Bouquets metalwork, rum. Gourdes or dollars in cash; withdraw only inside banks or hotels, never in the street."
+  }
+ },
+ "UA": {
+  "avviso": {
+   "it": "Guerra in corso: missili e droni possono colpire ovunque, Kyiv compresa. Viaggio sconsigliato in tutto il paese; solo per motivi indispensabili nelle regioni occidentali, come Leopoli e la Transcarpazia. Spazio aereo chiuso.",
+   "en": "A war is under way: missiles and drones can strike anywhere, Kyiv included. Travel is advised against in the whole country; the western regions, such as Lviv and Transcarpathia, are for essential travel only. The airspace is closed."
+  },
+  "usanze": {
+   "it": "Togliersi le scarpe in casa. Fiori sempre in numero dispari. Il russo può dare fastidio: meglio qualche parola in ucraino o l'inglese. Alle 9 del mattino molti si fermano per un minuto di silenzio.",
+   "en": "Take off your shoes indoors. Always give an odd number of flowers. Russian may upset people: better a few words of Ukrainian or English. At 9 in the morning many stop for a minute of silence."
+  },
+  "divieti": {
+   "it": "Vige la legge marziale, con coprifuoco notturno. Vietato fotografare militari, posti di blocco e luoghi colpiti. Alcol e fumo vietati nei luoghi pubblici, mezzi e parchi compresi. Droga: pene severe. Passaporto sempre con sé.",
+   "en": "Martial law is in force, with a night curfew. Photographing the military, checkpoints and strike sites is illegal. Alcohol and smoking are banned in public places, transport and parks included. Drugs: severe penalties. Always carry your passport."
+  },
+  "acqua": {
+   "it": "Meglio in bottiglia; tenere una scorta per i blackout.",
+   "en": "Better bottled; keep a supply for power cuts."
+  },
+  "salute": {
+   "it": "Ospedali funzionanti ma sotto pressione. Farmacie fornite nelle città dell'ovest. Serve una polizza che copra espressamente i rischi di guerra.",
+   "en": "Hospitals work but are under pressure. Pharmacies are well stocked in western cities. You need a policy that expressly covers war risks."
+  },
+  "sicurezza": {
+   "it": "Scaricare l'app degli allarmi aerei e sapere dove si trova il rifugio più vicino. All'allarme scendere subito, lontano dalle finestre. Non toccare oggetti sospetti: ordigni e mine. Si entra solo via terra da Polonia, Slovacchia, Ungheria, Romania e Moldavia, con lunghe code.",
+   "en": "Download the air raid app and know where the nearest shelter is. When the alarm sounds go down at once, away from windows. Do not touch suspicious objects: unexploded weapons and mines. Entry is only by land from Poland, Slovakia, Hungary, Romania and Moldova, with long queues."
+  },
+  "emergenze": {
+   "it": "Ambulanza 103, vigili del fuoco e ordigni 101, polizia 102.",
+   "en": "Ambulance 103, fire brigade and unexploded weapons 101, police 102."
+  },
+  "internet": {
+   "it": "SIM Kyivstar, Vodafone o lifecell; buona rete quando c'è corrente. Batteria grande. Per il roaming chiedere al proprio operatore.",
+   "en": "Kyivstar, Vodafone or lifecell SIM; a good network when there is power. Large power bank. Ask your operator about roaming."
+  },
+  "acquisti": {
+   "it": "Camicie ricamate vyshyvanka, ceramiche, miele. Carte diffuse, ma con i blackout servono grivnie in contanti. Cambiare solo agli sportelli ufficiali e tenere la ricevuta.",
+   "en": "Embroidered vyshyvanka shirts, ceramics, honey. Cards are widely used, but during power cuts you need hryvnia in cash. Change only at official desks and keep the receipt."
+  }
+ },
+ "BY": {
+  "avviso": {
+   "it": "Viaggio sconsigliato in tutto il paese: rischio di arresto arbitrario, anche per un vecchio messaggio sui social, e vicinanza alla guerra in Ucraina. Frontiere e voli possono fermarsi senza preavviso.",
+   "en": "Travel is advised against in the whole country: risk of arbitrary arrest, even for an old social media post, and closeness to the war in Ukraine. Borders and flights can stop without warning."
+  },
+  "usanze": {
+   "it": "Persone riservate ma gentili. Togliersi le scarpe entrando in casa, portare un piccolo dono. In pubblico si parla piano. Mai discutere di governo, proteste o guerra.",
+   "en": "Reserved but kind people. Take off your shoes when entering a home, bring a small gift. People speak quietly in public. Never discuss the government, protests or the war."
+  },
+  "divieti": {
+   "it": "La polizia può chiedere di sbloccare il telefono: chi ha condiviso certi media indipendenti commette reato. Niente foto a militari, polizia ed edifici pubblici. Droga: fino a 5 anni anche per poco, fino a 25 per il traffico. Attraversare fuori dalle strisce: multa.",
+   "en": "The police can ask you to unlock your phone: having shared certain independent media is a crime. No photos of the military, police or public buildings. Drugs: up to 5 years even for small amounts, up to 25 for trafficking. Jaywalking: a fine."
+  },
+  "acqua": {
+   "it": "Potabile ma dal sapore forte: molti usano quella in bottiglia.",
+   "en": "Drinkable but strong-tasting: many use bottled water."
+  },
+  "salute": {
+   "it": "Assicurazione sanitaria obbligatoria per entrare. Zecche nei boschi da aprile a ottobre. Nel sud-est restano zone contaminate da Chernobyl: niente funghi e bacche raccolti lì.",
+   "en": "Health insurance is compulsory to enter. Ticks in forests from April to October. Areas contaminated by Chernobyl remain in the south-east: no mushrooms or berries picked there."
+  },
+  "sicurezza": {
+   "it": "Criminalità bassa, controlli alti: nella metropolitana di Minsk le borse passano allo scanner e rifiutare porta all'arresto. Chi ha anche il passaporto bielorusso non riceve aiuto dal consolato italiano. Tolleranza zero sull'alcol alla guida.",
+   "en": "Low crime, many checks: in the Minsk metro bags go through scanners and refusing leads to arrest. Those who also hold a Belarusian passport get no help from the Italian consulate. Zero tolerance for drink-driving."
+  },
+  "emergenze": {
+   "it": "Ambulanza 103, vigili del fuoco 101, polizia 102.",
+   "en": "Ambulance 103, fire brigade 101, police 102."
+  },
+  "internet": {
+   "it": "SIM A1 o MTS con passaporto. Molti siti bloccati. Niente roaming europeo.",
+   "en": "A1 or MTS SIM with your passport. Many sites are blocked. No EU roaming."
+  },
+  "acquisti": {
+   "it": "Lino, paglia intrecciata, vodka alle erbe. Le carte straniere spesso non vanno: euro o dollari da cambiare solo in banca. I rubli bielorussi non si cambiano fuori dal paese.",
+   "en": "Linen, woven straw, herbal vodka. Foreign cards often fail: bring euros or dollars and change them only at a bank. Belarusian roubles cannot be exchanged abroad."
+  }
+ },
+ "RU": {
+  "avviso": {
+   "it": "Viaggio sconsigliato in tutto il paese: attacchi di droni, chiusure improvvise degli aeroporti, rischio di arresto arbitrario e, per chi ha anche la cittadinanza russa, di arruolamento. Aiuto consolare limitato.",
+   "en": "Travel is advised against in the whole country: drone attacks, sudden airport closures, risk of arbitrary arrest and, for those who also hold Russian citizenship, of conscription. Limited consular help."
+  },
+  "usanze": {
+   "it": "All'inizio poco sorriso, poi grande ospitalità. Scarpe tolte in casa, fiori in numero dispari, brindisi guardandosi negli occhi. Nelle chiese ortodosse capo coperto per le donne e scoperto per gli uomini. Evitare di parlare della guerra.",
+   "en": "Few smiles at first, then great hospitality. Shoes off indoors, an odd number of flowers, toasts looking into each other's eyes. In Orthodox churches women cover their heads and men uncover them. Avoid talking about the war."
+  },
+  "divieti": {
+   "it": "Criticare l'esercito o la guerra, anche online, porta al carcere. Simboli arcobaleno e «propaganda» LGBT: multe, arresto fino a 15 giorni, espulsione. Droga: carcere lungo anche per poca cannabis, anche in transito. Passaporto originale sempre con sé, le copie non valgono.",
+   "en": "Criticising the army or the war, even online, leads to prison. Rainbow symbols and LGBT \"propaganda\": fines, up to 15 days in jail, expulsion. Drugs: long prison terms even for a little cannabis, even in transit. Always carry your original passport, copies are not valid."
+  },
+  "acqua": {
+   "it": "Meglio in bottiglia, soprattutto a San Pietroburgo.",
+   "en": "Better bottled, especially in Saint Petersburg."
+  },
+  "salute": {
+   "it": "Assicurazione sanitaria chiesta per il visto. Cliniche private care a Mosca e San Pietroburgo. Zecche nei boschi da aprile. Alcolici solo in negozi seri: casi di metanolo.",
+   "en": "Health insurance is requested for the visa. Expensive private clinics in Moscow and Saint Petersburg. Ticks in forests from April. Buy alcohol only in reputable shops: there are methanol cases."
+  },
+  "sicurezza": {
+   "it": "Tenere il telefono pulito da contenuti politici: viene controllato alla frontiera. Voli dirottati o cancellati per i droni: margine ampio. Niente foto ad aeroporti e siti militari. Solo taxi da app; attenti a bevande drogate e finti poliziotti.",
+   "en": "Keep your phone free of political content: it is checked at the border. Flights are diverted or cancelled because of drones: leave plenty of time. No photos of airports or military sites. Only app taxis; beware of spiked drinks and fake police."
+  },
+  "emergenze": {
+   "it": "112 per tutti i soccorsi.",
+   "en": "112 for all emergency services."
+  },
+  "internet": {
+   "it": "Una SIM locale chiede dati biometrici e fino a 2 settimane di attesa. Quelle straniere possono restare senza internet. Facebook, Instagram e X bloccati. Niente roaming europeo.",
+   "en": "A local SIM requires biometric data and up to 2 weeks of waiting. Foreign ones may have no internet. Facebook, Instagram and X are blocked. No EU roaming."
+  },
+  "acquisti": {
+   "it": "Matrioske, scialli di Pavlovskij Posad, tè. Le carte Visa e Mastercard emesse all'estero non funzionano: tutto in contanti, da cambiare in banca. Icone e oggetti di oltre 50 anni solo con permesso.",
+   "en": "Matryoshka dolls, Pavlovsky Posad shawls, tea. Visa and Mastercard cards issued abroad do not work: everything in cash, changed at a bank. Icons and objects over 50 years old only with a permit."
+  }
+ },
+ "DJ": {
+  "avviso": {
+   "it": "Sconsigliata la zona lungo il confine con l'Eritrea: può riaccendersi il conflitto e il terreno è minato. Il resto del paese è fuori da questa zona, con la normale prudenza.",
+   "en": "The area along the border with Eritrea is advised against: the conflict can flare up again and the ground is mined. The rest of the country is outside this area, with normal caution."
+  },
+  "valigia": {
+   "it": "Abiti leggeri ma coprenti, cappello, crema alta protezione, scarpe robuste per il sale del lago Assal, scarpe da scoglio, maschera, sandali, foulard, torcia per le notti nel deserto.",
+   "en": "Light but modest clothes, a hat, high-protection sunscreen, sturdy shoes for the salt of Lake Assal, reef shoes, a mask, sandals, a scarf, a torch for desert nights."
+  },
+  "usanze": {
+   "it": "Paese musulmano tollerante: pantaloncini solo in spiaggia e in hotel. Nel pomeriggio molti uomini masticano il khat e la città rallenta. Mano destra per mangiare e salutare. Nel Ramadan non mangiare per strada di giorno.",
+   "en": "A tolerant Muslim country: shorts only at the beach and in hotels. In the afternoon many men chew khat and the city slows down. Right hand to eat and greet. During Ramadan do not eat in the street by day."
+  },
+  "divieti": {
+   "it": "Ubriachezza in pubblico: fino a 2 anni di carcere. Vietato fotografare porti, aeroporti, ponti, basi militari ed edifici pubblici. Il khat non si porta fuori dal paese. Coralli e conchiglie restano in mare.",
+   "en": "Being drunk in public: up to 2 years in prison. Photographing ports, airports, bridges, military bases and public buildings is illegal. Khat cannot be taken out of the country. Corals and shells stay in the sea."
+  },
+  "acqua": {
+   "it": "Solo in bottiglia o bollita. In escursione almeno 4 litri a testa al giorno.",
+   "en": "Only bottled or boiled. On trips at least 4 litres each per day."
+  },
+  "salute": {
+   "it": "Malaria e dengue, soprattutto da ottobre a maggio: repellente e consiglio del centro vaccinale. Colpi di calore frequenti: da giugno a settembre si superano i 40 gradi. Cure limitate: polizza con rimpatrio.",
+   "en": "Malaria and dengue, mainly from October to May: repellent and advice from your travel clinic. Heatstroke is common: from June to September it goes over 40 degrees. Limited care: a policy with repatriation."
+  },
+  "sicurezza": {
+   "it": "Scippi e borseggi in città, banditi sulle strade isolate: fuori dalla capitale solo di giorno e con autista. Animali e auto senza fari di notte. Piene improvvise nei letti asciutti dei fiumi. Terrorismo possibile nei luoghi frequentati da stranieri.",
+   "en": "Bag-snatching and pickpocketing in town, bandits on isolated roads: outside the capital travel only by day and with a driver. Animals and cars without lights at night. Flash floods in dry river beds. Terrorism is possible in places used by foreigners."
+  },
+  "emergenze": {
+   "it": "Ambulanza 21 35 09 62 oppure 21 35 27 12, vigili del fuoco 18, polizia 17.",
+   "en": "Ambulance 21 35 09 62 or 21 35 27 12, fire brigade 18, police 17."
+  },
+  "internet": {
+   "it": "SIM Djibouti Telecom con passaporto, unico operatore. Rete buona in città, assente ai laghi. Niente roaming europeo.",
+   "en": "Djibouti Telecom SIM with your passport, the only operator. Good network in town, none at the lakes. No EU roaming."
+  },
+  "mance": {
+   "it": "Non obbligatorie: si arrotonda al ristorante; una somma a fine viaggio per autista e guida.",
+   "en": "Not compulsory: round up in restaurants; a sum at the end of the trip for driver and guide."
+  },
+  "acquisti": {
+   "it": "Cesti e stuoie afar, coltelli tradizionali da mettere in stiva, incenso. Franchi di Gibuti in contanti; i bancomat accettano soprattutto Visa. Paese caro: prevedere un budget alto.",
+   "en": "Afar baskets and mats, traditional knives to put in checked luggage, incense. Djibouti francs in cash; ATMs mostly accept Visa. An expensive country: plan a high budget."
+  },
+  "orari": {
+   "it": "Venerdì giorno di festa. Negozi chiusi nelle ore calde, dal primo pomeriggio fino alle 16 circa. Ai laghi Assal e Abbé si va all'alba o al tramonto. Squali balena da novembre a gennaio.",
+   "en": "Friday is the day off. Shops close in the hot hours, from early afternoon until about 16:00. Visit Lakes Assal and Abbé at sunrise or sunset. Whale sharks from November to January."
+  },
+  "bambini": {
+   "it": "Nuoto con gli squali balena solo per ragazzi che sanno nuotare bene. Tappe lunghe e caldo: meglio dai 10 anni e nei mesi freschi.",
+   "en": "Swimming with whale sharks is only for children who swim well. Long drives and heat: better from 10 years old and in the cool months."
+  },
+  "frasi": {
+   "it": "Lingue: francese, arabo, somalo e afar. Buongiorno: bonjour. In somalo grazie: mahadsanid. Pace a voi: salam aleikum.",
+   "en": "Languages: French, Arabic, Somali and Afar. Good morning: bonjour. Thank you in Somali: mahadsanid. Peace be with you: salam alaikum."
+  },
+  "prenotare": {
+   "it": "Barca per gli squali balena e campo al lago Abbé 2-4 mesi prima, con un operatore che rispetta le distanze dagli animali. Pochi hotel di buon livello: prenotare presto.",
+   "en": "Whale shark boat and Lake Abbé camp 2-4 months ahead, with an operator that keeps its distance from the animals. Few good hotels: book early."
+  },
+  "errori": {
+   "it": "Partire in piena estate. Andare ai laghi con un'auto normale e senza guida. Fotografare il porto dalla finestra dell'hotel.",
+   "en": "Going in midsummer. Driving to the lakes in an ordinary car without a guide. Photographing the port from the hotel window."
+  }
+ },
+ "GQ": {
+  "valigia": {
+   "it": "Impermeabile serio, scarponi, abiti leggeri a maniche lunghe, repellente, torcia frontale per le tartarughe, sacca impermeabile, copie dei documenti, farmaci. In città abiti curati.",
+   "en": "A serious rain jacket, boots, light long-sleeved clothes, repellent, a head torch for the turtles, a dry bag, copies of your documents, medicines. Smart clothes in town."
+  },
+  "usanze": {
+   "it": "Unico paese dell'Africa a sud del Sahara dove lo spagnolo è lingua ufficiale. Saluti formali, titoli e buona educazione aprono le porte. Non parlare di politica né del presidente.",
+   "en": "The only country in Africa south of the Sahara with Spanish as an official language. Formal greetings, titles and good manners open doors. Do not talk about politics or the president."
+  },
+  "divieti": {
+   "it": "Fotografare edifici del governo, militari, porti e aeroporti è reato. Documento sempre con sé: molti posti di blocco. Droga: pene severe. Tartarughe, uova e carne di scimmia protette. Rapporti tra persone dello stesso sesso legali ma malvisti.",
+   "en": "Photographing government buildings, the military, ports and airports is a crime. Always carry ID: there are many checkpoints. Drugs: severe penalties. Turtles, eggs and monkey meat are protected. Same-sex relations are legal but frowned upon."
+  },
+  "acqua": {
+   "it": "Solo in bottiglia sigillata, ghiaccio compreso.",
+   "en": "Only from sealed bottles, ice included."
+  },
+  "salute": {
+   "it": "Febbre gialla: vaccino, il certificato è tra i documenti del visto. Malaria forte tutto l'anno: profilassi. Buona clinica La Paz a Malabo; altrove poco: polizza con evacuazione in Europa.",
+   "en": "Yellow fever: vaccine, the certificate is among the visa documents. High malaria risk all year: preventive medicine. La Paz is a good clinic in Malabo; little elsewhere: a policy with evacuation to Europe."
+  },
+  "sicurezza": {
+   "it": "Rapine sui taxi, soprattutto di notte: usare l'auto dell'hotel e non salire se ci sono altri passeggeri. Ai posti di blocco restare calmi e mostrare i documenti; chiedere la ricevuta per ogni multa. Mare mosso a sud di Bioko.",
+   "en": "Robbery in taxis, mainly at night: use the hotel car and do not get in with other passengers. At checkpoints stay calm and show documents; ask for a receipt for any fine. Rough sea in southern Bioko."
+  },
+  "emergenze": {
+   "it": "Ambulanza 3101, polizia 666 404040 o 666 303030. Risposta incerta: tenere il numero dell'hotel e della clinica La Paz.",
+   "en": "Ambulance 3101, police 666 404040 or 666 303030. A response is uncertain: keep the numbers of your hotel and La Paz clinic."
+  },
+  "internet": {
+   "it": "SIM Getesa o Muni con passaporto; connessione cara e lenta, assente a Ureca. Niente roaming europeo.",
+   "en": "Getesa or Muni SIM with your passport; an expensive and slow connection, none in Ureca. No EU roaming."
+  },
+  "mance": {
+   "it": "Non attese, ma gradite nei ristoranti di livello e per le guide a fine escursione.",
+   "en": "Not expected, but welcome in better restaurants and for guides at the end of a trip."
+  },
+  "acquisti": {
+   "it": "Maschere fang nuove, cesti, cacao di Bioko. Franchi CFA in contanti: portare euro da cambiare, carte solo in pochi grandi hotel. Prezzi alti rispetto ai paesi vicini.",
+   "en": "New Fang masks, baskets, Bioko cocoa. CFA francs in cash: bring euros to change, cards only in a few large hotels. Prices are high compared with nearby countries."
+  },
+  "orari": {
+   "it": "Domenica quasi tutto chiuso, pausa lunga dopo pranzo. Su Bioko piove meno da dicembre a febbraio, che è anche la stagione delle tartarughe a Ureca.",
+   "en": "Almost everything closes on Sundays, with a long break after lunch. Bioko is drier from December to February, which is also turtle season in Ureca."
+  },
+  "bambini": {
+   "it": "Paese difficile con i piccoli: malaria, piogge e pochi servizi. Con ragazzi grandi, spiaggia di Arena Blanca e foresta vicino a Malabo.",
+   "en": "A difficult country with small children: malaria, rain and few services. With older children, Arena Blanca beach and the forest near Malabo."
+  },
+  "frasi": {
+   "it": "Si parla spagnolo. Buongiorno: buenos días. Grazie: gracias. Quanto costa?: ¿cuánto cuesta? In lingua fang ciao: mbolo.",
+   "en": "Spanish is spoken. Good morning: buenos días. Thank you: gracias. How much?: ¿cuánto cuesta? Hello in Fang: mbolo."
+  },
+  "prenotare": {
+   "it": "Visto elettronico, guida e auto con operatore locale 2-3 mesi prima. Per Ureca e il parco di Monte Alén chiedere all'operatore i permessi in vigore. Volo interno tra Malabo e Bata da riconfermare.",
+   "en": "E-visa, guide and car with a local operator 2-3 months ahead. For Ureca and Monte Alén park ask the operator which permits are in force. Reconfirm the domestic flight between Malabo and Bata."
+  },
+  "errori": {
+   "it": "Girare senza documenti. Tirare fuori il telefono davanti a palazzi pubblici. Contare sulle carte di credito.",
+   "en": "Going around without documents. Taking out your phone in front of public buildings. Relying on credit cards."
+  }
+ },
+ "CG": {
+  "avviso": {
+   "it": "Sconsigliata la fascia di 50 km lungo il confine con la Repubblica Centrafricana, nella regione della Likouala. Brazzaville, Pointe-Noire e il parco di Odzala sono fuori da questa zona.",
+   "en": "The 50 km strip along the border with the Central African Republic, in the Likouala region, is advised against. Brazzaville, Pointe-Noire and Odzala park are outside this area."
+  },
+  "valigia": {
+   "it": "Maniche e pantaloni lunghi in colori neutri, scarpe che si possono bagnare, calze alte, impermeabile, binocolo, repellente, mascherine per i gorilla, borsa morbida per i piccoli aerei.",
+   "en": "Long sleeves and trousers in neutral colours, shoes that can get wet, long socks, a rain jacket, binoculars, repellent, face masks for the gorillas, a soft bag for small planes."
+  },
+  "usanze": {
+   "it": "Stretta di mano a tutti quando si entra. A Brazzaville la «Sape» è l'arte di vestirsi bene: chiedere prima di fotografare i sapeurs, che di solito si aspettano un compenso.",
+   "en": "Shake hands with everyone when you enter. In Brazzaville the \"Sape\" is the art of dressing well: ask before photographing the sapeurs, who usually expect a tip."
+  },
+  "divieti": {
+   "it": "Niente foto a palazzi del governo, militari, porto e aeroporto. Portare copia a colori di passaporto e visto. Avorio, carne di animali selvatici e pappagalli: reato. Rapporti tra persone dello stesso sesso legali, ma poco accettati.",
+   "en": "No photos of government buildings, the military, the port or airport. Carry a colour copy of your passport and visa. Ivory, bushmeat and parrots: a crime. Same-sex relations are legal, but not widely accepted."
+  },
+  "acqua": {
+   "it": "Solo in bottiglia; nei lodge filtrata.",
+   "en": "Only bottled; filtered in the lodges."
+  },
+  "salute": {
+   "it": "Febbre gialla: vaccino e certificato obbligatorio. Malaria tutto l'anno: profilassi. Casi di vaiolo delle scimmie. Con febbre o raffreddore non si va dai gorilla. Cure limitate: polizza con evacuazione medica.",
+   "en": "Yellow fever: vaccine and compulsory certificate. Malaria all year: preventive medicine. Mpox cases. With a fever or cold you cannot visit the gorillas. Limited care: a policy with medical evacuation."
+  },
+  "sicurezza": {
+   "it": "Di sera solo in auto, rapine possibili a Brazzaville e Pointe-Noire. Posti di blocco frequenti: calma e documenti pronti. Nella regione del Pool informarsi prima. Strade sterrate da fuoristrada, soprattutto da novembre a maggio.",
+   "en": "In the evening only by car, robbery is possible in Brazzaville and Pointe-Noire. Frequent checkpoints: stay calm with documents ready. Check first for the Pool region. Dirt roads need a 4x4, especially from November to May."
+  },
+  "emergenze": {
+   "it": "Nessun numero unico. Polizia 06 665 4804, si parla francese. Chiedere all'hotel il numero di una clinica privata all'arrivo.",
+   "en": "No single number. Police 06 665 4804, French spoken. Ask your hotel for the number of a private clinic on arrival."
+  },
+  "internet": {
+   "it": "SIM MTN o Airtel con passaporto, buona nelle città. A Odzala quasi niente rete. Niente roaming europeo.",
+   "en": "MTN or Airtel SIM with your passport, good in towns. Almost no network in Odzala. No EU roaming."
+  },
+  "mance": {
+   "it": "Circa 5-10% nei ristoranti se il servizio non c'è. Nei lodge una mancia a fine soggiorno per guide, pisteur e personale.",
+   "en": "About 5-10% in restaurants if service is not included. In lodges a tip at the end of the stay for guides, trackers and staff."
+  },
+  "acquisti": {
+   "it": "Quadri della scuola di Poto-Poto, tessuti, maschere nuove. Franchi CFA in contanti; carte solo nei grandi hotel. Portare euro da cambiare.",
+   "en": "Paintings from the Poto-Poto school, cloth, new masks. CFA francs in cash; cards only in large hotels. Bring euros to change."
+  },
+  "orari": {
+   "it": "Domenica negozi chiusi. Traghetto per Kinshasa solo di giorno e non la domenica. Gorilla al mattino presto. Stagione più asciutta da giugno a settembre.",
+   "en": "Shops close on Sundays. The ferry to Kinshasa runs only by day and not on Sundays. Gorillas early in the morning. The drier season is June to September."
+  },
+  "bambini": {
+   "it": "Per vedere i gorilla serve un'età minima, di solito intorno ai 15 anni: chiedere al lodge. Viaggio adatto a famiglie con ragazzi grandi.",
+   "en": "There is a minimum age for seeing gorillas, usually around 15: ask the lodge. A trip for families with older children."
+  },
+  "frasi": {
+   "it": "Francese ufficiale, lingala e kituba per strada. Buongiorno: bonjour. In lingala ciao: mbote. Grazie: matondo.",
+   "en": "French is official, Lingala and Kituba are spoken in the street. Good morning: bonjour. Hello in Lingala: mbote. Thank you: matondo."
+  },
+  "prenotare": {
+   "it": "Lodge e permessi gorilla a Odzala 6-12 mesi prima: pochissimi posti e voli a date fisse. Visto da chiedere prima, con la conferma stampata della prenotazione.",
+   "en": "Odzala lodges and gorilla permits 6-12 months ahead: very few places and flights on fixed dates. Apply for the visa beforehand, with a printed booking confirmation."
+  },
+  "errori": {
+   "it": "Confondere i due Congo quando si comprano voli e visto. Prendere il volo di rientro lo stesso giorno di quello interno. Toccare o avvicinare i gorilla.",
+   "en": "Mixing up the two Congos when buying flights and visas. Taking your flight home on the same day as the domestic one. Touching or approaching gorillas."
+  }
+ },
+ "TV": {
+  "valigia": {
+   "it": "Abiti leggeri coprenti, pareo, maglia anti-sole, scarpe da scoglio, maschera, repellente, crema solare, tutti i farmaci, snack. Dollari australiani per l'intero viaggio.",
+   "en": "Light modest clothes, a wrap, a rash vest, reef shoes, a mask, repellent, sunscreen, all your medicines, snacks. Australian dollars for the whole trip."
+  },
+  "usanze": {
+   "it": "Comunità molto religiosa: la sera c'è un momento di preghiera e ci si ferma in silenzio. Nella maneapa ci si siede a gambe incrociate senza scarpe. Costume solo in acqua, poi pareo.",
+   "en": "A very religious community: there is an evening prayer time when you stop in silence. In the maneapa sit cross-legged without shoes. Swimwear only in the water, then a wrap."
+  },
+  "divieti": {
+   "it": "Rapporti tra uomini: fino a 14 anni di carcere. Droga: carcere. Su alcune isole esterne l'alcol è vietato. Nell'area protetta di Funafuti niente pesca né raccolta di conchiglie.",
+   "en": "Sex between men: up to 14 years in prison. Drugs: prison. Alcohol is banned on some outer islands. In the Funafuti Conservation Area no fishing or shell collecting."
+  },
+  "acqua": {
+   "it": "Acqua piovana da bollire, oppure in bottiglia; niente ghiaccio.",
+   "en": "Rainwater that must be boiled, or bottled; no ice."
+  },
+  "salute": {
+   "it": "Un solo ospedale, a Funafuti, e infermieri sulle altre isole. Casi seri evacuati alle Figi o in Australia: polizza con volo sanitario. Dengue: repellente anche di giorno. Farmaci da casa.",
+   "en": "A single hospital, on Funafuti, and nurses on the other islands. Serious cases go to Fiji or Australia: a policy with a medical flight. Dengue: repellent by day too. Bring your medicines."
+  },
+  "sicurezza": {
+   "it": "Criminalità quasi assente. Non fare il bagno nella laguna vicino all'abitato, inquinata: meglio gli isolotti dell'area protetta. Correnti nei passaggi della barriera. Cicloni da novembre a maggio. Scooter con casco e prudenza.",
+   "en": "Almost no crime. Do not swim in the lagoon near the settlement, as it is polluted: the islets of the conservation area are better. Currents in the reef passages. Cyclones from November to May. Ride scooters with a helmet and care."
+  },
+  "emergenze": {
+   "it": "Ambulanza 999, vigili del fuoco 000, polizia 911, ospedale +688 20749.",
+   "en": "Ambulance 999, fire brigade 000, police 911, hospital +688 20749."
+  },
+  "internet": {
+   "it": "SIM locale o wifi a pagamento a Funafuti, lento. Quasi nulla sulle altre isole. Niente roaming europeo.",
+   "en": "Local SIM or paid wifi on Funafuti, slow. Almost nothing on the other islands. No EU roaming."
+  },
+  "mance": {
+   "it": "Non si usano: meglio un grazie o un piccolo dono.",
+   "en": "Not customary: better a thank you or a small gift."
+  },
+  "acquisti": {
+   "it": "Collane di conchiglie vendute davanti all'aeroporto nei giorni di volo, ventagli intrecciati, francobolli famosi tra i collezionisti. Nessun bancomat e nessuna carta: solo dollari australiani in contanti.",
+   "en": "Shell necklaces sold outside the airport on flight days, woven fans, stamps famous among collectors. No ATMs and no cards: only Australian dollars in cash."
+  },
+  "orari": {
+   "it": "Domenica tutto chiuso, si va in chiesa. Al tramonto la pista dell'aeroporto diventa campo sportivo e passeggiata. Pochi voli a settimana dalle Figi.",
+   "en": "Everything closes on Sundays for church. At sunset the airport runway becomes a sports field and promenade. Few flights a week from Fiji."
+  },
+  "bambini": {
+   "it": "Isole tranquille e accoglienti, ma con poche cure, poco cibo fresco e niente giochi: adatte a ragazzi curiosi.",
+   "en": "Quiet, welcoming islands, but with little medical care, little fresh food and no entertainment: suited to curious older children."
+  },
+  "frasi": {
+   "it": "Ciao: talofa. Grazie: fakafetai. Arrivederci: tofa. L'inglese è molto diffuso.",
+   "en": "Hello: talofa. Thank you: fakafetai. Goodbye: tofa. English is widely spoken."
+  },
+  "prenotare": {
+   "it": "Volo da Suva o Nadi e pensione 3-4 mesi prima: le camere sono poche. Barca per l'area protetta tramite l'ufficio comunale, da chiedere all'arrivo.",
+   "en": "Flight from Suva or Nadi and guesthouse 3-4 months ahead: rooms are few. Boat to the conservation area through the island council office, to be requested on arrival."
+  },
+  "errori": {
+   "it": "Arrivare senza contanti. Fissare una coincidenza stretta: i voli saltano per il maltempo. Buttare plastica: sull'isola non c'è spazio per i rifiuti.",
+   "en": "Arriving without cash. Planning a tight connection: flights are cancelled in bad weather. Throwing away plastic: the island has no room for waste."
+  }
+ },
+ "NR": {
+  "valigia": {
+   "it": "Abiti leggeri, pareo da mettere sul costume, scarpe da scoglio, scarpe chiuse per i pinnacoli, cappello, repellente, farmaci, snack. Contanti per tutto il soggiorno.",
+   "en": "Light clothes, a wrap to wear over swimwear, reef shoes, closed shoes for the pinnacles, a hat, repellent, medicines, snacks. Cash for the whole stay."
+  },
+  "usanze": {
+   "it": "Isola piccola e cordiale, ci si saluta sempre. Paese cristiano: spalle e gambe coperte in chiesa e fuori dalla spiaggia. Chiedere prima di entrare in terreni privati, quasi tutta la terra appartiene a famiglie.",
+   "en": "A small, friendly island where everyone greets each other. A Christian country: shoulders and legs covered in church and away from the beach. Ask before entering private land, as almost all land belongs to families."
+  },
+  "divieti": {
+   "it": "Droga e materiale pornografico vietati. Non fotografare il centro per richiedenti asilo. Rapporti tra persone dello stesso sesso legali, ma le effusioni in pubblico possono offendere. Alla guida zero distrazioni e patente internazionale.",
+   "en": "Drugs and pornographic material are illegal. Do not photograph the asylum seekers' centre. Same-sex relations are legal, but affection in public may offend. When driving avoid distractions and carry an international licence."
+  },
+  "acqua": {
+   "it": "Solo in bottiglia: l'isola vive di acqua piovana e dissalata.",
+   "en": "Only bottled: the island lives on rainwater and desalinated water."
+  },
+  "salute": {
+   "it": "Strutture di base; i casi seri vanno in Australia con volo sanitario: polizza adeguata. Pochi farmaci: scorta con ricetta. Cani randagi: se mordono, subito dal medico. Dengue possibile.",
+   "en": "Basic facilities; serious cases go to Australia on a medical flight: a suitable policy. Few medicines: bring a supply with a prescription. Stray dogs: if bitten, see a doctor at once. Dengue is possible."
+  },
+  "sicurezza": {
+   "it": "Criminalità bassa. Non camminare al buio, per i cani randagi. Mare difficile: barriera e correnti forti, nuotare solo dove indicano gli abitanti, come il porticciolo di Anibare. Pinnacoli taglienti nella zona delle miniere. Piogge da novembre a maggio.",
+   "en": "Low crime. Do not walk in the dark, because of stray dogs. Difficult sea: reef and strong currents, swim only where locals advise, such as Anibare harbour. Sharp pinnacles in the mining area. Rain from November to May."
+  },
+  "emergenze": {
+   "it": "Polizia 110, ambulanza 111, vigili del fuoco 112.",
+   "en": "Police 110, ambulance 111, fire brigade 112."
+  },
+  "internet": {
+   "it": "SIM Digicel in vendita sull'isola, rete discreta sulla costa. Niente roaming europeo.",
+   "en": "Digicel SIM sold on the island, fair network along the coast. No EU roaming."
+  },
+  "mance": {
+   "it": "Non si usano e non si contratta sui prezzi.",
+   "en": "Not customary, and prices are not bargained."
+  },
+  "acquisti": {
+   "it": "Francobolli, magliette, artigianato in conchiglia e fibra. Dollari australiani in contanti: uno o due bancomat, spesso vuoti, e carte quasi mai accettate.",
+   "en": "Stamps, T-shirts, shell and fibre crafts. Australian dollars in cash: one or two ATMs, often empty, and cards almost never accepted."
+  },
+  "orari": {
+   "it": "Domenica quasi tutto fermo. Il giro dell'isola è di circa 19 km: basta mezza giornata. Voli 1-3 volte a settimana.",
+   "en": "Almost everything stops on Sundays. The road around the island is about 19 km: half a day is enough. Flights 1-3 times a week."
+  },
+  "bambini": {
+   "it": "Spiaggia di Anibare e giro dell'isola in auto; pochi servizi e mare da sorvegliare sempre.",
+   "en": "Anibare beach and a drive around the island; few services, and the sea always needs supervision."
+  },
+  "frasi": {
+   "it": "Benvenuto e ciao: ekamowir omo. Grazie: tubwa kor. Tutti parlano inglese.",
+   "en": "Welcome and hello: ekamowir omo. Thank you: tubwa kor. Everyone speaks English."
+  },
+  "prenotare": {
+   "it": "Visto con prenotazione dell'hotel e volo da Brisbane alcuni mesi prima: i posti si riempiono di personale governativo. Camera al Menen Hotel, Od'n Aiwo o Ewa Lodge. Auto a noleggio all'arrivo.",
+   "en": "Visa with a hotel booking and a flight from Brisbane a few months ahead: seats fill up with government staff. Rooms at the Menen Hotel, Od'n Aiwo or Ewa Lodge. Hire a car on arrival."
+  },
+  "errori": {
+   "it": "Contare sui bancomat. Prenotare voli in coincidenza lo stesso giorno. Aspettarsi un'isola da resort: qui si viene per la storia del fosfato e della guerra.",
+   "en": "Relying on ATMs. Booking connecting flights on the same day. Expecting a resort island: people come here for the history of phosphate and the war."
+  }
+ }
+}

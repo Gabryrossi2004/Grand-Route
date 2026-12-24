@@ -7,7 +7,7 @@ import type { CountrySheetContent } from "@/lib/countrySheetAi";
 import type { SheetPhoto } from "@/lib/countryPhotos";
 import { photoSrc } from "@/lib/photoSrc";
 import CountryGuideSections from "@/components/CountryGuideSections";
-import PracticalGuide from "@/components/PracticalGuide";
+import PracticalGuide, { SafetyWarning } from "@/components/PracticalGuide";
 import type { PracticalRow } from "@/data/practical";
 
 const FACTS = ["capital", "languages", "currency", "timezone", "flight", "bestPeriod", "climate", "plugs", "driving", "documents"] as const satisfies readonly (keyof CountrySheetContent["facts"])[];
@@ -35,6 +35,7 @@ export default function CountrySheetView({
   const t = useTexts(SHEET_TEXTS);
   return (
     <>
+    <SafetyWarning rows={practical} />
     <div className="grid gap-6 p-5 sm:p-6 lg:grid-cols-[340px_minmax(0,1fr)]">
       {/* scheda tecnica */}
       <section className="flex flex-col gap-5">

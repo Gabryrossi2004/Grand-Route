@@ -16,6 +16,7 @@ import photos from "@/data/countrySheets/photos.json";
 import { COUNTRY_GUIDES } from "@/data/countryGuides";
 import { SHEETS_EN } from "@/data/en/countrySheets";
 import { COUNTRY_GUIDES_EN } from "@/data/en/countryGuides";
+import { PHOTO_TITLES_EN } from "@/data/en/photoTitles";
 import type { CountrySheetContent } from "@/lib/countrySheetAi";
 import type { SheetPhoto } from "@/lib/countryPhotos";
 
@@ -50,6 +51,7 @@ export function librarySheet(code: string, lang: "it" | "en" = "it"): { content:
 }
 
 // Le didascalie delle foto sono i nomi dei luoghi: in inglese si usa il nome tradotto del luogo corrispondente
+// o, se la foto non ha un luogo nella scheda, quello scritto a mano in photoTitles.ts
 function photosIn(code: string): SheetPhoto[] {
   const list = PHOTOS[code] ?? [];
   const names = new Map<string, string>();
@@ -57,7 +59,7 @@ function photosIn(code: string): SheetPhoto[] {
     (it ?? []).forEach((p, i) => en?.[i]?.name && names.set(p.name, en[i].name));
   pair(SHEETS[code]?.places, SHEETS_EN[code]?.places);
   pair(COUNTRY_GUIDES[code]?.morePlaces, COUNTRY_GUIDES_EN[code]?.morePlaces);
-  return list.map((p) => (names.has(p.title) ? { ...p, title: names.get(p.title)! } : p));
+  return list.map((p) => ({ ...p, title: names.get(p.title) ?? PHOTO_TITLES_EN[p.title] ?? p.title }));
 }
 
 export const LIBRARY_CODES = Object.keys(SHEETS);

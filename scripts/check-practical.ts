@@ -1,5 +1,6 @@
 // Controlli sulla guida pratica dei paesi e sulle risposte di Zefiro senza AI: npx tsx scripts/check-practical.ts
 import { PRACTICAL, PRACTICAL_TOPICS } from "../src/data/practical";
+import { LIBRARY_CODES, librarySheet } from "../src/lib/countrySheetLibrary";
 import { answerAgencyQuestion, countryAnswer } from "../src/lib/mappamondoAnswer";
 import { answerFromCountries, answerFromTrip } from "../src/lib/zefiroLocal";
 import type { Trip } from "../src/lib/types";
@@ -11,6 +12,8 @@ const fail = (text: string) => {
 };
 
 // ── I testi ─────────────────────────────────────────────────────────────────
+// Un paese sconsigliato ha una scheda corta: l'avviso e solo gli argomenti che servono a decidere e a stare al sicuro
+const SHORT = ["avviso", "usanze", "divieti", "acqua", "salute", "sicurezza", "emergenze", "internet", "acquisti"];
 const seen = new Map<string, string>();
 for (const [code, sheet] of Object.entries(PRACTICAL)) {
   if (!/^[A-Z]{2}$/.test(code)) fail(`${code}: codice paese non valido`);
@@ -18,6 +21,7 @@ for (const [code, sheet] of Object.entries(PRACTICAL)) {
   for (const topic of PRACTICAL_TOPICS) {
     const text = sheet[topic];
     if (!text) {
+      if (sheet.avviso ? !SHORT.includes(topic) : topic === "avviso") continue;
       fail(`${code} ${topic}: manca`);
       continue;
     }
@@ -38,6 +42,13 @@ for (const [code, sheet] of Object.entries(PRACTICAL)) {
     const digits = (s: string) => [...new Set((s.match(/\d+/g) ?? []).filter((n) => n.length > 1))].sort().join(",");
     if (topic === "emergenze" && digits(text.it) !== digits(text.en)) fail(`${code} emergenze: numeri diversi tra italiano e inglese`);
   }
+}
+
+// ── Le didascalie delle foto nella versione inglese ──────────────────────────
+const ITALIAN = /(?<![\p{L}’'-])(il|lo|la|gli|di|del|della|dei|delle|dell|dall?|e|isola|isole|lago|monte|monti|spiaggia|città|costa|valle|castello|cascate|parco|vulcano|laguna|palazzo|ponte|torre|tempio|moschea)(?![\p{L}-])/iu;
+const PROPER = new Set(["Andorra la Vella", "Palazzo Pubblico", "La Paz", "Colonia del Sacramento", "San Juan del Sur", "Torres del Paine", "San Juan La Laguna", "Laguna Colorada", "Serra da Leba"]);
+for (const code of LIBRARY_CODES) {
+  for (const { title } of librarySheet(code, "en")?.photos ?? []) if (ITALIAN.test(title) && !PROPER.has(title)) fail(`${code} foto: didascalia rimasta in italiano «${title}»`);
 }
 
 // ── Le risposte ─────────────────────────────────────────────────────────────
@@ -75,6 +86,20 @@ has("due argomenti", ask("Che moneta c'è e si lasciano le mance?", "TH"), "Baht
 has("due paesi", ask("L'acqua del rubinetto si beve?", "KE", "TZ"), "Kenya:", "Tanzania:");
 has("inglese", answerFromCountries("Is tap water safe?", ["VN"], undefined, "en"), "Do not drink");
 has("inglese valigia", answerFromCountries("What should I pack?", ["JP"], undefined, "en"), "Pack light");
+
+// Un paese sconsigliato: l'avviso apre ogni risposta, una volta sola
+const occurrences = (text: string | null | undefined, part: string) => (text ?? "").split(part).length - 1;
+for (const [name, got] of [
+  ["avviso sicurezza", ask("È sicuro?", "SY")],
+  ["avviso cosa vedere", ask("Cosa vedere?", "SY")],
+  ["avviso luogo", ask("Cosa vedere a Damasco?", "SY")],
+  ["avviso barra", countryAnswer("Quando andare in Siria?")],
+  ["avviso barra emergenze", countryAnswer("Qual è il numero di emergenza in Siria?")],
+] as const) {
+  const n = occurrences(got, PRACTICAL.SY?.avviso?.it ?? "manca l'avviso della Siria");
+  if (n !== 1) fail(`${name}: avviso presente ${n} volte\n   avuto: ${got?.slice(0, 200)}`);
+}
+if (occurrences(ask("Che souvenir posso comprare?", "JO", "SY"), "Siria: ") !== 2) fail("avviso con due paesi: deve dire a quale paese si riferisce");
 
 // Un luogo preciso prima del paese intero
 has("città", ask("Cosa vedere a Kyoto?", "JP"), "Kyoto", "•");

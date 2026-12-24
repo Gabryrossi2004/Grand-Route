@@ -8,20 +8,28 @@ import gruppo5 from "./gruppo-5.json";
 import gruppo6 from "./gruppo-6.json";
 import gruppo7 from "./gruppo-7.json";
 import gruppo8 from "./gruppo-8.json";
+import gruppo9 from "./gruppo-9.json";
+import gruppo10 from "./gruppo-10.json";
 
+// «avviso» c'è solo per i paesi sconsigliati, del tutto o in parte: si legge prima di ogni altra cosa
 export const PRACTICAL_TOPICS = [
-  "valigia", "usanze", "divieti", "acqua", "salute", "sicurezza", "emergenze", "internet",
+  "avviso", "valigia", "usanze", "divieti", "acqua", "salute", "sicurezza", "emergenze", "internet",
   "mance", "acquisti", "orari", "bambini", "frasi", "prenotare", "errori",
 ] as const;
 export type PracticalTopic = (typeof PRACTICAL_TOPICS)[number];
 export type PracticalText = { it: string; en: string };
 export type PracticalSheet = Partial<Record<PracticalTopic, PracticalText>>;
 
-const FILES = [gruppo1, gruppo2, gruppo3, gruppo4, gruppo5, gruppo6, gruppo7, gruppo8] as unknown as Record<string, PracticalSheet>[];
+const FILES = [gruppo1, gruppo2, gruppo3, gruppo4, gruppo5, gruppo6, gruppo7, gruppo8, gruppo9, gruppo10] as unknown as Record<string, PracticalSheet>[];
 export const PRACTICAL = Object.assign({}, ...FILES) as Record<string, PracticalSheet>;
 
 export function practicalText(code: string, topic: PracticalTopic, lang: "it" | "en" = "it"): string | null {
   return PRACTICAL[code]?.[topic]?.[lang] ?? null;
+}
+
+// Avviso di sicurezza dei paesi sconsigliati, del tutto o in parte
+export function safetyWarning(code: string, lang: "it" | "en" = "it"): string | null {
+  return practicalText(code, "avviso", lang);
 }
 
 // Per la scheda paese: solo gli argomenti presenti, nell'ordine di lettura

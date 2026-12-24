@@ -572,10 +572,11 @@ export const sections: Section[] = [
             photos, practical information (documents, currency, time zone, plugs, flights from Italy), places to visit, getting
             around, typical dishes, experiences and recommended itineraries. For agents there’s more: the{" "}
             <strong>month-by-month calendar for each area</strong> of the country (excellent, good, not recommended) and advice
-            on what to sell to whom. Italy is divided into regions and areas, with its own itineraries. The most requested
-            countries also have a <strong>Practical guide</strong>: packing, customs, what’s not allowed, water, health, safety and
+            on what to sell to whom. Italy is divided into regions and areas, with its own itineraries. There is
+            also a <strong>Practical guide</strong>: packing, customs, what’s not allowed, water, health, safety and
             scams, emergency numbers, internet, tipping, shopping, opening hours, children, useful phrases, what to book ahead and
-            mistakes to avoid. Clients see it too, if you share the page.
+            mistakes to avoid. Countries advised against, in full or in part, open with a <strong>Safety warning</strong> and have
+            a shorter guide; the same warning opens Zefiro’s answers about that country. Clients see it too, if you share the page.
           </>
         ),
       },
