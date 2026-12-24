@@ -39,6 +39,15 @@ test("la scheda di un paese sconsigliato si apre con l'avviso di sicurezza", asy
   const [sopra, sotto] = await Promise.all([avviso.boundingBox(), page.getByRole("heading", { name: "Scheda tecnica" }).boundingBox()]);
   expect(sopra!.y).toBeLessThan(sotto!.y);
   await expect(page.getByRole("heading", { name: "Avviso di sicurezza" })).toHaveCount(1);
+  await expect(page.getByRole("heading", { name: "Zone sconsigliate" })).toHaveCount(0);
+});
+
+test("dove sono sconsigliate solo alcune zone la scheda si apre con il riquadro delle zone", async ({ page }) => {
+  await page.goto("/scheda/scheda-thailandia-di-prova");
+  const zone = page.getByRole("note").filter({ hasText: "Zone sconsigliate" });
+  await expect(zone).toContainText("Narathiwat");
+  await expect(page.getByRole("heading", { name: "Zone sconsigliate" })).toHaveCount(1);
+  await expect(page.getByRole("heading", { name: "Avviso di sicurezza" })).toHaveCount(0);
 });
 
 test.describe("cliente", () => {

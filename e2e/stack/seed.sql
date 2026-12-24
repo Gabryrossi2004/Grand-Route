@@ -25,4 +25,6 @@ insert into public.activities (trip_day_id,title,location,activity_order) select
 insert into public.sheet_shares (owner_id,country_code,token) values ('aaaaaaaa-0000-0000-0000-000000000001','JP','scheda-giappone-di-prova');
 -- e quella di un paese sconsigliato, con l'avviso in cima
 insert into public.sheet_shares (owner_id,country_code,token) values ('aaaaaaaa-0000-0000-0000-000000000001','SY','scheda-siria-di-prova');
+-- e quella di un paese con solo alcune zone sconsigliate
+insert into public.sheet_shares (owner_id,country_code,token) values ('aaaaaaaa-0000-0000-0000-000000000001','TH','scheda-thailandia-di-prova');
 notify pgrst,'reload schema';

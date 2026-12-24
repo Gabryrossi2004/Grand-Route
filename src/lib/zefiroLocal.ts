@@ -4,7 +4,7 @@
 // Le regole sono volutamente prudenti: meglio passare all'AI che rispondere a una domanda diversa.
 
 import { CHECK_OUT_DATE_KEY, labelIn } from "@/lib/activityTypes";
-import { practicalText, safetyWarning, type PracticalTopic } from "@/data/practical";
+import { PRACTICAL, practicalText, type PracticalTopic } from "@/data/practical";
 import { librarySheet } from "@/lib/countrySheetLibrary";
 import { localeFor, type Lang } from "@/lib/i18n";
 import { makeT, type TFn } from "@/lib/i18n/texts";
@@ -328,10 +328,31 @@ function countryPart(code: string, intent: string, lang: "it" | "en"): string | 
   return null;
 }
 
-// Paesi sconsigliati, del tutto o in parte: l'avviso apre qualunque risposta sul paese, anche «cosa vedere»
-export function withSafetyWarning(answer: string, codes: string[], lang: "it" | "en" = "it"): string {
+// Le zone sconsigliate si ricordano quando si chiede della sicurezza o si nomina uno di quei posti («Cosa vedere a Srinagar?»),
+// non a chi chiede la valigia per Phuket. I posti nominati come sicuri («Bangkok… sono fuori da queste zone») non contano.
+const SAFE_SENTENCE = /\b(fuori da quest|lontan[aei] da|outside (this|these) area|far from (this|these) area)/;
+// Parole con la maiuscola che da sole non dicono un posto, e nomi dei paesi («il confine con la Thailandia»)
+const NOT_A_ZONE = new Set("sconsigliata sconsigliate sconsigliati solo only most some central inland strip area islands accanto right north south southern western santa state province tutto everywhere resto rest parte part lake meta manda villa hill tracts norte elena santo gracias dios desert rwandan tunisian".split(" "));
+let countryWords: Set<string> | null = null;
+export function zoneNames(code: string): string[] {
+  countryWords ??= new Set(Object.keys(PRACTICAL).flatMap((c) => [regionName.of(c), regionNameEn.of(c)]).flatMap((n) => normalize(n ?? "").split(" ")));
+  const names = (["it", "en"] as const).flatMap((l) =>
+    (practicalText(code, "zone", l) ?? "")
+      .split(/(?<=\.)\s/)
+      .filter((s) => !SAFE_SENTENCE.test(s))
+      .flatMap((s) => [...s.matchAll(/(?<![\p{L}])\p{Lu}[\p{L}'-]{3,}/gu)].map((m) => normalize(m[0]))),
+  );
+  return [...new Set(names)].filter((n) => !NOT_A_ZONE.has(n) && !countryWords!.has(n));
+}
+function concernsZone(question: string, code: string): boolean {
+  const q = normalize(question);
+  return countryIntents(q).some((i) => i.id === "sicurezza") || zoneNames(code).some((n) => ` ${q} `.includes(` ${n} `));
+}
+
+// Paesi sconsigliati, tutti o in gran parte: l'avviso apre qualunque risposta sul paese, anche «cosa vedere»
+export function withSafetyWarning(answer: string, codes: string[], lang: "it" | "en", question: string): string {
   const warnings = codes.flatMap((c) => {
-    const text = safetyWarning(c, lang);
+    const text = practicalText(c, "avviso", lang) ?? (concernsZone(question, c) ? practicalText(c, "zone", lang) : null);
     if (!text || answer.includes(text)) return [];
     return [codes.length > 1 ? `${(lang === "en" ? regionNameEn : regionName).of(c) ?? c}: ${text}` : text];
   });
@@ -350,14 +371,14 @@ export function answerFromCountries(question: string, codes: string[], topics?: 
   if (allowed("consigli") && intents.every((i) => i.id === "vedere")) {
     for (const code of codes.slice(0, 4)) {
       const place = answerAboutPlace(question, [code], lang);
-      if (place) return withSafetyWarning(place.answer, [code], lang);
+      if (place) return withSafetyWarning(place.answer, [code], lang, question);
     }
   }
   if (intents.length === 0 || intents.some((i) => !allowed(i.topic))) return null;
   if (intents.length === 1 && intents[0].id === "clima") {
     for (const code of codes.slice(0, 4)) {
       const season = seasonOfPlace(question, [code], lang);
-      if (season) return withSafetyWarning(season, [code], lang);
+      if (season) return withSafetyWarning(season, [code], lang, question);
     }
   }
   const answers = intents.map((intent) => {
@@ -369,7 +390,7 @@ export function answerFromCountries(question: string, codes: string[], topics?: 
     return parts.map((p) => `${(lang === "en" ? regionNameEn : regionName).of(p.c) ?? p.c}: ${p.text}`).join("\n\n");
   });
   // se manca una delle due risposte, la domanda resterebbe a metà
-  return answers.every(Boolean) ? withSafetyWarning(answers.join("\n\n"), codes.slice(0, 3), lang) : null;
+  return answers.every(Boolean) ? withSafetyWarning(answers.join("\n\n"), codes.slice(0, 3), lang, question) : null;
 }
 
 // ── Domande frequenti dell'agenzia e risposte già date ──────────────────────

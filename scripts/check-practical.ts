@@ -18,10 +18,11 @@ const seen = new Map<string, string>();
 for (const [code, sheet] of Object.entries(PRACTICAL)) {
   if (!/^[A-Z]{2}$/.test(code)) fail(`${code}: codice paese non valido`);
   for (const key of Object.keys(sheet)) if (!(PRACTICAL_TOPICS as readonly string[]).includes(key)) fail(`${code}: argomento sconosciuto «${key}»`);
+  if (sheet.avviso && sheet.zone) fail(`${code}: avviso e zone insieme`);
   for (const topic of PRACTICAL_TOPICS) {
     const text = sheet[topic];
     if (!text) {
-      if (sheet.avviso ? !SHORT.includes(topic) : topic === "avviso") continue;
+      if (topic === "avviso" || topic === "zone" || (sheet.avviso && !SHORT.includes(topic))) continue;
       fail(`${code} ${topic}: manca`);
       continue;
     }
@@ -100,6 +101,23 @@ for (const [name, got] of [
   if (n !== 1) fail(`${name}: avviso presente ${n} volte\n   avuto: ${got?.slice(0, 200)}`);
 }
 if (occurrences(ask("Che souvenir posso comprare?", "JO", "SY"), "Siria: ") !== 2) fail("avviso con due paesi: deve dire a quale paese si riferisce");
+
+// Zone sconsigliate: solo a chi chiede della sicurezza o nomina uno di quei posti
+for (const [name, q, code, expected] of [
+  ["zone, sicurezza", "È sicuro viaggiare da soli?", "TH", 1],
+  ["zone, valigia", "Cosa metto in valigia?", "TH", 0],
+  ["zone, luogo sicuro", "Cosa vedere a Phuket?", "TH", 0],
+  ["zone, luogo sconsigliato", "Cosa vedere a Guayaquil?", "EC", 1],
+  ["zone, luogo sicuro nominato", "Cosa vedere a Petra?", "JO", 0],
+  ["zone, prima parola", "Cosa vedere a Manipur?", "IN", 1],
+  ["zone, paese vicino", "Cosa metto in valigia per Cambogia e Thailandia?", "TH", 0],
+  ["zone, inglese", "What to see in Acapulco?", "MX", 1],
+] as const) {
+  const lang = name.includes("inglese") ? "en" : "it";
+  const got = answerFromCountries(q, [code], undefined, lang) ?? answerAgencyQuestion(q, { faqs: [], memory: [] }, lang)?.answer;
+  if (!got) console.log(`  (nessuna risposta gratuita: ${name})`);
+  else if (occurrences(got, PRACTICAL[code].zone![lang]) !== expected) fail(`${name}: attese ${expected} zone\n   avuto: ${got.slice(0, 200)}`);
+}
 
 // Un luogo preciso prima del paese intero
 has("città", ask("Cosa vedere a Kyoto?", "JP"), "Kyoto", "•");

@@ -1102,7 +1102,7 @@
   }
  },
  "DJ": {
-  "avviso": {
+  "zone": {
    "it": "Sconsigliata la zona lungo il confine con l'Eritrea: può riaccendersi il conflitto e il terreno è minato. Il resto del paese è fuori da questa zona, con la normale prudenza.",
    "en": "The area along the border with Eritrea is advised against: the conflict can flare up again and the ground is mined. The rest of the country is outside this area, with normal caution."
   },
@@ -1230,7 +1230,7 @@
   }
  },
  "CG": {
-  "avviso": {
+  "zone": {
    "it": "Sconsigliata la fascia di 50 km lungo il confine con la Repubblica Centrafricana, nella regione della Likouala. Brazzaville, Pointe-Noire e il parco di Odzala sono fuori da questa zona.",
    "en": "The 50 km strip along the border with the Central African Republic, in the Likouala region, is advised against. Brazzaville, Pointe-Noire and Odzala park are outside this area."
   },

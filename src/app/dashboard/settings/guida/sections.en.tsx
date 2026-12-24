@@ -575,8 +575,9 @@ export const sections: Section[] = [
             on what to sell to whom. Italy is divided into regions and areas, with its own itineraries. There is
             also a <strong>Practical guide</strong>: packing, customs, what’s not allowed, water, health, safety and
             scams, emergency numbers, internet, tipping, shopping, opening hours, children, useful phrases, what to book ahead and
-            mistakes to avoid. Countries advised against, in full or in part, open with a <strong>Safety warning</strong> and have
-            a shorter guide; the same warning opens Zefiro’s answers about that country. Clients see it too, if you share the page.
+            mistakes to avoid. Countries advised against, entirely or for the most part, open with a red <strong>Safety warning</strong>,
+            which also opens Zefiro’s answers about that country. Where only some areas are advised against there’s a yellow box,{" "}
+            <strong>Areas to avoid</strong>: Zefiro mentions it when you ask about safety or about one of those places. Clients see it too, if you share the page.
           </>
         ),
       },
