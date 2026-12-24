@@ -52,6 +52,9 @@ test.describe("cliente già entrato", () => {
     await page.getByLabel("Approximate budget per person").selectOption({ label: "€1,500 – €3,000" });
     expect(await testiItaliani(page)).toEqual([]);
     // una meta aperta dall'esploratore arriva dal server, sempre in inglese
+    // sempre la stessa meta: a caso uscirebbero anche nomi spagnoli («Torres del Paine») scambiati per italiano.
+    // Le didascalie delle foto di tutti i paesi le controlla scripts/check-practical.ts
+    await page.evaluate(() => void (Math.random = () => 0));
     await page.getByRole("button", { name: /Surprise me/ }).click();
     await expect(page.getByRole("button", { name: /Back to destinations/ })).toBeVisible();
     expect(await testiItaliani(page)).toEqual([]);

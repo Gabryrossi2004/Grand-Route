@@ -1,5 +1,6 @@
 // Controlli sulla guida pratica dei paesi e sulle risposte di Zefiro senza AI: npx tsx scripts/check-practical.ts
 import { PRACTICAL, PRACTICAL_TOPICS } from "../src/data/practical";
+import { LIBRARY_CODES, librarySheet } from "../src/lib/countrySheetLibrary";
 import { answerAgencyQuestion, countryAnswer } from "../src/lib/mappamondoAnswer";
 import { answerFromCountries, answerFromTrip } from "../src/lib/zefiroLocal";
 import type { Trip } from "../src/lib/types";
@@ -41,6 +42,13 @@ for (const [code, sheet] of Object.entries(PRACTICAL)) {
     const digits = (s: string) => [...new Set((s.match(/\d+/g) ?? []).filter((n) => n.length > 1))].sort().join(",");
     if (topic === "emergenze" && digits(text.it) !== digits(text.en)) fail(`${code} emergenze: numeri diversi tra italiano e inglese`);
   }
+}
+
+// ── Le didascalie delle foto nella versione inglese ──────────────────────────
+const ITALIAN = /(?<![\p{L}’'-])(il|lo|la|gli|di|del|della|dei|delle|dell|dall?|e|isola|isole|lago|monte|monti|spiaggia|città|costa|valle|castello|cascate|parco|vulcano|laguna|palazzo|ponte|torre|tempio|moschea)(?![\p{L}-])/iu;
+const PROPER = new Set(["Andorra la Vella", "Palazzo Pubblico", "La Paz", "Colonia del Sacramento", "San Juan del Sur", "Torres del Paine", "San Juan La Laguna", "Laguna Colorada", "Serra da Leba"]);
+for (const code of LIBRARY_CODES) {
+  for (const { title } of librarySheet(code, "en")?.photos ?? []) if (ITALIAN.test(title) && !PROPER.has(title)) fail(`${code} foto: didascalia rimasta in italiano «${title}»`);
 }
 
 // ── Le risposte ─────────────────────────────────────────────────────────────
