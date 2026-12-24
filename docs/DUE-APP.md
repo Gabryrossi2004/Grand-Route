@@ -19,6 +19,7 @@ Le regole su «quale pagina appartiene a quale area» stanno **solo** in `src/li
 - I link per i clienti (viaggio condiviso «Copia link» e «Invia al cliente», scheda paese, accesso all'area clienti, conferma del viaggio) puntano al sito dei clienti.
 - Gli inviti nel team e alla registrazione dei professionisti puntano al sito dei professionisti.
 - Ogni sito ha il suo accesso (cookie separati): chi usa entrambe le aree accede su ciascuna.
+- Anche la lingua scelta è un cookie di ogni sito: la pagina iniziale la passa agli altri due con `?lang=` nell'indirizzo.
 - Ogni sito ha la sua app installabile (nome, icona, pagina di partenza) e le sue notifiche.
 - Gli indirizzi delle anteprime di Vercel (`…vercel.app`) e `localhost` non vengono smistati: tutto funziona come sito unico, utile per le prove.
 

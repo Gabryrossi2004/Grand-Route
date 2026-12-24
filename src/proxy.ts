@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { updateSession } from "@/lib/supabase/middleware";
 import { routeForHost } from "@/lib/areas";
+import { LANG_COOKIE, LANG_PARAM, normalizeLang } from "@/lib/i18n";
 
 // Si chiama "proxy" (da Next.js 16 in poi, prima si chiamava "middleware"):
 // è codice che gira prima di ogni pagina, usato qui per controllare il login.
@@ -11,6 +12,17 @@ export async function proxy(request: NextRequest) {
   const route = routeForHost(request.headers.get("host"), pathname, search);
 
   if (route.kind === "redirect") return NextResponse.redirect(route.url);
+
+  // ?lang=en o ?lang=it: la scelta si salva (un anno, come con il pulsante IT | EN) e si toglie dall'indirizzo,
+  // altrimenti vincerebbe su quella fatta dopo con il pulsante.
+  const lang = normalizeLang(request.nextUrl.searchParams.get(LANG_PARAM));
+  if (lang && request.method === "GET") {
+    const url = request.nextUrl.clone();
+    url.searchParams.delete(LANG_PARAM);
+    const res = NextResponse.redirect(url);
+    res.cookies.set(LANG_COOKIE, lang, { maxAge: 60 * 60 * 24 * 365, path: "/", sameSite: "lax" });
+    return res;
+  }
 
   if (route.kind === "rewrite") {
     const res = await updateSession(request, route.pathname);
