@@ -66,7 +66,10 @@ test("il cliente approva e il preventivo è confermato; lui non vede la fase", a
   const cliente = await paginaDi(browser, "cliente");
   await cliente.goto(`/client/trips/${PREVENTIVO}`);
   await cliente.getByRole("button", { name: /itinerario è pronto|approv/i }).first().click();
-  await salvando(cliente, () => cliente.getByRole("button", { name: "Approva l'itinerario" }).click());
+  // Aprendo la conversazione il sito segna anche i messaggi come letti, e quel salvataggio può partire per primo:
+  // si aspetta la conferma dell'approvazione, non un salvataggio qualunque
+  await cliente.getByRole("button", { name: "Approva l'itinerario" }).click();
+  await expect(cliente.getByText("Approvazione inviata ✓")).toBeVisible();
   expect(await cliente.content()).not.toMatch(/Fase del preventivo|trip_sales|lost_reason/);
 
   await agenzia.goto("/dashboard/preventivi");
