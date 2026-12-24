@@ -229,6 +229,8 @@ Da riproporre al termine di ogni passo. Ultimo aggiornamento: 23/12/2026. Il det
 - **Da fare dopo:** più ruoli (es. solo moderatore), registro delle azioni dell'amministratore, avviso per email a chi viene sospeso.
 
 ### F. Tecnica e velocità
+- **Database pronto per tante agenzie (24/12, migrazione 0110):** misurato con 200 agenzie, 8.000 viaggi e 144.000 attività finte (PGlite, tempi solo per confronto): pagamenti del mappamondo 238 → 6 ms, bacheca della community 35 → 3 ms, eliminare un viaggio 210 → 7 ms, eliminare un account 11.000 → 87 ms; le altre pagine erano già veloci e restano uguali. (1) Nelle regole di accesso `my_company()`, `auth.uid()` e simili si scrivono sempre `(select my_company())`: si calcolano una volta per richiesta; (2) pagamenti e documenti del cliente passano da `rls_client_trips()`; (3) un indice su ogni collegamento tra tabelle. I controlli del database diventano rossi se una migrazione nuova dimentica (1) o (3). Gli avvisi «multiple permissive policies» di Supabase rimasti sono voluti: due regole separate (agenzia / cliente) si leggono meglio e il costo misurato è trascurabile.
+- **Modulo charter (0088) mai eseguito sul database online:** scoperto il 24/12 confrontando online e repository (tutto il resto, fino alla 0108, coincide). Si può eseguire ora, seguito da `select public.mfa_apply_rule();`, prima della 0110: provato, il risultato è identico.
 - Velocità, fase 2: istantanea della Home, meno richieste al database, misure con Speed Insights.
 - ~~Pulizia periodica dei file di viaggi e attività eliminati~~ (fatta: 0096, 11/12); «Skew Protection» di Vercel Pro per aggiornamenti senza interruzioni.
 - Dettagli già noti: pulizia dei testi (sanitize-html) spostata sul server.

@@ -69,7 +69,7 @@ export default async function AgencyGlobePage() {
   const pending = rows.filter((r) => r.auto_countries === null).length;
 
   // Incassi: un viaggio è "saldato" quando ha incassi registrati e sono tutti pagati
-  const { data: payments } = await supabase.from("trip_payments").select("trip_id, amount, paid_date").eq("direction", "incasso").limit(20000);
+  const { data: payments } = await supabase.from("trip_payments").select("trip_id, amount, paid_date, trips!inner(owner_id)").eq("trips.owner_id", companyId).eq("direction", "incasso").limit(20000);
   const byTrip = new Map<string, { total: number; paid: number; open: number }>();
   for (const p of (payments ?? []) as { trip_id: string; amount: number | string; paid_date: string | null }[]) {
     const e = byTrip.get(p.trip_id) ?? { total: 0, paid: 0, open: 0 };
