@@ -8,3 +8,6 @@ export E2E_SITE_URL="http://localhost:$E2E_SITE_PORT"
 export NEXT_PUBLIC_SUPABASE_URL="http://127.0.0.1:$E2E_GATEWAY_PORT" NEXT_PUBLIC_SUPABASE_ANON_KEY="chiave-finta"
 export CLIENT_DATA_ENCRYPTION_KEY="solo-per-le-prove" CRON_SECRET="solo-per-le-prove"
 export NEXT_TELEMETRY_DISABLED=1
+# Riconferme ai fornitori: le email finiscono nel ponte (e2e/stack/gateway.cjs), non partono davvero
+export RESEND_API_URL="http://127.0.0.1:$E2E_GATEWAY_PORT/resend" RESEND_API_KEY="chiave-finta"
+export RECONFIRM_REPLY_DOMAIN="risposte.prova.example" RESEND_WEBHOOK_SECRET="whsec_c29sby1wZXItbGUtcHJvdmUtbG9jYWxp"

@@ -73,6 +73,13 @@ export default function PrivacyIt() {
             fornitori e schede paese personalizzate; l&apos;agenzia può modificarli ed eliminarli.
           </li>
           <li>
+            <strong>Riconferme ai fornitori:</strong> quando l&apos;agenzia manda una riconferma dal sito conserviamo
+            l&apos;indirizzo del fornitore, i servizi richiesti e il testo della sua risposta (non gli allegati), che
+            vede solo l&apos;agenzia e di cui riceve una copia per email. Un controllo automatico, senza intelligenza artificiale,
+            segna il servizio come riconfermato quando la risposta è una conferma chiara. Richieste e risposte si
+            cancellano dopo 12 mesi.
+          </li>
+          <li>
             <strong>Domande e idee sul funzionamento del sito:</strong> le domande che fai a Zefiro su come
             funziona Grand Route e le idee che ci mandi, con il tuo nome, la pagina da cui scrivi e la data. Le
             legge il team di Grand Route per risponderti e per capire cosa migliorare; la risposta ti arriva per
@@ -142,7 +149,8 @@ export default function PrivacyIt() {
           </li>
           <li>
             <strong>Resend</strong> — invio delle email transazionali (conferma registrazione,
-            recupero password).
+            recupero password) e, se l&apos;agenzia manda le riconferme dal sito, invio delle richieste ai suoi fornitori e
+            ricezione delle loro risposte.
           </li>
           <li>
             <strong>Anthropic</strong> — elaborazione delle richieste all&apos;assistente Zefiro (ad

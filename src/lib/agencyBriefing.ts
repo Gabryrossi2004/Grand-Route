@@ -66,6 +66,8 @@ export function buildBriefing(input: {
   clients: BriefingClient[];
   // riconferme ai fornitori ancora aperte per i prossimi giorni (scheda operativa)
   reconfirm?: { services: number; suppliers: number; label: string } | null;
+  // risposte dei fornitori alle riconferme ancora da leggere
+  supplierReplies?: number;
   lang?: BriefingLang;
 }): BriefingItem[] {
   const { today, trips, payments, clients } = input;
@@ -317,6 +319,18 @@ export function buildBriefing(input: {
       score: 95,
     });
   }
+
+  const replies = input.supplierReplies ?? 0;
+  if (replies > 0)
+    items.push({
+      id: "risposte-fornitori",
+      tone: "warn",
+      text: en
+        ? `${replies} ${replies === 1 ? "supplier reply" : "supplier replies"} to your reconfirmations to read: not a clear “confirmed”.`
+        : `${replies} ${replies === 1 ? "risposta di un fornitore" : "risposte dei fornitori"} alle riconferme da leggere: non ${replies === 1 ? "è un «confermato» chiaro" : "sono «confermato» chiari"}.`,
+      href: "/dashboard/operativo?riconferme=1",
+      score: 97,
+    });
 
   return items.sort((a, b) => b.score - a.score);
 }

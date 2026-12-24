@@ -145,7 +145,7 @@ export default async function DashboardLayout({
               </span>
             )}
             <span className="min-w-0 truncate font-[family-name:var(--font-display)] text-lg font-semibold tracking-wide sm:text-xl">
-              {profile?.agency_name || "Il mio gestionale viaggi"}
+              {profile?.agency_name || (lang === "en" ? "My travel dashboard" : "Il mio gestionale viaggi")}
             </span>
           </Link>
           <DashboardNav

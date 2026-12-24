@@ -29,6 +29,10 @@ insert into public.sheet_shares (owner_id,country_code,token) values ('aaaaaaaa-
 insert into public.sheet_shares (owner_id,country_code,token) values ('aaaaaaaa-0000-0000-0000-000000000001','TH','scheda-thailandia-di-prova');
 -- il link «presenta un amico» di un cliente
 update public.clients set referral_code='a1b2c3d4e5f6' where id='c1c1c1c1-0000-0000-0000-000000000001';
+-- servizi da riconfermare (seconda agenzia), in un giorno che nessun'altra prova guarda
+insert into public.ops_rows (id,owner_id,service_date,client,supplier,pax,service,meeting_time,status) values
+ ('0a0a0a0a-0000-4000-8000-000000000001','eeeeeeee-0000-0000-0000-000000000001','2027-03-10','Anna Bianchi','Transfer Oslo','2','Transfer aeroporto','08:30','confermato'),
+ ('0a0a0a0a-0000-4000-8000-000000000002','eeeeeeee-0000-0000-0000-000000000001','2027-03-10','Anna Bianchi','Guide Bergen','2','Visita guidata','10:00','confermato');
 -- lo stesso segreto dei lavori automatici che ha il sito (e2e/stack/env.sh)
 update public.app_secrets set value='solo-per-le-prove' where key='cron_secret';
 notify pgrst,'reload schema';
