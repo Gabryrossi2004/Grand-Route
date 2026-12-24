@@ -12,6 +12,7 @@ const ids = new Map(execFileSync("psql", ["-Atc", "select email, id from auth.us
 const users = new Map(Object.values(require("./users.json")).map((u) => [u.email, { ...u, id: ids.get(u.email), meta: {} }]));
 const refreshTokens = new Map();
 const errors = [];
+const recoveries = []; // email «Password dimenticata» che sarebbero partite (GET /__recoveries)
 
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
 const sign = (text) => crypto.createHmac("sha256", E2E_JWT_SECRET).update(text).digest("base64url");
@@ -54,6 +55,12 @@ function signUp({ email, password, data }) {
 
 function auth(path, query, body, req) {
   if (path === "/.well-known/jwks.json") return [200, { keys: [] }];
+  if (path === "/recover") {
+    // come Supabase: risponde uguale anche se l'indirizzo non c'è, e il modello sceglie la lingua da «mail_en» dell'account
+    const [en] = execFileSync("psql", ["-Atq", "-v", `email=${body.email}`, E2E_DB_URL], { input: "select coalesce(raw_user_meta_data ->> 'mail_en', 'false') from auth.users where email = :'email';", encoding: "utf8" }).split("\n");
+    if (en) recoveries.push({ email: body.email, lang: en === "true" ? "en" : "it" });
+    return [200, {}];
+  }
   if (path === "/signup") return [200, signUp(body)];
   if (path === "/token" && query.get("grant_type") === "password") {
     const u = users.get(body.email);
@@ -102,6 +109,7 @@ http
     try {
       if (req.method === "OPTIONS") return reply(200, {});
       if (url.pathname === "/__errors") return reply(200, errors);
+      if (url.pathname === "/__recoveries") return reply(200, recoveries);
       if (url.pathname.startsWith("/auth/v1/")) {
         const answer = auth(url.pathname.slice("/auth/v1".length), url.searchParams, raw.length ? JSON.parse(raw) : {}, req);
         if (answer) return reply(...answer);
