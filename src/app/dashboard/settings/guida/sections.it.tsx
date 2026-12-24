@@ -677,6 +677,19 @@ export const sections: Section[] = [
         ),
       },
       {
+        id: "cliente-inglese",
+        title: "Clienti che leggono in inglese",
+        body: (
+          <>
+            In alto nella sua area il cliente sceglie <strong>IT | EN</strong> (all&apos;inizio vale la lingua del suo telefono), e la scelta
+            resta sul suo account. Cambiano i testi del sito, le notifiche dei messaggi e le risposte di Zefiro.{" "}
+            <strong>L&apos;itinerario resta come l&apos;hai scritto tu</strong>: niente parte da solo e niente si paga. Se vuoi mandarglielo in
+            inglese, apri il viaggio e usa <strong>Altro → Traduci con Zefiro</strong>: crea una copia tradotta, da rileggere prima di
+            inviarla. Il link pubblico del viaggio, per ora, è solo in italiano.
+          </>
+        ),
+      },
+      {
         id: "mappe-cliente",
         title: "Google Maps e Google Earth nel programma",
         body: (

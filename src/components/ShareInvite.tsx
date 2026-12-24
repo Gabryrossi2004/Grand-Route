@@ -3,12 +3,15 @@
 import { useState } from "react";
 import { Copy, Share2 } from "lucide-react";
 import { shareLink } from "@/lib/nativeShare";
+import { useTexts } from "@/components/I18nProvider";
+import { SHARE_INVITE_TEXTS } from "@/app/client/client.texts";
 
 // Link personale «presenta un amico»: condivisione dal telefono o copia
 export default function ShareInvite({ code, agency }: { code: string; agency: string }) {
+  const t = useTexts(SHARE_INVITE_TEXTS);
   const [note, setNote] = useState<string | null>(null);
   const url = () => `${window.location.origin}/r/${code}`;
-  const text = `Ti consiglio ${agency} per il tuo prossimo viaggio: lascia qui i tuoi contatti e ti richiamano loro.`;
+  const text = t("message", { agency });
 
   async function share() {
     const res = await shareLink({ title: agency, text, url: url() });
@@ -17,7 +20,7 @@ export default function ShareInvite({ code, agency }: { code: string; agency: st
   async function copy() {
     try {
       await navigator.clipboard.writeText(`${text} ${url()}`);
-      setNote("Link copiato: incollalo su WhatsApp o dove preferisci.");
+      setNote(t("copied"));
     } catch {
       setNote(url());
     }
@@ -26,10 +29,10 @@ export default function ShareInvite({ code, agency }: { code: string; agency: st
     <div>
       <div className="flex flex-wrap gap-2">
         <button type="button" onClick={share} className="flex items-center gap-2 rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gr-primary-dark">
-          <Share2 size={15} /> Invita un amico
+          <Share2 size={15} /> {t("invite")}
         </button>
         <button type="button" onClick={copy} className="flex items-center gap-2 rounded-full border border-gr-line bg-white px-4 py-2 text-sm font-medium text-gr-primary hover:bg-gr-cream">
-          <Copy size={15} /> Copia il link
+          <Copy size={15} /> {t("copy")}
         </button>
       </div>
       {note && <p className="mt-2 break-all text-xs text-slate-600">{note}</p>}

@@ -1,15 +1,8 @@
 // «Che viaggio sogni?»: atmosfere delle mete di «Il tuo prossimo viaggio», per i filtri dell'esploratore.
 export type Mood = "mare" | "natura" | "cultura" | "avventura" | "citta" | "safari" | "nord";
 
-export const MOOD_LABELS: Record<Mood, string> = {
-  mare: "Mare e isole",
-  natura: "Natura",
-  cultura: "Arte e storia",
-  avventura: "Avventura",
-  citta: "Città",
-  safari: "Animali e safari",
-  nord: "Neve e aurore",
-};
+// Nell'ordine dei filtri; i nomi (nelle due lingue) sono in src/components/nextTrip.texts.ts
+export const MOODS: Mood[] = ["mare", "natura", "cultura", "avventura", "citta", "safari", "nord"];
 
 const m: Record<string, Mood> = { m: "mare", n: "natura", c: "cultura", a: "avventura", t: "citta", s: "safari", f: "nord" };
 const RAW: Record<string, string> = {

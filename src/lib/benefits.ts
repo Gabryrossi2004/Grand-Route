@@ -27,6 +27,16 @@ export function parseLevels(raw: unknown): LoyaltyLevel[] {
   return list.length ? list.sort((a, b) => a.min - b.min) : DEFAULT_LEVELS;
 }
 
+// Livelli da mostrare al cliente: i testi di partenza, se l'agenzia non li ha cambiati, escono nella sua lingua
+export function levelsIn(raw: unknown, lang: "it" | "en"): LoyaltyLevel[] {
+  const [from, to] = lang === "en" ? [DEFAULT_LEVELS, DEFAULT_LEVELS_EN] : [DEFAULT_LEVELS_EN, DEFAULT_LEVELS];
+  return parseLevels(raw).map((l) => {
+    const name = from.findIndex((d) => d.name === l.name);
+    const perks = from.findIndex((d) => d.perks === l.perks);
+    return { ...l, name: name >= 0 ? to[name].name : l.name, perks: perks >= 0 ? to[perks].perks : l.perks };
+  });
+}
+
 export function pointsFrom(paid: number, eurosPerPoint: number, bonus: number) {
   const rate = eurosPerPoint > 0 ? eurosPerPoint : 10;
   return Math.max(0, Math.floor((Number(paid) || 0) / rate) + (Number(bonus) || 0));

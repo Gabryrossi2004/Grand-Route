@@ -656,6 +656,19 @@ export const sections: Section[] = [
         ),
       },
       {
+        id: "cliente-inglese",
+        title: "Clients who read in English",
+        body: (
+          <>
+            At the top of their area your client chooses <strong>IT | EN</strong> (at first it follows their phone’s language), and the
+            choice stays on their account. The site’s texts, message notifications and Zefiro’s answers all change.{" "}
+            <strong>The itinerary stays as you wrote it</strong>: nothing starts by itself and nothing is charged. To send it in English,
+            open the trip and use <strong>More → Translate with Zefiro</strong>: it creates a translated copy for you to check before
+            sending. For now, the trip’s public link is in Italian only.
+          </>
+        ),
+      },
+      {
         id: "mappe-cliente",
         title: "Google Maps and Google Earth in the itinerary",
         body: (

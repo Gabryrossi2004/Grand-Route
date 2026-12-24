@@ -5,11 +5,13 @@ import { ClientSignOutForm, RegisterServiceWorker } from "@/components/ClientOff
 import LanguageSwitch from "@/components/LanguageSwitch";
 import { Gift, Globe2, IdCard, Luggage, UserRound } from "lucide-react";
 import MobileTabBar from "@/components/MobileTabBar";
-import { getT } from "@/lib/i18n/server";
+import { CLIENT_TEXTS } from "@/app/client/client.texts";
+import { getT, getTexts } from "@/lib/i18n/server";
 import { redirectIfSuspended } from "@/lib/suspension";
 
 export default async function ClientPortalLayout({ children }: { children: React.ReactNode }) {
   const { t } = await getT();
+  const { t: tc } = await getTexts(CLIENT_TEXTS);
   await redirectIfSuspended();
 
   return (
@@ -45,7 +47,7 @@ export default async function ClientPortalLayout({ children }: { children: React
               href="/client/mappamondo"
               className="rounded-full px-2.5 py-1.5 font-medium sm:px-3.5 text-gr-muted-2 transition hover:bg-gr-cream hover:text-gr-primary"
             >
-              Mappamondo
+              {tc("navGlobe")}
             </Link>
             <Link
               href="/client/documenti"
@@ -55,11 +57,11 @@ export default async function ClientPortalLayout({ children }: { children: React
             </Link>
             <Link
               href="/client/vantaggi"
-              aria-label="Vantaggi"
+              aria-label={tc("navBenefits")}
               className="flex items-center gap-1 rounded-full px-2.5 py-1.5 font-medium sm:px-3.5 text-gr-muted-2 transition hover:bg-gr-cream hover:text-gr-primary"
             >
               <Gift size={15} className="text-gr-accent-strong" />
-              <span className="hidden sm:inline">Vantaggi</span>
+              <span className="hidden sm:inline">{tc("navBenefits")}</span>
             </Link>
             <Link
               href="/client/account"
@@ -80,9 +82,9 @@ export default async function ClientPortalLayout({ children }: { children: React
         hideFrom="lg"
         items={[
           { href: "/client", label: t("portal.nav.trips"), icon: <Luggage size={19} />, exact: true, also: ["/client/trips", "/client/diario"] },
-          { href: "/client/mappamondo", label: "Mappamondo", icon: <Globe2 size={19} /> },
+          { href: "/client/mappamondo", label: tc("navGlobe"), icon: <Globe2 size={19} /> },
           { href: "/client/documenti", label: t("portal.nav.data"), icon: <IdCard size={19} /> },
-          { href: "/client/vantaggi", label: "Vantaggi", icon: <Gift size={19} /> },
+          { href: "/client/vantaggi", label: tc("navBenefits"), icon: <Gift size={19} /> },
           { href: "/client/account", label: t("portal.nav.account"), icon: <UserRound size={19} /> },
         ]}
       />
@@ -92,7 +94,7 @@ export default async function ClientPortalLayout({ children }: { children: React
         </div>
         {children}
         <p className="mt-10 text-center text-xs text-slate-400 print:hidden">
-          <Link href="/sicurezza" className="underline underline-offset-2 hover:text-gr-primary">Sicurezza dell&apos;account: verifica in due passaggi</Link>
+          <Link href="/sicurezza" className="underline underline-offset-2 hover:text-gr-primary">{tc("security")}</Link>
         </p>
       </main>
     </div>

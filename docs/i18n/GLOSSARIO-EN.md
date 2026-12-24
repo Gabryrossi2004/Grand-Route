@@ -1,4 +1,4 @@
-# Glossario italiano → inglese (gestionale dei professionisti e area viaggiatori)
+# Glossario italiano → inglese (gestionale dei professionisti, area viaggiatori e area clienti)
 
 Regole per tradurre Grand Route in un inglese **nativo**, non letterale. Ogni testo del gestionale ha le due
 lingue nello stesso file (`*.texts.ts` accanto al componente, vedi `src/lib/i18n/texts.ts`). Quando una parola

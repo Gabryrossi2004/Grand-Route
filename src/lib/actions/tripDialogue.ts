@@ -38,11 +38,12 @@ async function notifyOtherParty(
     if (targets.length === 0) return;
     const toAgency = targets[0].recipient_role !== "client";
     const url = toAgency ? `/dashboard/trips/${tripId}` : `/client/trips/${tripId}`;
-    // All'agenzia nella lingua del suo gestionale; ai clienti in italiano
+    // A ognuno nella lingua che ha scelto: l'agenzia nel gestionale, il cliente nella sua area
     let lang: "it" | "en" = "it";
-    if (toAgency && (typeof titleIn !== "string" || typeof bodyIn !== "string")) {
-      const trip = await tripForViewer<{ owner_id?: string }>(supabase, tripId, "owner_id");
-      lang = await langOf(supabase, (trip as { owner_id?: string } | null)?.owner_id);
+    if (typeof titleIn !== "string" || typeof bodyIn !== "string") {
+      const trip = await tripForViewer<{ owner_id?: string; client_id?: string | null }>(supabase, tripId, "owner_id, client_id");
+      const client = !toAgency && trip?.client_id ? (await supabase.from("clients").select("user_id").eq("id", trip.client_id).maybeSingle()).data : null;
+      lang = await langOf(supabase, toAgency ? trip?.owner_id : (client?.user_id as string | null | undefined));
     }
     const title = typeof titleIn === "string" ? titleIn : titleIn[lang];
     const body = typeof bodyIn === "string" ? bodyIn : bodyIn[lang];
@@ -139,7 +140,7 @@ export async function sendTripMessage(
   await notifyOtherParty(
     supabase,
     tripId,
-    who.role === "agency" ? "Nuovo messaggio dalla tua agenzia" : { it: "Nuovo messaggio da un cliente", en: "New message from a client" },
+    who.role === "agency" ? { it: "Nuovo messaggio dalla tua agenzia", en: "New message from your agency" } : { it: "Nuovo messaggio da un cliente", en: "New message from a client" },
     `${who.title}: ${text}`,
   );
   refresh(tripId);
@@ -229,7 +230,7 @@ export async function sendTripForApproval(tripId: string): Promise<Result> {
     kind: "sent_for_approval",
     body: "Ti ho inviato l'itinerario: guardalo con calma e poi approvalo, oppure chiedimi le modifiche.",
   });
-  await notifyOtherParty(supabase, tripId, "Il tuo itinerario è pronto", `Guarda "${who.title}" e dai la tua approvazione.`);
+  await notifyOtherParty(supabase, tripId, { it: "Il tuo itinerario è pronto", en: "Your itinerary is ready" }, { it: `Guarda "${who.title}" e dai la tua approvazione.`, en: `Take a look at “${who.title}” and give your approval.` });
   refresh(tripId);
   return { ok: true };
 }

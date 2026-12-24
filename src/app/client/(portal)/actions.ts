@@ -7,6 +7,7 @@ import { encryptField } from "@/lib/encryption";
 import { sendPushToTargets, type PushTarget } from "@/lib/webpush";
 import { langOf } from "@/lib/i18n/recipientLang";
 import { tripForViewer } from "@/lib/clientTrips";
+import { serverErr } from "@/lib/i18n/serverErrors";
 
 export async function clientSignOut() {
   const supabase = await createClient();
@@ -70,8 +71,8 @@ export async function requestQuote(title: string, message: string): Promise<{ ok
     p_title: String(title).slice(0, 200),
     p_message: String(message ?? "").slice(0, 600),
   });
-  if (error) return { ok: false, error: "Non è stato possibile inviare la richiesta: riprova più tardi o scrivi alla tua agenzia." };
-  if (data !== true) return { ok: false, error: "Hai già inviato questa richiesta di recente, o più di 3 richieste in una settimana: la tua agenzia ti risponderà presto." };
+  if (error) return { ok: false, error: await serverErr("Non è stato possibile inviare la richiesta: riprova più tardi o scrivi alla tua agenzia.") };
+  if (data !== true) return { ok: false, error: await serverErr("Hai già inviato questa richiesta di recente, o più di 3 richieste in una settimana: la tua agenzia ti risponderà presto.") };
   return { ok: true };
 }
 

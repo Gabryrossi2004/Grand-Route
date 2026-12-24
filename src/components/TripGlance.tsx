@@ -1,4 +1,5 @@
 import type { Trip } from "@/lib/types";
+import { countryNameIn } from "@/lib/geo/countryCodes";
 import { getT } from "@/lib/i18n/server";
 import { translate, type TKey, type Vars } from "@/lib/i18n";
 import {
@@ -80,7 +81,7 @@ export function TripGlanceView({
                     <p className="theme-heading-font text-base font-semibold">
                       {stop.place}
                       {stop.country && stops.length > 1 && stop.country !== previous?.country && (
-                        <span className="theme-muted ml-1.5 text-sm font-normal">· {stop.country}</span>
+                        <span className="theme-muted ml-1.5 text-sm font-normal">· {stop.countryCode && locale.startsWith("en") ? countryNameIn(stop.countryCode, "en") : stop.country}</span>
                       )}
                     </p>
                     <p className="theme-muted text-xs">{stopLabel(stop, t)}</p>

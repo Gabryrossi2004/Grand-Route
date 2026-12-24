@@ -4,10 +4,7 @@ import { loadTripDays } from "@/lib/tripDays";
 import { createClient } from "@/lib/supabase/server";
 import type { Activity, ActivityPhoto, Trip, TripDay } from "@/lib/types";
 import TripItineraryView from "@/components/TripItineraryView";
-import LanguageSwitch from "@/components/LanguageSwitch";
 import GetTheAppBanner from "@/components/GetTheAppBanner";
-import { getLang } from "@/lib/i18n/server";
-import { translateItineraryView } from "@/lib/tripTranslation";
 
 type ActivityWithPhotos = Activity & { activity_photos: ActivityPhoto[] };
 type DayWithActivities = TripDay & { activities: ActivityWithPhotos[] };
@@ -55,17 +52,12 @@ export default async function PublicTripPage({
     ),
   }));
 
-  // Pagina pubblica: si mostra la traduzione già salvata (la crea un cliente collegato al viaggio)
-  const view = await translateItineraryView(supabase, trip, orderedDays, await getLang());
-
   return (
     <>
-      <div className="fixed right-3 top-3 z-40 print:hidden">
-        <LanguageSwitch />
-      </div>
       <TripItineraryView
-        trip={view.trip}
-        days={view.days}
+        trip={trip}
+        days={orderedDays}
+        lang="it"
         showPdfButton
         agencyName={agency?.agency_name}
         logoUrl={agency?.logo_url}

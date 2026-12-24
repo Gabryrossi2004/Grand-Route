@@ -1,10 +1,15 @@
 import { CalendarClock, FileCheck2, Gift, Globe2, Headphones, LifeBuoy, ShieldCheck } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
-import { levelFor, parseLevels, pointsFrom } from "@/lib/benefits";
-import { flagOf, nameItOfCode } from "@/lib/geo/countryCodes";
+import { levelFor, levelsIn, pointsFrom } from "@/lib/benefits";
+import { countryNameIn, flagOf } from "@/lib/geo/countryCodes";
+import { CLIENT_TEXTS } from "@/app/client/client.texts";
+import { getTexts } from "@/lib/i18n/server";
+import type { TFn } from "@/lib/i18n/texts";
 import ShareInvite from "@/components/ShareInvite";
 
-export const metadata = { title: "I tuoi vantaggi" };
+export async function generateMetadata() {
+  return { title: (await getTexts(CLIENT_TEXTS)).t("benefitsTitle") };
+}
 
 type AgencyBenefits = {
   owner_id?: string;
@@ -23,16 +28,16 @@ type AgencyBenefits = {
   offers: { id: string; title: string; body: string | null; valid_until: string | null; kind?: string; country_code?: string | null; place?: string | null }[];
 };
 
-const dateIt = (iso: string) => new Date(`${iso.slice(0, 10)}T12:00:00`).toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
+const longDate = (iso: string, locale: string) => new Date(`${iso.slice(0, 10)}T12:00:00`).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" });
 
-function Included({ hasEmergency }: { hasEmergency: boolean }) {
+function Included({ hasEmergency, t }: { hasEmergency: boolean; t: TFn<typeof CLIENT_TEXTS> }) {
   const items = [
-    { icon: Headphones, title: "Una persona vera a cui scrivere", text: "Chatti con la tua agenzia prima, durante e dopo il viaggio: cambi, dubbi e imprevisti li gestisce lei." },
-    ...(hasEmergency ? [{ icon: LifeBuoy, title: "Numero per le emergenze", text: "Durante il viaggio hai un numero dedicato da chiamare in caso di problemi, con un tocco dall'app." }] : []),
-    { icon: FileCheck2, title: "Documenti sempre con te", text: "Biglietti, voucher e programma giorno per giorno, consultabili anche senza connessione." },
-    { icon: CalendarClock, title: "Avvisi e promemoria", text: "Ti ricordiamo documenti, pagamenti e partenza, così non devi pensarci tu." },
-    { icon: Globe2, title: "Mappamondo e diario dei ricordi", text: "I paesi visitati diventano d'oro e raccogli foto e note di ogni luogo." },
-    { icon: ShieldCheck, title: "Più tutele con il pacchetto turistico", text: "Se acquisti un pacchetto turistico, la legge ti garantisce assistenza se sei in difficoltà durante il viaggio e protezione in caso di fallimento dell'organizzatore." },
+    { icon: Headphones, title: t("incPerson"), text: t("incPersonText") },
+    ...(hasEmergency ? [{ icon: LifeBuoy, title: t("incEmergency"), text: t("incEmergencyText") }] : []),
+    { icon: FileCheck2, title: t("incDocs"), text: t("incDocsText") },
+    { icon: CalendarClock, title: t("incAlerts"), text: t("incAlertsText") },
+    { icon: Globe2, title: t("incGlobe"), text: t("incGlobeText") },
+    { icon: ShieldCheck, title: t("incPackage"), text: t("incPackageText") },
   ];
   return (
     <ul className="grid gap-3 sm:grid-cols-2">
@@ -52,6 +57,7 @@ function Included({ hasEmergency }: { hasEmergency: boolean }) {
 }
 
 export default async function ClientBenefitsPage() {
+  const { t, lang, locale } = await getTexts(CLIENT_TEXTS);
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("client_benefits");
   const agencies = error ? [] : ((data as AgencyBenefits[] | null) ?? []);
@@ -61,19 +67,19 @@ export default async function ClientBenefitsPage() {
   return (
     <div className="flex flex-col gap-8">
       <div>
-        <h1 className="text-3xl font-medium tracking-tight text-gr-primary">I tuoi vantaggi</h1>
-        <p className="mt-1 text-sm text-slate-600">Cosa hai in più viaggiando con la tua agenzia.</p>
+        <h1 className="text-3xl font-medium tracking-tight text-gr-primary">{t("benefitsTitle")}</h1>
+        <p className="mt-1 text-sm text-slate-600">{t("benefitsIntro")}</p>
       </div>
 
       {agencies.length === 0 && (
         <section>
-          <h2 className="mb-3 text-lg font-semibold text-gr-primary">Inclusi nel tuo viaggio</h2>
-          <Included hasEmergency={false} />
+          <h2 className="mb-3 text-lg font-semibold text-gr-primary">{t("included")}</h2>
+          <Included hasEmergency={false} t={t} />
         </section>
       )}
 
       {agencies.map((a, i) => {
-        const levels = parseLevels(a.levels);
+        const levels = levelsIn(a.levels, lang);
         const points = pointsFrom(Number(a.paid), Number(a.euros_per_point), Number(a.bonus));
         const { current, next } = levelFor(points, levels);
         const base = current?.min ?? 0;
@@ -97,37 +103,37 @@ export default async function ClientBenefitsPage() {
             {a.enabled && (
               <section className="overflow-hidden rounded-3xl bg-gradient-to-br from-gr-primary to-gr-primary-soft p-6 text-white">
                 <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-white/70">
-                  <Gift size={14} /> Programma fedeltà{a.agency_name ? ` di ${a.agency_name}` : ""}
+                  <Gift size={14} /> {a.agency_name ? t("loyaltyOf", { agency: a.agency_name }) : t("loyalty")}
                 </p>
                 <p className="mt-2 text-4xl font-semibold">
-                  {points} <span className="text-lg font-normal text-white/80">punti</span>
+                  {points} <span className="text-lg font-normal text-white/80">{t("points")}</span>
                 </p>
-                {current && <p className="mt-1 text-sm">Livello «{current.name}»: {current.perks}</p>}
+                {current && <p className="mt-1 text-sm">{t("level", { name: current.name, perks: current.perks })}</p>}
                 {next && (
                   <div className="mt-4">
                     <div className="h-2 overflow-hidden rounded-full bg-white/20">
                       <div className="h-full rounded-full bg-[#e3b04b]" style={{ width: `${progress}%` }} />
                     </div>
                     <p className="mt-1.5 text-xs text-white/80">
-                      Mancano {next.min - points} punti per «{next.name}»: {next.perks}
+                      {t("toNext", { n: next.min - points, name: next.name, perks: next.perks })}
                     </p>
                   </div>
                 )}
                 {a.intro && <p className="mt-4 text-sm text-white/85">{a.intro}</p>}
-                <p className="mt-3 text-xs text-white/60">Guadagni 1 punto ogni {Number(a.euros_per_point)} € pagati per i tuoi viaggi, più i bonus dell&apos;agenzia.</p>
+                <p className="mt-3 text-xs text-white/60">{t("earn", { n: Number(a.euros_per_point) })}</p>
               </section>
             )}
 
             {offers.length > 0 && (
               <section>
-                <h2 className="mb-3 text-lg font-semibold text-gr-primary">Offerte riservate a te</h2>
+                <h2 className="mb-3 text-lg font-semibold text-gr-primary">{t("offers")}</h2>
                 <ul className="flex flex-col gap-3">
                   {offers.map((o) => (
                     <li key={o.id} className="rounded-2xl border border-[#e3b04b] bg-white p-4">
                       <p className="font-semibold text-slate-900">{o.title}</p>
-                      {o.valid_until && <p className="text-xs text-gr-accent-text">Valida fino al {dateIt(o.valid_until)}</p>}
+                      {o.valid_until && <p className="text-xs text-gr-accent-text">{t("validUntil", { date: longDate(o.valid_until, locale) })}</p>}
                       {o.body && <p className="mt-1 whitespace-pre-wrap text-sm text-slate-600">{o.body}</p>}
-                      <p className="mt-2 text-xs text-slate-500">Per richiederla scrivi alla tua agenzia dalla chat del viaggio.</p>
+                      <p className="mt-2 text-xs text-slate-500">{t("claimOffer")}</p>
                     </li>
                   ))}
                 </ul>
@@ -136,13 +142,13 @@ export default async function ClientBenefitsPage() {
 
             {deals.length > 0 && (
               <section>
-                <h2 className="mb-1 text-lg font-semibold text-gr-primary">Convenzioni nei luoghi dei tuoi viaggi</h2>
-                <p className="mb-3 text-sm text-slate-600">Vantaggi con i partner della tua agenzia sul posto.</p>
+                <h2 className="mb-1 text-lg font-semibold text-gr-primary">{t("deals")}</h2>
+                <p className="mb-3 text-sm text-slate-600">{t("dealsIntro")}</p>
                 <ul className="grid gap-3 sm:grid-cols-2">
                   {deals.map((o) => (
                     <li key={o.id} className="rounded-2xl border border-gr-line bg-white p-4">
                       <p className="text-xs font-semibold text-gr-accent-text">
-                        {o.country_code ? `${flagOf(o.country_code)} ${nameItOfCode(o.country_code)}` : "Tutti i viaggi"}
+                        {o.country_code ? `${flagOf(o.country_code)} ${countryNameIn(o.country_code, lang)}` : t("allTrips")}
                         {o.place ? ` · ${o.place}` : ""}
                       </p>
                       <p className="font-semibold text-slate-900">{o.title}</p>
@@ -154,28 +160,28 @@ export default async function ClientBenefitsPage() {
             )}
 
             <section>
-              <h2 className="mb-3 text-lg font-semibold text-gr-primary">Inclusi nel tuo viaggio</h2>
-              <Included hasEmergency={a.has_emergency} />
+              <h2 className="mb-3 text-lg font-semibold text-gr-primary">{t("included")}</h2>
+              <Included hasEmergency={a.has_emergency} t={t} />
             </section>
 
             {code && (
               <section className="rounded-2xl border border-[#e3b04b] bg-white p-5">
-                <h2 className="text-lg font-semibold text-gr-primary">Presenta un amico</h2>
+                <h2 className="text-lg font-semibold text-gr-primary">{t("refer")}</h2>
                 <p className="mb-3 mt-1 text-sm text-slate-600">
-                  Manda il tuo link a chi vuole partire: lascia i suoi contatti e {a.agency_name || "l'agenzia"} lo richiama.
-                  {a.enabled && Number(a.referral_bonus) > 0 ? ` Se diventa cliente ricevi ${Number(a.referral_bonus)} punti.` : ""}
+                  {t("referText", { agency: a.agency_name || t("theAgency") })}
+                  {a.enabled && Number(a.referral_bonus) > 0 ? ` ${t("referBonus", { n: Number(a.referral_bonus) })}` : ""}
                 </p>
-                <ShareInvite code={code} agency={a.agency_name || "la mia agenzia"} />
+                <ShareInvite code={code} agency={a.agency_name || t("myAgency")} />
               </section>
             )}
 
             {a.enabled && levels.length > 1 && (
               <section>
-                <h2 className="mb-3 text-lg font-semibold text-gr-primary">I livelli</h2>
+                <h2 className="mb-3 text-lg font-semibold text-gr-primary">{t("levels")}</h2>
                 <ul className="flex flex-col gap-2">
                   {levels.map((l) => (
                     <li key={l.name} className={`rounded-xl border p-3 text-sm ${current?.name === l.name ? "border-gr-primary bg-gr-primary/5" : "border-gr-line bg-white"}`}>
-                      <span className="font-semibold text-slate-900">{l.name}</span> <span className="text-slate-500">· da {l.min} punti</span>
+                      <span className="font-semibold text-slate-900">{l.name}</span> <span className="text-slate-500">{t("fromPoints", { n: l.min })}</span>
                       <span className="block text-slate-600">{l.perks}</span>
                     </li>
                   ))}
@@ -185,7 +191,7 @@ export default async function ClientBenefitsPage() {
 
             {a.enabled && a.history.length > 0 && (
               <section>
-                <h2 className="mb-2 text-lg font-semibold text-gr-primary">Bonus e premi</h2>
+                <h2 className="mb-2 text-lg font-semibold text-gr-primary">{t("bonus")}</h2>
                 <ul className="divide-y divide-[#f0e6d2] rounded-2xl border border-gr-line bg-white px-4 text-sm">
                   {a.history.map((h, k) => (
                     <li key={k} className="flex justify-between gap-2 py-2">

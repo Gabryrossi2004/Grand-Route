@@ -66,7 +66,7 @@ export function buildClientTodo(clients: TodoClient[], trips: TodoTrip[], today:
           tone: daysToStart <= req.days ? "warn" : "info",
           text: it
             ? `Per «${trip.title}» (${place}) di solito serve: ${req.doc}. Conviene richiederlo almeno ${req.days} giorni prima della partenza: chiedi conferma alla tua agenzia.`
-            : `For “${trip.title}” (${place}) you will usually need: ${req.doc}. It is best to apply at least ${req.days} days before departure: ask your agency to confirm.`,
+            : `For “${trip.title}” (${place}) you will usually need: ${req.docEn}. It is best to apply at least ${req.days} days before departure: ask your agency to confirm.`,
           href: tripHref,
           score: 70 - daysToStart / 4,
         });

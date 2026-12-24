@@ -1,25 +1,8 @@
-import type { Page } from "@playwright/test";
+import { inInglese, inItaliano, testiItaliani } from "../inglese";
 import { PAGINE } from "../pagine";
 import { expect, statoDi, test } from "../utenti";
 
 // L'area viaggiatori in inglese: nessuna frase deve restare in italiano, nemmeno nei suggerimenti dei campi e nei nomi dei pulsanti.
-const inInglese = (page: Page) => page.context().addCookies([{ name: "gr_lang", value: "en", url: process.env.E2E_SITE_URL! }]);
-
-// Parole che in inglese non esistono. I titoli dei viaggi li scrive il viaggiatore: non si traducono e si tolgono prima di cercare.
-const ITALIANO = /(?<![\p{L}’'])(il|lo|gli|una|uno|di|del|della|dei|delle|che|chi|con|sono|questo|questa|viaggio|viaggi|giorno|giorni|aggiungi|scegli|agenzia|agenzie|paese|crea|elimina|salva|chiudi|esci|accedi|registrati|valigia|spese|foto|tutti|ancora|puoi|tuo|tua|tuoi|dell|nell|sull)(?![\p{L}])/giu;
-
-async function testiItaliani(page: Page) {
-  await expect(page.locator("h1").first()).toBeVisible();
-  await expect(page.locator("[aria-busy=true]")).toHaveCount(0);
-  await page.waitForLoadState("networkidle");
-  const texts = await page.evaluate(() => {
-    const out = [document.title, document.body.innerText];
-    for (const e of document.querySelectorAll("[aria-label], [placeholder], [title], option")) out.push(e.getAttribute("aria-label") ?? "", e.getAttribute("placeholder") ?? "", e.getAttribute("title") ?? "", e.tagName === "OPTION" ? (e.textContent ?? "") : "");
-    return out.flatMap((t) => t.split("\n"));
-  });
-  return [...new Set(texts.map((t) => t.replace(/Weekend a Lisbona|Lisbona/g, "").trim()).filter((t) => t.match(ITALIANO)))];
-}
-
 test.describe("viaggiatore già entrato", () => {
   test.use({ storageState: statoDi("viaggiatore") });
   test.beforeEach(({ page }) => inInglese(page));
@@ -65,7 +48,7 @@ test.describe("viaggiatore già entrato", () => {
     expect(await testiItaliani(page)).toEqual([]);
 
     // La stessa lista e le stesse spese, viste in italiano
-    await page.context().addCookies([{ name: "gr_lang", value: "it", url: process.env.E2E_SITE_URL! }]);
+    await inItaliano(page);
     await page.goto(`${trip}/valigia`);
     await expect(page.getByText("3 magliette")).toBeVisible();
     await page.goto(`${trip}/spese`);

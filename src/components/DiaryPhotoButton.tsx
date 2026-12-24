@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { Camera, Loader2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { shrinkImage } from "@/lib/shrinkImage";
+import { useTexts } from "@/components/I18nProvider";
+import { DIARY_PHOTO_TEXTS } from "@/app/client/client.texts";
 import { addCountryPhoto, listCountryPhotos, type CountryPhoto } from "@/lib/actions/clientPhotos";
 
 const MAX_FILES = 12;
@@ -28,6 +30,7 @@ export default function DiaryPhotoButton({
   tripId: string;
   place: string | null;
 }) {
+  const t = useTexts(DIARY_PHOTO_TEXTS);
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -61,22 +64,22 @@ export default function DiaryPhotoButton({
     let failed = 0;
     let lastError = "";
     for (let i = 0; i < files.length; i++) {
-      setBusy(`Carico la foto ${i + 1} di ${files.length}…`);
+      setBusy(t("uploading", { n: i + 1, total: files.length }));
       try {
-        if (!files[i].type.startsWith("image/")) throw new Error("Questo file non è una foto.");
+        if (!files[i].type.startsWith("image/")) throw new Error(t("notPhoto"));
         const blob = await shrinkImage(files[i]);
         const path = `${userId}/${slug(country)}/${crypto.randomUUID()}.jpg`;
         const up = await supabase.storage.from("client-photos").upload(path, blob, { contentType: "image/jpeg", upsert: false });
-        if (up.error) throw new Error("Caricamento non riuscito. Controlla la connessione e riprova.");
+        if (up.error) throw new Error(t("uploadFailed"));
         const saved = await addCountryPhoto({ country, path, tripId, caption: place });
         if (!saved.ok) throw new Error(saved.error);
       } catch (err) {
         failed++;
-        lastError = err instanceof Error && err.message !== "formato" && err.message !== "canvas" ? err.message : "Non riesco a leggere questa foto: prova con un'altra.";
+        lastError = err instanceof Error && err.message !== "formato" && err.message !== "canvas" ? err.message : t("unreadable");
       }
     }
     setBusy(null);
-    if (failed > 0) setError(failed === files.length ? lastError : `${failed} foto su ${files.length} non sono state caricate. ${lastError}`);
+    if (failed > 0) setError(failed === files.length ? lastError : `${t("someFailed", { n: failed, total: files.length })} ${lastError}`);
     await loadToday();
   }
 
@@ -90,23 +93,23 @@ export default function DiaryPhotoButton({
           className="flex items-center gap-2 rounded-full border border-gr-primary px-4 py-2 text-sm font-semibold text-gr-primary hover:bg-gr-primary hover:text-white disabled:opacity-60"
         >
           {busy ? <Loader2 size={16} className="animate-spin" /> : <Camera size={16} />}
-          {busy ?? "Aggiungi le foto di oggi"}
+          {busy ?? t("add")}
         </button>
         <input ref={input} type="file" accept="image/*" multiple className="hidden" onChange={onPick} />
-        <p className="min-w-0 flex-1 text-xs text-slate-500">
-          Le foto restano private e le ritrovi nella bacheca dei ricordi{place ? `, con «${place}» come didascalia` : ""}.
+        <p className="min-w-0 flex-1 basis-48 text-xs text-slate-500">
+          {place ? t("privatePlace", { place }) : t("private")}
         </p>
       </div>
       {error && <p className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-800">{error}</p>}
       {today.length > 0 && (
         <div className="mt-3">
           <p className="mb-1.5 text-xs font-medium text-slate-600">
-            {today.length === 1 ? "1 foto aggiunta oggi" : `${today.length} foto aggiunte oggi`}
+            {today.length === 1 ? t("one") : t("many", { n: today.length })}
           </p>
           <div className="flex flex-wrap gap-1.5">
             {today.slice(0, 12).map((p) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={p.id} src={p.url} alt={p.caption ?? "Foto di oggi"} className="h-16 w-16 rounded-lg object-cover" />
+              <img key={p.id} src={p.url} alt={p.caption ?? t("alt")} className="h-16 w-16 rounded-lg object-cover" />
             ))}
           </div>
         </div>

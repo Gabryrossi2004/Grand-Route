@@ -19,7 +19,7 @@ Il sito vero, i dati dei clienti e l'AI a pagamento non vengono mai toccati.
 - **Viaggi:** creare, aggiungere giorni e attività, cambiare il titolo con doppio click, anteprima, eliminare. Un viaggio non pubblicato non si apre dal link pubblico.
 - **Clienti:** creare, cambiare, cercare, eliminare. Un'agenzia non vede quelli dell'altra.
 - **Importazione:** clienti da elenco e programma di viaggio, senza doppioni, con «Annulla».
-- **Area cliente:** viaggio e pagamenti visibili, conti interni no; Zefiro risponde sui luoghi senza AI; messaggi con l'agenzia.
+- **Area cliente:** viaggio e pagamenti visibili, conti interni no; Zefiro risponde sui luoghi senza AI; messaggi con l'agenzia. Tutto anche in inglese, senza parole italiane rimaste.
 - **Rete** e **area viaggiatore:** ricerca di un fornitore, viaggio vuoto.
 - **Errori nascosti:** se durante le prove una lettura o una scrittura dei dati finisce in errore senza che la pagina lo mostri, il controllo diventa rosso lo stesso.
 
@@ -38,7 +38,7 @@ npm ci && npx playwright install chromium
 npm run prove                      # tutto (circa 2 minuti)
 npm run prove -- viaggi            # solo le prove con «viaggi» nel nome del file
 SENZA_BUILD=1 npm run prove        # riusa il sito già costruito
-npm run prove:regole               # lettura dei file, posti e mappe
+npm run prove:regole               # lettura dei file, posti e mappe, guida dei paesi, risposte di Zefiro
 ```
 
 ## Quando si aggiunge qualcosa

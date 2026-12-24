@@ -1,8 +1,8 @@
 import { parseLogoShape } from "@/lib/logoShape";
 import { Suspense } from "react";
-import { getT } from "@/lib/i18n/server";
+import { CLIENT_TEXTS } from "@/app/client/client.texts";
+import { getT, getTexts } from "@/lib/i18n/server";
 import { translateItineraryView } from "@/lib/tripTranslation";
-import ItineraryTranslator from "@/components/ItineraryTranslator";
 import ZefiroClientFloating from "@/components/ZefiroClientFloating";
 import { ZefiroDestination, ZefiroStyleProvider } from "@/components/ZefiroStyle";
 import { getAvatarStyle } from "@/lib/assistant";
@@ -30,7 +30,7 @@ const DOCUMENTS_REMINDER_WINDOW_DAYS = 21;
 type ActivityWithPhotos = Activity & { activity_photos: ActivityPhoto[] };
 type DayWithActivities = TripDay & { activities: ActivityWithPhotos[] };
 
-// La prima visita in inglese traduce l'itinerario: può richiedere qualche secondo
+// Il meteo e le risposte di Zefiro possono richiedere qualche secondo
 export const maxDuration = 60;
 
 export default async function ClientTripPage({
@@ -40,6 +40,7 @@ export default async function ClientTripPage({
 }) {
   const { id } = await params;
   const { t, lang } = await getT();
+  const { t: tc } = await getTexts(CLIENT_TEXTS);
   const supabase = await createClient();
   const user = await getCachedUser();
 
@@ -56,7 +57,7 @@ export default async function ClientTripPage({
   if (!trip || !trip.client_id || !clientIds.includes(trip.client_id)) notFound();
 
   const myClient = (myClientRows || []).find((row) => row.id === trip.client_id);
-  const clientName = myClient?.full_name || "Il cliente";
+  const clientName = myClient?.full_name || tc("clientFallback");
   const hasIdentityDocument = Boolean(myClient?.id_card_number || myClient?.passport_number);
 
   const [{ data: days }, { data: owner }, { data: incomingPayments }, { data: tripMessages }, { data: sharedDocuments }, { data: zefiroStatus }] = await Promise.all([
@@ -77,7 +78,8 @@ export default async function ClientTripPage({
     activities: (day.activities || []).sort((a, b) => a.activity_order - b.activity_order),
   }));
 
-  // Per chi legge in inglese, i testi dell'itinerario vengono tradotti (una volta sola, poi restano salvati)
+  // I testi dell'itinerario restano come li ha scritti l'agenzia (nessuna traduzione a pagamento parte da sola);
+  // in inglese si mostra una traduzione solo se è già salvata.
   const view = await translateItineraryView(supabase, trip, orderedDays, lang);
 
   const activityTitles = new Map<string, string>();
@@ -125,7 +127,9 @@ export default async function ClientTripPage({
         payments={(incomingPayments as TripPayment[]) || []}
         contentTop={
           <>
-            {view.needed && <ItineraryTranslator tripId={trip.id} />}
+            {lang === "en" && !view.translated && (
+              <p className="mb-4 rounded-2xl border border-gr-line bg-gr-cream px-4 py-3 text-sm text-gr-primary print:hidden">{tc("itineraryOriginal")}</p>
+            )}
             <Suspense fallback={null}>
               <TripGlance trip={trip} days={orderedDays} />
             </Suspense>
