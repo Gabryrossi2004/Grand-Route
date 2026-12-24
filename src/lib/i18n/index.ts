@@ -2,9 +2,10 @@ import { entries, type TKey } from "./dictionary";
 
 export type { TKey };
 export type Lang = "it" | "en";
-// Interruttore generale: per ora il sito è solo in italiano (l'inglese è pronto ma nascosto).
-// Per riattivarlo: metti true.
-export const LANGUAGE_SWITCH_ENABLED = false;
+// Inglese nell'area clienti: acceso (traduzione completa, 24/12). L'itinerario resta nella lingua in cui l'ha scritto
+// l'agenzia: nessuna traduzione con l'AI parte da sola. Il viaggio condiviso (/t/…) è ancora solo in italiano.
+// Per spegnerlo in fretta senza toccare il codice: variabile Vercel NEXT_PUBLIC_CLIENT_ENGLISH=0 e nuovo deploy.
+export const LANGUAGE_SWITCH_ENABLED = process.env.NEXT_PUBLIC_CLIENT_ENGLISH !== "0";
 
 export const LANGS: { code: Lang; label: string; short: string }[] = [
   { code: "it", label: "Italiano", short: "IT" },

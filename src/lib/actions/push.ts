@@ -78,7 +78,7 @@ export async function sendTestPush(only?: "pro" | "client"): Promise<{ ok: boole
   const { data } = await supabase.from("push_subscriptions").select("endpoint, p256dh, auth").eq("profile_id", user.id);
   const targets: PushTarget[] = (data ?? []).map((r) => ({ endpoint: r.endpoint as string, p256dh: r.p256dh as string, auth_key: r.auth as string }));
   if (targets.length === 0) return { ok: false, sent: 0, error: await serverErr("Nessun dispositivo con le notifiche attive.") };
-  const en = only !== "client" && (await getProLang()) === "en";
+  const en = (await getProLang()) === "en";
   const { expiredEndpoints } = await sendPushToTargets(targets, {
     title: "Grand Route",
     body: en

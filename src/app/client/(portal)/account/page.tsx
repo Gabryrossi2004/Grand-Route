@@ -1,11 +1,14 @@
 import { getCachedUser } from "@/lib/supabase/server";
-import { getT } from "@/lib/i18n/server";
+import { CLIENT_TEXTS } from "@/app/client/client.texts";
+import { getT, getTexts } from "@/lib/i18n/server";
 import AccountView from "@/components/AccountView";
 import LanguageSwitch from "@/components/LanguageSwitch";
 import { ClientSignOutForm } from "@/components/ClientOfflineSupport";
 import { clientSignOut } from "../actions";
 
-export const metadata = { title: "Il mio account" };
+export async function generateMetadata() {
+  return { title: (await getTexts(CLIENT_TEXTS)).t("metaAccount") };
+}
 
 export default async function ClientAccountPage() {
   const { t } = await getT();

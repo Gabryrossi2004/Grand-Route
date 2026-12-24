@@ -3,18 +3,27 @@
 import { useState, useTransition } from "react";
 import { Send } from "lucide-react";
 import { requestQuote } from "@/app/client/(portal)/actions";
+import { useTexts } from "@/components/I18nProvider";
+import { REQUEST_QUOTE_TEXTS } from "@/components/nextTrip.texts";
 
 // Richiesta di preventivo «seria»: periodo, persone e spesa indicativa sono obbligatori, così l'agenzia riceve solo
 // richieste di chi ha già in mente una partenza. Chi non ha ancora una data può salvare la meta tra i sogni (privati).
+// «v» è il testo che legge l'agenzia (in italiano), «key» quello che vede il cliente nella sua lingua.
 const WHEN = [
-  { v: "entro 3 mesi", label: "Entro 3 mesi" },
-  { v: "tra 3 e 6 mesi", label: "Tra 3 e 6 mesi" },
-  { v: "tra 6 e 12 mesi", label: "Tra 6 e 12 mesi" },
-  { v: "later", label: "Più avanti / non lo so ancora" },
+  { v: "entro 3 mesi", key: "when3" },
+  { v: "tra 3 e 6 mesi", key: "when6" },
+  { v: "tra 6 e 12 mesi", key: "when12" },
+  { v: "later", key: "whenLater" },
 ] as const;
-const BUDGET = ["fino a 1.500 €", "1.500 – 3.000 €", "3.000 – 5.000 €", "oltre 5.000 €"] as const;
+const BUDGET = [
+  { v: "fino a 1.500 €", key: "budget1" },
+  { v: "1.500 – 3.000 €", key: "budget2" },
+  { v: "3.000 – 5.000 €", key: "budget3" },
+  { v: "oltre 5.000 €", key: "budget4" },
+] as const;
 
 export default function RequestQuoteButton({ title, size = "sm" }: { title: string; size?: "sm" | "lg" }) {
+  const t = useTexts(REQUEST_QUOTE_TEXTS);
   const big = size === "lg";
   const [open, setOpen] = useState(false);
   const [when, setWhen] = useState("");
@@ -36,11 +45,11 @@ export default function RequestQuoteButton({ title, size = "sm" }: { title: stri
         className={`flex items-center gap-1.5 rounded-full bg-gr-primary font-semibold text-white hover:bg-gr-primary-dark ${big ? "px-5 py-3 text-base shadow-lg shadow-gr-primary/20" : "px-3 py-1.5 text-xs"}`}
       >
         <Send size={big ? 17 : 13} /> {big ? (
-          <>
-            Voglio partire!<span className="hidden sm:inline"> Chiedi un preventivo</span>
-          </>
+          <span>
+            {t("go")}<span className="hidden sm:inline"> {t("ask")}</span>
+          </span>
         ) : (
-          "Chiedi un preventivo"
+          t("ask")
         )}
       </button>
     );
@@ -51,36 +60,36 @@ export default function RequestQuoteButton({ title, size = "sm" }: { title: stri
 
   return (
     <div className="flex flex-col gap-2.5">
-      <p className={`${text} text-slate-600`}>Tre informazioni, così la tua agenzia ti prepara una proposta che ha senso.</p>
+      <p className={`${text} text-slate-600`}>{t("intro")}</p>
       <label className={text}>
-        <span className="mb-1 block font-medium text-slate-700">Quando vorresti partire?</span>
+        <span className="mb-1 block font-medium text-slate-700">{t("when")}</span>
         <select value={when} onChange={(e) => setWhen(e.target.value)} className={field}>
-          <option value="">Scegli…</option>
+          <option value="">{t("choose")}</option>
           {WHEN.map((w) => (
-            <option key={w.v} value={w.v}>{w.label}</option>
+            <option key={w.v} value={w.v}>{t(w.key)}</option>
           ))}
         </select>
       </label>
       {later && (
         <p className={`rounded-xl bg-gr-cream px-3 py-2 ${text} text-slate-700`}>
-          Nessuna fretta: tieni la meta tra i tuoi sogni (il cuore) e torna qui quando hai un periodo in mente.
+          {t("noRush")}
         </p>
       )}
       <label className={text}>
-        <span className="mb-1 block font-medium text-slate-700">In quanti siete?</span>
+        <span className="mb-1 block font-medium text-slate-700">{t("people")}</span>
         <input type="number" inputMode="numeric" min={1} max={50} value={people} onChange={(e) => setPeople(e.target.value)} className={field} />
       </label>
       <label className={text}>
-        <span className="mb-1 block font-medium text-slate-700">Spesa indicativa a persona</span>
+        <span className="mb-1 block font-medium text-slate-700">{t("budget")}</span>
         <select value={budget} onChange={(e) => setBudget(e.target.value)} className={field}>
-          <option value="">Scegli…</option>
+          <option value="">{t("choose")}</option>
           {BUDGET.map((b) => (
-            <option key={b} value={b}>{b}</option>
+            <option key={b.v} value={b.v}>{t(b.key)}</option>
           ))}
         </select>
       </label>
       <label className={text}>
-        <span className="mb-1 block font-medium text-slate-700">Altro da dire (facoltativo)</span>
+        <span className="mb-1 block font-medium text-slate-700">{t("other")}</span>
         <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} maxLength={400} className={field} />
       </label>
       {error && <p className={`rounded-lg bg-red-50 px-3 py-2 ${text} text-red-700`}>{error}</p>}
@@ -92,13 +101,13 @@ export default function RequestQuoteButton({ title, size = "sm" }: { title: stri
             setError(null);
             const message = `Partenza: ${when}. Persone: ${people_n}. Spesa indicativa a persona: ${budget}.${note.trim() ? ` ${note.trim()}` : ""}`;
             const r = await requestQuote(title, message);
-            if (r.ok) setResult("Richiesta inviata: la tua agenzia ti contatterà presto.");
-            else setError(r.error ?? "Errore");
+            if (r.ok) setResult(t("sent"));
+            else setError(r.error ?? t("error"));
           })
         }
         className={`w-fit rounded-full bg-gr-primary font-semibold text-white disabled:opacity-50 ${big ? "px-5 py-2.5 text-base" : "px-3 py-1.5 text-xs"}`}
       >
-        {pending ? "Invio…" : "Invia la richiesta"}
+        {pending ? t("sending") : t("send")}
       </button>
     </div>
   );

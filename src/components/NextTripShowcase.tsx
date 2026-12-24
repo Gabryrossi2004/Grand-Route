@@ -21,7 +21,10 @@ import {
 } from "lucide-react";
 import RequestQuoteButton from "@/components/RequestQuoteButton";
 import { getDestinationDetail } from "@/lib/actions/nextTrip";
-import { MOOD_LABELS, type Mood } from "@/data/travelMoods";
+import { MOODS, type Mood } from "@/data/travelMoods";
+import { useTexts } from "@/components/I18nProvider";
+import { NEXT_TRIP_TEXTS } from "@/components/nextTrip.texts";
+import Bold from "@/lib/i18n/Bold";
 import type { DestinationLite, NextTripIdea } from "@/lib/nextTripData";
 
 // ── Piccola memoria nel browser: mete sognate, mete scoperte e record del gioco ──
@@ -75,6 +78,7 @@ const shuffle = <T,>(a: T[]) => {
 
 // ── Foto a tutto schermo ──
 function Lightbox({ photos, start, onClose }: { photos: NextTripIdea["photos"]; start: number; onClose: () => void }) {
+  const t = useTexts(NEXT_TRIP_TEXTS);
   const [i, setI] = useState(start);
   const go = (d: number) => setI((v) => (v + d + photos.length) % photos.length);
   useEffect(() => {
@@ -93,7 +97,7 @@ function Lightbox({ photos, start, onClose }: { photos: NextTripIdea["photos"]; 
         <span className="text-sm">
           {i + 1} / {photos.length} · {p.title}
         </span>
-        <button type="button" aria-label="Chiudi" className="rounded-full bg-white/15 p-2 hover:bg-white/25">
+        <button type="button" aria-label={t("close")} className="rounded-full bg-white/15 p-2 hover:bg-white/25">
           <X size={20} />
         </button>
       </div>
@@ -102,22 +106,23 @@ function Lightbox({ photos, start, onClose }: { photos: NextTripIdea["photos"]; 
         <img src={p.src} alt={p.title} referrerPolicy="no-referrer" className="max-h-full max-w-full rounded-lg object-contain" />
         {photos.length > 1 && (
           <>
-            <button type="button" aria-label="Foto precedente" onClick={() => go(-1)} className="absolute left-3 rounded-full bg-white/20 p-3 text-white hover:bg-white/35">
+            <button type="button" aria-label={t("prevPhoto")} onClick={() => go(-1)} className="absolute left-3 rounded-full bg-white/20 p-3 text-white hover:bg-white/35">
               <ChevronLeft size={24} />
             </button>
-            <button type="button" aria-label="Foto successiva" onClick={() => go(1)} className="absolute right-3 rounded-full bg-white/20 p-3 text-white hover:bg-white/35">
+            <button type="button" aria-label={t("nextPhoto")} onClick={() => go(1)} className="absolute right-3 rounded-full bg-white/20 p-3 text-white hover:bg-white/35">
               <ChevronRight size={24} />
             </button>
           </>
         )}
       </div>
-      <p className="px-4 py-3 text-center text-xs text-white/60">Foto: {p.credit} · Wikimedia Commons</p>
+      <p className="px-4 py-3 text-center text-xs text-white/60">{t("credit", { credit: p.credit })}</p>
     </div>
   );
 }
 
 // ── La scheda di una meta: galleria, curiosità a rotazione, cosa vivere, quando andare, itinerario ──
 function DestinationDetail({ x, dreamed, onDream }: { x: NextTripIdea; dreamed: boolean; onDream: () => void }) {
+  const t = useTexts(NEXT_TRIP_TEXTS);
   const [photo, setPhoto] = useState(0);
   const [zoom, setZoom] = useState<number | null>(null);
   const [tip, setTip] = useState(0);
@@ -125,7 +130,7 @@ function DestinationDetail({ x, dreamed, onDream }: { x: NextTripIdea; dreamed: 
     ...x.facts.map((text) => ({ kind: "fact" as const, text })),
     ...x.food.map((text) => ({ kind: "food" as const, text })),
   ];
-  const t = tips[tip % Math.max(tips.length, 1)];
+  const shown = tips[tip % Math.max(tips.length, 1)];
   const main = x.photos[photo];
 
   return (
@@ -136,7 +141,7 @@ function DestinationDetail({ x, dreamed, onDream }: { x: NextTripIdea; dreamed: 
           <img key={main.src} src={main.src} alt={main.title} referrerPolicy="no-referrer" className="gr-fade absolute inset-0 h-full w-full object-cover" />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/20" />
-        <button type="button" onClick={() => setZoom(photo)} className="absolute inset-0" aria-label="Guarda la foto a tutto schermo" />
+        <button type="button" onClick={() => setZoom(photo)} className="absolute inset-0" aria-label={t("zoom")} />
         {x.season && (
           <span
             className={`pointer-events-none absolute left-4 top-4 flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold shadow ${
@@ -150,19 +155,19 @@ function DestinationDetail({ x, dreamed, onDream }: { x: NextTripIdea; dreamed: 
           type="button"
           onClick={onDream}
           aria-pressed={dreamed}
-          aria-label={dreamed ? "Nei tuoi sogni" : "Lo sogno"}
+          aria-label={dreamed ? t("dreamed") : t("dream")}
           className={`absolute right-4 top-4 flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold shadow transition active:scale-95 ${
             dreamed ? "bg-[#e0475b] text-white" : "bg-white/90 text-gr-primary hover:bg-white"
           }`}
         >
           <Heart size={16} className={dreamed ? "fill-current" : ""} />
-          <span className="hidden sm:inline">{dreamed ? "Nei tuoi sogni" : "Lo sogno"}</span>
+          <span className="hidden sm:inline">{dreamed ? t("dreamed") : t("dream")}</span>
         </button>
         {x.photos.length > 1 && (
           <>
             <button
               type="button"
-              aria-label="Foto precedente"
+              aria-label={t("prevPhoto")}
               onClick={() => setPhoto((p) => (p - 1 + x.photos.length) % x.photos.length)}
               className="absolute left-2 top-[38%] -translate-y-1/2 rounded-full bg-black/30 p-2 text-white backdrop-blur hover:bg-black/50"
             >
@@ -170,7 +175,7 @@ function DestinationDetail({ x, dreamed, onDream }: { x: NextTripIdea; dreamed: 
             </button>
             <button
               type="button"
-              aria-label="Foto successiva"
+              aria-label={t("nextPhoto")}
               onClick={() => setPhoto((p) => (p + 1) % x.photos.length)}
               className="absolute right-2 top-[38%] -translate-y-1/2 rounded-full bg-black/30 p-2 text-white backdrop-blur hover:bg-black/50"
             >
@@ -181,13 +186,13 @@ function DestinationDetail({ x, dreamed, onDream }: { x: NextTripIdea; dreamed: 
         <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 sm:p-7">
           {x.because && (
             <p className="mb-1 flex items-center gap-1.5 text-sm font-medium text-white/85">
-              <Sparkles size={14} /> Ispirata al tuo viaggio: {x.because}
+              <Sparkles size={14} /> {t("inspired", { country: x.because })}
             </p>
           )}
           <h3 className="text-4xl leading-tight text-white drop-shadow sm:text-5xl">{x.name}</h3>
           <p className="mt-2 max-w-xl text-base italic leading-snug text-white/90 sm:text-lg">{x.tagline}</p>
           <p className="mt-2 flex items-center gap-1.5 text-xs text-white/70">
-            <Expand size={12} /> {main?.title}<span className="hidden sm:inline"> · tocca la foto per ingrandirla</span>
+            <Expand size={12} /> {main?.title}<span className="hidden sm:inline">{t("tapToZoom")}</span>
           </p>
         </div>
       </div>
@@ -210,14 +215,14 @@ function DestinationDetail({ x, dreamed, onDream }: { x: NextTripIdea; dreamed: 
 
       <div className="grid gap-6 p-5 sm:grid-cols-[1.15fr_1fr] sm:p-7">
         <div className="space-y-5">
-          {t && (
+          {shown && (
             <div className="rounded-2xl border-l-4 border-gr-accent-strong bg-[#fbf6ec] p-4">
               <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-[#8a6418]">
-                {t.kind === "fact" ? <Lightbulb size={18} /> : <UtensilsCrossed size={17} />}
-                {t.kind === "fact" ? "Lo sapevi?" : "A tavola"}
+                {shown.kind === "fact" ? <Lightbulb size={18} /> : <UtensilsCrossed size={17} />}
+                {shown.kind === "fact" ? t("didYouKnow") : t("atTable")}
               </p>
               <p key={tip} className="gr-fade min-h-[3.5rem] text-sm leading-relaxed text-slate-700">
-                {t.text}
+                {shown.text}
               </p>
               {tips.length > 1 && (
                 <div className="mt-3 flex items-center justify-between gap-2">
@@ -231,7 +236,7 @@ function DestinationDetail({ x, dreamed, onDream }: { x: NextTripIdea; dreamed: 
                     onClick={() => setTip((v) => v + 1)}
                     className="flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#8a6418] shadow-sm hover:bg-[#fff8ea]"
                   >
-                    Un&apos;altra curiosità <ChevronRight size={14} />
+                    {t("anotherFact")} <ChevronRight size={14} />
                   </button>
                 </div>
               )}
@@ -239,7 +244,7 @@ function DestinationDetail({ x, dreamed, onDream }: { x: NextTripIdea; dreamed: 
           )}
           {x.experiences.length > 0 && (
             <div>
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Da vivere</p>
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">{t("toDo")}</p>
               <div className="flex flex-wrap gap-2">
                 {x.experiences.map((e) => (
                   <span key={e} className="rounded-full border border-gr-line bg-white px-3 py-1.5 text-xs text-gr-primary">
@@ -255,30 +260,30 @@ function DestinationDetail({ x, dreamed, onDream }: { x: NextTripIdea; dreamed: 
           <p className="flex gap-3 text-sm text-slate-700">
             <CalendarHeart size={20} className="mt-0.5 shrink-0 text-gr-accent-strong" />
             <span>
-              <span className="block text-xs font-semibold text-slate-500">Quando andare</span>
+              <span className="block text-xs font-semibold text-slate-500">{t("whenToGo")}</span>
               {x.bestPeriod}
             </span>
           </p>
           <p className="flex gap-3 text-sm text-slate-700">
             <Plane size={20} className="mt-0.5 shrink-0 text-gr-accent-strong" />
             <span>
-              <span className="block text-xs font-semibold text-slate-500">Volo dall&apos;Italia</span>
+              <span className="block text-xs font-semibold text-slate-500">{t("flight")}</span>
               {x.flight}
             </span>
           </p>
           <div className="flex gap-3 text-sm text-slate-700">
             <MapPinned size={20} className="mt-0.5 shrink-0 text-gr-accent-strong" />
             <div>
-              <span className="block text-xs font-semibold text-slate-500">Un itinerario per iniziare</span>
+              <span className="block text-xs font-semibold text-slate-500">{t("starter")}</span>
               <p className="font-semibold text-slate-900">
-                {x.itinerary.title} <span className="font-normal text-gr-accent-text">· {x.itinerary.days} giorni</span>
+                {x.itinerary.title} <span className="font-normal text-gr-accent-text">· {t("days", { n: x.itinerary.days })}</span>
               </p>
               <p className="text-xs text-gr-primary">{x.itinerary.route}</p>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">{x.itinerary.description}</p>
             </div>
           </div>
           <div className="mt-auto pt-2">
-            <RequestQuoteButton size="lg" title={`${x.name}: ${x.itinerary.title} (${x.itinerary.days} giorni)`} />
+            <RequestQuoteButton size="lg" title={x.quoteTitle} />
           </div>
         </div>
       </div>
@@ -290,6 +295,7 @@ function DestinationDetail({ x, dreamed, onDream }: { x: NextTripIdea; dreamed: 
 // ── Gioco: indovina la meta dalla foto ──
 type Round = { answer: DestinationLite; photo: string; options: DestinationLite[] };
 function GuessGame({ pool, onOpen }: { pool: DestinationLite[]; onOpen: (code: string) => void }) {
+  const t = useTexts(NEXT_TRIP_TEXTS);
   const [round, setRound] = useState<Round | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const [score, setScore] = useState({ played: 0, right: 0, streak: 0 });
@@ -316,25 +322,25 @@ function GuessGame({ pool, onOpen }: { pool: DestinationLite[]; onOpen: (code: s
     <div className="overflow-hidden rounded-3xl border border-gr-line bg-gr-primary text-white shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-5">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gr-accent-pale">Gioco</p>
-          <h3 className="text-2xl text-white">Indovina la meta</h3>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gr-accent-pale">{t("game")}</p>
+          <h3 className="text-2xl text-white">{t("guess")}</h3>
         </div>
         <div className="flex items-center gap-3 text-sm text-white/80">
           {score.played > 0 && (
             <span>
-              {score.right}/{score.played} · serie {score.streak}
+              {score.right}/{score.played} · {t("streak", { n: score.streak })}
             </span>
           )}
           <span className="flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1">
-            <Trophy size={14} className="text-[#f2c14e]" /> Record {best}
+            <Trophy size={14} className="text-[#f2c14e]" /> {t("best", { n: best })}
           </span>
         </div>
       </div>
       {!round ? (
         <div className="px-5 pb-6 pt-3">
-          <p className="text-sm text-white/80">Ti mostriamo una foto: riconosci il paese? Ogni risposta svela una curiosità.</p>
+          <p className="text-sm text-white/80">{t("gameIntro")}</p>
           <button type="button" onClick={next} className="mt-4 rounded-full bg-[#f2c14e] px-5 py-2.5 text-sm font-semibold text-[#3a2a06] hover:bg-[#f5cd68]">
-            Gioca
+            {t("play")}
           </button>
         </div>
       ) : (
@@ -370,14 +376,14 @@ function GuessGame({ pool, onOpen }: { pool: DestinationLite[]; onOpen: (code: s
           </div>
           {picked && (
             <div className="gr-fade mt-4 rounded-2xl bg-white/10 p-4">
-              <p className="font-semibold">{picked === round.answer.code ? "Esatto! 🎉" : `Era ${round.answer.name}!`}</p>
+              <p className="font-semibold">{picked === round.answer.code ? t("right") : t("wrong", { name: round.answer.name })}</p>
               {round.answer.fact && <p className="mt-1 text-sm text-white/85">{round.answer.fact}</p>}
               <div className="mt-3 flex flex-wrap gap-2">
                 <button type="button" onClick={next} className="rounded-full bg-[#f2c14e] px-4 py-2 text-sm font-semibold text-[#3a2a06]">
-                  Prossima foto
+                  {t("nextRound")}
                 </button>
                 <button type="button" onClick={() => onOpen(round.answer.code)} className="rounded-full bg-white/15 px-4 py-2 text-sm font-semibold hover:bg-white/25">
-                  Scopri {round.answer.name}
+                  {t("discover", { name: round.answer.name })}
                 </button>
               </div>
             </div>
@@ -390,6 +396,7 @@ function GuessGame({ pool, onOpen }: { pool: DestinationLite[]; onOpen: (code: s
 
 // ── Tutta la sezione ──
 export default function NextTripShowcase({ ideas, pool, hasVisited }: { ideas: NextTripIdea[]; pool: DestinationLite[]; hasVisited: boolean }) {
+  const t = useTexts(NEXT_TRIP_TEXTS);
   const [active, setActive] = useState(0);
   const [dreams, setDreams] = useStoredList(DREAMS);
   const [explored, setExplored] = useStoredList(EXPLORED);
@@ -423,14 +430,14 @@ export default function NextTripShowcase({ ideas, pool, hasVisited }: { ideas: N
   };
   const x = ideas[active];
   const exploredCount = pool.filter((p) => explored.includes(p.code)).length;
-  const moods = (Object.keys(MOOD_LABELS) as Mood[]).filter((m) => pool.some((p) => p.moods.includes(m)));
+  const moods = MOODS.filter((m) => pool.some((p) => p.moods.includes(m)));
 
   return (
     <section className="mt-12">
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gr-accent-text">Idee per te</p>
-      <h2 className="mt-1 text-2xl text-gr-primary sm:text-3xl">Il tuo prossimo viaggio</h2>
+      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gr-accent-text">{t("ideas")}</p>
+      <h2 className="mt-1 text-2xl text-gr-primary sm:text-3xl">{t("title")}</h2>
       <p className="mb-4 mt-1 text-sm text-slate-600">
-        {hasVisited ? "Scelto in base ai paesi che hai già visitato." : "Qualche idea per la prossima partenza."} La tua agenzia lo prepara su misura per te.
+        {hasVisited ? t("introVisited") : t("introNew")}
       </p>
 
       {ideas.length > 1 && (
@@ -464,24 +471,24 @@ export default function NextTripShowcase({ ideas, pool, hasVisited }: { ideas: N
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-gr-accent-text">
-              <Compass size={14} /> Esplora il mondo
+              <Compass size={14} /> {t("explore")}
             </p>
-            <h3 className="mt-1 text-2xl text-gr-primary">Che viaggio sogni?</h3>
+            <h3 className="mt-1 text-2xl text-gr-primary">{t("whatTrip")}</h3>
           </div>
           <button
             type="button"
             onClick={surprise}
             className="flex items-center gap-2 rounded-full bg-gr-accent-strong px-4 py-2.5 text-sm font-semibold text-white shadow hover:bg-[#ad7c22] active:scale-95"
           >
-            <Dices size={18} /> Sorprendimi
+            <Dices size={18} /> {t("surprise")}
           </button>
         </div>
         <div className="mt-2">
           <div className="flex items-center justify-between text-xs text-slate-500">
             <span>
-              Hai scoperto <strong className="text-gr-primary">{exploredCount}</strong> mete su {pool.length}
+              <Bold text={t("explored", { n: exploredCount, total: pool.length })} />
             </span>
-            {exploredCount >= pool.length && <span className="font-semibold text-gr-accent-text">Giramondo! 🌍</span>}
+            {exploredCount >= pool.length && <span className="font-semibold text-gr-accent-text">{t("globetrotter")}</span>}
           </div>
           <div className="mt-1 h-2 overflow-hidden rounded-full bg-[#efe3cc]">
             <div className="h-full rounded-full bg-gradient-to-r from-gr-accent-strong to-[#f2c14e] transition-all" style={{ width: `${(exploredCount / Math.max(pool.length, 1)) * 100}%` }} />
@@ -489,9 +496,9 @@ export default function NextTripShowcase({ ideas, pool, hasVisited }: { ideas: N
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
           {[
-            { key: null, label: "Tutte" },
-            { key: "ora" as const, label: "☀️ Perfette adesso" },
-            ...moods.map((m) => ({ key: m, label: MOOD_LABELS[m] })),
+            { key: null, label: t("all") },
+            { key: "ora" as const, label: t("perfectNow") },
+            ...moods.map((m) => ({ key: m, label: t(m) })),
           ].map((c) => (
             <button
               key={c.label}
@@ -525,7 +532,7 @@ export default function NextTripShowcase({ ideas, pool, hasVisited }: { ideas: N
                     </span>
                   )}
                   {explored.includes(p.code) && (
-                    <span className="absolute left-2 top-2 rounded-full bg-white/85 px-2 py-0.5 text-[11px] font-semibold text-gr-primary">Scoperta</span>
+                    <span className="absolute left-2 top-2 rounded-full bg-white/85 px-2 py-0.5 text-[11px] font-semibold text-gr-primary">{t("seen")}</span>
                   )}
                 </div>
                 <div className="p-3">
@@ -534,7 +541,7 @@ export default function NextTripShowcase({ ideas, pool, hasVisited }: { ideas: N
               </button>
               <button
                 type="button"
-                aria-label={dreams.includes(p.code) ? "Togli dai sogni" : "Aggiungi ai sogni"}
+                aria-label={dreams.includes(p.code) ? t("removeDream") : t("addDream")}
                 onClick={() => toggleDream(p.code)}
                 className={`absolute right-2 top-2 rounded-full p-2 shadow transition active:scale-90 ${dreams.includes(p.code) ? "bg-[#e0475b] text-white" : "bg-white/85 text-gr-primary"}`}
               >
@@ -543,11 +550,11 @@ export default function NextTripShowcase({ ideas, pool, hasVisited }: { ideas: N
             </div>
           ))}
         </div>
-        {filtered.length === 0 && <p className="mt-4 text-sm text-slate-500">Nessuna meta con questo filtro: prova un&apos;altra atmosfera.</p>}
+        {filtered.length === 0 && <p className="mt-4 text-sm text-slate-500">{t("noResults")}</p>}
         {filtered.length > shown && (
           <div className="mt-4 text-center">
             <button type="button" onClick={() => setShown((s) => s + 6)} className="rounded-full border border-gr-line bg-white px-5 py-2 text-sm font-semibold text-gr-primary hover:border-gr-accent-strong">
-              Mostrane altre ({filtered.length - shown})
+              {t("showMore", { n: filtered.length - shown })}
             </button>
           </div>
         )}
@@ -557,7 +564,7 @@ export default function NextTripShowcase({ ideas, pool, hasVisited }: { ideas: N
       {dreams.length > 0 && (
         <div className="mt-8 rounded-3xl border border-[#f3c6cc] bg-[#fff5f6] p-5">
           <p className="flex items-center gap-2 text-lg font-semibold text-[#9b2c3c]">
-            <Heart size={18} className="fill-current" /> I tuoi sogni di viaggio
+            <Heart size={18} className="fill-current" /> {t("dreams")}
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             {dreams.map((c) => (
@@ -565,13 +572,13 @@ export default function NextTripShowcase({ ideas, pool, hasVisited }: { ideas: N
                 <button type="button" onClick={() => void openDestination(c)} className="font-semibold hover:underline">
                   {nameOf(c)}
                 </button>
-                <button type="button" aria-label={`Togli ${nameOf(c)}`} onClick={() => toggleDream(c)} className="rounded-full p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+                <button type="button" aria-label={t("remove", { name: nameOf(c) })} onClick={() => toggleDream(c)} className="rounded-full p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600">
                   <X size={14} />
                 </button>
               </span>
             ))}
           </div>
-          <p className="mt-3 text-xs text-[#9b2c3c]/80">I sogni restano solo per te: non li vede nessuno. Quando hai una data e un&apos;idea di spesa, apri la meta e chiedi un preventivo.</p>
+          <p className="mt-3 text-xs text-[#9b2c3c]/80">{t("dreamsNote")}</p>
         </div>
       )}
 
@@ -584,9 +591,9 @@ export default function NextTripShowcase({ ideas, pool, hasVisited }: { ideas: N
           <div className="relative mx-auto max-w-3xl overflow-hidden rounded-3xl bg-white shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between border-b border-gr-sand px-4 py-2.5">
               <button type="button" onClick={() => setOpen(null)} className="flex items-center gap-1 text-sm font-semibold text-gr-primary hover:text-gr-accent-strong">
-                <ChevronLeft size={18} /> Torna alle mete
+                <ChevronLeft size={18} /> {t("back")}
               </button>
-              <button type="button" aria-label="Chiudi" onClick={() => setOpen(null)} className="rounded-full p-1.5 text-slate-500 hover:bg-slate-100">
+              <button type="button" aria-label={t("close")} onClick={() => setOpen(null)} className="rounded-full p-1.5 text-slate-500 hover:bg-slate-100">
                 <X size={20} />
               </button>
             </div>

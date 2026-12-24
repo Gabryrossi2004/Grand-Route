@@ -70,8 +70,8 @@ async function finishClient(supabase: SupabaseClient, next: string | null | unde
     await supabase.auth.signOut();
     return { error: t("auth.wrongAreaPro"), otherDoor: true };
   }
-  // Lingua scelta dal viaggiatore: torna anche su un telefono nuovo
-  const lang = flags?.is_traveler ? parsePersonalLayout(flags.ai_preferences).lang : null;
+  // Lingua scelta dal cliente o dal viaggiatore: torna anche su un telefono nuovo
+  const lang = parsePersonalLayout(flags?.ai_preferences).lang;
   if (lang) (await cookies()).set(LANG_COOKIE, lang, { maxAge: 60 * 60 * 24 * 365, path: "/", sameSite: "lax" });
   return { to: safeNext("client", next) ?? decision.to };
 }

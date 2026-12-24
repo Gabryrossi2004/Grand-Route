@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Atkinson_Hyperlegible, Fraunces, Lora, Work_Sans } from "next/font/google";
 import "./globals.css";
-import { getLang } from "@/lib/i18n/server";
 import NativeBridge from "@/components/NativeBridge";
 
 const uiSans = Work_Sans({
@@ -34,11 +33,11 @@ export const metadata: Metadata = {
   description: "Grand Route: crea itinerari di viaggio brandizzati da condividere con i tuoi clienti",
 };
 
+// Le pagine in inglese cambiano la lingua dell'<html> con <HtmlLang>: qui non si leggono cookie, così le pagine fisse restano veloci.
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const lang = await getLang();
   return (
     <html
-      lang={lang}
+      lang="it"
       className={`${uiSans.variable} ${displaySerif.variable} ${readableFont.variable} ${classicFont.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">

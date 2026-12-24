@@ -2,12 +2,15 @@ import Link from "next/link";
 import { NotebookPen, Tag } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { flagOf } from "@/lib/geo/countryCodes";
+import { CLIENT_TEXTS } from "@/app/client/client.texts";
+import { getTexts } from "@/lib/i18n/server";
 
 type Trip = { id: string; title: string; start_date: string | null; end_date: string | null; countries?: string[] | null; auto_countries?: string[] | null };
 type Offer = { id: string; title: string; body: string | null; kind?: string; country_code?: string | null; place?: string | null };
 
 // Durante il viaggio: cosa c'è oggi, il diario di oggi e le convenzioni dell'agenzia nei paesi del viaggio
 export default async function TodayTripCard({ trip, today }: { trip: Trip; today: string }) {
+  const { t } = await getTexts(CLIENT_TEXTS);
   const supabase = await createClient();
   const [{ data: day }, { data: benefits }] = await Promise.all([
     supabase.from("trip_days").select("id, title, activities(location, activity_order)").eq("trip_id", trip.id).eq("day_date", today).maybeSingle(),
@@ -25,21 +28,21 @@ export default async function TodayTripCard({ trip, today }: { trip: Trip; today
 
   return (
     <section className="mb-8 rounded-3xl border border-[#e3b04b] bg-white p-5">
-      <p className="text-xs font-semibold uppercase tracking-wide text-gr-accent-text">Oggi nel tuo viaggio</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-gr-accent-text">{t("today")}</p>
       <h2 className="mt-1 text-xl font-semibold text-gr-primary">{(day as { title?: string | null } | null)?.title || trip.title}</h2>
       {place && <p className="text-sm text-slate-600">{place}</p>}
       <div className="mt-3 flex flex-wrap gap-2">
         <Link href={`/client/diario?trip=${trip.id}`} className="flex items-center gap-1.5 rounded-full bg-gr-primary px-4 py-2 text-sm font-semibold text-white hover:bg-gr-primary-dark">
-          <NotebookPen size={15} /> Scrivi il diario di oggi
+          <NotebookPen size={15} /> {t("writeDiary")}
         </Link>
         <Link href={`/client/trips/${trip.id}`} className="rounded-full border border-gr-line px-4 py-2 text-sm font-medium text-gr-primary hover:bg-gr-cream">
-          Programma
+          {t("programme")}
         </Link>
       </div>
       {deals.length > 0 && (
         <div className="mt-4 border-t border-[#f0e6d2] pt-3">
           <p className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-slate-800">
-            <Tag size={14} className="text-gr-accent-strong" /> Le convenzioni della tua agenzia qui
+            <Tag size={14} className="text-gr-accent-strong" /> {t("dealsHere")}
           </p>
           <ul className="flex flex-col gap-1.5 text-sm">
             {deals.map((d) => (

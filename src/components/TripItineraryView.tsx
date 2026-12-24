@@ -1,7 +1,7 @@
 import AgencyLogo from "@/components/AgencyLogo";
 import type { LogoShape } from "@/lib/logoShape";
 import type { Activity, ActivityPhoto, Trip, TripDay, TripPayment } from "@/lib/types";
-import { activityTypes, detailFieldLabel, visibleDetailEntries } from "@/lib/activityTypes";
+import { activityTypes, detailFieldLabel, labelIn, visibleDetailEntries } from "@/lib/activityTypes";
 import { richTextClassName, toSafeHtml } from "@/lib/richText";
 import { sanitizeHtml } from "@/lib/sanitize";
 import { formatEuro, getDisplayPrice } from "@/lib/price";
@@ -13,9 +13,9 @@ import ChatText from "@/components/ChatText";
 import PlaceButtons from "@/components/PlaceButtons";
 import PrintButton from "@/components/PrintButton";
 import TripRouteMap from "@/components/routeMap/TripRouteMap";
-import { getT } from "@/lib/i18n/server";
+import { getLang } from "@/lib/i18n/server";
 import { tripPlaces } from "@/lib/placeLinks";
-import { activityLabel, detailLabel, type Lang, type TKey, type Vars } from "@/lib/i18n";
+import { activityLabel, detailLabel, localeFor, translate, type Lang, type TKey, type Vars } from "@/lib/i18n";
 
 type ActivityWithPhotos = Activity & { activity_photos: ActivityPhoto[] };
 type DayWithActivities = TripDay & { activities: ActivityWithPhotos[] };
@@ -52,6 +52,7 @@ export default async function TripItineraryView({
   activityAction,
   contentTop,
   showPdfButton,
+  lang: fixedLang,
 }: {
   trip: Trip;
   days: DayWithActivities[];
@@ -69,8 +70,13 @@ export default async function TripItineraryView({
   contentTop?: React.ReactNode;
   // Pulsante "Salva in PDF" per chi guarda l'itinerario (cliente o visitatore)
   showPdfButton?: boolean;
+  // Lingua fissa delle etichette (il viaggio condiviso è solo in italiano); senza, quella di chi guarda
+  lang?: Lang;
 }) {
-  const { t, lang, locale } = await getT();
+  const visitor = await getLang();
+  const lang = fixedLang ?? visitor;
+  const locale = localeFor(lang);
+  const t = (key: TKey, vars?: Vars) => translate(lang, key, vars);
   const theme = trip.theme || "elegante";
   // Itinerario "per giornata intera": ogni giorno è un solo blocco di testo
   const daysMode = trip.itinerary_mode === "days";
@@ -268,7 +274,7 @@ export default async function TripItineraryView({
                                 {detailEntries.map(([key, value]) => (
                                   <div key={key} className="flex gap-1">
                                     <dt className="font-medium">{detailLabel(lang, activity.activity_type, key, detailFieldLabel(activity.activity_type, key))}:</dt>
-                                    <dd className="min-w-0 break-words"><ChatText text={value} t={t} linkClassName="font-medium underline underline-offset-2" /></dd>
+                                    <dd className="min-w-0 break-words"><ChatText text={labelIn(value, lang)} t={t} linkClassName="font-medium underline underline-offset-2" /></dd>
                                   </div>
                                 ))}
                               </dl>

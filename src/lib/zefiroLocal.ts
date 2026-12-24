@@ -3,12 +3,15 @@
 // dell'agenzia e le risposte già date. Se qui non si trova nulla di sicuro, la domanda passa all'AI.
 // Le regole sono volutamente prudenti: meglio passare all'AI che rispondere a una domanda diversa.
 
-import { CHECK_OUT_DATE_KEY } from "@/lib/activityTypes";
+import { CHECK_OUT_DATE_KEY, labelIn } from "@/lib/activityTypes";
 import { practicalText, type PracticalTopic } from "@/data/practical";
 import { librarySheet } from "@/lib/countrySheetLibrary";
+import { localeFor, type Lang } from "@/lib/i18n";
+import { makeT, type TFn } from "@/lib/i18n/texts";
 import type { Activity, Trip, TripDay, TripPayment } from "@/lib/types";
 import { answerAboutPlace, seasonOfPlace } from "@/lib/zefiroGuide";
 import { normalize, similarity } from "@/lib/zefiroText";
+import { ZEFIRO_TRIP_TEXTS } from "@/lib/zefiroTrip.texts";
 import type { ZefiroTopicId } from "@/lib/zefiroTopics";
 
 export { keywords, normalize, similarity } from "@/lib/zefiroText";
@@ -24,33 +27,59 @@ function addDays(iso: string, n: number): string {
   d.setUTCDate(d.getUTCDate() + n);
   return d.toISOString().slice(0, 10);
 }
-function longDate(iso: string): string {
+function longDate(iso: string, lang: Lang = "it"): string {
   const d = new Date(`${iso.slice(0, 10)}T12:00:00`);
-  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" });
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString(localeFor(lang), { weekday: "long", day: "numeric", month: "long" });
 }
 const hhmm = (t: string | null | undefined) => (t ? t.slice(0, 5) : "");
 const MONTHS = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+const MONTHS_EN = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 const ORDINALS = ["primo", "secondo", "terzo", "quarto", "quinto", "sesto", "settimo", "ottavo", "nono", "decimo"];
+const ORDINALS_EN = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"];
+
+// In che lingua è scritta la domanda: chi ha il telefono in inglese può scrivere lo stesso in italiano (e viceversa).
+// Se non si capisce, vale la lingua del sito.
+export function questionLang(question: string, site: Lang): Lang {
+  const q = normalize(question);
+  const it = /\b(il|gli|una|del|della|che|cosa|dove|dov'e|quando|quanto|quale|quali|mio|mia|nostro|devo|dobbiamo|dormo|dormiamo|facciamo|faccio|oggi|domani|giorno|volo|voli)\b/.test(q);
+  const en = /\b(the|what|what's|where|where's|when|which|who|how|my|our|is|are|do|does|have|today|tomorrow|tonight|flight|flights)\b/.test(q);
+  return it === en ? site : it ? "it" : "en";
+}
+
+// Il giorno di cui si parla: «near» oggi, domani o dopodomani; «date» una data; «nth» il giorno numero n
+type AskedDay = { iso: string; kind: "today" | "tomorrow" | "afterTomorrow" | "date" | "nth"; n?: number };
+const DAY_WORDS: Record<Lang, { afterTomorrow: RegExp; tomorrow: RegExp; today: RegExp }> = {
+  it: { afterTomorrow: /\bdopodomani\b/, tomorrow: /\bdomani\b/, today: /\b(oggi|stasera|stanotte|stamattina|questa sera|questa notte|stamani)\b/ },
+  en: { afterTomorrow: /\bday after tomorrow\b/, tomorrow: /\btomorrow\b/, today: /\b(today|tonight|this (morning|afternoon|evening))\b/ },
+};
 // Oggi e domani, ma anche «il 12 aprile», «giorno 3», «il terzo giorno»
-function whichDay(q: string, today: string, days: DayWithActivities[] = []): { iso: string; label: string } | null {
-  if (/\bdopodomani\b/.test(q)) return { iso: addDays(today, 2), label: "dopodomani" };
-  if (/\bdomani\b/.test(q)) return { iso: addDays(today, 1), label: "domani" };
-  if (/\b(oggi|stasera|stanotte|stamattina|questa sera|questa notte|stamani)\b/.test(q)) return { iso: today, label: "oggi" };
+function whichDay(q: string, today: string, days: DayWithActivities[], lang: Lang): AskedDay | null {
+  const words = DAY_WORDS[lang];
+  if (words.afterTomorrow.test(q)) return { iso: addDays(today, 2), kind: "afterTomorrow" };
+  if (words.tomorrow.test(q)) return { iso: addDays(today, 1), kind: "tomorrow" };
+  if (words.today.test(q)) return { iso: today, kind: "today" };
   const dated = days.filter((d) => d.day_date).sort((a, b) => a.day_order - b.day_order);
-  const date = q.match(new RegExp(`\\b(\\d{1,2}) (${MONTHS.join("|")})\\b`));
+  const months = lang === "en" ? MONTHS_EN : MONTHS;
+  const names = months.join("|");
+  const dayFirst = q.match(new RegExp(lang === "en" ? `\\b(\\d{1,2})(?:st|nd|rd|th)?(?: of)? (${names})\\b` : `\\b(\\d{1,2}) (${names})\\b`));
+  const monthFirst = lang === "en" && !dayFirst ? q.match(new RegExp(`\\b(${names}) (\\d{1,2})(?:st|nd|rd|th)?\\b`)) : null;
+  const date = dayFirst ? { d: dayFirst[1], m: dayFirst[2] } : monthFirst ? { d: monthFirst[2], m: monthFirst[1] } : null;
   if (date) {
-    const end = `-${String(MONTHS.indexOf(date[2]) + 1).padStart(2, "0")}-${date[1].padStart(2, "0")}`;
+    const end = `-${String(months.indexOf(date.m) + 1).padStart(2, "0")}-${date.d.padStart(2, "0")}`;
     const found = dated.find((d) => d.day_date!.slice(0, 10).endsWith(end));
-    return found ? { iso: found.day_date!.slice(0, 10), label: `${date[1]} ${date[2]}` } : null;
+    return found ? { iso: found.day_date!.slice(0, 10), kind: "date" } : null;
   }
-  const nth = q.match(/\bgiorno (\d{1,2})\b|\b(\d{1,2})(?:o)? giorno\b/);
-  const word = q.match(new RegExp(`\\b(${ORDINALS.join("|")}|ultimo) giorno\\b`));
-  const n = nth ? Number(nth[1] ?? nth[2]) : word ? (word[1] === "ultimo" ? dated.length : ORDINALS.indexOf(word[1]) + 1) : 0;
+  const ordinals = lang === "en" ? ORDINALS_EN : ORDINALS;
+  const last = lang === "en" ? "last" : "ultimo";
+  const nth = lang === "en" ? q.match(/\bday (\d{1,2})\b/) : q.match(/\bgiorno (\d{1,2})\b|\b(\d{1,2})(?:o)? giorno\b/);
+  const word = q.match(new RegExp(`\\b(${ordinals.join("|")}|${last}) ${lang === "en" ? "day" : "giorno"}\\b`));
+  const n = nth ? Number(nth[1] ?? nth[2]) : word ? (word[1] === last ? dated.length : ordinals.indexOf(word[1]) + 1) : 0;
   const found = n > 0 ? dated[n - 1] : undefined;
-  return found ? { iso: found.day_date!.slice(0, 10), label: `giorno ${n}` } : null;
+  return found ? { iso: found.day_date!.slice(0, 10), kind: "nth", n } : null;
 }
 
 // ── Il viaggio ───────────────────────────────────────────────────────────────
+type T = TFn<typeof ZEFIRO_TRIP_TEXTS>;
 const ordered = (days: DayWithActivities[]) => [...days].sort((a, b) => a.day_order - b.day_order);
 const sortedActs = (d: DayWithActivities) => [...(d.activities ?? [])].sort((a, b) => a.activity_order - b.activity_order);
 
@@ -60,20 +89,21 @@ function activityLine(a: Activity): string {
   return `• ${time ? `${time} – ` : ""}${a.title}${where}`;
 }
 
-function dayProgram(days: DayWithActivities[], day: { iso: string; label: string }): string | null {
+function dayProgram(days: DayWithActivities[], day: AskedDay, lang: Lang, t: T): string | null {
   const found = ordered(days).find((d) => d.day_date?.slice(0, 10) === day.iso);
   if (!found) {
     return null;
   }
   const acts = sortedActs(found).filter((a) => a.activity_type !== "info");
-  const when = /^(oggi|domani|dopodomani)$/.test(day.label) ? `di ${day.label} (${longDate(day.iso)})` : `del ${day.label.startsWith("giorno") ? `${day.label} (${longDate(day.iso)})` : longDate(day.iso)}`;
-  const head = `Il programma ${when}${found.title ? `: ${found.title}` : ""}.`;
-  if (acts.length === 0) return `${head}\nÈ una giornata libera, senza attività in programma.`;
+  const date = longDate(day.iso, lang);
+  const what = day.kind === "date" ? t("programDate", { date }) : day.kind === "nth" ? t("programNth", { n: day.n, date }) : t("programNear", { when: t(day.kind), date });
+  const head = `${what}${found.title ? `: ${found.title}` : ""}.`;
+  if (acts.length === 0) return `${head}\n${t("freeDay")}`;
   return `${head}\n${acts.map(activityLine).join("\n")}`;
 }
 
 // I giorni in cui si è in un luogo nominato nella domanda (dai luoghi delle attività)
-function programIn(days: DayWithActivities[], q: string): string | null {
+function programIn(days: DayWithActivities[], q: string, lang: Lang, t: T): string | null {
   const here = (text: string | null | undefined) => {
     const name = normalize((text ?? "").split(",")[0]);
     return name.length >= 4 && ` ${q} `.replace(/'/g, " ").includes(` ${name.replace(/'/g, " ")} `);
@@ -81,12 +111,12 @@ function programIn(days: DayWithActivities[], q: string): string | null {
   const rows = ordered(days).flatMap((d) => {
     const acts = sortedActs(d).filter((a) => a.activity_type !== "info" && here(a.location));
     if (acts.length === 0) return [];
-    return [`${d.day_date ? longDate(d.day_date) : `Giorno ${d.day_order}`}\n${acts.map(activityLine).join("\n")}`];
+    return [`${d.day_date ? longDate(d.day_date, lang) : t("day", { n: d.day_order })}\n${acts.map(activityLine).join("\n")}`];
   });
   return rows.length > 0 && rows.length <= 8 ? rows.join("\n\n") : null;
 }
 
-function whereSleep(days: DayWithActivities[], day: { iso: string; label: string }): string | null {
+function whereSleep(days: DayWithActivities[], day: AskedDay, lang: Lang, t: T): string | null {
   const list = ordered(days);
   const idx = list.findIndex((d) => d.day_date?.slice(0, 10) === day.iso);
   if (idx < 0) return null;
@@ -98,18 +128,19 @@ function whereSleep(days: DayWithActivities[], day: { iso: string; label: string
     if (checkOut && checkOut <= day.iso) return null;
     const d = stay.details ?? {};
     const extra = [
-      d.check_in && i === idx ? `check-in dalle ${hhmm(String(d.check_in))}` : "",
-      d.trattamento ? `trattamento: ${d.trattamento}` : "",
-      d.numero_conferma ? `conferma n. ${d.numero_conferma}` : "",
+      d.check_in && i === idx ? t("checkIn", { time: hhmm(String(d.check_in)) }) : "",
+      d.trattamento ? t("board", { board: labelIn(String(d.trattamento), lang) }) : "",
+      d.numero_conferma ? t("confirmation", { n: String(d.numero_conferma) }) : "",
     ].filter(Boolean);
-    const night = { oggi: "Stanotte", domani: "Domani notte", dopodomani: "Dopodomani notte" }[day.label] ?? `La notte di ${longDate(day.iso)}`;
-    return `${night} dormi a: ${stay.title}${stay.location ? `, ${stay.location}` : ""}.${extra.length ? `\n${extra.join(" · ")}` : ""}`;
+    const night = ({ today: "sleepToday", tomorrow: "sleepTomorrow", afterTomorrow: "sleepAfterTomorrow", date: "sleepDate", nth: "sleepDate" } as const)[day.kind];
+    const hotel = `${stay.title}${stay.location ? `, ${stay.location}` : ""}`;
+    return `${t(night, { hotel, date: longDate(day.iso, lang) })}${extra.length ? `\n${extra.join(" · ")}` : ""}`;
   }
   return null;
 }
 
 // Prima della partenza «Dove dormo?» vuol dire tutti gli alloggi del viaggio
-function allStays(days: DayWithActivities[]): string | null {
+function allStays(days: DayWithActivities[], lang: Lang, t: T): string | null {
   const rows = ordered(days).flatMap((d) =>
     sortedActs(d)
       .filter((a) => a.activity_type === "alloggio" && !/check[\s-]?out/i.test(a.title))
@@ -117,10 +148,10 @@ function allStays(days: DayWithActivities[]): string | null {
   );
   const changes = rows.filter((r, i) => i === 0 || r.name !== rows[i - 1].name);
   if (changes.length === 0 || changes.length > 12) return null;
-  return `${changes.length === 1 ? "Il tuo alloggio" : "I tuoi alloggi"}:\n${changes.map((r) => `• ${r.date ? `dal ${longDate(r.date)}: ` : ""}${r.name}`).join("\n")}`;
+  return `${changes.length === 1 ? t("stay") : t("stays")}:\n${changes.map((r) => `• ${r.date ? t("from", { date: longDate(r.date, lang) }) : ""}${r.name}`).join("\n")}`;
 }
 
-function flights(days: DayWithActivities[], today: string): string | null {
+function flights(days: DayWithActivities[], today: string, lang: Lang, t: T): string | null {
   const rows: string[] = [];
   for (const d of ordered(days)) {
     const date = d.day_date?.slice(0, 10);
@@ -129,74 +160,93 @@ function flights(days: DayWithActivities[], today: string): string | null {
       if (a.activity_type !== "volo") continue;
       const det = a.details ?? {};
       const parts = [
-        date ? longDate(date) : "",
-        a.start_time ? `partenza ${hhmm(a.start_time)}` : "",
-        det.orario_arrivo ? `arrivo ${hhmm(String(det.orario_arrivo))}` : "",
+        date ? longDate(date, lang) : "",
+        a.start_time ? t("departs", { time: hhmm(a.start_time) }) : "",
+        det.orario_arrivo ? t("arrives", { time: hhmm(String(det.orario_arrivo)) }) : "",
       ].filter(Boolean);
       const num = [det.compagnia, det.numero_volo].filter(Boolean).join(" ");
-      rows.push(`• ${a.title}${num ? ` (${num})` : ""}${parts.length ? ` — ${parts.join(", ")}` : ""}${det.scalo ? `\n  Scalo: ${det.scalo}` : ""}`);
+      rows.push(`• ${a.title}${num ? ` (${num})` : ""}${parts.length ? ` — ${parts.join(", ")}` : ""}${det.scalo ? `\n  ${t("stopover", { place: String(det.scalo) })}` : ""}`);
       if (rows.length >= 4) break;
     }
   }
   if (rows.length === 0) return null;
-  return `${rows.length === 1 ? "Il tuo prossimo volo" : "I tuoi prossimi voli"}:\n${rows.join("\n")}`;
+  return `${rows.length === 1 ? t("flight") : t("flights")}:\n${rows.join("\n")}`;
 }
 
-function paymentsAnswer(payments: TripPayment[]): string | null {
+function paymentsAnswer(payments: TripPayment[], lang: Lang, t: T): string | null {
   const incassi = payments.filter((p) => p.direction === "incasso");
   if (incassi.length === 0) return null;
   const open = incassi.filter((p) => !p.paid_date).sort((a, b) => (a.due_date ?? "9999").localeCompare(b.due_date ?? "9999"));
-  if (open.length === 0) return "Risultano saldati tutti i pagamenti del viaggio. Grazie!";
+  if (open.length === 0) return t("allPaid");
   const total = open.reduce((s, p) => s + Number(p.amount || 0), 0);
-  const lines = open.map((p) => `• € ${Number(p.amount).toFixed(2)}${p.due_date ? ` entro ${longDate(p.due_date)}` : ""}`);
-  return `Restano da pagare € ${total.toFixed(2)}:\n${lines.join("\n")}`;
+  const euro = (n: number) => (lang === "en" ? `€${n.toFixed(2)}` : `€ ${n.toFixed(2)}`);
+  const lines = open.map((p) => `• ${euro(Number(p.amount))}${p.due_date ? t("by", { date: longDate(p.due_date, lang) }) : ""}`);
+  return `${t("toPay", { total: euro(total) })}\n${lines.join("\n")}`;
 }
 
-function tripDates(trip: Trip, q: string): string | null {
-  if (/\b(quando|che giorno|data)\b.*\b(parto|partiamo|si parte|partenza)\b/.test(q) && trip.start_date) return `La partenza è ${longDate(trip.start_date)}.`;
-  if (/\b(quando|che giorno|data)\b.*\b(torno|torniamo|rientro|rientriamo|ritorno|si torna)\b/.test(q) && trip.end_date) return `Il rientro è ${longDate(trip.end_date)}.`;
-  return null;
-}
+// Le domande sul viaggio, nelle due lingue. «skip»: parole che spostano la domanda su altro.
+type TripIntent = "departure" | "return" | "emergency" | "payments" | "flights" | "sleep" | "programme" | "inPlace";
+const has = (test: RegExp, skip?: RegExp) => (q: string) => test.test(q) && !skip?.test(q);
+const TRIP_QUESTIONS: Record<Lang, Record<TripIntent, (q: string) => boolean>> = {
+  it: {
+    departure: has(/\b(quando|che giorno|data)\b.*\b(parto|partiamo|si parte|partenza)\b/),
+    return: has(/\b(quando|che giorno|data)\b.*\b(torno|torniamo|rientro|rientriamo|ritorno|si torna)\b/),
+    emergency: has(/\b(emergenz|urgent|reperibil|numero (di )?(telefono|assistenza|emergenza)|chi (chiamo|contatto|posso chiamare))/),
+    payments: has(/\b(pagar|pagament|saldo|saldare|acconto|rata|rate|versare|bonifico|devo ancora)/, /\b(come|dove|con cosa|carta|contanti)\b/),
+    flights: (q) => /\b(volo|voli|aereo|imbarco)\b/.test(q) && /\b(quando|che ora|orario|ora|numero|parte|partenza|mio|nostro|prossimo)\b/.test(q),
+    sleep: has(/\b(dove (dormo|dormiamo|alloggio|alloggiamo|pernotto|pernottiamo|sto|stiamo)|quale (hotel|albergo)|che (hotel|albergo)|il (mio|nostro) (hotel|albergo))/),
+    programme: has(/\b(programma|cosa (faccio|facciamo|si fa|c'e|ce|abbiamo|ho|e previsto)|che (cosa )?(faccio|facciamo|abbiamo)|attivita|escursion|cosa prevede|com'e la giornata|piano)\b/),
+    inPlace: has(/\b(programma|cosa (faccio|facciamo|si fa|abbiamo|e previsto)|quando (siamo|sono|andiamo|vado))\b/),
+  },
+  en: {
+    // «When do we leave?» sì, «When do we leave the hotel?» no: dopo il verbo la frase deve finire
+    departure: has(/\b(when|what (day|date)) (do|are|am|does|is|will) (i|we|(my|our|the) (trip|holiday|journey))\b( going to)? ?(leave|leaving|depart|departing|set off|setting off|start|starting|begin)( for (our|my|the) (trip|holiday))?$|\b(what is|what's|when is|when's) (my|our|the) (departure|start)( date| day)?$/),
+    return: has(/\b(when|what (day|date)) (do|are|am|does|is|will) (i|we|(my|our|the) (trip|holiday|journey))\b( going to)? ?(return|returning|come back|coming back|get back|getting back|come home|coming home|go home|going home|fly home|flying home|end|ending|finish)( home)?$|\b(what is|what's|when is|when's) (my|our|the) return( date| day)?$/),
+    emergency: has(/\b(emergenc(y|ies)|urgent|urgently|who (do|can|should) (i|we) (call|contact|phone|ring)|(phone|contact|assistance) number)\b/, /\b(hotel|restaurant|airline|guide|driver|museum)\b/),
+    payments: has(/\b(pay|paid|payments?|balance|deposit|instalments?|outstanding|owe|bank transfer)\b/, /\b(where|with|by|card|cards|cash|tips?|taxis?|tickets?|entrance|museums?|visa|tax|hotel|restaurants?|luggage|baggage)\b|\bhow (do|can|should|to)\b/),
+    flights: (q) =>
+      /\b(flights?|plane|boarding)\b/.test(q) && /\b(when|what time|time|number|leaves?|depart|departs|departure|my|our|next)\b/.test(q) && !/\b(luggage|baggage|bags?|suitcase|seats?|meal|cancel|cancelled|delay|delayed|change|miss|missed)\b/.test(q),
+    sleep: has(/\bwhere (am i|are we|do i|do we|will i|will we)( be)? (sleep|sleeping|stay|staying|spend the night|spending the night)\b|\b(which|what) (hotel|accommodation) (am i|are we|do i|do we|is|will)\b|\b(what is|what's|which is) (my|our) (hotel|accommodation)\b/),
+    programme: has(/\b(programme|program|itinerary|schedule|plans?|planned|what (am i|are we) (doing|visiting|seeing|up to)|what (do|will) (i|we) (do|see|visit|have)|what's on|activit(y|ies)|excursions?)\b/),
+    inPlace: has(/\b(programme|program|itinerary|schedule|what (am i|are we) (doing|visiting|seeing)|what (do|will) (i|we) (do|see|visit)|when (am i|are we|do we|will we)( be| going| get| arrive)?)\b/),
+  },
+};
 
 export function answerFromTrip(
   question: string,
   ctx: { trip: Trip; days: DayWithActivities[]; payments: TripPayment[]; today: string; agencyPhone: string | null; agencyName: string; emergency?: string | null },
+  lang: Lang = "it",
 ): string | null {
   const q = normalize(question);
   if (q.length > 160) return null;
+  const asks = TRIP_QUESTIONS[lang];
+  const t = makeT(ZEFIRO_TRIP_TEXTS, lang);
 
-  const dates = tripDates(ctx.trip, q);
-  if (dates) return dates;
+  if (asks.departure(q) && ctx.trip.start_date) return t("departure", { date: longDate(ctx.trip.start_date, lang) });
+  if (asks.return(q) && ctx.trip.end_date) return t("return", { date: longDate(ctx.trip.end_date, lang) });
 
-  if (/\b(emergenz|urgent|reperibil|numero (di )?(telefono|assistenza|emergenza)|chi (chiamo|contatto|posso chiamare))/.test(q)) {
+  if (asks.emergency(q)) {
     return ctx.agencyPhone
-      ? `Per un'emergenza puoi chiamare ${ctx.agencyName} al numero ${ctx.agencyPhone}. ${ctx.emergency ? `In caso di pericolo immediato: ${ctx.emergency}` : "In caso di pericolo immediato chiama i numeri di emergenza locali."}`
+      ? `${t("emergency", { agency: ctx.agencyName, phone: ctx.agencyPhone })} ${ctx.emergency ? t("danger", { numbers: ctx.emergency }) : t("dangerLocal")}`
       : null;
   }
 
-  if (/\b(pagar|pagament|saldo|saldare|acconto|rata|rate|versare|bonifico|devo ancora)/.test(q) && !/\b(come|dove|con cosa|carta|contanti)\b/.test(q)) {
-    return paymentsAnswer(ctx.payments);
-  }
+  if (asks.payments(q)) return paymentsAnswer(ctx.payments, lang, t);
+  if (asks.flights(q)) return flights(ctx.days, ctx.today, lang, t);
 
-  if (/\b(volo|voli|aereo|imbarco)\b/.test(q) && /\b(quando|che ora|orario|ora|numero|parte|partenza|mio|nostro|prossimo)\b/.test(q)) {
-    return flights(ctx.days, ctx.today);
-  }
-
-  const day = whichDay(q, ctx.today, ctx.days);
-  if (/\b(dove (dormo|dormiamo|alloggio|alloggiamo|pernotto|pernottiamo|sto|stiamo)|quale (hotel|albergo)|che (hotel|albergo)|il (mio|nostro) (hotel|albergo))/.test(q)) {
-    if (!day && ctx.trip.start_date && ctx.today < ctx.trip.start_date.slice(0, 10)) return allStays(ctx.days);
-    return whereSleep(ctx.days, day ?? { iso: ctx.today, label: "oggi" });
+  const day = whichDay(q, ctx.today, ctx.days, lang);
+  if (asks.sleep(q)) {
+    if (!day && ctx.trip.start_date && ctx.today < ctx.trip.start_date.slice(0, 10)) return allStays(ctx.days, lang, t);
+    return whereSleep(ctx.days, day ?? { iso: ctx.today, kind: "today" }, lang, t);
   }
 
   // «Cosa facciamo a Kyoto?»: i giorni del viaggio in quella città
-  if (!day && /\b(programma|cosa (faccio|facciamo|si fa|abbiamo|e previsto)|quando (siamo|sono|andiamo|vado))\b/.test(q)) {
-    const place = programIn(ctx.days, q);
+  if (!day && asks.inPlace(q)) {
+    const place = programIn(ctx.days, q, lang, t);
     if (place) return place;
   }
 
-  if (day && /\b(programma|cosa (faccio|facciamo|si fa|c'e|ce|abbiamo|ho|e previsto)|che (cosa )?(faccio|facciamo|abbiamo)|attivita|escursion|cosa prevede|com'e la giornata|piano)\b/.test(q)) {
-    return dayProgram(ctx.days, day);
-  }
+  if (day && asks.programme(q)) return dayProgram(ctx.days, day, lang, t);
 
   return null;
 }
@@ -337,13 +387,14 @@ export function localAnswer(
     faqs: FaqItem[];
     memory: FaqItem[];
   },
+  lang: Lang = "it",
 ): LocalAnswer | null {
-  const emergency = ctx.countries.length === 1 ? practicalText(ctx.countries[0], "emergenze") : null;
-  const fromTrip = answerFromTrip(question, { ...ctx, emergency });
+  const emergency = ctx.countries.length === 1 ? practicalText(ctx.countries[0], "emergenze", lang) : null;
+  const fromTrip = answerFromTrip(question, { ...ctx, emergency }, lang);
   if (fromTrip) return { answer: fromTrip, source: "viaggio" };
   const faq = bestMatch(question, ctx.faqs, 0.6);
   if (faq) return { answer: faq.answer, source: "faq" };
-  const fromCountry = answerFromCountries(question, ctx.countries, ctx.topics);
+  const fromCountry = answerFromCountries(question, ctx.countries, ctx.topics, lang);
   if (fromCountry) return { answer: fromCountry, source: "paese" };
   const remembered = bestMatch(question, ctx.memory, 0.75);
   if (remembered) return { answer: remembered.answer, source: "memoria" };

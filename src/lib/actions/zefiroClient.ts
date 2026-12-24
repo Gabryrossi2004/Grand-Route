@@ -10,7 +10,7 @@ import { buildClientSystemPrompt, buildClientTripDigest, toneInstructions } from
 import { loadTripStops, romeToday, type DayInput } from "@/lib/destinationInfo";
 import { detectNearbyCategory, fetchNearby, formatNearby } from "@/lib/nearbyPlaces";
 import { guideFor, resolveTopics } from "@/lib/zefiroTopics";
-import { answerFromCountries, localAnswer, type FaqItem } from "@/lib/zefiroLocal";
+import { localAnswer, questionLang, type FaqItem } from "@/lib/zefiroLocal";
 import { placeAnswer, placesInAnswer } from "@/lib/zefiroPlaces";
 import type { PlaceLink } from "@/lib/placeUrls";
 import type { Activity, Trip, TripDay, TripPayment } from "@/lib/types";
@@ -159,7 +159,7 @@ export async function askZefiroAboutTrip(
     const guide = guideFor(ownerRow?.ai_preferences, plan);
 
     // 3b. L'archivio: risposta gratuita dal viaggio, dalle domande frequenti dell'agenzia, dalle schede
-    //     paese o dalle risposte già date. Le regole sul viaggio sono in italiano: per le altre lingue l'AI.
+    //     paese o dalle risposte già date, nella lingua della domanda.
     const { data: knowledge } = await supabase.rpc("client_zefiro_knowledge", { p_trip_id: tripId });
     const kb = (knowledge ?? {}) as { faqs?: FaqItem[]; memory?: (FaqItem & { id: string })[] };
     const faqs = Array.isArray(kb.faqs) ? kb.faqs : [];
@@ -167,43 +167,36 @@ export async function askZefiroAboutTrip(
     const tripRow = trip as Trip & { countries?: string[] | null; auto_countries?: string[] | null };
     const countries = [...new Set([...(tripRow.countries ?? []), ...(tripRow.auto_countries ?? [])])];
     const agencyPhone = (trip as Trip).show_emergency_button ? (ownerRow?.emergency_phone ?? null) : null;
+    const asked = questionLang(text, lang);
     const placeCtx = { trip: tripRow, days: orderedDays, today };
     // Dov'è l'imbarco, il ritrovo, l'hotel? Si risponde (in italiano e in inglese) con i luoghi scritti nel programma
-    const place = placeAnswer(text, placeCtx, lang, cleanHistory(history).at(-1)?.content);
+    const place = placeAnswer(text, placeCtx, asked, cleanHistory(history).at(-1)?.content);
     if (place) {
       const { error: freeError } = await supabase.rpc("client_zefiro_free", { p_trip_id: tripId, p_source: "viaggio", p_memory_id: null });
       if (freeError && !/function|does not exist|schema cache/i.test(freeError.message)) console.error("[askZefiro] gratis", freeError.message);
       return { answer: place.answer, needsAgency: place.needsAgency, free: true, places: place.places };
     }
-    if (lang === "it") {
-      const local = localAnswer(text, {
+    const local = localAnswer(
+      text,
+      {
         trip: trip as Trip,
         days: orderedDays,
         payments: (payments as TripPayment[]) ?? [],
         today,
         agencyPhone,
-        agencyName: ownerRow?.agency_name || "l'agenzia",
+        agencyName: ownerRow?.agency_name || (asked === "en" ? "your agency" : "l'agenzia"),
         topics,
         countries,
         faqs,
         memory,
-      });
-      if (local) {
-        const memoryId = local.source === "memoria" ? memory.find((m) => m.answer === local.answer)?.id ?? null : null;
-        const { error: freeError } = await supabase.rpc("client_zefiro_free", { p_trip_id: tripId, p_source: local.source, p_memory_id: memoryId });
-        if (freeError && !/function|does not exist|schema cache/i.test(freeError.message)) console.error("[askZefiro] gratis", freeError.message);
-        return { answer: local.answer, needsAgency: false, free: true, places: local.source === "viaggio" ? placesInAnswer(local.answer, placeCtx) : [] };
-      }
-    }
-
-    // In inglese le schede paese rispondono lo stesso (ci sono in due lingue); il resto passa all'AI
-    if (lang === "en") {
-      const answer = answerFromCountries(text, countries, topics, "en");
-      if (answer) {
-        const { error: freeError } = await supabase.rpc("client_zefiro_free", { p_trip_id: tripId, p_source: "paese", p_memory_id: null });
-        if (freeError && !/function|does not exist|schema cache/i.test(freeError.message)) console.error("[askZefiro] gratis", freeError.message);
-        return { answer, needsAgency: false, free: true, places: [] };
-      }
+      },
+      asked,
+    );
+    if (local) {
+      const memoryId = local.source === "memoria" ? memory.find((m) => m.answer === local.answer)?.id ?? null : null;
+      const { error: freeError } = await supabase.rpc("client_zefiro_free", { p_trip_id: tripId, p_source: local.source, p_memory_id: memoryId });
+      if (freeError && !/function|does not exist|schema cache/i.test(freeError.message)) console.error("[askZefiro] gratis", freeError.message);
+      return { answer: local.answer, needsAgency: false, free: true, places: local.source === "viaggio" ? placesInAnswer(local.answer, placeCtx) : [] };
     }
 
     // 3c. Serve l'AI: budget dell'agenzia e limiti per cliente

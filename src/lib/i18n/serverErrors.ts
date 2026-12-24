@@ -4,6 +4,9 @@ import { getProLang } from "./server";
 // serverErr("…") restituisce il messaggio nella lingua del gestionale scelta dall'utente.
 const EN: Record<string, string> = {
   "Per cambiare la fase a mano serve l'aggiornamento del database (migrazione 0108).": "To change the stage by hand the database needs updating (migration 0108).",
+  // Area clienti
+  "Non è stato possibile inviare la richiesta: riprova più tardi o scrivi alla tua agenzia.": "We couldn’t send your request: try again later or write to your agency.",
+  "Hai già inviato questa richiesta di recente, o più di 3 richieste in una settimana: la tua agenzia ti risponderà presto.": "You’ve already sent this request recently, or more than 3 requests in a week: your agency will reply soon.",
   // Area viaggiatori
   "Solo i viaggiatori possono scrivere alle agenzie della vetrina.": "Only travellers can write to the agencies in the showcase.",
   "Non sono riuscito a creare il viaggio. Riprova.": "I couldn’t create the trip. Please try again.",

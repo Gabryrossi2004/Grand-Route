@@ -1,27 +1,32 @@
 import Link from "next/link";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 import { romeToday } from "@/lib/destinationInfo";
-import { flagOf, nameItOfCode, namesOf } from "@/lib/geo/countryCodes";
+import { countryNameIn, flagOf, namesOf } from "@/lib/geo/countryCodes";
 import JournalPanel from "@/components/JournalPanel";
 import DiaryPhotoButton from "@/components/DiaryPhotoButton";
 import { clientTripRows, myClientRows } from "@/lib/clientTrips";
+import { CLIENT_TEXTS } from "@/app/client/client.texts";
+import { getTexts } from "@/lib/i18n/server";
 
-export const metadata = { title: "Il diario di oggi" };
+export async function generateMetadata() {
+  return { title: (await getTexts(CLIENT_TEXTS)).t("diaryTitle") };
+}
 
 type TripRow = { id: string; title: string; start_date: string | null; end_date: string | null; countries: string[] | null; auto_countries: string[] | null };
 
 // Il diario di oggi (dalla notifica della sera o dalla Home durante il viaggio): luogo già compilato
 export default async function DiaryTodayPage({ searchParams }: { searchParams: Promise<{ trip?: string; c?: string }> }) {
   const { trip: tripId, c } = await searchParams;
+  const { t, lang } = await getTexts(CLIENT_TEXTS);
   const supabase = await createClient();
   const user = await getCachedUser();
   const today = romeToday();
   const ids = (await myClientRows<{ id: string }>(supabase, user?.id, "id")).map((r) => r.id);
   const trips = await clientTripRows<TripRow>(supabase, "id, title, start_date, end_date, countries, auto_countries", ids);
   const trip =
-    trips.find((t) => t.id === tripId) ?? trips.find((t) => t.start_date && t.end_date && t.start_date <= today && t.end_date >= today) ?? trips[0];
+    trips.find((x) => x.id === tripId) ?? trips.find((x) => x.start_date && x.end_date && x.start_date <= today && x.end_date >= today) ?? trips[0];
   if (!trip) {
-    return <p className="rounded-2xl border border-dashed border-gr-line bg-white/70 p-6 text-sm text-slate-600">Il diario si apre quando la tua agenzia ti assegna un viaggio.</p>;
+    return <p className="rounded-2xl border border-dashed border-gr-line bg-white/70 p-6 text-sm text-slate-600">{t("diaryNoTrip")}</p>;
   }
   const codes = [...new Set([...(trip.countries ?? []), ...(trip.auto_countries ?? [])])].filter((x) => namesOf(x).length);
   const code = codes.includes(String(c ?? "").toUpperCase()) ? String(c).toUpperCase() : codes[0];
@@ -33,8 +38,8 @@ export default async function DiaryTodayPage({ searchParams }: { searchParams: P
     <div className="flex flex-col gap-5">
       <div>
         <p className="text-xs font-semibold uppercase tracking-wide text-gr-accent-text">{trip.title}</p>
-        <h1 className="text-3xl font-medium tracking-tight text-gr-primary">Il diario di oggi</h1>
-        <p className="mt-1 text-sm text-slate-600">Due righe e qualche foto adesso valgono tanto tra qualche anno: cosa hai visto, mangiato, chi hai incontrato. Note e foto sono private e le ritrovi nel tuo mappamondo.</p>
+        <h1 className="text-3xl font-medium tracking-tight text-gr-primary">{t("diaryTitle")}</h1>
+        <p className="mt-1 text-sm text-slate-600">{t("diaryIntro")}</p>
       </div>
       {codes.length > 1 && (
         <div className="flex flex-wrap gap-1.5">
@@ -44,7 +49,7 @@ export default async function DiaryTodayPage({ searchParams }: { searchParams: P
               href={`/client/diario?trip=${trip.id}&c=${x}`}
               className={`rounded-full border px-3 py-1 text-xs font-semibold ${x === code ? "border-gr-primary bg-gr-primary text-white" : "border-gr-line bg-white text-gr-muted-2"}`}
             >
-              {flagOf(x)} {nameItOfCode(x)}
+              {flagOf(x)} {countryNameIn(x, lang)}
             </Link>
           ))}
         </div>
@@ -60,7 +65,7 @@ export default async function DiaryTodayPage({ searchParams }: { searchParams: P
           initialPlace={place}
         />
       ) : (
-        <p className="text-sm text-slate-600">Il diario sarà disponibile quando la tua agenzia avrà completato le tappe del viaggio.</p>
+        <p className="text-sm text-slate-600">{t("diaryNoStops")}</p>
       )}
     </div>
   );

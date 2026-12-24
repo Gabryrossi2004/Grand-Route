@@ -17,11 +17,13 @@ export default function EmergencyButton({
   agencyPhone: string;
 }) {
   const [sent, setSent] = useState(false);
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
 
   function handleClick() {
     const digits = agencyPhone.replace(/[^\d]/g, "");
-    const message = `Emergenza - ${clientName} - viaggio "${tripTitle}": ho bisogno di assistenza, puoi richiamarmi appena possibile?`;
+    // lo legge l'agenzia: chi usa il sito in inglese manda il messaggio nelle due lingue
+    const english = lang === "en" ? `Emergency - ${clientName} - trip "${tripTitle}": I need assistance, could you call me back as soon as possible?\n\n` : "";
+    const message = `${english}Emergenza - ${clientName} - viaggio "${tripTitle}": ho bisogno di assistenza, puoi richiamarmi appena possibile?`;
     const url = `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank", "noopener,noreferrer");
     setSent(true);
