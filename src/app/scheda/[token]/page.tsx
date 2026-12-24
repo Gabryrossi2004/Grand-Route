@@ -1,17 +1,23 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import LanguageSwitch from "@/components/LanguageSwitch";
+import { getTexts } from "@/lib/i18n/server";
 import { createClient } from "@/lib/supabase/server";
 import { CountrySheetStoredSchema } from "@/lib/countrySheetAi";
 import { practicalRows } from "@/data/practical";
 import { librarySheet } from "@/lib/countrySheetLibrary";
 import type { SheetPhoto } from "@/lib/countryPhotos";
 import { fetchLogoShape, type LogoShape } from "@/lib/logoShape";
-import { flagOf, nameItOfCode } from "@/lib/geo/countryCodes";
+import { countryNameIn, flagOf } from "@/lib/geo/countryCodes";
 import CountrySheetView from "@/components/CountrySheetView";
 import PrintButton from "./PrintButton";
+import { SHARED_SHEET_TEXTS } from "./sharedSheet.texts";
 
 // Link privato: non si indicizza sui motori di ricerca
-export const metadata: Metadata = { title: "Scheda paese", robots: { index: false, follow: false } };
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getTexts(SHARED_SHEET_TEXTS);
+  return { title: t("meta"), robots: { index: false, follow: false } };
+}
 
 type Shared = {
   country_code: string;
@@ -36,15 +42,16 @@ export default async function SharedSheetPage({ params }: { params: Promise<{ to
   if (!shared) notFound();
 
   // Versione personalizzata dall'agenzia, altrimenti la scheda della libreria Grand Route
+  const { t, lang } = await getTexts(SHARED_SHEET_TEXTS);
   const custom = CountrySheetStoredSchema.safeParse(shared.content);
-  const lib = librarySheet(shared.country_code);
+  const lib = librarySheet(shared.country_code, lang);
   const content = custom.success ? custom.data : lib?.content;
   if (!content) notFound();
   const photos = custom.success ? (shared.photos ?? []) : (lib?.photos ?? []);
 
   const shape = await fetchLogoShape(supabase, shared.owner_id);
   const brand = shared.brand_color && /^#[0-9a-f]{6}$/i.test(shared.brand_color) ? shared.brand_color : "#233c5e";
-  const name = nameItOfCode(shared.country_code);
+  const name = countryNameIn(shared.country_code, lang);
 
   return (
     <main className="min-h-screen bg-[#fbf7ee]">
@@ -52,16 +59,17 @@ export default async function SharedSheetPage({ params }: { params: Promise<{ to
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-4 px-5 py-5 sm:px-6">
           {shared.logo_url && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={shared.logo_url} alt={shared.agency_name ?? "Agenzia"} className={`h-12 w-12 bg-white/10 object-contain ${RADIUS[shape]}`} />
+            <img src={shared.logo_url} alt={shared.agency_name ?? t("agency")} className={`h-12 w-12 bg-white/10 object-contain ${RADIUS[shape]}`} />
           )}
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-semibold uppercase tracking-wide text-white/75">{shared.agency_name ?? "La tua agenzia di viaggi"} · Scheda paese</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-white/75">{shared.agency_name ?? t("agencyFallback")} · {t("meta")}</p>
             <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold leading-tight">
               <span aria-hidden>{flagOf(shared.country_code)}</span> {name}
             </h1>
             {content.tagline && <p className="mt-0.5 text-sm italic text-white/85">{content.tagline}</p>}
           </div>
-          <PrintButton />
+          <LanguageSwitch className="print:hidden" />
+          <PrintButton label={t("print")} />
         </div>
       </header>
       <div className="mx-auto max-w-5xl pb-10">
@@ -69,8 +77,8 @@ export default async function SharedSheetPage({ params }: { params: Promise<{ to
           content={content}
           photos={photos}
           showAgentTips={false}
-          practical={practicalRows(shared.country_code)}
-          note="Informazioni di carattere generale: prima della partenza verifica sempre documenti, requisiti di ingresso e indicazioni di sicurezza su viaggiaresicuri.it."
+          practical={practicalRows(shared.country_code, lang)}
+          note={t("note")}
         />
       </div>
     </main>

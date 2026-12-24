@@ -1,3 +1,4 @@
+import HtmlLang from "@/components/HtmlLang";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import AuthBrandHeader from "@/components/AuthBrandHeader";
@@ -32,6 +33,7 @@ export default async function VerifyPage({ searchParams }: { searchParams: Promi
 
   return (
     <I18nProvider lang={lang}>
+      <HtmlLang lang={lang} />
     <AuthShell>
       <AuthBrandHeader />
       <h1 className="mb-1 text-xl font-semibold text-slate-900">{t("verifyTitle")}</h1>

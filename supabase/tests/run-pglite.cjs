@@ -137,6 +137,10 @@ async function runFile(db, f) {
     console.log("== Fasi di vendita dei preventivi (0108)");
     await runFile(neu, "trip_sales_checks.sql");
   }
+  if (fs.readdirSync(MIG).some((f) => f.startsWith("0109"))) {
+    console.log("== Lingua dei dispositivi per le notifiche (0109)");
+    await runFile(neu, "push_langs_checks.sql");
+  }
   console.log(fails ? `${fails} controlli NON superati.` : "Fatto: tutti i test superati.");
   process.exit(fails ? 1 : 0);
 })();

@@ -1,5 +1,6 @@
 "use server";
 
+import { langOf } from "@/lib/i18n/recipientLang";
 import { serverErr } from "@/lib/i18n/serverErrors";
 import { areaHosts, areaHref, CLIENT_LOGIN } from "@/lib/areas";
 import { revalidatePath } from "next/cache";
@@ -29,7 +30,7 @@ export async function sendTripToClient(tripId: string): Promise<SendTripResult> 
   if (!trip.is_published) return { error: await serverErr("Pubblica prima il viaggio, poi invialo al cliente.") };
   if (!trip.client_id) return { error: await serverErr("Collega prima un cliente a questo viaggio.") };
 
-  const { data: client } = await supabase.from("clients").select("full_name, email").eq("id", trip.client_id).maybeSingle();
+  const { data: client } = await supabase.from("clients").select("full_name, email, user_id").eq("id", trip.client_id).maybeSingle();
   const email = String(client?.email ?? "").trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: await serverErr("Il cliente non ha un indirizzo email valido: aggiungilo nella sua scheda.") };
 
@@ -37,13 +38,16 @@ export async function sendTripToClient(tripId: string): Promise<SendTripResult> 
   if (Date.now() - last < COOLDOWN_MS) return { error: await serverErr("Hai appena inviato questo viaggio: aspetta qualche secondo.") };
 
   const { data: profile } = await supabase.from("profiles").select("agency_name, email").eq("id", companyId).maybeSingle();
-  const agencyName = profile?.agency_name?.trim() || "La tua agenzia di viaggi";
+  // Il cliente con un account riceve l'email nella lingua che ha scelto; senza account, in italiano
+  const lang = await langOf(supabase, client?.user_id as string | null | undefined);
+  const agencyName = profile?.agency_name?.trim() || (lang === "en" ? "Your travel agency" : "La tua agenzia di viaggi");
 
   const host = (await headers()).get("host");
   const protocol = host?.includes("localhost") ? "http" : "https";
   const origin = `${protocol}://${host}`;
 
   const mail = buildTripEmail({
+    lang,
     clientName: client?.full_name ?? "",
     agencyName,
     title: trip.title,

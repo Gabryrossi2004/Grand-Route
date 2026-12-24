@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { diaryPush } from "@/lib/clientPush";
+import { pushLangs } from "@/lib/i18n/recipientLang";
 import { sendPushToTargets, type PushTarget } from "@/lib/webpush";
 
 // Chiamata ogni sera da Vercel Cron (vedi vercel.json): ai clienti in viaggio arriva l'invito a
@@ -18,15 +20,9 @@ export async function GET(request: Request) {
   }
   type Row = PushTarget & { trip_id: string; trip_title: string; agency_name: string; day_title: string | null; place: string | null };
   const rows = (data as Row[] | null) ?? [];
+  const langOfDevice = await pushLangs(supabase, rows, process.env.CRON_SECRET);
   await Promise.all(
-    rows.map((row) => {
-      const where = row.place || row.day_title;
-      return sendPushToTargets([row], {
-        title: "Com'è andata oggi?",
-        body: `${where ? `Una giornata a ${where}: ` : ""}scrivi due righe e aggiungi qualche foto al tuo diario di viaggio, prima di dimenticarle.`,
-        url: `/client/diario?trip=${row.trip_id}`,
-      });
-    }),
+    rows.map((row) => sendPushToTargets([row], { ...diaryPush(langOfDevice(row), row.place || row.day_title), url: `/client/diario?trip=${row.trip_id}` })),
   );
   return NextResponse.json({ sent: rows.length });
 }

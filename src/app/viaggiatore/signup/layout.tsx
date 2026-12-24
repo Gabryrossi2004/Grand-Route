@@ -1,3 +1,4 @@
+import HtmlLang from "@/components/HtmlLang";
 import { I18nProvider } from "@/components/I18nProvider";
 import { getProLang } from "@/lib/i18n/server";
 
@@ -6,6 +7,7 @@ export default async function TravelerSignupLayout({ children }: { children: Rea
   const lang = await getProLang();
   return (
     <I18nProvider lang={lang}>
+      <HtmlLang lang={lang} />
       <div lang={lang}>{children}</div>
     </I18nProvider>
   );

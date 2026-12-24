@@ -52,7 +52,6 @@ export default async function TripItineraryView({
   activityAction,
   contentTop,
   showPdfButton,
-  lang: fixedLang,
 }: {
   trip: Trip;
   days: DayWithActivities[];
@@ -70,11 +69,8 @@ export default async function TripItineraryView({
   contentTop?: React.ReactNode;
   // Pulsante "Salva in PDF" per chi guarda l'itinerario (cliente o visitatore)
   showPdfButton?: boolean;
-  // Lingua fissa delle etichette (il viaggio condiviso è solo in italiano); senza, quella di chi guarda
-  lang?: Lang;
 }) {
-  const visitor = await getLang();
-  const lang = fixedLang ?? visitor;
+  const lang = await getLang();
   const locale = localeFor(lang);
   const t = (key: TKey, vars?: Vars) => translate(lang, key, vars);
   const theme = trip.theme || "elegante";

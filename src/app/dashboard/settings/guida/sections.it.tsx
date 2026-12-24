@@ -685,10 +685,11 @@ export const sections: Section[] = [
         body: (
           <>
             In alto nella sua area il cliente sceglie <strong>IT | EN</strong> (all&apos;inizio vale la lingua del suo telefono), e la scelta
-            resta sul suo account. Cambiano i testi del sito, le notifiche dei messaggi e le risposte di Zefiro.{" "}
+            resta sul suo account. Cambiano i testi del sito, le notifiche, l&apos;email con cui gli mandi il viaggio e le risposte di Zefiro.{" "}
             <strong>L&apos;itinerario resta come l&apos;hai scritto tu</strong>: niente parte da solo e niente si paga. Se vuoi mandarglielo in
             inglese, apri il viaggio e usa <strong>Altro → Traduci con Zefiro</strong>: crea una copia tradotta, da rileggere prima di
-            inviarla. Il link pubblico del viaggio, per ora, è solo in italiano.
+            inviarla. Anche chi apre il
+            link pubblico del viaggio o una scheda paese condivisa trova il pulsante IT | EN.
           </>
         ),
       },

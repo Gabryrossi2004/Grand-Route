@@ -1,5 +1,6 @@
 "use server";
 
+import { syncMailLang } from "@/lib/i18n/mailLang";
 import { serverErr } from "@/lib/i18n/serverErrors";
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
@@ -432,7 +433,10 @@ export async function savePersonalLayout(density: string, menu: string[], start:
     return { error: await serverErr("Non è stato possibile salvare. Riprova tra poco.") };
   }
   // la lingua si legge dal cookie in ogni pagina (veloce); a ogni accesso viene rimessa dal profilo
-  if (chosenLang) (await cookies()).set(LANG_COOKIE, chosenLang, { maxAge: 60 * 60 * 24 * 365, path: "/", sameSite: "lax" });
+  if (chosenLang) {
+    (await cookies()).set(LANG_COOKIE, chosenLang, { maxAge: 60 * 60 * 24 * 365, path: "/", sameSite: "lax" });
+    await syncMailLang(supabase, user, chosenLang);
+  }
   revalidatePath("/dashboard", "layout");
   return { ok: true };
 }

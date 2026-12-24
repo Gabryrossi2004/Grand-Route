@@ -62,13 +62,39 @@ test.describe("viaggiatore già entrato", () => {
   });
 });
 
-for (const pagina of ["/", "/professionisti", "/signup", "/forgot-password", "/clienti", "/viaggiatore/signup"]) {
+for (const pagina of PAGINE.visitatore) {
   test(`${pagina} è tutta in inglese`, async ({ page }) => {
     await inInglese(page);
     await page.goto(pagina);
     expect(await testiItaliani(page)).toEqual([]);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
   });
 }
+
+test("un amico invitato lascia i contatti in inglese", async ({ page }) => {
+  await page.goto("/r/a1b2c3d4e5f6");
+  await expect(page.getByRole("heading", { name: "Il tuo prossimo viaggio con Viaggi Alfa" })).toBeVisible();
+  await page.getByRole("button", { name: "EN", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Your next trip with Viaggi Alfa" })).toBeVisible();
+  await page.getByPlaceholder("Your full name").fill("Jack Brown");
+  await page.getByPlaceholder("Email or phone number").fill("ab");
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "I’d like to be contacted" }).click();
+  await expect(page.getByText("Please leave an email address or a phone number.")).toBeVisible();
+  await page.getByPlaceholder("Your full name").fill("Jack Brown");
+  await page.getByPlaceholder("Email or phone number").fill("jack.brown@test.it");
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "I’d like to be contacted" }).click();
+  await expect(page.getByText("Thank you! You’ll hear from Viaggi Alfa soon about your next trip.")).toBeVisible();
+});
+
+test("il viaggio condiviso cambia lingua con il pulsante, il programma resta com'è scritto", async ({ page }) => {
+  await page.goto("/t/giappone-test");
+  await expect(page.getByRole("button", { name: "Salva in PDF" })).toBeVisible();
+  await page.getByRole("button", { name: "EN", exact: true }).click();
+  await expect(page.getByText(/^The itinerary is shown in the language it was written in/)).toBeVisible();
+  await expect(page.getByText("Tokyo e Asakusa").first()).toBeVisible();
+});
 
 test("dalla pagina iniziale in inglese si arriva all'accesso in inglese", async ({ page }) => {
   await page.goto("/");
@@ -111,6 +137,9 @@ test("chi si registra sceglie l'inglese e lo ritrova al nuovo accesso", async ({
   await expect(page.getByRole("heading", { name: "Ciao Emma!" })).toBeVisible();
   await page.getByRole("button", { name: "EN", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Hi Emma!" })).toBeVisible();
+  // anche le email dell'account (nuova password, cambio indirizzo) saranno in inglese
+  const session = (await page.context().cookies()).filter((c) => /-auth-token(\.\d+)?$/.test(c.name)).sort((a, b) => a.name.localeCompare(b.name)).map((c) => c.value).join("");
+  expect(JSON.parse(Buffer.from(session.replace(/^base64-/, ""), "base64url").toString()).user.user_metadata.mail_en).toBe(true);
   // un altro dispositivo: nessuna scelta ricordata, si entra dalla pagina in italiano
   await page.context().clearCookies();
   await page.goto("/clienti");

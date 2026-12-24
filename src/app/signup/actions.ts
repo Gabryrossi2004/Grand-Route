@@ -1,5 +1,7 @@
 "use server";
 
+import { mailLangData } from "@/lib/i18n/mailLang";
+import { getProLang } from "@/lib/i18n/server";
 import { serverErr } from "@/lib/i18n/serverErrors";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -57,6 +59,7 @@ export async function signup(_prevState: State, formData: FormData): Promise<Sta
         full_name: fullName,
         business_kind: kind,
         account_mode: accountMode,
+        ...mailLangData(await getProLang()),
         ...(inviteCode ? { signup_invite: inviteCode } : {}),
         ...(referral ? { referral_code: referral } : {}),
         ...(draft ? { network_draft: draft } : {}),

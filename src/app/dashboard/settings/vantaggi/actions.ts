@@ -2,6 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
+import { newOfferPush } from "@/lib/clientPush";
+import { pushLangs } from "@/lib/i18n/recipientLang";
 import { sendPushToTargets, type PushTarget } from "@/lib/webpush";
 import { companyIdOf } from "@/lib/team";
 
@@ -75,12 +77,13 @@ export async function addOffer(formData: FormData) {
     const { data: targets } = await supabase.rpc("get_offer_push_targets", { p_offer_id: row.id });
     const list = (targets as PushTarget[] | null) ?? [];
     if (list.length) {
-      const { expiredEndpoints } = await sendPushToTargets(list, {
-        title: kind === "convenzione" ? "Nuova convenzione per i tuoi viaggi" : "Un'offerta riservata a te",
-        body: title,
-        url: "/client/vantaggi",
-      });
-      if (expiredEndpoints.length) await supabase.from("push_subscriptions").delete().in("endpoint", expiredEndpoints);
+      const langOfDevice = await pushLangs(supabase, list);
+      for (const lang of ["it", "en"] as const) {
+        const group = list.filter((target) => langOfDevice(target) === lang);
+        if (!group.length) continue;
+        const { expiredEndpoints } = await sendPushToTargets(group, { ...newOfferPush(lang, kind, title), url: "/client/vantaggi" });
+        if (expiredEndpoints.length) await supabase.from("push_subscriptions").delete().in("endpoint", expiredEndpoints);
+      }
     }
   }
 }

@@ -1,3 +1,4 @@
+import HtmlLang from "@/components/HtmlLang";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -45,6 +46,7 @@ export default async function SecurityPage({ searchParams }: { searchParams: Pro
 
   return (
     <I18nProvider lang={lang}>
+      <HtmlLang lang={lang} />
     <div className="relative min-h-screen overflow-hidden bg-gr-cream px-4 py-8">
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <div className="absolute -top-32 right-[-8%] h-96 w-96 rounded-full bg-gr-accent/20 blur-3xl" />

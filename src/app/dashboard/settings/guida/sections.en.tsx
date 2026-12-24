@@ -663,10 +663,11 @@ export const sections: Section[] = [
         body: (
           <>
             At the top of their area your client chooses <strong>IT | EN</strong> (at first it follows their phone’s language), and the
-            choice stays on their account. The site’s texts, message notifications and Zefiro’s answers all change.{" "}
+            choice stays on their account. The site’s texts, notifications, the email you send the trip with and
+            Zefiro’s answers all change.{" "}
             <strong>The itinerary stays as you wrote it</strong>: nothing starts by itself and nothing is charged. To send it in English,
             open the trip and use <strong>More → Translate with Zefiro</strong>: it creates a translated copy for you to check before
-            sending. For now, the trip’s public link is in Italian only.
+            sending. Anyone who opens the trip’s public link or a shared country guide will find the IT | EN button too.
           </>
         ),
       },
