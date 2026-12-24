@@ -12,3 +12,13 @@ export async function syncMailLang(supabase: SupabaseClient, user: User, lang: L
   const { error } = await supabase.auth.updateUser({ data: { mail_en: lang === "en" } });
   if (error) console.error("[syncMailLang]", error.message);
 }
+
+/**
+ * Chi chiede una nuova password non è ancora entrato: la lingua della pagina si segna nell'account con il segreto del server
+ * (migrazione 0111). Se non riesce, l'email parte lo stesso nella lingua di prima; non si dice mai se l'indirizzo esiste.
+ */
+export async function setMailLangFor(supabase: SupabaseClient, email: string, lang: Lang) {
+  if (!process.env.CRON_SECRET) return;
+  const { error } = await supabase.rpc("set_mail_lang", { p_secret: process.env.CRON_SECRET, p_email: email, p_lang: lang });
+  if (error && !/function|schema cache/i.test(error.message)) console.error("[setMailLangFor]", error.message);
+}

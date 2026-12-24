@@ -48,5 +48,7 @@ echo "== Lingua dei dispositivi per le notifiche (0109)"
 psql -d grnew -q -v ON_ERROR_STOP=1 -f push_langs_checks.sql 2>&1 | sed 's/^psql:[^ ]* NOTICE:  //' | grep -v '^$'
 echo "== Database più veloce, stessi permessi (0110)"
 psql -d grnew -q -v ON_ERROR_STOP=1 -f database_speed_checks.sql 2>&1 | sed 's/^psql:[^ ]* NOTICE:  //' | grep -v '^$'
+echo "== Lingua dell'email «Password dimenticata» (0111)"
+psql -d grnew -q -v ON_ERROR_STOP=1 -f mail_lang_checks.sql 2>&1 | sed 's/^psql:[^ ]* NOTICE:  //' | grep -v '^$'
 psql -qc "drop database grold" -c "drop database grnew" >/dev/null
 echo "Fatto: tutti i test superati."

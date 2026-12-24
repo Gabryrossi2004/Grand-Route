@@ -6,6 +6,7 @@ Le parti tra doppie graffe (`{{ .ConfirmationURL }}`) NON vanno modificate: Supa
 
 **Due lingue (24/12/2026):** le parti `{{ if .Data.mail_en }}…{{ else }}…{{ end }}` scelgono l'inglese per chi usa il sito in
 inglese (lo segna il sito nell'account: `src/lib/i18n/mailLang.ts`) e l'italiano per tutti gli altri, anche per gli account vecchi.
+«Password dimenticata» segue la lingua della pagina da cui si chiede (migrazione 0111, `set_mail_lang`).
 Vanno incollati oggetto **e** corpo. Finché non si incollano, le email restano in italiano come prima.
 
 ---

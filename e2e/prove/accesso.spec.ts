@@ -1,4 +1,5 @@
 import { CLIENTE_ALTRUI, CODICE, expect, statoDi, test, users, VIAGGIO, VIAGGIO_ALTRUI } from "../utenti";
+import { inInglese, inItaliano } from "../inglese";
 import type { Page } from "@playwright/test";
 
 const entra = async (page: Page, email: string, password: string) => {
@@ -100,4 +101,22 @@ test.describe("un'agenzia non vede i dati dell'altra", () => {
     await expect(page.getByText("Mario Rossi")).toBeVisible();
     await expect(page.getByText("Anna Bianchi")).toHaveCount(0);
   });
+});
+
+test("l'email «Password dimenticata» esce nella lingua della pagina", async ({ page, request }) => {
+  const { email } = users.guida;
+  const partite = async () => {
+    const answer = await request.get(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/__recoveries`);
+    return ((await answer.json()) as { email: string; lang: string }[]).filter((r) => r.email === email).map((r) => r.lang);
+  };
+  for (const [lingua, scegli, titolo] of [["en", inInglese, "Forgot password"], ["it", inItaliano, "Password dimenticata"]] as const) {
+    await scegli(page);
+    await page.goto("/forgot-password?area=professionisti");
+    await expect(page.getByRole("heading", { name: titolo })).toBeVisible();
+    const prima = (await partite()).length;
+    await page.locator("[name=email]").fill(email);
+    await page.locator("form button[type=submit]").last().click();
+    await expect.poll(partite).toHaveLength(prima + 1);
+    expect((await partite()).at(-1)).toBe(lingua);
+  }
 });

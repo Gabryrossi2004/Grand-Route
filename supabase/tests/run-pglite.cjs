@@ -158,6 +158,10 @@ async function runFile(db, f) {
     say(once === JSON.stringify(await rules(after, (s) => s)), "Eseguirla due volte non cambia nulla");
     await runFile(neu, "database_speed_checks.sql");
   }
+  if (fs.readdirSync(MIG).some((f) => f.startsWith("0111"))) {
+    console.log("== Lingua dell'email «Password dimenticata» (0111)");
+    await runFile(neu, "mail_lang_checks.sql");
+  }
   console.log(fails ? `${fails} controlli NON superati.` : "Fatto: tutti i test superati.");
   process.exit(fails ? 1 : 0);
 })();
