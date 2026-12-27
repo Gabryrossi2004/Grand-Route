@@ -654,6 +654,20 @@ export const sections: Section[] = [
           </>
         ),
       },
+      {
+        id: "operativo-riconferme",
+        title: "Mandare le riconferme e leggere le risposte",
+        body: (
+          <>
+            Con <strong>Riconferme</strong> trovi i servizi di domani (il venerdì fino a lunedì) divisi per fornitore, con il
+            messaggio già scritto da mandare su WhatsApp o per email. Se vedi <strong>Invia email</strong>, il messaggio parte
+            dal sito e la risposta del fornitore torna qui, oltre che nella tua posta: quando scrive una conferma chiara
+            («ok», «confermato», «confirmed») Zefiro segna da solo i servizi come riconfermati. Se c&apos;è un dubbio, una domanda
+            o un cambio di orario non segna niente e trovi la risposta in <strong>Risposte da leggere</strong>. Gli invii dal
+            sito sono limitati ogni giorno: finiti quelli, il pulsante apre il tuo programma di posta.
+          </>
+        ),
+      },
     ],
   },
   {

@@ -162,6 +162,10 @@ async function runFile(db, f) {
     console.log("== Lingua dell'email «Password dimenticata» (0111)");
     await runFile(neu, "mail_lang_checks.sql");
   }
+  if (fs.readdirSync(MIG).some((f) => f.startsWith("0112"))) {
+    console.log("== Riconferme e risposte dei fornitori (0112)");
+    await runFile(neu, "reconfirm_checks.sql");
+  }
   console.log(fails ? `${fails} controlli NON superati.` : "Fatto: tutti i test superati.");
   process.exit(fails ? 1 : 0);
 })();

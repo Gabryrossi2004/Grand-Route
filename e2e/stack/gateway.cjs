@@ -12,6 +12,8 @@ const ids = new Map(execFileSync("psql", ["-Atc", "select email, id from auth.us
 const users = new Map(Object.values(require("./users.json")).map((u) => [u.email, { ...u, id: ids.get(u.email), meta: {} }]));
 const refreshTokens = new Map();
 const errors = [];
+const sentMails = []; // email partite dal sito (GET /__mails)
+const receivedMails = new Map(); // risposte scritte dalle prove (POST /__received), lette dal sito come farebbe con Resend
 const recoveries = []; // email «Password dimenticata» che sarebbero partite (GET /__recoveries)
 
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
@@ -109,6 +111,20 @@ http
     try {
       if (req.method === "OPTIONS") return reply(200, {});
       if (url.pathname === "/__errors") return reply(200, errors);
+      if (url.pathname === "/__mails") return reply(200, sentMails);
+      if (url.pathname === "/__received") {
+        const mail = JSON.parse(raw);
+        receivedMails.set(mail.id, mail);
+        return reply(200, {});
+      }
+      if (url.pathname === "/resend/emails") {
+        sentMails.push(JSON.parse(raw));
+        return reply(200, { id: crypto.randomUUID() });
+      }
+      if (url.pathname.startsWith("/resend/emails/receiving/")) {
+        const mail = receivedMails.get(url.pathname.split("/").pop());
+        return mail ? reply(200, mail) : reply(404, { message: "Not found" });
+      }
       if (url.pathname === "/__recoveries") return reply(200, recoveries);
       if (url.pathname.startsWith("/auth/v1/")) {
         const answer = auth(url.pathname.slice("/auth/v1".length), url.searchParams, raw.length ? JSON.parse(raw) : {}, req);

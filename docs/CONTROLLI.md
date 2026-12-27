@@ -23,7 +23,7 @@ Il sito vero, i dati dei clienti e l'AI a pagamento non vengono mai toccati.
 - **Rete** e **area viaggiatore:** ricerca di un fornitore, viaggio vuoto.
 - **Errori nascosti:** se durante le prove una lettura o una scrittura dei dati finisce in errore senza che la pagina lo mostri, il controllo diventa rosso lo stesso.
 
-**Non prova:** risposte vere dell'AI, foto vere, invio di email e notifiche, file caricati, voli, app sui telefoni veri.
+**Non prova:** risposte vere dell'AI, foto vere, invio vero di email e notifiche, file caricati, voli, app sui telefoni veri.
 
 ## Se diventa rosso
 

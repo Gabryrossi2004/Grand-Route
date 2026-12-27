@@ -30,6 +30,7 @@ università/lavoro che può essere disattivata.
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` | Notifiche push | Rigenerandole, gli utenti devono riattivare le notifiche |
 | `ANTHROPIC_API_KEY` | Generazione itinerari con AI | Si crea una nuova chiave su console.anthropic.com |
 | `AERODATABOX_API_KEY` | Ricerca voli | Si crea una nuova chiave su RapidAPI |
+| `RECONFIRM_REPLY_DOMAIN`, `RESEND_WEBHOOK_SECRET`, `RESEND_READ_KEY` | Risposte dei fornitori alle riconferme (docs/RISPOSTE-FORNITORI.md) | Si rileggono o ricreano su Resend |
 
 Opzionali: `SENTRY_DSN`, `NEXT_PUBLIC_SENTRY_DSN`.
 

@@ -65,6 +65,11 @@ export default function PrivacyEn() {
             (without data of individual clients), the supplier address book and customised country pages; the agency can edit and delete them.
           </li>
           <li>
+            <strong>Supplier reconfirmations:</strong> when the agency sends a reconfirmation from the site, we keep the supplier’s address, the services requested
+            and the text of their reply (not the attachments), which only the agency can see and of which it receives a copy by email. An automatic check, without
+            artificial intelligence, marks the service as reconfirmed when the reply is a clear confirmation. Requests and replies are deleted after 12 months.
+          </li>
+          <li>
             <strong>Questions and ideas about how the site works:</strong> the questions you ask Zefiro about how Grand Route works and the ideas you send us, with
             your name, the page you are writing from and the date. The Grand Route team reads them to reply to you and to understand what to improve; the reply
             reaches you by email, with a notification and in “My questions”. A reply may become one of those Zefiro gives to everyone, written in general terms
@@ -119,7 +124,8 @@ export default function PrivacyEn() {
             <strong>Vercel</strong> — hosting of the web application.
           </li>
           <li>
-            <strong>Resend</strong> — sending of transactional emails (sign-up confirmation, password recovery).
+            <strong>Resend</strong> — sending of transactional emails (sign-up confirmation, password recovery) and, if the agency sends
+            reconfirmations from the site, sending the requests to its suppliers and receiving their replies.
           </li>
           <li>
             <strong>Anthropic</strong> — processing of requests to the assistant Zefiro (for example itinerary texts, client requests and price lists that the
