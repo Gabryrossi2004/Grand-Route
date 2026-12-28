@@ -5,6 +5,7 @@ import Link from "next/link";
 import { BellRing, Search } from "lucide-react";
 import { useI18n, useTexts } from "@/components/I18nProvider";
 import { closedLastYear, OPEN_PHASES, PHASES, sortQuotes, STALE_DAYS, type Phase, type Quote, type SalesTotals } from "@/lib/salesPhase";
+import CallBack from "./CallBack";
 import PhaseSelect from "./PhaseSelect";
 import { SALES_TEXTS } from "./sales.texts";
 import { whyText } from "./whyText";
@@ -75,7 +76,7 @@ export default function SalesBoard({
   const big = "font-[family-name:var(--font-display)] text-xl font-medium text-gr-primary sm:text-2xl";
   const none = PHASES.every((p) => byPhase[p].length === 0) && departed.length === 0;
   const column = (phase: Phase) => (
-    <Column key={phase} phase={phase} quotes={byPhase[phase]} hiddenOnPhone={phase !== active} team={team} reasons={phase === "perso" ? totals.reasons : []} />
+    <Column key={phase} phase={phase} quotes={byPhase[phase]} hiddenOnPhone={phase !== active} team={team} today={today} reasons={phase === "perso" ? totals.reasons : []} />
   );
 
   return (
@@ -174,7 +175,7 @@ export default function SalesBoard({
           <p className="mt-1 text-sm text-slate-600">{t("departedHint")}</p>
           <ul className="mt-3 grid gap-3 lg:grid-cols-3">
             {departed.map((q) => (
-              <QuoteCard key={q.id} quote={q} team={team} />
+              <QuoteCard key={q.id} quote={q} team={team} today={today} />
             ))}
           </ul>
         </details>
@@ -190,7 +191,7 @@ function WithoutClient({ n }: { n: number }) {
   return <p className="mt-6 max-w-3xl text-sm text-slate-600">{t(n === 1 ? "withoutClient_one" : "withoutClient_other", { n })}</p>;
 }
 
-function Column({ phase, quotes, hiddenOnPhone, team, reasons }: { phase: Phase; quotes: Quote[]; hiddenOnPhone: boolean; team: { names: Record<string, string> } | null; reasons: SalesTotals["reasons"] }) {
+function Column({ phase, quotes, hiddenOnPhone, team, today, reasons }: { phase: Phase; quotes: Quote[]; hiddenOnPhone: boolean; today: string; team: { names: Record<string, string> } | null; reasons: SalesTotals["reasons"] }) {
   const t = useTexts(SALES_TEXTS);
   const { locale } = useI18n();
   const [shown, setShown] = useState(PAGE);
@@ -223,7 +224,7 @@ function Column({ phase, quotes, hiddenOnPhone, team, reasons }: { phase: Phase;
       ) : (
         <ul className={`grid gap-3 ${closed ? "xl:grid-cols-2" : ""}`}>
           {quotes.slice(0, shown).map((q) => (
-            <QuoteCard key={q.id} quote={q} team={team} />
+            <QuoteCard key={q.id} quote={q} team={team} today={today} />
           ))}
         </ul>
       )}
@@ -236,7 +237,7 @@ function Column({ phase, quotes, hiddenOnPhone, team, reasons }: { phase: Phase;
   );
 }
 
-function QuoteCard({ quote: q, team }: { quote: Quote; team: { names: Record<string, string> } | null }) {
+function QuoteCard({ quote: q, team, today }: { quote: Quote; today: string; team: { names: Record<string, string> } | null }) {
   const t = useTexts(SALES_TEXTS);
   const { locale } = useI18n();
   const assignee = team && q.assignedTo ? team.names[q.assignedTo] : null;
@@ -258,11 +259,16 @@ function QuoteCard({ quote: q, team }: { quote: Quote; team: { names: Record<str
       )}
       {assignee && <p className="text-xs text-slate-500">{t("followedBy", { name: assignee })}</p>}
       <p className="mt-2 text-xs text-slate-600">
-        {q.stale && <strong className="font-semibold text-amber-800">{t("callBack")} · </strong>}
+        {q.stale && !q.callOn && <strong className="font-semibold text-amber-800">{t("callBack")} · </strong>}
         {whyText(t, q, q.days)}
       </p>
       {q.note && <p className="mt-1 break-words text-xs text-slate-600">«{q.note}»</p>}
-      <div className="mt-2.5">
+      {!q.departed && q.phase !== "vinto" && q.phase !== "perso" && (
+        <div className="mt-1">
+          <CallBack tripId={q.id} title={q.title} callOn={q.callOn} today={today} />
+        </div>
+      )}
+      <div className="mt-2">
         <PhaseSelect tripId={q.id} title={q.title} phase={q.phase} />
       </div>
     </li>

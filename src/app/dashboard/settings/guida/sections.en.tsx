@@ -219,8 +219,10 @@ export const sections: Section[] = [
             by phone, choose the stage yourself from the list or the trip page: it stays until something new happens, and{" "}
             <strong>Back to automatic</strong> lets it change by itself again. For quotes that were <strong>not confirmed</strong> you can give the
             reason: the page shows the most frequent reasons and your confirmation rate. Those with no news for 5 days or more are{" "}
-            <strong>To follow up</strong> and also appear in the Home briefing. Variants of the same trip count as one quote. The
-            client never sees the stage, the reason or the note. It&apos;s free and uses no AI.
+            <strong>To follow up</strong> and also appear in the Home briefing. With <strong>Choose when to follow up</strong> you
+            set the day yourself (tomorrow, in a week or an exact date), even for a quote still to send: nothing is flagged until that
+            day, then it appears among those to follow up. Variants of the same trip count as one quote. The
+            client never sees the stage, the reason, the note or the date. It&apos;s free and uses no AI.
           </>
         ),
       },

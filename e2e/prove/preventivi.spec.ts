@@ -36,19 +36,57 @@ test.describe("seconda agenzia", () => {
     await expect(page.getByLabel("Fase del preventivo")).toHaveValue("da_inviare");
   });
 
-  test("un preventivo fermo è da richiamare, anche in Home e per Zefiro", async ({ page }) => {
-    await page.goto("/dashboard");
-    await expect(page.getByText(/Norvegia in inverno.*fermo da 9 giorni/)).toBeVisible();
+  test("si sceglie quando richiamare il cliente, dalla lista e dalla scheda del viaggio", async ({ page }, info) => {
+    const titolo = `Preventivo Perù ${info.repeatEachIndex}-${Date.now() % 1e6}`;
+    await page.goto("/dashboard/trips/new");
+    await page.getByLabel("Titolo del viaggio *").fill(titolo);
+    await page.getByLabel(/^Cliente collegato/).selectOption({ label: "Anna Bianchi" });
+    await page.getByRole("button", { name: "Crea viaggio" }).click();
+    await expect(page).toHaveURL(/\/dashboard\/trips\/[0-9a-f-]{36}/);
+    const scheda = page.url();
+
+    // un giorno futuro: scritto sulla scheda, ma non è ancora da richiamare
     await page.goto("/dashboard/preventivi");
-    await page.getByRole("button", { name: /Da richiamare/ }).click();
-    await expect(fase(page, "Inviati").getByRole("link")).toHaveText(["Norvegia in inverno"]);
-    await expect(fase(page, "Da inviare").getByRole("link")).toHaveCount(0);
+    const carta = page.getByRole("listitem").filter({ has: page.getByRole("link", { name: titolo }) });
+    await carta.getByRole("button", { name: /^Scegli quando richiamare/ }).click();
+    await salvando(page, () => page.getByRole("button", { name: /^Tra una settimana/ }).click());
+    await expect(carta.getByText(/^Da richiamare il \d+/)).toBeVisible();
+    await page.getByRole("button", { name: /^Da richiamare/ }).click();
+    await expect(page.getByRole("link", { name: titolo })).toHaveCount(0);
+
+    // oggi, dalla scheda del viaggio: compare tra quelli da richiamare
+    await page.goto(scheda);
+    await page.getByRole("button", { name: /^Cambia data/ }).click();
+    const oggi = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
+    await page.getByLabel("Un altro giorno").fill(oggi);
+    await salvando(page, () => page.getByRole("button", { name: "Salva", exact: true }).click());
+    await expect(page.getByText("Da richiamare oggi")).toBeVisible();
+    await page.goto("/dashboard/preventivi?vista=richiamare");
+    await expect(fase(page, "Da inviare").getByRole("link", { name: titolo })).toBeVisible();
+
+    // senza data torna la regola di sempre (e la Home resta com'era per le altre prove)
+    await carta.getByRole("button", { name: /^Cambia data/ }).click();
+    await salvando(page, () => page.getByRole("button", { name: "Togli la data" }).click());
+    await expect(page.getByRole("link", { name: titolo })).toHaveCount(0);
+  });
+
+  test("un preventivo fermo è da richiamare, anche in Home e per Zefiro", async ({ page }) => {
+    // la prova qui sopra, in contemporanea, ha per qualche secondo un altro preventivo da richiamare oggi: si ricarica finché non l'ha tolto
+    await expect(async () => {
+      await page.goto("/dashboard");
+      await expect(page.getByText(/Norvegia in inverno.*fermo da 9 giorni/)).toBeVisible({ timeout: 3_000 });
+    }).toPass();
+    await expect(async () => {
+      await page.goto("/dashboard/preventivi?vista=richiamare");
+      await expect(fase(page, "Inviati").getByRole("link")).toHaveText(["Norvegia in inverno"], { timeout: 3_000 });
+      await expect(fase(page, "Da inviare").getByRole("link")).toHaveCount(0, { timeout: 1_000 });
+    }).toPass();
 
     await page.keyboard.press("Control+k");
     const barra = page.getByLabel("Scrivi a Zefiro cosa vuoi fare").first();
     await barra.fill("preventivi da richiamare");
     await barra.press("Enter");
-    await expect(page.getByText("Preventivi da richiamare, fermi da 5 giorni o più")).toBeVisible();
+    await expect(page.getByText("Preventivi da richiamare: nel giorno scelto da voi, o fermi da 5 giorni")).toBeVisible();
     await expect(page.getByRole("button", { name: /Norvegia in inverno.*Anna Bianchi/ })).toBeVisible();
   });
 });

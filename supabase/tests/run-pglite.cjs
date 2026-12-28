@@ -178,6 +178,10 @@ async function runFile(db, f) {
     console.log("== Contatti della carta intestata (0115)");
     await runFile(neu, "print_contacts_checks.sql");
   }
+  if (fs.readdirSync(MIG).some((f) => f.startsWith("0116"))) {
+    console.log("== Quando richiamare il cliente (0116)");
+    await runFile(neu, "trip_callbacks_checks.sql");
+  }
   console.log(fails ? `${fails} controlli NON superati.` : "Fatto: tutti i test superati.");
   process.exit(fails ? 1 : 0);
 })();
