@@ -70,6 +70,27 @@ test.describe("seconda agenzia", () => {
     await expect(page.getByRole("link", { name: titolo })).toHaveCount(0);
   });
 
+  test("un messaggio già pronto per il cliente, da inviare con WhatsApp o email", async ({ page }) => {
+    await page.goto("/dashboard/preventivi");
+    await page.getByRole("button", { name: "Scrivi al cliente: «Norvegia in inverno»" }).click();
+    const testo = page.getByRole("textbox", { name: "Messaggio", exact: true });
+    await expect(testo).toHaveValue(/^Buongiorno Anna Bianchi,\nha avuto modo di vedere la proposta per il suo viaggio \(Norvegia, /);
+
+    // telefono ed email si possono scrivere lì; i pulsanti aprono WhatsApp e la posta con il testo, senza inviare nulla
+    await page.getByRole("textbox", { name: "Telefono", exact: true }).fill("333 1234567");
+    await page.getByRole("textbox", { name: "Email", exact: true }).fill("anna@esempio.test");
+    await testo.fill("Buongiorno Anna, ci sentiamo?");
+    await expect(page.getByRole("link", { name: "WhatsApp" })).toHaveAttribute("href", "https://wa.me/393331234567?text=Buongiorno%20Anna%2C%20ci%20sentiamo%3F");
+    await expect(page.getByRole("link", { name: "Apri l'email" })).toHaveAttribute("href", /^mailto:anna@esempio\.test\?subject=Il%20suo%20viaggio%3A%20Norvegia&body=Buongiorno/);
+
+    await page.getByRole("button", { name: "English" }).click();
+    await expect(testo).toHaveValue(/^Hello Anna Bianchi,\nhave you had a chance/);
+    await expect(page.getByText("Quando vuoi risentire il cliente?")).toHaveCount(0);
+    await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.getByRole("button", { name: "Copia testo" }).click();
+    await expect(page.getByRole("group", { name: "Quando vuoi risentire il cliente?" }).getByRole("button", { name: /^Tra una settimana/ })).toBeVisible();
+  });
+
   test("un preventivo fermo è da richiamare, anche in Home e per Zefiro", async ({ page }) => {
     // la prova qui sopra, in contemporanea, ha per qualche secondo un altro preventivo da richiamare oggi: si ricarica finché non l'ha tolto
     await expect(async () => {

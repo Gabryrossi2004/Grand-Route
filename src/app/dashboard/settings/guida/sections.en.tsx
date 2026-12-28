@@ -221,7 +221,8 @@ export const sections: Section[] = [
             reason: the page shows the most frequent reasons and your confirmation rate. Those with no news for 5 days or more are{" "}
             <strong>To follow up</strong> and also appear in the Home briefing. With <strong>Choose when to follow up</strong> you
             set the day yourself (tomorrow, in a week or an exact date), even for a quote still to send: nothing is flagged until that
-            day, then it appears among those to follow up. Variants of the same trip count as one quote. The
+            day, then it appears among those to follow up. With <strong>Write to the client</strong> you get a ready-made
+            message, in Italian or English: you read it, change it and send it yourself from WhatsApp or your email. Variants of the same trip count as one quote. The
             client never sees the stage, the reason, the note or the date. It&apos;s free and uses no AI.
           </>
         ),

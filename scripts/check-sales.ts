@@ -2,6 +2,7 @@
 import { callText } from "../src/components/sales/whyText";
 import { SALES_TEXTS } from "../src/components/sales/sales.texts";
 import { makeT } from "../src/lib/i18n/texts";
+import { followUpMessage } from "../src/lib/followUp";
 import { quotesBriefing } from "../src/lib/quotesBriefing";
 import { autoKey, autoPhase, buildQuotes, closedLastYear, phaseNow, salesTotals, sortQuotes, type CallbackRow, type SalesRow, type SalesTrip } from "../src/lib/salesPhase";
 import { parseCommand } from "../src/lib/zefiroCommand";
@@ -103,6 +104,14 @@ const home = (iso: string, n = 1) => quotesBriefing(buildQuotes({ trips: [longAg
 check("Home: il giorno scelto è oggi", home(TODAY), "Oggi è il giorno scelto per richiamare il cliente del preventivo «X».");
 check("Home: il giorno scelto è passato", home("2026-12-21"), "Il cliente del preventivo «X» era da richiamare il 21 dicembre.");
 check("Home: prima quello con il giorno scelto", home("2026-12-21", 2), "2 preventivi da richiamare. Comincia da «X», il giorno scelto è il 21 dicembre.");
+
+// Il messaggio pronto per il cliente
+const who = { name: "Anna Bianchi", agency: "Agenzia Sole", place: "Norvegia", start: "2027-03-28", end: "2027-04-04" };
+check("messaggio per un preventivo inviato", followUpMessage(who, "inviato", "it"), {
+  subject: "Il suo viaggio: Norvegia",
+  text: "Buongiorno Anna Bianchi,\nha avuto modo di vedere la proposta per il suo viaggio (Norvegia, 28 marzo – 4 aprile 2027)? Se ha domande o vuole cambiare qualcosa, siamo a disposizione.\n\nUn cordiale saluto\nAgenzia Sole",
+});
+check("messaggio in inglese, senza date né nomi", followUpMessage({ name: "", agency: "", place: "Peru", start: null, end: null }, "trattativa", "en").text, "Hello,\nwe are writing about your trip (Peru). If you like, we can talk to settle the last details: when would suit you?\n\nKind regards");
 
 // I numeri
 const lost = trip();

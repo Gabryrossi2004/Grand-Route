@@ -17,6 +17,27 @@ const QUICK = [
   [14, "callIn14"],
 ] as const;
 
+/** I giorni da scegliere con un tocco. */
+export function CallDays({ today, days, disabled, onPick }: { today: string; days?: number[]; disabled: boolean; onPick: (day: string) => void }) {
+  const t = useTexts(SALES_TEXTS);
+  const { locale } = useI18n();
+  return QUICK.filter(([n]) => !days || days.includes(n)).map(([n, key]) => {
+    const date = addDays(today, n);
+    return (
+      <button
+        key={key}
+        type="button"
+        disabled={disabled}
+        onClick={() => onPick(date)}
+        className="rounded-lg border border-gr-line bg-white px-3 py-2 text-left text-sm font-medium text-gr-primary hover:border-gr-accent hover:bg-gr-cream disabled:opacity-60"
+      >
+        {t(key)}
+        <span className="block text-xs font-normal text-slate-600">{new Date(`${date}T12:00:00`).toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long" })}</span>
+      </button>
+    );
+  });
+}
+
 // Il giorno in cui richiamare il cliente, scelto dall'agenzia (il cliente non lo vede)
 export default function CallBack({ tripId, title, callOn, today }: { tripId: string; title: string; callOn: string | null; today: string }) {
   const t = useTexts(SALES_TEXTS);
@@ -59,21 +80,7 @@ export default function CallBack({ tripId, title, callOn, today }: { tripId: str
           <p className="break-words text-base font-medium text-gr-primary">{title}</p>
           <p className="mt-1 text-sm text-slate-600">{t("callIntro")}</p>
           <div className="mt-4 grid grid-cols-2 gap-2">
-            {QUICK.map(([n, key]) => {
-              const date = addDays(today, n);
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  disabled={pending}
-                  onClick={() => save(date)}
-                  className="rounded-lg border border-gr-line bg-white px-3 py-2 text-left text-sm font-medium text-gr-primary hover:border-gr-accent hover:bg-gr-cream disabled:opacity-60"
-                >
-                  {t(key)}
-                  <span className="block text-xs font-normal text-slate-600">{new Date(`${date}T12:00:00`).toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long" })}</span>
-                </button>
-              );
-            })}
+            <CallDays today={today} disabled={pending} onPick={save} />
           </div>
           <form
             className="mt-4 flex flex-wrap items-end gap-2"

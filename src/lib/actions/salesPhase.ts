@@ -81,6 +81,32 @@ export async function setCallback(tripId: string, day: string | null): Promise<R
   return { ok: true };
 }
 
+export type FollowUpContact = { name: string; phone: string; email: string; agency: string; place: string; start: string | null; end: string | null };
+
+/** Quello che serve per scrivere al cliente di un preventivo: si legge solo quando si apre la finestra. */
+export async function followUpContact(tripId: string): Promise<FollowUpContact | { error: string }> {
+  const team = await getTeamContext();
+  if (!team) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
+  const supabase = await createClient();
+  const [{ data: trip }, { data: agency }] = await Promise.all([
+    supabase.from("trips").select("title, destination, start_date, end_date, client_id").eq("id", tripId).eq("owner_id", team.companyId).maybeSingle(),
+    supabase.from("profiles").select("agency_name, full_name").eq("id", team.companyId).maybeSingle(),
+  ]);
+  if (!trip) return { error: await serverErr("Viaggio non trovato.") };
+  const { data: client } = trip.client_id
+    ? await supabase.from("clients").select("full_name, phone, email").eq("id", trip.client_id).eq("owner_id", team.companyId).maybeSingle()
+    : { data: null };
+  return {
+    name: client?.full_name?.trim() ?? "",
+    phone: client?.phone?.trim() ?? "",
+    email: client?.email?.trim() ?? "",
+    agency: agency?.agency_name?.trim() || agency?.full_name?.trim() || "",
+    place: trip.destination?.trim() || trip.title,
+    start: trip.start_date,
+    end: trip.end_date,
+  };
+}
+
 /** Una data vera, AAAA-MM-GG (il 31 febbraio no). */
 function isDay(day: string) {
   const at = /^\d{4}-\d{2}-\d{2}$/.test(day) ? new Date(`${day}T00:00:00Z`) : null;

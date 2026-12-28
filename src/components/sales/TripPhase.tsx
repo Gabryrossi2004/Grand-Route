@@ -7,13 +7,14 @@ import { useTexts } from "@/components/I18nProvider";
 import { setSalesPhase } from "@/lib/actions/salesPhase";
 import type { PhaseNow } from "@/lib/salesPhase";
 import CallBack from "./CallBack";
+import WriteClient from "./WriteClient";
 import PhaseSelect from "./PhaseSelect";
 import { SALES_TEXTS } from "./sales.texts";
 import { whyText } from "./whyText";
 
 // La fase del preventivo nella scheda del viaggio, con il perché (il cliente non la vede)
 // call = null: preventivo chiuso, viaggio già partito o fuori elenco, non c'è nessuno da richiamare
-export default function TripPhase({ tripId, title, now, days, call }: { tripId: string; title: string; now: PhaseNow; days: number; call: { on: string | null; today: string } | null }) {
+export default function TripPhase({ tripId, title, now, days, call }: { tripId: string; title: string; now: PhaseNow; days: number; call: { on: string | null; today: string; client: boolean } | null }) {
   const t = useTexts(SALES_TEXTS);
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -48,6 +49,7 @@ export default function TripPhase({ tripId, title, now, days, call }: { tripId: 
         </button>
       )}
       {call && <CallBack tripId={tripId} title={title} callOn={call.on} today={call.today} />}
+      {call?.client && now.phase && <WriteClient tripId={tripId} title={title} phase={now.phase} today={call.today} />}
       <Link href="/dashboard/preventivi" className="text-xs font-medium text-gr-primary hover:underline">
         {t("seeAll")}
       </Link>
