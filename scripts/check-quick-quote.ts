@@ -1,6 +1,6 @@
 // Controlli sui conti del preventivo rapido: npx tsx scripts/check-quick-quote.ts
 import { localeFor } from "../src/lib/i18n";
-import { cents, commission, editLine, newLine, parseAmount, quoteTotals, readLines, type QuoteField, type QuoteLine } from "../src/lib/quickQuote";
+import { cents, commission, editLine, lineServices, lineTotals, newLine, parseAmount, quoteTotals, readLines, tripTotals, type QuoteField, type QuoteLine } from "../src/lib/quickQuote";
 
 let failed = 0, done = 0;
 const check = (name: string, got: unknown, want: unknown) => {
@@ -46,6 +46,25 @@ check("totali con voci da completare", quoteTotals(lines), { net: 890, gross: 10
 check("totali senza voci", quoteTotals([newLine("a")]), { net: 0, gross: 0, commission: 0, pct: null, incomplete: 0 });
 check("tanti centesimi senza errori di somma", quoteTotals(Array.from({ length: 30 }, () => write(["net", 0.1], ["gross", 0.3]))), { net: 3, gross: 9, commission: 6, pct: 66.67, incomplete: 0 });
 
+// Quantità: netto e lordo sono di un pezzo
+const three = { ...write(["net", 80], ["gross", 100]), label: " Hotel ", qty: 3 };
+check("voce per tre", lineTotals(three), { net: 240, gross: 300, commission: 60 });
+check("i centesimi si moltiplicano già arrotondati", lineTotals({ qty: 3, net: 33.33, gross: null }), { net: 99.99, gross: null, commission: null });
+check("totali con le quantità", quoteTotals([three, write(["gross", 100], ["pct", 10])]), { net: 330, gross: 400, commission: 70, pct: 17.5, incomplete: 0 });
+check("cambiare un numero non tocca la quantità", editLine(three, "gross", 160).qty, 3);
+
+// Da preventivo a viaggio
+check("totali del viaggio", tripTotals([three, newLine("vuota"), { ...newLine("x"), label: "Da chiedere" }]), { net: 240, gross: 300 });
+check("manca un netto: il netto del viaggio resta vuoto", tripTotals([three, write(["gross", 40])]), { net: null, gross: 340 });
+check("manca un lordo: il lordo del viaggio resta vuoto", tripTotals([three, write(["net", 40])]), { net: 280, gross: null });
+check("nessun numero", tripTotals([newLine("a")]), { net: null, gross: null });
+check("totale sotto zero: non si porta", tripTotals([write(["net", 0], ["gross", -50])]), { net: 0, gross: null });
+check("servizi", lineServices([newLine("vuota"), three, write(["gross", 40]), { ...newLine("x"), label: "Da chiedere" }], (n) => `Voce ${n}`), [
+  { title: "3 × Hotel", net_cost: 240, sell_price: 300, service_order: 0 },
+  { title: "Voce 2", net_cost: null, sell_price: 40, service_order: 1 },
+  { title: "Da chiedere", net_cost: null, sell_price: null, service_order: 2 },
+]);
+
 // Importi scritti a mano
 for (const [text, it, en] of [
   ["", null, null], ["  ", null, null], ["80", 80, 80], ["€ 1.234,50", 1234.5, 1234.5], ["1,234.50", 1234.5, 1234.5], ["1234.5", 1234.5, 1234.5], ["12,5", 12.5, 12.5],
@@ -60,7 +79,8 @@ for (const n of [1234.5, 0.05, 1500, -50, 12.34, 1.5, 1234567.89, 16.67]) for (c
   check(`rileggere ${n} (${lang}, ${min})`, parseAmount(n.toLocaleString(localeFor(lang), { minimumFractionDigits: min, maximumFractionDigits: 2 }), lang), n);
 
 // Dati letti dal database
-check("righe rovinate", readLines([null, 3, { label: 5, net: "80", gross: 10, calc: "boh" }]), [{ id: "v2", label: "", net: null, gross: 10, pct: null, calc: "pct" }]);
+check("righe rovinate", readLines([null, 3, { label: 5, net: "80", gross: 10, calc: "boh" }]), [{ id: "v2", label: "", qty: 1, net: null, gross: 10, pct: null, calc: "pct" }]);
+check("quantità lette", readLines([{ id: "a", qty: 4 }, { id: "b", qty: 0 }, { id: "c", qty: 2.5 }, { id: "d", qty: "3" }, { id: "e", qty: 1000 }]).map((l) => l.qty), [4, 1, 1, 1, 1]);
 check("non è un elenco", readLines({}), []);
 
 console.log(failed ? `${failed} controlli NON superati su ${done}.` : `Preventivo rapido: ${done} controlli superati.`);

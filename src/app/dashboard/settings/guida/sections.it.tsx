@@ -226,8 +226,12 @@ export const sections: Section[] = [
             bastano due numeri fra <strong>netto</strong> (quanto costa a te), <strong>lordo</strong> (il prezzo per il cliente) e{" "}
             <strong>commissione in percentuale</strong>: il terzo si calcola da solo e lo vedi in corsivo. La percentuale è sul lordo:
             con un lordo di 100 € e il 20% la commissione è 20 € e il netto 80 €. In fondo ci sono i totali. Per uno sconto scrivi un
-            importo con il meno; con il tasto Invio passi alla riga sotto. Sotto la tabella c&apos;è lo spazio per le{" "}
-            <strong>note</strong>. Si salva da solo e lo vedono anche i colleghi del tuo team. I clienti non lo vedono mai. È gratis e
+            importo con il meno; con il tasto Invio passi alla riga sotto. Con la <strong>quantità</strong> (notti, persone, camere…)
+            scrivi il costo di un pezzo solo e i totali si moltiplicano. Sotto la tabella c&apos;è lo spazio per le{" "}
+            <strong>note</strong>. Con <strong>Stampa</strong> lo metti su carta o in PDF: ci sono anche netto e commissione, quindi
+            è per uso interno. Quando il cliente accetta, premi <strong>Trasforma in viaggio</strong>: si apre Nuovo viaggio già
+            compilato, aggiungi destinazione e date, e le voci diventano i servizi del viaggio, con il totale in Budget e
+            totale. Il preventivo rapido resta dov&apos;è. Si salva da solo e lo vedono anche i colleghi del tuo team. I clienti non lo vedono mai. È gratis e
             senza AI.
           </>
         ),

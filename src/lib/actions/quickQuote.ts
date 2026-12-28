@@ -3,12 +3,12 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { serverErr } from "@/lib/i18n/serverErrors";
-import { isBlankLine, MAX_AMOUNT, MAX_LINES } from "@/lib/quickQuote";
+import { isBlankLine, MAX_AMOUNT, MAX_LINES, MAX_QTY } from "@/lib/quickQuote";
 import { createClient } from "@/lib/supabase/server";
 import { getTeamContext } from "@/lib/team";
 
 const amount = z.number().min(-MAX_AMOUNT * 100).max(MAX_AMOUNT * 100).nullable(); // più largo delle caselle: un lordo può essere calcolato
-const line = z.object({ id: z.string().min(1).max(60), label: z.string().max(500), net: amount, gross: amount, pct: amount, calc: z.enum(["net", "gross", "pct"]) });
+const line = z.object({ id: z.string().min(1).max(60), label: z.string().max(500), qty: z.number().int().min(1).max(MAX_QTY).default(1), net: amount, gross: amount, pct: amount, calc: z.enum(["net", "gross", "pct"]) });
 const quote = z.object({
   title: z.string().max(200),
   client_name: z.string().max(200),

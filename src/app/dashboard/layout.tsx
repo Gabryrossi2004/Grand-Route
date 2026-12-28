@@ -127,7 +127,6 @@ export default async function DashboardLayout({
       />
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <div className="absolute -top-32 right-[-8%] h-96 w-96 rounded-full bg-gr-accent/20 blur-3xl" />
-        <div className="absolute bottom-[-15%] left-[-8%] h-96 w-96 rounded-full bg-gr-primary/10 blur-3xl" />
       </div>
       <HeaderAutoHide className="border-b border-gr-line bg-gr-cream/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-3 sm:px-6">
@@ -162,7 +161,8 @@ export default async function DashboardLayout({
           />
         </div>
       </HeaderAutoHide>
-      <main className="mx-auto max-w-7xl px-3 py-10 sm:px-6">{children}</main>
+      {/* «relative»: la pagina sta sopra le sfumature dello sfondo, altrimenti colorano i riquadri bianchi */}
+      <main className="relative mx-auto print:static max-w-7xl px-3 py-10 sm:px-6">{children}</main>
       {isAvatarVisible(profile?.ai_preferences) && <ZefiroFloating />}
       {user && (
         <Suspense fallback={null}>

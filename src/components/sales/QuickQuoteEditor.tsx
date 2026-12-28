@@ -2,17 +2,19 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Check, Loader2, Plus, Trash2, X } from "lucide-react";
+import { ArrowRight, Check, Loader2, Plus, Printer, Trash2, X } from "lucide-react";
 import { useI18n, useTexts } from "@/components/I18nProvider";
 import { deleteQuickQuote, saveQuickQuote } from "@/lib/actions/quickQuote";
 import { formatEuro } from "@/lib/price";
-import { commission, editLine, isBlankLine, MAX_LINES, newLine, quoteTotals, type QuickQuote, type QuoteField, type QuoteLine } from "@/lib/quickQuote";
+import { editLine, isBlankLine, lineTotals, MAX_LINES, MAX_QTY, newLine, quoteTotals, type QuickQuote, type QuoteField, type QuoteLine } from "@/lib/quickQuote";
 import AmountBox, { BOX } from "./AmountBox";
+import QuickQuotePrint from "./QuickQuotePrint";
 import { QUICK_TEXTS } from "./quickQuote.texts";
 
 // Il preventivo rapido: una tabella che si salva da sola. Al computer ogni voce è una riga; sul telefono il nome sta sopra i suoi numeri.
-const GRID = "grid grid-cols-[minmax(0,1fr)_3.25rem_minmax(0,1fr)_minmax(0,1fr)] gap-x-1.5 sm:grid-cols-[minmax(0,1fr)_7rem_5rem_7rem_7.5rem_2.25rem] sm:gap-x-2";
+const GRID = "grid grid-cols-[minmax(0,1fr)_3.25rem_minmax(0,1fr)_minmax(0,1fr)] gap-x-1.5 sm:grid-cols-[minmax(0,1fr)_3.5rem_7rem_5rem_7rem_7.5rem_2.25rem] sm:gap-x-2";
 const NAME = "col-span-full sm:col-span-1";
+const QTY = "absolute right-11 w-12 sm:static sm:w-auto"; // sul telefono sta accanto al nome
 const WAIT = 900;
 const START_LINES = 3;
 
@@ -30,21 +32,26 @@ export default function QuickQuoteEditor({ id, rev, initial }: { id: string; rev
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [removed, setRemoved] = useState<{ line: QuoteLine; at: number } | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [opening, setOpening] = useState(false);
   const [focusId, setFocusId] = useState<string | null>(null);
 
   // ── Salvataggio: uno alla volta, poco dopo l'ultima modifica ──
   const latest = useRef(quote);
   const dirty = useRef(false);
   const saving = useRef(false);
+  const running = useRef<Promise<void> | null>(null);
   const stopped = useRef(false); // cambiato altrove o eliminato: non si scrive più
   const isNew = useRef(rev === null);
   const prev = useRef<string[]>(rev ? [rev] : []);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  async function save() {
+  function save(): Promise<void> {
     if (timer.current) clearTimeout(timer.current);
     timer.current = null;
-    if (!dirty.current || saving.current || stopped.current) return;
+    if (!dirty.current || saving.current || stopped.current) return Promise.resolve();
+    return (running.current = write());
+  }
+  async function write() {
     if (isNew.current && prev.current.length === 0 && isEmpty(latest.current)) {
       dirty.current = false;
       setStatus({ kind: "idle" });
@@ -75,6 +82,12 @@ export default function QuickQuoteEditor({ id, rev, initial }: { id: string; rev
     if (stopped.current) return;
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => void save(), WAIT);
+  }
+  /** Salva tutto adesso, anche se un salvataggio è già partito. Falso se non ci riesce. */
+  async function flush(): Promise<boolean> {
+    await running.current;
+    await save();
+    return !dirty.current && !stopped.current && !isNew.current;
   }
   function change(patch: Partial<QuickQuote>) {
     latest.current = { ...latest.current, ...patch };
@@ -148,6 +161,13 @@ export default function QuickQuoteEditor({ id, rev, initial }: { id: string; rev
     setStatus({ kind: "error", message: result?.error ?? t("offline") });
   }
 
+  // Il viaggio si crea dalla pagina Nuovo viaggio, che rilegge il preventivo dal database: prima si salva
+  async function toTrip() {
+    setOpening(true);
+    if (await flush()) return router.push(`/dashboard/trips/new?preventivo=${id}`);
+    setOpening(false);
+  }
+
   const totals = quoteTotals(lines);
   const euro = (v: number) => formatEuro(v, locale);
   const percent = (v: number) => `${v.toLocaleString(locale, { maximumFractionDigits: 2 })}%`;
@@ -167,10 +187,14 @@ export default function QuickQuoteEditor({ id, rev, initial }: { id: string; rev
       </div>
 
       <div role="table" aria-label={t("tableLabel")} className="overflow-hidden rounded-2xl border border-gr-line bg-white">
-        <div role="row" className={`${GRID} border-b border-gr-line bg-gr-cream px-3 py-2.5 text-xs font-semibold text-gr-primary sm:px-4`}>
+        <div role="row" className={`${GRID} relative border-b border-gr-line bg-gr-cream px-3 py-2.5 text-xs font-semibold text-gr-primary sm:px-4`}>
           <span role="columnheader" className={NAME}>{t("item")}</span>
+          <span role="columnheader" className={`${QTY} top-2.5 text-right sm:pr-2`}>{t("qty")}</span>
           <span role="columnheader" className="text-right sm:pr-2">{t("net")}</span>
-          <span role="columnheader" className="text-right sm:pr-2">{t("pct")}</span>
+          <span role="columnheader" aria-label={t("pct")} className="text-right sm:pr-2">
+            <span className="sm:hidden">%</span>
+            <span className="hidden sm:inline">{t("pct")}</span>
+          </span>
           <span role="columnheader" className="text-right sm:pr-2">{t("gross")}</span>
           <span role="columnheader" className="text-right">
             <span className="sm:hidden">{t("commissionShort")}</span>
@@ -181,7 +205,8 @@ export default function QuickQuoteEditor({ id, rev, initial }: { id: string; rev
 
         {lines.map((line, i) => {
           const n = i + 1;
-          const comm = commission(line);
+          const all = lineTotals(line);
+          const comm = all.commission;
           const amount = (field: QuoteField, label: string) => (
             <span role="cell">
               <AmountBox
@@ -198,7 +223,7 @@ export default function QuickQuoteEditor({ id, rev, initial }: { id: string; rev
           );
           return (
             <div role="row" key={line.id} className={`${GRID} relative items-center gap-y-1.5 border-b border-gr-line px-3 py-2.5 sm:px-4 sm:py-1.5`}>
-              <span role="cell" className={`${NAME} pr-9 sm:pr-0`}>
+              <span role="cell" className={`${NAME} pr-[5.75rem] sm:pr-0`}>
                 <input
                   aria-label={t("itemN", { n })}
                   data-cell={`${i}-label`}
@@ -211,6 +236,17 @@ export default function QuickQuoteEditor({ id, rev, initial }: { id: string; rev
                   className={BOX}
                 />
               </span>
+              <span role="cell" className={`${QTY} top-2.5`}>
+                <AmountBox
+                  value={line.qty}
+                  whole={MAX_QTY}
+                  label={t("qtyN", { n })}
+                  cell={`${i}-qty`}
+                  decimals={0}
+                  onChange={(v) => setLine({ ...(latest.current.lines.find((l) => l.id === line.id) ?? line), qty: v ?? 1 })}
+                  onKeyDown={(e) => onEnter(e, i, "qty")}
+                />
+              </span>
               {amount("net", t("netN", { n }))}
               {amount("pct", t("pctN", { n }))}
               {amount("gross", t("grossN", { n }))}
@@ -220,12 +256,16 @@ export default function QuickQuoteEditor({ id, rev, initial }: { id: string; rev
                   <X size={16} aria-hidden />
                 </button>
               </span>
+              {line.qty > 1 && comm !== null && (
+                <span role="cell" className="col-span-full text-xs tabular-nums text-slate-600">{t("lineTotal", { n: line.qty, net: euro(all.net ?? 0), gross: euro(all.gross ?? 0) })}</span>
+              )}
             </div>
           );
         })}
 
         <div role="row" className={`${GRID} gap-y-1 bg-gr-cream px-3 py-3 text-xs font-semibold tabular-nums text-gr-primary sm:px-4 sm:text-sm`}>
           <span role="cell" className={`${NAME} text-sm`}>{t("total")}</span>
+          <span aria-hidden className="hidden sm:block" />
           <span role="cell" className="min-w-0 break-words text-right sm:pr-2">{euro(totals.net)}</span>
           <span role="cell" className="text-right sm:pr-2">{totals.pct === null ? "–" : percent(totals.pct)}</span>
           <span role="cell" className="min-w-0 break-words text-right sm:pr-2">{euro(totals.gross)}</span>
@@ -265,10 +305,19 @@ export default function QuickQuoteEditor({ id, rev, initial }: { id: string; rev
             </span>
           )}
         </div>
-        <button type="button" onClick={onDelete} disabled={deleting} className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-50 disabled:opacity-60">
-          <Trash2 size={15} aria-hidden /> {t("remove")}
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="button" onClick={onDelete} disabled={deleting} className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-50 disabled:opacity-60">
+            <Trash2 size={15} aria-hidden /> {t("remove")}
+          </button>
+          <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-1.5 rounded-lg border border-gr-line bg-white px-4 py-2 text-sm font-medium text-gr-primary hover:bg-gr-cream">
+            <Printer size={16} aria-hidden /> {t("print")}
+          </button>
+          <button type="button" onClick={toTrip} disabled={opening || deleting || lines.every(isBlankLine)} className="inline-flex items-center gap-1.5 rounded-lg bg-gr-primary px-4 py-2 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60">
+            {t("toTrip")} {opening ? <Loader2 size={16} className="animate-spin" aria-hidden /> : <ArrowRight size={16} aria-hidden />}
+          </button>
+        </div>
       </div>
+      <QuickQuotePrint quote={quote} />
     </div>
   );
 }
