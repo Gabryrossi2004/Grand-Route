@@ -225,7 +225,8 @@ export const sections: Section[] = [
             <strong>non confermati</strong> puoi indicare il motivo: la pagina ti mostra i motivi più frequenti e la percentuale di conferme. Quelli fermi
             da 5 giorni o più sono <strong>Da richiamare</strong> e compaiono anche nel riepilogo in Home. Con{" "}
             <strong>Scegli quando richiamare</strong> decidi tu il giorno (domani, tra una settimana o una data precisa), anche per un
-            preventivo da inviare: fino a quel giorno non viene segnalato, poi compare tra quelli da richiamare. Le varianti dello stesso
+            preventivo da inviare: fino a quel giorno non viene segnalato, poi compare tra quelli da richiamare. Con <strong>Scrivi al cliente</strong> trovi un messaggio
+            già pronto, in italiano o in inglese: lo rileggi, lo cambi e lo invii tu da WhatsApp o dalla tua email. Le varianti dello stesso
             viaggio contano come un preventivo solo. Il cliente non vede mai la fase, il motivo, la nota o la data. È gratis e senza AI.
           </>
         ),

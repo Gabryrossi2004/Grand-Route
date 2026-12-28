@@ -180,7 +180,7 @@ export default async function TripDetailPage({
   const sales = phaseNow(trip as SalesTrip, salesRow as SalesRow | null, firstIncomes(paidIncome).get(id) ?? null);
   const salesDays = daysSince(sales.since ?? trip.created_at, romeToday());
   const canCall = Boolean(sales.phase) && sales.phase !== "vinto" && sales.phase !== "perso" && !(trip.start_date && trip.start_date < romeToday());
-  const call = canCall ? { on: callDay(latestCallback((callbackRows as CallbackRow[] | null) ?? []), sales), today: romeToday() } : null;
+  const call = canCall ? { on: callDay(latestCallback((callbackRows as CallbackRow[] | null) ?? []), sales), today: romeToday(), client: Boolean(trip.client_id) } : null;
 
   // Ordini ai fornitori della Rete collegati ai servizi di questo viaggio (vuoto se la migrazione 0065 non c'è ancora)
   const serviceIds = ((tripServices as TripService[]) || []).map((s) => s.id);

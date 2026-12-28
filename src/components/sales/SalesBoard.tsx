@@ -6,6 +6,7 @@ import { BellRing, Search } from "lucide-react";
 import { useI18n, useTexts } from "@/components/I18nProvider";
 import { closedLastYear, OPEN_PHASES, PHASES, sortQuotes, STALE_DAYS, type Phase, type Quote, type SalesTotals } from "@/lib/salesPhase";
 import CallBack from "./CallBack";
+import WriteClient from "./WriteClient";
 import PhaseSelect from "./PhaseSelect";
 import { SALES_TEXTS } from "./sales.texts";
 import { whyText } from "./whyText";
@@ -264,8 +265,9 @@ function QuoteCard({ quote: q, team, today }: { quote: Quote; today: string; tea
       </p>
       {q.note && <p className="mt-1 break-words text-xs text-slate-600">«{q.note}»</p>}
       {!q.departed && q.phase !== "vinto" && q.phase !== "perso" && (
-        <div className="mt-1">
+        <div className="mt-1 flex flex-col items-start">
           <CallBack tripId={q.id} title={q.title} callOn={q.callOn} today={today} />
+          {q.clientId && <WriteClient tripId={q.id} title={q.title} phase={q.phase} today={today} />}
         </div>
       )}
       <div className="mt-2">
