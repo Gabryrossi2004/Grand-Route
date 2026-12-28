@@ -4,7 +4,9 @@ import { useRef, useState } from "react";
 import { Sparkles } from "lucide-react";
 import DropzoneUpload from "@/components/DropzoneUpload";
 import type { ClientRequest } from "@/lib/clientRequestAi";
+import { requestBudget } from "@/lib/tripMoney";
 import type { RequestAnalysis } from "@/lib/requestAnalysis";
+import type { Budget } from "@/components/money/BudgetFields";
 import { analyzeClientRequestLocal, extractClientRequest } from "./actions";
 import { useTexts } from "@/components/I18nProvider";
 import { NEW_TRIP_TEXTS } from "@/components/newTrip.texts";
@@ -16,7 +18,7 @@ export default function ClientRequestExtractor({
   onExtracted,
   onCancel,
 }: {
-  onExtracted: (data: ClientRequest) => void;
+  onExtracted: (data: ClientRequest, budget: Budget | null) => void;
   onCancel: () => void;
 }) {
   const t = useTexts(NEW_TRIP_TEXTS);
@@ -50,7 +52,7 @@ export default function ClientRequestExtractor({
     try {
       const r = await extractClientRequest(new FormData(formRef.current));
       if ("error" in r) setError(r.error);
-      else onExtracted(r.data);
+      else onExtracted(r.data, result && requestBudget(result.analysis));
     } catch {
       setError(t("connectionLost"));
     } finally {
@@ -151,7 +153,7 @@ export default function ClientRequestExtractor({
               <button type="button" onClick={readWithAi} disabled={!!busy} title={t("readWithAiHint")} className="rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-50 disabled:opacity-60">
                 {busy === "ai" ? t("readingRequest") : t("readWithAi")}
               </button>
-              <button type="button" onClick={() => onExtracted(result.data)} disabled={!!busy} className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60">
+              <button type="button" onClick={() => onExtracted(result.data, requestBudget(result.analysis))} disabled={!!busy} className="rounded-md bg-gr-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60">
                 {t("useData")}
               </button>
             </div>

@@ -23,6 +23,7 @@ import {
 import { revalidatePath } from "next/cache";
 import type { Activity, Trip, TripDay, TripMessage, TripPayment } from "@/lib/types";
 import { companyIdOf } from "@/lib/team";
+import { copyTripMoney } from "@/lib/tripMoneyData";
 
 const DraftSchema = z.object({
   message: z.string().describe("Il testo del messaggio, pronto da rileggere e inviare."),
@@ -238,6 +239,7 @@ export async function translateTrip(tripId: string, languageCode: string): Promi
       console.error("[translateTrip] viaggio", tripError?.message);
       return { error: await serverErr("Non è stato possibile creare la copia tradotta. Riprova.") };
     }
+    await copyTripMoney(supabase, companyId, tripId, newTrip.id, "tutto");
 
     const { data: newDays, error: daysError } = await supabase
       .from("trip_days")

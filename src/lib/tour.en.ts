@@ -109,7 +109,8 @@ export const tourStepsEn = (name?: string): Record<string, StepText> => ({
     title: "The trip sections",
     text: "These sections open with a click and complete the trip.",
     points: [
-      "Trip details: dates, how to show the price (none, a total, or cost + fee) and one of 10 visual styles.",
+      "Trip details: dates and one of 10 visual styles.",
+      "Budget and total: the client’s budget, the net and gross of the booking, and what the client sees (no price, the total, or cost and commission).",
       "Chat with the client: their messages about this trip.",
       "Rate & terms: what the price includes and doesn’t include; the terms come from Settings.",
       "Emergency: the SOS button with your number, in the client’s area. Reminders: things to do, which you’ll find on Home.",

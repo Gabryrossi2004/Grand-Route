@@ -6,13 +6,13 @@ import { Check, Loader2, Plus, Trash2, X } from "lucide-react";
 import { useI18n, useTexts } from "@/components/I18nProvider";
 import { deleteQuickQuote, saveQuickQuote } from "@/lib/actions/quickQuote";
 import { formatEuro } from "@/lib/price";
-import { commission, editLine, isBlankLine, MAX_LINES, newLine, parseAmount, quoteTotals, type QuickQuote, type QuoteField, type QuoteLine } from "@/lib/quickQuote";
+import { commission, editLine, isBlankLine, MAX_LINES, newLine, quoteTotals, type QuickQuote, type QuoteField, type QuoteLine } from "@/lib/quickQuote";
+import AmountBox, { BOX } from "./AmountBox";
 import { QUICK_TEXTS } from "./quickQuote.texts";
 
 // Il preventivo rapido: una tabella che si salva da sola. Al computer ogni voce è una riga; sul telefono il nome sta sopra i suoi numeri.
 const GRID = "grid grid-cols-[minmax(0,1fr)_3.25rem_minmax(0,1fr)_minmax(0,1fr)] gap-x-1.5 sm:grid-cols-[minmax(0,1fr)_7rem_5rem_7rem_7.5rem_2.25rem] sm:gap-x-2";
 const NAME = "col-span-full sm:col-span-1";
-const BOX = "w-full min-w-0 rounded-md border border-slate-300 bg-white px-2 py-2 text-sm outline-none focus:border-gr-accent focus:ring-1 focus:ring-gr-accent";
 const WAIT = 900;
 const START_LINES = 3;
 
@@ -189,6 +189,8 @@ export default function QuickQuoteEditor({ id, rev, initial }: { id: string; rev
                 calculated={line.calc === field}
                 label={label}
                 cell={`${i}-${field}`}
+                decimals={field === "pct" ? 0 : 2}
+                className="max-sm:px-1 max-sm:text-xs"
                 onChange={(v) => setLine(editLine(latest.current.lines.find((l) => l.id === line.id) ?? line, field, v))}
                 onKeyDown={(e) => onEnter(e, i, field)}
               />
@@ -268,41 +270,5 @@ export default function QuickQuoteEditor({ id, rev, initial }: { id: string; rev
         </button>
       </div>
     </div>
-  );
-}
-
-// Una casella con un importo: mentre si scrive mostra il testo così com'è, uscendo il numero in bella copia.
-// Entrando il testo non cambia, così i tasti battuti in fretta non si perdono; il primo clic lo seleziona tutto, come fa il tasto Tab.
-function AmountBox({ value, calculated, label, cell, onChange, onKeyDown }: { value: number | null; calculated: boolean; label: string; cell: string; onChange: (v: number | null) => void; onKeyDown: (e: KeyboardEvent<HTMLInputElement>) => void }) {
-  const { lang, locale } = useI18n();
-  const [draft, setDraft] = useState<string | null>(null);
-  const entered = useRef(false);
-  const invalid = draft !== null && Number.isNaN(parseAmount(draft, lang));
-  const shown = value === null ? "" : value.toLocaleString(locale, { minimumFractionDigits: cell.endsWith("pct") ? 0 : 2, maximumFractionDigits: 2 });
-  return (
-    <input
-      aria-label={label}
-      aria-invalid={invalid || undefined}
-      data-cell={cell}
-      inputMode="decimal"
-      autoComplete="off"
-      value={draft ?? shown}
-      onChange={(e) => {
-        setDraft(e.target.value);
-        const v = parseAmount(e.target.value, lang);
-        if (!Number.isNaN(v)) onChange(v);
-      }}
-      onFocus={() => {
-        entered.current = true;
-      }}
-      onClick={(e) => {
-        const box = e.currentTarget;
-        if (entered.current && box.selectionStart === box.selectionEnd) box.select();
-        entered.current = false;
-      }}
-      onBlur={() => setDraft(null)}
-      onKeyDown={onKeyDown}
-      className={`${BOX} text-right max-sm:px-1 max-sm:text-xs tabular-nums ${calculated && draft === null ? "italic text-slate-600" : ""} ${invalid ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
-    />
   );
 }

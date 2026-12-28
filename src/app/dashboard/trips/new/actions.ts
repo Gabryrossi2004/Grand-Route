@@ -1,5 +1,6 @@
 "use server";
 
+import { MAX_AMOUNT } from "@/lib/quickQuote";
 import { serverErr } from "@/lib/i18n/serverErrors";
 import { redirect } from "next/navigation";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -107,6 +108,14 @@ async function insertTripWithDays(
   return { id: trip.id };
 }
 
+function readBudget(formData: FormData): { budget: number; budget_people: number | null } | null {
+  const text = String(formData.get("budget") ?? "");
+  const budget = Number(text);
+  if (!text || !(budget >= 0 && budget <= MAX_AMOUNT)) return null;
+  const people = Number(formData.get("budget_people") || 0);
+  return { budget, budget_people: Number.isInteger(people) && people >= 1 && people <= 999 ? people : null };
+}
+
 export async function createTrip(
   _prevState: { error?: string } | undefined,
   formData: FormData,
@@ -147,6 +156,13 @@ export async function createTrip(
     itineraryMode: String(formData.get("itinerary_mode") ?? "activities"),
   });
   if ("error" in created) return created;
+
+  // Budget del cliente: resta in una tabella interna, il cliente non la legge
+  const budget = readBudget(formData);
+  if (budget) {
+    const { error } = await supabase.from("trip_money").insert({ ...budget, trip_id: created.id, owner_id: companyId });
+    if (error) console.error("[createTrip] budget", error.code, error.message);
+  }
 
   // Con il team il viaggio nuovo lo segue chi l'ha creato (si cambia dalla pagina del viaggio)
   const team = await getTeamContext();

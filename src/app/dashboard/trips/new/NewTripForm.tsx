@@ -8,6 +8,7 @@ import type { ClientRequest } from "@/lib/clientRequestAi";
 import Modal from "@/components/Modal";
 import ClientRequestExtractor from "./ClientRequestExtractor";
 import GenerateWithZefiro from "./GenerateWithZefiro";
+import BudgetFields, { type Budget } from "@/components/money/BudgetFields";
 import DateField from "@/components/DateField";
 import ItineraryModePicker from "@/components/ItineraryModePicker";
 import type { ItineraryMode } from "@/lib/itineraryMode";
@@ -27,6 +28,7 @@ export default function NewTripForm({
   const t = useTexts(NEW_TRIP_TEXTS);
   const [state, formAction, pending] = useActionState(createTrip, undefined);
   const [priceMode, setPriceMode] = useState<PriceMode>("nessuno");
+  const [budget, setBudget] = useState<Budget>({ budget: null, budget_people: null });
   const [showExtractor, setShowExtractor] = useState(false);
   const [itineraryMode, setItineraryMode] = useState<ItineraryMode>(defaultMode);
 
@@ -37,7 +39,8 @@ export default function NewTripForm({
   const clientSelectRef = useRef<HTMLSelectElement>(null);
   const notesRef = useRef<HTMLTextAreaElement>(null);
 
-  function handleExtracted(data: ClientRequest) {
+  function handleExtracted(data: ClientRequest, found: Budget | null) {
+    if (found) setBudget(found);
     if (titleRef.current) titleRef.current.value = data.suggested_title;
     if (destinationRef.current) destinationRef.current.value = data.destination ?? "";
     setStartDate(data.start_date ?? "");
@@ -152,6 +155,8 @@ export default function NewTripForm({
             className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
         </div>
+
+        <BudgetFields value={budget} onChange={setBudget} />
 
         <div className="rounded-md bg-slate-50 p-3">
           <label htmlFor="price_mode" className="mb-1 block text-sm font-medium text-slate-700">

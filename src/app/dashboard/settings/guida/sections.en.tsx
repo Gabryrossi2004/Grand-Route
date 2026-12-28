@@ -230,15 +230,29 @@ export const sections: Section[] = [
       },
       {
         id: "informazioni",
-        title: "Details, price and visual style",
+        title: "Details and visual style",
         body: (
           <>
-            In the “Trip details” section you complete the destination and dates (if you haven’t already), choose how to show the
-            price to your client (no price, a total, or cost plus a separate organisation fee) and, by opening “Customise the trip
-            page”, pick one of 10 visual styles for the page your client will see.
+            In the “Trip details” section you complete the destination and dates (if you haven’t already) and, by opening
+            “Customise the trip page”, pick one of 10 visual styles for the page your client will see.
           </>
         ),
-        images: [{ src: "/guide/06-informazioni-viaggio.png", caption: "Trip details, price and choice of visual theme." }],
+      },
+      {
+        id: "budget-totale",
+        title: "Client’s budget and booking total",
+        body: (
+          <>
+            On the trip page open <strong>Budget and total</strong>. Enter the <strong>client’s budget</strong>, in total or per
+            person, and the booking figures: two numbers are enough out of <strong>net</strong> (what it costs you),{" "}
+            <strong>commission as a percentage</strong> (on the gross) and <strong>gross</strong> (the client’s total); the third is
+            worked out for you. If the total goes over the budget you see it straight away in red. If you’ve already entered costs in
+            Services and suppliers, copy them with <strong>Use these figures</strong>. Then choose{" "}
+            <strong>what the client sees</strong>: no price, only the total, or cost and commission listed separately. They never see
+            the budget, and the figures stay saved even if you choose to show no price. You can change them whenever you like. The
+            total and the budget also appear on the Quotes page, and you can ask Zefiro: “what’s the budget for Japan?”.
+          </>
+        ),
       },
     ],
   },

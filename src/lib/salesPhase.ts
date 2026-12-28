@@ -4,7 +4,7 @@
 // quella scelta a mano sta nella tabella trip_sales (migrazione 0108) e vale finché non succede qualcosa di nuovo.
 // Puro e senza dipendenze dal server: lo usano le pagine, il riepilogo in Home, Zefiro e le prove.
 
-import { getDisplayPrice } from "@/lib/price";
+import { budgetTotal, tripTotal, type TripMoney } from "@/lib/tripMoney";
 import type { Trip } from "@/lib/types";
 
 export const PHASES = ["da_inviare", "inviato", "trattativa", "vinto", "perso"] as const;
@@ -90,7 +90,8 @@ export type Quote = PhaseNow & {
   phase: Phase;
   since: string; // da quando è in questa fase
   days: number; // giorni passati da allora
-  price: number | null;
+  price: number | null; // il totale della pratica, anche se il cliente non vede il prezzo
+  budget: number | null; // il budget del cliente, in tutto
   variants: number;
   stale: boolean; // inviato o in trattativa, fermo da STALE_DAYS giorni o più
   departed: boolean; // la partenza è passata senza un esito
@@ -107,6 +108,7 @@ export function buildQuotes(input: {
   sales: SalesRow[];
   income: { trip_id: string; paid_date: string }[];
   clients: Map<string, string>;
+  money?: Map<string, TripMoney>;
   today: string; // AAAA-MM-GG, in Italia
 }): { quotes: Quote[]; withoutClient: number } {
   const rows = new Map(input.sales.map((s) => [s.trip_id, s]));
@@ -145,7 +147,8 @@ export function buildQuotes(input: {
       start: trip.start_date,
       end: trip.end_date,
       assignedTo: trip.assigned_to ?? null,
-      price: getDisplayPrice(trip as Trip)?.total ?? null,
+      price: tripTotal(trip, input.money?.get(trip.id)),
+      budget: budgetTotal(input.money?.get(trip.id)),
       variants: list.length,
       stale: !departed && (now.phase === "inviato" || now.phase === "trattativa") && days >= STALE_DAYS,
       departed,

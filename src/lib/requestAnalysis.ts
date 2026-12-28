@@ -409,7 +409,7 @@ export function analyzeRequest(input: string, opts: { today: string; lang: Lang 
   let budget: RequestAnalysis["budget"] = null;
   for (const s of allSentences) {
     if (!/\b(budget|spend|spendere|spesa|max|massimo|up to|fino a|around|circa|approximately|price range)\b/i.test(s)) continue;
-    const m = s.match(/(\$|€|£)\s?(\d[\d.,\s]*\d|\d)\s?(k)?\b(?:\s?(usd|eur|gbp|cad|aud))?|(\d[\d.,]*\d|\d)\s?(k)?\s?(€|\$|£|euro|eur|usd|dollars|dollari|gbp|pounds|sterline)\b/i);
+    const m = s.match(/(\$|€|£)\s?(\d[\d.,\s]*\d|\d)\s?(k)?\b(?:\s?(usd|eur|gbp|cad|aud))?|(\d[\d.,]*\d|\d)\s?(k)?\s?(€|\$|£|(?:euros?|eur|usd|dollars|dollari|gbp|pounds|sterline)\b)/i);
     if (!m) continue;
     const symbol = (m[1] ?? m[7] ?? "").toLowerCase();
     const code = (m[4] ?? "").toUpperCase();

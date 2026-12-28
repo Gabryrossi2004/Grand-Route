@@ -58,7 +58,11 @@ import ItineraryEditor from "@/components/ItineraryEditor";
 import TripRouteMap from "@/components/routeMap/TripRouteMap";
 import LibraryPanel from "@/components/LibraryPanel";
 import RateBlockForm from "@/components/RateBlockForm";
-import TripPriceFields from "@/components/TripPriceFields";
+import TripMoneyForm from "@/components/money/TripMoneyForm";
+import { MONEY_TEXTS } from "@/components/money/money.texts";
+import { formatEuro } from "@/lib/price";
+import { budgetLeft, budgetTotal, MONEY_COLUMNS, servicesFigures, tripFigures, type MoneyRow } from "@/lib/tripMoney";
+import { moneyMissing } from "@/lib/tripMoneyData";
 import ThemePicker from "@/components/ThemePicker";
 import TitleColorField from "@/components/TitleColorField";
 import TripChecklist from "@/components/TripChecklist";
@@ -131,6 +135,7 @@ export default async function TripDetailPage({
     { data: variantTrips },
     { data: tripMessages },
     { data: salesRow },
+    { data: moneyRow, error: moneyError },
   ] = await Promise.all([
     loadTripDays(supabase, id),
     supabase.from("activity_templates").select("*").order("title", { ascending: true }),
@@ -162,6 +167,8 @@ export default async function TripDetailPage({
       : Promise.resolve({ data: [] as TripMessage[] }),
     // fase del preventivo scelta a mano (vuoto se la migrazione 0108 non c'è ancora)
     supabase.from("trip_sales").select("*").eq("trip_id", id).maybeSingle(),
+    // budget del cliente e conto interno della pratica (migrazione 0114)
+    supabase.from("trip_money").select(MONEY_COLUMNS).eq("trip_id", id).maybeSingle(),
   ]);
 
   const paidIncome = ((tripPayments as TripPayment[]) || []).filter((p) => p.direction === "incasso" && p.paid_date).map((p) => ({ trip_id: id, paid_date: p.paid_date as string }));
@@ -279,6 +286,7 @@ export default async function TripDetailPage({
       </div>
       <div data-tour="trip-details" className="flex flex-wrap items-start gap-4">
         <TripInfoForm trip={trip} />
+        <TripMoneySection trip={trip} row={moneyRow as MoneyRow | null} ready={!moneyMissing(moneyError)} services={(tripServices as TripService[]) || []} />
 
         {trip.client_id && (
           <ExpandableSection
@@ -655,7 +663,6 @@ async function TripInfoForm({ trip }: { trip: Trip }) {
             <DateField id="end_date" name="end_date" defaultValue={trip.end_date ?? ""} openAt={trip.start_date} className={inputClass} />
           </div>
         </div>
-        <TripPriceFields trip={trip} />
         <TitleColorField defaultValue={trip.title_color} title={trip.title} coverUrl={trip.cover_image_url} />
         <div className="sm:col-span-2">
           <button
@@ -678,6 +685,40 @@ async function TripInfoForm({ trip }: { trip: Trip }) {
   );
 }
 
+// Budget del cliente e totale della pratica: cifre interne, più la scelta di cosa vede il cliente
+async function TripMoneySection({ trip, row, ready, services }: { trip: Trip; row: MoneyRow | null; ready: boolean; services: TripService[] }) {
+  const { t, locale } = await getProTexts(MONEY_TEXTS);
+  const figures = tripFigures(trip, row);
+  const budget = budgetTotal(row);
+  const left = budgetLeft(budget, figures.gross);
+  const chip = "rounded-full px-2 py-0.5 text-[10px] font-semibold normal-case tracking-normal";
+  return (
+    <ExpandableSection
+      title={t("title")}
+      badge={
+        (figures.gross !== null || budget !== null) && (
+          <>
+            {figures.gross !== null && <span className={`${chip} bg-gr-sand text-gr-muted`}>{t("chipTotal", { amount: formatEuro(figures.gross, locale) })}</span>}
+            {left !== null && left < 0 ? (
+              <span className={`${chip} bg-red-100 text-red-800`}>{t("chipOver", { amount: formatEuro(-left, locale) })}</span>
+            ) : (
+              budget !== null && <span className={`${chip} bg-green-100 text-green-800`}>{t("chipBudget", { amount: formatEuro(budget, locale) })}</span>
+            )}
+          </>
+        )
+      }
+    >
+      <TripMoneyForm
+        tripId={trip.id}
+        initialBudget={{ budget: row?.budget ?? null, budget_people: row?.budget_people ?? null }}
+        initialFigures={figures}
+        initialMode={trip.price_mode}
+        services={servicesFigures(services)}
+        ready={ready}
+      />
+    </ExpandableSection>
+  );
+}
 
 // Errore del database mostrato con i dettagli tecnici (codice e messaggio), così si può capire
 // subito la causa. Non contiene dati personali: solo il tipo di errore.

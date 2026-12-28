@@ -3,6 +3,12 @@ import { getProLang } from "./server";
 // Messaggi d'errore delle azioni del gestionale: il testo italiano è la chiave, qui c'è l'inglese.
 // serverErr("…") restituisce il messaggio nella lingua del gestionale scelta dall'utente.
 const EN: Record<string, string> = {
+  // Budget e totale della pratica
+  "Uno degli importi non è valido: controlla le cifre e riprova.": "One of the amounts isn’t valid: check the figures and try again.",
+  "Il netto supera il lordo: il cliente vedrebbe una commissione sotto zero. Correggi le cifre o scegli di mostrare solo il totale.":
+    "The net is higher than the gross: the client would see a commission below zero. Correct the figures or choose to show only the total.",
+  "Ho salvato solo il prezzo che vede il cliente: per il resto serve l'aggiornamento del database (migrazione 0114).":
+    "I saved only the price the client sees: the rest needs a database update (migration 0114).",
   // Preventivo rapido
   "Questo preventivo è stato cambiato o eliminato da un'altra parte (un collega o un'altra scheda). Ricarica la pagina per vedere la versione aggiornata.":
     "This quote was changed or deleted somewhere else (a colleague or another tab). Reload the page to see the latest version.",
