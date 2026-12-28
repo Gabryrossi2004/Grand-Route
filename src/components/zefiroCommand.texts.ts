@@ -63,7 +63,7 @@ export const ZCMD_TEXTS = defineTexts({
   tQuotes_vinto: { it: "Preventivi confermati negli ultimi 12 mesi", en: "Quotes confirmed in the last 12 months" },
   tQuotes_perso: { it: "Preventivi non confermati negli ultimi 12 mesi", en: "Quotes not confirmed in the last 12 months" },
   tQuotes_aperti: { it: "Preventivi aperti", en: "Open quotes" },
-  tQuotes_richiamare: { it: "Preventivi da richiamare, fermi da {n} giorni o più", en: "Quotes to follow up, no news for {n} days or more" },
+  tQuotes_richiamare: { it: "Preventivi da richiamare: nel giorno scelto da voi, o fermi da {n} giorni", en: "Quotes to follow up: on the day you chose, or no news for {n} days" },
   tBirthdays: { it: "Compleanni {when}", en: "Birthdays {when}" },
   tDocs: { it: "Documenti che scadono entro {n} mesi", en: "Documents expiring within {n} months" },
   tDocsExpired: { it: "Documenti già scaduti", en: "Documents already expired" },

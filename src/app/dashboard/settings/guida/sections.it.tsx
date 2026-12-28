@@ -223,8 +223,10 @@ export const sections: Section[] = [
             risponde al telefono, scegli tu la fase dalla lista o dalla scheda del viaggio: vale finché non succede qualcosa di
             nuovo, e con <strong>Torna automatica</strong> riprende a cambiare da sola. Per i preventivi{" "}
             <strong>non confermati</strong> puoi indicare il motivo: la pagina ti mostra i motivi più frequenti e la percentuale di conferme. Quelli fermi
-            da 5 giorni o più sono <strong>Da richiamare</strong> e compaiono anche nel riepilogo in Home. Le varianti dello stesso
-            viaggio contano come un preventivo solo. Il cliente non vede mai la fase, il motivo o la nota. È gratis e senza AI.
+            da 5 giorni o più sono <strong>Da richiamare</strong> e compaiono anche nel riepilogo in Home. Con{" "}
+            <strong>Scegli quando richiamare</strong> decidi tu il giorno (domani, tra una settimana o una data precisa), anche per un
+            preventivo da inviare: fino a quel giorno non viene segnalato, poi compare tra quelli da richiamare. Le varianti dello stesso
+            viaggio contano come un preventivo solo. Il cliente non vede mai la fase, il motivo, la nota o la data. È gratis e senza AI.
           </>
         ),
       },

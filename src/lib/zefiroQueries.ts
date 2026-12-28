@@ -10,7 +10,7 @@ import type { Trip } from "@/lib/types";
 import { closedLastYear, sortQuotes, STALE_DAYS, type Quote } from "@/lib/salesPhase";
 import { loadQuotes } from "@/lib/salesData";
 import { SALES_TEXTS } from "@/components/sales/sales.texts";
-import { whyText } from "@/components/sales/whyText";
+import { callText, whyText } from "@/components/sales/whyText";
 import { makeT, type TFn } from "@/lib/i18n/texts";
 import type { ZCMD_TEXTS } from "@/components/zefiroCommand.texts";
 import { matchScore, type ActKind, type DayRef, type Intent, type Period, type QuotesAsk } from "@/lib/zefiroCommand";
@@ -220,7 +220,7 @@ async function quotesList(ctx: QueryCtx, ask: QuotesAsk, today: string): Promise
     title: ctx.t(`tQuotes_${ask}`, { n: STALE_DAYS }),
     rows: rows.slice(0, MAX_ROWS).map((q) => ({
       label: q.title,
-      sub: [q.client, ask === "aperti" || ask === "richiamare" ? st(q.phase) : null, q.price === null ? null : formatEuro(q.price, ctx.locale), whyText(st, q, q.days)].filter(Boolean).join(" · "),
+      sub: [q.client, ask === "aperti" || ask === "richiamare" ? st(q.phase) : null, q.price === null ? null : formatEuro(q.price, ctx.locale), q.callOn ? callText(st, q.callOn, today, ctx.locale) : null, whyText(st, q, q.days)].filter(Boolean).join(" · "),
       href: tripHref(q.id),
       tone: q.stale ? ("alert" as const) : undefined,
     })),

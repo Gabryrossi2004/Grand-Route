@@ -1,6 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { addDays } from "@/lib/orders/shared";
+import { romeToday } from "@/lib/destinationInfo";
 import { serverErr } from "@/lib/i18n/serverErrors";
 import { autoKey, autoPhase, firstIncomes, isLostReason, isPhase, SALES_TRIP_COLUMNS, type SalesTrip } from "@/lib/salesPhase";
 import { createClient } from "@/lib/supabase/server";
@@ -49,14 +51,50 @@ export async function setSalesPhase(tripId: string, phase: string | null, lost?:
     );
     if (error) return { error: await dbError(error) };
   }
-  for (const id of ids) revalidatePath(`/dashboard/trips/${id}`);
-  revalidatePath("/dashboard/preventivi");
-  revalidatePath("/dashboard");
+  refresh(ids);
   return { ok: true };
 }
 
-async function dbError(error: { code?: string; message: string }): Promise<string> {
-  console.error("[setSalesPhase]", error.code, error.message);
+/** Il giorno in cui richiamare il cliente (AAAA-MM-GG); null: nessuna data, torna la regola dei giorni. Vale per tutte le varianti. */
+export async function setCallback(tripId: string, day: string | null): Promise<Result> {
+  const team = await getTeamContext();
+  if (!team) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
+  const today = romeToday();
+  if (day !== null && (!isDay(day) || day < today || day > addDays(today, 731)))
+    return { error: await serverErr("Scegli un giorno da oggi in poi, entro due anni.") };
+  const supabase = await createClient();
+
+  const { data: trip } = await supabase.from("trips").select("id, group_id").eq("id", tripId).eq("owner_id", team.companyId).maybeSingle();
+  if (!trip) return { error: await serverErr("Viaggio non trovato.") };
+  let ids = [trip.id as string];
+  if (trip.group_id) {
+    const { data } = await supabase.from("trips").select("id").eq("group_id", trip.group_id).eq("owner_id", team.companyId);
+    if (data?.length) ids = data.map((t) => t.id as string);
+  }
+  const at = new Date().toISOString();
+  const { error } =
+    day === null
+      ? await supabase.from("trip_callbacks").delete().in("trip_id", ids)
+      : await supabase.from("trip_callbacks").upsert(ids.map((id) => ({ trip_id: id, owner_id: team.companyId, call_on: day, set_by: team.userId, set_at: at })));
+  if (error) return { error: await dbError(error, "Per scegliere quando richiamare serve l'aggiornamento del database (migrazione 0116).") };
+  refresh(ids);
+  return { ok: true };
+}
+
+/** Una data vera, AAAA-MM-GG (il 31 febbraio no). */
+function isDay(day: string) {
+  const at = /^\d{4}-\d{2}-\d{2}$/.test(day) ? new Date(`${day}T00:00:00Z`) : null;
+  return Boolean(at && !Number.isNaN(at.getTime()) && at.toISOString().slice(0, 10) === day);
+}
+
+function refresh(ids: string[]) {
+  for (const id of ids) revalidatePath(`/dashboard/trips/${id}`);
+  revalidatePath("/dashboard/preventivi");
+  revalidatePath("/dashboard");
+}
+
+async function dbError(error: { code?: string; message: string }, missingText = "Per cambiare la fase a mano serve l'aggiornamento del database (migrazione 0108)."): Promise<string> {
+  console.error("[preventivi]", error.code, error.message);
   const missing = error.code === "PGRST205" || error.code === "42P01";
-  return serverErr(missing ? "Per cambiare la fase a mano serve l'aggiornamento del database (migrazione 0108)." : "Non salvato. Riprova.");
+  return serverErr(missing ? missingText : "Non salvato. Riprova.");
 }

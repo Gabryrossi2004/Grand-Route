@@ -32,6 +32,9 @@ export const SALES_TRIP_COLUMNS =
 
 export type SalesRow = { trip_id: string; phase: Phase; lost_reason: LostReason | null; note: string | null; auto_key: string; set_at: string; set_by?: string | null };
 
+/** Il giorno scelto dall'agenzia per richiamare il cliente (tabella trip_callbacks, migrazione 0116). */
+export type CallbackRow = { trip_id: string; call_on: string; set_at: string };
+
 // Perché il viaggio è in quella fase
 export type Why = "finale" | "approvato" | "incasso" | "modifiche" | "in_approvazione" | "email" | "niente" | "mano";
 type Auto = { phase: Phase | null; at: string | null; why: Why };
@@ -73,6 +76,19 @@ export function phaseNow(trip: SalesTrip, row: SalesRow | null | undefined, firs
   return { phase: auto.phase, since: auto.at, why: auto.why, manual: false, lostReason: null, note: null };
 }
 
+/**
+ * Il giorno in cui richiamare il cliente, se l'agenzia l'ha scelto: vale al posto dei STALE_DAYS giorni.
+ * È passato quando da quel giorno in poi è successo qualcosa (viaggio rimandato, risposta, fase cambiata): si torna alla regola dei giorni.
+ */
+export function callDay(row: Pick<CallbackRow, "call_on" | "set_at"> | null | undefined, now: Pick<PhaseNow, "phase" | "since">): string | null {
+  if (!row || !now.phase || now.phase === "vinto" || now.phase === "perso") return null;
+  if (now.since && time(now.since) > time(row.set_at) && romeDay(now.since) >= row.call_on) return null;
+  return row.call_on;
+}
+
+/** Tra le varianti di un viaggio vale la data scelta per ultima. */
+export const latestCallback = <T extends Pick<CallbackRow, "set_at">>(rows: T[]): T | null => rows.reduce<T | null>((a, b) => (!a || time(b.set_at) > time(a.set_at) ? b : a), null);
+
 const dayNumber = (iso: string) => {
   const [y, m, d] = iso.slice(0, 10).split("-").map(Number);
   return Math.round(Date.UTC(y, m - 1, d) / 86_400_000);
@@ -93,7 +109,8 @@ export type Quote = PhaseNow & {
   price: number | null; // il totale della pratica, anche se il cliente non vede il prezzo
   budget: number | null; // il budget del cliente, in tutto
   variants: number;
-  stale: boolean; // inviato o in trattativa, fermo da STALE_DAYS giorni o più
+  callOn: string | null; // il giorno scelto dall'agenzia per richiamare
+  stale: boolean; // da richiamare: è arrivato il giorno scelto o, senza una data, è inviato o in trattativa e fermo da STALE_DAYS giorni o più
   departed: boolean; // la partenza è passata senza un esito
 };
 
@@ -109,9 +126,11 @@ export function buildQuotes(input: {
   income: { trip_id: string; paid_date: string }[];
   clients: Map<string, string>;
   money?: Map<string, TripMoney>;
+  callbacks?: CallbackRow[];
   today: string; // AAAA-MM-GG, in Italia
 }): { quotes: Quote[]; withoutClient: number } {
   const rows = new Map(input.sales.map((s) => [s.trip_id, s]));
+  const calls = new Map((input.callbacks ?? []).map((c) => [c.trip_id, c]));
   const first = firstIncomes(input.income);
   const groups = new Map<string, SalesTrip[]>();
   for (const trip of input.trips) {
@@ -135,6 +154,7 @@ export function buildQuotes(input: {
     const days = daysSince(since, input.today);
     const open = now.phase !== "vinto" && now.phase !== "perso";
     const departed = open && Boolean(trip.start_date && trip.start_date < input.today);
+    const callOn = departed ? null : callDay(latestCallback(list.flatMap((t) => calls.get(t.id) ?? [])), now);
     quotes.push({
       ...now,
       since,
@@ -150,7 +170,8 @@ export function buildQuotes(input: {
       price: tripTotal(trip, input.money?.get(trip.id)),
       budget: budgetTotal(input.money?.get(trip.id)),
       variants: list.length,
-      stale: !departed && (now.phase === "inviato" || now.phase === "trattativa") && days >= STALE_DAYS,
+      callOn,
+      stale: callOn ? callOn <= input.today : !departed && (now.phase === "inviato" || now.phase === "trattativa") && days >= STALE_DAYS,
       departed,
     });
   }

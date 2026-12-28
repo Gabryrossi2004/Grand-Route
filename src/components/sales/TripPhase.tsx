@@ -6,12 +6,14 @@ import { Handshake } from "lucide-react";
 import { useTexts } from "@/components/I18nProvider";
 import { setSalesPhase } from "@/lib/actions/salesPhase";
 import type { PhaseNow } from "@/lib/salesPhase";
+import CallBack from "./CallBack";
 import PhaseSelect from "./PhaseSelect";
 import { SALES_TEXTS } from "./sales.texts";
 import { whyText } from "./whyText";
 
 // La fase del preventivo nella scheda del viaggio, con il perché (il cliente non la vede)
-export default function TripPhase({ tripId, title, now, days }: { tripId: string; title: string; now: PhaseNow; days: number }) {
+// call = null: preventivo chiuso, viaggio già partito o fuori elenco, non c'è nessuno da richiamare
+export default function TripPhase({ tripId, title, now, days, call }: { tripId: string; title: string; now: PhaseNow; days: number; call: { on: string | null; today: string } | null }) {
   const t = useTexts(SALES_TEXTS);
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -45,6 +47,7 @@ export default function TripPhase({ tripId, title, now, days }: { tripId: string
           {t("autoAgain")}
         </button>
       )}
+      {call && <CallBack tripId={tripId} title={title} callOn={call.on} today={call.today} />}
       <Link href="/dashboard/preventivi" className="text-xs font-medium text-gr-primary hover:underline">
         {t("seeAll")}
       </Link>

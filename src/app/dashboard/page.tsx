@@ -16,7 +16,7 @@ import type { Trip, TripChecklistItem } from "@/lib/types";
 import { formatEuro } from "@/lib/price";
 import { tripTotal } from "@/lib/tripMoney";
 import { agencyMoney } from "@/lib/tripMoneyData";
-import { agencySales } from "@/lib/salesData";
+import { agencyCallbacks, agencySales } from "@/lib/salesData";
 import { repliesToRead } from "@/lib/reconfirm/unread";
 import { buildQuotes } from "@/lib/salesPhase";
 import { quotesBriefing } from "@/lib/quotesBriefing";
@@ -68,7 +68,7 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
   // Riconferme ai fornitori ancora aperte (scheda operativa; niente se la tabella non c'è ancora):
   // parte insieme alle altre richieste, non dopo, per non allungare l'attesa.
   const reconfirmDays = riconfermaDays(romeToday());
-  const [{ data: pendingItems }, { data: paidIncome }, { data: unreadClientMessages }, { data: dueIncome }, { data: briefingClients }, { data: openReconfirm }, { data: accounting }, { data: me }, { data: rotta }, { data: setup }, sales, supplierReplies, money] = await Promise.all([
+  const [{ data: pendingItems }, { data: paidIncome }, { data: unreadClientMessages }, { data: dueIncome }, { data: briefingClients }, { data: openReconfirm }, { data: accounting }, { data: me }, { data: rotta }, { data: setup }, sales, supplierReplies, money, callbacks] = await Promise.all([
     allTrips.length
       ? supabase
           .from("trip_checklist_items")
@@ -134,6 +134,8 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
     opsOn ? repliesToRead(supabase, companyId) : Promise.resolve(0),
     // Totali interni delle pratiche (vuoto se la migrazione 0114 non c'è ancora)
     agencyMoney(supabase, companyId),
+    // Giorni scelti per richiamare i clienti (vuoto se la migrazione 0116 non c'è ancora)
+    agencyCallbacks(supabase, companyId),
   ]);
   const rottaSummary = (rotta as RottaSummary | null) ?? null;
   // Il bonus di benvenuto è dell'agenzia: un collaboratore non lo vede
@@ -176,8 +178,9 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
   // Preventivi inviati o in trattativa, fermi da qualche giorno
   briefing.push(
     ...quotesBriefing(
-      buildQuotes({ trips: focusTrips, sales, income: (paidIncome as { trip_id: string; paid_date: string }[] | null) ?? [], clients: new Map(((briefingClients as { id: string; full_name: string }[] | null) ?? []).map((c) => [c.id, c.full_name])), money, today: romeToday() }).quotes,
+      buildQuotes({ trips: focusTrips, sales, income: (paidIncome as { trip_id: string; paid_date: string }[] | null) ?? [], clients: new Map(((briefingClients as { id: string; full_name: string }[] | null) ?? []).map((c) => [c.id, c.full_name])), money, callbacks, today: romeToday() }).quotes,
       lang === "en" ? "en" : "it",
+      romeToday(),
     ),
   );
   briefing.push(...buildSetupBriefing(setup as SetupData | null, lang));

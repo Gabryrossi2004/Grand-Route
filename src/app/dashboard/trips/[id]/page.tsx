@@ -4,7 +4,7 @@ import { loadTripDays } from "@/lib/tripDays";
 import { createClient } from "@/lib/supabase/server";
 import { getTeamContext, getTeamPeople } from "@/lib/team";
 import TripPhase from "@/components/sales/TripPhase";
-import { daysSince, firstIncomes, phaseNow, type SalesRow, type SalesTrip } from "@/lib/salesPhase";
+import { callDay, daysSince, firstIncomes, latestCallback, phaseNow, type CallbackRow, type SalesRow, type SalesTrip } from "@/lib/salesPhase";
 import { romeToday } from "@/lib/destinationInfo";
 import TripAssignee from "@/components/team/TripAssignee";
 import type {
@@ -136,6 +136,7 @@ export default async function TripDetailPage({
     { data: tripMessages },
     { data: salesRow },
     { data: moneyRow, error: moneyError },
+    { data: callbackRows },
   ] = await Promise.all([
     loadTripDays(supabase, id),
     supabase.from("activity_templates").select("*").order("title", { ascending: true }),
@@ -169,11 +170,17 @@ export default async function TripDetailPage({
     supabase.from("trip_sales").select("*").eq("trip_id", id).maybeSingle(),
     // budget del cliente e conto interno della pratica (migrazione 0114)
     supabase.from("trip_money").select(MONEY_COLUMNS).eq("trip_id", id).maybeSingle(),
+    // giorno scelto per richiamare il cliente, anche da un'altra variante (vuoto se la migrazione 0116 non c'è ancora)
+    trip.group_id
+      ? supabase.from("trip_callbacks").select("trip_id, call_on, set_at, trips!inner(group_id)").eq("trips.group_id", trip.group_id)
+      : supabase.from("trip_callbacks").select("trip_id, call_on, set_at").eq("trip_id", id),
   ]);
 
   const paidIncome = ((tripPayments as TripPayment[]) || []).filter((p) => p.direction === "incasso" && p.paid_date).map((p) => ({ trip_id: id, paid_date: p.paid_date as string }));
   const sales = phaseNow(trip as SalesTrip, salesRow as SalesRow | null, firstIncomes(paidIncome).get(id) ?? null);
   const salesDays = daysSince(sales.since ?? trip.created_at, romeToday());
+  const canCall = Boolean(sales.phase) && sales.phase !== "vinto" && sales.phase !== "perso" && !(trip.start_date && trip.start_date < romeToday());
+  const call = canCall ? { on: callDay(latestCallback((callbackRows as CallbackRow[] | null) ?? []), sales), today: romeToday() } : null;
 
   // Ordini ai fornitori della Rete collegati ai servizi di questo viaggio (vuoto se la migrazione 0065 non c'è ancora)
   const serviceIds = ((tripServices as TripService[]) || []).map((s) => s.id);
@@ -274,7 +281,7 @@ export default async function TripDetailPage({
         networkPartners={(networkPartners as OrderPartner[] | null) ?? []}
       />
       <div className="flex flex-wrap items-start gap-3">
-        <TripPhase tripId={id} title={trip.title} now={sales} days={salesDays} />
+        <TripPhase tripId={id} title={trip.title} now={sales} days={salesDays} call={call} />
         {team && people.length > 0 && (
           <TripAssignee
             tripId={id}

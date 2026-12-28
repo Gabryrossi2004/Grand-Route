@@ -1,6 +1,9 @@
 // Controlli sulle fasi di vendita dei preventivi e sulle domande a Zefiro: npx tsx scripts/check-sales.ts
+import { callText } from "../src/components/sales/whyText";
+import { SALES_TEXTS } from "../src/components/sales/sales.texts";
+import { makeT } from "../src/lib/i18n/texts";
 import { quotesBriefing } from "../src/lib/quotesBriefing";
-import { autoKey, autoPhase, buildQuotes, closedLastYear, phaseNow, salesTotals, sortQuotes, type SalesRow, type SalesTrip } from "../src/lib/salesPhase";
+import { autoKey, autoPhase, buildQuotes, closedLastYear, phaseNow, salesTotals, sortQuotes, type CallbackRow, type SalesRow, type SalesTrip } from "../src/lib/salesPhase";
 import { parseCommand } from "../src/lib/zefiroCommand";
 
 let failed = 0;
@@ -70,6 +73,37 @@ const gone = build([trip({ client_notified_at: at(2), start_date: "2026-12-20", 
 check("partenza passata senza esito", [gone.departed, gone.stale], [true, false]);
 check("ordine: chi aspetta da più tempo", sortQuotes("inviato", build([sent(18), sent(5), sent(12)]).quotes).map((q) => q.days), [18, 11, 5]);
 
+// Il giorno scelto per richiamare: vale al posto dei 5 giorni
+const call = (t: SalesTrip, call_on: string, set = at(20)): CallbackRow => ({ trip_id: t.id, call_on, set_at: set });
+const called = (t: SalesTrip, callbacks: CallbackRow[], sales: SalesRow[] = [], more: SalesTrip[] = []) => {
+  const [q] = buildQuotes({ trips: [t, ...more], sales, income: [], clients: new Map(), today: TODAY, callbacks }).quotes;
+  return [q.callOn, q.stale];
+};
+const longAgo = sent(2);
+check("data futura: non è da richiamare, anche se fermo da 21 giorni", called(longAgo, [call(longAgo, "2026-12-30")]), ["2026-12-30", false]);
+check("è arrivato il giorno", called(longAgo, [call(longAgo, TODAY)]), [TODAY, true]);
+check("il giorno è passato: resta da richiamare", called(longAgo, [call(longAgo, "2026-12-21")]), ["2026-12-21", true]);
+const draft = trip();
+check("vale anche per uno da inviare", called(draft, [call(draft, TODAY)]), [TODAY, true]);
+const resent = sent(22);
+check("richiamato e rimandato quel giorno: data usata", called(resent, [call(resent, "2026-12-22")]), [null, false]);
+check("una novità prima del giorno scelto non la cancella", called(resent, [call(resent, "2026-12-30")]), ["2026-12-30", false]);
+const sentToday = trip({ client_notified_at: at(23, 9) });
+check("data di oggi scelta dopo l'invio di oggi", called(sentToday, [call(sentToday, TODAY, at(23, 11))]), [TODAY, true]);
+check("fase cambiata dopo la telefonata: data usata", called(longAgo, [call(longAgo, "2026-12-22")], [row(longAgo, "trattativa", { set_at: at(22, 15) })]), [null, false]);
+check("chiuso: nessuna data", called(longAgo, [call(longAgo, TODAY)], [row(longAgo, "perso")]), [null, false]);
+const past = trip({ client_notified_at: at(2), start_date: "2026-12-20", end_date: "2026-12-22" });
+check("partenza passata: nessuna data", called(past, [call(past, TODAY)]), [null, false]);
+const w1 = trip({ group_id: "w", client_notified_at: at(2) });
+const w2 = trip({ group_id: "w" });
+check("varianti: vale la data scelta per ultima", called(w1, [call(w1, TODAY, at(10)), call(w2, "2026-12-30", at(12))], [], [w2]), ["2026-12-30", false]);
+const say = (iso: string, lang: "it" | "en" = "it") => callText(makeT(SALES_TEXTS, lang), iso, TODAY, lang === "it" ? "it-IT" : "en-GB");
+check("testo", [say("2026-12-30"), say(TODAY), say("2026-12-21"), say("2027-01-12", "en")], ["Da richiamare il 30 dicembre", "Da richiamare oggi", "Da richiamare, era per il 21 dicembre", "Follow up on 12 January 2027"]);
+const home = (iso: string, n = 1) => quotesBriefing(buildQuotes({ trips: [longAgo, ...(n > 1 ? [sent(1)] : [])], sales: [], income: [], clients: new Map(), today: TODAY, callbacks: [call(longAgo, iso)] }).quotes, "it", TODAY)[0].text.replace(/«.*?»/, "«X»");
+check("Home: il giorno scelto è oggi", home(TODAY), "Oggi è il giorno scelto per richiamare il cliente del preventivo «X».");
+check("Home: il giorno scelto è passato", home("2026-12-21"), "Il cliente del preventivo «X» era da richiamare il 21 dicembre.");
+check("Home: prima quello con il giorno scelto", home("2026-12-21", 2), "2 preventivi da richiamare. Comincia da «X», il giorno scelto è il 21 dicembre.");
+
 // I numeri
 const lost = trip();
 const lost2 = trip();
@@ -81,9 +115,9 @@ check("percentuale solo con almeno 3 chiusi", salesTotals(build([won]).quotes, T
 check("chiusi: ultimi 12 mesi", closedLastYear(all, TODAY).length, 3);
 
 // Riepilogo in Home
-check("Home: nessuno fermo", quotesBriefing(build([trip()]).quotes, "it").length, 0);
-check("Home: uno", quotesBriefing(build([sent(12)]).quotes, "it")[0].text.replace(/«.*?»/, "«X»"), "Il preventivo «X» (Mario Rossi) è fermo da 11 giorni: è ora di richiamare.");
-check("Home: più di uno", quotesBriefing(build([sent(12), sent(2)]).quotes, "en")[0].href, "/dashboard/preventivi?vista=richiamare");
+check("Home: nessuno fermo", quotesBriefing(build([trip()]).quotes, "it", TODAY).length, 0);
+check("Home: uno", quotesBriefing(build([sent(12)]).quotes, "it", TODAY)[0].text.replace(/«.*?»/, "«X»"), "Il preventivo «X» (Mario Rossi) è fermo da 11 giorni: è ora di richiamare.");
+check("Home: più di uno", quotesBriefing(build([sent(12), sent(2)]).quotes, "en", TODAY)[0].href, "/dashboard/preventivi?vista=richiamare");
 
 // Le domande a Zefiro (senza AI)
 const ask = (text: string) => {
