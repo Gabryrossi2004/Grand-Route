@@ -3,6 +3,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
+import { tripCountryCodes } from "@/lib/tripCodes";
 import { createClient } from "@/lib/supabase/server";
 import { getT } from "@/lib/i18n/server";
 import { costInEuro, parseAiPlan, planById, type PricedModel } from "@/lib/aiPricing";
@@ -165,7 +166,7 @@ export async function askZefiroAboutTrip(
     const faqs = Array.isArray(kb.faqs) ? kb.faqs : [];
     const memory = Array.isArray(kb.memory) ? kb.memory : [];
     const tripRow = trip as Trip & { countries?: string[] | null; auto_countries?: string[] | null };
-    const countries = [...new Set([...(tripRow.countries ?? []), ...(tripRow.auto_countries ?? [])])];
+    const countries = tripCountryCodes(tripRow, orderedDays);
     const agencyPhone = (trip as Trip).show_emergency_button ? (ownerRow?.emergency_phone ?? null) : null;
     const asked = questionLang(text, lang);
     const placeCtx = { trip: tripRow, days: orderedDays, today };

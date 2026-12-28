@@ -82,6 +82,7 @@ import {
 import DateField from "@/components/DateField";
 import { getProTexts } from "@/lib/i18n/server";
 import { TRIP_TEXTS } from "./trip.texts";
+import { tripCountryCodes } from "@/lib/tripCodes";
 import { areaHosts, areaHref } from "@/lib/areas";
 
 type ActivityWithPhotos = Activity & { activity_photos: ActivityPhoto[] };
@@ -204,7 +205,7 @@ export default async function TripDetailPage({
   }));
 
   // Controlli automatici senza AI (gratis): prima di inviare al cliente e in «I suggerimenti di Zefiro».
-  const preflight = checkTripBeforeSend({ trip, days: orderedDays, paymentsCount: ((tripPayments as TripPayment[]) || []).length, countries: [...((trip as Trip & { countries?: string[] | null }).countries ?? []), ...((trip as Trip & { auto_countries?: string[] | null }).auto_countries ?? [])], lang });
+  const preflight = checkTripBeforeSend({ trip, days: orderedDays, paymentsCount: ((tripPayments as TripPayment[]) || []).length, countries: tripCountryCodes(trip, orderedDays), lang });
 
   const hasContent = !orderedDays.every((day) => (day.activities?.length ?? 0) === 0);
   const missingDescriptions = orderedDays.reduce(

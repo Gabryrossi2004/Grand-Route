@@ -605,7 +605,7 @@ export const sections: Section[] = [
           <>
             Tocca Zefiro nella scheda del viaggio: <strong>Controlla il viaggio</strong> rilegge il programma e segnala
             dimenticanze e incoerenze (prima mostra, gratis e senza AI, i controlli automatici: attività che cadono
-            durante un volo o un treno, notti senza alloggio, giornate troppo piene, festività e Ramadan nel paese, chiusure settimanali
+            durante un volo o un treno, notti senza alloggio, giornate troppo piene, fuso orario e jet lag all&apos;arrivo, cambio dell&apos;ora durante il soggiorno, festività e Ramadan nel paese, chiusure settimanali
             di oltre 100 luoghi molto visitati, musei chiusi per lavori, mesi fuori dal periodo consigliato, documenti d&apos;ingresso), <strong>Suggerisci attività</strong> propone
             idee per un giorno, scrive le descrizioni che mancano (prima riusa gratis quelle già scritte per la stessa attività nella tua Libreria attività, nei tuoi altri viaggi o nella Libreria paesi; l&apos;AI solo per le altre) e prepara la <strong>Checklist del viaggio</strong>{" "}
             per te (gratis e senza AI: documenti da controllare, prenotazioni non confermate, pagamenti aperti; altre idee con l&apos;AI solo se le chiedi). Può anche modificare l&apos;itinerario seguendo una tua richiesta scritta e tradurlo
@@ -660,7 +660,7 @@ export const sections: Section[] = [
             Nella pagina dell&apos;Atlante trovi un campo dove scrivere una domanda (per esempio &quot;Quando conviene
             andare a Phuket?&quot;): la risposta arriva dalle schede, senza costi quando possibile. Puoi chiedere anche di
             una città, di un luogo o di una cosa pratica («Cosa vedere a Kyoto?», «Cosa mettere in valigia per il
-            Marocco?»), qui o nella barra «Cosa vuoi fare?». Nella scheda di
+            Marocco?», «Che ore sono a Tokyo?», «Come smaltire il jet lag in Giappone?»), qui o nella barra «Cosa vuoi fare?». Nella scheda di
             ogni paese vedi anche i <strong>tuoi fornitori</strong> di quel paese, e puoi condividere la scheda con
             un cliente.
           </>

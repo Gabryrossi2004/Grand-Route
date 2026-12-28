@@ -1,6 +1,7 @@
 // Il "briefing" di Zefiro in Home: cosa merita attenzione oggi. Si calcola
 // dai dati dell'agenzia, senza AI: è istantaneo e non costa nulla.
 
+import { tripCountryCodes } from "@/lib/tripCodes";
 import { ENTRY_REQUIREMENTS, ID_CARD_OK } from "@/data/entryRequirements";
 
 export type BriefingArea = "viaggi" | "contabilita";
@@ -39,7 +40,7 @@ type BriefingClient = {
 export type BriefingLang = "it" | "en";
 const regionNames = { it: new Intl.DisplayNames(["it"], { type: "region" }), en: new Intl.DisplayNames(["en-GB"], { type: "region" }) };
 const localeOf = (lang: BriefingLang) => (lang === "en" ? "en-GB" : "it-IT");
-const tripCountries = (t: BriefingTrip) => [...new Set([...(t.countries ?? []), ...(t.auto_countries ?? [])])];
+const tripCountries = (t: BriefingTrip) => tripCountryCodes(t);
 const shortDate = (iso: string, lang: BriefingLang) =>
   new Date(`${iso.slice(0, 10)}T12:00:00`).toLocaleDateString(localeOf(lang), { day: "numeric", month: "long", year: "numeric" });
 const addMonths = (iso: string, months: number) => {

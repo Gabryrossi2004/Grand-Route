@@ -137,7 +137,7 @@ function agencyAnswer(question: string, extra: { faqs: FaqItem[]; memory: FaqIte
       return { answer: `${name} — ${w.tips}:\n${sheet.agentTips.map((t) => `• ${t}`).join("\n")}`, source: "paese", country: place.code };
     }
     const general = answerFromCountries(question, [place.code], undefined, lang);
-    if (general) return { answer: `${name}: ${general}`, source: "paese", country: place.code };
+    if (general) return { answer: general.startsWith(name) ? general : `${name}: ${general}`, source: "paese", country: place.code };
   }
 
   const remembered = bestMatch(question, extra.memory, 0.75);
