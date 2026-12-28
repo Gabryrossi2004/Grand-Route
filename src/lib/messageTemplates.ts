@@ -3,6 +3,8 @@
 
 import { ENTRY_REQUIREMENTS, ID_CARD_OK } from "@/data/entryRequirements";
 import { librarySheet } from "@/lib/countrySheetLibrary";
+import { countryTimeNote, datesBetween, tripPlaceTexts } from "@/lib/timeZones";
+import { tripCountryCodes } from "@/lib/tripCodes";
 import type { Activity, Trip, TripDay, TripPayment } from "@/lib/types";
 
 export { TEMPLATE_KINDS, type TemplateKind } from "@/lib/messageTemplateKinds";
@@ -30,7 +32,7 @@ export function buildTemplate(kind: TemplateKind, ctx: Ctx): string {
   const you = (lei: string, tu: string) => (formal ? lei : tu);
   const sign = `\n\nUn caro saluto,\n${ctx.agencyName}`;
   const when = trip.start_date ? ` dal ${longDate(trip.start_date)}${trip.end_date ? ` al ${longDate(trip.end_date)}` : ""}` : "";
-  const countries = [...new Set([...(trip.countries ?? []), ...(trip.auto_countries ?? [])])];
+  const countries = tripCountryCodes(trip, ctx.days);
 
   switch (kind) {
     case "conferma":
@@ -64,6 +66,8 @@ export function buildTemplate(kind: TemplateKind, ctx: Ctx): string {
 
     case "valigia": {
       const parts: string[] = [];
+      const dates = datesBetween(trip.start_date, trip.end_date);
+      const places = tripPlaceTexts(ctx.days);
       for (const c of countries.slice(0, 3)) {
         const s = librarySheet(c)?.content;
         if (!s) continue;
@@ -72,7 +76,7 @@ export function buildTemplate(kind: TemplateKind, ctx: Ctx): string {
             `${regionName.of(c) ?? c}:`,
             `• Prese elettriche: ${s.facts.plugs}`,
             `• Moneta: ${s.facts.currency}`,
-            `• Fuso orario: ${s.facts.timezone}`,
+            `• Fuso orario: ${countryTimeNote(c, places, dates, "it") ?? s.facts.timezone}`,
             `• Clima: ${s.facts.climate}`,
           ].join("\n"),
         );

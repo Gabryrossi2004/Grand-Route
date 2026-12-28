@@ -7,6 +7,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Activity, Trip, TripDay } from "@/lib/types";
 import type { BriefingItem } from "@/lib/agencyBriefing";
 import { checkTripBeforeSend } from "@/lib/tripPreflight";
+import { tripCountryCodes } from "@/lib/tripCodes";
 import { loadTripDays } from "@/lib/tripDays";
 import { ENTRY_REQUIREMENTS } from "@/data/entryRequirements";
 
@@ -36,7 +37,7 @@ export async function preflightBriefing(supabase: SupabaseClient, trips: Trip[],
   soon.forEach((trip, i) => {
     const days = ((daysPerTrip[i].data as (TripDay & { activities: Activity[] })[] | null) ?? []).map((d) => ({ ...d, activities: d.activities ?? [] }));
     if (!days.length) return;
-    const countries = [...((trip as Trip & { countries?: string[] | null }).countries ?? []), ...((trip as Trip & { auto_countries?: string[] | null }).auto_countries ?? [])];
+    const countries = tripCountryCodes(trip, days);
     const issues = checkTripBeforeSend({ trip, days, paymentsCount: paymentsCount.get(trip.id) ?? 0, countries, lang }).filter(
       (issue) => issue.level !== "nota" && !entryDocs.some((doc) => issue.text.includes(doc)),
     );

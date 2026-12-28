@@ -5,6 +5,7 @@ import { CHECK_OUT_DATE_KEY } from "@/lib/activityTypes";
 import { countryBestPeriod } from "@/lib/tripSeason";
 import { holidaysCover, holidaysOn, ramadanDuring } from "@/lib/holidays";
 import { SITE_CLOSURES, SITE_PARTIAL, SITE_WORKS } from "@/data/siteClosures";
+import { hoursText, transportLeg, tripPlaceTexts, tripTimeDifferences, tripTimes, zoneOffset, type Leg } from "@/lib/timeZones";
 import { siteClosedOn, siteMatches, siteText } from "@/lib/siteClosed";
 
 const TEXTS = defineTexts({
@@ -87,6 +88,22 @@ const TEXTS = defineTexts({
     it: "Giorno {n} ({weekday}): «{activity}»: {site}, {text}.",
     en: "Day {n} ({weekday}): “{activity}”: {site}, {text}.",
   },
+  busyJetLag: { it: "con {h} di fuso da smaltire", en: "with {h} of jet lag to recover from" },
+  jetArrival: {
+    it: "Giorno {n}: si arriva con {h} di fuso e ci sono {v} visite o attività. Valuta di tenere leggero il primo giorno.",
+    en: "Day {n}: arrival with a {h} time difference and {v} visits or activities. Consider keeping the first day light.",
+  },
+  jetEarly: {
+    it: "Giorno {n}: «{activity}» è alle {time}, la mattina dopo l'arrivo con {h} di fuso. Valuta di partire più tardi.",
+    en: "Day {n}: “{activity}” is at {time}, the morning after arriving with a {h} time difference. Consider a later start.",
+  },
+  timeDifference: { it: "Fuso orario rispetto all'Italia nelle date del viaggio: {list}.", en: "Time difference from Italy on the trip dates: {list}." },
+  clockChange: {
+    it: "Nella notte prima del giorno {n} ({date}) cambia l'ora nel posto in cui si trova il cliente: orologi {direction} di {h}. Controlla gli orari di quel giorno, soprattutto voli e trasferimenti.",
+    en: "The clocks change where the client is staying on the night before day {n} ({date}): {direction} by {h}. Check that day's times, especially flights and transfers.",
+  },
+  clockForward: { it: "avanti", en: "forward" },
+  clockBack: { it: "indietro", en: "back" },
   busyAfterNight: { it: "dopo una notte in viaggio", en: "after a night travelling" },
 });
 
@@ -179,26 +196,26 @@ export function checkTripBeforeSend(params: {
   });
 
   // Attività che cadono mentre il cliente è in viaggio (tra partenza e arrivo di un volo, treno, traghetto o transfer).
+  // Orari di partenza e arrivo sono quelli del posto: con i fusi si sa quanto dura davvero e in che giorno si arriva.
+  const countries = [...new Set(params.countries ?? [])];
+  const legOf = (a: Activity, day: DayWithActivities): Leg | null => (TRANSPORT.has(a.activity_type) ? transportLeg(a, day.day_date, countries) : null);
   days.forEach((day, index) => {
     for (const tr of day.activities) {
-      if (!TRANSPORT.has(tr.activity_type)) continue;
-      const dep = hhmm(tr.start_time);
-      const arr = hhmm(tr.details?.orario_arrivo);
-      if (!dep || !arr || dep === arr) continue;
-      const overnight = arr < dep;
+      const leg = legOf(tr, day);
+      if (!leg) continue;
+      const { dep, arr, nights } = leg;
       const clash = (n: number, a: Activity, time: string) =>
         issues.push({ level: "attenzione", text: t("duringTransport", { n, a: a.title, time, b: tr.title, arrival: arr }) });
       for (const other of day.activities) {
         const time = hhmm(other.start_time);
         if (other === tr || !time || NO_TIME_NEEDED.has(other.activity_type) || other.activity_type === "alloggio") continue;
-        if (overnight ? time > dep : time > dep && time < arr) clash(index + 1, other, time);
+        if (nights > 0 ? time > dep : time > dep && time < arr) clash(index + 1, other, time);
       }
-      const next = days[index + 1];
-      if (overnight && next) {
-        for (const other of next.activities) {
+      for (let n = 1; n <= nights && days[index + n]; n++) {
+        for (const other of days[index + n].activities) {
           const time = hhmm(other.start_time);
           if (!time || NO_TIME_NEEDED.has(other.activity_type) || other.activity_type === "alloggio") continue;
-          if (time < arr) clash(index + 2, other, time);
+          if (n < nights || time < arr) clash(index + n + 1, other, time);
         }
       }
     }
@@ -215,9 +232,8 @@ export function checkTripBeforeSend(params: {
           const checkOut = a.activity_type === "alloggio" ? (a.details?.[CHECK_OUT_DATE_KEY] || null) : null;
           openUntil = { night: index, checkOut };
         }
-        const dep = hhmm(a.start_time);
-        const arr = hhmm(a.details?.orario_arrivo);
-        if (TRANSPORT.has(a.activity_type) && dep && arr && arr < dep && index < covered.length) covered[index] = true;
+        const nights = legOf(a, day)?.nights ?? 0;
+        for (let n = index; n < index + nights && n < covered.length; n++) covered[n] = true;
       }
       if (index >= covered.length || !openUntil) return;
       const date = day.day_date?.slice(0, 10);
@@ -227,31 +243,69 @@ export function checkTripBeforeSend(params: {
     if (missing.length > 0) issues.push({ level: "attenzione", text: t("nightsUncovered", { list: list(missing, t) }) });
   }
 
+  // A che ora atterra l'ultimo volo di un giorno (partito lo stesso giorno o prima)
+  const landingTime = (index: number) =>
+    days.flatMap((d, i) => d.activities.flatMap((a) => (a.activity_type === "volo" ? [legOf(a, d)] : [])).filter((l) => l && i + Math.max(0, l.nights) === index)).at(-1)?.arr ?? null;
+
   // Giornate troppo piene: visite (durata scritta, altrimenti circa 2 ore l'una) più ore di spostamento.
+  const { zones, jetLag } = tripTimes(days, countries);
   days.forEach((day, index) => {
     const visits = day.activities.filter((a) => a.activity_type === "attivita");
     let travel = 0;
+    let longFlights = 0;
     for (const a of day.activities) {
-      const dep = hhmm(a.start_time);
-      const arr = hhmm(a.details?.orario_arrivo);
-      if (!TRANSPORT.has(a.activity_type) || !dep || !arr) continue;
-      travel += arr > dep ? (minutes(arr) - minutes(dep)) / 60 : (24 * 60 - minutes(dep)) / 60; // notturno: conta fino a mezzanotte
+      const leg = legOf(a, day);
+      if (!leg) continue;
+      travel += leg.nights > 0 ? (24 * 60 - minutes(leg.dep)) / 60 : leg.hours; // notturno: conta fino a mezzanotte
+      if (a.activity_type === "volo" && leg.nights <= 0 && leg.hours >= 5) longFlights += leg.hours;
     }
     const visitHours = visits.reduce((sum, a) => sum + (durationHours(a.details?.durata) ?? 2), 0);
     const prev = days[index - 1];
-    const afterNight = !!prev?.activities.some((a) => {
-      const dep = hhmm(a.start_time);
-      const arr = hhmm(a.details?.orario_arrivo);
-      return TRANSPORT.has(a.activity_type) && dep && arr && arr < dep;
-    });
+    const afterNight = !!prev?.activities.some((a) => legOf(a, prev)?.nights === 1);
     const total = visitHours + travel;
     const reasons: string[] = [];
     if (visits.length >= 5) reasons.push(t("busyVisits", { n: visits.length }));
     if (travel >= 5 && visits.length >= 2) reasons.push(t("busyTravel", { h: Math.round(travel) }));
-    if (total >= 11 && reasons.length === 0) reasons.push(t("busyHours", { h: Math.round(total) }));
+    // un volo lungo da solo, o con una passeggiata la sera, è un normale giorno di viaggio
+    if (total >= 11 && (visits.length >= 2 || total - longFlights >= 11) && reasons.length === 0) reasons.push(t("busyHours", { h: Math.round(total) }));
     if (afterNight && visits.length >= 3) reasons.push(`${t("busyVisits", { n: visits.length })} ${t("busyAfterNight")}`);
+
+    // Molte ore di fuso: il giorno dell'arrivo (contano solo le visite dopo l'atterraggio) e la mattina dopo
+    const landed = jetLag.find((j) => j.index === index);
+    const landing = landed ? landingTime(index) : null;
+    const afterLanding = landed ? visits.filter((a) => (hhmm(a.start_time) ?? "99:99") >= (landing ?? "00:00")) : [];
+    if (landed && afterLanding.length >= 2) {
+      const h = hoursText(Math.round(landed.hours * 60), lang);
+      if (reasons.length > 0) reasons.push(t("busyJetLag", { h }));
+      else issues.push({ level: "attenzione", text: t("jetArrival", { n: index + 1, h, v: afterLanding.length }) });
+    }
+    const dayBefore = jetLag.find((j) => j.index === index - 1 && j.east);
+    const early = dayBefore ? visits.find((a) => (hhmm(a.start_time) ?? "99:99") < "08:30") : undefined;
+    if (dayBefore && early) {
+      issues.push({ level: "attenzione", text: t("jetEarly", { n: index + 1, activity: early.title, time: hhmm(early.start_time)!, h: hoursText(Math.round(dayBefore.hours * 60), lang) }) });
+    }
     if (reasons.length > 0) issues.push({ level: "attenzione", text: t("busyDay", { n: index + 1, what: [...new Set(reasons)].join(", ") }) });
   });
+
+  // Fuso orario: la differenza con l'Italia nelle date del viaggio e il cambio dell'ora durante il soggiorno
+  {
+    const dates = days.flatMap((d) => (d.day_date ? [d.day_date.slice(0, 10)] : []));
+    const differences = tripTimeDifferences(countries, tripPlaceTexts(days), dates, lang);
+    if (differences.length > 0) issues.push({ level: "nota", text: t("timeDifference", { list: differences.join("; ") }) });
+    const dayFormat = new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", timeZone: "UTC" });
+    days.forEach((day, i) => {
+      const before = days[i - 1]?.day_date;
+      const zone = zones[i];
+      if (!before || !day.day_date || !zone || zone !== zones[i - 1]) return;
+      const [a, b] = [before, day.day_date].map((d) => zoneOffset(zone, new Date(`${d.slice(0, 10)}T12:00:00Z`)));
+      if (a === null || b === null || a === b) return;
+      const travels = day.activities.some((x) => TRANSPORT.has(x.activity_type));
+      issues.push({
+        level: travels ? "attenzione" : "nota",
+        text: t("clockChange", { n: i + 1, date: dayFormat.format(new Date(`${day.day_date.slice(0, 10)}T12:00:00Z`)), direction: t(b > a ? "clockForward" : "clockBack"), h: hoursText(b - a, lang) }),
+      });
+    });
+  }
 
   // Chiusure settimanali dei luoghi più visitati (src/data/siteClosures.ts, verificate sulle fonti ufficiali).
   {

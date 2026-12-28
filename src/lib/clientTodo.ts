@@ -1,3 +1,4 @@
+import { tripCountryCodes } from "@/lib/tripCodes";
 import { ENTRY_REQUIREMENTS, ID_CARD_OK } from "@/data/entryRequirements";
 
 // «Cosa devi fare»: promemoria per il cliente in vista di un viaggio, calcolati dai dati che ha già inserito
@@ -50,7 +51,7 @@ export function buildClientTodo(clients: TodoClient[], trips: TodoTrip[], today:
     if (!trip.start_date) continue;
     const daysToStart = dayNumber(trip.start_date) - dayNumber(today);
     if (daysToStart < 0 || daysToStart > 120) continue;
-    const codes = [...new Set([...(trip.countries ?? []), ...(trip.auto_countries ?? [])])].map((c) => c.toUpperCase());
+    const codes = tripCountryCodes(trip).map((c) => c.toUpperCase());
     const client = trip.client_id ? byId.get(trip.client_id) : undefined;
     const docsHref = "/client/documenti";
     const tripHref = `/client/trips/${trip.id}`;

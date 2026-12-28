@@ -16,6 +16,11 @@ test.describe("agenzia", () => {
     await expect(page.getByText(/giacca calda/).first()).toBeVisible();
   });
 
+  test("i controlli del viaggio dicono la differenza di fuso", async ({ page }) => {
+    await page.goto(`/dashboard/trips/${VIAGGIO}?zefiro=trip-review`);
+    await expect(page.getByText(/Fuso orario rispetto all'Italia nelle date del viaggio: Giappone [78] ore avanti/)).toBeVisible();
+  });
+
   test("«Chiedi all'Atlante» riconosce una città", async ({ page }) => {
     await page.goto("/dashboard/settings/zefiro"); // lo stesso riquadro dell'Atlante, senza il mappamondo 3D
     await page.getByPlaceholder("Es. Quando conviene andare a Phuket?").fill("Cosa vedere a Kyoto?");
@@ -58,6 +63,10 @@ test.describe("cliente", () => {
     await page.getByRole("button", { name: "Chiedi a Zefiro" }).click();
     await page.getByPlaceholder("Scrivi la tua domanda…").fill("Devo lasciare la mancia?");
     await page.getByRole("button", { name: "Invia la domanda" }).click();
-    await expect(page.locator("[aria-live=polite]").first().getByText(/manc[ei]/i).last()).toBeVisible();
+    // una frase della risposta: «mancia» c'è già nella domanda
+    await expect(page.getByText(/Non si lascia la mancia/)).toBeVisible();
+    await page.getByPlaceholder("Scrivi la tua domanda…").fill("Che ore sono a Tokyo?");
+    await page.getByRole("button", { name: "Invia la domanda" }).click();
+    await expect(page.getByText(/Giappone: adesso sono le \d\d:\d\d di/)).toBeVisible();
   });
 });

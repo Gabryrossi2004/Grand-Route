@@ -587,7 +587,7 @@ export const sections: Section[] = [
           <>
             Tap Zefiro on the trip page: <strong>Check the trip</strong> reads through the programme and flags anything forgotten
             or inconsistent (first it shows the free automatic checks, with no AI: activities that fall during a flight or
-            train, nights without accommodation, days that are too full, public holidays and Ramadan, weekly closures of over
+            train, nights without accommodation, days that are too full, time difference and jet lag on arrival, clock changes during the stay, public holidays and Ramadan, weekly closures of over
             100 popular sights, museums closed for renovation, months outside the recommended period, entry documents),{" "}
             <strong>Suggest activities</strong> offers ideas for a day, it writes missing descriptions (first it reuses, for free, those already written for the same activity in your activity Library, your other trips or the country Library; AI only for the rest) and
             prepares the <strong>Trip checklist</strong> for you (free, no AI: documents to check, unconfirmed bookings, open payments; more ideas with AI only if you ask). It can also change the itinerary following a
@@ -639,7 +639,7 @@ export const sections: Section[] = [
           <>
             On the Atlas page there’s a field where you can type a question (for example “When is the best time to go to
             Phuket?”): the answer comes from the country pages, free of charge whenever possible. You can also ask about a
-            city, a place or something practical (“What to see in Kyoto?”, “What should I pack for Morocco?”), here or in the “What
+            city, a place or something practical (“What to see in Kyoto?”, “What should I pack for Morocco?”, “What time is it in Tokyo?”, “How do I get over jet lag in Japan?”), here or in the “What
             would you like to do?” bar. On each country page you also
             see <strong>your suppliers</strong> in that country, and you can share the page with a client.
           </>

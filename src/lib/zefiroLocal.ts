@@ -11,6 +11,7 @@ import { makeT, type TFn } from "@/lib/i18n/texts";
 import type { Activity, Trip, TripDay, TripPayment } from "@/lib/types";
 import { answerAboutPlace, seasonOfPlace } from "@/lib/zefiroGuide";
 import { normalize, similarity } from "@/lib/zefiroText";
+import { jetLagAnswer, timeAnswer, tripPlaceTexts } from "@/lib/timeZones";
 import { ZEFIRO_TRIP_TEXTS } from "@/lib/zefiroTrip.texts";
 import type { ZefiroTopicId } from "@/lib/zefiroTopics";
 
@@ -258,7 +259,8 @@ const COUNTRY_INTENTS: CountryIntent[] = [
   // parole italiane e inglesi (il Mappamondo si usa anche in inglese)
   { id: "documenti", topic: "paese", test: /\b(document|passaport|visto\b|visti\b|carta d'identita|carta di identita|esta\b|eta\b(?! (minim|mass|dei|dell|per))|e visa|evisa|ingresso nel paese|passport|visas?\b|entry requirement|id card)/, skip: /\b(pers[oa]|perdut|smarrit|rubat|scadut|lost|stolen|expired)/ },
   { id: "moneta", topic: "paese", test: /\b(moneta|valuta|soldi|contanti|cambio|cambiare i soldi|bancomat|carta di credito|carte di credito|si paga con|pagare con (la )?carta|currency|money|cash|atm|cards?\b|exchange rate)/ },
-  { id: "fuso", topic: "paese", test: /\b(fuso|differenza (di )?or|che ora e|ora locale|orario locale|quante ore di differenza|time difference|time zone|timezone|local time)/ },
+  { id: "fuso", topic: "paese", test: /\b(fuso|differenza (di )?or|che ora e|che ore sono|ora locale|orario locale|quante ore di differenza|time difference|time zone|timezone|local time|what time is it|what s the time|what is the time)/, skip: /\b(a che ora|jet ?lag|smaltire)\b/ },
+  { id: "jetlag", topic: "paese", test: /\b(jet ?lag|smaltire (il )?(fuso|cambio)|abituar\w* al fuso)/ },
   { id: "prese", topic: "paese", test: /\b(prese|presa|spina|adattator|corrente|voltaggio|caricabatter|plugs?\b|sockets?\b|adapter|adaptor|voltage)/ },
   { id: "mance", topic: "paese", test: /\b(mance|mancia|tips?|tipping)\b/ },
   { id: "lingua", topic: "paese", test: /\b(che lingua|lingua si parla|lingue|parlano|si parla|what language|languages?\b|spoken|speak english)/ },
@@ -361,7 +363,10 @@ export function withSafetyWarning(answer: string, codes: string[], lang: "it" | 
   return [...warnings, update, answer].join("\n\n");
 }
 
-export function answerFromCountries(question: string, codes: string[], topics?: ZefiroTopicId[], lang: "it" | "en" = "it"): string | null {
+/** Per le domande sull'orario: le date del viaggio e i posti che tocca (nei paesi con più fusi) */
+type TimeContext = { now?: Date; dates?: string[]; texts?: string };
+
+export function answerFromCountries(question: string, codes: string[], topics?: ZefiroTopicId[], lang: "it" | "en" = "it", time: TimeContext = {}): string | null {
   const q = normalize(question);
   if (q.length > 160 || codes.length === 0) return null;
   const allowed = (topic: ZefiroTopicId) => !topics || topics.includes(topic);
@@ -382,6 +387,13 @@ export function answerFromCountries(question: string, codes: string[], topics?: 
     }
   }
   const answers = intents.map((intent) => {
+    if (intent.id === "jetlag") return jetLagAnswer(question, codes.slice(0, 3), lang, time);
+    if (intent.id === "fuso") {
+      // «Che ore sono in Italia?» chiesto da chi è in viaggio
+      const home = /\b(ore sono|ora e|time is it)( adesso| ora| now)? (in|a) (italia|italy|roma|rome|milano|milan|casa|home)\b/.test(q);
+      const exact = timeAnswer(question, home ? ["IT"] : codes.slice(0, 3), lang, time);
+      if (exact) return exact;
+    }
     const parts = codes
       .slice(0, 3)
       .map((c) => ({ c, text: countryPart(c, intent.id, lang) }))
@@ -423,6 +435,7 @@ export function localAnswer(
     countries: string[];
     faqs: FaqItem[];
     memory: FaqItem[];
+    now?: Date;
   },
   lang: Lang = "it",
 ): LocalAnswer | null {
@@ -431,7 +444,11 @@ export function localAnswer(
   if (fromTrip) return { answer: fromTrip, source: "viaggio" };
   const faq = bestMatch(question, ctx.faqs, 0.6);
   if (faq) return { answer: faq.answer, source: "faq" };
-  const fromCountry = answerFromCountries(question, ctx.countries, ctx.topics, lang);
+  const fromCountry = answerFromCountries(question, ctx.countries, ctx.topics, lang, {
+    now: ctx.now,
+    dates: ctx.days.flatMap((d) => (d.day_date ? [d.day_date] : [])),
+    texts: tripPlaceTexts(ctx.days),
+  });
   if (fromCountry) return { answer: fromCountry, source: "paese" };
   const remembered = bestMatch(question, ctx.memory, 0.75);
   if (remembered) return { answer: remembered.answer, source: "memoria" };

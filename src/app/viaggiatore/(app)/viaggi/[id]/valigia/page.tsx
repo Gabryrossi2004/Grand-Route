@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 import { matchLibrary } from "@/lib/libraryProposals";
 import { librarySheet } from "@/lib/countrySheetLibrary";
+import { countryTimeNote, datesBetween } from "@/lib/timeZones";
 import TripHeader from "../TripHeader";
 import PackingList, { type PackRow } from "./PackingList";
 import { TRAVELER_TEXTS } from "@/app/viaggiatore/traveler.texts";
@@ -28,7 +29,7 @@ export default async function PackingPage({ params }: { params: Promise<{ id: st
   const match = trip.destination ? matchLibrary(trip.destination, lang) : null;
   if (match?.kind === "country") {
     const facts = librarySheet(match.key, lang)?.content.facts;
-    if (facts) country = { name: match.label, plugs: facts.plugs, documents: facts.documents, currency: facts.currency, timezone: facts.timezone };
+    if (facts) country = { name: match.label, plugs: facts.plugs, documents: facts.documents, currency: facts.currency, timezone: countryTimeNote(match.key, trip.destination ?? "", datesBetween(trip.start_date, trip.end_date), lang) ?? facts.timezone };
   }
 
   return (
