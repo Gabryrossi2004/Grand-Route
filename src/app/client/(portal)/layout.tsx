@@ -19,7 +19,7 @@ export default async function ClientPortalLayout({ children }: { children: React
       data-ui="client"
       className="relative min-h-screen bg-gradient-to-br from-gr-cream via-gr-bg-mid to-gr-bg-end"
     >
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden print:hidden">
         <div className="absolute -top-32 left-[-8%] h-96 w-96 rounded-full bg-gr-primary/10 blur-3xl" />
         <div className="absolute bottom-[-15%] right-[-8%] h-96 w-96 rounded-full bg-gr-accent/20 blur-3xl" />
       </div>
@@ -89,7 +89,7 @@ export default async function ClientPortalLayout({ children }: { children: React
         ]}
       />
       {/* «relative»: la pagina sta sopra le sfumature dello sfondo, altrimenti colorano i riquadri bianchi */}
-      <main className="relative mx-auto print:static max-w-3xl px-4 pb-28 pt-4 lg:pb-12">
+      <main className="relative mx-auto print:static max-w-3xl px-4 pb-28 pt-4 lg:pb-12 print:max-w-none print:p-0">
         <div className="mb-3 flex justify-end print:hidden">
           <LanguageSwitch />
         </div>

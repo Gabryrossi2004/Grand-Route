@@ -174,6 +174,10 @@ async function runFile(db, f) {
     console.log("== Budget del cliente e totale della pratica (0114)");
     await runFile(neu, "trip_money_checks.sql");
   }
+  if (fs.readdirSync(MIG).some((f) => f.startsWith("0115"))) {
+    console.log("== Contatti della carta intestata (0115)");
+    await runFile(neu, "print_contacts_checks.sql");
+  }
   console.log(fails ? `${fails} controlli NON superati.` : "Fatto: tutti i test superati.");
   process.exit(fails ? 1 : 0);
 })();

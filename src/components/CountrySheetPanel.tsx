@@ -24,6 +24,9 @@ import type { PracticalRow } from "@/data/practical";
 import AgencyItinerariesSection from "@/components/AgencyItinerariesSection";
 import CountrySuppliers from "@/components/CountrySuppliers";
 import ShareSheetBar from "@/components/ShareSheetBar";
+import PrintLetterhead from "@/components/print/PrintLetterhead";
+import PrintOnly from "@/components/print/PrintOnly";
+import type { Letterhead } from "@/lib/letterhead";
 import { flagOf } from "@/lib/geo/countryCodes";
 
 
@@ -33,11 +36,13 @@ export default function CountrySheetPanel({
   name,
   onClose,
   initial,
+  head,
 }: {
   code: string;
   name: string;
   onClose: () => void;
   initial?: CountrySheet; // scheda già pronta (anteprima)
+  head: Letterhead; // carta intestata della stampa
 }) {
   const t = useTexts(SHEET_TEXTS);
   const { lang, locale } = useI18n();
@@ -135,20 +140,21 @@ export default function CountrySheetPanel({
         onClick={onClose}
         className="absolute inset-0 cursor-default print:hidden"
       />
-      <div className="country-sheet-print relative flex max-h-full w-full max-w-5xl flex-col overflow-hidden bg-gr-cream text-gr-primary-ink shadow-2xl sm:max-h-[92vh] sm:rounded-3xl">
+      <div className="country-sheet-print relative flex max-h-full w-full max-w-5xl flex-col overflow-hidden bg-gr-cream text-gr-primary-ink shadow-2xl sm:max-h-[92vh] sm:rounded-3xl print:bg-white">
+        <PrintLetterhead head={head} lang={lang} />
         {/* intestazione */}
         {/* su telefono: bandiera e pulsanti sulla prima riga, nome e frase sotto a tutta larghezza */}
-        <div className="flex flex-wrap items-start gap-x-3 gap-y-2 border-b border-gr-line bg-gr-primary px-4 py-3 text-white sm:flex-nowrap sm:px-5 sm:py-4">
+        <div className="flex flex-wrap items-start gap-x-3 gap-y-2 border-b border-gr-line bg-gr-primary px-4 py-3 text-white sm:flex-nowrap sm:px-5 sm:py-4 print:border-0 print:bg-transparent print:px-0 print:py-0 print:text-[#233c5e]">
           <span className="order-1 text-4xl leading-none">{flagOf(code)}</span>
           <div className="order-3 min-w-0 basis-full sm:order-2 sm:basis-0 sm:flex-1">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#e3c27a]">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#e3c27a] print:text-[#8a5a12]">
               {t("countrySheet")}
             </p>
             <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold leading-tight">
               {name}
             </h2>
             {c?.tagline && (
-              <p className="mt-0.5 text-sm italic text-white/85">{c.tagline}</p>
+              <p className="mt-0.5 text-sm italic text-white/85 print:text-[#4d5a6d]">{c.tagline}</p>
             )}
           </div>
           <div className="order-2 ml-auto flex shrink-0 items-center gap-1 sm:order-3 print:hidden">
@@ -335,14 +341,7 @@ export default function CountrySheetPanel({
           )}
         </div>
       </div>
-      <style>{`
-        @media print {
-          body * { visibility: hidden !important; }
-          .country-sheet-print, .country-sheet-print * { visibility: visible !important; }
-          .country-sheet-print { position: absolute !important; inset: 0 !important; max-height: none !important; overflow: visible !important; box-shadow: none !important; border-radius: 0 !important; }
-          .country-sheet-print .overflow-y-auto { overflow: visible !important; }
-        }
-      `}</style>
+      <PrintOnly selector=".country-sheet-print" />
     </div>
   );
 }

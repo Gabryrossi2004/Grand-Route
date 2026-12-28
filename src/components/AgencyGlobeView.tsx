@@ -3,6 +3,7 @@
 import { useCallback, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import GlobeLoader from "@/components/GlobeLoader";
+import type { Letterhead } from "@/lib/letterhead";
 import type { ItalyView } from "@/components/ItalyPanel";
 import type { AgencyCountryStat, AgencyGlobeData } from "@/components/TravelGlobe";
 import { codeOf, countryNameIn, flagOf, namesOf } from "@/lib/geo/countryCodes";
@@ -37,7 +38,7 @@ const ItalyPanel = dynamic(() => import("@/components/ItalyPanel"), { ssr: false
 const CountrySheetPanel = dynamic(() => import("@/components/CountrySheetPanel"), { ssr: false });
 const euroIn = (locale: string) => (n: number) => n.toLocaleString(locale, { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 
-export default function AgencyGlobeView({ trips, pending }: { trips: AgencyTrip[]; pending: number }) {
+export default function AgencyGlobeView({ trips, pending, head }: { trips: AgencyTrip[]; pending: number; head: Letterhead }) {
   const t = useTexts(ATLAS_TEXTS);
   const { lang, locale } = useI18n();
   const euro = euroIn(locale);
@@ -232,6 +233,7 @@ export default function AgencyGlobeView({ trips, pending }: { trips: AgencyTrip[
       {italy && (
         <ItalyPanel
           start={italy}
+          head={head}
           onClose={() => setItaly(null)}
           onNavigate={(v) => setRegionReq({ code: v.region, nonce: Date.now() })}
           onOpenCountrySheet={() => {
@@ -240,7 +242,7 @@ export default function AgencyGlobeView({ trips, pending }: { trips: AgencyTrip[
           }}
         />
       )}
-      {sheet && <CountrySheetPanel key={sheet.code} code={sheet.code} name={sheet.name} onClose={() => setSheet(null)} />}
+      {sheet && <CountrySheetPanel key={sheet.code} code={sheet.code} name={sheet.name} head={head} onClose={() => setSheet(null)} />}
     </div>
   );
 }

@@ -185,6 +185,17 @@ export const SETTINGS_TEXTS = defineTexts({
     en: "Grand Route automatically sends a notification to the phones of clients who have turned notifications on: the day before departure (“We leave tomorrow!”), on the first day (“Have a great trip!”) and the day after they return (“Welcome back!”, with an invitation to tell you how it went). Messages are signed with the agency’s name and don’t use AI.",
   },
   autoLabel: { it: "Invia i messaggi automatici ai clienti", en: "Send automatic messages to clients" },
+  letterheadTitle: { it: "Carta intestata", en: "Letterhead" },
+  letterheadHint: {
+    it: "È l'intestazione di tutte le stampe e dei PDF, anche di quelli dei clienti: preventivi, itinerari, schede paese, operativo. C'è il tuo logo; senza logo, la mongolfiera di Grand Route.",
+    en: "It heads every printout and PDF, including your clients’: quotes, itineraries, country sheets, operations. It shows your logo; without one, the Grand Route balloon.",
+  },
+  letterheadLabel: { it: "Contatti (massimo 4 righe)", en: "Contact details (up to 4 lines)" },
+  letterheadPh: { it: "Via Roma 1, 20100 Milano\nTelefono\nEmail\nPartita IVA", en: "Street, postcode and city\nPhone\nEmail\nVAT number" },
+  letterheadProposal: { it: "Li ho presi dal tuo profilo nella Rete: controllali e salva, altrimenti non compaiono.", en: "I took these from your Network profile: check and save them, otherwise they won’t appear." },
+  vatShort: { it: "P. IVA", en: "VAT no." },
+  letterheadSave: { it: "Salva i contatti", en: "Save contact details" },
+  letterheadSaved: { it: "Salvato: vale già per le prossime stampe.", en: "Saved: it applies from your next printout." },
   uploadsTitle: { it: "Documenti caricati dai clienti", en: "Documents uploaded by clients" },
   uploadsHint: {
     it: "Se lo attivi, i clienti con un account possono caricare dalla loro area una copia del passaporto o della carta d'identità (PDF o foto, fino a 8 file da 5 MB). Il file compare nella scheda di quel cliente e lo vedono solo il cliente, tu e il tuo team. Puoi eliminarlo quando vuoi, e lo può eliminare anche il cliente. Grand Route ospita i file per tuo conto: tu resti il titolare di questi dati, quindi chiedi solo ciò che ti serve davvero e cancella le copie quando la pratica è chiusa.",

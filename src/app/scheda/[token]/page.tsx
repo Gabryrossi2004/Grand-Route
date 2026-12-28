@@ -9,6 +9,8 @@ import { librarySheet } from "@/lib/countrySheetLibrary";
 import type { SheetPhoto } from "@/lib/countryPhotos";
 import { fetchLogoShape, type LogoShape } from "@/lib/logoShape";
 import { countryNameIn, flagOf } from "@/lib/geo/countryCodes";
+import PrintLetterhead from "@/components/print/PrintLetterhead";
+import { fetchPrintContacts } from "@/lib/letterhead";
 import CountrySheetView from "@/components/CountrySheetView";
 import PrintButton from "./PrintButton";
 import { SHARED_SHEET_TEXTS } from "./sharedSheet.texts";
@@ -49,24 +51,25 @@ export default async function SharedSheetPage({ params }: { params: Promise<{ to
   if (!content) notFound();
   const photos = custom.success ? (shared.photos ?? []) : (lib?.photos ?? []);
 
-  const shape = await fetchLogoShape(supabase, shared.owner_id);
+  const [shape, contacts] = await Promise.all([fetchLogoShape(supabase, shared.owner_id), fetchPrintContacts(supabase, shared.owner_id)]);
   const brand = shared.brand_color && /^#[0-9a-f]{6}$/i.test(shared.brand_color) ? shared.brand_color : "#233c5e";
   const name = countryNameIn(shared.country_code, lang);
 
   return (
-    <main className="min-h-screen bg-[#fbf7ee]">
-      <header className="text-white" style={{ background: brand }}>
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-4 px-5 py-5 sm:px-6">
+    <main className="min-h-screen bg-[#fbf7ee] print:bg-white">
+      <PrintLetterhead head={{ name: shared.agency_name ?? "", logoUrl: shared.logo_url, logoShape: shape, contacts }} lang={lang} />
+      <header className="text-white print:!bg-transparent print:text-[#233c5e]" style={{ background: brand }}>
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-4 px-5 py-5 sm:px-6 print:p-0">
           {shared.logo_url && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={shared.logo_url} alt={shared.agency_name ?? t("agency")} className={`h-12 w-12 bg-white/10 object-contain ${RADIUS[shape]}`} />
+            <img src={shared.logo_url} alt={shared.agency_name ?? t("agency")} className={`h-12 w-12 bg-white/10 object-contain print:hidden ${RADIUS[shape]}`} />
           )}
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-semibold uppercase tracking-wide text-white/75">{shared.agency_name ?? t("agencyFallback")} · {t("meta")}</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-white/75 print:text-[#8a5a12]"><span className="print:hidden">{shared.agency_name ?? t("agencyFallback")} · </span>{t("meta")}</p>
             <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold leading-tight">
               <span aria-hidden>{flagOf(shared.country_code)}</span> {name}
             </h1>
-            {content.tagline && <p className="mt-0.5 text-sm italic text-white/85">{content.tagline}</p>}
+            {content.tagline && <p className="mt-0.5 text-sm italic text-white/85 print:text-[#4d5a6d]">{content.tagline}</p>}
           </div>
           <LanguageSwitch className="print:hidden" />
           <PrintButton label={t("print")} />

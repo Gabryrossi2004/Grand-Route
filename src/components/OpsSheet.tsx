@@ -22,6 +22,8 @@ import {
   X,
 } from "lucide-react";
 import { createOpsRow, deleteOpsRow, importOpsFromTrips, opsServiceDays, updateOpsRow } from "@/lib/actions/opsSheet";
+import PrintLetterhead from "@/components/print/PrintLetterhead";
+import type { Letterhead } from "@/lib/letterhead";
 import OpsRiconferme from "@/components/OpsRiconferme";
 import {
   OPS_COLOR_STYLE,
@@ -60,6 +62,7 @@ type Props = {
   importEnabled: boolean;
   suppliers: { name: string; phone: string; email: string }[];
   agencyName: string;
+  head: Letterhead; // carta intestata della stampa
   openRiconferme: boolean;
   /** risposte dei fornitori che Zefiro ha lasciato da leggere */
   repliesToRead: number;
@@ -122,9 +125,9 @@ const WIDTHS_KEY = "gr-ops-widths";
 type Widths = Record<string, number>;
 const defaultWidths = (): Widths => Object.fromEntries(OPS_COLUMNS.map((c) => [c.key, c.width]));
 
-export default function OpsSheet({ initialRows, view, anchor, from, to, today, trip, missingCode, trips, importEnabled, openRiconferme, repliesToRead, suppliers, agencyName, clientNames, suggestions, onNavigate, busy = false }: Props) {
+export default function OpsSheet({ initialRows, view, anchor, from, to, today, trip, missingCode, trips, importEnabled, openRiconferme, repliesToRead, suppliers, agencyName, head, clientNames, suggestions, onNavigate, busy = false }: Props) {
   const t = useTexts(OPS_TEXTS);
-  const { locale } = useI18n();
+  const { locale, lang } = useI18n();
   const statusLabel = (id: string) => t(`st_${id as OpsStatus}` as const);
   const colorLabel = (c: OpsColor) => t(`color_${c}` as const);
   const router = useRouter();
@@ -538,12 +541,11 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
     <div className="flex flex-col gap-4" style={{ width: "calc(100vw - 32px)", marginLeft: "calc(50% - 50vw + 16px)" }}>
       <style>{`
         @media print {
-          @page { size: A4 landscape; margin: 8mm; }
           body * { visibility: hidden !important; }
           #ops-print, #ops-print * { visibility: visible !important; }
-          #ops-print { position: absolute; left: 0; top: 0; width: auto !important; }
+          #ops-print { position: absolute; left: 0; top: 0; width: 281mm !important; }
           #ops-print .ops-scroll { max-height: none !important; overflow: visible !important; border: 0 !important; }
-          #ops-print table { zoom: 0.56; }
+          #ops-print table { zoom: ${Math.min(0.56, 1055 / tableWidth).toFixed(3)}; }
           #ops-print .ops-noprint { display: none !important; }
           #ops-print td, #ops-print th { position: static !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         }
@@ -916,6 +918,7 @@ export default function OpsSheet({ initialRows, view, anchor, from, to, today, t
 
       {/* ── Foglio ── */}
       <div id="ops-print">
+        <PrintLetterhead head={head} lang={lang} landscape />
         <p className="mb-2 hidden text-lg font-semibold text-gr-primary print:block">
           {t("printTitle")}{trip ? fill(t("printTrip"), { code: trip.code }) : ""}
           {periodLabel(view, from, to, locale)}

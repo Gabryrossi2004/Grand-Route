@@ -13,6 +13,7 @@ import type { LibraryItinerary } from "@/lib/libraryItinerary";
 
 // Parti "guida" della scheda paese: zone con il calendario mese per mese, cosa fare, itinerari,
 // consigli per l'agente (questi ultimi non compaiono nella stampa per il cliente).
+// Il calendario delle stagioni è fatto solo di colori: si stampano anche se il browser toglie gli sfondi ([print-color-adjust:exact]).
 export default function CountryGuideSections({
   content,
   hideAgentTips = false,
@@ -61,7 +62,7 @@ export default function CountryGuideSections({
                       return (
                         <td key={i} className="p-0.5">
                           <span
-                            className="block h-6 rounded"
+                            className="block h-6 rounded [print-color-adjust:exact]"
                             style={{ background: lv?.bg ?? "#f1ede4" }}
                             title={`${MONTHS_LONG[i]}: ${lv ? levelLabel(k) : "—"}`}
                             aria-label={`${MONTHS_LONG[i]}: ${lv ? levelLabel(k) : t("notStated")}`}
@@ -77,7 +78,7 @@ export default function CountryGuideSections({
           <div className="mt-2 flex flex-wrap gap-3 text-xs text-slate-600">
             {Object.entries(SEASON_LEVELS).map(([k, v]) => (
               <span key={k} className="inline-flex items-center gap-1.5">
-                <span className="h-3 w-5 rounded" style={{ background: v.bg }} /> {levelLabel(k)}
+                <span className="h-3 w-5 rounded [print-color-adjust:exact]" style={{ background: v.bg }} /> {levelLabel(k)}
               </span>
             ))}
           </div>
@@ -95,7 +96,7 @@ export default function CountryGuideSections({
                   {Array.from({ length: 12 }, (_, i) => {
                     const lv = SEASON_LEVELS[(a.seasons ?? "")[i]?.toUpperCase() ?? ""];
                     return (
-                      <span key={i} className="flex-1 rounded-sm text-center text-[9px] font-bold leading-4" style={{ background: lv?.bg ?? "#f1ede4", color: lv?.fg ?? "#6b7280" }}>
+                      <span key={i} className="flex-1 rounded-sm text-center text-[9px] font-bold leading-4 [print-color-adjust:exact]" style={{ background: lv?.bg ?? "#f1ede4", color: lv?.fg ?? "#6b7280" }}>
                         {MONTHS_SHORT[i]}
                       </span>
                     );

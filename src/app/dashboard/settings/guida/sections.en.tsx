@@ -64,6 +64,18 @@ export const sections: Section[] = [
         ),
       },
       {
+        id: "carta-intestata",
+        title: "The letterhead on printouts and PDFs",
+        body: (
+          <>
+            Quick quotes, itineraries, country sheets, operations: everything you print, and everything your clients print, comes out
+            with your logo and agency name. If you don’t have a logo yet, the Grand Route balloon takes its place. In{" "}
+            <strong>Settings → Letterhead</strong> enter the contact details to show on the right (address, phone, email, VAT number),
+            up to four lines, and see straight away how they look. The name and page number are at the bottom of every sheet.
+          </>
+        ),
+      },
+      {
         id: "termini",
         title: "Standard Terms and Conditions",
         body: (
@@ -224,10 +236,12 @@ export const sections: Section[] = [
             with a gross of €100 and 20%, the commission is €20 and the net is €80. The totals are at the bottom. For a discount, enter
             an amount with a minus sign; press Enter to move to the row below. With the <strong>quantity</strong> (nights, people,
             rooms…) you enter the cost of one unit and the totals are multiplied. Under the table there is space for{" "}
-            <strong>notes</strong>. <strong>Print</strong> puts it on paper or in a PDF: it includes net and commission, so it’s for
-            internal use. When the client accepts, press <strong>Turn into a trip</strong>: New trip opens already filled in, you add
+            <strong>notes</strong>. <strong>Print</strong> puts it on paper or in a PDF, on your letterhead: it includes net and
+            commission, so it’s for internal use. To show it to a client, press <strong>Hide commission</strong> first: only item,
+            quantity and price stay on screen and in print. The net goes too, because the difference would give the commission away, and
+            so do the notes, which you can put back. When the client accepts, press <strong>Turn into a trip</strong>: New trip opens already filled in, you add
             destination and dates, and the items become the trip’s services, with the total under Budget and total. The quick quote
-            stays where it is. It saves by itself and your team colleagues can see it too. Clients never see it. It&apos;s free and
+            stays where it is. It saves by itself and your team colleagues can see it too. Clients never see it on the site. It&apos;s free and
             uses no AI.
           </>
         ),

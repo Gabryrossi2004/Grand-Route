@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { CalendarDays, ChevronLeft, ChevronRight, CloudRain, MapPin, MessageSquare, Phone, Users, Utensils } from "lucide-react";
 import ServiceActions from "@/components/network/ServiceActions";
+import PrintLetterhead, { SHEET_KIND } from "@/components/print/PrintLetterhead";
+import type { Letterhead } from "@/lib/letterhead";
 import PrintButton from "@/components/network/PrintButton";
 import { addDays, fmtDate, PHASES } from "@/lib/orders/shared";
 import { getProTexts } from "@/lib/i18n/server";
@@ -11,7 +13,7 @@ import { SERVICE_TEXTS } from "@/components/network/service.texts";
 
 // Foglio del giorno: tutto quello che serve per una giornata di lavoro in una pagina (orari, punti d'incontro, clienti,
 // telefoni, note), comoda sul telefono e pronta da stampare o salvare in PDF.
-export default async function DaySheet({ rows, error, day, today, me, name }: { rows: AgendaRow[]; error: boolean; day: string; today: string; me: string; name: string }) {
+export default async function DaySheet({ rows, error, day, today, me, head }: { rows: AgendaRow[]; error: boolean; day: string; today: string; me: string; head: Letterhead }) {
   const { t: tOrd } = await getProTexts(ORDERS_TEXTS);
   const { t, lang, locale } = await getProTexts(SERVICE_TEXTS);
   const user = { id: me };
@@ -35,7 +37,8 @@ export default async function DaySheet({ rows, error, day, today, me, name }: { 
           <span className="ml-auto"><PrintButton /></span>
         </div>
       </div>
-      <p className="hidden text-xs font-semibold uppercase tracking-widest text-slate-500 print:block">Grand Route · {t("daySheet")}{name ? ` · ${name}` : ""}</p>
+      <PrintLetterhead head={head} lang={lang} />
+      <p className={`hidden print:block ${SHEET_KIND}`}>{t("daySheet")}</p>
       <h1 className="mt-3 text-3xl capitalize text-gr-primary print:mt-1">{dayLabel(day, { weekday: "long", day: "numeric", month: "long", year: "numeric" }, locale)}</h1>
       <p className="mt-1 text-sm text-slate-600">{list.length === 0 ? t("noService") : list.length === 1 ? t("service1") : t("serviceN", { n: list.length })}</p>
 

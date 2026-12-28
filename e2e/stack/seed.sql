@@ -41,3 +41,16 @@ notify pgrst,'reload schema';
 insert into public.quick_quotes (id, owner_id, title, client_name, notes, lines, rev) values
   ('71717171-0000-4000-8000-000000000113', 'aaaaaaaa-0000-0000-0000-000000000001', 'Weekend a Parigi', 'Mario Rossi', 'Chiedere la tassa di soggiorno',
    '[{"id":"a","label":"Hotel 2 notti","net":320,"gross":400,"pct":20,"calc":"pct"},{"id":"b","label":"Treno","net":180,"gross":200,"pct":10,"calc":"net"}]', '71717171-0000-4000-8000-0000000001a3');
+
+-- Carta intestata: l'agenzia «Viaggi Alfa» ha già scritto i suoi contatti
+update public.profiles set ai_preferences = coalesce(ai_preferences, '{}'::jsonb) || jsonb_build_object('print_contacts', E'Via di Esempio 12, 20100 Milano\n02 0000 0000')
+where id = 'aaaaaaaa-0000-0000-0000-000000000001';
+
+-- Una fattura emessa dalla guida di prova alla stessa agenzia
+insert into public.network_invoices (id, seller_id, buyer_id, status, number, issue_date, due_date, imponibile, totale, netto, emitted_at, doc)
+select '71717171-0000-4000-8000-000000000115', p.id, 'aaaaaaaa-0000-0000-0000-000000000001', 'emessa', '1/2026', '2026-12-01', '2027-12-31', 200, 200, 200, now(),
+  '{"version":1,"regime":"RF19","bollo":false,"notes":null,"ritenuta":{"enabled":false,"rate":20,"type":"RT01","causale":"A"},"payment":{"method":"MP05","iban":null,"bank":null},
+    "seller":{"name":"Marta Ferri","vat":"00000000000","address":"Via dei Fori Imperiali 10","postal_code":"00184","city":"Roma","province":"RM","country":"IT"},
+    "buyer":{"name":"Viaggi Alfa","vat":"00000000000","address":"Via di Esempio 12","postal_code":"20100","city":"Milano","province":"MI","country":"IT"},
+    "lines":[{"id":"a","kind":"servizio","description":"Visita guidata ai Musei Vaticani","quantity":1,"unit_price":200,"vat_rate":0,"natura":"N2.2","ritenuta":false}]}'::jsonb
+from public.profiles p where p.email = 'demo-guida-roma@demo.grandroute.invalid';

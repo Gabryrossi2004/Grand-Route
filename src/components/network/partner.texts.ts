@@ -21,6 +21,7 @@ export const PARTNER_TEXTS = defineTexts({
   // Titoli delle pagine
   t_home: { it: "Home", en: "Home" },
   t_agenda: { it: "Agenda", en: "Diary" },
+  vatShort: { it: "P. IVA", en: "VAT no." },
   t_day: { it: "Foglio del giorno", en: "Day sheet" },
   t_documents: { it: "Documenti e scadenze", en: "Documents and expiry dates" },
   t_mail: { it: "Posta", en: "Mail" },

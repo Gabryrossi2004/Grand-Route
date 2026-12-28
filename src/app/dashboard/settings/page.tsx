@@ -6,6 +6,8 @@ import AccountModeCard from "@/components/team/AccountModeCard";
 import type { Profile } from "@/lib/types";
 import SettingsForm from "./SettingsForm";
 import LogoUploader from "./LogoUploader";
+import PrintContactsCard from "./PrintContactsCard";
+import { cleanContacts, NETWORK_CONTACT_COLUMNS, networkContacts, type NetworkContacts } from "@/lib/letterhead";
 import AiRulesCard from "./AiRulesCard";
 import { ASSISTANT_NAME } from "@/lib/assistant";
 import ZefiroCard from "./ZefiroCard";
@@ -49,6 +51,11 @@ export default async function SettingsPage() {
 
   const { data: isAdmin } = await supabase.rpc("is_platform_admin");
   const usage = await getAiUsageSummary();
+  // contatti della carta intestata: finché non ci sono si propongono quelli del profilo nella Rete
+  const contacts = cleanContacts((profile as Profile | null)?.ai_preferences?.print_contacts);
+  const { data: network } = titolare && !contacts
+    ? await supabase.from("network_profiles").select(NETWORK_CONTACT_COLUMNS).eq("user_id", team?.companyId ?? "").maybeSingle()
+    : { data: null };
 
   return (
     <div className="mx-auto max-w-lg">
@@ -153,6 +160,12 @@ export default async function SettingsPage() {
         <div id="logo" className="scroll-mt-24">
           <LogoUploader logoUrl={(profile as Profile).logo_url} initialShape={parseLogoShape((profile as Profile).logo_shape)} />
         </div>
+      )}
+      {titolare && (
+        <PrintContactsCard
+          head={{ name: (profile as Profile).agency_name || (profile as Profile).full_name || "", logoUrl: (profile as Profile).logo_url, logoShape: parseLogoShape((profile as Profile).logo_shape), contacts }}
+          proposal={networkContacts(network as NetworkContacts | null, t("vatShort"))}
+        />
       )}
 
       <SettingsForm profile={profile as Profile} canEditAgency={titolare} />

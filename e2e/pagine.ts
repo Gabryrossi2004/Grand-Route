@@ -1,4 +1,4 @@
-import { CLIENTE, PREVENTIVO_RAPIDO, VIAGGIO, VIAGGIO_VIAGGIATORE, type Utente } from "./utenti";
+import { CLIENTE, FATTURA, PREVENTIVO_RAPIDO, VIAGGIO, VIAGGIO_VIAGGIATORE, type Utente } from "./utenti";
 
 // Tutte le pagine del sito, aperte con chi le usa davvero. Una pagina nuova va aggiunta qui (o in SENZA_PROVA con il motivo):
 // la prova «ogni pagina del sito è nell'elenco» lo ricorda.
@@ -8,7 +8,7 @@ export const PAGINE: Record<Utente | "visitatore", string[]> = {
     "/dashboard", "/dashboard/trips", "/dashboard/trips/new", "/dashboard/preventivi", "/dashboard/preventivi/rapidi", `/dashboard/preventivi/rapidi/${PREVENTIVO_RAPIDO}`, `/dashboard/trips/${VIAGGIO}`, `/trips/${VIAGGIO}/preview`,
     "/dashboard/clients", "/dashboard/clients/new", `/dashboard/clients/${CLIENTE}`, `/dashboard/clients/${CLIENTE}/preview`, `/dashboard/clients/${CLIENTE}/preview/trips/${VIAGGIO}`,
     "/dashboard/importa", "/dashboard/importa?cosa=viaggi", "/dashboard/calendar", "/dashboard/operativo", "/dashboard/suppliers", "/dashboard/library", "/dashboard/mappamondo",
-    "/dashboard/messages", "/dashboard/posta", "/dashboard/posta/nuovo", "/dashboard/ordini", "/dashboard/community", "/dashboard/community/groups",
+    "/dashboard/messages", "/dashboard/posta", "/dashboard/posta/nuovo", "/dashboard/ordini", `/dashboard/ordini/fatture/${FATTURA}`, "/dashboard/community", "/dashboard/community/groups",
     "/dashboard/statistiche", "/dashboard/statistiche/vantaggi",
     "/dashboard/settings", "/dashboard/settings/guida", "/dashboard/settings/personalizza", "/dashboard/settings/vantaggi", "/dashboard/settings/viaggiatori", "/dashboard/settings/zefiro",
     "/dashboard/team", "/dashboard/interni", "/dashboard/invita", "/dashboard/domande", "/dashboard/registro", "/dashboard/sconto", "/dashboard/in-arrivo", "/dashboard/squadra",
@@ -18,7 +18,7 @@ export const PAGINE: Record<Utente | "visitatore", string[]> = {
   ],
   agenzia2: ["/dashboard", "/dashboard/trips", "/dashboard/preventivi", "/dashboard/clients", "/dashboard/settings"],
   guida: [
-    "/rete/home", "/rete", "/rete/agenda", "/rete/giorno", "/rete/lavori", "/rete/fatture", "/rete/fatture/impostazioni", "/rete/documenti", "/rete/posta", "/rete/posta/nuovo",
+    "/rete/home", "/rete", "/rete/agenda", "/rete/giorno", "/rete/lavori", "/rete/fatture", `/rete/fatture/${FATTURA}`, `/stampa/fattura/${FATTURA}`, "/rete/fatture/impostazioni", "/rete/documenti", "/rete/posta", "/rete/posta/nuovo",
     "/rete/profilo", "/rete/statistiche", "/rete/invita", "/rete/messaggi",
   ],
   cliente: ["/client", `/client/trips/${VIAGGIO}`, "/client/documenti", "/client/mappamondo", "/client/vantaggi", "/client/diario", "/client/account"],
@@ -39,9 +39,6 @@ export const SENZA_PROVA: Record<string, string> = {
   "/dashboard/community/groups/[id]": "serve un gruppo, nei dati di prova non c'è",
   "/dashboard/posta/[id]": "serve un messaggio, nei dati di prova non c'è",
   "/rete/posta/[id]": "serve un messaggio, nei dati di prova non c'è",
-  "/dashboard/ordini/fatture/[id]": "serve una fattura, nei dati di prova non c'è",
-  "/rete/fatture/[id]": "serve una fattura, nei dati di prova non c'è",
-  "/stampa/fattura/[id]": "serve una fattura, nei dati di prova non c'è",
   "/viaggiatore/agenzie/[id]": "serve un'agenzia aperta ai viaggiatori, nei dati di prova non c'è",
   "/rete/[id]": "provata in rete.spec.ts",
 };
