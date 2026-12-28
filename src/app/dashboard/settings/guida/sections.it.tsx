@@ -64,6 +64,18 @@ export const sections: Section[] = [
         ),
       },
       {
+        id: "carta-intestata",
+        title: "La carta intestata di stampe e PDF",
+        body: (
+          <>
+            Preventivi rapidi, itinerari, schede paese, operativo: tutto quello che stampi, e quello che stampano i tuoi clienti, esce
+            con il tuo logo e il nome dell&apos;agenzia. Se non hai ancora un logo c&apos;è la mongolfiera di Grand Route. In{" "}
+            <strong>Impostazioni → Carta intestata</strong> scrivi i contatti da mettere a destra (indirizzo, telefono, email, partita
+            IVA), al massimo quattro righe, e vedi subito come vengono. In fondo a ogni foglio ci sono il nome e il numero di pagina.
+          </>
+        ),
+      },
+      {
         id: "termini",
         title: "Termini e Condizioni standard",
         body: (
@@ -228,11 +240,13 @@ export const sections: Section[] = [
             con un lordo di 100 € e il 20% la commissione è 20 € e il netto 80 €. In fondo ci sono i totali. Per uno sconto scrivi un
             importo con il meno; con il tasto Invio passi alla riga sotto. Con la <strong>quantità</strong> (notti, persone, camere…)
             scrivi il costo di un pezzo solo e i totali si moltiplicano. Sotto la tabella c&apos;è lo spazio per le{" "}
-            <strong>note</strong>. Con <strong>Stampa</strong> lo metti su carta o in PDF: ci sono anche netto e commissione, quindi
-            è per uso interno. Quando il cliente accetta, premi <strong>Trasforma in viaggio</strong>: si apre Nuovo viaggio già
+            <strong>note</strong>. Con <strong>Stampa</strong> lo metti su carta o in PDF, sulla tua carta intestata: ci sono anche netto
+            e commissione, quindi è per uso interno. Se lo devi far vedere al cliente premi prima{" "}
+            <strong>Nascondi commissione</strong>: sullo schermo e in stampa restano solo voce, quantità e prezzo. Spariscono anche il
+            netto, perché dalla differenza si capirebbe la commissione, e le note, che puoi rimettere. Quando il cliente accetta, premi <strong>Trasforma in viaggio</strong>: si apre Nuovo viaggio già
             compilato, aggiungi destinazione e date, e le voci diventano i servizi del viaggio, con il totale in Budget e
-            totale. Il preventivo rapido resta dov&apos;è. Si salva da solo e lo vedono anche i colleghi del tuo team. I clienti non lo vedono mai. È gratis e
-            senza AI.
+            totale. Il preventivo rapido resta dov&apos;è. Si salva da solo e lo vedono anche i colleghi del tuo team. Sul sito i
+            clienti non lo vedono mai. È gratis e senza AI.
           </>
         ),
       },

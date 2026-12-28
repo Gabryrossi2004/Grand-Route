@@ -125,7 +125,7 @@ export default async function DashboardLayout({
         fontSize={(isMember ? own?.ui_font_size : profile?.ui_font_size) ?? "normale"}
         fontFamily={(isMember ? own?.ui_font_family : profile?.ui_font_family) ?? "predefinito"}
       />
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden print:hidden">
         <div className="absolute -top-32 right-[-8%] h-96 w-96 rounded-full bg-gr-accent/20 blur-3xl" />
       </div>
       <HeaderAutoHide className="border-b border-gr-line bg-gr-cream/90 backdrop-blur">

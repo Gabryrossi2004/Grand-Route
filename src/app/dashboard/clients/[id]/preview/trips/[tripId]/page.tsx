@@ -60,7 +60,7 @@ export default async function ClientPreviewTripPage({
       agencyTerms={(owner as Profile | null)?.terms_and_conditions}
       brandColor={(owner as Profile | null)?.brand_color}
       headerExtra={
-        <div className="flex flex-col gap-2 bg-white/90 px-4 py-2 backdrop-blur">
+        <div className="flex flex-col gap-2 bg-white/90 px-4 py-2 backdrop-blur print:hidden">
           <Link
             href={`/dashboard/clients/${id}/preview`}
             className="mx-auto flex w-full max-w-3xl items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900"

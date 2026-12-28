@@ -1,5 +1,8 @@
 "use client";
 
+import PrintLetterhead from "@/components/print/PrintLetterhead";
+import PrintOnly from "@/components/print/PrintOnly";
+import type { Letterhead } from "@/lib/letterhead";
 import { useEffect, useRef, useState } from "react";
 import { ChevronRight, Folder, FolderOpen, Loader2, MapPin, Printer, X } from "lucide-react";
 import { getItalyPhotos } from "@/lib/actions/italy";
@@ -21,11 +24,13 @@ export default function ItalyPanel({
   onClose,
   onNavigate,
   onOpenCountrySheet,
+  head,
 }: {
   start: ItalyView;
   onClose: () => void;
   onNavigate?: (view: ItalyView) => void; // per evidenziare regione e zone sul mappamondo
   onOpenCountrySheet?: () => void;
+  head: Letterhead; // carta intestata della stampa
 }) {
   const t = useTexts(ITALY_TEXTS);
   const { lang } = useI18n();
@@ -67,12 +72,13 @@ export default function ItalyPanel({
   return (
     <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-[#0b1626]/70 backdrop-blur-sm sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label={t("aria", { title })}>
       <button type="button" aria-label={t("close")} onClick={onClose} className="absolute inset-0 cursor-default print:hidden" />
-      <div className="italy-sheet-print relative flex max-h-full w-full max-w-5xl flex-col overflow-hidden bg-gr-cream text-gr-primary-ink shadow-2xl sm:max-h-[92vh] sm:rounded-3xl">
+      <div className="italy-sheet-print relative flex max-h-full w-full max-w-5xl flex-col overflow-hidden bg-gr-cream text-gr-primary-ink shadow-2xl sm:max-h-[92vh] sm:rounded-3xl print:bg-white">
+        <PrintLetterhead head={head} lang={lang} />
         {/* intestazione con il percorso Italia › Regione › Zona */}
-        <div className="flex items-start gap-3 border-b border-gr-line bg-gr-primary px-5 py-4 text-white">
+        <div className="flex items-start gap-3 border-b border-gr-line bg-gr-primary px-5 py-4 text-white print:border-0 print:bg-transparent print:px-0 print:py-0 print:text-[#233c5e]">
           <span className="text-4xl leading-none">🇮🇹</span>
           <div className="min-w-0 flex-1">
-            <nav className="flex flex-wrap items-center gap-1 text-xs font-semibold uppercase tracking-wide text-[#e3c27a]" aria-label={t("path")}>
+            <nav className="flex flex-wrap items-center gap-1 text-xs font-semibold uppercase tracking-wide text-[#e3c27a] print:text-[#8a5a12]" aria-label={t("path")}>
               <button type="button" onClick={() => go({ region: null, zone: null })} className="hover:underline">
                 {t("italy")}
               </button>
@@ -92,7 +98,7 @@ export default function ItalyPanel({
               )}
             </nav>
             <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold leading-tight">{title}</h2>
-            <p className="mt-0.5 text-sm italic text-white/85">{tagline}</p>
+            <p className="mt-0.5 text-sm italic text-white/85 print:text-[#4d5a6d]">{tagline}</p>
           </div>
           <div className="flex shrink-0 items-center gap-1 print:hidden">
             {region && (
@@ -149,7 +155,7 @@ export default function ItalyPanel({
               </ul>
             </div>
           ) : (
-            <div className="grid gap-6 p-5 sm:p-6 lg:grid-cols-[340px_minmax(0,1fr)]">
+            <div className="grid gap-6 p-5 sm:p-6 print:px-0 lg:grid-cols-[340px_minmax(0,1fr)]">
               {/* colonna sinistra: scheda tecnica (regione) o "in breve" (zona) */}
               <section className="flex flex-col gap-5">
                 {zone ? (
@@ -293,14 +299,7 @@ export default function ItalyPanel({
           )}
         </div>
       </div>
-      <style>{`
-        @media print {
-          body * { visibility: hidden !important; }
-          .italy-sheet-print, .italy-sheet-print * { visibility: visible !important; }
-          .italy-sheet-print { position: absolute !important; inset: 0 !important; max-height: none !important; overflow: visible !important; box-shadow: none !important; border-radius: 0 !important; }
-          .italy-sheet-print .overflow-y-auto { overflow: visible !important; }
-        }
-      `}</style>
+      <PrintOnly selector=".italy-sheet-print" />
     </div>
   );
 }

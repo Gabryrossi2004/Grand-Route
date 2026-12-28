@@ -22,6 +22,7 @@ import { NOT_TITOLARE, companyIdOf, getTeamContext } from "@/lib/team";
 import { serializeModules } from "@/lib/modules";
 import { parseMode } from "@/lib/itineraryMode";
 import { paletteVars, parsePaletteChoice } from "@/lib/palettes";
+import { cleanContacts } from "@/lib/letterhead";
 import { serializePersonalLayout } from "@/lib/personalLayout";
 
 export async function updateProfile(
@@ -252,6 +253,31 @@ export async function setLogoShape(shape: string): Promise<{ ok: true } | { erro
   }
   revalidatePath("/dashboard", "layout");
   return { ok: true };
+}
+
+// Contatti della carta intestata: le righe che compaiono in alto a destra su tutte le stampe
+export async function setPrintContacts(text: string): Promise<{ contacts: string } | { error: string }> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
+  const companyId = await companyIdOf(user.id);
+  // impostazioni dell'agenzia: solo i titolari
+  if (!(await getTeamContext())?.isTitolare) return { error: await serverErr(NOT_TITOLARE) };
+
+  const contacts = cleanContacts(text);
+  const { data: current, error: readError } = await supabase.from("profiles").select("ai_preferences").eq("id", companyId).maybeSingle();
+  const merged: Record<string, string> = { ...((current?.ai_preferences as Record<string, string> | null) ?? {}) };
+  if (contacts) merged.print_contacts = contacts;
+  else delete merged.print_contacts;
+  const { error } = readError ? { error: readError } : await supabase.from("profiles").update({ ai_preferences: merged }).eq("id", companyId);
+  if (error) {
+    console.error("[setPrintContacts]", error.message);
+    return { error: await serverErr("Non è stato possibile salvare la preferenza. Riprova tra poco.") };
+  }
+  revalidatePath("/dashboard", "layout");
+  return { contacts };
 }
 
 export async function setAiPlan(plan: string): Promise<{ ok: true } | { error: string }> {

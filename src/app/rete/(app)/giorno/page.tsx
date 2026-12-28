@@ -2,6 +2,8 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getNetworkUser } from "@/lib/team";
 import DaySheet from "@/components/network/DaySheet";
+import { cleanContacts, fetchLetterhead, NETWORK_CONTACT_COLUMNS, networkContacts, type NetworkContacts } from "@/lib/letterhead";
+import { mediaUrl } from "@/lib/network/media";
 import { todayRome } from "@/lib/orders/shared";
 import { isIsoDate, type AgendaRow } from "@/lib/network/agenda";
 import { getProTexts } from "@/lib/i18n/server";
@@ -20,11 +22,19 @@ export default async function DaySheetPage({ searchParams }: { searchParams: Pro
   const today = todayRome();
   const day = isIsoDate(data) ? data : today;
   const supabase = await createClient();
-  const [{ data: rows, error }, { data: np }, { data: pf }] = await Promise.all([
+  const [{ data: rows, error }, { data: np }, own, { t }] = await Promise.all([
     supabase.rpc("network_agenda", { p_from: day, p_to: day }),
-    supabase.from("network_profiles").select("business_name").eq("user_id", user.id).maybeSingle(),
-    supabase.from("profiles").select("agency_name, full_name").eq("id", user.id).maybeSingle(),
+    supabase.from("network_profiles").select(`business_name, logo_path, ${NETWORK_CONTACT_COLUMNS}`).eq("user_id", user.id).maybeSingle(),
+    fetchLetterhead(supabase, user.id),
+    getProTexts(PARTNER_TEXTS),
   ]);
-  const name = (np as { business_name?: string } | null)?.business_name || (pf as { agency_name?: string; full_name?: string } | null)?.agency_name || (pf as { full_name?: string } | null)?.full_name || "";
-  return <DaySheet rows={(rows ?? []) as AgendaRow[]} error={!!error} day={day} today={today} me={user.id} name={name} />;
+  const net = np as unknown as (NetworkContacts & { business_name: string | null; logo_path: string | null }) | null;
+  // guide, autisti e strutture non hanno le Impostazioni del gestionale: la carta intestata si fa con il profilo della Rete
+  const head = {
+    ...own,
+    name: net?.business_name || own.name,
+    logoUrl: mediaUrl(net?.logo_path, 330) ?? own.logoUrl,
+    contacts: cleanContacts(own.contacts) || networkContacts(net, t("vatShort")),
+  };
+  return <DaySheet rows={(rows ?? []) as AgendaRow[]} error={!!error} day={day} today={today} me={user.id} head={head} />;
 }

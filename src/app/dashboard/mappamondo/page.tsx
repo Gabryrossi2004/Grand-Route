@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 import { fillMissingCountries } from "@/lib/tripCountries";
 import AgencyGlobeView, { type AgencyTrip } from "@/components/AgencyGlobeView";
+import { fetchLetterhead } from "@/lib/letterhead";
 import { companyIdOf } from "@/lib/team";
 import { getProTexts } from "@/lib/i18n/server";
 import Bold from "@/lib/i18n/Bold";
@@ -95,6 +96,8 @@ export default async function AgencyGlobePage() {
     };
   });
 
+  const head = await fetchLetterhead(supabase, companyId);
+
   return (
     <div className="flex flex-col gap-4">
       <div>
@@ -103,7 +106,7 @@ export default async function AgencyGlobePage() {
           <Bold text={t("intro")} />
         </p>
       </div>
-      <AgencyGlobeView trips={trips} pending={pending} />
+      <AgencyGlobeView trips={trips} pending={pending} head={head} />
       <div className="max-w-2xl">
         <AskMappamondo />
       </div>

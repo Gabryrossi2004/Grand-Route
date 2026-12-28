@@ -12,6 +12,9 @@ import Image from "next/image";
 import ChatText from "@/components/ChatText";
 import PlaceButtons from "@/components/PlaceButtons";
 import PrintButton from "@/components/PrintButton";
+import PrintLetterhead, { SHEET_KIND, SHEET_TITLE } from "@/components/print/PrintLetterhead";
+import { fetchPrintContacts } from "@/lib/letterhead";
+import { createClient } from "@/lib/supabase/server";
 import TripRouteMap from "@/components/routeMap/TripRouteMap";
 import { getLang } from "@/lib/i18n/server";
 import { tripPlaces } from "@/lib/placeLinks";
@@ -85,23 +88,26 @@ export default async function TripItineraryView({
       ? `${new Date(trip.start_date).toLocaleDateString(locale)} – ${new Date(trip.end_date).toLocaleDateString(locale)}`
       : null;
 
+  const contacts = await fetchPrintContacts(await createClient(), trip.owner_id);
   const brand = sanitizeHex(brandColor);
   const headerBackground = brand ? darkenForWhiteText(brand) : null;
 
   return (
-    <div data-theme={theme} className={`themed-page ${themeFontVariables} min-h-screen`}>
+    <div data-theme={theme} className={`themed-page ${themeFontVariables} min-h-screen print:min-h-0 print:!bg-white`}>
       {headerExtra}
+      <PrintLetterhead head={{ name: agencyName ?? "", logoUrl: logoUrl ?? null, logoShape: logoShape ?? "smussato", contacts }} lang={lang} />
+      {/* in stampa: sotto la carta intestata resta solo la foto, bassa, e il titolo va fuori in blu */}
       <header
-        className="theme-accent-bg relative flex min-h-[18rem] items-end overflow-hidden px-4 py-10 text-white"
+        className={`theme-accent-bg relative flex min-h-[18rem] items-end overflow-hidden px-4 py-10 text-white print:h-[45mm] print:min-h-0 print:rounded-lg print:p-0 ${trip.cover_image_url ? "" : "print:hidden"}`}
         style={headerBackground && !trip.cover_image_url ? { backgroundColor: headerBackground } : undefined}
       >
         {trip.cover_image_url && (
           <>
             <Image src={trip.cover_image_url} alt="" fill priority sizes="100vw" className="object-cover" />
-            <div className="absolute inset-0 bg-black/25" />
+            <div className="absolute inset-0 bg-black/25 print:hidden" />
           </>
         )}
-        <div className="relative mx-auto w-full max-w-3xl">
+        <div className="relative mx-auto w-full max-w-3xl print:hidden">
           {(logoUrl || agencyName) && (
             <div className="mb-3 flex items-center gap-2">
               {logoUrl && (
@@ -116,16 +122,23 @@ export default async function TripItineraryView({
           {trip.destination && <p className="mt-1 text-white/90">{trip.destination}</p>}
           {dateRange && <p className="mt-1 text-sm text-white/80">{dateRange}</p>}
         </div>
-        {brand && <div className="absolute inset-x-0 bottom-0 h-1.5" style={{ backgroundColor: brand }} aria-hidden />}
+        {brand && <div className="absolute inset-x-0 bottom-0 h-1.5 print:hidden" style={{ backgroundColor: brand }} aria-hidden />}
       </header>
 
-      <main className="mx-auto max-w-3xl px-4 py-10">
+      <div className="hidden pt-6 font-[family-name:var(--font-ui)] print:block">
+        <p className={SHEET_KIND}>{t("trip.sheetKind")}{dateRange ? ` · ${dateRange}` : ""}</p>
+        <p role="heading" aria-level={1} className={`mt-1 ${SHEET_TITLE}`}>{trip.title}</p>
+        {trip.destination && trip.destination.trim() !== trip.title.trim() && <p className="mt-1 text-sm text-[#4d5a6d]">{trip.destination}</p>}
+      </div>
+
+      <main className="mx-auto max-w-3xl px-4 py-10 print:max-w-none print:px-0 print:py-6">
         {showPdfButton && (
           <div className="mb-4 flex justify-end print:hidden">
             <PrintButton label={t("trip.savePdf")} />
           </div>
         )}
-        {contentTop}
+        {/* conto alla rovescia, documenti da scaricare…: servono sullo schermo, non sul foglio */}
+        {contentTop && <div className="print:hidden">{contentTop}</div>}
         {trip.itinerary_stage === "preliminare" && (
           <div className="mb-6 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800">
             <strong>{t("trip.preliminaryTitle")}</strong> {t("trip.preliminaryText")}
@@ -154,7 +167,7 @@ export default async function TripItineraryView({
             <h2 className="theme-heading-font mb-3 text-lg font-semibold">{t("trip.summary")}</h2>
             <div className="flex flex-col gap-3">
               {days.map((day, index) => (
-                <div key={day.id} className="theme-border border-t pt-3 first:border-t-0 first:pt-0">
+                <div key={day.id} className="theme-border break-inside-avoid border-t pt-3 first:border-t-0 first:pt-0">
                   <p className="theme-heading-font text-sm font-semibold">
                     <span className="capitalize">{dayDateLabel(day, index, locale, t)}</span>
                     {day.title && <span className="font-normal"> — {day.title}</span>}
@@ -182,7 +195,7 @@ export default async function TripItineraryView({
 
             return (
               <section key={day.id}>
-                <h2 className="theme-heading-font mb-3 text-lg font-semibold">
+                <h2 className="theme-heading-font mb-3 break-after-avoid text-lg font-semibold">
                   <span className="capitalize">{dateLabel}</span>
                   {day.title && <span className="font-normal"> — {day.title}</span>}
                 </h2>
@@ -221,7 +234,7 @@ export default async function TripItineraryView({
                       <li
                         key={activity.id}
                         style={{ borderLeftColor: meta.color }}
-                        className="theme-card overflow-hidden border-l-4 transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md"
+                        className="theme-card break-inside-avoid overflow-hidden border-l-4 transition-all duration-150 hover:-translate-y-0.5 hover:shadow-md"
                       >
                         <div
                           style={{ backgroundColor: meta.bg }}

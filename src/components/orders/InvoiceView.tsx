@@ -32,6 +32,7 @@ export default async function InvoiceView({
   status,
   docType = "TD01",
   linked = null,
+  titleTag: Title = "p",
 }: {
   doc: InvoiceDoc;
   number: string | null;
@@ -41,6 +42,7 @@ export default async function InvoiceView({
   status: string;
   docType?: string;
   linked?: { number: string | null; date: string | null } | null;
+  titleTag?: "p" | "h1"; // h1 dove la fattura è tutta la pagina
 }) {
   const { t, locale } = await getProTexts(INVOICES_TEXTS);
   const credit = docType === "TD04";
@@ -55,7 +57,7 @@ export default async function InvoiceView({
       )}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-2xl font-semibold text-gr-primary">{credit ? t("creditNote") : t("invoice")} {number ?? "—"}</p>
+          <Title className="text-2xl font-semibold text-gr-primary">{credit ? t("creditNote") : t("invoice")} {number ?? "—"}</Title>
           <p className="text-sm text-slate-600">{t("ofDate", { date: fmtDate(issueDate, undefined, locale) || "—" })}{!credit && dueDate ? t("dueOn", { date: fmtDate(dueDate, undefined, locale) }) : ""}</p>
           {credit && linked && <p className="text-sm font-medium text-slate-700">{t("adjustsInvoice", { n: linked.number ?? "", date: fmtDate(linked.date, undefined, locale) })}</p>}
         </div>

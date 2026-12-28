@@ -139,7 +139,7 @@ export default async function ClientTripPage({
         // Il pulsante di richiesta modifica serve solo finché l'itinerario è preliminare
         activityAction={stage === "preliminare" ? (activityId) => <ActivityChangeButton activityId={activityId} /> : undefined}
         headerExtra={
-          <div className="flex flex-col bg-white/90 backdrop-blur">
+          <div className="flex flex-col bg-white/90 backdrop-blur print:hidden">
             <div className="px-4 py-2">
               <Link
                 href="/client"

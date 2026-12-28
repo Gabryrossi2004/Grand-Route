@@ -36,7 +36,7 @@ export default function CountrySheetView({
   return (
     <>
     <SafetyWarning rows={practical} />
-    <div className="grid gap-6 p-5 sm:p-6 lg:grid-cols-[340px_minmax(0,1fr)]">
+    <div className="grid gap-6 p-5 sm:p-6 print:px-0 lg:grid-cols-[340px_minmax(0,1fr)]">
       {/* scheda tecnica */}
       <section className="flex flex-col gap-5">
         <div className="rounded-2xl border border-gr-line bg-white p-4">

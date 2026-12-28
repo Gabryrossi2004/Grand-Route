@@ -377,6 +377,7 @@ export const entries = {
   },
   "zefiro.err.contact": { it: "Non è stato possibile contattare Zefiro. Riprova tra poco.", en: "Zefiro could not be reached. Please try again shortly." },
   "zefiro.err.session": { it: "Sessione scaduta: accedi di nuovo.", en: "Your session has expired: please log in again." },
+  "trip.sheetKind": { it: "Itinerario di viaggio", en: "Travel itinerary" },
   "trip.savePdf": { it: "Salva in PDF", en: "Save as PDF" },
   "chat.err.generic": { it: "Non è stato possibile inviare. Riprova tra poco.", en: "We couldn't send this. Please try again shortly." },
   "chat.err.dbMissing": {

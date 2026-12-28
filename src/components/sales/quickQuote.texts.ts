@@ -58,6 +58,20 @@ export const QUICK_TEXTS = defineTexts({
   print: { it: "Stampa", en: "Print" },
   printInternal: { it: "Preventivo rapido, uso interno", en: "Quick quote, internal use" },
   printEach: { it: "{n} × netto {net}, lordo {gross}", en: "{n} × net {net}, gross {gross}" },
+  printClient: { it: "Preventivo", en: "Quote" },
+  printEachClient: { it: "{n} × {gross}", en: "{n} × {gross}" },
+  hideHelp: {
+    it: "Per il cliente: «Nascondi commissione» lascia solo voce, quantità e prezzo, sullo schermo e in stampa. Spariscono anche il netto, perché dalla differenza si capirebbe la commissione, e le note, che puoi rimettere.",
+    en: "For clients: “Hide commission” leaves only item, quantity and price, on screen and in print. The net goes too, because the difference would give the commission away, and so do the notes, which you can put back.",
+  },
+  hideCommission: { it: "Nascondi commissione", en: "Hide commission" },
+  // da qui in poi lo schermo può essere girato verso il cliente: nessuna parola su netto e commissione
+  fullView: { it: "Torna alla vista completa", en: "Back to the full view" },
+  hiddenHint: { it: "Vista per il cliente: voce, quantità e prezzo, anche in stampa.", en: "Client view: item, quantity and price, in print too." },
+  showNotes: { it: "Mostra anche le note", en: "Show the notes too" },
+  price: { it: "Prezzo", en: "Price" },
+  priceN: { it: "Prezzo della voce {n}", en: "Price for item {n}" },
+  lineTotalClient: { it: "Per {n}: {gross}", en: "For {n}: {gross}" },
   toTrip: { it: "Trasforma in viaggio", en: "Turn into a trip" },
   confirmDelete: { it: "Eliminare questo preventivo rapido? Non si può recuperare.", en: "Delete this quick quote? It can’t be recovered." },
 });
