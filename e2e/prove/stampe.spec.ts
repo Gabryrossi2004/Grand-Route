@@ -7,14 +7,15 @@ test.describe("seconda agenzia", () => {
   test.use({ storageState: statoDi("agenzia2") });
 
   test("i contatti scritti in Impostazioni escono sulla stampa, la commissione si nasconde", async ({ page }) => {
+    const via = `Corso di Prova ${Date.now() % 1e6}, Torino`;
     await page.goto("/dashboard/settings");
     const contatti = page.getByLabel("Contatti (massimo 4 righe)");
     await expect(async () => {
-      await contatti.fill("Corso di Prova 7, Torino\n\n  011   000 0000  \nuno\ndue\ntre");
+      await contatti.fill(`${via}\n\n  011   000 0000  \nuno\ndue\ntre`);
       await expect(page.locator("#carta-intestata [data-letterhead]")).toContainText("011 000 0000"); // l'esempio segue mentre si scrive
     }).toPass();
     await salvando(page, () => page.getByRole("button", { name: "Salva i contatti" }).click());
-    await expect(contatti).toHaveValue("Corso di Prova 7, Torino\n011 000 0000\nuno\ndue"); // niente righe vuote, al massimo quattro
+    await expect(contatti).toHaveValue(`${via}\n011 000 0000\nuno\ndue`); // niente righe vuote, al massimo quattro
 
     await page.goto("/dashboard/preventivi/rapidi");
     await page.getByRole("button", { name: "Nuovo preventivo rapido" }).click();
@@ -28,7 +29,7 @@ test.describe("seconda agenzia", () => {
 
     await page.emulateMedia({ media: "print" });
     await expect(carta(page)).toHaveCount(1);
-    await expect(carta(page)).toContainText("Corso di Prova 7, Torino");
+    await expect(carta(page)).toContainText(via);
     await expect(carta(page).locator("svg")).toBeVisible(); // senza logo, la mongolfiera
     const foglio = page.locator("#quick-quote-print");
     await expect(foglio).toContainText("240,00");
@@ -89,6 +90,9 @@ test("la scheda di una regione si stampa da sola, senza ripetersi su ogni foglio
   await page.goto("/dashboard/mappamondo");
   await page.getByRole("button", { name: /Italia, regione per regione/ }).click();
   const scheda = page.getByRole("dialog");
+  await expect(scheda).toBeVisible();
+  // dietro la finestra il mappamondo 3D continua a disegnarsi: su un computer senza scheda grafica occupa tutto e il clic non arriva
+  await page.evaluate(() => void (window.requestAnimationFrame = () => 0));
   await scheda.getByRole("button", { name: /^Toscana/ }).click();
   await expect(scheda.getByRole("heading", { name: "Toscana" })).toBeVisible();
   await page.emulateMedia({ media: "print" });
