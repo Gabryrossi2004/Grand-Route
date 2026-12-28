@@ -9,12 +9,13 @@
 export type PageKey =
   | "home" | "trips" | "newTrip" | "ops" | "messages" | "mail" | "clients" | "newClient" | "suppliers" | "orders"
   | "atlas" | "library" | "partners" | "board" | "settings" | "look" | "team" | "departments" | "discount"
-  | "invite" | "guide" | "security" | "questions" | "calendar" | "stats" | "changeLog" | "quotes";
+  | "invite" | "guide" | "security" | "questions" | "calendar" | "stats" | "changeLog" | "quotes" | "quickQuotes";
 
 export const PAGES: { key: PageKey; href: string; aliases: string[] }[] = [
   { key: "home", href: "/dashboard", aliases: ["home", "pagina iniziale", "inizio", "dashboard", "start"] },
   { key: "trips", href: "/dashboard/trips", aliases: ["viaggi", "i miei viaggi", "elenco viaggi", "trips", "my trips", "all trips"] },
   { key: "quotes", href: "/dashboard/preventivi", aliases: ["preventivi", "i miei preventivi", "elenco preventivi", "vendite", "fasi di vendita", "quotes", "my quotes", "sales", "pipeline"] },
+  { key: "quickQuotes", href: "/dashboard/preventivi/rapidi", aliases: ["preventivo rapido", "preventivi rapidi", "nuovo preventivo rapido", "preventivo veloce", "quick quote", "quick quotes", "new quick quote"] },
   { key: "newTrip", href: "/dashboard/trips/new", aliases: ["nuovo viaggio", "crea viaggio", "creare viaggio", "new trip", "create trip", "create a trip"] },
   { key: "ops", href: "/dashboard/operativo", aliases: ["operativo", "operazioni", "operations", "ops"] },
   { key: "messages", href: "/dashboard/messages", aliases: ["messaggi", "messaggi clienti", "messages", "client messages"] },

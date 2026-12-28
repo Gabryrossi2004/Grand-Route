@@ -3,6 +3,10 @@ import { getProLang } from "./server";
 // Messaggi d'errore delle azioni del gestionale: il testo italiano è la chiave, qui c'è l'inglese.
 // serverErr("…") restituisce il messaggio nella lingua del gestionale scelta dall'utente.
 const EN: Record<string, string> = {
+  // Preventivo rapido
+  "Questo preventivo è stato cambiato o eliminato da un'altra parte (un collega o un'altra scheda). Ricarica la pagina per vedere la versione aggiornata.":
+    "This quote was changed or deleted somewhere else (a colleague or another tab). Reload the page to see the latest version.",
+  "Il preventivo rapido non è ancora attivo: serve l'aggiornamento del database (migrazione 0113).": "Quick quotes aren’t active yet: the database needs updating (migration 0113).",
   "Per cambiare la fase a mano serve l'aggiornamento del database (migrazione 0108).": "To change the stage by hand the database needs updating (migration 0108).",
   // Area clienti
   "Non è stato possibile inviare la richiesta: riprova più tardi o scrivi alla tua agenzia.": "We couldn’t send your request: try again later or write to your agency.",

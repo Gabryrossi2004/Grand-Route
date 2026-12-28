@@ -12,6 +12,7 @@ export const VIAGGIO = "71717171-0000-0000-0000-000000000001"; // Giappone, dell
 export const VIAGGIO_ALTRUI = "71717171-0000-0000-0000-000000000002"; // Perù, dell'altra agenzia
 export const VIAGGIO_VIAGGIATORE = "71717171-0000-0000-0000-000000000009"; // Weekend a Lisbona
 export const PREVENTIVO = "71717171-0000-0000-0000-000000000004"; // Isole greche, dell'agenzia «Viaggi Alfa» per Mario Rossi
+export const PREVENTIVO_RAPIDO = "71717171-0000-4000-8000-000000000113"; // Weekend a Parigi, tabella interna dell'agenzia «Viaggi Alfa»
 export const CLIENTE = "c1c1c1c1-0000-0000-0000-000000000001"; // Mario Rossi
 export const CLIENTE_ALTRUI = "c1c1c1c1-0000-0000-0000-000000000002"; // Anna Bianchi, dell'altra agenzia
 

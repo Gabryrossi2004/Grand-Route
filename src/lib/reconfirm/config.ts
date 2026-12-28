@@ -1,7 +1,7 @@
 // Riconferme inviate dal sito, con la risposta che torna qui. Si accende solo quando su Vercel ci sono tutte le impostazioni
 // (docs/RISPOSTE-FORNITORI.md); senza, il pulsante «Email» apre il programma di posta come sempre.
 
-/** Dominio che riceve le risposte, es. risposte.grandroute.it. */
+/** Dominio che riceve le risposte, es. mail.grandroute.it. */
 export function replyDomain(): string | null {
   const domain = (process.env.RECONFIRM_REPLY_DOMAIN ?? "").trim().toLowerCase();
   const ready = domain && process.env.RESEND_API_KEY && process.env.RESEND_WEBHOOK_SECRET && process.env.CRON_SECRET;
