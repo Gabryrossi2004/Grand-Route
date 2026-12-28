@@ -234,16 +234,30 @@ export const sections: Section[] = [
       },
       {
         id: "informazioni",
-        title: "Informazioni, prezzo e stile grafico",
+        title: "Informazioni e stile grafico",
         body: (
           <>
             Nella sezione &quot;Informazioni viaggio&quot; completi destinazione e date (se non l&apos;hai già
-            fatto), scegli come mostrare il prezzo al cliente (nessun prezzo, un totale, oppure costo + servizio
-            di organizzazione separati) e, aprendo &quot;Personalizza interfaccia viaggio&quot;, scegli uno dei
-            10 stili grafici per la pagina che vedrà il cliente.
+            fatto) e, aprendo &quot;Personalizza interfaccia viaggio&quot;, scegli uno dei 10 stili grafici per la pagina
+            che vedrà il cliente.
           </>
         ),
-        images: [{ src: "/guide/06-informazioni-viaggio.png", caption: "Informazioni viaggio, prezzo e scelta del tema grafico." }],
+      },
+      {
+        id: "budget-totale",
+        title: "Budget del cliente e totale della pratica",
+        body: (
+          <>
+            Nella scheda del viaggio apri <strong>Budget e totale</strong>. Scrivi il <strong>budget del cliente</strong>, in tutto
+            o a persona, e il conto della pratica: bastano due numeri fra <strong>netto</strong> (quanto costa a te),{" "}
+            <strong>commissione in percentuale</strong> (sul lordo) e <strong>lordo</strong> (il totale per il cliente), il terzo si
+            calcola da solo. Se il totale supera il budget lo vedi subito in rosso. Se hai già scritto i costi in Servizi e
+            fornitori, li copi con <strong>Usa queste cifre</strong>. Poi scegli <strong>cosa vede il cliente</strong>: nessun
+            prezzo, solo il totale, oppure costo e commissione separati. Il budget non lo vede mai; le cifre restano salvate anche se
+            scegli di non mostrare nessun prezzo. Le puoi cambiare quando vuoi. Il totale e il budget compaiono anche nella pagina
+            Preventivi e puoi chiederli a Zefiro: «qual è il budget di Giappone?».
+          </>
+        ),
       },
     ],
   },

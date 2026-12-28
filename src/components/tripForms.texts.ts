@@ -1,19 +1,8 @@
 import { defineTexts } from "@/lib/i18n/texts";
 
-// Testi dei moduli della scheda viaggio (prezzo, colore del titolo, tariffa e termini, emergenza, note di Zefiro,
+// Testi dei moduli della scheda viaggio (colore del titolo, tariffa e termini, emergenza, note di Zefiro,
 // Zefiro per il cliente, chi segue il viaggio, cronologia, libreria, copertina, menu di Zefiro). Inglese: docs/i18n/GLOSSARIO-EN.md
 export const TRIP_FORMS_TEXTS = defineTexts({
-  // TripPriceFields
-  priceMode: { it: "Come mostrare il prezzo al cliente", en: "How to show the price to the client" },
-  priceNone: { it: "Senza costi (non mostrare nessun prezzo)", en: "No prices (don't show any price)" },
-  priceGross: { it: "Prezzo lordo (un unico totale)", en: "Gross price (a single total)" },
-  priceCommission: {
-    it: "Con commissioni esposte (costo + commissione separati)",
-    en: "Commission shown (cost and commission listed separately)",
-  },
-  priceTotal: { it: "Prezzo totale (€)", en: "Total price (€)" },
-  priceNet: { it: "Costo netto (€)", en: "Net cost (€)" },
-  priceYourCommission: { it: "Tua commissione (€)", en: "Your commission (€)" },
   // TitleColorField
   titleColour: { it: "Colore del titolo", en: "Title colour" },
   titleColourIntro: {

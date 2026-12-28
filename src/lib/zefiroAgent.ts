@@ -3,7 +3,9 @@ import Anthropic from "@anthropic-ai/sdk";
 import { aiLanguageNote } from "@/lib/aiLanguage";
 import { recordAiCost, reserveAiCall } from "@/lib/aiQuota";
 import { countryNameIn } from "@/lib/geo/countryCodes";
-import { formatEuro, getDisplayPrice } from "@/lib/price";
+import { formatEuro } from "@/lib/price";
+import { budgetTotal, tripTotal } from "@/lib/tripMoney";
+import { agencyMoney, tripMoney } from "@/lib/tripMoneyData";
 import type { Trip } from "@/lib/types";
 import type { QueryCtx } from "@/lib/zefiroQueries";
 import type { ListRow } from "@/lib/zefiroTypes";
@@ -144,10 +146,11 @@ export async function askZefiroAgent(ctx: QueryCtx, question: string, today: str
         const names = await clientsById(rows.map((r) => r.client_id));
         const words = str(input.text).toLowerCase().split(/\s+/).filter(Boolean);
         if (words.length) rows = rows.filter((r) => words.every((w) => `${r.title} ${r.destination ?? ""} ${names.get(r.client_id ?? "") ?? ""}`.toLowerCase().includes(w)));
-        if (input.no_price) rows = rows.filter((r) => !getDisplayPrice(r));
+        const money = await agencyMoney(supabase, companyId);
+        if (input.no_price) rows = rows.filter((r) => tripTotal(r, money.get(r.id)) === null);
         return rows.slice(0, cap(input.limit)).map((r) => {
           remember({ type: "trip", id: r.id, label: r.title, sub: [names.get(r.client_id ?? ""), r.start_date].filter(Boolean).join(" · ") });
-          return { id: r.id, title: r.title, destination: r.destination, client: names.get(r.client_id ?? "") ?? null, client_id: r.client_id, start: r.start_date, end: r.end_date, price_eur: getDisplayPrice(r)?.total ?? null, published: r.is_published, approval: r.approval_status };
+          return { id: r.id, title: r.title, destination: r.destination, client: names.get(r.client_id ?? "") ?? null, client_id: r.client_id, start: r.start_date, end: r.end_date, price_eur: tripTotal(r, money.get(r.id)), client_budget_eur: budgetTotal(money.get(r.id)), published: r.is_published, approval: r.approval_status };
         });
       }
       case "get_trip": {
@@ -155,14 +158,15 @@ export async function askZefiroAgent(ctx: QueryCtx, question: string, today: str
         const { data } = await supabase.from("trips").select("*").eq("id", id).eq("owner_id", companyId).maybeSingle();
         const trip = data as Trip | null;
         if (!trip) return { error: "viaggio non trovato" };
-        const [names, { data: days }] = await Promise.all([
+        const [names, { data: days }, money] = await Promise.all([
           clientsById([trip.client_id]),
           supabase.from("trip_days").select("day_order, day_date, title, activities(title, start_time, activity_type, location)").eq("trip_id", id).order("day_order", { ascending: true }),
+          tripMoney(supabase, id),
         ]);
         remember({ type: "trip", id, label: trip.title, sub: trip.start_date ?? undefined });
         return {
           id, title: trip.title, destination: trip.destination, client: names.get(trip.client_id ?? "") ?? null, start: trip.start_date, end: trip.end_date,
-          price_eur: getDisplayPrice(trip)?.total ?? null, published: trip.is_published, approval: trip.approval_status,
+          price_eur: tripTotal(trip, money), client_budget_eur: budgetTotal(money), published: trip.is_published, approval: trip.approval_status,
           days: ((days as { day_order: number; day_date: string | null; title: string | null; activities: { title: string; start_time: string | null; activity_type: string; location: string | null }[] }[]) ?? []).map((d, i) => ({
             n: i + 1, date: d.day_date, weekday: d.day_date ? ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"][new Date(`${d.day_date}T12:00:00Z`).getUTCDay()] : null, title: d.title, activities: (d.activities ?? []).slice(0, 15).map((a) => ({ title: a.title, time: a.start_time?.slice(0, 5) ?? null, type: a.activity_type, place: a.location })),
           })),

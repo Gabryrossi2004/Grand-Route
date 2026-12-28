@@ -50,7 +50,7 @@ export type Period = "today" | "tomorrow" | "week" | "month" | "nextMonth" | "up
 export type QueryKey =
   | "departures" | "tripsDraft" | "tripsNoPrice" | "tripsPending" | "tripsChanges" | "tripFact" | "tripActs"
   | "birthdays" | "docExpiry" | "ops" | "opsToConfirm" | "servicesToBook" | "payments" | "unreadMessages" | "quotes";
-export type TripFactField = "start" | "end" | "duration" | "price" | "assigned" | "code";
+export type TripFactField = "start" | "end" | "duration" | "price" | "budget" | "assigned" | "code";
 /** Quali preventivi: una fase, tutti quelli aperti, o quelli fermi da richiamare. */
 export type QuotesAsk = "da_inviare" | "inviato" | "trattativa" | "vinto" | "perso" | "aperti" | "richiamare";
 export type ActKind = "volo" | "alloggio" | "transfer" | "treno" | "traghetto" | "crociera" | "ristorante";
@@ -438,6 +438,10 @@ export function parseCommand(text: string): Intent {
   if (hasPhrase(n, "quanti giorni", "quanto dura", "durata", "how long", "how many days", "duration") && !has(tokens, "clienti")) return { kind: "query", q: "tripFact", field: "duration", period: null, tripQuery: core };
   if (hasPhrase(n, "chi segue", "chi si occupa", "chi gestisce", "responsabile", "who follows", "who is handling", "assigned to", "who handles")) return { kind: "query", q: "tripFact", field: "assigned", period: null, tripQuery: core };
   if (hasPhrase(n, "senza prezzo", "without price", "no price", "prezzo mancante", "senza tariffa")) return { kind: "query", q: "tripsNoPrice", period: null, tripQuery: "" };
+  if (has(tokens, "budget") && !has(tokens, "zefiro", "ai")) {
+    const tripQuery = base((t) => t === "budget");
+    if (tripQuery) return { kind: "query", q: "tripFact", field: "budget", period: null, tripQuery };
+  }
   if (hasPhrase(n, "quanto costa", "qual e il prezzo", "prezzo del", "prezzo di", "how much", "price of", "cost of") && core) return { kind: "query", q: "tripFact", field: "price", period: null, tripQuery: core };
   if (has(tokens, "bozza", "bozze", "draft", "drafts", "unpublished") || hasPhrase(n, "non pubblicati", "non pubblicato", "not published")) return { kind: "query", q: "tripsDraft", period: null, tripQuery: "" };
   if (hasPhrase(n, "in attesa", "da approvare", "waiting for approval", "awaiting approval", "pending approval", "da far approvare")) return { kind: "query", q: "tripsPending", period: null, tripQuery: "" };

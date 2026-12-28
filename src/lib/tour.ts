@@ -196,7 +196,8 @@ export const agencyTourSteps = (name?: string): TourStep[] => [
     title: "Le sezioni del viaggio",
     text: "Queste sezioni si aprono con un clic e completano il viaggio.",
     points: [
-      "Informazioni viaggio: date, come mostrare il prezzo (nessuno, un totale, o costo + servizio) e uno dei 10 stili grafici.",
+      "Informazioni viaggio: date e uno dei 10 stili grafici.",
+      "Budget e totale: il budget del cliente, il netto e il lordo della pratica, e cosa vede il cliente (nessun prezzo, il totale, o costo e commissione).",
       "Chat con il cliente: i suoi messaggi su questo viaggio.",
       "Tariffa & Termini: cosa include e non include la quota; i termini arrivano dalle Impostazioni.",
       "Emergenza: il tasto SOS con il tuo numero, nell'area del cliente. Promemoria: le cose da fare, che ritrovi in Home.",

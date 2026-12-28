@@ -2,7 +2,9 @@ import { agencyClients, agencyTrips } from "@/lib/fetchAll";
 import type { createClient } from "@/lib/supabase/server";
 import { decryptField } from "@/lib/encryption";
 import { romeToday } from "@/lib/destinationInfo";
-import { formatEuro, getDisplayPrice } from "@/lib/price";
+import { formatEuro } from "@/lib/price";
+import { budgetLeft, budgetTotal, tripTotal } from "@/lib/tripMoney";
+import { agencyMoney, tripMoney } from "@/lib/tripMoneyData";
 import { getTeamPeople } from "@/lib/team";
 import type { Trip } from "@/lib/types";
 import { closedLastYear, sortQuotes, STALE_DAYS, type Quote } from "@/lib/salesPhase";
@@ -164,8 +166,19 @@ async function tripFact(ctx: QueryCtx, intent: Extract<Intent, { kind: "query" }
       break;
     }
     case "price": {
-      const price = getDisplayPrice(trip);
-      text = price ? ctx.t("factPrice", { trip: name, price: formatEuro(price.total, ctx.locale) }) : ctx.t("factNoPrice", { trip: name });
+      const total = tripTotal(trip, await tripMoney(ctx.supabase, trip.id));
+      text = total !== null ? ctx.t("factPrice", { trip: name, price: formatEuro(total, ctx.locale) }) : ctx.t("factNoPrice", { trip: name });
+      break;
+    }
+    case "budget": {
+      const money = await tripMoney(ctx.supabase, trip.id);
+      const budget = budgetTotal(money);
+      const total = tripTotal(trip, money);
+      const left = budgetLeft(budget, total);
+      const euro = (v: number) => formatEuro(v, ctx.locale);
+      if (budget === null) text = ctx.t("factNoBudget", { trip: name });
+      else if (left === null || total === null) text = ctx.t("factBudget", { trip: name, budget: euro(budget) });
+      else text = ctx.t(left < 0 ? "factBudgetOver" : "factBudgetLeft", { trip: name, budget: euro(budget), total: euro(total), diff: euro(Math.abs(left)) });
       break;
     }
     case "assigned": {
@@ -180,11 +193,10 @@ async function tripFact(ctx: QueryCtx, intent: Extract<Intent, { kind: "query" }
   return { kind: "answer", text, href: tripHref(trip.id) };
 }
 
-async function tripList(ctx: QueryCtx, title: string, filter: (q: ReturnType<Sb["from"]>) => unknown, today: string): Promise<CommandResult> {
-  void today;
+async function tripList(ctx: QueryCtx, title: string, filter: (q: ReturnType<Sb["from"]>) => unknown, keep?: (row: TripRow) => boolean): Promise<CommandResult> {
   const base = ctx.supabase.from("trips").select("*").eq("owner_id", ctx.companyId);
   const { data } = (await (filter(base as never) as PromiseLike<{ data: TripRow[] | null }>)) as { data: TripRow[] | null };
-  const rows = data ?? [];
+  const rows = keep ? (data ?? []).filter(keep) : (data ?? []);
   const names = await clientNames(ctx, rows.map((r) => r.client_id));
   const out: ListRow[] = rows.slice(0, MAX_ROWS).map((r) => ({
     label: r.title,
@@ -309,16 +321,18 @@ export async function runQuery(ctx: QueryCtx, intent: Extract<Intent, { kind: "q
     case "departures": {
       const period = intent.period ?? "upcoming";
       const [from, to] = periodRange(period, today);
-      return tripList(ctx, t("tDepartures", { when: periodLabel(period, t) }), (q) => (q as never as { gte: (c: string, v: string) => { lte: (c: string, v: string) => { order: (c: string, o: object) => { limit: (n: number) => unknown } } } }).gte("start_date", from).lte("start_date", to).order("start_date", { ascending: true }).limit(60), today);
+      return tripList(ctx, t("tDepartures", { when: periodLabel(period, t) }), (q) => (q as never as { gte: (c: string, v: string) => { lte: (c: string, v: string) => { order: (c: string, o: object) => { limit: (n: number) => unknown } } } }).gte("start_date", from).lte("start_date", to).order("start_date", { ascending: true }).limit(60));
     }
     case "tripsDraft":
-      return tripList(ctx, t("tDraft"), (q) => (q as never as { eq: (c: string, v: boolean) => { order: (c: string, o: object) => { limit: (n: number) => unknown } } }).eq("is_published", false).order("created_at", { ascending: false }).limit(60), today);
-    case "tripsNoPrice":
-      return tripList(ctx, t("tNoPrice"), (q) => (q as never as { or: (f: string) => { order: (c: string, o: object) => { limit: (n: number) => unknown } } }).or(`start_date.gte.${today},start_date.is.null`).order("start_date", { ascending: true }).limit(200), today).then((r) => r);
+      return tripList(ctx, t("tDraft"), (q) => (q as never as { eq: (c: string, v: boolean) => { order: (c: string, o: object) => { limit: (n: number) => unknown } } }).eq("is_published", false).order("created_at", { ascending: false }).limit(60));
+    case "tripsNoPrice": {
+      const money = await agencyMoney(ctx.supabase, ctx.companyId);
+      return tripList(ctx, t("tNoPrice"), (q) => (q as never as { or: (f: string) => { order: (c: string, o: object) => { limit: (n: number) => unknown } } }).or(`start_date.gte.${today},start_date.is.null`).order("start_date", { ascending: true }).limit(200), (r) => tripTotal(r, money.get(r.id)) === null);
+    }
     case "tripsPending":
-      return tripList(ctx, t("tPending"), (q) => (q as never as { eq: (c: string, v: string) => { order: (c: string, o: object) => { limit: (n: number) => unknown } } }).eq("approval_status", "pending").order("start_date", { ascending: true }).limit(60), today);
+      return tripList(ctx, t("tPending"), (q) => (q as never as { eq: (c: string, v: string) => { order: (c: string, o: object) => { limit: (n: number) => unknown } } }).eq("approval_status", "pending").order("start_date", { ascending: true }).limit(60));
     case "tripsChanges":
-      return tripList(ctx, t("tChanges"), (q) => (q as never as { eq: (c: string, v: string) => { order: (c: string, o: object) => { limit: (n: number) => unknown } } }).eq("approval_status", "changes_requested").order("start_date", { ascending: true }).limit(60), today);
+      return tripList(ctx, t("tChanges"), (q) => (q as never as { eq: (c: string, v: string) => { order: (c: string, o: object) => { limit: (n: number) => unknown } } }).eq("approval_status", "changes_requested").order("start_date", { ascending: true }).limit(60));
     case "quotes":
       return quotesList(ctx, intent.quotes ?? "aperti", today);
     case "birthdays":

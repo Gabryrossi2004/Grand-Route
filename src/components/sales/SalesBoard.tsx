@@ -253,6 +253,9 @@ function QuoteCard({ quote: q, team }: { quote: Quote; team: { names: Record<str
         {q.start ? dates(q.start, q.end, locale) : t("noDates")}
         {q.variants > 1 && ` · ${t("variants", { n: q.variants })}`}
       </p>
+      {q.budget !== null && (
+        <p className={`text-xs ${q.price !== null && q.price > q.budget ? "font-medium text-red-700" : "text-slate-500"}`}>{t(q.price !== null && q.price > q.budget ? "overBudget" : "budget", { amount: euro(q.budget, locale) })}</p>
+      )}
       {assignee && <p className="text-xs text-slate-500">{t("followedBy", { name: assignee })}</p>}
       <p className="mt-2 text-xs text-slate-600">
         {q.stale && <strong className="font-semibold text-amber-800">{t("callBack")} · </strong>}

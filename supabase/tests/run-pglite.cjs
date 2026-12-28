@@ -170,6 +170,10 @@ async function runFile(db, f) {
     console.log("== Preventivo rapido (0113)");
     await runFile(neu, "quick_quotes_checks.sql");
   }
+  if (fs.readdirSync(MIG).some((f) => f.startsWith("0114"))) {
+    console.log("== Budget del cliente e totale della pratica (0114)");
+    await runFile(neu, "trip_money_checks.sql");
+  }
   console.log(fails ? `${fails} controlli NON superati.` : "Fatto: tutti i test superati.");
   process.exit(fails ? 1 : 0);
 })();

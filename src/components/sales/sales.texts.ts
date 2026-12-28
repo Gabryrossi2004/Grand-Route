@@ -47,6 +47,8 @@ export const SALES_TEXTS = defineTexts({
   // scheda
   noClient: { it: "Senza cliente", en: "No client" },
   noDates: { it: "Date da definire", en: "Dates to be confirmed" },
+  budget: { it: "Budget {amount}", en: "Budget {amount}" },
+  overBudget: { it: "Budget {amount}, superato", en: "Budget {amount}, exceeded" },
   noPrice: { it: "senza prezzo", en: "no price" },
   variants: { it: "{n} varianti", en: "{n} variants" },
   followedBy: { it: "Lo segue: {name}", en: "Handled by: {name}" },

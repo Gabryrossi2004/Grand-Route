@@ -20,6 +20,7 @@ import {
 import { generateItineraryFromDraft } from "@/lib/itineraryAi";
 import { draftFilesFrom, readDraftFiles } from "@/lib/draftFiles";
 import { companyIdOf } from "@/lib/team";
+import { copyTripMoney } from "@/lib/tripMoneyData";
 import { purgeStorageTrash, tripFilePaths } from "@/lib/storageCleanup";
 import type {
   Activity,
@@ -207,10 +208,6 @@ export async function updateTripInfo(tripId: string, formData: FormData): Promis
   const destination = String(formData.get("destination") ?? "").trim() || null;
   const startDate = String(formData.get("start_date") ?? "") || null;
   const endDate = String(formData.get("end_date") ?? "") || null;
-  const priceMode = String(formData.get("price_mode") ?? "nessuno");
-  const priceAmount = formData.get("price_amount") ? Number(formData.get("price_amount")) : null;
-  const priceNet = formData.get("price_net") ? Number(formData.get("price_net")) : null;
-  const priceCommission = formData.get("price_commission") ? Number(formData.get("price_commission")) : null;
   const titleColor = String(formData.get("title_color") ?? "").trim() || null;
 
   if (!title) return { error: await serverErr("Il titolo non può essere vuoto.") };
@@ -222,10 +219,6 @@ export async function updateTripInfo(tripId: string, formData: FormData): Promis
       destination,
       start_date: startDate,
       end_date: endDate,
-      price_mode: priceMode,
-      price_amount: priceMode === "lordo" ? priceAmount : null,
-      price_net: priceMode === "commissioni" ? priceNet : null,
-      price_commission: priceMode === "commissioni" ? priceCommission : null,
       title_color: titleColor,
     })
     .eq("id", tripId)
@@ -1092,6 +1085,7 @@ export async function duplicateTripAsVariant(tripId: string) {
     .single();
 
   if (!newTrip) return;
+  await copyTripMoney(supabase, companyId, tripId, newTrip.id, "budget");
 
   const { data: days } = await supabase
     .from("trip_days")
