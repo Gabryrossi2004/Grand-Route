@@ -10,6 +10,7 @@ import { localeFor, type Lang } from "@/lib/i18n";
 import { makeT, type TFn } from "@/lib/i18n/texts";
 import type { Activity, Trip, TripDay, TripPayment } from "@/lib/types";
 import { answerAboutPlace, seasonOfPlace } from "@/lib/zefiroGuide";
+import { eventsAnswer } from "@/lib/travelEvents";
 import { normalize, similarity } from "@/lib/zefiroText";
 import { jetLagAnswer, timeAnswer, tripPlaceTexts } from "@/lib/timeZones";
 import { ZEFIRO_TRIP_TEXTS } from "@/lib/zefiroTrip.texts";
@@ -273,6 +274,7 @@ const COUNTRY_INTENTS: CountryIntent[] = [
   { id: "sicurezza", topic: "paese", test: /\b(e sicur[oa]|sono sicur[ei]|sicurezza|pericolos|truff|furt[io]|rubare|rubano|borsegg|scipp|zone da evitare|is it safe|safety|dangerous|scams?|theft|pickpocket)/ },
   { id: "emergenze", topic: "paese", test: /\b(emergenz|ambulanza|polizia|pronto soccorso|vigili del fuoco|emergency|ambulance|police)/ },
   { id: "internet", topic: "paese", test: /\b(internet|wi ?fi|sim\b|esim|e sim|roaming|connession|telefonare|chiamare in italia|dati mobili|giga\b|mobile data|data plan)/, skip: /\b(password|hotel|albergo|camera)\b/ },
+  { id: "eventi", topic: "consigli", test: /\b(eventi|evento|manifestazioni|festival|sagre|feste (popolari|tradizionali|locali|di paese)|events?|festivals?)\b/, skip: /\b(in the event|in caso|biglietti|tickets?)\b/ },
   { id: "acquisti", topic: "consigli", test: /\b(souvenir|shopping|comprare|acquist|contratta|regal[io]\b|da portare a casa|haggl|bargain|gifts?\b|what to buy)/ },
   { id: "orari", topic: "consigli", test: /\b(orari(o)? (dei |di |del |delle )?(negozi|pasti|ristoranti|musei|apertura)|a che ora (si )?(mangia|cena|pranza|apron|chiud)|negozi (sono )?(apert|chius)|quando (apron|chiud)ono|opening hours|shops open|what time do (people|shops|restaurants))/ },
   { id: "bambini", topic: "consigli", test: /\b(bambin|bimb|figli\b|figli[oa]\b|neonat|passeggin|kids?\b|children|toddler|stroller|pushchair)/ },
@@ -363,8 +365,8 @@ export function withSafetyWarning(answer: string, codes: string[], lang: "it" | 
   return [...warnings, update, answer].join("\n\n");
 }
 
-/** Per le domande sull'orario: le date del viaggio e i posti che tocca (nei paesi con più fusi) */
-type TimeContext = { now?: Date; dates?: string[]; texts?: string };
+/** Per le domande su orario ed eventi: le date del viaggio e i posti che tocca */
+type TimeContext = { now?: Date; dates?: string[]; texts?: string; days?: DayWithActivities[] };
 
 export function answerFromCountries(question: string, codes: string[], topics?: ZefiroTopicId[], lang: "it" | "en" = "it", time: TimeContext = {}): string | null {
   const q = normalize(question);
@@ -387,6 +389,7 @@ export function answerFromCountries(question: string, codes: string[], topics?: 
     }
   }
   const answers = intents.map((intent) => {
+    if (intent.id === "eventi") return eventsAnswer(question, codes.slice(0, 3), lang, time);
     if (intent.id === "jetlag") return jetLagAnswer(question, codes.slice(0, 3), lang, time);
     if (intent.id === "fuso") {
       // «Che ore sono in Italia?» chiesto da chi è in viaggio
@@ -448,6 +451,7 @@ export function localAnswer(
     now: ctx.now,
     dates: ctx.days.flatMap((d) => (d.day_date ? [d.day_date] : [])),
     texts: tripPlaceTexts(ctx.days),
+    days: ctx.days,
   });
   if (fromCountry) return { answer: fromCountry, source: "paese" };
   const remembered = bestMatch(question, ctx.memory, 0.75);

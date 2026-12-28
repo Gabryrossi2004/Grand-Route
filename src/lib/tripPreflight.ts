@@ -6,6 +6,7 @@ import { countryBestPeriod } from "@/lib/tripSeason";
 import { holidaysCover, holidaysOn, ramadanDuring } from "@/lib/holidays";
 import { SITE_CLOSURES, SITE_PARTIAL, SITE_WORKS } from "@/data/siteClosures";
 import { hoursText, transportLeg, tripPlaceTexts, tripTimeDifferences, tripTimes, zoneOffset, type Leg } from "@/lib/timeZones";
+import { eventDates, tripEvents } from "@/lib/travelEvents";
 import { siteClosedOn, siteMatches, siteText } from "@/lib/siteClosed";
 
 const TEXTS = defineTexts({
@@ -97,6 +98,13 @@ const TEXTS = defineTexts({
     it: "Giorno {n}: «{activity}» è alle {time}, la mattina dopo l'arrivo con {h} di fuso. Valuta di partire più tardi.",
     en: "Day {n}: “{activity}” is at {time}, the morning after arriving with a {h} time difference. Consider a later start.",
   },
+  eventOne: { it: "Giorno {n}: {event} ({dates}).", en: "Day {n}: {event} ({dates})." },
+  eventMany: { it: "Giorni {a}–{b}: {event} ({dates}).", en: "Days {a}–{b}: {event} ({dates})." },
+  eventBusy: {
+    it: "Può essere un'occasione per il cliente, ma hotel e trasporti si riempiono prima e costano di più: prenota presto. Data verificata a dicembre 2026.",
+    en: "It could be a highlight for the client, but hotels and transport fill up earlier and cost more: book early. Date checked in December 2026.",
+  },
+  eventLong: { it: "Una tappa in più da proporre al cliente. Data verificata a dicembre 2026.", en: "An extra stop to suggest to the client. Date checked in December 2026." },
   timeDifference: { it: "Fuso orario rispetto all'Italia nelle date del viaggio: {list}.", en: "Time difference from Italy on the trip dates: {list}." },
   clockChange: {
     it: "Nella notte prima del giorno {n} ({date}) cambia l'ora nel posto in cui si trova il cliente: orologi {direction} di {h}. Controlla gli orari di quel giorno, soprattutto voli e trasferimenti.",
@@ -367,6 +375,13 @@ export function checkTripBeforeSend(params: {
       const ramadan = ramadanDuring(code, dated[0].date, dated[dated.length - 1].date);
       if (ramadan) issues.push({ level: "attenzione", text: t("ramadan", { country: regionName.of(code) ?? code, start: fmt(ramadan.start), end: fmt(ramadan.end) }) });
     }
+  }
+
+  // Grandi eventi nei posti e nelle date del viaggio (src/data/travelEvents.ts, date verificate)
+  for (const { event, range, days: on } of tripEvents(days, countries)) {
+    const values = { event: event.name[lang], dates: eventDates(range, lang) };
+    const when = on.length === 1 ? t("eventOne", { ...values, n: on[0] }) : t("eventMany", { ...values, a: on[0], b: on.at(-1)! });
+    issues.push({ level: event.long ? "nota" : "attenzione", text: [when, event.note?.[lang], t(event.long ? "eventLong" : "eventBusy")].filter(Boolean).join(" ") });
   }
 
   // Stagione: mesi del viaggio fuori dal periodo migliore della Libreria Grand Route per quel paese.
