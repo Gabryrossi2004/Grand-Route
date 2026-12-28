@@ -18,16 +18,18 @@ arriva in due posti: nelle Riconferme e nella posta di chi l'ha mandata (copia; 
 Finché manca anche solo una delle impostazioni, il sito si comporta come prima.
 
 1. Eseguire in Supabase la migrazione `0112_reconfirm_replies.sql`.
-2. **Indirizzo che riceve:** quello già pronto di Resend, `<codice>.resend.app`: si legge in Emails → Receiving. Nessun DNS da toccare.
-   Non scriverlo qui: il repository è pubblico e la posta indesiderata consumerebbe le 100 email al giorno.
-   Il 28/12 si è visto che il pannello di Aruba non permette un MX su un sottodominio (tra i tipi di «Aggiungi record» manca MX;
-   secondo la guida di Aruba la pagina «Record MX» non ha il nome host: vale per tutto `grandroute.it`). «Enable receiving» su
-   `mail.grandroute.it` resta spento.
+2. **Indirizzo che riceve:** `risposte.grandroute.it`. Il pannello di Aruba non permette un MX su un sottodominio (tra i tipi di
+   «Aggiungi record» manca MX), quindi si usa un rimando:
+   - Resend → Domains → Add Domain `risposte.grandroute.it`, regione **North Virginia (us-east-1)**, **Enable receiving** acceso;
+   - Aruba: **CNAME** `risposte` → l'indirizzo già pronto di Resend, `<codice>.resend.app` (Emails → Receiving), più le righe DKIM
+     che mostra Resend. Non toccare gli altri record.
+   Se Resend non accetta il rimando, si usa direttamente `<codice>.resend.app` come `RECONFIRM_REPLY_DOMAIN`: il sito legge entrambi.
+   Non scrivere qui il codice: il repository è pubblico e la posta indesiderata consumerebbe le 100 email al giorno.
 3. **Resend → Webhooks → Add Webhook:** indirizzo `https://pro.grandroute.it/api/email/risposte`, evento `email.received`.
    Copiare il **Signing secret** (`whsec_…`).
 4. **Resend → API Keys → Create:** permesso **Full access** (una chiave di solo invio non legge le email ricevute).
 5. **Vercel → Settings → Environment Variables (Production):**
-   `RECONFIRM_REPLY_DOMAIN` = `<codice>.resend.app`, `RESEND_WEBHOOK_SECRET` = il signing secret, `RESEND_READ_KEY` = la chiave.
+   `RECONFIRM_REPLY_DOMAIN` = `risposte.grandroute.it`, `RESEND_WEBHOOK_SECRET` = il signing secret, `RESEND_READ_KEY` = la chiave.
    Poi **Redeploy**.
 
 Per spegnerla: togliere `RECONFIRM_REPLY_DOMAIN` e fare Redeploy. La posta indesiderata che arrivasse a quell'indirizzo viene

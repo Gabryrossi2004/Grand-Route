@@ -8,13 +8,22 @@ export function replyDomain(): string | null {
   return ready && /^[a-z0-9.-]+\.[a-z]{2,}$/.test(domain) ? domain : null;
 }
 
-export const replyAddress = (token: string, domain: string) => `r-${token}@${domain}`;
+/** Col nome dell'agenzia davanti: chi preme «Rispondi» vede quello, non il codice. Senza i segni che spezzerebbero l'indirizzo. */
+export function replyAddress(token: string, domain: string, name: string): string {
+  const clean = name.replace(/[\p{Cc}"<>()[\]\\,;:@]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 100);
+  const address = `r-${token}@${domain}`;
+  return clean ? `${clean} <${address}>` : address;
+}
 
-/** Il codice della richiesta, dagli indirizzi a cui è arrivata la risposta. */
+/**
+ * Il codice della richiesta, dagli indirizzi a cui è arrivata la risposta. Vale anche l'indirizzo già pronto di Resend: il nostro
+ * dominio è un rimando (CNAME) a quello, e qualche programma di posta scrive l'indirizzo d'arrivo al posto del nostro.
+ */
 export function tokenFrom(addresses: string[], domain: string): string | null {
   for (const a of addresses) {
-    const m = /<?r-([0-9a-f]{32})@([a-z0-9.-]+)>?\s*$/i.exec(a.trim());
-    if (m && m[2].toLowerCase() === domain) return m[1].toLowerCase();
+    const m = /(?:^|[<\s])r-([0-9a-f]{32})@([a-z0-9.-]+)>?\s*$/i.exec(a.trim());
+    const at = m?.[2].toLowerCase();
+    if (m && at && (at === domain || /^[a-z0-9-]+\.resend\.app$/.test(at))) return m[1].toLowerCase();
   }
   return null;
 }

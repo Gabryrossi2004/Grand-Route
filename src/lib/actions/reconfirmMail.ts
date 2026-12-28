@@ -98,7 +98,7 @@ export async function sendReconfirmMail(raw: unknown): Promise<{ ok: true; left:
     ? `To reconfirm, just reply to this email: your answer goes straight to ${agency}.${contact ? ` To send attachments, write to ${contact}.` : ""}`
     : `Per riconfermare basta rispondere a questa email: la risposta arriva a ${agency}.${contact ? ` Per inviare allegati scrivi a ${contact}.` : ""}`;
   const body = `${text}\n\n${note}`;
-  const sent = await sendMail({ to, subject, text: body, html: bodyToHtml(body), replyTo: replyAddress(prepared.token, domain), fromName: `${agency} via Grand Route` });
+  const sent = await sendMail({ to, subject, text: body, html: bodyToHtml(body), replyTo: replyAddress(prepared.token, domain, agency), fromName: `${agency} via Grand Route` });
   const { error: markError } = await supabase.rpc("ops_reconfirm_sent", { p_id: prepared.id, p_ok: sent.ok });
   if (markError) console.error("[riconferme] esito invio", markError.message);
   if (!sent.ok) return { ok: false, error: await serverErr(sent.error === "invalid" ? "Controlla l'indirizzo email del fornitore e il testo." : FAILED) };

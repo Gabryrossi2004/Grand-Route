@@ -1,6 +1,7 @@
 // Controlli sulla lettura delle risposte dei fornitori (src/lib/reconfirm). Uso: npx tsx scripts/check-reconfirm.ts
 import { createHmac } from "node:crypto";
 import { htmlToText, isAutomatic, ownWords, readReply, sameSender } from "../src/lib/reconfirm/readReply";
+import { replyAddress, tokenFrom } from "../src/lib/reconfirm/config";
 import { verifyWebhook } from "../src/lib/reconfirm/webhook";
 
 let bad = 0;
@@ -66,5 +67,14 @@ check(!verifyWebhook(body, head("msg_1", `${now}`, sign("msg_1", now, body)), se
 check(!verifyWebhook(body, head("msg_1", `${now}`, sign("msg_1", now, body, "whsec_" + Buffer.from("altra").toString("base64"))), secret, now), "altra chiave");
 check(!verifyWebhook(body, head(null, null, null), secret, now) && !verifyWebhook(body, head("a", "x", "v1,"), secret, now) && !verifyWebhook(body, head("msg_1", `${now}`, sign("msg_1", now, body)), "", now), "intestazioni o chiave mancanti");
 
-console.log(bad ? `${bad} controlli non superati.` : `Risposte dei fornitori: ${SI.length + NO.length + 24} controlli superati.`);
+// indirizzo di risposta: davanti il nome dell'agenzia, dentro il codice della richiesta
+const code = "0123456789abcdef".repeat(2);
+const DOM = "risposte.prova.example";
+check(replyAddress(code, DOM, "Viaggi Alfa") === `Viaggi Alfa <r-${code}@${DOM}>`, "nome davanti all'indirizzo");
+check(replyAddress(code, DOM, ' Rossi, "Viaggi" <x@y.it>\r\nBcc: z ') === `Rossi Viaggi x y.it Bcc z <r-${code}@${DOM}>`, "nome con segni che spezzano l'indirizzo");
+check(replyAddress(code, DOM, "<>") === `r-${code}@${DOM}`, "nome vuoto");
+for (const a of [replyAddress(code, DOM, "Viaggi Alfa"), `r-${code}@${DOM}`, `R-${code.toUpperCase()}@RISPOSTE.prova.example`, `<r-${code}@abc12.resend.app>`]) check(tokenFrom(["altro@x.it", a], DOM) === code, `codice non letto: ${a}`);
+for (const a of [`r-${code}@altro.example`, `r-${code}@resend.app.altro.example`, `r-${code}@a.b.resend.app`, `xr-${code}@${DOM}`, `r-${code}0@${DOM}`]) check(tokenFrom([a], DOM) === null, `indirizzo non nostro: ${a}`);
+
+console.log(bad ? `${bad} controlli non superati.` : `Risposte dei fornitori: ${SI.length + NO.length + 36} controlli superati.`);
 process.exit(bad ? 1 : 0);

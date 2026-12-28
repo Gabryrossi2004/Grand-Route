@@ -42,7 +42,7 @@ test.describe("riconferme ai fornitori", () => {
     await expect(oslo.getByText("Email inviata a info@transfer-oslo.example")).toBeVisible();
     await expect(oslo.getByText("1 riconferma inviata")).toBeVisible();
     const richiesta = (await partite(request)).find((m) => m.to[0] === "info@transfer-oslo.example")!;
-    expect(richiesta.reply_to).toMatch(/^r-[0-9a-f]{32}@risposte\.prova\.example$/);
+    expect(richiesta.reply_to).toMatch(/^[^<>@]+ <r-[0-9a-f]{32}@risposte\.prova\.example>$/); // davanti c'è il nome dell'agenzia
     expect(richiesta.text).toContain("Transfer aeroporto");
     expect(richiesta.text).toContain("basta rispondere a questa email");
 
