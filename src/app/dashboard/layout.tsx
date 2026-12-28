@@ -162,7 +162,8 @@ export default async function DashboardLayout({
           />
         </div>
       </HeaderAutoHide>
-      <main className="mx-auto max-w-7xl px-3 py-10 sm:px-6">{children}</main>
+      {/* «relative»: la pagina sta sopra le sfumature dello sfondo, altrimenti colorano i riquadri bianchi */}
+      <main className="relative mx-auto print:static max-w-7xl px-3 py-10 sm:px-6">{children}</main>
       {isAvatarVisible(profile?.ai_preferences) && <ZefiroFloating />}
       {user && (
         <Suspense fallback={null}>

@@ -122,7 +122,8 @@ export default async function NetworkLayout({ children }: { children: React.Reac
               ]
         }
       />
-      <main className={`mx-auto px-4 pb-28 pt-4 print:max-w-none print:px-0 print:pb-0 print:pt-0 max-w-4xl lg:pb-12`}>{children}</main>
+      {/* «relative»: la pagina sta sopra le sfumature dello sfondo, altrimenti colorano i riquadri bianchi */}
+      <main className={`relative mx-auto print:static px-4 pb-28 pt-4 print:max-w-none print:px-0 print:pb-0 print:pt-0 max-w-4xl lg:pb-12`}>{children}</main>
     </div>
     </I18nProvider>
   );

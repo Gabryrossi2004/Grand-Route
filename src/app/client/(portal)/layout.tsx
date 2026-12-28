@@ -88,7 +88,8 @@ export default async function ClientPortalLayout({ children }: { children: React
           { href: "/client/account", label: t("portal.nav.account"), icon: <UserRound size={19} /> },
         ]}
       />
-      <main className="mx-auto max-w-3xl px-4 pb-28 pt-4 lg:pb-12">
+      {/* «relative»: la pagina sta sopra le sfumature dello sfondo, altrimenti colorano i riquadri bianchi */}
+      <main className="relative mx-auto print:static max-w-3xl px-4 pb-28 pt-4 lg:pb-12">
         <div className="mb-3 flex justify-end print:hidden">
           <LanguageSwitch />
         </div>
