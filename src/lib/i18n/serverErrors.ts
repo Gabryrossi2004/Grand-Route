@@ -10,6 +10,7 @@ const EN: Record<string, string> = {
   "Ho salvato solo il prezzo che vede il cliente: per il resto serve l'aggiornamento del database (migrazione 0114).":
     "I saved only the price the client sees: the rest needs a database update (migration 0114).",
   // Preventivo rapido
+  "Non ho trovato il preventivo rapido: forse è stato eliminato. Ricarica la pagina.": "I couldn’t find the quick quote: it may have been deleted. Reload the page.",
   "Questo preventivo è stato cambiato o eliminato da un'altra parte (un collega o un'altra scheda). Ricarica la pagina per vedere la versione aggiornata.":
     "This quote was changed or deleted somewhere else (a colleague or another tab). Reload the page to see the latest version.",
   "Il preventivo rapido non è ancora attivo: serve l'aggiornamento del database (migrazione 0113).": "Quick quotes aren’t active yet: the database needs updating (migration 0113).",

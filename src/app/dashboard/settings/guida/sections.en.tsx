@@ -222,8 +222,12 @@ export const sections: Section[] = [
             one you only need two of <strong>net</strong> (what it costs you), <strong>gross</strong> (the price for the client) and{" "}
             <strong>commission percentage</strong>: the third works itself out and is shown in italics. The percentage is on the gross:
             with a gross of €100 and 20%, the commission is €20 and the net is €80. The totals are at the bottom. For a discount, enter
-            an amount with a minus sign; press Enter to move to the row below. Under the table there is space for{" "}
-            <strong>notes</strong>. It saves by itself and your team colleagues can see it too. Clients never see it. It&apos;s free and
+            an amount with a minus sign; press Enter to move to the row below. With the <strong>quantity</strong> (nights, people,
+            rooms…) you enter the cost of one unit and the totals are multiplied. Under the table there is space for{" "}
+            <strong>notes</strong>. <strong>Print</strong> puts it on paper or in a PDF: it includes net and commission, so it’s for
+            internal use. When the client accepts, press <strong>Turn into a trip</strong>: New trip opens already filled in, you add
+            destination and dates, and the items become the trip’s services, with the total under Budget and total. The quick quote
+            stays where it is. It saves by itself and your team colleagues can see it too. Clients never see it. It&apos;s free and
             uses no AI.
           </>
         ),

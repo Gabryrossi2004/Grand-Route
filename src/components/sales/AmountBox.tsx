@@ -18,6 +18,7 @@ export default function AmountBox({
   calculated = false,
   decimals = 2,
   positive = false,
+  whole,
   className = "",
 }: {
   value: number | null;
@@ -29,6 +30,7 @@ export default function AmountBox({
   calculated?: boolean; // in corsivo: l'ha calcolato il sito
   decimals?: 0 | 2; // decimali sempre visibili
   positive?: boolean; // niente numeri sotto zero
+  whole?: number; // solo numeri interi, da 1 a questo
   className?: string;
 }) {
   const { lang, locale } = useI18n();
@@ -36,7 +38,8 @@ export default function AmountBox({
   const entered = useRef(false);
   const read = (text: string) => {
     const v = parseAmount(text, lang);
-    return positive && v !== null && v < 0 ? NaN : v;
+    if (v !== null && ((positive && v < 0) || (whole && !(Number.isInteger(v) && v >= 1 && v <= whole)))) return NaN;
+    return v;
   };
   const invalid = draft !== null && Number.isNaN(read(draft));
   const shown = value === null ? "" : value.toLocaleString(locale, { minimumFractionDigits: decimals, maximumFractionDigits: 2 });
@@ -46,7 +49,7 @@ export default function AmountBox({
       aria-label={label}
       aria-invalid={invalid || undefined}
       data-cell={cell}
-      inputMode="decimal"
+      inputMode={whole ? "numeric" : "decimal"}
       autoComplete="off"
       value={draft ?? shown}
       onChange={(e) => {

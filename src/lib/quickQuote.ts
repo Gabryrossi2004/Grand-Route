@@ -5,10 +5,12 @@ import type { Lang } from "@/lib/i18n";
 // Di netto, lordo e percentuale se ne scrivono due qualunque: il terzo si calcola (`calc` dice quale).
 
 export type QuoteField = "net" | "gross" | "pct";
-export type QuoteLine = { id: string; label: string; net: number | null; gross: number | null; pct: number | null; calc: QuoteField };
+/** Netto e lordo sono di un pezzo solo: la quantità (notti, persone, camere…) li moltiplica nei totali. */
+export type QuoteLine = { id: string; label: string; qty: number; net: number | null; gross: number | null; pct: number | null; calc: QuoteField };
 export type QuickQuote = { title: string; client_name: string; notes: string; lines: QuoteLine[] };
 
 export const MAX_LINES = 200;
+export const MAX_QTY = 999;
 export const MAX_AMOUNT = 9_999_999.99;
 
 /** Arrotonda al centesimo (1,005 → 1,01, anche sotto zero per gli sconti). */
@@ -17,10 +19,12 @@ export function cents(x: number): number {
   return r === 0 ? 0 : Math.sign(x) * r;
 }
 
-export const newLine = (id: string): QuoteLine => ({ id, label: "", net: null, gross: null, pct: null, calc: "pct" });
+export const newLine = (id: string): QuoteLine => ({ id, label: "", qty: 1, net: null, gross: null, pct: null, calc: "pct" });
 export const isBlankLine = (l: QuoteLine) => !l.label.trim() && l.net === null && l.gross === null && l.pct === null;
 
-function calculated({ net, gross, pct, calc }: QuoteLine): number | null {
+type Figures = Pick<QuoteLine, "net" | "gross" | "pct" | "calc">;
+
+function calculated({ net, gross, pct, calc }: Figures): number | null {
   if (calc === "pct") return net === null || gross === null || gross === 0 ? null : cents(((gross - net) / gross) * 100);
   if (pct === null) return null;
   if (calc === "net") return gross === null ? null : cents(gross * (1 - pct / 100));
@@ -28,7 +32,7 @@ function calculated({ net, gross, pct, calc }: QuoteLine): number | null {
 }
 
 /** Cambia un numero della voce e ricalcola quello che dipende dagli altri due. */
-export function editLine(line: QuoteLine, field: QuoteField, value: number | null): QuoteLine {
+export function editLine<T extends Figures>(line: T, field: QuoteField, value: number | null): T {
   // cancellare il numero calcolato non toglie niente: torna quello di prima
   if (field === line.calc && value === null) return line;
   const next = { ...line, [field]: value };
@@ -42,8 +46,15 @@ export function editLine(line: QuoteLine, field: QuoteField, value: number | nul
   return next;
 }
 
-/** Commissione in euro; nulla finché manca il netto o il lordo. */
+/** Commissione di un pezzo in euro; nulla finché manca il netto o il lordo. */
 export const commission = (l: Pick<QuoteLine, "net" | "gross">) => (l.net === null || l.gross === null ? null : cents(l.gross - l.net));
+
+/** I numeri della voce per tutta la quantità. */
+export function lineTotals(l: Pick<QuoteLine, "qty" | "net" | "gross">) {
+  const net = l.net === null ? null : cents(l.net * l.qty);
+  const gross = l.gross === null ? null : cents(l.gross * l.qty);
+  return { net, gross, commission: commission({ net, gross }) };
+}
 
 export type QuoteTotals = { net: number; gross: number; commission: number; pct: number | null; incomplete: number };
 
@@ -51,15 +62,37 @@ export type QuoteTotals = { net: number; gross: number; commission: number; pct:
 export function quoteTotals(lines: QuoteLine[]): QuoteTotals {
   let net = 0, gross = 0, comm = 0, commGross = 0, incomplete = 0;
   for (const l of lines) {
-    net += l.net ?? 0;
-    gross += l.gross ?? 0;
-    const c = commission(l);
-    if (c !== null) {
-      comm += c;
-      commGross += l.gross ?? 0;
+    const line = lineTotals(l);
+    net += line.net ?? 0;
+    gross += line.gross ?? 0;
+    if (line.commission !== null) {
+      comm += line.commission;
+      commGross += line.gross ?? 0;
     } else if (!isBlankLine(l)) incomplete++;
   }
   return { net: cents(net), gross: cents(gross), commission: cents(comm), pct: cents(commGross) > 0 ? cents((comm / commGross) * 100) : null, incomplete };
+}
+
+/**
+ * Netto e lordo da portare nel viaggio. Se a una voce manca uno dei due, quel totale sarebbe sbagliato: resta vuoto e lo
+ * scrive l'agenzia. Le voci senza numeri non contano.
+ */
+export function tripTotals(lines: QuoteLine[]): { net: number | null; gross: number | null } {
+  const priced = lines.filter((l) => l.net !== null || l.gross !== null);
+  const totals = quoteTotals(priced);
+  const whole = (key: "net" | "gross") => (priced.length > 0 && priced.every((l) => l[key] !== null) && totals[key] >= 0 && totals[key] <= MAX_AMOUNT ? totals[key] : null);
+  return { net: whole("net"), gross: whole("gross") };
+}
+
+/** Le voci come servizi del viaggio, con i costi per tutta la quantità («3 × Hotel»). */
+export function lineServices(lines: QuoteLine[], unnamed: (n: number) => string): { title: string; net_cost: number | null; sell_price: number | null; service_order: number }[] {
+  return lines
+    .filter((l) => !isBlankLine(l))
+    .map((l, i) => {
+      const { net, gross } = lineTotals(l);
+      const label = l.label.trim() || unnamed(i + 1);
+      return { title: l.qty > 1 ? `${l.qty} × ${label}` : label, net_cost: net, sell_price: gross, service_order: i };
+    });
 }
 
 /**
@@ -93,7 +126,8 @@ export function readLines(raw: unknown): QuoteLine[] {
   return raw.flatMap((r, i) => {
     if (!r || typeof r !== "object") return [];
     const o = r as Record<string, unknown>;
+    const qty = Number.isInteger(o.qty) && (o.qty as number) >= 1 && (o.qty as number) <= MAX_QTY ? (o.qty as number) : 1; // le voci salvate prima delle quantità non ce l'hanno
     const calc: QuoteField = o.calc === "net" || o.calc === "gross" ? o.calc : "pct";
-    return [{ id: typeof o.id === "string" && o.id ? o.id : `v${i}`, label: typeof o.label === "string" ? o.label : "", net: num(o.net), gross: num(o.gross), pct: num(o.pct), calc }];
+    return [{ id: typeof o.id === "string" && o.id ? o.id : `v${i}`, label: typeof o.label === "string" ? o.label : "", qty, net: num(o.net), gross: num(o.gross), pct: num(o.pct), calc }];
   });
 }

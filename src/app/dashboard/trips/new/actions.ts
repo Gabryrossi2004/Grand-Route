@@ -1,6 +1,8 @@
 "use server";
 
-import { MAX_AMOUNT } from "@/lib/quickQuote";
+import { lineServices, MAX_AMOUNT, tripTotals } from "@/lib/quickQuote";
+import { ownQuickQuote } from "@/lib/quickQuoteData";
+import { figuresOf } from "@/lib/tripMoney";
 import { serverErr } from "@/lib/i18n/serverErrors";
 import { redirect } from "next/navigation";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -15,7 +17,8 @@ import { draftFilesFrom, readDraftFiles } from "@/lib/draftFiles";
 import { parseMode } from "@/lib/itineraryMode";
 import { analyzeRequest, requestNotes, type RequestAnalysis } from "@/lib/requestAnalysis";
 import { romeToday } from "@/lib/destinationInfo";
-import { getProLang } from "@/lib/i18n/server";
+import { getProLang, getProTexts } from "@/lib/i18n/server";
+import { QUICK_TEXTS } from "@/components/sales/quickQuote.texts";
 import { companyIdOf, getTeamContext } from "@/lib/team";
 
 const MAX_AUTO_DAYS = 90;
@@ -135,6 +138,11 @@ export async function createTrip(
     return { error: await serverErr("Il titolo del viaggio è obbligatorio.") };
   }
 
+  // Da un preventivo rapido: si rilegge adesso, le cifre non arrivano dal modulo
+  const quoteId = String(formData.get("quick_quote") ?? "");
+  const quote = quoteId ? await ownQuickQuote(supabase, companyId, quoteId) : null;
+  if (quoteId && !quote) return { error: await serverErr("Non ho trovato il preventivo rapido: forse è stato eliminato. Ricarica la pagina.") };
+
   const created = await insertTripWithDays(supabase, companyId, {
     title,
     destination: String(formData.get("destination") ?? "").trim() || null,
@@ -157,11 +165,24 @@ export async function createTrip(
   });
   if ("error" in created) return created;
 
-  // Budget del cliente: resta in una tabella interna, il cliente non la legge
+  // Budget del cliente e conto del preventivo rapido: restano in tabelle interne, il cliente non le legge
   const budget = readBudget(formData);
-  if (budget) {
-    const { error } = await supabase.from("trip_money").insert({ ...budget, trip_id: created.id, owner_id: companyId });
+  const totals = quote && tripTotals(quote.lines);
+  const figures = totals && (totals.net !== null || totals.gross !== null) ? figuresOf(totals.net, totals.gross) : null;
+  if (budget || figures) {
+    const { error } = await supabase.from("trip_money").insert({ ...budget, ...figures, trip_id: created.id, owner_id: companyId });
     if (error) console.error("[createTrip] budget", error.code, error.message);
+  }
+  if (quote) {
+    const { t } = await getProTexts(QUICK_TEXTS);
+    const services = lineServices(quote.lines, (n) => t("itemN", { n }));
+    const { error } = services.length ? await supabase.from("trip_services").insert(services.map((s) => ({ ...s, trip_id: created.id }))) : { error: null };
+    if (error) {
+      // un viaggio senza i servizi promessi confonderebbe: si toglie quello appena creato, così si può riprovare
+      console.error("[createTrip] servizi", error.code, error.message);
+      await supabase.from("trips").delete().eq("id", created.id).eq("owner_id", companyId);
+      return { error: await serverErr("Errore durante la creazione del viaggio. Riprova.") };
+    }
   }
 
   // Con il team il viaggio nuovo lo segue chi l'ha creato (si cambia dalla pagina del viaggio)

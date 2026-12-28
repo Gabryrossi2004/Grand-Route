@@ -149,7 +149,7 @@ function ServiceForm({
             name="net_cost"
             type="number"
             step="0.01"
-            min="0"
+            min={(service?.net_cost ?? 0) < 0 ? undefined : "0"}
             defaultValue={service?.net_cost ?? ""}
             className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
@@ -163,7 +163,7 @@ function ServiceForm({
             name="sell_price"
             type="number"
             step="0.01"
-            min="0"
+            min={(service?.sell_price ?? 0) < 0 ? undefined : "0"}
             placeholder={t("sellPricePh")}
             defaultValue={service?.sell_price ?? ""}
             className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"

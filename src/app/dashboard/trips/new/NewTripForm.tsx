@@ -12,20 +12,28 @@ import BudgetFields, { type Budget } from "@/components/money/BudgetFields";
 import DateField from "@/components/DateField";
 import ItineraryModePicker from "@/components/ItineraryModePicker";
 import type { ItineraryMode } from "@/lib/itineraryMode";
-import { useTexts } from "@/components/I18nProvider";
+import { useI18n, useTexts } from "@/components/I18nProvider";
+import { formatEuro } from "@/lib/price";
+import { cents } from "@/lib/quickQuote";
 import { NEW_TRIP_TEXTS } from "@/components/newTrip.texts";
 
+// Il preventivo rapido da cui nasce il viaggio: i totali sono vuoti se mancano dei numeri
+export type FromQuote = { id: string; title: string; client_name: string; notes: string; items: number; net: number | null; gross: number | null };
+
 export default function NewTripForm({
+  quote = null,
   clients,
   promptStyles,
   defaultMode = "activities",
 }: {
+  quote?: FromQuote | null;
   clients: Pick<Client, "id" | "full_name" | "email">[];
   promptStyles: PromptStyle[];
   // come l'agenzia organizza di solito gli itinerari (Impostazioni → Funzioni del gestionale)
   defaultMode?: ItineraryMode;
 }) {
   const t = useTexts(NEW_TRIP_TEXTS);
+  const { locale } = useI18n();
   const [state, formAction, pending] = useActionState(createTrip, undefined);
   const [priceMode, setPriceMode] = useState<PriceMode>("nessuno");
   const [budget, setBudget] = useState<Budget>({ budget: null, budget_people: null });
@@ -39,6 +47,13 @@ export default function NewTripForm({
   const clientSelectRef = useRef<HTMLSelectElement>(null);
   const notesRef = useRef<HTMLTextAreaElement>(null);
 
+  // Se il nome corrisponde (anche parzialmente) a un cliente già in rubrica, lo preseleziona: l'agente può comunque cambiarlo.
+  function findClient(name: string) {
+    const needle = name.trim().toLowerCase();
+    if (!needle) return undefined;
+    return clients.find((client) => client.full_name.toLowerCase().includes(needle) || needle.includes(client.full_name.toLowerCase()));
+  }
+
   function handleExtracted(data: ClientRequest, found: Budget | null) {
     if (found) setBudget(found);
     if (titleRef.current) titleRef.current.value = data.suggested_title;
@@ -47,34 +62,42 @@ export default function NewTripForm({
     setEndDate(data.end_date ?? "");
     if (notesRef.current) notesRef.current.value = data.notes ?? "";
 
-    // Se il nome estratto corrisponde (anche parzialmente) a un cliente già
-    // in rubrica, lo preseleziona: l'agente può comunque cambiarlo.
-    if (data.client_name && clientSelectRef.current) {
-      const needle = data.client_name.trim().toLowerCase();
-      const match = clients.find(
-        (client) =>
-          client.full_name.toLowerCase().includes(needle) || needle.includes(client.full_name.toLowerCase()),
-      );
-      if (match) clientSelectRef.current.value = match.id;
-    }
+    const match = findClient(data.client_name ?? "");
+    if (match && clientSelectRef.current) clientSelectRef.current.value = match.id;
 
     setShowExtractor(false);
   }
 
+  const quoteClient = quote ? findClient(quote.client_name) : undefined;
+  const quoteFigures = quote && [quote.net !== null && t("quoteNet", { amount: formatEuro(quote.net, locale) }), quote.gross !== null && t("quoteGross", { amount: formatEuro(quote.gross, locale) })].filter(Boolean).join(", ");
+
   return (
     <>
-      <div className="mb-4 flex flex-wrap justify-end gap-2">
-        <button
-          type="button"
-          onClick={() => setShowExtractor(true)}
-          className="flex items-center gap-1.5 rounded-md border border-gr-primary/30 px-3 py-1.5 text-sm font-medium text-gr-primary hover:bg-gr-primary/5"
-        >
-          <Sparkles size={14} /> {t("startFromRequest")}
-        </button>
-        <GenerateWithZefiro clients={clients} promptStyles={promptStyles} defaultMode={defaultMode} />
-      </div>
+      {quote ? (
+        <div className="mb-4 rounded-xl border border-gr-line bg-gr-cream px-4 py-3 text-sm text-slate-700">
+          <p className="break-words font-medium text-gr-primary">{t("fromQuote", { name: quote.title || t("quoteUntitled") })}</p>
+          <p className="mt-1">
+            {t(quote.items === 1 ? "quoteItems_one" : "quoteItems_other", { n: quote.items })} {quoteFigures ? t("quoteTotals", { figures: quoteFigures }) : ""}{" "}
+            {(quote.net === null || quote.gross === null) && t("quoteIncomplete")}
+          </p>
+          <p className="mt-1">{t("quotePrivate")}</p>
+          {quote.client_name.trim() && !quoteClient && <p className="mt-1 text-amber-800">{t("quoteNoClient", { name: quote.client_name.trim() })}</p>}
+        </div>
+      ) : (
+        <div className="mb-4 flex flex-wrap justify-end gap-2">
+          <button
+            type="button"
+            onClick={() => setShowExtractor(true)}
+            className="flex items-center gap-1.5 rounded-md border border-gr-primary/30 px-3 py-1.5 text-sm font-medium text-gr-primary hover:bg-gr-primary/5"
+          >
+            <Sparkles size={14} /> {t("startFromRequest")}
+          </button>
+          <GenerateWithZefiro clients={clients} promptStyles={promptStyles} defaultMode={defaultMode} />
+        </div>
+      )}
 
       <form action={formAction} className="flex flex-col gap-4 rounded-xl border border-gr-line bg-white p-6">
+        {quote && <input type="hidden" name="quick_quote" value={quote.id} />}
         <div>
           <label htmlFor="title" className="mb-1 block text-sm font-medium text-slate-700">
             {t("tripTitle")}
@@ -85,6 +108,7 @@ export default function NewTripForm({
             name="title"
             type="text"
             required
+            defaultValue={quote?.title}
             placeholder={t("tripTitlePh")}
             className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
@@ -130,6 +154,7 @@ export default function NewTripForm({
               ref={clientSelectRef}
               id="client_id"
               name="client_id"
+              defaultValue={quoteClient?.id}
               className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
             >
               <option value="">{t("none")}</option>
@@ -151,6 +176,7 @@ export default function NewTripForm({
             id="client_request_notes"
             name="client_request_notes"
             rows={3}
+            defaultValue={quote?.notes}
             placeholder={t("requestNotesPh")}
             className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
           />
@@ -182,6 +208,7 @@ export default function NewTripForm({
               <input
                 id="price_amount"
                 name="price_amount"
+                defaultValue={quote?.gross ?? undefined}
                 type="number"
                 step="0.01"
                 min="0"
@@ -199,6 +226,7 @@ export default function NewTripForm({
                 <input
                   id="price_net"
                   name="price_net"
+                  defaultValue={quote?.net ?? undefined}
                   type="number"
                   step="0.01"
                   min="0"
@@ -212,6 +240,7 @@ export default function NewTripForm({
                 <input
                   id="price_commission"
                   name="price_commission"
+                  defaultValue={quote && quote.net !== null && quote.gross !== null ? cents(quote.gross - quote.net) : undefined}
                   type="number"
                   step="0.01"
                   min="0"

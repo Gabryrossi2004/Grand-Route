@@ -6,6 +6,18 @@ export const NEW_TRIP_TEXTS = defineTexts({
   // Pagina e modulo
   pageTitle: { it: "Nuovo viaggio", en: "New trip" },
   startFromRequest: { it: "Parti da una richiesta", en: "Start from a request" },
+  // Da un preventivo rapido
+  fromQuote: { it: "Dal preventivo rapido «{name}»", en: "From the quick quote “{name}”" },
+  quoteUntitled: { it: "Senza nome", en: "Untitled" },
+  quoteItems_one: { it: "La voce diventa un servizio del viaggio, da prenotare.", en: "The item becomes a trip service, to be booked." },
+  quoteItems_other: { it: "Le {n} voci diventano servizi del viaggio, da prenotare.", en: "The {n} items become trip services, to be booked." },
+  quoteTotals: { it: "In Budget e totale trovi {figures}.", en: "Under Budget and total you’ll find {figures}." },
+  quoteNet: { it: "netto {amount}", en: "net {amount}" },
+  quoteGross: { it: "lordo {amount}", en: "gross {amount}" },
+  quoteIncomplete: { it: "Ad alcune voci manca un importo: completa il totale nella scheda del viaggio.", en: "Some items are missing an amount: complete the total on the trip page." },
+  quotePrivate: { it: "Il cliente non vede niente di tutto questo, se non scegli qui sotto di mostrargli il prezzo. Il preventivo rapido resta dov’è.", en: "The client sees none of this unless you choose below to show the price. The quick quote stays where it is." },
+  quoteNoClient: { it: "«{name}» non è fra i tuoi clienti: puoi aggiungerlo e collegarlo dopo.", en: "“{name}” isn’t one of your clients: you can add and link them later." },
+  quoteMissing: { it: "Non ho trovato il preventivo rapido: forse è stato eliminato. Puoi creare il viaggio da zero.", en: "I couldn’t find the quick quote: it may have been deleted. You can create the trip from scratch." },
   tripTitle: { it: "Titolo del viaggio *", en: "Trip title *" },
   tripTitlePh: { it: "Es. Luna di miele in Giappone", en: "E.g. Honeymoon in Japan" },
   destination: { it: "Destinazione", en: "Destination" },
