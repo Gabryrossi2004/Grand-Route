@@ -181,6 +181,10 @@ Da riproporre al termine di ogni passo. Ultimo aggiornamento: 23/12/2026. Il det
   - Le varianti di un viaggio sono un preventivo solo. Fuori elenco: viaggi senza cliente e viaggi già partiti quando sono stati inseriti (storico importato).
   - Inviati o in trattativa fermi da 5 giorni: «Da richiamare», anche nel riepilogo in Home e nelle domande a Zefiro («preventivi da richiamare»). Tutto senza AI.
   - Possibili passi dopo: data di richiamo scelta dall'agenzia, numeri per collega.
+- **Preventivo rapido (28/12, richiesta di Gabriele) — FATTO (migrazione 0113):** **Viaggi → Preventivo rapido**, tabella interna di agenzie e tour operator con voci, netto, lordo, commissione (% ed €), totali e note. Conti in `src/lib/quickQuote.ts`, controlli in `scripts/check-quick-quote.ts`.
+  - Netto = costo per l'agenzia, lordo = prezzo al cliente, percentuale sul lordo. Si scrivono due numeri, il terzo si calcola; se ci sono tutti, il netto non cambia mai da solo.
+  - Tabella `quick_quotes` a parte, non collegata ai viaggi: il cliente non la vede. Si salva da sola; se due persone cambiano lo stesso preventivo, la seconda viene avvisata.
+  - Possibili passi dopo: quantità per voce, trasformarlo in un viaggio, stampa.
 - **Widget per il sito dell'agenzia** e «reel» video del viaggio per i social.
 - **Risposte dei fornitori alle riconferme (1f, 24/12) — FATTO, da accendere (migrazione 0112 e impostazioni):** email inviata dal sito, risposta letta senza AI, servizi segnati solo se la conferma è chiara, copia all'agenzia, 20 invii al giorno per restare nel piano gratuito. Come funziona e come si accende: `docs/RISPOSTE-FORNITORI.md`. La lettura con l'AI (`src/lib/reconfirmAi.ts`) resta spenta. Non cambiano WhatsApp e l'email dei servizi dentro il viaggio.
 - **Zefiro usa la ricerca voli** quando propone un itinerario con voli.

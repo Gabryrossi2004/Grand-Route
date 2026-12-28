@@ -166,6 +166,10 @@ async function runFile(db, f) {
     console.log("== Riconferme e risposte dei fornitori (0112)");
     await runFile(neu, "reconfirm_checks.sql");
   }
+  if (fs.readdirSync(MIG).some((f) => f.startsWith("0113"))) {
+    console.log("== Preventivo rapido (0113)");
+    await runFile(neu, "quick_quotes_checks.sql");
+  }
   console.log(fails ? `${fails} controlli NON superati.` : "Fatto: tutti i test superati.");
   process.exit(fails ? 1 : 0);
 })();

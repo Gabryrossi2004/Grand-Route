@@ -9,6 +9,7 @@ export const SALES_TEXTS = defineTexts({
   },
   tabTrips: { it: "Tutti i viaggi", en: "All trips" },
   tabQuotes: { it: "Preventivi", en: "Quotes" },
+  tabQuick: { it: "Preventivo rapido", en: "Quick quote" },
   tabsLabel: { it: "Viaggi e preventivi", en: "Trips and quotes" },
   // fasi
   da_inviare: { it: "Da inviare", en: "To send" },

@@ -1,0 +1,308 @@
+"use client";
+
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useRouter } from "next/navigation";
+import { Check, Loader2, Plus, Trash2, X } from "lucide-react";
+import { useI18n, useTexts } from "@/components/I18nProvider";
+import { deleteQuickQuote, saveQuickQuote } from "@/lib/actions/quickQuote";
+import { formatEuro } from "@/lib/price";
+import { commission, editLine, isBlankLine, MAX_LINES, newLine, parseAmount, quoteTotals, type QuickQuote, type QuoteField, type QuoteLine } from "@/lib/quickQuote";
+import { QUICK_TEXTS } from "./quickQuote.texts";
+
+// Il preventivo rapido: una tabella che si salva da sola. Al computer ogni voce è una riga; sul telefono il nome sta sopra i suoi numeri.
+const GRID = "grid grid-cols-[minmax(0,1fr)_3.25rem_minmax(0,1fr)_minmax(0,1fr)] gap-x-1.5 sm:grid-cols-[minmax(0,1fr)_7rem_5rem_7rem_7.5rem_2.25rem] sm:gap-x-2";
+const NAME = "col-span-full sm:col-span-1";
+const BOX = "w-full min-w-0 rounded-md border border-slate-300 bg-white px-2 py-2 text-sm outline-none focus:border-gr-accent focus:ring-1 focus:ring-gr-accent";
+const WAIT = 900;
+const START_LINES = 3;
+
+type Status = { kind: "idle" | "saving" | "saved" } | { kind: "error"; message: string; conflict?: boolean };
+
+const blank = () => newLine(crypto.randomUUID());
+const isEmpty = (q: QuickQuote) => !q.title.trim() && !q.client_name.trim() && !q.notes.trim() && q.lines.every(isBlankLine);
+
+export default function QuickQuoteEditor({ id, rev, initial }: { id: string; rev: string | null; initial: QuickQuote }) {
+  const t = useTexts(QUICK_TEXTS);
+  const { locale } = useI18n();
+  const router = useRouter();
+  // le righe vuote di partenza hanno un nome fisso: il server e il browser devono disegnare la stessa cosa
+  const [quote, setQuote] = useState<QuickQuote>(() => (initial.lines.length ? initial : { ...initial, lines: Array.from({ length: START_LINES }, (_, i) => newLine(`inizio-${i}`)) }));
+  const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const [removed, setRemoved] = useState<{ line: QuoteLine; at: number } | null>(null);
+  const [deleting, setDeleting] = useState(false);
+  const [focusId, setFocusId] = useState<string | null>(null);
+
+  // ── Salvataggio: uno alla volta, poco dopo l'ultima modifica ──
+  const latest = useRef(quote);
+  const dirty = useRef(false);
+  const saving = useRef(false);
+  const stopped = useRef(false); // cambiato altrove o eliminato: non si scrive più
+  const isNew = useRef(rev === null);
+  const prev = useRef<string[]>(rev ? [rev] : []);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  async function save() {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = null;
+    if (!dirty.current || saving.current || stopped.current) return;
+    if (isNew.current && prev.current.length === 0 && isEmpty(latest.current)) {
+      dirty.current = false;
+      setStatus({ kind: "idle" });
+      return;
+    }
+    dirty.current = false;
+    saving.current = true;
+    setStatus({ kind: "saving" });
+    const next = crypto.randomUUID();
+    const result = await saveQuickQuote({ id, rev: next, prev: prev.current, isNew: isNew.current }, latest.current).catch(() => null);
+    saving.current = false;
+    if (result?.ok) {
+      prev.current = [next];
+      isNew.current = false;
+      if (dirty.current) schedule();
+      else setStatus({ kind: "saved" });
+    } else if (result && "conflict" in result && result.conflict) {
+      stopped.current = true;
+      setStatus({ kind: "error", message: result.error, conflict: true });
+    } else {
+      // senza risposta non si sa se ha salvato: la prossima volta vale anche questo numero
+      if (!result) prev.current = [...prev.current, next].slice(-20);
+      dirty.current = true;
+      setStatus({ kind: "error", message: result?.error ?? t("offline") });
+    }
+  }
+  function schedule() {
+    if (stopped.current) return;
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => void save(), WAIT);
+  }
+  function change(patch: Partial<QuickQuote>) {
+    latest.current = { ...latest.current, ...patch };
+    dirty.current = true;
+    setQuote(latest.current);
+    schedule();
+  }
+
+  // Cambiando pagina o scheda si salva subito quello che manca; chiudendo il browser troppo presto si viene avvisati
+  const saveNow = useRef(save);
+  useEffect(() => {
+    saveNow.current = save;
+  });
+  useEffect(() => {
+    const onHide = () => document.visibilityState === "hidden" && void saveNow.current();
+    const onLeave = (e: BeforeUnloadEvent) => {
+      if (!stopped.current && (dirty.current || saving.current)) {
+        void saveNow.current();
+        e.preventDefault();
+      }
+    };
+    document.addEventListener("visibilitychange", onHide);
+    window.addEventListener("beforeunload", onLeave);
+    return () => {
+      document.removeEventListener("visibilitychange", onHide);
+      window.removeEventListener("beforeunload", onLeave);
+      void saveNow.current();
+    };
+  }, []);
+
+  // ── Voci ──
+  const lines = quote.lines;
+  const setLines = (next: QuoteLine[]) => change({ lines: next });
+  const setLine = (line: QuoteLine) => setLines(latest.current.lines.map((l) => (l.id === line.id ? line : l)));
+  function addLine() {
+    if (latest.current.lines.length >= MAX_LINES) return;
+    const line = blank();
+    setLines([...latest.current.lines, line]);
+    setFocusId(line.id);
+  }
+  function removeLine(line: QuoteLine) {
+    const at = latest.current.lines.findIndex((l) => l.id === line.id);
+    setLines(latest.current.lines.filter((l) => l.id !== line.id));
+    setRemoved(isBlankLine(line) ? null : { line, at });
+  }
+  function undoRemove() {
+    if (!removed) return;
+    const next = [...latest.current.lines];
+    next.splice(removed.at, 0, removed.line);
+    setLines(next);
+    setRemoved(null);
+  }
+  // Invio: alla riga sotto, stessa colonna; dall'ultima riga ne aggiunge una
+  function onEnter(e: KeyboardEvent<HTMLInputElement>, index: number, column: string) {
+    if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
+    e.preventDefault();
+    if (index === lines.length - 1) return addLine();
+    const below = e.currentTarget.closest('[role="table"]')?.querySelector<HTMLInputElement>(`[data-cell="${index + 1}-${column}"]`);
+    below?.focus();
+    below?.select();
+  }
+
+  async function onDelete() {
+    if (!window.confirm(t("confirmDelete"))) return;
+    setDeleting(true);
+    stopped.current = true;
+    const result = await deleteQuickQuote(id).catch(() => null);
+    if (result?.ok) return router.push("/dashboard/preventivi/rapidi");
+    stopped.current = false;
+    setDeleting(false);
+    setStatus({ kind: "error", message: result?.error ?? t("offline") });
+  }
+
+  const totals = quoteTotals(lines);
+  const euro = (v: number) => formatEuro(v, locale);
+  const percent = (v: number) => `${v.toLocaleString(locale, { maximumFractionDigits: 2 })}%`;
+  const tone = (v: number) => (v < 0 ? "text-red-700" : "text-gr-primary");
+
+  return (
+    <div className="max-w-5xl">
+      <div className="mb-4 grid gap-3 sm:grid-cols-2">
+        <label className="text-sm font-medium text-slate-700">
+          {t("name")}
+          <input value={quote.title} maxLength={200} placeholder={t("namePh")} onChange={(e) => change({ title: e.target.value })} className={`${BOX} mt-1 font-normal`} />
+        </label>
+        <label className="text-sm font-medium text-slate-700">
+          {t("client")}
+          <input value={quote.client_name} maxLength={200} placeholder={t("clientPh")} onChange={(e) => change({ client_name: e.target.value })} className={`${BOX} mt-1 font-normal`} />
+        </label>
+      </div>
+
+      <div role="table" aria-label={t("tableLabel")} className="overflow-hidden rounded-2xl border border-gr-line bg-white">
+        <div role="row" className={`${GRID} border-b border-gr-line bg-gr-cream px-3 py-2.5 text-xs font-semibold text-gr-primary sm:px-4`}>
+          <span role="columnheader" className={NAME}>{t("item")}</span>
+          <span role="columnheader" className="text-right sm:pr-2">{t("net")}</span>
+          <span role="columnheader" className="text-right sm:pr-2">{t("pct")}</span>
+          <span role="columnheader" className="text-right sm:pr-2">{t("gross")}</span>
+          <span role="columnheader" className="text-right">
+            <span className="sm:hidden">{t("commissionShort")}</span>
+            <span className="hidden sm:inline">{t("commission")}</span>
+          </span>
+          <span aria-hidden className="hidden sm:block" />
+        </div>
+
+        {lines.map((line, i) => {
+          const n = i + 1;
+          const comm = commission(line);
+          const amount = (field: QuoteField, label: string) => (
+            <span role="cell">
+              <AmountBox
+                value={line[field]}
+                calculated={line.calc === field}
+                label={label}
+                cell={`${i}-${field}`}
+                onChange={(v) => setLine(editLine(latest.current.lines.find((l) => l.id === line.id) ?? line, field, v))}
+                onKeyDown={(e) => onEnter(e, i, field)}
+              />
+            </span>
+          );
+          return (
+            <div role="row" key={line.id} className={`${GRID} relative items-center gap-y-1.5 border-b border-gr-line px-3 py-2.5 sm:px-4 sm:py-1.5`}>
+              <span role="cell" className={`${NAME} pr-9 sm:pr-0`}>
+                <input
+                  aria-label={t("itemN", { n })}
+                  data-cell={`${i}-label`}
+                  value={line.label}
+                  maxLength={500}
+                  placeholder={i === 0 ? t("itemPh") : undefined}
+                  autoFocus={line.id === focusId}
+                  onChange={(e) => setLine({ ...line, label: e.target.value })}
+                  onKeyDown={(e) => onEnter(e, i, "label")}
+                  className={BOX}
+                />
+              </span>
+              {amount("net", t("netN", { n }))}
+              {amount("pct", t("pctN", { n }))}
+              {amount("gross", t("grossN", { n }))}
+              <span role="cell" className={`min-w-0 break-words text-right text-xs tabular-nums sm:text-sm ${comm === null ? "text-slate-400" : tone(comm)}`}>{comm === null ? "–" : euro(comm)}</span>
+              <span role="cell" className="absolute right-2 top-3 text-right sm:static">
+                <button type="button" aria-label={t("removeN", { n })} title={t("removeN", { n })} onClick={() => removeLine(line)} className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-500 hover:bg-gr-cream hover:text-red-700">
+                  <X size={16} aria-hidden />
+                </button>
+              </span>
+            </div>
+          );
+        })}
+
+        <div role="row" className={`${GRID} gap-y-1 bg-gr-cream px-3 py-3 text-xs font-semibold tabular-nums text-gr-primary sm:px-4 sm:text-sm`}>
+          <span role="cell" className={`${NAME} text-sm`}>{t("total")}</span>
+          <span role="cell" className="min-w-0 break-words text-right sm:pr-2">{euro(totals.net)}</span>
+          <span role="cell" className="text-right sm:pr-2">{totals.pct === null ? "–" : percent(totals.pct)}</span>
+          <span role="cell" className="min-w-0 break-words text-right sm:pr-2">{euro(totals.gross)}</span>
+          <span role="cell" className={`min-w-0 break-words text-right ${tone(totals.commission)}`}>{euro(totals.commission)}</span>
+          <span aria-hidden className="hidden sm:block" />
+        </div>
+      </div>
+
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <button type="button" onClick={addLine} disabled={lines.length >= MAX_LINES} className="inline-flex items-center gap-1.5 rounded-lg border border-gr-line bg-white px-4 py-2 text-sm font-medium text-gr-primary hover:bg-gr-cream disabled:opacity-60">
+          <Plus size={16} aria-hidden /> {t("add")}
+        </button>
+        {removed && (
+          <p role="status" className="text-sm text-slate-600">
+            {t("removed")}{" "}
+            <button type="button" onClick={undoRemove} className="font-medium text-gr-primary underline">{t("undo")}</button>
+          </p>
+        )}
+      </div>
+      {totals.incomplete > 0 && <p className="mt-2 text-sm text-amber-800">{t(totals.incomplete === 1 ? "incomplete_one" : "incomplete_other", { n: totals.incomplete })}</p>}
+      <p className="mt-2 max-w-3xl text-xs text-slate-600">{t("help")}</p>
+
+      <label className="mt-5 block text-sm font-medium text-slate-700">
+        {t("notes")}
+        <textarea value={quote.notes} maxLength={10000} rows={5} placeholder={t("notesPh")} onChange={(e) => change({ notes: e.target.value })} className={`${BOX} mt-1 font-normal`} />
+      </label>
+
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <div aria-live="polite" className="min-w-0 text-sm text-slate-600">
+          {status.kind === "idle" && t("autosave")}
+          {status.kind === "saving" && <span className="inline-flex items-center gap-1.5"><Loader2 size={14} className="animate-spin" aria-hidden /> {t("saving")}</span>}
+          {status.kind === "saved" && <span className="inline-flex items-center gap-1.5 text-green-800"><Check size={14} aria-hidden /> {t("saved")}</span>}
+          {status.kind === "error" && (
+            <span className="text-red-700">
+              {status.message}{" "}
+              <button type="button" onClick={() => (status.conflict ? window.location.reload() : void save())} className="font-medium underline">{t(status.conflict ? "reload" : "retry")}</button>
+            </span>
+          )}
+        </div>
+        <button type="button" onClick={onDelete} disabled={deleting} className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-50 disabled:opacity-60">
+          <Trash2 size={15} aria-hidden /> {t("remove")}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// Una casella con un importo: mentre si scrive mostra il testo così com'è, uscendo il numero in bella copia.
+// Entrando il testo non cambia, così i tasti battuti in fretta non si perdono; il primo clic lo seleziona tutto, come fa il tasto Tab.
+function AmountBox({ value, calculated, label, cell, onChange, onKeyDown }: { value: number | null; calculated: boolean; label: string; cell: string; onChange: (v: number | null) => void; onKeyDown: (e: KeyboardEvent<HTMLInputElement>) => void }) {
+  const { lang, locale } = useI18n();
+  const [draft, setDraft] = useState<string | null>(null);
+  const entered = useRef(false);
+  const invalid = draft !== null && Number.isNaN(parseAmount(draft, lang));
+  const shown = value === null ? "" : value.toLocaleString(locale, { minimumFractionDigits: cell.endsWith("pct") ? 0 : 2, maximumFractionDigits: 2 });
+  return (
+    <input
+      aria-label={label}
+      aria-invalid={invalid || undefined}
+      data-cell={cell}
+      inputMode="decimal"
+      autoComplete="off"
+      value={draft ?? shown}
+      onChange={(e) => {
+        setDraft(e.target.value);
+        const v = parseAmount(e.target.value, lang);
+        if (!Number.isNaN(v)) onChange(v);
+      }}
+      onFocus={() => {
+        entered.current = true;
+      }}
+      onClick={(e) => {
+        const box = e.currentTarget;
+        if (entered.current && box.selectionStart === box.selectionEnd) box.select();
+        entered.current = false;
+      }}
+      onBlur={() => setDraft(null)}
+      onKeyDown={onKeyDown}
+      className={`${BOX} text-right max-sm:px-1 max-sm:text-xs tabular-nums ${calculated && draft === null ? "italic text-slate-600" : ""} ${invalid ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""}`}
+    />
+  );
+}

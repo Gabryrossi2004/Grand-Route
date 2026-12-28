@@ -213,6 +213,22 @@ export const sections: Section[] = [
         ),
       },
       {
+        id: "preventivo-rapido",
+        title: "Quick quote: net, gross and commission in one table",
+        body: (
+          <>
+            In <strong>Trips → Quick quote</strong> you can work out figures on the spot, for example while you’re on the phone,
+            without creating a trip. Press <strong>New quick quote</strong> and enter the items: hotel, transfer, insurance… For each
+            one you only need two of <strong>net</strong> (what it costs you), <strong>gross</strong> (the price for the client) and{" "}
+            <strong>commission percentage</strong>: the third works itself out and is shown in italics. The percentage is on the gross:
+            with a gross of €100 and 20%, the commission is €20 and the net is €80. The totals are at the bottom. For a discount, enter
+            an amount with a minus sign; press Enter to move to the row below. Under the table there is space for{" "}
+            <strong>notes</strong>. It saves by itself and your team colleagues can see it too. Clients never see it. It&apos;s free and
+            uses no AI.
+          </>
+        ),
+      },
+      {
         id: "informazioni",
         title: "Details, price and visual style",
         body: (

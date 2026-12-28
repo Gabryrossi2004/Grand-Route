@@ -36,3 +36,8 @@ insert into public.ops_rows (id,owner_id,service_date,client,supplier,pax,servic
 -- lo stesso segreto dei lavori automatici che ha il sito (e2e/stack/env.sh)
 update public.app_secrets set value='solo-per-le-prove' where key='cron_secret';
 notify pgrst,'reload schema';
+
+-- Preventivo rapido (tabella interna) dell'agenzia «Viaggi Alfa»
+insert into public.quick_quotes (id, owner_id, title, client_name, notes, lines, rev) values
+  ('71717171-0000-4000-8000-000000000113', 'aaaaaaaa-0000-0000-0000-000000000001', 'Weekend a Parigi', 'Mario Rossi', 'Chiedere la tassa di soggiorno',
+   '[{"id":"a","label":"Hotel 2 notti","net":320,"gross":400,"pct":20,"calc":"pct"},{"id":"b","label":"Treno","net":180,"gross":200,"pct":10,"calc":"net"}]', '71717171-0000-4000-8000-0000000001a3');

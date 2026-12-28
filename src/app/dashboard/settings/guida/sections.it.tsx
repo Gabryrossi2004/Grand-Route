@@ -217,6 +217,22 @@ export const sections: Section[] = [
         ),
       },
       {
+        id: "preventivo-rapido",
+        title: "Il preventivo rapido: netto, lordo e commissione in una tabella",
+        body: (
+          <>
+            In <strong>Viaggi → Preventivo rapido</strong> fai i conti al volo, per esempio mentre sei al telefono, senza creare un
+            viaggio. Premi <strong>Nuovo preventivo rapido</strong> e scrivi le voci: hotel, transfer, assicurazione… Per ognuna
+            bastano due numeri fra <strong>netto</strong> (quanto costa a te), <strong>lordo</strong> (il prezzo per il cliente) e{" "}
+            <strong>commissione in percentuale</strong>: il terzo si calcola da solo e lo vedi in corsivo. La percentuale è sul lordo:
+            con un lordo di 100 € e il 20% la commissione è 20 € e il netto 80 €. In fondo ci sono i totali. Per uno sconto scrivi un
+            importo con il meno; con il tasto Invio passi alla riga sotto. Sotto la tabella c&apos;è lo spazio per le{" "}
+            <strong>note</strong>. Si salva da solo e lo vedono anche i colleghi del tuo team. I clienti non lo vedono mai. È gratis e
+            senza AI.
+          </>
+        ),
+      },
+      {
         id: "informazioni",
         title: "Informazioni, prezzo e stile grafico",
         body: (
