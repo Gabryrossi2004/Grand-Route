@@ -3,6 +3,9 @@
 const BOX = 128;
 const PANEL_W = 392;
 const PANEL_H = 560;
+// la finestra grande, quando c'è spazio
+const LARGE_W = 860;
+const LARGE_H = 640;
 const MARGIN = 16;
 const HOME = "/zefiro-desktop";
 
@@ -18,12 +21,12 @@ const cornerOf = (area) => ({ x: area.x + area.width - BOX - MARGIN, y: area.y +
 const placement = (box, area) => ({ above: box.y + BOX / 2 >= area.y + area.height / 2, left: box.x + BOX / 2 >= area.x + area.width / 2 });
 
 /** La finestra aperta: l'avatar non si muove, il resto cresce attorno senza uscire dallo schermo. */
-function openBounds(box, area) {
+function openBounds(box, area, large = false) {
   const { above, left } = placement(box, area);
   const room = above ? box.y + BOX - area.y : area.y + area.height - box.y;
   const side = left ? box.x + BOX - area.x : area.x + area.width - box.x;
-  const height = Math.round(Math.min(PANEL_H + BOX, room));
-  const width = Math.round(Math.min(PANEL_W, side));
+  const height = Math.round(Math.min((large ? LARGE_H : PANEL_H) + BOX, room));
+  const width = Math.round(Math.min(large ? LARGE_W : PANEL_W, side));
   return { x: left ? box.x + BOX - width : box.x, y: above ? box.y + BOX - height : box.y, width, height };
 }
 
@@ -60,4 +63,4 @@ function whereIs(origin, raw) {
   }
 }
 
-module.exports = { BOX, PANEL_W, PANEL_H, HOME, keepInside, cornerOf, placement, openBounds, pageUrl, externalUrl, whereIs };
+module.exports = { BOX, PANEL_W, PANEL_H, LARGE_W, LARGE_H, HOME, keepInside, cornerOf, placement, openBounds, pageUrl, externalUrl, whereIs };

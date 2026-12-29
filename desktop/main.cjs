@@ -1,7 +1,7 @@
 // Zefiro sul computer. Una finestra trasparente, sempre in primo piano, che mostra una sola pagina del sito
 // (/zefiro-desktop): quello che Zefiro sa fare sta sul sito, quindi si aggiorna senza reinstallare il programma.
 // Qui c'è solo quello che un sito non può fare: stare sullo schermo, spostarsi, avvisare, partire con Windows.
-const { app, BrowserWindow, Menu, Notification, Tray, ipcMain, nativeImage, screen, session, shell } = require("electron");
+const { app, BrowserWindow, Menu, Notification, Tray, globalShortcut, ipcMain, nativeImage, screen, session, shell } = require("electron");
 const fs = require("node:fs");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
@@ -11,19 +11,23 @@ const { BOX, HOME, keepInside, cornerOf, placement, openBounds, pageUrl, externa
 const ORIGIN = (!app.isPackaged && process.env.GR_ORIGIN) || "https://pro.grandroute.it";
 const LOCAL = path.join(__dirname, "locale", "index.html");
 const RETRY = 60_000;
+const KEYS = "Control+Alt+Z";
 const PREFS = { preload: path.join(__dirname, "preload.cjs"), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false };
 
 const WORDS = {
-  it: { talk: "Parla con Zefiro", hide: "Nascondi", show: "Mostra", site: "Apri il gestionale", start: "Avvia con Windows", place: "Rimetti al suo posto", out: "Esci dall'account", quit: "Chiudi Zefiro", enter: "Entra", login: "Entra in Grand Route" },
-  en: { talk: "Talk to Zefiro", hide: "Hide", show: "Show", site: "Open the dashboard", start: "Start with Windows", place: "Put back in place", out: "Sign out", quit: "Quit Zefiro", enter: "Sign in", login: "Sign in to Grand Route" },
+  it: { talk: "Parla con Zefiro", hide: "Nascondi", show: "Mostra", site: "Apri il gestionale", start: "Avvia con Windows", keys: "Scorciatoia Ctrl+Alt+Z", place: "Rimetti al suo posto", out: "Esci dall'account", quit: "Chiudi Zefiro", enter: "Entra", login: "Entra in Grand Route" },
+  en: { talk: "Talk to Zefiro", hide: "Hide", show: "Show", site: "Open the dashboard", start: "Start with Windows", keys: "Shortcut Ctrl+Alt+Z", place: "Put back in place", out: "Sign out", quit: "Quit Zefiro", enter: "Sign in", login: "Sign in to Grand Route" },
 };
 
 let win = null;
 let loginWin = null;
+let workWin = null; // il gestionale in una finestra del programma: serve quando c'è un file da passargli
 let tray = null;
 let words = WORDS.it;
 let box = null; // il quadrato dell'avatar: la finestra aperta gli cresce attorno
 let open = false;
+let large = false;
+let keysOn = true;
 let waiting = null; // perché si vede la pagina di riserva: "entra" oppure "rete"
 let dragging = null;
 let retryTimer = null;
@@ -33,6 +37,7 @@ const file = () => path.join(app.getPath("userData"), "zefiro.json");
 function readPlace() {
   try {
     const saved = JSON.parse(fs.readFileSync(file(), "utf8"));
+    keysOn = saved.keys !== false;
     return Number.isFinite(saved.x) && Number.isFinite(saved.y) ? { x: saved.x, y: saved.y } : null;
   } catch {
     return null;
@@ -40,7 +45,7 @@ function readPlace() {
 }
 function savePlace() {
   try {
-    fs.writeFileSync(file(), JSON.stringify(box));
+    fs.writeFileSync(file(), JSON.stringify({ ...box, keys: keysOn }));
   } catch {
     // senza memoria riparte dall'angolo
   }
@@ -50,11 +55,15 @@ function savePlace() {
 const areaOf = (b) => screen.getDisplayMatching({ ...b, width: BOX, height: BOX }).workArea;
 // larghezza e altezza sempre scritte: con lo schermo ingrandito (125%, 150%) spostando soltanto, Windows cambia la misura
 const applyBox = () => win?.setBounds({ ...box, width: BOX, height: BOX });
-function setOpen(next) {
+function setOpen(next, wide = false) {
   if (!win) return;
   open = next;
+  large = next && wide;
+  // grande, si comporta come una finestra qualsiasi: resta aperta cliccando altrove e può finire dietro alle altre
+  win.setAlwaysOnTop(!large, "floating");
+  win.setSkipTaskbar(!large);
   if (next) {
-    win.setBounds(openBounds(box, areaOf(box)));
+    win.setBounds(openBounds(box, areaOf(box), large));
     win.show();
     win.focus();
   } else applyBox();
@@ -117,7 +126,7 @@ function createWindow() {
   });
   win.setAlwaysOnTop(true, "floating");
   win.once("ready-to-show", () => win?.showInactive()); // compare senza togliere il posto a chi sta scrivendo
-  win.on("blur", () => open && win?.webContents.send("zefiro:open", false));
+  win.on("blur", () => open && !large && win?.webContents.send("zefiro:open", false));
   win.on("closed", () => (win = null));
 
   const page = win.webContents;
@@ -142,7 +151,7 @@ function createWindow() {
   page.on("did-fail-load", (_event, code, _text, _url, isMain) => {
     if (isMain && code !== -3) loadReserve("rete"); // -3: caricamento interrotto da noi
   });
-  page.on("render-process-gone", () => setTimeout(load, 2000));
+  page.on("render-process-gone", () => { setOpen(false); setTimeout(load, 2000); });
   load();
 }
 
@@ -171,6 +180,31 @@ function openLogin() {
     loadReserve("rete");
   });
 }
+// Il gestionale dentro al programma, con lo stesso accesso di Zefiro. Il file da lavorare lo passa la pagina stessa
+// (src/lib/zefiroFile.ts): qui arriva solo l'indirizzo.
+function openWork(target) {
+  const url = pageUrl(ORIGIN, target);
+  if (!url || whereIs(ORIGIN, url) !== "gestionale") return;
+  if (!workWin) {
+    const area = areaOf(box);
+    workWin = new BrowserWindow({
+      width: Math.min(1180, area.width - 40), height: Math.min(860, area.height - 40), title: "Grand Route", icon: path.join(__dirname, "assets", "icona.png"),
+      autoHideMenuBar: true, backgroundColor: "#faf3e6", webPreferences: { ...PREFS, preload: undefined },
+    });
+    workWin.removeMenu();
+    secure(workWin.webContents);
+    workWin.webContents.on("will-navigate", (event, to) => {
+      if (whereIs(ORIGIN, to) !== "fuori") return;
+      event.preventDefault();
+      const out = externalUrl(to);
+      if (out) void shell.openExternal(out);
+    });
+    workWin.on("closed", () => (workWin = null));
+  }
+  workWin.show();
+  workWin.focus();
+  workWin.loadURL(url).catch(() => {});
+}
 const wake = () => (waiting === "entra" ? openLogin() : load());
 
 // ---------- menu ----------
@@ -182,8 +216,19 @@ function setLanguage(lang) {
 function talk() {
   if (!win) return createWindow();
   win.show();
+  if (open) win.focus(); // la finestra grande può essere rimasta dietro alle altre
   if (waiting) wake();
   else win.webContents.send("zefiro:open", true);
+}
+// Ctrl+Alt+Z da qualsiasi programma: apre Zefiro, e se è già davanti lo richiude
+function shortcut() {
+  if (open && win?.isFocused()) win.webContents.send("zefiro:open", false);
+  else talk();
+}
+// false se un altro programma usa già quei tasti
+function applyKeys() {
+  globalShortcut.unregister(KEYS);
+  return keysOn && globalShortcut.register(KEYS, shortcut);
 }
 function menu() {
   const visible = win?.isVisible() ?? false;
@@ -196,9 +241,10 @@ function menu() {
     ...(process.platform === "win32"
       ? [{ label: words.start, type: "checkbox", checked: app.getLoginItemSettings().openAtLogin, click: (item) => app.setLoginItemSettings({ openAtLogin: item.checked }) }]
       : []),
+    { label: words.keys, type: "checkbox", checked: globalShortcut.isRegistered(KEYS), click: (item) => { keysOn = item.checked; applyKeys(); savePlace(); refresh(); } },
     { label: words.place, click: () => moveTo(cornerOf(screen.getPrimaryDisplay().workArea)) },
     { type: "separator" },
-    ...(waiting === "entra" ? [] : [{ label: words.out, click: async () => { await session.defaultSession.clearStorageData(); load(); } }]),
+    ...(waiting === "entra" ? [] : [{ label: words.out, click: async () => { workWin?.close(); await session.defaultSession.clearStorageData(); load(); } }]),
     { label: words.quit, click: () => app.quit() },
   ]);
 }
@@ -211,16 +257,17 @@ const trusted = (event) => {
   return !!win && event.sender === win.webContents && event.senderFrame === win.webContents.mainFrame && (whereIs(ORIGIN, url) === "zefiro" || url.split("?")[0] === LOCAL_URL);
 };
 ipcMain.handle("zefiro:place", (event) => (trusted(event) ? placement(box, areaOf(box)) : null));
-ipcMain.handle("zefiro:open", (event, next) => { if (trusted(event)) setOpen(next === true); });
+ipcMain.handle("zefiro:open", (event, next, wide) => { if (trusted(event)) setOpen(next === true, wide === true); });
 ipcMain.on("zefiro:drag", (event, on) => { if (trusted(event)) { if (on) startDrag(); else stopDrag(); } });
 ipcMain.on("zefiro:page", (event, target) => { if (trusted(event)) openPage(target); });
+ipcMain.on("zefiro:work", (event, target) => { if (trusted(event)) openWork(target); });
 ipcMain.on("zefiro:menu", (event) => { if (trusted(event)) menu().popup({ window: win }); });
 ipcMain.on("zefiro:language", (event, lang) => { if (trusted(event)) setLanguage(lang); });
 ipcMain.on("zefiro:wake", (event) => { if (trusted(event)) wake(); });
 ipcMain.on("zefiro:notify", (event, n) => {
   if (!trusted(event) || !Notification.isSupported()) return;
   const note = new Notification({ title: n.title.slice(0, 80), body: n.body.slice(0, 200), icon: path.join(__dirname, "assets", "icona.png") });
-  note.on("click", () => openPage(n.path));
+  note.on("click", () => (n.path === HOME ? talk() : openPage(n.path)));
   note.show();
 });
 
@@ -230,6 +277,7 @@ else {
   app.setAppUserModelId("it.grandroute.zefiro"); // senza, Windows non mostra le notifiche
   app.on("second-instance", talk); // aperto due volte: si mostra quello che c'è già
   app.on("window-all-closed", () => {}); // resta vicino all'orologio finché non lo si chiude
+  app.on("will-quit", () => app.isReady() && globalShortcut.unregisterAll());
   app.whenReady().then(() => {
     // la pagina può solo copiare un testo: niente microfono, videocamera, posizione
     session.defaultSession.setPermissionRequestHandler((_contents, permission, done) => done(permission === "clipboard-sanitized-write"));
@@ -240,6 +288,7 @@ else {
     tray = new Tray(nativeImage.createFromPath(path.join(__dirname, "assets", "icona.png")).resize({ width: 32, height: 32, quality: "best" }));
     tray.setToolTip("Zefiro · Grand Route");
     tray.on("click", talk);
+    applyKeys();
     setLanguage(app.getLocale().startsWith("it") ? "it" : "en");
     createWindow();
     for (const event of ["show", "hide"]) win?.on(event, () => tray?.setContextMenu(menu()));

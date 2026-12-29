@@ -3,10 +3,11 @@ const { contextBridge, ipcRenderer } = require("electron");
 
 contextBridge.exposeInMainWorld("grandRouteDesktop", {
   place: () => ipcRenderer.invoke("zefiro:place"),
-  setOpen: (open) => ipcRenderer.invoke("zefiro:open", open === true),
+  setOpen: (open, large) => ipcRenderer.invoke("zefiro:open", open === true, large === true),
   dragStart: () => ipcRenderer.send("zefiro:drag", true),
   dragEnd: () => ipcRenderer.send("zefiro:drag", false),
   openPage: (path) => ipcRenderer.send("zefiro:page", String(path)),
+  openWork: (path) => ipcRenderer.send("zefiro:work", String(path)),
   notify: (n) => ipcRenderer.send("zefiro:notify", { title: String(n?.title ?? ""), body: String(n?.body ?? ""), path: String(n?.path ?? "") }),
   setLanguage: (lang) => ipcRenderer.send("zefiro:language", String(lang)),
   showMenu: () => ipcRenderer.send("zefiro:menu"),

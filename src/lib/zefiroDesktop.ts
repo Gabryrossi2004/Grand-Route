@@ -45,5 +45,9 @@ export function newAlerts(before: DesktopAlert[] | null, now: DesktopAlert[]): D
   return now.filter((a) => a.n > (before.find((b) => b.id === a.id)?.n ?? 0));
 }
 
+/** «riepilogo di oggi», «cosa devo fare oggi?»: la risposta è il riepilogo della Home. */
+export const isSummaryAsk = (text: string) =>
+  /^\s*(?:(?:il |un |dammi (?:il |un )?|fammi (?:il |un )?)?(?:riepilogo|riassunto|briefing)(?: di oggi| del giorno| della giornata)?|cosa (?:devo|dobbiamo|c'è da|ho da) (?:fare|guardare) oggi|(?:today's |the |my )?(?:summary|briefing)(?: for today)?|what (?:do i have|should i|do i need) to do today)\s*[?!.]*\s*$/i.test(text.replace(/[’`]/g, "'"));
+
 /** Versione del sito pubblicata: il programma resta aperto per giorni e si ricarica quando cambia. */
 export const siteVersion = () => process.env.VERCEL_GIT_COMMIT_SHA ?? "locale";

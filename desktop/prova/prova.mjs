@@ -28,6 +28,7 @@ const site = http.createServer((req, res) => {
   const html = (body) => res.writeHead(broken ? 503 : 200, { "content-type": "text/html; charset=utf-8" }).end(`<!doctype html><meta charset=utf-8><style>html,body{background:transparent;margin:0}</style>${body}`);
   if (url.pathname === "/zefiro-desktop") return inside || broken ? html(`<main id=qui style="position:fixed;right:0;bottom:0;width:128px;height:128px;border-radius:99px;background:#c8942f">Zefiro</main>`) : res.writeHead(307, { location: "/professionisti?next=/zefiro-desktop" }).end();
   if (url.pathname === "/professionisti") return html("<h1>Accedi</h1><a id=entra href=/entra>Entra</a>");
+  if (url.pathname.startsWith("/dashboard/")) return html("<h1>Gestionale</h1>");
   if (url.pathname === "/entra") { inside = true; return res.writeHead(307, { location: "/zefiro-desktop" }).end(); }
   res.writeHead(404).end();
 });
@@ -69,6 +70,44 @@ try {
   });
   await page.evaluate(() => window.grandRouteDesktop.setOpen(false));
   await until("si richiude dov'era", async () => JSON.stringify(await bounds()) === JSON.stringify(closed));
+
+  // grande: più larga, l'avatar resta lì, si comporta come una finestra normale; richiusa torna in primo piano
+  await page.evaluate(() => window.grandRouteDesktop.setOpen(true, true));
+  await until("la finestra grande", async () => {
+    const [b, top] = await app.evaluate(({ BrowserWindow }) => { const w = BrowserWindow.getAllWindows()[0]; return [w.getBounds(), w.isAlwaysOnTop()]; });
+    return !top && b.width > 392 && b.x + b.width === closed.x + 128 && b.y + b.height === closed.y + 128;
+  });
+  await page.evaluate(() => window.grandRouteDesktop.setOpen(false));
+  await until("richiusa, torna sopra le altre", async () => JSON.stringify(await bounds()) === JSON.stringify(closed));
+
+  // scorciatoia da tastiera
+  assert.equal(await app.evaluate(({ globalShortcut }) => globalShortcut.isRegistered("Control+Alt+Z")), true);
+  console.log("✓ Ctrl+Alt+Z è di Zefiro");
+
+  // il gestionale in una finestra del programma: solo le sue pagine, senza ponte, e con la stessa memoria per passare un file
+  await page.evaluate(async () => {
+    const db = await new Promise((done) => { const a = indexedDB.open("prova", 1); a.onupgradeneeded = () => a.result.createObjectStore("f"); a.onsuccess = () => done(a.result); });
+    await new Promise((done) => { const t = db.transaction("f", "readwrite"); t.objectStore("f").put(new File(["Rossi"], "clienti.csv"), 1); t.oncomplete = done; });
+    db.close();
+    for (const p of ["https://altro.example/dashboard/x", "/professionisti", "//altro.example/dashboard/"]) window.grandRouteDesktop.openWork(p);
+  });
+  await wait(300);
+  assert.equal(app.windows().length, 1);
+  await page.evaluate(() => window.grandRouteDesktop.openWork("/dashboard/importa?da=zefiro"));
+  const atWork = () => app.windows().find((w) => !w.isClosed() && /dashboard/.test(w.url()));
+  await until("si apre il gestionale nel programma", () => !!atWork());
+  await atWork().waitForLoadState();
+  assert.deepEqual(
+    await atWork().evaluate(async () => {
+      const db = await new Promise((done) => { const a = indexedDB.open("prova", 1); a.onsuccess = () => done(a.result); });
+      const f = await new Promise((done) => { const q = db.transaction("f").objectStore("f").get(1); q.onsuccess = () => done(q.result); });
+      return [f.name, await f.text(), typeof window.grandRouteDesktop];
+    }),
+    ["clienti.csv", "Rossi", "undefined"],
+  );
+  console.log("✓ il file passa da una finestra all'altra");
+  await atWork().close();
+  await until("chiusa quella, Zefiro resta", () => app.windows().length === 1);
 
   // trascinare: il programma segue il mouse
   await app.evaluate(({ screen }) => { globalThis.mouse = { x: 500, y: 500 }; screen.getCursorScreenPoint = () => globalThis.mouse; });

@@ -7,6 +7,7 @@ import { AlertTriangle, CheckCircle2, Loader2, Undo2 } from "lucide-react";
 import { useI18n, useTexts } from "@/components/I18nProvider";
 import { IMPORT_TEXTS } from "@/components/import/import.texts";
 import { btnGhost, btnPrimary, card, ColumnPicker, dateHint, DateOrderChoice, FileDrop } from "@/components/import/parts";
+import { useZefiroFiles } from "@/components/import/useZefiroFiles";
 import { checkClientRows, completeClientRows, importClientRows, refreshClients, undoClientImport } from "@/app/dashboard/importa/actions";
 import {
   buildClients,
@@ -100,6 +101,8 @@ export default function ImportClients() {
     setTable(res);
     setTargets(guessColumns(res));
   }
+
+  useZefiroFiles((files) => void open(files[0]));
 
   async function template() {
     const ExcelJS = (await import("exceljs")).default;
