@@ -693,7 +693,8 @@ export const sections: Section[] = [
             the message already written to send by WhatsApp or email. If you see <strong>Send email</strong>, the message goes out from
             the site and the supplier’s reply comes back here as well as to your inbox: when they write a clear confirmation (“ok”,
             “confirmed”) Zefiro marks the services as reconfirmed for you. If there’s a doubt, a question or a change of time, nothing
-            is marked and you’ll find the reply under <strong>Replies to read</strong>. Emails from the site are limited each day: once
+            is marked and you’ll find the reply under <strong>Replies to read</strong>. Reconfirmations and replies are also in your
+            partner <strong>Mail</strong>, in the <strong>Reconfirmations</strong> folder. Emails from the site are limited each day: once
             they run out, the button opens your own email app.
           </>
         ),

@@ -1,3 +1,4 @@
+import { senderName } from "@/lib/senderName";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { sendMail } from "@/lib/email";
 import { sendPushToTargets, type PushTarget } from "@/lib/webpush";
@@ -58,7 +59,7 @@ export async function sendInvoiceReminders(supabase: SupabaseClient, secret: str
       text: `${text}\n\n${en ? "Open the invoice" : "Apri la fattura"}: ${link}`,
       html: `<p>${esc(text).replace(/\n/g, "<br>")}</p><p><a href="${link}">${en ? "Open the invoice on Grand Route" : "Apri la fattura su Grand Route"}</a></p>`,
       replyTo: t.seller_email,
-      fromName: `${t.seller_name} via Grand Route`,
+      fromName: senderName(t.seller_name),
     });
     const { data: buyerTargets } = await supabase.rpc("network_user_push_targets", { p_secret: secret, p_user: t.buyer_id });
     if ((buyerTargets as PushTarget[] | null)?.length)

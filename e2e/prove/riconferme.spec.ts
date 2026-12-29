@@ -85,11 +85,40 @@ test.describe("riconferme ai fornitori", () => {
     await expect(page.getByRole("region", { name: "Replies to read" })).toBeVisible();
     expect((await testiItaliani(page)).filter((t) => !/Confermato, ma|Buongiorno, confermato|Transfer aeroporto|Visita guidata/.test(t))).toEqual([]);
 
+    // le stesse riconferme stanno nella Posta, insieme ai messaggi dei partner
+    await page.goto("/dashboard/posta?cartella=riconferme");
+    await expect(page.getByRole("link", { name: /Guide Bergen/ })).toContainText("To read");
+    expect((await testiItaliani(page)).filter((t) => !/Confermato, ma|Buongiorno, confermato/.test(t))).toEqual([]);
     await page.context().addCookies([{ name: "gr_lang", value: "it", url: process.env.E2E_SITE_URL! }]);
+    await page.goto("/dashboard/posta");
+    const inPosta = (nome: string) => page.getByRole("main").getByRole("link", { name: nome });
+    await expect(inPosta("Transfer Oslo")).toContainText("Riconfermato");
+    await expect(inPosta("Transfer Oslo")).toContainText("Riconferma servizi: mer 10 mar");
+    await expect(inPosta("Guide Bergen")).toContainText("Da leggere");
+    await expect(page.getByRole("link", { name: /^Riconferme\s*1$/ })).toBeVisible();
+    if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/posta.png` });
+    await page.getByPlaceholder(/^Cerca per oggetto/).fill("guida arriva");
+    await page.getByRole("button", { name: "Cerca", exact: true }).click();
+    await expect(page.getByText(/^Risultati per «guida arriva»/)).toBeVisible();
+    await expect(inPosta("Transfer Oslo")).toHaveCount(0);
+    await inPosta("Guide Bergen").click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Riconferma servizi: mer 10 mar");
+    await expect(page.getByText("Confermato, ma la guida arriva alle 11")).toBeVisible();
+    if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/posta-riconferma.png` });
+    await expect(page.getByRole("link", { name: "Rispondi dalla tua email" })).toHaveAttribute("href", /^mailto:booking@guide-bergen\.example\?subject=Re/);
+    await page.goto("/dashboard/posta?cartella=riconferme"); // aprirla vale come averla letta
+    await expect(inPosta("Guide Bergen")).toContainText("Letta");
+
     await apri(page);
-    await page.getByRole("region", { name: "Risposte da leggere" }).getByRole("button", { name: "Ho letto" }).click();
     await expect(page.getByRole("region", { name: "Risposte da leggere" })).toHaveCount(0);
     await expect(scheda(page, "Guide Bergen").getByText("Letta", { exact: true })).toBeVisible();
     await expect(page.getByLabel("1 risposta da leggere")).toHaveCount(0);
+
+    // dalla Posta si può segnare anche la conferma scritta a parole
+    await page.goto("/dashboard/posta?cartella=riconferme");
+    await inPosta("Guide Bergen").click();
+    await page.getByRole("button", { name: "È una conferma" }).click();
+    await expect(page.getByRole("button", { name: "È una conferma" })).toHaveCount(0);
+    await expect(page.getByRole("main").getByText("Riconfermato", { exact: true })).toBeVisible();
   });
 });

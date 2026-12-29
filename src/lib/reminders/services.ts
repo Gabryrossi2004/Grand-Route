@@ -1,3 +1,4 @@
+import { senderName } from "@/lib/senderName";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { sendMail } from "@/lib/email";
 import { sendPushToTargets, type PushTarget } from "@/lib/webpush";
@@ -31,7 +32,7 @@ export async function deliverReminder(p: { to: string; subject: string; body: st
     text: `${p.body}\n\n${label}: ${link}`,
     html: bodyToHtml(p.body, { url: link, label }),
     replyTo: p.sellerEmail,
-    fromName: `${p.sellerName} via Grand Route`,
+    fromName: senderName(p.sellerName),
   });
 }
 
