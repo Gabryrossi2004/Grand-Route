@@ -1,0 +1,68 @@
+# Prova e costruisce Zefiro sul computer (cartella desktop/) su un Windows vero, ogni volta che il programma cambia.
+# Risultato, in fondo alla pagina dell'esecuzione («Artifacts»): l'installatore di prova e le immagini. Vedi docs/ZEFIRO-DESKTOP.md
+name: Zefiro per Windows
+
+on:
+  workflow_dispatch: {}
+  pull_request:
+    paths: ["desktop/**", ".github/workflows/zefiro-windows.yml"]
+  push:
+    branches: [main]
+    paths: ["desktop/**", ".github/workflows/zefiro-windows.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zefiro-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    name: Windows
+    runs-on: windows-2022
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - run: npm ci
+      - run: npx install-electron
+      - name: Prova del programma
+        shell: bash
+        run: mkdir -p foto && FOTO=foto npm run prova
+      - name: Costruisci l'installatore
+        run: npm run dist
+      - name: Installa, avvia e fotografa lo schermo
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem dist/Zefiro-Installa-*.exe | Select-Object -First 1
+          Start-Process $setup.FullName -ArgumentList '/S' -Wait
+          $exe = Join-Path $env:LOCALAPPDATA 'Programs/zefiro-desktop/Zefiro.exe'
+          if (-not (Test-Path $exe)) { Get-ChildItem "$env:LOCALAPPDATA/Programs" -Recurse -Filter Zefiro.exe | ForEach-Object { $exe = $_.FullName } }
+          Write-Output "Installato in $exe"
+          if (-not (Get-Process Zefiro -ErrorAction SilentlyContinue)) { Start-Process $exe }
+          Start-Sleep -Seconds 12
+          if (-not (Get-Process Zefiro -ErrorAction SilentlyContinue)) { throw 'Il programma installato non resta acceso' }
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $s = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $b = New-Object System.Drawing.Bitmap $s.Width, $s.Height
+          [System.Drawing.Graphics]::FromImage($b).CopyFromScreen($s.Location, [System.Drawing.Point]::Empty, $s.Size)
+          $b.Save("$PWD/foto/schermo.png")
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: immagini
+          path: desktop/foto
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installatore
+          path: desktop/dist/Zefiro-Installa-*.exe
+          retention-days: 30

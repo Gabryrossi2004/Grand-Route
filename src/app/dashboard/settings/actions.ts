@@ -207,6 +207,28 @@ export async function setAvatarVisible(visible: boolean): Promise<{ ok: true } |
   return { ok: true };
 }
 
+// Accende o spegne Zefiro sul computer (programma a parte) per tutta l'agenzia.
+export async function setDesktopZefiro(on: boolean): Promise<{ ok: true } | { error: string }> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { error: await serverErr("Sessione scaduta: accedi di nuovo.") };
+  const companyId = await companyIdOf(user.id);
+  // impostazioni dell'agenzia: solo i titolari
+  if (!(await getTeamContext())?.isTitolare) return { error: await serverErr(NOT_TITOLARE) };
+
+  const { data: current } = await supabase.from("profiles").select("ai_preferences").eq("id", companyId).maybeSingle();
+  const merged = { ...((current?.ai_preferences as Record<string, string> | null) ?? {}), desktop: on ? "on" : "off" };
+  const { error } = await supabase.from("profiles").update({ ai_preferences: merged }).eq("id", companyId);
+  if (error) {
+    console.error("[setDesktopZefiro]", error.message);
+    return { error: await serverErr("Non è stato possibile salvare la preferenza. Riprova tra poco.") };
+  }
+  revalidatePath("/dashboard/settings");
+  return { ok: true };
+}
+
 // Sceglie il costume di Zefiro.
 export async function setAvatarStyle(style: string): Promise<{ ok: true } | { error: string }> {
   if (!(ZEFIRO_MODES as string[]).includes(style)) return { error: await serverErr("Costume non valido.") };

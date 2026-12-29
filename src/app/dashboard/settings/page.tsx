@@ -11,6 +11,7 @@ import { cleanContacts, NETWORK_CONTACT_COLUMNS, networkContacts, type NetworkCo
 import AiRulesCard from "./AiRulesCard";
 import { ASSISTANT_NAME } from "@/lib/assistant";
 import ZefiroCard from "./ZefiroCard";
+import DesktopZefiroCard from "./DesktopZefiroCard";
 import ZefiroUsageCard from "./ZefiroUsageCard";
 import ClientZefiroCard from "./ClientZefiroCard";
 import OpsSettingsCard from "./OpsSettingsCard";
@@ -21,7 +22,7 @@ import ClientUploadsCard from "./ClientUploadsCard";
 import { parseAiPlan } from "@/lib/aiPricing";
 import { getAiUsageSummary } from "@/lib/aiQuota";
 import { parseLogoShape } from "@/lib/logoShape";
-import { getAvatarStyle, isAvatarVisible } from "@/lib/assistant";
+import { getAvatarStyle, isAvatarVisible, isDesktopOn } from "@/lib/assistant";
 import { getProTexts } from "@/lib/i18n/server";
 import { SETTINGS_TEXTS } from "./settings.texts";
 
@@ -194,6 +195,8 @@ export default async function SettingsPage() {
           initiallyVisible={isAvatarVisible((profile as Profile).ai_preferences)}
           initialStyle={getAvatarStyle((profile as Profile).ai_preferences)}
         />
+        {/* finché il programma non è pubblicato lo vede solo chi amministra il sito */}
+        {isAdmin === true && <DesktopZefiroCard initiallyOn={isDesktopOn((profile as Profile).ai_preferences)} />}
       </div>
       )}
 

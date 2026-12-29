@@ -14,7 +14,7 @@ export const PAGINE: Record<Utente | "visitatore", string[]> = {
     "/dashboard/team", "/dashboard/interni", "/dashboard/invita", "/dashboard/domande", "/dashboard/registro", "/dashboard/sconto", "/dashboard/in-arrivo", "/dashboard/squadra",
     "/dashboard/admin", "/dashboard/admin/ai-rules", "/dashboard/admin/attivita", "/dashboard/admin/domande", "/dashboard/admin/eliminazioni", "/dashboard/admin/inviti",
     "/dashboard/admin/registro", "/dashboard/admin/rete", "/dashboard/admin/segnalazioni", "/dashboard/admin/utenti",
-    "/sicurezza", "/rete", "/rete/agenda", "/rete/documenti", "/rete/statistiche",
+    "/sicurezza", "/rete", "/rete/agenda", "/rete/documenti", "/rete/statistiche", "/zefiro-desktop",
   ],
   agenzia2: ["/dashboard", "/dashboard/trips", "/dashboard/preventivi", "/dashboard/clients", "/dashboard/settings"],
   guida: [

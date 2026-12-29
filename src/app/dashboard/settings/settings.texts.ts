@@ -362,6 +362,13 @@ export const SETTINGS_TEXTS = defineTexts({
   dynamic: { it: "Dinamico", en: "Dynamic" },
   dynamicHint: { it: "Cambia con la meta del viaggio", en: "Changes with the trip’s destination" },
   showOnScreen: { it: "Mostra {name} sullo schermo (trascinabile)", en: "Show {name} on screen (draggable)" },
+  desktopTitle: { it: "{name} sul computer", en: "{name} on your computer" },
+  desktopTrial: { it: "in prova", en: "trial" },
+  desktopHint: {
+    it: "Un piccolo programma per Windows: {name} resta sullo schermo anche quando chiudi il browser, risponde e ti avvisa se arriva qualcosa. Serve il programma installato e internet.",
+    en: "A small Windows app: {name} stays on your screen even when you close the browser, answers you and lets you know when something arrives. You need the app installed and an internet connection.",
+  },
+  desktopOn: { it: "Permetti {name} sul computer per la mia agenzia", en: "Allow {name} on the computer for my agency" },
   resetPosition: { it: "Riporta {name} al suo posto", en: "Put {name} back in place" },
   var_classico: { it: "Classico", en: "Classic" },
   var_seta: { it: "Via della Seta", en: "Silk Road" },

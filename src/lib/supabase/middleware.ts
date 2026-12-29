@@ -43,7 +43,7 @@ export async function updateSession(request: NextRequest, pathOverride?: string)
   // Porte d'ingresso: professionisti (/professionisti, /signup, vecchio /login) e clienti (/clienti e le registrazioni)
   const isProAuthRoute = is(PRO_LOGIN) || is("/signup") || is("/login");
   const isClientAuthRoute = is(CLIENT_LOGIN) || is("/client/login") || is("/client/signup") || is("/viaggiatore/login") || is("/viaggiatore/signup");
-  const isProPrivateRoute = is("/dashboard") || is("/rete") || is("/stampa");
+  const isProPrivateRoute = is("/dashboard") || is("/rete") || is("/stampa") || is("/zefiro-desktop");
   const isClientPrivateRoute = (is("/client") || is("/viaggiatore")) && !isClientAuthRoute;
 
   if (!user && (isProPrivateRoute || isClientPrivateRoute)) {

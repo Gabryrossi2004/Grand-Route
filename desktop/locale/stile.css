@@ -1,0 +1,5 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; font-family: "Segoe UI", system-ui, sans-serif; user-select: none; }
+#zefiro { position: relative; display: grid; place-items: center; width: 128px; height: 128px; padding: 0; border: 0; background: none; cursor: pointer; }
+#zefiro img { opacity: 0.85; filter: drop-shadow(0 4px 6px rgba(35, 60, 94, 0.28)); }
+#zefiro:focus-visible { outline: 2px solid #c8942f; outline-offset: -4px; border-radius: 999px; }
+#testo { position: absolute; bottom: 2px; max-width: 120px; border-radius: 999px; background: #233c5e; padding: 3px 10px; color: #fff; font-size: 12px; font-weight: 600; white-space: nowrap; }

@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Le app native (involucri Capacitor) hanno i loro file Android/iOS
     "mobile/**",
+    // Zefiro sul computer: programma a parte, con il suo Node
+    "desktop/**",
   ]),
 ]);
 

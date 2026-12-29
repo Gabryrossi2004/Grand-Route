@@ -35,11 +35,13 @@ export default function ZefiroAvatar3D({
   size,
   state,
   variant = "classico",
+  fps,
   onUnsupported,
 }: {
   size: number;
   state: ZefiroState;
   variant?: ZefiroVariant;
+  fps?: number;
   onUnsupported: () => void;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -185,6 +187,11 @@ export default function ZefiroAvatar3D({
     let lookY = 0;
 
     const render = (now: number) => {
+      // poco prima del tempo giusto: i fotogrammi dello schermo non cadono mai al millisecondo
+      if (fps && !reduceMotion && now - last < 1000 / fps - 4) {
+        if (visible) raf = requestAnimationFrame(render);
+        return;
+      }
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
       const t = now / 1000;
@@ -286,7 +293,7 @@ export default function ZefiroAvatar3D({
     // La scena si crea una sola volta per dimensione; stato e costume si
     // leggono da riferimenti (non ricreano nulla).
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [size]);
+  }, [size, fps]);
 
   return <div ref={containerRef} style={{ width: size, height: size }} aria-hidden />;
 }
