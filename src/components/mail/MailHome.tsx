@@ -1,16 +1,20 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Hand, Lock, Paperclip, PenSquare, Search, Star } from "lucide-react";
+import { Hand, Lock, Mail, Paperclip, PenSquare, Search, Star } from "lucide-react";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 import { getTeamContext, getTeamPeople } from "@/lib/team";
 import ZefiroMailPanel from "@/components/mail/ZefiroMailPanel";
 import { DEPARTMENTS, foldersFor, isFolder, mailDate, type ThreadRow } from "@/lib/mail/shared";
 import { getProTexts } from "@/lib/i18n/server";
-import { fill } from "@/lib/i18n/texts";
+import { fill, type TFn } from "@/lib/i18n/texts";
 import { MAIL_TEXTS } from "./mail.texts";
+import { loadReconfirmMails, reconfirmsFor, reconfirmState, type ReconfirmMail } from "@/lib/reconfirm/inbox";
+import { replyDomain } from "@/lib/reconfirm/config";
+import { ReconfirmChip, reconfirmSubject } from "./reconfirmUi";
 
-// Posta: cartelle, ricerca, elenco delle conversazioni (come una casella email)
-export default async function MailHome({ base, cartella, q, pagina }: { base: string; cartella?: string; q?: string; pagina?: string }) {
+// Posta: cartelle, ricerca, elenco delle conversazioni (come una casella email).
+// Con «riconferme» (il gestionale dell'agenzia) ci sono anche le riconferme mandate dal sito, con le risposte dei fornitori.
+export default async function MailHome({ base, cartella, q, pagina, riconferme = false }: { base: string; cartella?: string; q?: string; pagina?: string; riconferme?: boolean }) {
   const { t, locale } = await getProTexts(MAIL_TEXTS);
   const deptName = (id: string) => (DEPARTMENTS.some((d) => d.id === id) ? t(`dept_${id as (typeof DEPARTMENTS)[number]["id"]}` as const) : id);
   const user = await getCachedUser();
@@ -21,17 +25,31 @@ export default async function MailHome({ base, cartella, q, pagina }: { base: st
   const folders = foldersFor(team);
   const folder = isFolder(cartella) && folders.some((f) => f.id === cartella) ? cartella : "inbox";
   const query = (q ?? "").trim().slice(0, 100);
-  const page = Math.max(0, Number(pagina) || 0);
+  const onlyReconfirm = riconferme && !query && cartella === "riconferme";
+  const page = onlyReconfirm ? 0 : Math.max(0, Number(pagina) || 0);
   const PAGE = 50;
   const supabase = await createClient();
-  const [{ data, error }, { data: unread }] = await Promise.all([
-    supabase.rpc("mail_list", { p_folder: query ? "all" : folder, p_query: query || null, p_limit: PAGE + 1, p_offset: page * PAGE }),
+  const [{ data, error }, { data: unread }, mails] = await Promise.all([
+    onlyReconfirm
+      ? Promise.resolve({ data: [], error: null })
+      : supabase.rpc("mail_list", { p_folder: query ? "all" : folder, p_query: query || null, p_limit: PAGE + 1, p_offset: page * PAGE }),
     supabase.rpc("mail_unread_count"),
+    riconferme && ctx ? loadReconfirmMails(supabase, ctx.companyId) : Promise.resolve([] as ReconfirmMail[]),
   ]);
   if (error) return <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">{t("dbUpdate")}</p>;
   const rows = ((data ?? []) as ThreadRow[]).slice(0, PAGE);
   const more = (data ?? []).length > PAGE;
-  const unreadCount = typeof unread === "number" ? unread : 0;
+  const toRead = mails.filter((m) => reconfirmState(m) === "da_leggere").length;
+  const unreadCount = (typeof unread === "number" ? unread : 0) + toRead;
+  // le riconferme si mescolano alle conversazioni secondo la data, ognuna nella pagina giusta
+  const view = onlyReconfirm ? "reconfirm" : query ? "search" : folder === "inbox" || folder === "sent" || folder === "all" ? folder : null;
+  const extra = more ? ((data ?? []) as ThreadRow[])[PAGE].last_message_at : undefined;
+  const asked = view ? reconfirmsFor(mails, view, { from: extra, before: page > 0 ? (rows[0]?.last_message_at ?? "1970-01-01") : undefined, query }) : [];
+  const items: ({ at: string; thread: ThreadRow } | { at: string; mail: ReconfirmMail })[] = [
+    ...rows.map((thread) => ({ at: thread.last_message_at, thread })),
+    ...asked.map(({ mail, when }) => ({ at: when, mail })),
+  ].sort((a, b) => new Date(b.at).getTime() - new Date(a.at).getTime());
+  const showReconfirm = riconferme && (mails.length > 0 || onlyReconfirm || !!replyDomain());
   const href = (f: string, p = 0) => `${base}?cartella=${f}${p ? `&pagina=${p}` : ""}`;
 
   return (
@@ -55,18 +73,26 @@ export default async function MailHome({ base, cartella, q, pagina }: { base: st
       </form>
       <nav className="mt-3 flex gap-1.5 overflow-x-auto pb-1" aria-label={t("folders")}>
         {folders.map((f) => (
-          <Link key={f.id} href={href(f.id)} className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium ${!query && folder === f.id ? "bg-gr-primary text-white" : "border border-gr-line bg-white text-gr-primary"}`}>
+          <Link key={f.id} href={href(f.id)} className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium ${!query && !onlyReconfirm && folder === f.id ? "bg-gr-primary text-white" : "border border-gr-line bg-white text-gr-primary"}`}>
             {t(`f_${f.id}` as const)}
             {f.id === "inbox" && unreadCount > 0 && <span className="ml-1.5 rounded-full bg-[#c0392b] px-1.5 text-[11px] font-semibold text-white">{unreadCount}</span>}
           </Link>
         ))}
+        {showReconfirm && (
+          <Link href={href("riconferme")} className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium ${onlyReconfirm ? "bg-gr-primary text-white" : "border border-gr-line bg-white text-gr-primary"}`}>
+            {t("f_reconfirm")}
+            {toRead > 0 && <span className="ml-1.5 rounded-full bg-[#c0392b] px-1.5 text-[11px] font-semibold text-white">{toRead}</span>}
+          </Link>
+        )}
       </nav>
       {query && <p className="mt-3 text-sm text-slate-600">{fill(t("resultsFor"), { q: query })}<Link href={href(folder)} className="underline">{t("clearSearch")}</Link></p>}
 
-      {rows.length === 0 ? (
+      {items.length === 0 ? (
         <div className="mt-6 rounded-2xl border border-dashed border-gr-line bg-white/70 p-8 text-center text-slate-600">
           {query
             ? t("emptySearch")
+            : onlyReconfirm
+              ? t("emptyReconfirm")
             : folder === "inbox"
               ? t("emptyInbox")
               : folder === "dept"
@@ -79,7 +105,9 @@ export default async function MailHome({ base, cartella, q, pagina }: { base: st
         </div>
       ) : (
         <ul className="mt-4 divide-y divide-gr-sand overflow-hidden rounded-2xl border border-gr-line bg-white">
-          {rows.map((r) => {
+          {items.map((item) => {
+            if ("mail" in item) return <ReconfirmItem key={item.mail.id} mail={item.mail} at={item.at} base={base} t={t} locale={locale} />;
+            const r = item.thread;
             const names = (r.participants ?? []).map((p) => p.name).join(", ") || t("onlyYou");
             return (
               <li key={r.thread_id}>
@@ -119,5 +147,35 @@ export default async function MailHome({ base, cartella, q, pagina }: { base: st
         </div>
       )}
     </div>
+  );
+}
+
+function ReconfirmItem({ mail, at, base, t, locale }: { mail: ReconfirmMail; at: string; base: string; t: TFn<typeof MAIL_TEXTS>; locale: string }) {
+  const state = reconfirmState(mail);
+  const isNew = state === "da_leggere";
+  const last = mail.replies.at(-1);
+  return (
+    <li>
+      <Link href={`${base}/riconferma/${mail.id}`} className={`flex gap-3 px-4 py-3 hover:bg-gr-paper-2 ${isNew ? "bg-[#fffdf7]" : ""}`}>
+        <span className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${isNew ? "bg-gr-accent-strong" : "bg-transparent"}`} aria-label={isNew ? t("unread") : undefined} />
+        <span className="min-w-0 flex-1">
+          <span className="flex items-baseline justify-between gap-2">
+            <span className={`truncate text-sm ${isNew ? "font-bold text-slate-900" : "font-medium text-slate-700"}`}>
+              {mail.supplier || mail.to}
+              {mail.replies.length > 1 && <span className="ml-1 font-normal text-slate-400">({mail.replies.length})</span>}
+            </span>
+            <span className={`shrink-0 text-xs ${isNew ? "font-semibold text-slate-800" : "text-slate-500"}`}>{mailDate(at, locale)}</span>
+          </span>
+          <span className="flex items-center gap-1.5">
+            <ReconfirmChip state={state} t={t} />
+            <span className={`truncate text-sm text-gr-primary ${isNew ? "font-semibold" : ""}`}>{reconfirmSubject(mail, t, locale)}</span>
+          </span>
+          <span className="flex items-center gap-1 truncate text-sm text-slate-500">
+            <Mail size={12} className="shrink-0" aria-hidden />
+            <span className="truncate">{last ? last.body || t("rcEmpty") : fill(t("rcSentTo"), { to: mail.to })}</span>
+          </span>
+        </span>
+      </Link>
+    </li>
   );
 }

@@ -18,6 +18,7 @@ import { ZefiroStyleProvider } from "@/components/ZefiroStyle";
 import { isTradeKind } from "@/lib/network/kinds";
 import { adoptSignupDraft } from "@/lib/network/server";
 import { getTeamContext } from "@/lib/team";
+import { repliesToRead } from "@/lib/reconfirm/unread";
 import GuidedTour from "@/components/tour/GuidedTour";
 import { tourStartsAutomatically } from "@/lib/tour";
 import { hiddenModuleHrefs } from "@/lib/modules";
@@ -49,7 +50,7 @@ export default async function DashboardLayout({
   let tourAuto = false;
   let tourName: string | undefined;
   if (user) {
-    const [{ data }, { data: ownData }, { count }, { data: adminFlag }, { data: todo }, { data: mailCount }, { data: tourRow }, { data: helpCounts }] = await Promise.all([
+    const [{ data }, { data: ownData }, { count }, { data: adminFlag }, { data: todo }, { data: mailCount }, { data: tourRow }, { data: helpCounts }, supplierReplies] = await Promise.all([
       supabase.from("profiles").select("*").eq("id", team?.companyId ?? user.id).single(),
       isMember
         ? supabase.from("profiles").select("ui_font_size, ui_font_family, ai_preferences, suspended_at, is_traveler").eq("id", user.id).maybeSingle()
@@ -73,6 +74,8 @@ export default async function DashboardLayout({
       supabase.from("profiles").select("created_at, onboarding_seen, full_name").eq("id", user.id).maybeSingle(),
       // Domande a Zefiro: risposte del team non lette; per il team, domande in attesa (0 senza la migrazione 0081)
       supabase.rpc("help_counts"),
+      // Risposte dei fornitori alle riconferme da leggere: stanno nella Posta insieme alle altre
+      repliesToRead(supabase, team?.companyId ?? user.id),
     ]);
     const hc = helpCounts as { unseen?: number; waiting?: number } | null;
     helpUnseen = Number(hc?.unseen ?? 0) || 0;
@@ -81,7 +84,7 @@ export default async function DashboardLayout({
     tourAuto = !isMember && tourStartsAutomatically(me?.created_at, me?.onboarding_seen);
     tourName = String(me?.full_name ?? "").trim().split(" ")[0] || undefined;
     own = (ownData as OwnPrefs | null) ?? null;
-    mailUnread = typeof mailCount === "number" ? mailCount : 0;
+    mailUnread = (typeof mailCount === "number" ? mailCount : 0) + supplierReplies;
     isAdmin = adminFlag === true;
     ordersTodo = Number((todo as { buyer?: number } | null)?.buyer ?? 0) || 0;
     profile = data;

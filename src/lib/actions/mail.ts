@@ -1,5 +1,6 @@
 "use server";
 
+import { senderName } from "@/lib/senderName";
 import { serverErr } from "@/lib/i18n/serverErrors";
 import { langsOf } from "@/lib/i18n/recipientLang";
 import { getProLang } from "@/lib/i18n/server";
@@ -142,14 +143,14 @@ async function notifyNewMessage(messageId: string, threadId: string) {
             subject: `${threadSubject ?? "New message"} – new message from ${sender || "a partner"}`,
             text: `${sender || "A partner"} has written to you on Grand Route:\n\n${preview}\n\nTo reply, open the conversation (replies to this email are not delivered): ${link}`,
             html: `<p><strong>${esc(sender || "A partner")}</strong> has written to you on Grand Route:</p><blockquote style="border-left:3px solid #cda876;padding-left:12px;color:#333;white-space:pre-wrap">${esc(preview)}</blockquote><p><a href="${link}">Open the conversation and reply</a></p><p style="color:#888;font-size:12px">Replies to this email are not delivered: please reply on Grand Route.</p>`,
-            fromName: sender ? `${sender} via Grand Route` : null,
+            fromName: sender ? senderName(sender) : null,
           });
         return sendMail({
           to,
           subject: `${subject} – nuovo messaggio da ${sender || "un partner"}`,
           text: `${sender || "Un partner"} ti ha scritto su Grand Route:\n\n${preview}\n\nPer rispondere apri la conversazione (le risposte a questa email non arrivano): ${link}`,
           html: `<p><strong>${esc(sender || "Un partner")}</strong> ti ha scritto su Grand Route:</p><blockquote style="border-left:3px solid #cda876;padding-left:12px;color:#333;white-space:pre-wrap">${esc(preview)}</blockquote><p><a href="${link}">Apri la conversazione e rispondi</a></p><p style="color:#888;font-size:12px">Le risposte a questa email non arrivano: rispondi da Grand Route.</p>`,
-          fromName: sender ? `${sender} via Grand Route` : null,
+          fromName: sender ? senderName(sender) : null,
         });
       }),
     );

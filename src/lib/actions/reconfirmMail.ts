@@ -1,5 +1,6 @@
 "use server";
 
+import { senderName } from "@/lib/senderName";
 import { z } from "zod";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 import { companyIdOf } from "@/lib/team";
@@ -8,11 +9,9 @@ import { bodyToHtml } from "@/lib/reminders/template";
 import { serverErr } from "@/lib/i18n/serverErrors";
 import { getProLang } from "@/lib/i18n/server";
 import { replyAddress, replyDomain } from "@/lib/reconfirm/config";
-import type { ReplyOutcome } from "@/lib/reconfirm/readReply";
+import { loadReconfirmMails, type ReconfirmMail } from "@/lib/reconfirm/inbox";
 import { setOpsStatus } from "@/lib/actions/opsSheet";
 
-export type SupplierReply = { id: string; from: string; body: string; outcome: ReplyOutcome; applied: number; at: string; read: boolean };
-export type ReconfirmMail = { id: string; supplier: string; to: string; at: string; rowIds: string[]; days: string[]; replies: SupplierReply[] };
 /** left: quante email si possono ancora mandare oggi dal sito; null = funzione spenta, si usa il programma di posta. */
 export type ReconfirmInbox = { left: number | null; mails: ReconfirmMail[] };
 
@@ -25,39 +24,11 @@ export async function getReconfirmInbox(): Promise<ReconfirmInbox> {
   const companyId = await companyIdOf(user.id);
   const supabase = await createClient();
   const since = new Date(Date.now() - 30 * 86_400_000).toISOString();
-  const [leftRes, mailsRes] = await Promise.all([
+  const [leftRes, mails] = await Promise.all([
     replyDomain() ? supabase.rpc("ops_reconfirm_left") : Promise.resolve({ data: null, error: null }),
-    supabase
-      .from("ops_reconfirm_mails")
-      .select("id, supplier, to_email, services, created_at, ops_reconfirm_replies(id, from_email, body, outcome, applied, read_at, created_at)")
-      .eq("owner_id", companyId)
-      .eq("status", "inviata")
-      .gte("created_at", since)
-      .order("created_at", { ascending: false })
-      .limit(300),
+    loadReconfirmMails(supabase, companyId, { since }),
   ]);
-  if (mailsRes.error) {
-    if (!/schema cache|does not exist/i.test(mailsRes.error.message)) console.error("[riconferme] risposte", mailsRes.error.message);
-    return EMPTY;
-  }
-  type Row = {
-    id: string; supplier: string; to_email: string; services: { id: string; service_date: string }[]; created_at: string;
-    ops_reconfirm_replies: { id: string; from_email: string; body: string; outcome: ReplyOutcome; applied: number; read_at: string | null; created_at: string }[];
-  };
-  return {
-    left: typeof leftRes.data === "number" ? leftRes.data : null,
-    mails: ((mailsRes.data ?? []) as Row[]).map((m) => ({
-      id: m.id,
-      supplier: m.supplier,
-      to: m.to_email,
-      at: m.created_at,
-      rowIds: m.services.map((s) => s.id),
-      days: [...new Set(m.services.map((s) => s.service_date))].sort(),
-      replies: m.ops_reconfirm_replies
-        .map((r) => ({ id: r.id, from: r.from_email, body: r.body, outcome: r.outcome, applied: r.applied, at: r.created_at, read: !!r.read_at }))
-        .sort((a, b) => a.at.localeCompare(b.at)),
-    })),
-  };
+  return { left: typeof leftRes.data === "number" ? leftRes.data : null, mails };
 }
 
 const input = z.object({
@@ -98,7 +69,7 @@ export async function sendReconfirmMail(raw: unknown): Promise<{ ok: true; left:
     ? `To reconfirm, just reply to this email: your answer goes straight to ${agency}.${contact ? ` To send attachments, write to ${contact}.` : ""}`
     : `Per riconfermare basta rispondere a questa email: la risposta arriva a ${agency}.${contact ? ` Per inviare allegati scrivi a ${contact}.` : ""}`;
   const body = `${text}\n\n${note}`;
-  const sent = await sendMail({ to, subject, text: body, html: bodyToHtml(body), replyTo: replyAddress(prepared.token, domain, agency), fromName: `${agency} via Grand Route` });
+  const sent = await sendMail({ to, subject, text: body, html: bodyToHtml(body), replyTo: replyAddress(prepared.token, domain, agency), fromName: senderName(agency) });
   const { error: markError } = await supabase.rpc("ops_reconfirm_sent", { p_id: prepared.id, p_ok: sent.ok });
   if (markError) console.error("[riconferme] esito invio", markError.message);
   if (!sent.ok) return { ok: false, error: await serverErr(sent.error === "invalid" ? "Controlla l'indirizzo email del fornitore e il testo." : FAILED) };

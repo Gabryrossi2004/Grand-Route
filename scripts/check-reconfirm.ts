@@ -2,6 +2,8 @@
 import { createHmac } from "node:crypto";
 import { htmlToText, isAutomatic, ownWords, readReply, sameSender } from "../src/lib/reconfirm/readReply";
 import { replyAddress, tokenFrom } from "../src/lib/reconfirm/config";
+import { reconfirmsFor, reconfirmState, type ReconfirmMail } from "../src/lib/reconfirm/inbox";
+import { senderName } from "../src/lib/senderName";
 import { verifyWebhook } from "../src/lib/reconfirm/webhook";
 
 let bad = 0;
@@ -76,5 +78,20 @@ check(replyAddress(code, DOM, "<>") === `r-${code}@${DOM}`, "nome vuoto");
 for (const a of [replyAddress(code, DOM, "Viaggi Alfa"), `r-${code}@${DOM}`, `R-${code.toUpperCase()}@RISPOSTE.prova.example`, `<r-${code}@abc12.resend.app>`]) check(tokenFrom(["altro@x.it", a], DOM) === code, `codice non letto: ${a}`);
 for (const a of [`r-${code}@altro.example`, `r-${code}@resend.app.altro.example`, `r-${code}@a.b.resend.app`, `xr-${code}@${DOM}`, `r-${code}0@${DOM}`]) check(tokenFrom([a], DOM) === null, `indirizzo non nostro: ${a}`);
 
-console.log(bad ? `${bad} controlli non superati.` : `Risposte dei fornitori: ${SI.length + NO.length + 36} controlli superati.`);
+check(senderName("Viaggi Alfa") === "Viaggi Alfa via Grand Route" && senderName(" Grand Route ") === "Grand Route" && senderName("GrandRoute") === "Grand Route", "mittente senza ripetizioni");
+check(senderName("Grand Route Nord") === "Grand Route Nord via Grand Route", "un nome che comincia uguale resta intero");
+
+// nella Posta: stato, cartelle, pagine
+const reply = (outcome: "confermato" | "da_leggere" | "automatica", at: string, read = false) => ({ id: at, from: "a@b.it", body: "La guida arriva alle 11", outcome, applied: 0, at, read });
+const asked = (id: string, at: string, replies: ReconfirmMail["replies"] = []): ReconfirmMail => ({ id, supplier: `Fornitore ${id}`, to: "a@b.it", at, rowIds: [], days: [], services: [], replies });
+check(reconfirmState(asked("a", "2026-12-01")) === "in_attesa" && reconfirmState(asked("a", "2026-12-01", [reply("automatica", "2026-12-02")])) === "automatica", "stato senza risposte vere");
+check(reconfirmState(asked("a", "2026-12-01", [reply("da_leggere", "2026-12-02"), reply("automatica", "2026-12-03")])) === "da_leggere", "vince quella da leggere");
+check(reconfirmState(asked("a", "2026-12-01", [reply("da_leggere", "2026-12-02", true)])) === "letta" && reconfirmState(asked("a", "2026-12-01", [reply("confermato", "2026-12-02", true), reply("automatica", "2026-12-03")])) === "confermato", "letta e confermata");
+const box = [asked("a", "2026-12-01T10:00:00Z"), asked("b", "2026-12-02T10:00:00Z", [reply("confermato", "2026-12-09T10:00:00.123456+00:00", true)]), asked("c", "2026-12-05T10:00:00Z", [reply("da_leggere", "2026-12-06T10:00:00Z")])];
+const ids = (...a: Parameters<typeof reconfirmsFor> extends [unknown, ...infer R] ? R : never) => reconfirmsFor(box, ...a).map((x) => x.mail.id).join("");
+check(ids("inbox") === "bc" && ids("sent") === "cba" && ids("all") === "bca" && ids("reconfirm") === "bca", "cartelle e ordine");
+check(ids("all", { from: "2026-12-06T10:00:00Z" }) === "bc" && ids("all", { before: "2026-12-06T10:00:00Z" }) === "a", "ogni riconferma in una pagina sola");
+check(ids("search", { query: "guida 11" }) === "bc" && ids("search", { query: "fornitore" }) === "bca" && ids("search", { query: " " }) === "", "ricerca");
+
+console.log(bad ? `${bad} controlli non superati.` : `Risposte dei fornitori: ${SI.length + NO.length + 44} controlli superati.`);
 process.exit(bad ? 1 : 0);

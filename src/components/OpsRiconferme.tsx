@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Check, Copy, Mail, MailOpen, MessageCircle, Send, X } from "lucide-react";
 import { getRiconferme, setOpsStatus } from "@/lib/actions/opsSheet";
-import { getReconfirmInbox, markRepliesRead, sendReconfirmMail, type ReconfirmInbox, type ReconfirmMail, type SupplierReply } from "@/lib/actions/reconfirmMail";
+import { getReconfirmInbox, markRepliesRead, sendReconfirmMail, type ReconfirmInbox } from "@/lib/actions/reconfirmMail";
+import type { ReconfirmMail, SupplierReply } from "@/lib/reconfirm/inbox";
 import { opsStatusInfo, opsTimeMinutes, parseIsoDate, riconfermaDays, whatsappNumber, type OpsRow, type OpsStatus } from "@/lib/opsSheet";
 import { useI18n, useTexts } from "@/components/I18nProvider";
 import { fill, type TFn } from "@/lib/i18n/texts";

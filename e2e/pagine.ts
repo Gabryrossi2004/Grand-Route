@@ -38,6 +38,7 @@ export const SENZA_PROVA: Record<string, string> = {
   "/dashboard/community/groups/join/[token]": "link d'invito personale",
   "/dashboard/community/groups/[id]": "serve un gruppo, nei dati di prova non c'è",
   "/dashboard/posta/[id]": "serve un messaggio, nei dati di prova non c'è",
+  "/dashboard/posta/riconferma/[id]": "provata in riconferme.spec.ts",
   "/rete/posta/[id]": "serve un messaggio, nei dati di prova non c'è",
   "/viaggiatore/agenzie/[id]": "serve un'agenzia aperta ai viaggiatori, nei dati di prova non c'è",
   "/rete/[id]": "provata in rete.spec.ts",
