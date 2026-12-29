@@ -1,0 +1,37 @@
+{
+  "name": "zefiro-desktop",
+  "productName": "Zefiro",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Zefiro sul computer: l'assistente di Grand Route sempre sullo schermo, anche a browser chiuso",
+  "author": "Grand Route",
+  "homepage": "https://grandroute.it",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "prova": "node prova/prova.mjs",
+    "dist": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "playwright-core": "1.63.0"
+  },
+  "build": {
+    "appId": "it.grandroute.zefiro",
+    "productName": "Zefiro",
+    "copyright": "Grand Route",
+    "files": ["main.cjs", "preload.cjs", "logica.cjs", "locale/**", "assets/**"],
+    "electronLanguages": ["it", "en-US", "en-GB"],
+    "win": { "icon": "assets/icona.png" },
+    "nsis": { "oneClick": true, "perMachine": false, "artifactName": "Zefiro-Installa-${version}.exe", "shortcutName": "Zefiro", "installerLanguages": ["it_IT", "en_US"] },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    }
+  }
+}

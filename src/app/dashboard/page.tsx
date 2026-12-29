@@ -1,27 +1,18 @@
 import Link from "next/link";
-import { agencyIncome, agencyTrips, fetchAll } from "@/lib/fetchAll";
+import { agencyTrips } from "@/lib/fetchAll";
 import ZefiroBriefing from "@/components/ZefiroBriefing";
 import { redirect } from "next/navigation";
 import ContactTodayCard from "@/components/ContactTodayCard";
 import { Suspense } from "react";
 import DepartureCalendar from "@/components/DepartureCalendar";
-import { buildAccountingBriefing, buildBriefing, buildSetupBriefing, type AccountingBriefingData, type SetupData } from "@/lib/agencyBriefing";
-import { riconfermaDays } from "@/lib/opsSheet";
-import { romeToday } from "@/lib/destinationInfo";
-import { preflightBriefing } from "@/lib/briefingPreflight";
+import { loadBriefing } from "@/lib/homeBriefing";
 import { Plane, Users } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { getTeamContext, getTeamPeople } from "@/lib/team";
 import type { Trip, TripChecklistItem } from "@/lib/types";
 import { formatEuro } from "@/lib/price";
 import { tripTotal } from "@/lib/tripMoney";
-import { agencyMoney } from "@/lib/tripMoneyData";
-import { agencyCallbacks, agencySales } from "@/lib/salesData";
-import { repliesToRead } from "@/lib/reconfirm/unread";
-import { buildQuotes } from "@/lib/salesPhase";
-import { quotesBriefing } from "@/lib/quotesBriefing";
 import RottaCard from "@/components/RottaCard";
-import { isModuleOn } from "@/lib/modules";
 import WelcomeBonusBanner from "@/components/WelcomeBonusBanner";
 import { welcomeBonus } from "@/lib/welcomeBonus";
 import type { RottaSummary } from "@/lib/rotta";
@@ -51,10 +42,7 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
       .eq("owner_id", companyId),
     supabase.from("profiles").select("ai_preferences").eq("id", companyId).maybeSingle(),
   ]);
-  // Funzioni spente dall'agenzia (Impostazioni → Funzioni del gestionale): il briefing non ne parla
   const prefs = (companyPrefs as { ai_preferences?: unknown } | null)?.ai_preferences;
-  const opsOn = isModuleOn(prefs, "operativo");
-  const partnerOn = isModuleOn(prefs, "partner");
 
   const allTrips = trips;
   // Con un team il briefing di Zefiro può guardare solo i viaggi che segui tu («I miei viaggi») oppure tutti.
@@ -63,12 +51,8 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
   const hasTeam = Boolean(team) && teamPeople.length > 1;
   const briefingView: "miei" | "tutti" = !hasTeam ? "tutti" : sp.vista === "tutti" ? "tutti" : sp.vista === "miei" ? "miei" : team?.isTitolare ? "tutti" : "miei";
   const focusTrips = hasTeam && briefingView === "miei" ? allTrips.filter((trip) => trip.assigned_to === team?.userId) : allTrips;
-  const focusIds = new Set(focusTrips.map((trip) => trip.id));
 
-  // Riconferme ai fornitori ancora aperte (scheda operativa; niente se la tabella non c'è ancora):
-  // parte insieme alle altre richieste, non dopo, per non allungare l'attesa.
-  const reconfirmDays = riconfermaDays(romeToday());
-  const [{ data: pendingItems }, { data: paidIncome }, { data: unreadClientMessages }, { data: dueIncome }, { data: briefingClients }, { data: openReconfirm }, { data: accounting }, { data: me }, { data: rotta }, { data: setup }, sales, supplierReplies, money, callbacks] = await Promise.all([
+  const [{ data: pendingItems }, { data: unreadClientMessages }, { data: me }, { data: rotta }, { items: briefing, paidIncome, money }] = await Promise.all([
     allTrips.length
       ? supabase
           .from("trip_checklist_items")
@@ -77,9 +61,6 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
           .eq("done", false)
           .order("created_at", { ascending: true })
           .limit(8)
-      : Promise.resolve({ data: [] }),
-    allTrips.length
-      ? agencyIncome(supabase, companyId)
       : Promise.resolve({ data: [] }),
     // Messaggi dei clienti non ancora letti (se la tabella non c'è, resta vuoto)
     allTrips.length
@@ -90,100 +71,16 @@ export default async function DashboardHomePage({ searchParams }: { searchParams
           .eq("author_role", "client")
           .is("read_at", null)
       : Promise.resolve({ data: [] }),
-    // Pagamenti da incassare, per il briefing di Zefiro
-    allTrips.length
-      ? supabase
-          .from("trip_payments")
-          .select("trip_id, amount, due_date, paid_date, direction, trips!inner(owner_id)")
-          .eq("trips.owner_id", companyId)
-          .is("paid_date", null)
-          .not("due_date", "is", null)
-      : Promise.resolve({ data: [] }),
-    // Clienti dei viaggi (per sapere se mancano i documenti d'identità)
-    allTrips.some((trip) => trip.client_id)
-      ? fetchAll((from, to) =>
-          supabase
-            .from("clients")
-            .select("id, full_name, id_card_number, passport_number, passport_expiry, date_of_birth")
-            .eq("owner_id", companyId)
-            .order("id")
-            .range(from, to),
-        ).then((data) => ({ data }), () => ({ data: [] }))
-      : Promise.resolve({ data: [] }),
-    opsOn
-      ? supabase
-          .from("ops_rows")
-          .select("supplier, status")
-          .eq("owner_id", companyId)
-          .in("service_date", reconfirmDays)
-          .neq("supplier", "")
-          .not("status", "in", "(riconfermato,cancellato)")
-          .limit(2000)
-      : Promise.resolve({ data: [] }),
-    // Fatture e ordini tra partner per la colonna «Contabilità» (vuoto se la migrazione 0068 non c'è ancora)
-    // (rete Partner: per ora solo del fondatore)
-    isMember || !partnerOn ? Promise.resolve({ data: null }) : supabase.rpc("network_accounting_briefing"),
     supabase.from("profiles").select("full_name, created_at").eq("id", team?.userId ?? "").maybeSingle(),
     // Sconto Rotta (vuoto se la migrazione 0073 non c'è ancora): riguarda il piano, lo vedono i titolari
     team && !team.isTitolare ? Promise.resolve({ data: null }) : supabase.rpc("rotta_summary"),
-    // Impostazioni dell'agenzia ancora da completare (logo, termini, numero SOS): le ricorda il briefing al titolare
-    isMember ? Promise.resolve({ data: null }) : supabase.from("profiles").select("logo_url, terms_and_conditions, emergency_phone").eq("id", companyId).maybeSingle(),
-    // Fasi dei preventivi scelte a mano (vuoto se la migrazione 0108 non c'è ancora)
-    agencySales(supabase, companyId),
-    // Risposte dei fornitori alle riconferme che Zefiro ha lasciato da leggere
-    opsOn ? repliesToRead(supabase, companyId) : Promise.resolve(0),
-    // Totali interni delle pratiche (vuoto se la migrazione 0114 non c'è ancora)
-    agencyMoney(supabase, companyId),
-    // Giorni scelti per richiamare i clienti (vuoto se la migrazione 0116 non c'è ancora)
-    agencyCallbacks(supabase, companyId),
+    // Il riepilogo di Zefiro, con i suoi dati (riconferme, pagamenti, documenti, preventivi…)
+    loadBriefing({ supabase, companyId, isMember, prefs, allTrips, focusTrips, lang: lang === "en" ? "en" : "it", locale }),
   ]);
   const rottaSummary = (rotta as RottaSummary | null) ?? null;
   // Il bonus di benvenuto è dell'agenzia: un collaboratore non lo vede
   const bonus = isMember ? null : welcomeBonus((me as { created_at?: string } | null)?.created_at);
 
-  const reconfirmRows = (openReconfirm as { supplier: string; status: string }[] | null) ?? [];
-
-  const briefing = buildBriefing({
-    reconfirm: {
-      services: reconfirmRows.length,
-      suppliers: new Set(reconfirmRows.map((r) => r.supplier.trim().toLowerCase())).size,
-      label:
-        reconfirmDays.length > 1
-          ? reconfirmDays
-              .map((d) => new Date(`${d}T12:00:00`).toLocaleDateString(locale, { weekday: "long" }))
-              .join(", ")
-              .replace(/, (?=[^,]*$)/, lang === "en" ? " and " : " e ")
-          : lang === "en"
-            ? "tomorrow"
-            : "domani",
-    },
-    supplierReplies,
-    today: romeToday(),
-    lang,
-    trips: focusTrips,
-    payments: ((dueIncome as { trip_id: string; amount: number; due_date: string | null; paid_date: string | null; direction: string }[] | null) ?? []).filter((p) => focusIds.has(p.trip_id)),
-    clients:
-      (briefingClients as {
-        id: string;
-        full_name: string;
-        id_card_number: string | null;
-        passport_number: string | null;
-        passport_expiry: string | null;
-        date_of_birth: string | null;
-      }[] | null) ?? [],
-  });
-  briefing.push(...buildAccountingBriefing(accounting as AccountingBriefingData | null, romeToday(), lang));
-  // Controlli automatici (gratis) sui viaggi che partono nelle prossime 3 settimane
-  briefing.push(...(await preflightBriefing(supabase, focusTrips, romeToday(), lang === "en" ? "en" : "it").catch(() => [])));
-  // Preventivi inviati o in trattativa, fermi da qualche giorno
-  briefing.push(
-    ...quotesBriefing(
-      buildQuotes({ trips: focusTrips, sales, income: (paidIncome as { trip_id: string; paid_date: string }[] | null) ?? [], clients: new Map(((briefingClients as { id: string; full_name: string }[] | null) ?? []).map((c) => [c.id, c.full_name])), money, callbacks, today: romeToday() }).quotes,
-      lang === "en" ? "en" : "it",
-      romeToday(),
-    ),
-  );
-  briefing.push(...buildSetupBriefing(setup as SetupData | null, lang));
   const romeHour = Number(new Date().toLocaleString("en-GB", { hour: "2-digit", hour12: false, timeZone: "Europe/Rome" }));
 
   const unreadByTrip = new Map<string, number>();

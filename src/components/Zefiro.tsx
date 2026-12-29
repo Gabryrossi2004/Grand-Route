@@ -20,12 +20,15 @@ export default function Zefiro({
   state = "idle",
   variant,
   className,
+  fps,
 }: {
   size?: number;
   state?: ZefiroState;
   // Se non indicato vale il costume scelto dall'agenzia nelle Impostazioni.
   variant?: ZefiroVariantId;
   className?: string;
+  // massimo di immagini al secondo (chi resta sempre acceso consuma meno); senza, quante ne regge lo schermo
+  fps?: number;
 }) {
   const [unsupported, setUnsupported] = useState(false);
   const chosen = useZefiroVariant();
@@ -41,7 +44,7 @@ export default function Zefiro({
       {unsupported ? (
         <AssistantIcon size={Math.round(size * 0.7)} className="mx-auto mt-[15%]" />
       ) : (
-        <ZefiroAvatar3D size={size} state={state} variant={variant ?? chosen} onUnsupported={() => setUnsupported(true)} />
+        <ZefiroAvatar3D size={size} state={state} variant={variant ?? chosen} fps={fps} onUnsupported={() => setUnsupported(true)} />
       )}
     </div>
   );

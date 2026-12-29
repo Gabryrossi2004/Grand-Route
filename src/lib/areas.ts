@@ -9,7 +9,7 @@ export type Area = "pro" | "client";
 export const PRO_LOGIN = "/professionisti";
 export const CLIENT_LOGIN = "/clienti";
 
-const PRO_PREFIXES = ["/dashboard", "/rete", "/professionisti", "/signup", "/stampa", "/trips", "/invito-team", "/invito-squadra"];
+const PRO_PREFIXES = ["/dashboard", "/rete", "/professionisti", "/signup", "/stampa", "/trips", "/invito-team", "/invito-squadra", "/zefiro-desktop"];
 const CLIENT_PREFIXES = ["/client", "/viaggiatore", "/clienti"];
 
 const hasPrefix = (pathname: string, prefix: string) => pathname === prefix || pathname.startsWith(`${prefix}/`);

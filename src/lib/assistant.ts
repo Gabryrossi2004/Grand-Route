@@ -11,6 +11,12 @@ export function isAvatarVisible(preferences: Record<string, string> | null | und
   return (preferences?.avatar ?? "on") !== "off";
 }
 
+// Zefiro sul computer, fuori dal browser (programma nella cartella desktop/): spento finché il titolare non lo accende
+// nelle Impostazioni (preferenza in ai_preferences.desktop).
+export function isDesktopOn(preferences: Record<string, string> | null | undefined): boolean {
+  return preferences?.desktop === "on";
+}
+
 // I costumi di Zefiro: l'agenzia sceglie quello che preferisce nelle
 // Impostazioni (preferenza salvata in ai_preferences.avatar_style), oppure
 // "dinamico": Zefiro si veste secondo la meta del viaggio che sta guardando.

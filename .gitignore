@@ -10,6 +10,10 @@
 !.yarn/releases
 !.yarn/versions
 
+# Zefiro sul computer: installatore costruito e pacchetti
+/desktop/dist
+/desktop/node_modules
+
 # testing
 /coverage
 

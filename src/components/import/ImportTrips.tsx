@@ -8,6 +8,7 @@ import { useI18n, useTexts } from "@/components/I18nProvider";
 import { IMPORT_TEXTS } from "@/components/import/import.texts";
 import { IMPORT_TRIPS_TEXTS } from "@/components/import/importTrips.texts";
 import { btnGhost, btnPrimary, card, ColumnPicker, dateHint, DateOrderChoice, FileDrop } from "@/components/import/parts";
+import { useZefiroFiles } from "@/components/import/useZefiroFiles";
 import { undoClientImport } from "@/app/dashboard/importa/actions";
 import { checkTripRows, createTripClients, importTripRows, refreshTrips, undoTripImport, type TripCheck } from "@/app/dashboard/importa/tripActions";
 import { readDocumentFile } from "@/lib/import/documents";
@@ -128,6 +129,8 @@ export default function ImportTrips() {
       setBusy(null);
     }
   }
+
+  useZefiroFiles((files) => void open(files));
 
   async function check() {
     if (!table || busy) return;
