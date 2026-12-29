@@ -23,6 +23,7 @@ Richiesta di Gabriele, 29/12/2026: Zefiro sullo schermo anche a browser chiuso, 
 - Password e codice si scrivono solo nella pagina d'ingresso del sito, in una finestra a parte. Il programma non li vede e non li salva; resta la sessione, cifrata da Windows.
 - La finestra apre solo il nostro sito. Le pagine del gestionale si aprono nel browser; escono solo collegamenti `https`, `mailto`, `tel`.
 - «Avvia con Windows» è spento finché chi lo usa non lo accende dal menu (tasto destro su Zefiro o icona vicino all'orologio).
+- **Disinstallare** toglie tutto (Gabriele, 29/12/2026: «senza lasciare traccia»): programma, collegamenti, dati e accesso, copia dell'installatore, «Avvia con Windows». `deleteAppDataOnUninstall` e `desktop/disinstalla.nsh`; la prova su Windows lo controlla. Restano solo il file scaricato e le registrazioni che Windows tiene di ogni programma.
 
 ## Provarlo
 
