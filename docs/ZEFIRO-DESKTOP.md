@@ -19,6 +19,7 @@ Richiesta di Gabriele, 29/12/2026: Zefiro sullo schermo anche a browser chiuso, 
 
 - `npx tsx scripts/check-desktop.ts` (regole), `npm run prove -- desktop` (pagina), `cd desktop && npm ci && npx install-electron && npm run prova` (programma vero con un sito finto; su Linux con `xvfb-run -a`).
 - GitHub, «Zefiro per Windows»: prova, costruisce l'installatore, lo installa su un Windows vero e fotografa lo schermo.
+- La stessa esecuzione prepara su GitHub (Releases) una **bozza** con l'installatore, visibile solo al proprietario. Si pubblica a mano, solo con l'ok di Gabriele; prima si tolgono le immagini. Una versione già pubblica non viene toccata: per una nuova si alza `version` in `desktop/package.json`.
 - Dai sorgenti contro la copia di prova: `GR_ORIGIN=http://localhost:3200 npm start`. Nel programma installato l'indirizzo è fisso.
 
 ## Pubblicarlo

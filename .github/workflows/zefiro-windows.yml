@@ -66,3 +66,34 @@ jobs:
           name: installatore
           path: desktop/dist/Zefiro-Installa-*.exe
           retention-days: 30
+
+  # Prepara l'uscita su GitHub come BOZZA: la vede solo il proprietario. Diventa pubblica solo a mano, con il suo ok.
+  # Lavoro a parte: solo qui c'è il permesso di scrivere, e qui non gira nessun pacchetto scaricato.
+  bozza:
+    name: Bozza dell'installatore
+    needs: windows
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: file
+      - name: Crea o aggiorna la bozza
+        run: |
+          exe=$(find file/installatore -name 'Zefiro-Installa-*.exe' | head -1)
+          versione=$(basename "$exe" .exe); versione=${versione#Zefiro-Installa-}
+          tag="zefiro-v$versione"
+          stato=$(gh api "repos/$GH_REPO/releases?per_page=100" --jq "[.[] | select(.tag_name == \"$tag\")][0].draft")
+          if [ "$stato" = "false" ]; then echo "La versione $versione è già pubblica: non la tocco."; exit 0; fi
+          if [ "$stato" = "true" ]; then gh release delete "$tag" --yes; fi
+          sha256sum "$exe"
+          gh release create "$tag" "$exe" file/immagini/*.png --draft --prerelease --target "$COMMIT" \
+            --title "Zefiro sul computer $versione (prova)" \
+            --notes "Versione di prova per Windows. L'installatore non è ancora firmato: Windows mostra un avviso."
