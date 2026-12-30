@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Briefcase, Check, Copy, Mail, Phone, Plane, Sparkles, User } from "lucide-react";
+import { Briefcase, Check, Copy, FileDown, Mail, Phone, Plane, Sparkles, User } from "lucide-react";
 import { useI18n, useTexts } from "@/components/I18nProvider";
 import { confirmZefiroAction, type Choice, type CommandResult, type ListRow, type PersonCard } from "@/app/dashboard/zefiroCommandActions";
 import { parseCommand, type ContactField } from "@/lib/zefiroCommand";
@@ -247,6 +247,14 @@ export default function ZefiroResult({
               {t("openRecord")} →
             </button>
           )}
+        </div>
+      )}
+
+      {result.kind === "file" && (
+        <div className="rounded-xl border border-gr-line bg-white p-3">
+          <p className="flex items-center gap-1.5 text-sm font-semibold text-gr-primary"><FileDown size={14} className="shrink-0 text-gr-accent-strong" aria-hidden /> {result.label}</p>
+          <p className="mt-1 text-xs text-slate-600">{t("fileStarted")} {result.note}</p>
+          <button type="button" onClick={() => onGo(result.href)} className="mt-2 text-xs font-medium text-gr-accent-strong hover:underline">{t("fileAgain")}</button>
         </div>
       )}
 

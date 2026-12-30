@@ -17,6 +17,7 @@ import { APPROX_MIN, matchScore, parseCommand, type ContactField, type EntityHin
 import { pickTrip, runQuery, tripActivities, type QueryCtx } from "@/lib/zefiroQueries";
 import { askZefiroAgent } from "@/lib/zefiroAgent";
 import { askHelp } from "@/lib/actions/help";
+import { excelHref, quoteWordHref, tripWordHref } from "@/lib/office/links";
 import { setOpsStatus } from "@/lib/actions/opsSheet";
 import { duplicateTripAsVariant } from "@/app/dashboard/trips/[id]/actions";
 
@@ -264,6 +265,26 @@ export async function runZefiroCommand(text: string, currentTripId: string | nul
         const host = (await headers()).get("host");
         const url = areaHosts() ? areaHref("client", `/t/${slug}`) : `${host?.includes("localhost") ? "http" : "https"}://${host}/t/${slug}`;
         return { kind: "copy", label: t("tripLinkTitle", { trip: picked.trip.title }), path: url, note: picked.trip.is_published ? undefined : t("tripLinkDraft") };
+      }
+
+      // ——— file Word ed Excel: pronti senza AI ———
+      case "word": {
+        if (intent.what === "quote" && intent.query) {
+          const { data } = await supabase.from("quick_quotes").select("id, title, client_name").eq("owner_id", companyId).order("updated_at", { ascending: false }).limit(1000);
+          const found = rank((data as { id: string; title: string; client_name: string }[]) ?? [], intent.query, (q) => `${q.title} ${q.client_name}`);
+          const href = (id: string) => quoteWordHref(id, { internal: intent.internal });
+          if (found.length === 1 || (found.length > 1 && found[1].score < found[0].score - 0.001))
+            return { kind: "file", label: t("fileWordQuote", { quote: found[0].row.title || found[0].row.client_name }), href: href(found[0].row.id), note: t(intent.internal ? "fileQuoteInternal" : "fileQuoteClient") };
+          if (found.length) return { kind: "choices", items: found.slice(0, MAX_ITEMS).map(({ row }) => ({ type: "trip", label: row.title || row.client_name, href: href(row.id), sub: row.client_name || undefined })) };
+        }
+        const picked = await pickTrip(ctx, intent.query);
+        if ("choices" in picked) return { kind: "choices", items: picked.choices.map((c) => ({ ...c, href: tripWordHref(c.href.split("/").pop()!) })) };
+        if ("none" in picked) return { kind: "none", reason: "noTrip" };
+        return { kind: "file", label: t("fileWordTrip", { trip: picked.trip.title }), href: tripWordHref(picked.trip.id), note: t("fileWordNote") };
+      }
+      case "excel": {
+        if (intent.list) return { kind: "file", label: t(`fileExcel_${intent.list}`), href: excelHref(intent.list), note: intent.list === "clienti" ? t("fileExcelClients") : undefined };
+        return { kind: "answer", text: t("fileExcelWhich"), rows: (["clienti", "viaggi", "preventivi", "pagamenti"] as const).map((l) => ({ label: t(`fileExcel_${l}`), href: excelHref(l) })) };
       }
 
       // ——— strumenti di Zefiro (AI): si apre la schermata giusta, la stellina avvisa che userà l'AI ———

@@ -270,6 +270,24 @@ export const sections: Section[] = [
         ),
       },
       {
+        id: "word-excel",
+        title: "Word ed Excel: itinerari, preventivi ed elenchi da scaricare",
+        body: (
+          <>
+            Nella scheda del viaggio premi <strong>Altro → Scarica in Word</strong>: esce lo stesso itinerario che vede il cliente, con
+            la tua carta intestata, le foto e i titoli dei giorni, e lo ritocchi in Word prima di mandarlo. Quello che cambi in Word
+            resta nel file: il viaggio sul sito non cambia. Nel <strong>Preventivo rapido</strong> il pulsante{" "}
+            <strong>Scarica in Word</strong> segue quello che vedi: intero per uso interno, oppure senza netto e commissione se hai
+            premuto <strong>Nascondi commissione</strong>. In <strong>Clienti</strong>, <strong>Viaggi</strong> e{" "}
+            <strong>Preventivi</strong> trovi <strong>Scarica in Excel</strong>, e in Preventivi anche{" "}
+            <strong>Tutti i pagamenti in Excel</strong>: i numeri si sommano, le colonne hanno i filtri e i totali contano solo le righe
+            che lasci visibili. Nell&apos;Excel dei clienti ci sono nome, contatti e viaggi: i dati dei documenti restano sul sito,
+            perché un file si può perdere. Puoi anche chiederli a Zefiro: «fammi il Word del viaggio in Giappone», «Word del preventivo
+            Rossi», «Excel dei clienti». È gratis e senza AI. I file si aprono anche con LibreOffice e Google Documenti.
+          </>
+        ),
+      },
+      {
         id: "informazioni",
         title: "Informazioni e stile grafico",
         body: (

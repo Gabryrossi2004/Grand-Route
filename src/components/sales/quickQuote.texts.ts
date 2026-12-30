@@ -56,6 +56,7 @@ export const QUICK_TEXTS = defineTexts({
   offline: { it: "Non salvato: controlla la connessione.", en: "Not saved: check your connection." },
   remove: { it: "Elimina", en: "Delete" },
   print: { it: "Stampa", en: "Print" },
+  word: { it: "Scarica in Word", en: "Download as Word" },
   printInternal: { it: "Preventivo rapido, uso interno", en: "Quick quote, internal use" },
   printEach: { it: "{n} × netto {net}, lordo {gross}", en: "{n} × net {net}, gross {gross}" },
   printClient: { it: "Preventivo", en: "Quote" },

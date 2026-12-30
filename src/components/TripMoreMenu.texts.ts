@@ -34,6 +34,8 @@ export const MORE_MENU_TEXTS = defineTexts({
   goToSettings: { it: "Vai alle Impostazioni", en: "Go to Settings" },
   openOps: { it: "Apri l'Operativo", en: "Open Operations" },
   more: { it: "Altro", en: "More" },
+  saveWord: { it: "Scarica in Word", en: "Download as Word" },
+  saveWordHint: { it: "Lo stesso itinerario, con la vostra carta intestata, da ritoccare prima di mandarlo.", en: "The same itinerary on your letterhead, ready to edit before you send it." },
   savePdf: { it: "Salva in PDF", en: "Save as PDF" },
   oneMoment: { it: "Un attimo…", en: "One moment…" },
   markPreliminary: { it: "Segna come preliminare", en: "Mark as preliminary" },

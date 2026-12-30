@@ -7,6 +7,7 @@ import HelpAsk from "@/components/help/HelpAsk";
 import Zefiro from "@/components/Zefiro";
 import ZefiroCommandBar from "@/components/ZefiroCommandBar";
 import { setAvatarVisible } from "@/app/dashboard/settings/actions";
+import { isDownload } from "@/lib/office/links";
 import { useTexts } from "@/components/I18nProvider";
 import Bold from "@/lib/i18n/Bold";
 import { ZFLOAT_TEXTS } from "./zefiroFloating.texts";
@@ -339,6 +340,8 @@ export default function ZefiroFloating() {
               onActiveChange={setCommandActive}
               onAskHow={() => setHelpMode("question")}
               onGo={(href) => {
+                // un file si scarica restando dove si è
+                if (isDownload(href)) return window.location.assign(href);
                 setMenuOpen(false);
                 setCommandActive(false);
                 router.push(href);
