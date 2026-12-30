@@ -39,3 +39,8 @@ giornaliero dell'agenzia.
 ## Prove
 `scripts/check-web.ts` (in `prove:regole`, con un finto servizio AI), `supabase/tests/web_finds_checks.sql`, `e2e/prove/ricerca.spec.ts`.
 La ricerca vera si può provare solo sul sito pubblicato: qui non c'è la chiave dell'AI.
+
+## Chi fa l'AI non compare
+Gabriele, 30/12/2026: «l'interfaccia deve essere sempre in stile grand route, è fondamentale che non figuri claude». Vale per tutto il sito:
+- nelle schermate non si nominano Claude o Anthropic (lo controlla `scripts/check-web.ts`); fa eccezione la Privacy, dove il fornitore va indicato;
+- quando Zefiro risponde liberamente segue `src/lib/zefiroIdentity.ts`: dice di essere un assistente AI, non nomina il fornitore e non mente.

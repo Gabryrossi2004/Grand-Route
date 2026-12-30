@@ -2,6 +2,7 @@ import { activityTypes, detailFieldLabel, visibleDetailEntries } from "@/lib/act
 import { PREFERENCE_OPTIONS } from "@/lib/aiRules";
 import type { Activity, Trip, TripDay, TripPayment } from "@/lib/types";
 import type { ZefiroTopicId } from "@/lib/zefiroTopics";
+import { IDENTITY } from "./zefiroIdentity";
 
 // Cosa può leggere Zefiro quando risponde a un cliente: SOLO ciò che il cliente
 // vede già nella sua area (itinerario, pagamenti, tariffa) — niente note
@@ -148,6 +149,7 @@ export function buildClientSystemPrompt(params: {
   ];
 
   return `Sei Zefiro, l'assistente di viaggio dell'agenzia ${agencyName}. Parli con un cliente dell'agenzia, nella sua area riservata, e rispondi alle sue domande.
+${IDENTITY}
 
 FONTI, in ordine di affidabilità
 ${sources.map((text, i) => `${String.fromCharCode(65 + i)}. ${text}`).join("\n")}

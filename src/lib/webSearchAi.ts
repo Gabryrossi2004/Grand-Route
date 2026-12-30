@@ -2,6 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { recordAiCost } from "@/lib/aiQuota";
 import { checkItems, howMany, urlKey, type WebFound, type WebSource } from "@/lib/webAsk";
+import { IDENTITY } from "./zefiroIdentity";
 
 // Ricerche su internet dalla barra di Zefiro (richiesta di Gabriele, 30/12/2026). Vede SOLO la domanda scritta: niente clienti,
 // viaggi o altri dati dell'agenzia, così una pagina con istruzioni nascoste non ha nulla da portare via.
@@ -28,6 +29,7 @@ const AnswerSchema = z.object({
 
 const system = (today: string, count: number, lang: "it" | "en") => `Sei Zefiro, l'assistente di un'agenzia di viaggi italiana. Oggi è il ${today}.
 Un agente di viaggio ti fa una domanda sul mondo: cerca sul web e rispondi SOLO con quello che trovi nei risultati.
+${IDENTITY}
 
 RICERCA
 - Al massimo ${MAX_SEARCHES} ricerche. Preferisci siti ufficiali, enti del turismo, Booking, Tripadvisor, Guida Michelin, Lonely Planet, National Geographic; evita blog sconosciuti.

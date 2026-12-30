@@ -88,7 +88,7 @@ export default function ZefiroWeb({ result, onChange }: { result: Extract<Comman
       </div>
     );
   return (
-    <div className="space-y-2.5">
+    <div className="@container space-y-2.5">
       <p className="flex flex-wrap items-center gap-x-2 gap-y-1 px-1 text-[11px] text-slate-500">
         <span className="inline-flex items-center gap-1 rounded-full bg-gr-accent/15 px-2 py-0.5 text-[10px] font-semibold text-gr-accent-strong">{found.free ? <Globe size={11} aria-hidden /> : <Sparkles size={11} aria-hidden />} {t(found.free ? "webBadgeFree" : "webBadge")}</span>
         {found.free && t("webFree", { date: new Date(`${found.on}T12:00:00`).toLocaleDateString(locale, { day: "numeric", month: "long" }) })}
@@ -110,7 +110,7 @@ export default function ZefiroWeb({ result, onChange }: { result: Extract<Comman
         </section>
       )}
       {found.answer && <p className="rounded-xl bg-gr-cream px-3 py-2.5 text-sm leading-relaxed text-slate-800">{found.answer}</p>}
-      <ol className="space-y-2.5">
+      <ol className="grid gap-2.5 @lg:grid-cols-2">
         {found.items.map((item) => (
           <li key={item.name} className="overflow-hidden rounded-xl border border-gr-line bg-white">
             <Photo src={item.photo} name={item.name} />

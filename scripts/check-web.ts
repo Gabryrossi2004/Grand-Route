@@ -1,4 +1,5 @@
 // Ricerche su internet di Zefiro: npx tsx scripts/check-web.ts   (nessuna rete e nessuna AI vera: risponde un finto servizio locale)
+import { readdirSync, readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { askKey, checkItems, explicitWebAsk, howMany, inQuestion, isAbout, previewPhoto, urlKey, wantsHotels, type WebSource } from "../src/lib/webAsk";
@@ -11,6 +12,11 @@ const same = (what: string, got: unknown, want: unknown) => {
   n++;
   if (JSON.stringify(got) !== JSON.stringify(want)) errors.push(`${what}: ${JSON.stringify(got)} invece di ${JSON.stringify(want)}`);
 };
+
+// — chi fa l'AI non si nomina mai nell'interfaccia, solo nell'elenco dei fornitori della Privacy (Gabriele, 30/12/2026)
+const shown = (readdirSync("src", { recursive: true }) as string[]).filter((f) => /\.tsx$|\.texts\.ts$|helpGuideText\.ts$|i18n\/.*\.ts$/.test(f) && !f.startsWith("app/privacy/"));
+same("nomi del fornitore dell'AI nelle schermate", shown.filter((f) => /claude|anthropic/i.test(readFileSync(`src/${f}`, "utf8"))), []);
+same("file guardati", shown.length > 200, true);
 
 // — quando si cerca su internet
 for (const [said, want] of [
