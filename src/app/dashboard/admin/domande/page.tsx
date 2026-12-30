@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { adminAnswerHelp, adminCloseHelp, adminDeleteFaq } from "@/lib/actions/help";
+import { adminTeachPhrase } from "@/lib/actions/zefiroLearn";
 import { localizedTourSteps } from "@/lib/tour";
 import { getProTexts } from "@/lib/i18n/server";
 import { ADMIN_TEXTS } from "../admin.texts";
@@ -24,6 +25,7 @@ type Q = {
   ai_cost_eur: number | string;
   created_at: string;
 };
+type Phrase = { say: string; means: string | null; status: "new" | "taught"; times: number };
 type Faq = { id: string; question: string; answer: string; uses: number };
 
 const TABS = [
@@ -32,6 +34,7 @@ const TABS = [
   ["zefiro", "qTabZefiro"],
   ["team", "qTabTeam"],
   ["faq", "qTabFaq"],
+  ["frasi", "qTabPhrases"],
 ] as const;
 type T = TFn<typeof ADMIN_TEXTS>;
 
@@ -75,8 +78,8 @@ function daysAgo(days: number): string {
   return new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
 }
 
-export default async function AdminHelp({ searchParams }: { searchParams: Promise<{ s?: string }> }) {
-  const { s = "attesa" } = await searchParams;
+export default async function AdminHelp({ searchParams }: { searchParams: Promise<{ s?: string; frase?: string }> }) {
+  const { s = "attesa", frase } = await searchParams;
   const supabase = await createClient();
   const { data: isAdmin } = await supabase.rpc("is_platform_admin");
   if (!isAdmin) notFound();
@@ -89,6 +92,7 @@ export default async function AdminHelp({ searchParams }: { searchParams: Promis
     supabase.from("help_questions").select("*").gte("created_at", since).order("created_at", { ascending: false }).limit(1000),
     supabase.from("help_faq").select("id, question, answer, uses").order("uses", { ascending: false }),
   ]);
+  const phrases = s === "frasi" ? await supabase.from("zefiro_phrases").select("say, means, status, times").neq("status", "ignored").order("times", { ascending: false }).order("last_seen", { ascending: false }).limit(300) : null;
   const all = (data ?? []) as Q[];
   const faqs = (faqData ?? []) as Faq[];
 
@@ -173,7 +177,13 @@ export default async function AdminHelp({ searchParams }: { searchParams: Promis
             ))}
           </div>
 
-          {s === "faq" ? (
+          {phrases ? (
+            phrases.error ? (
+              <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">{t("needDb", { n: "0118" })}</p>
+            ) : (
+              <Phrases list={(phrases.data as Phrase[]) ?? []} problem={frase === "no"} t={t} />
+            )
+          ) : s === "faq" ? (
             faqs.length === 0 ? (
               <p className="text-slate-500">{t("qFaqEmpty")}</p>
             ) : (
@@ -252,6 +262,41 @@ export default async function AdminHelp({ searchParams }: { searchParams: Promis
           )}
         </>
       )}
+    </div>
+  );
+}
+
+function Phrases({ list, problem, t }: { list: Phrase[]; problem: boolean; t: T }) {
+  const fresh = list.filter((p) => p.status === "new");
+  const taught = list.filter((p) => p.status === "taught");
+  const times = (n: number) => (n === 1 ? t("phOnce") : t("phTimes", { n }));
+  return (
+    <div className="grid gap-3">
+      <p className="text-sm text-slate-600">{t("phIntro")}</p>
+      {problem && <p role="alert" className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">{t("phNo")}</p>}
+      {fresh.length === 0 && <p className="text-slate-500">{t("qEmptyList")}</p>}
+      {fresh.map((p) => (
+        <form key={p.say} action={adminTeachPhrase} aria-label={p.say} className="rounded-2xl border border-gr-line bg-white p-4 shadow-sm">
+          <input type="hidden" name="say" value={p.say} />
+          <p className="font-medium text-gr-primary">«{p.say}» <span className="text-xs font-normal text-slate-500">{times(p.times)}</span></p>
+          <label className="mt-2 block text-xs text-slate-600">
+            {t("phMeans")}
+            <input name="means" defaultValue={p.means ?? ""} maxLength={80} autoComplete="off" className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-900 outline-none focus:border-gr-accent" />
+          </label>
+          <div className="mt-2 flex items-center gap-3">
+            <button name="what" value="taught" className="rounded-full bg-gr-primary px-4 py-1.5 text-sm font-semibold text-white">{t("phTeach")}</button>
+            <button name="what" value="ignored" className="text-xs font-semibold text-slate-500 underline">{t("phIgnore")}</button>
+          </div>
+        </form>
+      ))}
+      <h2 className="mt-4 text-lg font-medium text-gr-primary">{t("phTaught", { n: taught.length })}</h2>
+      {taught.map((p) => (
+        <form key={p.say} action={adminTeachPhrase} aria-label={p.say} className="flex items-center justify-between gap-3 rounded-2xl border border-gr-line bg-white px-4 py-3 text-sm">
+          <input type="hidden" name="say" value={p.say} />
+          <span className="text-slate-800">«{p.say}» → «{p.means}»</span>
+          <button name="what" value="new" className="text-xs font-semibold text-[#b0413e] underline">{t("qRemove")}</button>
+        </form>
+      ))}
     </div>
   );
 }

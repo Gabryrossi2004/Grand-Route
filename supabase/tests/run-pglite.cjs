@@ -182,6 +182,10 @@ async function runFile(db, f) {
     console.log("== Quando richiamare il cliente (0116)");
     await runFile(neu, "trip_callbacks_checks.sql");
   }
+  if (fs.readdirSync(MIG).some((f) => f.startsWith("0118"))) {
+    console.log("== Zefiro impara (0118)");
+    await runFile(neu, "zefiro_learns_checks.sql");
+  }
   console.log(fails ? `${fails} controlli NON superati.` : "Fatto: tutti i test superati.");
   process.exit(fails ? 1 : 0);
 })();

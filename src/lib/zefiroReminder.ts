@@ -3,7 +3,7 @@
 export type Reminder = { id: string; at: number; text: string };
 export type ReminderAsk = { ok: true; at: Date; text: string } | { ok: false; missing: "when" | "what" | "past" };
 
-const START = /^\s*(?:zefiro[,\s]+)?(?:per favore[,\s]+|please[,\s]+)?(?:ricordami|promemoria|avvisami|remind me|reminder)\b[\s:,]*/i;
+const START = /^\s*(?:zefiro[,\s]+)?(?:per favore[,\s]+|please[,\s]+)?(?:(?:fammi|mi fai|puoi) ricordare|ricordamelo|ricordami|(?:mettimi|metti|crea|creami|aggiungi|segnami|segna|imposta|impostami|fammi)\s+(?:un\s+)?promemoria|promemoria|avvisami|(?:set|create|add)\s+(?:me\s+)?(?:a\s+)?reminder|remind me|reminder)\b(?:\s+(?:per|di|for|to)(?=\s+(?:domani|dopodomani|oggi|luned|marted|mercoled|gioved|venerd|sabato|domenica|tomorrow|today)))?[\s:,]*/i;
 const DAYS: [RegExp, number][] = [
   [/domenica|sunday/, 0], [/luned[iì]|monday/, 1], [/marted[iì]|tuesday/, 2], [/mercoled[iì]|wednesday/, 3],
   [/gioved[iì]|thursday/, 4], [/venerd[iì]|friday/, 5], [/sabato|saturday/, 6],

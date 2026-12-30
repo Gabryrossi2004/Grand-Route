@@ -6,6 +6,7 @@
 //  · il resto                                       → ricerca per nome tra viaggi, clienti e fornitori
 // Puro: gira sia nel browser (pagine, istantaneo) sia sul server (dati).
 import { parseMail, type MailAsk } from "./zefiroMail";
+import { rephrase } from "./zefiroPhrases";
 
 export type PageKey =
   | "home" | "trips" | "newTrip" | "ops" | "messages" | "mail" | "clients" | "newClient" | "suppliers" | "orders"
@@ -99,6 +100,8 @@ export function norm(text: string): string {
     .replace(/\s+/g, " ")
     .trim();
 }
+/** «i migliori ristoranti di Lisbona», «voli low cost per Londra»: si parla del mondo, non dei viaggi dell'agenzia. */
+const ABOUT_WORLD = /\b(?:miglior[ei]?|piu (?:bell|buon|economic|lussuos|vicin)\w*|best|cheapest|top \d+|consigli\w*|recommend\w*|low cost|di lusso|luxury|[1-7] stelle|[1-7] star|economic[oi]|quanto costa (?:dormire|mangiare|un volo|volare|una notte|vivere))\b/;
 const words = (text: string) => norm(text).split(" ").filter(Boolean);
 
 // Verbi e parole di cornice: non fanno parte del nome da cercare
@@ -108,7 +111,7 @@ const FILLER = new Set(
     "voglio vorrei puoi potresti per favore grazie ciao zefiro scrivi " +
     "go goto open show take me find search give tell want would like can could you please hey " +
     "a al allo alla ai agli alle all il lo la le i gli l un una uno the of to for in on at my mio mia miei mie " +
-    "di del dello della dei degli delle dal dalla nel nella nello sul sulla su da con " +
+    "di del dello della dei degli delle dal dalla dai dagli dalle nel nella nello nei negli nelle sul sulla sui sugli sulle su da con " +
     "qual quale quali qua e è what whats is are whos who where dove che cosa cos " +
     "pagina sezione schermata page section screen menu"
   ).split(" "),
@@ -117,7 +120,7 @@ const TITLES = new Set("sig sigra sigr signor signora signori sig.ra dott dottor
 const HINT_WORDS: Record<string, EntityHint> = {
   cliente: "client", clienti: "client", client: "client", clients: "client", customer: "client",
   fornitore: "supplier", fornitori: "supplier", supplier: "supplier", suppliers: "supplier",
-  viaggio: "trip", viaggi: "trip", trip: "trip", trips: "trip", itinerario: "trip", itinerary: "trip", tour: "trip",
+  viaggio: "trip", viaggi: "trip", pratica: "trip", cartella: "trip", fascicolo: "trip", roba: "trip", trip: "trip", trips: "trip", itinerario: "trip", itinerary: "trip", tour: "trip",
 };
 // «dammi l'anagrafica di…», «scheda di…», «dati di…»: tutti i dati della persona
 const CARD_WORDS = new Set(
@@ -406,8 +409,13 @@ function fileAsk(tokens: string[], base: (drop: (t: string) => boolean) => strin
   return { kind: "excel", list };
 }
 
-/** Il cuore: da una frase scritta a un'intenzione. */
+/** Il cuore: da una frase scritta a un'intenzione. I modi di dire (zefiroPhrases.ts) diventano prima una frase nota. */
 export function parseCommand(text: string): Intent {
+  const known = parseMail(text) || ABOUT_WORLD.test(norm(text)) ? null : rephrase(norm(text));
+  return parsePlain(known ?? text);
+}
+
+function parsePlain(text: string): Intent {
   const raw = text.trim();
   if (!raw) return { kind: "empty" };
   // «invia una mail a … chiedendo …»: prima di tutto il resto, il messaggio può contenere qualsiasi parola
@@ -420,6 +428,7 @@ export function parseCommand(text: string): Intent {
 
   const file = fileAsk(tokens, base);
   if (file) return file;
+  if (ABOUT_WORLD.test(n) && tokens.length >= 3 && !has(tokens, "clienti", "cliente", "fornitori", "fornitore", "clients", "suppliers")) return { kind: "ai", question: raw.slice(0, 500), search: { kind: "search", query: base(), hint: null, go: false } };
 
   // — Azioni che scrivono (chiedono sempre conferma) —
   const NEW = has(tokens, "nuovo", "nuova", "crea", "aggiungi", "aggiungere", "inserisci", "registra", "new", "add", "create");
@@ -537,3 +546,20 @@ export function parseCommand(text: string): Intent {
   if (sentence && tokens.length >= 2) return { kind: "ai", question: raw.slice(0, 500), ...(basic.kind === "search" ? { search: basic } : {}) };
   return basic;
 }
+
+// ——— Le parole che Zefiro conosce già: servono per imparare senza salvare nomi (src/lib/zefiroLearn.ts) ———
+const COMMAND_WORDS =
+  "bozza bozze pubblicati pubblicato prezzo prezzi budget attesa approvare approvazione richieste richiesta modifica modifiche compleanno compleanni anni compie compiono scadenza scadenze scade scadono " +
+  "passaporto passaporti documento documenti identita carta letti leggere nuovi nuovo nuova pagamenti pagamento incassi incasso incassare pagare saldo saldi acconti acconto servizi servizio prenotare prenotati " +
+  "confermare confermati confermato non inviare inviati mandare richiamare ricontattare sollecitare fermi trattativa accettati aperti attivi corso risposta senza preventivo preventivi excel xlsx link collegamento " +
+  "duplica clona copia crea aggiungi inserisci segna traduci controlla suggerisci checklist foto hotel albergo alberghi alloggio alloggi volo voli treno treni transfer traghetto ristorante cena pranzo dormono dorme responsabile chi " +
+  "draft drafts published price approval requests birthday birthdays expiry expiring passport passports documents unread messages payments payment collect services service book confirm confirmed sent call back quote quotes copy duplicate link";
+
+const KNOWN = new Set(
+  norm([
+    ...FILLER, ...Object.keys(HINT_WORDS), ...CARD_WORDS, ...LIST_WORDS, ...Object.keys(SUPPLIER_CATEGORY), ...DAY_WORDS, ...LAST_WORDS, ...Object.keys(FIELD_WORDS), ...PAGE_FILLER,
+    ...PAGES.flatMap((p) => p.aliases), ...PERIOD_STOP, ...QUESTION_START, ...NOISE, ...Object.keys(ACT_WORDS), ...FILE_WORDS, COMMAND_WORDS,
+  ].join(" ")).split(" "),
+);
+export const isKnownWord = (word: string) => KNOWN.has(word);
+export const isFiller = (word: string) => FILLER.has(word);

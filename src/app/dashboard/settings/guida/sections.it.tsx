@@ -541,6 +541,20 @@ export const sections: Section[] = [
           </>
         ),
       },
+      {
+        id: "zefiro-impara",
+        title: "Zefiro impara il tuo modo di chiedere",
+        body: (
+          <>
+            Se Zefiro non capisce una frase e la riscrivi in un altro modo, ti chiede se vuoi che la ricordi: «quando scrivi “roba di …”
+            intendi “viaggio …”?». Impara anche gli elenchi che chiedi spesso, che poi trovi già pronti da premere, e il saluto e la
+            chiusura delle tue email. Non salva mai nomi, numeri o indirizzi email e non usa l&apos;AI. In{" "}
+            <strong>Account → Colori e il tuo gestionale</strong> vedi tutto quello che ha imparato, lo cancelli o lo spegni. Lì puoi
+            anche aiutarlo a imparare più in fretta: le frasi che non capisce arrivano a Grand Route senza nomi e senza dire chi le ha
+            scritte.
+          </>
+        ),
+      },
     ],
   },
   {

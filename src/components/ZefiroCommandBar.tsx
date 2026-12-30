@@ -7,8 +7,10 @@ import { useTexts } from "@/components/I18nProvider";
 import { runZefiroCommand, type CommandResult } from "@/app/dashboard/zefiroCommandActions";
 import { parseCommand } from "@/lib/zefiroCommand";
 import { fill } from "@/lib/i18n/texts";
+import { HabitChips, ZefiroLesson } from "./ZefiroLesson";
 import ZefiroResult from "./ZefiroResult";
 import { ZCMD_TEXTS } from "./zefiroCommand.texts";
+import { readLearned, tellOutcome } from "./zefiroLearning";
 
 const TRIP_ID = /\/dashboard\/trips\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i;
 
@@ -33,7 +35,10 @@ export default function ZefiroCommandBar({
   const [openingAi, setOpeningAi] = useState(false);
   const [pending, startTransition] = useTransition();
   const [aiPending, setAiPending] = useState(false);
+  const [readAs, setReadAs] = useState<string | null>(null);
   const alive = useRef(true);
+  // vale solo l'ultima domanda: una risposta arrivata tardi non finisce sotto una frase già cambiata
+  const asked = useRef({ n: 0, text: "" });
   const onActiveChangeRef = useRef(onActiveChange);
   useEffect(
     () => () => {
@@ -49,17 +54,24 @@ export default function ZefiroCommandBar({
   }, [active, onActiveChange]);
 
   function reset() {
+    asked.current = { n: asked.current.n + 1, text: "" };
     setText("");
     setResult(null);
     setOpening(null);
     setOpeningAi(false);
+    setReadAs(null);
   }
 
-  function submit(event: React.FormEvent) {
-    event.preventDefault();
-    const value = text.trim();
-    if (!value || pending) return;
+  function submit(typed: string) {
+    if (!typed.trim() || (pending && asked.current.text === typed)) return;
+    asked.current = { n: asked.current.n + 1, text: typed };
+    const mine = asked.current.n;
+    setOpening(null);
     setResult(null);
+    // una frase imparata: da qui in poi vale quella che Zefiro capisce
+    const learned = readLearned(typed);
+    setReadAs(learned);
+    const value = learned ?? typed.trim();
     const intent = parseCommand(value);
     if (intent.kind === "empty") {
       setResult({ kind: "none", reason: "noMatch" });
@@ -67,6 +79,7 @@ export default function ZefiroCommandBar({
     }
     // le pagine si aprono subito, senza interrogare il server
     if (intent.kind === "page") {
+      tellOutcome(value, null);
       setOpening("");
       onGo(intent.href);
       return;
@@ -75,8 +88,9 @@ export default function ZefiroCommandBar({
     setAiPending(intent.kind === "ai" || intent.kind === "help" || (intent.kind === "search" && value.split(/\s+/).length >= 4));
     startTransition(async () => {
       const found = await runZefiroCommand(value, TRIP_ID.exec(pathname)?.[1] ?? null);
-      if (!alive.current) return;
+      if (!alive.current || mine !== asked.current.n) return;
       setAiPending(false);
+      tellOutcome(value, found);
       if (found.kind === "go") {
         setOpening(found.label);
         setOpeningAi(!!found.ai);
@@ -95,14 +109,16 @@ export default function ZefiroCommandBar({
 
   return (
     <div>
-      <form onSubmit={submit} role="search" className="flex items-center gap-1.5 rounded-xl border border-gr-line bg-white px-2.5 py-1.5 focus-within:border-gr-accent focus-within:ring-2 focus-within:ring-gr-accent/30">
+      <form onSubmit={(event) => { event.preventDefault(); submit(text); }} role="search" className="flex items-center gap-1.5 rounded-xl border border-gr-line bg-white px-2.5 py-1.5 focus-within:border-gr-accent focus-within:ring-2 focus-within:ring-gr-accent/30">
         <Search size={15} className="shrink-0 text-slate-400" aria-hidden />
         <input
           ref={inputRef}
           value={text}
           onChange={(event) => {
             setText(event.target.value);
+            asked.current = { n: asked.current.n + 1, text: "" };
             if (result) setResult(null);
+            setReadAs(null);
           }}
           placeholder={t("placeholder")}
           aria-label={t("inputAria")}
@@ -118,12 +134,13 @@ export default function ZefiroCommandBar({
             <X size={14} aria-hidden />
           </button>
         )}
-        <button type="submit" aria-label={t("go")} disabled={!text.trim() || pending} className="rounded-lg bg-gr-primary p-1.5 text-white hover:bg-gr-primary-dark disabled:opacity-40">
+        <button type="submit" aria-label={t("go")} disabled={!text.trim()} className="rounded-lg bg-gr-primary p-1.5 text-white hover:bg-gr-primary-dark disabled:opacity-40">
           <CornerDownLeft size={14} aria-hidden />
         </button>
       </form>
 
       {!active && <p className="mt-1.5 px-1 text-[11px] leading-snug text-slate-500">{t("examples")}</p>}
+      {!active && <HabitChips onAsk={(say) => { setText(say); submit(say); }} />}
 
       <div aria-live="polite" className="mt-2 space-y-2 empty:hidden">
         {pending && (
@@ -139,7 +156,9 @@ export default function ZefiroCommandBar({
           </p>
         )}
 
-        {result && <ZefiroResult result={result} text={text} onGo={go} onChange={setResult} onCancel={reset} onAskHow={onAskHow} />}
+        {readAs && <p className="px-1 text-xs text-slate-500">{t("learnRead", { text: readAs })}</p>}
+        {result && <ZefiroResult result={result} text={readAs ?? text} onGo={go} onChange={setResult} onCancel={reset} onAskHow={onAskHow} />}
+        <ZefiroLesson />
       </div>
     </div>
   );

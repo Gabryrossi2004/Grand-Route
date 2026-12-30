@@ -21,10 +21,10 @@ export function addresses(raw: string): string[] | null {
 }
 
 const START = /^(?:(?:ehi|ciao|hey|hi)\s+)?(?:zefiro[\s,:]+)?(?:(?:per favore|per piacere|please|puoi|potresti|mi puoi|vorrei|devo|can you|could you)[\s,]+)*/i;
-const MAIL_IT = /^(?:invia|inviare|inviami|manda|mandare|scrivi|scrivere|spedisci|spedire|prepara|preparare|fai)\s+(?:subito\s+)?(?:(?:un['’\s]\s*|una\s+|la\s+|l['’]\s*)?(?:nuova\s+)?(?:e-?mail|mail|posta elettronica)\s+)(?:all['’]\s*|(?:allo|alla|alle|agli|al|ai|ad|a)\s+)(?=\S)/i;
+const MAIL_IT = /^(?:invia|inviare|inviami|manda|mandami|mandare|scrivi|scrivimi|scrivere|spedisci|spedire|prepara|preparare|fai)\s+(?:subito\s+)?(?:(?:un['’\s]\s*|una\s+|la\s+|l['’]\s*)?(?:nuova\s+)?(?:e-?mail|mail|posta elettronica|messaggio\s+(?:di\s+posta|email|e-mail|mail))\s+)(?:per\s+(?=["“«]?[^\s@]+@)|all['’]\s*|(?:allo|alla|alle|agli|al|ai|ad|a)\s+)(?=\S)|^(?:e-?mail|mail)\s+(?:a|ad|per)\s+(?=["“«]?[^\s@]+@)/i;
 const MAIL_EN = /^(?:send|write|prepare|draft)\s+(?:(?:an?\s+|the\s+)?(?:new\s+)?(?:e-?mail|mail)\s+)to\s+(?=\S)|^e-?mail\s+(?=\S+@)/i;
 // «scrivi a mario@example.com che…»: senza la parola mail vale solo con un indirizzo
-const DIRECT_IT = /^(?:invia|manda|scrivi|scrivere)\s+(?:a|ad)\s+(?=["“«]?[^\s@]+@)/i;
+const DIRECT_IT = /^(?:invia|manda|scrivi|scrivere|rispondi|rispondere)\s+(?:a|ad)\s+(?=["“«]?[^\s@]+@)/i;
 const DIRECT_EN = /^(?:write|send)\s+(?:to\s+)?(?=["“«]?[^\s@]+@)/i;
 
 // Dove finisce il nome e comincia il messaggio
@@ -148,10 +148,13 @@ export function parseMail(text: string): MailAsk | null {
 }
 
 /** Il testo intero, con saluto e firma. */
-export function mailText(ask: Pick<MailAsk, "lang" | "body">, from: { client?: string; signature: string[] }): string {
+/** «style»: il saluto e la chiusura imparati da chi scrive (zefiroLearn.ts); «…» è il posto del nome. */
+export function mailText(ask: Pick<MailAsk, "lang" | "body">, from: { client?: string; signature: string[]; style?: { hello?: string; bye?: string } }): string {
   const it = ask.lang === "it";
-  const hello = `${it ? "Buongiorno" : "Hello"}${from.client ? ` ${from.client}` : ""},`;
-  return [hello, ask.body, "", it ? "Un cordiale saluto" : "Kind regards", ...new Set(from.signature.map((s) => s.trim()).filter(Boolean))].join("\n");
+  const learned = from.style?.hello;
+  // un saluto con il nome («Gentile …») serve solo se il nome si sa
+  const hello = learned && (from.client || !learned.includes("…")) ? learned.replace("…", from.client ?? "") : `${it ? "Buongiorno" : "Hello"}${from.client ? ` ${from.client}` : ""}`;
+  return [`${hello},`, ask.body, "", from.style?.bye || (it ? "Un cordiale saluto" : "Kind regards"), ...new Set(from.signature.map((s) => s.trim()).filter(Boolean))].join("\n");
 }
 
 export const mailtoHref = (to: string[], subject: string, text: string) =>
