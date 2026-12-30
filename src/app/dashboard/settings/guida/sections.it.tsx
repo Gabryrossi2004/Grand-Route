@@ -271,7 +271,7 @@ export const sections: Section[] = [
       },
       {
         id: "word-excel",
-        title: "Word ed Excel: itinerari, preventivi ed elenchi da scaricare",
+        title: "Word, Excel e Outlook: documenti, elenchi ed email pronte",
         body: (
           <>
             Nella scheda del viaggio premi <strong>Altro → Scarica in Word</strong>: esce lo stesso itinerario che vede il cliente, con
@@ -284,6 +284,13 @@ export const sections: Section[] = [
             che lasci visibili. Nell&apos;Excel dei clienti ci sono nome, contatti e viaggi: i dati dei documenti restano sul sito,
             perché un file si può perdere. Puoi anche chiederli a Zefiro: «fammi il Word del viaggio in Giappone», «Word del preventivo
             Rossi», «Excel dei clienti». È gratis e senza AI. I file si aprono anche con LibreOffice e Google Documenti.
+            <br />
+            <strong>Email in Outlook</strong> (nella scheda del viaggio in <strong>Altro</strong>, nel Preventivo rapido e in{" "}
+            <strong>Scrivi al cliente</strong>) scarica un file: aprilo e trovi l&apos;email già scritta, con il documento Word
+            allegato. Rileggila, controlla il destinatario e inviala tu: dal sito non parte niente. Funziona con Outlook classico per
+            Windows; se il file si apre con un altro programma, premi il tasto destro sul file, <strong>Apri con</strong>, Outlook. Il
+            preventivo allegato è sempre quello per il cliente, senza netto e commissione. A Zefiro puoi scrivere «email a Rossi con
+            l&apos;itinerario».
           </>
         ),
       },

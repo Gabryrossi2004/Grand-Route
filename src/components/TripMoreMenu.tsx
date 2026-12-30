@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import type { AutoImportResult } from "@/lib/actions/opsSheet";
 import Link from "next/link";
-import { BookmarkPlus, CalendarDays, Copy, FileCheck2, FileDown, FileText, Globe2, Languages, ListChecks, MoreHorizontal } from "lucide-react";
+import { BookmarkPlus, CalendarDays, Copy, FileCheck2, FileDown, FileText, Globe2, Languages, ListChecks, Mail, MoreHorizontal } from "lucide-react";
 import SaveAsProposalDialog from "@/components/SaveAsProposalDialog";
 import TripCountriesDialog from "@/components/TripCountriesDialog";
 import SubmitButton from "@/components/SubmitButton";
@@ -11,7 +11,7 @@ import { TranslateTripDialog } from "@/components/TranslateTripButton";
 import { ASSISTANT_NAME } from "@/lib/assistant";
 import { ZEFIRO_ACTION_EVENT } from "@/components/ZefiroFloating";
 import { useTexts } from "@/components/I18nProvider";
-import { tripWordHref } from "@/lib/office/links";
+import { tripEmailHref, tripWordHref } from "@/lib/office/links";
 import { MORE_MENU_TEXTS } from "./TripMoreMenu.texts";
 
 // Menu "Altro" della scheda viaggio: le azioni usate di rado, raccolte in un
@@ -169,6 +169,10 @@ export default function TripMoreMenu({
             <FileText size={16} /> {t("saveWord")}
           </a>
           <p className={hint}>{t("saveWordHint")}</p>
+          <a href={tripEmailHref(tripId)} role="menuitem" className={item} onClick={() => setOpen(false)}>
+            <Mail size={16} /> {t("emailOutlook")}
+          </a>
+          <p className={hint}>{t("emailOutlookHint")}</p>
 
           <button type="button" role="menuitem" className={item} onClick={toggleStage} disabled={stagePending}>
             <FileCheck2 size={16} /> {stagePending ? t("oneMoment") : isFinal ? t("markPreliminary") : t("markFinal")}

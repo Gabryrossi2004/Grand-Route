@@ -8,7 +8,7 @@ export type FollowUpPhase = (typeof OPEN_PHASES)[number];
 
 export function followUpMessage(
   who: { name: string; agency: string; place: string; start: string | null; end: string | null },
-  phase: FollowUpPhase,
+  phase: FollowUpPhase | "itinerario",
   lang: "it" | "en",
 ): { subject: string; text: string } {
   const t = makeT(SALES_TEXTS, lang);
@@ -26,5 +26,14 @@ export function followUpMessage(
     ]
       .join("\n")
       .trim(),
+  };
+}
+
+/** L'email che accompagna un preventivo rapido. */
+export function quoteMessage(who: { name: string; agency: string; title: string }, lang: "it" | "en"): { subject: string; text: string } {
+  const t = makeT(SALES_TEXTS, lang);
+  return {
+    subject: who.title ? t("msgQuoteSubject", { title: who.title }) : t("msgQuoteSubjectNoTitle"),
+    text: [who.name ? t("msgHello", { name: who.name }) : t("msgHelloNoName"), t("msg_preventivo"), "", t("msgBye"), who.agency].join("\n").trim(),
   };
 }

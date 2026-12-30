@@ -5,9 +5,10 @@ import { OFFICE_TEXTS } from "./office.texts";
 
 export const WORD = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
 export const EXCEL = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+export const EMAIL = "message/rfc822";
 
 /** Un nome di file che va bene anche su Windows. */
-export function fileName(parts: (string | null | undefined)[], ext: "docx" | "xlsx"): string {
+export function fileName(parts: (string | null | undefined)[], ext: "docx" | "xlsx" | "eml"): string {
   const name = parts
     .map((p) => (p ?? "").normalize("NFC").replace(/[\\/:*?"<>|\p{Cc}\p{Cf}]+/gu, " ").replace(/\s+/g, " ").trim())
     .filter(Boolean)
