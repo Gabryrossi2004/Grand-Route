@@ -40,8 +40,10 @@ export const DESKTOP_TEXTS = defineTexts({
   filesWhat: { it: "Hai scelto {n} file.", en: "You’ve chosen {n} files." },
   fileClients: { it: "Un elenco di clienti", en: "A list of clients" },
   fileTrips: { it: "Viaggi o programmi di viaggio", en: "Trips or travel programmes" },
-  fileNext: { it: "Si apre l’importazione: vedi un’anteprima e decidi tu cosa salvare.", en: "The import opens: you’ll see a preview and decide what to save." },
-  fileNo: { it: "Questo file non lo so leggere. Vanno bene Excel, CSV, Word, PDF e calendari (.ics); gli elenchi uno alla volta.", en: "I can’t read this file. Excel, CSV, Word, PDF and calendars (.ics) are fine; lists one at a time." },
+  fileDocument: { it: "Un passaporto o una carta d’identità", en: "A passport or an ID card" },
+  fileNextDocument: { it: "Lo leggo su questo computer e compilo la scheda di un nuovo cliente: controlli tu e poi salvi.", en: "I’ll read it on this computer and fill in a new client record: you check it, then save." },
+  fileNext: { it: "Si apre la pagina giusta: vedi un’anteprima e decidi tu cosa salvare.", en: "The right page opens: you’ll see a preview and decide what to save." },
+  fileNo: { it: "Questo file non lo so leggere. Vanno bene Excel, CSV, Word, PDF, calendari (.ics) e foto di documenti (JPG, PNG); gli elenchi uno alla volta.", en: "I can’t read this file. Excel, CSV, Word, PDF, calendars (.ics) and photos of documents (JPG, PNG) are fine; lists one at a time." },
   fileError: { it: "Non riesco a passare il file. Riprova, oppure aprilo dalla pagina Importa del gestionale.", en: "I can’t hand over the file. Try again, or open it from the Import page of the dashboard." },
   cancel: { it: "Annulla", en: "Cancel" },
   // promemoria

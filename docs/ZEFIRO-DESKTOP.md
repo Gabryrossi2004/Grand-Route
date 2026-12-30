@@ -12,7 +12,7 @@ Richiesta di Gabriele, 29/12/2026: Zefiro sullo schermo anche a browser chiuso, 
 ## Come Claude Desktop, senza AI (scelta di Gabriele, 29/12/2026: «Prima le funzioni senza AI»)
 
 - **Ctrl+Alt+Z** apre Zefiro sopra qualsiasi programma e lo richiude; si spegne dal menu. Se un altro programma usa già quei tasti, la voce resta senza spunta.
-- **File**: trascinato su Zefiro o scelto con la graffetta. La pagina lo lascia in IndexedDB (`src/lib/zefiroFile.ts`), il programma apre l'importazione in una sua finestra (`openWork`, solo pagine `/dashboard`) e quella lo riprende una volta sola. Il file non passa dal programma né da internet finché l'agente non conferma l'anteprima.
+- **File**: trascinato su Zefiro o scelto con la graffetta. Foto o PDF di un passaporto o di una carta d'identità aprono la scheda di un nuovo cliente già compilata (docs/LETTURA-DOCUMENTI.md). La pagina lo lascia in IndexedDB (`src/lib/zefiroFile.ts`), il programma apre l'importazione in una sua finestra (`openWork`, solo pagine `/dashboard`) e quella lo riprende una volta sola. Il file non passa dal programma né da internet finché l'agente non conferma l'anteprima.
 - **Finestra grande**: conversazione che resta, domande di prima. Grande non sta sempre in primo piano e non si chiude cliccando altrove.
 - **Promemoria** («ricordami di chiamare Rossi domani alle 15», `src/lib/zefiroReminder.ts`) e **riepilogo** (lo stesso della Home, `src/lib/homeBriefing.ts`), anche ogni giorno all'ora scelta. Funzionano a computer acceso; se era spento, avvisano alla riaccensione.
 - Promemoria, domande e ora del riepilogo stanno **solo su quel computer** (`stored.ts`); «Esci dall'account» li cancella.

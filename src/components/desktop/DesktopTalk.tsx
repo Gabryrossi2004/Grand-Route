@@ -118,17 +118,19 @@ export function Ask({ value, onValue, onAsk, onFile, inputRef }: { value: string
   );
 }
 
+const JOB_LABEL = { clients: "fileClients", trips: "fileTrips", document: "fileDocument" } as const;
+
 export function FileCard({ names, jobs, problem, onJob, onCancel }: { names: string[]; jobs: FileJob[]; problem: boolean; onJob: (job: FileJob) => void; onCancel: () => void }) {
   const t = useTexts(DESKTOP_TEXTS);
   return (
     <div role="group" aria-label={t("giveFile")} className="mb-3 rounded-xl border border-gr-accent/40 bg-gr-cream/60 p-3">
       <p className="break-words text-sm font-semibold text-gr-primary">{names.length === 1 ? t("fileWhat", { name: names[0] }) : t("filesWhat", { n: names.length })}</p>
-      {jobs.length > 0 ? <p className="mt-0.5 text-xs text-slate-600">{t("fileNext")}</p> : <p className="mt-0.5 text-sm text-slate-700">{t("fileNo")}</p>}
+      {jobs.length > 0 ? <p className="mt-0.5 text-xs text-slate-600">{t(jobs.length === 1 && jobs[0] === "document" ? "fileNextDocument" : "fileNext")}</p> : <p className="mt-0.5 text-sm text-slate-700">{t("fileNo")}</p>}
       {problem && <p role="alert" className="mt-1.5 text-sm text-red-700">{t("fileError")}</p>}
       <div className="mt-2.5 flex flex-wrap gap-2">
         {jobs.map((job) => (
           <button key={job} type="button" onClick={() => onJob(job)} className="rounded-lg bg-gr-primary px-3 py-1.5 text-xs font-semibold text-white hover:bg-gr-primary-dark">
-            {t(job === "clients" ? "fileClients" : "fileTrips")}
+            {t(JOB_LABEL[job])}
           </button>
         ))}
         <button type="button" onClick={onCancel} className="rounded-lg border border-gr-line bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-gr-cream">{t("cancel")}</button>

@@ -25,6 +25,13 @@ function parseDetailFields(formData: FormData) {
   };
 }
 
+/** Sesso e date di rilascio, con la migrazione 0117. */
+function parseIssueFields(formData: FormData) {
+  const pick = (name: string) => encryptField(String(formData.get(name) ?? "").trim() || null);
+  return { passport_issue_date: pick("passport_issue_date"), id_card_issue_date: pick("id_card_issue_date"), gender: pick("gender") };
+}
+const isMissingColumn = (code?: string) => code === "PGRST204" || code === "42703";
+
 export async function createClientRecord(
   _prevState: { error?: string } | undefined,
   formData: FormData,
@@ -39,18 +46,17 @@ export async function createClientRecord(
   const fullName = String(formData.get("full_name") ?? "").trim();
   if (!fullName) return { error: await serverErr("Il nome è obbligatorio.") };
 
-  const { data: client, error } = await supabase
-    .from("clients")
-    .insert({
-      owner_id: companyId,
-      full_name: fullName,
-      email: String(formData.get("email") ?? "").trim() || null,
-      phone: String(formData.get("phone") ?? "").trim() || null,
-      notes: String(formData.get("notes") ?? "").trim() || null,
-      ...parseDetailFields(formData),
-    })
-    .select("id")
-    .single();
+  const row = {
+    owner_id: companyId,
+    full_name: fullName,
+    email: String(formData.get("email") ?? "").trim() || null,
+    phone: String(formData.get("phone") ?? "").trim() || null,
+    notes: String(formData.get("notes") ?? "").trim() || null,
+    ...parseDetailFields(formData),
+  };
+  const insert = (values: typeof row) => supabase.from("clients").insert(values).select("id").single();
+  let { data: client, error } = await insert({ ...row, ...parseIssueFields(formData) });
+  if (isMissingColumn(error?.code)) ({ data: client, error } = await insert(row));
 
   if (error || !client) return { error: await serverErr("Errore durante la creazione del cliente.") };
 
@@ -59,16 +65,16 @@ export async function createClientRecord(
 
 export async function updateClient(clientId: string, formData: FormData) {
   const supabase = await createClient();
-  await supabase
-    .from("clients")
-    .update({
-      full_name: String(formData.get("full_name") ?? "").trim(),
-      email: String(formData.get("email") ?? "").trim() || null,
-      phone: String(formData.get("phone") ?? "").trim() || null,
-      notes: String(formData.get("notes") ?? "").trim() || null,
-      ...parseDetailFields(formData),
-    })
-    .eq("id", clientId);
+  const row = {
+    full_name: String(formData.get("full_name") ?? "").trim(),
+    email: String(formData.get("email") ?? "").trim() || null,
+    phone: String(formData.get("phone") ?? "").trim() || null,
+    notes: String(formData.get("notes") ?? "").trim() || null,
+    ...parseDetailFields(formData),
+  };
+  const save = (values: typeof row) => supabase.from("clients").update(values).eq("id", clientId);
+  const { error } = await save({ ...row, ...parseIssueFields(formData) });
+  if (isMissingColumn(error?.code)) await save(row);
 
   revalidatePath(`/dashboard/clients/${clientId}`);
 }

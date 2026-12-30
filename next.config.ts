@@ -15,7 +15,8 @@ const supabaseWs = `${local ? "ws" : "wss"}://${supabaseHost}`;
 
 const contentSecurityPolicy = [
   `default-src 'self'`,
-  `script-src 'self' 'unsafe-inline'`,
+  // 'wasm-unsafe-eval': il lettore di documenti (public/ocr) è un programma WebAssembly; non permette eval di JavaScript
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'`,
   `style-src 'self' 'unsafe-inline'`,
   `img-src 'self' data: blob: ${supabaseHttp} https://gibs.earthdata.nasa.gov https://upload.wikimedia.org https://thumb.wikimedia.org https://images.unsplash.com https://images.pexels.com`,
   `font-src 'self' data:`,

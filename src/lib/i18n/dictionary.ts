@@ -98,6 +98,11 @@ export const entries = {
   "details.address": { it: "Indirizzo di residenza", en: "Home address" },
   "details.idNumber": { it: "Numero carta d'identità", en: "ID card number" },
   "details.idExpiry": { it: "Scadenza carta d'identità", en: "ID card expiry" },
+  "details.idIssue": { it: "Rilascio carta d'identità", en: "ID card issue date" },
+  "details.passportIssue": { it: "Rilascio passaporto", en: "Passport issue date" },
+  "details.gender": { it: "Sesso", en: "Sex" },
+  "details.genderF": { it: "Femmina", en: "Female" },
+  "details.genderM": { it: "Maschio", en: "Male" },
   "details.passportNumber": { it: "Numero passaporto", en: "Passport number" },
   "details.passportExpiry": { it: "Scadenza passaporto", en: "Passport expiry" },
 

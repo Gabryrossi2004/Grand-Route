@@ -52,6 +52,10 @@ export type Client = {
   id_card_expiry: string | null;
   passport_number: string | null;
   passport_expiry: string | null;
+  /** Dalla migrazione 0117: prima le colonne non ci sono. */
+  passport_issue_date?: string | null;
+  id_card_issue_date?: string | null;
+  gender?: string | null;
   created_at: string;
 };
 

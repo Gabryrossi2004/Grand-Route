@@ -109,6 +109,22 @@ export const sections: Section[] = [
         images: [{ src: "/guide/03-nuovo-cliente.png", caption: "Form di creazione di un nuovo cliente." }],
       },
       {
+        id: "documento-cliente",
+        title: "Compilare la scheda dalla foto del documento",
+        body: (
+          <>
+            In cima alla scheda di un cliente, nuova o già salvata, trovi <strong>Compila da un documento</strong>. Scegli
+            la foto o il PDF del passaporto o della carta d&apos;identità elettronica: Zefiro legge nome, data e luogo di
+            nascita, sesso, cittadinanza, numero, rilascio e scadenza, e per la carta d&apos;identità anche codice fiscale e
+            residenza. Riempie i campi vuoti; se c&apos;è già scritto altro te lo mostra e decidi tu. Quello che non può
+            verificare da solo è segnato «da controllare»: confronta sempre con il documento e poi salva. Servono le righe
+            con i simboli «&lt;&lt;&lt;»: per il passaporto la pagina con la foto, per la carta d&apos;identità il retro
+            (insieme al fronte per la data di rilascio). La foto viene letta sul tuo computer: non viene inviata né salvata.
+            È gratis e senza AI. Le carte d&apos;identità di carta non si leggono.
+          </>
+        ),
+      },
+      {
         id: "importa-clienti",
         title: "Importare i clienti da un altro programma",
         body: (
