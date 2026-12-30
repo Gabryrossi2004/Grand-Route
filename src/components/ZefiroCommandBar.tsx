@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import { CornerDownLeft, Search, Sparkles, X } from "lucide-react";
+import { isDownload } from "@/lib/office/links";
 import { useTexts } from "@/components/I18nProvider";
 import { runZefiroCommand, type CommandResult } from "@/app/dashboard/zefiroCommandActions";
 import { parseCommand } from "@/lib/zefiroCommand";
@@ -80,12 +81,15 @@ export default function ZefiroCommandBar({
         setOpening(found.label);
         setOpeningAi(!!found.ai);
         onGo(found.href);
-      } else setResult(found);
+      } else {
+        setResult(found);
+        if (found.kind === "file") onGo(found.href);
+      }
     });
   }
 
   const go = (href: string) => {
-    setOpening("");
+    if (!isDownload(href)) setOpening(""); // un file si scarica e la risposta resta qui
     onGo(href);
   };
 

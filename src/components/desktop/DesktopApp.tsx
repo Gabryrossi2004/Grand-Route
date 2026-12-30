@@ -199,7 +199,10 @@ export default function DesktopApp({ bridge, state, isTitolare, userId, version,
     if (result.kind === "go") {
       setTurn(id, { note: `${result.label}\n${t("openedInBrowser")}` });
       go(result.href);
-    } else setTurn(id, { result });
+    } else {
+      setTurn(id, { result });
+      if (result.kind === "file") go(result.href);
+    }
   };
 
   // ---------- promemoria e riepilogo del mattino ----------

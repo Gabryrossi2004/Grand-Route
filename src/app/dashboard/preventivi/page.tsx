@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { UserPlus } from "lucide-react";
+import ExcelLink from "@/components/ExcelLink";
+import { OFFICE_TEXTS } from "@/lib/office/office.texts";
 import SalesBoard from "@/components/sales/SalesBoard";
 import { SALES_TEXTS } from "@/components/sales/sales.texts";
 import TripsTabs from "@/components/sales/TripsTabs";
@@ -18,6 +20,7 @@ export async function generateMetadata() {
 // I preventivi per fase: da inviare, inviati, in trattativa, vinti, persi. Tutto dai dati dei viaggi, senza AI.
 export default async function QuotesPage({ searchParams }: { searchParams: Promise<{ fase?: string; vista?: string }> }) {
   const [{ fase, vista }, { t }, supabase, team, people] = await Promise.all([searchParams, getProTexts(SALES_TEXTS), createClient(), getTeamContext(), getTeamPeople()]);
+  const { t: to } = await getProTexts(OFFICE_TEXTS);
   const companyId = team?.companyId ?? "";
   const today = romeToday();
   const [{ quotes, withoutClient }, { count: requests }] = await Promise.all([
@@ -28,7 +31,15 @@ export default async function QuotesPage({ searchParams }: { searchParams: Promi
   return (
     <div>
       <div className="mb-4">
-        <h1 className="text-3xl font-medium tracking-tight text-gr-primary">{t("title")}</h1>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="text-3xl font-medium tracking-tight text-gr-primary">{t("title")}</h1>
+          {quotes.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2">
+              <ExcelLink list="preventivi" label={to("downloadExcel")} />
+              <ExcelLink list="pagamenti" label={to("paymentsExcel")} />
+            </div>
+          )}
+        </div>
         <p className="mt-1 max-w-3xl text-sm text-slate-600">{t("intro")}</p>
       </div>
       <TripsTabs current="quotes" />

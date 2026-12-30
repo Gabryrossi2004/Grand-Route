@@ -56,6 +56,7 @@ export type QuotesAsk = "da_inviare" | "inviato" | "trattativa" | "vinto" | "per
 export type ActKind = "volo" | "alloggio" | "transfer" | "treno" | "traghetto" | "crociera" | "ristorante";
 export type TripTool = "trip-translate" | "trip-review" | "trip-suggest" | "trip-checklist" | "trip-describe" | "trip-edit" | "trip-photos" | "trip-hotels";
 
+export type ExcelList = "clienti" | "viaggi" | "preventivi" | "pagamenti";
 export type Intent =
   | { kind: "page"; key: PageKey; href: string }
   | { kind: "trip"; tripQuery: string; day: DayRef | null; list?: boolean }
@@ -75,6 +76,8 @@ export type Intent =
   | { kind: "newClient"; name: string; phone: string | null; email: string | null }
   | { kind: "duplicate"; tripQuery: string }
   | { kind: "tripLink"; tripQuery: string }
+  | { kind: "word"; what: "trip" | "quote"; query: string; internal: boolean }
+  | { kind: "excel"; list: ExcelList | null }
   | { kind: "confirmService"; query: string }
   | { kind: "tripTool"; tool: TripTool; tripQuery: string }
   | { kind: "newTripAi"; brief: string }
@@ -378,6 +381,29 @@ const TOOL_RULES: { tool: TripTool; test: (n: string, t: string[]) => boolean }[
 
 const MONTHS_RE = /(?:entro|within|nei prossimi|in the next)?\s*(\d{1,2})\s*(?:mesi|mese|months|month)/;
 
+// Parole delle richieste di file: non fanno parte del nome del viaggio
+const FILE_WORDS = new Set(
+  ("word docx doc file documento formato versione scarica scaricami scaricare esporta esportami esportare prepara preparami preparare crea creami genera generami stampa manda mandami serve " +
+    "preventivo preventivi rapido interno interna commissione commissioni netto " +
+    "document format version download export prepare make create generate send need quote quotes quick internal commission net as").split(" "),
+);
+
+/** «Fammi il Word del viaggio in Giappone», «Excel dei clienti»: file pronti, senza AI. */
+function fileAsk(tokens: string[], base: (drop: (t: string) => boolean) => string): Intent | null {
+  // «come si importa da Excel?», «carica l'Excel dei clienti»: è un'altra cosa
+  if (QUESTION_START.has(tokens[0] ?? "") || has(tokens, "importa", "importare", "carica", "caricare", "import", "upload")) return null;
+  if (has(tokens, "word", "docx")) {
+    const quote = has(tokens, "preventivo", "quote");
+    return { kind: "word", what: quote ? "quote" : "trip", query: base((t) => FILE_WORDS.has(t)), internal: quote && has(tokens, "interno", "interna", "commissione", "commissioni", "netto", "internal", "commission", "net") };
+  }
+  if (!has(tokens, "excel", "xlsx", "xls")) return null;
+  const list: ExcelList | null = has(tokens, "pagamenti", "incassi", "scadenze", "payments", "receipts") ? "pagamenti"
+    : has(tokens, "preventivi", "quotes") ? "preventivi"
+    : has(tokens, "clienti", "rubrica", "clients", "customers") ? "clienti"
+    : has(tokens, "viaggi", "pratiche", "trips") ? "viaggi" : null;
+  return { kind: "excel", list };
+}
+
 /** Il cuore: da una frase scritta a un'intenzione. */
 export function parseCommand(text: string): Intent {
   const raw = text.trim();
@@ -386,6 +412,9 @@ export function parseCommand(text: string): Intent {
   const tokens = n.split(" ").filter(Boolean);
   const base = (extraDrop: (t: string) => boolean = () => false) =>
     tokens.filter((t) => !FILLER.has(t) && !HINT_WORDS[t] && !TITLES.has(t) && !PERIOD_STOP.has(t) && !QUESTION_START.has(t) && !NOISE.has(t) && t.length > 1 && !extraDrop(t)).join(" ");
+
+  const file = fileAsk(tokens, base);
+  if (file) return file;
 
   // — Azioni che scrivono (chiedono sempre conferma) —
   const NEW = has(tokens, "nuovo", "nuova", "crea", "aggiungi", "aggiungere", "inserisci", "registra", "new", "add", "create");

@@ -266,6 +266,24 @@ export const sections: Section[] = [
         ),
       },
       {
+        id: "word-excel",
+        title: "Word and Excel: itineraries, quotes and lists to download",
+        body: (
+          <>
+            On the trip page choose <strong>More → Download as Word</strong>: you get the same itinerary the client sees, on your
+            letterhead, with photos and a heading for each day, ready to edit in Word before you send it. What you change in Word stays in
+            the file: the trip on the site doesn’t change. In a <strong>Quick quote</strong>, <strong>Download as Word</strong> follows
+            what’s on screen: complete for internal use, or without net price and commission if you’ve pressed{" "}
+            <strong>Hide commission</strong>. In <strong>Clients</strong>, <strong>Trips</strong> and <strong>Quotes</strong> you’ll find{" "}
+            <strong>Download as Excel</strong>, and in Quotes also <strong>All payments as Excel</strong>: numbers can be added up,
+            columns have filters, and totals only count the rows you leave visible. The client list has names, contact details and trips:
+            document details stay on the site, because a file can get lost. You can also ask Zefiro: “make a Word document of the Japan
+            trip”, “Word of the quote Rossi”, “clients in Excel”. It’s free and uses no AI. The files also open in LibreOffice and Google
+            Docs.
+          </>
+        ),
+      },
+      {
         id: "informazioni",
         title: "Details and visual style",
         body: (

@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Check, Eye, EyeOff, Loader2, Plus, Printer, Trash2, X } from "lucide-react";
+import { ArrowRight, Check, Eye, EyeOff, FileText, Loader2, Plus, Printer, Trash2, X } from "lucide-react";
 import { useI18n, useTexts } from "@/components/I18nProvider";
 import { deleteQuickQuote, saveQuickQuote } from "@/lib/actions/quickQuote";
 import type { Letterhead } from "@/lib/letterhead";
 import { formatEuro } from "@/lib/price";
 import { editLine, isBlankLine, lineTotals, MAX_LINES, MAX_QTY, newLine, quoteTotals, type QuickQuote, type QuoteField, type QuoteLine } from "@/lib/quickQuote";
 import AmountBox, { BOX } from "./AmountBox";
+import { quoteWordHref } from "@/lib/office/links";
 import QuickQuotePrint from "./QuickQuotePrint";
 import { QUICK_TEXTS } from "./quickQuote.texts";
 
@@ -62,6 +63,7 @@ export default function QuickQuoteEditor({ id, rev, initial, head }: { id: strin
   const [removed, setRemoved] = useState<{ line: QuoteLine; at: number } | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [opening, setOpening] = useState(false);
+  const [writing, setWriting] = useState(false); // salva prima di scaricare il Word
   const [focusId, setFocusId] = useState<string | null>(null);
   const [forClient, setForClient] = useState(false); // commissione (e netto) nascosti, sullo schermo e in stampa
   const [withNotes, setWithNotes] = useState(false); // le note sono interne: nella stampa per il cliente vanno solo se lo si chiede
@@ -197,6 +199,13 @@ export default function QuickQuoteEditor({ id, rev, initial, head }: { id: strin
     setOpening(true);
     if (await flush()) return router.push(`/dashboard/trips/new?preventivo=${id}`);
     setOpening(false);
+  }
+
+  // Anche il Word si fa dal preventivo salvato; esce come lo si vede adesso: intero o per il cliente
+  async function toWord() {
+    setWriting(true);
+    if (await flush()) window.location.assign(quoteWordHref(id, forClient ? { notes: withNotes } : { internal: true }));
+    setWriting(false);
   }
 
   const totals = quoteTotals(lines);
@@ -352,6 +361,9 @@ export default function QuickQuoteEditor({ id, rev, initial, head }: { id: strin
           </button>
           <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-1.5 rounded-lg border border-gr-line bg-white px-4 py-2 text-sm font-medium text-gr-primary hover:bg-gr-cream">
             <Printer size={16} aria-hidden /> {t("print")}
+          </button>
+          <button type="button" onClick={toWord} disabled={writing || deleting || lines.every(isBlankLine)} className="inline-flex items-center gap-1.5 rounded-lg border border-gr-line bg-white px-4 py-2 text-sm font-medium text-gr-primary hover:bg-gr-cream disabled:opacity-60">
+            {writing ? <Loader2 size={16} className="animate-spin" aria-hidden /> : <FileText size={16} aria-hidden />} {t("word")}
           </button>
           <button type="button" onClick={toTrip} disabled={opening || deleting || lines.every(isBlankLine)} className="inline-flex items-center gap-1.5 rounded-lg bg-gr-primary px-4 py-2 text-sm font-medium text-white hover:bg-gr-primary-dark disabled:opacity-60">
             {t("toTrip")} {opening ? <Loader2 size={16} className="animate-spin" aria-hidden /> : <ArrowRight size={16} aria-hidden />}
