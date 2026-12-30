@@ -63,8 +63,10 @@ export async function answerLesson(yes: boolean) {
   set({ lesson: null });
   if (!yes) return void refused.add(lesson.when);
   const { saved, why } = await post(lesson);
-  set({ told: saved ? "saved" : why === "name" ? "name" : "error" });
-  if (saved) await reload();
+  if (!saved) return set({ told: why === "name" ? "name" : "error" });
+  // vale da subito: la rilettura dal server può arrivare dopo la prossima domanda
+  set({ told: "saved", learned: { ...state.learned, phrases: [lesson, ...state.learned.phrases] } });
+  await reload();
 }
 export const setShare = (share: Learned["share"]) => set({ learned: { ...state.learned, share } });
 export const closeNotice = () => set({ notice: false });

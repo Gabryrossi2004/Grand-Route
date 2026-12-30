@@ -35,11 +35,17 @@ test.describe("Zefiro impara", () => {
     await chiedi(page, "pagamenti scaduti");
     await expect(page.getByText("Quando scrivi «grane coi quattrini» intendi «pagamenti scaduti»?")).toBeVisible();
     await foto(page, "impara-domanda");
+    // con la rete lenta la frase appena imparata deve valere subito, senza aspettare la rilettura
+    await page.route("**/dashboard/impara", async (route) => {
+      if (route.request().method() === "GET") await new Promise((ok) => setTimeout(ok, 1500));
+      await route.continue();
+    });
     await page.getByRole("button", { name: "Sì, ricordalo" }).click();
     await expect(page.getByText("la prossima volta ci arrivo da solo", { exact: false })).toBeVisible();
 
     await chiedi(page, "grane coi quattrini");
     await expect(page.getByText("Ho letto: «pagamenti scaduti»")).toBeVisible();
+    await page.unrouteAll({ behavior: "wait" });
     await expect(page.getByText("Non ho trovato nulla", { exact: false })).toHaveCount(0);
     // l'avviso si è visto: questa arriva al team senza il nome
     await chiedi(page, "faccende urgenti Kowalski");
