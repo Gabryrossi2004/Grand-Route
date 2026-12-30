@@ -20,11 +20,11 @@ begin
 
   update public.profiles set ai_preferences = coalesce(prefs, '{}') - 'zefiro_share' where id = E::uuid;
   r := ttest.as_user(E, 'aal1', $q$select public.zefiro_share_phrase('robe da saldare', null)::text$q$);
-  perform ttest.expect(not exists (select 1 from public.zefiro_phrases), 'Chi non ha accettato non condivide niente');
+  perform ttest.expect(not exists (select 1 from public.zefiro_phrases), 'Chi non ha ancora visto l''avviso, o l''ha spenta, non condivide niente');
   update public.profiles set ai_preferences = coalesce(prefs, '{}') || '{"zefiro_share":"on"}' where id = E::uuid;
   r := ttest.as_user(E, 'aal1', $q$select public.zefiro_share_phrase('robe da saldare', null)::text$q$);
   r := ttest.as_user(E, 'aal1', $q$select public.zefiro_share_phrase('robe da saldare', 'pagamenti scaduti')::text$q$);
-  perform ttest.expect((select times = 2 and means = 'pagamenti scaduti' and status = 'new' from public.zefiro_phrases where say = 'robe da saldare'), 'Chi ha accettato la condivide, con il significato');
+  perform ttest.expect((select times = 2 and means = 'pagamenti scaduti' and status = 'new' from public.zefiro_phrases where say = 'robe da saldare'), 'Con l''avviso visto la condivide, con il significato');
   perform ttest.expect(not exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'zefiro_phrases' and column_name ~ 'user|owner|company|by'), 'La frase condivisa non dice di chi è');
   r := ttest.as_user(E, 'aal1', $q$select count(*)::text from public.zefiro_phrases$q$);
   perform ttest.expect(r = '0', 'Le frasi in attesa le vede solo il team (' || r || ')');

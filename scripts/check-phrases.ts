@@ -197,7 +197,7 @@ for (const [want, list] of [...Object.entries(G), ...Object.entries(MORE)]) for 
 for (const text of FREE) {
   n++;
   const got = key(text);
-  if (got === "ai" || got === "help" || got === "newTripAi" || got.startsWith("search:")) continue;
+  if (got === "ai" || got === "web" || got === "help" || got === "newTripAi" || got.startsWith("search:")) continue;
   bad++;
   console.log(`CAPITA MALE  ${text}  → ${got}`);
 }

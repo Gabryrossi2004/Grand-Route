@@ -44,7 +44,7 @@ export default async function LookAndFeelPage() {
 
       <PaletteCard initialPalette={palette.palette} initialBackground={palette.background} brandColor={agency?.brand_color ?? null} canEdit={titolare} />
       <PersonalLayoutCard initialDensity={mine.density} initialMenu={mine.menu} initialStart={mine.start} initialLang={lang} />
-      {learned && <ZefiroLearnCard rows={learned.rows} learn={learned.learn} share={learned.share === "on"} />}
+      {learned && <ZefiroLearnCard rows={learned.rows} learn={learned.learn} share={learned.share === "on" || (learned.share === "new" && learned.learn)} />}
     </div>
   );
 }

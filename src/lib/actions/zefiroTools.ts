@@ -1,5 +1,6 @@
 "use server";
 
+import { rememberHotel } from "@/lib/hotelLibrary";
 import { serverErr } from "@/lib/i18n/serverErrors";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
@@ -784,19 +785,6 @@ export async function applyHotelChoices(
   if (applied === 0) return { error: await serverErr("Non è stato possibile salvare le strutture. Riprova.") };
   revalidatePath(`/dashboard/trips/${tripId}`);
   return { ok: true, applied };
-}
-
-// Archivio degli hotel scelti (0105): +1 se c'era già, altrimenti nuovo. Senza la tabella non fa nulla.
-async function rememberHotel(supabase: Awaited<ReturnType<typeof createClient>>, choice: z.output<typeof HotelChoiceSchema>, budget: string | null) {
-  const placeKeyText = textKey(choice.place);
-  const nameKey = textKey(choice.name);
-  if (!placeKeyText || !nameKey) return;
-  const bookingUrl = choice.bookingUrl && choice.bookingUrl.startsWith("https://www.booking.com/hotel/") ? choice.bookingUrl : null;
-  const { data: existing, error } = await supabase.from("hotel_library").select("id, times_chosen").eq("place_key", placeKeyText).eq("name_key", nameKey).maybeSingle();
-  if (error) return;
-  const fields = { name: choice.name, area: choice.area, why: choice.why, rating: choice.rating, booking_url: bookingUrl, budget, last_chosen_at: new Date().toISOString() };
-  if (existing) await supabase.from("hotel_library").update({ ...fields, times_chosen: (existing.times_chosen ?? 1) + 1 }).eq("id", existing.id);
-  else await supabase.from("hotel_library").insert({ ...fields, place_key: placeKeyText, place: choice.place, name_key: nameKey });
 }
 
 function plainIncludes(haystack: string, needle: string) {

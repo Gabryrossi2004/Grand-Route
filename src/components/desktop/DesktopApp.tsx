@@ -194,7 +194,7 @@ export default function DesktopApp({ bridge, state, isTitolare, userId, version,
       addTurn({ text: asked, readAs, note: t("openedInBrowser") });
       return go(intent.href);
     }
-    const ai = intent.kind === "ai" || intent.kind === "help" || (intent.kind === "search" && read.split(/\s+/).length >= 4);
+    const ai = intent.kind === "ai" || intent.kind === "web" || intent.kind === "help" || (intent.kind === "search" && read.split(/\s+/).length >= 4);
     const id = addTurn({ text: asked, readAs, waiting: true, ai });
     let result: CommandResult;
     try {

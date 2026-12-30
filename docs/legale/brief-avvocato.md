@@ -37,7 +37,8 @@ Dati tecnici: Next.js, database Supabase (Unione Europea), hosting Vercel. Assis
 - Informativa e ruoli: titolare vs responsabile (agenzie ↔ Grand Route), registro dei trattamenti, DPIA se necessaria.
 - Dati dei clienti: passaporti, date di nascita, esigenze alimentari o di salute (dati particolari). Misure e basi giuridiche.
 - Uso dell'AI con dati personali (fornitori fuori UE, trasferimenti, clausole contrattuali standard).
-- **Zefiro che impara** (docs/ZEFIRO-IMPARA.md): frasi, abitudini e saluti salvati per la singola persona, accesi all'inizio e disattivabili; frasi non capite inviate a Grand Route senza nomi e senza dire di chi sono, solo con il consenso. Basi giuridiche, testo per la Privacy, se le frasi ripulite sono davvero anonime.
+- **Ricerche su internet di Zefiro** (docs/RICERCA-WEB.md): l'agente vede in piccolo la foto che il sito trovato indica per le anteprime dei link (og:image), con il collegamento al sito; non viene salvata né mostrata ai clienti. Va bene? Voti di Booking e Tripadvisor citati accanto al nome: condizioni da verificare.
+- **Zefiro che impara** (docs/ZEFIRO-IMPARA.md): frasi, abitudini e saluti salvati per la singola persona, accesi all'inizio e disattivabili; frasi non capite inviate a Grand Route senza nomi e senza dire di chi sono, accese all'inizio: partono solo dopo un avviso con il pulsante «Disattiva» (scelta di Gabriele, 30/12). Basta l'avviso con legittimo interesse, o serve un sì esplicito? Testo già nella Privacy, da rivedere; se le frasi ripulite sono davvero anonime.
 - Minori, conservazione dei dati, cancellazione, diritti degli interessati.
 - Cookie e consenso (analytics, assistente).
 

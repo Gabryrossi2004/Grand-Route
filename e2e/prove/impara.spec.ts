@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import type { Page } from "@playwright/test";
 import { expect, statoDi, test } from "../utenti";
 
@@ -10,6 +11,8 @@ const chiedi = async (page: Page, frase: string) => {
 };
 const pronto = (page: Page) => page.waitForResponse((r) => r.url().endsWith("/dashboard/impara") && r.request().method() === "GET");
 const foto = async (page: Page, nome: string) => { if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/${nome}.png` }); };
+const sql = (testo: string) => execFileSync("psql", ["-qAt", process.env.E2E_DB_URL!, "-c", testo]).toString().trim();
+const AVVISO = "Zefiro impara più in fretta se lo aiutate tutti";
 const PAGINA = "/dashboard/settings/personalizza";
 
 test.describe("Zefiro impara", () => {
@@ -23,21 +26,22 @@ test.describe("Zefiro impara", () => {
     await letto;
     await chiedi(page, "grane coi quattrini");
     await expect(page.getByText("Non ho trovato nulla", { exact: false })).toBeVisible();
+    // la condivisione è accesa di base, ma prima lo dice: la frase scritta prima dell'avviso non parte
+    await expect(page.getByText(AVVISO)).toBeVisible();
+    await foto(page, "impara-condividi");
+    await page.getByRole("button", { name: "Va bene" }).click();
+    await expect(page.getByText(AVVISO)).toHaveCount(0);
+    expect(sql("select count(*) from public.zefiro_phrases")).toBe("0");
     await chiedi(page, "pagamenti scaduti");
     await expect(page.getByText("Quando scrivi «grane coi quattrini» intendi «pagamenti scaduti»?")).toBeVisible();
     await foto(page, "impara-domanda");
     await page.getByRole("button", { name: "Sì, ricordalo" }).click();
     await expect(page.getByText("la prossima volta ci arrivo da solo", { exact: false })).toBeVisible();
-    // la condivisione si chiede, e resta spenta finché non si accetta
-    await expect(page.getByText("Vuoi che Zefiro impari più in fretta?", { exact: false })).toBeVisible();
-    await foto(page, "impara-condividi");
-    await page.getByRole("button", { name: "Sì, partecipo" }).click();
-    await expect(page.getByText("Vuoi che Zefiro impari più in fretta?", { exact: false })).toHaveCount(0);
 
     await chiedi(page, "grane coi quattrini");
     await expect(page.getByText("Ho letto: «pagamenti scaduti»")).toBeVisible();
     await expect(page.getByText("Non ho trovato nulla", { exact: false })).toHaveCount(0);
-    // adesso che ha accettato, questa arriva al team senza il nome
+    // l'avviso si è visto: questa arriva al team senza il nome
     await chiedi(page, "faccende urgenti Kowalski");
     await expect(page.getByText("Non ho trovato nulla", { exact: false })).toBeVisible();
 
@@ -81,6 +85,25 @@ test.describe("Zefiro impara", () => {
     await expect(riquadro.getByText("roba di", { exact: false })).toHaveCount(0);
     await riquadro.getByLabel("Zefiro può imparare da me").check();
     await expect(riquadro.getByText("Spento: non impara", { exact: false })).toHaveCount(0);
+  });
+
+  test("chi la disattiva dall'avviso non manda niente e non lo rivede", async ({ page }) => {
+    const chi = "id in (select id from auth.users where email = 'agenzia2@test.it')";
+    sql(`update public.profiles set ai_preferences = ai_preferences - 'zefiro_share' where ${chi}`);
+    await page.goto("/dashboard");
+    const letto = pronto(page);
+    await page.getByRole("button", { name: /^Zefiro/ }).last().click();
+    await letto;
+    await chiedi(page, "faccende noiose");
+    await page.getByRole("button", { name: "Disattiva" }).click();
+    await expect(page.getByText(AVVISO)).toHaveCount(0);
+    expect(sql(`select ai_preferences ->> 'zefiro_share' from public.profiles where ${chi}`)).toBe("off");
+    await page.goto(PAGINA);
+    await expect(page.locator("#zefiro-impara").getByLabel("Aiuta Zefiro a imparare più in fretta")).not.toBeChecked();
+    await chiedi(page, "faccende noiose");
+    await expect(page.getByText("Non ho trovato nulla", { exact: false })).toBeVisible();
+    await expect(page.getByText(AVVISO)).toHaveCount(0);
+    expect(sql("select count(*) from public.zefiro_phrases where say like '%noiose%'")).toBe("0");
   });
 
   test("il team approva una frase e vale per tutti", async ({ browser }) => {

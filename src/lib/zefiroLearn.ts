@@ -13,7 +13,7 @@ export type Phrase = { when: string; means: string };
 export type MailStyle = { hello?: string; bye?: string };
 export type MailLang = "it" | "en";
 /** «share»: mandare a Grand Route le frasi non capite, senza nomi. «ask» finché la persona non ha scelto. */
-export type Learned = { on: boolean; share: "on" | "off" | "ask"; phrases: Phrase[]; habits: string[] };
+export type Learned = { on: boolean; share: "on" | "off" | "new"; phrases: Phrase[]; habits: string[] };
 export type MailStyles = Partial<Record<MailLang, MailStyle>>;
 export const NOTHING_LEARNED: Learned = { on: false, share: "off", phrases: [], habits: [] };
 /** Un elenco diventa un'abitudine dopo averlo chiesto queste volte. */
@@ -100,7 +100,7 @@ export function missed(result: CommandResult): "yes" | "ai" | null {
 /** Da proporre dopo una frase non capita. Senza un nome in comune le due frasi possono non c'entrare niente: allora serve un comando preciso. */
 export function lessonFrom(failed: { text: string; ai: boolean }, meant: string): Phrase | null {
   const kind = parseCommand(meant).kind;
-  if (["empty", "help", "ai", "mail", "newTripAi"].includes(kind)) return null;
+  if (["empty", "help", "ai", "web", "mail", "newTripAi"].includes(kind)) return null;
   const phrase = learnPhrase(failed.text, meant);
   if (!phrase || phrase.when.includes(SLOT)) return phrase;
   return !failed.ai && ["page", "query", "excel"].includes(kind) ? phrase : null;

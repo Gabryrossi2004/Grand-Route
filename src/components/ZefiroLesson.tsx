@@ -1,25 +1,22 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { Check, Lightbulb } from "lucide-react";
 import { useTexts } from "@/components/I18nProvider";
 import { setZefiroLearning } from "@/lib/actions/zefiroLearn";
-import { answerLesson, setShare, useLearning } from "./zefiroLearning";
+import { answerLesson, closeNotice, setShare, useLearning } from "./zefiroLearning";
 import { ZCMD_TEXTS } from "./zefiroCommand.texts";
 
 const YES = "rounded-lg bg-gr-primary px-3 py-1.5 text-xs font-semibold text-white hover:bg-gr-primary-dark";
 const NO = "rounded-lg border border-gr-line bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-gr-cream";
 
-/** «Quando scrivi così intendi questo?»: Zefiro chiede prima di ricordare. Dopo la prima volta chiede anche della condivisione. */
+/** «Quando scrivi così intendi questo?»: Zefiro chiede prima di ricordare. */
 export function ZefiroLesson() {
   const t = useTexts(ZCMD_TEXTS);
-  const { learned, lesson, told } = useLearning();
-  const share = (on: boolean) => {
-    setShare(on ? "on" : "off");
-    void setZefiroLearning("share", on).then((r) => "error" in r && setShare("ask"), () => setShare("ask"));
-  };
-  if (!lesson && !told) return null;
+  const { lesson, told, notice } = useLearning();
+  if (!lesson && !told && !notice) return null;
   return (
-    <div aria-live="polite" className="my-2 rounded-xl border border-gr-accent/40 bg-gr-cream/60 p-3 text-sm">
+    <div aria-live="polite" className="my-2 space-y-2 rounded-xl border border-gr-accent/40 bg-gr-cream/60 p-3 text-sm">
       {lesson && (
         <>
           <p className="flex items-start gap-1.5 font-semibold text-gr-primary"><Lightbulb size={15} className="mt-0.5 shrink-0 text-gr-accent-strong" aria-hidden /> {t("learnAsk", lesson)}</p>
@@ -31,15 +28,37 @@ export function ZefiroLesson() {
         </>
       )}
       {told && <p className="flex items-start gap-1.5 text-slate-800">{told === "saved" && <Check size={15} className="mt-0.5 shrink-0 text-emerald-700" aria-hidden />} {t(told === "saved" ? "learnSaved" : told === "name" ? "learnName" : "learnError")}</p>}
-      {told === "saved" && learned.share === "ask" && (
-        <div className="mt-2 border-t border-gr-line pt-2">
-          <p className="text-xs leading-snug text-slate-700">{t("shareAsk")}</p>
-          <div className="mt-2 flex gap-2">
-            <button type="button" onClick={() => share(true)} className={YES}>{t("shareYes")}</button>
-            <button type="button" onClick={() => share(false)} className={NO}>{t("shareNo")}</button>
-          </div>
-        </div>
-      )}
+      {notice && <ShareNotice />}
+    </div>
+  );
+}
+
+const saveShare = (on: boolean) => setZefiroLearning("share", on).then((r) => !("error" in r), () => false);
+
+/** La condivisione è accesa di base: lo dice una volta sola, la prima volta che Zefiro non capisce. Prima di questo avviso non parte niente. */
+function ShareNotice() {
+  const t = useTexts(ZCMD_TEXTS);
+  const { share } = useLearning().learned;
+  const told = useRef(false);
+  useEffect(() => {
+    if (share !== "new" || told.current) return; // se non si riesce a salvarlo l'avviso torna un'altra volta, senza insistere ora
+    told.current = true;
+    setShare("on");
+    void saveShare(true).then((saved) => !saved && setShare("new"));
+  }, [share]);
+  const refuse = async () => {
+    if (!(await saveShare(false))) return;
+    setShare("off");
+    closeNotice();
+  };
+  return (
+    <div role="group" aria-label={t("shareTitle")}>
+      <p className="font-semibold text-gr-primary">{t("shareTitle")}</p>
+      <p className="mt-1 text-xs leading-snug text-slate-700">{t("shareNotice")}</p>
+      <div className="mt-2 flex gap-2">
+        <button type="button" onClick={closeNotice} className={YES}>{t("shareOk")}</button>
+        <button type="button" onClick={() => void refuse()} className={NO}>{t("shareStop")}</button>
+      </div>
     </div>
   );
 }

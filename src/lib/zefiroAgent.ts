@@ -86,6 +86,11 @@ const TOOLS: Anthropic.Tool[] = [
     },
   },
   {
+    name: "search_the_web",
+    description: "La domanda riguarda il mondo (posti, hotel, ristoranti, orari, visti, eventi, mezzi…) e non i dati dell'agenzia: chiama questo e basta, la ricerca su internet la fa un altro strumento.",
+    input_schema: { type: "object", properties: {} },
+  },
+  {
     name: "final_answer",
     description: "Dai la risposta definitiva all'utente. Chiamala una volta sola, quando hai i dati.",
     input_schema: {
@@ -109,7 +114,7 @@ const date = (v: unknown) => (/^\d{4}-\d{2}-\d{2}$/.test(str(v)) ? str(v) : null
 const like = (s: string) => `%${s.replace(/[%_,()]/g, " ").trim()}%`;
 
 export type AgentResult =
-  | { ok: true; text: string; rows: ListRow[] }
+  | { ok: true; text: string; rows: ListRow[]; web?: boolean }
   | { ok: false; reason: "aiLimit" | "aiOff" | "error"; message?: string };
 
 export async function askZefiroAgent(ctx: QueryCtx, question: string, today: string): Promise<AgentResult> {
@@ -276,6 +281,7 @@ export async function askZefiroAgent(ctx: QueryCtx, question: string, today: str
       if (text) lastText = text;
       const uses = response.content.filter((b): b is Anthropic.ToolUseBlock => b.type === "tool_use");
       if (!uses.length) break;
+      if (uses.some((u) => u.name === "search_the_web")) return { ok: true, text: "", rows: [], web: true };
       const done = uses.find((u) => u.name === "final_answer");
       if (done) {
         const input = done.input as { answer?: string; refs?: { type: string; id: string }[] };

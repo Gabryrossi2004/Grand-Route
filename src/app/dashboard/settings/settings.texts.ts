@@ -297,6 +297,8 @@ export const SETTINGS_TEXTS = defineTexts({
   feat_price_list: { it: "Lettura listini", en: "Reading price lists" },
   feat_rules_test: { it: "Prova delle regole", en: "Rule tests" },
   feat_client_zefiro: { it: "Zefiro per i clienti", en: "Zefiro for clients" },
+  feat_command: { it: "Domande libere a Zefiro", en: "Free questions to Zefiro" },
+  feat_web: { it: "Ricerche su internet", en: "Internet searches" },
   feat_message_draft: { it: "Bozze di messaggi", en: "Message drafts" },
   feat_translation: { it: "Traduzioni dei viaggi", en: "Trip translations" },
 

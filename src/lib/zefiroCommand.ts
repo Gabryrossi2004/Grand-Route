@@ -6,6 +6,7 @@
 //  · il resto                                       → ricerca per nome tra viaggi, clienti e fornitori
 // Puro: gira sia nel browser (pagine, istantaneo) sia sul server (dati).
 import { parseMail, type MailAsk } from "./zefiroMail";
+import { explicitWebAsk } from "./webAsk";
 import { rephrase } from "./zefiroPhrases";
 
 export type PageKey =
@@ -85,6 +86,8 @@ export type Intent =
   | { kind: "tripTool"; tool: TripTool; tripQuery: string }
   | { kind: "newTripAi"; brief: string }
   | { kind: "help"; question: string }
+  /** domanda sul mondo: si cerca su internet. «sure»: l'ha chiesto apertamente */
+  | { kind: "web"; question: string; sure: boolean }
   | { kind: "ai"; question: string; search?: Extract<Intent, { kind: "search" }> }
   | { kind: "contact"; field: ContactField | "all" | null; who: string; hint: EntityHint }
   | { kind: "search"; query: string; hint: EntityHint; go: boolean; category?: string; latest?: boolean }
@@ -411,6 +414,9 @@ function fileAsk(tokens: string[], base: (drop: (t: string) => boolean) => strin
 
 /** Il cuore: da una frase scritta a un'intenzione. I modi di dire (zefiroPhrases.ts) diventano prima una frase nota. */
 export function parseCommand(text: string): Intent {
+  // «cerca su internet …»: detto chiaramente, viene prima di tutto
+  const web = explicitWebAsk(text);
+  if (web) return { kind: "web", question: web, sure: true };
   const known = parseMail(text) || ABOUT_WORLD.test(norm(text)) ? null : rephrase(norm(text));
   return parsePlain(known ?? text);
 }
@@ -428,7 +434,7 @@ function parsePlain(text: string): Intent {
 
   const file = fileAsk(tokens, base);
   if (file) return file;
-  if (ABOUT_WORLD.test(n) && tokens.length >= 3 && !has(tokens, "clienti", "cliente", "fornitori", "fornitore", "clients", "suppliers")) return { kind: "ai", question: raw.slice(0, 500), search: { kind: "search", query: base(), hint: null, go: false } };
+  if (ABOUT_WORLD.test(n) && tokens.length >= 3 && !has(tokens, "clienti", "cliente", "fornitori", "fornitore", "viaggi", "viaggio", "pratica", "pratiche", "preventivi", "preventivo", "clients", "suppliers", "trips", "trip", "quotes", "quote")) return { kind: "web", question: raw.slice(0, 300), sure: false };
 
   // — Azioni che scrivono (chiedono sempre conferma) —
   const NEW = has(tokens, "nuovo", "nuova", "crea", "aggiungi", "aggiungere", "inserisci", "registra", "new", "add", "create");

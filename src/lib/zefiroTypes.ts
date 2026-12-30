@@ -1,3 +1,4 @@
+import type { WebShown } from "@/lib/webAsk";
 import type { ContactField } from "@/lib/zefiroCommand";
 
 /** «people»: quando il nome va bene per più persone, si sceglie. «sending» resta qui perché il riquadro si può chiudere durante l'invio. «drafted»: com'era prima delle correzioni, per imparare saluto e chiusura. */
@@ -29,6 +30,8 @@ export type CommandResult =
   | { kind: "mail"; mail: MailDraft }
   // un file Word o Excel: parte da solo, il pulsante serve a scaricarlo di nuovo
   | { kind: "file"; label: string; href: string; note?: string }
+  // una ricerca su internet: parte quando la risposta appare (ZefiroWeb.tsx); «again» = rifarla anche se c'è già
+  | { kind: "web"; q: string; again?: boolean; found?: WebShown; failed?: { why: string; message?: string } }
   | { kind: "copy"; label: string; path: string; note?: string }
   | { kind: "none"; reason: "noTrip" | "noPerson" | "noMatch" | "dayOutOfRange" | "signedOut" | "error" | "aiLimit" | "aiOff"; days?: number; message?: string };
 
