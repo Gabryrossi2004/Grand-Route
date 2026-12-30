@@ -161,7 +161,7 @@ test.describe("Zefiro sul computer", () => {
         const main = document.querySelector("main")!;
         for (const tipo of ["dragover", "drop"]) main.dispatchEvent(new DragEvent(tipo, { bubbles: true, cancelable: true, dataTransfer: dt }));
       }, [name, body]);
-    await trascina("foto.jpg", "x");
+    await trascina("foto.gif", "x");
     await expect(page.getByText(/Questo file non lo so leggere/)).toBeVisible();
     await page.getByRole("button", { name: "Annulla" }).click();
     await trascina("vecchi-clienti.csv", "Nome;Cognome;Email\nAda;Prova;ada.prova@example.com\n");
@@ -174,6 +174,25 @@ test.describe("Zefiro sul computer", () => {
     await expect(page).toHaveURL(/\/dashboard\/importa$/);
     await page.reload(); // il file si legge una volta sola
     await expect(page.getByText("vecchi-clienti.csv")).toHaveCount(0);
+  });
+
+  test("la foto di un documento apre la scheda di un nuovo cliente", async ({ page }) => {
+    await colPonte(page);
+    await page.goto("/zefiro-desktop");
+    await expect(zefiro(page)).toBeVisible();
+    await page.evaluate(() => {
+      const dt = new DataTransfer();
+      dt.items.add(new File(["non è una foto"], "passaporto.jpg", { type: "image/jpeg" }));
+      const main = document.querySelector("main")!;
+      for (const tipo of ["dragover", "drop"]) main.dispatchEvent(new DragEvent(tipo, { bubbles: true, cancelable: true, dataTransfer: dt }));
+    });
+    await expect(page.getByText(/compilo la scheda di un nuovo cliente/)).toBeVisible();
+    await page.getByRole("button", { name: "Un passaporto o una carta d’identità" }).click();
+    await expect.poll(() => richieste(page)).toContainEqual(["openWork", "/dashboard/clients/new?da=zefiro"]);
+    // il file è arrivato alla scheda (qui è rovinato apposta: lo dice)
+    await page.goto("/dashboard/clients/new?da=zefiro");
+    await expect(page.getByText(/Non riesco ad aprire questa foto/)).toBeVisible();
+    await expect(page).toHaveURL(/\/dashboard\/clients\/new$/);
   });
 
   test("in inglese, e nel browser senza programma", async ({ page }) => {

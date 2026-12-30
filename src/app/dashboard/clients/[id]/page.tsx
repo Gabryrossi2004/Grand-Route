@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getTeamContext } from "@/lib/team";
 import { decryptField } from "@/lib/encryption";
 import type { Client, Trip } from "@/lib/types";
-import ClientDetailsFields from "@/components/ClientDetailsFields";
+import ClientSheetFields from "@/components/ClientSheetFields";
 import ClientLoyaltyCard from "@/components/ClientLoyaltyCard";
 import ClientFiles from "@/components/ClientFiles";
 import { listClientUploads } from "@/lib/actions/clientUploads";
@@ -46,6 +46,9 @@ export default async function ClientDetailPage({
     id_card_expiry: decryptField(client.id_card_expiry),
     passport_number: decryptField(client.passport_number),
     passport_expiry: decryptField(client.passport_expiry),
+    passport_issue_date: decryptField(client.passport_issue_date ?? null),
+    id_card_issue_date: decryptField(client.id_card_issue_date ?? null),
+    gender: decryptField(client.gender ?? null),
   };
 
   const [{ data: trips }, { data: otherTrips }] = await Promise.all([
@@ -82,55 +85,7 @@ export default async function ClientDetailPage({
       )}
 
       <form data-tour="client-form" action={updateClient.bind(null, id)} className="flex flex-col gap-4 rounded-xl border border-gr-line bg-white p-6">
-        <div>
-          <label htmlFor="full_name" className="mb-1 block text-sm font-medium text-slate-700">
-            {t("fullName")}
-          </label>
-          <input
-            id="full_name"
-            name="full_name"
-            defaultValue={client.full_name}
-            required
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
-          />
-        </div>
-        <div>
-          <label htmlFor="email" className="mb-1 block text-sm font-medium text-slate-700">
-            {t("email")}
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            defaultValue={client.email ?? ""}
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
-          />
-        </div>
-        <div>
-          <label htmlFor="phone" className="mb-1 block text-sm font-medium text-slate-700">
-            {t("phone")}
-          </label>
-          <input
-            id="phone"
-            name="phone"
-            defaultValue={client.phone ?? ""}
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
-          />
-        </div>
-        <div>
-          <label htmlFor="notes" className="mb-1 block text-sm font-medium text-slate-700">
-            {t("notes")}
-          </label>
-          <textarea
-            id="notes"
-            name="notes"
-            rows={3}
-            defaultValue={client.notes ?? ""}
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gr-accent"
-          />
-        </div>
-
-        <ClientDetailsFields client={decryptedClient} />
+        <ClientSheetFields client={decryptedClient} />
 
         <SubmitButton
           pendingLabel={t("saving")}

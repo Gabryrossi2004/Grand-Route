@@ -43,8 +43,8 @@ check(whereIs(O, `${O}/zefiro-desktop?x=1`) === "zefiro" && whereIs(O, `${O}/das
 check(whereIs(O, "https://pro.grandroute.it.example/zefiro-desktop") === "fuori" && whereIs(O, "http://pro.grandroute.it/zefiro-desktop") === "fuori" && whereIs(O, "x") === "fuori", "un sito che gli somiglia");
 
 // File: cosa ci si può fare
-check(jobsFor(["Clienti.XLSX"]).join() === "clients,trips" && jobsFor(["giappone.pdf"]).join() === "trips" && jobsFor(["a.docx", "b.pdf"]).join() === "trips", "file che si leggono");
-for (const f of [[], ["foto.jpg"], ["a.pdf", "b.exe"], ["a.xlsx", "b.xlsx"], ["senza-estensione"]]) check(jobsFor(f).length === 0, `file rifiutati: ${f}`);
+check(jobsFor(["Clienti.XLSX"]).join() === "clients,trips" && jobsFor(["giappone.pdf"]).join() === "trips,document" && jobsFor(["fronte.JPG", "retro.png"]).join() === "document" && jobsFor(["a.docx", "b.pdf"]).join() === "trips", "file che si leggono");
+for (const f of [[], ["foto.gif"], ["foto.jpg", "a.pdf"], ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"], ["a.pdf", "b.exe"], ["a.xlsx", "b.xlsx"], ["senza-estensione"]]) check(jobsFor(f).length === 0, `file rifiutati: ${f}`);
 
 // Riepilogo
 for (const q of ["Riepilogo", "il riepilogo di oggi", "cosa devo fare oggi?", "dammi il riassunto della giornata", "today’s summary", "what do I have to do today?"]) check(isSummaryAsk(q), `riepilogo: ${q}`);

@@ -59,22 +59,31 @@ export default function ClientDetailsFields({
   client,
   defaultOpen = false,
   summaryLabel,
+  agency = false,
+  filled,
 }: {
   client?: Client;
   defaultOpen?: boolean;
   summaryLabel?: string;
+  /** Nel gestionale ci sono anche sesso e date di rilascio (il cliente dalla sua area non li cambia). */
+  agency?: boolean;
+  /** Date lette da un documento: `rev` cambia a ogni lettura, così i campi data si aggiornano. */
+  filled?: Record<string, { value: string; rev: number }>;
 }) {
   const { t } = useI18n();
+  const date = (name: string, label: string, saved: string | null | undefined) => (
+    <div>
+      <label htmlFor={name} className={labelClass}>
+        {label}
+      </label>
+      <DateField key={filled?.[name]?.rev ?? 0} id={name} name={name} defaultValue={filled?.[name]?.value ?? saved ?? ""} className={inputClass} />
+    </div>
+  );
   return (
     <details open={defaultOpen} className="rounded-lg border border-gr-line bg-slate-50 p-3">
       <summary className="cursor-pointer select-none text-sm font-medium text-slate-700">{summaryLabel ?? t("details.summaryOptional")}</summary>
       <div className="mt-3 grid gap-4 sm:grid-cols-2">
-        <div>
-          <label htmlFor="date_of_birth" className={labelClass}>
-            {t("details.birthDate")}
-          </label>
-          <DateField id="date_of_birth" name="date_of_birth" defaultValue={client?.date_of_birth ?? ""} className={inputClass} />
-        </div>
+        {date("date_of_birth", t("details.birthDate"), client?.date_of_birth)}
         <div>
           <label htmlFor="place_of_birth" className={labelClass}>
             {t("details.birthPlace")}
@@ -97,6 +106,18 @@ export default function ClientDetailsFields({
             className={inputClass}
           />
         </div>
+        {agency && (
+          <div>
+            <label htmlFor="gender" className={labelClass}>
+              {t("details.gender")}
+            </label>
+            <select id="gender" name="gender" defaultValue={client?.gender ?? ""} className={`${inputClass} bg-white`}>
+              <option value="">–</option>
+              <option value="F">{t("details.genderF")}</option>
+              <option value="M">{t("details.genderM")}</option>
+            </select>
+          </div>
+        )}
         <MaskedField
           id="fiscal_code"
           name="fiscal_code"
@@ -117,24 +138,16 @@ export default function ClientDetailsFields({
           label={t("details.idNumber")}
           defaultValue={client?.id_card_number ?? ""}
         />
-        <div>
-          <label htmlFor="id_card_expiry" className={labelClass}>
-            {t("details.idExpiry")}
-          </label>
-          <DateField id="id_card_expiry" name="id_card_expiry" defaultValue={client?.id_card_expiry ?? ""} className={inputClass} />
-        </div>
+        {agency && date("id_card_issue_date", t("details.idIssue"), client?.id_card_issue_date)}
+        {date("id_card_expiry", t("details.idExpiry"), client?.id_card_expiry)}
         <MaskedField
           id="passport_number"
           name="passport_number"
           label={t("details.passportNumber")}
           defaultValue={client?.passport_number ?? ""}
         />
-        <div>
-          <label htmlFor="passport_expiry" className={labelClass}>
-            {t("details.passportExpiry")}
-          </label>
-          <DateField id="passport_expiry" name="passport_expiry" defaultValue={client?.passport_expiry ?? ""} className={inputClass} />
-        </div>
+        {agency && date("passport_issue_date", t("details.passportIssue"), client?.passport_issue_date)}
+        {date("passport_expiry", t("details.passportExpiry"), client?.passport_expiry)}
       </div>
     </details>
   );

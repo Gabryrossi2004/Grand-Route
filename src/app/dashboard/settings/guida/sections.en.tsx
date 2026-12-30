@@ -107,6 +107,22 @@ export const sections: Section[] = [
         images: [{ src: "/guide/03-nuovo-cliente.png", caption: "The form for creating a new client." }],
       },
       {
+        id: "documento-cliente",
+        title: "Filling in the record from a photo of the document",
+        body: (
+          <>
+            At the top of a client record, new or already saved, you&apos;ll find <strong>Fill in from a document</strong>.
+            Choose the photo or PDF of the passport or electronic ID card: Zefiro reads the name, date and place of birth,
+            sex, nationality, number, issue and expiry dates, and for Italian ID cards the tax code and address too. It
+            fills in the empty fields; if something different is already there, it shows you and you decide. Anything it
+            can&apos;t verify on its own is marked “to check”: always compare it with the document, then save. It needs the
+            lines with the “&lt;&lt;&lt;” symbols: the photo page of a passport, or the back of an ID card (together with the
+            front for the issue date). The photo is read on your computer: it is not sent or saved. It&apos;s free and
+            doesn&apos;t use AI. Old paper ID cards can&apos;t be read.
+          </>
+        ),
+      },
+      {
         id: "importa-clienti",
         title: "Importing clients from another program",
         body: (
