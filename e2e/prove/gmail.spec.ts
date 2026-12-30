@@ -85,3 +85,16 @@ test.describe("Gmail", () => {
     expect((await posta(page)).revoked).toEqual(["chiave-di-gmail"]);
   });
 });
+
+test("la pagina iniziale spiega il sito e porta alla Privacy, senza account (lo chiede Google)", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Cosa fai con Grand Route" })).toBeVisible();
+  await expect(page.getByText("Non possiamo leggere la tua posta", { exact: false })).toBeVisible();
+  if (process.env.FOTO) {
+    await page.screenshot({ path: `${process.env.FOTO}/home.png`, fullPage: true });
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.screenshot({ path: `${process.env.FOTO}/home-telefono.png`, fullPage: true });
+  }
+  await page.getByRole("contentinfo").getByRole("link", { name: "Privacy" }).click();
+  await expect(page.getByText("Google (Gmail)")).toBeVisible();
+});
