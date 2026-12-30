@@ -8,6 +8,7 @@ contextBridge.exposeInMainWorld("grandRouteDesktop", {
   dragEnd: () => ipcRenderer.send("zefiro:drag", false),
   openPage: (path) => ipcRenderer.send("zefiro:page", String(path)),
   openWork: (path) => ipcRenderer.send("zefiro:work", String(path)),
+  sendMail: (m) => ipcRenderer.invoke("zefiro:mail", { to: Array.isArray(m?.to) ? m.to.map(String) : [], subject: String(m?.subject ?? ""), text: String(m?.text ?? "") }),
   notify: (n) => ipcRenderer.send("zefiro:notify", { title: String(n?.title ?? ""), body: String(n?.body ?? ""), path: String(n?.path ?? "") }),
   setLanguage: (lang) => ipcRenderer.send("zefiro:language", String(lang)),
   showMenu: () => ipcRenderer.send("zefiro:menu"),

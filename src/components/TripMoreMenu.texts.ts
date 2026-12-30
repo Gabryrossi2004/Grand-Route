@@ -34,8 +34,6 @@ export const MORE_MENU_TEXTS = defineTexts({
   goToSettings: { it: "Vai alle Impostazioni", en: "Go to Settings" },
   openOps: { it: "Apri l'Operativo", en: "Open Operations" },
   more: { it: "Altro", en: "More" },
-  emailOutlook: { it: "Email in Outlook", en: "Email in Outlook" },
-  emailOutlookHint: { it: "Scarica un file: aprilo e trovi l'email al cliente con l'itinerario in Word allegato, da rileggere e inviare.", en: "Downloads a file: open it to find an email to the client with the Word itinerary attached, ready to check and send." },
   saveWord: { it: "Scarica in Word", en: "Download as Word" },
   saveWordHint: { it: "Lo stesso itinerario, con la vostra carta intestata, da ritoccare prima di mandarlo.", en: "The same itinerary on your letterhead, ready to edit before you send it." },
   savePdf: { it: "Salva in PDF", en: "Save as PDF" },

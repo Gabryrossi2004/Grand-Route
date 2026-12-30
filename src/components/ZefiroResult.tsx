@@ -1,11 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { Briefcase, Check, Copy, FileDown, Mail, Phone, Plane, Sparkles, User } from "lucide-react";
+import { Briefcase, Check, Copy, FileDown, Mail, Phone, Plane, Send, Sparkles, User } from "lucide-react";
 import { useI18n, useTexts } from "@/components/I18nProvider";
 import { confirmZefiroAction, type Choice, type CommandResult, type ListRow, type PersonCard } from "@/app/dashboard/zefiroCommandActions";
 import { parseCommand, type ContactField } from "@/lib/zefiroCommand";
+import type { MailDraft } from "@/lib/zefiroTypes";
+import { addresses, mailtoHref } from "@/lib/zefiroMail";
 import { fill } from "@/lib/i18n/texts";
+import { desktopBridge } from "./desktop/bridge";
 import { ZCMD_TEXTS } from "./zefiroCommand.texts";
 
 // Le risposte di Zefiro: le stesse nella barra del gestionale e in Zefiro sul computer
@@ -177,6 +180,82 @@ function ConfirmCard({ result, onDone, onCancel }: { result: Extract<CommandResu
   );
 }
 
+// Le modifiche vivono nella risposta e non qui: sul computer il riquadro si chiude cliccando altrove, e il testo non deve perdersi
+function MailCard({ mail, onChange, onCancel }: { mail: MailDraft; onChange: (next: CommandResult) => void; onCancel: () => void }) {
+  const t = useTexts(ZCMD_TEXTS);
+  const outlook = desktopBridge()?.sendMail;
+  const to = addresses(mail.to);
+  const ready = to !== null && mail.text.trim() !== "" && !mail.sending;
+  const edit = (change: Partial<MailDraft>) => onChange({ kind: "mail", mail: { ...mail, ...change } });
+  const field = "mt-0.5 block w-full rounded-lg border border-gr-line bg-white px-2.5 py-1.5 text-sm font-normal text-slate-900 outline-none focus:border-gr-accent disabled:opacity-60";
+  const label = "block text-xs font-medium text-slate-600";
+  const button = "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold";
+
+  async function send() {
+    if (!to || !outlook) return;
+    edit({ sending: true });
+    const who = to.join(", ");
+    // se il programma non risponde non si sa se è partita: meglio dirlo che rischiare di mandarla due volte
+    const answer = await outlook({ to, subject: mail.subject.trim(), text: mail.text }).catch(() => "unsure" as const);
+    if (answer === "sent") return onChange({ kind: "done", text: t("mailSent", { to: who }) });
+    if (answer === "queued" || answer === "unsure") return onChange({ kind: "answer", text: t(answer === "queued" ? "mailQueued" : "mailUnsure", { to: who }) });
+    window.open(mailtoHref(to, mail.subject.trim(), mail.text));
+    onChange({ kind: "answer", text: t("mailNoOutlook") });
+  }
+
+  return (
+    <div className="space-y-2 rounded-xl border border-gr-accent/40 bg-white p-3">
+      <p className="flex items-center gap-1.5 text-sm font-semibold text-gr-primary"><Mail size={14} className="shrink-0 text-gr-accent-strong" aria-hidden /> {t("mailTitle")}</p>
+      {mail.people && (
+        <div role="group" aria-label={t("mailWhich")}>
+          <p className="text-xs text-slate-600">{t("mailWhich")}</p>
+          <div className="mt-1 flex flex-wrap gap-1.5">
+            {mail.people.map((p) => (
+              <button key={`${p.name}${p.email}`} type="button" aria-pressed={mail.to === p.email} disabled={mail.sending} onClick={() => edit({ to: p.email })} className={`rounded-lg border px-2 py-1 text-left text-xs ${mail.to === p.email ? "border-gr-primary bg-gr-cream" : "border-gr-line hover:bg-gr-cream"}`}>
+                <span className="block font-medium text-gr-primary">{p.name}</span>
+                <span className="block break-all text-slate-500">{p.email}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      {mail.unknown && !to && <p className="text-xs text-amber-700">{t("mailUnknown", { who: mail.unknown })}</p>}
+      <label className={label}>
+        {t("mailTo")}
+        <input type="text" inputMode="email" value={mail.to} disabled={mail.sending} onChange={(e) => edit({ to: e.target.value })} className={field} />
+      </label>
+      {mail.to.trim() !== "" && !to && <p className="text-xs text-red-700">{t("mailBadTo")}</p>}
+      <label className={label}>
+        {t("mailSubject")}
+        <input type="text" value={mail.subject} maxLength={200} disabled={mail.sending} onChange={(e) => edit({ subject: e.target.value })} className={field} />
+      </label>
+      <label className={label}>
+        {t("mailText")}
+        <textarea value={mail.text} rows={8} maxLength={20_000} disabled={mail.sending} onChange={(e) => edit({ text: e.target.value })} className={`${field} leading-relaxed`} />
+      </label>
+      <div className="flex gap-2 pt-1">
+        {outlook ? (
+          <button type="button" disabled={!ready} onClick={() => void send()} className={`${button} bg-gr-primary text-white hover:bg-gr-primary-dark disabled:opacity-50`}>
+            <Send size={13} aria-hidden /> {t(mail.sending ? "mailSending" : "mailSend")}
+          </button>
+        ) : (
+          <a
+            href={ready ? mailtoHref(to, mail.subject.trim(), mail.text) : undefined}
+            aria-disabled={!ready}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => ready && setTimeout(() => onChange({ kind: "answer", text: t("mailOpened") }), 0)}
+            className={`${button} ${ready ? "bg-gr-primary text-white hover:bg-gr-primary-dark" : "cursor-not-allowed bg-slate-200 text-slate-600"}`}
+          >
+            <Mail size={13} aria-hidden /> {t("mailOpen")}
+          </a>
+        )}
+        <button type="button" disabled={mail.sending} onClick={onCancel} className="rounded-lg border border-gr-line px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-gr-cream disabled:opacity-50">{t("cancel")}</button>
+      </div>
+    </div>
+  );
+}
+
 export default function ZefiroResult({
   result,
   text,
@@ -249,6 +328,8 @@ export default function ZefiroResult({
           )}
         </div>
       )}
+
+      {result.kind === "mail" && <MailCard mail={result.mail} onChange={onChange} onCancel={onCancel} />}
 
       {result.kind === "file" && (
         <div className="rounded-xl border border-gr-line bg-white p-3">

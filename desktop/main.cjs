@@ -6,6 +6,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 const { BOX, HOME, keepInside, cornerOf, placement, openBounds, pageUrl, externalUrl, whereIs } = require("./logica.cjs");
+const { sendMail } = require("./outlook.cjs");
 
 // L'indirizzo si cambia solo provando il programma dai sorgenti, mai in quello installato
 const ORIGIN = (!app.isPackaged && process.env.GR_ORIGIN) || "https://pro.grandroute.it";
@@ -258,6 +259,7 @@ const trusted = (event) => {
 };
 ipcMain.handle("zefiro:place", (event) => (trusted(event) ? placement(box, areaOf(box)) : null));
 ipcMain.handle("zefiro:open", (event, next, wide) => { if (trusted(event)) setOpen(next === true, wide === true); });
+ipcMain.handle("zefiro:mail", (event, mail) => (trusted(event) ? sendMail(mail) : "no"));
 ipcMain.on("zefiro:drag", (event, on) => { if (trusted(event)) { if (on) startDrag(); else stopDrag(); } });
 ipcMain.on("zefiro:page", (event, target) => { if (trusted(event)) openPage(target); });
 ipcMain.on("zefiro:work", (event, target) => { if (trusted(event)) openWork(target); });

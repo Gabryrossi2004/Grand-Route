@@ -14,7 +14,6 @@ export const OFFICE_TEXTS = defineTexts({
   // nomi dei file
   fileTrip: { it: "Itinerario", en: "Itinerary" },
   fileQuote: { it: "Preventivo", en: "Quote" },
-  fileEmail: { it: "Email", en: "Email" },
   fileInternal: { it: "uso interno", en: "internal use" },
   sheet_clienti: { it: "Clienti", en: "Clients" },
   sheet_viaggi: { it: "Viaggi", en: "Trips" },

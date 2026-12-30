@@ -4,7 +4,8 @@
 //  · «giorno 3 del Giappone» / «ultimo giorno»      → un viaggio, e un giorno preciso
 //  · «telefono di Gabriele Rossi» / «email di …»    → un dato di un cliente o di un fornitore
 //  · il resto                                       → ricerca per nome tra viaggi, clienti e fornitori
-// Puro e senza dipendenze: gira sia nel browser (pagine, istantaneo) sia sul server (dati).
+// Puro: gira sia nel browser (pagine, istantaneo) sia sul server (dati).
+import { parseMail, type MailAsk } from "./zefiroMail";
 
 export type PageKey =
   | "home" | "trips" | "newTrip" | "ops" | "messages" | "mail" | "clients" | "newClient" | "suppliers" | "orders"
@@ -77,7 +78,7 @@ export type Intent =
   | { kind: "duplicate"; tripQuery: string }
   | { kind: "tripLink"; tripQuery: string }
   | { kind: "word"; what: "trip" | "quote"; query: string; internal: boolean }
-  | { kind: "outlook"; what: "trip" | "quote"; query: string }
+  | { kind: "mail"; mail: MailAsk }
   | { kind: "excel"; list: ExcelList | null }
   | { kind: "confirmService"; query: string }
   | { kind: "tripTool"; tool: TripTool; tripQuery: string }
@@ -389,17 +390,10 @@ const FILE_WORDS = new Set(
     "document format version download export prepare make create generate send need quote quotes quick internal commission net as").split(" "),
 );
 
-const EMAIL_WORDS = new Set("outlook email mail posta bozza messaggio scrivere inviare invia invio mandare allega allegare allegato allegata itinerario viaggio itinerary trip draft message write attach attached attachment via by with".split(" "));
-
 /** «Fammi il Word del viaggio in Giappone», «Excel dei clienti»: file pronti, senza AI. */
 function fileAsk(tokens: string[], base: (drop: (t: string) => boolean) => string): Intent | null {
   // «come si importa da Excel?», «carica l'Excel dei clienti»: è un'altra cosa
   if (QUESTION_START.has(tokens[0] ?? "") || has(tokens, "importa", "importare", "carica", "caricare", "import", "upload")) return null;
-  // «prepara l'email a Rossi con l'itinerario», «preventivo Parigi in Outlook»: la bozza con il Word allegato
-  const paper = has(tokens, "itinerario", "itinerary", "preventivo", "quote");
-  if (has(tokens, "outlook") || (paper && has(tokens, "email", "mail"))) {
-    return { kind: "outlook", what: has(tokens, "preventivo", "quote") ? "quote" : "trip", query: base((t) => FILE_WORDS.has(t) || EMAIL_WORDS.has(t)) };
-  }
   if (has(tokens, "word", "docx")) {
     const quote = has(tokens, "preventivo", "quote");
     return { kind: "word", what: quote ? "quote" : "trip", query: base((t) => FILE_WORDS.has(t)), internal: quote && has(tokens, "interno", "interna", "commissione", "commissioni", "netto", "internal", "commission", "net") };
@@ -416,6 +410,9 @@ function fileAsk(tokens: string[], base: (drop: (t: string) => boolean) => strin
 export function parseCommand(text: string): Intent {
   const raw = text.trim();
   if (!raw) return { kind: "empty" };
+  // «invia una mail a … chiedendo …»: prima di tutto il resto, il messaggio può contenere qualsiasi parola
+  const mail = parseMail(raw);
+  if (mail) return { kind: "mail", mail };
   const n = norm(raw);
   const tokens = n.split(" ").filter(Boolean);
   const base = (extraDrop: (t: string) => boolean = () => false) =>

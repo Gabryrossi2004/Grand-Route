@@ -125,6 +125,9 @@ try {
     window.open("file:///etc/passwd");
   });
   await until("si aprono solo le pagine giuste", async () => JSON.stringify(await outside()) === JSON.stringify([`${origin}/dashboard/clients`, "mailto:a@b.it"]));
+  // senza Outlook classico la richiesta torna indietro con un no, e la pagina apre il programma di posta
+  assert.equal(await page.evaluate(() => window.grandRouteDesktop.sendMail({ to: ["a@b.it"], subject: "Prova", text: "Prova" })), "no");
+  console.log("✓ senza Outlook lo dice");
   assert.equal(await page.evaluate(() => typeof window.require + typeof window.process), "undefinedundefined");
 
   // chiuso e riaperto: stesso posto, ancora dentro

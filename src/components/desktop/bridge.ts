@@ -9,6 +9,8 @@ export type DesktopBridge = {
   openPage: (path: string) => void;
   /** Il gestionale in una finestra del programma: ci si passa un file (src/lib/zefiroFile.ts). */
   openWork: (path: string) => void;
+  /** Invia un'email con Outlook classico. «queued»: è in uscita. «unsure»: potrebbe essere partita. «no»: Outlook non c'è e non è partito niente. Manca prima della 0.3.0. */
+  sendMail?: (mail: { to: string[]; subject: string; text: string }) => Promise<"sent" | "queued" | "unsure" | "no">;
   notify: (n: { title: string; body: string; path: string }) => void;
   /** La lingua scelta sul sito vale anche per il menu del programma. */
   setLanguage: (lang: "it" | "en") => void;
