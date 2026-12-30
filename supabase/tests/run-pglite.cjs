@@ -187,6 +187,10 @@ async function runFile(db, f) {
     await runFile(neu, "zefiro_learns_checks.sql");
     await runFile(neu, "web_finds_checks.sql");
   }
+  if (fs.readdirSync(MIG).some((f) => f.startsWith("0120"))) {
+    console.log("== Casella Gmail collegata (0120)");
+    await runFile(neu, "gmail_links_checks.sql");
+  }
   console.log(fails ? `${fails} controlli NON superati.` : "Fatto: tutti i test superati.");
   process.exit(fails ? 1 : 0);
 })();

@@ -11,3 +11,5 @@ export NEXT_TELEMETRY_DISABLED=1
 # Riconferme ai fornitori: le email finiscono nel ponte (e2e/stack/gateway.cjs), non partono davvero
 export RESEND_API_URL="http://127.0.0.1:$E2E_GATEWAY_PORT/resend" RESEND_API_KEY="chiave-finta"
 export RECONFIRM_REPLY_DOMAIN="risposte.prova.example" RESEND_WEBHOOK_SECRET="whsec_c29sby1wZXItbGUtcHJvdmUtbG9jYWxp"
+# Gmail: al posto di Google risponde il ponte
+export GOOGLE_API_ORIGIN="http://127.0.0.1:$E2E_GATEWAY_PORT/google" GOOGLE_CLIENT_ID="finto" GOOGLE_CLIENT_SECRET="finto" GMAIL_APERTA=1

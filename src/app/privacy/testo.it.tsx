@@ -161,6 +161,17 @@ export default function PrivacyIt() {
             ricezione delle loro risposte.
           </li>
           <li>
+            <strong>Google (Gmail)</strong> — solo se un professionista collega la propria casella Gmail: riceve le email che
+            scrive con Zefiro e che sceglie di inviare. Chiediamo a Google soltanto il permesso di inviare e l&apos;indirizzo
+            della casella: non possiamo leggere la posta. Conserviamo l&apos;indirizzo e la chiave di collegamento, cifrata, fino a
+            quando si preme «Scollega»; il testo delle email non viene conservato. L&apos;uso delle informazioni ricevute dalle API
+            di Google rispetta la{" "}
+            <a href="https://developers.google.com/terms/api-services-user-data-policy" className="font-medium text-gr-primary hover:underline">
+              Google API Services User Data Policy
+            </a>
+            , compresi i requisiti di «Limited Use»: non le usiamo per pubblicità né per addestrare l&apos;AI e non le cediamo a terzi.
+          </li>
+          <li>
             <strong>Anthropic</strong> — elaborazione delle richieste all&apos;assistente Zefiro (ad
             esempio i testi degli itinerari, le richieste dei clienti e i listini che l&apos;agenzia
             sceglie di sottoporgli, le domande che i clienti rivolgono a Zefiro sul proprio viaggio e quelle sul

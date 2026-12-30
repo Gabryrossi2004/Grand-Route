@@ -2,7 +2,8 @@ import type { WebShown } from "@/lib/webAsk";
 import type { ContactField } from "@/lib/zefiroCommand";
 
 /** «people»: quando il nome va bene per più persone, si sceglie. «sending» resta qui perché il riquadro si può chiudere durante l'invio. «drafted»: com'era prima delle correzioni, per imparare saluto e chiusura. */
-export type MailDraft = { to: string; subject: string; text: string; people?: { name: string; email: string }[]; unknown?: string; sending?: boolean; drafted?: { text: string; lang: "it" | "en" } };
+/** «gmail»: l'indirizzo della casella collegata; vuoto se si può collegare; manca se non è disponibile. */
+export type MailDraft = { gmail?: string; to: string; subject: string; text: string; people?: { name: string; email: string }[]; unknown?: string; sending?: boolean; problem?: "relink" | "limit" | "no" | "signedOut"; drafted?: { text: string; lang: "it" | "en" } };
 
 // Cosa risponde la barra di Zefiro (tipi condivisi tra server e schermo)
 export type PersonCard = {

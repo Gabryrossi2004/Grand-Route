@@ -14,6 +14,7 @@ const refreshTokens = new Map();
 const errors = [];
 const sentMails = []; // email partite dal sito (GET /__mails)
 const receivedMails = new Map(); // risposte scritte dalle prove (POST /__received), lette dal sito come farebbe con Resend
+const gmail = { sent: [], revoked: [], asked: {}, scope: "openid email https://www.googleapis.com/auth/gmail.send" }; // finto Google (GET /google/__posta, POST /google/__come)
 const recoveries = []; // email «Password dimenticata» che sarebbero partite (GET /__recoveries)
 
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
@@ -116,6 +117,34 @@ http
         const mail = JSON.parse(raw);
         receivedMails.set(mail.id, mail);
         return reply(200, {});
+      }
+      if (url.pathname.startsWith("/google/")) {
+        const what = url.pathname.slice("/google/".length);
+        if (what === "__posta") return reply(200, gmail);
+        if (what === "__come") return reply(200, Object.assign(gmail, JSON.parse(raw)));
+        if (what === "auth") {
+          const back = new URL(url.searchParams.get("redirect_uri"));
+          gmail.asked = Object.fromEntries(url.searchParams);
+          if (gmail.refuse) back.searchParams.set("error", "access_denied");
+          else back.searchParams.set("code", "codice");
+          back.searchParams.set("state", url.searchParams.get("state"));
+          res.writeHead(302, { location: back.href });
+          return res.end();
+        }
+        const form = new URLSearchParams(String(raw));
+        if (what === "revoke") { gmail.revoked.push(form.get("token")); return reply(200, {}); }
+        if (what === "token") {
+          if (form.get("grant_type") === "refresh_token") return gmail.expired ? reply(400, { error: "invalid_grant" }) : reply(200, { access_token: `accesso-${form.get("refresh_token")}` });
+          const good = crypto.createHash("sha256").update(form.get("code_verifier") ?? "").digest("base64url") === gmail.asked.code_challenge;
+          const idToken = `x.${Buffer.from(JSON.stringify({ email: "agenzia.prova@gmail.com" })).toString("base64url")}.x`;
+          return good ? reply(200, { refresh_token: "chiave-di-gmail", id_token: idToken, scope: gmail.scope }) : reply(400, { error: "invalid_grant" });
+        }
+        if (what === "send") {
+          if (req.headers.authorization !== "Bearer accesso-chiave-di-gmail") return reply(401, {});
+          if (gmail.full) return reply(429, {});
+          gmail.sent.push(Buffer.from(JSON.parse(raw).raw, "base64url").toString("utf8"));
+          return reply(200, { id: "1" });
+        }
       }
       if (url.pathname === "/resend/emails") {
         sentMails.push(JSON.parse(raw));
