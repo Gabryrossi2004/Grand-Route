@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
+import { after } from "next/server";
 import { areaHosts, areaHref } from "@/lib/areas";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 import { companyIdOf } from "@/lib/team";
@@ -16,6 +17,8 @@ import type { Choice, CommandResult, ConfirmPayload, PersonCard } from "@/lib/ze
 import { isAddress, mailText } from "@/lib/zefiroMail";
 import { APPROX_MIN, matchScore, parseCommand, type ContactField, type EntityHint, type Intent } from "@/lib/zefiroCommand";
 import { pickTrip, runQuery, tripActivities, type QueryCtx } from "@/lib/zefiroQueries";
+import { missed } from "@/lib/zefiroLearn";
+import { learnedRows, mailStyles, sharePhrase } from "@/lib/zefiroLearnServer";
 import { askZefiroAgent } from "@/lib/zefiroAgent";
 import { askHelp } from "@/lib/actions/help";
 import { excelHref, quoteWordHref, tripWordHref } from "@/lib/office/links";
@@ -205,6 +208,18 @@ async function basic(intent: Intent, supabase: Supa, companyId: string, currentT
 const TRIP_TOOL_PATH = (id: string, tool: string) => `/dashboard/trips/${id}?zefiro=${tool}`;
 
 export async function runZefiroCommand(text: string, currentTripId: string | null): Promise<CommandResult> {
+  const result = await answerCommand(text, currentTripId);
+  // non ha capito: se la persona ha accettato, la frase senza nomi serve a migliorare Zefiro per tutti
+  if (missed(result) === "yes") after(() => shareMissed(text).catch((error) => console.error("[zefiro impara]", error)));
+  return result;
+}
+
+async function shareMissed(text: string) {
+  const user = await getCachedUser();
+  if (user) await sharePhrase(await createClient(), { userId: user.id, companyId: await companyIdOf(user.id) }, text);
+}
+
+async function answerCommand(text: string, currentTripId: string | null): Promise<CommandResult> {
   try {
     const user = await getCachedUser();
     if (!user) return { kind: "none", reason: "signedOut" };
@@ -286,10 +301,11 @@ export async function runZefiroCommand(text: string, currentTripId: string | nul
       // ——— un'email: Zefiro la scrive, chi l'ha chiesta la rilegge e la invia dalla sua casella ———
       case "mail": {
         const { mail } = intent;
-        const [{ data: names }, clients, suppliers] = await Promise.all([
+        const [{ data: names }, clients, suppliers, mine] = await Promise.all([
           supabase.from("profiles").select("id, full_name, agency_name").in("id", [...new Set([user.id, companyId])]),
           mail.who ? agencyClients(supabase, companyId, "id, full_name, email") : null,
           mail.who ? supabase.from("suppliers").select("id, full_name, email").eq("owner_id", companyId).limit(3000) : null,
+          learnedRows(supabase, user.id),
         ]);
         const profile = (id: string) => (names as { id: string; full_name: string | null; agency_name: string | null }[] | null)?.find((p) => p.id === id);
         const signature = [profile(user.id)?.full_name ?? "", profile(companyId)?.agency_name ?? ""];
@@ -298,12 +314,15 @@ export async function runZefiroCommand(text: string, currentTripId: string | nul
         const found = mail.who ? rank(book, mail.who, (p) => p.full_name) : [];
         // uno solo, o uno che corrisponde meglio degli altri
         const one = found.length === 1 || (found.length > 1 && found[1].score < found[0].score - 0.001) ? found[0].row : null;
+        const style = mine?.learn ? mailStyles(mine.rows)[mail.lang] : undefined;
+        const text = mailText(mail, { client: one?.client ? one.full_name.trim() : undefined, signature, style });
         return {
           kind: "mail",
           mail: {
             to: one ? one.email!.trim() : mail.to.join(", "),
             subject: mail.subject,
-            text: mailText(mail, { client: one?.client ? one.full_name.trim() : undefined, signature }),
+            text,
+            drafted: { text, lang: mail.lang },
             people: !one && found.length ? found.slice(0, MAX_ITEMS).map(({ row }) => ({ name: row.full_name, email: row.email!.trim() })) : undefined,
             unknown: mail.who && !found.length ? mail.who : undefined,
           },

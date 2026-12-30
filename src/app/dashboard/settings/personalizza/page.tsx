@@ -5,6 +5,8 @@ import { getTeamContext } from "@/lib/team";
 import type { Profile } from "@/lib/types";
 import PaletteCard from "../PaletteCard";
 import PersonalLayoutCard from "../PersonalLayoutCard";
+import ZefiroLearnCard from "./ZefiroLearnCard";
+import { learnedRows } from "@/lib/zefiroLearnServer";
 import { parsePersonalLayout } from "@/lib/personalLayout";
 import { parsePaletteChoice } from "@/lib/palettes";
 import { getProLang, getProTexts } from "@/lib/i18n/server";
@@ -22,9 +24,10 @@ export default async function LookAndFeelPage() {
   const team = await getTeamContext();
   const titolare = team?.isTitolare ?? true;
   const lang = await getProLang();
-  const [{ data: company }, { data: own }] = await Promise.all([
+  const [{ data: company }, { data: own }, learned] = await Promise.all([
     supabase.from("profiles").select("*").eq("id", team?.companyId ?? "").single(),
     team?.isMember ? supabase.from("profiles").select("*").eq("id", team.userId).single() : Promise.resolve({ data: null }),
+    team ? learnedRows(supabase, team.userId) : null,
   ]);
   const agency = company as Profile | null;
   // scelte personali: dal proprio profilo (per chi ha creato l'agenzia è lo stesso dell'agenzia)
@@ -41,6 +44,7 @@ export default async function LookAndFeelPage() {
 
       <PaletteCard initialPalette={palette.palette} initialBackground={palette.background} brandColor={agency?.brand_color ?? null} canEdit={titolare} />
       <PersonalLayoutCard initialDensity={mine.density} initialMenu={mine.menu} initialStart={mine.start} initialLang={lang} />
+      {learned && <ZefiroLearnCard rows={learned.rows} learn={learned.learn} share={learned.share === "on"} />}
     </div>
   );
 }

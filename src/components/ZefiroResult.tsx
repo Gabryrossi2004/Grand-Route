@@ -10,6 +10,8 @@ import { addresses, mailtoHref } from "@/lib/zefiroMail";
 import { fill } from "@/lib/i18n/texts";
 import { desktopBridge } from "./desktop/bridge";
 import { ZCMD_TEXTS } from "./zefiroCommand.texts";
+import { learnMail } from "./zefiroLearning";
+import { mailStyleOf } from "@/lib/zefiroLearn";
 
 // Le risposte di Zefiro: le stesse nella barra del gestionale e in Zefiro sul computer
 
@@ -197,10 +199,15 @@ function MailCard({ mail, onChange, onCancel }: { mail: MailDraft; onChange: (ne
     const who = to.join(", ");
     // se il programma non risponde non si sa se è partita: meglio dirlo che rischiare di mandarla due volte
     const answer = await outlook({ to, subject: mail.subject.trim(), text: mail.text }).catch(() => "unsure" as const);
-    if (answer === "sent") return onChange({ kind: "done", text: t("mailSent", { to: who }) });
-    if (answer === "queued" || answer === "unsure") return onChange({ kind: "answer", text: t(answer === "queued" ? "mailQueued" : "mailUnsure", { to: who }) });
-    window.open(mailtoHref(to, mail.subject.trim(), mail.text));
-    onChange({ kind: "answer", text: t("mailNoOutlook") });
+    if (answer === "no") window.open(mailtoHref(to, mail.subject.trim(), mail.text));
+    const learned = await learn();
+    if (answer === "sent") return onChange({ kind: "done", text: `${t("mailSent", { to: who })}${learned}` });
+    onChange({ kind: "answer", text: `${t(answer === "queued" ? "mailQueued" : answer === "unsure" ? "mailUnsure" : "mailNoOutlook", { to: who })}${learned}` });
+  }
+  // il saluto e la chiusura corretti da chi scrive valgono per la prossima email; il testo non esce da qui
+  async function learn() {
+    if (!mail.drafted) return "";
+    return (await learnMail(mail.drafted.lang, mailStyleOf(mail.drafted.text, mail.text))) ? ` ${t("mailLearned")}` : "";
   }
 
   return (
@@ -244,7 +251,7 @@ function MailCard({ mail, onChange, onCancel }: { mail: MailDraft; onChange: (ne
             aria-disabled={!ready}
             target="_blank"
             rel="noreferrer"
-            onClick={() => ready && setTimeout(() => onChange({ kind: "answer", text: t("mailOpened") }), 0)}
+            onClick={() => ready && setTimeout(() => void learn().then((learned) => onChange({ kind: "answer", text: `${t("mailOpened")}${learned}` })), 0)}
             className={`${button} ${ready ? "bg-gr-primary text-white hover:bg-gr-primary-dark" : "cursor-not-allowed bg-slate-200 text-slate-600"}`}
           >
             <Mail size={13} aria-hidden /> {t("mailOpen")}

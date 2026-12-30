@@ -2,7 +2,9 @@
 
 import { AlarmClock, AlertTriangle, Check, CornerDownLeft, Info, Paperclip, Sparkles, X } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { ZefiroLesson } from "@/components/ZefiroLesson";
 import ZefiroResult from "@/components/ZefiroResult";
+import { useLearning } from "@/components/zefiroLearning";
 import { ZCMD_TEXTS } from "@/components/zefiroCommand.texts";
 import { useI18n, useTexts } from "@/components/I18nProvider";
 import type { BriefingItem } from "@/lib/agencyBriefing";
@@ -16,6 +18,8 @@ export type SummaryItem = Pick<BriefingItem, "id" | "tone" | "text" | "href">;
 export type Turn = {
   id: number;
   text: string;
+  /** come l'ha letta Zefiro, se la frase l'aveva imparata */
+  readAs?: string;
   waiting?: boolean;
   /** la risposta potrebbe arrivare dall'AI: si avvisa con la stellina */
   ai?: boolean;
@@ -32,9 +36,10 @@ export function Talk({ turns, onGo, onChange, onDrop, onAskHow }: { turns: Turn[
   const tz = useTexts(ZCMD_TEXTS);
   const end = useRef<HTMLDivElement>(null);
   const last = turns[turns.length - 1];
+  const { lesson } = useLearning();
   useEffect(() => {
     void end.current?.scrollIntoView({ block: "end" });
-  }, [turns.length, last?.waiting]);
+  }, [turns.length, last?.waiting, lesson]);
   return (
     <div aria-live="polite" className="space-y-4">
       {turns.map((turn) => (
@@ -43,6 +48,7 @@ export function Talk({ turns, onGo, onChange, onDrop, onAskHow }: { turns: Turn[
             <span className="sr-only">{t("you")}: </span>
             {turn.text}
           </p>
+          {turn.readAs && <p className="px-1 text-xs text-slate-500">{tz("learnRead", { text: turn.readAs })}</p>}
           {turn.waiting && (
             <p className="flex items-center gap-1.5 px-1 text-sm text-slate-500">
               {turn.ai && <Sparkles size={14} className="animate-pulse text-gr-accent-strong" aria-hidden />}
@@ -50,10 +56,11 @@ export function Talk({ turns, onGo, onChange, onDrop, onAskHow }: { turns: Turn[
             </p>
           )}
           {turn.note && <p className="w-fit max-w-[92%] whitespace-pre-line rounded-xl bg-gr-cream px-3 py-2.5 text-sm text-slate-800">{turn.note}</p>}
-          {turn.result && <ZefiroResult result={turn.result} text={turn.text} onGo={onGo} onChange={(next) => onChange(turn.id, next)} onCancel={() => onDrop(turn.id)} onAskHow={onAskHow} />}
+          {turn.result && <ZefiroResult result={turn.result} text={turn.readAs ?? turn.text} onGo={onGo} onChange={(next) => onChange(turn.id, next)} onCancel={() => onDrop(turn.id)} onAskHow={onAskHow} />}
           {turn.summary && <Summary items={turn.summary} onGo={onGo} />}
         </div>
       ))}
+      <ZefiroLesson />
       <div ref={end} />
     </div>
   );

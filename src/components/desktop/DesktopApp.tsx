@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ChevronRight, ExternalLink, Maximize2, MessageCircleQuestion, Minimize2, MoreHorizontal, Plane, SquarePen, Sun, X, type LucideIcon } from "lucide-react";
 import Zefiro from "@/components/Zefiro";
+import { HabitChips, ZefiroLesson } from "@/components/ZefiroLesson";
+import { readLearned, tellOutcome } from "@/components/zefiroLearning";
 import HelpAsk from "@/components/help/HelpAsk";
 import { useI18n, useTexts } from "@/components/I18nProvider";
 import { runZefiroCommand, type CommandResult } from "@/app/dashboard/zefiroCommandActions";
@@ -181,21 +183,26 @@ export default function DesktopApp({ bridge, state, isTitolare, userId, version,
     }
     setQuestions((now) => [asked, ...now.filter((q) => q.toLowerCase() !== asked.toLowerCase())].slice(0, KEEP_QUESTIONS));
     if (isSummaryAsk(asked)) return tellSummary(asked);
-    const intent = parseCommand(asked);
+    // una frase imparata: da qui in poi vale quella che Zefiro capisce
+    const readAs = readLearned(asked) ?? undefined;
+    const read = readAs ?? asked;
+    const intent = parseCommand(read);
     if (intent.kind === "empty") return void addTurn({ text: asked, result: { kind: "none", reason: "noMatch" } });
     // le pagine si aprono subito, senza interrogare il server
     if (intent.kind === "page") {
-      addTurn({ text: asked, note: t("openedInBrowser") });
+      tellOutcome(read, null);
+      addTurn({ text: asked, readAs, note: t("openedInBrowser") });
       return go(intent.href);
     }
-    const ai = intent.kind === "ai" || intent.kind === "help" || (intent.kind === "search" && asked.split(/\s+/).length >= 4);
-    const id = addTurn({ text: asked, waiting: true, ai });
+    const ai = intent.kind === "ai" || intent.kind === "help" || (intent.kind === "search" && read.split(/\s+/).length >= 4);
+    const id = addTurn({ text: asked, readAs, waiting: true, ai });
     let result: CommandResult;
     try {
-      result = await runZefiroCommand(asked, null);
+      result = await runZefiroCommand(read, null);
     } catch {
       result = { kind: "none", reason: "error" };
     }
+    tellOutcome(read, result);
     if (result.kind === "go") {
       setTurn(id, { note: `${result.label}\n${t("openedInBrowser")}` });
       go(result.href);
@@ -398,6 +405,9 @@ export default function DesktopApp({ bridge, state, isTitolare, userId, version,
               </div>
               {state === "on" && !asking && (
                 <div className="border-t border-gr-sand bg-white p-2.5">
+                  {/* nella finestra grande ci sono già le domande di prima */}
+                  {!talking && <ZefiroLesson />}
+                  {!talking && !large && <HabitChips onAsk={(say) => void ask(say)} />}
                   <Ask value={text} onValue={setText} onAsk={() => void ask(text)} onFile={() => picker.current?.click()} inputRef={input} />
                 </div>
               )}

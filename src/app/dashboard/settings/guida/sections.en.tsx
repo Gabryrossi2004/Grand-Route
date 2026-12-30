@@ -526,6 +526,20 @@ export const sections: Section[] = [
           </>
         ),
       },
+      {
+        id: "zefiro-impara",
+        title: "Zefiro learns how you ask for things",
+        body: (
+          <>
+            If Zefiro doesn’t understand a sentence and you write it another way, it asks whether to remember it: “when you write ‘stuff
+            for …’, do you mean ‘trip …’?”. It also learns the lists you often ask for, which then appear ready to press, and the greeting
+            and closing of your emails. It never saves names, numbers or email addresses and it uses no AI. Under{" "}
+            <strong>Account → Colours and your workspace</strong> you can see everything it has learned, delete it or switch it off. You
+            can also help it learn faster there: sentences it doesn’t understand reach Grand Route without names and without saying who
+            wrote them.
+          </>
+        ),
+      },
     ],
   },
   {
