@@ -267,7 +267,7 @@ export const sections: Section[] = [
       },
       {
         id: "word-excel",
-        title: "Word, Excel and Outlook: documents, lists and ready-made emails",
+        title: "Word and Excel: itineraries, quotes and lists to download",
         body: (
           <>
             On the trip page choose <strong>More → Download as Word</strong>: you get the same itinerary the client sees, on your
@@ -280,13 +280,6 @@ export const sections: Section[] = [
             document details stay on the site, because a file can get lost. You can also ask Zefiro: “make a Word document of the Japan
             trip”, “Word of the quote Rossi”, “clients in Excel”. It’s free and uses no AI. The files also open in LibreOffice and Google
             Docs.
-            <br />
-            <strong>Email in Outlook</strong> (on the trip page under <strong>More</strong>, in a Quick quote and in{" "}
-            <strong>Write to the client</strong>) downloads a file: open it to find the email already written, with the Word document
-            attached. Check the text and the recipient, then send it yourself: nothing is sent from the site. It works with classic
-            Outlook for Windows; if the file opens in another program, right-click it and choose <strong>Open with</strong>, Outlook. The
-            attached quote is always the client version, without net price and commission. You can also type to Zefiro: “email Rossi with
-            the itinerary”.
           </>
         ),
       },
@@ -519,6 +512,19 @@ export const sections: Section[] = [
           { src: "/guide/16-incolla-risposta.png", caption: "The text of the supplier’s reply, pasted in." },
           { src: "/guide/17-risposta-analizzata.png", caption: "The details extracted automatically from the reply." },
         ],
+      },
+      {
+        id: "zefiro-email",
+        title: "Any other email: Zefiro writes it",
+        body: (
+          <>
+            Type to Zefiro “send an email to example@example.com asking when the winter catalogues will be sent”: it prepares the
+            recipient, the subject and the text, with a greeting and your agency’s name. Instead of the address you can use the name of
+            a client or supplier in your contacts. Check it, change anything you like and press <strong>Open in your email</strong>: your
+            email program opens and you send it from there. It’s free and uses no AI. You don’t need this to send an itinerary to the
+            client: publish the trip and send it from its page.
+          </>
+        ),
       },
     ],
   },

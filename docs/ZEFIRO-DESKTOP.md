@@ -18,6 +18,17 @@ Richiesta di Gabriele, 29/12/2026: Zefiro sullo schermo anche a browser chiuso, 
 - Promemoria, domande e ora del riepilogo stanno **solo su quel computer** (`stored.ts`); «Esci dall'account» li cancella.
 - Non si fa: usare mouse e tastiera negli altri programmi. La chat libera con l'AI è rimandata: ogni messaggio costa.
 
+## Email (dalla 0.3.0)
+
+Richiesta di Gabriele, 30/12/2026: «invia una mail a "esempio@esempio.it" chiedendo quando verranno inviati i cataloghi invernali»: Zefiro la scrive e la invia. «Non ci devono mai essere funzioni doppie»: niente itinerari allegati, il viaggio pubblicato arriva già al cliente.
+
+- `src/lib/zefiroMail.ts` ricava destinatario, oggetto e testo con regole fisse, senza AI. Un nome si cerca fra clienti e fornitori con un'email. Prove: `npx tsx scripts/check-mail.ts`.
+- La scheda dell'email si corregge e parte **solo premendo Invia**: un'email partita non si può richiamare.
+- Sul computer la invia `desktop/outlook.cjs` con Outlook classico, dalla casella dell'agenzia, attraverso il PowerShell di Windows. I dati passano in un file temporaneo, mai dentro al comando.
+- Risposte: inviata, in uscita, incerta, no. Dopo il momento dell'invio non si risponde mai «no», altrimenti l'email potrebbe partire due volte.
+- Senza Outlook classico (o dal sito, nel browser) si apre il programma di posta con il testo già scritto. Il nuovo Outlook non si lascia comandare dagli altri programmi.
+- Prova: `node desktop/prova/outlook.mjs`; su Windows usa un finto Outlook. Con quello vero la fa Gabriele.
+
 ## Regole
 
 - Password e codice si scrivono solo nella pagina d'ingresso del sito, in una finestra a parte. Il programma non li vede e non li salva; resta la sessione, cifrata da Windows.

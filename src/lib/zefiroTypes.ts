@@ -1,5 +1,8 @@
 import type { ContactField } from "@/lib/zefiroCommand";
 
+/** «people»: quando il nome va bene per più persone, si sceglie. «sending» resta qui perché il riquadro si può chiudere durante l'invio. */
+export type MailDraft = { to: string; subject: string; text: string; people?: { name: string; email: string }[]; unknown?: string; sending?: boolean };
+
 // Cosa risponde la barra di Zefiro (tipi condivisi tra server e schermo)
 export type PersonCard = {
   id: string;
@@ -22,6 +25,8 @@ export type CommandResult =
   // un'azione che modifica i dati: si esegue solo dopo il consenso
   | { kind: "confirm"; payload: ConfirmPayload; title: string; lines: string[]; confirmLabel: string }
   | { kind: "done"; text: string; href?: string }
+  // un'email scritta da Zefiro: si rilegge, si corregge e parte solo premendo Invia
+  | { kind: "mail"; mail: MailDraft }
   // un file Word o Excel: parte da solo, il pulsante serve a scaricarlo di nuovo
   | { kind: "file"; label: string; href: string; note?: string }
   | { kind: "copy"; label: string; path: string; note?: string }

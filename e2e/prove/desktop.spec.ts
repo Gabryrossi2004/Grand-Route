@@ -5,8 +5,8 @@ import { expect, salvando, statoDi, test } from "../utenti";
 // La pagina che il programma per Windows mostra sul desktop (/zefiro-desktop). Il programma vero si prova in desktop/prova:
 // qui al suo posto c'è un ponte finto che annota le richieste.
 type Richiesta = [string, ...unknown[]];
-const colPonte = (page: Page) =>
-  page.addInitScript(() => {
+const colPonte = (page: Page, posta?: string) =>
+  page.addInitScript((posta) => {
     const w = window as unknown as { richieste: unknown[]; apri?: (open: boolean) => void; grandRouteDesktop: unknown };
     w.richieste = [];
     const nota = (nome: string) => (...a: unknown[]) => void w.richieste.push([nome, ...a]);
@@ -15,8 +15,10 @@ const colPonte = (page: Page) =>
       setOpen: async (open: boolean, large?: boolean) => nota("setOpen")(open, !!large),
       dragStart: nota("dragStart"), dragEnd: nota("dragEnd"), openPage: nota("openPage"), openWork: nota("openWork"), notify: nota("notify"), showMenu: nota("showMenu"), setLanguage: nota("setLanguage"),
       onOpen: (f: (open: boolean) => void) => { w.apri = f; return () => {}; },
+      ...(posta ? { sendMail: async (m: unknown) => { nota("sendMail")(m); return posta; } } : {}),
     };
-  });
+    window.open = ((url: string) => { nota("apre")(url); return null; }) as typeof window.open;
+  }, posta);
 const richieste = (page: Page) => page.evaluate(() => (window as unknown as { richieste: Richiesta[] }).richieste);
 const zefiro = (page: Page) => page.getByRole("button", { name: /^Zefiro: clic/ });
 const accendi = async (page: Page, on: boolean) => {
@@ -60,6 +62,35 @@ test.describe("Zefiro sul computer", () => {
     // clic fuori: è il programma a chiedere di chiudere
     await page.evaluate(() => (window as unknown as { apri: (open: boolean) => void }).apri(false));
     await expect(page.getByRole("region", { name: "Zefiro" })).toHaveCount(0);
+  });
+
+  test("scrive un'email e la invia con Outlook solo dopo «Invia»; se non può, apre il programma di posta", async ({ context }) => {
+    for (const [posta, risposta] of [["sent", "Inviata a esempio@esempio.it con Outlook"], ["queued", "È nella Posta in uscita"], ["unsure", "Outlook non ha risposto in tempo"], ["no", "Non riesco a usare Outlook classico"]]) {
+      const page = await context.newPage();
+      await colPonte(page, posta);
+      await page.goto("/zefiro-desktop");
+      await zefiro(page).click();
+      const riquadro = page.getByRole("region", { name: "Zefiro" });
+      await riquadro.getByRole("textbox").fill('invia una mail a "esempio@esempio.it" chiedendo quando verranno inviati i cataloghi invernali');
+      await page.keyboard.press("Enter");
+      await expect(riquadro.getByLabel("A", { exact: true })).toHaveValue("esempio@esempio.it");
+      await expect(riquadro.getByLabel("Oggetto")).toHaveValue("Cataloghi invernali");
+      const testo = riquadro.getByRole("textbox", { name: "Testo" });
+      await expect(testo).toHaveValue(/^Buongiorno,\nvorrei sapere quando verranno inviati i cataloghi invernali\.\n\nUn cordiale saluto\n[\s\S]*Viaggi Alfa$/);
+      if (process.env.FOTO && posta === "sent") await page.screenshot({ path: `${process.env.FOTO}/desktop-email.png`, omitBackground: true });
+      // la modifica resta anche se il riquadro si chiude e si riapre; finché non si preme Invia non parte niente
+      await testo.fill("Buongiorno,\nquando arrivano i cataloghi?");
+      await page.evaluate(() => (window as unknown as { apri: (open: boolean) => void }).apri(false));
+      await zefiro(page).click();
+      await expect(testo).toHaveValue("Buongiorno,\nquando arrivano i cataloghi?");
+      expect((await richieste(page)).some(([n]) => n === "sendMail")).toBe(false);
+      await riquadro.getByRole("button", { name: "Invia", exact: true }).last().click();
+      await expect(riquadro.getByText(risposta)).toBeVisible();
+      const fatte = await richieste(page);
+      expect(fatte.filter(([n]) => n === "sendMail")).toEqual([["sendMail", { to: ["esempio@esempio.it"], subject: "Cataloghi invernali", text: "Buongiorno,\nquando arrivano i cataloghi?" }]]);
+      expect(fatte.some(([n, a]) => n === "apre" && String(a).startsWith("mailto:esempio@esempio.it?subject=Cataloghi%20invernali"))).toBe(posta === "no");
+      await page.close();
+    }
   });
 
   test("trascinandolo si sposta e non si apre; gli avvisi nuovi diventano una notifica", async ({ page }) => {

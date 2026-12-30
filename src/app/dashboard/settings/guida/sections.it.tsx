@@ -271,7 +271,7 @@ export const sections: Section[] = [
       },
       {
         id: "word-excel",
-        title: "Word, Excel e Outlook: documenti, elenchi ed email pronte",
+        title: "Word ed Excel: itinerari, preventivi ed elenchi da scaricare",
         body: (
           <>
             Nella scheda del viaggio premi <strong>Altro → Scarica in Word</strong>: esce lo stesso itinerario che vede il cliente, con
@@ -284,13 +284,6 @@ export const sections: Section[] = [
             che lasci visibili. Nell&apos;Excel dei clienti ci sono nome, contatti e viaggi: i dati dei documenti restano sul sito,
             perché un file si può perdere. Puoi anche chiederli a Zefiro: «fammi il Word del viaggio in Giappone», «Word del preventivo
             Rossi», «Excel dei clienti». È gratis e senza AI. I file si aprono anche con LibreOffice e Google Documenti.
-            <br />
-            <strong>Email in Outlook</strong> (nella scheda del viaggio in <strong>Altro</strong>, nel Preventivo rapido e in{" "}
-            <strong>Scrivi al cliente</strong>) scarica un file: aprilo e trovi l&apos;email già scritta, con il documento Word
-            allegato. Rileggila, controlla il destinatario e inviala tu: dal sito non parte niente. Funziona con Outlook classico per
-            Windows; se il file si apre con un altro programma, premi il tasto destro sul file, <strong>Apri con</strong>, Outlook. Il
-            preventivo allegato è sempre quello per il cliente, senza netto e commissione. A Zefiro puoi scrivere «email a Rossi con
-            l&apos;itinerario».
           </>
         ),
       },
@@ -534,6 +527,19 @@ export const sections: Section[] = [
           { src: "/guide/16-incolla-risposta.png", caption: "Il testo della risposta del fornitore incollato." },
           { src: "/guide/17-risposta-analizzata.png", caption: "I dati estratti automaticamente dalla risposta." },
         ],
+      },
+      {
+        id: "zefiro-email",
+        title: "Un'email libera: la scrive Zefiro",
+        body: (
+          <>
+            Scrivi a Zefiro «invia una mail a esempio@esempio.it chiedendo quando verranno inviati i cataloghi invernali»: prepara
+            destinatario, oggetto e testo con i saluti e il nome dell&apos;agenzia. Al posto dell&apos;indirizzo puoi mettere il nome di
+            un cliente o di un fornitore della rubrica. Rileggi, correggi quello che vuoi e premi <strong>Apri nella tua email</strong>:
+            si apre il tuo programma di posta e la invii da lì. È gratis e senza AI. Per mandare un itinerario al cliente non serve:
+            pubblica il viaggio e invialo dalla sua scheda.
+          </>
+        ),
       },
     ],
   },

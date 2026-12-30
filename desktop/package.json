@@ -1,7 +1,7 @@
 {
   "name": "zefiro-desktop",
   "productName": "Zefiro",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "description": "Zefiro sul computer: l'assistente di Grand Route sempre sullo schermo, anche a browser chiuso",
   "author": "Grand Route",
@@ -9,7 +9,7 @@
   "main": "main.cjs",
   "scripts": {
     "start": "electron .",
-    "prova": "node prova/prova.mjs",
+    "prova": "node prova/outlook.mjs && node prova/prova.mjs",
     "dist": "electron-builder --win nsis --x64 --publish never"
   },
   "devDependencies": {
@@ -21,7 +21,7 @@
     "appId": "it.grandroute.zefiro",
     "productName": "Zefiro",
     "copyright": "Grand Route",
-    "files": ["main.cjs", "preload.cjs", "logica.cjs", "locale/**", "assets/**"],
+    "files": ["main.cjs", "preload.cjs", "logica.cjs", "outlook.cjs", "locale/**", "assets/**"],
     "electronLanguages": ["it", "en-US", "en-GB"],
     "win": { "icon": "assets/icona.png" },
     "nsis": { "oneClick": true, "perMachine": false, "deleteAppDataOnUninstall": true, "include": "disinstalla.nsh", "artifactName": "Zefiro-Installa-${version}.exe", "shortcutName": "Zefiro", "installerLanguages": ["it_IT", "en_US"] },
