@@ -127,7 +127,7 @@ export default function ZefiroCommandBar({
           autoCorrect="off"
           spellCheck={false}
           maxLength={200}
-          className="min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 py-1 text-base text-slate-900 shadow-none outline-none ring-0 placeholder:text-slate-400 focus:border-0 focus:shadow-none focus:outline-none focus:ring-0 sm:text-sm"
+          className="min-w-0 flex-1 appearance-none border-0! bg-transparent p-0 py-1 text-base text-slate-900 shadow-none! outline-none! placeholder:text-slate-400 sm:text-sm"
         />
         {text && (
           <button type="button" onClick={() => { reset(); inputRef.current?.focus(); }} aria-label={t("clear")} className="rounded p-1 text-slate-400 hover:text-slate-700">
