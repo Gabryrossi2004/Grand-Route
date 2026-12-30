@@ -5,6 +5,8 @@ import JSZip from "jszip";
 import sharp from "sharp";
 import { QUICK_TEXTS } from "../src/components/sales/quickQuote.texts";
 import { makeT } from "../src/lib/i18n/texts";
+import { followUpMessage, quoteMessage } from "../src/lib/followUp";
+import { oneAddress, outlookDraft } from "../src/lib/office/eml";
 import { fileName } from "../src/lib/office/answer";
 import { buildList, type ListInput, type ListName } from "../src/lib/office/lists";
 import { excelFile } from "../src/lib/office/excel";
@@ -147,7 +149,7 @@ async function main() {
   for (const name of ["clienti", "viaggi", "preventivi", "pagamenti"] as const) check(`${name}: con il database fermo non esce un file vuoto`, await buildList(name, { ...input, supabase: fake(true) }).then(() => "file", () => "errore"), "errore");
 
   // ——— Le frasi per Zefiro ———
-  const ask = (text: string) => { const { kind, ...rest } = parseCommand(text) as { kind: string } & Record<string, unknown>; return [kind, ...(kind === "word" ? [rest.what, rest.query, rest.internal] : kind === "excel" ? [rest.list] : [])]; };
+  const ask = (text: string) => { const { kind, ...rest } = parseCommand(text) as { kind: string } & Record<string, unknown>; return [kind, ...(kind === "word" ? [rest.what, rest.query, rest.internal] : kind === "outlook" ? [rest.what, rest.query] : kind === "excel" ? [rest.list] : [])]; };
   const asks: [string, unknown[]][] = [
     ["fammi il Word del viaggio in Giappone", ["word", "trip", "giappone", false]],
     ["Scarica in word l'itinerario di Mario Rossi", ["word", "trip", "mario rossi", false]],
@@ -159,6 +161,12 @@ async function main() {
     ["make a Word document of the Japan trip", ["word", "trip", "japan", false]],
     ["internal Word of the quote Paris", ["word", "quote", "paris", true]],
     ["excel dei clienti", ["excel", "clienti"]],
+    ["prepara l'email a Rossi con l'itinerario in Outlook", ["outlook", "trip", "rossi"]],
+    ["scrivi un'email a Mario Rossi con l'itinerario allegato", ["outlook", "trip", "mario rossi"]],
+    ["manda il preventivo Parigi via mail", ["outlook", "quote", "parigi"]],
+    ["outlook viaggio in Giappone", ["outlook", "trip", "giappone"]],
+    ["email Rossi with the itinerary", ["outlook", "trip", "rossi"]],
+    ["send the Paris quote by email", ["outlook", "quote", "paris"]],
     ["mi serve l'elenco dei viaggi in Excel", ["excel", "viaggi"]],
     ["esporta i pagamenti in excel", ["excel", "pagamenti"]],
     ["quotes in Excel", ["excel", "preventivi"]],
@@ -167,6 +175,28 @@ async function main() {
   ];
   for (const [text, want] of asks) check(`«${text}»`, ask(text), want);
   for (const text of ["importa clienti da excel", "carica l'excel dei clienti", "come si importa da excel?"]) check(`«${text}» non scarica niente`, ["word", "excel"].includes(parseCommand(text).kind), false);
+
+  for (const text of ["email di Rossi", "dammi la mail di Mario Rossi", "posta", "nuovo cliente Anna Neri anna@example.com", "come mando il preventivo per email?"]) check(`«${text}» non è un'email per Outlook`, parseCommand(text).kind === "outlook", false);
+
+  // ——— Email per Outlook ———
+  const who = { name: "Nicolò D'Amico", agency: "Viaggi Alfa", place: "Perù", start: "2027-04-02", end: "2027-04-05" };
+  const ready = followUpMessage(who, "itinerario", "it");
+  check("email: testo", ready.text, "Buongiorno Nicolò D'Amico,\nin allegato trova l'itinerario del suo viaggio (Perù, 2 aprile – 5 aprile 2027). Se ha domande o vuole cambiare qualcosa, siamo a disposizione.\n\nUn cordiale saluto\nViaggi Alfa");
+  check("email del preventivo in inglese", quoteMessage({ name: "", agency: "Viaggi Alfa", title: "Paris" }, "en"), { subject: "Your quote: Paris", text: "Hello,\nplease find attached the quote we have prepared for you. If you have any questions or would like to change something, we are happy to help.\n\nKind regards\nViaggi Alfa" });
+  const long = `${ready.subject} ${"è così € 🎈 ".repeat(12)}\r\nBcc: spia@example.com`;
+  const draft = outlookDraft({ to: " nicolo@example.com ", subject: long, text: `${ready.text}\n<b>&`, attachment: { name: 'Itinerario - Perù "costa".docx', type: "application/x", data: file } });
+  keep("email.eml", draft);
+  const raw = draft.toString("latin1");
+  check("email: solo ASCII, righe corte e a capo di Windows", [/^[\x20-\x7e\r\n]*$/.test(raw), raw.split("\r\n").every((l) => l.length <= 78 && !/[\r\n]/.test(l))], [true, true]);
+  const headers = raw.slice(0, raw.indexOf("\r\n\r\n"));
+  check("email: bozza con destinatario, senza mittente", [/^To: nicolo@example\.com\r$/m.test(headers), /^X-Unsent: 1\r$/m.test(headers), /^(From|Message-ID|Bcc|Date):/im.test(headers)], [true, true, false]);
+  const subject = [...headers.matchAll(/=\?utf-8\?B\?([^?]+)\?=/g)].map((m) => Buffer.from(m[1], "base64").toString()).join("");
+  check("email: oggetto intero", subject, long.replace(/\s+/g, " ").trim());
+  const parts = raw.split("--=_grandroute_bozza").slice(1, -1).map((p) => { const at = p.indexOf("\r\n\r\n"); return { head: p.slice(0, at), data: Buffer.from(p.slice(at), "base64") }; });
+  check("email: il testo scritto non diventa codice", [parts[0].data.toString().includes("&#60;b&#62;&#38;"), parts[0].data.toString().includes("Nicol&#242; D'Amico")], [true, true]);
+  check("email: allegato identico, nome senza accenti", [parts.length, parts[1].data.equals(file), parts[1].head.includes('filename="Itinerario - Peru costa.docx"')], [2, true, true]);
+  check("email: solo un indirizzo vero", ["a@b.it", "a@b.it, c@d.it", "a@b.it\r\nBcc: x@y.it", "Anna <a@b.it>", "", null].map(oneAddress), ["a@b.it", null, null, null, null, null]);
+  check("email senza indirizzo", outlookDraft({ to: "", subject: "x", text: "y" }).toString().startsWith("Subject:"));
 
   // ——— Nomi e immagini ———
   check("nome del file", fileName(["Itinerario", 'Perù: "costa/monti"? ', null], "docx"), "Itinerario - Perù costa monti.docx");

@@ -267,7 +267,7 @@ export const sections: Section[] = [
       },
       {
         id: "word-excel",
-        title: "Word and Excel: itineraries, quotes and lists to download",
+        title: "Word, Excel and Outlook: documents, lists and ready-made emails",
         body: (
           <>
             On the trip page choose <strong>More → Download as Word</strong>: you get the same itinerary the client sees, on your
@@ -280,6 +280,13 @@ export const sections: Section[] = [
             document details stay on the site, because a file can get lost. You can also ask Zefiro: “make a Word document of the Japan
             trip”, “Word of the quote Rossi”, “clients in Excel”. It’s free and uses no AI. The files also open in LibreOffice and Google
             Docs.
+            <br />
+            <strong>Email in Outlook</strong> (on the trip page under <strong>More</strong>, in a Quick quote and in{" "}
+            <strong>Write to the client</strong>) downloads a file: open it to find the email already written, with the Word document
+            attached. Check the text and the recipient, then send it yourself: nothing is sent from the site. It works with classic
+            Outlook for Windows; if the file opens in another program, right-click it and choose <strong>Open with</strong>, Outlook. The
+            attached quote is always the client version, without net price and commission. You can also type to Zefiro: “email Rossi with
+            the itinerary”.
           </>
         ),
       },

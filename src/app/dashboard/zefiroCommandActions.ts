@@ -17,7 +17,7 @@ import { APPROX_MIN, matchScore, parseCommand, type ContactField, type EntityHin
 import { pickTrip, runQuery, tripActivities, type QueryCtx } from "@/lib/zefiroQueries";
 import { askZefiroAgent } from "@/lib/zefiroAgent";
 import { askHelp } from "@/lib/actions/help";
-import { excelHref, quoteWordHref, tripWordHref } from "@/lib/office/links";
+import { excelHref, quoteEmailHref, quoteWordHref, tripEmailHref, tripWordHref } from "@/lib/office/links";
 import { setOpsStatus } from "@/lib/actions/opsSheet";
 import { duplicateTripAsVariant } from "@/app/dashboard/trips/[id]/actions";
 
@@ -268,19 +268,23 @@ export async function runZefiroCommand(text: string, currentTripId: string | nul
       }
 
       // ——— file Word ed Excel: pronti senza AI ———
-      case "word": {
+      case "word":
+      case "outlook": {
+        const mail = intent.kind === "outlook";
+        const internal = intent.kind === "word" && intent.internal;
         if (intent.what === "quote" && intent.query) {
           const { data } = await supabase.from("quick_quotes").select("id, title, client_name").eq("owner_id", companyId).order("updated_at", { ascending: false }).limit(1000);
           const found = rank((data as { id: string; title: string; client_name: string }[]) ?? [], intent.query, (q) => `${q.title} ${q.client_name}`);
-          const href = (id: string) => quoteWordHref(id, { internal: intent.internal });
+          const href = (id: string) => (mail ? quoteEmailHref(id) : quoteWordHref(id, { internal }));
           if (found.length === 1 || (found.length > 1 && found[1].score < found[0].score - 0.001))
-            return { kind: "file", label: t("fileWordQuote", { quote: found[0].row.title || found[0].row.client_name }), href: href(found[0].row.id), note: t(intent.internal ? "fileQuoteInternal" : "fileQuoteClient") };
+            return { kind: "file", label: t(mail ? "fileMailQuote" : "fileWordQuote", { quote: found[0].row.title || found[0].row.client_name }), href: href(found[0].row.id), note: t(mail ? "fileMailNote" : internal ? "fileQuoteInternal" : "fileQuoteClient") };
           if (found.length) return { kind: "choices", items: found.slice(0, MAX_ITEMS).map(({ row }) => ({ type: "trip", label: row.title || row.client_name, href: href(row.id), sub: row.client_name || undefined })) };
         }
+        const tripHref = mail ? tripEmailHref : tripWordHref;
         const picked = await pickTrip(ctx, intent.query);
-        if ("choices" in picked) return { kind: "choices", items: picked.choices.map((c) => ({ ...c, href: tripWordHref(c.href.split("/").pop()!) })) };
+        if ("choices" in picked) return { kind: "choices", items: picked.choices.map((c) => ({ ...c, href: tripHref(c.href.split("/").pop()!) })) };
         if ("none" in picked) return { kind: "none", reason: "noTrip" };
-        return { kind: "file", label: t("fileWordTrip", { trip: picked.trip.title }), href: tripWordHref(picked.trip.id), note: t("fileWordNote") };
+        return { kind: "file", label: t(mail ? "fileMailTrip" : "fileWordTrip", { trip: picked.trip.title }), href: tripHref(picked.trip.id), note: t(mail ? "fileMailNote" : "fileWordNote") };
       }
       case "excel": {
         if (intent.list) return { kind: "file", label: t(`fileExcel_${intent.list}`), href: excelHref(intent.list), note: intent.list === "clienti" ? t("fileExcelClients") : undefined };

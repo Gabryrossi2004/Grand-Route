@@ -1,11 +1,12 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Copy, Mail, MessageCircle } from "lucide-react";
+import { Copy, FileText, Mail, MessageCircle } from "lucide-react";
 import Modal from "@/components/Modal";
 import { useI18n, useTexts } from "@/components/I18nProvider";
 import { followUpContact, setCallback, type FollowUpContact } from "@/lib/actions/salesPhase";
 import { followUpMessage } from "@/lib/followUp";
+import { tripEmailHref } from "@/lib/office/links";
 import { whatsappNumber } from "@/lib/opsSheet";
 import type { Phase } from "@/lib/salesPhase";
 import { CallDays } from "./CallBack";
@@ -129,6 +130,14 @@ export default function WriteClient({ tripId, title, phase, today }: { tripId: s
                 >
                   <Mail size={16} aria-hidden /> {t("writeOpenEmail")}
                 </a>
+                <form method="post" action={tripEmailHref(tripId)} onSubmit={() => setUsed(true)}>
+                  <input type="hidden" name="to" value={mail} />
+                  <input type="hidden" name="subject" value={subject} />
+                  <input type="hidden" name="text" value={text} />
+                  <button type="submit" className={`${button} border border-gr-line text-gr-primary hover:bg-gr-cream`}>
+                    <FileText size={16} aria-hidden /> {t("writeOutlook")}
+                  </button>
+                </form>
                 <button
                   type="button"
                   onClick={async () => {
@@ -144,6 +153,7 @@ export default function WriteClient({ tripId, title, phase, today }: { tripId: s
                   <Copy size={16} aria-hidden /> {t(copied ? "writeCopied" : "writeCopy")}
                 </button>
               </div>
+              <p className="mt-2 text-xs text-slate-600">{t("writeOutlookHint")}</p>
               {used && (
                 <div role="group" aria-label={t("writeAgain")} className="mt-5 border-t border-gr-line pt-4">
                   <p className="text-sm font-medium text-gr-primary">{t("writeAgain")}</p>
