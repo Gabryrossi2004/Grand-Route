@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { Briefcase, Compass, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { Briefcase, ClipboardList, Compass, Mail, Map as MapIcon, Sparkles } from "lucide-react";
 import { cookies } from "next/headers";
 import HtmlLang from "@/components/HtmlLang";
 import { I18nProvider } from "@/components/I18nProvider";
@@ -86,9 +87,23 @@ export default async function Home() {
         </section>
       </main>
 
-      <footer className="flex items-center justify-center gap-2 border-t border-gr-line bg-gr-cream px-4 py-4 text-xs font-medium text-gr-muted">
-        <Sparkles size={13} className="text-gr-accent" />
-        {t("footer")}
+      {/* Cosa fa il sito, anche per chi non ha un account: Google lo chiede per approvare il collegamento a Gmail (docs/GMAIL.md) */}
+      <section aria-labelledby="cosa-fai" className="border-t border-gr-line bg-gr-cream px-6 py-10">
+        <h2 id="cosa-fai" className="text-center font-[family-name:var(--font-display)] text-xl font-semibold text-gr-primary">{t("whatTitle")}</h2>
+        <ul className="mx-auto mt-6 grid max-w-5xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {([[MapIcon, "tripsTitle", "tripsText"], [ClipboardList, "workTitle", "workText"], [Sparkles, "zefiroTitle", "zefiroText"], [Mail, "mailTitle", "mailText"]] as const).map(([Icon, title, text]) => (
+            <li key={title}>
+              <h3 className="flex items-center gap-2 text-sm font-semibold text-gr-primary"><Icon size={16} className="shrink-0 text-gr-accent-strong" aria-hidden /> {t(title)}</h3>
+              <p className="mt-1.5 text-sm text-slate-700">{t(text)}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <footer className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-gr-line bg-gr-cream px-4 py-4 text-xs font-medium text-gr-muted">
+        <span className="flex items-center gap-2"><Sparkles size={13} className="text-gr-accent" aria-hidden /> {t("footer")}</span>
+        <Link href="/privacy" className="text-gr-primary hover:underline">{t("privacy")}</Link>
+        <Link href="/termini" className="text-gr-primary hover:underline">{t("terms")}</Link>
       </footer>
     </div>
     </I18nProvider>
