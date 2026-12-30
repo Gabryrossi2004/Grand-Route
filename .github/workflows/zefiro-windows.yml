@@ -55,6 +55,53 @@ jobs:
           $b = New-Object System.Drawing.Bitmap $s.Width, $s.Height
           [System.Drawing.Graphics]::FromImage($b).CopyFromScreen($s.Location, [System.Drawing.Point]::Empty, $s.Size)
           $b.Save("$PWD/foto/schermo.png")
+      - name: Aggiorna, disinstalla e controlla che non resti niente
+        shell: pwsh
+        run: |
+          $id = 'it.grandroute.zefiro'
+          $dati = Join-Path $env:APPDATA 'Zefiro'
+          $copia = Join-Path $env:LOCALAPPDATA 'zefiro-desktop-updater'
+          $run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+          $esci = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall'
+          if (-not (Test-Path $dati)) { Get-ChildItem $env:APPDATA | Select-Object Name; throw "Dati del programma non trovati in $dati" }
+          Write-Output "Copia dell'installatore presente: $(Test-Path $copia)"
+          New-Item $run -Force -ErrorAction SilentlyContinue | Out-Null
+          Set-ItemProperty $run -Name $id -Value 'prova'   # come fa Electron con «Avvia con Windows»
+          Set-Content (Join-Path $dati 'segno.txt') 'resta'
+
+          # reinstallare sopra (aggiornamento) non deve cancellare i dati
+          $setup = Get-ChildItem dist/Zefiro-Installa-*.exe | Select-Object -First 1
+          Start-Process $setup.FullName -ArgumentList '/S' -Wait
+          Start-Sleep -Seconds 5
+          if (-not (Test-Path (Join-Path $dati 'segno.txt'))) { throw "L'aggiornamento ha cancellato i dati" }
+          if (-not (Get-ItemProperty $run -Name $id -ErrorAction SilentlyContinue)) { throw "L'aggiornamento ha spento «Avvia con Windows»" }
+          Write-Output 'Aggiornamento: dati e avvio automatico conservati'
+
+          # disinstallare, anche con il programma acceso, deve togliere tutto
+          $voce = Get-ChildItem $esci | Get-ItemProperty | Where-Object { $_.DisplayName -like 'Zefiro*' } | Select-Object -First 1
+          if (-not $voce) { throw 'Zefiro non compare tra le app da disinstallare' }
+          $exe = ($voce.UninstallString -split '"')[1]
+          $dove = Split-Path $exe
+          if (-not (Get-Process Zefiro -ErrorAction SilentlyContinue)) { Start-Process (Join-Path $dove 'Zefiro.exe'); Start-Sleep -Seconds 8 }
+          Start-Process $exe -ArgumentList '/S' -Wait
+          function Resti {
+            $r = @()
+            foreach ($p in @($dove, $dati, $copia, (Join-Path $env:APPDATA 'zefiro-desktop'), (Join-Path $env:LOCALAPPDATA 'Zefiro'))) { if (Test-Path $p) { $r += $p } }
+            foreach ($d in @([Environment]::GetFolderPath('Desktop'), (Join-Path $env:APPDATA 'Microsoft/Windows/Start Menu/Programs'))) { $r += @(Get-ChildItem $d -Filter 'Zefiro*' -ErrorAction SilentlyContinue | ForEach-Object FullName) }
+            if (Get-ItemProperty $run -Name $id -ErrorAction SilentlyContinue) { $r += 'Avvia con Windows' }
+            if (Test-Path "HKCU:\Software\Classes\AppUserModelId\$id") { $r += 'notifiche' }
+            if (Get-ChildItem $esci | Get-ItemProperty | Where-Object { $_.DisplayName -like 'Zefiro*' }) { $r += 'elenco delle app' }
+            if (Get-Process Zefiro -ErrorAction SilentlyContinue) { $r += 'programma ancora acceso' }
+            return $r
+          }
+          # il disinstallatore continua da solo dopo essere tornato: gli si lascia un minuto
+          for ($i = 0; $i -lt 30 -and (Resti).Count; $i++) { Start-Sleep -Seconds 2 }
+          $resti = @(Resti)
+          Write-Output "Nel registro di Windows con il nome zefiro, dopo:"
+          reg query HKCU /f zefiro /s 2>&1 | Select-Object -First 40
+          if ($resti.Count) { throw "Dopo la disinstallazione resta: $($resti -join ', ')" }
+          Write-Output 'Disinstallazione: non resta niente del programma'
+          exit 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
