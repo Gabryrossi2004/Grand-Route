@@ -135,6 +135,15 @@ export default function PrivacyEn() {
             reconfirmations from the site, sending the requests to its suppliers and receiving their replies.
           </li>
           <li>
+            <strong>Google (Gmail)</strong> — only if a professional links their own Gmail account: it receives the emails they write with Zefiro and choose to
+            send. We ask Google only for permission to send and for the address of the account: we cannot read the mail. We keep the address and the encrypted
+            link key until “Unlink” is pressed; the text of the emails is not kept. Our use of information received from Google APIs adheres to the{" "}
+            <a href="https://developers.google.com/terms/api-services-user-data-policy" className={LINK}>
+              Google API Services User Data Policy
+            </a>
+            , including the Limited Use requirements: we do not use it for advertising or to train AI, and we do not transfer it to third parties.
+          </li>
+          <li>
             <strong>Anthropic</strong> — processing of requests to the assistant Zefiro (for example itinerary texts, client requests and price lists that the
             agency chooses to submit, the questions clients ask Zefiro about their own trip and those about how the site works). When Zefiro is used, only the
             text needed for the request and the trip data the client can already see are sent for processing. If an agency asks Zefiro an open question from the

@@ -18,6 +18,7 @@ import { isAddress, mailText } from "@/lib/zefiroMail";
 import { APPROX_MIN, matchScore, parseCommand, type ContactField, type EntityHint, type Intent } from "@/lib/zefiroCommand";
 import { pickTrip, runQuery, tripActivities, type QueryCtx } from "@/lib/zefiroQueries";
 import { missed } from "@/lib/zefiroLearn";
+import { gmailOffered, linkedAddress } from "@/lib/gmailLink";
 import { learnedRows, mailStyles, sharePhrase } from "@/lib/zefiroLearnServer";
 import { askZefiroAgent } from "@/lib/zefiroAgent";
 import { askHelp } from "@/lib/actions/help";
@@ -301,11 +302,13 @@ async function answerCommand(text: string, currentTripId: string | null): Promis
       // ——— un'email: Zefiro la scrive, chi l'ha chiesta la rilegge e la invia dalla sua casella ———
       case "mail": {
         const { mail } = intent;
-        const [{ data: names }, clients, suppliers, mine] = await Promise.all([
+        const [{ data: names }, clients, suppliers, mine, gmail, canLink] = await Promise.all([
           supabase.from("profiles").select("id, full_name, agency_name").in("id", [...new Set([user.id, companyId])]),
           mail.who ? agencyClients(supabase, companyId, "id, full_name, email") : null,
           mail.who ? supabase.from("suppliers").select("id, full_name, email").eq("owner_id", companyId).limit(3000) : null,
           learnedRows(supabase, user.id),
+          linkedAddress(supabase, user.id),
+          gmailOffered(supabase),
         ]);
         const profile = (id: string) => (names as { id: string; full_name: string | null; agency_name: string | null }[] | null)?.find((p) => p.id === id);
         const signature = [profile(user.id)?.full_name ?? "", profile(companyId)?.agency_name ?? ""];
@@ -319,6 +322,7 @@ async function answerCommand(text: string, currentTripId: string | null): Promis
         return {
           kind: "mail",
           mail: {
+            gmail: gmail ?? (canLink ? "" : undefined),
             to: one ? one.email!.trim() : mail.to.join(", "),
             subject: mail.subject,
             text,

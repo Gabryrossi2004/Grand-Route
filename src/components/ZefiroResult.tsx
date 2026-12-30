@@ -10,6 +10,7 @@ import { addresses, mailtoHref } from "@/lib/zefiroMail";
 import { fill } from "@/lib/i18n/texts";
 import { desktopBridge } from "./desktop/bridge";
 import { ZCMD_TEXTS } from "./zefiroCommand.texts";
+import { sendGmail } from "@/lib/actions/gmail";
 import { learnMail } from "./zefiroLearning";
 import ZefiroWeb from "./ZefiroWeb";
 import { mailStyleOf } from "@/lib/zefiroLearn";
@@ -193,6 +194,20 @@ function MailCard({ mail, onChange, onCancel }: { mail: MailDraft; onChange: (ne
   const field = "mt-0.5 block w-full rounded-lg border border-gr-line bg-white px-2.5 py-1.5 text-sm font-normal text-slate-900 outline-none focus:border-gr-accent disabled:opacity-60";
   const label = "block text-xs font-medium text-slate-600";
   const button = "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold";
+  const main = `${button} bg-gr-primary text-white hover:bg-gr-primary-dark disabled:opacity-50`;
+  const other = `${button} border border-gr-line text-gr-primary hover:bg-gr-cream disabled:opacity-50`;
+  const canOpen = ready && !outlook;
+
+  async function sendFromGmail() {
+    if (!to) return;
+    edit({ sending: true, problem: undefined });
+    const who = to.join(", ");
+    const answer = await sendGmail({ to, subject: mail.subject.trim(), text: mail.text }).catch(() => "unsure" as const);
+    if (answer === "sent") return onChange({ kind: "done", text: `${t("mailSentGmail", { to: who })}${await learn()}` });
+    if (answer === "unsure") return onChange({ kind: "answer", text: t("mailGmailUnsure", { to: who }) });
+    // non è partita di sicuro: il testo resta qui, pronto da riprovare
+    edit({ sending: false, gmail: answer === "relink" ? "" : mail.gmail, problem: answer === "signedOut" ? "signedOut" : answer });
+  }
 
   async function send() {
     if (!to || !outlook) return;
@@ -241,25 +256,33 @@ function MailCard({ mail, onChange, onCancel }: { mail: MailDraft; onChange: (ne
         {t("mailText")}
         <textarea value={mail.text} rows={8} maxLength={20_000} disabled={mail.sending} onChange={(e) => edit({ text: e.target.value })} className={`${field} leading-relaxed`} />
       </label>
-      <div className="flex gap-2 pt-1">
+      {mail.gmail && <p className="break-all text-[11px] text-slate-500">{t("mailFrom", { address: mail.gmail })}</p>}
+      {mail.problem && <p role="alert" className="text-xs text-red-700">{t(mail.problem === "signedOut" ? "signedOut" : mail.problem === "relink" ? "mailGmailRelink" : mail.problem === "limit" ? "mailGmailLimit" : "mailGmailNo")}</p>}
+      <div className="flex flex-wrap gap-2 pt-1">
+        {mail.gmail && (
+          <button type="button" disabled={!ready} onClick={() => void sendFromGmail()} className={main}>
+            <Send size={13} aria-hidden /> {t(mail.sending ? "mailSending" : "mailSendGmail")}
+          </button>
+        )}
         {outlook ? (
-          <button type="button" disabled={!ready} onClick={() => void send()} className={`${button} bg-gr-primary text-white hover:bg-gr-primary-dark disabled:opacity-50`}>
-            <Send size={13} aria-hidden /> {t(mail.sending ? "mailSending" : "mailSend")}
+          <button type="button" disabled={!ready} onClick={() => void send()} className={mail.gmail ? other : main}>
+            <Send size={13} aria-hidden /> {t(mail.gmail ? "mailSendOutlook" : mail.sending ? "mailSending" : "mailSend")}
           </button>
         ) : (
           <a
-            href={ready ? mailtoHref(to, mail.subject.trim(), mail.text) : undefined}
-            aria-disabled={!ready}
+            href={canOpen ? mailtoHref(to, mail.subject.trim(), mail.text) : undefined}
+            aria-disabled={!canOpen}
             target="_blank"
             rel="noreferrer"
             onClick={() => ready && setTimeout(() => void learn().then((learned) => onChange({ kind: "answer", text: `${t("mailOpened")}${learned}` })), 0)}
-            className={`${button} ${ready ? "bg-gr-primary text-white hover:bg-gr-primary-dark" : "cursor-not-allowed bg-slate-200 text-slate-600"}`}
+            className={!ready ? `${button} cursor-not-allowed bg-slate-200 text-slate-600` : mail.gmail ? other : main}
           >
             <Mail size={13} aria-hidden /> {t("mailOpen")}
           </a>
         )}
         <button type="button" disabled={mail.sending} onClick={onCancel} className="rounded-lg border border-gr-line px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-gr-cream disabled:opacity-50">{t("cancel")}</button>
       </div>
+      {mail.gmail === "" && <a href="/dashboard/settings/personalizza#gmail" target="_blank" rel="noreferrer" className="inline-block text-xs font-medium text-gr-accent-strong hover:underline">{t("mailLinkGmail")} →</a>}
     </div>
   );
 }
