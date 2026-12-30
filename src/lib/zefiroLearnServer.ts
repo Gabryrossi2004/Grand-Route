@@ -11,9 +11,10 @@ export type LearnedRow = { id: string; kind: "phrase" | "habit" | "mail"; say: s
 
 const COMMON: ReadonlySet<string> = new Set(commonWords.split(" "));
 
+// La condivisione è accesa di base, ma «new» = avviso non ancora mostrato: finché non lo si è visto non parte niente.
 export function learnPrefs(prefs: unknown): { learn: boolean; share: Learned["share"] } {
   const p = (prefs ?? {}) as Record<string, unknown>;
-  return { learn: p.zefiro_learn !== "off", share: p.zefiro_share === "on" || p.zefiro_share === "off" ? p.zefiro_share : "ask" };
+  return { learn: p.zefiro_learn !== "off", share: p.zefiro_share === "on" || p.zefiro_share === "off" ? p.zefiro_share : "new" };
 }
 
 /** Le scelte sono della persona, non dell'agenzia: stanno nel suo profilo. Null se manca ancora la tabella. */
@@ -64,7 +65,7 @@ export async function agencyNames(supabase: Supa, companyId: string): Promise<Se
   return new Set(people.flatMap((p) => norm(p.full_name ?? "").split(" ")).filter((w) => w.length > 2));
 }
 
-/** Manda la frase senza chi l'ha scritta, e solo se la persona ha accettato (lo ricontrolla il database). */
+/** Manda la frase senza chi l'ha scritta, e solo se la persona ha visto l'avviso e non l'ha spenta (lo ricontrolla il database). */
 export async function sharePhrase(supabase: Supa, who: { userId: string; companyId: string }, text: string, means: string | null = null): Promise<void> {
   const { data: own } = await supabase.from("profiles").select("ai_preferences").eq("id", who.userId).maybeSingle();
   if (learnPrefs((own as { ai_preferences?: unknown } | null)?.ai_preferences).share !== "on") return;

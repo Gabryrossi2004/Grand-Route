@@ -87,6 +87,13 @@ export default function PrivacyIt() {
             tutti, scritta in modo generico e senza i tuoi dati.
           </li>
           <li>
+            <strong>Zefiro che impara dai professionisti:</strong> ricorda per la singola persona il suo modo di chiedere, gli
+            elenchi che chiede spesso e il saluto e la chiusura delle sue email, senza nomi, numeri o indirizzi. Le frasi che
+            non capisce arrivano a Grand Route con le sole parole comuni, senza dire chi le ha scritte, per insegnargliele:
+            questa parte è attiva dopo un avviso. Tutte e due si spengono quando si vuole in «Colori e il tuo gestionale»,
+            dove si cancella anche ciò che ha imparato.
+          </li>
+          <li>
             <strong>Viaggiatori privati e richieste alle agenzie:</strong> chi usa Grand Route senza
             agenzia salva nel proprio account i suoi viaggi, la lista della valigia, le persone e le spese
             del viaggio, foto e diario. Questi dati sono visibili solo a lui. Se sceglie di mandare un
@@ -111,7 +118,8 @@ export default function PrivacyIt() {
         <p>
           Il trattamento si fonda sull&apos;esecuzione del contratto di utilizzo del Servizio
           (art. 6.1.b GDPR) per i dati di account e di profilo, e sul legittimo interesse del
-          Titolare a garantire sicurezza e funzionamento del Servizio per i dati tecnici. I dati
+          Titolare a garantire sicurezza e funzionamento del Servizio per i dati tecnici e a migliorare Zefiro
+          con le frasi che non capisce, a cui ci si può opporre spegnendo la funzione. I dati
           anagrafici dei Clienti sono trattati dall&apos;Utente Agenzia in qualità di autonomo
           titolare del trattamento nei confronti dei propri Clienti (si veda la sezione 8 dei{" "}
           <Link href="/termini" className="font-medium text-gr-primary hover:underline">
@@ -161,7 +169,8 @@ export default function PrivacyIt() {
             vedere vengono inviati per l&apos;elaborazione. Se un&apos;agenzia fa a Zefiro una domanda libera dalla
             barra «Cosa vuoi fare?» (le risposte con la stellina), possono essere inviati anche nome, telefono ed
             email dei clienti e dei fornitori e i dati dei viaggi necessari alla risposta; codice fiscale,
-            documenti, date di nascita e indirizzi non vengono mai inviati.
+            documenti, date di nascita e indirizzi non vengono mai inviati. Se gli si chiede di cercare su internet, viene
+            inviata solo la domanda scritta.
           </li>
           <li>
             <strong>OpenStreetMap (Overpass)</strong> — ricerca di luoghi vicini (farmacie, bancomat, ristoranti)

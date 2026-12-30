@@ -85,7 +85,7 @@ export default function ZefiroCommandBar({
       return;
     }
     // una frase libera potrebbe finire all'AI: si avvisa subito con la stellina (la ricerca normale parte comunque per prima)
-    setAiPending(intent.kind === "ai" || intent.kind === "help" || (intent.kind === "search" && value.split(/\s+/).length >= 4));
+    setAiPending(intent.kind === "ai" || intent.kind === "web" || intent.kind === "help" || (intent.kind === "search" && value.split(/\s+/).length >= 4));
     startTransition(async () => {
       const found = await runZefiroCommand(value, TRIP_ID.exec(pathname)?.[1] ?? null);
       if (!alive.current || mine !== asked.current.n) return;

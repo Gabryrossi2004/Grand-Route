@@ -209,7 +209,7 @@ const TRIP_TOOL_PATH = (id: string, tool: string) => `/dashboard/trips/${id}?zef
 
 export async function runZefiroCommand(text: string, currentTripId: string | null): Promise<CommandResult> {
   const result = await answerCommand(text, currentTripId);
-  // non ha capito: se la persona ha accettato, la frase senza nomi serve a migliorare Zefiro per tutti
+  // non ha capito: se la persona ha visto l'avviso e non l'ha spento, la frase senza nomi serve a migliorare Zefiro per tutti
   if (missed(result) === "yes") after(() => shareMissed(text).catch((error) => console.error("[zefiro impara]", error)));
   return result;
 }
@@ -351,6 +351,12 @@ async function answerCommand(text: string, currentTripId: string | null): Promis
         return { kind: "answer", text: t("helpForwarded") };
       }
 
+      // ——— una domanda sul mondo: prima le schede dei paesi (gratis), poi internet ———
+      case "web": {
+        const guide = intent.sure ? null : countryAnswer(intent.question, lang);
+        return guide ? { kind: "answer", text: guide } : { kind: "web", q: intent.question };
+      }
+
       // ——— domande libere: prima la ricerca normale, poi (solo se serve) l'AI ———
       case "ai": {
         if (intent.search) {
@@ -386,6 +392,7 @@ async function askAi(ctx: QueryCtx, question: string, today: string): Promise<Co
   const guide = countryAnswer(question, await getProLang());
   if (guide) return { kind: "answer", text: guide };
   const res = await askZefiroAgent(ctx, question, today);
+  if (res.ok && res.web) return { kind: "web", q: question.slice(0, 300) };
   if (!res.ok) return { kind: "none", reason: res.reason === "error" ? "error" : res.reason, message: res.reason === "error" ? ctx.t("aiNoAnswer") : undefined };
   return { kind: "answer", text: res.text, rows: res.rows.length ? res.rows : undefined, ai: true };
 }

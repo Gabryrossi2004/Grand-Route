@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "prove": "bash e2e/run.sh",
-    "prove:regole": "tsx scripts/check-import.ts && tsx scripts/check-import-trips.ts && tsx scripts/check-place-links.ts && tsx scripts/check-sales.ts && tsx scripts/check-practical.ts && tsx scripts/check-zefiro-trip.ts && tsx scripts/check-client-push.ts && tsx scripts/check-reconfirm.ts && tsx scripts/check-quick-quote.ts && tsx scripts/check-trip-money.ts && tsx scripts/check-timezones.ts && tsx scripts/check-events.ts && tsx scripts/check-desktop.ts && tsx scripts/check-id-document.ts && tsx scripts/check-office.ts && tsx scripts/check-mail.ts && tsx scripts/check-learn.ts && tsx scripts/check-phrases.ts"
+    "prove:regole": "tsx scripts/check-import.ts && tsx scripts/check-import-trips.ts && tsx scripts/check-place-links.ts && tsx scripts/check-sales.ts && tsx scripts/check-practical.ts && tsx scripts/check-zefiro-trip.ts && tsx scripts/check-client-push.ts && tsx scripts/check-reconfirm.ts && tsx scripts/check-quick-quote.ts && tsx scripts/check-trip-money.ts && tsx scripts/check-timezones.ts && tsx scripts/check-events.ts && tsx scripts/check-desktop.ts && tsx scripts/check-id-document.ts && tsx scripts/check-office.ts && tsx scripts/check-mail.ts && tsx scripts/check-learn.ts && tsx scripts/check-phrases.ts && tsx scripts/check-web.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",

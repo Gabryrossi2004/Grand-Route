@@ -11,6 +11,7 @@ import { fill } from "@/lib/i18n/texts";
 import { desktopBridge } from "./desktop/bridge";
 import { ZCMD_TEXTS } from "./zefiroCommand.texts";
 import { learnMail } from "./zefiroLearning";
+import ZefiroWeb from "./ZefiroWeb";
 import { mailStyleOf } from "@/lib/zefiroLearn";
 
 // Le risposte di Zefiro: le stesse nella barra del gestionale e in Zefiro sul computer
@@ -338,6 +339,8 @@ export default function ZefiroResult({
 
       {result.kind === "mail" && <MailCard mail={result.mail} onChange={onChange} onCancel={onCancel} />}
 
+      {result.kind === "web" && <ZefiroWeb result={result} onChange={onChange} />}
+
       {result.kind === "file" && (
         <div className="rounded-xl border border-gr-line bg-white p-3">
           <p className="flex items-center gap-1.5 text-sm font-semibold text-gr-primary"><FileDown size={14} className="shrink-0 text-gr-accent-strong" aria-hidden /> {result.label}</p>
@@ -372,6 +375,11 @@ export default function ZefiroResult({
           {(result.reason === "noMatch" || result.reason === "noTrip") && (
             <button type="button" onClick={onAskHow} className="mt-1.5 text-xs font-medium text-gr-accent-strong hover:underline">
               {t("askHow")} →
+            </button>
+          )}
+          {(result.reason === "noMatch" || result.reason === "noTrip") && text.trim().length >= 3 && (
+            <button type="button" onClick={() => onChange({ kind: "web", q: text.trim().slice(0, 300) })} className="mt-1.5 flex items-center gap-1 text-xs font-medium text-gr-accent-strong hover:underline">
+              <Sparkles size={12} aria-hidden /> {t("webTry")}
             </button>
           )}
         </div>

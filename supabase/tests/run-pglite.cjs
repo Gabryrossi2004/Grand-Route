@@ -185,6 +185,7 @@ async function runFile(db, f) {
   if (fs.readdirSync(MIG).some((f) => f.startsWith("0118"))) {
     console.log("== Zefiro impara (0118)");
     await runFile(neu, "zefiro_learns_checks.sql");
+    await runFile(neu, "web_finds_checks.sql");
   }
   console.log(fails ? `${fails} controlli NON superati.` : "Fatto: tutti i test superati.");
   process.exit(fails ? 1 : 0);

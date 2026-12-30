@@ -527,6 +527,20 @@ export const sections: Section[] = [
         ),
       },
       {
+        id: "zefiro-internet",
+        title: "Searching the internet with Zefiro",
+        body: (
+          <>
+            Ask for example “the 5 best 5-star hotels in Sukumvit”, or start with “search online…”. Zefiro searches, checks its
+            sources and suggests places with a photo, description, ratings and a link to the website. For hotels it only keeps those
+            rated 8 or more on Booking. <strong>Keep in archive</strong> saves the hotel: next time Zefiro suggests it first, including
+            when you ask for accommodation inside a trip. Each new search uses AI (see the cost in Settings); the same question is free
+            for 30 days. Always check prices and availability, and use the photos only to choose: they belong to the websites they come
+            from.
+          </>
+        ),
+      },
+      {
         id: "zefiro-impara",
         title: "Zefiro learns how you ask for things",
         body: (
@@ -534,9 +548,9 @@ export const sections: Section[] = [
             If Zefiro doesn’t understand a sentence and you write it another way, it asks whether to remember it: “when you write ‘stuff
             for …’, do you mean ‘trip …’?”. It also learns the lists you often ask for, which then appear ready to press, and the greeting
             and closing of your emails. It never saves names, numbers or email addresses and it uses no AI. Under{" "}
-            <strong>Account → Colours and your workspace</strong> you can see everything it has learned, delete it or switch it off. You
-            can also help it learn faster there: sentences it doesn’t understand reach Grand Route without names and without saying who
-            wrote them.
+            <strong>Account → Colours and your workspace</strong> you can see everything it has learned, delete it or switch it off. To
+            improve faster, sentences it doesn’t understand reach Grand Route without names and without saying who wrote them: Zefiro
+            tells you before it starts, and you can turn it off straight away or whenever you like on the same page.
           </>
         ),
       },

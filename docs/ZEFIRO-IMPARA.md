@@ -11,12 +11,15 @@ Senza AI e senza costi. Migrazione 0118. Finché non è eseguita, Zefiro funzion
 - **Email**: saluto e chiusura, solo parole di un elenco (`HELLO`, `BYE`). Il testo dell'email non esce dal browser per questo.
 - Vale per la persona, non per l'agenzia: i colleghi non lo vedono.
 
-## Da tutti (spento: si accende solo accettando; scelta di Gabriele, 30/12/2026: «Sì, solo da chi accetta»)
+## Da tutti (acceso, con avviso e possibilità di spegnerlo)
+
+- Scelta di Gabriele, 30/12/2026, come ChatGPT e Claude nelle versioni per le persone. Sostituisce la prima («solo da chi accetta»). Nelle versioni per aziende quei due programmi non usano i dati di base: da far vedere all'avvocato, perché i nostri utenti sono agenzie.
+- `ai_preferences.zefiro_share`: manca = avviso non ancora visto, non parte niente; `on` = avviso mostrato; `off` = spento. L'avviso esce la prima volta che Zefiro non capisce (`ShareNotice`), e scrive `on` quando compare. Chi aveva già detto no resta spento, e chi ha spento «Zefiro può imparare da me» non vede l'avviso e non manda niente. Il database controlla che ci sia `on`.
 
 - La frase non capita passa da `anonymous()`: restano le parole dei comandi e quelle di `src/data/commonWords.json` (parole comuni dei nostri testi, `npx tsx scripts/build-common-words.ts`). Tutto il resto diventa «…»: nomi, anche di clienti e fornitori, numeri, email. Il testo delle email da inviare non parte mai.
 - `zefiro_phrases` non ha colonne che dicano chi o quale agenzia: solo quante volte.
 - In Amministrazione → Domande → «Frasi non capite» il team scrive cosa vuol dire. Approvata, vale subito per tutti.
-- Per far partecipare si dice la verità: più persone partecipano, prima migliora. Il numero di frasi imparate si vede solo in Amministrazione (Gabriele, 30/12). Niente sconti o premi: il consenso deve restare libero (da sentire l'avvocato).
+- Per far partecipare si dice la verità: più persone partecipano, prima migliora. Il numero di frasi imparate si vede solo in Amministrazione (Gabriele, 30/12). Niente sconti o premi.
 
 ## Regole
 

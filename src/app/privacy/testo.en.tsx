@@ -76,6 +76,12 @@ export default function PrivacyEn() {
             and without your data.
           </li>
           <li>
+            <strong>Zefiro learning from professionals:</strong> for each person it remembers how they ask for things, the lists they often ask for and the
+            greeting and closing of their emails, without names, numbers or addresses. Sentences it does not understand reach Grand Route with common words only,
+            without saying who wrote them, so that we can teach them to it: this part is active after a notice. Both can be turned off at any time under “Colours
+            and your workspace”, where what it has learned can also be deleted.
+          </li>
+          <li>
             <strong>Private travellers and requests to agencies:</strong> people who use Grand Route without an agency save in their own account their trips,
             packing list, the people and expenses of the trip, photos and diary. Only they can see these data. If they choose to send a trip to an agency in the
             list, by ticking the consent box, the agency receives their name, the contact details given and a copy of the itinerary (not expenses, packing list,
@@ -95,7 +101,8 @@ export default function PrivacyEn() {
         <h2 className={H}>4. Legal basis for processing</h2>
         <p>
           Processing is based on the performance of the contract for the use of the Service (Art. 6.1.b GDPR) for account and profile data, and on the Controller’s
-          legitimate interest in keeping the Service secure and working for technical data. Clients’ personal details are processed by the Agency User as an
+          legitimate interest in keeping the Service secure and working for technical data and in improving Zefiro with the sentences it does not understand, to which
+          you can object by turning the feature off. Clients’ personal details are processed by the Agency User as an
           independent data controller in relation to their Clients (see section 8 of the{" "}
           <Link href="/termini" className={LINK}>
             Terms of Service
@@ -132,7 +139,8 @@ export default function PrivacyEn() {
             agency chooses to submit, the questions clients ask Zefiro about their own trip and those about how the site works). When Zefiro is used, only the
             text needed for the request and the trip data the client can already see are sent for processing. If an agency asks Zefiro an open question from the
             “What would you like to do?” bar (the answers marked with a star), clients’ and suppliers’ names, phone numbers and email addresses and the trip data
-            needed for the answer may also be sent; tax codes, documents, dates of birth and addresses are never sent.
+            needed for the answer may also be sent; tax codes, documents, dates of birth and addresses are never sent. If it is asked to search the
+            internet, only the question as written is sent.
           </li>
           <li>
             <strong>OpenStreetMap (Overpass)</strong> — search for nearby places (pharmacies, cash machines, restaurants) when the client asks Zefiro for them. It
