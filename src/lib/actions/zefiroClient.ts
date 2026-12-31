@@ -11,6 +11,8 @@ import { buildClientSystemPrompt, buildClientTripDigest, toneInstructions } from
 import { loadTripStops, romeToday, type DayInput } from "@/lib/destinationInfo";
 import { detectNearbyCategory, fetchNearby, formatNearby } from "@/lib/nearbyPlaces";
 import { guideFor, resolveTopics } from "@/lib/zefiroTopics";
+import { norm } from "@/lib/zefiroCommand";
+import { aboutZefiro } from "@/lib/zefiroIdentity";
 import { localAnswer, questionLang, type FaqItem } from "@/lib/zefiroLocal";
 import { placeAnswer, placesInAnswer } from "@/lib/zefiroPlaces";
 import type { PlaceLink } from "@/lib/placeUrls";
@@ -169,6 +171,8 @@ export async function askZefiroAboutTrip(
     const countries = tripCountryCodes(tripRow, orderedDays);
     const agencyPhone = (trip as Trip).show_emergency_button ? (ownerRow?.emergency_phone ?? null) : null;
     const asked = questionLang(text, lang);
+    const self = aboutZefiro(norm(text), asked, "client");
+    if (self) return { answer: self, needsAgency: false, free: true };
     const placeCtx = { trip: tripRow, days: orderedDays, today };
     // Dov'è l'imbarco, il ritrovo, l'hotel? Si risponde (in italiano e in inglese) con i luoghi scritti nel programma
     const place = placeAnswer(text, placeCtx, asked, cleanHistory(history).at(-1)?.content);

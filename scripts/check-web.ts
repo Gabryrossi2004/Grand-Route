@@ -1,9 +1,10 @@
 // Ricerche su internet di Zefiro: npx tsx scripts/check-web.ts   (nessuna rete e nessuna AI vera: risponde un finto servizio locale)
+import { aboutZefiro } from "../src/lib/zefiroIdentity";
 import { readdirSync, readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { askKey, checkItems, explicitWebAsk, howMany, inQuestion, isAbout, previewPhoto, urlKey, wantsHotels, type WebSource } from "../src/lib/webAsk";
-import { parseCommand } from "../src/lib/zefiroCommand";
+import { norm, parseCommand } from "../src/lib/zefiroCommand";
 import { isPublicAddress, isPublicUrl, safeFetch } from "../src/lib/safeFetch";
 
 let n = 0;
@@ -32,12 +33,24 @@ for (const [said, want] of [
   ["cerca il viaggio di Rossi", null],
 ] as const) same(`«${said}»`, explicitWebAsk(said), want);
 for (const said of ["i 5 migliori hotel 5 stelle a Sukumvit in Thailandia", "hotel di lusso a Dubai", "voli low cost per Londra", "consigliami un ristorante a Lisbona", "best restaurants in Lisbon"]) same(`«${said}» va su internet`, parseCommand(said).kind, "web");
+for (const said of ["come posso arrivare da Ao nang a railay bech ?", "come si arriva a Railay Beach", "come arrivare a Capri da Napoli", "come raggiungere Capri", "come mi sposto a Bali", "come si va da Ao Nang a Railay", "quanto dista Krabi da Phuket", "distanza tra Osaka e Kyoto", "quanto ci vuole da Roma a Firenze in treno", "c'è un treno da Bangkok a Chiang Mai?", "cosa vedere a Lisbona", "dove mangiare a Lisbona", "cosa fare a Bangkok in 3 giorni", "how do I get from Ao Nang to Railay Beach", "how far is Krabi from Phuket", "what to see in Lisbon"]) same(`«${said}» va su internet`, parseCommand(said).kind, "web");
+for (const said of ["come posso arrivare alla pagina clienti", "come faccio a creare un viaggio", "come vado alle impostazioni", "come arrivo ai preventivi", "cosa devo fare oggi", "cosa fare domani", "come si aggiunge un fornitore", "how do I get to the settings", "come posso mandare un preventivo a Rossi", "come contatto Rossi"]) same(`«${said}» resta nel gestionale`, parseCommand(said).kind === "web", false);
+same("il verso conta", askKey("come arrivare da Napoli a Capri", "it") === askKey("come arrivare da Capri a Napoli", "it"), false);
+same("ma non come è scritta", askKey("come posso arrivare da Napoli a Capri?", "it"), askKey("come posso arrivare a Capri da Napoli", "it"));
 for (const said of ["chi sono i migliori clienti", "il viaggio più economico", "fornitori economici a Roma", "viaggio di Rossi", "preventivi aperti"]) same(`«${said}» resta nel gestionale`, parseCommand(said).kind === "web", false);
 
 // — la stessa domanda scritta in modi diversi
 const base = askKey("i 5 migliori hotel 5 stelle a Sukumvit in Thailandia", "it");
 for (const said of ["migliori 5 hotel a 5 stelle Sukumvit Thailandia", "alberghi 5 stelle a Sukumvit, Thailandia", "dammi i 5 migliori hotel a Sukumvit (Thailandia) 5 stelle"]) same(`uguale: «${said}»`, askKey(said, "it"), base);
 for (const said of ["i 5 migliori hotel 4 stelle a Sukumvit in Thailandia", "i 10 migliori hotel 5 stelle a Sukumvit in Thailandia", "i 5 migliori hotel 5 stelle a Silom in Thailandia"]) same(`diversa: «${said}»`, askKey(said, "it") === base, false);
+for (const said of ["le mie ricerche", "Zefiro, mostrami le mie ultime ricerche", "cronologia", "cronologia delle ricerche", "ricerche recenti", "my searches", "show me my recent searches", "search history"]) same(`«${said}» è la cronologia`, parseCommand(said).kind, "searches");
+for (const said of ["ricerche di Rossi", "ricerca hotel a Roma"]) same(`«${said}» non è la cronologia`, parseCommand(said).kind === "searches", false);
+// chi è Zefiro: risposta già scritta, senza AI; se insistono, la Privacy; mai il nome del fornitore né «non posso dirti altro»
+const self = (said: string, lang: "it" | "en" = "it") => aboutZefiro(norm(said), lang, "agency") ?? "";
+for (const said of ["che AI sei?", "Chi sei?", "ciao Zefiro, che intelligenza artificiale sei?", "sei un robot?"]) same(`«${said}»`, /^Sono Zefiro/.test(self(said)) && !/privacy/i.test(self(said)), true);
+for (const said of ["che modello usi?", "sì ma quale AI usi?", "sei ChatGPT?", "sei Claude?", "chi ti ha creato?"]) same(`«${said}»`, /pagina Privacy/.test(self(said)) && !/non posso|fornitor|modello|claude|anthropic/i.test(self(said)), true);
+same("in inglese", [/^I'm Zefiro/.test(self("which AI are you?", "en")), /Privacy page/.test(self("what model do you use?", "en"))], [true, true]);
+for (const said of ["chi segue il viaggio di Rossi", "chi parte domani", "che voli usi per Tokyo"]) same(`«${said}» non riguarda Zefiro`, self(said), "");
 same("lingua", askKey("hotel a Roma", "en") === askKey("hotel a Roma", "it"), false);
 same("quanti", [howMany("i 5 migliori hotel 5 stelle"), howMany("hotel 5 stelle"), howMany("3 ristoranti"), howMany("cosa fare in 3 giorni"), howMany("50 hotel")], [5, null, 3, null, 10]);
 same("vuole dormire", [wantsHotels("alberghi a Roma"), wantsHotels("ristoranti a Roma")], [true, false]);

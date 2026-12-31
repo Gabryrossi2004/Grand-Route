@@ -535,7 +535,8 @@ export const sections: Section[] = [
             sources and suggests places with a photo, description, ratings and a link to the website. For hotels it only keeps those
             rated 8 or more on Booking. <strong>Keep in archive</strong> saves the hotel: next time Zefiro suggests it first, including
             when you ask for accommodation inside a trip. Each new search uses AI (see the cost in Settings); the same question is free
-            for 30 days. Always check prices and availability, and use the photos only to choose: they belong to the websites they come
+            for 30 days. Find them again in <strong>Your internet searches</strong>, below Zefiro’s bar, or by typing “my searches”: only
+            you can see them, and you can delete them. Always check prices and availability, and use the photos only to choose: they belong to the websites they come
             from.
           </>
         ),
@@ -1208,6 +1209,19 @@ export const sections: Section[] = [
             have any device, write to privacy@grandroute.it: once we’ve checked it’s you, we remove the second step from the
             account. It’s optional, but we recommend it for every agency because it protects client data (passports, contacts):
             before launch it will become compulsory for agencies.
+          </>
+        ),
+      },
+      {
+        id: "cambia-email",
+        title: "Changing your sign-in email",
+        body: (
+          <>
+            In <strong>Account → Security &amp; sign-in → Sign-in email</strong> press <strong>“Change email”</strong> and type the
+            new address. Two emails are sent, one to the new address and one to your current address: open the link in{" "}
+            <strong>both</strong>. Only then does the change take effect, so nobody can take your account from you. Your password
+            stays the same. It’s also the address that clients, suppliers and colleagues see: it’s best to use the agency’s, not
+            your personal one.
           </>
         ),
       },

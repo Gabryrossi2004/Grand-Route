@@ -550,7 +550,8 @@ export const sections: Section[] = [
             controlla le fonti e ti propone i posti con foto, descrizione, voti e il collegamento al sito. Per gli hotel tiene solo
             quelli con almeno 8 su Booking. <strong>Tieni in archivio</strong> salva l&apos;hotel: la prossima volta te lo propone per
             primo, anche in «Suggerisci strutture ricettive» dentro i viaggi. Ogni ricerca nuova usa l&apos;AI (la spesa è in
-            Impostazioni); la stessa domanda, per 30 giorni, è gratis. Prezzi e disponibilità vanno sempre verificati, e le foto
+            Impostazioni); la stessa domanda, per 30 giorni, è gratis. Le ritrovi in <strong>Le tue ricerche su internet</strong>, sotto
+            la barra di Zefiro, oppure scrivendo «le mie ricerche»: le vedi solo tu e puoi cancellarle. Prezzi e disponibilità vanno sempre verificati, e le foto
             servono solo a te per scegliere: restano dei siti da cui arrivano.
           </>
         ),
@@ -1225,6 +1226,19 @@ export const sections: Section[] = [
             comunque. Se non hai più nessun dispositivo, scrivi a privacy@grandroute.it: dopo aver verificato che sei tu,
             togliamo il secondo passaggio dall&apos;account. È facoltativa, ma la consigliamo a tutte le agenzie perché
             protegge i dati dei clienti (passaporti, contatti): prima del lancio diventerà obbligatoria per le agenzie.
+          </>
+        ),
+      },
+      {
+        id: "cambia-email",
+        title: "Cambiare l'email di accesso",
+        body: (
+          <>
+            In <strong>Account → Sicurezza e accesso → Email di accesso</strong> premi <strong>«Cambia email»</strong> e scrivi il
+            nuovo indirizzo. Arrivano due email, una al nuovo indirizzo e una a quello di adesso: apri il link in{" "}
+            <strong>tutte e due</strong>. Solo allora il cambio vale, così nessuno può portarti via l&apos;account. La password resta
+            la stessa. È anche l&apos;indirizzo che vedono clienti, fornitori e colleghi: conviene usare quello
+            dell&apos;agenzia, non quello personale.
           </>
         ),
       },

@@ -37,6 +37,8 @@ async function reload() {
   } catch {} // senza rete Zefiro funziona lo stesso
 }
 
+export const refreshLearning = () => void reload();
+
 /** La frase come Zefiro l'ha imparata, o null se la capisce da sé. */
 export const readLearned = (text: string) => applyPhrases(text, state.learned.phrases);
 

@@ -38,7 +38,7 @@ export const PAGES: { key: PageKey; href: string; aliases: string[] }[] = [
   { key: "discount", href: "/dashboard/sconto", aliases: ["sconto", "sconto rotta", "route discount", "discount"] },
   { key: "invite", href: "/dashboard/invita", aliases: ["invita", "invita un collega", "invito", "invite", "invite a colleague"] },
   { key: "guide", href: "/dashboard/settings/guida", aliases: ["guida", "guida all uso", "aiuto", "manuale", "guide", "user guide", "help", "manual"] },
-  { key: "security", href: "/sicurezza", aliases: ["sicurezza", "verifica in due passaggi", "due passaggi", "2fa", "security", "two step", "two factor"] },
+  { key: "security", href: "/sicurezza", aliases: ["sicurezza", "verifica in due passaggi", "due passaggi", "2fa", "email di accesso", "cambio email", "security", "two step", "two factor", "sign in email"] },
   { key: "questions", href: "/dashboard/domande", aliases: ["domande", "le mie domande", "my questions", "questions"] },
   { key: "calendar", href: "/dashboard/calendar", aliases: ["calendario", "calendar", "agenda"] },
   { key: "stats", href: "/dashboard/statistiche", aliases: ["statistiche", "numeri", "stats", "statistics", "analytics"] },
@@ -88,6 +88,8 @@ export type Intent =
   | { kind: "help"; question: string }
   /** domanda sul mondo: si cerca su internet. «sure»: l'ha chiesto apertamente */
   | { kind: "web"; question: string; sure: boolean }
+  // «le mie ricerche»: la cronologia di quelle su internet
+  | { kind: "searches" }
   | { kind: "ai"; question: string; search?: Extract<Intent, { kind: "search" }> }
   | { kind: "contact"; field: ContactField | "all" | null; who: string; hint: EntityHint }
   | { kind: "search"; query: string; hint: EntityHint; go: boolean; category?: string; latest?: boolean }
@@ -105,6 +107,25 @@ export function norm(text: string): string {
 }
 /** «i migliori ristoranti di Lisbona», «voli low cost per Londra»: si parla del mondo, non dei viaggi dell'agenzia. */
 const ABOUT_WORLD = /\b(?:miglior[ei]?|piu (?:bell|buon|economic|lussuos|vicin)\w*|best|cheapest|top \d+|consigli\w*|recommend\w*|low cost|di lusso|luxury|[1-7] stelle|[1-7] star|economic[oi]|quanto costa (?:dormire|mangiare|un volo|volare|una notte|vivere))\b/;
+/** «come posso arrivare da Ao Nang a Railay», «quanto dista…», «cosa vedere a Lisbona»: anche questo è il mondo (Gabriele, 31/12/2026). */
+const ON_THE_ROAD = new RegExp(
+  "^(?:(?:ciao|zefiro|scusa|e|ma|mi dici|dimmi|sai|vorrei sapere|mi sai dire|hi|hello|please|tell me|do you know) )*(?:" +
+    "come (?:(?:posso|si|si puo|possiamo|possono|devo|faccio (?:a|ad)|mi|ci|fare per|e possibile) )?(?:arriv|raggiung|andar|va |vado |vai |spost|muov)\\w* ?.*(?:\\b(?:a|ad|al|alla|all|allo|ai|agli|alle|in|da|dal|dalla|fino|verso)\\b.*\\w{3})" +
+    "|come (?:(?:posso|si|si puo|possiamo|devo) )?raggiung\\w+ \\w{3}" +
+    "|(?:quanto (?:dista|distano|e lontan[oa]|ci vuole|ci si mette|ci si impiega|tempo ci vuole)|quant e lontan[oa]|(?:che|qual e la) distanza|distanza) .*\\b(?:da|dal|dalla|dall|tra|fra)\\b" +
+    "|(?:cosa|che cosa|dove) (?:c e da )?(?:vedere|visitare|mangiare|fare|dormire|si mangia|si puo vedere|si puo fare) .*\\b(?:a|ad|al|alla|in|nel|nella|nei|vicino|intorno)\\b.*\\w{3}" +
+    "|(?:c e|ci sono|esiste|esistono) (?:un|una|dei|degli|delle)? ?(?:tren|bus|autobus|pullman|traghett|vol|barc|navett|metro|aliscaf)\\w* .*\\b(?:da|dal|dalla|per|tra|fra)\\b" +
+    "|(?:how (?:do|can|could|should) (?:i|you|we) (?:get|go|travel|reach)|how to (?:get|go|travel|reach)|what is the best way to (?:get|reach|travel)) .*\\w{3}" +
+    "|(?:how far (?:is|are)|how long does it take|what is the distance|distance) .*\\b(?:from|to|between)\\b" +
+    "|(?:what|where) to (?:see|do|visit|eat|stay) .*\\b(?:in|at|near|around)\\b.*\\w{3}" +
+    "|(?:is|are) there (?:a|an|any)? ?(?:train|bus|buses|ferry|ferries|flight|boat|shuttle)\\w* .*\\b(?:from|to|between)\\b)",
+);
+// parole del gestionale: con queste si parla del sito o dell'agenzia
+const OF_OURS = new Set(
+  ("cliente clienti fornitore fornitori viaggio viaggi pratica pratiche preventivo preventivi fattura fatture pagina pagine sezione menu sito gestionale schermata impostazioni archivio elenco lista scheda account profilo pulsante calendario agenda bacheca itinerario itinerari " +
+    "grand route zefiro partner squadra team collega colleghi oggi domani " +
+    "client clients supplier suppliers trip trips quote quotes invoice invoices page pages section site settings archive list button calendar account profile itinerary itineraries today tomorrow").split(" "),
+);
 const words = (text: string) => norm(text).split(" ").filter(Boolean);
 
 // Verbi e parole di cornice: non fanno parte del nome da cercare
@@ -412,11 +433,15 @@ function fileAsk(tokens: string[], base: (drop: (t: string) => boolean) => strin
   return { kind: "excel", list };
 }
 
+const SEARCHES = /^(?:(?:zefiro|mostrami|mostra|fammi vedere|fammi rivedere|vedi|apri|dammi|dove trovo|show me|show|open|see) )*(?:(?:le|la|lo|il|the|my|mie|mia|mio|tutte) )*(?:cronologia(?: (?:delle )?ricerche)?|storico (?:delle )?ricerche|ultime ricerche|ricerche(?: (?:recenti|fatte|passate|precedenti|salvate|vecchie))?(?: (?:su|in) internet| online)?|ricerche che ho fatto|search history|(?:recent |past |previous |old |saved )?(?:internet |online |web )?searches)$/;
+
 /** Il cuore: da una frase scritta a un'intenzione. I modi di dire (zefiroPhrases.ts) diventano prima una frase nota. */
 export function parseCommand(text: string): Intent {
   // «cerca su internet …»: detto chiaramente, viene prima di tutto
   const web = explicitWebAsk(text);
   if (web) return { kind: "web", question: web, sure: true };
+  if (SEARCHES.test(norm(text))) return { kind: "searches" };
+  if (!parseMail(text) && ON_THE_ROAD.test(norm(text)) && !words(text).slice(1).some((w) => OF_OURS.has(w))) return { kind: "web", question: text.trim().slice(0, 300), sure: false };
   const known = parseMail(text) || ABOUT_WORLD.test(norm(text)) ? null : rephrase(norm(text));
   return parsePlain(known ?? text);
 }

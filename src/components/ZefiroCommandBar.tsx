@@ -10,19 +10,23 @@ import { fill } from "@/lib/i18n/texts";
 import { HabitChips, ZefiroLesson } from "./ZefiroLesson";
 import ZefiroResult from "./ZefiroResult";
 import { ZCMD_TEXTS } from "./zefiroCommand.texts";
-import { readLearned, tellOutcome } from "./zefiroLearning";
+import RecentSearches from "./RecentSearches";
+import { readLearned, refreshLearning, tellOutcome } from "./zefiroLearning";
 
 const TRIP_ID = /\/dashboard\/trips\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i;
 
 // La barra di Zefiro: si scrive cosa si vuole fare e ci porta lì o risponde. Nessuna AI: costo zero.
 export default function ZefiroCommandBar({
   pathname,
+  visible,
   onGo,
   onActiveChange,
   inputRef,
   onAskHow,
 }: {
   pathname: string;
+  /** la finestra si nasconde senza chiudersi, così la risposta resta: a ogni riapertura si rilegge ciò che Zefiro ha imparato */
+  visible: boolean;
   onGo: (href: string) => void;
   onActiveChange: (active: boolean) => void;
   inputRef: React.RefObject<HTMLInputElement | null>;
@@ -47,6 +51,10 @@ export default function ZefiroCommandBar({
     },
     [],
   );
+
+  useEffect(() => {
+    if (visible) refreshLearning();
+  }, [visible]);
 
   const active = text.trim().length > 0 || result !== null || pending || opening !== null;
   useEffect(() => {
@@ -141,6 +149,7 @@ export default function ZefiroCommandBar({
 
       {!active && <p className="mt-1.5 px-1 text-[11px] leading-snug text-slate-500">{t("examples")}</p>}
       {!active && <HabitChips onAsk={(say) => { setText(say); submit(say); }} />}
+      {!active && visible && <RecentSearches onPick={(q) => { setText(q); setResult({ kind: "web", q }); }} />}
 
       <div aria-live="polite" className="mt-2 space-y-2 empty:hidden">
         {pending && (

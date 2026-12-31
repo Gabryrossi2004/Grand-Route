@@ -109,7 +109,7 @@ export default function ZefiroWeb({ result, onChange }: { result: Extract<Comman
           </ul>
         </section>
       )}
-      {found.answer && <p className="rounded-xl bg-gr-cream px-3 py-2.5 text-sm leading-relaxed text-slate-800">{found.answer}</p>}
+      {found.answer && <p className="whitespace-pre-line rounded-xl bg-gr-cream px-3 py-2.5 text-sm leading-relaxed text-slate-800">{found.answer}</p>}
       <ol className="grid gap-2.5 @lg:grid-cols-2">
         {found.items.map((item) => (
           <li key={item.name} className="overflow-hidden rounded-xl border border-gr-line bg-white">

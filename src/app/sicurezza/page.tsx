@@ -8,6 +8,7 @@ import { MFA_PATH, needsSecondStep } from "@/lib/mfa";
 import { isTradeKind } from "@/lib/network/kinds";
 import MfaManager from "./MfaManager";
 import DeleteAccount from "./DeleteAccount";
+import LoginEmail from "./LoginEmail";
 import { getMyAccountDeletion } from "@/lib/actions/account";
 import { I18nProvider } from "@/components/I18nProvider";
 import { AUTH_TEXTS } from "@/components/auth.texts";
@@ -36,12 +37,20 @@ export default async function SecurityPage({ searchParams }: { searchParams: Pro
   const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel(sess.session?.access_token);
   if (needsSecondStep(aal)) redirect(`${MFA_PATH}?porta=${isPro ? "pro" : "client"}&next=${encodeURIComponent("/sicurezza")}`);
 
-  const { data: factors } = await supabase.auth.mfa.listFactors();
+  // l'utente si chiede a Supabase: l'email nel token può essere ancora quella di prima di un cambio
+  const [{ data: factors }, { data: fresh }, { data: profile }] = await Promise.all([
+    supabase.auth.mfa.listFactors(),
+    supabase.auth.getUser(),
+    supabase.from("profiles").select("is_professional, is_traveler").eq("id", claims.sub).maybeSingle(),
+  ]);
+  // gli account più vecchi non hanno il tipo di attività nell'account, ma nel profilo sono professionisti
+  const worksHere = isPro || Boolean(profile?.is_professional && !profile.is_traveler);
+  const email = fresh.user?.email ?? "";
   const list = (factors?.totp ?? []).map((f) => ({ id: f.id, name: f.friendly_name ?? t("device"), createdAt: f.created_at }));
 
   // dove tornare
-  const home = meta.account_kind === "traveler" ? "/viaggiatore" : isPro ? (isTradeKind(meta.business_kind) ? "/dashboard" : "/rete/home") : "/client";
-  const signInUrl = isPro ? PRO_LOGIN : CLIENT_LOGIN;
+  const home = meta.account_kind === "traveler" ? "/viaggiatore" : isPro ? (isTradeKind(meta.business_kind) ? "/dashboard" : "/rete/home") : worksHere ? "/dashboard" : "/client";
+  const signInUrl = worksHere ? PRO_LOGIN : CLIENT_LOGIN;
   const deletion = await getMyAccountDeletion();
 
   return (
@@ -72,6 +81,12 @@ export default async function SecurityPage({ searchParams }: { searchParams: Pro
             <MfaManager initial={list} home={home} signInUrl={signInUrl} forced={Boolean(obbligatoria)} next={next} />
           </div>
         </div>
+        {email && !obbligatoria && (
+          <section id="email" className="mt-6 scroll-mt-6 rounded-2xl border border-gr-line bg-white p-6 shadow-sm sm:p-8" aria-labelledby="email-titolo">
+            <h2 id="email-titolo" className="mb-4 font-[family-name:var(--font-display)] text-xl font-medium text-gr-primary">{t("e_title")}</h2>
+            <LoginEmail key={email} email={email} waiting={fresh.user?.new_email || null} stale={claims.email !== email} isPro={worksHere} />
+          </section>
+        )}
         {deletion && (
           <section id="elimina" className="mt-6 scroll-mt-6 rounded-2xl border border-gr-line bg-white p-6 shadow-sm sm:p-8" aria-labelledby="elimina-titolo">
             <h2 id="elimina-titolo" className="font-[family-name:var(--font-display)] text-xl font-medium text-gr-primary">{t("deleteTitle")}</h2>
