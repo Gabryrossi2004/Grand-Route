@@ -25,6 +25,7 @@ test.describe("domande del mestiere", () => {
 
     await chiedi("dove li mando a febbraio al caldo?");
     await expect(page.getByText("tre proposte che a febbraio", { exact: false })).toBeVisible();
+    await expect(page.getByText("clima mite tutto l'anno", { exact: false })).toBeVisible();
     if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/mestiere-mete.png` });
 
     await chiedi("cosa vuol dire allotment");

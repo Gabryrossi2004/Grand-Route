@@ -83,6 +83,8 @@ const barcelona = say("4 persone, 5 notti a Barcellona a giugno, circa 2000 euro
 ok("Barcellona: 4 persone, niente giro di Madrid come base", barcelona?.text.includes("4 persone") && !barcelona.text.includes("Madrid"), barcelona?.text);
 const passport = say("passaporto scade tra 4 mesi, può andare in Thailandia?");
 ok("passaporto: nessun giudizio", passport && !/\b(?:può partire|non può partire|è valido|non è valido|basta così)\b/i.test(passport.text), passport?.text);
+const warm = say("dove li mando a febbraio al caldo?");
+ok("febbraio al caldo: niente montagna", /Canarie/.test(warm?.text ?? "") && !/Merano|neve/.test(warm?.text ?? ""), warm?.text);
 ok("Kenya o Tanzania: tutte e due", /Kenya[\s\S]+Tanzania/.test(say("Kenya o Tanzania per il safari")?.text ?? ""));
 
 console.log(bad ? `${bad} errori su ${done}` : `Domande del mestiere: ${done} controlli a posto.`);

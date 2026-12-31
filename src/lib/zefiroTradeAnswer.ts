@@ -15,7 +15,7 @@ import type { ListRow } from "@/lib/zefiroTypes";
 export type TradeReply = { text: string; more?: string; copy?: string; rows?: ListRow[] };
 
 const PAGE: Record<TradePage, ListRow> = {
-  nuovo: { label: "Apri Nuovo viaggio: c'è «Parti da una richiesta»", href: "/dashboard/trips/new" },
+  nuovo: { label: "Apri Nuovo viaggio", href: "/dashboard/trips/new" },
   preventivi: { label: "Apri i Preventivi", href: "/dashboard/preventivi" },
   rapidi: { label: "Apri il Preventivo rapido", href: "/dashboard/preventivi/rapidi" },
   home: { label: "Apri la Home", href: "/dashboard" },
@@ -146,17 +146,23 @@ function monthVerdict(place: Place, month: number): string | null {
 
 // ——— Dove li mando: dalle mete scelte da noi, con il periodo letto dalle schede ———
 const THEMES: [Theme, RegExp][] = [
-  ["mare", /\b(?:mare|spiagg\w*|isol[ae]|bagni)\b/], ["terme", /\b(?:term[ei]|spa|benessere)\b/], ["shopping", /\bshopping\b/], ["animali", /\b(?:animal\w*|zoo|safari)\b/], ["architettura", /\b(?:architettura|palazzi|castelli)\b/],
+  ["mare", /\b(?:mare|spiagg\w*|isol[ae]|bagni|al caldo|fa caldo|al sole|c e il sole)\b/], ["terme", /\b(?:term[ei]|spa|benessere)\b/], ["shopping", /\bshopping\b/], ["animali", /\b(?:animal\w*|zoo|safari)\b/], ["architettura", /\b(?:architettura|palazzi|castelli)\b/],
   ["musei", /\b(?:muse[oi]|arte|mostr[ae])\b/], ["cibo", /\b(?:cibo|cucina|mangiare|gastronomi\w*)\b/], ["vino", /\b(?:vino|cantine)\b/], ["mercati", /\bmercat\w*\b/], ["neve", /\b(?:neve|sci|sciare|mercatini)\b/], ["montagna", /\bmontagna\b/],
   ["cammino", /\b(?:trekking|cammin\w*|sentieri)\b/], ["natura", /\bnatura\b/], ["romantico", /\b(?:romantic\w*|luna di miele|san valentino)\b/], ["citta", /\bcitta\b/],
 ];
 const YOUNG = /\b(?:bambin\w*|bimb\w*|neonat\w*|figli piccoli)\b/;
 const HAUL: Record<Meta["h"], string> = { b: "viaggio breve", m: "medio raggio", l: "lungo raggio" };
 
+// «al fresco» d'estate: solo dove è fresco davvero
+const COOL = new Set(["NO", "IS", "GB", "IE", "FI", "SE", "DK", "EE", "LV", "LT", "CH", "AT", "SI"]);
+const FRESH = /\b(?:al fresco|fa fresco|senza caldo)\b/;
+const howMany = (n: number) => (n === 1 ? "una proposta" : n === 2 ? "due proposte" : "tre proposte");
+
 function choose(said: string, options: { short?: boolean; cheap?: boolean }): { m: Meta; season: string | null; note: string }[] {
   const month = monthIn(said);
   const themes = THEMES.filter(([, re]) => re.test(said)).map(([t]) => t);
   const kids = YOUNG.test(said);
+  const fresh = FRESH.test(said);
   const near = options.short || /\b(?:non ha mai volato lontano|voli brevi|no voli lunghi|poche ore)\b/.test(said);
   const list = METE.map((m) => {
     const area = areaOf(m.c, m.a);
@@ -165,7 +171,7 @@ function choose(said: string, options: { short?: boolean; cheap?: boolean }): { 
     const score = (season ? RANK[season] * 3 : 0) + (themes.length ? (themes.length - hit) * 4 : 0) + (kids && !m.t.includes("bimbi") ? 2 : 0) + (near && m.h !== "b" ? (m.h === "l" ? 20 : options.short ? 9 : 3) : m.h === "b" ? 0 : 0.5) + (options.cheap ? (m.cheap ? 0 : 3) + (m.h === "l" ? 6 : 0) : 0);
     return { m, season, note: area?.seasonNote ?? "", hit, score };
   })
-    .filter((x) => (!x.season || x.season === "O" || x.season === "B") && (!themes.length || x.hit > 0))
+    .filter((x) => (!x.season || x.season === "O" || x.season === "B") && (!themes.length || x.hit > 0) && (!fresh || COOL.has(x.m.c)))
     .sort((a, b) => a.score - b.score);
   // tre proposte diverse tra loro: mai due dello stesso paese; quando la distanza è libera, al massimo due dello stesso raggio
   const out: typeof list = [];
@@ -316,9 +322,9 @@ function composed(id: ComposedId, said: string, text: string, place: Place | nul
     case "dove_mando": {
       const list = choose(said, {});
       if (!list.length) return null;
-      const warm = /\bmare\b/.test(said) && month !== null && [10, 11, 0, 1, 2].includes(month);
+      const warm = /\b(?:mare|caldo|sole)\b/.test(said) && month !== null && [10, 11, 0, 1, 2].includes(month);
       return {
-        text: [`Ecco tre proposte${month !== null ? ` che${inMonth(month)} hanno senso` : ""}:`, list.map((x) => lineOf(x, true)).join("\n"), warm ? "Attenzione: d'inverno il mare davvero caldo vuol dire volo lungo. Vicino a casa c'è il clima mite, non sempre il bagno." : null, "Per scegliere mi serve una cosa: quanti giorni hanno, e quanto volo reggono?"].filter(Boolean).join("\n\n"),
+        text: [`Ecco ${howMany(list.length)}${month !== null ? ` che${inMonth(month)} ${list.length === 1 ? "ha" : "hanno"} senso` : ""}:`, list.map((x) => lineOf(x, true)).join("\n"), warm ? "Attenzione: d'inverno il mare davvero caldo vuol dire volo lungo. Vicino a casa c'è il clima mite, non sempre il bagno." : null, "Per scegliere mi serve una cosa: quanti giorni hanno, e quanto volo reggono?"].filter(Boolean).join("\n\n"),
         more: [notesOf(list), bullets("Proponine due al cliente, non tre: decide prima.\nControlla i voli dalla sua città: scrivimi «voli da … a …».\nDocumenti e avvisi della Farnesina vanno verificati prima di mandare la proposta.")].filter(Boolean).join("\n\n"),
         rows: [PAGE.nuovo],
       };
@@ -336,7 +342,7 @@ function composed(id: ComposedId, said: string, text: string, place: Place | nul
       const list = choose(said, { short: true });
       if (!list.length) return null;
       return {
-        text: [`Tre idee per un weekend lungo${inMonth(month)}:`, list.map((x) => lineOf(x, false)).join("\n"), "Conta le ore porta a porta, non il solo volo: sopra le 5 il weekend si accorcia di mezza giornata."].join("\n\n"),
+        text: [`${list.length === 3 ? "Tre idee" : list.length === 2 ? "Due idee" : "Un'idea"} per un weekend lungo${inMonth(month)}:`, list.map((x) => lineOf(x, false)).join("\n"), "Conta le ore porta a porta, non il solo volo: sopra le 5 il weekend si accorcia di mezza giornata."].join("\n\n"),
         more: [bullets("Un hotel solo, centrale, prenotato per tutte le notti.\nArrivo entro il primo pomeriggio e rientro dopo le 17, se gli orari lo permettono.\nDue cose prenotate in tutto, il resto a piedi.\nVoli diretti dalla sua città: verifica gli orari del periodo, cambiano con la stagione.\nCon chi non ha mai volato lontano: volo diretto e transfer già pronto all'arrivo."), notesOf(list)].filter(Boolean).join("\n\n"),
       };
     }
