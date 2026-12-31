@@ -154,7 +154,7 @@ const YOUNG = /\b(?:bambin\w*|bimb\w*|neonat\w*|figli piccoli)\b/;
 const HAUL: Record<Meta["h"], string> = { b: "viaggio breve", m: "medio raggio", l: "lungo raggio" };
 
 // «al fresco» d'estate: solo dove è fresco davvero
-const COOL = new Set(["NO", "IS", "GB", "IE", "FI", "SE", "DK", "EE", "LV", "LT", "CH", "AT", "SI"]);
+const COOL = new Set(["NO", "IS", "GB", "IE", "FI", "SE", "DK", "EE", "LV", "LT", "CH", "SI"]);
 const FRESH = /\b(?:al fresco|fa fresco|senza caldo)\b/;
 const howMany = (n: number) => (n === 1 ? "una proposta" : n === 2 ? "due proposte" : "tre proposte");
 
