@@ -527,6 +527,20 @@ export const sections: Section[] = [
         ),
       },
       {
+        id: "zefiro-voli",
+        title: "Flight advice: routes, alliances and baggage",
+        body: (
+          <>
+            Ask Zefiro “flights from Rome to Bangkok”, “which airline for the Maldives”, “can I combine ITA and Air France?”, “who is in
+            Star Alliance” or “Ryanair cabin bag”. It tells you who flies nonstop and which one-stop combinations exist, always with the
+            same airline or within the same alliance (Star Alliance, SkyTeam, oneworld), and says which one every time. For the
+            day&apos;s fares and times there is a ready-made Google Flights link. The list covers scheduled airlines&apos; flights out of
+            Europe from the main Italian airports; low-cost flights within Europe are not included. Routes and baggage show the date they
+            were last checked: before confirming, the ticket is what counts. Free, and without AI.
+          </>
+        ),
+      },
+      {
         id: "zefiro-internet",
         title: "Searching the internet with Zefiro",
         body: (
