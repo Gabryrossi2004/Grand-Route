@@ -8,6 +8,7 @@ import { areaHosts, areaHref } from "@/lib/areas";
 import { createClient, getCachedUser } from "@/lib/supabase/server";
 import { companyIdOf } from "@/lib/team";
 import { getProLang, getProTexts } from "@/lib/i18n/server";
+import { flightAnswer } from "@/lib/zefiroFlights";
 import { countryAnswer } from "@/lib/mappamondoAnswer";
 import { isKept } from "@/lib/webKept";
 import { decryptField } from "@/lib/encryption";
@@ -232,8 +233,14 @@ async function answerCommand(text: string, currentTripId: string | null): Promis
     const ctx: QueryCtx = { supabase, companyId, lang, locale, t, currentTripId };
     const self = aboutZefiro(norm(text), lang, "agency");
     if (self) return { kind: "answer", text: self };
-    const intent = parseCommand(text);
     const today = romeToday();
+    let intent = parseCommand(text);
+    if (intent.kind === "flight") {
+      // chi vola, scali, alleanze e bagagli: dai nostri elenchi, senza AI; se lì non c'è, si fa come sempre
+      const flight = flightAnswer(intent.question, lang, today);
+      if (flight) return { kind: "answer", ...flight };
+      intent = intent.or;
+    }
 
     switch (intent.kind) {
       case "query":

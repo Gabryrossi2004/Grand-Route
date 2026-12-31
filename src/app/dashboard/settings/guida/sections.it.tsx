@@ -542,6 +542,20 @@ export const sections: Section[] = [
         ),
       },
       {
+        id: "zefiro-voli",
+        title: "Consigli sui voli: tratte, alleanze e bagagli",
+        body: (
+          <>
+            Chiedi a Zefiro «voli da Roma a Bangkok», «quale compagnia per le Maldive», «posso combinare ITA e Air France?», «chi fa
+            parte di Star Alliance» o «bagaglio a mano Ryanair». Ti dice chi vola senza scalo e quali combinazioni con uno scalo
+            esistono, sempre con la stessa compagnia o dentro la stessa alleanza (Star Alliance, SkyTeam, oneworld), e scrive ogni volta
+            qual è. Per i prezzi e gli orari del giorno c&apos;è il collegamento a Google Voli già compilato. L&apos;elenco copre i voli
+            fuori Europa delle compagnie di linea dai principali aeroporti italiani; dentro l&apos;Europa le low cost non ci sono. Le
+            tratte e i bagagli hanno la data dell&apos;ultimo controllo: prima di confermare fa fede il biglietto. È gratis e senza AI.
+          </>
+        ),
+      },
+      {
         id: "zefiro-internet",
         title: "Cercare su internet con Zefiro",
         body: (

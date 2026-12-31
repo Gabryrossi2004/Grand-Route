@@ -5,6 +5,7 @@
 //  · «telefono di Gabriele Rossi» / «email di …»    → un dato di un cliente o di un fornitore
 //  · il resto                                       → ricerca per nome tra viaggi, clienti e fornitori
 // Puro: gira sia nel browser (pagine, istantaneo) sia sul server (dati).
+import { flightAsk } from "@/lib/zefiroFlightAsk";
 import { parseMail, type MailAsk } from "./zefiroMail";
 import { explicitWebAsk } from "./webAsk";
 import { rephrase } from "./zefiroPhrases";
@@ -88,6 +89,8 @@ export type Intent =
   | { kind: "help"; question: string }
   /** domanda sul mondo: si cerca su internet. «sure»: l'ha chiesto apertamente */
   | { kind: "web"; question: string; sure: boolean }
+  /** consigli sui voli (zefiroFlights.ts); «or»: cosa si sarebbe capito altrimenti, se lì non c'è una risposta */
+  | { kind: "flight"; question: string; or: Intent }
   // «le mie ricerche»: la cronologia di quelle su internet
   | { kind: "searches" }
   | { kind: "ai"; question: string; search?: Extract<Intent, { kind: "search" }> }
@@ -441,6 +444,11 @@ export function parseCommand(text: string): Intent {
   const web = explicitWebAsk(text);
   if (web) return { kind: "web", question: web, sure: true };
   if (SEARCHES.test(norm(text))) return { kind: "searches" };
+  const mine = parseMine(text);
+  return mine.kind !== "mail" && mine.kind !== "empty" && flightAsk(norm(text)) ? { kind: "flight", question: text.trim().slice(0, 300), or: mine } : mine;
+}
+
+function parseMine(text: string): Intent {
   if (!parseMail(text) && ON_THE_ROAD.test(norm(text)) && !words(text).slice(1).some((w) => OF_OURS.has(w))) return { kind: "web", question: text.trim().slice(0, 300), sure: false };
   const known = parseMail(text) || ABOUT_WORLD.test(norm(text)) ? null : rephrase(norm(text));
   return parsePlain(known ?? text);

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Briefcase, Check, Copy, FileDown, Mail, Phone, Plane, Send, Sparkles, User } from "lucide-react";
+import { Briefcase, Check, Copy, ExternalLink, FileDown, Mail, Phone, Plane, Send, Sparkles, User } from "lucide-react";
 import { useI18n, useTexts } from "@/components/I18nProvider";
 import { confirmZefiroAction, type Choice, type CommandResult, type ListRow, type PersonCard } from "@/app/dashboard/zefiroCommandActions";
 import { parseCommand, type ContactField } from "@/lib/zefiroCommand";
@@ -138,7 +138,12 @@ function RowList({ rows, onGo }: { rows: ListRow[]; onGo: (href: string) => void
         const tone = row.tone === "alert" ? "border-l-2 border-l-red-400" : "";
         return (
           <li key={`${row.label}-${index}`} className={tone}>
-            {row.href ? (
+            {row.href?.startsWith("https://") ? (
+              <a href={row.href} target="_blank" rel="noopener noreferrer" className="flex w-full items-center gap-2 px-2.5 py-2 text-left hover:bg-gr-cream">
+                {body}
+                <ExternalLink size={13} className="shrink-0 text-gr-accent-strong" aria-hidden />
+              </a>
+            ) : row.href ? (
               <button type="button" onClick={() => onGo(row.href!)} className="flex w-full items-center gap-2 px-2.5 py-2 text-left hover:bg-gr-cream">
                 {body}
               </button>
