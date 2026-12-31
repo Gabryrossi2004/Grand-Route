@@ -9,6 +9,7 @@ import { createClient, getCachedUser } from "@/lib/supabase/server";
 import { companyIdOf } from "@/lib/team";
 import { getProLang, getProTexts } from "@/lib/i18n/server";
 import { flightAnswer } from "@/lib/zefiroFlights";
+import { tradeAnswer } from "@/lib/zefiroTradeAnswer";
 import { countryAnswer } from "@/lib/mappamondoAnswer";
 import { isKept } from "@/lib/webKept";
 import { decryptField } from "@/lib/encryption";
@@ -240,6 +241,18 @@ async function answerCommand(text: string, currentTripId: string | null): Promis
       const flight = flightAnswer(intent.question, lang, today);
       if (flight) return { kind: "answer", ...flight };
       intent = intent.or;
+    }
+    if (intent.kind === "trade") {
+      // le domande del mestiere: risposte scritte da noi più le schede dei paesi, senza AI (docs/ZEFIRO-MESTIERE.md)
+      const { or } = intent;
+      // con un viaggio aperto «controlla se regge» o «traducilo» parlano di quello
+      if (lang === "it" && !(or.kind === "tripTool" && currentTripId)) {
+        // una risposta approvata da lui viene prima
+        if ((or.kind === "web" || or.kind === "ai") && (await isKept(supabase, companyId, intent.question, lang))) return { kind: "web", q: intent.question.slice(0, 300) };
+        const trade = tradeAnswer(intent.id, intent.question, today);
+        if (trade) return { kind: "answer", ...trade, askWeb: true };
+      }
+      intent = or;
     }
 
     switch (intent.kind) {

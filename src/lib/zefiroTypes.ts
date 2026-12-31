@@ -23,7 +23,8 @@ export type CommandResult =
   // elenco di risultati (viaggi in partenza, scadenze, servizi…)
   | { kind: "list"; title: string; rows: ListRow[]; more?: number; empty?: string }
   // risposta in una frase (e magari qualche riga di appoggio); ai = scritta dall'AI; askWeb = non lo sa: si può provare su internet
-  | { kind: "answer"; text: string; rows?: ListRow[]; ai?: boolean; href?: string; askWeb?: boolean }
+  // more = il resto, dietro «Approfondisci»; copy = un testo pronto da copiare e mandare
+  | { kind: "answer"; text: string; rows?: ListRow[]; ai?: boolean; href?: string; askWeb?: boolean; more?: string; copy?: string }
   // un'azione che modifica i dati: si esegue solo dopo il consenso
   | { kind: "confirm"; payload: ConfirmPayload; title: string; lines: string[]; confirmLabel: string }
   | { kind: "done"; text: string; href?: string }

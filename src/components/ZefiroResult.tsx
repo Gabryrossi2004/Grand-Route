@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Briefcase, Check, Copy, ExternalLink, FileDown, Mail, Phone, Plane, Send, Sparkles, User } from "lucide-react";
+import { Briefcase, Check, ChevronDown, Copy, ExternalLink, FileDown, Mail, Phone, Plane, Send, Sparkles, User } from "lucide-react";
 import { useI18n, useTexts } from "@/components/I18nProvider";
 import { confirmZefiroAction, type Choice, type CommandResult, type ListRow, type PersonCard } from "@/app/dashboard/zefiroCommandActions";
 import { parseCommand, type ContactField } from "@/lib/zefiroCommand";
@@ -349,6 +349,24 @@ export default function ZefiroResult({
             </div>
           )}
           <p className="whitespace-pre-line rounded-xl bg-gr-cream px-3 py-2.5 text-sm leading-relaxed text-slate-800">{result.text}</p>
+          {result.copy && (
+            <div className="rounded-xl border border-gr-line bg-white p-3">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs font-semibold text-gr-primary">{t("copyTitle")}</p>
+                <CopyButton value={result.copy} />
+              </div>
+              <p className="mt-2 max-h-64 overflow-y-auto whitespace-pre-line text-sm leading-relaxed text-slate-700">{result.copy}</p>
+              {result.copy.includes("[") && <p className="mt-2 text-xs text-slate-500">{t("copyBrackets")}</p>}
+            </div>
+          )}
+          {result.more && (
+            <details className="group rounded-xl border border-gr-line bg-white">
+              <summary className="flex cursor-pointer list-none items-center gap-1.5 rounded-xl px-3 py-2.5 text-sm font-medium text-gr-accent-strong [&::-webkit-details-marker]:hidden">
+                <ChevronDown size={14} className="transition-transform group-open:rotate-180" aria-hidden /> {t("goDeeper")}
+              </summary>
+              <p className="whitespace-pre-line px-3 pb-3 text-sm leading-relaxed text-slate-800">{result.more}</p>
+            </details>
+          )}
           {result.rows && result.rows.length > 0 && <RowList rows={result.rows} onGo={onGo} />}
           {result.askWeb && <div className="px-1">{tryWeb}</div>}
           {result.href && (

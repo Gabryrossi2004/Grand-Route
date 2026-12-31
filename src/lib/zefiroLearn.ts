@@ -100,7 +100,7 @@ export function missed(result: CommandResult): "yes" | "ai" | null {
 /** Da proporre dopo una frase non capita. Senza un nome in comune le due frasi possono non c'entrare niente: allora serve un comando preciso. */
 export function lessonFrom(failed: { text: string; ai: boolean }, meant: string): Phrase | null {
   const kind = parseCommand(meant).kind;
-  if (["empty", "help", "ai", "web", "mail", "newTripAi"].includes(kind)) return null;
+  if (["empty", "help", "ai", "web", "mail", "newTripAi", "trade"].includes(kind)) return null;
   const phrase = learnPhrase(failed.text, meant);
   if (!phrase || phrase.when.includes(SLOT)) return phrase;
   return !failed.ai && ["page", "query", "excel"].includes(kind) ? phrase : null;
