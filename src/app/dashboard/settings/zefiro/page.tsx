@@ -4,6 +4,10 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import AskMappamondo from "@/components/AskMappamondo";
 import { loadArchive } from "@/lib/actions/zefiroArchive";
+import { companyIdOf } from "@/lib/team";
+import { createClient, getCachedUser } from "@/lib/supabase/server";
+import { listKept } from "@/lib/webKept";
+import KeptAnswers from "./KeptAnswers";
 import ZefiroArchiveEditor from "./ZefiroArchiveEditor";
 
 export async function generateMetadata() {
@@ -14,7 +18,8 @@ export async function generateMetadata() {
 const SOURCES = ["viaggio", "paese", "faq", "memoria", "mappamondo"] as const;
 
 export default async function ZefiroArchivePage() {
-  const data = await loadArchive();
+  const user = await getCachedUser();
+  const [data, kept] = await Promise.all([loadArchive(), user ? companyIdOf(user.id).then(async (owner) => listKept(await createClient(), owner)) : []]);
   const { t } = await getProTexts(ARCHIVE_TEXTS);
   const total = data.month.free + data.month.ai;
   const pct = total ? Math.round((data.month.free / total) * 100) : 0;
@@ -62,6 +67,7 @@ export default async function ZefiroArchivePage() {
         <AskMappamondo />
       </div>
 
+      <KeptAnswers list={kept} />
       <ZefiroArchiveEditor ready={data.ready} faqs={data.faqs} memory={data.memory} />
     </div>
   );

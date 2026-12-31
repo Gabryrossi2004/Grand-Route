@@ -38,8 +38,10 @@ export function costInEuro(usage: AiUsageTokens, model: PricedModel = "sonnet"):
   const cached = usage.cache_read_input_tokens ?? 0;
   const written = usage.cache_creation_input_tokens ?? 0; // scrittura in cache: 1,25 volte l'ingresso
   const searches = usage.server_tool_use?.web_search_requests ?? 0;
+  // Haiku 5.5: oltre 100.000 token la richiesta costa 5 volte tanto
+  const long = model === "haiku" && input + cached + written > 100_000 ? 5 : 1;
   const dollars =
-    (input * price.input + written * price.input * 1.25 + output * price.output + cached * price.cacheRead) / 1_000_000 +
+    ((input * price.input + written * price.input * 1.25 + output * price.output + cached * price.cacheRead) * long) / 1_000_000 +
     searches * USD_PER_WEB_SEARCH;
   return dollars * USD_TO_EUR;
 }

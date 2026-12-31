@@ -150,7 +150,9 @@ export default function PrivacyEn() {
             “What would you like to do?” bar (the answers marked with a star), clients’ and suppliers’ names, phone numbers and email addresses and the trip data
             needed for the answer may also be sent; tax codes, documents, dates of birth and addresses are never sent. If it is asked to search the
             internet, only the question as written is sent; the question stays in the history of the person who asked it, visible only to them, for
-            30 days or until they delete it.
+            30 days or until they delete it. An approved answer stays, with its question and any corrections, in the agency’s memory until
+            the agency removes it; when it is asked for again after more than 30 days, the question and the answer may be sent again to check that it
+            still holds.
           </li>
           <li>
             <strong>OpenStreetMap (Overpass)</strong> — search for nearby places (pharmacies, cash machines, restaurants) when the client asks Zefiro for them. It

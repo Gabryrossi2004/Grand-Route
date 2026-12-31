@@ -536,7 +536,10 @@ export const sections: Section[] = [
             rated 8 or more on Booking. <strong>Keep in archive</strong> saves the hotel: next time Zefiro suggests it first, including
             when you ask for accommodation inside a trip. Each new search uses AI (see the cost in Settings); the same question is free
             for 30 days. Find them again in <strong>Your internet searches</strong>, below Zefiro’s bar, or by typing “my searches”: only
-            you can see them, and you can delete them. Always check prices and availability, and use the photos only to choose: they belong to the websites they come
+            you can see them, and you can delete them. If the answer is right press <strong>It’s right, remember it</strong>, or <strong>Correct</strong> to fix it
+            first: Zefiro remembers it for good and gives it to your whole agency for free. If someone asks for it after 30 days, Zefiro
+            checks it on the internet again (this uses AI, at most once a month); if something has changed it shows you the new version and
+            you choose. You’ll find them all in Settings → Zefiro’s archive. Always check prices and availability, and use the photos only to choose: they belong to the websites they come
             from.
           </>
         ),

@@ -182,7 +182,9 @@ export default function PrivacyIt() {
             email dei clienti e dei fornitori e i dati dei viaggi necessari alla risposta; codice fiscale,
             documenti, date di nascita e indirizzi non vengono mai inviati. Se gli si chiede di cercare su internet, viene
             inviata solo la domanda scritta; la domanda resta nella cronologia di chi l&apos;ha fatta, che la vede solo lui o lei, per 30
-            giorni o finché non la cancella.
+            giorni o finché non la cancella. Una risposta approvata resta, con la sua domanda e le eventuali correzioni, nella memoria
+            dell&apos;agenzia finché non la toglie; quando viene richiesta dopo più di 30 giorni, domanda e risposta possono essere inviate di
+            nuovo per controllare che sia ancora valida.
           </li>
           <li>
             <strong>OpenStreetMap (Overpass)</strong> — ricerca di luoghi vicini (farmacie, bancomat, ristoranti)

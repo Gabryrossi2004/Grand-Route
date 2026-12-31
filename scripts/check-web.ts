@@ -3,7 +3,8 @@ import { aboutZefiro } from "../src/lib/zefiroIdentity";
 import { readdirSync, readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
-import { askKey, checkItems, explicitWebAsk, howMany, inQuestion, isAbout, previewPhoto, urlKey, wantsHotels, type WebSource } from "../src/lib/webAsk";
+import { costInEuro } from "../src/lib/aiPricing";
+import { askKey, checkItems, explicitWebAsk, howMany, inQuestion, isAbout, nearAsk, previewPhoto, urlKey, wantsHotels, type WebSource } from "../src/lib/webAsk";
 import { norm, parseCommand } from "../src/lib/zefiroCommand";
 import { isPublicAddress, isPublicUrl, safeFetch } from "../src/lib/safeFetch";
 
@@ -40,6 +41,13 @@ same("ma non come è scritta", askKey("come posso arrivare da Napoli a Capri?", 
 for (const said of ["chi sono i migliori clienti", "il viaggio più economico", "fornitori economici a Roma", "viaggio di Rossi", "preventivi aperti"]) same(`«${said}» resta nel gestionale`, parseCommand(said).kind === "web", false);
 
 // — la stessa domanda scritta in modi diversi
+const near = (a: string, b: string) => nearAsk(askKey(a, "it"), askKey(b, "it"));
+same("simile: scritta male", near("come posso arrivare da Ao nang a railay bech ?", "come arrivare da Ao Nang a Railay Beach"), true);
+same("simile: una parola in più", near("come si va da Ao Nang a Railay", "come arrivare da Ao Nang a Railay Beach"), true);
+for (const [a, b] of [["come arrivare da Napoli a Capri", "come arrivare da Capri a Napoli"], ["come arrivare a Capri da Napoli", "come arrivare a Capri da Sorrento"], ["cosa vedere a Lisbona", "dove mangiare a Lisbona"], ["cosa vedere a Lisbona", "cosa vedere a Porto"]]) same(`non simile: «${a}» e «${b}»`, near(a, b), false);
+same("stessa domanda, altre parole", askKey("come si va da Ao Nang a Railay", "it"), askKey("come posso arrivare da Ao Nang a Railay?", "it"));
+same("i giorni contano", askKey("cosa fare a Bangkok in 3 giorni", "it") === askKey("cosa fare a Bangkok in 5 giorni", "it"), false);
+same("Haiku lungo costa 5 volte", Math.round(costInEuro({ input_tokens: 200_000 }, "haiku") / costInEuro({ input_tokens: 100_000 }, "haiku")), 10);
 const base = askKey("i 5 migliori hotel 5 stelle a Sukumvit in Thailandia", "it");
 for (const said of ["migliori 5 hotel a 5 stelle Sukumvit Thailandia", "alberghi 5 stelle a Sukumvit, Thailandia", "dammi i 5 migliori hotel a Sukumvit (Thailandia) 5 stelle"]) same(`uguale: «${said}»`, askKey(said, "it"), base);
 for (const said of ["i 5 migliori hotel 4 stelle a Sukumvit in Thailandia", "i 10 migliori hotel 5 stelle a Sukumvit in Thailandia", "i 5 migliori hotel 5 stelle a Silom in Thailandia"]) same(`diversa: «${said}»`, askKey(said, "it") === base, false);
@@ -113,7 +121,7 @@ async function main() {
   process.env.ANTHROPIC_API_KEY = "finta";
   const quiet = console.error;
   console.error = () => {}; // fuori dal sito il costo non si può registrare: è atteso
-  const { searchWeb } = await import("../src/lib/webSearchAi");
+  const { searchWeb, checkWeb } = await import("../src/lib/webSearchAi");
   const message = (content: object[], stop = "end_turn") => ({ id: "m", type: "message", role: "assistant", model: "x", content, stop_reason: stop, stop_sequence: null, usage: { input_tokens: 1, output_tokens: 1 } });
   const results = { type: "web_search_tool_result", tool_use_id: "s", content: [{ type: "web_search_result", url: "https://www.hotelaurora.example/", title: "Hotel Aurora", encrypted_content: "x", page_age: null }] };
   const said = (o: object) => ({ type: "text", text: `Ecco:\n${JSON.stringify(o)}`, citations: null });
@@ -133,6 +141,18 @@ async function main() {
   same("senza fonte vera non si risponde", await searchWeb("orari", "it", "oggi"), null);
   answers.push(message([results, said({ hotels: false, place: "", answer: "Apre alle 9.", items: [], sources: ["https://hotelaurora.example"] })]));
   same("risposta con fonte", (await searchWeb("orari", "it", "oggi"))?.answer, "Apre alle 9.");
+  same("poche ricerche se non sono hotel", (asked.at(-1)!.tools[0] as { max_uses?: number }).max_uses, 3);
+  // — il ricontrollo di una risposta approvata
+  const old = { on: "2026-11-01", hotels: false, place: "", answer: "Barca ogni ora, 100 baht.", items: [], sources: [] };
+  const checked = (o: object) => message([results, said({ changed: false, what: "", answer: "", gone: [], sources: ["https://hotelaurora.example"], ...o })]);
+  answers.push(checked({}));
+  same("ricontrollata: uguale", (await checkWeb("barca per Railay", old, "it", "oggi"))?.same, true);
+  same("con il modello leggero e 2 ricerche", [(asked.at(-1) as unknown as { model: string }).model, (asked.at(-1)!.tools[0] as { max_uses?: number }).max_uses], ["claude-haiku-5-5", 2]);
+  answers.push(checked({ changed: true, what: "Il prezzo è salito.", answer: "Barca ogni ora, 150 baht." }));
+  const now = await checkWeb("barca per Railay", old, "it", "oggi");
+  same("ricontrollata: cambiata", [now?.same, now?.what, now?.answer], [false, "Il prezzo è salito.", "Barca ogni ora, 150 baht."]);
+  answers.push(checked({ changed: true, what: "Boh", answer: "", sources: [] }));
+  same("senza fonte non si dice che è cambiata", await checkWeb("barca per Railay", old, "it", "oggi"), null);
   console.error = quiet;
   server.close();
 

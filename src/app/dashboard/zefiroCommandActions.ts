@@ -9,6 +9,7 @@ import { createClient, getCachedUser } from "@/lib/supabase/server";
 import { companyIdOf } from "@/lib/team";
 import { getProLang, getProTexts } from "@/lib/i18n/server";
 import { countryAnswer } from "@/lib/mappamondoAnswer";
+import { isKept } from "@/lib/webKept";
 import { decryptField } from "@/lib/encryption";
 import { romeToday } from "@/lib/destinationInfo";
 import { countryNameIn, nameItOfCode } from "@/lib/geo/countryCodes";
@@ -352,15 +353,16 @@ async function answerCommand(text: string, currentTripId: string | null): Promis
 
       // ——— «come si fa…?»: prima le risposte già date dal team, poi il manuale con l'AI ———
       case "help": {
+        if (await isKept(supabase, companyId, intent.question, lang)) return { kind: "web", q: intent.question };
         const res = await askHelp({ question: intent.question, page: null, context: "zefiro-bar" });
         if (!res.ok) return { kind: "none", reason: "error" };
         if (res.answer) return { kind: "answer", text: res.answer, ai: res.source === "ai" };
         return { kind: "answer", text: t("helpForwarded"), askWeb: true };
       }
 
-      // ——— una domanda sul mondo: prima le schede dei paesi (gratis), poi internet ———
+      // ——— una domanda sul mondo: prima quelle approvate, poi le schede dei paesi (gratis), poi internet ———
       case "web": {
-        const guide = intent.sure ? null : countryAnswer(intent.question, lang);
+        const guide = intent.sure || (await isKept(supabase, companyId, intent.question, lang)) ? null : countryAnswer(intent.question, lang);
         return guide ? { kind: "answer", text: guide } : { kind: "web", q: intent.question };
       }
 
@@ -379,6 +381,7 @@ async function answerCommand(text: string, currentTripId: string | null): Promis
       default: {
         const result = await basic(intent, supabase, companyId, currentTripId);
         if (result.kind === "none" && result.reason !== "signedOut" && result.reason !== "error") {
+          if (await isKept(supabase, companyId, text, lang)) return { kind: "web", q: text.trim().slice(0, 300) };
           const guide = countryAnswer(text, await getProLang());
           if (guide) return { kind: "answer", text: guide };
         }
@@ -398,7 +401,8 @@ async function answerCommand(text: string, currentTripId: string | null): Promis
 }
 
 async function askAi(ctx: QueryCtx, question: string, today: string): Promise<CommandResult> {
-  // domande su un paese o un luogo: rispondono le schede, gratis
+  // una risposta già approvata (0123), poi le schede dei paesi: gratis
+  if (await isKept(ctx.supabase, ctx.companyId, question, await getProLang())) return { kind: "web", q: question.slice(0, 300) };
   const guide = countryAnswer(question, await getProLang());
   if (guide) return { kind: "answer", text: guide };
   const res = await askZefiroAgent(ctx, question, today);

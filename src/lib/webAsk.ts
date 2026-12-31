@@ -5,10 +5,16 @@ import { bookingHotelPageOrNull, officialSiteOrNull } from "./hotelNote";
 /** «score»: il voto già scritto («Booking 8,9 · Tripadvisor 4,5»). «page»: pagina che parla proprio di questo, da cui prendere la foto. */
 export type WebItem = { name: string; area: string; why: string; score: string; site: string | null; booking: string | null; page: string | null };
 export type WebSource = { title: string; url: string };
-/** «place»: sempre «Città, Paese» in italiano, come nell'archivio degli hotel. «on»: giorno della ricerca, AAAA-MM-GG. */
-export type WebFound = { on: string; hotels: boolean; place: string; answer: string; items: WebItem[]; sources: WebSource[] };
+/** «what»: cosa è cambiato, solo in una risposta ricontrollata. «place»: sempre «Città, Paese» in italiano, come nell'archivio degli hotel. «on»: giorno della ricerca, AAAA-MM-GG. */
+export type WebFound = { on: string; hotels: boolean; place: string; answer: string; items: WebItem[]; sources: WebSource[]; what?: string };
 /** Quello che arriva allo schermo: «photo» è un indirizzo firmato del nostro sito. */
-export type WebShown = Omit<WebFound, "items"> & { items: (Omit<WebItem, "page"> & { photo: string | null })[]; kept: { name: string; area: string; why: string; score: string; booking: string | null }[]; free: boolean };
+/** La versione nuova proposta dopo un ricontrollo: quella approvata resta finché l'agente non sceglie. */
+export type WebNews = { what: string; answer: string; names: string[]; sources: WebSource[] };
+/** «stale»: ha più di 30 giorni; «due»: ed è ora di ricontrollarla. «approved»: giorno in cui l'agenzia l'ha approvata; «lasting»: nella memoria comune senza scadenza. */
+export type WebShown = Omit<WebFound, "items"> & { approved?: string; lasting?: boolean; stale?: boolean; due?: boolean; news?: WebNews; items: (Omit<WebItem, "page"> & { photo: string | null })[]; kept: { name: string; area: string; why: string; score: string; booking: string | null }[]; free: boolean };
+
+/** Una risposta approvata dall'agenzia, nell'Archivio di Zefiro (0123). */
+export type WebKept = { key: string; lang: string; q: string; on: string; checked: string; edited: boolean; answer: string; names: string[] };
 
 /** Una domanda già fatta, nella cronologia di chi l'ha scritta. «on»: giorno della ricerca. */
 export type WebAsked = { key: string; q: string; on: string };
@@ -40,9 +46,13 @@ const DROP = new Set(
   ("a al allo alla ai agli alle all il lo la le i gli l un una uno di del dello della dei degli delle d dal dalla in nel nella nei nelle su sul sulla sui per con e ed o che chi cosa quale quali qual sono ci c mi me ne " +
     "the of to for in on at and or with an are is there me my some any what which " +
     "zefiro cerca cercami cercare trova trovami dimmi dammi mostrami elenca elencami consigliami consiglia consigli suggerisci suggeriscimi proponi proponimi vorrei voglio puoi potresti favore please search find show give tell recommend suggest list " +
-    "migliori migliore meglio top best piu belli bei bel belle buoni bravi good great lista elenco classifica dove vicino zona near around").split(" "),
+    "migliori migliore meglio top best piu belli bei bel belle buoni bravi good great lista elenco classifica dove vicino zona near around " +
+    "come posso possiamo puo si devo how do does can could should i you we").split(" "),
 );
-const SAME: Record<string, string> = { alberghi: "hotel", albergo: "hotel", hotels: "hotel", ristorante: "ristoranti", restaurant: "ristoranti", restaurants: "ristoranti", star: "stelle", stars: "stelle", stella: "stelle", lussuosi: "lusso", luxury: "lusso" };
+const GO = "arriva arrivo arrivi arrivano arriviamo andare andarci va vado vai andiamo raggiungere raggiungo raggiunge raggiungiamo get go reach arrive";
+const SAME: Record<string, string> = {
+  ...Object.fromEntries(GO.split(" ").map((w) => [w, "arrivare"])),
+   alberghi: "hotel", albergo: "hotel", hotels: "hotel", ristorante: "ristoranti", restaurant: "ristoranti", restaurants: "ristoranti", star: "stelle", stars: "stelle", stella: "stelle", lussuosi: "lusso", luxury: "lusso" };
 
 /** Quanti ne vuole: «i 5 migliori» → 5. Le stelle non contano. */
 export function howMany(text: string): number | null {
@@ -55,6 +65,8 @@ export function howMany(text: string): number | null {
 export function askKey(text: string, lang: string): string {
   const count = howMany(text) ?? 5;
   const bag = plain(text)
+    // «3 giorni» e «5 giorni» sono domande diverse
+    .replace(/(\d+)\s*(giorn|day|nott|night|or[ae]\b|hour|settiman|week|mes[ei]\b|month|person|people|bambin|child|ann[oi]\b|year|euro|km|minut)\w*/g, "$1$2")
     .replace(/(\d)\s*(?:stell\w+|stars?|\*+)/g, "$1stelle")
     .replace(/[^a-z0-9]+/g, " ")
     .split(" ")
@@ -64,6 +76,38 @@ export function askKey(text: string, lang: string): string {
   const bare = plain(text).replace(/[^a-z0-9]+/g, " ");
   const start = /\b(?:a|ad|al|alla|per|to) [a-z0-9]/.test(bare) ? /\b(?:da|dal|dalla|dall|from) ([a-z0-9]{2,})/.exec(bare)?.[1] : undefined;
   return [lang, count, ...[...new Set(bag)].sort(), ...(start && !DROP.has(start) && !/(?:are|ere|ire)$/.test(start) ? [`da:${start}`] : [])].join(" ");
+}
+
+/** Un errore di battitura: una lettera cambiata, tolta o aggiunta («bech» e «beach»). */
+function typo(a: string, b: string): boolean {
+  if (Math.min(a.length, b.length) < 4 || Math.abs(a.length - b.length) > 1 || /\d/.test(a + b)) return false;
+  let i = 0;
+  while (a[i] && a[i] === b[i]) i++;
+  const [x, y] = [a.slice(i), b.slice(i)];
+  return x.slice(1) === y.slice(1) || x === y.slice(1) || x.slice(1) === y;
+}
+/** Domande quasi uguali: una parola in più o scritta male. Mai la stessa risposta da sola («Bari» e «Bali»): si propone e sceglie l'agente. */
+export function nearAsk(one: string, two: string): boolean {
+  const [a, b] = [one.split(" "), two.split(" ")];
+  if (a[0] !== b[0]) return false; // lingua
+  const left = b.slice(2);
+  const alone: string[] = [];
+  let same = 0;
+  for (const w of a.slice(2)) {
+    const at = left.indexOf(w);
+    if (at < 0) alone.push(w);
+    else {
+      left.splice(at, 1);
+      same++;
+    }
+  }
+  const place = (w: string) => w.replace(/^da:/, "");
+  const more = alone.filter((w) => {
+    const at = left.findIndex((v) => typo(place(w), place(v)));
+    if (at >= 0) left.splice(at, 1);
+    return at < 0;
+  });
+  return same >= 2 && more.length + left.length <= 1;
 }
 
 // ——— Indirizzi: valgono solo quelli davvero comparsi nei risultati, perché il modello a volte li ricostruisce a memoria ———
