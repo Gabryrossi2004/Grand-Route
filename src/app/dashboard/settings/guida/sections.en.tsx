@@ -541,6 +541,20 @@ export const sections: Section[] = [
         ),
       },
       {
+        id: "zefiro-mestiere",
+        title: "Trade advice: clients, mishaps, trip ideas",
+        body: (
+          <>
+            Ask Zefiro the way you would ask a colleague: what to answer when a client says it is too expensive, what to do when a
+            suitcase has not arrived, where to send a couple in February. You get a short answer first, the rest is behind{" "}
+            <strong>Read more</strong> and, when a message to the client helps, there is also <strong>text ready to copy</strong> with
+            the parts to fill in between square brackets. If you name a country it adds climate, documents and tips from the country
+            sheets. It never makes up prices, availability or times, and visas, health and safety must always be checked at the source.
+            These answers are free and without AI. For now they are only available when the site is in Italian.
+          </>
+        ),
+      },
+      {
         id: "zefiro-internet",
         title: "Searching the internet with Zefiro",
         body: (

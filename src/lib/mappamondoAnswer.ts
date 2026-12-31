@@ -21,18 +21,31 @@ function index() {
     if (key.length >= 4 && !list.some((x) => x.key === key)) list.push({ key, hit });
   };
   const ALIASES: Record<string, string[]> = {
-    US: ["america", "usa", "stati uniti"],
+    US: ["america", "usa", "stati uniti", "chicago", "orlando"],
     GB: ["inghilterra", "scozia", "londra", "regno unito"],
     AE: ["dubai", "abu dhabi", "emirati"],
     NL: ["olanda"],
     CZ: ["praga", "repubblica ceca"],
-    KR: ["corea"],
+    // città che la libreria nomina solo di passaggio, o sotto il paese vicino (Barcellona è la porta di Andorra)
+    FR: ["nizza", "marsiglia", "lione", "bordeaux", "strasburgo", "disneyland paris", "nice", "marseille", "lyon", "strasbourg"],
+    DE: ["monaco di baviera", "colonia", "munich", "cologne"],
+    NO: ["lofoten"],
+    EG: ["sharm", "sharm el sheikh"],
+    KE: ["nairobi"],
+    CU: ["avana", "l avana", "havana"],
+    BR: ["san paolo", "sao paulo"],
+    VN: ["ho chi minh", "saigon"],
+    ID: ["lombok"],
+    IN: ["mumbai", "rajasthan", "kerala"],
+    MY: ["borneo"],
+    KR: ["corea", "seul"],
+    IT: ["palermo", "cagliari", "sicilia", "sardegna", "napoli", "torino", "bologna", "matera", "capri", "ischia", "verona", "lecce", "genova", "trieste", "naples", "turin", "genoa"],
     MV: ["maldive"],
     PF: ["polinesia", "tahiti", "bora bora"],
     TZ: ["zanzibar"],
-    ES: ["baleari", "canarie", "ibiza", "maiorca", "tenerife"],
+    ES: ["baleari", "canarie", "ibiza", "maiorca", "tenerife", "barcellona", "barcelona", "valencia"],
     PT: ["madeira", "azzorre"],
-    GR: ["santorini", "mykonos", "creta"],
+    GR: ["santorini", "mykonos", "creta", "rodi", "karpathos", "isola greca", "isole greche", "isolette greche", "rhodes", "greek islands"],
     MU: ["mauritius"],
     DO: ["santo domingo", "punta cana"],
   };
@@ -57,14 +70,31 @@ function index() {
   return list;
 }
 
-export function findPlace(question: string): Hit | null {
+// Nomi di posti che in italiano sono anche parole di tutti i giorni: «che pubblico oggi» non è San Marino, «si è fatto male» non è Malé
+const NEVER = new Set(["isola", "pubblico", "sole", "luna", "alta", "vino", "bianco", "vulcani", "templi", "atolli", "gorilla", "gorillas", "atolls", "temples", "mountains", "coast", "north", "east", "centre", "quarter", "bird", "volcanoes", "glacier", "delta", "gracias"]);
+const MAYBE = new Set(["riga", "noto", "page", "split", "como", "vulcano", "alba", "male", "salta", "cork"]);
+const PORTO = / (?:li|lo|la|le|ci|mi|cosa|che|persone|clienti|gruppo|quanto|me) porto /;
+/** È davvero il posto? Per i nomi dubbi serve la maiuscola dentro la frase, o «a riga», «per split». */
+function isReallyAPlace(key: string, question: string, q: string): boolean {
+  if (NEVER.has(key)) return false;
+  if (key === "porto") return !PORTO.test(q);
+  if (!MAYBE.has(key)) return true;
+  const capital = key.charAt(0).toUpperCase() + key.slice(1);
+  return new RegExp(`\\S\\s+${capital}(?!\\p{L})`, "u").test(question.normalize("NFD").replace(/[\u0300-\u036f]/g, "")) || new RegExp(` (?:a|ad|da|per|visitare) ${key} `).test(q) || q.trim() === key;
+}
+
+export function findPlace(question: string): (Hit & { key?: string }) | null {
   const words = (text: string) => ` ${text.replace(/'/g, " ")} `; // «l'India» contiene «India»
   const q = words(normalize(question));
-  const known = index().find(({ key }) => q.includes(words(key)));
-  const place = countryOfPlace(question);
+  const known = index().find(({ key }) => q.includes(words(key)) && isReallyAPlace(key, question, q));
+  const found = countryOfPlace(question);
+  const place = found && !isReallyAPlace(found.key, question, q) ? null : found;
   // vince il nome più lungo: «New York» non è lo York inglese
-  if (known && (!place || known.key.length >= place.key.length)) return known.hit;
-  if (place) return { code: place.code };
+  if (known && (!place || known.key.length >= place.key.length)) return { ...known.hit, key: known.key };
+  if (place) return { code: place.code, key: place.key };
+  // troppo corti per l'indice
+  const short = q.match(/ (hue|kos|goa|fes) /)?.[1];
+  if (short) return { code: { hue: "VN", kos: "GR", goa: "IN", fes: "MA" }[short]!, key: short };
   if (/\bU\.?S\.?A\b/.test(question)) return { code: "US" }; // solo maiuscolo: «si usa» è un'altra cosa
   return null;
 }

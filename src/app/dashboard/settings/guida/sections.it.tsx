@@ -556,6 +556,21 @@ export const sections: Section[] = [
         ),
       },
       {
+        id: "zefiro-mestiere",
+        title: "Consigli del mestiere: clienti, imprevisti, idee di viaggio",
+        body: (
+          <>
+            Chiedi a Zefiro come lo chiederesti a un collega: «dice che è caro, cosa rispondo», «valigia non arrivata, che fa?»,
+            «dove li mando a febbraio al caldo», «Giordania o Marocco a novembre», «cosa vuol dire allotment». Risponde in breve; il
+            resto è dietro <strong>Approfondisci</strong> e, quando serve un messaggio per il cliente, trovi anche il{" "}
+            <strong>testo pronto da copiare</strong>, da completare nelle parti tra parentesi quadre. Se nomini un paese aggiunge clima,
+            documenti e consigli delle schede. Non inventa prezzi, disponibilità o orari: visti, salute e sicurezza vanno sempre
+            verificati alla fonte. Se la risposta non basta, sotto c&apos;è il tasto per cercare su internet. Queste risposte sono
+            gratis, senza AI e per ora solo in italiano.
+          </>
+        ),
+      },
+      {
         id: "zefiro-internet",
         title: "Cercare su internet con Zefiro",
         body: (

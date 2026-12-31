@@ -9,6 +9,8 @@ import { flightAsk } from "@/lib/zefiroFlightAsk";
 import { parseMail, type MailAsk } from "./zefiroMail";
 import { explicitWebAsk } from "./webAsk";
 import { rephrase } from "./zefiroPhrases";
+import { spoken } from "./zefiroSpoken";
+import { tradeAsk, tradeGuess, type TradeId } from "./zefiroTrade";
 
 export type PageKey =
   | "home" | "trips" | "newTrip" | "ops" | "messages" | "mail" | "clients" | "newClient" | "suppliers" | "orders"
@@ -91,12 +93,16 @@ export type Intent =
   | { kind: "web"; question: string; sure: boolean }
   /** consigli sui voli (zefiroFlights.ts); «or»: cosa si sarebbe capito altrimenti, se lì non c'è una risposta */
   | { kind: "flight"; question: string; or: Intent }
+  // una domanda del mestiere («dice che è caro, cosa rispondo»): se manca la risposta si fa «or» (src/lib/zefiroTradeAnswer.ts)
+  | { kind: "trade"; id: TradeId; question: string; or: Intent }
   // «le mie ricerche»: la cronologia di quelle su internet
   | { kind: "searches" }
   | { kind: "ai"; question: string; search?: Extract<Intent, { kind: "search" }> }
   | { kind: "contact"; field: ContactField | "all" | null; who: string; hint: EntityHint }
   | { kind: "search"; query: string; hint: EntityHint; go: boolean; category?: string; latest?: boolean }
   | { kind: "empty" };
+
+const ADVICE = /\b(?:(?:che|cosa|come) (?:faccio|fanno|dico|scrivo|rispondo|propongo|vanno|consiglio|mi muovo|control|devono|possono|deve)|come (?:l|lo|la|li|gli|le) \w+|si puo|ce la fanno?|(?:basta|bastano|conviene|meglio)|consigli|sara pront[ao]|intollerant\w*|allergic\w*|celiac\w*|varicella|si e rott[oa]|non trova(?:no)? piu|rischios[oa]|non (?:e|sono) salit[oaei]|quando chiedo|non part(?:e|ono) piu|parole base)\b/;
 
 /** Minuscolo, senza accenti né punteggiatura: «Città» → «citta». */
 export function norm(text: string): string {
@@ -444,8 +450,20 @@ export function parseCommand(text: string): Intent {
   const web = explicitWebAsk(text);
   if (web) return { kind: "web", question: web, sure: true };
   if (SEARCHES.test(norm(text))) return { kind: "searches" };
-  const mine = parseMine(text);
-  return mine.kind !== "mail" && mine.kind !== "empty" && flightAsk(norm(text)) ? { kind: "flight", question: text.trim().slice(0, 300), or: mine } : mine;
+  if (parseMail(text)) return parseMine(text);
+  // senza saluti, fretta e abbreviazioni: «veloce: 2 pax 7 nt x Creta pls»
+  // «cosa vuol dire pax»: la parola va lasciata com'è
+  const said = tradeAsk(norm(text)) === "glossario" ? text.trim() : spoken(text);
+  const mine = parseMine(said);
+  if (mine.kind === "mail" || mine.kind === "empty") return mine;
+  // le pagine del sito vengono prima
+  const lost = mine.kind === "ai" || mine.kind === "help" || (mine.kind === "web" && !mine.sure);
+  // «la signora va nel panico in aereo, che faccio» somiglia a una domanda sui viaggi: vale il mestiere solo se chiede consiglio
+  const advice = lost || ((mine.kind === "query" || mine.kind === "contact") && ADVICE.test(norm(said)));
+  const id = mine.kind === "page" ? null : (tradeAsk(norm(said)) ?? (advice ? tradeGuess(norm(said)) : null));
+  const or: Intent = id ? { kind: "trade", id, question: said.slice(0, 500), or: mine } : mine;
+  // chi ha paura di volare vuole consigli per il cliente, non l'elenco delle compagnie
+  return id !== "volo_paura" && flightAsk(norm(said)) ? { kind: "flight", question: said.slice(0, 300), or } : or;
 }
 
 function parseMine(text: string): Intent {
