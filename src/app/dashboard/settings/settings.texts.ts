@@ -298,6 +298,7 @@ export const SETTINGS_TEXTS = defineTexts({
   feat_rules_test: { it: "Prova delle regole", en: "Rule tests" },
   feat_client_zefiro: { it: "Zefiro per i clienti", en: "Zefiro for clients" },
   feat_command: { it: "Domande libere a Zefiro", en: "Free questions to Zefiro" },
+  feat_web_check: { it: "Ricontrollo delle risposte approvate", en: "Re-checking approved answers" },
   feat_web: { it: "Ricerche su internet", en: "Internet searches" },
   feat_message_draft: { it: "Bozze di messaggi", en: "Message drafts" },
   feat_translation: { it: "Traduzioni dei viaggi", en: "Trip translations" },
@@ -503,6 +504,15 @@ export const ARCHIVE_TEXTS = defineTexts({
     it: "Dipende dalla compagnia aerea e dalla tariffa: trovate il bagaglio incluso nei dettagli di ogni volo. Per dubbi scriveteci.",
     en: "It depends on the airline and the fare: you’ll find the included baggage in each flight’s details. Write to us if in doubt.",
   },
+  webKeptTitle: { it: "Risposte da internet approvate", en: "Approved internet answers" },
+  webKeptHint: {
+    it: "Quando approvi una risposta trovata su internet, Zefiro la ricorda per sempre e la ridà gratis a tutta l'agenzia. Le vedete solo voi: ai clienti non arrivano. Prezzi e orari cambiano: correggile quando serve.",
+    en: "When you approve an answer found on the internet, Zefiro remembers it for good and gives it to your whole agency for free. Only you can see them: clients don’t. Prices and timetables change, so correct them when needed.",
+  },
+  webKeptNone: { it: "Ancora nessuna. Chiedi per esempio a Zefiro «come arrivare da Ao Nang a Railay Beach» e approva la risposta.", en: "None yet. For example, ask Zefiro “how to get from Ao Nang to Railay Beach” and approve the answer." },
+  webKeptOn: { it: "Approvata il {date}", en: "Approved on {date}" },
+  webKeptEdited: { it: " · corretta da voi", en: " · corrected by you" },
+  webKeptForget: { it: "Togliere questa risposta dalla memoria di Zefiro?", en: "Remove this answer from Zefiro’s memory?" },
   savedByZefiro: { it: "Risposte salvate da Zefiro", en: "Answers saved by Zefiro" },
   savedHint: {
     it: "Quando l'AI risponde a una domanda generale su un paese (non legata al singolo cliente), la risposta si salva qui e viene riusata gratis per domande simili. Puoi correggerla, eliminarla o trasformarla in domanda frequente.",

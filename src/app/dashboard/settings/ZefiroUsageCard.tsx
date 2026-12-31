@@ -11,7 +11,7 @@ import { useI18n, useTexts } from "@/components/I18nProvider";
 import Bold from "@/lib/i18n/Bold";
 import { SETTINGS_TEXTS } from "./settings.texts";
 
-const FEATURE_KEYS: Record<string, "feat_itinerary" | "feat_review" | "feat_client_request" | "feat_price_list" | "feat_rules_test" | "feat_client_zefiro" | "feat_message_draft" | "feat_translation" | "feat_command" | "feat_web"> = {
+const FEATURE_KEYS: Record<string, "feat_itinerary" | "feat_review" | "feat_client_request" | "feat_price_list" | "feat_rules_test" | "feat_client_zefiro" | "feat_message_draft" | "feat_translation" | "feat_command" | "feat_web" | "feat_web_check"> = {
   itinerary: "feat_itinerary",
   review: "feat_review",
   client_request: "feat_client_request",
@@ -22,6 +22,7 @@ const FEATURE_KEYS: Record<string, "feat_itinerary" | "feat_review" | "feat_clie
   translation: "feat_translation",
   command: "feat_command",
   web: "feat_web",
+  web_check: "feat_web_check",
 };
 
 // Quanto ha usato Zefiro oggi e nel mese (con il costo reale in euro) e il

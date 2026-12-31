@@ -31,8 +31,8 @@ export type CommandResult =
   | { kind: "mail"; mail: MailDraft }
   // un file Word o Excel: parte da solo, il pulsante serve a scaricarlo di nuovo
   | { kind: "file"; label: string; href: string; note?: string }
-  // una ricerca su internet: parte quando la risposta appare (ZefiroWeb.tsx); «again» = rifarla anche se c'è già
-  | { kind: "web"; q: string; again?: boolean; found?: WebShown; failed?: { why: string; message?: string } }
+  // una ricerca su internet: parte quando la risposta appare (ZefiroWeb.tsx); «again» = rifarla anche se c'è già; «near» = c'è una domanda simile già approvata, si sceglie; «exact» = cercare proprio questa
+  | { kind: "web"; q: string; again?: boolean; exact?: boolean; near?: string; found?: WebShown; failed?: { why: string; message?: string } }
   // «le mie ricerche»: la cronologia, letta quando appare (RecentSearches.tsx)
   | { kind: "searches" }
   | { kind: "copy"; label: string; path: string; note?: string }

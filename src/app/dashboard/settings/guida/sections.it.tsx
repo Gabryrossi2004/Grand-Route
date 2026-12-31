@@ -551,7 +551,10 @@ export const sections: Section[] = [
             quelli con almeno 8 su Booking. <strong>Tieni in archivio</strong> salva l&apos;hotel: la prossima volta te lo propone per
             primo, anche in «Suggerisci strutture ricettive» dentro i viaggi. Ogni ricerca nuova usa l&apos;AI (la spesa è in
             Impostazioni); la stessa domanda, per 30 giorni, è gratis. Le ritrovi in <strong>Le tue ricerche su internet</strong>, sotto
-            la barra di Zefiro, oppure scrivendo «le mie ricerche»: le vedi solo tu e puoi cancellarle. Prezzi e disponibilità vanno sempre verificati, e le foto
+            la barra di Zefiro, oppure scrivendo «le mie ricerche»: le vedi solo tu e puoi cancellarle. Se la risposta è giusta premi <strong>È giusta, ricordala</strong>, oppure <strong>Correggi</strong>
+            per sistemarla prima: Zefiro la ricorda per sempre e la ridà gratis a tutta l&apos;agenzia. Se dopo 30 giorni qualcuno la
+            chiede, Zefiro la ricontrolla su internet (usa l&apos;AI, al massimo una volta al mese); se qualcosa è cambiato ti mostra la
+            versione nuova e scegli tu. Le trovi tutte in Impostazioni → Archivio di Zefiro. Prezzi e disponibilità vanno sempre verificati, e le foto
             servono solo a te per scegliere: restano dei siti da cui arrivano.
           </>
         ),

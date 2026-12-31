@@ -199,6 +199,10 @@ async function runFile(db, f) {
     console.log("== Cronologia delle ricerche su internet (0122)");
     await runFile(neu, "web_history_checks.sql");
   }
+  if (fs.readdirSync(MIG).some((f) => f.startsWith("0123"))) {
+    console.log("== Risposte approvate, senza scadenza (0123)");
+    await runFile(neu, "web_kept_checks.sql");
+  }
   console.log(fails ? `${fails} controlli NON superati.` : "Fatto: tutti i test superati.");
   process.exit(fails ? 1 : 0);
 })();
