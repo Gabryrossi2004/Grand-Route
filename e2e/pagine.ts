@@ -3,7 +3,7 @@ import { CLIENTE, FATTURA, PREVENTIVO_RAPIDO, VIAGGIO, VIAGGIO_VIAGGIATORE, type
 // Tutte le pagine del sito, aperte con chi le usa davvero. Una pagina nuova va aggiunta qui (o in SENZA_PROVA con il motivo):
 // la prova «ogni pagina del sito è nell'elenco» lo ricorda.
 export const PAGINE: Record<Utente | "visitatore", string[]> = {
-  visitatore: ["/", "/professionisti", "/clienti", "/signup", "/signup?tipo=agenzia", "/login", "/client/login", "/client/signup", "/viaggiatore/login", "/viaggiatore/signup", "/forgot-password", "/privacy", "/termini", "/t/giappone-test", "/scheda/scheda-giappone-di-prova", "/scheda/scheda-siria-di-prova", "/scheda/scheda-thailandia-di-prova", "/r/a1b2c3d4e5f6"],
+  visitatore: ["/", "/professionisti", "/clienti", "/signup", "/signup?tipo=agenzia", "/login", "/client/login", "/client/signup", "/viaggiatore/login", "/viaggiatore/signup", "/forgot-password", "/sicurezza/email?message=ok", "/privacy", "/termini", "/t/giappone-test", "/scheda/scheda-giappone-di-prova", "/scheda/scheda-siria-di-prova", "/scheda/scheda-thailandia-di-prova", "/r/a1b2c3d4e5f6"],
   agenzia: [
     "/dashboard", "/dashboard/trips", "/dashboard/trips/new", "/dashboard/preventivi", "/dashboard/preventivi/rapidi", `/dashboard/preventivi/rapidi/${PREVENTIVO_RAPIDO}`, `/dashboard/trips/${VIAGGIO}`, `/trips/${VIAGGIO}/preview`,
     "/dashboard/clients", "/dashboard/clients/new", `/dashboard/clients/${CLIENTE}`, `/dashboard/clients/${CLIENTE}/preview`, `/dashboard/clients/${CLIENTE}/preview/trips/${VIAGGIO}`,

@@ -149,7 +149,8 @@ export default function PrivacyEn() {
             text needed for the request and the trip data the client can already see are sent for processing. If an agency asks Zefiro an open question from the
             “What would you like to do?” bar (the answers marked with a star), clients’ and suppliers’ names, phone numbers and email addresses and the trip data
             needed for the answer may also be sent; tax codes, documents, dates of birth and addresses are never sent. If it is asked to search the
-            internet, only the question as written is sent.
+            internet, only the question as written is sent; the question stays in the history of the person who asked it, visible only to them, for
+            30 days or until they delete it.
           </li>
           <li>
             <strong>OpenStreetMap (Overpass)</strong> — search for nearby places (pharmacies, cash machines, restaurants) when the client asks Zefiro for them. It

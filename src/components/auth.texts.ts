@@ -66,6 +66,41 @@ export const AUTH_TEXTS = defineTexts({
     it: "Per proteggere i dati dei clienti, la verifica in due passaggi è <b>obbligatoria</b> per il tuo account. Attivala qui sotto: ci vuole un minuto.",
     en: "To protect client data, two-step verification is <b>required</b> for your account. Turn it on below: it takes a minute.",
   },
+  // email di accesso
+  e_title: { it: "Email di accesso", en: "Sign-in email" },
+  e_now: { it: "Entri con", en: "You sign in with" },
+  e_introPro: {
+    it: "È anche l’indirizzo che vedono clienti, fornitori e colleghi, e quello a cui arrivano le loro risposte.",
+    en: "It’s also the address that clients, suppliers and colleagues see, and where their replies arrive.",
+  },
+  e_intro: { it: "È anche l’indirizzo a cui ti scriviamo.", en: "It’s also the address we write to." },
+  e_change: { it: "Cambia email", en: "Change email" },
+  e_other: { it: "Usa un altro indirizzo", en: "Use a different address" },
+  e_new: { it: "Nuovo indirizzo email", en: "New email address" },
+  e_send: { it: "Manda la conferma", en: "Send the confirmation" },
+  e_pending: {
+    it: "Cambio in attesa: <b>{email}</b>. Ti abbiamo mandato un’email all’indirizzo nuovo e una a quello di adesso: apri il link in <b>tutte e due</b>. Finché non lo fai, entri con l’indirizzo di adesso.",
+    en: "Change pending: <b>{email}</b>. We’ve sent one email to the new address and one to your current address: open the link in <b>both</b>. Until you do, you sign in with your current address.",
+  },
+  e_invalid: { it: "Scrivi un indirizzo email valido.", en: "Enter a valid email address." },
+  e_same: { it: "È già l’indirizzo con cui entri.", en: "That’s already the address you sign in with." },
+  e_taken: { it: "Questo indirizzo non si può usare: ha già un account Grand Route.", en: "This address can’t be used: it already has a Grand Route account." },
+  e_rate: { it: "Hai appena chiesto un’email: aspetta qualche minuto e riprova.", en: "You’ve just requested an email: wait a few minutes and try again." },
+  e_failed: { it: "Non sono riuscito a mandare la conferma. Riprova tra poco.", en: "The confirmation couldn’t be sent. Please try again shortly." },
+  // pagina a cui portano i link del cambio email
+  el_doneTitle: { it: "Email cambiata", en: "Email changed" },
+  el_done: { it: "Da adesso entri con il nuovo indirizzo. La password resta la stessa.", en: "From now on you sign in with your new address. Your password stays the same." },
+  el_halfTitle: { it: "Manca un’altra conferma", en: "One more confirmation to go" },
+  el_half: {
+    it: "Questo indirizzo è confermato. Ora apri il link anche nell’email arrivata <b>all’altro indirizzo</b>: il cambio vale solo dopo tutte e due le conferme.",
+    en: "This address is confirmed. Now open the link in the email sent to <b>the other address</b> too: the change only takes effect after both confirmations.",
+  },
+  el_badTitle: { it: "Il link non è più valido", en: "This link is no longer valid" },
+  el_bad: {
+    it: "È scaduto o è già stato usato. Se il cambio non è ancora fatto, richiedilo di nuovo da «Sicurezza e accesso».",
+    en: "It has expired or has already been used. If the change hasn’t gone through yet, request it again from “Security & sign-in”.",
+  },
+  el_open: { it: "Apri «Sicurezza e accesso»", en: "Open “Security & sign-in”" },
   deleteTitle: { it: "Elimina l’account", en: "Delete your account" },
   deleteIntro: { it: "Puoi chiudere il tuo account Grand Route quando vuoi.", en: "You can close your Grand Route account whenever you like." },
   // MfaManager

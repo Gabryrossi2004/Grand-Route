@@ -15,6 +15,7 @@ const errors = [];
 const sentMails = []; // email partite dal sito (GET /__mails)
 const receivedMails = new Map(); // risposte scritte dalle prove (POST /__received), lette dal sito come farebbe con Resend
 const gmail = { sent: [], revoked: [], asked: {}, scope: "openid email https://www.googleapis.com/auth/gmail.send" }; // finto Google (GET /google/__posta, POST /google/__come)
+const changes = []; // link delle email «cambio indirizzo» (GET /__cambi); aprirne uno: GET /__cambio?id=…
 const recoveries = []; // email «Password dimenticata» che sarebbero partite (GET /__recoveries)
 
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
@@ -28,7 +29,7 @@ const claimsOf = (req) => {
 const byId = (id) => [...users.values()].find((u) => u.id === id);
 
 const publicUser = (u) => ({
-  id: u.id, aud: "authenticated", role: "authenticated", email: u.email, email_confirmed_at: "2026-01-01T00:00:00Z",
+  id: u.id, aud: "authenticated", role: "authenticated", email: u.email, email_confirmed_at: "2026-01-01T00:00:00Z", ...(u.newEmail && { new_email: u.newEmail }),
   created_at: "2026-01-01T00:00:00Z", app_metadata: {}, user_metadata: u.meta, identities: [{ id: u.id, provider: "email" }],
   factors: u.secondStep ? [{ id: u.id, factor_type: "totp", status: "verified", friendly_name: "Telefono", created_at: "2026-01-01T00:00:00Z", updated_at: "2026-01-01T00:00:00Z" }] : [],
 });
@@ -56,6 +57,20 @@ function signUp({ email, password, data }) {
   return session(u, "aal1");
 }
 
+function openChange(id) {
+  const c = changes.find((x) => x.id === id), back = new URL(c.back), u = byId(c.user);
+  if (!c.open) back.searchParams.set("error_code", "otp_expired");
+  else if (((c.open = false), changes.some((x) => x.user === c.user && x.open))) back.searchParams.set("message", "Confirmation link accepted. Please proceed to confirm link sent to the other email");
+  else {
+    execFileSync("psql", ["-q", "-v", "ON_ERROR_STOP=1", "-v", `id=${u.id}`, "-v", `email=${u.newEmail}`, E2E_DB_URL], { input: "update auth.users set email = :'email' where id = :'id';" });
+    users.delete(u.email);
+    Object.assign(u, { email: u.newEmail, newEmail: undefined });
+    users.set(u.email, u);
+    back.searchParams.set("code", crypto.randomUUID());
+  }
+  return back.href;
+}
+
 function auth(path, query, body, req) {
   if (path === "/.well-known/jwks.json") return [200, { keys: [] }];
   if (path === "/recover") {
@@ -80,6 +95,12 @@ function auth(path, query, body, req) {
   if (!u) return [401, { code: 401, error_code: "no_authorization", msg: "Sessione non valida" }];
   if (path === "/user") {
     if (body.data) u.meta = { ...u.meta, ...body.data };
+    if (body.email && body.email !== u.email) {
+      // come Supabase con «Secure email change»: un link al nuovo indirizzo e uno a quello di adesso, il cambio vale dopo tutti e due
+      if (users.has(body.email)) return [422, { code: 422, error_code: "email_exists", msg: "A user with this email address has already been registered" }];
+      u.newEmail = body.email;
+      for (const to of [u.email, body.email]) changes.push({ id: crypto.randomUUID(), to, user: u.id, back: query.get("redirect_to"), open: true });
+    }
     return [200, publicUser(u)];
   }
   if (/^\/factors\/[^/]+\/challenge$/.test(path)) return [200, { id: crypto.randomUUID(), type: "totp", expires_at: Math.floor(Date.now() / 1000) + 300 }];
@@ -153,6 +174,11 @@ http
       if (url.pathname.startsWith("/resend/emails/receiving/")) {
         const mail = receivedMails.get(url.pathname.split("/").pop());
         return mail ? reply(200, mail) : reply(404, { message: "Not found" });
+      }
+      if (url.pathname === "/__cambi") return reply(200, changes);
+      if (url.pathname === "/__cambio") {
+        res.writeHead(302, { location: openChange(url.searchParams.get("id")) });
+        return res.end();
       }
       if (url.pathname === "/__recoveries") return reply(200, recoveries);
       if (url.pathname.startsWith("/auth/v1/")) {

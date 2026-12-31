@@ -28,7 +28,9 @@ pubblici in https. Non si salvano e non vanno ai clienti. Se il sito non la dà 
 
 ## Memoria (migrazione 0119)
 - La stessa domanda, anche scritta in un altro modo (`askKey`), per 30 giorni si risponde gratis, per tutte le agenzie.
-- Della domanda si salva solo l'impronta; non si salva chi l'ha fatta. Ogni riga è firmata con `CLIENT_DATA_ENCRYPTION_KEY`: una
+- «Le tue ricerche» (0122, chiesta da Gabriele il 31/12): ognuno ritrova le sue domande, e solo lui le vede e le cancella. Si elencano
+  solo finché riaprirle è gratis; stanno in `web_asks`, separate dalle risposte.
+- Nella memoria comune, della domanda si salva solo l'impronta; non si salva chi l'ha fatta. Ogni riga è firmata con `CLIENT_DATA_ENCRYPTION_KEY`: una
   riga scritta da altri si ignora. Se la chiave cambia, le ricerche salvate semplicemente non valgono più.
 
 ## Costi
@@ -43,4 +45,10 @@ La ricerca vera si può provare solo sul sito pubblicato: qui non c'è la chiave
 ## Chi fa l'AI non compare
 Gabriele, 30/12/2026: «l'interfaccia deve essere sempre in stile grand route, è fondamentale che non figuri claude». Vale per tutto il sito:
 - nelle schermate non si nominano Claude o Anthropic (lo controlla `scripts/check-web.ts`); fa eccezione la Privacy, dove il fornitore va indicato;
-- quando Zefiro risponde liberamente segue `src/lib/zefiroIdentity.ts`: dice di essere un assistente AI, non nomina il fornitore e non mente.
+- «che AI sei?» e simili hanno una risposta già scritta in `src/lib/zefiroIdentity.ts`, gratis: è Zefiro, l'assistente AI di Grand Route.
+  Se insistono, un rimando gentile alla Privacy, senza «non posso dirti altro» (Gabriele, 31/12). Le stesse regole valgono per le risposte
+  libere: non nomina il fornitore e non mente.
+- Spostarsi e visitare (Gabriele, 31/12: «come posso arrivare da Ao nang a railay bech ?» finiva tra le domande sul gestionale): `ON_THE_ROAD`
+  in `src/lib/zefiroCommand.ts` riconosce come arrivare, distanze, treni e traghetti, cosa vedere, dove mangiare. Prima le schede dei paesi,
+  poi internet. Con parole del gestionale (clienti, viaggio, pagina…) resta una domanda sul gestionale. Dove Zefiro gira la domanda al team
+  c'è anche «Cerca su internet».

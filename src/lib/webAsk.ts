@@ -10,6 +10,9 @@ export type WebFound = { on: string; hotels: boolean; place: string; answer: str
 /** Quello che arriva allo schermo: «photo» è un indirizzo firmato del nostro sito. */
 export type WebShown = Omit<WebFound, "items"> & { items: (Omit<WebItem, "page"> & { photo: string | null })[]; kept: { name: string; area: string; why: string; score: string; booking: string | null }[]; free: boolean };
 
+/** Una domanda già fatta, nella cronologia di chi l'ha scritta. «on»: giorno della ricerca. */
+export type WebAsked = { key: string; q: string; on: string };
+
 export const MAX_ASK = 300;
 export const MAX_ITEMS = 10;
 const plain = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -57,7 +60,10 @@ export function askKey(text: string, lang: string): string {
     .split(" ")
     .filter((w) => w && !DROP.has(w) && !/^\d{1,2}$/.test(w))
     .map((w) => SAME[w] ?? w);
-  return [lang, count, ...[...new Set(bag)].sort()].join(" ");
+  // da dove si parte: «da Napoli a Capri» non è «da Capri a Napoli»
+  const bare = plain(text).replace(/[^a-z0-9]+/g, " ");
+  const start = /\b(?:a|ad|al|alla|per|to) [a-z0-9]/.test(bare) ? /\b(?:da|dal|dalla|dall|from) ([a-z0-9]{2,})/.exec(bare)?.[1] : undefined;
+  return [lang, count, ...[...new Set(bag)].sort(), ...(start && !DROP.has(start) && !/(?:are|ere|ire)$/.test(start) ? [`da:${start}`] : [])].join(" ");
 }
 
 // ——— Indirizzi: valgono solo quelli davvero comparsi nei risultati, perché il modello a volte li ricostruisce a memoria ———

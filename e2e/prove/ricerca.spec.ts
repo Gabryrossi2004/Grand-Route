@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { createHash, createHmac } from "node:crypto";
 import type { Page } from "@playwright/test";
 import { askKey, type WebFound, type WebShown } from "../../src/lib/webAsk";
-import { expect, statoDi, test } from "../utenti";
+import { expect, paginaDi, statoDi, test } from "../utenti";
 
 // Ricerche su internet dalla barra di Zefiro (docs/RICERCA-WEB.md). Qui l'AI non c'è: la prima prova usa una ricerca già in
 // memoria, messa nel database come la salverebbe il sito; le altre fingono la risposta del nostro indirizzo.
@@ -59,10 +59,57 @@ test.describe("ricerche su internet", () => {
     await expect(page.getByRole("region", { name: "Dal tuo archivio" }).getByText("Hotel Aurora")).toBeVisible();
   });
 
+  test("spostando Zefiro la risposta resta, e la cronologia la ritrova gratis", async ({ page, browser }) => {
+    salva(trovato);
+    sql("delete from public.web_asks");
+    await page.goto("/dashboard");
+    const zefiro = page.getByRole("button", { name: /^Zefiro/ }).last();
+    const cronologia = page.getByRole("region", { name: "Le tue ricerche su internet" });
+    await chiedi(page, "i 5 migliori hotel 5 stelle a Sukumvit in Thailandia");
+    const hotel = page.getByRole("heading", { name: "Hotel Aurora" });
+    await expect(hotel).toBeVisible();
+    // si trascina
+    const prima = (await zefiro.boundingBox())!;
+    await page.mouse.move(prima.x + 40, prima.y + 40);
+    await page.mouse.down();
+    await page.mouse.move(prima.x - 260, prima.y - 60, { steps: 6 });
+    await expect(hotel).toBeHidden();
+    await page.mouse.up();
+    await expect(hotel).toBeVisible();
+    expect((await zefiro.boundingBox())!.x).toBeLessThan(prima.x - 200);
+    // si clicca altrove e si riapre
+    await page.mouse.click(5, 5);
+    await expect(hotel).toBeHidden();
+    await zefiro.click();
+    await expect(hotel).toBeVisible();
+    // ricaricata la pagina, è nella cronologia
+    await page.reload();
+    await zefiro.click();
+    await expect(cronologia).toBeVisible();
+    await foto(page, "ricerche-cronologia");
+    await cronologia.getByRole("button", { name: /i 5 migliori hotel/ }).click();
+    await expect(hotel).toBeVisible();
+    await expect(page.getByText("questa volta non ha usato l’AI", { exact: false })).toBeVisible();
+    // la vede solo chi l'ha fatta
+    const altra = await paginaDi(browser, "agenzia");
+    await altra.goto("/dashboard");
+    await chiedi(altra, "le mie ricerche");
+    await expect(altra.getByText("Non ci sono ricerche su internet", { exact: false })).toBeVisible();
+    await altra.context().close();
+    // e la cancella quando vuole
+    await chiedi(page, "le mie ricerche");
+    await cronologia.getByRole("button", { name: "Togli dalla cronologia: i 5 migliori hotel 5 stelle a Sukumvit in Thailandia" }).click();
+    await expect(page.getByText("Non ci sono ricerche su internet", { exact: false })).toBeVisible();
+    expect(sql("select count(*) from public.web_asks")).toBe("0");
+    await chiedi(page, "che AI sei?");
+    await expect(page.getByText("Sono Zefiro, l'assistente AI di Grand Route.", { exact: false })).toBeVisible();
+  });
+
   test("attesa, foto, risposta senza elenco e niente trovato", async ({ page }) => {
     let risposta: object = {};
     const chieste: unknown[] = [];
     await page.route("**/dashboard/cerca", async (route) => {
+      if (route.request().method() !== "POST") return route.fallback(); // la cronologia
       chieste.push(route.request().postDataJSON());
       await new Promise((ok) => setTimeout(ok, 300));
       await route.fulfill({ json: risposta });
@@ -84,6 +131,13 @@ test.describe("ricerche su internet", () => {
     risposta = { why: "nothing" };
     await chiedi(page, "cerca online xyzzy");
     await expect(page.getByText("Non ho trovato niente di abbastanza sicuro", { exact: false })).toBeVisible();
+
+    // come ci si sposta è una domanda sul mondo, non sul gestionale
+    risposta = { ...mostrato, hotels: false, items: [], answer: "Barca a coda lunga: dalla spiaggia di Ao Nang, 15 minuti.\nA piedi non si arriva." };
+    await chiedi(page, "come posso arrivare da Ao nang a railay bech ?");
+    await expect(page.getByText("A piedi non si arriva.", { exact: false })).toBeVisible();
+    await foto(page, "ricerca-come-arrivare");
+    risposta = { why: "nothing" };
 
     // da una frase non trovata nel gestionale si può passare a internet
     await chiedi(page, "zzyzx qwrt");

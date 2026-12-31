@@ -63,6 +63,11 @@ export default function ZefiroFloating() {
   const [pos, setPos] = useState<Position | null>(null);
   const [dragging, setDragging] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  // aperta una volta, la finestra si nasconde invece di sparire: una risposta non si perde spostando Zefiro o cliccando altrove.
+  // Il numero cambia quando si va a una pagina da qui: la volta dopo si riparte da capo.
+  const [round, setRound] = useState(0);
+  const [everOpen, setEverOpen] = useState(false);
+  if (menuOpen && !everOpen) setEverOpen(true);
   // dentro il menu: la domanda sul funzionamento o l'idea per il team
   const [helpMode, setHelpMode] = useState<"question" | "idea" | null>(null);
   const [mood, setMood] = useState<"idle" | "happy">("idle");
@@ -74,7 +79,7 @@ export default function ZefiroFloating() {
   const commandInput = useRef<HTMLInputElement>(null);
   // la barra «Cosa vuoi fare?» ha testo o risultati: al posto delle voci del menu si vedono quelli
   const [commandActive, setCommandActive] = useState(false);
-  const drag = useRef<{ startX: number; startY: number; originX: number; originY: number; moved: boolean } | null>(null);
+  const drag = useRef<{ startX: number; startY: number; originX: number; originY: number; moved: boolean; wasOpen: boolean } | null>(null);
   const fractions = useRef<{ fx: number; fy: number } | null>(null);
 
   const clamp = useCallback(
@@ -200,7 +205,7 @@ export default function ZefiroFloating() {
   function onPointerDown(event: React.PointerEvent<HTMLDivElement>) {
     if (!pos || event.button > 0) return;
     event.currentTarget.setPointerCapture(event.pointerId);
-    drag.current = { startX: event.clientX, startY: event.clientY, originX: pos.x, originY: pos.y, moved: false };
+    drag.current = { startX: event.clientX, startY: event.clientY, originX: pos.x, originY: pos.y, moved: false, wasOpen: menuOpen };
     dismissHint();
   }
 
@@ -224,6 +229,7 @@ export default function ZefiroFloating() {
     if (!state) return;
     if (state.moved) {
       setDragging(false);
+      if (state.wasOpen) setMenuOpen(true);
       if (pos) {
         const spaceX = Math.max(window.innerWidth - size - MARGIN * 2, 1);
         const spaceY = Math.max(window.innerHeight - size - MARGIN * 2, 1);
@@ -311,8 +317,9 @@ export default function ZefiroFloating() {
         </div>
       )}
 
-      {menuOpen && helpMode && (
+      {everOpen && helpMode && (
         <div
+          hidden={!menuOpen}
           className={`absolute w-80 max-w-[calc(100vw-24px)] rounded-2xl border border-gr-line bg-gr-paper-2 p-3 shadow-xl ${
             menuBelow ? "top-full mt-2" : "bottom-full mb-2"
           } ${menuRight ? "right-0" : "left-0"}`}
@@ -324,9 +331,10 @@ export default function ZefiroFloating() {
         </div>
       )}
 
-      {menuOpen && !helpMode && (
+      {everOpen && (
         <div
           role="menu"
+          hidden={!menuOpen || helpMode !== null}
           // il menu non esce mai dallo schermo: se è più alto dello spazio libero, scorre al suo interno
           style={{ maxHeight: Math.max(220, menuBelow ? window.innerHeight - pos.y - size - MARGIN * 2 : pos.y - MARGIN * 2) }}
           className={`absolute w-72 max-w-[calc(100vw-24px)] overflow-y-auto overscroll-contain rounded-2xl border border-gr-line bg-white p-2 shadow-xl ${
@@ -335,6 +343,8 @@ export default function ZefiroFloating() {
         >
           <div className="sticky -top-2 z-10 -mx-2 -mt-2 mb-1 rounded-t-2xl bg-white px-3 pb-2 pt-3">
             <ZefiroCommandBar
+              key={round}
+              visible={menuOpen && helpMode === null}
               pathname={pathname}
               inputRef={commandInput}
               onActiveChange={setCommandActive}
@@ -344,6 +354,7 @@ export default function ZefiroFloating() {
                 if (isDownload(href)) return window.location.assign(href);
                 setMenuOpen(false);
                 setCommandActive(false);
+                setRound((n) => n + 1);
                 router.push(href);
               }}
             />

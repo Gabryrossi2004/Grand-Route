@@ -22,8 +22,8 @@ export type CommandResult =
   | { kind: "choices"; items: Choice[]; day?: number; approx?: boolean }
   // elenco di risultati (viaggi in partenza, scadenze, servizi…)
   | { kind: "list"; title: string; rows: ListRow[]; more?: number; empty?: string }
-  // risposta in una frase (e magari qualche riga di appoggio); ai = scritta dall'AI
-  | { kind: "answer"; text: string; rows?: ListRow[]; ai?: boolean; href?: string }
+  // risposta in una frase (e magari qualche riga di appoggio); ai = scritta dall'AI; askWeb = non lo sa: si può provare su internet
+  | { kind: "answer"; text: string; rows?: ListRow[]; ai?: boolean; href?: string; askWeb?: boolean }
   // un'azione che modifica i dati: si esegue solo dopo il consenso
   | { kind: "confirm"; payload: ConfirmPayload; title: string; lines: string[]; confirmLabel: string }
   | { kind: "done"; text: string; href?: string }
@@ -33,6 +33,8 @@ export type CommandResult =
   | { kind: "file"; label: string; href: string; note?: string }
   // una ricerca su internet: parte quando la risposta appare (ZefiroWeb.tsx); «again» = rifarla anche se c'è già
   | { kind: "web"; q: string; again?: boolean; found?: WebShown; failed?: { why: string; message?: string } }
+  // «le mie ricerche»: la cronologia, letta quando appare (RecentSearches.tsx)
+  | { kind: "searches" }
   | { kind: "copy"; label: string; path: string; note?: string }
   | { kind: "none"; reason: "noTrip" | "noPerson" | "noMatch" | "dayOutOfRange" | "signedOut" | "error" | "aiLimit" | "aiOff"; days?: number; message?: string };
 

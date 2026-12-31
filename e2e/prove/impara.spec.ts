@@ -12,7 +12,7 @@ const chiedi = async (page: Page, frase: string) => {
 const pronto = (page: Page) => page.waitForResponse((r) => r.url().endsWith("/dashboard/impara") && r.request().method() === "GET");
 const foto = async (page: Page, nome: string) => { if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/${nome}.png` }); };
 const sql = (testo: string) => execFileSync("psql", ["-qAt", process.env.E2E_DB_URL!, "-c", testo]).toString().trim();
-const AVVISO = "Zefiro impara più in fretta se lo aiutate tutti";
+const AVVISO = "Zefiro migliora con il tuo aiuto";
 const PAGINA = "/dashboard/settings/personalizza";
 
 test.describe("Zefiro impara", () => {

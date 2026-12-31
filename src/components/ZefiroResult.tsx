@@ -12,6 +12,7 @@ import { desktopBridge } from "./desktop/bridge";
 import { ZCMD_TEXTS } from "./zefiroCommand.texts";
 import { sendGmail } from "@/lib/actions/gmail";
 import { learnMail } from "./zefiroLearning";
+import RecentSearches from "./RecentSearches";
 import ZefiroWeb from "./ZefiroWeb";
 import { mailStyleOf } from "@/lib/zefiroLearn";
 
@@ -304,6 +305,11 @@ export default function ZefiroResult({
   onAskHow: () => void;
 }) {
   const t = useTexts(ZCMD_TEXTS);
+  const tryWeb = text.trim().length >= 3 && (
+    <button type="button" onClick={() => onChange({ kind: "web", q: text.trim().slice(0, 300) })} className="mt-1.5 flex items-center gap-1 text-xs font-medium text-gr-accent-strong hover:underline">
+      <Sparkles size={12} aria-hidden /> {t("webTry")}
+    </button>
+  );
   return (
     <>
       {result.kind === "people" && result.approx && <p className="px-1 text-xs font-medium text-slate-500">{t("maybe")}</p>}
@@ -339,6 +345,7 @@ export default function ZefiroResult({
           )}
           <p className="whitespace-pre-line rounded-xl bg-gr-cream px-3 py-2.5 text-sm leading-relaxed text-slate-800">{result.text}</p>
           {result.rows && result.rows.length > 0 && <RowList rows={result.rows} onGo={onGo} />}
+          {result.askWeb && <div className="px-1">{tryWeb}</div>}
           {result.href && (
             <button type="button" onClick={() => onGo(result.href!)} className="px-1 text-xs font-medium text-gr-accent-strong hover:underline">
               {t("openTrip")} →
@@ -363,6 +370,8 @@ export default function ZefiroResult({
       {result.kind === "mail" && <MailCard mail={result.mail} onChange={onChange} onCancel={onCancel} />}
 
       {result.kind === "web" && <ZefiroWeb result={result} onChange={onChange} />}
+
+      {result.kind === "searches" && <RecentSearches full onPick={(q) => onChange({ kind: "web", q })} />}
 
       {result.kind === "file" && (
         <div className="rounded-xl border border-gr-line bg-white p-3">
@@ -400,11 +409,7 @@ export default function ZefiroResult({
               {t("askHow")} →
             </button>
           )}
-          {(result.reason === "noMatch" || result.reason === "noTrip") && text.trim().length >= 3 && (
-            <button type="button" onClick={() => onChange({ kind: "web", q: text.trim().slice(0, 300) })} className="mt-1.5 flex items-center gap-1 text-xs font-medium text-gr-accent-strong hover:underline">
-              <Sparkles size={12} aria-hidden /> {t("webTry")}
-            </button>
-          )}
+          {(result.reason === "noMatch" || result.reason === "noTrip") && tryWeb}
         </div>
       )}
     </>

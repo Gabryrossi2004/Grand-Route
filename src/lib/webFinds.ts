@@ -1,7 +1,7 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import type { createClient } from "@/lib/supabase/server";
-import { askKey, type WebFound } from "@/lib/webAsk";
+import { askKey, type WebAsked, type WebFound } from "@/lib/webAsk";
 
 // Zefiro impara dalle ricerche fatte: la stessa domanda, anche scritta in un altro modo, per 30 giorni non si paga più (0119).
 // Vale per tutte le agenzie, perché sono informazioni pubbliche: della domanda si salva solo l'impronta, non il testo né chi l'ha
@@ -40,6 +40,20 @@ export async function rememberFind(db: Db, question: string, lang: string, found
   const text = JSON.stringify(found);
   const { error } = await db.rpc("web_find_save", { p_key: k, p_found: text, p_sign: sign(`find ${k}`, text) });
   if (error) console.error("[ricerca web] memoria:", error.code);
+}
+
+/** «Le tue ricerche» (0122): solo la domanda, e solo per chi l'ha fatta. Finché la tabella non c'è, la cronologia resta vuota. */
+const MISSING = /^(?:42P01|PGRST205)$/;
+export async function noteAsk(db: Db, question: string, lang: string, on: string): Promise<void> {
+  const { error } = await db.from("web_asks").upsert({ ask_key: print(question, lang), lang, question, found_on: on, asked_at: new Date().toISOString() }, { onConflict: "user_id,ask_key" });
+  if (error && !MISSING.test(error.code)) console.error("[ricerca web] cronologia:", error.code);
+}
+export async function listAsks(db: Db, lang: string): Promise<WebAsked[]> {
+  // solo quelle ancora gratis: riaprirne una non deve mai far partire una ricerca a pagamento
+  const last = new Date(Date.now() - KEEP_DAYS * 86_400_000).toISOString().slice(0, 10);
+  const { data, error } = await db.from("web_asks").select("ask_key, question, found_on").eq("lang", lang).gt("found_on", last).order("asked_at", { ascending: false }).limit(50);
+  if (error && !MISSING.test(error.code)) console.error("[ricerca web] cronologia:", error.code);
+  return ((data as { ask_key: string; question: string; found_on: string }[] | null) ?? []).map((a) => ({ key: a.ask_key, q: a.question, on: a.found_on }));
 }
 
 /** La foto passa dal nostro sito, e solo per le pagine trovate da noi: la firma impedisce di usarlo per scaricare altro. */

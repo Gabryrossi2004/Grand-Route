@@ -1,5 +1,6 @@
 "use server";
 
+import { aboutZefiro } from "@/lib/zefiroIdentity";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { after } from "next/server";
@@ -15,7 +16,7 @@ import { agencyClients, agencyTrips } from "@/lib/fetchAll";
 import { ZCMD_TEXTS } from "@/components/zefiroCommand.texts";
 import type { Choice, CommandResult, ConfirmPayload, PersonCard } from "@/lib/zefiroTypes";
 import { isAddress, mailText } from "@/lib/zefiroMail";
-import { APPROX_MIN, matchScore, parseCommand, type ContactField, type EntityHint, type Intent } from "@/lib/zefiroCommand";
+import { APPROX_MIN, matchScore, norm, parseCommand, type ContactField, type EntityHint, type Intent } from "@/lib/zefiroCommand";
 import { pickTrip, runQuery, tripActivities, type QueryCtx } from "@/lib/zefiroQueries";
 import { missed } from "@/lib/zefiroLearn";
 import { gmailOffered, linkedAddress } from "@/lib/gmailLink";
@@ -228,6 +229,8 @@ async function answerCommand(text: string, currentTripId: string | null): Promis
     const companyId = await companyIdOf(user.id);
     const { t, lang, locale } = await getProTexts(ZCMD_TEXTS);
     const ctx: QueryCtx = { supabase, companyId, lang, locale, t, currentTripId };
+    const self = aboutZefiro(norm(text), lang, "agency");
+    if (self) return { kind: "answer", text: self };
     const intent = parseCommand(text);
     const today = romeToday();
 
@@ -352,7 +355,7 @@ async function answerCommand(text: string, currentTripId: string | null): Promis
         const res = await askHelp({ question: intent.question, page: null, context: "zefiro-bar" });
         if (!res.ok) return { kind: "none", reason: "error" };
         if (res.answer) return { kind: "answer", text: res.answer, ai: res.source === "ai" };
-        return { kind: "answer", text: t("helpForwarded") };
+        return { kind: "answer", text: t("helpForwarded"), askWeb: true };
       }
 
       // ——— una domanda sul mondo: prima le schede dei paesi (gratis), poi internet ———
@@ -360,6 +363,9 @@ async function answerCommand(text: string, currentTripId: string | null): Promis
         const guide = intent.sure ? null : countryAnswer(intent.question, lang);
         return guide ? { kind: "answer", text: guide } : { kind: "web", q: intent.question };
       }
+
+      case "searches":
+        return { kind: "searches" };
 
       // ——— domande libere: prima la ricerca normale, poi (solo se serve) l'AI ———
       case "ai": {

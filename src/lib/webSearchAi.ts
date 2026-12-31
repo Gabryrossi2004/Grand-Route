@@ -46,7 +46,7 @@ HOTEL E ALTRE STRUTTURE ("hotels": true)
 CAMPI
 - "hotels": true solo se la domanda chiede dove dormire.
 - "place": il luogo della domanda come "Città, Paese", sempre in italiano (es. "Bangkok, Thailandia"); "" se non c'è.
-- "answer": risposta breve, massimo 60 parole. Se ci sono "items" basta una frase di introduzione. Per dati che cambiano (visti, orari, prezzi) scrivi di verificare sul sito ufficiale.
+- "answer": risposta breve, massimo 60 parole. Se ci sono "items" basta una frase di introduzione. Se chiede come arrivare in un posto o come spostarsi: fino a 120 parole, i mezzi possibili uno per riga (mezzo, da dove parte, quanto ci mette, circa quanto costa), prima il più usato; se una strada non c'è, dillo. Se il nome di un posto è scritto male, usa quello giusto. Per dati che cambiano (visti, orari, prezzi) scrivi di verificare sul sito ufficiale.
 - "items": fino a ${count} posti, dal più adatto; [] se la domanda non chiede un elenco di posti.
 - "why": massimo 25 parole, perché sceglierlo.
 - "area": quartiere o zona precisa, poi la città.
@@ -108,7 +108,7 @@ export async function searchWeb(question: string, lang: "it" | "en", today: stri
     if (said) {
       const place = said.place.replace(/\s+/g, " ").trim().slice(0, 160);
       const items = checkItems(said.items, { hotels: said.hotels, place, seen, max: count, lang });
-      const answer = said.answer.replace(/\s+/g, " ").trim().slice(0, 900);
+      const answer = said.answer.replace(/[^\S\n]+/g, " ").replace(/\s*\n\s*/g, "\n").trim().slice(0, 1200);
       const sources = [...new Set(said.sources.map(urlKey))].flatMap((k) => (k && seen.get(k)) || []).slice(0, 5);
       // una risposta senza neanche una fonte vera non si mostra
       if (!seen.size || (!items.length && (!answer || !sources.length))) return null;

@@ -191,6 +191,14 @@ async function runFile(db, f) {
     console.log("== Casella Gmail collegata (0120)");
     await runFile(neu, "gmail_links_checks.sql");
   }
+  if (fs.readdirSync(MIG).some((f) => f.startsWith("0121"))) {
+    console.log("== L'email del profilo segue quella di accesso (0121)");
+    await runFile(neu, "login_email_checks.sql");
+  }
+  if (fs.readdirSync(MIG).some((f) => f.startsWith("0122"))) {
+    console.log("== Cronologia delle ricerche su internet (0122)");
+    await runFile(neu, "web_history_checks.sql");
+  }
   console.log(fails ? `${fails} controlli NON superati.` : "Fatto: tutti i test superati.");
   process.exit(fails ? 1 : 0);
 })();
